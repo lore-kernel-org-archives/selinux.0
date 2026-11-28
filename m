@@ -1,50 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795904128;
-	b=TCwmDA3XB2ZcFTUGugRnFFBQc2t64Td8bjlz9aVvekX1kfRR5HKKf43w/3lkVeq6QG6k
-	 x56cPljNxrXQ/UFUWBwoRgxIXbYMopzl38b7GNOE1No6dpm4slsstumupR3c3uC7j2n1M
-	 d3h+jk11tVOejnkLQsUFI44Ih0azHUa6/QyThTzV5sbuwKih5qH0gReFFjVK4BuM1IL6d
-	 lewuhF78rCfGmeUiFjEDKqScxNR7yFzeucnB3GeSHduxtDezTaRwGK8TSVtjcxh15LkpD
-	 XnWV9qv0zZxJFbmGNFWBsTtfUvK2FwOVdMswpta7vQJVbF40xhWiDNstncaRr9obN6w==
+	t=1795904135;
+	b=YLQiP6Bwiu3fOQuzaIeT5FF/jrSZ71aXw9xBYKBB+x29pscHh8wf3Jcyy7Vji5y5+MUi
+	 +Lv+Vj4k0O7WN8iUIQg6hI3p8lGTwT6eRe5StNc7wvdLUu8ny89cvdr3/DLONolh288tp
+	 f945UKl/QK0uX+2WvVOqi7QZcGjePws4nTbldNOu2kksBm1EIHnt8VgVoIbDOUBFxZTbq
+	 n4xId4h0cgFgJ2k1rL3NgUnNtsbTkFpzFSNMDBt20guiTTKsr6Stisc0Cl4On4OrxiHCJ
+	 wAt7QvzdAzMzkxR3tCcDk9FdJzRy7vWABHg1C73wdJZr26KLDo/D3uy0pKmpZUShsBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795904128;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=lMbAnya0GKnhX0Sm1A8a/Fvkjw4LC5DoZ0NYB1EM2Dc=;
-	b=UswYzzy/ub/zan2GHJADBtVc3g/sXsqG6ZZgpgz9ihBtiLle43LjqbW9rXBYWLNRu9DA
-	 snzLFY97kmiaHCplxlH0pabodBEr8tInfP5Kx7mOg29sC0Zc9EhjylxieTuGtXNnUEF8H
-	 boVl988BRAqPO2gukRLxiWSqB5uBnKsTQSogRwxjl3kFAiZs2ifoweo8HDbWb66tpRYtJ
-	 bWtpfMlqcdV17GDb8wqnlfkGBVx3l8KfKDADHKGnXQjAOMhAOO+LlEDopBdFbekYWL2hR
-	 Or+aWDcPyAMQ+lC6aPQ6cwtLdJ3j9yKsOVU0T6Jo1+h0swe8kLCPIVhMXLIUa4zy96A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795904135;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=6TZ+PVllAiC56wXSrFuDPPciE0sCOJCKNpOMpINZUcI=;
+	b=32JuCC3ejf55tHshi1bdUzj6FOnVAgIF8pUGxGSHwBom3MXM8ZNFW/nOkCryyVuqozwK
+	 8PC1pHH1gtu5XftGWxeYU6bxDqb9NuHDtFqongSVOq2ot9jcInIRqsy3N0eYsqdOZjUJ7
+	 Fu/GZmNR4zVg82RU6RWRcqgllmakU13jK+CiO5mvUOn8oV+JrJiy6l0ezu3OBlxmK9fvh
+	 Frgmq4M3hoVzpSZpGiTHWxV8RWWDJs7vrpQ/lBoJNdhc0pblHfHfQcG1UkqAWg1wQJEcq
+	 UBgRaOXVZnKozgM062Q8blnQfHtgWb5lj5Llrd8295MBztTeHNpa3DXr8Csv2yMgVrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBoVwgjk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MimNQcV0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10039606A323;
-	Sat, 28 Nov 2026 22:15:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE0A8606A31C;
+	Sat, 28 Nov 2026 22:15:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBoVwgjk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 827201F00893;
-	Sat, 28 Nov 2026 22:15:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MimNQcV0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 346761F00893;
+	Sat, 28 Nov 2026 22:15:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795904127;
-	bh=lMbAnya0GKnhX0Sm1A8a/Fvkjw4LC5DoZ0NYB1EM2Dc=;
-	h=From:Subject:Date:To:Cc;
-	b=nBoVwgjksAZ+Gp1a2rvF2qJK4kaUS4YsFrDxQW2nwdY3Vfu27u7vB/I1/U5XIHtPX
-	 ij48gyjji/0oYcMfHvwyinJRGzSz1MA9ICAuizJbjeMdNUSeZFGg2YfQLJOtE9O0L4
-	 A8RBCz+SPOIaWcVQhkhE7r2UnYjYp3Xii/M/G8YCAV5bS1USaj6L9c8BLmCChH/5mE
-	 BmrBIhmrDPHyit2dOojnJKiOJJUZumeLoHx+0jacgVJzWrk4Yr20xn4N4f4eV7phHg
-	 CJ8wSpvMwYJMezKv1MB8gu29BV73iY9p3TfgFiMNxZgmNT1dL1uznkLMUiSZQp2DBw
-	 V/evNCds4siqA==
+	s=k20260515; t=1795904135;
+	bh=6TZ+PVllAiC56wXSrFuDPPciE0sCOJCKNpOMpINZUcI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=MimNQcV0zZgExA4MrE8DHQCCwx/64n7mUT7kpuR1HLt8qgHdOU7w3aHVCOwsGRI+O
+	 rruk1I5HggHx7KNfyjMu+zKDfnynVdcFvtBAftncC179YUHju87n58tgmPmH/a4pan
+	 5QJKq6nBX473BzYtG7wwP47gF7RIOsokUDILUt4YS1fvOWV7A4He8JkTBeqJDSaZvN
+	 QhNo8igyjKKnblypfCWbIsjkEEqGxyGWhAcLOhGSCv7MaSyHyH+namM5u6qQloY/or
+	 F/2VacFTMj8lllJ7Tf/FouFk11wfEzuwQ+kxOtINe/iM6eaCzIOxD1OqeToATweH4x
+	 kmySr/UHKQm7w==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: [PATCH 0/2] mm: don't leak PFNs of CoW PFNMAP mappings to user
- space
-Date: Sat, 28 Nov 2026 23:15:09 +0100
-Message-Id: <20261128-cow_pfnmap_pgoff-v1-0-ad3733299f24@kernel.org>
+Date: Sat, 28 Nov 2026 23:15:10 +0100
+Subject: [PATCH 1/2] uprobes: skip mappings not managed by core mm
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -56,10 +54,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMQQrCMBAF0KuEv26gyaLUXEWktJOZOoJJSNQKp
- XcXdfk2b0fjqtwQzI7KL22aE4JxnQFd57Sy1Yhg4Hs/OOdHS3mbiqT7XKayZhHrowwnGp3EntA
- ZlMqi7195vvzdnsuN6fF9cBwfnJ5ixXQAAAA=
-X-Change-ID: 20261128-cow_pfnmap_pgoff-2df69c81fd0c
+Message-Id: <20261128-cow_pfnmap_pgoff-v1-1-ad3733299f24@kernel.org>
+References: <20261128-cow_pfnmap_pgoff-v1-0-ad3733299f24@kernel.org>
+In-Reply-To: <20261128-cow_pfnmap_pgoff-v1-0-ad3733299f24@kernel.org>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
  Arnaldo Carvalho de Melo <acme@kernel.org>, 
  Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
@@ -82,61 +79,135 @@ Cc: Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org,
  linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
  linux-mm@kvack.org, selinux@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2132; i=david@kernel.org;
- h=from:subject:message-id; bh=sZW1omnoKF7vHXNlE8OaGNe3otxgj95d0SwpMdc/6lM=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5gwrrE846fbq+5ZjHZL7tjTsnzvzuuW/21XjFQ39KU
- g+JOtjs6ihlYRDjYJAVU2QJCr5v8PLlutpqNz5mmDmsTCBDGLg4BWAiVcmMDAtYbVNWbWvcYM23
- 21u2NKbvD8cHj4mmR6aW/zjJULJROIyR4aP8tzO6GbFT2e4aVHRt1rqReGzV9Tc7Z2c2Nmy3Dv3
- xkw0A
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4889; i=david@kernel.org;
+ h=from:subject:message-id; bh=I/5G/aRhNUjlJsNLzT+o+h9Pj9AW5Oc6of3jX+j7eMY=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5g8q9NhRv/nv8XdHvhbrHlrtxXHtk+TSXJ3Kjgljju
+ duf5pRM7ChlYRDjYJAVU2QJCr5v8PLlutpqNz5mmDmsTCBDGLg4BWAiXcqMDLcPvRU7GH45an5U
+ afrmDnXTyi7HN9fP/p3PZzBFWWSrmS3D/+g7iou2L58vs/xIHY/hhDhNm7xfR+dJZh9QXzVp29n
+ bkWwA
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-remap_pfn_range() stores the first PFN of CoW mappings in vm_pgoff, which
-is exposed to user space as the file offset, for example through
-/proc/pid/maps. Ever since commit 8be71e1ba093 ("selinux: mark status and
-policy inodes as immutable, drop status mmap write checks"), this exposes
-the PFN of the selinux status page to any process. Let's store it in the
-anon page offset instead.
+Uprobe writes breakpoints and updates the reference counters of SDT
+markers through GUP, which refuses VM_IO and VM_PFNMAP mappings, and which
+cannot access the parts of VM_MIXEDMAP mappings that are not backed by
+"struct page".
 
-In patch #1, we teach uprobes to skip any mappings not managed by core
-mm. So far, uprobes only skipped CoW PFNMAP mappings by accident,
-because the lookup by file offset did not find them. This also fixes
-existing issues with VM_MIXEDMAP mappings, such as cramfs XIP files.
+However, valid_vma() and valid_ref_ctr_vma() never excluded such
+mappings. For example, cramfs XIP file mappings use either
+remap_pfn_range() or VM_MIXEDMAP mappings. For such file mappings,
+enabling a uprobe fails with -EFAULT, and disabling a uprobe that was
+enabled before such a mapping appeared fails with -EFAULT as well,
+leaking the uprobe.
 
-In patch #2, we then stop storing the PFN of CoW PFNMAP mappings in
-vm_pgoff and instead store it in the anon page offset that Lorenzo
-introduced recently. In contrast to vm_pgoff, the anon page offset is
-never exposed to user space.
+Further, since commit 83e3dc9a5d4d ("uprobes: simplify
+find_active_uprobe_rcu() VMA checks"), the uprobe lookups no longer check
+the VMA flags, assuming that a trap instruction in a VMA implies that we
+installed a breakpoint there. But we never install breakpoints into
+some VMAs, such as MAP_SHARED mappings. If the file itself contains a
+trap instruction at the offset of a uprobe, executing it in such a VMA
+will find the uprobe, and instead of delivering SIGTRAP, we let the task
+loop on that trap instruction forever.
 
-As a side effect, such mappings are now found in the i_mmap tree by
-their file offset, and cramfs direct mappings no longer report the
-physical address in /proc/pid/maps.
+Let's fix it by only considering VMAs managed by core mm, using
+vma_is_mm_managed().
 
-In ran targeted tests (PFN leak, CoW behavior, fork, mremap) on x86-64 and
-32bit arm (without LPAE -> no pte_special() support) and selftests on
-x86-64.
+Move the existing VMA flag checks in valid_vma() into a new helper
+valid_vma_flags(), and call vma_is_mm_managed() from there.
 
-To avoid conflicts with Lorenzo's vm_flag conversions in uprobe, this
-should ideally go through Andrew's tree.
+Then, check valid_vma() also in find_active_uprobe_rcu(), and
+valid_vma_flags() in find_active_uprobe_speculative(), essentially
+reverting 83e3dc9a5d4d.
 
+In valid_ref_ctr_vma(), only call vma_is_mm_managed(): using
+valid_vma_flags() would be wrong as we don't need exec permissions.
+
+vma_is_mm_managed() refuses VM_PFNMAP and VM_MIXEDMAP mappings, which
+covers VM_IO mappings as well for anything we would probe. For example,
+remap_pfn_range() sets VM_IO together with VM_PFNMAP.
+
+This has low urgency and is likely not stable-worthy.
+
+Fixes: 2b1444983508 ("uprobes, mm, x86: Add the ability to install and remove uprobes breakpoints")
+Fixes: 83e3dc9a5d4d ("uprobes: simplify find_active_uprobe_rcu() VMA checks")
+Cc: Andrii Nakryiko <andrii@kernel.org>
+Cc: Oleg Nesterov <oleg@redhat.com>
+Reported-by: Chris Mason <mason@kernel.org>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
-David Hildenbrand (Arm) (2):
-      uprobes: skip mappings not managed by core mm
-      mm/memory: store the PFN of CoW PFNMAP mappings in the anon page offset
+ kernel/events/uprobes.c | 30 ++++++++++++++++++++----------
+ 1 file changed, 20 insertions(+), 10 deletions(-)
 
- fs/cramfs/inode.c               |  7 +-----
- include/linux/mm.h              | 10 +++++---
- kernel/events/uprobes.c         | 30 ++++++++++++++--------
- mm/memory.c                     | 55 ++++++++++++++++++++---------------------
- mm/vma.c                        |  6 ++---
- mm/vma.h                        |  3 +--
- tools/testing/vma/include/dup.h |  3 ++-
- 7 files changed, 61 insertions(+), 53 deletions(-)
----
-base-commit: c5941b1abeffba401f7f9cbc8c4f0c5da75dcba5
-change-id: 20261128-cow_pfnmap_pgoff-2df69c81fd0c
+diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
+index 6015289fd92c6..a6c178f99ea11 100644
+--- a/kernel/events/uprobes.c
++++ b/kernel/events/uprobes.c
+@@ -124,6 +124,22 @@ static void uprobe_warn(struct task_struct *t, const char *msg)
+ 	pr_warn("uprobe: %s:%d failed to %s\n", t->comm, t->pid, msg);
+ }
+ 
++static bool valid_vma_flags(struct vm_area_struct *vma, bool is_register)
++{
++	vma_flags_t forbidden = mk_vma_flags(VMA_HUGETLB_BIT,
++					     VMA_MAYSHARE_BIT);
++
++	/* We can only write breakpoints to mappings managed by core mm. */
++	if (!vma_is_mm_managed(vma))
++		return false;
++
++	if (is_register)
++		vma_flags_set(&forbidden, VMA_WRITE_BIT);
++
++	return vma_test(vma, VMA_MAYEXEC_BIT) &&
++	       !vma_test_any_mask(vma, forbidden);
++}
++
+ /*
+  * valid_vma: Verify if the specified vma is an executable vma
+  * Relax restrictions while unregistering: vm_flags might have
+@@ -134,14 +150,7 @@ static void uprobe_warn(struct task_struct *t, const char *msg)
+  */
+ static bool valid_vma(struct vm_area_struct *vma, bool is_register)
+ {
+-	vma_flags_t forbidden = mk_vma_flags(VMA_HUGETLB_BIT,
+-					     VMA_MAYSHARE_BIT);
+-
+-	if (is_register)
+-		vma_flags_set(&forbidden, VMA_WRITE_BIT);
+-
+-	return vma->vm_file && vma_test(vma, VMA_MAYEXEC_BIT) &&
+-		!vma_test_any_mask(vma, forbidden);
++	return vma->vm_file && valid_vma_flags(vma, is_register);
+ }
+ 
+ static unsigned long offset_to_vaddr(struct vm_area_struct *vma, loff_t offset)
+@@ -287,6 +296,7 @@ static bool valid_ref_ctr_vma(struct uprobe *uprobe,
+ 
+ 	return uprobe->ref_ctr_offset &&
+ 		vma->vm_file &&
++		vma_is_mm_managed(vma) &&
+ 		file_inode(vma->vm_file) == uprobe->inode &&
+ 		vma_test(vma, VMA_WRITE_BIT) && !vma_test(vma, VMA_SHARED_BIT) &&
+ 		vma->vm_start <= vaddr &&
+@@ -2449,7 +2459,7 @@ static struct uprobe *find_active_uprobe_speculative(unsigned long bp_vaddr)
+ 	 * that whatever we speculatively found is correct
+ 	 */
+ 	vm_file = READ_ONCE(vma->vm_file);
+-	if (!vm_file)
++	if (!vm_file || !valid_vma_flags(vma, false))
+ 		return NULL;
+ 
+ 	offset = (loff_t)(vma_start_pgoff(vma) << PAGE_SHIFT) +
+@@ -2479,7 +2489,7 @@ static struct uprobe *find_active_uprobe_rcu(unsigned long bp_vaddr, int *is_swb
+ 	mmap_read_lock(mm);
+ 	vma = vma_lookup(mm, bp_vaddr);
+ 	if (vma) {
+-		if (vma->vm_file) {
++		if (valid_vma(vma, false)) {
+ 			struct inode *inode = file_inode(vma->vm_file);
+ 			loff_t offset = vaddr_to_offset(vma, bp_vaddr);
+ 
 
-Best regards,
---  
-David Hildenbrand (Arm) <david@kernel.org>
+-- 
+2.56.1
 
