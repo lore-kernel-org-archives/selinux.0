@@ -1,58 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795699673;
-	b=1gKlcKlbH+JCJk2jPi4oXQQ3zb72vdBHvr8psUp/tGDYO25Nf+wE5e6xnpQei98GklmV
-	 VTWW2d04yxpT0uEAAWHZsz4JM6MNyCGw8t22TNF+M2iojjfHkXC+ziaRbtK7q+4SpPUno
-	 f8BDhpfn5qjW62FrK12Vu1yebWnbQmplbaXxa28zMi0l5DZ23cH/x2xX0gofxSDtO8pVj
-	 NtQ7MBQUe2kY6npZIIp9zTU94BT3n899/zWU7HfmLFhy4Kly0Zlcce5yL3yLZ/oV/7eyJ
-	 aaUxYU5nTsi7nalNsL3QnqDGJcqoMeEshwfoO8EWoBBDYqBLCXd5IqhOky1PhTEKzuQ==
+	t=1795904128;
+	b=TCwmDA3XB2ZcFTUGugRnFFBQc2t64Td8bjlz9aVvekX1kfRR5HKKf43w/3lkVeq6QG6k
+	 x56cPljNxrXQ/UFUWBwoRgxIXbYMopzl38b7GNOE1No6dpm4slsstumupR3c3uC7j2n1M
+	 d3h+jk11tVOejnkLQsUFI44Ih0azHUa6/QyThTzV5sbuwKih5qH0gReFFjVK4BuM1IL6d
+	 lewuhF78rCfGmeUiFjEDKqScxNR7yFzeucnB3GeSHduxtDezTaRwGK8TSVtjcxh15LkpD
+	 XnWV9qv0zZxJFbmGNFWBsTtfUvK2FwOVdMswpta7vQJVbF40xhWiDNstncaRr9obN6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795699673;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
-	bh=gzzgXOgo3+SNm0ByCjOvIm/1n5ybZt8er0jBZ3680yc=;
-	b=eXdF9XV9OPiJgW1PhtOjNpnxNGH5pNtLUQ4L0OufmplxHKc9h38LgojsIOCyoVJrUqMM
-	 GIIdCdRnm/yT/p7Aw55oTMSpvio+Wt+Bbcg+GOwvmwjQ/jAJEhPJzbLHmJmTs4y/l+CmP
-	 9OcST+yVfgLhlxUYST7ttrqTpb5U51UVCvuilm9TXBUdkYprBVhJdJj1tMbOjKGCFaOeP
-	 ZMMok8in4HNHOwNtevIkjBgaNiUnUOy6FIzv6twHy/JHbyZA1LCF9L1n/9cb8SUBTqT87
-	 oMyv1sY9278/6EybPKiu+FiLE+DXcrIO6+c1nfYUoQ0K/YYRkOkY+s9IqPRvOsZ4WRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795904128;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=lMbAnya0GKnhX0Sm1A8a/Fvkjw4LC5DoZ0NYB1EM2Dc=;
+	b=UswYzzy/ub/zan2GHJADBtVc3g/sXsqG6ZZgpgz9ihBtiLle43LjqbW9rXBYWLNRu9DA
+	 snzLFY97kmiaHCplxlH0pabodBEr8tInfP5Kx7mOg29sC0Zc9EhjylxieTuGtXNnUEF8H
+	 boVl988BRAqPO2gukRLxiWSqB5uBnKsTQSogRwxjl3kFAiZs2ifoweo8HDbWb66tpRYtJ
+	 bWtpfMlqcdV17GDb8wqnlfkGBVx3l8KfKDADHKGnXQjAOMhAOO+LlEDopBdFbekYWL2hR
+	 Or+aWDcPyAMQ+lC6aPQ6cwtLdJ3j9yKsOVU0T6Jo1+h0swe8kLCPIVhMXLIUa4zy96A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=11fuKA0Q;
-	arc=none smtp.remote-ip=113.46.200.217
-Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBoVwgjk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EDEA606A31C;
-	Thu, 26 Nov 2026 13:27:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EDEA606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10039606A323;
+	Sat, 28 Nov 2026 22:15:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=11fuKA0Q
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=gzzgXOgo3+SNm0ByCjOvIm/1n5ybZt8er0jBZ3680yc=;
-	b=11fuKA0QNmqBcJC+Z7+EDBDEdopqwlPjiHPaNdUAff+L4Rfg5ecopOB7c41g4dYkKVWnsOz+7
-	diR70qy0hMLD9NrzKzTwcexrrEJpSqnu718+skXXx/Va432+IohJ+HmaImsfXw3HGXjPhG8bwg/
-	N0Q+ahJUMGyTnAubGLSqDU0=
-Received: from mail.maildlp.com (unknown [172.19.163.104])
-	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jZy4b4NSrzcZxn;
-	Thu, 26 Nov 2026 21:26:39 +0800 (CST)
-Received: from whupemk100010.china.huawei.com (unknown [7.152.184.41])
-	by mail.maildlp.com (Postfix) with ESMTPS id 2EF9B4058C;
-	Thu, 26 Nov 2026 21:27:47 +0800 (CST)
-Received: from [10.67.110.140] (10.67.110.140) by
- whupemk100010.china.huawei.com (7.152.184.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 26 Nov 2026 21:27:38 +0800
-Message-ID: <2e7397bb-14fa-4d29-bfb5-620495a40245@huawei.com>
-Date: Thu, 26 Nov 2026 21:27:37 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBoVwgjk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 827201F00893;
+	Sat, 28 Nov 2026 22:15:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795904127;
+	bh=lMbAnya0GKnhX0Sm1A8a/Fvkjw4LC5DoZ0NYB1EM2Dc=;
+	h=From:Subject:Date:To:Cc;
+	b=nBoVwgjksAZ+Gp1a2rvF2qJK4kaUS4YsFrDxQW2nwdY3Vfu27u7vB/I1/U5XIHtPX
+	 ij48gyjji/0oYcMfHvwyinJRGzSz1MA9ICAuizJbjeMdNUSeZFGg2YfQLJOtE9O0L4
+	 A8RBCz+SPOIaWcVQhkhE7r2UnYjYp3Xii/M/G8YCAV5bS1USaj6L9c8BLmCChH/5mE
+	 BmrBIhmrDPHyit2dOojnJKiOJJUZumeLoHx+0jacgVJzWrk4Yr20xn4N4f4eV7phHg
+	 CJ8wSpvMwYJMezKv1MB8gu29BV73iY9p3TfgFiMNxZgmNT1dL1uznkLMUiSZQp2DBw
+	 V/evNCds4siqA==
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Subject: [PATCH 0/2] mm: don't leak PFNs of CoW PFNMAP mappings to user
+ space
+Date: Sat, 28 Nov 2026 23:15:09 +0100
+Message-Id: <20261128-cow_pfnmap_pgoff-v1-0-ad3733299f24@kernel.org>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -62,93 +54,89 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH -next -v4 01/17] fs: pass struct path to notify_change()
-To: Al Viro <viro@zeniv.linux.org.uk>
-CC: <mic@digikod.net>, <gnoack@google.com>, <paul@paul-moore.com>,
-	<brauner@kernel.org>, <jack@suse.cz>, <amir73il@gmail.com>,
-	<andrii@kernel.org>, <apparmor@lists.ubuntu.com>, <ast@kernel.org>,
-	<axboe@kernel.dk>, <bpf@vger.kernel.org>, <casey@schaufler-ca.com>,
-	<cel@kernel.org>, <cem@kernel.org>, <chenxiaosong@chenxiaosong.com>,
-	<code@tyhicks.com>, <corbet@lwn.net>, <Dai.Ngo@oracle.com>,
-	<dakr@kernel.org>, <daniel@iogearbox.net>, <dhowells@redhat.com>,
-	<dlemoal@kernel.org>, <dmitry.kasatkin@gmail.com>,
-	<driver-core@lists.linux.dev>, <dsterba@suse.com>,
-	<ecryptfs@vger.kernel.org>, <eddyz87@gmail.com>, <emil@etsalapatis.com>,
-	<eric.snowberg@oracle.com>, <exfat@lists.linux.dev>,
-	<georgia.garcia@canonical.com>, <gregkh@linuxfoundation.org>, <hch@lst.de>,
-	<hirofumi@mail.parknet.co.jp>, <hyc.lee@gmail.com>,
-	<ihor.solodrai@linux.dev>, <jlayton@kernel.org>, <jmorris@namei.org>,
-	<johan@kernel.org>, <john.fastabend@gmail.com>,
-	<john.johansen@canonical.com>, <jolsa@kernel.org>, <kpsingh@kernel.org>,
-	<linkinjeon@kernel.org>, <linux-api@vger.kernel.org>,
-	<linux-block@vger.kernel.org>, <linux-btrfs@vger.kernel.org>,
-	<linux-cifs@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-	<linux-fsdevel@vger.kernel.org>, <linux-integrity@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-	<linux-nfs@vger.kernel.org>, <linux-security-module@vger.kernel.org>,
-	<linux-trace-kernel@vger.kernel.org>, <linux-unionfs@vger.kernel.org>,
-	<linux-xfs@vger.kernel.org>, <liubaolin12138@163.com>,
-	<martin.lau@linux.dev>, <mason@kernel.org>, <mathieu.desnoyers@efficios.com>,
-	<matt@bobrowski.net>, <memxor@gmail.com>, <mhiramat@kernel.org>,
-	<miklos@szeredi.hu>, <neil@brown.name>, <netfs@lists.linux.dev>,
-	<ntfs@lists.linux.dev>, <okorniev@redhat.com>, <omosnacek@gmail.com>,
-	<penguin-kernel@i-love.sakura.ne.jp>, <rafael@kernel.org>,
-	<rdunlap@infradead.org>, <roberto.sassu@huawei.com>, <rostedt@goodmis.org>,
-	<selinux@vger.kernel.org>, <senozhatsky@chromium.org>, <serge@hallyn.com>,
-	<sj1557.seo@samsung.com>, <skhan@linuxfoundation.org>, <song@kernel.org>,
-	<stephen.smalley.work@gmail.com>, <takedakn@nttdata.co.jp>, <tom@talpey.com>,
-	<yonghong.song@linux.dev>, <yuezhang.mo@sony.com>, <zohar@linux.ibm.com>,
-	<utilityemal77@gmail.com>, <lujialin4@huawei.com>
-References: <20261117150542.1169451-1-caixinchen1@huawei.com>
- <20261117150542.1169451-2-caixinchen1@huawei.com>
- <20261117183059.GP989762@ZenIV>
- <32b8d9c9-27d2-4da9-8618-ccfc44dee7a3@huawei.com>
- <20261119052339.GT989762@ZenIV>
-Content-Language: en-US
-From: Cai Xinchen <caixinchen1@huawei.com>
-In-Reply-To: <20261119052339.GT989762@ZenIV>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
- whupemk100010.china.huawei.com (7.152.184.41)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMQQrCMBAF0KuEv26gyaLUXEWktJOZOoJJSNQKp
+ XcXdfk2b0fjqtwQzI7KL22aE4JxnQFd57Sy1Yhg4Hs/OOdHS3mbiqT7XKayZhHrowwnGp3EntA
+ ZlMqi7195vvzdnsuN6fF9cBwfnJ5ixXQAAAA=
+X-Change-ID: 20261128-cow_pfnmap_pgoff-2df69c81fd0c
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+ Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+ Adrian Hunter <adrian.hunter@intel.com>, 
+ James Clark <james.clark@linaro.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+ Andrii Nakryiko <andrii@kernel.org>, Nicolas Pitre <nico@fluxnic.net>, 
+ David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, Jan Kara <jack@suse.cz>, 
+ Stephen Smalley <stephen.smalley.work@gmail.com>, 
+ Paul Moore <paul@paul-moore.com>
+Cc: Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, 
+ linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
+ linux-mm@kvack.org, selinux@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2132; i=david@kernel.org;
+ h=from:subject:message-id; bh=sZW1omnoKF7vHXNlE8OaGNe3otxgj95d0SwpMdc/6lM=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5gwrrE846fbq+5ZjHZL7tjTsnzvzuuW/21XjFQ39KU
+ g+JOtjs6ihlYRDjYJAVU2QJCr5v8PLlutpqNz5mmDmsTCBDGLg4BWAiVcmMDAtYbVNWbWvcYM23
+ 21u2NKbvD8cHj4mmR6aW/zjJULJROIyR4aP8tzO6GbFT2e4aVHRt1rqReGzV9Tc7Z2c2Nmy3Dv3
+ xkw0A
+X-Developer-Key: i=david@kernel.org; a=openpgp;
+ fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-oh, I get it.
+remap_pfn_range() stores the first PFN of CoW mappings in vm_pgoff, which
+is exposed to user space as the file offset, for example through
+/proc/pid/maps. Ever since commit 8be71e1ba093 ("selinux: mark status and
+policy inodes as immutable, drop status mmap write checks"), this exposes
+the PFN of the selinux status page to any process. Let's store it in the
+anon page offset instead.
 
-I think it would be better to use a new function, such as 
-notify_change_internal，
-to bypass this upperpath check, while retaining the inode check.
+In patch #1, we teach uprobes to skip any mappings not managed by core
+mm. So far, uprobes only skipped CoW PFNMAP mappings by accident,
+because the lookup by file offset did not find them. This also fixes
+existing issues with VM_MIXEDMAP mappings, such as cramfs XIP files.
 
-ovl_do_notify_change
-->notify_change_internal(...)
-     ->do_notify_change(..., true)
-          ->security_inode_setattr
-              if (!internal)
-                  security_path_setattr
+In patch #2, we then stop storing the PFN of CoW PFNMAP mappings in
+vm_pgoff and instead store it in the anon page offset that Lorenzo
+introduced recently. In contrast to vm_pgoff, the anon page offset is
+never exposed to user space.
 
-But this leads me to possibly needing to split the inode LSM hooks and 
-the path
-LSM hooks.
+As a side effect, such mappings are now found in the i_mmap tree by
+their file offset, and cramfs direct mappings no longer report the
+physical address in /proc/pid/maps.
 
-On 11/19/2026 1:23 PM, Al Viro wrote:
-> On Wed, Nov 18, 2026 at 05:13:31PM +0800, Cai Xinchen wrote:
->> On whether we want the mount references at all: they are not for NTFS.
->> The path-based LSM hooks need them - Landlock's check walks the hierarchy
->> up from the object with path->mnt->mnt_root and follow_up(), for every
->> layer, and the idmap we pass has to be the one of the mount the path was
->> checked in.
-> Then it won't be happy with overlayfs ones:
->          upper_mnt = clone_private_mount(upperpath);
-> ...
->          upper_layer->mnt = upper_mnt;
-> in ovl_get_upper(),
->                  err = ovl_get_upper(sb, ofs, &layers[0], &ctx->upper);
-> in ovl_fill_super_creds()
-> combined with
-> static inline struct vfsmount *ovl_upper_mnt(struct ovl_fs *ofs)
-> {
->          return ofs->layers[0].mnt;
-> }
->
-> mean that the mount you get won't be attached to anything.  How (un)happy
-> would landlock be with that?
+In ran targeted tests (PFN leak, CoW behavior, fork, mremap) on x86-64 and
+32bit arm (without LPAE -> no pte_special() support) and selftests on
+x86-64.
+
+To avoid conflicts with Lorenzo's vm_flag conversions in uprobe, this
+should ideally go through Andrew's tree.
+
+---
+David Hildenbrand (Arm) (2):
+      uprobes: skip mappings not managed by core mm
+      mm/memory: store the PFN of CoW PFNMAP mappings in the anon page offset
+
+ fs/cramfs/inode.c               |  7 +-----
+ include/linux/mm.h              | 10 +++++---
+ kernel/events/uprobes.c         | 30 ++++++++++++++--------
+ mm/memory.c                     | 55 ++++++++++++++++++++---------------------
+ mm/vma.c                        |  6 ++---
+ mm/vma.h                        |  3 +--
+ tools/testing/vma/include/dup.h |  3 ++-
+ 7 files changed, 61 insertions(+), 53 deletions(-)
+---
+base-commit: c5941b1abeffba401f7f9cbc8c4f0c5da75dcba5
+change-id: 20261128-cow_pfnmap_pgoff-2df69c81fd0c
+
+Best regards,
+--  
+David Hildenbrand (Arm) <david@kernel.org>
+
