@@ -1,56 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795905439;
-	b=CAWM9IFvlkaNBpTLsx6MMhSu9YBjzgiyu9dvgqrExJbZmaNXgyjVNFAkUxO8wAWdPsOF
-	 XJZrrIvBT1lIphP2DXfQD+APdpAU0x6uKCz+dEbpt7Vns8/mDuiWeTW2zxFIfwzx5Q02n
-	 a/af+4tPQP04F3mNINZAqksO0y7AyrY0+JQzvBTG4bUZ++JbbJrgkPVhXasmYDQRPqhUo
-	 g8Xl/7HQLrBOH8HOfasd142FOY1oO5JYa/L3DUCfQesc98qgD8ECrgscBuAXXkaZdb/Ms
-	 yZdartduNvPRHea1JmCH/vkAjKYUbi71nLH0QvJKm/dhglSj9wPuEnFDzD57qjEVPEw==
+	t=1795957211;
+	b=tem/mAZi2oaN+SYhyVI17Puzf+O6HAATdxTJX9R6GiTz5cpHpVjncwdW/buFNMeIu5uR
+	 4tvNf3EMSJGX0dKkXix+bNVq2bEip0QpNukUhBP5RgPjJDsWZl/1JhP/E4EH0KNoWuuPe
+	 2umvPgOmxTktwlIGEvpqH9SrjXWSfA1PzuHyq+8cdWL/DGfA/9l/hynuHdv/GLth5wxuh
+	 5Q9bn98L+4TUFgEXwxxxRr8t+FjrwctmNI+YJCHDSpkjtcypsIZ6/aeXxhtpwP3oTrNs6
+	 3jva6Ut+9ERMwFrxM7QwZ6uv832zdxaueMp7DPzQ9GewG90o4d8+klF/tj1U/svKJxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795905439;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=HO3ZnVaQ57COdDbRpLEJMSaZGroNULg4DZIBeWKnTs0=;
-	b=PlSv5YPNXM74c8TTO9Mblv7wJYoTQFST+sQJ9hJCCmPMu7qTRfW6xskxDvg9jPYDwnsB
-	 Oes9u547Kl+s026TVIPD30Lp7zOhJKtD86gqdIqxOv+FoNKz9VVb2IJBKLJGZrxb8Kweq
-	 W03/fjV/2HU8RMeAdQQpl70E3vbQwSe4mX1Vs7YU3J0pOlX9LM+kBWuwGjaaesaZQtP+Z
-	 qWCFjL08rOadHeruwPBtpUCVWivUVdUKrPWc33T1wErqJfccGkSA52uvrcdIFlqA70Wfp
-	 jzYMU0JFNM5oPT5TRTRZnCOEWgie9t8EWaoG4uK36M4Zcb3192bq5eAU1iiHFxZUfgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795957211;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Message-ID:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=jwjIoHJccXpoPEv26A2P5/RrwcI8CPExGFnE5F3dXu8=;
+	b=n7GFdL19/LGxh1J/GyZfFAC7wlxMG2TlIFtnIP3W2TapKPMZCzZTJxe7kticWijGzLZ7
+	 TEd2oTrUeJdgnKG2EoT9pJQr/pBif2xeLM77E9zfGVsN2Tt9bGmtHNmugFx2bk6FURB+8
+	 GF1GLiQpvKdwzmhNKqrHbUiRa9zsQcNd1SJj6fcdarm08u2Wv+i0KR5duKohIIZnEf7RU
+	 TWyZd9F16VelSeSFjnwpxRfVTrpY1YZyR0LlwF8rhHy11VMz3NfA9+NmDqwTFUv5DQA47
+	 cgpYikFcqHqAUG7BSpuBm/OcAOajakV99SM404G9pCWUoWgWub5fn/JEcd+Bo//BMcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fEx0/bNT";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=auzjm18h;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12FBF606A31C;
-	Sat, 28 Nov 2026 22:37:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F4D9606A329
+	for <selinux@vger.kernel.org>; Sun, 29 Nov 2026 13:00:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F4D9606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fEx0/bNT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AA891F000C1;
-	Sat, 28 Nov 2026 22:37:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795905438;
-	bh=HO3ZnVaQ57COdDbRpLEJMSaZGroNULg4DZIBeWKnTs0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fEx0/bNTfnDtODrcUyevBJLmN5aibJaPPK91hWL1WSCYzjHXc4FiiimWDAkt7WzVj
-	 +TsoeHFxzrDV+HlkQ7oFN85JDBxB3ygjm5BrrOxcy2kXnjTPMVFzxDE9dqJdkAq7XK
-	 B2ZY8BJZwmxfVMPVUYFYMgqZ8YTdAPKkK9xVyBsM3EAjhzh34BztFkuNmmsTp5JWtR
-	 EvEa+A8y0lZsoIGRs+F3JrFmGWuXy4k9eDD3FB3wwnZV5+LpoKj/XD7EN/GhO8R3Tx
-	 sjE7+YFT5FdXCC/Me47xMMagl9WlUHTy15fSYQL0T+E2QjqG+tim99OmVUIt/7Ne8m
-	 yf/2kZEUdFc5Q==
-Message-ID: <sashiko-outbox-239107@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 0/2] mm: don't leak PFNs of CoW PFNMAP mappings to user
- space
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?RGF2aWQgSGlsZGVuYnJhbmQgKEFybSk=?= <david@kernel.org>
-Cc: linux-perf-users@vger.kernel.org, selinux@vger.kernel.org
-In-Reply-To: <20261128-cow_pfnmap_pgoff-v1-0-ad3733299f24@kernel.org>
-References: <20261128-cow_pfnmap_pgoff-v1-0-ad3733299f24@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 28 Nov 2026 22:37:18 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=auzjm18h
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Date:From:To:Message-ID:Subject:MIME-Version:
+	Content-Type; bh=jwjIoHJccXpoPEv26A2P5/RrwcI8CPExGFnE5F3dXu8=;
+	b=auzjm18hp+Mwww2Uw4811HU4XuFHmhBQZkhJVZYFcK63a96ucbPg5k4RbbgrxI
+	e++M4h+xeORbXCRM3/gEUcFAnAPvj83useARJV9kVLN5/BOEIypcdfd3w7CGs6Te
+	G/xHUYQZn89sIOt5OB0hjxDqAew1DO6gr1M8kFtJ9VqAU=
+Received: from 1d2e62699c80 (unknown [])
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wDXtCHQIQxre2mKLA--.6338S2;
+	Sun, 29 Nov 2026 21:00:01 +0800 (CST)
+Date: Sun, 29 Nov 2026 21:00:00 +0800 (CST)
+From: inalpha@163.com
+To: selinux@vger.kernel.org
+Message-ID: <31345456.1493.1795957200723@1d2e62699c80>
+Subject: Pay attention to the secure startup of the system and reliable
+ execution paths
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -59,9 +56,19 @@ List-Subscribe: <mailto:selinux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:_____wDXtCHQIQxre2mKLA--.6338S2
+X-Coremail-Antispam: 1Uf129KBjvdXoW7JF1furWrCw4rXr13CryDJrb_yoW3KrcEgF
+	1q9rZ7tw4UAanxX3W7Gr4fKFWIgF4rJ3WUXay8Jr42q34Yvrs2yF929rykAay5Ca92qFn0
+	ga98G343Gw43ujkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IUjnqXJUUUUU==
+X-CM-SenderInfo: hlqdz1lkd6il2tof0z/xtbC5BFaL2sMIdGQJgAA3h
 
-Sashiko has reviewed this 2-patch series and found no issues.
+I am a sales representative at Inalpha. We are working on an open-source quantitative agent framework, with a focus on the auditability of decision-making processes and secure isolation. CaesiumOS-Next/bootable that you maintain on GitHub_The recovery project reflects a focus on secure system startup and reliable execution paths.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261128-cow_pfnmap=
-_pgoff-v1-0-ad3733299f24@kernel.org
+ Our framework provides auditable and reproducible AI decision-support capabilities for system-level development, through decision logs, multi-agent debates, and overfitting prevention tests; it helps achieve secure isolation and behavior tracing when building reliable automated logic assistance modules.
+
+ Only one low-threshold confirmation is required, to find out whether you are willing to consider including such AI-assisted mechanisms in future developments.
+
