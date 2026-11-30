@@ -1,55 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058402;
-	b=2zcS/2u+iEU9V+NqDqrrknkLoM07XlFEjtv67JHiJMnLTlzMO9ZTtqvxLuAIl34TQfGS
-	 4oxTL/+m7rpysb36yNnRqaQbXCQAIfQFMopSJq4MZRQm5uXAIqoZqoUmU1GJS3k843g3u
-	 AMWVpRbAqKIZFVbH/7IFtwaUGjyvy078IkcNYymAi4ClByTYcZL6eUZpunqc+81JOq/4F
-	 /enUijdSIqdOjzg+F9JLngMTGsUVXi0MR/jERKnQMINltsGO3x4S+vI3QxvQJsB5n09Nh
-	 WhRGGLpqMO1kuMTQvMcnXqMHpSiZPkeAshb+tWcn7lulWlBcKj61C8ub06OeatOLfbQ==
+	t=1796060473;
+	b=pxZZcmcpmkynmzNEtOihDO0ERHXb0gCuFoInWk9FaaWo+wUCMxPuPVnWxJDPQ+vBVJnS
+	 mpOH+d+OdcvtKqrmpHUx4JVdowqCQu2805uXMGc7oDsSGCef4zN9H3v2nmlxi9BSId1TE
+	 WZvDy+IvgEyEEJGFvIgSNIodj/+Vhr2DYOUaEqdOWWbJYo1cgt1/EDhG+t1hcTiL5pUii
+	 +PISZvg3zdgD5VH/qfliQuSMYq2VJr7sybe3AiUNJ+Z9Da84D0h641qHyElkEkuEUN186
+	 BWi06uerbFkONUeXEi7S0Kjv65RdpsqsGXaZwFb1KSjFXvg+wSqOFhJp4qpguUsRcdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058402;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=RxTwF1LArBKMTd6sY+Mg+oa6ydI7ah+Su+uLBrcVf24=;
-	b=0KFOUKFFwqfJ2KmPIyd7hweMRVqbiITQFDR8DnE7BPhW2DaNs2vlSFCZ3OevxCoeEUOM
-	 wdQ0b1l2MoFhObXK9buT5wLaYhQV8+06IE36GY2qv+kzh6FXmUv1Bnwqjk9BWjmfTqmbm
-	 KyJ8e93SRpbUH1fGebV/genCByVSNbb8ZY5s9FAEm+akD/gDaECaz+MoDovc25xYK9UOh
-	 DqUppaa4rFjjV4VyyNYb4eTj9Mzol6eO4dngksNLlHndnBt/EeV3kiWTHLecclbfT3Z7R
-	 dLU5aHXPDxwjLSueY7iCJip2Tn//H4FO/DTlG5Gq7c3OVy08ukTuYsAugtWo318sFtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060473;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=Igjp0NBG0VmLSBeFFkcpuyZdCzJw/mjUJU8yOr14Cdo=;
+	b=NRxEn/sLTEJHygoAHBx9STtTsalPlpJCp21JjmSUF+W/e6xlZxEij0D9jh8fLTemqk7n
+	 uG4/TtuikN0HpnW8EP+f8Iw+LyG616LoaJ2Mfs0K2/gObQbMEqOVso+/qNxp6r4I7dnDF
+	 h9OBG/wLD8tIbxB3BBHAzTkqoXKuGR21jS4KBLD4DVhKyteSBjlV/Aj9Sn8YFF8aF5uMJ
+	 8eFXJXQvG/iaNe8+IBSph2SzwbNAY7b58o8Pbzm6SA+QUCKIP5Eosj/dceaksJ7ESY2u6
+	 PN//xsaF96YRn4X12Fr7Mp6c6+co6Gb6fROIpA9tHfJsfaOFFURrhAXJdkRt5oF+9XA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fgV9n+gA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=e0TCCB3B;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92799606A31C
-	for <selinux@vger.kernel.org>; Mon, 30 Nov 2026 17:06:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 086BE606A31C
+	for <selinux@vger.kernel.org>; Mon, 30 Nov 2026 17:41:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 086BE606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fgV9n+gA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 518421F00898
-	for <selinux@vger.kernel.org>; Mon, 30 Nov 2026 17:06:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796058402;
-	bh=RxTwF1LArBKMTd6sY+Mg+oa6ydI7ah+Su+uLBrcVf24=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=fgV9n+gANh+b3H2t5o8J9VyXIwOpzZ1fY0iYqg2xgNPjRpA92METusYWE6DaRNn2L
-	 D0M70OJsLMm9JEDQLcMPFP1wd1WYkooAc5JBVbfHGr9/P1e8v3jKyT0NXlYSqjpd9r
-	 Xnyv/71iBM6HtbKEqxcFH0rC7mrgrhnCEHDkujRK/vlg0MSOPzUlmHIrUcdG6Fa0DN
-	 ZN8fDF2DDsIk1nWZWY6+5Epm7WUU7ELiXFurtFv/Zo3ognj/Zntw46G6EsVCW4dW2+
-	 x6Wf9NCcpRPZ9jBWQCFhg9i5hxSOkLnPsUyDwTwW3BSJR1kauQy7qZc4jCTO1W+XZQ
-	 0IopcJjytRm5Q==
-Message-ID: <sashiko-outbox-241660@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] selinux: fix uninit-value in
- selinux_socket_connect_helper()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: selinux@vger.kernel.org
-In-Reply-To: <20261130165425.79011-1-petrvaganoff@gmail.com>
-References: <20261130165425.79011-1-petrvaganoff@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 17:06:41 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=e0TCCB3B
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796060471;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Igjp0NBG0VmLSBeFFkcpuyZdCzJw/mjUJU8yOr14Cdo=;
+	b=e0TCCB3BnKUR7lPYK92ZwXlVuqDHEM/FBv2CxXXMDyozG+ScofIdS+MUuUjtzM833a4rHa
+	ws/n9c95E62GXtgNLLurSaKT11hfR1OiMubheyiyHKOKz3dIS8oR63uzOokRESio8UbYx1
+	TO9YaCHwG4gUrgKQiiHbmHF9p/6Ze68=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-279-E8msYDHtOFy3KzNP-Hocnw-1; Mon,
+ 30 Nov 2026 17:41:07 +0000
+X-MC-Unique: E8msYDHtOFy3KzNP-Hocnw-1
+X-Mimecast-MFC-AGG-ID: E8msYDHtOFy3KzNP-Hocnw_1796060466
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 6EAA118002C6;
+	Mon, 30 Nov 2026 17:41:05 +0000 (UTC)
+Received: from plautrba-thinkpadp16vgen1.rmtcz.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 9F346195605C;
+	Mon, 30 Nov 2026 17:41:02 +0000 (UTC)
+From: Petr Lautrbach <lautrbach@redhat.com>
+To: Stephen Smalley <stephen.smalley.work@gmail.com>
+Cc: selinux@vger.kernel.org, Cathy Hu <cahu@suse.de>, Jason Zaman
+ <jason@perfinion.com>, Russell Coker <russell@coker.com.au>, =?utf-8?Q?Th?=
+ =?utf-8?Q?i=C3=A9baud?=
+ Weksteen <tweek@google.com>, Paul Moore <paul@paul-moore.com>
+Subject: Re: [PATCH] scripts/release: Use "v" prefix for main release tag
+In-Reply-To: <CAEjxPJ6r0ZHUwG1Rqkp+XtY525uj1LDvD0KM=tZFkJnfHB_W1Q@mail.gmail.com>
+References: <20261124125825.904308-1-lautrbach@redhat.com>
+ <CAEjxPJ6r0ZHUwG1Rqkp+XtY525uj1LDvD0KM=tZFkJnfHB_W1Q@mail.gmail.com>
+Date: Mon, 30 Nov 2026 18:41:00 +0100
+Message-ID: <pjdtskynro3.fsf@plautrba-thinkpadp16vgen1.rmtcz.csb>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -58,72 +80,155 @@ List-Subscribe: <mailto:selinux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] selinux: redundant addrlen checks left in
-  selinux_socket_connect_helper()
---
+Stephen Smalley <stephen.smalley.work@gmail.com> writes:
 
-commit 63970c8ae1c49270fad79b5cf3317b0f3db75e72
-Author: Petr Vaganov <petrvaganoff@gmail.com>
+> On Tue, Nov 24, 2026 at 7:59=E2=80=AFAM Petr Lautrbach <lautrbach@redhat.=
+com> wrote:
+>>
+>> With this change, the new release tags will be prefixed with "v" - "v3.1=
+2". This
+>> allows us to use later release branch "3.12" if there's a demand to back=
+port
+>> some important fixes and do a fast release, see
+>> https://github.com/SELinuxProject/selinux/wiki/Release-Process
+>>
+>> Signed-off-by: Petr Lautrbach <lautrbach@redhat.com>
+>
+> I have no strong feelings either way, but is there a reason why you
+> chose to distinguish RELEASE from RELEASE_TAG and will that cause any
+> issues for anyone?
+> Otherwise,
+> Acked-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 
-selinux: fix uninit-value in selinux_socket_connect_helper()
+Using RELEASE_TAG=3D"v$RELEASE" is a common practice also used in kernel.
 
-This commit adds address length checks for AF_INET and AF_INET6 in
-selinux_socket_connect_helper() before the TCP/SCTP check so that
-netlbl_conn_setattr() does not read uninitialized memory on short UDP or
-RAW socket connect() calls.
+It would allow us to create "$RELEASE" (or "selinux-$RELEASE") branches
+when it's necessary to create an async/security release like 3.12.1 with
+only some backports/fixes, i.e.
 
-> diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-> index 30776b0107f29..add34952116c0 100644
-> --- a/security/selinux/hooks.c
-> +++ b/security/selinux/hooks.c
-> @@ -5281,6 +5281,17 @@ static int selinux_socket_connect_helper(struct so=
-ck *sk,
->  	if (address->sa_family =3D=3D AF_UNSPEC)
->  		return 0;
-> =20
-> +	switch (address->sa_family) {
-> +	case AF_INET:
-> +		if (addrlen < sizeof(struct sockaddr_in))
-> +			return -EINVAL;
-> +		break;
-> +	case AF_INET6:
-> +		if (addrlen < SIN6_LEN_RFC2133)
-> +			return -EINVAL;
-> +		break;
-> +	}
-> +
->  	/*
->  	 * If a TCP or SCTP socket, check name_connect permission
->  	 * for the port.
+$ git checkout -b 3.12 v3.12=20
 
-[Severity: Low]
-Can the duplicate addrlen checks for AF_INET and AF_INET6 inside the
-SECCLASS_TCP_SOCKET / SECCLASS_SCTP_SOCKET block right below be removed
-now that they are checked unconditionally here?
+# backport/apply necessary fixes
 
-security/selinux/hooks.c:selinux_socket_connect_helper() {
-    ...
-		switch (address->sa_family) {
-		case AF_INET:
-			addr4 =3D (struct sockaddr_in *)address;
-			if (addrlen < sizeof(struct sockaddr_in))
-				return -EINVAL;
-			snum =3D ntohs(addr4->sin_port);
-			break;
-		case AF_INET6:
-			addr6 =3D (struct sockaddr_in6 *)address;
-			if (addrlen < SIN6_LEN_RFC2133)
-				return -EINVAL;
-			snum =3D ntohs(addr6->sin6_port);
-			break;
-    ...
-}
+$ RELEASE=3D3.12.1
+$ find . -name VERSION | xargs sed -i "s/.*/$RELEASE/"
+$ find . -name setup.py | xargs sed -i "s/\(version *=3D *\)\".*\"/\1\"$REL=
+EASE\"/"
+$ find . -name pyproject.toml | xargs sed -i "s/\(version *=3D *\)\".*\"/\1=
+\"$RELEASE\"/"
+$ git commit -s -S -m "Update VERSIONs to $RELEASE for release."
 
-Those inner branches are now unreachable dead code.
+I expect this change will be part of release notes and there's no change
+in release tarballs.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130165425.7901=
-1-1-petrvaganoff@gmail.com?part=3D1
+
+>> ---
+>>  scripts/release | 29 +++++++++++++++--------------
+>>  1 file changed, 15 insertions(+), 14 deletions(-)
+>>
+>> diff --git a/scripts/release b/scripts/release
+>> index 94125a7acd0d..3549da9209d3 100755
+>> --- a/scripts/release
+>> +++ b/scripts/release
+>> @@ -12,8 +12,9 @@ if ! [ -d "$WIKIDIR" ]; then
+>>         git clone git@github.com:SELinuxProject/selinux.wiki.git "$WIKID=
+IR"
+>>  fi
+>>
+>> -RELEASE_TAG=3D"$(cat VERSION)"
+>> -DEST=3D"releases/$RELEASE_TAG"
+>> +RELEASE=3D"$(cat VERSION)"
+>> +RELEASE_TAG=3D"v$RELEASE"
+>> +DEST=3D"releases/$RELEASE"
+>>  DIRS=3D(
+>>         checkpolicy
+>>         libselinux
+>> @@ -31,9 +32,9 @@ DIRS=3D(
+>>  )
+>>
+>>  if git rev-parse "$RELEASE_TAG" &> /dev/null ; then
+>> -       echo "Warning: tag $RELEASE_TAG already exists"
+>> +       echo "Warning: tag v$RELEASE_TAG already exists"
+>>  else
+>> -       git tag -a "$RELEASE_TAG" -m "Release $RELEASE_TAG"
+>> +       git tag -a "$RELEASE_TAG" -m "Release $RELEASE"
+>>  fi
+>>
+>>  rm -rf "$DEST"
+>> @@ -52,22 +53,22 @@ for COMPONENT in "${DIRS[@]}"; do
+>>         gpg -b -a "$DEST/$TAG.tar.gz"
+>>  done
+>>
+>> -git archive -o "$DEST/selinux-${RELEASE_TAG}.tar.gz" --prefix=3D"selinu=
+x-${RELEASE_TAG}/" "${RELEASE_TAG}"
+>> -gpg -b -a "$DEST/selinux-${RELEASE_TAG}.tar.gz"
+>> +git archive -o "$DEST/selinux-${RELEASE}.tar.gz" --prefix=3D"selinux-${=
+RELEASE}/" "${RELEASE_TAG}"
+>> +gpg -b -a "$DEST/selinux-${RELEASE}.tar.gz"
+>>
+>>  echo "Add the following to the $WIKIDIR/Releases.md wiki page:"
+>>
+>>  echo ""
+>>
+>> -echo "## Release $RELEASE_TAG"
+>> +echo "## Release $RELEASE"
+>>
+>>  echo ""
+>>
+>> -echo "[Release Notes](https://github.com/SELinuxProject/selinux/release=
+s/download/$RELEASE_TAG/RELEASE-$RELEASE_TAG.txt)"
+>> +echo "[Release Notes](https://github.com/SELinuxProject/selinux/release=
+s/download/$RELEASE/RELEASE-$RELEASE.txt)"
+>>  echo ""
+>> -echo "[full log](https://github.com/SELinuxProject/selinux/releases/dow=
+nload/$RELEASE_TAG/log-$RELEASE_TAG.txt)"
+>> +echo "[full log](https://github.com/SELinuxProject/selinux/releases/dow=
+nload/$RELEASE/log-$RELEASE.txt)"
+>>  echo ""
+>> -echo "[short log](https://github.com/SELinuxProject/selinux/releases/do=
+wnload/$RELEASE_TAG/shortlog-$RELEASE_TAG.txt)"
+>> +echo "[short log](https://github.com/SELinuxProject/selinux/releases/do=
+wnload/$RELEASE/shortlog-$RELEASE.txt)"
+>>  echo ""
+>>
+>>  for COMPONENT in "${DIRS[@]}"; do
+>> @@ -75,7 +76,7 @@ for COMPONENT in "${DIRS[@]}"; do
+>>         VERS=3D"$(cat "$DIR/VERSION")"
+>>         TAG=3D"$COMPONENT-$VERS"
+>>         tarball=3D"$TAG.tar.gz"
+>> -       echo -n "[$tarball](https://github.com/SELinuxProject/selinux/re=
+leases/download/$RELEASE_TAG/$tarball) "
+>> +       echo -n "[$tarball](https://github.com/SELinuxProject/selinux/re=
+leases/download/$RELEASE/$tarball) "
+>>         sha256sum "$DEST/$tarball" | cut -d " " -f 1
+>>         echo ""
+>>  done
+>> @@ -84,13 +85,13 @@ echo "### Source repository snapshot"
+>>
+>>  echo ""
+>>
+>> -echo -n "[selinux-${RELEASE_TAG}.tar.gz](https://github.com/SELinuxProj=
+ect/selinux/releases/download/$RELEASE_TAG/selinux-${RELEASE_TAG}.tar.gz) "
+>> -sha256sum "$DEST/selinux-${RELEASE_TAG}.tar.gz" | cut -d " " -f 1
+>> +echo -n "[selinux-${RELEASE}.tar.gz](https://github.com/SELinuxProject/=
+selinux/releases/download/$RELEASE/selinux-${RELEASE}.tar.gz) "
+>> +sha256sum "$DEST/selinux-${RELEASE}.tar.gz" | cut -d " " -f 1
+>>  echo ""
+>>
+>>  echo "And then run:"
+>>  echo "  cd $WIKIDIR"
+>> -echo "  git commit  -m \"Release $RELEASE_TAG\" -a -s"
+>> +echo "  git commit  -m \"Release $RELEASE\" -a -s"
+>>  echo "  git push"
+>>
+>>  echo ""
+>> --
+>> 2.56.1
+>>
+>>
+
