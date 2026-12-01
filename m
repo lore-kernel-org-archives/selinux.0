@@ -1,65 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796125939;
-	b=v4fRYtIfLkc77cQFDrRGesLm7EZEVf7F/wmgHwfQi3tDYB2wkwf0EplI/K7CR93IiOwT
-	 2qskY3YpM3sMSsvAEjjKfQaPafgAahc/m/CHuK7DFURnfiRU1X+/nSbrEALw6CyG6ZwIg
-	 l8tjIkp/75o6aB0Dm2Q0lbDZmGAj7Rur44t1Iw0a/26HElyaSAdtd1eurtc7bNH9XcxUk
-	 S3LCJG/2j0e49dGanYTlAOvT4b6mmSMhNeaE3N+lTZkRycxNZyD4VXGZMxLsPiVJD668u
-	 E4vUicgjVQd4KWRWcjoTTZAS1ycMovYxvcqKs4ZZTPlAExY5XLZehwAM9gMZoscXyiw==
+	t=1796147974;
+	b=BvTUBTIPqEm71PFg6rF+fxNHK/27JjumArGaTGHF/XFovMqHkVjFZKdEPM55hE4VcPcl
+	 Uqd0BtbpzMGFuNvsFReEsF75zvVQKY2Nt4+TYlo0ayO2IzGzMCiyg2UWoTe5An6ODpHeA
+	 NzBzpK/0f4/6WOXQ4tS/uST1RUaFRJ5/S2KhqrKskpzzbUu2XdmA6AhWvItLCoemRvT4w
+	 nUScLgjMLoAvytfS4y8Sf2Djb7tBzEcJmU+VK0czMYijKa3HiCI10anqoTiFGfQA9+Bwr
+	 kmDnv5L9FD/PNjQ6ma1hTO0QYSVCXFGI100T+QM03eCpMDGlq0CAjzmxor05Za1/iMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796125939;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=QAs3b5EY/6sYuaIqRuWJ5bfdRxKHZl4xQRjAxjbkJoI=;
-	b=opYyXnfAPZ9u2sSVjHmWTUZ7UDiJM8651DBUaSoru86yM6RlHjLGn0JJGpr3OwdfDEq8
-	 K3qjW4VM3Wd+Hay+cZEVw/fJaA7ie2s0OrlranCUJeVjm5b57+ovrVIeP5lb8gPkxxg0B
-	 ll1Be8PE0Fc0yxZ6w80YnmMC7vuydxihHNVwJhfOajmgoh+eI5OMthikgFktAYqDtKuEu
-	 eI77qx9wE2Kxy58RZ6zLIrK56URXZfRz6W9xwnh8tDuxNpbjpIJpWuLS8oTGbYvxbQarU
-	 9ntLn7QJeD1Y0SQDRNdbpx+5q9sNWpJ7QNXYzYwmWzdOShJoD1b5JzRDfC/zzUb/88w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796147974;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=FgC0eyH0zoeLjaKMvU8t1feq6/sVpiNzBzKSxjXRHOc=;
+	b=0GydeieuNrFfDLQ4FNKn2Z8Tsgf9VdRzMiaqMblEddoh2f9jkEghReiTYDJpMkg9yTL3
+	 Mxl5073amUnYYlGGiTWzuzxGWLltSIAN0NHhKp9ST0ZkmM8N5WoNuU/05CtqaZLrqqgWv
+	 dnvRvTqHJa5oN2A/P5ioMgukpSGR37ekhfi0Vhjwvi3nces6UqCQ7wfCvuKTOVKsgWsfj
+	 kX/riAO9rW3T0DehUZ73xL+ZiRULQTdVRHa06t4TSmPp8/arHRhcZiki+Z8/PhlG2kc0m
+	 RU5N3oiVOeuVJJausW0ErjIzrfrazaWiF8dZslGcrzzrWl68RxiNjtTv5GHZXdHKavQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KcFRa1ag;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hDEXlqO1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 500DF606A31A;
-	Tue,  1 Dec 2026 11:52:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40FAE606A31A;
+	Tue,  1 Dec 2026 17:59:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KcFRa1ag
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C1D01F00893;
-	Tue,  1 Dec 2026 11:52:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hDEXlqO1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B75921F00893;
+	Tue,  1 Dec 2026 17:59:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796125939;
-	bh=QAs3b5EY/6sYuaIqRuWJ5bfdRxKHZl4xQRjAxjbkJoI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KcFRa1agwz1aX3UoLGJdvlEy1tNexav80PiDk/h+EuCPcOgTUbuDqfupQA9DR9Fra
-	 9lHgvOMxyHrzXwl04Izlrq2fg+UfchVerLltZ8o2OJ7UtKodmSsd0KiqKyxwrpj9Al
-	 6ZFPUtyw0UD3ooLdvjLX1pVgcvo/A+TP2wQq9LtXlXxUpInP8H06+Vl+bz48twotHR
-	 78LlqAOdSLRU1VP/dY7dT5huLmMbJ17X9ZNbdwyisumudf232hCrvUse2iONid3lpf
-	 Dc6VR+BQX5QILYGQq8xrN8cYFR6g2NPeHraPJr9Q2TVQSAv/qG6LevUTLDoP3z1bRN
-	 ugL1yeAV8PjrA==
-Date: Tue, 1 Dec 2026 12:52:09 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Andy Lutomirski <luto@amacapital.net>, selinux@vger.kernel.org, 
-	apparmor@lists.ubuntu.com
-Cc: Andy Lutomirski <luto@kernel.org>, 
-	"Hallgrimur H. Gunnarsson" <halg@google.com>, Serge Hallyn <sergeh@kernel.org>, 
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>, Kees Cook <kees@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
-	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>, 
-	=?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, Singh KP <kpsingh@kernel.org>, 
-	Casey Schaufler <casey@schaufler-ca.com>, Linux FS Devel <linux-fsdevel@vger.kernel.org>, 
-	LSM List <linux-security-module@vger.kernel.org>, Linux API <linux-api@vger.kernel.org>, 
-	containers@lists.linux.dev, keyrings@vger.kernel.org, 
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, 
-	"open list:KERNEL SELFTEST FRAMEWORK" <linux-kselftest@vger.kernel.org>, LKML <linux-kernel@vger.kernel.org>
-Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
- bounding set for user namespaces)
-Message-ID: <20261201-raufen-belieben-seegurke-8f2da01d79b0@brauner>
-References: <CALCETrVHsA8uW3sPiR2x6oucq-be9eqB_QZSvK3=s8qUF2MiLg@mail.gmail.com>
+	s=k20260515; t=1796147973;
+	bh=FgC0eyH0zoeLjaKMvU8t1feq6/sVpiNzBzKSxjXRHOc=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=hDEXlqO1lC3ZlXcMP+MPbVnZY2aqgwmG48BFPCVe1BcC8XE/uh4Q4tpHdgA4KsryB
+	 xqv4uFGJ6+x8Y/ODoUhBQIlHvi7p5tWZVICaC1tE4PcGe8E7bnJy/FHT+ymRVqQlda
+	 CP39rfH7NgtyypusyhEYXmipm+K67z9umXLxqIYBqi2f1xccGrPqfzIQa2BYV5uG4q
+	 ezQxvAsKmTpudyjsFlwe5pdsfXJMv2p47jBkTWZGXD/6vjEKOnrFyJoKgG2EQzRITv
+	 6oFubLTfrmRZokNYELxQziJ3aXv3k1mGZmEjP+pJSOvtCYNK4qCqfNZaYfNsoJat0U
+	 +GoA9b7YnOxxA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE84A380821E;
+	Tue,  1 Dec 2026 17:59:33 +0000 (UTC)
+Subject: Re: [GIT PULL] selinux/selinux-pr-20261130
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <13945934a668581f5cbe71802d2ffbb2@paul-moore.com>
+References: <13945934a668581f5cbe71802d2ffbb2@paul-moore.com>
+X-PR-Tracked-List-Id: <selinux.vger.kernel.org>
+X-PR-Tracked-Message-Id: <13945934a668581f5cbe71802d2ffbb2@paul-moore.com>
+X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/selinux.git tags/selinux-pr-20261130
+X-PR-Tracked-Commit-Id: ccdf17db1bca87a0a8cce47d51a3cb21290b8536
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: f3d1ce2b6ac3398b0fb33a58402f1ab20a95e0a9
+Message-Id: <179614797229.911788.1605739114072222854.pr-tracker-bot@kernel.org>
+Date: Tue, 01 Dec 2026 17:59:32 +0000
+To: Paul Moore <paul@paul-moore.com>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, selinux@vger.kernel.org, linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -68,19 +67,16 @@ List-Subscribe: <mailto:selinux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <CALCETrVHsA8uW3sPiR2x6oucq-be9eqB_QZSvK3=s8qUF2MiLg@mail.gmail.com>
 
-On Mon, Nov 30, 2026 at 11:31:23AM -0800, Andy Lutomirski wrote:
-> We add a new LSM hook clear_nnp.  The logic that one may only use it
-> when unsharing userns goes outside LSM (because there is nothing in
-> the hook that indicates that userns is being unshared, so it can't go
-> in commoncap).  Apparmor implements it by only allowing unconfined
-> tasks to do it (and apparmor devs are welcome to change this policy if
-> it becomes useful).  selinux adds an actual new policy
-> PROCESS2__CLEAR_NNP.
+The pull request you sent on Mon, 30 Nov 2026 17:29:37 -0500:
 
-Sounds decent. It's fine to add the hooks later.
-Send that soon if you can. That doesn't need to hold up the other stuff.
+> https://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/selinux.git tags/selinux-pr-20261130
+
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/f3d1ce2b6ac3398b0fb33a58402f1ab20a95e0a9
+
+Thank you!
+
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
