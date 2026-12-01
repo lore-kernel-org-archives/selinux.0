@@ -1,70 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796115858;
-	b=tBNzny230yiCXXtsOkQ2D/iizTkVe62ij5zsZanHxK3bs0umW7xNywrkH8F3KczR9srw
-	 8xYXXgVQwtpqAIsHmgL5t22+GpYEyJHe25R9ncJG0KpMW+EzxM7LDh/ohvbJ9+5S6Ansc
-	 3fIh4pg1egICuEJvn+LlNYWbfS2STi2R+CMz4H8SJYPhcrzVydnaXo3vPxf93aUgG2s6O
-	 GRpjFoJOItkHeDK/VRF3v9lYPKtvpsty8XutbONxYbJE7AyuKYLitRcEMA0pbhRyakmxw
-	 /+tnJdjayKE/BnMKErtJBEf4eTD7oAEtQd8F496RbqRV9+Oq9QtqFSKsqfVorH9ZwKA==
+	t=1796115859;
+	b=bNyWxfJPOJkce1CyFGSl/QaMWdVbJAWrkH9piUazL3YgPGDdE1JdjK2lM2Vlkv/4ZJtE
+	 3dlTzhJI5u3tTFd/DWaOIJSh1C+q7qPUihvx7dddnDQ4rksjRKJhVLm+Imj++BBR8YNfc
+	 jlfhn+jt1FV0cLlaPhiglJqovw4dtxTH0zMRr0WNCB1tKLJSIxtNwm+P2tKg461NwLp3L
+	 NgLbpcYWuA2HAJ6GISHLA2Y7UvmQ2tL74bKLdMe8pnsiLLQ5F7Zf5dtmC+KdfnWjpooYl
+	 ucpmzKhRmijgarzfwAMJPsCxOpVN4oWlS1itB9rfmjOl33C7EBWrvDJtGyL1YlrnjzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796115858;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796115859;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=vnOkNGYm47E4577BE0PUeMuOoWOWEmtXDXLUQNjY1uM=;
-	b=pUB+EDve9Sw3ukJPXUwNFUOdjOrHvFPrs5S0/O7bdyids+ANomBuvHEL/UMgwXa1d2ka
-	 0AfMYzT3ZWvlZqtGdb9ppGw/RyMYnmE0J+689Kh6yW+lJHV2vcqpW1iytyrc+Z5f5tIW6
-	 A2SB0I3tpcqzWoVF+2Qb+Ras/PK60x6BNrGBtJp2uc7JxBtomZem11T9bwTY9OCZtrNuu
-	 3ICcOpS0ymEzeZXB+ZV0Mi/RHU189sss8E9aeyfiWwOwV0vnmvlsXPC6O6vmQlOBb+6di
-	 DnHYRZO2b3sQu56Y0hHWQvSw4ACLsnNz0D+6BeaKhYIsPOrAF+QpxQB6Lbj/Kd1spdg==
+	bh=crJV4aOjetKNbGj4tFRTIDs4QbeYngZ9azj9qph+fwk=;
+	b=cOV9zqwY+HMDrAXpFvpiw8cwIml5o6kUMi8TikqmlBwisBVj1Y9iMtkqUQacKkUvAACB
+	 D2ffzARomY1Jc0OiY5jLX2q6cFeuiQI4ZItvotVknFI/fUrp1CHpFnV2jBSMoWwf1iCb8
+	 PNH3/fDFM/1cUjQg3PgjLvlNK94XCPs40PkoTnnTt1jHLijy6Gv9S0QjLb57ptrpe/eWU
+	 dUpc6awit0lu/V6t9c8I3wxxykMbssdrC61fAKNMzrkbHX87A5elWyIIFpnlsgtCZGDfd
+	 I+OkLzf37IpQ4axxdpA0aNXyNHFwy9a1QkjuYtff8pZo4hYw2+cRvT8GuMVCJpCu5HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=T50nubw+;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VxWsFKyx;
 	arc=none smtp.remote-ip=170.10.129.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B643B606A320
-	for <selinux@vger.kernel.org>; Tue,  1 Dec 2026 09:04:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B643B606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8097C606A320
+	for <selinux@vger.kernel.org>; Tue,  1 Dec 2026 09:04:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8097C606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=T50nubw+
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VxWsFKyx
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796115856;
+	s=mimecast20190719; t=1796115858;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=vnOkNGYm47E4577BE0PUeMuOoWOWEmtXDXLUQNjY1uM=;
-	b=T50nubw+eDhoLNY7vVe96+JIB0teRiVH7zRUI8JUwIYkU6VNMx0fvbk3TKBQTjUs/R8XhQ
-	sETQONNIDHNxqF5553J0O8oZlJxa7Am9p9kKrFz/GZWntjSH2sL4jk4N55TX6qY9IV6YoL
-	SUXC47nObh+QRiYrb4MjlDWHwmc0soI=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+	bh=crJV4aOjetKNbGj4tFRTIDs4QbeYngZ9azj9qph+fwk=;
+	b=VxWsFKyxOfcN0Yg4HvpNyg4yl9ACtfzeRcKooCJo+LhUlhUpEDI7p9oMFfUFHYx+KgnLQv
+	jcHQCkIv2n7J+nb6lWOWCg4hvlLZ1K+xPX+hXX2RUdy3f5IFPk2TrbbcLjNw5Swb7M1xPU
+	lohKiqsbXywC9EL1n3IkBj48/8wriSc=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-671-97KT4X9kP7aHiWZPRVVtuw-1; Tue,
- 1 Dec 2026 09:04:12 +0000
-X-MC-Unique: 97KT4X9kP7aHiWZPRVVtuw-1
-X-Mimecast-MFC-AGG-ID: 97KT4X9kP7aHiWZPRVVtuw_1796115852
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-515-AiAT_bwWPxSNNJhb7LIrTw-1; Tue,
+ 1 Dec 2026 09:04:15 +0000
+X-MC-Unique: AiAT_bwWPxSNNJhb7LIrTw-1
+X-Mimecast-MFC-AGG-ID: AiAT_bwWPxSNNJhb7LIrTw_1796115854
 Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 2C1D3195FE25
-	for <selinux@vger.kernel.org>; Tue,  1 Dec 2026 09:04:12 +0000 (UTC)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 8B7A71977009
+	for <selinux@vger.kernel.org>; Tue,  1 Dec 2026 09:04:14 +0000 (UTC)
 Received: from jjanasek-thinkpadt14gen5.redhat.corp (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 7394B1956064
-	for <selinux@vger.kernel.org>; Tue,  1 Dec 2026 09:04:11 +0000 (UTC)
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id C98571956064
+	for <selinux@vger.kernel.org>; Tue,  1 Dec 2026 09:04:13 +0000 (UTC)
 From: Jan Janasek <jjanasek@redhat.com>
 To: selinux@vger.kernel.org
-Subject: [RFC PATCH userspace v2 13/17] libsepol: add ocontext iterators for initial SIDs and named contexts
-Date: Tue,  1 Dec 2026 10:03:50 +0100
-Message-ID: <20261201090354.86511-14-jjanasek@redhat.com>
+Subject: [RFC PATCH userspace v2 15/17] libsepol: add record API tests for type, role, class, and user
+Date: Tue,  1 Dec 2026 10:03:52 +0100
+Message-ID: <20261201090354.86511-16-jjanasek@redhat.com>
 In-Reply-To: <20261201090354.86511-1-jjanasek@redhat.com>
 References: <20261201090354.86511-1-jjanasek@redhat.com>
 X-Mailing-List: selinux@vger.kernel.org
@@ -79,1900 +79,1770 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
-Add per-kind ocontext iterators (initial SIDs, fs_use, genfscon,
-netifcon, node/node6, port, ibpkey, ibendport, pirq/iomem/ioport/
-pcidevice/devicetree for Xen) with context and name/address accessors,
-deduplicating ~100 near-identical accessor bodies into
-DEFINE_OCON_CONTEXT_GETTERS macro instances.
+Cover the sepol_type_t/sepol_role_t/sepol_class_t/sepol_user_t
+getter/setter surface, key create/unpack/extract/compare, exists/
+query/query_by_value, and value_to_name for all four kinds, including
+NULL-argument and out-of-range value regression tests.
 
-Extract the initial-SID name table (indexed by SID value, not stored
-in the binary policy) into a shared libsepol/src/initial_sids.h, used
-by both sepol_isid_iter_get_name() here and the existing
-kernel_to_common.c CIL/conf writers, instead of duplicating the table.
+Also assert that a type added via sepol_type_modify() gets a
+SCOPE_DECL scope entry and a declared.scope[SYM_TYPES] bit, and that
+the type survives link_modules()/expand_module().
+
 Signed-off-by: Jan Janasek <jjanasek@redhat.com>
 ---
- libsepol/include/sepol/ocontext.h |  582 ++++++++++++++
- libsepol/src/initial_sids.h       |   29 +
- libsepol/src/kernel_to_common.h   |   22 +-
- libsepol/src/ocontext.c           | 1207 +++++++++++++++++++++++++++++
- 4 files changed, 1820 insertions(+), 20 deletions(-)
- create mode 100644 libsepol/include/sepol/ocontext.h
- create mode 100644 libsepol/src/initial_sids.h
- create mode 100644 libsepol/src/ocontext.c
+ libsepol/tests/libsepol-tests.c |    2 +
+ libsepol/tests/test-records.c   | 1704 +++++++++++++++++++++++++++++++
+ libsepol/tests/test-records.h   |   10 +
+ 3 files changed, 1716 insertions(+)
+ create mode 100644 libsepol/tests/test-records.c
+ create mode 100644 libsepol/tests/test-records.h
 
-diff --git a/libsepol/include/sepol/ocontext.h b/libsepol/include/sepol/ocontext.h
+diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
+index 25428d14..59cf5989 100644
+--- a/libsepol/tests/libsepol-tests.c
++++ b/libsepol/tests/libsepol-tests.c
+@@ -30,6 +30,7 @@
+ #include "test-iter.h"
+ #include "test-context-api.h"
+ #include "test-av-rule.h"
++#include "test-records.h"
+ 
+ #include <CUnit/Basic.h>
+ #include <CUnit/Console.h>
+@@ -84,6 +85,7 @@ static bool do_tests(int interactive, int verbose)
+ 	DECLARE_SUITE(iter);
+ 	DECLARE_SUITE(context_api);
+ 	DECLARE_SUITE(av_rule);
++	DECLARE_SUITE(records);
+ 
+ 	if (verbose)
+ 		CU_basic_set_mode(CU_BRM_VERBOSE);
+diff --git a/libsepol/tests/test-records.c b/libsepol/tests/test-records.c
 new file mode 100644
-index 00000000..d45c06f2
+index 00000000..e46d8137
 --- /dev/null
-+++ b/libsepol/include/sepol/ocontext.h
-@@ -0,0 +1,582 @@
-+#ifndef _SEPOL_OCONTEXT_H_
-+#define _SEPOL_OCONTEXT_H_
++++ b/libsepol/tests/test-records.c
+@@ -0,0 +1,1704 @@
++#include "test-records.h"
 +
-+#include <sepol/cat_set.h>
++#include <limits.h>
++#include <stdlib.h>
++#include <string.h>
++
++#include <CUnit/CUnit.h>
++
++#include <sepol/boolean_record.h>
++#include <sepol/booleans.h>
++#include <sepol/class_record.h>
++#include <sepol/classes.h>
 +#include <sepol/handle.h>
 +#include <sepol/policydb.h>
-+#include <stdint.h>
-+#include <stddef.h>
-+
-+#ifdef __cplusplus
-+extern "C" {
-+#endif
-+
-+/*
-+ * NOTE on every sepol_cat_set_iter_t **cat_iter parameter below: see the
-+ * ownership contract documented in cat_set.h. In short, the callee always
-+ * allocates a new, caller-owned iterator that must be freed with
-+ * sepol_cat_set_iter_destroy() -- do not skip destroying it just because
-+ * the underlying category set turned out to be empty.
-+ *
-+ * NOTE on every `const char **`/`const uint32_t **` out-parameter
-+ * populated by an `_iter_next()` function below (e.g. fsuse's name,
-+ * genfscon's fstype/path, netifcon's name, ibendportcon's dev_name,
-+ * devicetreecon's path, nodecon6's addr/mask): the returned pointer is
-+ * borrowed from the policydb. It remains valid only until the next call
-+ * on the same iterator (`_iter_next()` or `_destroy()`) and must not be
-+ * freed by the caller.
-+ *
-+ * Kernel-format ocontexts: these iterators walk policydb->ocontexts[],
-+ * which is the kernel-policy representation. Prefer these raw-value
-+ * *_con_iter helpers for read-only introspection. The pre-existing
-+ * record-based sepol_port_iterate()/sepol_port_t (and likewise
-+ * node/iface/ibpkey/ibendport) remain available for legacy record
-+ * workflows; new introspection code should use the iterators below.
-+ */
-+
-+/* Initial SID iterator */
-+
-+typedef struct sepol_isid_iter sepol_isid_iter_t;
-+
-+extern int sepol_isid_iter_create(sepol_handle_t *handle,
-+				  const sepol_policydb_t *p,
-+				  sepol_isid_iter_t **iter);
-+
-+extern void sepol_isid_iter_destroy(sepol_isid_iter_t *iter);
-+
-+/* O(1) snapshot taken at *_create(); not refreshed if the policydb mutates. NULL iter returns 0. */
-+extern size_t sepol_isid_iter_get_count(const sepol_isid_iter_t *iter);
-+
-+/*
-+ * Exhaustion: on success, *_next() returns 0. *has_next is set to 1 when
-+ * an initial SID was produced (*sid is the SID value), or 0 when the
-+ * iterator is exhausted (*sid is left unspecified). Returns non-zero on
-+ * error.
-+ */
-+extern int sepol_isid_iter_next(sepol_handle_t *handle, sepol_isid_iter_t *iter,
-+				uint32_t *sid, int *has_next);
-+
-+extern uint32_t sepol_isid_iter_get_context_user(const sepol_isid_iter_t *iter);
-+extern uint32_t sepol_isid_iter_get_context_role(const sepol_isid_iter_t *iter);
-+extern uint32_t sepol_isid_iter_get_context_type(const sepol_isid_iter_t *iter);
-+extern uint32_t
-+sepol_isid_iter_get_mls_range_low_sens(const sepol_isid_iter_t *iter);
-+extern uint32_t
-+sepol_isid_iter_get_mls_range_high_sens(const sepol_isid_iter_t *iter);
-+extern int
-+sepol_isid_iter_get_mls_range_low_cat(const sepol_isid_iter_t *iter,
-+				      sepol_cat_set_iter_t **cat_iter);
-+extern int
-+sepol_isid_iter_get_mls_range_high_cat(const sepol_isid_iter_t *iter,
-+				       sepol_cat_set_iter_t **cat_iter);
-+
-+/* Returns the initial SID name.
-+ * The pointer is borrowed from the policydb; do not free. */
-+extern const char *sepol_isid_iter_get_name(const sepol_isid_iter_t *iter);
-+
-+/* fs_use iterator */
-+
-+typedef struct sepol_fsuse_iter sepol_fsuse_iter_t;
-+
-+extern int sepol_fsuse_iter_create(sepol_handle_t *handle,
-+				   const sepol_policydb_t *p,
-+				   sepol_fsuse_iter_t **iter);
-+
-+extern void sepol_fsuse_iter_destroy(sepol_fsuse_iter_t *iter);
-+
-+/* O(1) snapshot taken at *_create(); not refreshed if the policydb mutates. NULL iter returns 0. */
-+extern size_t sepol_fsuse_iter_get_count(const sepol_fsuse_iter_t *iter);
-+
-+/* Exhaustion: sets *name to NULL when iteration is done.
-+ * The name pointer is borrowed from the policydb; do not free. */
-+extern int sepol_fsuse_iter_next(sepol_handle_t *handle,
-+				 sepol_fsuse_iter_t *iter, const char **name,
-+				 uint32_t *behavior);
-+
-+extern uint32_t
-+sepol_fsuse_iter_get_context_user(const sepol_fsuse_iter_t *iter);
-+extern uint32_t
-+sepol_fsuse_iter_get_context_role(const sepol_fsuse_iter_t *iter);
-+extern uint32_t
-+sepol_fsuse_iter_get_context_type(const sepol_fsuse_iter_t *iter);
-+extern uint32_t
-+sepol_fsuse_iter_get_mls_range_low_sens(const sepol_fsuse_iter_t *iter);
-+extern uint32_t
-+sepol_fsuse_iter_get_mls_range_high_sens(const sepol_fsuse_iter_t *iter);
-+extern int
-+sepol_fsuse_iter_get_mls_range_low_cat(const sepol_fsuse_iter_t *iter,
-+				       sepol_cat_set_iter_t **cat_iter);
-+extern int
-+sepol_fsuse_iter_get_mls_range_high_cat(const sepol_fsuse_iter_t *iter,
-+					sepol_cat_set_iter_t **cat_iter);
-+
-+/* genfscon iterator */
-+
-+typedef struct sepol_genfscon_iter sepol_genfscon_iter_t;
-+
-+extern int sepol_genfscon_iter_create(sepol_handle_t *handle,
-+				      const sepol_policydb_t *p,
-+				      sepol_genfscon_iter_t **iter);
-+
-+extern void sepol_genfscon_iter_destroy(sepol_genfscon_iter_t *iter);
-+
-+/* O(1) snapshot taken at *_create(); not refreshed if the policydb mutates. NULL iter returns 0. */
-+extern size_t sepol_genfscon_iter_get_count(const sepol_genfscon_iter_t *iter);
-+
-+/* Exhaustion: sets *fstype and *path to NULL when iteration is done.
-+ * Those pointers are borrowed from the policydb; do not free. */
-+extern int sepol_genfscon_iter_next(sepol_handle_t *handle,
-+				    sepol_genfscon_iter_t *iter,
-+				    const char **fstype, const char **path,
-+				    uint32_t *sclass);
-+
-+extern uint32_t
-+sepol_genfscon_iter_get_context_user(const sepol_genfscon_iter_t *iter);
-+extern uint32_t
-+sepol_genfscon_iter_get_context_role(const sepol_genfscon_iter_t *iter);
-+extern uint32_t
-+sepol_genfscon_iter_get_context_type(const sepol_genfscon_iter_t *iter);
-+extern uint32_t
-+sepol_genfscon_iter_get_mls_range_low_sens(const sepol_genfscon_iter_t *iter);
-+extern uint32_t
-+sepol_genfscon_iter_get_mls_range_high_sens(const sepol_genfscon_iter_t *iter);
-+extern int
-+sepol_genfscon_iter_get_mls_range_low_cat(const sepol_genfscon_iter_t *iter,
-+					  sepol_cat_set_iter_t **cat_iter);
-+extern int
-+sepol_genfscon_iter_get_mls_range_high_cat(const sepol_genfscon_iter_t *iter,
-+					   sepol_cat_set_iter_t **cat_iter);
-+
-+/* portcon iterator */
-+
-+typedef struct sepol_portcon_iter sepol_portcon_iter_t;
-+
-+extern int sepol_portcon_iter_create(sepol_handle_t *handle,
-+				     const sepol_policydb_t *p,
-+				     sepol_portcon_iter_t **iter);
-+
-+extern void sepol_portcon_iter_destroy(sepol_portcon_iter_t *iter);
-+
-+/* O(1) snapshot taken at *_create(); not refreshed if the policydb mutates. NULL iter returns 0. */
-+extern size_t sepol_portcon_iter_get_count(const sepol_portcon_iter_t *iter);
-+
-+/* has_next is set to 0 once iteration is exhausted; the other
-+ * out-parameters cannot be used to detect end-of-iteration since 0
-+ * is a valid port value. */
-+extern int sepol_portcon_iter_next(sepol_handle_t *handle,
-+				   sepol_portcon_iter_t *iter,
-+				   uint8_t *protocol, uint16_t *low_port,
-+				   uint16_t *high_port, int *has_next);
-+
-+extern uint32_t
-+sepol_portcon_iter_get_context_user(const sepol_portcon_iter_t *iter);
-+extern uint32_t
-+sepol_portcon_iter_get_context_role(const sepol_portcon_iter_t *iter);
-+extern uint32_t
-+sepol_portcon_iter_get_context_type(const sepol_portcon_iter_t *iter);
-+extern uint32_t
-+sepol_portcon_iter_get_mls_range_low_sens(const sepol_portcon_iter_t *iter);
-+extern uint32_t
-+sepol_portcon_iter_get_mls_range_high_sens(const sepol_portcon_iter_t *iter);
-+extern int
-+sepol_portcon_iter_get_mls_range_low_cat(const sepol_portcon_iter_t *iter,
-+					 sepol_cat_set_iter_t **cat_iter);
-+extern int
-+sepol_portcon_iter_get_mls_range_high_cat(const sepol_portcon_iter_t *iter,
-+					  sepol_cat_set_iter_t **cat_iter);
-+
-+/* netifcon iterator */
-+
-+typedef struct sepol_netifcon_iter sepol_netifcon_iter_t;
-+
-+extern int sepol_netifcon_iter_create(sepol_handle_t *handle,
-+				      const sepol_policydb_t *p,
-+				      sepol_netifcon_iter_t **iter);
-+
-+extern void sepol_netifcon_iter_destroy(sepol_netifcon_iter_t *iter);
-+
-+/* O(1) snapshot taken at *_create(); not refreshed if the policydb mutates. NULL iter returns 0. */
-+extern size_t sepol_netifcon_iter_get_count(const sepol_netifcon_iter_t *iter);
-+
-+/* Exhaustion: sets *name to NULL when iteration is done.
-+ * The name pointer is borrowed from the policydb; do not free. */
-+extern int sepol_netifcon_iter_next(sepol_handle_t *handle,
-+				    sepol_netifcon_iter_t *iter,
-+				    const char **name);
-+
-+extern uint32_t
-+sepol_netifcon_iter_get_context_user(const sepol_netifcon_iter_t *iter);
-+extern uint32_t
-+sepol_netifcon_iter_get_context_role(const sepol_netifcon_iter_t *iter);
-+extern uint32_t
-+sepol_netifcon_iter_get_context_type(const sepol_netifcon_iter_t *iter);
-+extern uint32_t
-+sepol_netifcon_iter_get_mls_range_low_sens(const sepol_netifcon_iter_t *iter);
-+extern uint32_t
-+sepol_netifcon_iter_get_mls_range_high_sens(const sepol_netifcon_iter_t *iter);
-+extern int
-+sepol_netifcon_iter_get_mls_range_low_cat(const sepol_netifcon_iter_t *iter,
-+					  sepol_cat_set_iter_t **cat_iter);
-+extern int
-+sepol_netifcon_iter_get_mls_range_high_cat(const sepol_netifcon_iter_t *iter,
-+					   sepol_cat_set_iter_t **cat_iter);
-+
-+extern uint32_t
-+sepol_netifcon_iter_get_msg_context_user(const sepol_netifcon_iter_t *iter);
-+extern uint32_t
-+sepol_netifcon_iter_get_msg_context_role(const sepol_netifcon_iter_t *iter);
-+extern uint32_t
-+sepol_netifcon_iter_get_msg_context_type(const sepol_netifcon_iter_t *iter);
-+extern uint32_t sepol_netifcon_iter_get_msg_mls_range_low_sens(
-+	const sepol_netifcon_iter_t *iter);
-+extern uint32_t sepol_netifcon_iter_get_msg_mls_range_high_sens(
-+	const sepol_netifcon_iter_t *iter);
-+extern int
-+sepol_netifcon_iter_get_msg_mls_range_low_cat(const sepol_netifcon_iter_t *iter,
-+					      sepol_cat_set_iter_t **cat_iter);
-+extern int sepol_netifcon_iter_get_msg_mls_range_high_cat(
-+	const sepol_netifcon_iter_t *iter, sepol_cat_set_iter_t **cat_iter);
-+
-+/* nodecon IPv4 iterator */
-+
-+typedef struct sepol_nodecon_iter sepol_nodecon_iter_t;
-+
-+extern int sepol_nodecon_iter_create(sepol_handle_t *handle,
-+				     const sepol_policydb_t *p,
-+				     sepol_nodecon_iter_t **iter);
-+
-+extern void sepol_nodecon_iter_destroy(sepol_nodecon_iter_t *iter);
-+
-+/* O(1) snapshot taken at *_create(); not refreshed if the policydb mutates. NULL iter returns 0. */
-+extern size_t sepol_nodecon_iter_get_count(const sepol_nodecon_iter_t *iter);
-+
-+/* has_next is set to 0 once iteration is exhausted; addr/mask cannot
-+ * be used to detect end-of-iteration since 0.0.0.0/0.0.0.0 is a
-+ * valid nodecon entry. addr and mask are each a single IPv4 address
-+ * or mask in network byte order (big-endian), as they appear in the
-+ * policy source (e.g. "nodecon 192.168.1.0 255.255.255.0 ..."). */
-+extern int sepol_nodecon_iter_next(sepol_handle_t *handle,
-+				   sepol_nodecon_iter_t *iter, uint32_t *addr,
-+				   uint32_t *mask, int *has_next);
-+
-+extern uint32_t
-+sepol_nodecon_iter_get_context_user(const sepol_nodecon_iter_t *iter);
-+extern uint32_t
-+sepol_nodecon_iter_get_context_role(const sepol_nodecon_iter_t *iter);
-+extern uint32_t
-+sepol_nodecon_iter_get_context_type(const sepol_nodecon_iter_t *iter);
-+extern uint32_t
-+sepol_nodecon_iter_get_mls_range_low_sens(const sepol_nodecon_iter_t *iter);
-+extern uint32_t
-+sepol_nodecon_iter_get_mls_range_high_sens(const sepol_nodecon_iter_t *iter);
-+extern int
-+sepol_nodecon_iter_get_mls_range_low_cat(const sepol_nodecon_iter_t *iter,
-+					 sepol_cat_set_iter_t **cat_iter);
-+extern int
-+sepol_nodecon_iter_get_mls_range_high_cat(const sepol_nodecon_iter_t *iter,
-+					  sepol_cat_set_iter_t **cat_iter);
-+
-+/* nodecon6 IPv6 iterator */
-+
-+typedef struct sepol_nodecon6_iter sepol_nodecon6_iter_t;
-+
-+extern int sepol_nodecon6_iter_create(sepol_handle_t *handle,
-+				      const sepol_policydb_t *p,
-+				      sepol_nodecon6_iter_t **iter);
-+
-+extern void sepol_nodecon6_iter_destroy(sepol_nodecon6_iter_t *iter);
-+
-+/* O(1) snapshot taken at *_create(); not refreshed if the policydb mutates. NULL iter returns 0. */
-+extern size_t sepol_nodecon6_iter_get_count(const sepol_nodecon6_iter_t *iter);
-+
-+/* addr and mask are each set to point at a borrowed, 4-element array
-+ * of uint32_t (the 128-bit IPv6 address or mask split into four
-+ * 32-bit words, each in network byte order (big-endian)), matching
-+ * struct ocontext_t's u.node6.addr / u.node6.mask. The pointers are
-+ * valid only until the next call on this iterator. */
-+/* Exhaustion: sets *addr and *mask to NULL when iteration is done.
-+ * Those pointers are borrowed from the policydb; do not free. */
-+extern int sepol_nodecon6_iter_next(sepol_handle_t *handle,
-+				    sepol_nodecon6_iter_t *iter,
-+				    const uint32_t **addr,
-+				    const uint32_t **mask);
-+
-+extern uint32_t
-+sepol_nodecon6_iter_get_context_user(const sepol_nodecon6_iter_t *iter);
-+extern uint32_t
-+sepol_nodecon6_iter_get_context_role(const sepol_nodecon6_iter_t *iter);
-+extern uint32_t
-+sepol_nodecon6_iter_get_context_type(const sepol_nodecon6_iter_t *iter);
-+extern uint32_t
-+sepol_nodecon6_iter_get_mls_range_low_sens(const sepol_nodecon6_iter_t *iter);
-+extern uint32_t
-+sepol_nodecon6_iter_get_mls_range_high_sens(const sepol_nodecon6_iter_t *iter);
-+extern int
-+sepol_nodecon6_iter_get_mls_range_low_cat(const sepol_nodecon6_iter_t *iter,
-+					  sepol_cat_set_iter_t **cat_iter);
-+extern int
-+sepol_nodecon6_iter_get_mls_range_high_cat(const sepol_nodecon6_iter_t *iter,
-+					   sepol_cat_set_iter_t **cat_iter);
-+
-+/* ibpkeycon iterator */
-+
-+typedef struct sepol_ibpkeycon_iter sepol_ibpkeycon_iter_t;
-+
-+extern int sepol_ibpkeycon_iter_create(sepol_handle_t *handle,
-+				       const sepol_policydb_t *p,
-+				       sepol_ibpkeycon_iter_t **iter);
-+
-+extern void sepol_ibpkeycon_iter_destroy(sepol_ibpkeycon_iter_t *iter);
-+
-+/* O(1) snapshot taken at *_create(); not refreshed if the policydb mutates. NULL iter returns 0. */
-+extern size_t sepol_ibpkeycon_iter_get_count(const sepol_ibpkeycon_iter_t *iter);
-+
-+/* has_next is set to 0 once iteration is exhausted; the other
-+ * out-parameters cannot be used to detect end-of-iteration since 0
-+ * is a valid pkey value. */
-+extern int sepol_ibpkeycon_iter_next(sepol_handle_t *handle,
-+				     sepol_ibpkeycon_iter_t *iter,
-+				     uint64_t *subnet_prefix,
-+				     uint16_t *low_pkey, uint16_t *high_pkey,
-+				     int *has_next);
-+
-+extern uint32_t
-+sepol_ibpkeycon_iter_get_context_user(const sepol_ibpkeycon_iter_t *iter);
-+extern uint32_t
-+sepol_ibpkeycon_iter_get_context_role(const sepol_ibpkeycon_iter_t *iter);
-+extern uint32_t
-+sepol_ibpkeycon_iter_get_context_type(const sepol_ibpkeycon_iter_t *iter);
-+extern uint32_t
-+sepol_ibpkeycon_iter_get_mls_range_low_sens(const sepol_ibpkeycon_iter_t *iter);
-+extern uint32_t sepol_ibpkeycon_iter_get_mls_range_high_sens(
-+	const sepol_ibpkeycon_iter_t *iter);
-+extern int
-+sepol_ibpkeycon_iter_get_mls_range_low_cat(const sepol_ibpkeycon_iter_t *iter,
-+					   sepol_cat_set_iter_t **cat_iter);
-+extern int
-+sepol_ibpkeycon_iter_get_mls_range_high_cat(const sepol_ibpkeycon_iter_t *iter,
-+					    sepol_cat_set_iter_t **cat_iter);
-+
-+/* ibendportcon iterator */
-+
-+typedef struct sepol_ibendportcon_iter sepol_ibendportcon_iter_t;
-+
-+extern int sepol_ibendportcon_iter_create(sepol_handle_t *handle,
-+					  const sepol_policydb_t *p,
-+					  sepol_ibendportcon_iter_t **iter);
-+
-+extern void sepol_ibendportcon_iter_destroy(sepol_ibendportcon_iter_t *iter);
-+
-+/* O(1) snapshot taken at *_create(); not refreshed if the policydb mutates. NULL iter returns 0. */
-+extern size_t sepol_ibendportcon_iter_get_count(const sepol_ibendportcon_iter_t *iter);
-+
-+/* Exhaustion: sets *dev_name to NULL when iteration is done.
-+ * The name pointer is borrowed from the policydb; do not free.
-+ * *port alone cannot detect end-of-iteration (0 is a valid port). */
-+extern int sepol_ibendportcon_iter_next(sepol_handle_t *handle,
-+					sepol_ibendportcon_iter_t *iter,
-+					const char **dev_name, uint8_t *port);
-+
-+extern uint32_t
-+sepol_ibendportcon_iter_get_context_user(const sepol_ibendportcon_iter_t *iter);
-+extern uint32_t
-+sepol_ibendportcon_iter_get_context_role(const sepol_ibendportcon_iter_t *iter);
-+extern uint32_t
-+sepol_ibendportcon_iter_get_context_type(const sepol_ibendportcon_iter_t *iter);
-+extern uint32_t sepol_ibendportcon_iter_get_mls_range_low_sens(
-+	const sepol_ibendportcon_iter_t *iter);
-+extern uint32_t sepol_ibendportcon_iter_get_mls_range_high_sens(
-+	const sepol_ibendportcon_iter_t *iter);
-+extern int sepol_ibendportcon_iter_get_mls_range_low_cat(
-+	const sepol_ibendportcon_iter_t *iter, sepol_cat_set_iter_t **cat_iter);
-+extern int sepol_ibendportcon_iter_get_mls_range_high_cat(
-+	const sepol_ibendportcon_iter_t *iter, sepol_cat_set_iter_t **cat_iter);
-+
-+/* Xen pirqcon iterator */
-+
-+typedef struct sepol_pirqcon_iter sepol_pirqcon_iter_t;
-+
-+extern int sepol_pirqcon_iter_create(sepol_handle_t *handle,
-+				     const sepol_policydb_t *p,
-+				     sepol_pirqcon_iter_t **iter);
-+
-+extern void sepol_pirqcon_iter_destroy(sepol_pirqcon_iter_t *iter);
-+
-+/* O(1) snapshot taken at *_create(); not refreshed if the policydb mutates. NULL iter returns 0. */
-+extern size_t sepol_pirqcon_iter_get_count(const sepol_pirqcon_iter_t *iter);
-+
-+/* has_next is set to 0 once iteration is exhausted; irq cannot be
-+ * used to detect end-of-iteration since 0 is a valid IRQ value. */
-+extern int sepol_pirqcon_iter_next(sepol_handle_t *handle,
-+				   sepol_pirqcon_iter_t *iter, uint32_t *irq,
-+				   int *has_next);
-+
-+extern uint32_t
-+sepol_pirqcon_iter_get_context_user(const sepol_pirqcon_iter_t *iter);
-+extern uint32_t
-+sepol_pirqcon_iter_get_context_role(const sepol_pirqcon_iter_t *iter);
-+extern uint32_t
-+sepol_pirqcon_iter_get_context_type(const sepol_pirqcon_iter_t *iter);
-+extern uint32_t
-+sepol_pirqcon_iter_get_mls_range_low_sens(const sepol_pirqcon_iter_t *iter);
-+extern uint32_t
-+sepol_pirqcon_iter_get_mls_range_high_sens(const sepol_pirqcon_iter_t *iter);
-+extern int
-+sepol_pirqcon_iter_get_mls_range_low_cat(const sepol_pirqcon_iter_t *iter,
-+					 sepol_cat_set_iter_t **cat_iter);
-+extern int
-+sepol_pirqcon_iter_get_mls_range_high_cat(const sepol_pirqcon_iter_t *iter,
-+					  sepol_cat_set_iter_t **cat_iter);
-+
-+/* Xen iomemcon iterator */
-+
-+typedef struct sepol_iomemcon_iter sepol_iomemcon_iter_t;
-+
-+extern int sepol_iomemcon_iter_create(sepol_handle_t *handle,
-+				      const sepol_policydb_t *p,
-+				      sepol_iomemcon_iter_t **iter);
-+
-+extern void sepol_iomemcon_iter_destroy(sepol_iomemcon_iter_t *iter);
-+
-+/* O(1) snapshot taken at *_create(); not refreshed if the policydb mutates. NULL iter returns 0. */
-+extern size_t sepol_iomemcon_iter_get_count(const sepol_iomemcon_iter_t *iter);
-+
-+/* has_next is set to 0 once iteration is exhausted; low_iomem/
-+ * high_iomem cannot be used to detect end-of-iteration since 0 is a
-+ * valid address value. */
-+extern int sepol_iomemcon_iter_next(sepol_handle_t *handle,
-+				    sepol_iomemcon_iter_t *iter,
-+				    uint64_t *low_iomem, uint64_t *high_iomem,
-+				    int *has_next);
-+
-+extern uint32_t
-+sepol_iomemcon_iter_get_context_user(const sepol_iomemcon_iter_t *iter);
-+extern uint32_t
-+sepol_iomemcon_iter_get_context_role(const sepol_iomemcon_iter_t *iter);
-+extern uint32_t
-+sepol_iomemcon_iter_get_context_type(const sepol_iomemcon_iter_t *iter);
-+extern uint32_t
-+sepol_iomemcon_iter_get_mls_range_low_sens(const sepol_iomemcon_iter_t *iter);
-+extern uint32_t
-+sepol_iomemcon_iter_get_mls_range_high_sens(const sepol_iomemcon_iter_t *iter);
-+extern int
-+sepol_iomemcon_iter_get_mls_range_low_cat(const sepol_iomemcon_iter_t *iter,
-+					  sepol_cat_set_iter_t **cat_iter);
-+extern int
-+sepol_iomemcon_iter_get_mls_range_high_cat(const sepol_iomemcon_iter_t *iter,
-+					   sepol_cat_set_iter_t **cat_iter);
-+
-+/* Xen ioportcon iterator */
-+
-+typedef struct sepol_ioportcon_iter sepol_ioportcon_iter_t;
-+
-+extern int sepol_ioportcon_iter_create(sepol_handle_t *handle,
-+				       const sepol_policydb_t *p,
-+				       sepol_ioportcon_iter_t **iter);
-+
-+extern void sepol_ioportcon_iter_destroy(sepol_ioportcon_iter_t *iter);
-+
-+/* O(1) snapshot taken at *_create(); not refreshed if the policydb mutates. NULL iter returns 0. */
-+extern size_t sepol_ioportcon_iter_get_count(const sepol_ioportcon_iter_t *iter);
-+
-+/* has_next is set to 0 once iteration is exhausted; low_ioport/
-+ * high_ioport cannot be used to detect end-of-iteration since 0 is
-+ * a valid address value. */
-+extern int sepol_ioportcon_iter_next(sepol_handle_t *handle,
-+				     sepol_ioportcon_iter_t *iter,
-+				     uint32_t *low_ioport,
-+				     uint32_t *high_ioport, int *has_next);
-+
-+extern uint32_t
-+sepol_ioportcon_iter_get_context_user(const sepol_ioportcon_iter_t *iter);
-+extern uint32_t
-+sepol_ioportcon_iter_get_context_role(const sepol_ioportcon_iter_t *iter);
-+extern uint32_t
-+sepol_ioportcon_iter_get_context_type(const sepol_ioportcon_iter_t *iter);
-+extern uint32_t
-+sepol_ioportcon_iter_get_mls_range_low_sens(const sepol_ioportcon_iter_t *iter);
-+extern uint32_t sepol_ioportcon_iter_get_mls_range_high_sens(
-+	const sepol_ioportcon_iter_t *iter);
-+extern int
-+sepol_ioportcon_iter_get_mls_range_low_cat(const sepol_ioportcon_iter_t *iter,
-+					   sepol_cat_set_iter_t **cat_iter);
-+extern int
-+sepol_ioportcon_iter_get_mls_range_high_cat(const sepol_ioportcon_iter_t *iter,
-+					    sepol_cat_set_iter_t **cat_iter);
-+
-+/* Xen pcidevicecon iterator */
-+
-+typedef struct sepol_pcidevicecon_iter sepol_pcidevicecon_iter_t;
-+
-+extern int sepol_pcidevicecon_iter_create(sepol_handle_t *handle,
-+					  const sepol_policydb_t *p,
-+					  sepol_pcidevicecon_iter_t **iter);
-+
-+extern void sepol_pcidevicecon_iter_destroy(sepol_pcidevicecon_iter_t *iter);
-+
-+/* O(1) snapshot taken at *_create(); not refreshed if the policydb mutates. NULL iter returns 0. */
-+extern size_t sepol_pcidevicecon_iter_get_count(const sepol_pcidevicecon_iter_t *iter);
-+
-+/* has_next is set to 0 once iteration is exhausted; device cannot
-+ * be used to detect end-of-iteration since 0 is a valid device
-+ * value. */
-+extern int sepol_pcidevicecon_iter_next(sepol_handle_t *handle,
-+					sepol_pcidevicecon_iter_t *iter,
-+					uint32_t *device, int *has_next);
-+
-+extern uint32_t
-+sepol_pcidevicecon_iter_get_context_user(const sepol_pcidevicecon_iter_t *iter);
-+extern uint32_t
-+sepol_pcidevicecon_iter_get_context_role(const sepol_pcidevicecon_iter_t *iter);
-+extern uint32_t
-+sepol_pcidevicecon_iter_get_context_type(const sepol_pcidevicecon_iter_t *iter);
-+extern uint32_t sepol_pcidevicecon_iter_get_mls_range_low_sens(
-+	const sepol_pcidevicecon_iter_t *iter);
-+extern uint32_t sepol_pcidevicecon_iter_get_mls_range_high_sens(
-+	const sepol_pcidevicecon_iter_t *iter);
-+extern int sepol_pcidevicecon_iter_get_mls_range_low_cat(
-+	const sepol_pcidevicecon_iter_t *iter, sepol_cat_set_iter_t **cat_iter);
-+extern int sepol_pcidevicecon_iter_get_mls_range_high_cat(
-+	const sepol_pcidevicecon_iter_t *iter, sepol_cat_set_iter_t **cat_iter);
-+
-+/* Xen devicetreecon iterator */
-+
-+typedef struct sepol_devicetreecon_iter sepol_devicetreecon_iter_t;
-+
-+extern int sepol_devicetreecon_iter_create(sepol_handle_t *handle,
-+					   const sepol_policydb_t *p,
-+					   sepol_devicetreecon_iter_t **iter);
-+
-+extern void sepol_devicetreecon_iter_destroy(sepol_devicetreecon_iter_t *iter);
-+
-+/* O(1) snapshot taken at *_create(); not refreshed if the policydb mutates. NULL iter returns 0. */
-+extern size_t sepol_devicetreecon_iter_get_count(const sepol_devicetreecon_iter_t *iter);
-+
-+/* Exhaustion: sets *path to NULL when iteration is done.
-+ * The path pointer is borrowed from the policydb; do not free. */
-+extern int sepol_devicetreecon_iter_next(sepol_handle_t *handle,
-+					 sepol_devicetreecon_iter_t *iter,
-+					 const char **path);
-+
-+extern uint32_t sepol_devicetreecon_iter_get_context_user(
-+	const sepol_devicetreecon_iter_t *iter);
-+extern uint32_t sepol_devicetreecon_iter_get_context_role(
-+	const sepol_devicetreecon_iter_t *iter);
-+extern uint32_t sepol_devicetreecon_iter_get_context_type(
-+	const sepol_devicetreecon_iter_t *iter);
-+extern uint32_t sepol_devicetreecon_iter_get_mls_range_low_sens(
-+	const sepol_devicetreecon_iter_t *iter);
-+extern uint32_t sepol_devicetreecon_iter_get_mls_range_high_sens(
-+	const sepol_devicetreecon_iter_t *iter);
-+extern int sepol_devicetreecon_iter_get_mls_range_low_cat(
-+	const sepol_devicetreecon_iter_t *iter,
-+	sepol_cat_set_iter_t **cat_iter);
-+extern int sepol_devicetreecon_iter_get_mls_range_high_cat(
-+	const sepol_devicetreecon_iter_t *iter,
-+	sepol_cat_set_iter_t **cat_iter);
-+
-+#ifdef __cplusplus
-+}
-+#endif
-+
-+#endif
-diff --git a/libsepol/src/initial_sids.h b/libsepol/src/initial_sids.h
-new file mode 100644
-index 00000000..dfab9907
---- /dev/null
-+++ b/libsepol/src/initial_sids.h
-@@ -0,0 +1,29 @@
-+#ifndef _SEPOL_INITIAL_SIDS_H_
-+#define _SEPOL_INITIAL_SIDS_H_
-+
-+/*
-+ * Initial SID (isid) name tables, indexed by SID value. Initial SID names
-+ * aren't actually stored in the binary/pp policy files, so callers that
-+ * need to print or look up an initial SID by name (kernel_to_common.c's
-+ * CIL/conf writers, and the sepol_isid_iter_t public API in ocontext.c)
-+ * share this single mapping, taken from the Linux kernel.
-+ */
-+static const char *const selinux_sid_to_str[] = {
-+	NULL,	"kernel", "security",	"unlabeled", NULL,    "file",
-+	NULL,	"init",	  "any_socket", "port",	     "netif", "netmsg",
-+	"node", NULL,	  NULL,		NULL,	     NULL,    NULL,
-+	NULL,	NULL,	  NULL,		NULL,	     NULL,    NULL,
-+	NULL,	NULL,	  NULL,		"devnull",
-+};
-+
-+#define SELINUX_SID_SZ \
-+	(sizeof(selinux_sid_to_str) / sizeof(selinux_sid_to_str[0]))
-+
-+static const char *const xen_sid_to_str[] = {
-+	"null",	  "xen",   "dom0", "domio",  "domxen", "unlabeled", "security",
-+	"ioport", "iomem", "irq",  "device", "domU",   "domDM",
-+};
-+
-+#define XEN_SID_SZ (sizeof(xen_sid_to_str) / sizeof(xen_sid_to_str[0]))
-+
-+#endif /* _SEPOL_INITIAL_SIDS_H_ */
-diff --git a/libsepol/src/kernel_to_common.h b/libsepol/src/kernel_to_common.h
-index f319ea50..5adf9d75 100644
---- a/libsepol/src/kernel_to_common.h
-+++ b/libsepol/src/kernel_to_common.h
-@@ -12,30 +12,12 @@
- #include <sepol/policydb/avtab.h>
- #include <sepol/policydb/policydb.h>
- 
-+#include "initial_sids.h"
-+
- #define STACK_SIZE 16
- #define DEFAULT_LEVEL "systemlow"
- #define DEFAULT_OBJECT "object_r"
- 
--// initial sid names aren't actually stored in the pp files, need to a have
--// a mapping, taken from the linux kernel
--static const char *const selinux_sid_to_str[] = {
--	NULL,	"kernel", "security",	"unlabeled", NULL,    "file",
--	NULL,	"init",	  "any_socket", "port",	     "netif", "netmsg",
--	"node", NULL,	  NULL,		NULL,	     NULL,    NULL,
--	NULL,	NULL,	  NULL,		NULL,	     NULL,    NULL,
--	NULL,	NULL,	  NULL,		"devnull",
--};
--
--#define SELINUX_SID_SZ \
--	(sizeof(selinux_sid_to_str) / sizeof(selinux_sid_to_str[0]))
--
--static const char *const xen_sid_to_str[] = {
--	"null",	  "xen",   "dom0", "domio",  "domxen", "unlabeled", "security",
--	"ioport", "iomem", "irq",  "device", "domU",   "domDM",
--};
--
--#define XEN_SID_SZ (sizeof(xen_sid_to_str) / sizeof(xen_sid_to_str[0]))
--
- static const uint32_t avtab_flavors[] = {
- 	AVTAB_ALLOWED,
- 	AVTAB_AUDITALLOW,
-diff --git a/libsepol/src/ocontext.c b/libsepol/src/ocontext.c
-new file mode 100644
-index 00000000..20f863c3
---- /dev/null
-+++ b/libsepol/src/ocontext.c
-@@ -0,0 +1,1207 @@
-+#include <sepol/ocontext.h>
-+
-+#include <sepol/policydb/context.h>
++#include <sepol/policydb/ebitmap.h>
++#include <sepol/policydb/expand.h>
++#include <sepol/policydb/hashtab.h>
++#include <sepol/policydb/link.h>
 +#include <sepol/policydb/policydb.h>
-+#include <stddef.h>
-+#include <stdlib.h>
++#include <sepol/role_record.h>
++#include <sepol/roles.h>
++#include <sepol/context.h>
++#include <sepol/context_record.h>
++#include <sepol/type_record.h>
++#include <sepol/types.h>
++#include <sepol/user_record.h>
++#include <sepol/users.h>
 +
-+#include "cat_set_internal.h"
-+#include "debug.h"
-+#include "initial_sids.h"
++#include "parse_util.h"
++
++extern int mls;
++
++static sepol_handle_t *handle;
++static sepol_policydb_t *policy;
++static policydb_t basemod;
++
++int records_test_init(void)
++{
++	char filename[PATH_MAX];
++	int basemod_inited = 0;
++
++	handle = sepol_handle_create();
++	if (!handle)
++		return -1;
++
++	if (sepol_policydb_create(&policy)) {
++		sepol_handle_destroy(handle);
++		handle = NULL;
++		return -1;
++	}
++
++	if (policydb_init(&basemod))
++		goto err;
++	basemod_inited = 1;
++
++	basemod.policy_type = POLICY_BASE;
++	basemod.policyvers = MOD_POLICYDB_VERSION_MAX;
++	basemod.mls = mls;
++
++	if (snprintf(filename, PATH_MAX, "policies/test-iter/%s%s", "iter.conf",
++		     mls ? ".mls" : ".std") < 0)
++		goto err;
++
++	if (read_source_policy(&basemod, filename, "test-records"))
++		goto err;
++
++	if (link_modules(NULL, &basemod, NULL, 0, 0))
++		goto err;
++
++	if (expand_module(NULL, &basemod, &policy->p, 0, 0))
++		goto err;
++
++	return 0;
++
++err:
++	if (basemod_inited)
++		policydb_destroy(&basemod);
++	sepol_policydb_free(policy);
++	policy = NULL;
++	sepol_handle_destroy(handle);
++	handle = NULL;
++	return -1;
++}
++
++int records_test_cleanup(void)
++{
++	sepol_policydb_free(policy);
++	policydb_destroy(&basemod);
++	sepol_handle_destroy(handle);
++	return 0;
++}
 +
 +/*
-+ * Macro to stamp out the seven standard context accessor functions for
-+ * an ocontext iterator.  Each ocontext node carries context[0] (and
-+ * context[1] for the netifcon message context).  The generated functions
-+ * return user/role/type values, MLS sensitivity values, and category-set
-+ * iterators from the context at index CTX_IDX of the most recently
-+ * yielded ocontext node (iter->last).
-+ *
-+ * FN_PREFIX is pasted before _context_user, _context_role, etc.
-+ * Example: FN_PREFIX = sepol_isid_iter_get
-+ *      =>  sepol_isid_iter_get_context_user, ...
++ * Helpers to look up a symbol's internal numeric value by name, needed
++ * to exercise the _query_by_value()/_value_to_name() public API below:
++ * there is no public "get value" accessor (by design -- callers are only
++ * ever meant to obtain a value from a value-returning API, such as an
++ * iterator or another query_by_value() call, not to mint one from a
++ * name), so tests reach into the internal, already fully-expanded
++ * (POLICY_KERN) `policy` fixture directly to get a known-good value to
++ * round-trip through the public API.
 + */
-+#define DEFINE_OCON_CONTEXT_GETTERS(FN_PREFIX, ITER_TYPE, CTX_IDX)          \
-+                                                                            \
-+	uint32_t FN_PREFIX##_context_user(const ITER_TYPE *iter)            \
-+	{                                                                   \
-+		if (!iter || !iter->last)                                   \
-+			return 0;                                           \
-+		return iter->last->context[CTX_IDX].user;                   \
-+	}                                                                   \
-+                                                                            \
-+	uint32_t FN_PREFIX##_context_role(const ITER_TYPE *iter)            \
-+	{                                                                   \
-+		if (!iter || !iter->last)                                   \
-+			return 0;                                           \
-+		return iter->last->context[CTX_IDX].role;                   \
-+	}                                                                   \
-+                                                                            \
-+	uint32_t FN_PREFIX##_context_type(const ITER_TYPE *iter)            \
-+	{                                                                   \
-+		if (!iter || !iter->last)                                   \
-+			return 0;                                           \
-+		return iter->last->context[CTX_IDX].type;                   \
-+	}                                                                   \
-+                                                                            \
-+	uint32_t FN_PREFIX##_mls_range_low_sens(const ITER_TYPE *iter)      \
-+	{                                                                   \
-+		if (!iter || !iter->last)                                   \
-+			return 0;                                           \
-+		return iter->last->context[CTX_IDX].range.level[0].sens;    \
-+	}                                                                   \
-+                                                                            \
-+	uint32_t FN_PREFIX##_mls_range_high_sens(const ITER_TYPE *iter)     \
-+	{                                                                   \
-+		if (!iter || !iter->last)                                   \
-+			return 0;                                           \
-+		return iter->last->context[CTX_IDX].range.level[1].sens;    \
-+	}                                                                   \
-+                                                                            \
-+	int FN_PREFIX##_mls_range_low_cat(const ITER_TYPE *iter,            \
-+					  sepol_cat_set_iter_t **cat_iter)  \
-+	{                                                                   \
-+		if (!cat_iter)                                              \
-+			return STATUS_ERR;                                  \
-+		if (!iter || !iter->last) {                                 \
-+			*cat_iter = NULL;                                   \
-+			return STATUS_SUCCESS;                              \
-+		}                                                           \
-+		return cat_set_iter_create_from_ebitmap(                    \
-+			&iter->last->context[CTX_IDX].range.level[0].cat,   \
-+			cat_iter);                                          \
-+	}                                                                   \
-+                                                                            \
-+	int FN_PREFIX##_mls_range_high_cat(const ITER_TYPE *iter,           \
-+					   sepol_cat_set_iter_t **cat_iter) \
-+	{                                                                   \
-+		if (!cat_iter)                                              \
-+			return STATUS_ERR;                                  \
-+		if (!iter || !iter->last) {                                 \
-+			*cat_iter = NULL;                                   \
-+			return STATUS_SUCCESS;                              \
-+		}                                                           \
-+		return cat_set_iter_create_from_ebitmap(                    \
-+			&iter->last->context[CTX_IDX].range.level[1].cat,   \
-+			cat_iter);                                          \
-+	}
-+
-+
-+static size_t ocon_list_count(const ocontext_t *c)
++static uint32_t role_value(const char *name)
 +{
-+	size_t n = 0;
-+	while (c) {
-+		n++;
-+		c = c->next;
-+	}
-+	return n;
++	role_datum_t *d = hashtab_search(policy->p.p_roles.table, name);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(d);
++	return d->s.value;
 +}
 +
-+static size_t genfscon_list_count(const genfs_t *g)
++static uint32_t type_value(const char *name)
 +{
-+	size_t n = 0;
-+	for (; g; g = g->next) {
-+		for (const ocontext_t *c = g->head; c; c = c->next)
-+			n++;
++	type_datum_t *d = hashtab_search(policy->p.p_types.table, name);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(d);
++	return d->s.value;
++}
++
++static uint32_t class_value(const char *name)
++{
++	class_datum_t *d = hashtab_search(policy->p.p_classes.table, name);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(d);
++	return d->s.value;
++}
++
++static uint32_t user_value(const char *name)
++{
++	user_datum_t *d = hashtab_search(policy->p.p_users.table, name);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(d);
++	return d->s.value;
++}
++
++static void test_class_clone_deep_copy(void)
++{
++	sepol_class_iter_t *iter;
++	CU_ASSERT_EQUAL_FATAL(sepol_class_iter_create(handle, policy, &iter),
++			      0);
++
++	sepol_class_t *orig;
++	CU_ASSERT_EQUAL_FATAL(sepol_class_iter_next(handle, iter, &orig), 0);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(orig);
++
++	sepol_class_t *clone;
++	CU_ASSERT_EQUAL_FATAL(sepol_class_clone(handle, orig, &clone), 0);
++
++	CU_ASSERT_STRING_EQUAL(sepol_class_get_name(orig),
++			       sepol_class_get_name(clone));
++
++	const char **orig_perms, **clone_perms;
++	uint32_t orig_nperms, clone_nperms;
++	CU_ASSERT_EQUAL_FATAL(sepol_class_get_perms(handle, orig, &orig_perms,
++						    &orig_nperms),
++			      0);
++	CU_ASSERT_EQUAL_FATAL(sepol_class_get_perms(handle, clone, &clone_perms,
++						    &clone_nperms),
++			      0);
++	CU_ASSERT_EQUAL(orig_nperms, clone_nperms);
++	free(orig_perms);
++	free(clone_perms);
++
++	sepol_class_free(clone);
++	sepol_class_free(orig);
++	sepol_class_iter_destroy(iter);
++}
++
++static void test_class_free_no_leak(void)
++{
++	sepol_class_t *class;
++	CU_ASSERT_EQUAL_FATAL(sepol_class_create(handle, &class), 0);
++
++	CU_ASSERT_EQUAL(sepol_class_set_name(handle, class, "testclass"), 0);
++	CU_ASSERT_EQUAL(sepol_class_add_perm(handle, class, "perm1"), 0);
++	CU_ASSERT_EQUAL(sepol_class_add_perm(handle, class, "perm2"), 0);
++	CU_ASSERT_EQUAL(sepol_class_add_perm(handle, class, "perm3"), 0);
++
++	const char **perms;
++	uint32_t nperms;
++	CU_ASSERT_EQUAL_FATAL(
++		sepol_class_get_perms(handle, class, &perms, &nperms), 0);
++	CU_ASSERT_EQUAL(nperms, 3);
++	free(perms);
++
++	sepol_class_free(class);
++}
++
++static void test_type_set_alias_of_null(void)
++{
++	sepol_type_t *type;
++	CU_ASSERT_EQUAL_FATAL(sepol_type_create(handle, &type), 0);
++
++	CU_ASSERT_EQUAL(sepol_type_set_alias_of(handle, type, "primary"), 0);
++	CU_ASSERT_STRING_EQUAL(sepol_type_get_alias_of(type), "primary");
++
++	CU_ASSERT_EQUAL(sepol_type_set_alias_of(handle, type, NULL), 0);
++	CU_ASSERT_PTR_NULL(sepol_type_get_alias_of(type));
++
++	sepol_type_free(type);
++}
++
++static void test_type_set_bounds_null(void)
++{
++	sepol_type_t *type;
++	CU_ASSERT_EQUAL_FATAL(sepol_type_create(handle, &type), 0);
++
++	CU_ASSERT_EQUAL(sepol_type_set_bounds(handle, type, "parent"), 0);
++	CU_ASSERT_STRING_EQUAL(sepol_type_get_bounds(type), "parent");
++
++	CU_ASSERT_EQUAL(sepol_type_set_bounds(handle, type, NULL), 0);
++	CU_ASSERT_PTR_NULL(sepol_type_get_bounds(type));
++
++	sepol_type_free(type);
++}
++
++static void test_type_get_subtypes_empty(void)
++{
++	sepol_type_t *type;
++	CU_ASSERT_EQUAL_FATAL(sepol_type_create(handle, &type), 0);
++
++	const char **subtypes;
++	uint32_t nsub;
++	CU_ASSERT_EQUAL(sepol_type_get_subtypes(handle, type, &subtypes, &nsub),
++			0);
++	CU_ASSERT_EQUAL(nsub, 0);
++	CU_ASSERT_PTR_NULL(subtypes);
++
++	sepol_type_free(type);
++}
++
++static void test_type_del_subtype_no_skip(void)
++{
++	sepol_type_t *type;
++	CU_ASSERT_EQUAL_FATAL(sepol_type_create(handle, &type), 0);
++
++	CU_ASSERT_EQUAL(sepol_type_add_subtype(handle, type, "dup"), 0);
++	CU_ASSERT_EQUAL(sepol_type_add_subtype(handle, type, "other"), 0);
++
++	CU_ASSERT_EQUAL(sepol_type_del_subtype(handle, type, "dup"), 0);
++	CU_ASSERT_FALSE(sepol_type_has_subtype(type, "dup"));
++	CU_ASSERT_TRUE(sepol_type_has_subtype(type, "other"));
++
++	const char **subtypes;
++	uint32_t nsub;
++	CU_ASSERT_EQUAL(sepol_type_get_subtypes(handle, type, &subtypes, &nsub),
++			0);
++	CU_ASSERT_EQUAL(nsub, 1);
++	CU_ASSERT_STRING_EQUAL(subtypes[0], "other");
++	free(subtypes);
++
++	sepol_type_free(type);
++}
++
++static void test_type_clone(void)
++{
++	sepol_type_t *type;
++	CU_ASSERT_EQUAL_FATAL(sepol_type_create(handle, &type), 0);
++
++	CU_ASSERT_EQUAL(sepol_type_set_name(handle, type, "mytype"), 0);
++	CU_ASSERT_EQUAL(sepol_type_add_subtype(handle, type, "sub1"), 0);
++	CU_ASSERT_EQUAL(sepol_type_add_subtype(handle, type, "sub2"), 0);
++	CU_ASSERT_EQUAL(sepol_type_set_alias_of(handle, type, "primary"), 0);
++	CU_ASSERT_EQUAL(sepol_type_set_bounds(handle, type, "parent"), 0);
++
++	sepol_type_t *clone;
++	CU_ASSERT_EQUAL_FATAL(sepol_type_clone(handle, type, &clone), 0);
++
++	CU_ASSERT_STRING_EQUAL(sepol_type_get_name(type),
++			       sepol_type_get_name(clone));
++	CU_ASSERT_STRING_EQUAL(sepol_type_get_alias_of(type),
++			       sepol_type_get_alias_of(clone));
++	CU_ASSERT_STRING_EQUAL(sepol_type_get_bounds(type),
++			       sepol_type_get_bounds(clone));
++
++	const char **orig_sub, **clone_sub;
++	uint32_t orig_nsub, clone_nsub;
++	CU_ASSERT_EQUAL(sepol_type_get_subtypes(handle, type, &orig_sub,
++						&orig_nsub),
++			0);
++	CU_ASSERT_EQUAL(sepol_type_get_subtypes(handle, clone, &clone_sub,
++						&clone_nsub),
++			0);
++	CU_ASSERT_EQUAL(orig_nsub, clone_nsub);
++	free(orig_sub);
++	free(clone_sub);
++
++	sepol_type_free(clone);
++	sepol_type_free(type);
++}
++
++static void test_role_clone_with_subroles(void)
++{
++	sepol_role_t *role;
++	CU_ASSERT_EQUAL_FATAL(sepol_role_create(handle, &role), 0);
++
++	CU_ASSERT_EQUAL(sepol_role_set_name(handle, role, "myrole"), 0);
++	CU_ASSERT_EQUAL(sepol_role_add_subrole(handle, role, "sub_r1"), 0);
++	CU_ASSERT_EQUAL(sepol_role_add_subrole(handle, role, "sub_r2"), 0);
++
++	sepol_role_t *clone;
++	CU_ASSERT_EQUAL_FATAL(sepol_role_clone(handle, role, &clone), 0);
++
++	CU_ASSERT_STRING_EQUAL(sepol_role_get_name(role),
++			       sepol_role_get_name(clone));
++
++	const char **orig_sub, **clone_sub;
++	uint32_t orig_nsub, clone_nsub;
++	CU_ASSERT_EQUAL(sepol_role_get_subroles(handle, role, &orig_sub,
++						&orig_nsub),
++			0);
++	CU_ASSERT_EQUAL(sepol_role_get_subroles(handle, clone, &clone_sub,
++						&clone_nsub),
++			0);
++	CU_ASSERT_EQUAL(orig_nsub, clone_nsub);
++	CU_ASSERT_EQUAL(orig_nsub, 2);
++	free(orig_sub);
++	free(clone_sub);
++
++	sepol_role_free(clone);
++	sepol_role_free(role);
++}
++
++static void test_constraint_clone_deep(void)
++{
++	sepol_constraint_t *con;
++	CU_ASSERT_EQUAL_FATAL(sepol_constraint_create(handle, &con), 0);
++
++	CU_ASSERT_EQUAL(sepol_constraint_add_perm(handle, con, "read"), 0);
++	CU_ASSERT_EQUAL(sepol_constraint_add_perm(handle, con, "write"), 0);
++
++	sepol_constraint_expr_t *expr;
++	CU_ASSERT_EQUAL_FATAL(sepol_constraint_expr_create(handle, &expr), 0);
++	CU_ASSERT_EQUAL(sepol_constraint_expr_set_type(handle, expr,
++						       SEPOL_CEXPR_TYPE_ATTR),
++			0);
++	CU_ASSERT_EQUAL(sepol_constraint_expr_set_attr(handle, expr,
++						       SEPOL_CEXPR_ATTR_USER),
++			0);
++	CU_ASSERT_EQUAL(sepol_constraint_expr_set_op(handle, expr,
++						     SEPOL_CEXPR_OP_EQ),
++			0);
++	CU_ASSERT_EQUAL(sepol_constraint_insert_expr(handle, con, 0, expr), 0);
++
++	sepol_constraint_t *clone;
++	CU_ASSERT_EQUAL_FATAL(sepol_constraint_clone(handle, con, &clone), 0);
++
++	CU_ASSERT_TRUE(sepol_constraint_has_perm(clone, "read"));
++	CU_ASSERT_TRUE(sepol_constraint_has_perm(clone, "write"));
++
++	const sepol_constraint_expr_t **exprs;
++	uint32_t nexprs;
++	CU_ASSERT_EQUAL(
++		sepol_constraint_get_exprs(handle, clone, &exprs, &nexprs), 0);
++	CU_ASSERT_EQUAL(nexprs, 1);
++	CU_ASSERT_EQUAL(sepol_constraint_expr_get_type(
++				(sepol_constraint_expr_t *)exprs[0]),
++			SEPOL_CEXPR_TYPE_ATTR);
++	CU_ASSERT_TRUE(sepol_constraint_expr_has_attr(
++		(sepol_constraint_expr_t *)exprs[0], SEPOL_CEXPR_ATTR_USER));
++	free(exprs);
++
++	sepol_constraint_free(clone);
++	sepol_constraint_free(con);
++}
++
++/*
++ * sepol_class_del_constraint() must match by pointer identity, not by
++ * deep value equality: two distinct sepol_constraint_t objects that
++ * happen to have identical perms/exprs are legitimate (add_constraint()
++ * never deduplicates by value), so deleting one must never also delete
++ * or otherwise disturb an unrelated, merely value-equal sibling -- doing
++ * so would silently weaken the policy (fewer constraints than the
++ * caller asked to keep) and risks a use-after-free/double-free if the
++ * caller still holds a pointer to that sibling.
++ */
++static void test_constraint_del_uses_identity(void)
++{
++	sepol_class_t *class;
++	CU_ASSERT_EQUAL_FATAL(sepol_class_create(handle, &class), 0);
++	CU_ASSERT_EQUAL(sepol_class_set_name(handle, class, "testcls"), 0);
++
++	/* c1 and c2b are distinct objects with identical content ("read") */
++	sepol_constraint_t *c1;
++	CU_ASSERT_EQUAL_FATAL(sepol_constraint_create(handle, &c1), 0);
++	CU_ASSERT_EQUAL(sepol_constraint_add_perm(handle, c1, "read"), 0);
++	CU_ASSERT_EQUAL(sepol_class_add_constraint(handle, class, c1), 0);
++
++	sepol_constraint_t *c2a;
++	CU_ASSERT_EQUAL_FATAL(sepol_constraint_create(handle, &c2a), 0);
++	CU_ASSERT_EQUAL(sepol_constraint_add_perm(handle, c2a, "write"), 0);
++	CU_ASSERT_EQUAL(sepol_class_add_constraint(handle, class, c2a), 0);
++
++	sepol_constraint_t *c2b;
++	CU_ASSERT_EQUAL_FATAL(sepol_constraint_create(handle, &c2b), 0);
++	CU_ASSERT_EQUAL(sepol_constraint_add_perm(handle, c2b, "write"), 0);
++	CU_ASSERT_EQUAL(sepol_class_add_constraint(handle, class, c2b), 0);
++
++	const sepol_constraint_t **cons;
++	uint32_t ncons;
++	CU_ASSERT_EQUAL(
++		sepol_class_get_constraints(handle, class, &cons, &ncons), 0);
++	CU_ASSERT_EQUAL(ncons, 3);
++	free(cons);
++
++	/* A freshly-created, never-added, but value-equal object must not
++	 * be found (and must not delete anything) purely on content match.
++	 */
++	sepol_constraint_t *not_added;
++	CU_ASSERT_EQUAL_FATAL(sepol_constraint_create(handle, &not_added), 0);
++	CU_ASSERT_EQUAL(sepol_constraint_add_perm(handle, not_added, "read"),
++			0);
++	CU_ASSERT_NOT_EQUAL(
++		sepol_class_del_constraint(handle, class, not_added), 0);
++
++	CU_ASSERT_EQUAL(
++		sepol_class_get_constraints(handle, class, &cons, &ncons), 0);
++	CU_ASSERT_EQUAL(ncons, 3);
++	free(cons);
++
++	/* Deleting c2a (by identity) must remove exactly c2a, leaving its
++	 * value-equal sibling c2b (and unrelated c1) untouched.
++	 */
++	CU_ASSERT_EQUAL(sepol_class_del_constraint(handle, class, c2a), 0);
++
++	CU_ASSERT_EQUAL(
++		sepol_class_get_constraints(handle, class, &cons, &ncons), 0);
++	CU_ASSERT_EQUAL(ncons, 2);
++	int seen_c1 = 0, seen_c2b = 0;
++	for (uint32_t i = 0; i < ncons; i++) {
++		if (cons[i] == c1)
++			seen_c1 = 1;
++		else if (cons[i] == c2b)
++			seen_c2b = 1;
 +	}
-+	return n;
++	CU_ASSERT_TRUE(seen_c1);
++	CU_ASSERT_TRUE(seen_c2b);
++	free(cons);
++
++	/* Delete the two remaining constraints (by identity) */
++	CU_ASSERT_EQUAL(sepol_class_del_constraint(handle, class, c1), 0);
++	CU_ASSERT_EQUAL(sepol_class_del_constraint(handle, class, c2b), 0);
++
++	CU_ASSERT_EQUAL(
++		sepol_class_get_constraints(handle, class, &cons, &ncons), 0);
++	CU_ASSERT_EQUAL(ncons, 0);
++	CU_ASSERT_PTR_NULL(cons);
++
++	sepol_constraint_free(not_added);
++	sepol_class_free(class);
 +}
 +
-+/* ---- Initial SID iterator ---- */
-+
-+struct sepol_isid_iter {
-+	const ocontext_t *cur;
-+	const ocontext_t *last;
-+	int target_platform;
-+	size_t count;
-+};
-+
-+int sepol_isid_iter_create(sepol_handle_t *handle, const sepol_policydb_t *p,
-+			   sepol_isid_iter_t **iter)
++static void test_constraint_clone_null_args(void)
 +{
-+	if (!iter)
-+		return STATUS_ERR;
-+	if (!p) {
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
++	sepol_constraint_t *con = NULL, *con_clone = NULL;
++	CU_ASSERT_EQUAL_FATAL(sepol_constraint_create(handle, &con), 0);
++	CU_ASSERT(sepol_constraint_clone(handle, NULL, &con_clone) != 0);
++	CU_ASSERT_PTR_NULL(con_clone);
++	CU_ASSERT(sepol_constraint_clone(handle, con, NULL) != 0);
++	sepol_constraint_free(con);
 +
-+	sepol_isid_iter_t *tmp = malloc(sizeof(*tmp));
-+	if (!tmp) {
-+		ERR(handle, "out of memory");
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	tmp->cur = p->p.ocontexts[OCON_ISID];
-+	tmp->last = NULL;
-+	tmp->target_platform = p->p.target_platform;
-+
-+	tmp->count = ocon_list_count(tmp->cur);
-+	*iter = tmp;
-+	return STATUS_SUCCESS;
++	sepol_constraint_expr_t *expr = NULL, *expr_clone = NULL;
++	CU_ASSERT_EQUAL_FATAL(sepol_constraint_expr_create(handle, &expr), 0);
++	CU_ASSERT(sepol_constraint_expr_clone(handle, NULL, &expr_clone) != 0);
++	CU_ASSERT_PTR_NULL(expr_clone);
++	CU_ASSERT(sepol_constraint_expr_clone(handle, expr, NULL) != 0);
++	sepol_constraint_expr_free(expr);
 +}
 +
-+void sepol_isid_iter_destroy(sepol_isid_iter_t *iter)
++static void test_type_modify_add_and_modify(void)
 +{
-+	free(iter);
++	sepol_policydb_t *p;
++	CU_ASSERT_EQUAL_FATAL(sepol_policydb_create(&p), 0);
++	/* sepol_type_modify only supports source-format (base/module)
++	 * policydbs; a freshly created policydb defaults to POLICY_KERN. */
++	p->p.policy_type = POLICY_BASE;
++
++	/* Add a new regular type */
++	sepol_type_key_t *key;
++	CU_ASSERT_EQUAL_FATAL(sepol_type_key_create(handle, "member_t", &key),
++			      0);
++
++	sepol_type_t *data;
++	CU_ASSERT_EQUAL_FATAL(sepol_type_create(handle, &data), 0);
++	CU_ASSERT_EQUAL(sepol_type_set_name(handle, data, "member_t"), 0);
++	CU_ASSERT_EQUAL(sepol_type_set_flavor(handle, data, SEPOL_TYPE_TYPE),
++			0);
++	CU_ASSERT_EQUAL(sepol_type_set_flag(handle, data,
++					    SEPOL_TYPE_FLAGS_PERMISSIVE),
++			0);
++
++	CU_ASSERT_EQUAL_FATAL(sepol_type_modify(handle, p, key, data), 0);
++	sepol_type_free(data);
++
++	int exists = 0;
++	CU_ASSERT_EQUAL(sepol_type_exists(handle, p, key, &exists), 0);
++	CU_ASSERT_TRUE(exists);
++
++	sepol_type_t *queried = NULL;
++	CU_ASSERT_EQUAL_FATAL(sepol_type_query(handle, p, key, &queried), 0);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(queried);
++	CU_ASSERT_STRING_EQUAL(sepol_type_get_name(queried), "member_t");
++	CU_ASSERT_EQUAL(sepol_type_get_flavor(queried), SEPOL_TYPE_TYPE);
++	CU_ASSERT_TRUE(
++		sepol_type_has_flag(queried, SEPOL_TYPE_FLAGS_PERMISSIVE));
++	sepol_type_free(queried);
++	sepol_type_key_free(key);
++
++	/* Add an attribute with "member_t" as a member type */
++	sepol_type_key_t *akey;
++	CU_ASSERT_EQUAL_FATAL(sepol_type_key_create(handle, "myattr_t", &akey),
++			      0);
++
++	sepol_type_t *adata;
++	CU_ASSERT_EQUAL_FATAL(sepol_type_create(handle, &adata), 0);
++	CU_ASSERT_EQUAL(sepol_type_set_name(handle, adata, "myattr_t"), 0);
++	CU_ASSERT_EQUAL(sepol_type_set_flavor(handle, adata, SEPOL_TYPE_ATTRIB),
++			0);
++	CU_ASSERT_EQUAL(sepol_type_add_subtype(handle, adata, "member_t"), 0);
++
++	CU_ASSERT_EQUAL_FATAL(sepol_type_modify(handle, p, akey, adata), 0);
++	sepol_type_free(adata);
++
++	sepol_type_t *aqueried = NULL;
++	CU_ASSERT_EQUAL_FATAL(sepol_type_query(handle, p, akey, &aqueried), 0);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(aqueried);
++	CU_ASSERT_EQUAL(sepol_type_get_flavor(aqueried), SEPOL_TYPE_ATTRIB);
++
++	const char **subtypes;
++	uint32_t nsub;
++	CU_ASSERT_EQUAL(
++		sepol_type_get_subtypes(handle, aqueried, &subtypes, &nsub), 0);
++	CU_ASSERT_EQUAL(nsub, 1);
++	if (nsub == 1)
++		CU_ASSERT_STRING_EQUAL(subtypes[0], "member_t");
++	free(subtypes);
++	sepol_type_free(aqueried);
++
++	/* Modifying the attribute replaces its membership entirely */
++	sepol_type_t *adata2;
++	CU_ASSERT_EQUAL_FATAL(sepol_type_create(handle, &adata2), 0);
++	CU_ASSERT_EQUAL(sepol_type_set_name(handle, adata2, "myattr_t"), 0);
++	CU_ASSERT_EQUAL(
++		sepol_type_set_flavor(handle, adata2, SEPOL_TYPE_ATTRIB), 0);
++
++	CU_ASSERT_EQUAL_FATAL(sepol_type_modify(handle, p, akey, adata2), 0);
++	sepol_type_free(adata2);
++
++	sepol_type_t *aqueried2 = NULL;
++	CU_ASSERT_EQUAL_FATAL(sepol_type_query(handle, p, akey, &aqueried2), 0);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(aqueried2);
++	CU_ASSERT_EQUAL(sepol_type_get_subtypes(handle, aqueried2, &subtypes,
++						&nsub),
++			0);
++	CU_ASSERT_EQUAL(nsub, 0);
++	CU_ASSERT_PTR_NULL(subtypes);
++	sepol_type_free(aqueried2);
++	sepol_type_key_free(akey);
++
++	/* Aliases are not supported */
++	sepol_type_key_t *alkey;
++	CU_ASSERT_EQUAL_FATAL(sepol_type_key_create(handle, "alias_t", &alkey),
++			      0);
++	sepol_type_t *aldata;
++	CU_ASSERT_EQUAL_FATAL(sepol_type_create(handle, &aldata), 0);
++	CU_ASSERT_EQUAL(sepol_type_set_name(handle, aldata, "alias_t"), 0);
++	CU_ASSERT_EQUAL(sepol_type_set_flavor(handle, aldata, SEPOL_TYPE_ALIAS),
++			0);
++	CU_ASSERT(sepol_type_modify(handle, p, alkey, aldata) != 0);
++	sepol_type_free(aldata);
++	sepol_type_key_free(alkey);
++
++	sepol_policydb_free(p);
 +}
 +
-+size_t sepol_isid_iter_get_count(const sepol_isid_iter_t *iter)
++
++static void test_type_modify_registers_declared_survives_expand(void)
 +{
-+	if (!iter)
-+		return 0;
-+	return iter->count;
++	sepol_policydb_t spdb;
++	policydb_t expanded;
++	sepol_type_t *type = NULL;
++	sepol_type_key_t *key = NULL;
++	scope_datum_t *scope;
++	type_datum_t *tdatum;
++	avrule_decl_t *decl;
++	const char *tname = "api_added_t";
++	uint32_t expect_decl = 1;
++	char filename[PATH_MAX];
++
++	memset(&spdb, 0, sizeof(spdb));
++	CU_ASSERT_EQUAL_FATAL(policydb_init(&spdb.p), 0);
++	spdb.p.policy_type = POLICY_BASE;
++	spdb.p.policyvers = MOD_POLICYDB_VERSION_MAX;
++	spdb.p.mls = mls;
++
++	CU_ASSERT(snprintf(filename, PATH_MAX, "policies/test-iter/%s%s",
++			   "iter.conf", mls ? ".mls" : ".std") > 0);
++	CU_ASSERT_EQUAL_FATAL(read_source_policy(&spdb.p, filename,
++						 "test-records"),
++			      0);
++
++	if (spdb.p.global && spdb.p.global->branch_list)
++		expect_decl = spdb.p.global->branch_list->decl_id;
++
++	CU_ASSERT_EQUAL_FATAL(sepol_type_create(handle, &type), 0);
++	CU_ASSERT_EQUAL_FATAL(sepol_type_set_name(handle, type, tname), 0);
++	CU_ASSERT_EQUAL_FATAL(
++		sepol_type_set_flavor(handle, type, SEPOL_TYPE_TYPE), 0);
++	CU_ASSERT_EQUAL_FATAL(sepol_type_key_create(handle, tname, &key), 0);
++	CU_ASSERT_EQUAL_FATAL(sepol_type_modify(handle, &spdb, key, type), 0);
++
++	scope = hashtab_search(spdb.p.scope[SYM_TYPES].table, tname);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(scope);
++	CU_ASSERT_EQUAL(scope->scope, SCOPE_DECL);
++	CU_ASSERT_EQUAL(scope->decl_ids_len, 1);
++	CU_ASSERT_EQUAL(scope->decl_ids[0], expect_decl);
++
++	tdatum = hashtab_search(spdb.p.p_types.table, tname);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(tdatum);
++
++	decl = NULL;
++	if (spdb.p.decl_val_to_struct && expect_decl >= 1)
++		decl = spdb.p.decl_val_to_struct[expect_decl - 1];
++	if (!decl && spdb.p.global && spdb.p.global->branch_list &&
++	    spdb.p.global->branch_list->decl_id == expect_decl)
++		decl = spdb.p.global->branch_list;
++	CU_ASSERT_PTR_NOT_NULL_FATAL(decl);
++	CU_ASSERT_TRUE(ebitmap_get_bit(&decl->declared.scope[SYM_TYPES],
++				       tdatum->s.value - 1));
++
++	CU_ASSERT_EQUAL_FATAL(policydb_init(&expanded), 0);
++	CU_ASSERT_EQUAL_FATAL(link_modules(NULL, &spdb.p, NULL, 0, 0), 0);
++	CU_ASSERT_EQUAL_FATAL(expand_module(NULL, &spdb.p, &expanded, 0, 0),
++			      0);
++	CU_ASSERT_PTR_NOT_NULL(
++		hashtab_search(expanded.p_types.table, tname));
++
++	policydb_destroy(&expanded);
++	policydb_destroy(&spdb.p);
++	sepol_type_key_free(key);
++	sepol_type_free(type);
 +}
 +
-+int sepol_isid_iter_next(sepol_handle_t *handle __attribute__((unused)),
-+			 sepol_isid_iter_t *iter, uint32_t *sid, int *has_next)
++static void test_type_modify_rejects_kernel_maps(void)
 +{
-+	if (!iter || !sid || !has_next)
-+		return STATUS_ERR;
++	/* `policy` has already been through expand_module(), which builds
++	 * the kernel-format attr_type_map/type_attr_map cross-reference
++	 * tables; sepol_type_modify must refuse to mutate it. */
++	sepol_type_key_t *key;
++	CU_ASSERT_EQUAL_FATAL(sepol_type_key_create(handle, "some_new_t", &key),
++			      0);
 +
-+	if (!iter->cur) {
-+		iter->last = NULL;
-+		*has_next = 0;
-+		return STATUS_SUCCESS;
-+	}
++	sepol_type_t *data;
++	CU_ASSERT_EQUAL_FATAL(sepol_type_create(handle, &data), 0);
++	CU_ASSERT_EQUAL(sepol_type_set_name(handle, data, "some_new_t"), 0);
++	CU_ASSERT_EQUAL(sepol_type_set_flavor(handle, data, SEPOL_TYPE_TYPE),
++			0);
 +
-+	iter->last = iter->cur;
-+	*sid = iter->cur->sid[0];
-+	*has_next = 1;
-+	iter->cur = iter->cur->next;
++	CU_ASSERT(sepol_type_modify(handle, policy, key, data) != 0);
 +
-+	return STATUS_SUCCESS;
++	sepol_type_free(data);
++	sepol_type_key_free(key);
 +}
 +
-+DEFINE_OCON_CONTEXT_GETTERS(sepol_isid_iter_get, sepol_isid_iter_t, 0)
-+
-+const char *sepol_isid_iter_get_name(const sepol_isid_iter_t *iter)
++static int context_check(const char *user, const char *role, const char *type,
++			 const char *mls_level)
 +{
-+	uint32_t sid;
++	sepol_context_t *con;
++	int ret;
 +
-+	if (!iter || !iter->last)
-+		return NULL;
++	CU_ASSERT_EQUAL_FATAL(sepol_context_create(handle, &con), 0);
++	CU_ASSERT_EQUAL(sepol_context_set_user(handle, con, user), 0);
++	CU_ASSERT_EQUAL(sepol_context_set_role(handle, con, role), 0);
++	CU_ASSERT_EQUAL(sepol_context_set_type(handle, con, type), 0);
++	if (mls_level)
++		CU_ASSERT_EQUAL(sepol_context_set_mls(handle, con, mls_level),
++				0);
 +
-+	sid = iter->last->sid[0];
-+
-+	if (iter->target_platform == SEPOL_TARGET_XEN) {
-+		if (sid < XEN_SID_SZ)
-+			return xen_sid_to_str[sid];
-+		return NULL;
-+	}
-+
-+	if (sid < SELINUX_SID_SZ)
-+		return selinux_sid_to_str[sid];
-+	return NULL;
++	ret = sepol_context_check(handle, policy, con);
++	sepol_context_free(con);
++	return ret;
 +}
 +
-+/* ---- fs_use iterator ---- */
-+
-+struct sepol_fsuse_iter {
-+	const ocontext_t *cur;
-+	const ocontext_t *last;
-+	size_t count;
-+};
-+
-+int sepol_fsuse_iter_create(sepol_handle_t *handle, const sepol_policydb_t *p,
-+			    sepol_fsuse_iter_t **iter)
++static void test_user_modify_preserves_existing_on_validation_failure(void)
 +{
-+	if (!iter)
-+		return STATUS_ERR;
-+	if (!p) {
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	if (p->p.target_platform == SEPOL_TARGET_XEN) {
-+		ERR(handle, "fsuse requires a SELinux policy");
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	sepol_fsuse_iter_t *tmp = malloc(sizeof(*tmp));
-+	if (!tmp) {
-+		ERR(handle, "out of memory");
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	tmp->cur = p->p.ocontexts[OCON_FSUSE];
-+	tmp->last = NULL;
-+
-+	tmp->count = ocon_list_count(tmp->cur);
-+	*iter = tmp;
-+	return STATUS_SUCCESS;
-+}
-+
-+void sepol_fsuse_iter_destroy(sepol_fsuse_iter_t *iter)
-+{
-+	free(iter);
-+}
-+
-+size_t sepol_fsuse_iter_get_count(const sepol_fsuse_iter_t *iter)
-+{
-+	if (!iter)
-+		return 0;
-+	return iter->count;
-+}
-+
-+int sepol_fsuse_iter_next(sepol_handle_t *handle __attribute__((unused)),
-+			  sepol_fsuse_iter_t *iter, const char **name,
-+			  uint32_t *behavior)
-+{
-+	if (!iter || !name || !behavior)
-+		return STATUS_ERR;
-+
-+	if (!iter->cur) {
-+		iter->last = NULL;
-+		*name = NULL;
-+		*behavior = 0;
-+		return STATUS_SUCCESS;
-+	}
-+
-+	iter->last = iter->cur;
-+	*name = iter->cur->u.name;
-+	*behavior = iter->cur->v.behavior;
-+	iter->cur = iter->cur->next;
-+
-+	return STATUS_SUCCESS;
-+}
-+
-+DEFINE_OCON_CONTEXT_GETTERS(sepol_fsuse_iter_get, sepol_fsuse_iter_t, 0)
-+
-+/* ---- genfscon iterator ---- */
-+
-+struct sepol_genfscon_iter {
-+	const genfs_t *cur_genfs;
-+	const ocontext_t *cur_ocon;
-+	const ocontext_t *last;
-+	size_t count;
-+};
-+
-+int sepol_genfscon_iter_create(sepol_handle_t *handle,
-+			       const sepol_policydb_t *p,
-+			       sepol_genfscon_iter_t **iter)
-+{
-+	if (!iter)
-+		return STATUS_ERR;
-+	if (!p) {
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	sepol_genfscon_iter_t *tmp = malloc(sizeof(*tmp));
-+	if (!tmp) {
-+		ERR(handle, "out of memory");
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	tmp->cur_genfs = p->p.genfs;
-+	while (tmp->cur_genfs && !tmp->cur_genfs->head)
-+		tmp->cur_genfs = tmp->cur_genfs->next;
-+	tmp->cur_ocon = tmp->cur_genfs ? tmp->cur_genfs->head : NULL;
-+	tmp->last = NULL;
-+
-+	tmp->count = genfscon_list_count(p->p.genfs);
-+	*iter = tmp;
-+	return STATUS_SUCCESS;
-+}
-+
-+void sepol_genfscon_iter_destroy(sepol_genfscon_iter_t *iter)
-+{
-+	free(iter);
-+}
-+
-+size_t sepol_genfscon_iter_get_count(const sepol_genfscon_iter_t *iter)
-+{
-+	if (!iter)
-+		return 0;
-+	return iter->count;
-+}
-+
-+int sepol_genfscon_iter_next(sepol_handle_t *handle __attribute__((unused)),
-+			     sepol_genfscon_iter_t *iter, const char **fstype,
-+			     const char **path, uint32_t *sclass)
-+{
-+	if (!iter || !fstype || !path || !sclass)
-+		return STATUS_ERR;
-+
-+	if (!iter->cur_ocon) {
-+		iter->last = NULL;
-+		*fstype = NULL;
-+		*path = NULL;
-+		*sclass = 0;
-+		return STATUS_SUCCESS;
-+	}
-+
-+	iter->last = iter->cur_ocon;
-+	*fstype = iter->cur_genfs->fstype;
-+	*path = iter->cur_ocon->u.name;
-+	*sclass = iter->cur_ocon->v.sclass;
-+
-+	iter->cur_ocon = iter->cur_ocon->next;
-+	if (!iter->cur_ocon) {
-+		iter->cur_genfs = iter->cur_genfs->next;
-+		while (iter->cur_genfs && !iter->cur_genfs->head)
-+			iter->cur_genfs = iter->cur_genfs->next;
-+		if (iter->cur_genfs)
-+			iter->cur_ocon = iter->cur_genfs->head;
-+	}
-+
-+	return STATUS_SUCCESS;
-+}
-+
-+DEFINE_OCON_CONTEXT_GETTERS(sepol_genfscon_iter_get, sepol_genfscon_iter_t, 0)
-+
-+/* ---- Xen pirqcon iterator ---- */
-+
-+struct sepol_pirqcon_iter {
-+	const ocontext_t *cur;
-+	const ocontext_t *last;
-+	size_t count;
-+};
-+
-+int sepol_pirqcon_iter_create(sepol_handle_t *handle, const sepol_policydb_t *p,
-+			      sepol_pirqcon_iter_t **iter)
-+{
-+	if (!iter)
-+		return STATUS_ERR;
-+	if (!p) {
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	if (p->p.target_platform != SEPOL_TARGET_XEN) {
-+		ERR(handle, "pirqcon requires a Xen policy");
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	sepol_pirqcon_iter_t *tmp = malloc(sizeof(*tmp));
-+	if (!tmp) {
-+		ERR(handle, "out of memory");
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	tmp->cur = p->p.ocontexts[OCON_XEN_PIRQ];
-+	tmp->last = NULL;
-+
-+	tmp->count = ocon_list_count(tmp->cur);
-+	*iter = tmp;
-+	return STATUS_SUCCESS;
-+}
-+
-+void sepol_pirqcon_iter_destroy(sepol_pirqcon_iter_t *iter)
-+{
-+	free(iter);
-+}
-+
-+size_t sepol_pirqcon_iter_get_count(const sepol_pirqcon_iter_t *iter)
-+{
-+	if (!iter)
-+		return 0;
-+	return iter->count;
-+}
-+
-+int sepol_pirqcon_iter_next(sepol_handle_t *handle __attribute__((unused)),
-+			    sepol_pirqcon_iter_t *iter, uint32_t *irq,
-+			    int *has_next)
-+{
-+	if (!iter || !irq || !has_next)
-+		return STATUS_ERR;
-+
-+	if (!iter->cur) {
-+		iter->last = NULL;
-+		*irq = 0;
-+		*has_next = 0;
-+		return STATUS_SUCCESS;
-+	}
-+
-+	iter->last = iter->cur;
-+	*irq = iter->cur->u.pirq;
-+	iter->cur = iter->cur->next;
-+	*has_next = 1;
-+
-+	return STATUS_SUCCESS;
-+}
-+
-+DEFINE_OCON_CONTEXT_GETTERS(sepol_pirqcon_iter_get, sepol_pirqcon_iter_t, 0)
-+
-+/* ---- Xen iomemcon iterator ---- */
-+
-+struct sepol_iomemcon_iter {
-+	const ocontext_t *cur;
-+	const ocontext_t *last;
-+	size_t count;
-+};
-+
-+int sepol_iomemcon_iter_create(sepol_handle_t *handle,
-+			       const sepol_policydb_t *p,
-+			       sepol_iomemcon_iter_t **iter)
-+{
-+	if (!iter)
-+		return STATUS_ERR;
-+	if (!p) {
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	if (p->p.target_platform != SEPOL_TARGET_XEN) {
-+		ERR(handle, "iomemcon requires a Xen policy");
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	sepol_iomemcon_iter_t *tmp = malloc(sizeof(*tmp));
-+	if (!tmp) {
-+		ERR(handle, "out of memory");
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	tmp->cur = p->p.ocontexts[OCON_XEN_IOMEM];
-+	tmp->last = NULL;
-+
-+	tmp->count = ocon_list_count(tmp->cur);
-+	*iter = tmp;
-+	return STATUS_SUCCESS;
-+}
-+
-+void sepol_iomemcon_iter_destroy(sepol_iomemcon_iter_t *iter)
-+{
-+	free(iter);
-+}
-+
-+size_t sepol_iomemcon_iter_get_count(const sepol_iomemcon_iter_t *iter)
-+{
-+	if (!iter)
-+		return 0;
-+	return iter->count;
-+}
-+
-+int sepol_iomemcon_iter_next(sepol_handle_t *handle __attribute__((unused)),
-+			     sepol_iomemcon_iter_t *iter, uint64_t *low_iomem,
-+			     uint64_t *high_iomem, int *has_next)
-+{
-+	if (!iter || !low_iomem || !high_iomem || !has_next)
-+		return STATUS_ERR;
-+
-+	if (!iter->cur) {
-+		iter->last = NULL;
-+		*low_iomem = 0;
-+		*high_iomem = 0;
-+		*has_next = 0;
-+		return STATUS_SUCCESS;
-+	}
-+
-+	iter->last = iter->cur;
-+	*low_iomem = iter->cur->u.iomem.low_iomem;
-+	*high_iomem = iter->cur->u.iomem.high_iomem;
-+	iter->cur = iter->cur->next;
-+	*has_next = 1;
-+
-+	return STATUS_SUCCESS;
-+}
-+
-+DEFINE_OCON_CONTEXT_GETTERS(sepol_iomemcon_iter_get, sepol_iomemcon_iter_t, 0)
-+
-+/* ---- Xen ioportcon iterator ---- */
-+
-+struct sepol_ioportcon_iter {
-+	const ocontext_t *cur;
-+	const ocontext_t *last;
-+	size_t count;
-+};
-+
-+int sepol_ioportcon_iter_create(sepol_handle_t *handle,
-+				const sepol_policydb_t *p,
-+				sepol_ioportcon_iter_t **iter)
-+{
-+	if (!iter)
-+		return STATUS_ERR;
-+	if (!p) {
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	if (p->p.target_platform != SEPOL_TARGET_XEN) {
-+		ERR(handle, "ioportcon requires a Xen policy");
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	sepol_ioportcon_iter_t *tmp = malloc(sizeof(*tmp));
-+	if (!tmp) {
-+		ERR(handle, "out of memory");
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	tmp->cur = p->p.ocontexts[OCON_XEN_IOPORT];
-+	tmp->last = NULL;
-+
-+	tmp->count = ocon_list_count(tmp->cur);
-+	*iter = tmp;
-+	return STATUS_SUCCESS;
-+}
-+
-+void sepol_ioportcon_iter_destroy(sepol_ioportcon_iter_t *iter)
-+{
-+	free(iter);
-+}
-+
-+size_t sepol_ioportcon_iter_get_count(const sepol_ioportcon_iter_t *iter)
-+{
-+	if (!iter)
-+		return 0;
-+	return iter->count;
-+}
-+
-+int sepol_ioportcon_iter_next(sepol_handle_t *handle __attribute__((unused)),
-+			      sepol_ioportcon_iter_t *iter,
-+			      uint32_t *low_ioport, uint32_t *high_ioport,
-+			      int *has_next)
-+{
-+	if (!iter || !low_ioport || !high_ioport || !has_next)
-+		return STATUS_ERR;
-+
-+	if (!iter->cur) {
-+		iter->last = NULL;
-+		*low_ioport = 0;
-+		*high_ioport = 0;
-+		*has_next = 0;
-+		return STATUS_SUCCESS;
-+	}
-+
-+	iter->last = iter->cur;
-+	*low_ioport = iter->cur->u.ioport.low_ioport;
-+	*high_ioport = iter->cur->u.ioport.high_ioport;
-+	iter->cur = iter->cur->next;
-+	*has_next = 1;
-+
-+	return STATUS_SUCCESS;
-+}
-+
-+DEFINE_OCON_CONTEXT_GETTERS(sepol_ioportcon_iter_get, sepol_ioportcon_iter_t, 0)
-+
-+/* ---- Xen pcidevicecon iterator ---- */
-+
-+struct sepol_pcidevicecon_iter {
-+	const ocontext_t *cur;
-+	const ocontext_t *last;
-+	size_t count;
-+};
-+
-+int sepol_pcidevicecon_iter_create(sepol_handle_t *handle,
-+				   const sepol_policydb_t *p,
-+				   sepol_pcidevicecon_iter_t **iter)
-+{
-+	if (!iter)
-+		return STATUS_ERR;
-+	if (!p) {
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	if (p->p.target_platform != SEPOL_TARGET_XEN) {
-+		ERR(handle, "pcidevicecon requires a Xen policy");
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	sepol_pcidevicecon_iter_t *tmp = malloc(sizeof(*tmp));
-+	if (!tmp) {
-+		ERR(handle, "out of memory");
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	tmp->cur = p->p.ocontexts[OCON_XEN_PCIDEVICE];
-+	tmp->last = NULL;
-+
-+	tmp->count = ocon_list_count(tmp->cur);
-+	*iter = tmp;
-+	return STATUS_SUCCESS;
-+}
-+
-+void sepol_pcidevicecon_iter_destroy(sepol_pcidevicecon_iter_t *iter)
-+{
-+	free(iter);
-+}
-+
-+size_t sepol_pcidevicecon_iter_get_count(const sepol_pcidevicecon_iter_t *iter)
-+{
-+	if (!iter)
-+		return 0;
-+	return iter->count;
-+}
-+
-+int sepol_pcidevicecon_iter_next(sepol_handle_t *handle __attribute__((unused)),
-+				 sepol_pcidevicecon_iter_t *iter,
-+				 uint32_t *device, int *has_next)
-+{
-+	if (!iter || !device || !has_next)
-+		return STATUS_ERR;
-+
-+	if (!iter->cur) {
-+		iter->last = NULL;
-+		*device = 0;
-+		*has_next = 0;
-+		return STATUS_SUCCESS;
-+	}
-+
-+	iter->last = iter->cur;
-+	*device = iter->cur->u.device;
-+	iter->cur = iter->cur->next;
-+	*has_next = 1;
-+
-+	return STATUS_SUCCESS;
-+}
-+
-+DEFINE_OCON_CONTEXT_GETTERS(sepol_pcidevicecon_iter_get,
-+			    sepol_pcidevicecon_iter_t, 0)
-+
-+/* ---- Xen devicetreecon iterator ---- */
-+
-+struct sepol_devicetreecon_iter {
-+	const ocontext_t *cur;
-+	const ocontext_t *last;
-+	size_t count;
-+};
-+
-+int sepol_devicetreecon_iter_create(sepol_handle_t *handle,
-+				    const sepol_policydb_t *p,
-+				    sepol_devicetreecon_iter_t **iter)
-+{
-+	if (!iter)
-+		return STATUS_ERR;
-+	if (!p) {
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	if (p->p.target_platform != SEPOL_TARGET_XEN) {
-+		ERR(handle, "devicetreecon requires a Xen policy");
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	sepol_devicetreecon_iter_t *tmp = malloc(sizeof(*tmp));
-+	if (!tmp) {
-+		ERR(handle, "out of memory");
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	tmp->cur = p->p.ocontexts[OCON_XEN_DEVICETREE];
-+	tmp->last = NULL;
-+
-+	tmp->count = ocon_list_count(tmp->cur);
-+	*iter = tmp;
-+	return STATUS_SUCCESS;
-+}
-+
-+void sepol_devicetreecon_iter_destroy(sepol_devicetreecon_iter_t *iter)
-+{
-+	free(iter);
-+}
-+
-+size_t sepol_devicetreecon_iter_get_count(const sepol_devicetreecon_iter_t *iter)
-+{
-+	if (!iter)
-+		return 0;
-+	return iter->count;
-+}
-+
-+int sepol_devicetreecon_iter_next(sepol_handle_t *handle
-+				  __attribute__((unused)),
-+				  sepol_devicetreecon_iter_t *iter,
-+				  const char **path)
-+{
-+	if (!iter || !path)
-+		return STATUS_ERR;
-+
-+	if (!iter->cur) {
-+		iter->last = NULL;
-+		*path = NULL;
-+		return STATUS_SUCCESS;
++	sepol_user_key_t *key;
++	CU_ASSERT_EQUAL_FATAL(sepol_user_key_create(handle, "USER1", &key), 0);
++
++	sepol_user_t *orig = NULL;
++	CU_ASSERT_EQUAL_FATAL(sepol_user_query(handle, policy, key, &orig), 0);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(orig);
++
++	const char **orig_roles = NULL;
++	unsigned int orig_num_roles = 0;
++	CU_ASSERT_EQUAL_FATAL(sepol_user_get_roles(handle, orig, &orig_roles,
++						   &orig_num_roles),
++			      0);
++	CU_ASSERT_EQUAL(orig_num_roles, 1);
++
++	sepol_user_t *broken;
++	CU_ASSERT_EQUAL_FATAL(sepol_user_clone(handle, orig, &broken), 0);
++	CU_ASSERT_EQUAL(sepol_user_add_role(handle, broken, "NO_SUCH_ROLE"), 0);
++
++	/* Modification must fail, and -- unlike the pre-fix behavior, which
++	 * destroyed/reinitialized the user_datum before validating role
++	 * names -- must leave the existing user completely untouched. */
++	CU_ASSERT(sepol_user_modify(handle, policy, key, broken) != 0);
++	sepol_user_free(broken);
++
++	sepol_user_t *after = NULL;
++	CU_ASSERT_EQUAL_FATAL(sepol_user_query(handle, policy, key, &after), 0);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(after);
++
++	const char **after_roles = NULL;
++	unsigned int after_num_roles = 0;
++	CU_ASSERT_EQUAL_FATAL(sepol_user_get_roles(handle, after, &after_roles,
++						   &after_num_roles),
++			      0);
++	CU_ASSERT_EQUAL(after_num_roles, orig_num_roles);
++	if (after_num_roles == orig_num_roles && orig_num_roles > 0)
++		CU_ASSERT_STRING_EQUAL(after_roles[0], orig_roles[0]);
++
++	const char *orig_mlslevel = sepol_user_get_mlslevel(orig);
++	const char *after_mlslevel = sepol_user_get_mlslevel(after);
++	if (orig_mlslevel) {
++		CU_ASSERT_STRING_EQUAL(after_mlslevel, orig_mlslevel);
++	} else {
++		CU_ASSERT_PTR_NULL(after_mlslevel);
 +	}
 +
-+	iter->last = iter->cur;
-+	*path = iter->cur->u.name;
-+	iter->cur = iter->cur->next;
++	/* USER1's role cache must still validate exactly as before. */
++	CU_ASSERT_EQUAL(context_check("USER1", "ROLE1", "TYPE1", orig_mlslevel),
++			0);
 +
-+	return STATUS_SUCCESS;
++	free(orig_roles);
++	free(after_roles);
++	sepol_user_free(orig);
++	sepol_user_free(after);
++	sepol_user_key_free(key);
 +}
 +
-+DEFINE_OCON_CONTEXT_GETTERS(sepol_devicetreecon_iter_get,
-+			    sepol_devicetreecon_iter_t, 0)
-+
-+/* ---- portcon iterator ---- */
-+
-+struct sepol_portcon_iter {
-+	const ocontext_t *cur;
-+	const ocontext_t *last;
-+	size_t count;
-+};
-+
-+int sepol_portcon_iter_create(sepol_handle_t *handle, const sepol_policydb_t *p,
-+			      sepol_portcon_iter_t **iter)
++static void test_user_modify_rebuilds_role_cache(void)
 +{
-+	if (!iter)
-+		return STATUS_ERR;
-+	if (!p) {
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
++	sepol_user_key_t *key;
++	CU_ASSERT_EQUAL_FATAL(sepol_user_key_create(handle, "USER1", &key), 0);
 +
-+	if (p->p.target_platform == SEPOL_TARGET_XEN) {
-+		ERR(handle, "portcon requires a SELinux policy");
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
++	sepol_user_t *orig = NULL;
++	CU_ASSERT_EQUAL_FATAL(sepol_user_query(handle, policy, key, &orig), 0);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(orig);
 +
-+	sepol_portcon_iter_t *tmp = malloc(sizeof(*tmp));
-+	if (!tmp) {
-+		ERR(handle, "out of memory");
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
++	const char *mls_level = sepol_user_get_mlslevel(orig);
 +
-+	tmp->cur = p->p.ocontexts[OCON_PORT];
-+	tmp->last = NULL;
++	/* Baseline: USER1 is only authorized for ROLE1/TYPE1 before the
++	 * modify below. */
++	CU_ASSERT_EQUAL(context_check("USER1", "ROLE1", "TYPE1", mls_level), 0);
++	CU_ASSERT(context_check("USER1", "ROLE2", "TYPE2", mls_level) != 0);
 +
-+	tmp->count = ocon_list_count(tmp->cur);
-+	*iter = tmp;
-+	return STATUS_SUCCESS;
++	sepol_user_t *modified;
++	CU_ASSERT_EQUAL_FATAL(sepol_user_clone(handle, orig, &modified), 0);
++
++	const char *new_roles[] = { "ROLE2" };
++	CU_ASSERT_EQUAL(sepol_user_set_roles(handle, modified, new_roles, 1),
++			0);
++
++	CU_ASSERT_EQUAL_FATAL(sepol_user_modify(handle, policy, key, modified),
++			      0);
++	sepol_user_free(modified);
++
++	/*
++	 * After modifying an *existing* user, the expanded role cache used
++	 * by sepol_context_check()/context_is_valid() must reflect the new
++	 * role set -- not the empty cache left behind by
++	 * user_datum_init(), and not the stale pre-modify cache.
++	 */
++	CU_ASSERT_EQUAL(context_check("USER1", "ROLE2", "TYPE2", mls_level), 0);
++	CU_ASSERT(context_check("USER1", "ROLE1", "TYPE1", mls_level) != 0);
++
++	/* Restore USER1 to its original role set: this suite's `policy`
++	 * fixture is shared across all tests in this file. */
++	CU_ASSERT_EQUAL_FATAL(sepol_user_modify(handle, policy, key, orig), 0);
++	CU_ASSERT_EQUAL(context_check("USER1", "ROLE1", "TYPE1", mls_level), 0);
++
++	sepol_user_free(orig);
++	sepol_user_key_free(key);
 +}
 +
-+void sepol_portcon_iter_destroy(sepol_portcon_iter_t *iter)
++static void test_user_clone_unnamed(void)
 +{
-+	free(iter);
++	sepol_user_t *user;
++	CU_ASSERT_EQUAL_FATAL(sepol_user_create(handle, &user), 0);
++
++	/* A freshly created user has no name yet; cloning it must fail
++	 * cleanly instead of calling strdup(NULL). */
++	sepol_user_t *cloned = NULL;
++	CU_ASSERT(sepol_user_clone(handle, user, &cloned) != 0);
++	CU_ASSERT_PTR_NULL(cloned);
++
++	sepol_user_free(user);
 +}
 +
-+size_t sepol_portcon_iter_get_count(const sepol_portcon_iter_t *iter)
++static void test_bool_clone_unnamed(void)
 +{
-+	if (!iter)
-+		return 0;
-+	return iter->count;
++	sepol_bool_t *boolean;
++	CU_ASSERT_EQUAL_FATAL(sepol_bool_create(handle, &boolean), 0);
++
++	/* A freshly created boolean has no name yet; cloning it must fail
++	 * cleanly instead of calling strdup(NULL). */
++	sepol_bool_t *cloned = NULL;
++	CU_ASSERT(sepol_bool_clone(handle, boolean, &cloned) != 0);
++	CU_ASSERT_PTR_NULL(cloned);
++
++	sepol_bool_free(boolean);
 +}
 +
-+int sepol_portcon_iter_next(sepol_handle_t *handle __attribute__((unused)),
-+			    sepol_portcon_iter_t *iter, uint8_t *protocol,
-+			    uint16_t *low_port, uint16_t *high_port,
-+			    int *has_next)
++static void test_class_exists_query_key_compare(void)
 +{
-+	if (!iter || !protocol || !low_port || !high_port || !has_next)
-+		return STATUS_ERR;
++	sepol_class_key_t *key;
++	CU_ASSERT_EQUAL_FATAL(sepol_class_key_create(handle, "CLASS1", &key),
++			      0);
 +
-+	if (!iter->cur) {
-+		iter->last = NULL;
-+		*protocol = 0;
-+		*low_port = 0;
-+		*high_port = 0;
-+		*has_next = 0;
-+		return STATUS_SUCCESS;
-+	}
++	const char *keyname = NULL;
++	sepol_class_key_unpack(key, &keyname);
++	CU_ASSERT_STRING_EQUAL(keyname, "CLASS1");
 +
-+	iter->last = iter->cur;
-+	*protocol = iter->cur->u.port.protocol;
-+	*low_port = iter->cur->u.port.low_port;
-+	*high_port = iter->cur->u.port.high_port;
-+	iter->cur = iter->cur->next;
-+	*has_next = 1;
++	int exists = 0;
++	CU_ASSERT_EQUAL_FATAL(sepol_class_exists(handle, policy, key, &exists),
++			      0);
++	CU_ASSERT_TRUE(exists);
 +
-+	return STATUS_SUCCESS;
++	sepol_class_t *queried = NULL;
++	CU_ASSERT_EQUAL_FATAL(sepol_class_query(handle, policy, key, &queried),
++			      0);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(queried);
++	CU_ASSERT_STRING_EQUAL(sepol_class_get_name(queried), "CLASS1");
++	CU_ASSERT_EQUAL(sepol_class_compare(queried, key), 0);
++
++	sepol_class_key_t *extracted = NULL;
++	CU_ASSERT_EQUAL_FATAL(
++		sepol_class_key_extract(handle, queried, &extracted), 0);
++	CU_ASSERT_EQUAL(sepol_class_compare(queried, extracted), 0);
++	sepol_class_key_free(extracted);
++
++	sepol_class_t *clone = NULL;
++	CU_ASSERT_EQUAL_FATAL(sepol_class_clone(handle, queried, &clone), 0);
++	CU_ASSERT_EQUAL(sepol_class_compare2(queried, clone), 0);
++	sepol_class_free(clone);
++
++	/* A non-existent key must report exists=0 and query=>NULL, not an
++	 * error, and must not compare equal to CLASS1. */
++	sepol_class_key_t *missing_key;
++	CU_ASSERT_EQUAL_FATAL(sepol_class_key_create(handle, "NO_SUCH_CLASS",
++						     &missing_key),
++			      0);
++
++	exists = 1;
++	CU_ASSERT_EQUAL_FATAL(
++		sepol_class_exists(handle, policy, missing_key, &exists), 0);
++	CU_ASSERT_FALSE(exists);
++
++	sepol_class_t *missing_queried = (void *)0xdeadbeef;
++	CU_ASSERT_EQUAL_FATAL(sepol_class_query(handle, policy, missing_key,
++						&missing_queried),
++			      0);
++	CU_ASSERT_PTR_NULL(missing_queried);
++
++	CU_ASSERT(sepol_class_compare(queried, missing_key) != 0);
++
++	sepol_class_key_free(missing_key);
++	sepol_class_key_free(key);
++	sepol_class_free(queried);
 +}
 +
-+DEFINE_OCON_CONTEXT_GETTERS(sepol_portcon_iter_get, sepol_portcon_iter_t, 0)
-+
-+/* ---- netifcon iterator ---- */
-+
-+struct sepol_netifcon_iter {
-+	const ocontext_t *cur;
-+	const ocontext_t *last;
-+	size_t count;
-+};
-+
-+int sepol_netifcon_iter_create(sepol_handle_t *handle,
-+			       const sepol_policydb_t *p,
-+			       sepol_netifcon_iter_t **iter)
++static void test_class_query_by_value_and_value_to_name(void)
 +{
-+	if (!iter)
-+		return STATUS_ERR;
-+	if (!p) {
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
++	uint32_t value = class_value("CLASS1");
 +
-+	if (p->p.target_platform == SEPOL_TARGET_XEN) {
-+		ERR(handle, "netifcon requires a SELinux policy");
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
++	const char *name = NULL;
++	CU_ASSERT_EQUAL(sepol_class_value_to_name(handle, policy, value, &name),
++			0);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(name);
++	CU_ASSERT_STRING_EQUAL(name, "CLASS1");
 +
-+	sepol_netifcon_iter_t *tmp = malloc(sizeof(*tmp));
-+	if (!tmp) {
-+		ERR(handle, "out of memory");
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
++	sepol_class_t *queried = NULL;
++	CU_ASSERT_EQUAL(
++		sepol_class_query_by_value(handle, policy, value, &queried), 0);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(queried);
++	CU_ASSERT_STRING_EQUAL(sepol_class_get_name(queried), "CLASS1");
++	sepol_class_free(queried);
 +
-+	tmp->cur = p->p.ocontexts[OCON_NETIF];
-+	tmp->last = NULL;
++	/* Out-of-range values: value_to_name is an error; query_by_value
++	 * succeeds and reports "not found" via a NULL response. */
++	name = (void *)0xdeadbeef;
++	CU_ASSERT_NOT_EQUAL(sepol_class_value_to_name(handle, policy, 0, &name),
++			    0);
++	CU_ASSERT_PTR_NULL(name);
++	name = (void *)0xdeadbeef;
++	CU_ASSERT_NOT_EQUAL(sepol_class_value_to_name(handle, policy,
++						      UINT32_MAX, &name),
++			    0);
++	CU_ASSERT_PTR_NULL(name);
 +
-+	tmp->count = ocon_list_count(tmp->cur);
-+	*iter = tmp;
-+	return STATUS_SUCCESS;
++	queried = (void *)0xdeadbeef;
++	CU_ASSERT_EQUAL(sepol_class_query_by_value(handle, policy, 0, &queried),
++			0);
++	CU_ASSERT_PTR_NULL(queried);
++	queried = (void *)0xdeadbeef;
++	CU_ASSERT_EQUAL(sepol_class_query_by_value(handle, policy, UINT32_MAX,
++						   &queried),
++			0);
++	CU_ASSERT_PTR_NULL(queried);
++
++	/* NULL-argument handling */
++	CU_ASSERT_NOT_EQUAL(
++		sepol_class_value_to_name(handle, NULL, value, &name), 0);
++	CU_ASSERT_NOT_EQUAL(
++		sepol_class_value_to_name(handle, policy, value, NULL), 0);
++	CU_ASSERT_NOT_EQUAL(
++		sepol_class_query_by_value(handle, NULL, value, &queried), 0);
++	CU_ASSERT_PTR_NULL(queried);
++	CU_ASSERT_NOT_EQUAL(
++		sepol_class_query_by_value(handle, policy, value, NULL), 0);
 +}
 +
-+void sepol_netifcon_iter_destroy(sepol_netifcon_iter_t *iter)
++static void test_class_set_default_roundtrip(void)
 +{
-+	free(iter);
++	sepol_class_t *cls;
++	CU_ASSERT_EQUAL_FATAL(sepol_class_create(handle, &cls), 0);
++	CU_ASSERT_EQUAL(sepol_class_set_name(handle, cls, "testclass"), 0);
++
++	/* Freshly created class defaults to all-zero defaults. */
++	CU_ASSERT_EQUAL(sepol_class_get_default_user(cls), 0);
++	CU_ASSERT_EQUAL(sepol_class_get_default_role(cls), 0);
++	CU_ASSERT_EQUAL(sepol_class_get_default_type(cls), 0);
++	CU_ASSERT_EQUAL(sepol_class_get_default_range(cls), 0);
++
++	CU_ASSERT_EQUAL(sepol_class_set_default_user(
++				handle, cls, SEPOL_CLASS_DEFAULT_SOURCE),
++			0);
++	CU_ASSERT_EQUAL(sepol_class_get_default_user(cls),
++			SEPOL_CLASS_DEFAULT_SOURCE);
++
++	CU_ASSERT_EQUAL(sepol_class_set_default_role(
++				handle, cls, SEPOL_CLASS_DEFAULT_TARGET),
++			0);
++	CU_ASSERT_EQUAL(sepol_class_get_default_role(cls),
++			SEPOL_CLASS_DEFAULT_TARGET);
++
++	CU_ASSERT_EQUAL(sepol_class_set_default_type(
++				handle, cls, SEPOL_CLASS_DEFAULT_SOURCE),
++			0);
++	CU_ASSERT_EQUAL(sepol_class_get_default_type(cls),
++			SEPOL_CLASS_DEFAULT_SOURCE);
++
++	CU_ASSERT_EQUAL(sepol_class_set_default_range(
++				handle, cls,
++				SEPOL_CLASS_DEFAULT_SOURCE_LOW_HIGH),
++			0);
++	CU_ASSERT_EQUAL(sepol_class_get_default_range(cls),
++			SEPOL_CLASS_DEFAULT_SOURCE_LOW_HIGH);
++
++	sepol_class_free(cls);
 +}
 +
-+size_t sepol_netifcon_iter_get_count(const sepol_netifcon_iter_t *iter)
++static void test_class_has_perm_and_del_perm(void)
 +{
-+	if (!iter)
-+		return 0;
-+	return iter->count;
++	sepol_class_t *cls;
++	CU_ASSERT_EQUAL_FATAL(sepol_class_create(handle, &cls), 0);
++	CU_ASSERT_EQUAL(sepol_class_set_name(handle, cls, "testclass"), 0);
++
++	CU_ASSERT_FALSE(sepol_class_has_perm(cls, "read"));
++	CU_ASSERT_EQUAL(sepol_class_add_perm(handle, cls, "read"), 0);
++	CU_ASSERT_EQUAL(sepol_class_add_perm(handle, cls, "write"), 0);
++	CU_ASSERT_TRUE(sepol_class_has_perm(cls, "read"));
++	CU_ASSERT_TRUE(sepol_class_has_perm(cls, "write"));
++	CU_ASSERT_FALSE(sepol_class_has_perm(cls, "execute"));
++
++	CU_ASSERT_EQUAL(sepol_class_del_perm(handle, cls, "read"), 0);
++	CU_ASSERT_FALSE(sepol_class_has_perm(cls, "read"));
++	CU_ASSERT_TRUE(sepol_class_has_perm(cls, "write"));
++
++	const char **perms;
++	uint32_t nperms;
++	CU_ASSERT_EQUAL_FATAL(
++		sepol_class_get_perms(handle, cls, &perms, &nperms), 0);
++	CU_ASSERT_EQUAL(nperms, 1);
++	if (nperms == 1)
++		CU_ASSERT_STRING_EQUAL(perms[0], "write");
++	free(perms);
++
++	sepol_class_free(cls);
 +}
 +
-+int sepol_netifcon_iter_next(sepol_handle_t *handle __attribute__((unused)),
-+			     sepol_netifcon_iter_t *iter, const char **name)
++static void test_class_validatetrans_roundtrip(void)
 +{
-+	if (!iter || !name)
-+		return STATUS_ERR;
++	sepol_class_t *cls;
++	CU_ASSERT_EQUAL_FATAL(sepol_class_create(handle, &cls), 0);
++	CU_ASSERT_EQUAL(sepol_class_set_name(handle, cls, "testclass"), 0);
 +
-+	if (!iter->cur) {
-+		iter->last = NULL;
-+		*name = NULL;
-+		return STATUS_SUCCESS;
-+	}
++	const sepol_constraint_t **vtrans;
++	uint32_t nvtrans;
++	CU_ASSERT_EQUAL(sepol_class_get_validatetrans(handle, cls, &vtrans,
++						      &nvtrans),
++			0);
++	CU_ASSERT_EQUAL(nvtrans, 0);
++	CU_ASSERT_PTR_NULL(vtrans);
 +
-+	iter->last = iter->cur;
-+	*name = iter->cur->u.name;
-+	iter->cur = iter->cur->next;
++	sepol_constraint_t *vt;
++	CU_ASSERT_EQUAL_FATAL(sepol_constraint_create(handle, &vt), 0);
++	CU_ASSERT_EQUAL(sepol_constraint_add_perm(handle, vt, "transition"), 0);
++	CU_ASSERT_EQUAL(sepol_class_add_validatetrans(handle, cls, vt), 0);
 +
-+	return STATUS_SUCCESS;
++	CU_ASSERT_EQUAL(sepol_class_get_validatetrans(handle, cls, &vtrans,
++						      &nvtrans),
++			0);
++	CU_ASSERT_EQUAL(nvtrans, 1);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(vtrans);
++	CU_ASSERT_TRUE(sepol_constraint_has_perm(vtrans[0], "transition"));
++	free(vtrans);
++
++	/*
++	 * Like sepol_class_add_constraint()/del_constraint(), add_validatetrans()
++	 * takes ownership of `vt` and del_validatetrans() matches by pointer
++	 * identity and frees the internally-stored object itself -- `vt` must
++	 * not be freed again here.
++	 */
++	CU_ASSERT_EQUAL(sepol_class_del_validatetrans(handle, cls, vt), 0);
++	CU_ASSERT_EQUAL(sepol_class_get_validatetrans(handle, cls, &vtrans,
++						      &nvtrans),
++			0);
++	CU_ASSERT_EQUAL(nvtrans, 0);
++	CU_ASSERT_PTR_NULL(vtrans);
++
++	sepol_class_free(cls);
 +}
 +
-+DEFINE_OCON_CONTEXT_GETTERS(sepol_netifcon_iter_get, sepol_netifcon_iter_t, 0)
-+DEFINE_OCON_CONTEXT_GETTERS(sepol_netifcon_iter_get_msg, sepol_netifcon_iter_t,
-+			    1)
-+
-+/* ---- nodecon IPv4 iterator ---- */
-+
-+struct sepol_nodecon_iter {
-+	const ocontext_t *cur;
-+	const ocontext_t *last;
-+	size_t count;
-+};
-+
-+int sepol_nodecon_iter_create(sepol_handle_t *handle, const sepol_policydb_t *p,
-+			      sepol_nodecon_iter_t **iter)
++static void test_constraint_get_perms_del_perm_remove_expr(void)
 +{
-+	if (!iter)
-+		return STATUS_ERR;
-+	if (!p) {
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
++	sepol_constraint_t *con;
++	CU_ASSERT_EQUAL_FATAL(sepol_constraint_create(handle, &con), 0);
 +
-+	if (p->p.target_platform == SEPOL_TARGET_XEN) {
-+		ERR(handle, "nodecon requires a SELinux policy");
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
++	CU_ASSERT_EQUAL(sepol_constraint_add_perm(handle, con, "read"), 0);
++	CU_ASSERT_EQUAL(sepol_constraint_add_perm(handle, con, "write"), 0);
 +
-+	sepol_nodecon_iter_t *tmp = malloc(sizeof(*tmp));
-+	if (!tmp) {
-+		ERR(handle, "out of memory");
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
++	const char **perms;
++	uint32_t nperms;
++	CU_ASSERT_EQUAL_FATAL(
++		sepol_constraint_get_perms(handle, con, &perms, &nperms), 0);
++	CU_ASSERT_EQUAL(nperms, 2);
++	free(perms);
 +
-+	tmp->cur = p->p.ocontexts[OCON_NODE];
-+	tmp->last = NULL;
++	CU_ASSERT_EQUAL(sepol_constraint_del_perm(handle, con, "read"), 0);
++	CU_ASSERT_FALSE(sepol_constraint_has_perm(con, "read"));
++	CU_ASSERT_TRUE(sepol_constraint_has_perm(con, "write"));
 +
-+	tmp->count = ocon_list_count(tmp->cur);
-+	*iter = tmp;
-+	return STATUS_SUCCESS;
++	CU_ASSERT_EQUAL_FATAL(
++		sepol_constraint_get_perms(handle, con, &perms, &nperms), 0);
++	CU_ASSERT_EQUAL(nperms, 1);
++	free(perms);
++
++	sepol_constraint_expr_t *e0, *e1;
++	CU_ASSERT_EQUAL_FATAL(sepol_constraint_expr_create(handle, &e0), 0);
++	CU_ASSERT_EQUAL(sepol_constraint_expr_set_type(handle, e0,
++						       SEPOL_CEXPR_TYPE_ATTR),
++			0);
++	CU_ASSERT_EQUAL_FATAL(sepol_constraint_expr_create(handle, &e1), 0);
++	CU_ASSERT_EQUAL(sepol_constraint_expr_set_type(handle, e1,
++						       SEPOL_CEXPR_TYPE_NOT),
++			0);
++	CU_ASSERT_EQUAL(sepol_constraint_insert_expr(handle, con, 0, e0), 0);
++	CU_ASSERT_EQUAL(sepol_constraint_insert_expr(handle, con, 1, e1), 0);
++
++	const sepol_constraint_expr_t **exprs;
++	uint32_t nexprs;
++	CU_ASSERT_EQUAL_FATAL(
++		sepol_constraint_get_exprs(handle, con, &exprs, &nexprs), 0);
++	CU_ASSERT_EQUAL(nexprs, 2);
++	free(exprs);
++
++	/* Removing index 0 must shift the remaining expr down, not leave a
++	 * gap or remove the wrong one. */
++	CU_ASSERT_EQUAL(sepol_constraint_remove_expr(handle, con, 0), 0);
++	CU_ASSERT_EQUAL_FATAL(
++		sepol_constraint_get_exprs(handle, con, &exprs, &nexprs), 0);
++	CU_ASSERT_EQUAL_FATAL(nexprs, 1);
++	CU_ASSERT_EQUAL(sepol_constraint_expr_get_type(exprs[0]),
++			SEPOL_CEXPR_TYPE_NOT);
++	free(exprs);
++
++	/* Out-of-range index must fail without side effects. */
++	CU_ASSERT(sepol_constraint_remove_expr(handle, con, 5) != 0);
++	CU_ASSERT_EQUAL_FATAL(
++		sepol_constraint_get_exprs(handle, con, &exprs, &nexprs), 0);
++	CU_ASSERT_EQUAL(nexprs, 1);
++	free(exprs);
++
++	sepol_constraint_free(con);
 +}
 +
-+void sepol_nodecon_iter_destroy(sepol_nodecon_iter_t *iter)
++static void test_constraint_expr_names_and_attr_accessors(void)
 +{
-+	free(iter);
++	sepol_constraint_expr_t *expr;
++	CU_ASSERT_EQUAL_FATAL(sepol_constraint_expr_create(handle, &expr), 0);
++	CU_ASSERT_EQUAL(sepol_constraint_expr_set_type(handle, expr,
++						       SEPOL_CEXPR_TYPE_NAMES),
++			0);
++	CU_ASSERT_EQUAL(sepol_constraint_expr_set_op(handle, expr,
++						     SEPOL_CEXPR_OP_EQ),
++			0);
++	CU_ASSERT_EQUAL(sepol_constraint_expr_get_op(expr), SEPOL_CEXPR_OP_EQ);
++
++	CU_ASSERT_FALSE(sepol_constraint_expr_has_name(expr, "TYPE1"));
++	CU_ASSERT_EQUAL(sepol_constraint_expr_add_name(handle, expr, "TYPE1"),
++			0);
++	CU_ASSERT_EQUAL(sepol_constraint_expr_add_name(handle, expr, "TYPE2"),
++			0);
++	CU_ASSERT_TRUE(sepol_constraint_expr_has_name(expr, "TYPE1"));
++	CU_ASSERT_TRUE(sepol_constraint_expr_has_name(expr, "TYPE2"));
++	CU_ASSERT_FALSE(sepol_constraint_expr_has_name(expr, "TYPE3"));
++
++	const char **names;
++	uint32_t nnames;
++	CU_ASSERT_EQUAL_FATAL(sepol_constraint_expr_get_names(handle, expr,
++							      &names, &nnames),
++			      0);
++	CU_ASSERT_EQUAL(nnames, 2);
++	free(names);
++
++	CU_ASSERT_EQUAL(sepol_constraint_expr_del_name(handle, expr, "TYPE1"),
++			0);
++	CU_ASSERT_FALSE(sepol_constraint_expr_has_name(expr, "TYPE1"));
++	CU_ASSERT_TRUE(sepol_constraint_expr_has_name(expr, "TYPE2"));
++
++	/* Attribute bitmask accessors */
++	CU_ASSERT_EQUAL(sepol_constraint_expr_set_attr(handle, expr,
++						       SEPOL_CEXPR_ATTR_TYPE),
++			0);
++	CU_ASSERT_EQUAL(sepol_constraint_expr_set_attr(handle, expr,
++						       SEPOL_CEXPR_ATTR_TARGET),
++			0);
++	CU_ASSERT_TRUE(
++		sepol_constraint_expr_has_attr(expr, SEPOL_CEXPR_ATTR_TYPE));
++	CU_ASSERT_TRUE(
++		sepol_constraint_expr_has_attr(expr, SEPOL_CEXPR_ATTR_TARGET));
++
++	CU_ASSERT_EQUAL(sepol_constraint_expr_unset_attr(
++				handle, expr, SEPOL_CEXPR_ATTR_TARGET),
++			0);
++	CU_ASSERT_TRUE(
++		sepol_constraint_expr_has_attr(expr, SEPOL_CEXPR_ATTR_TYPE));
++	CU_ASSERT_FALSE(
++		sepol_constraint_expr_has_attr(expr, SEPOL_CEXPR_ATTR_TARGET));
++
++	CU_ASSERT_EQUAL(sepol_constraint_expr_clear_attr(handle, expr), 0);
++	CU_ASSERT_FALSE(
++		sepol_constraint_expr_has_attr(expr, SEPOL_CEXPR_ATTR_TYPE));
++
++	sepol_constraint_expr_free(expr);
 +}
 +
-+size_t sepol_nodecon_iter_get_count(const sepol_nodecon_iter_t *iter)
++static void test_role_exists_query_key_compare(void)
 +{
-+	if (!iter)
-+		return 0;
-+	return iter->count;
++	sepol_role_key_t *key;
++	CU_ASSERT_EQUAL_FATAL(sepol_role_key_create(handle, "ROLE1", &key), 0);
++
++	const char *keyname = NULL;
++	sepol_role_key_unpack(key, &keyname);
++	CU_ASSERT_STRING_EQUAL(keyname, "ROLE1");
++
++	int exists = 0;
++	CU_ASSERT_EQUAL_FATAL(sepol_role_exists(handle, policy, key, &exists),
++			      0);
++	CU_ASSERT_TRUE(exists);
++
++	sepol_role_t *queried = NULL;
++	CU_ASSERT_EQUAL_FATAL(sepol_role_query(handle, policy, key, &queried),
++			      0);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(queried);
++	CU_ASSERT_STRING_EQUAL(sepol_role_get_name(queried), "ROLE1");
++	CU_ASSERT_EQUAL(sepol_role_compare(queried, key), 0);
++
++	sepol_role_key_t *extracted = NULL;
++	CU_ASSERT_EQUAL_FATAL(
++		sepol_role_key_extract(handle, queried, &extracted), 0);
++	CU_ASSERT_EQUAL(sepol_role_compare(queried, extracted), 0);
++	sepol_role_key_free(extracted);
++
++	sepol_role_t *clone = NULL;
++	CU_ASSERT_EQUAL_FATAL(sepol_role_clone(handle, queried, &clone), 0);
++	CU_ASSERT_EQUAL(sepol_role_compare2(queried, clone), 0);
++	sepol_role_free(clone);
++
++	sepol_role_key_t *missing_key;
++	CU_ASSERT_EQUAL_FATAL(
++		sepol_role_key_create(handle, "NO_SUCH_ROLE", &missing_key), 0);
++
++	exists = 1;
++	CU_ASSERT_EQUAL_FATAL(
++		sepol_role_exists(handle, policy, missing_key, &exists), 0);
++	CU_ASSERT_FALSE(exists);
++
++	sepol_role_t *missing_queried = (void *)0xdeadbeef;
++	CU_ASSERT_EQUAL_FATAL(sepol_role_query(handle, policy, missing_key,
++					       &missing_queried),
++			      0);
++	CU_ASSERT_PTR_NULL(missing_queried);
++
++	CU_ASSERT(sepol_role_compare(queried, missing_key) != 0);
++
++	sepol_role_key_free(missing_key);
++	sepol_role_key_free(key);
++	sepol_role_free(queried);
 +}
 +
-+int sepol_nodecon_iter_next(sepol_handle_t *handle __attribute__((unused)),
-+			    sepol_nodecon_iter_t *iter, uint32_t *addr,
-+			    uint32_t *mask, int *has_next)
++static void test_role_query_by_value_and_value_to_name(void)
 +{
-+	if (!iter || !addr || !mask || !has_next)
-+		return STATUS_ERR;
++	uint32_t value = role_value("ROLE1");
 +
-+	if (!iter->cur) {
-+		iter->last = NULL;
-+		*addr = 0;
-+		*mask = 0;
-+		*has_next = 0;
-+		return STATUS_SUCCESS;
-+	}
++	const char *name = NULL;
++	CU_ASSERT_EQUAL(sepol_role_value_to_name(handle, policy, value, &name),
++			0);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(name);
++	CU_ASSERT_STRING_EQUAL(name, "ROLE1");
 +
-+	iter->last = iter->cur;
-+	*addr = iter->cur->u.node.addr;
-+	*mask = iter->cur->u.node.mask;
-+	iter->cur = iter->cur->next;
-+	*has_next = 1;
++	sepol_role_t *queried = NULL;
++	CU_ASSERT_EQUAL(
++		sepol_role_query_by_value(handle, policy, value, &queried), 0);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(queried);
++	CU_ASSERT_STRING_EQUAL(sepol_role_get_name(queried), "ROLE1");
++	sepol_role_free(queried);
 +
-+	return STATUS_SUCCESS;
++	/* Out-of-range values: value_to_name is an error; query_by_value
++	 * succeeds and reports "not found" via a NULL response. */
++	name = (void *)0xdeadbeef;
++	CU_ASSERT_NOT_EQUAL(sepol_role_value_to_name(handle, policy, 0, &name),
++			    0);
++	CU_ASSERT_PTR_NULL(name);
++	name = (void *)0xdeadbeef;
++	CU_ASSERT_NOT_EQUAL(
++		sepol_role_value_to_name(handle, policy, UINT32_MAX, &name), 0);
++	CU_ASSERT_PTR_NULL(name);
++
++	queried = (void *)0xdeadbeef;
++	CU_ASSERT_EQUAL(sepol_role_query_by_value(handle, policy, 0, &queried),
++			0);
++	CU_ASSERT_PTR_NULL(queried);
++	queried = (void *)0xdeadbeef;
++	CU_ASSERT_EQUAL(sepol_role_query_by_value(handle, policy, UINT32_MAX,
++						  &queried),
++			0);
++	CU_ASSERT_PTR_NULL(queried);
++
++	/* NULL-argument handling */
++	CU_ASSERT_NOT_EQUAL(
++		sepol_role_value_to_name(handle, NULL, value, &name), 0);
++	CU_ASSERT_NOT_EQUAL(
++		sepol_role_value_to_name(handle, policy, value, NULL), 0);
++	CU_ASSERT_NOT_EQUAL(
++		sepol_role_query_by_value(handle, NULL, value, &queried), 0);
++	CU_ASSERT_PTR_NULL(queried);
++	CU_ASSERT_NOT_EQUAL(
++		sepol_role_query_by_value(handle, policy, value, NULL), 0);
 +}
 +
-+DEFINE_OCON_CONTEXT_GETTERS(sepol_nodecon_iter_get, sepol_nodecon_iter_t, 0)
-+
-+/* ---- nodecon6 IPv6 iterator ---- */
-+
-+struct sepol_nodecon6_iter {
-+	const ocontext_t *cur;
-+	const ocontext_t *last;
-+	size_t count;
-+};
-+
-+int sepol_nodecon6_iter_create(sepol_handle_t *handle,
-+			       const sepol_policydb_t *p,
-+			       sepol_nodecon6_iter_t **iter)
++static void test_role_type_membership(void)
 +{
-+	if (!iter)
-+		return STATUS_ERR;
-+	if (!p) {
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
++	sepol_role_t *role;
++	CU_ASSERT_EQUAL_FATAL(sepol_role_create(handle, &role), 0);
++	CU_ASSERT_EQUAL(sepol_role_set_name(handle, role, "testrole"), 0);
 +
-+	if (p->p.target_platform == SEPOL_TARGET_XEN) {
-+		ERR(handle, "nodecon6 requires a SELinux policy");
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
++	CU_ASSERT_FALSE(sepol_role_has_type(role, "type_a"));
++	CU_ASSERT_EQUAL(sepol_role_add_type(handle, role, "type_a"), 0);
++	CU_ASSERT_EQUAL(sepol_role_add_type(handle, role, "type_b"), 0);
++	CU_ASSERT_TRUE(sepol_role_has_type(role, "type_a"));
++	CU_ASSERT_TRUE(sepol_role_has_type(role, "type_b"));
 +
-+	sepol_nodecon6_iter_t *tmp = malloc(sizeof(*tmp));
-+	if (!tmp) {
-+		ERR(handle, "out of memory");
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
++	const char **types;
++	uint32_t ntypes;
++	CU_ASSERT_EQUAL_FATAL(
++		sepol_role_get_types(handle, role, &types, &ntypes), 0);
++	CU_ASSERT_EQUAL(ntypes, 2);
++	free(types);
 +
-+	tmp->cur = p->p.ocontexts[OCON_NODE6];
-+	tmp->last = NULL;
++	CU_ASSERT_EQUAL(sepol_role_del_type(handle, role, "type_a"), 0);
++	CU_ASSERT_FALSE(sepol_role_has_type(role, "type_a"));
++	CU_ASSERT_TRUE(sepol_role_has_type(role, "type_b"));
 +
-+	tmp->count = ocon_list_count(tmp->cur);
-+	*iter = tmp;
-+	return STATUS_SUCCESS;
++	CU_ASSERT_EQUAL_FATAL(
++		sepol_role_get_types(handle, role, &types, &ntypes), 0);
++	CU_ASSERT_EQUAL(ntypes, 1);
++	if (ntypes == 1)
++		CU_ASSERT_STRING_EQUAL(types[0], "type_b");
++	free(types);
++
++	sepol_role_free(role);
 +}
 +
-+void sepol_nodecon6_iter_destroy(sepol_nodecon6_iter_t *iter)
++static void test_role_bounds_and_flavor(void)
 +{
-+	free(iter);
++	sepol_role_t *role;
++	CU_ASSERT_EQUAL_FATAL(sepol_role_create(handle, &role), 0);
++	CU_ASSERT_EQUAL(sepol_role_set_name(handle, role, "testrole"), 0);
++
++	CU_ASSERT_PTR_NULL(sepol_role_get_bounds(role));
++	CU_ASSERT_EQUAL(sepol_role_set_bounds(handle, role, "parent_role"), 0);
++	CU_ASSERT_STRING_EQUAL(sepol_role_get_bounds(role), "parent_role");
++	CU_ASSERT_EQUAL(sepol_role_set_bounds(handle, role, NULL), 0);
++	CU_ASSERT_PTR_NULL(sepol_role_get_bounds(role));
++
++	CU_ASSERT_EQUAL(sepol_role_get_flavor(role), SEPOL_ROLE_ROLE);
++	CU_ASSERT_EQUAL(sepol_role_set_flavor(handle, role, SEPOL_ROLE_ATTRIB),
++			0);
++	CU_ASSERT_EQUAL(sepol_role_get_flavor(role), SEPOL_ROLE_ATTRIB);
++
++	sepol_role_free(role);
 +}
 +
-+size_t sepol_nodecon6_iter_get_count(const sepol_nodecon6_iter_t *iter)
++static void test_role_del_subrole(void)
 +{
-+	if (!iter)
-+		return 0;
-+	return iter->count;
++	sepol_role_t *role;
++	CU_ASSERT_EQUAL_FATAL(sepol_role_create(handle, &role), 0);
++	CU_ASSERT_EQUAL(sepol_role_set_name(handle, role, "testattr"), 0);
++
++	CU_ASSERT_EQUAL(sepol_role_add_subrole(handle, role, "sub_a"), 0);
++	CU_ASSERT_EQUAL(sepol_role_add_subrole(handle, role, "sub_b"), 0);
++
++	CU_ASSERT_EQUAL(sepol_role_del_subrole(handle, role, "sub_a"), 0);
++
++	const char **subroles;
++	uint32_t nsub;
++	CU_ASSERT_EQUAL_FATAL(
++		sepol_role_get_subroles(handle, role, &subroles, &nsub), 0);
++	CU_ASSERT_EQUAL(nsub, 1);
++	if (nsub == 1)
++		CU_ASSERT_STRING_EQUAL(subroles[0], "sub_b");
++	free(subroles);
++
++	sepol_role_free(role);
 +}
 +
-+int sepol_nodecon6_iter_next(sepol_handle_t *handle __attribute__((unused)),
-+			     sepol_nodecon6_iter_t *iter, const uint32_t **addr,
-+			     const uint32_t **mask)
++static void test_type_key_unpack_extract_and_compare(void)
 +{
-+	if (!iter || !addr || !mask)
-+		return STATUS_ERR;
++	sepol_type_key_t *key;
++	CU_ASSERT_EQUAL_FATAL(sepol_type_key_create(handle, "TYPE1", &key), 0);
 +
-+	if (!iter->cur) {
-+		iter->last = NULL;
-+		*addr = NULL;
-+		*mask = NULL;
-+		return STATUS_SUCCESS;
-+	}
++	const char *keyname = NULL;
++	sepol_type_key_unpack(key, &keyname);
++	CU_ASSERT_STRING_EQUAL(keyname, "TYPE1");
 +
-+	iter->last = iter->cur;
-+	*addr = iter->cur->u.node6.addr;
-+	*mask = iter->cur->u.node6.mask;
-+	iter->cur = iter->cur->next;
++	sepol_type_t *type;
++	CU_ASSERT_EQUAL_FATAL(sepol_type_create(handle, &type), 0);
++	CU_ASSERT_EQUAL(sepol_type_set_name(handle, type, "TYPE1"), 0);
 +
-+	return STATUS_SUCCESS;
++	CU_ASSERT_EQUAL(sepol_type_compare(type, key), 0);
++
++	sepol_type_key_t *extracted = NULL;
++	CU_ASSERT_EQUAL_FATAL(sepol_type_key_extract(handle, type, &extracted),
++			      0);
++	CU_ASSERT_EQUAL(sepol_type_compare(type, extracted), 0);
++	sepol_type_key_free(extracted);
++
++	sepol_type_t *other;
++	CU_ASSERT_EQUAL_FATAL(sepol_type_create(handle, &other), 0);
++	CU_ASSERT_EQUAL(sepol_type_set_name(handle, other, "TYPE2"), 0);
++	CU_ASSERT(sepol_type_compare(other, key) != 0);
++	CU_ASSERT(sepol_type_compare2(type, other) != 0);
++
++	sepol_type_t *clone;
++	CU_ASSERT_EQUAL_FATAL(sepol_type_clone(handle, type, &clone), 0);
++	CU_ASSERT_EQUAL(sepol_type_compare2(type, clone), 0);
++
++	sepol_type_free(clone);
++	sepol_type_free(other);
++	sepol_type_free(type);
++	sepol_type_key_free(key);
 +}
 +
-+DEFINE_OCON_CONTEXT_GETTERS(sepol_nodecon6_iter_get, sepol_nodecon6_iter_t, 0)
-+
-+/* ---- ibpkeycon iterator ---- */
-+
-+struct sepol_ibpkeycon_iter {
-+	const ocontext_t *cur;
-+	const ocontext_t *last;
-+	size_t count;
-+};
-+
-+int sepol_ibpkeycon_iter_create(sepol_handle_t *handle,
-+				const sepol_policydb_t *p,
-+				sepol_ibpkeycon_iter_t **iter)
++static void test_type_query_by_value_and_value_to_name(void)
 +{
-+	if (!iter)
-+		return STATUS_ERR;
-+	if (!p) {
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
++	uint32_t value = type_value("TYPE1");
 +
-+	if (p->p.target_platform == SEPOL_TARGET_XEN) {
-+		ERR(handle, "ibpkeycon requires a SELinux policy");
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
++	const char *name = NULL;
++	CU_ASSERT_EQUAL(sepol_type_value_to_name(handle, policy, value, &name),
++			0);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(name);
++	CU_ASSERT_STRING_EQUAL(name, "TYPE1");
 +
-+	sepol_ibpkeycon_iter_t *tmp = malloc(sizeof(*tmp));
-+	if (!tmp) {
-+		ERR(handle, "out of memory");
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
++	sepol_type_t *queried = NULL;
++	CU_ASSERT_EQUAL(
++		sepol_type_query_by_value(handle, policy, value, &queried), 0);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(queried);
++	CU_ASSERT_STRING_EQUAL(sepol_type_get_name(queried), "TYPE1");
++	sepol_type_free(queried);
 +
-+	tmp->cur = p->p.ocontexts[OCON_IBPKEY];
-+	tmp->last = NULL;
++	/* Out-of-range values: value_to_name is an error; query_by_value
++	 * succeeds and reports "not found" via a NULL response. */
++	name = (void *)0xdeadbeef;
++	CU_ASSERT_NOT_EQUAL(sepol_type_value_to_name(handle, policy, 0, &name),
++			    0);
++	CU_ASSERT_PTR_NULL(name);
++	name = (void *)0xdeadbeef;
++	CU_ASSERT_NOT_EQUAL(
++		sepol_type_value_to_name(handle, policy, UINT32_MAX, &name), 0);
++	CU_ASSERT_PTR_NULL(name);
 +
-+	tmp->count = ocon_list_count(tmp->cur);
-+	*iter = tmp;
-+	return STATUS_SUCCESS;
++	queried = (void *)0xdeadbeef;
++	CU_ASSERT_EQUAL(sepol_type_query_by_value(handle, policy, 0, &queried),
++			0);
++	CU_ASSERT_PTR_NULL(queried);
++	queried = (void *)0xdeadbeef;
++	CU_ASSERT_EQUAL(sepol_type_query_by_value(handle, policy, UINT32_MAX,
++						  &queried),
++			0);
++	CU_ASSERT_PTR_NULL(queried);
++
++	/* NULL-argument handling */
++	CU_ASSERT_NOT_EQUAL(
++		sepol_type_value_to_name(handle, NULL, value, &name), 0);
++	CU_ASSERT_NOT_EQUAL(
++		sepol_type_value_to_name(handle, policy, value, NULL), 0);
++	CU_ASSERT_NOT_EQUAL(
++		sepol_type_query_by_value(handle, NULL, value, &queried), 0);
++	CU_ASSERT_PTR_NULL(queried);
++	CU_ASSERT_NOT_EQUAL(
++		sepol_type_query_by_value(handle, policy, value, NULL), 0);
 +}
 +
-+void sepol_ibpkeycon_iter_destroy(sepol_ibpkeycon_iter_t *iter)
++static void test_type_unset_flag(void)
 +{
-+	free(iter);
++	sepol_type_t *type;
++	CU_ASSERT_EQUAL_FATAL(sepol_type_create(handle, &type), 0);
++
++	CU_ASSERT_EQUAL(sepol_type_set_flag(handle, type,
++					    SEPOL_TYPE_FLAGS_PERMISSIVE),
++			0);
++	CU_ASSERT_EQUAL(sepol_type_set_flag(handle, type,
++					    SEPOL_TYPE_FLAGS_EXPAND_ATTR_TRUE),
++			0);
++	CU_ASSERT_TRUE(sepol_type_has_flag(type, SEPOL_TYPE_FLAGS_PERMISSIVE));
++	CU_ASSERT_TRUE(
++		sepol_type_has_flag(type, SEPOL_TYPE_FLAGS_EXPAND_ATTR_TRUE));
++
++	CU_ASSERT_EQUAL(sepol_type_unset_flag(handle, type,
++					      SEPOL_TYPE_FLAGS_PERMISSIVE),
++			0);
++	CU_ASSERT_FALSE(sepol_type_has_flag(type, SEPOL_TYPE_FLAGS_PERMISSIVE));
++	CU_ASSERT_TRUE(
++		sepol_type_has_flag(type, SEPOL_TYPE_FLAGS_EXPAND_ATTR_TRUE));
++
++	sepol_type_free(type);
 +}
 +
-+size_t sepol_ibpkeycon_iter_get_count(const sepol_ibpkeycon_iter_t *iter)
++static void test_user_exists(void)
 +{
-+	if (!iter)
-+		return 0;
-+	return iter->count;
++	sepol_user_key_t *key;
++	CU_ASSERT_EQUAL_FATAL(sepol_user_key_create(handle, "USER1", &key), 0);
++
++	int exists = 0;
++	CU_ASSERT_EQUAL_FATAL(sepol_user_exists(handle, policy, key, &exists),
++			      0);
++	CU_ASSERT_TRUE(exists);
++	sepol_user_key_free(key);
++
++	sepol_user_key_t *missing_key;
++	CU_ASSERT_EQUAL_FATAL(
++		sepol_user_key_create(handle, "NO_SUCH_USER", &missing_key), 0);
++	exists = 1;
++	CU_ASSERT_EQUAL_FATAL(
++		sepol_user_exists(handle, policy, missing_key, &exists), 0);
++	CU_ASSERT_FALSE(exists);
++	sepol_user_key_free(missing_key);
 +}
 +
-+int sepol_ibpkeycon_iter_next(sepol_handle_t *handle __attribute__((unused)),
-+			      sepol_ibpkeycon_iter_t *iter,
-+			      uint64_t *subnet_prefix, uint16_t *low_pkey,
-+			      uint16_t *high_pkey, int *has_next)
++static void test_user_query_by_value_and_value_to_name(void)
 +{
-+	if (!iter || !subnet_prefix || !low_pkey || !high_pkey || !has_next)
-+		return STATUS_ERR;
++	uint32_t value = user_value("USER1");
 +
-+	if (!iter->cur) {
-+		iter->last = NULL;
-+		*subnet_prefix = 0;
-+		*low_pkey = 0;
-+		*high_pkey = 0;
-+		*has_next = 0;
-+		return STATUS_SUCCESS;
-+	}
++	const char *name = NULL;
++	CU_ASSERT_EQUAL(sepol_user_value_to_name(handle, policy, value, &name),
++			0);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(name);
++	CU_ASSERT_STRING_EQUAL(name, "USER1");
 +
-+	iter->last = iter->cur;
-+	*subnet_prefix = iter->cur->u.ibpkey.subnet_prefix;
-+	*low_pkey = iter->cur->u.ibpkey.low_pkey;
-+	*high_pkey = iter->cur->u.ibpkey.high_pkey;
-+	iter->cur = iter->cur->next;
-+	*has_next = 1;
++	sepol_user_t *queried = NULL;
++	CU_ASSERT_EQUAL(
++		sepol_user_query_by_value(handle, policy, value, &queried), 0);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(queried);
++	CU_ASSERT_STRING_EQUAL(sepol_user_get_name(queried), "USER1");
++	sepol_user_free(queried);
 +
-+	return STATUS_SUCCESS;
++	/* Out-of-range values: value_to_name is an error; query_by_value
++	 * succeeds and reports "not found" via a NULL response. */
++	name = (void *)0xdeadbeef;
++	CU_ASSERT_NOT_EQUAL(sepol_user_value_to_name(handle, policy, 0, &name),
++			    0);
++	CU_ASSERT_PTR_NULL(name);
++	name = (void *)0xdeadbeef;
++	CU_ASSERT_NOT_EQUAL(
++		sepol_user_value_to_name(handle, policy, UINT32_MAX, &name), 0);
++	CU_ASSERT_PTR_NULL(name);
++
++	queried = (void *)0xdeadbeef;
++	CU_ASSERT_EQUAL(sepol_user_query_by_value(handle, policy, 0, &queried),
++			0);
++	CU_ASSERT_PTR_NULL(queried);
++	queried = (void *)0xdeadbeef;
++	CU_ASSERT_EQUAL(sepol_user_query_by_value(handle, policy, UINT32_MAX,
++						  &queried),
++			0);
++	CU_ASSERT_PTR_NULL(queried);
++
++	/* NULL-argument handling */
++	CU_ASSERT_NOT_EQUAL(
++		sepol_user_value_to_name(handle, NULL, value, &name), 0);
++	CU_ASSERT_NOT_EQUAL(
++		sepol_user_value_to_name(handle, policy, value, NULL), 0);
++	CU_ASSERT_NOT_EQUAL(
++		sepol_user_query_by_value(handle, NULL, value, &queried), 0);
++	CU_ASSERT_PTR_NULL(queried);
++	CU_ASSERT_NOT_EQUAL(
++		sepol_user_query_by_value(handle, policy, value, NULL), 0);
 +}
 +
-+DEFINE_OCON_CONTEXT_GETTERS(sepol_ibpkeycon_iter_get, sepol_ibpkeycon_iter_t, 0)
-+
-+/* ---- ibendportcon iterator ---- */
-+
-+struct sepol_ibendportcon_iter {
-+	const ocontext_t *cur;
-+	const ocontext_t *last;
-+	size_t count;
-+};
-+
-+int sepol_ibendportcon_iter_create(sepol_handle_t *handle,
-+				   const sepol_policydb_t *p,
-+				   sepol_ibendportcon_iter_t **iter)
++static void test_context_values_null_args(void)
 +{
-+	if (!iter)
-+		return STATUS_ERR;
-+	if (!p) {
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	if (p->p.target_platform == SEPOL_TARGET_XEN) {
-+		ERR(handle, "ibendportcon requires a SELinux policy");
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	sepol_ibendportcon_iter_t *tmp = malloc(sizeof(*tmp));
-+	if (!tmp) {
-+		ERR(handle, "out of memory");
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	tmp->cur = p->p.ocontexts[OCON_IBENDPORT];
-+	tmp->last = NULL;
-+
-+	tmp->count = ocon_list_count(tmp->cur);
-+	*iter = tmp;
-+	return STATUS_SUCCESS;
++	CU_ASSERT(sepol_values_to_context_string(handle, NULL, 1, 1, 1, NULL,
++						 NULL, NULL) != 0);
++	CU_ASSERT(sepol_values_to_context_record(handle, NULL, 1, 1, 1, NULL,
++						 NULL) != 0);
 +}
 +
-+void sepol_ibendportcon_iter_destroy(sepol_ibendportcon_iter_t *iter)
++static void test_null_args(void)
 +{
-+	free(iter);
++	/* _iter_create: NULL policydb must fail and clear *iter, even
++	 * when the pointer previously held a bogus/stale value. */
++	sepol_type_iter_t *titer = (void *)0xdeadbeef;
++	CU_ASSERT(sepol_type_iter_create(handle, NULL, &titer) != 0);
++	CU_ASSERT_PTR_NULL(titer);
++	CU_ASSERT(sepol_type_iter_create(handle, policy, NULL) != 0);
++
++	sepol_role_iter_t *riter = (void *)0xdeadbeef;
++	CU_ASSERT(sepol_role_iter_create(handle, NULL, &riter) != 0);
++	CU_ASSERT_PTR_NULL(riter);
++	CU_ASSERT(sepol_role_iter_create(handle, policy, NULL) != 0);
++
++	sepol_class_iter_t *citer = (void *)0xdeadbeef;
++	CU_ASSERT(sepol_class_iter_create(handle, NULL, &citer) != 0);
++	CU_ASSERT_PTR_NULL(citer);
++	CU_ASSERT(sepol_class_iter_create(handle, policy, NULL) != 0);
++
++	/* _iter_next: any NULL output parameter must be rejected rather
++	 * than dereferenced. */
++	CU_ASSERT_EQUAL_FATAL(sepol_type_iter_create(handle, policy, &titer),
++			      0);
++	CU_ASSERT(sepol_type_iter_next(handle, titer, NULL) != 0);
++	sepol_type_iter_destroy(titer);
++
++	CU_ASSERT_EQUAL_FATAL(sepol_role_iter_create(handle, policy, &riter),
++			      0);
++	CU_ASSERT(sepol_role_iter_next(handle, riter, NULL) != 0);
++	sepol_role_iter_destroy(riter);
++
++	CU_ASSERT_EQUAL_FATAL(sepol_class_iter_create(handle, policy, &citer),
++			      0);
++	CU_ASSERT(sepol_class_iter_next(handle, citer, NULL) != 0);
++	sepol_class_iter_destroy(citer);
 +}
 +
-+size_t sepol_ibendportcon_iter_get_count(const sepol_ibendportcon_iter_t *iter)
++static void test_clone_null_args(void)
 +{
-+	if (!iter)
-+		return 0;
-+	return iter->count;
++	sepol_type_t *type = NULL, *type_clone = NULL;
++	CU_ASSERT_EQUAL_FATAL(sepol_type_create(handle, &type), 0);
++	CU_ASSERT(sepol_type_clone(handle, NULL, &type_clone) != 0);
++	CU_ASSERT_PTR_NULL(type_clone);
++	CU_ASSERT(sepol_type_clone(handle, type, NULL) != 0);
++	sepol_type_free(type);
++
++	sepol_role_t *role = NULL, *role_clone = NULL;
++	CU_ASSERT_EQUAL_FATAL(sepol_role_create(handle, &role), 0);
++	CU_ASSERT(sepol_role_clone(handle, NULL, &role_clone) != 0);
++	CU_ASSERT_PTR_NULL(role_clone);
++	CU_ASSERT(sepol_role_clone(handle, role, NULL) != 0);
++	sepol_role_free(role);
++
++	sepol_class_t *cls = NULL, *class_clone = NULL;
++	CU_ASSERT_EQUAL_FATAL(sepol_class_create(handle, &cls), 0);
++	CU_ASSERT(sepol_class_clone(handle, NULL, &class_clone) != 0);
++	CU_ASSERT_PTR_NULL(class_clone);
++	CU_ASSERT(sepol_class_clone(handle, cls, NULL) != 0);
++	sepol_class_free(cls);
 +}
 +
-+int sepol_ibendportcon_iter_next(sepol_handle_t *handle __attribute__((unused)),
-+				 sepol_ibendportcon_iter_t *iter,
-+				 const char **dev_name, uint8_t *port)
++int records_add_tests(CU_pSuite suite)
 +{
-+	if (!iter || !dev_name || !port)
-+		return STATUS_ERR;
-+
-+	if (!iter->cur) {
-+		iter->last = NULL;
-+		*dev_name = NULL;
-+		*port = 0;
-+		return STATUS_SUCCESS;
-+	}
-+
-+	iter->last = iter->cur;
-+	*dev_name = iter->cur->u.ibendport.dev_name;
-+	*port = iter->cur->u.ibendport.port;
-+	iter->cur = iter->cur->next;
-+
-+	return STATUS_SUCCESS;
++	if (CU_add_test(suite, "class_clone_deep_copy",
++			test_class_clone_deep_copy) == NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "class_free_no_leak", test_class_free_no_leak) ==
++	    NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "type_set_alias_of_null",
++			test_type_set_alias_of_null) == NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "type_set_bounds_null",
++			test_type_set_bounds_null) == NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "type_get_subtypes_empty",
++			test_type_get_subtypes_empty) == NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "type_del_subtype_no_skip",
++			test_type_del_subtype_no_skip) == NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "type_clone", test_type_clone) == NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "role_clone_with_subroles",
++			test_role_clone_with_subroles) == NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "constraint_clone_deep",
++			test_constraint_clone_deep) == NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "constraint_del_uses_identity",
++			test_constraint_del_uses_identity) == NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "context_values_null_args",
++			test_context_values_null_args) == NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "null_args", test_null_args) == NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "clone_null_args", test_clone_null_args) == NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "constraint_clone_null_args",
++			test_constraint_clone_null_args) == NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "type_modify_add_and_modify",
++			test_type_modify_add_and_modify) == NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "type_modify_rejects_kernel_maps",
++			test_type_modify_rejects_kernel_maps) == NULL)
++		return CU_get_error();
++	if (CU_add_test(suite,
++			"type_modify_registers_declared_survives_expand",
++			test_type_modify_registers_declared_survives_expand) ==
++	    NULL)
++		return CU_get_error();
++	if (CU_add_test(
++		    suite,
++		    "user_modify_preserves_existing_on_validation_failure",
++		    test_user_modify_preserves_existing_on_validation_failure) ==
++	    NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "user_modify_rebuilds_role_cache",
++			test_user_modify_rebuilds_role_cache) == NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "user_clone_unnamed", test_user_clone_unnamed) ==
++	    NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "bool_clone_unnamed", test_bool_clone_unnamed) ==
++	    NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "class_exists_query_key_compare",
++			test_class_exists_query_key_compare) == NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "class_query_by_value_and_value_to_name",
++			test_class_query_by_value_and_value_to_name) == NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "class_set_default_roundtrip",
++			test_class_set_default_roundtrip) == NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "class_has_perm_and_del_perm",
++			test_class_has_perm_and_del_perm) == NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "class_validatetrans_roundtrip",
++			test_class_validatetrans_roundtrip) == NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "constraint_get_perms_del_perm_remove_expr",
++			test_constraint_get_perms_del_perm_remove_expr) == NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "constraint_expr_names_and_attr_accessors",
++			test_constraint_expr_names_and_attr_accessors) == NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "role_exists_query_key_compare",
++			test_role_exists_query_key_compare) == NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "role_query_by_value_and_value_to_name",
++			test_role_query_by_value_and_value_to_name) == NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "role_type_membership",
++			test_role_type_membership) == NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "role_bounds_and_flavor",
++			test_role_bounds_and_flavor) == NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "role_del_subrole", test_role_del_subrole) ==
++	    NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "type_key_unpack_extract_and_compare",
++			test_type_key_unpack_extract_and_compare) == NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "type_query_by_value_and_value_to_name",
++			test_type_query_by_value_and_value_to_name) == NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "type_unset_flag", test_type_unset_flag) == NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "user_exists", test_user_exists) == NULL)
++		return CU_get_error();
++	if (CU_add_test(suite, "user_query_by_value_and_value_to_name",
++			test_user_query_by_value_and_value_to_name) == NULL)
++		return CU_get_error();
++	return 0;
 +}
+diff --git a/libsepol/tests/test-records.h b/libsepol/tests/test-records.h
+new file mode 100644
+index 00000000..d50b77b7
+--- /dev/null
++++ b/libsepol/tests/test-records.h
+@@ -0,0 +1,10 @@
++#ifndef TEST_RECORDS_H
++#define TEST_RECORDS_H
 +
-+DEFINE_OCON_CONTEXT_GETTERS(sepol_ibendportcon_iter_get,
-+			    sepol_ibendportcon_iter_t, 0)
++#include <CUnit/Basic.h>
++
++int records_test_init(void);
++int records_test_cleanup(void);
++int records_add_tests(CU_pSuite suite);
++
++#endif
 -- 
 2.56.1
 
