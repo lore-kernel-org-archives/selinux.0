@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796217982;
-	b=zw89NG+/uQNNCWdnn6bqlHbLGGWYZ394CeWBfEHXOwWsIXMH3PAtG3HMWxGmNUSS1TQW
-	 7q3bojYAdWnhMaOX9Z4ag3QYZduXEeZHhUjZ4kGhG3WfKIdGaW6C+EYtHZNjxRHabwedB
-	 I2ChA5S4dVoRfU8eFQzwth9vGjz2NZi7Y64a2xKLH8cCEUz4YnFj2aHcoYCBn46vCf34C
-	 KfiXrt5utc1CBSW/qrX2C3qQyXRs1G9jUelMJ84WyQMeTM+UlH3quAEQij9439LmGuZ9b
-	 fb1ll6QUzbRx9xEtDFvFkicV0N+3UBfoyqK67+I1Sp4edGuJbtWhP0cp+e2vomsZYLA==
+	t=1796217983;
+	b=31I0wAzGIMrkuxIVU/XwZpxAAbQbC4W6CJ4vkuZNiYzJdB9eKDYzMAhI8VV+w1KVpnnB
+	 qh8AVRs3QdqIhJAUDhb7Qba1ELLPpuHt/fymzndrQuDziUPqk256WsNBLrycsGbP5779n
+	 JjQjIfwq5YUOhPkKY/lGE1JpC0N9aRC9ONf0yq1k1OGL1hUEhkZYqHgmEbsAXCEKb4B/f
+	 gEG5kqnHMuknbKc6wMY+Slu0BZBXI0OvTjkiy4wc+SWH6HZ6ZCOX6BXp9VMM+I7rSKlMc
+	 XyUh84YYvjehS4xtwMxSQtMeTsW1Z094BIpzahvY9iqIfj11N1edF20o5fnh9mIEhIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796217982;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217983;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=zI3CTrfkaW05DKxn4z+UL9sxLXsdJerRdiReavGuj40=;
-	b=WAacrvq+dv63ptz9oLIIE8XD5hhzye22q93E3vWI/GWDssgoobIv9+9H3iyQ5s9jJuKy
-	 ZtolL5xtcTg1lyWbcJ7p5I9JMJZaHKEqNpbjZbxJnbYVLOmz99dQy6v9X57PYQ4lC21hg
-	 W8hlJfE7CW0fd0b1/nx5bU/Gr/ZLVLNOWVGRB5gz2HiqGp5eNCGIuZqIaDfONzdlUJXMI
-	 gKYZD+29PCz0IKzvEgwvAp6KoQF36CyDXB7JA89PESwBb5KPOI0iudKeFJDs3iYy4TYtK
-	 gNX/fZAK7CbdF0pHrvheDESuIJLVks6jAwUYwxk16fu6vz1w9OXYMcYz7+NAYF1szAg==
+	bh=FiYidfS7Hed9MxNJDzhkZcBFdU99GGVkFOFMamfhBFA=;
+	b=e3b8cJkoFVOeXbisb3fdnH6dpax8PtW4zYN3F0+ekGwiBlc6EGIaVjFM1v+f86L/q+7p
+	 SuuupFMxU8UpoYhiMgVcq3CnJ8hGEDlNMLLEmSH3AB35BfApC8tlyZ6xBjkncbikNe555
+	 MNjqZiGmnGrBp/y/l84wApkY/A8lzyEeVi7XSRdGz6pM8HCwCvetkuSSMmexf9kx6NKq5
+	 r4N8QSD99RD0GCGT4rVGwur+KDBLxZtLy6lgWkT2GhA0hEtwOtEy/mNsvpX2OeQt2jjJ6
+	 Je+gFms8ab/BTMyl27EyxG0NFPZ4sUOEEzGu4ofONtKEqAB+7sCmCObShOr7YXngmIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ONexBI2d;
-	arc=none smtp.remote-ip=209.85.222.170
-Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e8gfIizP;
+	arc=none smtp.remote-ip=209.85.222.177
+Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AC04606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E88FB606A323
 	for <selinux@vger.kernel.org>; Wed,  2 Dec 2026 13:26:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AC04606A323
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E88FB606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ONexBI2d
-Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-9497a167a6aso1584698985a.1
-        for <selinux@vger.kernel.org>; Wed, 02 Dec 2026 05:26:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e8gfIizP
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-93f20b304c0so1166153285a.3
+        for <selinux@vger.kernel.org>; Wed, 02 Dec 2026 05:26:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796217981; x=1796822781; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796217982; x=1796822782; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zI3CTrfkaW05DKxn4z+UL9sxLXsdJerRdiReavGuj40=;
-        b=ONexBI2dlDeW+LAmMUoqUDGBFM42Ojtt8ihmuNtYwLzNi42U9po8HqlHtGyd41JQix
-         eDKvGUrh3cDsGIrVLoSF+aKuAqSip7pjhRP2lwP8G0PA12yzxhxio9zCJBGhG2cx9aZo
-         qwWhItIBYixwmWhN/9iBPFz/6UjvcH59sL3dS/5R5YfSHQxcg6VziUMUah/v/5Fyfl42
-         yV3XmOZTp1h+kgAhAE4Culm5P4aSHWd0rVuNPFk9KEBc1JqTpzPOEyH3aZgN/cHjOl10
-         OGKLjgbCklNt4iyI/lSEbABgbFT4f0nm+2e3iPXE5XLCRJDBgCBT/HYctsV8zD8z0Dt1
-         ub8Q==
+        bh=FiYidfS7Hed9MxNJDzhkZcBFdU99GGVkFOFMamfhBFA=;
+        b=e8gfIizPArnegMWcmjzCbEPjq/bvkm0Q91WU65YuNiabNqRhpn8ZZJA2ejeKIU5NrZ
+         dqfKPbO4aP74yQbwdt/xOJFBliBd5lV142XeHRK2jEayzbei9E5KAiuGHCSJY/xIDJv/
+         DqWX2v83a6+7YXVQwh31PBDixJZ/JfIWx/Jjqhmtvi0pTswri+MWQtd2mP2Nfkuj85Wo
+         rwNciq7jATdXXcVAOY7k3fqDlQ//samR9LUfKjeDjKXhMZPLvie7qEvOS0EXw9xsSicF
+         CjbVkz/MfslOmuKbqVcpMcaL+ckYoRkM1kAJNz7AK0UN7xsn2XTRlsQKXwc/aBPYFEF5
+         60MA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796217981; x=1796822781;
+        d=1e100.net; s=20260707; t=1796217982; x=1796822782;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zI3CTrfkaW05DKxn4z+UL9sxLXsdJerRdiReavGuj40=;
-        b=blsvUdWxroBpSe9vvw6n14xR/NFBc+9zTeA6NAUU3BJ3CqYElRhvNhcaxMe/c0VSB5
-         vl5A6FlrSfk7zMX2cDWYBwsOvQufinsaLXu2VZLXughLjz/tXq2FzCfT9mxbuKjr5A6D
-         PkvJ0qrP2akvYqC/V/pAGUJFXExaHSpewtrsfQVAV946WwBR/x1wnC4eglfJc+ekPZQU
-         aHY101VbqOSGOF9GMKMt85JnaXqk3mewa3xhGKfRwh4d22Mpo8UdfLcBUnlHfpdL+RCS
-         PPWHQYRQNjWHuQQf1GLWXtUHjUYmMuz8jmPUMcHT+ZCyXuE2ISW5Mch1Te0BoUITAzxO
-         eheQ==
-X-Gm-Message-State: APuU4Z8yzHX3pYxeiD59B4V/9qXgzrk8aZHPtdp7itLmIJkh5PrvTfaR
-	WJ7x2L1By1ILmhe3AkumLftnb30owZZbhlwfIaYpRaTCCTAv65G5mjxi1rN02fhj
-X-Gm-Gg: AZFdTZeto6zpu+hzRdvZc/Otb7Eb7Iy4YnTkkINQQcLiTdvKK4qtBX2zgMvU1xEALzC
-	zR+dtMrTmHnSZ6Gy/uK9tvEKP7lzuU+gpjLy+ZdBnKCP7sjM0yM5PMtQLWKtHkWLjwni/XzNivs
-	4fTS+2bGHvQU89flNhsF+wvVc3G+hAKbLe6DlNuGumXz5HsNK/wO6UE/ItxXN/sE682JXtTl8Hm
-	Nd8EA8eR7tzRh3KSYI6Blobqy0ZYT214wNS0zBQzW4qN3SLEMpPayMT+73XGvrOvyLGO817vMeH
-	rt/8XyUwwEij/YVBpKd/ADDOCPcfd85zBHiA+J3MDXN8HT7TW6McbIylW7aeGkvUrSplEuZrIg2
-	IUx/lxkSkjTYlQ5YUrc9Z6kli77SOpUVbD85K5aKuyu1Gb61/SuYKuI4MzinIZtPvK9ib5U2hBd
-	/SoaKBazVmLZfCnHt2CdrAnDZE82uZMCnkarlMZoBXI6a7Cg6Zf2nDWqBRYg3UlzZC+Qhllq8aU
-	DvcGtWmzIE+Skw5V/W2lyrlrwaMC3OrMoSrGl1fWdSR30HCUjEYcmPuCvr8ZyMuC8x0Cnamh+6c
-	Qm45/H59t7xf+D01QhLJPA5g9qajwH8BwDlptF4sHb9YMs6mWKz7V7sdWAY373lIrM5izwqGupY
-	3xDib8w+dk+t1ICh283rDd31E/1YiookZwSIr1vyJDKDcJmZV57kvp+yx+8/imHWS72vUbw1Vbl
-	haScZKhtA2TNu9k/rg47viYSUG0VXYkawgWo2vDSxIOH0DMg==
-X-Received: by 2002:a05:620a:1a20:b0:944:4e6:85d8 with SMTP id af79cd13be357-949b3402288mr7419378385a.5.1796217981165;
+        bh=FiYidfS7Hed9MxNJDzhkZcBFdU99GGVkFOFMamfhBFA=;
+        b=msuuRPtmFlILK2ZWTlZs1q8mHQDuLLEHDrZQIaA1JlqIJSlhtboiFpg9Ecr3ae5nTz
+         GXnaIQLM3d6AiZIRzZxo2watXSgCS/1+9+CZ3u6EoWrc7Sm4xwh8nNgfQ+90BhPWmzeP
+         VwsvFjiHZyoOuB7lnsbgf5NdNbkjHWGvqMH/S58sCgX032iiR0Aj6mYifnRMzzDQoCmH
+         iqpeq9GCznS+CRfhNnlT/wl3tpXb5yPvDHjpUMXUkaoaziX3yeAiWoswQZWk6yIZ8svB
+         R3IQT7WhYYBmJj5S7bRaqLJYIW2Bh3ksOAjsoqHcLPUUAsn8hcezO9+VqFFZ8pkfO8gO
+         cPBA==
+X-Gm-Message-State: APuU4Z9iU8q9+cphPsyj8BA2L4G9Pg1PBazak+5kLO4PbZPH+XxthadS
+	TyqI01Ca9+a6Zy7r6tueB0H9Sy1zmcaWRWg4LvZVFwseJhpnD52z5l6Mu7xLyAfV
+X-Gm-Gg: AZFdTZfxDAnxGMtwXz3FTtl7isff0MMnT1e031KGw5UcEHp0V7RnXddQJX0Finz077T
+	eWuJpQh6BAOEYwNcBpYeGgAg0kCPs6Wiw6069asBjn5umOPIEOlxZ+g50FYEEdH0NDLdhD9Oaur
+	bxcIhM5wwRGg5roZsAyCsyNKtMPQtAZYY17DyNJ+Svx9CRTpK4nTHyTQ2x3aW9RLu4y9BprpNcn
+	h+cB5YbnwgdYZzWr8IZIgU6YafXlS2joae3xUY8SIq/OE/sCpv4HGpJA1+v1z3vjT9Z6ozn8xlt
+	DywP4+MFO3K1tuuARpnyPFJJrWZIeYkvu/8iD54/wJbV2BkNPtu8+u8nLsN5BpqBjXOMp4tE16+
+	Yzw3bhdClnFMi6shRwtAUaenGKp1XuELXHWQkQofIb8Q5hHdOlGNpZSgZeinXy/Cl5WelJIywTl
+	71C2g+sjV+lHQGqGujI2OiNTlubxB2nLurlHEsr4uk4YYKyEUila8vn/VAWMr6afq+vdd+Glpaq
+	6KV07t3VTwvGqT0aq40UlGR+AU64Dvdk3ZuiPcW6OKrzReMcT1cbCq4HeN/7CaRkPRQWhgySrfG
+	NSA1Ko0klEBCU4F3jJ9BoW+jhrPYCJo7OHibqpNzoAxLqdt7SlSWqkpMt1VSw0kg+BRhC88ZUb/
+	kPqKQq7hAZS9FzNhKUEVDT/d18h1/SjMUoQJfiJaThzjqfwfADklHaERUUFGirLsuMvhOhF9Fvf
+	P27/KO2GUNuaXLf2JoGGfBrVmVyoUgBhOOrTr6gQXRISUYsI0=
+X-Received: by 2002:a05:620a:462a:b0:93e:c12c:9dc4 with SMTP id af79cd13be357-949bab23b5bmr7344466685a.68.1796217981707;
         Wed, 02 Dec 2026 05:26:21 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a0175c67fsm2073026985a.31.2026.12.02.05.26.20
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a0175c67fsm2073026985a.31.2026.12.02.05.26.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 05:26:20 -0800 (PST)
+        Wed, 02 Dec 2026 05:26:21 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -89,9 +89,9 @@ Cc: plautrba@redhat.com,
 	jsegitz@suse.de,
 	tweek@google.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 14/19] sandbox: retain the edited copy when saving fails
-Date: Wed,  2 Dec 2026 08:25:43 -0500
-Message-ID: <20261202132549.117317-14-stephen.smalley.work@gmail.com>
+Subject: [PATCH 15/19] sandbox: check file identity and permissions on save
+Date: Wed,  2 Dec 2026 08:25:44 -0500
+Message-ID: <20261202132549.117317-15-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202132549.117317-1-stephen.smalley.work@gmail.com>
 References: <20261202132549.117317-1-stephen.smalley.work@gmail.com>
@@ -106,50 +106,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Retain the edited copy when saving fails.
+Check file identity and permissions on save.
 
 Reference: ANT-2026-RAW8PF0H
+Reference: ANT-2026-Z8HLVF4E
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- sandbox/sandbox | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ sandbox/sandbox | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
 diff --git a/sandbox/sandbox b/sandbox/sandbox
-index cb954d97..d3d45654 100644
+index d3d45654..1d775b6b 100644
 --- a/sandbox/sandbox
 +++ b/sandbox/sandbox
-@@ -617,12 +617,17 @@ sandbox [-h] [-l level ] [-[X|M] [-H homedir] [-T tempdir]] [-I includefile ] [-
-             return os.WEXITSTATUS(rc[1])
+@@ -231,13 +231,16 @@ def savefile(new, orig, X_ind):
+         # new is a descriptor of the regular file that open_nofollow() found
+         with open(open_nofollow(orig, os.O_WRONLY | os.O_CREAT), "wb") as dst, \
+                 open(new, "rb", closefd=False) as src:
+-            if not stat.S_ISREG(os.fstat(dst.fileno()).st_mode):
+-                raise OSError(_("not a regular file"))
++            dst_st = os.fstat(dst.fileno())
+             st = os.fstat(new)
++            if not stat.S_ISREG(dst_st.st_mode):
++                raise OSError(_("not a regular file"))
++            if os.path.samestat(st, dst_st):
++                raise OSError(_("the copy and the original are the same file"))
+             dst.truncate(0)
+             shutil.copyfileobj(src, dst)
+             dst.flush()
+-            os.fchmod(dst.fileno(), stat.S_IMODE(st.st_mode))
++            os.fchmod(dst.fileno(), st.st_mode & 0o777)
+             os.utime(dst.fileno(), ns=(st.st_atime_ns, st.st_mtime_ns))
  
-         finally:
-+            save_failed = False
-             for i in self.__paths:
-                 if i not in SAVE_FILES:
-                     continue
+ 
+@@ -624,9 +627,14 @@ sandbox [-h] [-l level ] [-[X|M] [-H homedir] [-T tempdir]] [-I includefile ] [-
                  (dest, mtime) = SAVE_FILES[i]
                  try:
                      fd = open_nofollow(dest, os.O_RDONLY)
+-                except OSError as e:
++                except FileNotFoundError as e:
++                    # the program removed its copy: nothing to save
+                     sys.stderr.write(_("Could not save changes to '%s': %s\n") % (i, e))
+                     continue;
 +                except OSError as e:
-+                    sys.stderr.write(_("Could not save changes to '%s': %s\n") % (i, e))
++                    sys.stderr.write(_("Could not save changes to '%s': %s; the edited copy is kept at '%s'\n") % (i, e, dest))
++                    save_failed = True
 +                    continue;
-+                try:
+                 try:
                      try:
                          st = os.fstat(fd)
-                         if stat.S_ISREG(st.st_mode) and st.st_mtime > mtime:
-@@ -630,7 +635,12 @@ sandbox [-h] [-l level ] [-[X|M] [-H homedir] [-T tempdir]] [-I includefile ] [-
-                     finally:
-                         os.close(fd)
-                 except OSError as e:
--                    sys.stderr.write(_("Could not save changes to '%s': %s\n") % (i, e))
-+                    sys.stderr.write(_("Could not save changes to '%s': %s; the edited copy is kept at '%s'\n") % (i, e, dest))
-+                    save_failed = True;
-+
-+            if save_failed:
-+                # Keep the directories: they hold the only edited copy.
-+                return 1
- 
-             if self.__homedir and not self.__options.homedir:
-                 if self.__options.shred:
 -- 
 2.56.1
 
