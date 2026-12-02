@@ -1,101 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.216.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796170158;
-	b=GV/NhajZbSrsBmXWzSsdFhxL5tRbMMRero9m4Yt/PuRB76hRmAt7REBS8A4SPjieXiDm
-	 IDZ8VbzLttxYBTzCoDEciOXPiaxhCVf1ZcVLd7yl32+y0vaaenbEYHwyDXyWinKxUBwIJ
-	 VZbvjLVjCD4XlUBfTS/nGQzXsScvEgx+qZdPKvirfxT0y3XzUYybjlrlPK0Ss3d+YWPyE
-	 np7QKxGsmONhOZ6/b/lIdY/MJV7438QJsgFT+s9771aS4zURJWVqmftchJD4FqbJY48fz
-	 NDX0btZ5c958CAL+0JrqJX+gRXdUI+YYdoy2UyrWfWddWCDHM68flW5fTgXHXHe0NHg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796170158;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796182758;
+	b=F+uPMQQALtOyBpJzhBDzifAyg5CznTLTmOKqoFwwkbf/cOK8FNCdhd0LeOgdmhwvh3Vq
+	 Cc3mK26qEKcUVAdRUodf+ZTlsPR8UTjZu3oTRz3gLfOct/1JDdG6ZPILNfIQZJKG71ni1
+	 d0nuFTgOjPySHZf8Io9+UgDtnBiXnary/uTEkLzo4IG6gSziwHwt30Y4EEHYuf4BgUYIr
+	 CxK3WdhwTX5QP94iVLWntmVDawMd5FBJXGnDE7odteP5s8P4CmZr1ayI7w9d3bDHcWWcc
+	 vkHIJwo+vojhvkqwc1j1cvKo98mkFnYO5mSFv9238uz/7VDekRn5+zL7G98lNk0T7ZQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796182758;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=tYlmG2KVRLZA32xZtGQKeGgYxS5YCGPaEhVANvV+u6o=;
-	b=Y1keNag99fZpVg4cRSk0mXCSCNBU4967Xl0nN76P3Pn8c+LReyZc4tlKtklilT8qOzEY
-	 8kKfl6l7Vl2egCG57jpiXHsbwI1JEL0OTwPeLh6p+zboCV0z6mOB6XgzQj96J8HtuihTL
-	 dXvphUvQkJX4m4MyXb6pGWgfUxLRj/BzmuD8tjqzNvNL3J1G32c7cybg1uOl8Gm5bBdYh
-	 FYlTGJZHIxjg0MIZS8x4t712GLPXXTDb+ConnEMXwLNKNUaBapPnzg8yP6aaqgIPcSZxV
-	 C+bgpCvdlNlW7MV/bNjtHU/jQYsuj2Qgq9wozghILLXxX9Z7+HEl26n6/17TBZVwKLA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:From:To:Cc:Subject:References:In-Reply-To;
+	bh=FEuaRhX/LsJRwUF0D3ku0BozVx+K9pbYwjBT/FORh84=;
+	b=2ZrXCh7YZou5TPQESrcAV/RcujwisopFYWFD+yKvMfAfr9+ZQfad1mZX6LF6tsbn9ZiH
+	 Pd0477oiUljjbrUrRd3RgAlhjHs5UT8wtuRTXqaRyw8+pGWh8OdcpKGnJQ5MrlkRoivks
+	 PnssJDK73rrP8oLvJr4K29xGFASzL3Xib5watN31bFWVK699AEH8yoD+8aT+q2dNQTnvA
+	 on9SiinObVsK/QnUS6u8iFL2fM6TwfCqgyoLz17P+mGknTsy8YSHJcxG2BHTDRyUFUZDB
+	 BI8jWZDk8dm50eBPNyqy/q8dfOpBaBuJq7xqERykP21CfzOHH77YW97Q06tm3pyGFSA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=paul-moore.com;
 	spf=pass smtp.mailfrom=paul-moore.com;
-	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=APMG7U5t;
-	arc=fail smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=QkAO+LQX;
+	arc=none smtp.remote-ip=209.85.219.43
+Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82488606A322
-	for <selinux@vger.kernel.org>; Wed,  2 Dec 2026 00:09:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82488606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BAE2606A322
+	for <selinux@vger.kernel.org>; Wed,  2 Dec 2026 03:39:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BAE2606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=APMG7U5t
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b520f1604fso2684724a91.2
-        for <selinux@vger.kernel.org>; Tue, 01 Dec 2026 16:09:17 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796170157; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pJ66eHhIx5G4ibw5ksDUe6pprNMI1yTYy7AX2QmPdwz1iHeFsLPVS3DEAkcSc8jS/z
-         0cD9Z5y/GFxnw7oENjhj4B4ylM9fTVH2Sx4ob3rjYDqHGeazKmegUylePFuy2pf0ZxEo
-         1WRDFxAJ77yALJ5m9BSZqak00rgdEQRtn5KcK2xgQpRkwqB9jvtu+reGtHadbW7M9QAF
-         798P0Oj8L9dZolippIXmUW1vJhJbjHl3tZPfnoctg9opl46fgxp7kRLh0slKG3Q4Utjd
-         ELrYep2o8jnOUGPdp66Hf5WHn1O00sHRhlTEOD4k+iFmaZSl3KLhm6bcQPMZJFIDrL6D
-         75gQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=tYlmG2KVRLZA32xZtGQKeGgYxS5YCGPaEhVANvV+u6o=;
-        fh=Wn3NY2eSTb0uSRjuPYp3GtL303xr5mwgsUi2Y007ukU=;
-        b=H+KnEiJ+5azQGdrOLJ5ZvyPIHp73EuZFyD+b0lmJ+qjuLzM2qw6tgL0QDwwDH9hfCk
-         /pB7b3+5ith1V4cUYUkJBKDhUXH00MVa8KF5T+UHWIi9vs8eSoRWXcvVjh/Hu+rWC18N
-         XoV4gk/n6bMWlzkY/ED6PNNDWqMPodcJs8Hzlct7jrMOuSrklI3trh7ki+SzHdg0XTHK
-         RcCa8PJ9fRTIlsMstIdYz94jY0UxqvPt3YJDHr8/QTH+kNZ5QkLA2b2mp3RjSI40HVxQ
-         PcU1Ekm6l1/kVOMCYvXkKQA7So2V10J4w+phRmBdsO1LzG/OP7lv6fE7+6RWE46o6XVt
-         K9yg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=QkAO+LQX
+Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-92107df3f13so118137406d6.3
+        for <selinux@vger.kernel.org>; Tue, 01 Dec 2026 19:39:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1796170157; x=1796774957; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tYlmG2KVRLZA32xZtGQKeGgYxS5YCGPaEhVANvV+u6o=;
-        b=APMG7U5ttnU1ETjmeXf5nQpYW4dhpbwXi1hqYuiR/Su1c7RqVr4cjxGUiTjvJJWSQ8
-         UxlsDuHB3CwwWf0clAgHqnyx1gFgEfwCEFdbXxaieehuU9kRva+mWg9baVMLyvnr4x4q
-         rCul4Z35jc9SScWtVHdAzRUjpqe4AoJDFhLet/4hNrWqYQqNQKGLXjd/gmhEpbEzJgyP
-         mzCV+tofcgrlqnqIxXdTFmMVPec3mhlyqhvWBKH357CGDCp4jI0qOD90yokLVScD32Km
-         WZLgOJRnP6KjBoFeVptZRm6PidfJoi8AKZFMBRKwXnpyN4MMFkurkoewYZcgZX66dEcU
-         WEUw==
+        d=paul-moore.com; s=google; t=1796182757; x=1796787557; darn=vger.kernel.org;
+        h=in-reply-to:references:subject:cc:to:from:content-transfer-encoding
+         :content-type:mime-version:message-id:date:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FEuaRhX/LsJRwUF0D3ku0BozVx+K9pbYwjBT/FORh84=;
+        b=QkAO+LQX3LspaAGvs85GWDtx6Nw8q14r7EFhF89eRuGQ2UDb46hx19TwoysdOhgvA+
+         E7OIaUiGXDbpo3BBrWM6YflmZIsQChuFhv9m0DeZZUyW+FatNPV5VsUFZ/7jjSUE8yjA
+         xWI9TVP4wqkG24OEZG2YTtTLJsxDw2qbziogSzpcFanMwFRzzO0ytZRjDAutPzuoXLvY
+         xzOF2ecfAMgAmaW0ykMEaF664YTDOKtpZo+Fn5Wuz8do70+tZ6qqiU+dMUwZDsHU85XU
+         ShsCGIYeKRdxY6bCv5UvMphqq9C8lxiObAC4qgYzDS++y4kSd6Gmt56oSvgJltt12QPs
+         vZQw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796170157; x=1796774957;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796182757; x=1796787557;
+        h=in-reply-to:references:subject:cc:to:from:content-transfer-encoding
+         :content-type:mime-version:message-id:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=tYlmG2KVRLZA32xZtGQKeGgYxS5YCGPaEhVANvV+u6o=;
-        b=HEDBfRCfGplyq4bNcd1ZMrkj3EU6E0LCdSz8u0t1IKXV0ERyJdCkECeBkgphtWo4QV
-         dlXPgwqDyJPzhqiyY85WqefbBfpayXAo3VAIcKBpAEXcq+8aQJwhIei9kNegD6bOJ5Rb
-         j4kB0PJ4DzB2qkpgF6jvdr34Dkjuw9NHnuhYiyzLUw17ysuHfO67F9mZFFc+NhbUbda1
-         ZLvMg+khaahqHyJEAgUVtB69/tZOq+NEeN5k2gLSi3hCJJLR7ODUa05Rs+S7e2wUX5+z
-         fQ14bRfAIm8kYFmJuLBjJfc3QPbzLqcSbCKNI+OkRwoq8Mv2IgcIs1BUT3WA3t2NXVh3
-         2DNA==
-X-Forwarded-Encrypted: i=1; AL+hErFup4DEOzVwU1d8TWVrmh0KHehb6LSy7jhXzF/Bv7mivCE/FXM1g0bueqUpcRBV0ygg6r2J63X+@vger.kernel.org
-X-Gm-Message-State: APuU4Z/0A0WmT3T11HG22QS+TKYfsnFQi6/g+5LGhnP+oRKDz6kPWaF0
-	qmvppHSLKFHDfPveHpoQVFgK/dqLFZ6RxorD4al5SkP60yPMYiF+4OGvsXMpxvNlMWOdYX/76Se
-	EtHmvJYjmYIo1cMXB2NnTIDXaDuQ7yLt3R5lSDbew
-X-Gm-Gg: AZFdTZfo6pYN9sTLI0zpYXSBvUldXFrh7rsexnJNZAmOhf6dGAlBwGrhvHWzLAzv6ki
-	tTBDvk57SHx+DUk8LTFauMWpZEao7AzVT7KnB8LyrB0iQbnEWqiOl7ZsZHxe/MLDntXXncceXMx
-	CRTgT9fNLfHSlnqaSqw10d0iRFBRHKVUtrekbFLfXUxxXzpy0hK2B1T3A6+oujICcIeqo7RiH11
-	N4eGfjSiD+NlO3M0GOvYDQ2taUC1hgKaDWWwmcAHKJ19W2OVcQz5jpXC0LKDeABIDSqMg7It7q+
-	S6RwM46zL2mzPJ98qwxBFA3Sls6GyZTS00zopSz+fPFEDpzAawlO7Zc3REljeXmW+H9R/hHQ4+Q
-	U1gVUd4NFYydFOoKkPLReVHD5BHsHvdm9cMS0aYr3ujoT1TMMZ+MPlnoygN9u11d2D9SgwOAiaw
-	boedTFwo82tyGopw==
-X-Received: by 2002:a17:90b:4b85:b0:3b0:96b4:ceb7 with SMTP id
- 98e67ed59e1d1-3b41c7c2384mr39523306a91.8.1796170156684; Tue, 01 Dec 2026
- 16:09:16 -0800 (PST)
+        bh=FEuaRhX/LsJRwUF0D3ku0BozVx+K9pbYwjBT/FORh84=;
+        b=X0ZhIZj2mZnEMiGKZZy9DIDOr9d9ZAWUE0N774JIXrcFFpGP2mC9QRfM0vAiefyep2
+         ftUv4mCKhaHHmPsX08qpoaL7MrLKyCJkNl6s7tzVKfZm/5y70ub1ok3k72c6BpO+2AWc
+         6J+Oi89NbFanzrppFDrL4/CzoovuIHG9IJXGYw5fUVzP9/gvox6e0T4bdP19wSb2W3mI
+         hw/NhCK6w5GXyrbbH2U7FTsigg0EMF0gAbNc17meP20KWIBrHSW1GsWokmA/TgYz5Le1
+         finkfdqsNpRo+xljxd09zL0Dfg1gsykrvFZz5qwfX3jZQf4l+YpIxkgEcfSJmLy+T5Bs
+         csEg==
+X-Forwarded-Encrypted: i=1; AL+hErEuviInh/MWrOnl2XsklZgeM1alX9ihgkvRznBwUATXJDvIb6NZYHbGgSqtmKdXyHMzkn40PcBB@vger.kernel.org
+X-Gm-Message-State: APuU4Z8htai9zR0txuJtbL3Xpj0/QdGH++3c9eIYOo/MHka6FnUeCNlx
+	f31qSomm8qJQiwvj4aUK8VAG8zShvwVe81cLyMbpRW5OP9qnpYXpzRAecbEsT5Ly6A==
+X-Gm-Gg: AZFdTZfi194sorhno5lYOT6S89iaEx2ajp6r6LCIVSPtcHsMWGIhDbVZVyZzykrSRVf
+	6Rs+JbzBjfR2mJ90vSkN8VYlgEz/sZA33PsYJGhRC40XpQgy4JtMp98Q6pK29LkbXrkpqlp7ojI
+	Q7DjHSkGKy43QP2Lck2HR/TkY66t/vQKjkEwRvJa+4ZTvUWvvpSVn1a83K7puzBpVpNlZxR9ChS
+	1nlBDENcDRCBClfiAwQ3hw8Pjl2PmeTwmAlSKk1jodZd/lN0/ov6eXsBBUvFPzoez3c1MtP3ohv
+	Wb3WoDeGQHjBvrIoMSACoq3yaCPAIF9aPwiRgN3HHok5nYfdzjVR7+u5pysXJSg65i3hzN/LkOL
+	+EmWsU/Pi3vXd3ISe3y2EHAFBQC7P4Ax15hIlVD391HqJH1bAC+K89oKXilLhdulAx+pSPnU2rc
+	9H96AGjRBwYaoLYkOsH1mJyIn4wn9cFfnXsLO6MvM/CKAoloLLAVennJZWZ1oybWrAjTnQWnanP
+	Jof95BrerVtY4DrJs4l1XUoLmWM/siyxvO83omAftM3MOcKa1e0Jr/WGxwuymypY4EMr7u897uK
+	3KfJkv9s/PZ+2ZrHN5JYZnaeMvbkMD9dfz/s7m2sXnrRUsiqj2A7HeJbMxGbKHBJVVPCuDjb6Gc
+	K1gr+edhoSkzoxsSx9khsT2N21dpmyw==
+X-Received: by 2002:a05:6214:4a83:b0:921:1336:7615 with SMTP id 6a1803df08f44-92134bc6c38mr728342986d6.58.1796182757058;
+        Tue, 01 Dec 2026 19:39:17 -0800 (PST)
+Received: from localhost (pool-71-126-255-178.bstnma.fios.verizon.net. [71.126.255.178])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349cdfbasm341872996d6.17.2026.12.01.19.39.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 19:39:16 -0800 (PST)
+Date: Tue, 01 Dec 2026 22:39:15 -0500
+Message-ID: <4a2b9a8f9ce820ae14135acab35c6da7@paul-moore.com>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -104,86 +90,65 @@ List-Subscribe: <mailto:selinux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261124-work-exec-update_lock-v1-11-e489035395b8@kernel.org> <cd715ed46deb14d0a7becc6defb029b6862024758c2392d1cd203e806446fdca@mail.kernel.org>
-In-Reply-To: <cd715ed46deb14d0a7becc6defb029b6862024758c2392d1cd203e806446fdca@mail.kernel.org>
+MIME-Version: 1.0 
+Content-Type: text/plain; charset=UTF-8 
+Content-Transfer-Encoding: 8bit 
+X-Mailer: pstg-pwork:20261201_1910/pstg-lib:20261201_1337/pstg-pwork:20261201_1910
 From: Paul Moore <paul@paul-moore.com>
-Date: Tue, 1 Dec 2026 19:09:05 -0500
-X-Gm-Features: Aa3M54qyPay8QCCB4uzKqa9VeProNDBx1Y_Jb57-rotGOC3Czujre5K1kYLbi_A
-Message-ID: <CAHC9VhRzqXoZfVV63Feag1h6qG+m69+HHXV_8DKbXP29OP+mkw@mail.gmail.com>
-Subject: Re: [PATCH RFC 11/19] selinux: revalidate inherited files before
- taking exec_update_lock
-To: brauner@kernel.org
-Cc: bot+bpf-ci@kernel.org, jannh@google.com, torvalds@linux-foundation.org, 
-	linux-fsdevel@vger.kernel.org, acme@kernel.org, 
-	linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, 
-	selinux@vger.kernel.org, kees@kernel.org, linux-mm@kvack.org, 
-	linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, 
-	david@kernel.org, stable@vger.kernel.org, ast@kernel.org, andrii@kernel.org, 
-	daniel@iogearbox.net, martin.lau@kernel.org, eddyz87@gmail.com, 
-	yonghong.song@linux.dev, mason@kernel.org, ihor.solodrai@linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+To: Petr Vaganov <petrvaganoff@gmail.com>
+Cc: Stephen Smalley <stephen.smalley.work@gmail.com>, selinux@vger.kernel.org, omosnacek@gmail.com, James Morris <jmorris@namei.org>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] selinux: fix uninit-value in  selinux_socket_connect_helper()
+References: <20261130175134.88024-1-petrvaganoff@gmail.com>
+In-Reply-To: <20261130175134.88024-1-petrvaganoff@gmail.com>
 
-On Tue, Nov 24, 2026 at 6:49=E2=80=AFPM <bot+bpf-ci@kernel.org> wrote:
->
-> > selinux: revalidate inherited files before taking exec_update_lock
->
-> TL;DR: Moving flush_unauthorized_files() earlier changes the comm logged =
-in
-> SELinux AVC denials to the pre-exec name instead of the new program's; as=
-ks
-> whether that is intended and, if so, to note it in the commit message.
->
-> > diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-> > --- a/security/selinux/hooks.c
-> > +++ b/security/selinux/hooks.c
->
-> [ ... ]
->
-> > +/*
-> > + * Close files for which the new task SID is not authorized. Called be=
-fore
-> > + * exec_update_lock is taken as closing files may block in the filesys=
-tem.
-> > + */
-> > +static void selinux_bprm_revalidate_files(const struct linux_binprm *b=
-prm)
-> > +{
-> > +     const struct cred_security_struct *new_crsec =3D selinux_cred(bpr=
-m->cred);
-> > +
-> > +     if (new_crsec->sid =3D=3D new_crsec->osid)
-> > +             return;
-> > +
-> > +     flush_unauthorized_files(bprm->cred, current->files);
-> > +}
->
-> Moving this call changes what the resulting AVC denial records contain.
-> Denials from flush_unauthorized_files() go through match_file() ->
-> file_has_perm() -> avc_has_perm() and are formatted by
-> dump_common_audit_data(), which logs the program name from current->comm:
->
->     audit_log_format(ab, " pid=3D%d comm=3D", task_tgid_nr(current));
->     audit_log_untrustedstring(ab, get_task_comm(comm, current));
->
-> Previously this ran from selinux_bprm_committing_creds() in
-> begin_new_exec(), after __set_task_comm(me, kbasename(bprm->filename), tr=
-ue),
-> so the record carried the new program's comm together with the new
-> scontext.
->
-> The new hook is called right after close_cloexec_files(), well before
-> __set_task_comm(), so a denial for a revoked fd or controlling tty now
-> reports the pre-exec comm (for a fork+exec, the parent's name such as "sh=
-")
-> while scontext is already the new domain.
+On Nov 30, 2026 sashiko-bot@kernel.org wrote:
+> 
+> During fuzz testing, the following issue was discovered:
+> 
+> BUG: KMSAN: uninit-value in netlbl_conn_setattr+0x3cc/0x5d0
+>  net/netlabel/netlabel_kapi.c:1144
+>  netlbl_conn_setattr+0x3cc/0x5d0 net/netlabel/netlabel_kapi.c:1144
+>  selinux_netlbl_socket_connect_helper security/selinux/netlabel.c:569 [inline]
+>  selinux_netlbl_socket_connect_locked security/selinux/netlabel.c:597 [inline]
+>  selinux_netlbl_socket_connect+0x23b/0x320 security/selinux/netlabel.c:615
+>  selinux_socket_connect+0xe8/0x140 security/selinux/hooks.c:5052
+>  security_socket_connect+0x83/0x130 security/security.c:4708
+>  __sys_connect_file net/socket.c:2049 [inline]
+>  __sys_connect+0x19f/0x270 net/socket.c:2066
+>  __x64_sys_connect+0x3e/0x50 net/socket.c:2072
+> 
+> Local variable address created at:
+>  __sys_connect+0x94/0x270 net/socket.c:2061
+> 
+> selinux_socket_connect_helper() does not validate addrlen against
+> sizeof(struct sockaddr_in) for UDP and RAW sockets, unlike TCP/SCTP.
+> A short connect(2) with addrlen=2 causes netlbl_conn_setattr() to read
+> uninitialized sin_addr from the kernel stack.
+> 
+> Add addrlen validation for AF_INET and AF_INET6 before the TCP/SCTP
+> block, folding in the existing AF_UNSPEC early return. Drop the
+> now-redundant checks from inside the TCP/SCTP block.
+> 
+> Found by Linux Verification Center (linuxtesting.org) with Syzkaller.
+> 
+> Fixes: 014ab19a69c3 ("selinux: Set socket NetLabel based on connection endpoint")
 
-While the "comm=3D" field in the audit record isn't a perfect tool, in
-practice it proves to be rather useful and changing this behavior will
-likely confuse users and admins.  We really need to make sure that
-current->comm is set to the new value prior to calling into the new
-LSM hook.
+This doesn't look correct, I'm going to drop this "Fixes:" marking from
+the patch when merging, but otherwise this looks good.
 
---=20
+Merged into selinux/stable-7.4, thanks!
+
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Petr Vaganov <petrvaganoff@gmail.com>
+> ---
+> v2: remove redundant addrlen checks from the TCP/SCTP block (now dead
+>     code after the unconditional check above); consolidate AF_UNSPEC
+>     early return into the new switch. Suggested by Sashiko AI review.
+> 
+> Link to v1: https://lore.kernel.org/all/20261130165425.79011-1-petrvaganoff@gmail.com/
+> 
+>  security/selinux/hooks.c | 22 ++++++++++++++--------
+>  1 file changed, 14 insertions(+), 8 deletions(-)
+
+--
 paul-moore.com
