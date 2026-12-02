@@ -1,55 +1,81 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211815;
-	b=vg/9W8jAMdLvdpsNdyC6H+2UZ86r6ZukzA1GQ4TUlfuXLYtNz0M1vZcGq/nyWWoN6CEa
-	 gsMUr605REBOV513QJCsEWy3k3VoD6B1D/5hM/K5gSgq1TFG0mnlMDEWLMqmeVTC3FHHR
-	 Y1wIgsnpFtrvI84hzbeMX+iOge9q9SAeHaXFu3z5tEqbYXQB1ij7l9LltGz3R7PrN59jS
-	 YDJ8YLeicWuUWXDzOfPGAPcV9OWXkdykUh81MRxLKNLA8xc8k0erWGfqXp8r+by50PG5i
-	 cnGTIJeMsY1G20YNfFBPrJ+3mnzohuMsKt7m7v/HXnIDxi6LcqopQAl4L6PxLQEug5w==
+	t=1796211956;
+	b=vqFpGd6nf9nSqsBSiBAdtPx4noss0Tsfe87cucuMzR3/mYeUnONqcnotsR3iJ4v6sjkj
+	 LPfNkHYF+Cv3/emzZWfKjd5+PaYjtGua0kfHpxHwNfbtmt6OKG+u+w6u2PB8OJ8unyq0X
+	 H9sNjQDORLr4pJ18DVeqkI1pYMtPN9LAi3lpktWEAPGTaaSjQDuIdwDSzy9oU7FSwbAGk
+	 QrbPg7Eeyc5CxmSfUQ/1gzSDGrnVtlzZFHi+QjH+/FCeRwtP0BIkMrxTBgM5REzUxAV2G
+	 KQZFDHG1h4LvEUDbuDHKPlSPCE/3BANtzYiVdw0uV/HxHGGsbjHDml8s1fhtjE0muHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211815;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Nagims29h4nAcRCNzr0LCPSdTWPDggFCPraL+La+GiA=;
-	b=IXE/NGrgQuR+DcXoH+DRZNatdlSrabl5DErg7MYk7jPn/qXOwcYYeAVhUPbR/vcmMPEm
-	 cBXzyuAJHxSI5SrNxj1+kVMImtUHneEaxgQW0RkA3PnLgFgs19UBYHEr/oHDKfC0+fjT8
-	 Lax5dSwpak0wEqIJr15FDKgDPxnEvk11yKDE151MLWDbpQAxUNkawOFlAETOCvQY6k1Mo
-	 HxuYU0Nyny1FSIVmLrEc1Dl8hDUPukuYKtLIlWq8WWQKq+MctDuXFOwc2p0MC/vQiPeW4
-	 h2DnJTxGuALHtYZ0bZgSDWwmoq2kex1andRXK75erzMV+wSzHaB2o3NqKRKZyh6KVBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211956;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=3kKyelT8Iic+USmLCpYxXUQohpsnv6YY9rRcpMnNsPw=;
+	b=rEl+DAjDtvCjhA4zJ0lPnxBQR602Q/EeLbWN5UYXFr5eJpVdINzTUTYhjvXRot+CFmr/
+	 nJc2dkZSqo/fx9s/TqJhVug5oHg/o1t6JLl51o44+XHCYKYIrMcrsAPcenzrQXdlWbzeF
+	 Mt6I8d6JMILb3SL871fJxyUhc5cQNSi4CxdHcvR/oP0cS2YwiOvDl7zKldmU4UNQaIT1m
+	 z6sXKL5KlN7Ln9J32gWuzwS4h0YwO9OKjkf1cBXBzwg/s0cBC3yiaRXE+XQ1qllmSEKCc
+	 eA8vl0Pz/nFkfOKcA3y0j4DBs0r1hu0zFXHIlUL+7/ehgD1sGUk+AEq34siwFzDU7Rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0dIIPXk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkfWhxQP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 012C5606A329
-	for <selinux@vger.kernel.org>; Wed,  2 Dec 2026 11:43:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 706FD606A31A;
+	Wed,  2 Dec 2026 11:45:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0dIIPXk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2E0F1F00931
-	for <selinux@vger.kernel.org>; Wed,  2 Dec 2026 11:43:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkfWhxQP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29FB61F00896;
+	Wed,  2 Dec 2026 11:45:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796211814;
-	bh=Nagims29h4nAcRCNzr0LCPSdTWPDggFCPraL+La+GiA=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=g0dIIPXkwLhJfK20nhuE7BaRW3zeFm0aP3+mOH6zSjv7DgWCf6vAihGRMezrINolf
-	 M3QxEr5kPk3CFhPtrDZCKrq81YIsqfEZ2LWp8F8kJ50QufzjCYxJFfi/djMJ9Huzc+
-	 H4bGQ8yG+b3T68+gKbZTz0/MzfRhvB9t8NMxKDvyJRNUMzL0CkwJ9ejhEh6KHpY2/m
-	 R+dMuaM/Lusc6wPMB5BffaqujvmKFW9TObWM+y/yoOKkDMFBflRIL2pLP9nES4MuEW
-	 ghGAppLmY+jB73WkLE2lGMuI5jXINIF1LCNG2c1L/2fvyJJBMs8CD8LZltJjbOSM0x
-	 wBTZgNNQCeDRw==
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-93f22a8515eso1089802685a.2
-        for <selinux@vger.kernel.org>; Wed, 02 Dec 2026 03:43:34 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHP9PhPgrDtauyWDsJp/oSuVxC6riHCFC3sWzrgHnQUCB27hqEdLPH8IV5KHDuDtPUHEt6aY+f2@vger.kernel.org
-X-Gm-Message-State: APuU4Z9kT0+KFDGd1yNSLDsoiSvTcBW9KUmkq4lYD5kH1dkLQjvc/2h+
-	xiZ7lWvVBCftBmVlsIVDamW/X41LLfSxPIE+5MwFmBBRKAJSVjN1/KEtFUIY8TR1+kY6x5nJBu9
-	j1bANuQO6bto2o6ifEEdf3pR+8uBU30g=
-X-Received: by 2002:a05:620a:4008:b0:949:72f0:cc12 with SMTP id
- af79cd13be357-949baa151a2mr7850242585a.64.1796211813113; Wed, 02 Dec 2026
- 03:43:33 -0800 (PST)
+	s=k20260515; t=1796211956;
+	bh=3kKyelT8Iic+USmLCpYxXUQohpsnv6YY9rRcpMnNsPw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=fkfWhxQP0yio8lCunj1VLXR76A2hmLCicueloO37EzysdCZEjHhdgXcFuFlD/qwDJ
+	 GkCR/+RgjJS0Sw8QX4uvwN9jwYmDGL4hKXnKfmDPCSYlqawYF+2XBW3U/MzvPvJxCo
+	 hJYCQuDR4+LwlKWIdFpFaxgRX82Nklmuj26/wTZW8DF1IEvy53ldipB0QuXXLDzPlJ
+	 7+9oVS7tSmHqMuf2D/mL2WWlgNIecEYTxR8OMYh7CnuVxyFYaBPNlALODHdiyHqKNb
+	 4fY/1lRdJ8iM/9Cs14xbFrfil1NAymzT54Ee0EHFvbn0L+xAMJH1N/iJVA9oJxzuNU
+	 AVT9VC5FZAS0w==
+Date: Wed, 2 Dec 2026 11:45:40 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Paul Moore <paul@paul-moore.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Juergen Gross <jgross@suse.com>, Stefano Stabellini <sstabellini@kernel.org>, 
+	Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
+	Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>, 
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Shrikanth Hegde <sshegde@linux.ibm.com>, Haiyang Zhang <haiyangz@microsoft.com>, 
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>, 
+	"Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
+	Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
+	Jarkko Sakkinen <jarkko@kernel.org>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, Jan Kara <jack@suse.com>, 
+	Stephen Smalley <stephen.smalley.work@gmail.com>, Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>, 
+	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
+	Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai <billy_tsai@aspeedtech.com>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Jens Wiklander <jenswi@kernel.org>, 
+	Sumit Garg <sumit.garg@kernel.org>, Scott Branden <scott.branden@broadcom.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Arnd Bergmann <arnd@arndb.de>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Richard Cochran <richardcochran@gmail.com>, 
+	David Woodhouse <dwmw2@infradead.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, xen-devel@lists.xenproject.org, 
+	linux-kernel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org, 
+	linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev, linux-sgx@vger.kernel.org, 
+	selinux@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-aspeed@lists.ozlabs.org, linux-arm-msm@vger.kernel.org, op-tee@lists.trustedfirmware.org, 
+	netdev@vger.kernel.org, linux-mm@kvack.org
+Subject: Re: [PATCH v2 06/13] selinuxfs: convert mmap hooks to mmap_prepare
+Message-ID: <axAEv-44Uw5tOsBE@gremlin>
+References: <20261124-late-2026-mmap_prepare-v2-0-0b0d99d655f9@kernel.org>
+ <20261124-late-2026-mmap_prepare-v2-6-0b0d99d655f9@kernel.org>
+ <CAHC9VhSmBBCFSsG8jXm7fKfPEBLY+sSy4mca3-iwMK2H_Niq8w@mail.gmail.com>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -59,74 +85,34 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261124-late-2026-vma-flags-v2-0-bf3fade93064@kernel.org> <20261124-late-2026-vma-flags-v2-5-bf3fade93064@kernel.org>
-In-Reply-To: <20261124-late-2026-vma-flags-v2-5-bf3fade93064@kernel.org>
-From: Barry Song <baohua@kernel.org>
-Date: Wed, 2 Dec 2026 19:43:08 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4wK_1_pGm4zvYdjdeEBODWXhh_5qBZaPhrhQ_rfKZCOLg@mail.gmail.com>
-X-Gm-Features: Aa3M54o6vCWVVrYfsG9uTpE5r5haNavKKUJmr64OeEiIUJR_fWbVbSAIu3nYYRg
-Message-ID: <CAGsJ_4wK_1_pGm4zvYdjdeEBODWXhh_5qBZaPhrhQ_rfKZCOLg@mail.gmail.com>
-Subject: Re: [PATCH v2 05/11] fs/coredump: convert vma_dump_size() to use vma_flags_t
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, Rik van Riel <riel@surriel.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
-	Jann Horn <jannh@google.com>, Lance Yang <lance.yang@linux.dev>, Zi Yan <ziy@nvidia.com>, 
-	Matthew Brost <matthew.brost@intel.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
-	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Nico Pache <nico.pache@linux.dev>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Shrikanth Hegde <sshegde@linux.ibm.com>, Pedro Falcato <pfalcato@suse.de>, 
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Leon Romanovsky <leon@kernel.org>, 
-	SJ Park <sj@kernel.org>, Rakie Kim <rakie.kim@sk.com>, David Rientjes <rientjes@google.com>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Oleg Nesterov <oleg@redhat.com>, John Johansen <john.johansen@canonical.com>, 
-	Georgia Garcia <georgia.garcia@canonical.com>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, Mimi Zohar <zohar@linux.ibm.com>, 
-	Roberto Sassu <roberto.sassu@huawei.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, 
-	Eric Snowberg <eric.snowberg@oracle.com>, Fan Wu <wufan@kernel.org>, 
-	Stephen Smalley <stephen.smalley.work@gmail.com>, =?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
-	kvm@vger.kernel.org, damon@lists.linux.dev, 
-	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	apparmor@lists.ubuntu.com, linux-security-module@vger.kernel.org, 
-	linux-integrity@vger.kernel.org, selinux@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAHC9VhSmBBCFSsG8jXm7fKfPEBLY+sSy4mca3-iwMK2H_Niq8w@mail.gmail.com>
 
-On Wed, Nov 25, 2026 at 1:10=E2=80=AFAM Lorenzo Stoakes (ARM) <ljs@kernel.o=
-rg> wrote:
+On Tue, Dec 01, 2026 at 10:53:18PM -0500, Paul Moore wrote:
+> On Tue, Nov 24, 2026 at 9:04 AM Lorenzo Stoakes (ARM) <ljs@kernel.org> wrote:
+> >
+> > Move from the deprecated mmap hook to the new mmap_prepare hook for the
+> > policy and status files.
+> >
+> > The policy file only sets VMA flags and operations. The status file remaps
+> > a single page, so use the PFN remap mmap action to do so.
+> >
+> > Acked-by: Paul Moore <paul@paul-moore.com>
+> > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> > ---
+> >  security/selinux/selinuxfs.c | 24 +++++++++++-------------
+> >  1 file changed, 11 insertions(+), 13 deletions(-)
 >
-> Replace use of the legacy vm_flags_t flags with vma_flags_t values when
-> determining how much of a VMA to dump.
->
-> The flags copied into struct core_vma_metadata remain legacy flags as the=
-y
-> are consumed by the binfmt handlers.
->
-> No functional change intended.
->
-> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> Reviewed-by: Lance Yang <lance.yang@linux.dev>
-> ---
->  fs/coredump.c | 16 ++++++++--------
->  1 file changed, 8 insertions(+), 8 deletions(-)
+> Similar to the vma_flags_t patch, I didn't see this get picked up so I
+> just merged it into the selinux/dev branch.  If you are merging this
+> via another route let me know so I can drop it.
 
-Reviewed-by: Barry Song <baohua@kernel.org>
+Andrew's taken it, but I guess similar to vma_flags_t stuff he can drop it so
+you can keep this in your tree?
+
+Andrew?
+
+--
+Cheers, Lorenzo
