@@ -1,87 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796244849;
-	b=bZck0ZRLYNRIxMWtsT91bXEB6Dg0gsduxgZzZV+v+tMvmxwYwKalgu3gcAgqipC8cA4h
-	 2aOJrK3icXAb6qFq1uHrnarpeVzhqodQcxio5r2CO8yKOgOxOccu8jKOPLfJQJSKOIVbA
-	 T0WcahOUZPaKP6KjeTRUWtHfLu5NhOCG/fiWMiwbdONziJJgoVn1qcbOfx3KamDsX3e+x
-	 Z6Ph+c5jCaDDczgyKXm90TmEaAxzpJmh5LM8UEc4p8TA5/HOPrpHl9F+8MAMF0VJWD3f9
-	 6dtuCvv84mTZ8E835lONj12Ne6A73SC6vegSJafomFwvYM1/py8KCnOdH99oli8V8wA==
+	t=1796244850;
+	b=m7PMgbwxt26h58QAKTL2tpaC5Vb0N7XC28E21/uL14Qccqaos1jA9nF6XOiFy80X7iiu
+	 h3vcr0e3zdrpRFBbk4ionCx/+1VdzieTbITZwGDZ4S4Be+AX8YaJyRdFwYzohNHpYEeYt
+	 xMOZYdpP/44CJx0Oeevql1zEcdgTHfrip0uZ6YSoIjzBZrc6ynHSqZid602vWdMdfu3a/
+	 bh++QSDQHonL884Q8pndVv08B+qdXhFTKQ4MqimJ1qhoQEY5cNwX9owNlihRkJYut9G1a
+	 OBWIugwNK6Z9eahh9Vtn64Re49JbZAwLBukrEs4SuzQTg+tVT4oHts4RmcSKvqrhu0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796244849;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796244850;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:From:To:Cc:Subject:References:In-Reply-To;
-	bh=qYuS+hwCWyOFxrMjQDbOxPeF2FcqvNqGKkjPcSCDgG0=;
-	b=HMR3uUWQeSMz4Qu2sYQ0xBRmkzdbLlotyI6ZzQXzBvs4K5MxCco2auQjfKX5Ye357/N/
-	 wGYK9iCyV0GtK7hKbVC3M2m8q3H/NQXvlIsX1QNtQDdbIq7mTM/mvQ3+5eyGj2nTQndLZ
-	 AkkpYU75wZLtVk3e+II/gukT7flcQjMpjDPWvi9Q6suNoTYCVj/IbRoZj5cLs5lNaaN93
-	 P8+92H5SlIxthz95PIW1PwN1fxx7YbhkHysZjgA5pfBRpze9vJkKJH41lAa/FKt889ly9
-	 U3hiEcyKraFeI0lu4HcMHYp4Dc75Ko+gPYAns1ZtvN5MBq5Ti7tu4QxKlBQTFtt02AQ==
+	bh=4ikig3bShGzG6i3wKIDA50kUnybSkE7kL+LsK4BkZOQ=;
+	b=P3wtTQ3K+ljEw3BzXG3p1SZmThg2JdPEDtzVEMhXGOu4n0dM5UOqs7A3Hz2MiKHYwnbX
+	 BYQjmXID22VR905QrFHYGP2DffS+YEkZlS+8BwzTqTiGMZFvhkM6nhm3sM+QYpjcwmN9H
+	 0akDVL3vuEesNFDLrvgAWBgUCRVLfLoY27wRje6s6JK82Vnt8YU13OVGUEFpWauSygZnq
+	 imGDAIeTxtz0xI8SjXpkrggu2vjvTcHcthW1ikcloGuyRKxsmZifFvgAOW4IzyYVG2QeA
+	 l+bMnab/ewIMXQgFsZePyGYagP+Pbch4eJhhJxAhKZd8VsKx6JVdEbriK+bGd4CsIIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=paul-moore.com;
 	spf=pass smtp.mailfrom=paul-moore.com;
-	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=QY0cyuYl;
-	arc=none smtp.remote-ip=209.85.160.176
-Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=D++j1bFM;
+	arc=none smtp.remote-ip=209.85.222.181
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CCF8606A322
-	for <selinux@vger.kernel.org>; Wed,  2 Dec 2026 20:54:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CCF8606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66DD1606A322
+	for <selinux@vger.kernel.org>; Wed,  2 Dec 2026 20:54:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66DD1606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=QY0cyuYl
-Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-55c5b6584ceso97648561cf.2
-        for <selinux@vger.kernel.org>; Wed, 02 Dec 2026 12:54:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=D++j1bFM
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-943e8d35f74so1307164885a.0
+        for <selinux@vger.kernel.org>; Wed, 02 Dec 2026 12:54:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1796244848; x=1796849648; darn=vger.kernel.org;
+        d=paul-moore.com; s=google; t=1796244849; x=1796849649; darn=vger.kernel.org;
         h=in-reply-to:references:subject:cc:to:from:content-transfer-encoding
          :content-type:mime-version:message-id:date:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qYuS+hwCWyOFxrMjQDbOxPeF2FcqvNqGKkjPcSCDgG0=;
-        b=QY0cyuYl/G3zsdqM83OyCmYNyr6xD+0IVxDyG1KHlWfQyAn4FfgF7na73XwNy1w1hK
-         iHmbUa4shrshg6pZ4+XNNLqMrDGiQF1kpviO7vbTpu6U0RkmjoEqdl3s3f2srs+3v0TN
-         kN9pGzEt7qCCl8lUxOfktgoXtjOjNjAXExLhUSn9S5whjw63p1uHUGLZ27aX/R9CW3XJ
-         uAdWGqhfvSUEo+vB7/keRNaPriuBza7ArR563CZCkTKRW2VwHoWetS1AXkA1Z1lDaQd+
-         2wM3JTB/5Pc6Hx2Sr3Gp41HCNxJ/sAeVT6qB0X44xYyCT8W9SCBoEO6jyVG8oFpIzgEU
-         DzFQ==
+        bh=4ikig3bShGzG6i3wKIDA50kUnybSkE7kL+LsK4BkZOQ=;
+        b=D++j1bFMLeScOZuHFs4Hio4RGmpO81uJK+MJdbGjjnCBhmibgW/bpEKHfDT7LXesB0
+         rZFZ4s8LPc74cMk6aBXeHNCEHEDmWPYwWer3kQaJ+kYofIAcjYi3SZWGBrEk9iE25r8F
+         J5l4EoqmdVW3ca3F/w2TrcFs2kM7yLfrp0SQhrYLBpqhMlrKruJYb0SFnfm3fN4nrKD2
+         iPGfmRkSnHg3w1RQnNpKnMfLBbdHx+/iI5WJRGkqcV5X9cEQ5gfYxOPNvnPcSpeZ26PU
+         YeprL1jUH/nBWNTxEQDN37kn2Iu9AmNwbYfo3/v9SmnDgid/6/IDumxJuEEHlnbQGivJ
+         PwvQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796244848; x=1796849648;
+        d=1e100.net; s=20260707; t=1796244849; x=1796849649;
         h=in-reply-to:references:subject:cc:to:from:content-transfer-encoding
          :content-type:mime-version:message-id:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qYuS+hwCWyOFxrMjQDbOxPeF2FcqvNqGKkjPcSCDgG0=;
-        b=q+rlW+xR6TXcE2sVsCmnHFgW7Hd+SBN/d/gJNTbgk4KCuZPVTDsQL5ZcGC/b6+i2lA
-         tN/XP4zOZk8zmvOjO9AhVPGosXYr95AkT6ViOQBfji3L22fC9KgvCuXJCp5mjK/VPb6E
-         jSluRzp2b0XSW63rJUoNtk5Pcg/6ntHyTv4gG9Mo/fPfiLzJnjFEG/XDLA7cwKhiEnDW
-         mpA+JryqtwS+VgyDzpFUmmZ/jGfAr2L6FfWWoXkHnnbjTW/faZWr37dcRRkPchzxBpps
-         /KQqhtqeF4mdu1uw3knTzEtAwdSE3JBcpBxj2OpRtNsmGG81Ms5PfsHcyTQn6vAIWZGO
-         /OYA==
-X-Forwarded-Encrypted: i=1; AL+hErEY/CVakJw8cPfkR9LdaHdFwgnX/+m/Cu+f942lAQbVvDxvTXs12IFWSS99qNmX4RqIwa7bCXUh@vger.kernel.org
-X-Gm-Message-State: APuU4Z8yv4oR/7rDoVNq7Nj2ncSvCuL7cZdygpLOOI4ojr5YGFg5uFiC
-	8jZX77QPAZY8xDlyBxX1hmBE0DrIjpBGYJlx78HeCJeEz+OeljjsmHOpLkIR51pBmA==
-X-Gm-Gg: AZFdTZfYvg2aJsse9hDTwfV7SIE6KwPMSjamcEkOL8w57oQIO8J3S83FeOPFOAgn/M1
-	6QhgfzfvVmuKnKQ49pL3r4vlm1awRX7p6ube7SNqelwJk1ygXvtxMWEeHjlyS/7z4KlpaZNYUCc
-	KPIUAlFIe85LFqvHiJc2UhA72X9tAW4mwC1dzzYSDvat0YaeN/ATQPWK4pTMJudXPET75gHAsOc
-	4eVL2dvLct2i/27XOVoIzWCiBQ8S848kI49gZn6gFggJYTZTRbWcEXLVcC+M9yh4ioOBBhPQQWV
-	tmCST9soNUH2IXEpiJJBvarwkkzscUMLQewu1Qvk3Rre0/gPvpZg1s9Lq3kog6ESBbSaOx8Frfa
-	pDwDhqkSiJWU0rH86X8TpBwaXNtZnIByDr6qGDtt9LGRdgvWe3H1E2Mnwzk6eGrJsme7amQm1HJ
-	ebzPZtwvnFF2dOhwxZ5OH9s9LhVdMKUnXrj7DzsNuJcpkDVYs/u4gjR5Toi31Fkk8z4IL1FLVOv
-	dy3Elx6c7v8pJ5bvVXKpstBCvpT8kqiXR26B5OFuF0AkLpL4wLAn8St1fCPdomhrTzaPFBX4wPn
-	G/T2Ui3VjnEiwm3rBiMFTDTIPwXqXmALlthaXSy4jPvKFN/Ie/aSrzlsUkkH/CKV6uTbH4RKCKP
-	yd5OBKEiCItg17FM=
-X-Received: by 2002:a05:6214:3d12:b0:91b:d5d7:8c82 with SMTP id 6a1803df08f44-921349844c0mr814904086d6.2.1796244847848;
-        Wed, 02 Dec 2026 12:54:07 -0800 (PST)
+        bh=4ikig3bShGzG6i3wKIDA50kUnybSkE7kL+LsK4BkZOQ=;
+        b=zpV4Pd4um7nZVqhPzTW8P3Xwz1CLOrGXMsKtGJKSk3kIeEvHMncYWo0ECjQVYANXRM
+         vUTPp/TAr4kyfo0iYcfttx8hQNUeMJ6OMaoIaYEkeaEnWbxC81etWerPPZ13eWyJToEC
+         27NgCq2AfOLWay7egA8oIa2Ydwr9D39mJ/wa3uGlOWbhGvNjDig8+lfHqBc+PASN9cAA
+         sjOJnlekPlohmM+BDmemKhsJB1u3aCypbYcUC7s3jA0DGRYqcWZ7N2TiENewN2t4qD5i
+         uV+EukAO8Uo9CWzHOIIERmkpPDO2COlfDgh4TcdR1iTZrZi6jo6gpMQnw40VodrJMtVV
+         TFvw==
+X-Forwarded-Encrypted: i=1; AL+hErGc54CXa4ciLLv3iHEDv33LqvJPop0nNzD3OOOwZ4Q55NCe98lofQ37XmNEJN5DVKT7oeaZNGSv@vger.kernel.org
+X-Gm-Message-State: APuU4Z+qiQvr0FCJUc2aPDQfmhwofrWQ816TalCErfNBs3T3qp77h1WG
+	T0PbUcargBZ45lH7F1rii0D15zQbrN7yHWm8gXhcrjGxZGAwkxaphp1KXtQnne/pWPjwNxul3C7
+	iXtzU67z8
+X-Gm-Gg: AZFdTZcUse0e0k9bUZTbzFoEqx3RLaYKTMLNmgiGBszSvzybi+/9fXZVLmOKF7WNEFt
+	mf1v1YDXJJrWUEUAL28/MLfHMTz3EtFCOKs/K1AwcchPtYkhMMYNC1fswBCNlPMq+6TtpSfwPpq
+	Mg2t37LY6dXt6qgwDnZFi1EyzPPUAJ/72UPqdX6vkRsvfFC8P2J3xb2TiXAteiyEztm55x0JZll
+	vaWf5eHWgan+Q+ZXrCanVPh6+rBPraix9pxg5sVqVjt/2WQJsI4cU/LlR2pbm21MOVM6HN5IZ64
+	yTRs8w9+aSavZJDcCNFfaVLmqX6MbW18q2n9RY2U7y6RkbPJW5X0wk+QZaxvz2EmBfY/XZpSSlb
+	wiq8gnKQMMlUAd3Czhh7KnuY65N0zfgeU0xMvKzaUccR6pSsXxIApqH7am4A+myGAfLKBMu+Ve0
+	IjsgLLZ2l4s+LtkHW7RReSRmZ4OQOE88LOWBduyRyjmwWg08PsF/j4jI650AAPzYTnSsEPdpYm+
+	Kr0XSzrwoanpBTuUKin+hbDbTNkPXkXRGCgd5Pgyho0Tl6bIKpgmeln37W07EiidLztmqk14K9O
+	ecJ4XNEw9ekd62lXH5sJc6uWJ9LHFHM+RMrjH1QvWq1rliZVG7WDbwlT8hO7MS+zjJjSAZMXlYm
+	dCJCnHwDuzreN7fH/xz5Uu8c4ZqXv5mg/BVi7EOS8u0qGORSnyOI=
+X-Received: by 2002:a05:620a:2695:b0:93f:3120:6c82 with SMTP id af79cd13be357-949bab41ad0mr7380858485a.78.1796244849397;
+        Wed, 02 Dec 2026 12:54:09 -0800 (PST)
 Received: from localhost (pool-71-126-255-178.bstnma.fios.verizon.net. [71.126.255.178])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134796329sm356744286d6.2.2026.12.02.12.54.06
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb38322csm3182706885a.17.2026.12.02.12.54.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 12:54:06 -0800 (PST)
-Date: Wed, 02 Dec 2026 15:54:06 -0500
-Message-ID: <fdd106d1fdd19efe6bb8a7e0dc8b0721@paul-moore.com>
+        Wed, 02 Dec 2026 12:54:08 -0800 (PST)
+Date: Wed, 02 Dec 2026 15:54:08 -0500
+Message-ID: <5371cef8558350835381a05718bc1e42@paul-moore.com>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -97,43 +98,35 @@ X-Mailer: pstg-pwork:20261202_1348/pstg-lib:20261202_1348/pstg-pwork:20261202_13
 From: Paul Moore <paul@paul-moore.com>
 To: =?UTF-8?q?Christian=20G=C3=B6ttsche?= <cgoettsche@seltendoof.de>, selinux@vger.kernel.org
 Cc: Stephen Smalley <stephen.smalley.work@gmail.com>, Ondrej Mosnacek <omosnacek@gmail.com>, =?UTF-8?q?Christian=20G=C3=B6ttsche?= <cgzones@googlemail.com>
-Subject: Re: [PATCH v2 3/5] selinux: prevent stale AVC insertions after policy  changes
-References: <20261109153802.76176-2-cgoettsche@seltendoof.de>
-In-Reply-To: <20261109153802.76176-2-cgoettsche@seltendoof.de>
+Subject: Re: [PATCH v2 4/5] selinux: keep pending boolean values across policy  loads
+References: <20261109153802.76176-3-cgoettsche@seltendoof.de>
+In-Reply-To: <20261109153802.76176-3-cgoettsche@seltendoof.de>
 
 On Nov  9, 2026 =?UTF-8?q?Christian=20G=C3=B6ttsche?= <cgoettsche@seltendoof.de> wrote:
 > 
-> A cache miss can compute a decision under the old policy and pass the
-> latest_notif check in avc_insert(), then be delayed until after a policy
-> change has flushed the AVC and updated latest_notif.  Inserting the old
-> decision at that point allows subsequent cache hits to keep using the
-> old permissions, including permissions revoked by the new policy.
+> Setting a boolean via selinuxfs takes two steps: writing the pending
+> value to /sys/fs/selinux/booleans/<name> and then committing all pending
+> values via /sys/fs/selinux/commit_pending_bools.  A policy load in
+> between recreates the pending values from the committed ones of the new
+> policy, so the subsequent commit silently drops the change, while both
+> writes report success.  With concurrent policy loads, setsebool(8)
+> therefore occasionally loses updates.
 > 
-> Keep security_compute_av() and avc_insert() in one RCU read-side
-> critical section.  Both selinux_policy_commit() and security_set_bools()
-> publish the new policy and wait for an RCU grace period before flushing
-> the AVC.  This ensures that insertions based on the old policy finish
-> before the flush.  The sequence-number check alone cannot provide that
-> guarantee, even when it takes the notification lock.
+> Carry over the pending values of the booleans present in both the old
+> and the new policy.  For booleans without a pending change this is a
+> no-op, since security_preserve_bools() already transfers the committed
+> values to the new policy.  Both the pending values and the policy load
+> are serialized by the policy mutex.
 > 
-> The insertion path uses nonblocking allocations and already runs under
-> RCU when called from avc_has_extended_perms(), where the new read-side
-> critical section simply nests within the existing one.
-> 
->   inline comments updated in v2)
-> 
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 > Signed-off-by: Christian Göttsche <cgzones@googlemail.com>
-> Acked-by: Stephen Smalley <stephen.smalley.work@gmail.com> (code wise,
+> Acked-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 > ---
-> v2:
->   - document the grace period ordering requirement at the
->     synchronize_rcu() call sites in selinux_policy_commit() and
->     security_set_bools()
+> v2: drop Fixes tag since Stephen mentioned this was not an API guarantee
 > ---
->  security/selinux/avc.c         | 7 +++++++
->  security/selinux/ss/services.c | 9 +++++++--
->  2 files changed, 14 insertions(+), 2 deletions(-)
+>  security/selinux/include/conditional.h |  2 ++
+>  security/selinux/selinuxfs.c           | 23 +++++++++++++++++++++++
+>  security/selinux/ss/services.c         | 16 ++++++++++++++++
+>  3 files changed, 41 insertions(+)
 
 Merged into selinux/stable-7.4, thanks!
 
