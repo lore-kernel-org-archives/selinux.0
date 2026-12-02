@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796217976;
-	b=acPBS4DH8iG49a+6t/JNSGh0Yb8pICleeptiTbSwAptWj9wH0XeexIPsg03wvTo1s09Z
-	 e6UNOgMG+/xBP2XAm9hu3sDe6PDeoHQ5M+aCyQPb/9g74lbJi2ceoOBjRanBofW/EWR/w
-	 mLPUbQ6WrKrb+nAdx05bw04xm1qCOzqnG7iui7o8Ve4+XX7ekmgDSsmP/dzmDjFmEz6K8
-	 YcM/HN90qZ4G93OuTGvAx1QbinHE3dSqufPGBmpfRajmpeh4H7kjYvqRLPFn0+oL+si4z
-	 0DzyCaZkweDk2eTTlzM23vs+bPobEyo0OeFmEA81CErWUEQADDsNGMcAhrBwB/5BAMA==
+	t=1796217977;
+	b=BC2woJ5aoQQhO0s1FY5iT85NCtwrlHccM9I9Pd9FRTmUjyg5EtVwCfFa7zFgZd5PCbTl
+	 +aDVO2BB39rqiTJut3QIj3WcC6aI18H4KcYHApV6UKB2nwJB/RCcTk4m/txC4BQi+DQoJ
+	 72/LxpUwmLlcRvkvQupTZmb0uzDg04JAnw7BRZ4RCziJ0fnO8IlRAhTwBDSVyg+kO87CV
+	 3HJIyWYSlLAhOsAri0o/ffaAGULjTix0SDYBOYbKHPXZgO7tg+64ba2SfDr4vrS6TBNdl
+	 r09jZPoAqAui56pmFgvLtfPAHlzAQ3144KkdDkpZytgHzxxVkONWxRYvKMm5drxUpVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796217976;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217977;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=EJpm3PA1vXDdGMSQm9vOO9SqxlqB5zb0GRvTYRSZIxg=;
-	b=YzcDs/PXlOTT4l6jE88YmzWzHD4cmLh5YUNCJNsUaa6znyPzlNrU1ScHmdSNlojJQtKv
-	 aAn+Ao2nlY8o58o7nJMqRQ2zSut2ailRtHpgo+6X0KyDUlikm9xlv6nrK2xyKGQLoRFuo
-	 1e+7k3Uc/5RAZFdpB6Ra8NTD2BH54IvoYSlGDYw9URSW8Ov9Q45XhQXoiOwhlB4pmAksX
-	 HeOHuDZxa1paJTY9kjAv+R21vPYuA6NqUKekMjyXTiluyQCoNiySsW5ZMFyfHg6OqetEo
-	 qCpnrHnmKq1sTPpIi87/Q+6TRxZbssVKnVs9mex7d9w+9eBOMv8H7f+IvlzIJGmuByg==
+	bh=i9gXmVzbYVibEFo8FQHW02Sj5dvYswxKLBpwlb78F18=;
+	b=yfoo4HCpYTL9SaUD709USsi7ltJyT2+Ty94MVOLg9PQEvhiZxEfKVpmI0RJZNRbhnwJi
+	 FXT8l+arR9k+pXIo/yfMqm7hjBqufUt5AaX4OE9Z8bQVZwHvpkyseMv5qQq936ks9j/W8
+	 D+mGg3AA0pPn0FqyWwymrCCAVhEAcqHQT9l+j3Y4TC0f3ghwDqmkwpBif5vN2eMQRMbq2
+	 IY/ev8Le5MVRLRjE8gm2/r5XOeIhxKCChOVdflUYtBIS5R8gJoNOWsEvUht2qo5YmD+6v
+	 Zf5WvyhqM0SlbBi9jlaxIJWKfs0pH+q07sBd5ziP808VHMN+aO1n3kV+tI3GWSiJI5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fZaw6f1I;
-	arc=none smtp.remote-ip=209.85.222.171
-Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IPVizLKG;
+	arc=none smtp.remote-ip=209.85.222.170
+Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81614606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E22F0606A31A
 	for <selinux@vger.kernel.org>; Wed,  2 Dec 2026 13:26:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81614606A32C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E22F0606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fZaw6f1I
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-94a08e4f95eso616197285a.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IPVizLKG
+Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-9496317b730so1453533485a.1
         for <selinux@vger.kernel.org>; Wed, 02 Dec 2026 05:26:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796217975; x=1796822775; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796217976; x=1796822776; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EJpm3PA1vXDdGMSQm9vOO9SqxlqB5zb0GRvTYRSZIxg=;
-        b=fZaw6f1ITwjoPZFVUuq5+ZIK4K1TNoEH3QusggmuMnKDs5Z8KXllswkSteqdR/IJM7
-         wQkXJdVFr0KiGd2tKQb43anLjw+C9aInQVCWhmQFvBTejsGlRDDWphMiYVjdUzaIlr8k
-         3Mm2rXGk1zPR2awViMkAUgIDsyHJeivJjf/ZJaUrJPx1V4LKejV/9MciJYadQQjG49O+
-         n2PaErfioMBvlZnz+LfYVVJSt639qgpvU4a6BUsJHASPT1hI7EYNVxZ7MEe3ZBXrvb8k
-         1hvGW6bhEb31ccv2tsYHCD1aYKTN0bEAaVASwGTW++mpvUz5GS3I4qsdYUqtWZc+8k7G
-         KwAA==
+        bh=i9gXmVzbYVibEFo8FQHW02Sj5dvYswxKLBpwlb78F18=;
+        b=IPVizLKGPAKpruezh6Oro41gK5TVmhHX3f6L5exWf664iPyj8PmB9HwlDCR5LmkVEA
+         j20YEs6SuzShObC7VGMa/X2BveNV5mtplv/MGgPZswU+OTGvprAftmADzxHHMkvOns69
+         uysNslj/6UtCS1UDs4RHYwX+JVXERe2B1WCOI4T4EyWI/AT4xo5oY3oflp8U/W6FGUes
+         Z4LC1zYAd9BVwsu47KL2Qyy9sfd250c5+6ODC7mIayLSkTyTkKxiHhX0cFFB0g9nOsYy
+         QwtNj3RfhxbHsn7quS9nOmCio5xETon93yV0xLsEgP95Eji3CN2ZPkGxvq1F125ml4dM
+         1cdA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796217975; x=1796822775;
+        d=1e100.net; s=20260707; t=1796217976; x=1796822776;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EJpm3PA1vXDdGMSQm9vOO9SqxlqB5zb0GRvTYRSZIxg=;
-        b=QTlyHzwVvnMmvv5LRvDepm5mAFdSXWep3tenSKTHar1k+BCO3aWs82hXjL5ZRI6fyC
-         FiaSScNxoM9UR7W4McPy5jVsRDhSKhP7bXMbDxG5Y2rreyhwOZP43eF6wu0tt/PrMzmL
-         dh9v1p28sMx+E9CC1HHh3HnyBS8MbYZ61xsTbHOrb9LDptSiX/da+Rj4GJoSIYS/6Csd
-         vLifr839PseJoEF0xNLcVw4RIJWWcUsYHjqWj1NhySJqf7TUMHrD4Ahe4BpR93UzBcxQ
-         rtrx69Tmqz0EHpHOjU9zuC7/+47EK39pHlZ+mW3UeN82PbHMIX/Pt/5BctTgaPX7PEIa
-         YLMA==
-X-Gm-Message-State: APuU4Z8UPmM1E+LVx7pu9gmOLgLEVX3nowI8VPZQzDXRtzxvapPaRMnA
-	hHa22j5nDvG1Y9DMXhZHpCaa/HOrSqdoZlKQVL+GHQlSqVi+bUkpL3/CCsmsNxBv
-X-Gm-Gg: AZFdTZeUAoDOV1mirB4qVg41ODc3o6jEoZ0rMdU5xFxdKHLfasxLZ+hKsuz8l6AxPJb
-	nkv4F/S2F7eEjwmQexYHqurtJ2ygZCEriA208gn1YM6B50LNLAtq1kuebwzL0JEIyiUTwht8k7U
-	mdrBv9RArrJGyUwlgzfPEfL9qnt3kJe0BZvk9BxBr9BPhPhriHL5Cy7YfpC5QzkY+naipTVjVCb
-	qw1YOGGSQEsrih7G8Zc8b/0Lg2yUtUJ00CCRCF2r4Vuhlvt957ulKhUiGWdoO0ErvdM7fp1yF+9
-	NqMdAxzbOd277+oS8x3wg3mO8Gc7Ld0Cnc28QLLbcfU/lDJwF6vJyuegsTiCHWLueBE9zmEczVc
-	ckWXBC3UOYM+fuGdygGnikAJnNFQTSxwsKIk1jeJ1NWBjBdT59i+lIfux6i62OsObog0QC/C3y/
-	zuCkQt/YBW2wTHADz+n0vVB1iDqP5u5PesBNUosMbm2iuQbP9VJwjqJJN3s/qGmiyI6bX/rloxD
-	PG3I6YkCZ0WngjJaiLlJ8xgvsOnAzy2hstTFTuxtKJQ+iu6OSU0v91lSSoJ7qRU+ACYbIUnrxKD
-	/Dsl+tnJRhQmnK0APWpGyPjeIGJeRwGXfi1bVWqkhfr4kqrReFOR6QZUa3X4arPNORo+7rUVuJt
-	ZAjuFIwX1kXd9HweWBXGSIzG6pvCNfBCumU/b1oATyuurZcWLX20iWqPdyMayu0RCCXUgySY/r/
-	0Q8yuHVecqlX/bDmiJVwD0YXaEdDGJ/e1WLtawDueWO8J9kw==
-X-Received: by 2002:a05:620a:2586:b0:949:6193:acc3 with SMTP id af79cd13be357-949bab0bb6bmr7680876085a.48.1796217975352;
+        bh=i9gXmVzbYVibEFo8FQHW02Sj5dvYswxKLBpwlb78F18=;
+        b=B7IkAc9ZHhxo8rYyDCzPVVJHc9+njun5yw5yH6P8FJTt7vLlCfCvkcsHiO0zHh9GSe
+         MgNBzEI+IUORD+LHeRv2BO4qaO5eIPYNtQ8dYYWTkdfDxNvsO6d7a8dy6NXeMbnPRGgY
+         XuXue4rqk5z5OpZCsIk1qHzMCvlByMUivsLFp3rLreUMA/8bZgp0Fi5Oaq4pqnldqPad
+         9cEn33WXRNpU/Vl3ICYJVUL7Ngp6UejQBHXIDeIc4Pj7dREzXJ/Fa2uJ6D0B83TXTHpw
+         w4q/E3p27jtRinx1sIy86VsKYFyUVwoINpauGPzymqNPOG1GnKTmBLVVQaaYMsZen0CR
+         RWcQ==
+X-Gm-Message-State: APuU4Z9SUEbEr36KHg5lm0ZshHqixfZNnSKiM/uOR14/tKAkzEicUUsN
+	JbI+QlCf7XU6FX+UQFofVVi0bNXD+wkQBUArQz3xl3+BbF9yIPgBA6djEYQBWvCv
+X-Gm-Gg: AZFdTZfSFlx/+Co8J3gmQzyZ/l6cUd/CFjWBSXKyAZKKL9/s/ovW2MJxzh7yunFBoaV
+	ys2RB3ZUSaRIM7dWqujzCooZT8yC437XqohPFkzwRuyaFpqdSVvL0wxe76NhLZM7/EIbgu2fqmh
+	ySnYCOqRSsOkBirjC/NGTbRmVAPTsC9eMoIiotqbmNd6wjxDuKwdGKJwxa35z/NgFdNZwAySv2O
+	ppqrQcXcrXOPBsjx9rqrIXeNNgUeMd3ar+35TrSuH3ntWR2mh6h93Z+YMeU8kJAwjFB1jNeRrcn
+	7JuqxV+6fpjsPY3UP2ip83Lq/QoXrvSSQg5WXH1RCklQ3aEP9Ak+LwerYioaldgvLes4A+1lsnR
+	vZGAF/6qFuFuvbgEa4scfAljxUNoTSrPR4BiLNSfHmOBf7BNyoQ4IVAUnCHgAwK6YGmTU8C0ixY
+	cHkVX2R2Z2GM4PStIFaFa3EOOWdi4PyripXkkT7OdjzS/FS50khIGTRFanLKhXRCNYQ5IR63U54
+	/L8y+FRPoCisllVZqJkrDuruP3ESKXjpD9Q9ha3KWMX7wfdvR+VlHkjh40hLVGYyaIM8juX+3Wo
+	jyZyngGtUsx6/Z9kHWuYo2HBXIT3URE2epR78GN3YPb/pZcWFRpA1LoUmZT1pHG6ZiCUw3qIraA
+	wi8vfodz0Wr7/Xqo+N8NzIzs57xzqhH74wHupMQRfYkeZGHBXk7H3Ht0FTfPDqQahxbr+7VCAf/
+	ZofK9ZqB56zMzMMD53x1MVagBjbd3MQQGvjlfthiUz8afD1A==
+X-Received: by 2002:a05:620a:460b:b0:93e:d364:c9fe with SMTP id af79cd13be357-949ba9e35a5mr7683974185a.40.1796217975905;
         Wed, 02 Dec 2026 05:26:15 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a0175c67fsm2073026985a.31.2026.12.02.05.26.14
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a0175c67fsm2073026985a.31.2026.12.02.05.26.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Wed, 02 Dec 2026 05:26:15 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
@@ -89,9 +89,9 @@ Cc: plautrba@redhat.com,
 	jsegitz@suse.de,
 	tweek@google.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 04/19] newrole: use a per-command pam service only for a single command
-Date: Wed,  2 Dec 2026 08:25:33 -0500
-Message-ID: <20261202132549.117317-4-stephen.smalley.work@gmail.com>
+Subject: [PATCH 05/19] sandbox/seunshare: list the validated -t directory instead of using glob()
+Date: Wed,  2 Dec 2026 08:25:34 -0500
+Message-ID: <20261202132549.117317-5-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202132549.117317-1-stephen.smalley.work@gmail.com>
 References: <20261202132549.117317-1-stephen.smalley.work@gmail.com>
@@ -106,108 +106,170 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Use a per-command pam service only for a single command.
+Rather than using glob(), just list the validated -t directory and use
+its listing for the rsync command.
 
-Reference: ANT-2026-P5HU9JDU
+Reference: ANT-2026-SQFUUFKA
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- policycoreutils/newrole/newrole.1 |  7 +++++++
- policycoreutils/newrole/newrole.c | 28 ++++++++++++++++++++++++----
- 2 files changed, 31 insertions(+), 4 deletions(-)
+ sandbox/seunshare.c | 97 ++++++++++++++++++++-------------------------
+ 1 file changed, 44 insertions(+), 53 deletions(-)
 
-diff --git a/policycoreutils/newrole/newrole.1 b/policycoreutils/newrole/newrole.1
-index 05eaab31..66f0763b 100644
---- a/policycoreutils/newrole/newrole.1
-+++ b/policycoreutils/newrole/newrole.1
-@@ -60,6 +60,13 @@ then the pam service name listed in that
- file for the command will be used rather than the normal newrole pam
- configuration.  This allows for per-command pam configuration when
- invoked via newrole, e.g. to skip the interactive re-authentication phase.
-+The per-command pam service is only used if \-c and the command are the only
-+.IR ARGS ,
-+.B \-p
-+is not specified, and the command consists solely of letters, digits, spaces
-+and the characters _./=:,@%+\-.  The command is then run by a non-login
-+.I /bin/sh
-+rather than by a login shell of the user.
- .PP
- The new shell will be the shell specified in the user's entry in the 
- .I /etc/passwd
-diff --git a/policycoreutils/newrole/newrole.c b/policycoreutils/newrole/newrole.c
-index a2280baa..5f5d7ccc 100644
---- a/policycoreutils/newrole/newrole.c
-+++ b/policycoreutils/newrole/newrole.c
-@@ -1123,6 +1123,8 @@ int main(int argc, char *argv[])
+diff --git a/sandbox/seunshare.c b/sandbox/seunshare.c
+index 528eefd4..f51441c1 100644
+--- a/sandbox/seunshare.c
++++ b/sandbox/seunshare.c
+@@ -17,7 +17,6 @@
+ #ifdef __NR_openat2
+ #include <linux/openat2.h>
+ #endif
+-#include <glob.h>
+ #include <pwd.h>
+ #include <sched.h>
+ #include <string.h>
+@@ -382,33 +381,6 @@ out:
+ 	return rc;
+ }
  
- 	int fd;
- 	pid_t childPid = 0;
-+	const char *shell = NULL; /* shell to execute in the new context */
-+	bool login_shell = true;
- 	char *shell_argv0 = NULL;
- 	int enforcing;
+-/*
+-   If path is empty or ends with  "/." or "/.. return -1 else return 0;
+- */
+-static int bad_path(const char *path)
+-{
+-	const char *ptr;
+-	ptr = path;
+-	while (*ptr)
+-		ptr++;
+-	if (ptr == path)
+-		return -1; // ptr null
+-	ptr--;
+-	if (ptr != path && *ptr == '.') {
+-		ptr--;
+-		if (*ptr == '/')
+-			return -1; // path ends in /.
+-		if (*ptr == '.') {
+-			if (ptr != path) {
+-				ptr--;
+-				if (*ptr == '/')
+-					return -1; // path ends in /..
+-			}
+-		}
+-	}
+-	return 0;
+-}
+-
+ static void free_args(char **args)
+ {
+ 	char **args_p = args;
+@@ -421,35 +393,49 @@ static void free_args(char **args)
+ 	free(args);
+ }
  
-@@ -1210,6 +1212,7 @@ int main(int argc, char *argv[])
- 	memset(&pw, 0, sizeof(pw));
- 	if (extract_pw_data(&pw))
- 		goto err_free;
-+	shell = pw.pw_shell;
- 
- #ifdef USE_PAM
- 	if (read_pam_config()) {
-@@ -1219,7 +1222,21 @@ int main(int argc, char *argv[])
- 	}
- 
- 	if (app_service_names != NULL && optind < argc) {
--		if (strcmp(argv[optind], "-c") == 0 && optind < (argc - 1)) {
-+		/* Characters without special meaning to the shell. */
-+		static const char plain_chars[] =
-+			"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
-+			"0123456789 _./=:,@%+-";
+-static int rsynccmd(const char *src, const char *dst, char ***cmd)
++/**
++ * Build the rsync command that copies all files in directory @src to @dst.
++ * @src is a name supplied by the user: pin it again, check against @src_st
++ * that it still is the directory that was validated, and list the files
++ * using that fd.
++ */
++static int rsynccmd(const char *src, struct stat *src_st, const char *dst,
++		    char ***cmd)
+ {
+ 	char **args;
+-	char *buf = NULL;
+-	glob_t fglob;
+-	fglob.gl_offs = 0;
+-	int flags = GLOB_PERIOD;
+-	unsigned int i = 0, index;
+-
+-	/* match glob for all files in src dir */
+-	if (asprintf(&buf, "%s/*", src) == -1) {
+-		fprintf(stderr, _("Out of memory\n"));
++	struct dirent *entry;
++	struct stat sb;
++	DIR *dir;
++	int fd;
++	unsigned int count = 0, index;
 +
-+		/*
-+		 * The service of a command may skip re-authentication, so
-+		 * only use it if nothing but that command can run: it is the
-+		 * sole shell argument after -c, is free of shell syntax, and
-+		 * is run without the caller's environment by a non-login
-+		 * /bin/sh, which reads none of the caller's startup files.
-+		 */
-+		if (strcmp(argv[optind], "-c") == 0 && optind == (argc - 2) &&
-+		    !preserve_environment &&
-+		    !argv[optind + 1][strspn(argv[optind + 1], plain_chars)]) {
- 			/*
- 			 * Check for a separate pam service name for the 
- 			 * command when invoked by newrole.
-@@ -1230,8 +1247,11 @@ int main(int argc, char *argv[])
- 				char *app_service_name = (char *)hashtab_search(
- 					app_service_names, cmd);
- 				free(cmd);
--				if (app_service_name != NULL)
-+				if (app_service_name != NULL) {
- 					service_name = app_service_name;
-+					shell = "/bin/sh";
-+					login_shell = false;
-+				}
- 			}
- 		}
++	fd = pin_dir(src, &sb);
++	if (fd < 0)
++		return -1;
++
++	if (sb.st_dev != src_st->st_dev || sb.st_ino != src_st->st_ino) {
++		fprintf(stderr, _("%s was replaced by a different directory\n"),
++			src);
++		close(fd);
+ 		return -1;
  	}
-@@ -1358,7 +1378,7 @@ int main(int argc, char *argv[])
- 		optind = 1;
  
- 	/* This is ugly, but use newrole's argv for the exec'd shells argv */
--	if (asprintf(&shell_argv0, "-%s", pw.pw_shell) < 0) {
-+	if (asprintf(&shell_argv0, "%s%s", login_shell ? "-" : "", shell) < 0) {
- 		fprintf(stderr, _("Error allocating shell's argv0.\n"));
- 		shell_argv0 = NULL;
- 		goto err_close_pam;
-@@ -1406,7 +1426,7 @@ int main(int argc, char *argv[])
- 				  "aborting\n"));
- 		goto err_close_pam_session;
+-	if (glob(buf, flags, NULL, &fglob) != 0) {
+-		free(buf);
+-		buf = NULL;
++	dir = fdopendir(fd);
++	if (!dir) {
++		fprintf(stderr, _("Failed to open %s: %m\n"), src);
++		close(fd);
+ 		return -1;
  	}
--	execv(pw.pw_shell, argv + optind - 1);
-+	execv(shell, argv + optind - 1);
  
- 	/*
- 	 * Error path cleanup
+-	free(buf);
+-	buf = NULL;
++	while (readdir(dir) != NULL)
++		count++;
++	rewinddir(dir);
+ 
+-	/* rsync -trlHDq -- <glob list> dst NULL */
+-	*cmd = calloc(3 + fglob.gl_pathc + 2, sizeof(char *));
++	/* rsync -trlHDq -- <file list> dst NULL */
++	*cmd = calloc(3 + count + 2, sizeof(char *));
+ 	if (!*cmd) {
+ 		fprintf(stderr, _("Out of memory\n"));
+-		globfree(&fglob);
++		closedir(dir);
+ 		return -1;
+ 	}
+ 
+@@ -458,20 +444,25 @@ static int rsynccmd(const char *src, const char *dst, char ***cmd)
+ 	strdup_or_err(args, 1, "-trlHDq");
+ 	strdup_or_err(args, 2, "--");
+ 
+-	for (i = 0, index = 3; i < fglob.gl_pathc; i++) {
+-		const char *path = fglob.gl_pathv[i];
+-		if (bad_path(path))
++	/* files created since the count above are left out */
++	index = 3;
++	while (index < 3 + count && (entry = readdir(dir)) != NULL) {
++		if (strcmp(entry->d_name, ".") == 0 ||
++		    strcmp(entry->d_name, "..") == 0)
+ 			continue;
+-		strdup_or_err(args, index, path);
++		if (asprintf(&args[index], "%s/%s", src, entry->d_name) == -1) {
++			args[index] = NULL;
++			goto err;
++		}
+ 		index++;
+ 	}
+ 	strdup_or_err(args, index, dst);
+ 	index++;
+ 	args[index] = NULL;
+-	globfree(&fglob);
++	closedir(dir);
+ 	return 0;
+ err:
+-	globfree(&fglob);
++	closedir(dir);
+ 	if (args) {
+ 		free_args(args);
+ 		*cmd = NULL;
+@@ -761,7 +752,7 @@ static char *create_tmpdir(const char *src, struct stat *src_st,
+ 	if (setfsuid_checked(0, pwd->pw_uid) < 0)
+ 		goto err;
+ 
+-	if (rsynccmd(src, tmpdir, &cmd) < 0) {
++	if (rsynccmd(src, src_st, tmpdir, &cmd) < 0) {
+ 		goto err;
+ 	}
+ 
 -- 
 2.56.1
 
