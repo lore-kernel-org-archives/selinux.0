@@ -1,80 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796217980;
-	b=D/UKY6wZvwkJG7nilZ/fTOLgjclyYqV8+PvuKkT4BmBPxnj/s8bCYl3XeXHEEUwHwQqN
-	 aw4KxauxAjwMCqKBhrqPOfIkdrIRmuf2FBJMrPJsQWkoUoUw+Ls+I1KoJHhHYszCtravz
-	 CuS4wdCmoToXOj0WZEvEWQ7R3ta8RFYrAbfRTLHMchD1GBkjHP76rKcwbn9JHg838JMtw
-	 Iamrb3psYQWyx2xYLyLKl0N3OAgAadZdP1+tXYBZXxUkqhhANi6WplMuD/7QNRih1pnVv
-	 HZeCIJvvNmAip+3ZhwMLkiL65+BLbknXoJfVBS/vu3xioDyoGuLfzLAthrZhF9+V4tg==
+	t=1796217981;
+	b=tw3kk3QzoV1oZnEFzBR1eJLVNnx55kPxXMDyBve1LgeKzjS+P60NTDQi8zSZl713REuj
+	 khOPA2/KoiGbXeVZDDsdDTHqVz8RYU6X2fU++TwQ6F4C/95Rs82Bpuc4UYesPfUcRtsLh
+	 Q+98BSyQTTXDx5J1xF0IpawyMzAPPtT1aluoPDA2AGZWBjmnOduxsL3OLYtQ17+uG5TLS
+	 nIvg82LRnrW/Gqn4C84nLbwOtXnrqArysA3/oAbjcugGU6Dk8CoTYaCaKW6bXRZan8ORW
+	 43+G3v9/NWv0lWznqNter7ICXHVP/RixZqyw1AacSjSCeBEo5SpawVHT5+l/Mzr4iFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796217980;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217981;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=sLnRSQ3iz4I/Jt8mX5c4hlNMQQAnjaWX0dUk1HJFbPs=;
-	b=qTSC+rtrNcX+7UbVM9KWEejAqtxtjaIQiws1EELntl+3Mi65GFlZnBx+trbXTD8q2Jsn
-	 xIib3x7y+EI46LyHw7f53h8IABBsIrhxvSb25hOOWbPS2oH805K+BUNnmHgAVkMFOUCQT
-	 CThww1uklcfZB9s8DuoHcBKZRWwBaJoOw5dw1QcyNUl1QvD43ay2x/RYnPg/LUs0T43BJ
-	 BGa9DTulorA+boKiuay9ALAedDlIAbQF+GfNAtsvEdLckWp0ZBzyKK2L0x8/PciFW6cS4
-	 8u2UR3DorZjloMZ/p6dETKLNuXXLF+Cz1KgMwzpNVmydJAxpumZuC4FXIGJVMLnC7hA==
+	bh=G0gTS/+7cooLyIS3pShGr/hDqwZr2B4znvjsA3V7mDk=;
+	b=fNpyFp4c7oqTaSJo6wBLhSwiquLLCCPVUym1XAoLrR6HOo2AQJdi8rX7hrML0ztrDRu2
+	 pHlLWp/0PL/uiDEAt3gpyQ9BXaE6rupFKcx96hJucvThemSGG/EBuKklwS+yKFhLVDy+B
+	 XMrkusuxL7RnF11V6jgyob0KyykN8skWYykTkqa5Zz29n3aD/W6xIQ4PUfatyq56NSivc
+	 P+77eGenhAFdguD9p8fAGe5Qr3Sigshd8EgnOK5BvfMkuCihm2vcBziJ0+MCgXSX1p1U8
+	 Qw44uW/dj3BiK9ds11KTCbKvLJJLrFLZX4yvl0Rnx43VFgUN98eTUH4B+DCm6WBM2Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aomPeFNt;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tyYUsm2E;
 	arc=none smtp.remote-ip=209.85.222.170
 Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EB5D606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3351606A325
 	for <selinux@vger.kernel.org>; Wed,  2 Dec 2026 13:26:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EB5D606A327
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3351606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aomPeFNt
-Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-94965745d92so1275355485a.2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tyYUsm2E
+Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-949664ee41cso1337538685a.3
         for <selinux@vger.kernel.org>; Wed, 02 Dec 2026 05:26:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796217979; x=1796822779; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796217980; x=1796822780; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sLnRSQ3iz4I/Jt8mX5c4hlNMQQAnjaWX0dUk1HJFbPs=;
-        b=aomPeFNtWhmr1a9eBwQAmwru4eKw/67PmrwFdepOsLF1OO82MX7N5F37fRIFhYV0L0
-         cJQmO7IjeWYBR2Pbt0QDOewiclQrFeeFuAwj/qR+gUSTe8KRC2DYN3PdWx4svtywQMIS
-         2ywbz+Y53e771wt+Ntx9pBFc5jfe5/V8JO+n5VwzcAFmQTmJuxIYZN9aUO77pjdRBl6T
-         T/TEZEqYuAK9UwC7aoI6f9RbLY+ga/HXzUzGJFugnnXuy+ikMBY/4uBNVgQ0KzVvfQmA
-         rD1tAlZyyxfNIHstYMZsTssZbG+eDyASxSFLwa1ntGazflUxy55pQIrLdiz0qAww50xa
-         QrLw==
+        bh=G0gTS/+7cooLyIS3pShGr/hDqwZr2B4znvjsA3V7mDk=;
+        b=tyYUsm2EjE1OcEIxD+E/cJ+BZ6N00qw/oqvTKOuNgsg84K/Rdfz9YFpF/ItbEO2DZ7
+         iA++0uFPDiJlHdBHbR7HLrnSz5VYbolJZV54MiAavUA5SBTHjDWlIosgzKvS/kwnvEB3
+         W94tj2XvoCIASEh0PfhJ/s+zytPht5N5jKvqM3ZUPPv4eC5+2IgJxMosqdIAWPMJYexy
+         ql26b64cSd/7qmZp3ZIgmC4Er4wolVHrqCocNkh6WYN2RGZRtD8u1Q3mw4C3Tf7CfAJk
+         Hv4YAWEbvHfz2mp0C0bTocvL6VMMF83NDCy75JFRAQMCyRdn0AcaeKmdyabHxoShWlVG
+         PZmA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796217979; x=1796822779;
+        d=1e100.net; s=20260707; t=1796217980; x=1796822780;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sLnRSQ3iz4I/Jt8mX5c4hlNMQQAnjaWX0dUk1HJFbPs=;
-        b=wKkUifdWYM+WWeVTLo7RXYQNnwIVZGa2vne7DOP8aCGs5/Yr+11YSGZ1e1Q1aiHGbP
-         fAnB6sLgSVblzVTVuOSMkbrTeuHiG6c7CRZVXRYPOx/yTZQeAC3C0hWzv872P8bAP2JC
-         /T5H1SLR3zBH914lvYE7Im1sWn76gQy9izzeZTKTK3Tw0V1uxNeRLFno4sqzXvBo5Lji
-         mFx88u4z5SU9Le4pEwQhNFOtuh6QRGFC44vEZ76ikgNrR1KluTSPo7s8qKQFwE9VAJWk
-         CfI0MHQZsVRLiy6uxlYBhGu8GWen0Jdn2MNGsM5Bdoh5BdnWBN7+a0dXcV3EYk6w/rGn
-         8YEw==
-X-Gm-Message-State: APuU4Z8WKf5hpq/6Skwn1Kyxsr5g0gMRu3m5XZIFlMal+UwNRKJtN+Yk
-	uOO6xxKkutsZg5xpwIuvM2o/mEJ4W8nO637sD5D2HdnM/RwTwKVQitwBBuFUcaiC
-X-Gm-Gg: AZFdTZd/BXnImafhMiUwOJ9EOX/I4l4hIevq1svlGJStl3mbz1iWVAg9ZDne9CCoXdr
-	XSBg5oY+Nvyou0KnlFkyhcdq/tduXtf/FgE11RsegPKMrBUIl9R6KDVafuRzbe2c5/r4kk0fWp7
-	v1BvSn3QfGXoifxM1zUfdL88mC8VMf9vFzsWSynF/RhRr3cudhLrffYpwEC4IeSHZf60PCb1L+S
-	Tg6jORP89uPa8kBms0kgw6Sw5gcSg/iCUjIC1ZqKF6b+ocM+zzny2iAPVvC8peeqKbypzfMpGwE
-	Sx8uyVwHP5McPfmE483DwPLJSTOQI9gJf4/4+EVtWUqdHi780PjFNdJEBXT2kex6zgiO0DkHq+h
-	Tl1FJBLjQI6h6c2Vit83/urmWTk2XM5x1HsYtgNiHG2G1XbtaEfmyAv/6YP8nAB+LA6reD+/lEo
-	RPpnChwM5WdnLLumXly9bwbA9RY+/PbtnPOVSuZT1gHiRP4PZ1SQgvc8Tymi28b804vCH1YsBXL
-	N+7YhHQ84Jf7ne6dEpgjsr4Z0lnFzyJ2Vn/J63wiA45+wJ9ZYafT6LjJn7jTr78POsznxlGF4b/
-	i34KkPYLhUcDcZYpHMTpTPFHSSR+VG/+D3QPDwuXzCADE+6D21n57T6A5zqIZnJrHDlHoc/AwNe
-	a2eLQl0HykPRXNbT7o9DV+Ddr/n453E7wEN6jNS/lvm06JbCVdvReHlCK2wPnpsd71UIj9DEAbg
-	MuFCHOoFpvs7IA7RoUh0U7sSezBmGGAj1YM3cPz+cu40lrFw==
-X-Received: by 2002:a05:620a:8081:b0:944:192:85f1 with SMTP id af79cd13be357-949ba9dd015mr7394197785a.48.1796217979512;
-        Wed, 02 Dec 2026 05:26:19 -0800 (PST)
+        bh=G0gTS/+7cooLyIS3pShGr/hDqwZr2B4znvjsA3V7mDk=;
+        b=pX28lHlvJ9tbL8RJNlV8nxWi50bosGoVGa1tcBf4tQ6wm8IO1YEMaTqXV8tE0Wb7M8
+         17HTbrddg6nWuNSiw0DxrIBXv/J3GyB1TN6SCTaYoOs7Ek8jiASJmIdFqHAL5tPBWzUn
+         wU52/iOGkne3ECbprFzkeBRE8KS88RFXd19xZAEv+sd1XHqA+X8YciTnRubjHdVGm1Ee
+         /Y75IF0TIZsLXCb2NSXoy3E7eNwGHffWVazVR6mBwfEq8gf8RiZmEyhTrzlm2q+Nhr2m
+         N8VqCWR232ceUxiqHIhZl8CA8F5wi9HvpSqqq/X9nkf82Q6rk0YwPAfknUF+ozlOM3qo
+         1G8g==
+X-Gm-Message-State: APuU4Z8INdVg3Dp5vyXwVIkpcYMA6P5rPsvFBGdBX1ITca1MA4/GuMG1
+	ER/OrTbJpZ8lCFRVkXNcROYIrOUAz628vzTHdhjrLKbNOvkSb/KAdn4kM+oI4euN
+X-Gm-Gg: AZFdTZe8es86uucnUFbU/H8iOkIJS/+YjgQJWNa6RfLfiaekMY48vMtqF0SAQXAZ8YD
+	+v6WYaLOWHCmnEQh1744g9uzU1YqEd0rJSgni3OiwK6qwvX4t6lEWzwsa7HmngrZC4I5TBPmxQn
+	9wOJYBZMNEqxaDTsf4W/k5sbSasL+qvyzZ+JKidgNHLFfX46Lby8c1MG0uGkx3lripIvnShyaT/
+	5TVwQ01VkuYEidtRAGZkIIVH8GvJEr4+Wo/lzTf+heAxnlrU6s4oNmE0RYskpqqwQQi5XprwF2y
+	kI4BxJIAsPi6zOHYKXP48YiaIyPC7KCE2ywbn+V1BKoI2Cd05lfnq3tMNtQ7k/rxmHMYAeL6XNC
+	COgOaYtB530U3UhEMQpX9OkbhLflk4ZdX6dShPyMlPVbbGeKfzcBaQtBiUqnMfA6f1x3EC+oFqm
+	O7KcRjzyhtTZMgI6Ax5T5EsAT3SZZvxEj06rfn1xRdNQvlx2i6ovBU/f0l09lP74vcUlY8sPkO+
+	vinNYIOdnJ2N3O4A8Gqb34CcTtedhHVpNDbM8EUpSrgrWzeC0E1yP36yStjurcKrNFxNIQdeZB6
+	kaWXidm9OBpaBmSAqXKLO23vOX7/xaPnniKDdEsuwN8Z2aTuKHsFqA7u2Mw6M3RFvcoJAIsez3b
+	A7AtS82n8FqxQJ1gi+p9Wt96IMWEEPp60m9HzwAmr8890r5MtdFJGTSLhwcscOVF0/WInBZeBxr
+	bzj3hZ9ouMc5V3ApSBgX5dxuePqq1RU3Fi/sWelnvKsXLGscCU7Ufq0/y0mCQqaucSHuI=
+X-Received: by 2002:a05:620a:6a87:b0:93f:2eaf:64d6 with SMTP id af79cd13be357-949bab316f5mr7511237785a.48.1796217980035;
+        Wed, 02 Dec 2026 05:26:20 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id af79cd13be357-94a0175c67fsm2073026985a.31.2026.12.02.05.26.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
@@ -89,9 +89,9 @@ Cc: plautrba@redhat.com,
 	jsegitz@suse.de,
 	tweek@google.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 11/19] sandbox: copy symbolic links in included directories as links
-Date: Wed,  2 Dec 2026 08:25:40 -0500
-Message-ID: <20261202132549.117317-11-stephen.smalley.work@gmail.com>
+Subject: [PATCH 12/19] sandbox: match whole path components in copyfile()
+Date: Wed,  2 Dec 2026 08:25:41 -0500
+Message-ID: <20261202132549.117317-12-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202132549.117317-1-stephen.smalley.work@gmail.com>
 References: <20261202132549.117317-1-stephen.smalley.work@gmail.com>
@@ -106,52 +106,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Copy symbolic links in included directories as links.
+Only names below the source directory itself is copied into the
+sandbox; a sibling whose name merely shared the prefix is not.
 
-Reference: ANT-2026-J8Z4MCZ1
+Reference: ANT-2026-6UHKPD0L
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- sandbox/sandbox | 20 ++++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+ sandbox/sandbox | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/sandbox/sandbox b/sandbox/sandbox
-index c9a08b55..80fa530a 100644
+index 80fa530a..6120f6ef 100644
 --- a/sandbox/sandbox
 +++ b/sandbox/sandbox
-@@ -20,6 +20,7 @@
- # Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
- #
+@@ -86,10 +86,17 @@ def error_exit(msg):
  
-+import errno
- import os
- import stat
- import sys
-@@ -106,8 +107,23 @@ def copyfile(file, srcdir, dest):
-                 fd = os.open(name, nofollow, dir_fd=dirfd)
-                 try:
-                     for entry in os.listdir(sfd):
--                        entryfd = os.open(entry, os.O_RDONLY | os.O_NOFOLLOW
--                                          | os.O_NONBLOCK, dir_fd=sfd)
-+                        try:
-+                            entryfd = os.open(entry,
-+                                              os.O_RDONLY | os.O_NOFOLLOW
-+                                              | os.O_NONBLOCK,
-+                                              dir_fd=sfd)
-+                        except OSError as e:
-+                            # A symbolic link is copied as a link rather
-+                            # than followed.
-+                            if e.errno != errno.ELOOP:
-+                                raise
-+                            target = os.readlink(entry, dir_fd=sfd)
-+                            try:
-+                                os.unlink(entry, dir_fd=fd)
-+                            except FileNotFoundError:
-+                                pass
-+                            os.symlink(target, entry, dir_fd=fd)
-+                            continue
-                         try:
-                             copy(entryfd, src + "/" + entry, entry, fd)
-                         finally:
+ 
+ def copyfile(file, srcdir, dest):
+-    if file.startswith(srcdir):
++    # Only copy what is below srcdir: compare whole path components.
++    srcdir = srcdir.rstrip("/")
++    if file.startswith(srcdir + "/"):
+         dname = os.path.dirname(file)
+         bname = os.path.basename(file)
+         subdirs = [name for name in dname[len(srcdir):].split("/") if name]
++        # A name to copy is stored resolved; a relative component in it
++        # would step outside dest before source is even looked at.
++        if bname in (os.curdir, os.pardir) \
++           or os.curdir in subdirs or os.pardir in subdirs:
++            raise ValueError("relative component in %r" % file)
+         nofollow = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+ 
+         # With -H or -T, dest was writable for the programs of earlier
 -- 
 2.56.1
 
