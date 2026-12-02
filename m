@@ -1,81 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211956;
-	b=vqFpGd6nf9nSqsBSiBAdtPx4noss0Tsfe87cucuMzR3/mYeUnONqcnotsR3iJ4v6sjkj
-	 LPfNkHYF+Cv3/emzZWfKjd5+PaYjtGua0kfHpxHwNfbtmt6OKG+u+w6u2PB8OJ8unyq0X
-	 H9sNjQDORLr4pJ18DVeqkI1pYMtPN9LAi3lpktWEAPGTaaSjQDuIdwDSzy9oU7FSwbAGk
-	 QrbPg7Eeyc5CxmSfUQ/1gzSDGrnVtlzZFHi+QjH+/FCeRwtP0BIkMrxTBgM5REzUxAV2G
-	 KQZFDHG1h4LvEUDbuDHKPlSPCE/3BANtzYiVdw0uV/HxHGGsbjHDml8s1fhtjE0muHQ==
+	t=1796217975;
+	b=x+oiPCABEJEUrgd8c4IVkaAbYxfKNSGkR6V9xNCqMe3plgsAqXvU9qBmdmIn5RSP0mnq
+	 lAwHmG1DIvgI2bHoiwfQC6ykSwBQMfuWVg4bZTh7S1Yc+poTq/clcZcx1GLxY8DbUSlan
+	 gRWSzFFw1TY9cn/cqytlNIT0/6fJArJykQfuHMN/qBBSJenmIk3m8SFe1b2u/ygDvw4zr
+	 K4wIs+F9ZvtHRR+0LN1mHjh+0QD3AoeG05qDXKd5G42Esc0W18BYgs7L+bnb0tH+yoZ3j
+	 yQlFWAMmiYfRGhtADUcJYVoh8RzUF+vcCUjCUVxRFzt4RNgL7HqunsefH5l4mj7ya6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211956;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=3kKyelT8Iic+USmLCpYxXUQohpsnv6YY9rRcpMnNsPw=;
-	b=rEl+DAjDtvCjhA4zJ0lPnxBQR602Q/EeLbWN5UYXFr5eJpVdINzTUTYhjvXRot+CFmr/
-	 nJc2dkZSqo/fx9s/TqJhVug5oHg/o1t6JLl51o44+XHCYKYIrMcrsAPcenzrQXdlWbzeF
-	 Mt6I8d6JMILb3SL871fJxyUhc5cQNSi4CxdHcvR/oP0cS2YwiOvDl7zKldmU4UNQaIT1m
-	 z6sXKL5KlN7Ln9J32gWuzwS4h0YwO9OKjkf1cBXBzwg/s0cBC3yiaRXE+XQ1qllmSEKCc
-	 eA8vl0Pz/nFkfOKcA3y0j4DBs0r1hu0zFXHIlUL+7/ehgD1sGUk+AEq34siwFzDU7Rg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217975;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=r9P/HpDxN/NHJ0Xj8haB+bm309qVIznRWw48jUG6Qe8=;
+	b=PzCB6G0Ep40u7uO/uOQkleu73v5l7WJ7H1J4yLkPsFHM2nAATWsS3m1p9ZRpc9C7OViP
+	 TN00m/RoC4qjxX/HPZSHlL5D6n8nCcznA484Fzbkd0C6WC4iKnYONarDB/QajXZrSpcLo
+	 mVhFjCshNLD9AZLN014YveFgyLg70pIvRVGipbijmP9gVafbUAs9cTqzQo2bAPJKSiG4E
+	 PjY8dMWUvr+z2RNLh4dNml1sD6ZeazvfvbLNXaG0Ay6FcWpPp2RER1o+70Q5lroJcldVY
+	 fjLMCVlg8Oikg2odq2DSMo3voIlaBKy9E/XDJf2BMza5i0r/IMm7C/9rO+QgwLgVoFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkfWhxQP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xiOkqL+I;
+	arc=none smtp.remote-ip=209.85.222.178
+Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 706FD606A31A;
-	Wed,  2 Dec 2026 11:45:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF941606A31A
+	for <selinux@vger.kernel.org>; Wed,  2 Dec 2026 13:26:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF941606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkfWhxQP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29FB61F00896;
-	Wed,  2 Dec 2026 11:45:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796211956;
-	bh=3kKyelT8Iic+USmLCpYxXUQohpsnv6YY9rRcpMnNsPw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fkfWhxQP0yio8lCunj1VLXR76A2hmLCicueloO37EzysdCZEjHhdgXcFuFlD/qwDJ
-	 GkCR/+RgjJS0Sw8QX4uvwN9jwYmDGL4hKXnKfmDPCSYlqawYF+2XBW3U/MzvPvJxCo
-	 hJYCQuDR4+LwlKWIdFpFaxgRX82Nklmuj26/wTZW8DF1IEvy53ldipB0QuXXLDzPlJ
-	 7+9oVS7tSmHqMuf2D/mL2WWlgNIecEYTxR8OMYh7CnuVxyFYaBPNlALODHdiyHqKNb
-	 4fY/1lRdJ8iM/9Cs14xbFrfil1NAymzT54Ee0EHFvbn0L+xAMJH1N/iJVA9oJxzuNU
-	 AVT9VC5FZAS0w==
-Date: Wed, 2 Dec 2026 11:45:40 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Paul Moore <paul@paul-moore.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Juergen Gross <jgross@suse.com>, Stefano Stabellini <sstabellini@kernel.org>, 
-	Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Shrikanth Hegde <sshegde@linux.ibm.com>, Haiyang Zhang <haiyangz@microsoft.com>, 
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>, 
-	"Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
-	Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, Jan Kara <jack@suse.com>, 
-	Stephen Smalley <stephen.smalley.work@gmail.com>, Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>, 
-	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
-	Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai <billy_tsai@aspeedtech.com>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Jens Wiklander <jenswi@kernel.org>, 
-	Sumit Garg <sumit.garg@kernel.org>, Scott Branden <scott.branden@broadcom.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Arnd Bergmann <arnd@arndb.de>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Richard Cochran <richardcochran@gmail.com>, 
-	David Woodhouse <dwmw2@infradead.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, xen-devel@lists.xenproject.org, 
-	linux-kernel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org, 
-	linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev, linux-sgx@vger.kernel.org, 
-	selinux@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-aspeed@lists.ozlabs.org, linux-arm-msm@vger.kernel.org, op-tee@lists.trustedfirmware.org, 
-	netdev@vger.kernel.org, linux-mm@kvack.org
-Subject: Re: [PATCH v2 06/13] selinuxfs: convert mmap hooks to mmap_prepare
-Message-ID: <axAEv-44Uw5tOsBE@gremlin>
-References: <20261124-late-2026-mmap_prepare-v2-0-0b0d99d655f9@kernel.org>
- <20261124-late-2026-mmap_prepare-v2-6-0b0d99d655f9@kernel.org>
- <CAHC9VhSmBBCFSsG8jXm7fKfPEBLY+sSy4mca3-iwMK2H_Niq8w@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xiOkqL+I
+Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-94960131b30so1174340885a.0
+        for <selinux@vger.kernel.org>; Wed, 02 Dec 2026 05:26:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796217974; x=1796822774; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=r9P/HpDxN/NHJ0Xj8haB+bm309qVIznRWw48jUG6Qe8=;
+        b=xiOkqL+IhXx12GzVDz3u8B9HSTfbH8BeIv3WBDOwObgdS33Q8tRireQyOLxK+MIUpc
+         XMkshaf/Bj2ZgWkkXb/CA6JNCAsOfF9qECgxhF8OGJLF1MM60BSz1ltzBD5lbKkhCIxp
+         MFHDq1FRiUv1DZBabxy48OEL/X4pTw14CVdu6H0lqqlpsMC14IKyprI+Rr4jaIbiNsny
+         kGNvSiNowK6YWf7bQFqN9VUiv6Ac8ZohXzgyRO64SxoCQocE28ZzbeYOSZOB/q+z0BGx
+         70WdP6GpegoeKRG2YdK0WcUAztXPz0XwPRW3HsyI8XJlc2c8vDbNP8sPN3diimO+JqmT
+         6mUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796217974; x=1796822774;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=r9P/HpDxN/NHJ0Xj8haB+bm309qVIznRWw48jUG6Qe8=;
+        b=MSeAfl5FjWAMBMunNP+rM+0TqJ0ggNOPhv5cxYYhzEiFiOgaoHBFmKzGFsWEr+kKLe
+         X58g5Qxft+KDraDKjsh8xzhSBDGJstQjwgiaztGgRcUcYUELdlQiS3tPi3Vw6AxqBFXs
+         EDj66GJzt5oYrNf6ymbE7kZnrgEycw9mr+cIv8f1JubpGbhpWBv72IktQQ3bnJxY5pIM
+         zLVUnXnPlJh6hrAI1AI3wK9OY8rMeLBTXcllmDEa4nPGzpvOYFdbZtBL140ruXJI8Eif
+         T69tQkdG8TeK55SP7A7EW5ALJyc2sFGHLX/fvN6O2ltJ/uC+pLKOM2yENT9WEDhFu7Ev
+         6g2w==
+X-Gm-Message-State: APuU4Z8oKUJ+W2VS8EBq9uQzTSA3NmkfkjcXBmJVQcid5ZPuVXlD8m3C
+	kSxFZ+SRQvg+OZanf/Pmv66hVPfKSzrPPoKOxK/11hevI3uQzInKM3ndKJ4/lm3n
+X-Gm-Gg: AZFdTZf3LfWhNCvS1aSZH1SwoAGyaf9MjbvdEgl3sjq8TG6kgntvC1SlqsQL2CsVWB1
+	4sMYomdBpK+XC46x2Yp5C/77NwmWa22U3XKNy2rny/ErXiVoKanndQRHZHdWZqApztXqIwv9CEw
+	a0YOwvpYo4l+tNQOvy+GZdliSxJhEtLbfMw72kDj62hpVJ+tSLZXGFSpBcufz15nm+kzkeIZAnY
+	pHLKa5QCmgrFCoNuL1G1Ocj2XybdgGRS4pQ/a9+eg7dYgT+vWb173ex/ks3UAmpH8OGUIuAO6wM
+	WdG03PcTkaXZCtBn0IuyzZo05fU8eKCZgIu/1Hn01buXocnvtEOBjwdIg822oFyJSedijOG4W+f
+	7z1s77xUrCTisRaKYjYhjk5mGJjHGfJYcfIlxDldQis2nenZxoYuDi8013WRm3PNJEJFL4bgfPG
+	eyuAIAI+cQGhBv6AuK8rUc5vd7t8yenxOZbN529ux+bwgC6+aaDD4hNuOfnE9tWT9FeOmSAWrLJ
+	tt6zzxctHL3HBjHvJ0cuUs7qGT7IiUmiJAPnzWht+enjXVlktYjqdkcgmAcK4Gs2zsmcKjUxieW
+	IAmJHdBwYDGW7N5Nnoi8FoTGYcwZEp12euZ2lIU47vCKgndB+ozwCPvuc9YnblhN5Qn8pbImYB9
+	hVgRzJ/VZY4c6PTTNPhdVr6lQthfZ8h/sA7IT9ziVVf2dIpKxfJAoxsGqmqvKMIm7zhBYWvYr8c
+	5U2e0eFiiGHYZaLksEblDCiRZoKng4Lz5QDXr2ueFPhiqyx08=
+X-Received: by 2002:a05:620a:29c5:b0:939:6dfa:48fd with SMTP id af79cd13be357-949ba9d921dmr7134271585a.51.1796217973710;
+        Wed, 02 Dec 2026 05:26:13 -0800 (PST)
+Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a0175c67fsm2073026985a.31.2026.12.02.05.26.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 05:26:13 -0800 (PST)
+From: Stephen Smalley <stephen.smalley.work@gmail.com>
+To: selinux@vger.kernel.org
+Cc: plautrba@redhat.com,
+	omosnacek@gmail.com,
+	jason@perfinion.com,
+	jwcart2@gmail.com,
+	cahu@suse.de,
+	jsegitz@suse.de,
+	tweek@google.com,
+	Stephen Smalley <stephen.smalley.work@gmail.com>
+Subject: [PATCH 01/19] newrole: re-open the tty via /proc/self/fd
+Date: Wed,  2 Dec 2026 08:25:30 -0500
+Message-ID: <20261202132549.117317-1-stephen.smalley.work@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -85,34 +100,77 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAHC9VhSmBBCFSsG8jXm7fKfPEBLY+sSy4mca3-iwMK2H_Niq8w@mail.gmail.com>
 
-On Tue, Dec 01, 2026 at 10:53:18PM -0500, Paul Moore wrote:
-> On Tue, Nov 24, 2026 at 9:04 AM Lorenzo Stoakes (ARM) <ljs@kernel.org> wrote:
-> >
-> > Move from the deprecated mmap hook to the new mmap_prepare hook for the
-> > policy and status files.
-> >
-> > The policy file only sets VMA flags and operations. The status file remaps
-> > a single page, so use the PFN remap mmap action to do so.
-> >
-> > Acked-by: Paul Moore <paul@paul-moore.com>
-> > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> > ---
-> >  security/selinux/selinuxfs.c | 24 +++++++++++-------------
-> >  1 file changed, 11 insertions(+), 13 deletions(-)
->
-> Similar to the vma_flags_t patch, I didn't see this get picked up so I
-> just merged it into the selinux/dev branch.  If you are merging this
-> via another route let me know so I can drop it.
+Re-open the tty via /proc/self/fd.
 
-Andrew's taken it, but I guess similar to vma_flags_t stuff he can drop it so
-you can keep this in your tree?
+Reference: ANT-2026-KUJ6DR10
+Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+---
+ policycoreutils/newrole/newrole.c | 31 ++++++-------------------------
+ 1 file changed, 6 insertions(+), 25 deletions(-)
 
-Andrew?
+diff --git a/policycoreutils/newrole/newrole.c b/policycoreutils/newrole/newrole.c
+index d1385142..a1b5e582 100644
+--- a/policycoreutils/newrole/newrole.c
++++ b/policycoreutils/newrole/newrole.c
+@@ -752,7 +752,7 @@ static int relabel_tty(const char *ttyn, const char *new_context,
+ 		return 0;
+ 
+ 	/* Re-open TTY descriptor */
+-	fd = open(ttyn, O_RDWR | O_NONBLOCK);
++	fd = open("/proc/self/fd/0", O_RDWR | O_NONBLOCK);
+ 	if (fd < 0) {
+ 		fprintf(stderr, _("Error!  Could not open %s.\n"), ttyn);
+ 		return fd;
+@@ -1103,9 +1103,9 @@ int main(int argc, char *argv[])
+ 	pid_t childPid = 0;
+ 	char *shell_argv0 = NULL;
+ 	int enforcing;
+-	int rc;
+ 
+ #ifdef USE_PAM
++	int rc;
+ 	int pam_status; /* pam return code */
+ 	pam_handle_t *pam_handle; /* opaque handle used by all PAM functions */
+ 
+@@ -1319,32 +1319,13 @@ int main(int argc, char *argv[])
+ 	}
+ 
+ 	/* CHILD */
+-	/* Close the tty and reopen descriptors 0 through 2 */
++	/* Make the tty re-opened by relabel_tty() descriptors 0 through 2 */
+ 	if (ttyn) {
+-		if (close(fd) || close(0) || close(1) || close(2)) {
+-			fprintf(stderr, _("Could not close descriptors.\n"));
++		if (dup2(fd, STDIN_FILENO) < 0 || dup2(fd, STDOUT_FILENO) < 0 ||
++		    dup2(fd, STDERR_FILENO) < 0 || close(fd)) {
++			fprintf(stderr, _("Could not replace descriptors.\n"));
+ 			goto err_close_pam;
+ 		}
+-		fd = open(ttyn, O_RDWR | O_NONBLOCK);
+-		if (fd != 0)
+-			goto err_close_pam;
+-		rc = fcntl(fd, F_SETFL, fcntl(fd, F_GETFL, 0) & ~O_NONBLOCK);
+-		if (rc)
+-			goto err_close_pam;
+-
+-		fd = open(ttyn, O_RDWR | O_NONBLOCK);
+-		if (fd != 1)
+-			goto err_close_pam;
+-		rc = fcntl(fd, F_SETFL, fcntl(fd, F_GETFL, 0) & ~O_NONBLOCK);
+-		if (rc)
+-			goto err_close_pam;
+-
+-		fd = open(ttyn, O_RDWR | O_NONBLOCK);
+-		if (fd != 2)
+-			goto err_close_pam;
+-		rc = fcntl(fd, F_SETFL, fcntl(fd, F_GETFL, 0) & ~O_NONBLOCK);
+-		if (rc)
+-			goto err_close_pam;
+ 	}
+ 	/*
+ 	 * Step 5:  Execute a new shell with the new context in `new_context'. 
+-- 
+2.56.1
 
---
-Cheers, Lorenzo
