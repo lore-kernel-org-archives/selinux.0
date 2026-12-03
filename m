@@ -1,55 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796328719;
-	b=G4By54chgz0o5nwHQY8u1z6eqAZps4bZmEt8MQHuIh3005Mb3DQuqQgtFdr0uQvetgQ8
-	 Qvu5iKI40XRvvHNDbaXYqQsvrvwJdcTGvwyws+2QjiEGObTFFWXcM3xHl6pKlXuO3A9l4
-	 dDtqhPNnFpH9bPu/OP2XAwcDAQqpGOaK9FZkX5RDH4xehf3ayRJB6rcRDEU4Z237fdrC7
-	 LOpryggg4T4KadNoDic7WB8Q0y/8gLO0UfOD/lRQFWKEYH3JBkKqRL6FIlnZHF1TPqe3e
-	 Yq6Reyg7Uqgh6JRn658d51H76lVvd246V0hXTIxAljvF2XeAgq+TarcjwkvDzx5BnFA==
+	t=1796329093;
+	b=Ehg3JTJDNTwGngWOA2eOeD7ATUNqhntdwOxj/NsWCBPfd+Dva7p6BjXkj+8TSQMydao9
+	 bU183OLmJOP6dS8KielbgGfNgHL5UCrrC8rLFm/jyB+SFwuDES/Ji7ilWkyJptJd85QjV
+	 4IaeXZ9QJC9L2anzh6FyK381N1gu+F1Hhq7zm7X2fPjnrGYxtBQzh70O4CDvEhqbrTE8c
+	 noinL1sUz3Sjmk7OatK7Fy1DFytrpx7PhzUxCO6tROdYjo+UzqQ2xSobAVSLwEb8Mg1/s
+	 1wRZ/MPwNxVDOY6cWa3VWapm7Mvz9CFdQDGBkHDteXufdpllj52L+0S7gHKa8mWAZUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796328719;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=u9tzQaGszxQ8o3wmrSp6vG7IvUIBzRyG4seTV/8R57E=;
-	b=Ja0iZOFjQU1JY76ba3uotjnnw53uSoV+7IctMY6Qi1f4s1xpnUNrmfdJrNg3dxSspiWQ
-	 ogBJoCwply47CO+SMWOMfVF0Blp9/b8JTkQqBuokuqQQdsmFVn3WAV4Inwv8fsxwPUBwk
-	 MHKxPRcL/q/c1WckqWFAmPZ3de3l4yJ2nkmsD8F59vnig0TBBOmNUCKL271errAVDc48q
-	 ETmOKcI25mFFECLGie+BDCT+h8Mdf5EKpeDYrTUCOptSu0/9BNVyFaAtNm+8s467gwA1W
-	 2HYKwR7UWNIb1o8YNha/oKjaZJ8SQ4tpR97sKAEjTiI9k4xTP9lPqMikSeDi9YdcjUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796329093;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=kHdOQZVz+Sb2H9f0nXCzcJKBpEy3BFShG64+qEjGuAU=;
+	b=lrfW+rNtHfF67VAzPWJ6gJCNlgZiznSHznQy1A2NnIkmzR+acB/PbUL8AA7Kd30U8HsI
+	 wniWptJwD8Pnui03MsBGU6/G7eElVopWaCesRCZAPzO6Hh2J1BzptBkm0lfvi7NDQMPw9
+	 zSUeWjDFdTuuJx1oJYv3PxfLapUbe6uawK+zkeKPjv3wRZiPpnRvYqY1VgCN+IJd0NwTU
+	 7c9KH/eaRVAnGvGv4JTBr41GPV1Q5A7vD2zTGKXQDdA1WDIRgM6c19b2CLMtaFIXGy1cQ
+	 peUq2dvISdsbeHTxDDOeJAPGLjK51px1HPev8BkPk4gzpPbB3TSt/uz+VM8PiFJpDjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YeOW2LGy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rn5Lsjsv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFB3B606A322
-	for <selinux@vger.kernel.org>; Thu,  3 Dec 2026 20:11:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1040606A322;
+	Thu,  3 Dec 2026 20:18:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YeOW2LGy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F0FF1F000C2
-	for <selinux@vger.kernel.org>; Thu,  3 Dec 2026 20:11:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rn5Lsjsv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 507631F000C2;
+	Thu,  3 Dec 2026 20:18:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796328719;
-	bh=u9tzQaGszxQ8o3wmrSp6vG7IvUIBzRyG4seTV/8R57E=;
-	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=YeOW2LGyqIhMH6FMFOPqMS75SkKZ/xB2ZnfxoAAJmIur4xXXjbIrys6V23IGsOn15
-	 +/Pm5JTQx4cumc+D9zUo2vA8l95c/1GV4Dd6i88Hk91EEXEp94Ij0hgPE1FrvbuCvE
-	 HgF1dBYeERizY8cl9EEKKTVCcMTSKXUvPohGLyPQdnjxgyF0rDQWaOknBQtlu+nwCy
-	 R/i1i1uYQfFeRRqdifHQdETsgn7JFAHdJQSuj/iCfZO337/6Xh/9SO2PcQ4iWsgtHU
-	 lzYuLZ2/18suNms6RWJyKmDPxHFZ45QDIEJ9T0eL6oX83j0F3uYMe9mearIhXfTjLs
-	 WqDD/03QSskig==
-Message-ID: <sashiko-outbox-248598@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] selinux: validate primary symbol count when loading
- policy
-Reply-To: sashiko-reviews@lists.linux.dev
-Cc: selinux@vger.kernel.org
-In-Reply-To: <179632334562.3849443.7476539692307740906@skku.edu>
-References: <179632334562.3849443.7476539692307740906@skku.edu>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 20:11:58 +0000
+	s=k20260515; t=1796329093;
+	bh=kHdOQZVz+Sb2H9f0nXCzcJKBpEy3BFShG64+qEjGuAU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Rn5LsjsvuzNVZ8RR+wJW/fdHxM/+V+eSknHQC2kS4lOJ/Q4QK3Lr+mLzbMoE7IZ7v
+	 IrYHIYBFMMYVJkNL8eFjIQdW0YMU5o3pZWbdx+g6yFLty84wbsF+aIQJBZHZ5KOkyk
+	 tKxEl8hrpt6xaJ2z12/Qoew0labz2ypON88VbmvbMngkYmzjLjuOMkcs9WGTz9TqH4
+	 WHzAFl+JYKI4ulyai5JO08rF1oYJGgBbWRak1oTLb5QEHd0mG0fXTFw1xlASsr6Tgn
+	 XJUDtZP7zDH2kbVN8+me0urolnpq/oy6IcU3rEHRw5cOcJ7HV2fixYySEqDmijZWZY
+	 Z/BPK6y62x8+A==
+Date: Thu, 3 Dec 2026 14:18:09 -0600
+From: "Serge Hallyn (AMD)" <sergeh@kernel.org>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Jann Horn <jannh@google.com>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	linux-fsdevel@vger.kernel.org,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	linux-perf-users@vger.kernel.org, bpf@vger.kernel.org,
+	selinux@vger.kernel.org, Kees Cook <kees@kernel.org>,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	apparmor@lists.ubuntu.com, David Hildenbrand <david@kernel.org>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH RFC 01/19] proc: copy namespace link after dropping
+ exec_update_lock
+Message-ID: <axHOgQJTg7DwhmjU@shallyn-amd>
+References: <20261124-work-exec-update_lock-v1-0-e489035395b8@kernel.org>
+ <20261124-work-exec-update_lock-v1-1-e489035395b8@kernel.org>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -58,77 +64,93 @@ List-Subscribe: <mailto:selinux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261124-work-exec-update_lock-v1-1-e489035395b8@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] selinux: nprim bound in policydb_read() still allows
-  allocator warnings
-- [Medium] selinux: nprim size_check() in policydb_read() rejects valid
-  v15-19 policies
---
+On Tue, Nov 24, 2026 at 11:58:24PM +0100, Christian Brauner wrote:
+> proc_ns_readlink() copies the name of the namespace to userspace under
+> exec_update_lock. If that faults the lock is held for as long as the
+> fault takes. With a buffer in a mapping of a file on a FUSE filesystem
+> or in a range registered with userfaultfd it's the caller who decides
+> how long that is:
+> 
+>   locks held by ns-reader/230:
+>    #0: (&sig->exec_update_lock){++++}-{4:4}, at: proc_ns_readlink+0x180/0x340
+> 
+> In the meantime an exec of the task waits for exec_update_lock past the
+> point of no return. And everyone else who needs the exec_update_lock of
+> the task queues up behind the exec. So a read of /proc/<pid>/stat hangs
+> as well:
+> 
+>   task:exec-task       state:D pid:229
+>   Call Trace:
+>    __schedule+0x1691/0x4b00
+>    schedule+0xe0/0x2e0
+>    schedule_preempt_disabled+0x11/0x20
+>    rwsem_down_write_slowpath+0x472/0x1820
+>    down_write_killable+0x1ba/0x240
+>    begin_new_exec+0xa4b/0x2df0
+>    load_elf_binary+0x340/0x4af0
+>    bprm_execve+0x772/0x1400
+>    do_execveat_common.isra.0+0x3d9/0x540
+>    __x64_sys_execve+0x8c/0xc0
+>    do_syscall_64+0x110/0x600
+>    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> 
+>   task:stat-reader     state:D pid:231
+>   Call Trace:
+>    __schedule+0x1691/0x4b00
+>    schedule+0xe0/0x2e0
+>    schedule_preempt_disabled+0x11/0x20
+>    rwsem_down_read_slowpath+0x5cc/0x10c0
+>    down_read_killable+0xf1/0x5f0
+>    do_task_stat+0x13b/0x2870
+>    proc_single_show+0x110/0x1d0
+>    seq_read_iter+0x2e4/0x1280
+>    seq_read+0x29b/0x550
+>    vfs_read+0x171/0xb20
+>    ksys_read+0x111/0x250
+>    do_syscall_64+0x110/0x600
+>    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> 
+> All it takes is being allowed to read the namespace links of the task.
+> 
+> The name is formatted into a buffer on the stack anyway. So drop the
+> lock before it's copied out.
+> 
+> Fixes: 6650527444da ("proc: protect ptrace_may_access() with exec_update_lock (part 1)")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 
-commit 73282705b94805b2c857b96c5fb8c6592be5a8da
-Author: Kyuwon Cho <kyuwon.cho@skku.edu>
+Reviewed-by: Serge Hallyn (AMD) <sergeh@kernel.org>
 
-selinux: validate primary symbol count when loading policy
-
-This commit adds a size_check() in policydb_read() to bound each symbol
-table's primary symbol count against the remaining policy image size.
-
-> diff --git a/security/selinux/ss/policydb.c b/security/selinux/ss/policyd=
-b.c
-> index b75c977c6673d..27437fc1e4797 100644
-> --- a/security/selinux/ss/policydb.c
-> +++ b/security/selinux/ss/policydb.c
-> @@ -2904,6 +2904,12 @@ int policydb_read(struct policydb *p, struct polic=
-y_file *fp)
->  			goto bad;
->  		nprim =3D le32_to_cpu(buf[0]);
->  		nel =3D le32_to_cpu(buf[1]);
-> +		rc =3D size_check(sizeof(u32), nprim, fp);
-> +		if (rc) {
-> +			pr_err("SELinux:  symbol table %u has an invalid primary symbol count=
- %u\n",
-> +			       i, nprim);
-> +			goto bad;
-> +		}
-> =20
->  		/* every read_f() implementation reads at least 128 bytes
->  		 * for any valid entry
-
-[Severity: Medium]
-Can a malformed policy with zero symbol entries still trigger allocator
-warnings with this bound?
-
-sel_write_load() accepts multi-megabyte images via vmalloc(), so a ~2.1 MiB
-padded image with nel =3D=3D 0 passes this check with nprim =3D 524289.  Bo=
-th
-policydb_index() (class/role/user_val_to_struct) and
-cond_init_bool_indexes() (bool_val_to_struct) use contiguous kzalloc_objs().
-
-On 64-bit, 524289 pointers exceeds 4 MiB and hits the MAX_PAGE_ORDER warning
-in alloc_order_allowed() because kzalloc_objs() omits __GFP_NOWARN.  The
-kvzalloc_objs()/kvcalloc() calls for type_val_to_struct, sym_val_to_name,
-and type_attr_map_array also omit __GFP_NOWARN and still warn above INT_MAX.
-
-Switching those kzalloc_objs() arrays to kvzalloc_objs()/kvfree() and adding
-__GFP_NOWARN to the policy index allocations would prevent these warnings.
-
-[Severity: Medium]
-Will this check falsely reject valid version 15-19 policies when SYM_TYPES
-has unserialized type attributes?
-
-Below POLICYDB_VERSION_BOUNDARY (24), type attributes increment
-p->p_types.nprim without being serialized in SYM_TYPES.  For versions 20-23,
-policydb_read() later reads one ebitmap per type into type_attr_map_array,
-so the remaining image still holds at least 12 bytes per nprim.
-
-For versions 15-19 (below POLICYDB_VERSION_AVTAB), policydb_read() skips
-reading type_attr_map_array from fp, so those attributes occupy zero bytes
-anywhere in the remaining image.  A compact v15-19 policy where
-sizeof(u32) * p->p_types.nprim exceeds fp->len will fail to load with -EINV=
-AL.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179632334562.384944=
-3.7476539692307740906@skku.edu?part=3D1
+> ---
+>  fs/proc/namespaces.c | 7 +++----
+>  1 file changed, 3 insertions(+), 4 deletions(-)
+> 
+> diff --git a/fs/proc/namespaces.c b/fs/proc/namespaces.c
+> index ea6ec61a0430b..4c91ccbed21ef 100644
+> --- a/fs/proc/namespaces.c
+> +++ b/fs/proc/namespaces.c
+> @@ -92,12 +92,11 @@ static int proc_ns_readlink(struct dentry *dentry, char __user *buffer, int bufl
+>  		goto out_put_task;
+>  
+>  	res = -EACCES;
+> -	if (ptrace_may_access(task, PTRACE_MODE_READ_FSCREDS)) {
+> +	if (ptrace_may_access(task, PTRACE_MODE_READ_FSCREDS))
+>  		res = ns_get_name(name, sizeof(name), task, ns_ops);
+> -		if (res >= 0)
+> -			res = readlink_copy(buffer, buflen, name, strlen(name));
+> -	}
+>  	up_read(&task->signal->exec_update_lock);
+> +	if (res >= 0)
+> +		res = readlink_copy(buffer, buflen, name, strlen(name));
+>  out_put_task:
+>  	put_task_struct(task);
+>  	return res;
+> 
+> -- 
+> 2.53.0
+> 
