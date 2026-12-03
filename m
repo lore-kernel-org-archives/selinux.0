@@ -1,100 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796264591;
-	b=13ns0E831gaAz4kvFjmEv+RUkglXa871bZYIQy4kZtPDQ7ateyvM/G5bC5OxIMWPjpeS
-	 g5Jbb1h20uLlygukIH+FI0SVIOTSq8ealteWSM0BsWiwD/DWAs3kOnITE9NxerCUbG0S0
-	 vyAOhurAL5ZfqxEin+nCYZJKB2m9TGb5ZV+E5rHF75mK2uXRoJbKjfybYSeg1cHx+NoBG
-	 exbAJP80r/7N8KCJDPLifdCZhUIQmRNinoIqX1762dAjyeQP1BZ8TH2PW1BT/O8YahXJk
-	 7nxcpbgY3r7g3SE8WHXCK4Pc9f/C1JdR8i0TS9VbCPCapc7U4bIP9LJ0mPDyBSK0xkg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796264591;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=zaNNDxXsxGcas7ARN9KCibQuTRQbkCxCnqgXJ6J0YRk=;
-	b=D2c9GmE7p8ECCsRSQa2Nbw5L/xBE40hgMAZRMA2R6Z6TuYAAOkn64ivbd96RUHhN5Duz
-	 7se0LPnO+pRY3raRUG8uAWdiTFehdw3yBz8NMEbgLSeKP9TF/VmDWVmFPOyX4D+muFfQo
-	 1OLCdGn8CevPDLZ7xMQeA5wfiqNjGxnStWObv5/iA1UGfl61Gvpqm0yoPad+Y0kPXW6nD
-	 vjF+Ab3lxVOPXrHvgVf9ccj7eoLo/te1/S1QHvBp4W9O5Bk9a2AU7FZ5gFYjJcieuVs52
-	 xmex2MUcqkmtQwyPfGe6x1J9jh4oeSk7QSysJ+4OSOfBQ0yO8HO/ijgYCI6lQyxiXfg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=paul-moore.com;
-	spf=pass smtp.mailfrom=paul-moore.com;
-	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=ba13v+kE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.45
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.112
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796265036;
+	b=K1ED66hCb615EWVKLoMCTzPZ7FEkweCwKX0K5wYBnSavR0P9LnDKn9EOlDz95osCOyH9
+	 EDZ4dDwtHKCmO0Us4iPuifSFnm/lG/DK1aduPojmWlW/H7yd1ncyaMl8l39KyF213RwPp
+	 vUlvqDDU5z9Q5Phz5SB2peQTgq800jMD0z+0Ygt6ewYITnxkO2yY8HS+ncUyOPO3GYzHV
+	 llvDPnh9PwRTB2lNUFZgVKCfmQZZ5wewPlIt+iz2AtEKOpG8UrE7EXfmcLw+lahzEtx4l
+	 R31DCnyQyRn+ZlgwH44X1vhOKBGbdI4CfPrKqkahHNZZv0aDimhE8r7X3DRfUTVvkOQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796265036;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=U+tuZq1cxjTzoj/cTqv1qOO/8DxPTybPH6Ag/U3yzbc=;
+	b=sEWrJ0Kect5SSj+Gr55YumJYhjFBv2kMOHrKMUev3wMZYfJf/CJFkO7QdlK/dM4JuwSM
+	 B9/U1DzrjO6qgGCj02GOGEUpRsmE0WBfDBbf38q5Vh2PwvfnwUWUncf8x+HSRiQvllZlV
+	 rXH4kJCL199NaZRHKIT6R97fT9EYykeVvoXcVQX1/Zdc0/meQAaxHVCbBQ04n9WVXX8cE
+	 y937287M7Dpog+YkhidFUFu/bRbsOSMhIAP5iV1Jkl+YK3+3m2lWq4IfdpMeCY8exq6Uu
+	 hmf1grFb6aI9OmI5Cnv64Wk95/zFmqLDlMin5PVe2o/i2UfcCe77ztfKC4cb4EK5RKg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=PetR7bbY;
+	arc=none smtp.remote-ip=115.124.30.112
+Received: from out30-112.freemail.mail.aliyun.com (out30-112.freemail.mail.aliyun.com [115.124.30.112])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36151606A322
-	for <selinux@vger.kernel.org>; Thu,  3 Dec 2026 02:23:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36151606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65A7B606A32C;
+	Thu,  3 Dec 2026 02:30:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65A7B606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=ba13v+kE
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b3a42a4bcdso5647191a91.0
-        for <selinux@vger.kernel.org>; Wed, 02 Dec 2026 18:23:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796264589; cv=none;
-        d=google.com; s=arc-20260327;
-        b=PNg8o5Uv2evBv5eDXEYZrXeiUR2lFY5ozQ1BSMOwLHpqrlC/k0bkhLZhGqGj+f2NK9
-         9803xg+ikrJgykRty57seSTtcmOeUeSwXhEK+koZL+yi+AQ6cILH0APEdmuTtExEHXCE
-         pogxYSrDf81uBVsWs84J70F9EXv8jJeQ1znbmA5hQEqQbJdCOfseNfoLwB6A24RPuh5O
-         FY8qJj6fhxSw12d0IjaE4yWmmL/3Cw9NeBWWl9th5L2FkoiHDlP/GVLL38TIcGfAsD/T
-         HDTynOHD6WJOBQj1GvfCL40EQFtiyjLC9RoBD7MOQnaXzbJA2PHtLzDe1pzILC2g2Mrk
-         zEGg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=zaNNDxXsxGcas7ARN9KCibQuTRQbkCxCnqgXJ6J0YRk=;
-        fh=RJ77wv1jcGp96fwmhHbjCT5OfExolPzLJZN7SAxvKU8=;
-        b=K83aFWavkBvlbexoNm/2vMRWAqtYV8ActV3fv6TrS4LRNRzQiaBNm8OU+3MCbeQEef
-         J4ljXzuFe+9o3sEiE23w0r9Ox8uS1JLzJnmoGHi9aaZJ/ct+XYSxyIbCz8b7Y+XyxuxX
-         RUCjzwmsPR8JGvsoQiIcyL7AzafwNQTg5VEbhVYTpoVGb6QLMpgD8wY1Ir+7IsiTAowB
-         zbGzFIIP/4prMUEzfCZF0vmR8YqQ7eIPcK0OVRiduLeHa7zRJO6WJtgQe8CXxvY94cwX
-         0Z4PrOjymnnE+9iUfRCpbSdhnjsGOlDpURJlzOpERVVx7ppuhX1XT9ANvVxm6GvlXn2C
-         fWSQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1796264589; x=1796869389; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zaNNDxXsxGcas7ARN9KCibQuTRQbkCxCnqgXJ6J0YRk=;
-        b=ba13v+kE64/u04Ar7bzlR1WEFtMLo06rLFM5GdubQdzb9/HVTVOTtwSUjxGm5OskFS
-         AJLUeCCdbQYuJQgUnpDrmDx3x8PTd04+8ON+LU49DMuL/L99TX3iq8c1BPGZAstJmb1L
-         vT0x5GxTQOu5Ig2owiI0lj8l5yhxNF9sd0lrQ5CiAeDyFZY5zu/zuLOkwA8tiAROUL5b
-         ZRgH+JeA7y8R9GuPAmnvZIxLsibkpTq7DyXrWiHaL0YJ6HBNNCvP+YdumWM47UCTzBq5
-         aWjOd+VubAOJFSe8CYjSrxOD6vMFqw45r8Zp9RJUuodt/9s/Bf26r1B80wWDobPL0mlg
-         N4vA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796264589; x=1796869389;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zaNNDxXsxGcas7ARN9KCibQuTRQbkCxCnqgXJ6J0YRk=;
-        b=jg6298z1z05X4MoQcwULsfzMkpi6QWgCWnUyHHq8OaVXUccXY27ABcWM/MOB+ei8KO
-         /Fu/AUgmxuQkCRcf/ZyoCVG8r/sWvYz3UxjtABpGWd1DEmYOv5mSVL/5PxrqKZkXUusv
-         M4a9EKT2kvLwz2acs7J01O9HqIdXFn7lBC8bUX0d0k1Mi401w4UayWX6rygqeFi3PCoo
-         RPsMj5Wdd35q0/I2GQBx3EZ6cnGi6ZnxebBbS/JpSpK7G9UdYaTxX8trlLHcD+Swlqm5
-         uEzgygteN3RdHjqUIgcpcZseHX3Xd8zcCffCGHX3+kKiEfCyiRht5QSpG2aOa+Dh82nD
-         zFXg==
-X-Forwarded-Encrypted: i=1; AL+hErF26gyXZQ4WiN9iKdcX19T5UpUE3IR6VswzIiqDJzBU7bin+830SXPs6efQtuNImOAQ7aW/3Wab@vger.kernel.org
-X-Gm-Message-State: APuU4Z+SEvHknbg8z2vUxKfTFJvpBLAfJc+Ojh6/v2UuXdtJ8WAWivSg
-	TE9lRg28R2tAIE3WTjrxHIO0X3rvOg74nUFUJNBkjdS4z6YIFcTb9b3cxL8tYS1y7yHcCJQkVj+
-	fVAP3hOBnUlWPQOvjd0UcTgq/WAHK8ztDLBldPrIV
-X-Gm-Gg: AZFdTZeV2tYdnwvehsLjyEwAaVE+fFVnfgadFDeO6GZX22GkNisq3HoQ0rmeCj1kt7S
-	AJ0g+RWgJeF5v2E3AdSyZt37hH24nlepDlvCVg5SwBC1zmal7LDNLNybJuN1Zz/loKuZt17bJSm
-	FhxE7jaIc352+LTRPJtWqCsyllwssNYn9lEC7sq7ze9RHFWyx5kLTh3zH+TzXOLroX8DbOsI9i/
-	tWzAQ5gpoSCet1CiMjyRvizvNoDi/KgSgQapXv8ClQtBmJOWxQrQeDxh2A6lDxkUoDuQhZjSXtb
-	5JQqQZsCzIbOPeNPhjykPeSVEJBB0iEkeO9RVKjB2pcWPHp4N43Yc2mFm4NYEKAIJQYP6D80u29
-	7hZ6JqRDdDjyYhnhiRxCoKedPA1RemksVHD2UH26OI5tq5c6NTkri3g7zfRPioBuh/VJySg==
-X-Received: by 2002:a17:90b:578b:b0:3b5:a3:4433 with SMTP id
- 98e67ed59e1d1-3b500a3463bmr27000421a91.34.1796264589301; Wed, 02 Dec 2026
- 18:23:09 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=PetR7bbY
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796265031; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=U+tuZq1cxjTzoj/cTqv1qOO/8DxPTybPH6Ag/U3yzbc=;
+	b=PetR7bbYmE1sth3R2yYWnGMmlmcmuyCAciPrnp1duMPa+5+TLcGjkJExDKQkr7A/bPqLSR8E2TwC0qfsJJfUY/YtBZ+SRxHFy9PMilGMRYpHaUYMWHAhuyx3bPu6y1yoB4ZZIdn/EUJLA3eHXBxsP4hNa2aQw1ou5mXAV3e2t4I=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R101e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=fengwei_yin@linux.alibaba.com;NM=1;PH=DS;RN=34;SR=0;TI=SMTPD_---0XGCLpNU_1796265026;
+Received: from U-V2QX163P-2032.local(mailfrom:fengwei_yin@linux.alibaba.com fp:SMTPD_---0XGCLpNU_1796265026 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 03 Dec 2026 10:30:29 +0800
+Date: Thu, 3 Dec 2026 10:30:26 +0800
+From: YinFengwei <fengwei_yin@linux.alibaba.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Nicolas Pitre <nico@fluxnic.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>,
+	Jan Kara <jack@suse.cz>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Paul Moore <paul@paul-moore.com>, Chris Mason <mason@kernel.org>,
+	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org, linux-mm@kvack.org,
+	selinux@vger.kernel.org
+Subject: Re: [PATCH 2/2] mm/memory: store the PFN of CoW PFNMAP mappings in
+ the anon page offset
+Message-ID: <axDUQrXHSCHASqta@U-V2QX163P-2032.local>
+References: <20261128-cow_pfnmap_pgoff-v1-0-ad3733299f24@kernel.org>
+ <20261128-cow_pfnmap_pgoff-v1-2-ad3733299f24@kernel.org>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -104,114 +85,160 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260907-selinux-pokemem-v3-0-0bafbaeafe50@google.com>
-In-Reply-To: <20260907-selinux-pokemem-v3-0-0bafbaeafe50@google.com>
-From: Paul Moore <paul@paul-moore.com>
-Date: Wed, 2 Dec 2026 21:22:57 -0500
-X-Gm-Features: Aa3M54r7IY8HxspoSwcxwV9DbKR7nom8AL02p45wk7bOUpe1xivT_Vnvb9JjAXI
-Message-ID: <CAHC9VhQ=YAVmtidQXU9PE5nx85txy3ERQHMZjUGC4Ug6pjEH1A@mail.gmail.com>
-Subject: Re: [PATCH v3 0/3] proc,security,selinux: let SELinux block
- FOLL_FORCE for /proc/self/mem
-To: Jann Horn <jannh@google.com>
-Cc: James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
-	Stephen Smalley <stephen.smalley.work@gmail.com>, Jeff Xu <jeffxu@google.com>, 
-	=?UTF-8?Q?Thi=C3=A9baud_Weksteen?= <tweek@google.com>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
-	linux-fsdevel@vger.kernel.org, linux-security-module@vger.kernel.org, 
-	Ondrej Mosnacek <omosnace@redhat.com>, selinux@vger.kernel.org, 
-	Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, Pedro Falcato <pfalcato@suse.de>, 
-	David Hildenbrand <david@kernel.org>, linux-mm@kvack.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261128-cow_pfnmap_pgoff-v1-2-ad3733299f24@kernel.org>
 
-On Mon, Sep 7, 2026 at 5:00=E2=80=AFPM Jann Horn <jannh@google.com> wrote:
->
-> The goal of this series is to let SELinux prevent the use of FOLL_FORCE
-> when a process writes into /proc/self/mem and the system is configured
-> with PROC_MEM_FORCE_ALWAYS (which used to be the default behavior, and
-> is still used by current Android devices).
->
-> Android has SELinux policy that attempts to ensure that only trusted
-> code can be mapped as executable in several system processes, but this
-> protection can currently be bypassed by writing into /proc/self/mem.
->
-> I wrote this series after discussion with Android security folks about
-> the state of proc_mem_foll_force() restrictions on Android.
->
-> I'm sending this to:
->
->  - maintainers for LSM hooks
->  - maintainers for SELinux
->  - maintainers for VFS (because I think they generally own procfs?)
->  - some MM folks just as FYI since this touches GUP usage
->  - the Android folks I talked to about this
->
-> I think this should probably go through either the VFS tree or the
-> LSM tree.
->
-> The motivation for this series is that Project Zero managed to write a
-> remote exploit for Google Pixel partly because of /proc/self/mem, see
-> <https://projectzero.google/2026/01/pixel-0-click-part-1.html#whats-the-p=
-lan-seth-and-jann>.
->
-> Signed-off-by: Jann Horn <jannh@google.com>
+On Sat, Nov 28, 2026 at 11:15:11PM +0100, David Hildenbrand (Arm) wrote:
+> remap_pfn_range() and its mmap_prepare variant overwrite vm_pgoff with the
+> first PFN of the range in CoW mappings, such that __vm_normal_page() can
+> reliably identify CoW'ed anon folios without arch support for pte_special.
+> 
+> However, vm_pgoff is also exposed to user space as the file offset,
+> through /proc/pid/maps, /proc/pid/smaps, PROCMAP_QUERY, PERF_RECORD_MMAP
+> and the NT_FILE note of core dumps, whereas /proc/pid/pagemap only
+> reports PFNs to CAP_SYS_ADMIN.
+> 
+> Consequently, such mappings can leak physical addresses to user space. In
+> particular, since commit 8be71e1ba093 ("selinux: mark status and policy
+> inodes as immutable, drop status mmap write checks"), a MAP_PRIVATE
+> mapping of /sys/fs/selinux/status can leak PFNs that way.
+> 
+> We don't want to expose the PFNs of mapped pages to user space.
+> 
+> Now that we have the anon page offset per VMA, let's fix it by storing
+> the PFN in there instead. That value is never exported to user space.
+> 
+> We already handle the anon page offset properly during VMA splits etc.
+> Only copy_vma() must be taught to not reset it for unmergeable VMAs,
+> which includes any PFNMAP mappings.
+> 
+> This has medium urgency. Do not CC stable, as backports would be tricky
+> either way and not worth it.
+> 
+> Fixes: 8be71e1ba093 ("selinux: mark status and policy inodes as immutable, drop status mmap write checks")
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 > ---
-> Changes in v3:
-> - pass opened_by_owner as boolean flag (Christian, Paul)
-> - call security hook independent of kernel config
-> - documentation changes (mainly to adjust for changes above or suggested =
-by Paul)
-> - add acks
-> - Link to v2: https://patch.msgid.link/20260825-selinux-pokemem-v2-0-b46b=
-c64916d8@google.com
->
-> Changes in v2:
-> - change SELinux hook to only check PROCESS__PTRACE (Stephen Smalley)
-> - rename ->introspection to ->opened_by_owner (David Hildenbrand)
-> - rename introspect_mem_foll_force hook to mem_foll_force_opened_by_owner
-> - improve comments
-> - add ack/review trailers
-> - Link to v1: https://patch.msgid.link/20260818-selinux-pokemem-v1-0-90cd=
-2357ee05@google.com
->
-> ---
-> Jann Horn (3):
->       proc: refactor /proc/$pid/mem to use struct as private_data
->       proc: query LSMs for introspective mem access (if PROC_MEM_FORCE_AL=
-WAYS)
->       selinux: require PROCESS__PTRACE for FOLL_FORCE introspection
->
->  fs/proc/base.c                | 43 +++++++++++++++++++++++++++++++++++++=
-+-----
->  include/linux/lsm_hook_defs.h |  1 +
->  include/linux/security.h      |  7 +++++++
->  security/security.c           | 25 +++++++++++++++++++++++++
->  security/selinux/hooks.c      | 31 +++++++++++++++++++++++++++++++
->  5 files changed, 102 insertions(+), 5 deletions(-)
+>  fs/cramfs/inode.c               |  7 +-----
+>  include/linux/mm.h              | 10 +++++---
+>  mm/memory.c                     | 55 ++++++++++++++++++++---------------------
+>  mm/vma.c                        |  6 ++---
+>  mm/vma.h                        |  3 +--
+>  tools/testing/vma/include/dup.h |  3 ++-
+>  6 files changed, 41 insertions(+), 43 deletions(-)
+> 
+> diff --git a/fs/cramfs/inode.c b/fs/cramfs/inode.c
+> index d4cd03f4f60d5..9b05250b2198c 100644
+> --- a/fs/cramfs/inode.c
+> +++ b/fs/cramfs/inode.c
+> @@ -402,12 +402,7 @@ static int cramfs_physmem_mmap(struct file *file, struct vm_area_struct *vma)
+>  	}
+>  
+>  	if (pages == vma_pages(vma)) {
+> -		/*
+> -		 * The entire vma is mappable. remap_pfn_range() will
+> -		 * make it distinguishable from a non-direct mapping
+> -		 * in /proc/<pid>/maps by substituting the file offset
+> -		 * with the actual physical address.
+> -		 */
+> +		/* The entire vma is mappable. */
+>  		ret = remap_pfn_range(vma, vma->vm_start, address >> PAGE_SHIFT,
+>  				      pages * PAGE_SIZE, vma->vm_page_prot);
+>  	} else {
+> diff --git a/include/linux/mm.h b/include/linux/mm.h
+> index abd427c136409..00abd4d250a99 100644
+> --- a/include/linux/mm.h
+> +++ b/include/linux/mm.h
+> @@ -1766,7 +1766,8 @@ static inline bool vma_flags_can_merge(const vma_flags_t *flags)
+>  	 * mapping not embodied in any attribute of the VMA.
+>  	 *
+>  	 * Additionally, private (CoW) PFN maps encode the source PFN of the
+> -	 * range in vma->vm_pgoff, which may otherwise cause spurious merges.
+> +	 * range in the anonymous page offset, which may otherwise cause
+> +	 * spurious merges.
+>  	 */
+>  	if (!vma_flags_is_mm_backed(flags))
+>  		return false;
+> @@ -4625,8 +4626,7 @@ static inline unsigned long vma_pages(const struct vm_area_struct *vma)
+>   * If @vma is a MAP_PRIVATE file-backed mapping, then this returns the
+>   * page offset within the file.
+>   *
+> - * Edge cases: nommu does not abide by these and CoW MAP_PRIVATE-pfnmap regions
+> - * have their page offset set to the first PFN in the range.
+> + * Edge cases: nommu does not abide by these.
+>   *
+>   * Returns: The page offset of the start of @vma.
+>   */
+> @@ -4680,6 +4680,10 @@ static inline pgoff_t vma_last_pgoff(const struct vm_area_struct *vma)
+>   * This value is used for tracking MAP_PRIVATE file-backed mappings by their
+>   * anonymous page offset.
+>   *
+> + * Edge cases: unmergeable VMAs keep their anonymous page offset when moved
+> + * while unfaulted, and CoW MAP_PRIVATE-pfnmap regions have it set to the
+> + * first PFN in the range.
+> + *
+>   * Returns: The anonymous page offset of the start of @vma.
+>   */
+>  static inline pgoff_t vma_start_anon_pgoff(const struct vm_area_struct *vma)
+> diff --git a/mm/memory.c b/mm/memory.c
+> index 90fc7c3951247..82e1ec8e44e74 100644
+> --- a/mm/memory.c
+> +++ b/mm/memory.c
+> @@ -687,10 +687,11 @@ static void print_bad_pte(struct vm_area_struct *vma, unsigned long addr,
+>   *
+>   * The way we recognize COWed pages within VM_PFNMAP mappings is through the
+>   * rules set up by "remap_pfn_range()": the vma will have the VM_PFNMAP bit
+> - * set, and the vm_pgoff will point to the first PFN mapped: thus every special
+> - * mapping will always honor the rule
+> + * set, and the anonymous page offset will point to the first PFN mapped: thus
+> + * every special mapping will always honor the rule
+>   *
+> - *	pfn_of_page == vma->vm_pgoff + ((addr - vma->vm_start) >> PAGE_SHIFT)
+> + *	pfn_of_page == vma_start_anon_pgoff(vma) +
+> + *		       ((addr - vma->vm_start) >> PAGE_SHIFT)
+>   *
+>   * And for normal mappings this is false.
+>   *
+> @@ -745,13 +746,11 @@ static inline struct page *__vm_normal_page(struct vm_area_struct *vma,
+>  				if (!pfn_valid(pfn))
+>  					return NULL;
+>  			} else {
+> -				const pgoff_t index = linear_page_index(vma, addr);
+> -
+>  				/* Only CoW'ed anon folios are "normal". */
+> -				if (pfn == index)
+> -					return NULL;
+>  				if (!vma_is_cow_mapping(vma))
+>  					return NULL;
+> +				if (pfn == linear_anon_page_index(vma, addr))
+> +					return NULL;
+>  			}
+>  		}
+>  
+> @@ -3217,22 +3216,17 @@ static inline int remap_p4d_range(struct mm_struct *mm, pgd_t *pgd,
+>  	return 0;
+>  }
+>  
+> -static int get_remap_pgoff(bool is_cow, unsigned long addr,
+> -		unsigned long end, unsigned long vm_start, unsigned long vm_end,
+> -		unsigned long pfn, pgoff_t *vm_pgoff_p)
+> +static int check_cow_pfnmap_range(unsigned long addr, unsigned long end,
+> +		unsigned long vm_start, unsigned long vm_end)
+>  {
+>  	/*
+>  	 * There's a horrible special case to handle copy-on-write
+>  	 * behaviour that some programs depend on. We mark the "original"
+> -	 * un-COW'ed pages by matching them up with "vma->vm_pgoff".
+> -	 * See vm_normal_page() for details.
+> +	 * un-COW'ed pages by matching them up with the anonymous page
+> +	 * offset. See vm_normal_page() for details.
+>  	 */
+I wonder if the comment above shoud be moved just before
+	vma_set_anon_pgoff(vma, pfn);
+in remap_pfn_range_prepare_vma()? As this function doesn't update the
+anonymous page offset.
 
-While working through a patchwork queue I ran into this patchset
-again, which caused me to double check Linus' tree and linux-next for
-the patches.  Somewhat surprisingly, I didn't see them.  I'm guessing
-this was a misunderstanding as last I saw Christian had merged them
-into a topic branch for v7.4, I argued that was premature as I hadn't
-ACK'd the LSM bits (Stephen had ACK'd the SELinux bits), and there was
-no real resolution in the thread.  Since I didn't hear otherwise from
-Christian, I assumed he was still planning to send the patch for v7.4,
-but apparently that wasn't the case.
+Regards
+Yin, Fengwei
 
-Regardless, not wanting to lose these patches I pulled the first two
-patches from Christian's topic branch (the procfs refactor and the LSM
-hook addition) complete with his sign-off, forward ported them to
-v7.4-rc1, merged the SELinux patch on top of those into a new topic
-branch for v7.5, and did some basic smoke tests tonight (everything
-looked okay to me).  The three patches are in the
-lsm/topic-7.5-03-lsm_foll_force branch and unless I hear an objection
-from someone, I'll plan to send these up to Linus during the next
-merge window.
-
-https://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/lsm.git/log/?h=3Dto=
-pic-7.5-03-lsm_foll_force
-
---=20
-paul-moore.com
