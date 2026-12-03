@@ -1,94 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796318491;
-	b=tiGfdJb108vS0Wlxe2NeMSiskWLo07lLy9JI4cG63UFR7cel3yxFn3zVAbnvydSl3lbT
-	 GT/5XXfB1twlFhLj6Ob5hIDFuGfyWVH2NH1tcvbp9w2o9W5sx09Pk12Xm2fLhHj67CcmY
-	 vx3Y4gXXgNlCI8gQJyet5t76As0ZaC00c5IPWkLw5PsrWwg/IjJO1CLUEN7Af1pS/HUmE
-	 LejAMsEg/86bRS2ydflmjf+ai98noIDp5NWvaOcmGuDPHDMhRZktxruDE3kCJ6pysJ+Uh
-	 3QHwHIAch38zhjlcMwMP1Obr3YJ8+lLJAYT0tqBf3KfPP51cTkvs83qIQ5oOudPiuBw==
+	t=1796318886;
+	b=pVSD7dq29g/7VRhj4U/0wHr3PL14gYLk+8vtti1cCXNVJPxDY8u+iV65P54I60McbPw5
+	 CZYgiaDLRhQukudLZ/DF1y2ZW5aZEYBZnkTAfFT6DFn+bY9mRUWgE1pll1TzL8RJ0C1H+
+	 /aJ0z+Q99hO1bj3YlbBerhNJ3mOXW3J+ag6D2EfkLKH6K7QoqUcIRc4EC73wjbIY51sUL
+	 i/NfzUUjHVIIqI/sUVvenq0x5Aujfu85PEjmZGvfOn0ncgjvMmrj1STWQLpLi4QSdxmL5
+	 6xte/msM3gxrHrhJOFkXtDBkESIJGrw/rL0qbS5Ile6SXjcWjFb1SJxyPnmATE7ZBiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796318491;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=yASPYE0N8myMJwK99i4k4+KVw7NPWT65W1EVFJxRfC8=;
-	b=qCBvTEalKVDXm1eJgZX9w2/bzca4HT0khktF4VGdpcglxaNta9WMLyijx1l+0AW+EwEO
-	 iVjnZro+TIspU0qBICfVH3ZCj8RH+j/XTQt3OFHnrarkSLqvX0IiUZasya/+CjuJRic53
-	 w58dd/lo51+B1ln6vB/IyJhKoeNDQloz3zAC8e8IgyEij0pERy82e8q75iXw5MexroKJE
-	 tpNzrYY8ZqnUN4y21MjumvXuVbg8xnyMCpr50AwlGzP/SeTyNJ2GcMSJkwTDHgpYx+GXF
-	 yLnIi9Vyz1AapyKJ/6LCiPIKST1B2PrOWb66maDVhuEQ5NjkHD4NqHqyBhZYT+/cxWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796318886;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=Ilqq+8Bj+IfQlN4JDBwPxkXG78ala+rJewjl9W2YUXE=;
+	b=rQx+ewWctjRSIank/OvXf4UtssfJbPTEWQuSTlW5zpr6qQ0Phg+eznjQ3Bxybo9BC6Lp
+	 wotfPFGNEkpD7dPFXOB1OwjuG4kPUEv2yMDRwaVaDSzau6JRnNU+5aRupAh/Q3S8Xg4Dj
+	 xU5E6FgK3kV9cjgKzcesm5SDyv7B7EWCS9QmQzaKcRd5LWTZmM28fRaWk6bP79kNCBnsp
+	 Qonnh5bWGBap+aOJ656XH/HQLbR3szhNT5CYAysc4azerZErKuDSxc3Z7Z7EzCiu60aLd
+	 +UfTFtfyQZHOElxtXA1y6DkYGF4ba54XqT7NU/EeHs0Brluu78gzsvEdDaOFe2YHxVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p4isblEJ;
-	arc=none smtp.remote-ip=209.85.219.44
-Received: from mail-qv1-f44.google.com (mail-qv1-f44.google.com [209.85.219.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2aTA44m;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84A92606A322
-	for <selinux@vger.kernel.org>; Thu,  3 Dec 2026 17:21:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84A92606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52604606A322
+	for <selinux@vger.kernel.org>; Thu,  3 Dec 2026 17:28:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p4isblEJ
-Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-920fed989b2so561716d6.2
-        for <selinux@vger.kernel.org>; Thu, 03 Dec 2026 09:21:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796318490; x=1796923290; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yASPYE0N8myMJwK99i4k4+KVw7NPWT65W1EVFJxRfC8=;
-        b=p4isblEJj62+qoLvm2oXQUU85OOaeRtsh8Rs7dFrjZ0Zl0DhN/v/bSrKkxOt0xif8f
-         6oGnSoElq7z28Fn+kkO5jsx4111a4Jc6xreDNIuAp6s7pDnwVSCn2moJjgUDXQ6uWVta
-         8oKfEqVp8E0WO8cF0ZOJ3QJuXBab7GuKSdq4O1A7hXS8Z/WmwDWR+t8h0J5gDUzQmTjd
-         9oRd9sql329gwPkAh6DEpWoIYxr8CECF0+pl5ZD/uMAddkM6QAtyS3FaUg8AOzDq9sZ+
-         j+/iQ1io9bEAEPegNnn1p6i41AI/ljW2POCSY/L/NstcdnLSrJYA4NBDfVK49eTngmMe
-         PfFg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796318490; x=1796923290;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yASPYE0N8myMJwK99i4k4+KVw7NPWT65W1EVFJxRfC8=;
-        b=oRqjTazfLEMtk08ctbZ4svK58a2ebqv6CUtbQjJPm9/ingYPSXUsS5hN302PP3cDjh
-         F+SiddM5E4Ig/4ua+qGZDvaVvTACeOdYKcnrKS4wkwACOI0uKFYl6+2Kw9S8/2iD0aq4
-         x7+PUkUpLMiaMSDQed0uIPaxveB0vrXuBAGs61vyUydRoW24V9fQknOB6kyFrYcOK6ih
-         jh7NlhWbJdDmlR+GthMMXCP3uc5OWzlXddRpttg4MdVqwcTmPIgOSXYabOCbq2NyyjN/
-         5BE/xVGrvSzL+vKIX0J50CAhhk4uQDc19YDtmDZEx13tX8gd66SJZvYXd2HQD7S4wecs
-         wW3A==
-X-Gm-Message-State: APuU4Z9Kpn9cWQOxpS/irBfNWH5WSfd7dk+Xqx0kvEBGq57kFcXitumq
-	NY3Fr1FsFrMYUGAvoL7ToDrE4B8rHdArtfrKrUTOf0gTVVl07TajiW/3PasIKw08
-X-Gm-Gg: AZFdTZfAk9I81h0JYhCq+Lf5BbisLkIYOnlaC3UC6l9aVguXFp+Y1zqORnNfL/FfYah
-	wTSc6O3vXmwduqtqDDhPUXD1tDIDDiY7b81jOsR4yGxkFMVrvwmiOm0YI+I1TfB91P8StaO0JER
-	5bXz0GDbiItv3zvu1k00EmAv7sqsrvFItbG2CvAFQIHaJpNOUC2fAIsj/5QAKMhhuKVcrWE34it
-	t0WTAJxL91Iy6YlsuZ5yI44NAc+dX8uceliF5lzBQ9UV/MdjRfURc9Zv7Yg3t3cRrTdzXdopK4W
-	Ckph5lOh+ET9v8dDZYxzvHFECgjX2KjLqomvmawn7O7KekISYmaa0/fmMQTCnrsl87UwkLtPOxY
-	T354rZ2Ot9zrcnWz9DOjnsgN0X/kQ6zJb7ywRek4xhWk9dS1FMt+kHTCu3+JdAWC+32tHRPiWmx
-	6r47cUzEnqfUOSb7arCJH+i6Yonjp9vVxgXDTmoa06V6MsxMxz27d1soQyAxUEvoRqZKl38tzyI
-	c5zRhBrcBaLBnxxnCUQ0V+bmac4Mus7U5CwbnquuinYO96VpIIBMAve96KRDVxhZoMYWLZXzl3E
-	WJ6RsPihOXmmjjwzWwUCh7QVokOKBDaGqyPKfjBFQDvA0Q9kc/Tt62shJJ/6DjI/D2A6ZhMLXjj
-	lpxRYPXkC2B4v49/JI+sx3sbDqdXcrjkAc5pQo/uKmI83VNVw+g/yakR9soaJRd7S4e5/aYbxFK
-	9djMlpE3T4KcJEmtPFhe8X3ZisKFroVEswxA3jkOHyCBdspQ==
-X-Received: by 2002:a05:6214:3216:b0:921:152a:b102 with SMTP id 6a1803df08f44-921349cde0dmr885303126d6.3.1796318490141;
-        Thu, 03 Dec 2026 09:21:30 -0800 (PST)
-Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134a058aasm377220606d6.33.2026.12.03.09.21.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 09:21:29 -0800 (PST)
-From: Stephen Smalley <stephen.smalley.work@gmail.com>
-To: selinux@vger.kernel.org
-Cc: plautrba@redhat.com,
-	omosnacek@gmail.com,
-	jason@perfinion.com,
-	jwcart2@gmail.com,
-	cahu@suse.de,
-	Abhijeet Joshi <abjoshi@redhat.com>
-Subject: [PATCH] policycoreutils: honor fixfiles_exclude_dirs for fixfiles -N and -B
-Date: Thu,  3 Dec 2026 12:21:15 -0500
-Message-ID: <20261203172115.9176-1-stephen.smalley.work@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2aTA44m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20B7C1F00893
+	for <selinux@vger.kernel.org>; Thu,  3 Dec 2026 17:28:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796318886;
+	bh=Ilqq+8Bj+IfQlN4JDBwPxkXG78ala+rJewjl9W2YUXE=;
+	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
+	b=I2aTA44mkth2oQdmUe0Ym7lp+nbzFTgXe5WsGBtXoQ29Chd83oOfkQsPbFbTOoBHI
+	 +OMT2BQgi/RIWp5VjrrDCj5JILF2lHcZaIcl/wBa+1GSRUJrKQkBJhicSpE/VNmv5v
+	 cYqT9ph8DQsLgs1Ilxy89DfoEK24CFblWVtmgSWBBd8BU6KsPwpcMyNrSz5uUkN/6P
+	 lpFBNVSbecARPsY578fRIZUDXBsZEh2Ku6G1g5nRxRlxZ1/8MebksROKGNSE+q++h1
+	 5p02hEVV4tvz21s8D7SacytXz0GqG1tF2aN6XDIlpr6vRMY8K4Vzht+iErE1BeG6WZ
+	 h9PUa6Xdw8LKg==
+Message-ID: <sashiko-outbox-248262@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] selinux: validate primary symbol count when loading
+ policy
+Reply-To: sashiko-reviews@lists.linux.dev
+Cc: selinux@vger.kernel.org
+In-Reply-To: <179621430413.2669974.16944159499886043558@skku.edu>
+References: <179621430413.2669974.16944159499886043558@skku.edu>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 17:28:05 +0000
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -97,69 +58,58 @@ List-Subscribe: <mailto:selinux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Abhijeet Joshi <abjoshi@redhat.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] selinux: policydb_read() rejects valid pre-v24 policies where
+  nprim > nel
+--
 
-restore() returns through newer() before EXCLUDEDIRS is set, so
-fixfiles -N and fixfiles -B walk and relabel directories listed in
-/etc/selinux/fixfiles_exclude_dirs. Load that list first, prune those
-directories in find, and pass them to restorecon with -e.
+commit 7c587f0526cf279c4d9f66db4544173a329147fa
+Author: Kyuwon Cho <kyuwon.cho@skku.edu>
 
-Quote the timestamp. man fixfiles documents -N as YYYY-MM-DD HH:MM, and
-the unquoted value was split across find and restorecon.
+selinux: validate primary symbol count when loading policy
 
-Resolves: https://redhat.atlassian.net/browse/RHEL-279400
+This commit adds a check in policydb_read() to reject symbol tables whose
+primary symbol count (nprim) exceeds the entry count (nel) with -EINVAL.
 
-Signed-off-by: Abhijeet Joshi <abjoshi@redhat.com>
----
- policycoreutils/scripts/fixfiles | 25 ++++++++++++++++++-------
- 1 file changed, 18 insertions(+), 7 deletions(-)
+> diff --git a/security/selinux/ss/policydb.c b/security/selinux/ss/policyd=
+b.c
+> index b75c977c6673d..5eb17378483b6 100644
+> --- a/security/selinux/ss/policydb.c
+> +++ b/security/selinux/ss/policydb.c
+> @@ -2904,6 +2904,12 @@ int policydb_read(struct policydb *p, struct polic=
+y_file *fp)
+>  			goto bad;
+>  		nprim =3D le32_to_cpu(buf[0]);
+>  		nel =3D le32_to_cpu(buf[1]);
+> +		if (nprim > nel) {
+> +			pr_err("SELinux:  symbol table %u has %u primary names but only %u en=
+tries\n",
+> +			       i, nprim, nel);
+> +			rc =3D -EINVAL;
+> +			goto bad;
+> +		}
 
-diff --git a/policycoreutils/scripts/fixfiles b/policycoreutils/scripts/fixfiles
-index d6ce37aa..ea8745a9 100755
---- a/policycoreutils/scripts/fixfiles
-+++ b/policycoreutils/scripts/fixfiles
-@@ -171,12 +171,21 @@ filesystems_to_relabel() {
- # Find files newer then the passed in date and fix the label
- #
- newer() {
--    DATE=$1
--    shift
--    LogReadOnly
--    for m in `echo $FILESYSTEMSRW`; do
--	find $m -mount -newermt $DATE -print0 2>/dev/null | ${RESTORECON} ${FORCEFLAG} ${DIGESTFLAG} ${VERBOSE} ${THREADS} $* -i -0 -f -
--    done;
-+	DATE=$1
-+	shift
-+	LogReadOnly
-+
-+	local -a prune=()
-+	local e m
-+	for e in ${EXCLUDEDIRS//-e /}; do
-+		[ -z "$e" ] && continue
-+		prune+=(-path "$e" -prune -o)
-+	done
-+
-+	for m in ${FILESYSTEMSRW}; do
-+		find "$m" -mount \( "${prune[@]}" -newermt "$DATE" -print0 \) 2>/dev/null | \
-+			${RESTORECON} ${FORCEFLAG} ${DIGESTFLAG} ${VERBOSE} ${THREADS} ${EXCLUDEDIRS} "$@" -i -0 -f -
-+	done
- }
- 
- #
-@@ -258,7 +267,9 @@ shift
- 
- # [-B | -N time ]
- if [ -n "$BOOTTIME" ]; then
--	newer $BOOTTIME $*
-+	EXCLUDEDIRS="`exclude_dirs_from_relabelling`"
-+	LogExcluded
-+	newer "$BOOTTIME" "$@"
- 	return
- fi
- 
--- 
-2.56.1
+[Severity: Medium]
+Does rejecting nprim > nel break loading valid policies older than
+POLICYDB_VERSION_BOUNDARY (versions 15 through 23)?
 
+Before POLICYDB_VERSION_BOUNDARY, type_read() has no attribute flag, so
+valid policies omit type attributes from serialized SYM_TYPES entries
+(nel) while still counting their IDs in p->p_types.nprim.
+
+Any pre-v24 policy with more type attributes than type aliases therefore
+has nprim > nel and will now fail to load with -EINVAL.
+
+Top-level symbol tables can also be sparse, and roles_init()
+pre-populates OBJECT_R into SYM_ROLES, so a policy omitting object_r
+would hit the same rejection.
+
+Guarding this check for pre-POLICYDB_VERSION_BOUNDARY SYM_TYPES (or
+bounding nprim against the remaining policy image size) would avoid
+rejecting valid legacy policies.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179621430413.266997=
+4.16944159499886043558@skku.edu?part=3D1
