@@ -1,101 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796407127;
-	b=Wk4m9Qk0ySpNU4FdZFoGb6j21ZeE+bcpa0/bTDVbdvFslO0SrgIWPimIwJicdl+x+bKu
-	 643JQ81EN8z70nN+bCIJlmPxbbx5Lt+3vJmLROHqw1UUmbXRQEl8SA4KQJ8gDS2lHmJaF
-	 i+kZmVz3k/RtLAbv1N6U1zeGZLktrrDM7KCPAi79NkcpHjd+NV8Pr5/4C9DSBkR3Ds+C5
-	 NqftDYssawD1XbMjj4zQ1hfm2rBPTWGo67C2NW/A4kK+jQioXHsj7rFLYAiFryjXO/l10
-	 LmS7+E828BA+4btSIzWuAO/3vDKPXU/ygptrCg+CHEt/hO5ftVO8ISlFYO+Md0BjLiw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407127;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=9UJ5ow8lRknChp6K1yWhfRSRiXIiQb4/GSnJWzn/838=;
-	b=aBNrHWp3JVj6SfFmUdyCCWdwA1vW4cH1qx4BwvVEMjiZ6Wswt8mHQe+vAgilZwL5Qiz/
-	 T2z6OEmmpdJBFnpOPkGaeqGJCsc2DZKiXFbsBK9tS6WS5RD1AQOLCu1960XftHHpMv9+M
-	 maA5rW0Y5r31EhXxJOG7Q2+hggJvMaLlBM0V2vnEkoUAjRZjjH/ToOetHeWjbNc15tcdH
-	 CvMXa80P/9Pg5RSYMW4Bw6DA0ZUv1jZu8vTaFvOY8vSfRIadUR+HVDtSgZir0eHg6yNAh
-	 97jgVmV8fL0ccgXXqplLzlM/sSUT5VkioMScojJewf8+rlUvrNgMQvptXmp25gJla2w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WQUi6IAL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
-Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.146
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796407333;
+	b=Xdw++r2jzg/0BJCmzjgQ7x9RgbI2RrrkY0CG22z20qOork+7fFmpOdhLYsea9Zaf0Z89
+	 z5lroeJ4nd3VgKGKw4zJ38ZPxEkYoQIPBZPYO5SbA2oEKi8GSGSAnsXdBYz2jFfYs0017
+	 YFCXVubyeU1RgED6CA/07RBKRn52FzaOtZkJrYPUXpKc9CPmksuaEMG6IoR+Hoiwa/k+S
+	 x6PiXktc+ouTw4MphFhcR+gG9Pg65oc1ORiWVhX2FT4xxoMjUm7vz2OO79XfeveBz/I0X
+	 AOH95SgJHH8xdICS1Zo6cIpyjy6p8/4sQecj/7B0s1x5/EsSGDepqQuwZMSb0VXzlKg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407333;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 Mime-Version:Content-Type:Date:Message-Id:Subject:From:To:X-Mailer;
+	bh=mDT6m14lyo//RZuOGjmo8uecu+o4pp8a36ZTe+n3diE=;
+	b=DGg6iq264mJvwkTXPfpGm9y8qgIS9jLzuMyVxVYKZJuR5X0Q/reOpnO93q2ugKUGq0x/
+	 zv8x3cEsiNSNxCIXHQeTGTZ8WKvf7gbFOShReXvXvdc550sHnFnKF3EXcqhzqyiiJHesr
+	 pO5xTPhMBnXcjrVGZg7/AtcVcYsobjz/doRVh4ujE5xL0BRPPW3OGMhrLdpwLDu/B8TmI
+	 4zVRb4Hg2SAN43wWWiAnf1gkW5s6FhjhBgvC01iDtA7kgK7sG3Rskk5j53NERP++YxxwD
+	 e5cB2mMU4Ys8wMreCsrk7jD3lVN67KIyqmh3rkhJYdOM3xf+4AGGMMnbzOWm6nv3W8Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cepl.eu;
+	spf=pass smtp.mailfrom=cepl.eu;
+	dkim=pass header.d=cepl.eu header.i=@cepl.eu header.a=rsa-sha256 header.s=fm3 header.b="Xeaj//2z";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="aoC8KkT/";
+	arc=none smtp.remote-ip=103.168.172.146
+Received: from fout-a3-smtp.messagingengine.com (fout-a3-smtp.messagingengine.com [103.168.172.146])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1A9F606A32C
-	for <selinux@vger.kernel.org>; Fri,  4 Dec 2026 17:58:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1A9F606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5F64606A336
+	for <selinux@vger.kernel.org>; Fri,  4 Dec 2026 18:02:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5F64606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cepl.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cepl.eu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WQUi6IAL
-Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-67db0791748so1313477d50.1
-        for <selinux@vger.kernel.org>; Fri, 04 Dec 2026 09:58:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796407126; cv=none;
-        d=google.com; s=arc-20260327;
-        b=H99GXAFFWx6b+ZeqWJNE0w/HI55ewWejUL+Fssy+jH4dy3ZSgkFaJpVB2jN3XTQmXn
-         1NrZ9LNjXwf2PVeA/2/x0gywt85QnHZoRZQmRVFMxhHrpIpI8B+ZLyiEalwtFl/8E7uE
-         nyBSwoLeO4Mck2pmoQXuSodrsxcBhuEWFPxR/LCPpCuChVjspcNUJeLbjx9d4cjdQPE9
-         KgQe92tBuhJb/Wx4Tj1+7GRTVUvZeSNP723HGNT1DQAryn/wQpqqwme2oZ+be5CGEba1
-         y4Mn2jdg0STxkFMkwyxJXWhHF4ZhHqgZ5rgvMyvSAILX3yXJcywNRkOFN5mNUSOQG6Lc
-         lsCw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=9UJ5ow8lRknChp6K1yWhfRSRiXIiQb4/GSnJWzn/838=;
-        fh=XCM8fo7IfM89sTn06SjGxcUqBXOhXzH4qY9c7awlrP0=;
-        b=LGL5sZyEllanm7RJVRPOXCeCZUZ0zSt/6MogkDULLrh8Bp3sGL8DGSmiUk5cpHxWnR
-         dv0zm2gFV32CNGQZu0hzLFLAtAwkCF6qgQfmhSKowuyYS5FSlh1PkAEabBSPafHS0He2
-         KakqBpxoYC3YNJbHC0F1/2JKenSP0AxSlUapHBc0yvyU0uzsOactDdNziVHXm0EOaAm8
-         Z40a6Yn7F3sGB5TxPzx0hpnPoqYb/XZ6TN9d5Ri1oN/uiFz71u6LFGR0Edlypnm+gxzV
-         vHWrMCKuvi1B5kVw2ZC8xwsOQvr1l+v+ck9qrrpFDfWRTpdJrwjpWx974oCAXrVbLlhg
-         8SiA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796407126; x=1797011926; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9UJ5ow8lRknChp6K1yWhfRSRiXIiQb4/GSnJWzn/838=;
-        b=WQUi6IALsRBhEyEY/tYIe/06j+WFY69qtRntJWph1NV0FujUwOjBCwTwOk4bOWQ004
-         eKXf4sjJgEhEG2Tr97yUNYF+baEpafiOVZHisrd7T/cIggkUDT2Xm1ozFFP03E7eN/oo
-         jMWGVMOZVe4s0cEecJwtvHz5vRRzWafhuvy1e9LthVOv0Mkx89vjYnTQJOzIL097DJ63
-         t0gu7GkPcHoIb5zx1zf6kORxDNYGXTM5XvlNBI4G6RUvectGEWhkwBTcqR28o/2U42Hy
-         nW+5UZUgnMLJ+6930h4G21e5l2Ws7unl0OixQ5Aw05henDl8azNFsCxfbiy9BaCjVNBc
-         jSgA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796407126; x=1797011926;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9UJ5ow8lRknChp6K1yWhfRSRiXIiQb4/GSnJWzn/838=;
-        b=CVGyXsmOqQiYlt5RbJ7ISLFlAi8WLVvX0RyWKEFpgAoYl/lCcPo8pEnRyH2soGjFX+
-         jJwwE/vxmkNU4AzND5J7q03qqQ3rpV6Ia+qZ0tKW3oih7KPlyGqyDeIfriTjXWeXEn1G
-         YMSl0I8G2uDSaMZ/5ALN50GRLnz/Mx5XtVly5UsV+mO/T3G5HieCtFd4GFs7ZppGQJBP
-         HqIJtK9rDleL5Jyn+CA4xVmpXaRB2HaWUQdm3a0oSjQzdQGMfjSqV0H6g0HWvsnPFCrq
-         ZqBIuJtxZCj+hunKgBy93VYqQwk+bs43GPOR4znLQN7PtjX5uF4uDdVqXMqMBuLadX3r
-         5Jgg==
-X-Gm-Message-State: AB4q+uGmn068BVR34WqS5SUjE32vYNmYOKzfzWzLt3S7h1yYfADGVg7h
-	WprxMd3ptFaMTP1YVCXQNa3cngSm8gicI5TW5F7mKTXSjDrk97lf0g+wSMB/ntST8uasCZ0sUir
-	a5fe1qVj8nM8GGtaTGwZLpuHki14tjr6gPBbL
-X-Gm-Gg: AZFdTZfGm9giPrj1gY5Ttc1sGM+fRZ5cZIDtXErPhAJEZpdcY6jhrRhcYE/krmeKQxe
-	m4aBRe0S5H5fav7x2mr50Cuycyboyh6J64szoYHKoMP6lIpMX0sMYvbegm+GB9VjoRX9jWkzJVt
-	DouQQi7Rwsm7IDjkFGWXCcYfYF4YkdkMUS+OslsZm0/bx7982FMp8OiWMFCeyYMdrgjzudGdUOZ
-	6aalXb+U1960e7noFS8Fj6uUjliSg3AObLBmE9E+yX3FQWpUnj3GlXaNSdH9tnxsJYtc74RK2IS
-	F2xSh9u308bGeOj30fb/52VOpPHt0M2jnGRosaaVRWvaHL7oqWkB5p6oln9HBEwPZxxMU4M4WbV
-	6yFX7pL4379rWoe21yXJD4fqi1Yp7hYdmPMNPIlhShkoHRI/IyCyyU6f4C7qlmxTouoskkB05Im
-	wXsA1MMl2+FPVAvvpDQnIYTp03n8k/NMmRqCq7C9bmZnl8fRzif61Xr5/Th8eml1O4LB18RdWBN
-	4PYRGIJ
-X-Received: by 2002:a53:a0c5:0:b0:67c:2b34:3194 with SMTP id
- 956f58d0204a3-67f72423feemr1079375d50.67.1796407125367; Fri, 04 Dec 2026
- 09:58:45 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=cepl.eu header.i=@cepl.eu header.a=rsa-sha256 header.s=fm3 header.b=Xeaj//2z;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=aoC8KkT/
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.phl.internal (Postfix) with ESMTP id 777A2EC2BF1
+	for <selinux@vger.kernel.org>; Fri,  4 Dec 2026 13:02:10 -0500 (EST)
+Received: from ams-imap-15 ([10.64.2.35])
+  by ams-compute-02.internal (MEProxy); Fri, 04 Dec 2026 13:02:10 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cepl.eu; h=cc
+	:content-type:content-type:date:date:from:from:in-reply-to
+	:message-id:mime-version:reply-to:subject:subject:to:to; s=fm3;
+	 t=1796407329; x=1796493729; bh=mDT6m14lyo//RZuOGjmo8uecu+o4pp8a
+	36ZTe+n3diE=; b=Xeaj//2zz1zZcG9kBAvafVdaqitnxS7sxf8KAkxQpToRWpAk
+	oBZpckoRPRFKrYcsh+s04yCJEA1f/cLPmXImSQSpFLuaihs0Eh49tTBSEpN4XhrJ
+	9HiMz2kV6AXP+reJFN8BEA8CLT4nCn4Hxouy0mess2Klu3auPcWFuAON8q+IwHvV
+	sndZZF2BQL/13lQ54SSAvNKKxQqy67q96LxheL6NuAeh09POZPnOj3fDIKRJifpO
+	tUd8Z5T7EUTYsRdSYamHoeI0J5G1Ftbr6HItGLXAK7T3wg2TGFvghxFxKpXvDT5m
+	60EzV4Kf3DVnvslm/nMeXddZqbdSdfpxYNYbgA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:message-id
+	:mime-version:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796407329; x=
+	1796493729; bh=mDT6m14lyo//RZuOGjmo8uecu+o4pp8a36ZTe+n3diE=; b=a
+	oC8KkT/pjFub/Zh3iSu0gbOvpkwJc/TG4v25UNabQYQODOzDTdL7PfYhr8DxJqFD
+	i7Nwis0tBbZaDC6fD6kCNMcFkXdXk+en90PBI3lrPWkZ4FLZE8tuKANlZ18v39IO
+	EOX1pZjsEvgb1gUW9VX/Ecj3l6HYMwyOyaB8/NbCbLjukwfrmBdGX4MPaapT1FP8
+	GEL6JNfCVyP964WFwWlB/8OXyqAVcfItqK3Eymf/4otg+IM0ZaXuTpbfciOt9Q/x
+	Jg/JomPmAZy8C+QMjRFPhYTNzMeCS8cAafk5cCF1sL2oMoqG7hwYqnKVOqkDv3Ri
+	JraFKJxmRjHAairyfClEQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=cepl.eu a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796407329; d=cepl.eu;
+	mf=PG1jZXBsQGNlcGwuZXU+;
+	rt=PHNlbGludXhAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm3:rsa-sha256:iU8t3HdsmXzYoUbLEXF4UrfYlFsLRaSZ6UxWWk+k1SAe/Hm
+	NL8EjnBEC0xt6FnyFcdGJ76Omm4WfOAVIiWoAESIageEQibuzhc3Gj3qy8TGHVbo
+	eSar8+E3rktRsUcfcuc9oO8271NKrxH+R+PLMY+ipUTh+FGzutmTqBED69T1ktJL
+	pQQ/2Qu2rQrnxDZIKU35OdR1YOi9MaDtD24wHE7G6aisz64xhIzPNLfHMbka/cNZ
+	n5VPdq7RBFaxH0PbuMwJ7L7ZdnIiS9lUQQ7OZTWEzyFhDTLENAJd/A8MVHHHmtN2
+	JGkLu4pUm9TQdxQIArSL8e/Zv+WmDyVbdx9SIpg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=8;
+	hn=content-type,date,feedback-id,from,message-id,mime-version,
+	subject,to;
+Message-Instance: m=1; h=sha256:Rfhjt2fEZ2zwzBiK1g1eVmgBL8anWk2/RfTxkjzV3Bc=:t1sWTPkZ5GU80b1Qvh1S0l9yzLhfkGMVZqdkyali4sU=;
+X-ME-Sender: <xms:IAATa9U51FDY8XpiGglX1a1Zfr6U7tHFaqydYcKsn4LWWQ8YgrOSmQ>
+    <xme:IAATa4bRPPg2PMMSrsCeFubXx5wqohqijxDO7KtlESlmEIsoNSfFjFFwi1Le5M02o
+    87Yesu-D4X0myNfr8IYvdKdGhBsxyJWGD7T7FsVXgGc2Db1a7EHUbaI6A>
+X-ME-Proxy-Cause: dmFkZTGZ6qBY8QpA5L4nVuLpIp9eflC+w/Ic7FtFXDcYNUbXw/So20R0O6B2lR5mBYtbrL
+    0GYBC2q/j+IqkcfEZUn0hOvuuO+5saQ218eKpfEH8pGpqxOMyVVaL++2S/I8wxe04ufWnj
+    XnA+GHjY/jEwjciuok1oqjKO0DYBFDEjytfdPQt7TBSvSyNKrM6fK22c6swNjkMCzg01Lu
+    hYSEFgfB/ewK1NOjfu4koOIjulnqa5qUiBaHH612fvXzVKUcWglO52dEsghuQdLNYCJQUd
+    sgeAaXA0jElXd68+PiqQ3gbBMajZ4l1LNYxrI0t42D6znkwA2MKMxNvkc0cBIeIDxnLppA
+    xApxv96BRl5jVUULtAwGnIlbrtomBiheSMt2UvloY7JASSm81WayGsVTCPhvS5RihhcKav
+    HWJ8bnFZVt+Qk9Tl0FH1e1Oh+28qC2PIYAm/lDQNXCzRdsPoTRh0sTSnW4SpQg7tQVLyTK
+    JNTzRFVnPUxnJNW+iXflXrkAlLjeoqHjZzaNB43oMxpwlPZEQd3i40uTZWDFB0ptuIlxmy
+    uDjXTu1CTwFKXqNVpphDDyiYI9jlkzkPvULNvVck0dLdbDDSdtPdo7EtpEYMiNAQ1cuEbK
+    vAvMyJaeE851TOAm/KYERJl7Ja17KqIg97xaDH+5nRiJIlrpG/P6RhtkGI8Q
+X-ME-Proxy: <xmx:IQATa9E5lu1jfnetTlYu7xSPuKvyATjKliK9fzETBWaBH3aC88prLw>
+    <xmx:IQATayTlCRTjuNk81_i3sh0KRUsWtWApKQJGaHsFqwuCTfFH_e41pA>
+    <xmx:IQATa8DdaYLxTIEyEIfkzSW6GM065fvHIphSIeTgasivhNOe1_DeKg>
+    <xmx:IQATa63X-FIP1_NzJSzOQVtdwfpdXdQmaUWZqD-eXR4gd7CYT4hgFQ>
+    <xmx:IQATazbS2RCJjN-BRUV6j_fsL8_bicmNZ3XcExvsRwH-ZcaxqkbLlB98>
+Feedback-ID: i8c5e488c:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 3542422C009D; Fri,  4 Dec 2026 13:02:08 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -104,279 +111,132 @@ List-Subscribe: <mailto:selinux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261204133043.1270852-1-vmojzis@redhat.com> <20261204133043.1270852-2-vmojzis@redhat.com>
-In-Reply-To: <20261204133043.1270852-2-vmojzis@redhat.com>
-From: Stephen Smalley <stephen.smalley.work@gmail.com>
-Date: Fri, 4 Dec 2026 12:58:34 -0500
-X-Gm-Features: Aa3M54qF1C_nBs6egydpalNXgACrabAgObo3J23gNS_RADHTcIPYhDweM2xcWyI
-Message-ID: <CAEjxPJ5ZY2pRR2QTGnGBMVCcP1CP+VaK9Si93+bD6eN+sf-1pQ@mail.gmail.com>
-Subject: Re: [PATCH 2/2] checkpolicy,libsepol: add type alias enablement
- regression tests
-To: Vit Mojzis <vmojzis@redhat.com>
-Cc: selinux@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=5878618a12747b0239421a11637035398ff3480d84685614b586cd1c0076;
+ micalg=pgp-sha1; protocol="application/pgp-signature"
+Date: Fri, 04 Dec 2026 19:02:07 +0100
+Message-Id: <DNC591KC2LXD.29NDLC15TCZKL@cepl.eu>
+Subject: alternative to audit2* and semanage without Python?
+From: =?utf-8?q?Mat=C4=9Bj_Cepl?= <mcepl@cepl.eu>
+To: <selinux@vger.kernel.org>
+X-Mailer: aerc 0.22.0
+
+--5878618a12747b0239421a11637035398ff3480d84685614b586cd1c0076
+Content-Type: multipart/mixed;
+ boundary=9fa3051667e33a0fde0af106482cf4f82474fa016a3b5dbfa54b8695a853
+
+--9fa3051667e33a0fde0af106482cf4f82474fa016a3b5dbfa54b8695a853
+Content-Type: multipart/alternative;
+ boundary=b22a2d727617ef072dc926fa7aa80f916cac04ede4de5d7ec5e40d8f2c14
+
+--b22a2d727617ef072dc926fa7aa80f916cac04ede4de5d7ec5e40d8f2c14
 Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
 
-On Fri, Dec 4, 2026 at 8:34=E2=80=AFAM Vit Mojzis <vmojzis@redhat.com> wrot=
-e:
->
-> Extend the is_id_enabled() unit test so that an alias uses a distinct
-> s.value from its primary type.  The previous test always gave the alias
-> the primary's value, so it did not exercise the alias lookup.
->
-> Add a link-time regression test that reuses the small base policy from
-> the checkpolicy tests and a set of modules that require or use a type
-> alias declared by another module.  It covers four cases: a global alias
-> requirement, an optional block guarded by an alias requirement, the else
-> branch of such a block, and a neverallow inside it.  The policy modules
-> are kept as source files under typealias-link/modules/.
->
-> Signed-off-by: Vit Mojzis <vmojzis@redhat.com>
-> Co-authored-by: DeepSeek V4.1 Flash
-> ---
->
-> diff --git a/libsepol/tests/Makefile b/libsepol/tests/Makefile
-> index a47b452d..309c7f9e 100644
-> --- a/libsepol/tests/Makefile
-> +++ b/libsepol/tests/Makefile
-> @@ -78,4 +78,10 @@ regression/test_conditional_count: regression/test_con=
-ditional_count.c $(LIBSEPO
->  test-conditional-count: regression/test_conditional_count
->         ./regression/test_conditional_count
->
-> -.PHONY: all policies clean test test-conditional-count
-> +# Regression test for type alias enablement in linked modular policy.
-> +# Needs checkmodule, checkpolicy, semodule_package, semodule_link and
-> +# semodule_expand, so it is not part of the CUnit test run.
-> +test-typealias-link:
-> +       ./typealias-link/run.sh
+Hi,
 
-Consider wiring this into the suite that runs under
-scripts/env_use_destdir so CI exercises it with the just-built tools
-instead of whatever is on PATH.
+does anybody know about an alternative to user space SELinux
+utilities which wouldn't require Python?
 
-> diff --git a/libsepol/tests/typealias-link/run.sh b/libsepol/tests/typeal=
-ias-link/run.sh
-> new file mode 100755
-> index 00000000..861f1e2a
-> --- /dev/null
-> +++ b/libsepol/tests/typealias-link/run.sh
-> @@ -0,0 +1,190 @@
-> +#!/bin/sh
-> +#
-> +# Regression test for type alias enablement when linking modular policy.
-> +#
-> +# The modules in modules/ require a type alias declared by another modul=
-e.
-> +# is_id_enabled() must look the alias up under the primary type's value,=
- so
-> +# that the requirement is met and optional blocks guarded by it stay ena=
-bled.
-> +#
-> +# The base policy is the small MLS policy used by the checkpolicy tests.
-> +#
-> +set -u
-> +
-> +BASEDIR=3D$(dirname -- "$0")
-> +ABS_BASEDIR=3D$(CDPATH=3D cd -- "${BASEDIR}" 2>/dev/null && pwd) || ABS_=
-BASEDIR=3D
-> +if [ -n "${ABS_BASEDIR}" ]; then
-> +       BASEDIR=3D"${ABS_BASEDIR}"
-> +fi
-> +
-> +TOP=3D$(CDPATH=3D cd -- "${BASEDIR}/../../.." && pwd)
-> +
-> +# Base policy from another test suite; BASE_CONF can override it.
-> +BASE_CONF=3D${BASE_CONF:-${TOP}/checkpolicy/tests/policy_minimal_mls.con=
-f}
-> +
-> +CHECKMODULE=3D${CHECKMODULE:-checkmodule}
-> +CHECKPOLICY=3D${CHECKPOLICY:-checkpolicy}
-> +SEMODULE_PACKAGE=3D${SEMODULE_PACKAGE:-semodule_package}
-> +SEMODULE_LINK=3D${SEMODULE_LINK:-semodule_link}
-> +SEMODULE_EXPAND=3D${SEMODULE_EXPAND:-semodule_expand}
-> +
-> +OUTDIR=3D$(mktemp -d "${TMPDIR:-/tmp}/typealias-link.XXXXXX")
-> +PASS=3D0
-> +FAIL=3D0
-> +
-> +cleanup() {
-> +       rm -rf "${OUTDIR}"
-> +}
-> +trap cleanup EXIT
-> +
-> +pass()
-> +{
-> +       echo "=3D=3D=3D=3D $*"
-> +       PASS=3D$((PASS + 1))
-> +       echo ""
-> +}
-> +
-> +fail()
-> +{
-> +       echo "FAIL: $*" >&2
-> +       FAIL=3D$((FAIL + 1))
-> +}
-> +
-> +fatal()
-> +{
-> +       echo "FAIL: $*" >&2
-> +       exit 1
-> +}
-> +
-> +show_log()
-> +{
-> +       [ -f "$1" ] && sed 's/^/    /' "$1"
-> +}
-> +
-> +build()
-> +{
-> +       if [ ! -f "${BASE_CONF}" ]; then
-> +               fatal "base policy not found: ${BASE_CONF}"
-> +       fi
-> +
-> +       if ! "${CHECKMODULE}" -M -U allow "${BASE_CONF}" \
-> +               -o "${OUTDIR}/base.mod" >"${OUTDIR}/build.log" 2>&1 ||
-> +          ! "${SEMODULE_PACKAGE}" -o "${OUTDIR}/base.pp" \
-> +               -m "${OUTDIR}/base.mod" >>"${OUTDIR}/build.log" 2>&1; the=
-n
-> +               show_log "${OUTDIR}/build.log"
-> +               fatal "could not build the base policy"
-> +       fi
-> +
-> +       for module in typealias_primary typealias_hard typealias_optional=
- \
-> +                     typealias_optional_else typealias_neverallow; do
-> +               if ! "${CHECKMODULE}" -M -m "${BASEDIR}/modules/${module}=
-.te" \
-> +                       -o "${OUTDIR}/${module}.mod" >>"${OUTDIR}/build.l=
-og" 2>&1 ||
-> +                  ! "${SEMODULE_PACKAGE}" -o "${OUTDIR}/${module}.pp" \
-> +                       -m "${OUTDIR}/${module}.mod" >>"${OUTDIR}/build.l=
-og" 2>&1; then
-> +                       show_log "${OUTDIR}/build.log"
-> +                       fatal "could not build module ${module}"
-> +               fi
-> +       done
-> +}
-> +
-> +link()
-> +{
-> +       out=3D$1
-> +       shift
-> +       "${SEMODULE_LINK}" -o "${out}" "${OUTDIR}/base.pp" "$@" \
-> +               >"${out}.log" 2>&1
-> +}
-> +
-> +expand()
-> +{
-> +       "${SEMODULE_EXPAND}" "$1" "$2" >"$2.log" 2>&1
-> +}
-> +
-> +dump()
-> +{
-> +       "${CHECKPOLICY}" -b -M -F -o "$2" "$1" >"$2.log" 2>&1
-> +}
-> +
-> +# expect_line <dump> <extended regex> <message>
-> +expect_line()
-> +{
-> +       if grep -qE -- "$2" "$1"; then
-> +               pass "$3"
-> +       else
-> +               fail "$3"
-> +       fi
-> +}
-> +
-> +# refute_line <dump> <extended regex> <message>
-> +refute_line()
-> +{
-> +       if grep -qE -- "$2" "$1"; then
-> +               fail "$3"
-> +       else
-> +               pass "$3"
-> +       fi
-> +}
-> +
-> +build
-> +
-> +# 1. A module with a global requirement on an alias must link, even thou=
-gh
-> +#    the module declaring the alias comes later on the command line.
-> +if link "${OUTDIR}/global.lnk" "${OUTDIR}/typealias_hard.pp" \
-> +       "${OUTDIR}/typealias_primary.pp"; then
-> +       pass "global requirement on a type alias was resolved"
-> +else
-> +       fail "global requirement on a type alias was not resolved"
-> +       show_log "${OUTDIR}/global.lnk.log"
-> +fi
-> +
-> +# 2. An optional block guarded by an alias requirement must stay enabled=
-.
-> +if link "${OUTDIR}/optional.lnk" "${OUTDIR}/typealias_primary.pp" \
-> +       "${OUTDIR}/typealias_optional.pp" &&
-> +   expand "${OUTDIR}/optional.lnk" "${OUTDIR}/optional.bin" &&
-> +   dump "${OUTDIR}/optional.bin" "${OUTDIR}/optional.conf"; then
-> +       expect_line "${OUTDIR}/optional.conf" '^type typealias_opt_t;' \
-> +               "optional block guarded by an alias requirement was kept"
-> +       expect_line "${OUTDIR}/optional.conf" '^allow typealias_opt_t ' \
-> +               "rules in the alias-guarded optional block were kept"
-> +else
-> +       fail "optional block guarded by an alias requirement was dropped"
-> +       show_log "${OUTDIR}/optional.lnk.log"
-> +       show_log "${OUTDIR}/optional.bin.log"
-> +       show_log "${OUTDIR}/optional.conf.log"
-> +fi
-> +
-> +# 3. The optional branch must be taken and the else branch must not be.
-> +if link "${OUTDIR}/else.lnk" "${OUTDIR}/typealias_primary.pp" \
-> +       "${OUTDIR}/typealias_optional_else.pp" &&
-> +   expand "${OUTDIR}/else.lnk" "${OUTDIR}/else.bin" &&
-> +   dump "${OUTDIR}/else.bin" "${OUTDIR}/else.conf"; then
-> +       expect_line "${OUTDIR}/else.conf" '^type typealias_optelse_t;' \
-> +               "optional branch guarded by an alias requirement was kept=
-"
-> +       refute_line "${OUTDIR}/else.conf" '^allow typealias_else_t ' \
-> +               "else branch of an alias-guarded optional block was not t=
-aken"
-> +else
-> +       fail "optional/else policy mishandled an alias requirement"
-> +       show_log "${OUTDIR}/else.lnk.log"
-> +       show_log "${OUTDIR}/else.bin.log"
-> +       show_log "${OUTDIR}/else.conf.log"
-> +fi
-> +
-> +# 4. A neverallow in the alias-guarded optional block must still be enfo=
-rced.
-> +if ! link "${OUTDIR}/neverallow.lnk" "${OUTDIR}/typealias_primary.pp" \
-> +       "${OUTDIR}/typealias_neverallow.pp"; then
-> +       fail "could not link the neverallow modules"
-> +       show_log "${OUTDIR}/neverallow.lnk.log"
-> +elif expand "${OUTDIR}/neverallow.lnk" "${OUTDIR}/neverallow.bin"; then
-> +       fail "neverallow in an alias-guarded optional block was bypassed"
-> +       show_log "${OUTDIR}/neverallow.bin.log"
-> +elif grep -qi 'neverallow violated' "${OUTDIR}/neverallow.bin.log"; then
-> +       pass "neverallow in an alias-guarded optional block was enforced"
+I am using a minimal host distribution (based on openSUSE
+MicroOS) using distrobox and Flatpak containers everywher, and
+I would like to eliminate Python from the host system. fwupd
+(where fortunately Python utilities are used only for management
+of firmware uploads and they are not required for end users) and
+SELinux utilities are the only ones which pull in Python for me.
 
-This matches only the no-line-info form of the assertion message; it
-works today because the avrule line numbers do not survive the module
-package, but matching 'violated by allow' or the "%lu neverallow
-failures occurred" summary would be robust if the line info is ever
-preserved.
+Alternatively, I can ask a friendly LLM near me to rewrite
+those utilities in Go, but that would be only the last hopeless
+attempt.
+
+Any thoughts?
+
+Mat=C4=9Bj
+
+--=20
+http://matej.ceplovi.cz/blog/, @mcepl@en.osm.town
+GPG Finger: 3C76 A027 CA45 AD70 98B5  BC1D 7920 5802 880B C9D8
+=20
+Scouts are saving aluminium cans, bottles and other items to be
+recycled. Proceeds will be used to cripple children.
+      -- from a church bulletin
 
 
-> +else
-> +       fail "neverallow expansion failed for an unrelated reason"
-> +       show_log "${OUTDIR}/neverallow.bin.log"
-> +fi
-> +
-> +echo "typealias-link: ${PASS} passed, ${FAIL} failed"
-> +if [ "${FAIL}" -ne 0 ]; then
-> +       exit 1
-> +fi
-> +exit 0
-> --
-> 2.56.1
->
->
+--b22a2d727617ef072dc926fa7aa80f916cac04ede4de5d7ec5e40d8f2c14--
+
+--9fa3051667e33a0fde0af106482cf4f82474fa016a3b5dbfa54b8695a853
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename=E09FEF25D96484AC.asc
+Content-Type: application/pgp-keys; charset=UTF-8
+
+LS0tLS1CRUdJTiBQR1AgUFVCTElDIEtFWSBCTE9DSy0tLS0tCgptUUdpQkQyZzVUMFJCQUNaZG5H
+LzlUNEpTMm1seHNIZUZiZXgxS1d3ZUtQdVlUcG5idThGZTdyTllNV1ovQUtjCjlWbStSdW9WRXJt
+NEhHc2IwcEw1WlBubmNBK204MFc4RXpRbTJyczhQRDJtSE5zVWhET0duayswZm0rMjVXU1UKNllM
+emQ4bHR0eFBpYTc1QTVPcUJFQW1KbHlKVVNtb1dLakFLL3ExVGo1SFczKy83WHFXWVlDSnpBd0Nn
+alIyRAppcnc4UVA4R0NvVVVYeGVOcElPVHF6TUQvajY2VlRsbityeFlUMTJVNGp4TGxzT3M1WTBM
+VlFmVWJwREZFWXk5Cm1rV1g4aU5UVVpzeCttNnVoeWxhbW0zRWtOL2RXMGIyc1E0RDNvY1pla3Jp
+TFBEUi9YMFAxWFBVZGN5MjhhNm8KV1pvVkFLTjI2WCtQd3hTcTNKQ2lRRUpnUEplS3hpTGlFeGgz
+bERpdE55QVMwV1VEL3hRT3FyeUVGYjlrc0d4TApSOVVDQS85V1VRTXdnUXZFVWh1VkI3cVNuUkVv
+MytrczM0S2x0cDcxdVVqdU1qTGszeWtTcHR5bjhvVitYWmd4CnJ4UEFEK1dPSm41MXlGeGJvK09Q
+TmRINndHMlphWEZqNDdyWDZHUTlXNndJN0swUWhkeVFUcHM4S05sc0p1RFEKcHo3WE1FOThvYjhT
+c3pzdmtQUG0vZ1gwb1dkT0lxSGlwSG5NbEw2ODRqUkhDV0hWanJRZFRXRjBaV29nUTJWdwpiQ0E4
+YldGMFpXcEFZMlZ3Ykc5MmFTNWplajZJWUFRVEVRSUFJQUllQVFJWGdBSVpBUVVDUlNvV0FnWUxD
+UWdICkF3SUVGUUlJQXdRV0FnTUJBQW9KRU9DZjd5WFpaSVNzcjVzQW9JQXFzTmNzMVNsOWpybXF2
+N3ZKekw0UUc2OFYKQUo5KzMwTm1CQ2xRd3BtcW5BMjZuQ2E0K1dTNWFiUWJUV0YwWldvZ1EyVndi
+Q0E4WTJWd2JDNXRRRzVsZFM1bApaSFUraUdBRUV4RUNBQ0FDR3dNQ0hnRUNGNEFGQWtVcUZna0dD
+d2tJQndNQ0JCVUNDQU1FRmdJREFRQUtDUkRnCm4rOGwyV1NFckFVTEFKb0M4eXJwdE9nb29KT3pM
+em1MeERjMW16ZUdEQUNkRkJ3Wmx2RmNqMVQyZG1DUk5kbjUKY0VyUnlCZTBHMDFoZE1TYmFpQkRa
+WEJzSUR4dFkyVndiRUJqWlhCc0xtVjFQb2hpQkJNUkFnQWlCUUpRaXhwdwpBaHNEQmdzSkNBY0RB
+Z1lWQ0FJSkNnc0VGZ0lEQVFJZUFRSVhnQUFLQ1JEZ24rOGwyV1NFckJNWUFKOWVRRXBpCmJMNlZt
+N3NVT2h1cHhEL1VzSGlXbFFDZEhZaStVTnB6QzFtS1l0RFNXYTFvY2ZPMVE3NjBIRTFoZEdWcUlF
+TmwKY0d3Z1BHTmxjR3h0UUhObGVtNWhiUzVqZWo2SVlBUVRFUUlBSUFJYkF3SWVBUUlYZ0FVQ1JT
+b1dDUVlMQ1FnSApBd0lFRlFJSUF3UVdBZ01CQUFvSkVPQ2Y3eVhaWklTc1AxNEFuaTZVODdoU1VY
+RFUrM1pUYURSWEl3YXNUdHRsCkFKMFFXaGpTbWFKVGRra3BmcW1SQjliUmk5cEFRYlFmVFdGMHhK
+dHFJRU5sY0d3Z1BHTmxjR3hBYzNWeVptSmwKYzNRdWJtVjBQb2hnQkJNUkFnQWdBaHNEQWg0QkFo
+ZUFCUUpGS2hZSkJnc0pDQWNEQWdRVkFnZ0RCQllDQXdFQQpDZ2tRNEovdkpkbGtoS3dCQndDYkJP
+b1RZNTJoWWVLbkt1VS91UmpPVHNVTWczSUFualRUclhZSEQ0OXh5THM4ClQvVnBzdWs2WlAvaHRD
+Rk5ZWFJsYWlCRFpYQnNJRHh0WVhSbGFpNWpaWEJzUUdkdFlXbHNMbU52YlQ2SVlBUVQKRVFJQUlB
+SWJBd0llQVFJWGdBVUNSU29XQ1FZTENRZ0hBd0lFRlFJSUF3UVdBZ01CQUFvSkVPQ2Y3eVhaWklT
+cwpraTBBbjBHdzFNalpKQVR0VnExMVN1MG1qZDNyRFFDaEFKMGVlUEUwYW1Td1lWR1NwU05iMjY0
+K1hqVW90clFzClRXRjBaV29nUTJWd2JDQW9VbVZrU0dGMElFTjZaV05vS1NBOGJXTmxjR3hBY21W
+a2FHRjBMbU52YlQ2SVlBUVQKRVFJQUlBVUNSU3ljaXdJYkF3WUxDUWdIQXdJRUZRSUlBd1FXQWdN
+QkFoNEJBaGVBQUFvSkVPQ2Y3eVhaWklTcwpieVFBbmlxdzFQWDI0QmxiQkQyMnpOcVl3emZJUERo
+d0FKNG0vM3l0dUp6c2Z4ckVhYzF0U29FYjIrSDl2clE1ClRXRjBaV29nUTJWd2JDQThZMlZ3YkMx
+YVR6UkdNRXR1YlVORVNHc3hkVTFLVTBKclVXMVJRSEIxWW14cFl5NW4KYldGdVpTNXZjbWMraUdB
+RUV4RUNBQ0FDR3dNQ0hnRUNGNEFGQWtVcUZna0dDd2tJQndNQ0JCVUNDQU1FRmdJRApBUUFLQ1JE
+Z24rOGwyV1NFckFuOUFKOWJPME5VcUxuTURUQ2NjaHRWeks2eUVPTGtDZ0NmWHdrdHkxdUVBelFJ
+CjVrdDlHZWM4eVFweERsaTBHazFoZEdWcUlFTmxjR3dnUEcxalpYQnNRSE4xYzJVdVpHVStpR01F
+RXhFQ0FDTUYKQWxyNjVDc0NHd01IQ3drSUJ3TUNBUVlWQ0FJSkNnc0VGZ0lEQVFJZUFRSVhnQUFL
+Q1JEZ24rOGwyV1NFckhqTwpBSjQ3eUY5U1RYL0VzNHFzSlBqVzk2MUhlOUgzYmdDZEVzak9ndDdj
+ekU4N0d5MEQxS1hXV05UZFR0VzBHMDFoCmRHVnFJRU5sY0d3Z1BHMWpaWEJzUUhOMWMyVXVZMjl0
+UG9oakJCTVJBZ0FqQlFKYSt1US9BaHNEQndzSkNBY0QKQWdFR0ZRZ0NDUW9MQkJZQ0F3RUNIZ0VD
+RjRBQUNna1E0Si92SmRsa2hLd3NRUUNkR21HWFc3M082UTNUQjBWMAp4UDl5THdNakR0RUFuaktX
+RFc4UEtPOTBueDhJa1BvZHhyMW5DdkpidEJwTllYUmxhaUJEWlhCc0lEeHRZMlZ3CmJFQnpkWE5s
+TG1ONlBvaGpCQk1SQWdBakJRSmErdVJQQWhzREJ3c0pDQWNEQWdFR0ZRZ0NDUW9MQkJZQ0F3RUMK
+SGdFQ0Y0QUFDZ2tRNEovdkpkbGtoS3lLdFFDZEhEcG9sSGcvMXFEYXcvNENReVV6QWZOdkhrMEFu
+aUVZTDZCRgpyZHlvbmhnUWYvWlh6WGpuS3pTZXVRRU5CRDJnNVVFUUJBQ2Z4b3oybm16R0p6NnVl
+S0hrVGVYY1Fadks0V3pLClROL3VKSmhFbVN1UW1PS3ltYklrR0w2dkJRYitXNEt4dkxsMmxBYk5s
+ZklnTEdETENzMVlBd2ZTcEo0dlM0bXQKbGlQZ0EyT3RaNWoxV1NPcXB4ZWRRUEdWYmE1Z1ZvN0hO
+U09NVXRaS1R6N1ZzQ3ZSOTR2MDVjb21oTzFHb2s3NQpaeEh0WXlWSHVrNVY4d0FEQlFQL2Z0K1c0
+RjB0Y2N3c2x6ejhPL2M5L01qOEtaRFltZk15TmI3aWVsVDJXZVEzCmlGRjlBeE1UNk92T3hBUWJE
+SnZ1cmZLZVlseWRjWExzNmN5NGxLY2UxaEZhSjRpK01PRkxWVjFablpERENoUlAKcFE2S3JSQ0hM
+YittTFkrU1lEMzdPN3Awc3BRQSs5Z3NFRS90bW4rNXNXN0xFOGhxU09vUFZkZjdZNXlVRGo2SQpS
+Z1FZRVFJQUJnVUNQYURsUVFBS0NSRGduKzhsMldTRXJFVVNBSjQyVDFsLzJURnlrYlVMQnFxQXRu
+YkM2a1IwCnd3Q2RFblJsQ0dsdm5PNzhSMEZnS1hsdDNSeXpHdUU9Cj1zeG9XCi0tLS0tRU5EIFBH
+UCBQVUJMSUMgS0VZIEJMT0NLLS0tLS0K
+--9fa3051667e33a0fde0af106482cf4f82474fa016a3b5dbfa54b8695a853--
+
+--5878618a12747b0239421a11637035398ff3480d84685614b586cd1c0076
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iIgEABECAEgWIQSJ70vGKIq/QxurJcPgn+8l2WSErAUCaxMAHxsUgAAAAAAEAA5t
+YW51MiwyLjUrMS4xMiwyLDIOHG1jZXBsQGNlcGwuZXUACgkQ4J/vJdlkhKys5wCf
+VNgGw5eP8RQFduhllJzyy7ZeaqIAoIVueufPQN+DZZSYQf+1D6Xiz/Or
+=ycFq
+-----END PGP SIGNATURE-----
+
+--5878618a12747b0239421a11637035398ff3480d84685614b586cd1c0076--
