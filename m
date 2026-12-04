@@ -1,94 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796417093;
-	b=gRK7ot6b/iq7yL/SBLPSx05Pq6MmvU7AQj8+4UmXRmbLI7eUoKwJgSbKdub3iNJBBO+B
-	 og2Eql5Hu2rklWY2Q/i7607q50vScqKucIC+slxW6GMhN4//ZOtPEJjVhQihQabm64WLd
-	 mc3qfnLtdE7JHX6XAg9GY5NsFlox1/LBSVM/ipN0gxI8hHRxYlfQJ9wqdimP1/hfaJLVO
-	 pLFC0LmjiisXud+ItVZE4T1TqLXZkizP1pFvmWeqt70UHnto7c+Ip2ckgKf2EjUN8omVq
-	 Q6zuK5n+7u+4f1pMdV2GMfiXY1c/M6E6YsxVYNfJZ8tdLAygSPB3B+fY008bpbiBspw==
+	t=1796417094;
+	b=YCGIKP2ttBF1y2cwSRAGJSsteW7/YThTWYpeSjjd9G84+7f6B/U6RnL/BJY1tK51KVFX
+	 wVQjesf8vS2VWkboARym74yLCYjDaWJ9F6+IdnVJN3J9nqhAcBEodwLE23zb1TLyotdJa
+	 YOJT4oWzM49Tb7E2ETjLNE27xEQKsFUKa3YkhAdrB7LxHWztZXuuZKtli+Eu1kzIJI+tW
+	 PtJctnyIzUx0731EJ5hgm2O6AjtAWZSzMFWqcNRU+AcXZfVPss0XdoUr/9VsfWuIFxdAl
+	 WYku59zGScKjssLrJjus3khZqipTAcXyyozSh2uSBjA81Qs8vl85DhB34HkHAmdsoNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796417093;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796417094;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=OH1hF8KZ77yZO+qeqT9iBB1hJNJUIMWyk/jeV+bd4mc=;
-	b=2BuTXtc+EZsYhEBqp7nwcfMeLGY18bSdIVw4hOiLv+n2ESjt9xCVpgjF4Z+v+gwXgmIz
-	 DM2/M1oxDj62qD/wGI+pM/AtOino/RbVROAeRgCVAEQcskqrLe08KzMqQEE9FQkoJ87r1
-	 RDfqgqQsj87a1T+sbX7PuTjFsKORWB+zQBLl+ih0dXQg+sqA+DMsLOY2TUZdIC2zNGBF+
-	 lJkVxvpAWmm3MxkY/EKPxGwvLnXcTw+i9UT6zo5cSiQ9nTKPmX0UgmcqgtkXg0OzqpkB5
-	 2EZTzEL58KX2GrFHJh3DjahvBdoG5qxqMNraQuZgQU1hmUh78LcZThl+fVZXQG1FJ0w==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=NHHohYMD9LjVj6xUvCo83tNx4JWlfgOO2fhQWZSqDd4=;
+	b=NEe6N5E9jDm9zErzx2WjN7mahXtkpa/vg584t32wRVdTfJQdHzukDWOZCnlWT20nPmCB
+	 HlSf+RLYs0T+GjQ/GHbRnSrWdKigw0wbVDERRIRZ3KhmvMljhgefm9AAunYGdpixvijw6
+	 oCq1Mouw2ACf9FcdTx+8YdifbepT0JxB1ktsw6tgjq1bZSnvaevGB2O23cl97rzHZ3uxB
+	 Ulb1HF7V0bQDBWFKIUP6vVkY9bE2JL4I4cAQ6reUxLY/l4rQkaa04UxjPTec85eueuHOe
+	 SYZe4LK3T4F+eWoXkdA0vSIpnJtMHKk1LDGuUpJOL+alS4CnSXoqz5tArUgm2aBumxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="HuV/zOnR";
-	arc=none smtp.remote-ip=209.85.160.173
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QsQxnnhw;
+	arc=none smtp.remote-ip=209.85.160.179
+Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57DA2606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C685606A32C
 	for <selinux@vger.kernel.org>; Fri,  4 Dec 2026 20:44:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57DA2606A322
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C685606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HuV/zOnR
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-55d30c054dfso14877691cf.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QsQxnnhw
+Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-5430f70c827so16283761cf.2
         for <selinux@vger.kernel.org>; Fri, 04 Dec 2026 12:44:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796417092; x=1797021892; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OH1hF8KZ77yZO+qeqT9iBB1hJNJUIMWyk/jeV+bd4mc=;
-        b=HuV/zOnRf4GYTusP63BCsz3QvEo6R2e9F2SYmoU3dlXY2ZSNxjmj5+OKMKCEsn2Z45
-         wpD3JDoPl0YiOjWJmq+3gvDShsVtwgY8nk530oYQv8H/zz2qbEy/rYcrJXYXEoaKBArW
-         BL+010G4UyXq6NkrDWwjEQ+vAXHNu8DV6t/CjQeLaixQ2jZVZv51OXMtjnaX4cnnscP7
-         ycz5pfyjAI1jAwWrBqbwAb4HHfG9ZMjdxhjkBsR29eJaFb0peIMbqDcvsfPxy/2ka8VQ
-         5jfrbcnB3n4iOKI0gpg51KnoXt+lTrkpnllB7cPypRI1jhuXvg85hBTylgzhO4zdD1LX
-         zROA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796417092; x=1797021892;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796417093; x=1797021893; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OH1hF8KZ77yZO+qeqT9iBB1hJNJUIMWyk/jeV+bd4mc=;
-        b=hdX/eQaPikYqqzwJ+ZVzBiTOVrRacmE3ALrgoXqIwndJa0HZlsw7nScsfMhE7Pk5NF
-         bboXR2+4BIMGNsMgu3sEbX4bgYB91sfQ7CHcxYo5kuz0wrSvZx534Y4dLqJqZZJUvYw8
-         VaklBIU0FJWh2Ihz0wh/kWgUcWxBxzc/HOSh1wBK+OczGIH+rd0RvL5plyjCi4vbluu4
-         j3OT2hwk7wRkOduyIypLG7DnwrXOOoat3cywTzhWdtlxKpRlz2ZB1BT/kFrJ7RzwFlq4
-         0fjzxrV31jYzG9ch/G89bCM94JIngamzmHnCZ6KleFJANJXcisZBL/FwmciC0tIcX2NK
-         MMnw==
-X-Gm-Message-State: APuU4Z8+s/tCIXZ3Sp6aD2/8qLblRXzJSDCnc/Jzu2l9NL/nIKiqINWH
-	o7oQIittzSqEErXCl6WYDFQ9CiMcm70Gm73dB1EaXjd0F/8EsVrXrHRx5wtjtA0f
-X-Gm-Gg: AZFdTZf/9zyU4LQGP7W0sh9/Ilu8chYcI+f0j45eJifMKzYIfZqswvG/2ByKrxipYfg
-	0BR68T7GLsuWAw+ceWhz5ROtkaIDPFnS7PdGUe6vT/qfHWmmxBuAWPsXWThmMXA/YoG6s9v7LTR
-	jCTXnDHzpBDoRIggGcyqpg2hGidy+CRusQrLVx7rWODpThs7auwwndS/G9bU5OSCdnv42bXMTXi
-	nglLW7gVwKk6niH5wWRGxXgvQm/5epbfcmTF3PtthyEADM1cUsbVXnPuvP3VuuZ75pqLUj7r6um
-	7b5nbxm2utpRhx6tElwsMT+tEJf/GbUn0eY1ylOSTZ19z2EqCgJKg/ZCZFgAzrcSdu9qaUnfpdv
-	dxBAwF9wmI9FRuVkoMZsvueNhmhDcg5xU34pkwx2oXjgyRXbbuBuRIxya0mqRXUCBYe1QOR66hB
-	fm+X17+hE2l5hMX5BFfRVcgVIeFSwv+tofzaXuqY8pa7MlEUD2OVUbjlZ51BoZVGMzUd4vq/URd
-	Zy2iv/15+BN/ey5kVvaYbK2dXkZboR5zacHftO4fkXa7Zj7SYBhRmfStFl58dzb9F1ZF68w67yF
-	6mtWaAW8HsIvaeN2Q7juN1j9wVa+sre2T8+kuex7x+mZxEIbs5I8BuwoxnZsvOJt/sjeIX+bCda
-	ryQyJYvDEihyVtHaUGU6rKDuIUTDTlhbxVL0d/N6fKBw/6l3La9Bcs3BZAVR91pqQJGzYmrelDc
-	G8Xa4L9E0zJY4oI6Vv7uFCH/UyE4qlepsOAU9owFPTPcehWQ==
-X-Received: by 2002:ac8:5d04:0:b0:55d:2b01:4052 with SMTP id d75a77b69052e-55e38d795bdmr51137811cf.53.1796417092158;
+        bh=NHHohYMD9LjVj6xUvCo83tNx4JWlfgOO2fhQWZSqDd4=;
+        b=QsQxnnhwVyhJF2ipwXdv8rTmzMCQhV+D9vyR2a7F0+juRE0VH/n9XE7Mv6eOToZJ4s
+         IUsgRauYg4s50Q9psyI4YXOtnEuTcw/DBzxR/hK0McNfBRbQTMr8Lf3uqYYb0GM93ISF
+         zrGeK9bcdVk+cZ2AwkcAj+/STHYD0a1OmX+YWgfNOT/M8mIHsUBMZ1zp1aNED5KVgxZV
+         HJnBSsBU4bDzW9c0CHt73Cp7hkucjL2ZG7XYTikZg/HTLNcz5kZxJInYe47kmV7gU78D
+         xkeu3D5rFBoAFJV2mW568xSH9ZOpy1S05Vo2f679NBectGwv2JwUhquw54uF7GV3lGv0
+         ZhFQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796417093; x=1797021893;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NHHohYMD9LjVj6xUvCo83tNx4JWlfgOO2fhQWZSqDd4=;
+        b=ruRTrsUlFUUqP9nI9iMynTyhHbiuDj6oT0fxG8c3R0vUj4+QEq41Fgz/kEJXO/fsgI
+         yCeRKb7E8uHQ0DqGNTbi6uzS4QDfbaDIDLpm5E8o7JEhokQ4sCYYH+U7NGpr+aHB5rBR
+         QCX7UluHFQB8BLlnqIfhbMPmuxk5biV9NiY1vACc0xEZA9o36RYmA1w8nrCssOznF0hK
+         CiPXIOf6SEtra8aOlanl5QkDVDgEZDiIobyxGERXveVKIJPPEQFPLg7L0wBVMUI8NACd
+         YjdDYt8+/tqBgwAQfDJedf6Yp5fvpvqi3jzN3IzL2jeoLRVbl9G3b7NrGvN9C+IqlBXe
+         /zCQ==
+X-Gm-Message-State: APuU4Z9k1f83YKuU50JuSO/AITu7D6rFTcDVz5gUsLaylmNk/bP+igOn
+	JUorQrMbGMKXyWt91CZze98fSCZ+0L5gv9ENq6aIWc050MQfnu8Db8kYYU3SzRth
+X-Gm-Gg: AZFdTZdJTLl4GADmzuY9si4uU0gqVHoRBSYxVfZ0Ykc01o7cy4YEcJNoe6V6LxlQ+ra
+	mYiqKZ3QAhksmSsIt6gKblJUtNYWjXu2dwIGeipVUejfYLBs+OcqRlwOKmSNclq8HWED3ucN9ou
+	Lhv4QDGP/AqftTqz9tcSH3MtmbemGjUmrFJmYiecevgFTTzz9ry5n7wRpVapYdBcPJHCDpphpa3
+	eHRzd2AgJ/zizL6IUbtNEnYg2y/71xBJLTcm8e3DOZN35OD1RUnaP+nS5XDX14OsUc+Uw657avQ
+	JR2AONFEfiGtABMv2qtPfsrXTq98TzqDoBsZFtiZqMrBbyWmY1zbw964aLJP5HDLrZLlSNuabhX
+	+QCwMtyuhdIWtvy1E31BfUliCpc7EfXTWoFe8vuSI+hco/6crkQniHcYBlpE4HPEcx25JEMYjPo
+	J8hULTcpPlF95ipB53K+Jau9DIMffrHSHwnJtGKJehnfYbj1idZcLTUBsE+bBBtIMWvk/UYGXzp
+	3Vv68XZTVR401G92+OUs9+HSpWuA9qwuTaN3Ge3ySIM2LOmqDLOC/ODllUiH/z1uKL57gh41o1m
+	8DIB0fyqP7+JSBFRhdOVq6qijb92POoUu+s6WB/R/DZyB7QxNkVW24BxCsHWeJJj5Bldc22hkZl
+	1NbZEV7pj4k/G1ru8BWkJQjiQIWn0y/rHLaY7D/yBH6nVnU75RbvwmrMPNhgXHWF0EN+PZcqg0r
+	18xyf276HcuaXUhhJb/9ynwZk4Aw6v5a3PrjB1fGppjGiIpg==
+X-Received: by 2002:a05:622a:1f88:b0:537:b9f5:4682 with SMTP id d75a77b69052e-55e38d85ddamr49355801cf.61.1796417092715;
         Fri, 04 Dec 2026 12:44:52 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e36687d84sm29631361cf.24.2026.12.04.12.44.51
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e36687d84sm29631361cf.24.2026.12.04.12.44.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 12:44:51 -0800 (PST)
+        Fri, 04 Dec 2026 12:44:52 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: paul@paul-moore.com,
 	omosnacek@gmail.com,
-	Ziyang Guo <guoziyang25@nudt.edu.cn>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
 	miklos@szeredi.hu,
 	akpm@linux-foundation.org,
-	18670333770@163.com
-Subject: [PATCH 1/2] selinux: recheck backing files on remap_file_pages()
-Date: Fri,  4 Dec 2026 15:43:54 -0500
-Message-ID: <20261204204354.18371-2-stephen.smalley.work@gmail.com>
+	18670333770@163.com,
+	guoziyang25@nudt.edu.cn
+Subject: [PATCH 2/2] selinux: check FILE__MAP when rechecking remapped backing files
+Date: Fri,  4 Dec 2026 15:43:55 -0500
+Message-ID: <20261204204354.18371-3-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204204354.18371-2-stephen.smalley.work@gmail.com>
+References: <20261204204354.18371-2-stephen.smalley.work@gmail.com>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -100,140 +105,95 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Ziyang Guo <guoziyang25@nudt.edu.cn>
-
-remap_file_pages() re-runs the mmap permission check on the file that is
-already installed in the VMA.  On a stacked filesystem that file is the
-backing file, but the check is still the plain mmap_file hook: it checks
-the backing inode with the caller's credentials instead of the mounter's,
-skips the intermediate backing layers, and can deny a valid remap with a
-spurious fd { use } check between the caller and the mounter domain.
-
-Reuse the backing-file recheck that mprotect() performs: check the user
-file with the caller's credentials, then every saved mounter and the
-lowest backing file with the mounter's credentials.  The helper is shared
-with selinux_file_mprotect() so the two paths cannot drift apart again.
-
-With an overlayfs mount and a policy that grants the user access to the
-top-level file but no fd { use } to the mounter domain,
-remap_file_pages() fails with EACCES and logs the following denial, while
-it succeeds after this change:
-
-  avc:  denied  { use } for pid=123 comm="remap"
-    scontext=...user_t tcontext=...mounter_t tclass=fd
-
-Policies that deny the user file or a backing layer still deny the remap.
+remap_file_pages() establishes a new mapping at a caller-chosen page
+offset, so it must pass the FILE__MAP check that mmap() performs.
+Give selinux_backing_file_recheck() a bool map argument:
+remap_file_pages() requires map on the user-visible file with the
+caller's credentials, and on every saved layer and the lowest backing
+file with the respective mounter's credentials. mprotect() keeps its
+existing checks, where map is not required on any layer.
 
 Link: https://lore.kernel.org/lkml/CAEjxPJ5tOwBfXpqbb_pFkjtHGtrHYL_idAj=es9QDGE1qPLDBA@mail.gmail.com/#r
 Fixes: 82544d36b172 ("selinux: fix overlayfs mmap() and mprotect() access checks")
-Signed-off-by: Ziyang Guo <guoziyang25@nudt.edu.cn>
-
+Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 cc: miklos@szeredi.hu
 cc: akpm@linux-foundation.org
 cc: 18670333770@163.com
 cc: guoziyang25@nudt.edu.cn
 ---
-This is on v7.4-rc5 in case you want it for stable; if you'd rather it
-be re-based on selinux/dev or next, let me know and I'll re-spin. I
-did not yet Ack this first patch because it needs the next one to be
-fully correct; if you want them squashed, let me know and I'll re-send
-a single patch with Ziyang as the author and me as a secondary
-Signed-off-by.
-
- security/selinux/hooks.c | 56 +++++++++++++++++++++++++++++-----------
- 1 file changed, 41 insertions(+), 15 deletions(-)
+ security/selinux/hooks.c | 33 +++++++++++++++++++++++++++------
+ 1 file changed, 27 insertions(+), 6 deletions(-)
 
 diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-index 6c4c64d6e904..4b494802b964 100644
+index 4b494802b964..59345f5a41f8 100644
 --- a/security/selinux/hooks.c
 +++ b/security/selinux/hooks.c
-@@ -4143,6 +4143,29 @@ static inline int file_map_prot_check(const struct file *file,
- 	return __file_map_prot_check(file, prot, shared, mounter_check, false);
- }
- 
-+/*
-+ * Recheck a backing file that is already installed in a VMA.  Operations
-+ * which do not go through backing_file_mmap() (mprotect() and
-+ * remap_file_pages()) only have the lowest backing file at hand, so check
-+ * the user file with the caller's credentials and every saved layer, then
-+ * the backing file itself, with the mounter's credentials.
-+ */
-+static int selinux_backing_file_recheck(const struct file *file,
-+					unsigned long prot, bool shared)
-+{
-+	int rc;
-+
-+	rc = __file_map_prot_check(file, prot, shared, false, true);
-+	if (rc)
-+		return rc;
-+
-+	rc = backing_mounters_has_perm(file, file_map_prot_to_av(prot, shared));
-+	if (rc)
-+		return rc;
-+
-+	return file_map_prot_check(file, prot, shared, true);
-+}
-+
- static int selinux_mmap_addr(unsigned long addr)
+@@ -4147,22 +4147,43 @@ static inline int file_map_prot_check(const struct file *file,
+  * Recheck a backing file that is already installed in a VMA.  Operations
+  * which do not go through backing_file_mmap() (mprotect() and
+  * remap_file_pages()) only have the lowest backing file at hand, so check
+- * the user file with the caller's credentials and every saved layer, then
+- * the backing file itself, with the mounter's credentials.
++ * the user file with the caller's credentials, then every saved mounter
++ * layer and the backing file itself with the mounter's credentials.
++ *
++ * remap_file_pages() establishes a new mapping, so it must also pass the
++ * FILE__MAP checks that mmap() performs, on the same subjects and objects;
++ * mprotect() only changes an existing mapping and must not require them.
+  */
+ static int selinux_backing_file_recheck(const struct file *file,
+-					unsigned long prot, bool shared)
++					unsigned long prot, bool shared,
++					bool map)
  {
- 	int rc = 0;
-@@ -4180,11 +4203,21 @@ static int selinux_mmap_file(struct file *file,
- 			     unsigned long prot, unsigned long flags)
- {
- 	const unsigned long map_type = (flags & MAP_TYPE);
-+	bool shared = (map_type == MAP_SHARED ||
-+		       map_type == MAP_SHARED_VALIDATE);
-+
-+	/*
-+	 * remap_file_pages() passes the backing file that is installed in the
-+	 * VMA.  The regular mmap() path checks the user file and then calls
-+	 * selinux_mmap_backing_file() from backing_file_mmap(); re-run the
-+	 * backing checks here as well, otherwise the backing inode is checked
-+	 * with the caller's credentials, the intermediate layers are skipped
-+	 * and a valid mapping can be denied by a spurious fd { use } check.
-+	 */
-+	if (file && (file->f_mode & FMODE_BACKING))
-+		return selinux_backing_file_recheck(file, prot, shared);
- 
--	return selinux_mmap_file_common(file, prot,
--					(map_type == MAP_SHARED ||
--					 map_type == MAP_SHARED_VALIDATE),
--					false);
-+	return selinux_mmap_file_common(file, prot, shared, false);
- }
- 
- /**
-@@ -4228,7 +4261,6 @@ static int selinux_file_mprotect(struct vm_area_struct *vma,
++	u32 av = file_map_prot_to_av(prot, shared);
  	int rc;
- 	const struct cred *cred = current_cred();
- 	u32 sid = cred_sid(cred);
--	u32 av;
- 	const struct file *file = vma->vm_file;
- 	bool backing_file;
- 	bool shared = vma->vm_flags & VM_SHARED;
-@@ -4284,18 +4316,12 @@ static int selinux_file_mprotect(struct vm_area_struct *vma,
- 		}
- 	}
  
--	rc = __file_map_prot_check(file, prot, shared, false, backing_file);
-+	if (backing_file)
-+		rc = selinux_backing_file_recheck(file, prot, shared);
-+	else
-+		rc = file_map_prot_check(file, prot, shared, false);
++	/* the user-visible file with the caller's credentials */
++	if (map) {
++		rc = __file_has_perm(current_cred(), file, FILE__MAP, true);
++		if (rc)
++			return rc;
++	}
+ 	rc = __file_map_prot_check(file, prot, shared, false, true);
  	if (rc)
  		return rc;
--	if (backing_file) {
--		av = file_map_prot_to_av(prot, shared);
--		rc = backing_mounters_has_perm(file, av);
--		if (rc)
--			return rc;
--		rc = file_map_prot_check(file, prot, shared, true);
--		if (rc)
--			return rc;
--	}
  
- 	return 0;
+-	rc = backing_mounters_has_perm(file, file_map_prot_to_av(prot, shared));
++	/* every saved intermediate layer with its mounter's credentials */
++	if map
++		av |= FILE__MAP;
++	rc = backing_mounters_has_perm(file, av);
+ 	if (rc)
+ 		return rc;
+ 
++	/* the backing file itself with its mounter's credentials */
++	if (map) {
++		rc = file_has_perm(file->f_cred, file, FILE__MAP);
++		if (rc)
++			return rc;
++	}
+ 	return file_map_prot_check(file, prot, shared, true);
  }
+ 
+@@ -4215,7 +4236,7 @@ static int selinux_mmap_file(struct file *file,
+ 	 * and a valid mapping can be denied by a spurious fd { use } check.
+ 	 */
+ 	if (file && (file->f_mode & FMODE_BACKING))
+-		return selinux_backing_file_recheck(file, prot, shared);
++		return selinux_backing_file_recheck(file, prot, shared, true);
+ 
+ 	return selinux_mmap_file_common(file, prot, shared, false);
+ }
+@@ -4317,7 +4338,7 @@ static int selinux_file_mprotect(struct vm_area_struct *vma,
+ 	}
+ 
+ 	if (backing_file)
+-		rc = selinux_backing_file_recheck(file, prot, shared);
++		rc = selinux_backing_file_recheck(file, prot, shared, false);
+ 	else
+ 		rc = file_map_prot_check(file, prot, shared, false);
+ 	if (rc)
 -- 
 2.56.1
 
