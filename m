@@ -1,71 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796422944;
-	b=vif7Q+vwdksOkQn5oEHZMmxJQKzViKsnN4qm8K4JwV8dtlbOCO6PT/9z6NP4ye6uzy/S
-	 AXt6zYqrfOETJ3a6Q02vzlu3+xP65qGkUrxfDzaEEvu1yGXvbklrpvfRXQ/IqK0duyFhJ
-	 okZpwakAAfvS+AjH0TfwzBC62F/8fJQXBu05Nnb1lF7SPaZny2RgqmnqK8FgpKWfCiKr+
-	 6L6xgeA0UgIevmT0S3yBMDDS9pe36q4R/SEqEHqXW9yvpgWt62Yf5Fl5JMzIEXQ5ebaA/
-	 gd33WOdBizjkABco5cG3h2dK/JWrwAQbdy9dK1kTAa1aEtLjMlsc84PdG3R1d0Jhvjg==
+	t=1796422953;
+	b=Pe3F9L9Ff+ANMhgNGp9r7id66NMZoa7aHp8EZIcC4X5o+cq2QvH7F0u+IlFTmzTKboBO
+	 w5qkVfvFAJt/EO51fqlVXemGNmo0QZP6tLFFl6UIbP7uzY6ufrfGMdYBcWbpOq7Z7n2ar
+	 6LhhVmo6idZhZWD6AivslqLVBxk0875PIoUxkQQNwJ88g4+fYK3jcaZgjgC91oENMQw+Y
+	 TOLuIboEs4C6zsz6SFZxdlq4kkd5jWy+vl5XuNS/Ph4WwOscMqsrMJ48NzgvPLNSiq0CC
+	 FcmI4gDerZSiGD5TxYPjPkqtJCU59e7p43gluwnc/VBXqCl09PO2x+mBFd5iY+k1qtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796422944;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796422953;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=szJ3+K0KSplWRajow2L3PQhUQPAcnHGXTyPRawKH6sg=;
-	b=MWL4G0lfxVboG7fmP9XQlQsX4ieyMd3rafS6U534AlkqnoBcycEcNpXkSo6vfJJ2qjGu
-	 QlYCI85+yRImsaMnr5zka3oVot4r1KvXlSOtVl8/36Jd5iJ6D4aKyjmoJSI5ju3DOkeiG
-	 mBTF9l6zSt+L7pHKl5Fy0CKcZSw30hql2WVeDqZU1qBui6BLeiqgHo9WCMISIS5dsoRIO
-	 03FQu4eEuIwzrXtsbVkhoQ9WaUUy7bfpSzJFKG6LO9GSP0GQ30dg1AC0N/8o+ZuABIy2G
-	 zEUQTaSQnqmaczr/HRlyXqNmh5PMfacN2pH1Av0Nai2BXesDe0/2Y5rb1K4lQ4jLoRA==
+	bh=xlvwSIOYOE6mXoIRJea5eDq+8MQpW+fvaMx0fBQYgNM=;
+	b=LdxxqJeemWtSYloukTx+Q3H+gpi4nkdERvtjuDjSdSN2Jcj9Wpq5aQ2Wqy2VIpxbeA+u
+	 L01jK++h2MsLRstQbLvooZUuPMVuEuv7/GJ04P8tnW9u1WQW7H4gfnp4aDh0yz586twxo
+	 T+pp07U4eRheMLV60apDHrvW2oFrlT8FjjboUd9WNUgj5gUfSEuAtwe+7DZwoBcXlb1J0
+	 9ALoIqb77cMcjkoZeJbXxp/mOUSrn4PtPdwbQtMO9yfzu3LUnyee5v5ubISE+87bJi4jE
+	 p3JiZknldkdLsnxk2fXIc5tyuTai5zufQCxzr+jzyiJTCmB8d/DYVTL1umEBiSUzj5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="gvdZOE/G";
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Fdn2rILG;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47716606A322
-	for <selinux@vger.kernel.org>; Fri,  4 Dec 2026 22:22:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47716606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBC12606A32C
+	for <selinux@vger.kernel.org>; Fri,  4 Dec 2026 22:22:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBC12606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gvdZOE/G
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Fdn2rILG
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796422943;
+	s=mimecast20190719; t=1796422952;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=szJ3+K0KSplWRajow2L3PQhUQPAcnHGXTyPRawKH6sg=;
-	b=gvdZOE/GigvxecqLePsdLId4iOlHjffzno20yFYRqONcjk/yiipjqjZ2B9uK2izrqTzMIY
-	fJy4+gbxU7cOyjJWunhjnof8rMjY3I5P9Z5hW9V3+gl3ljOs5DEsyQhm1cy1h6GaCdlMMu
-	TOyQszNutd8umZztcTfvvgt4foedf38=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+	bh=xlvwSIOYOE6mXoIRJea5eDq+8MQpW+fvaMx0fBQYgNM=;
+	b=Fdn2rILGhjOLFsT20wTSTR4Uyakfx9lnCXNFQutP1bX2B0ObVxV0W9QNBBIWvvSxMlPKXS
+	2QFkfzvJZM5sLC5ReWwUiVZPPVDAyTt7HwzfejgjcCHADZ9jd7nXnk2wFWXkt/p5Bz1u78
+	ehqxwXUoAM/68qdP0kzkTRDD7NczxOI=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-683-HoUZ_A6COj65_4a9gNfYaw-1; Fri,
- 4 Dec 2026 22:22:20 +0000
-X-MC-Unique: HoUZ_A6COj65_4a9gNfYaw-1
-X-Mimecast-MFC-AGG-ID: HoUZ_A6COj65_4a9gNfYaw_1796422939
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-360-Lxye_la4PHm9XFw_8QLKpg-1; Fri,
+ 4 Dec 2026 22:22:29 +0000
+X-MC-Unique: Lxye_la4PHm9XFw_8QLKpg-1
+X-Mimecast-MFC-AGG-ID: Lxye_la4PHm9XFw_8QLKpg_1796422948
 Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 9066E18F5F24;
-	Fri,  4 Dec 2026 22:22:19 +0000 (UTC)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 5F10F195C59F;
+	Fri,  4 Dec 2026 22:22:28 +0000 (UTC)
 Received: from vmojzis-thinkpadt14gen4.tpbc.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 694981955E90;
-	Fri,  4 Dec 2026 22:22:18 +0000 (UTC)
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 708571955E90;
+	Fri,  4 Dec 2026 22:22:27 +0000 (UTC)
 From: Vit Mojzis <vmojzis@redhat.com>
 To: selinux@vger.kernel.org
 Cc: stephen.smalley.work@gmail.com
-Subject: [PATCH 2/3] checkpolicy,libsepol: add type alias enablement regression tests
-Date: Fri,  4 Dec 2026 22:56:43 +0100
-Message-ID: <20261204222139.1488541-3-vmojzis@redhat.com>
+Subject: [PATCH 3/3] libsepol: keep alias identity in module requirements
+Date: Fri,  4 Dec 2026 22:56:44 +0100
+Message-ID: <20261204222139.1488541-4-vmojzis@redhat.com>
 In-Reply-To: <20261204222139.1488541-1-vmojzis@redhat.com>
 References: <CAEjxPJ7zg-CAV1Q8SDc28jqfD1EwbF7qH97BY1MH8AycL-m-KA@mail.gmail.com>
  <20261204222139.1488541-1-vmojzis@redhat.com>
@@ -81,643 +81,194 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
-Extend the is_id_enabled() unit test to cover type and attribute
-declarations, TYPE_ALIAS datums, and TYPE_TYPE datums with a clear
-primary flag.  The aliases use a distinct s.value from their primary, so
-the test now exercises the last-block lookup instead of accidentally
-matching the primary's declared bit.
+When linking a binary policy module, copy_scope_index() translated the
+required scope bitmap through module->map.  alias_copy_callback() maps an
+alias to the type it aliases so that rule operands use the primary type,
+so a require { type alias_t; } was turned into a requirement on the
+primary type.  A block that declared the primary type could then satisfy
+its own requirement on the alias and stay enabled, unlike the monolithic
+compiler and the CIL path.
 
-Add a link-time regression test that reuses the small modular base policy
-from the libsepol test-deps tests and a set of modules that require or use
-a type alias declared by another module.  It covers a global alias
-requirement, an optional block guarded by an alias requirement, the else
-branch of such a block, a neverallow inside it, and a typealias that must
-not satisfy a requirement on its primary type.  A monolithic reproducer
-from Stephen Smalley checks that a block declaring the primary type cannot
-satisfy its own requirement on the alias.  The reproducer and its binary
-module adaptation keep the original identifiers (class file, read, write,
-anchor_t, name_t, prime_t, missing_t).  The policy modules are kept as
-source files under typealias-link/modules/.
+Add a separate required_map that is populated alongside map.  Types and
+all other symbols are mapped the same way in both, but an alias keeps its
+own value in required_map so that is_id_enabled() sees the alias name.
+Aliases of the TYPE_TYPE form share their primary's value and cannot be
+told apart from it, so they keep the primary mapping.
 
-Run the test from the libsepol tests test target so it is part of the
-suite executed under scripts/env_use_destdir.  Pass the in-tree
-checkmodule, checkpolicy and semodule-utils binaries so the test exercises
-the just-built tools instead of whatever is on PATH, and skip when they
-are not available.
+copy_scope_index() now uses required_map for required scopes and map for
+declared scopes.
 
-Reported-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+The typealias-link suite covers this case: the only alias declaration
+lives in a disabled optional block, so the optional block that requires
+the alias and declares its primary must be dropped along with its allow
+rule.
+
 Signed-off-by: Vit Mojzis <vmojzis@redhat.com>
 Co-authored-by: DeepSeek V4.1 Flash
 ---
- checkpolicy/tests/test_type_enabled.c         |  31 +-
- libsepol/tests/Makefile                       |  13 +-
- .../modules/typealias_alias_requirement.te    |  32 +++
- .../modules/typealias_global_requirement.te   |  11 +
- .../modules/typealias_optional_else.te        |  21 ++
- .../modules/typealias_optional_neverallow.te  |  19 ++
- .../modules/typealias_optional_requirement.te |  17 ++
- .../modules/typealias_primary_declaration.te  |  12 +
- .../modules/typealias_primary_requirement.te  |  36 +++
- libsepol/tests/typealias-link/run.sh          | 268 ++++++++++++++++++
- .../typealias_alias_requirement.conf          |  28 ++
- 11 files changed, 482 insertions(+), 6 deletions(-)
- create mode 100644 libsepol/tests/typealias-link/modules/typealias_alias_requirement.te
- create mode 100644 libsepol/tests/typealias-link/modules/typealias_global_requirement.te
- create mode 100644 libsepol/tests/typealias-link/modules/typealias_optional_else.te
- create mode 100644 libsepol/tests/typealias-link/modules/typealias_optional_neverallow.te
- create mode 100644 libsepol/tests/typealias-link/modules/typealias_optional_requirement.te
- create mode 100644 libsepol/tests/typealias-link/modules/typealias_primary_declaration.te
- create mode 100644 libsepol/tests/typealias-link/modules/typealias_primary_requirement.te
- create mode 100755 libsepol/tests/typealias-link/run.sh
- create mode 100644 libsepol/tests/typealias-link/typealias_alias_requirement.conf
+ libsepol/src/link.c | 47 ++++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 40 insertions(+), 7 deletions(-)
 
-diff --git a/checkpolicy/tests/test_type_enabled.c b/checkpolicy/tests/test_type_enabled.c
-index c05feb13..f27fba80 100644
---- a/checkpolicy/tests/test_type_enabled.c
-+++ b/checkpolicy/tests/test_type_enabled.c
-@@ -17,6 +17,17 @@ int main(void)
- 	char name[] = "test_type";
- 	const uint32_t orders[][3] = { { 1, 2, 3 }, { 1, 3, 2 }, { 2, 1, 3 },
- 				       { 2, 3, 1 }, { 3, 1, 2 }, { 3, 2, 1 } };
-+	const struct {
-+		unsigned char flavor;
-+		uint32_t s_value;
-+		uint32_t primary;
-+		int alias;
-+	} kinds[] = {
-+		{ TYPE_TYPE, 1, 1, 0 },
-+		{ TYPE_ATTRIB, 1, 1, 0 },
-+		{ TYPE_ALIAS, 2, 1, 1 },
-+		{ TYPE_TYPE, 1, 0, 1 },
-+	};
- 	unsigned int cases = 0;
+diff --git a/libsepol/src/link.c b/libsepol/src/link.c
+index 270258d4..5af78aea 100644
+--- a/libsepol/src/link.c
++++ b/libsepol/src/link.c
+@@ -43,6 +43,10 @@ typedef struct policy_module {
+ 	policydb_t *policy;
+ 	uint32_t num_decls;
+ 	uint32_t *map[SYM_NUM];
++	/* Requirements keep a type alias's own value while map maps it to the
++	 * alias target, so that a requirement on an alias is not mistaken for a
++	 * requirement on the type it aliases. */
++	uint32_t *required_map[SYM_NUM];
+ 	uint32_t *avdecl_map;
+ 	uint32_t **perm_map;
+ 	uint32_t *perm_map_len;
+@@ -94,6 +98,7 @@ static void policy_module_destroy(policy_module_t *mod)
+ 	}
+ 	for (i = 0; i < SYM_NUM; i++) {
+ 		free(mod->map[i]);
++		free(mod->required_map[i]);
+ 	}
+ 	for (i = 0; mod->perm_map != NULL && i < mod->policy->p_classes.nprim;
+ 	     i++) {
+@@ -327,6 +332,8 @@ static int class_copy_callback(hashtab_key_t key, hashtab_datum_t datum,
  
- 	assert(symtab_init(&p.scope[SYM_TYPES], 16) == 0);
-@@ -24,10 +35,13 @@ int main(void)
- 	assert(hashtab_insert(p.scope[SYM_TYPES].table, name, &scope) == 0);
- 	assert(hashtab_insert(p.p_types.table, name, &type) == 0);
- 	p.decl_val_to_struct = index;
--	/* Types, attributes, and aliases use the declared bitmap, not merely
--	 * the presence of an enabled block in the mixed scope list. */
--	for (unsigned int flavor = TYPE_TYPE; flavor <= TYPE_ALIAS; flavor++) {
--		type.flavor = flavor;
-+	/* Types and attributes require an enabled block whose declared bitmap
-+	 * contains the symbol.  Aliases cannot be declared more than once, so
-+	 * only the last (declaring) block in the scope list matters. */
-+	for (unsigned int k = 0; k < sizeof(kinds) / sizeof(kinds[0]); k++) {
-+		type.flavor = kinds[k].flavor;
-+		type.s.value = kinds[k].s_value;
-+		type.primary = kinds[k].primary;
- 		for (unsigned int enabled = 0; enabled < 8; enabled++)
- 			for (unsigned int declared = 0; declared < 8;
- 			     declared++) {
-@@ -43,12 +57,19 @@ int main(void)
- 				}
- 				for (unsigned int order = 0; order < 6;
- 				     order++) {
-+					unsigned int expected;
-+
- 					for (unsigned int i = 0; i < 3; i++)
- 						ids[i] = orders[order][i];
-+					if (kinds[k].alias)
-+						expected = !!(enabled &
-+							(1U << (ids[2] - 1)));
-+					else
-+						expected = !!(enabled & declared);
- 					scope.scope = SCOPE_DECL;
- 					assert(is_id_enabled(name, &p,
- 							     SYM_TYPES) ==
--					       !!(enabled & declared));
-+					       expected);
- 					scope.scope = SCOPE_REQ;
- 					assert(is_id_enabled(name, &p,
- 							     SYM_TYPES) == 0);
-diff --git a/libsepol/tests/Makefile b/libsepol/tests/Makefile
-index a47b452d..a3825721 100644
---- a/libsepol/tests/Makefile
-+++ b/libsepol/tests/Makefile
-@@ -71,6 +71,7 @@ test: $(EXE) $(policies) test-conditional-count
- 	$(ENV) -i $(MKDIR) -p policies/test-downgrade
- 	../../checkpolicy/checkpolicy -M policies/test-cond/refpolicy-base.conf -o policies/test-downgrade/policy.hi	
- 	./$(EXE)
-+	$(MAKE) test-typealias-link
+ 	state->cur->map[SYM_CLASSES][cladatum->s.value - 1] =
+ 		new_class->s.value;
++	state->cur->required_map[SYM_CLASSES][cladatum->s.value - 1] =
++		new_class->s.value;
  
- regression/test_conditional_count: regression/test_conditional_count.c $(LIBSEPOL)
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< $(LIBSEPOL)
-@@ -78,4 +79,14 @@ regression/test_conditional_count: regression/test_conditional_count.c $(LIBSEPO
- test-conditional-count: regression/test_conditional_count
- 	./regression/test_conditional_count
+ 	/* copy permissions */
+ 	state->src_class = cladatum;
+@@ -428,6 +435,8 @@ static int role_copy_callback(hashtab_key_t key, hashtab_datum_t datum,
+ 	}
  
--.PHONY: all policies clean test test-conditional-count
-+# Regression test for type alias enablement in linked policy.  It uses the
-+# in-tree tools so that it exercises the just-built binaries.
-+test-typealias-link: policies
-+	CHECKMODULE=../../checkpolicy/checkmodule \
-+	CHECKPOLICY=../../checkpolicy/checkpolicy \
-+	SEMODULE_PACKAGE=../../semodule-utils/semodule_package/semodule_package \
-+	SEMODULE_LINK=../../semodule-utils/semodule_link/semodule_link \
-+	SEMODULE_EXPAND=../../semodule-utils/semodule_expand/semodule_expand \
-+	./typealias-link/run.sh
-+
-+.PHONY: all policies clean test test-conditional-count test-typealias-link
-diff --git a/libsepol/tests/typealias-link/modules/typealias_alias_requirement.te b/libsepol/tests/typealias-link/modules/typealias_alias_requirement.te
-new file mode 100644
-index 00000000..edb3aec9
---- /dev/null
-+++ b/libsepol/tests/typealias-link/modules/typealias_alias_requirement.te
-@@ -0,0 +1,32 @@
-+module typealias_alias_requirement 1.0;
-+
-+# Binary module adaptation of the reproducer from
-+# Stephen Smalley <stephen.smalley.work@gmail.com>.  The class and type names
-+# are kept as in the original reproducer.
-+require {
-+	class file { read write };
-+}
-+
-+type anchor_t;
-+
-+# This block requires the alias but also declares the alias's primary type.
-+# The primary declaration must not be mistaken for an available alias.
-+optional {
-+	require {
-+		type name_t;
-+	}
-+
-+	type prime_t;
-+	allow anchor_t self:file write;
-+}
-+
-+# This is the only declaration of the alias, but the block is disabled
-+# because missing_t is never declared.
-+optional {
-+	require {
-+		type prime_t;
-+		type missing_t;
-+	}
-+
-+	typealias prime_t alias name_t;
-+}
-diff --git a/libsepol/tests/typealias-link/modules/typealias_global_requirement.te b/libsepol/tests/typealias-link/modules/typealias_global_requirement.te
-new file mode 100644
-index 00000000..eab40db5
---- /dev/null
-+++ b/libsepol/tests/typealias-link/modules/typealias_global_requirement.te
-@@ -0,0 +1,11 @@
-+module typealias_global_requirement 1.0;
-+
-+# A global requirement on an alias.  Without the fix this requirement is
-+# reported as unmet and semodule_link refuses to link the module, even though
-+# the alias is declared by typealias_primary_declaration.
-+require {
-+	type typealias_alias_t;
-+	class file { read write };
-+}
-+
-+allow typealias_alias_t typealias_alias_t:file { read write };
-diff --git a/libsepol/tests/typealias-link/modules/typealias_optional_else.te b/libsepol/tests/typealias-link/modules/typealias_optional_else.te
-new file mode 100644
-index 00000000..da430a30
---- /dev/null
-+++ b/libsepol/tests/typealias-link/modules/typealias_optional_else.te
-@@ -0,0 +1,21 @@
-+module typealias_optional_else 1.0;
-+
-+require {
-+	class file { read write };
-+}
-+
-+type typealias_else_t;
-+
-+# The optional requirement on the alias is met, so the optional branch must be
-+# taken and the else branch must not be.
-+optional {
-+	require {
-+		type typealias_alias_t;
-+		class file { read write };
-+	}
-+
-+	type typealias_optelse_t;
-+	allow typealias_optelse_t typealias_optelse_t:file { read write };
-+} else {
-+	allow typealias_else_t typealias_else_t:file { read write };
-+}
-diff --git a/libsepol/tests/typealias-link/modules/typealias_optional_neverallow.te b/libsepol/tests/typealias-link/modules/typealias_optional_neverallow.te
-new file mode 100644
-index 00000000..38d97d32
---- /dev/null
-+++ b/libsepol/tests/typealias-link/modules/typealias_optional_neverallow.te
-@@ -0,0 +1,19 @@
-+module typealias_optional_neverallow 1.0;
-+
-+require {
-+	class file { read write };
-+}
-+
-+type typealias_nv_t;
-+
-+# This allow violates the neverallow below.  The neverallow only applies if
-+# the optional block is enabled, which it must be because the alias exists.
-+allow typealias_nv_t typealias_nv_t:file { read write };
-+
-+optional {
-+	require {
-+		type typealias_alias_t;
-+	}
-+
-+	neverallow typealias_nv_t self:file { read write };
-+}
-diff --git a/libsepol/tests/typealias-link/modules/typealias_optional_requirement.te b/libsepol/tests/typealias-link/modules/typealias_optional_requirement.te
-new file mode 100644
-index 00000000..537fe203
---- /dev/null
-+++ b/libsepol/tests/typealias-link/modules/typealias_optional_requirement.te
-@@ -0,0 +1,17 @@
-+module typealias_optional_requirement 1.0;
-+
-+require {
-+	class file { read write };
-+}
-+
-+# The alias requirement is met, so this block must stay enabled and
-+# typealias_opt_t and its rule must be present in the expanded policy.
-+optional {
-+	require {
-+		type typealias_alias_t;
-+		class file { read write };
-+	}
-+
-+	type typealias_opt_t;
-+	allow typealias_opt_t typealias_opt_t:file { read write };
-+}
-diff --git a/libsepol/tests/typealias-link/modules/typealias_primary_declaration.te b/libsepol/tests/typealias-link/modules/typealias_primary_declaration.te
-new file mode 100644
-index 00000000..91c0c44a
---- /dev/null
-+++ b/libsepol/tests/typealias-link/modules/typealias_primary_declaration.te
-@@ -0,0 +1,12 @@
-+module typealias_primary_declaration 1.0;
-+
-+require {
-+	class file { read write };
-+}
-+
-+# The primary type and its alias.  Other modules refer to the alias, which is
-+# what the regression fails to resolve.
-+type typealias_primary_declaration_t;
-+typealias typealias_primary_declaration_t alias typealias_alias_t;
-+
-+allow typealias_primary_declaration_t typealias_primary_declaration_t:file { read write };
-diff --git a/libsepol/tests/typealias-link/modules/typealias_primary_requirement.te b/libsepol/tests/typealias-link/modules/typealias_primary_requirement.te
-new file mode 100644
-index 00000000..05aec1ef
---- /dev/null
-+++ b/libsepol/tests/typealias-link/modules/typealias_primary_requirement.te
-@@ -0,0 +1,36 @@
-+module typealias_primary_requirement 1.0;
-+
-+require {
-+	class file { read write };
-+}
-+
-+type primary_requirement_a_t;
-+type primary_requirement_b_t;
-+
-+# The first block is disabled because the required type is never declared.
-+optional {
-+	require {
-+		type primary_requirement_missing_t;
-+	}
-+
-+	type primary_requirement_primary_t;
-+}
-+
-+# A typealias must not count as a declaration of its primary type, so this
-+# block cannot satisfy its own requirement and must be disabled.
-+optional {
-+	require {
-+		type primary_requirement_primary_t;
-+	}
-+
-+	typealias primary_requirement_primary_t alias primary_requirement_alias_t;
-+}
-+
-+# This block depends on the disabled blocks above and must be disabled too.
-+optional {
-+	require {
-+		type primary_requirement_primary_t;
-+	}
-+
-+	allow primary_requirement_a_t primary_requirement_b_t:file { read write };
-+}
-diff --git a/libsepol/tests/typealias-link/run.sh b/libsepol/tests/typealias-link/run.sh
-new file mode 100755
-index 00000000..90cc37ae
---- /dev/null
-+++ b/libsepol/tests/typealias-link/run.sh
-@@ -0,0 +1,268 @@
-+#!/bin/sh
-+#
-+# Regression tests for type alias enablement in linked policy.
-+#
-+# The modules in modules/ require a type alias declared by another module.
-+# is_id_enabled() must resolve an alias by the block that declares it, so
-+# that requirements on the alias are met only when that block is enabled.
-+#
-+# The typealias_alias_requirement module and the monolithic
-+# typealias_alias_requirement.conf are based on reproducers from Stephen
-+# Smalley <stephen.smalley.work@gmail.com>.
-+#
-+# The base policy is the modular test policy used by the test-deps tests.
-+#
-+set -u
-+
-+BASEDIR=$(dirname -- "$0")
-+ABS_BASEDIR=$(CDPATH= cd -- "${BASEDIR}" 2>/dev/null && pwd) || ABS_BASEDIR=
-+if [ -n "${ABS_BASEDIR}" ]; then
-+	BASEDIR="${ABS_BASEDIR}"
-+fi
-+
-+TOP=$(CDPATH= cd -- "${BASEDIR}/../../.." && pwd)
-+
-+# Base policy from another test suite; BASE_CONF can override it.  The
-+# test-deps policy is an m4 template, so use the preprocessed version built
-+# by the tests Makefile.
-+BASE_CONF=${BASE_CONF:-${TOP}/libsepol/tests/policies/test-deps/base-metreq.conf.mls}
-+
-+CHECKMODULE=${CHECKMODULE:-checkmodule}
-+CHECKPOLICY=${CHECKPOLICY:-checkpolicy}
-+SEMODULE_PACKAGE=${SEMODULE_PACKAGE:-semodule_package}
-+SEMODULE_LINK=${SEMODULE_LINK:-semodule_link}
-+SEMODULE_EXPAND=${SEMODULE_EXPAND:-semodule_expand}
-+
-+# The test needs the modular policy tools.  The Makefile passes paths to the
-+# in-tree builds; skip when they are not available (for example when
-+# semodule-utils is not built).
-+for tool in "${CHECKMODULE}" "${CHECKPOLICY}" "${SEMODULE_PACKAGE}" \
-+	    "${SEMODULE_LINK}" "${SEMODULE_EXPAND}"; do
-+	if ! command -v "${tool}" >/dev/null 2>&1; then
-+		echo "SKIP: typealias-link requires ${tool}"
-+		exit 0
-+	fi
-+done
-+
-+OUTDIR=$(mktemp -d "${TMPDIR:-/tmp}/typealias-link.XXXXXX")
-+PASS=0
-+FAIL=0
-+
-+cleanup() {
-+	rm -rf "${OUTDIR}"
-+}
-+trap cleanup EXIT
-+
-+pass()
-+{
-+	echo "==== $*"
-+	PASS=$((PASS + 1))
-+	echo ""
-+}
-+
-+fail()
-+{
-+	echo "FAIL: $*" >&2
-+	FAIL=$((FAIL + 1))
-+}
-+
-+fatal()
-+{
-+	echo "FAIL: $*" >&2
-+	exit 1
-+}
-+
-+show_log()
-+{
-+	[ -f "$1" ] && sed 's/^/    /' "$1"
-+}
-+
-+build()
-+{
-+	if [ ! -f "${BASE_CONF}" ]; then
-+		fatal "base policy not found: ${BASE_CONF}"
-+	fi
-+
-+	if ! "${CHECKMODULE}" -M -U allow "${BASE_CONF}" \
-+		-o "${OUTDIR}/base.mod" >"${OUTDIR}/build.log" 2>&1 ||
-+	   ! "${SEMODULE_PACKAGE}" -o "${OUTDIR}/base.pp" \
-+		-m "${OUTDIR}/base.mod" >>"${OUTDIR}/build.log" 2>&1; then
-+		show_log "${OUTDIR}/build.log"
-+		fatal "could not build the base policy"
-+	fi
-+
-+	for module in typealias_primary_declaration \
-+		      typealias_global_requirement \
-+		      typealias_optional_requirement \
-+		      typealias_optional_else \
-+		      typealias_optional_neverallow \
-+		      typealias_primary_requirement \
-+		      typealias_alias_requirement; do
-+		if ! "${CHECKMODULE}" -M -m "${BASEDIR}/modules/${module}.te" \
-+			-o "${OUTDIR}/${module}.mod" >>"${OUTDIR}/build.log" 2>&1 ||
-+		   ! "${SEMODULE_PACKAGE}" -o "${OUTDIR}/${module}.pp" \
-+			-m "${OUTDIR}/${module}.mod" >>"${OUTDIR}/build.log" 2>&1; then
-+			show_log "${OUTDIR}/build.log"
-+			fatal "could not build module ${module}"
-+		fi
-+	done
-+}
-+
-+link()
-+{
-+	out=$1
-+	shift
-+	"${SEMODULE_LINK}" -o "${out}" "${OUTDIR}/base.pp" "$@" \
-+		>"${out}.log" 2>&1
-+}
-+
-+expand()
-+{
-+	"${SEMODULE_EXPAND}" "$1" "$2" >"$2.log" 2>&1
-+}
-+
-+dump()
-+{
-+	"${CHECKPOLICY}" -b -M -F -o "$2" "$1" >"$2.log" 2>&1
-+}
-+
-+# expect_line <dump> <extended regex> <message>
-+expect_line()
-+{
-+	if grep -qE -- "$2" "$1"; then
-+		pass "$3"
-+	else
-+		fail "$3"
-+	fi
-+}
-+
-+# refute_line <dump> <extended regex> <message>
-+refute_line()
-+{
-+	if grep -qE -- "$2" "$1"; then
-+		fail "$3"
-+	else
-+		pass "$3"
-+	fi
-+}
-+
-+build
-+
-+# 1. A module with a global requirement on an alias must link, even though
-+#    the module declaring the alias comes later on the command line.
-+if link "${OUTDIR}/global.lnk" "${OUTDIR}/typealias_global_requirement.pp" \
-+	"${OUTDIR}/typealias_primary_declaration.pp"; then
-+	pass "global requirement on a type alias was resolved"
-+else
-+	fail "global requirement on a type alias was not resolved"
-+	show_log "${OUTDIR}/global.lnk.log"
-+fi
-+
-+# 2. An optional block guarded by an alias requirement must stay enabled.
-+if link "${OUTDIR}/optional.lnk" "${OUTDIR}/typealias_primary_declaration.pp" \
-+	"${OUTDIR}/typealias_optional_requirement.pp" &&
-+   expand "${OUTDIR}/optional.lnk" "${OUTDIR}/optional.bin" &&
-+   dump "${OUTDIR}/optional.bin" "${OUTDIR}/optional.conf"; then
-+	expect_line "${OUTDIR}/optional.conf" '^type typealias_opt_t;' \
-+		"optional block guarded by an alias requirement was kept"
-+	expect_line "${OUTDIR}/optional.conf" '^allow typealias_opt_t ' \
-+		"rules in the alias-guarded optional block were kept"
-+else
-+	fail "optional block guarded by an alias requirement was dropped"
-+	show_log "${OUTDIR}/optional.lnk.log"
-+	show_log "${OUTDIR}/optional.bin.log"
-+	show_log "${OUTDIR}/optional.conf.log"
-+fi
-+
-+# 3. The optional branch must be taken and the else branch must not be.
-+if link "${OUTDIR}/else.lnk" "${OUTDIR}/typealias_primary_declaration.pp" \
-+	"${OUTDIR}/typealias_optional_else.pp" &&
-+   expand "${OUTDIR}/else.lnk" "${OUTDIR}/else.bin" &&
-+   dump "${OUTDIR}/else.bin" "${OUTDIR}/else.conf"; then
-+	expect_line "${OUTDIR}/else.conf" '^type typealias_optelse_t;' \
-+		"optional branch guarded by an alias requirement was kept"
-+	refute_line "${OUTDIR}/else.conf" '^allow typealias_else_t ' \
-+		"else branch of an alias-guarded optional block was not taken"
-+else
-+	fail "optional/else policy mishandled an alias requirement"
-+	show_log "${OUTDIR}/else.lnk.log"
-+	show_log "${OUTDIR}/else.bin.log"
-+	show_log "${OUTDIR}/else.conf.log"
-+fi
-+
-+# 4. A neverallow in the alias-guarded optional block must still be enforced.
-+if ! link "${OUTDIR}/neverallow.lnk" "${OUTDIR}/typealias_primary_declaration.pp" \
-+	"${OUTDIR}/typealias_optional_neverallow.pp"; then
-+	fail "could not link the neverallow modules"
-+	show_log "${OUTDIR}/neverallow.lnk.log"
-+elif expand "${OUTDIR}/neverallow.lnk" "${OUTDIR}/neverallow.bin"; then
-+	fail "neverallow in an alias-guarded optional block was bypassed"
-+	show_log "${OUTDIR}/neverallow.bin.log"
-+elif grep -qiE 'violated by allow|neverallow failures occurred' \
-+	"${OUTDIR}/neverallow.bin.log"; then
-+	pass "neverallow in an alias-guarded optional block was enforced"
-+else
-+	fail "neverallow expansion failed for an unrelated reason"
-+	show_log "${OUTDIR}/neverallow.bin.log"
-+fi
-+
-+# 5. A typealias must not satisfy a requirement on its primary type.  The
-+#    block declaring the primary is disabled, so the typealias block and the
-+#    block using the primary must be disabled too.
-+if link "${OUTDIR}/primary_requirement.lnk" \
-+	"${OUTDIR}/typealias_primary_requirement.pp" &&
-+   expand "${OUTDIR}/primary_requirement.lnk" "${OUTDIR}/primary_requirement.bin" &&
-+   dump "${OUTDIR}/primary_requirement.bin" "${OUTDIR}/primary_requirement.conf"; then
-+	refute_line "${OUTDIR}/primary_requirement.conf" \
-+		'^type primary_requirement_primary_t;' \
-+		"a typealias did not declare its primary type"
-+	refute_line "${OUTDIR}/primary_requirement.conf" \
-+		'^allow primary_requirement_a_t primary_requirement_b_t:' \
-+		"a block requiring the undeclared primary type was disabled"
-+else
-+	fail "primary-requirement policy mishandled a typealias declaration"
-+	show_log "${OUTDIR}/primary_requirement.lnk.log"
-+	show_log "${OUTDIR}/primary_requirement.bin.log"
-+	show_log "${OUTDIR}/primary_requirement.conf.log"
-+fi
-+
-+# 6. The binary module linker must preserve an alias requirement's identity.
-+#    Here the block declaring the alias is disabled, so the block requiring
-+#    the alias and its rule must be dropped.  This mirrors the monolithic
-+#    case below for the semodule_link/semodule_expand path.
-+if link "${OUTDIR}/alias_requirement.lnk" "${OUTDIR}/typealias_alias_requirement.pp" &&
-+   expand "${OUTDIR}/alias_requirement.lnk" "${OUTDIR}/alias_requirement.bin" &&
-+   dump "${OUTDIR}/alias_requirement.bin" "${OUTDIR}/alias_requirement.conf"; then
-+	refute_line "${OUTDIR}/alias_requirement.conf" \
-+		'^allow anchor_t ' \
-+		"a primary type declaration did not enable its type alias"
-+else
-+	fail "alias-requirement policy mishandled a typealias declaration"
-+	show_log "${OUTDIR}/alias_requirement.lnk.log"
-+	show_log "${OUTDIR}/alias_requirement.bin.log"
-+	show_log "${OUTDIR}/alias_requirement.conf.log"
-+fi
-+
-+# 7. Compile Stephen Smalley's monolithic reproducer directly with checkpolicy.
-+#    The block that declares the primary type must not satisfy its own
-+#    requirement on the alias, so neither the alias nor the guarded rule may
-+#    survive.
-+if "${CHECKPOLICY}" -o "${OUTDIR}/alias_requirement_checkpolicy.bin" \
-+	"${BASEDIR}/typealias_alias_requirement.conf" \
-+	>"${OUTDIR}/alias_requirement_checkpolicy.log" 2>&1 &&
-+   "${CHECKPOLICY}" -b -F -o "${OUTDIR}/alias_requirement_checkpolicy.conf" \
-+	"${OUTDIR}/alias_requirement_checkpolicy.bin" \
-+	>>"${OUTDIR}/alias_requirement_checkpolicy.log" 2>&1; then
-+	refute_line "${OUTDIR}/alias_requirement_checkpolicy.conf" \
-+		'^allow anchor_t self:file.*write' \
-+		"a primary type declaration did not enable its type alias"
-+else
-+	fail "monolithic policy mishandled a typealias declaration"
-+	show_log "${OUTDIR}/alias_requirement_checkpolicy.log"
-+fi
-+
-+echo "typealias-link: ${PASS} passed, ${FAIL} failed"
-+if [ "${FAIL}" -ne 0 ]; then
-+	exit 1
-+fi
-+exit 0
-diff --git a/libsepol/tests/typealias-link/typealias_alias_requirement.conf b/libsepol/tests/typealias-link/typealias_alias_requirement.conf
-new file mode 100644
-index 00000000..0daad8dd
---- /dev/null
-+++ b/libsepol/tests/typealias-link/typealias_alias_requirement.conf
-@@ -0,0 +1,28 @@
-+# Reproducer from Stephen Smalley <stephen.smalley.work@gmail.com>.
-+#
-+# The first optional block requires the alias, declares the alias's primary
-+# type and adds a rule.  The second block is the only declaration of the
-+# alias, but it is disabled because its missing_t requirement cannot be met.
-+# The first block therefore has to be disabled as well and its rule must not
-+# appear in the final policy.
-+class file
-+sid kernel
-+class file { read write }
-+type anchor_t;
-+allow anchor_t self:file read;
-+
-+optional {
-+	require { type name_t; }
-+	type prime_t;
-+	allow anchor_t self:file write;
-+}
-+
-+optional {
-+	require { type prime_t; type missing_t; }
-+	typealias prime_t alias name_t;
-+}
-+
-+role role_r;
-+role role_r types anchor_t;
-+user user_u roles role_r;
-+sid kernel user_u:role_r:anchor_t
+ 	state->cur->map[SYM_ROLES][role->s.value - 1] = base_role->s.value;
++	state->cur->required_map[SYM_ROLES][role->s.value - 1] =
++		base_role->s.value;
+ 	return 0;
+ 
+ cleanup:
+@@ -527,6 +536,8 @@ static int type_copy_callback(hashtab_key_t key, hashtab_datum_t datum,
+ 	}
+ 
+ 	state->cur->map[SYM_TYPES][type->s.value - 1] = base_type->s.value;
++	state->cur->required_map[SYM_TYPES][type->s.value - 1] =
++		base_type->s.value;
+ 	return 0;
+ 
+ cleanup:
+@@ -593,6 +604,8 @@ static int user_copy_callback(hashtab_key_t key, hashtab_datum_t datum,
+ 	}
+ 
+ 	state->cur->map[SYM_USERS][user->s.value - 1] = base_user->s.value;
++	state->cur->required_map[SYM_USERS][user->s.value - 1] =
++		base_user->s.value;
+ 	return 0;
+ 
+ cleanup:
+@@ -665,6 +678,8 @@ static int bool_copy_callback(hashtab_key_t key, hashtab_datum_t datum,
+ 		base_bool->flags = booldatum->flags;
+ 	}
+ 	state->cur->map[SYM_BOOLS][booldatum->s.value - 1] = base_bool->s.value;
++	state->cur->required_map[SYM_BOOLS][booldatum->s.value - 1] =
++		base_bool->s.value;
+ 	return 0;
+ 
+ cleanup:
+@@ -710,6 +725,8 @@ static int sens_copy_callback(hashtab_key_t key, hashtab_datum_t datum,
+ 
+ 	state->cur->map[SYM_LEVELS][level->level->sens - 1] =
+ 		base_level->level->sens;
++	state->cur->required_map[SYM_LEVELS][level->level->sens - 1] =
++		base_level->level->sens;
+ 
+ 	return 0;
+ }
+@@ -751,6 +768,8 @@ static int cat_copy_callback(hashtab_key_t key, hashtab_datum_t datum,
+ 	}
+ 
+ 	state->cur->map[SYM_CATS][cat->s.value - 1] = base_cat->s.value;
++	state->cur->required_map[SYM_CATS][cat->s.value - 1] =
++		base_cat->s.value;
+ 
+ 	return 0;
+ }
+@@ -971,6 +990,13 @@ static int alias_copy_callback(hashtab_key_t key, hashtab_datum_t datum,
+ 	/* the aliases map points from its value to its primary so when this module 
+ 	 * references this type the value it gets back from the map is the primary */
+ 	mod->map[SYM_TYPES][type->s.value - 1] = base_type->primary;
++	/* A requirement has to keep the alias's own value so that requiring an
++	 * alias is not confused with requiring the type it aliases.  Aliases of
++	 * the TYPE_TYPE form share the primary's value and cannot be told apart
++	 * from it, so they keep the primary mapping. */
++	if (type->flavor == TYPE_ALIAS)
++		mod->required_map[SYM_TYPES][type->s.value - 1] =
++			base_type->s.value;
+ 
+ 	return 0;
+ 
+@@ -1650,11 +1676,13 @@ static int copy_identifiers(link_state_t *state, symtab_t *src_symtab,
+ }
+ 
+ static int copy_scope_index(scope_index_t *src, scope_index_t *dest,
+-			    policy_module_t *module, link_state_t *state)
++			    policy_module_t *module, link_state_t *state,
++			    int required)
+ {
+ 	unsigned int i, j;
+ 	uint32_t largest_mapped_class_value = 0;
+ 	ebitmap_node_t *node;
++	uint32_t **symbol_map = required ? module->required_map : module->map;
+ 	/* copy the scoping information for this avrule decl block */
+ 	for (i = 0; i < SYM_NUM; i++) {
+ 		ebitmap_t *srcmap = &src->scope[i];
+@@ -1664,16 +1692,16 @@ static int copy_scope_index(scope_index_t *src, scope_index_t *dest,
+ 			continue;
+ 		}
+ 		ebitmap_for_each_positive_bit(srcmap, node, j) {
+-			assert(module->map[i][j] != 0);
+-			if (ebitmap_set_bit(destmap, module->map[i][j] - 1,
++			assert(symbol_map[i][j] != 0);
++			if (ebitmap_set_bit(destmap, symbol_map[i][j] - 1,
+ 					    1) != 0) {
+ 				goto cleanup;
+ 			}
+ 			if (i == SYM_CLASSES &&
+ 			    largest_mapped_class_value <
+-				    module->map[SYM_CLASSES][j]) {
++				    symbol_map[SYM_CLASSES][j]) {
+ 				largest_mapped_class_value =
+-					module->map[SYM_CLASSES][j];
++					symbol_map[SYM_CLASSES][j];
+ 			}
+ 		}
+ 	}
+@@ -1747,9 +1775,9 @@ static int copy_avrule_decl(link_state_t *state, policy_module_t *module,
+ 
+ 	/* then copy required and declared scope indices here */
+ 	if (copy_scope_index(&src_decl->required, &dest_decl->required, module,
+-			     state) == -1 ||
++			     state, 1) == -1 ||
+ 	    copy_scope_index(&src_decl->declared, &dest_decl->declared, module,
+-			     state) == -1) {
++			     state, 0) == -1) {
+ 		return -1;
+ 	}
+ 
+@@ -2316,6 +2344,11 @@ static int prepare_module(link_state_t *state, policy_module_t *module)
+ 			ERR(state->handle, "Out of memory!");
+ 			return -1;
+ 		}
++		if ((module->required_map[i] = (uint32_t *)calloc(
++			     items, sizeof(uint32_t))) == NULL) {
++			ERR(state->handle, "Out of memory!");
++			return -1;
++		}
+ 	}
+ 
+ 	/* allocate the permissions remap here */
 -- 
 2.56.1
 
