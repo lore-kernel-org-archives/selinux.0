@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.175
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796409871;
-	b=Bss1+ZT1rjFuT7QpXXwzqSUUgkfVYROcKxUNofm2goa0APLRN//O7CZjpXF4MFgqYl33
-	 wPOweSkMNnLdPlA8IvdME0tfluEKCGoYtQgc0EkPt4RrsZqn3a/nU50VU++GT3W/vL6pR
-	 lEUSd+6AAmqdE6RZLNeBgn3M9oN/0VGvF+p3tQdQ7MMKDSGJeZ3gUI91VD7XFV68zGDoB
-	 5vbxXwI8ML7HOTUT5XMGPn5vOnVJXVSc2AFVdux6sZ7QbUsl4LWTGpfW05rqKVtSuzOU5
-	 g8WAg02wdu5hYeYoPy87cOw/52EICXGfok/u/cGhWNV+NuFPsg2AAhqlk6s1cxXJhIA==
+	t=1796410030;
+	b=yM7zij+AXLgFbhZaA/g7t2h1grDXtp0b/Sim/nLWHakBjo3aUS8VBBQWl3p2BROhcF1x
+	 tQB6h/W+zd9DTwy7+qKrTOUFbze+M++pveUYilRG0AraKKJ2DJWTUP3RDFkUpr6YJxBf2
+	 H0OnsIT9LE8T6xrep99NxbNtf53MdE2hVRVhjkM6PaTM89pP6l4aoh5oLLvVSXwgy5FqF
+	 Xj3Gl+ovpJcJQZSRxW1dX83KhNVTAA/A2cTvLAbHGVSioet3Mh1cyChqjKuR+cU3/wLU3
+	 3zy4SQkuZ4sMP7BlE+TPdg28uh+Dwl+BnQdAwGaAwzSq62qmTuYxgfNDCqi1UVGJv2Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409871;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410030;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=2ZQuB+zLK6IXR9T7+t0yDG4ggdvOxdgvRHUD26IC1x4=;
-	b=IwnJmgjJfuh0yfPcFCsqHFLtIEAFmQ6xlmE7nUwHj9y0loyt2CF8ED/0Rss/KF//X3ok
-	 UXrutk0K/tpDuc9DVuLoTzRmdR8LHEobQ47a3FXrUAzj7ioC4yCGKpyZCBLWadYin+m+Y
-	 XD5Hm3Q6cKirTRdHhV9Fd4soAejc0bJ/BErreSx11M7fkaqCMBF/dz2t/nW8QODx6nvJR
-	 c+tXJe/+2X4jjKQUjFTu/eK5N7dr7rE4NX+HqpHe8wqiQTM7H9mWBpniH8QmAZKP/7NhQ
-	 1FrcDBtriaqpSHyXS51rb4QrKkq1IJ/PkuIKchSTE4qVrZrKeRzyl3OE7Gbg7294dpw==
+	bh=MGQHCl2l04x7Yn155ZB/kzAtWlix4v2XtO1fPAcIaTs=;
+	b=I/jMkdTr9WT9qqCsVMVUAnlkPZDCeU3N4ZUy6ERFAZ8dggs/sCa6SJK7Fvo2xYePFM7J
+	 RhgK5PLWs/UAheYYmzIRdg9DNg6jWhsbfM2bHB4qApzRjBT2CEGC/NKDQfKD9SVPLWXor
+	 GrtonFNXT0N1mo87uEI6PrxHnWp1bOsbnuHNnJ+vGMdXn9hs19ZtR0LkKdZB2OPdpaU7k
+	 Ds4yCE8mEl8fzXhIar1nlaHcG50DfCh4jX3aBeU5WlqrFuifSpXyA5pqUbiqYCHy+2eXn
+	 4QkmFnSd4Aj+Fn974hpFa/jj67YgrxFnkLZd973F67JOHSGqw1RbReBsNghhztCWvzA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UqwEQPzf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.175
-Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VZv64AxE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
+Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93F1E606A33A
-	for <selinux@vger.kernel.org>; Fri,  4 Dec 2026 18:44:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93F1E606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8673606A322
+	for <selinux@vger.kernel.org>; Fri,  4 Dec 2026 18:47:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8673606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UqwEQPzf
-Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b5c0d8a835so14842937b3.2
-        for <selinux@vger.kernel.org>; Fri, 04 Dec 2026 10:44:30 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796409869; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VZv64AxE
+Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-67db35e7953so1185382d50.0
+        for <selinux@vger.kernel.org>; Fri, 04 Dec 2026 10:47:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796410029; cv=none;
         d=google.com; s=arc-20260327;
-        b=o3XoqOydliKdir5exTqxkwWLWM6pUZsGoYLunekTwZ3mZr6QgYLqjYJk4oBDh9SX7c
-         IpiRn+nvfAOqnsTpmqQbrMY7p513xcZQUZKMSvA1RDeLpz9T1e4XF5L60lupYaWYKd3K
-         yVjRU8m8h/Fyt7MzoShiALnD6CZ4Yj476OEOSX7A/QwK+7viQEzsoVNanZVnPnDD+sgb
-         W69I5uBe5xu4u5/r790qDSY6Ec5CkVpyHkhf7kx7WWh4PrMQhi1hns1d5VTVvtixNeiA
-         FgcQ3tzoZ9tzHXF/g864XNTZqUPIyhngOaQMbX+iNHXhX4J2AslrhKzhYnhxM3ORGprk
-         V1Gw==
+        b=qqMLQf+qZv9F2seLxvMvm5fB3QoYI+diMOIVzwXmPbYKjxlar5wq2fdG89G0JkICXf
+         SpzXaPNEJCtAZWIwnHYVYleP0lkBiOpN1ZFNoF30yG6n/XI9LVb4oPaVdtxqZ/zDf/GA
+         +JD6ZMAy0ABHxz2tDFW5Gb2MgPFUxUJCDK/JGpnXNkovq+6WXEeUm0GvlbNk2o+nvWZK
+         yeODJujrNhnqXD0+0KWVelH/1XYs0ysuPc6ku/l7ow0RMv4B034s0Lx0YZO+7BbAnWmU
+         Tv1ztAj3NIv7InxCsquicNfVp6hzeg9L/qwJyHvWAEXwaSvVjmjldzAttcIDmczLRjk1
+         biqw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=2ZQuB+zLK6IXR9T7+t0yDG4ggdvOxdgvRHUD26IC1x4=;
-        fh=XCM8fo7IfM89sTn06SjGxcUqBXOhXzH4qY9c7awlrP0=;
-        b=SgfyCL9i7ptucHtaQzxlmYqmM05E2n0t2+5CAq9WwobKj5nWEAWLQ5qiB+c6te7fpR
-         nNztD71HSNF3BVtUowRuTN/6VDLeV8qVam0ZMgP8bht7kkrzS5/289pF1kQtceQhO5C8
-         TPzWfJFwoq3DrcDWZ2KnNZlJ2UmxdtOhpNb+xN8J3itDhbkOXD+HbH/hDBRDTjUamxyl
-         bo2DtJuc4bh8pjX5GO+J6uN8qmEg7YSl5INEjMMvhcJVtM98cun9cskPyDYAaXly/eiv
-         ECb0ISMaWskI70w7SKpmvOz2omwIsS3O87fgLFTnC3idpWBY0XNJv8jUKd+g8iLlbYk9
-         QP5w==;
+        bh=MGQHCl2l04x7Yn155ZB/kzAtWlix4v2XtO1fPAcIaTs=;
+        fh=ld79FUC8ZpuLrVgCu5hr/HRc7KesE5UCLwUpwDwdBUg=;
+        b=P7msl4D5T/Ngi6G6xxzNlP9rQAH9nIEiDaGTdaq9B813ITs7ndvvdnd+DRELX2UKkM
+         T1NVyZDIJEeAUDWsMMmlb4i0sEyP2pJCRV9HDpE5IY71aCT0xPuTU9ULIxd/mrFbhXLJ
+         5SfmPAox7OfjhP1+JHZsS6DvXi57DNoosRiWwohzIWOG2uKMo52VdV6+5+DoSsfT8TTh
+         1ipAEPP//5KPJZOjYiem3wYdaiYsiGO/k2Tkeo6xekzYa85VrGtAAhDdFucC79Q3A6Ej
+         mpZGPaoG9ydh4hZi4aZrMAMqtn/65vo1QESC2BUncplbw4+Ez6fRMs9wSmezxTw9Cr4s
+         7ZPQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796409869; x=1797014669; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796410029; x=1797014829; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=2ZQuB+zLK6IXR9T7+t0yDG4ggdvOxdgvRHUD26IC1x4=;
-        b=UqwEQPzfWxhFo4GapjvqizhZkYNEv+FitBd8ViztuIlVHrbqYd/9m6DDh+rHM5aSwO
-         fwyjRPIpHdsYqFzHpzfYQWPPDsxq5iEc3ubHgy0lvAAbOMQDL1FW+1K+57rfyTxG9MDi
-         08Kzpnxylllvn4aCijzUst2D7Jv0nWVKR8Ek6juD6CxEng/a1+r5vG3sCmMtCgm0kLvA
-         L6+mtlFKKg/vnPe0J5itu3Vzdc5LblhG2JLHgMZw0Jme6FxYHq0yeiaZWaZL2H38wRAP
-         A6NuV097LQ5GQRKUDwcpWucKnAoJW4MK1+2HTVg0WL8E97b4f3rP5dIDa3qBJYqVbvzy
-         ASzg==
+        bh=MGQHCl2l04x7Yn155ZB/kzAtWlix4v2XtO1fPAcIaTs=;
+        b=VZv64AxEonD3XoYj/8bIYKbLVVhmM8orIMle/+UXbvWT7XhKVGB8VgVm65UsBri2mt
+         SxTmVeBkxeARNQdh8DpBb3lKK17RG3KSbnV+Qb/8mwvCDVVIeioJNhFqBKs2hz1mU2V8
+         IhQgNLEzUROXRlBPrd6RwJp9zH0u3aQnKFZZbHUps8TkI+K9BGVL72jaHcNVkBHaUQND
+         q2Vz0l24Lkfj1nyJta7NehjFrXoWd/1mkbMBN5GP76cJUglYqgKLMx9KdClfnRWw0N6t
+         QJujFVGmjqdneAGhgKI/ck0uvQatHSNqZXKneFFZ5HK5SqgCh0fOgbyLsIhJsyuG/5Bc
+         bM2g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796409869; x=1797014669;
+        d=1e100.net; s=20260707; t=1796410029; x=1797014829;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=2ZQuB+zLK6IXR9T7+t0yDG4ggdvOxdgvRHUD26IC1x4=;
-        b=WrnhO098XSVmRos87sjqsdRdtUAuO2ATl6Emw1LhvJnmtca5OoMOgKvrsyPNzTqCIg
-         zXlAxOpEOai1ljLQmKUwaP+abxrb46dc3nIuPUHtfCW31UcfNIBYB5CiV9szipgo26ba
-         OGapTNZmkzlUm+ygdY5r2/rALneJ/lCu3nzODndHviM+fMHlNvFk6zh0ZwZ9WxgwGL1w
-         TSwg7ZVBW8eMssYp+qW7G9Jd6nkJzpGZr8SHzkj+firvBGjtJXPoiRfl0IxYFa8PzesQ
-         I9hMjMRI5rQbx4tH8xJM6GTg/KLiD3K6/yzjDA1PcyjPaDsy+pDYMj4PVtZLiVMKxwLF
-         jC/w==
-X-Gm-Message-State: AB4q+uGLptMnQ5eAUg+De49Eq+sM8Ly0DKVhoKNLrj1uSlCXBjkzdpo8
-	7GeIRv/2F08C/i0ZGXAuLCZpaZZw5cweXIokS8fPFkBGOEt6A9+nUBSyZBzsNowO7+k5a6s433S
-	ql/u7+CnQEW2l0j9bXoEwr9UKyXsUnlk=
-X-Gm-Gg: AZFdTZfgkL+Ua/Y4PnrMnJ5KXtBeK6mwAZ0egTkq0GfcsRUCVSPLESeo4r1zhlrSk0U
-	OY7s4rB4Ify4XtZGGGtxKtTzklkarWoCwTy6LEldvKglhU1Q3atosDDTaDGMRAradFo50ag0tsy
-	ewPX1trU1mkr9v/vMGqpjQaVivdbcEVdERuvw2jR+uDQeJsJJ4EEdFmacpMZoJidPuysVb9BYOS
-	zsMTHgNPf6POc5vHwwFCr532OXuQs1WGsGZAV7BFQ/969jKQ5GnMl4i5D5AmdcVfX+B45ZpQ3qR
-	E0fA7fId4kJcjBEZljOqGMvVcIzg5KZ/UqVY0B8pF4HzXXXoUs6x0/0uWIkF6V/e4LMtz6zwo6l
-	LvZoo7FN/nZh+4wYb8tfOnqWU6gSl9+s5io5NKfHFiQQVF7IgkTcSTbDBdcIWS2Oc5ki3B0GpzF
-	AD3lFrwP+d7r/++jcAD5VyzY6FPxIOvU5tg3LEJrvSqklKGH9izJ4/ffCcCA==
-X-Received: by 2002:a05:690e:140b:b0:67d:f50b:d848 with SMTP id
- 956f58d0204a3-67f6ec95f83mr1957487d50.38.1796409869534; Fri, 04 Dec 2026
- 10:44:29 -0800 (PST)
+        bh=MGQHCl2l04x7Yn155ZB/kzAtWlix4v2XtO1fPAcIaTs=;
+        b=W4eLIn+odwt2gfRpYZM+n3g4yvdzc8Y9Ty7Es2eiq5A7z8Ry2Kfcw3WvjMc3DOSqvw
+         NyWo1utQu2fxCo1REzkHGdXv2SMT17bMG7UEkePEkAkF4gQZDJn02+4vL9NifQKykuVU
+         B4cDMpViso9h7Ibr39hAa7kh4S1XTxsEYvj8nrN46wt2xsGADXJyyYBH+5oW9QS3GPvK
+         5rUsFmqDkFrmDSmkLWylhYmiN90YcXc9so8ggSCv2xDDVARIKrWcA2GcpkziBWuAgcau
+         OaT+N+UY+0sePlcGC36B6ulejk+rNU3UrPkIGYtFSOmUvngZnmGOhj3YDqg79xib/aMS
+         AD/w==
+X-Gm-Message-State: AB4q+uFPuQmhAbmUdpCjEGzKmoHBdsiK65gFd5fhx1duJ2V57HbxHrsE
+	Tv+BqEOzk1zXvuZPkPj3R+o1B/YLpFIReGmv6OuFgF9Z+VNnHlWAg2l29DEqMu0OMrZcyra9IXi
+	iVaA+nAZodWJ9v3OvgbYkes+fO69Ii2YeGAm+
+X-Gm-Gg: AZFdTZcDr1uAXiJQtPhpFNREZF6tQBxe3QjRnr+OutZsEGa8X5ieDkFTCD2q1Xk+ZR9
+	rwy0nhgtzKBgnHCt/8tZgFThPl/qVF/OwsQ9gRsOYF5aP7PHji4PB7N7/c4PqTDif+eNzaRnxmF
+	s7GXfOS067W3uODcSIXO3bWCadyCeTd0hdvK01IEUATT/4jS53lpTAJCVdlMJuHztkdB3vR1+Lk
+	pA4zbqEOz2lsXr8VDAMk2yFyA7gIJQk9EGUHZsdLtpPUS57do+q3lv/Hc6ekbsvQvhx7YssQk6U
+	ePoX0iHVQWdlWs7PQ29YoD87TysPuo3XOTN82I/KIK/ZHlJOUReNSIf+ZNwj35oAYRvpmW+E0dt
+	FlCMxrS9nAMrHJufZxKcMxjMsgPb9FFzQOlSbaoyFZMQTZikQlyoR/a3fXnO2UvgT9m5W9PlaJ+
+	OFqPP7mcvAFeR1H/XDJpxINdAgp9F2n30rNWxFwWicDpek0IphlZCazT8VYw==
+X-Received: by 2002:a05:690e:190e:b0:67d:a73e:2b61 with SMTP id
+ 956f58d0204a3-67f7248d98dmr1127552d50.99.1796410028896; Fri, 04 Dec 2026
+ 10:47:08 -0800 (PST)
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -104,127 +104,51 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204133043.1270852-1-vmojzis@redhat.com> <CAEjxPJ5Ss0zJXjXmCSgNXAs7dnOq+REuhqJxvbpbaBzN7JmexQ@mail.gmail.com>
-In-Reply-To: <CAEjxPJ5Ss0zJXjXmCSgNXAs7dnOq+REuhqJxvbpbaBzN7JmexQ@mail.gmail.com>
+References: <DNC591KC2LXD.29NDLC15TCZKL@cepl.eu> <CAEjxPJ7+C6Bz4mMno0fVk86VC2464go_-gvhR9V87owfk5begw@mail.gmail.com>
+In-Reply-To: <CAEjxPJ7+C6Bz4mMno0fVk86VC2464go_-gvhR9V87owfk5begw@mail.gmail.com>
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
-Date: Fri, 4 Dec 2026 13:44:18 -0500
-X-Gm-Features: Aa3M54pRTDZE0CvLD8XfEB2TlHLATyCMPKzQds-HgK9ghSQpd_fW6demc69F3Ds
-Message-ID: <CAEjxPJ7zg-CAV1Q8SDc28jqfD1EwbF7qH97BY1MH8AycL-m-KA@mail.gmail.com>
-Subject: Re: [PATCH 1/2] libsepol: use primary type value for aliases in is_id_enabled()
-To: Vit Mojzis <vmojzis@redhat.com>
+Date: Fri, 4 Dec 2026 13:46:57 -0500
+X-Gm-Features: Aa3M54o53zC0gZk3T-5TaspsFtMudeIBUScMvNcJAuMMGm23-mbO6Ze7WIMcR5k
+Message-ID: <CAEjxPJ7A43QwEU+cZGuDZUonW-3yEj1F1JH8uzxAXe=QSMgF-w@mail.gmail.com>
+Subject: Re: alternative to audit2* and semanage without Python?
+To: =?UTF-8?Q?Mat=C4=9Bj_Cepl?= <mcepl@cepl.eu>
 Cc: selinux@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 4, 2026 at 12:52=E2=80=AFPM Stephen Smalley
+On Fri, Dec 4, 2026 at 1:25=E2=80=AFPM Stephen Smalley
 <stephen.smalley.work@gmail.com> wrote:
 >
-> On Fri, Dec 4, 2026 at 8:30=E2=80=AFAM Vit Mojzis <vmojzis@redhat.com> wr=
+> On Fri, Dec 4, 2026 at 1:08=E2=80=AFPM Mat=C4=9Bj Cepl <mcepl@cepl.eu> wr=
 ote:
 > >
-> > is_id_enabled() checks the enabled block's declared bitmap to decide
-> > whether a type is available.  A TYPE_ALIAS datum has its own s.value, b=
-ut
-> > its declaration is recorded in the bitmap under the primary type's valu=
-e,
-> > so looking the alias up by its own value always misses and a required
-> > alias is reported as missing at link time.
+> > Hi,
 > >
-> > Use type->primary when the symbol is an alias and keep type->s.value
-> > otherwise.  The all-scope declared bitmap check stays unchanged, so
-> > declarations in disabled optional blocks still do not enable a type.
+> > does anybody know about an alternative to user space SELinux
+> > utilities which wouldn't require Python?
 > >
-> > Fixes: 5db3451844f4 ("libsepol: check all declaring blocks when enablin=
-g types")
-> > Signed-off-by: Vit Mojzis <vmojzis@redhat.com>
-> > Co-authored-by: DeepSeek V4.1 Flash
-> > ---
-> >  libsepol/src/avrule_block.c | 8 ++++++--
-> >  1 file changed, 6 insertions(+), 2 deletions(-)
+> > I am using a minimal host distribution (based on openSUSE
+> > MicroOS) using distrobox and Flatpak containers everywher, and
+> > I would like to eliminate Python from the host system. fwupd
+> > (where fortunately Python utilities are used only for management
+> > of firmware uploads and they are not required for end users) and
+> > SELinux utilities are the only ones which pull in Python for me.
 > >
-> > diff --git a/libsepol/src/avrule_block.c b/libsepol/src/avrule_block.c
-> > index 7293b6fc..8282a667 100644
-> > --- a/libsepol/src/avrule_block.c
-> > +++ b/libsepol/src/avrule_block.c
-> > @@ -166,17 +166,21 @@ int is_id_enabled(const char *id, const policydb_=
-t *p, int symbol_table)
+> > Alternatively, I can ask a friendly LLM near me to rewrite
+> > those utilities in Go, but that would be only the last hopeless
+> > attempt.
 > >
-> >         if (symbol_table =3D=3D SYM_TYPES) {
-> >                 const type_datum_t *type =3D hashtab_search(p->p_types.=
-table, id);
-> > -               uint32_t i;
-> > +               uint32_t i, value;
-> >
-> >                 if (!type)
-> >                         return 0;
-> > +               /* An alias has its own s.value, but its declaration is=
- recorded
-> > +                * in the declared bitmap under the primary type's valu=
-e. */
-> > +               value =3D (type->flavor =3D=3D TYPE_ALIAS) ? type->prim=
-ary :
-> > +                                                      type->s.value;
+> > Any thoughts?
 >
-> The declared bitmap never contains an entry for the alias itself; what
-> this looks up is the bit that declare_symbol() sets for the primary in
-> the block containing the typealias statement (add_aliases_to_type()
-> passes the primary's value down). That accounting is itself a bug, not
-> a design to build on: a block containing "typealias foo_t alias
-> bar_t;" is thereby marked as declaring foo_t, so
->
->     optional { require { type missing_t; } type foo_t; }
->     optional { require { type foo_t; } typealias foo_t alias bar_t; }
->     optional { require { type foo_t; } allow a_t b_t:file read; }
->
-> lets the second block satisfy its own foo_t requirement: the first
-> block is disabled and foo_t is never actually declared, yet foo_t, the
-> alias block and the third block all survive into the kernel policy,
-> and an else branch of the second block is dropped. Mapping the alias
-> lookup onto that bit hard-wires is_id_enabled() to the mis-accounting:
-> once declare_symbol() is fixed to not record a typealias as a
-> declaration of its type, no block on the alias's scope list carries
-> the primary's bit any more and this lookup goes back to failing.
->
-> Since an alias cannot be declared more than once (not even with
-> --multiple-decls), it does not need the declared-bitmap treatment at
-> all: resolving the alias by the last block in its scope list - the
-> pre-5bd3451844f4 behavior, still used for classes, bools, sens, and
-> cats - is sufficient, and stays correct when the declaration
-> accounting is fixed. symtab_insert() places the declaring block behind
-> the blocks that require it, so that last-block rule holds for the
-> required-before-declared case your series targets. I'd suggest fixing
-> it this way: skip the declared bitmap for TYPE_ALIAS datums and check
-> the last scope entry, and stop setting the declared bit for aliases in
-> declare_symbol().
+> On a production system with a static policy (e.g. any policy
+> customization done off-line and then pushed to the system already
+> fully compiled/configured), I'm not sure you need any of the selinux
+> python utilities. You can pull the logs to another system for running
+> audit2allow and then push back the regenerated policy, and similarly
+> for anything you might want to do via semanage. And most of the logic
+> for semanage lives in libsemanage which is C code, so just rewriting
+> the semanage python to go shouldn't be too large a lift if you truly
+> need it on the end system.
 
-Addendum: your patch also breaks this example:
-
-    class file
-    sid kernel
-    class file { read write }
-    type anchor_t;
-    allow anchor_t self:file read;
-
-    optional {
-          require { type name_t; }
-          type prime_t;
-          allow anchor_t self:file write;
-     }
-
-    optional {
-        require { type prime_t; type missing_t; }
-        typealias prime_t alias name_t;
-     }
-
-     role role_r;
-     role role_r types anchor_t;
-     user user_u roles role_r;
-     sid kernel user_u:role_r:anchor_t
-
-The second block is the only declaration of name_t. Since it requires
-the missing missing_t, it cannot supply the alias. The first block
-therefore cannot satisfy require { type name_t; }, and its write rule
-should not appear in the final policy. Because your patch looks up the
-declaration bit for prime_t when checking name_t and the first block
-declares prime_t, its own bit is mistaken for evidence that the alias
-is available. Both compilers succeed but emit different policies.
+I also wouldn't be opposed to upstreaming a Go or other
+compiled-language version of semanage and perhaps audit2allow.
