@@ -1,98 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410957;
-	b=evR1U75VEm9KEdIhBzs8zlpLZOT8YVh3/PzxpqSaZ1QzNwtx6CpRInUZc1mh5L/Qw/wz
-	 Ag3s5lXNvySzk/0LQbwiIp5/0tKAjBF3JToX/6S3g7EN0wHQry6JLfokJ2+h9eUb7ntr3
-	 61+aa1PUCqQvPzJpyCN6FxzZ0+MONmH0jqalbz0Kt/BMXC+51SlMLq5psewjRXwaKUdnU
-	 HVRSeRp/Rmmsv4I797augPwFjsljBKDFjqhT7u9KLESOtFm4mGtLiXwMjRqXbbNq+5rbD
-	 OftU2ajVOCJuTGrNWsft7Q7H58yukTrJG2VQOanEIZM4KvzHdXCMpAdUDayxI3rLseQ==
+	t=1796413847;
+	b=fd2J6WnFMAVHyWIsFbBsFxTQu8AVetuVw44yUuISsZ8Drqt8TjOAQgeoMMYMXgTnOoJ0
+	 S+ax25safgnGO5461OZl+ds9PJvlD46Goi2QzEBltXK/SiHWuVhwieH3M9I1/VsKcV58D
+	 Oe/5sR/rIaKyNAmfZuqbPWklZUrtcujLh11vl/gHtRpY6HcrB3IbD9x226wR8NumDCf+I
+	 KfCG8JJjTew62bGxJvYFVp0NSbY3MMzYgXWE1RYXXSta1XFQsFVNZyodY+KvxGQf8uHtm
+	 GP3umzvrCK9//ZKlwOE1CKeVH5UbTLi52G0Te4UGKmQ6IghMNjBC83qfDJFqYtwIxPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410957;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413847;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ZDW7eKZIX3lVZa/Dmf/8/EM6MG/oHj+klrGfLhV560s=;
-	b=hCltstRbhvyZMBdg7Yit2nL+DGoMzuvRYoY95JhVhwf1M+vgVOhr1Er6hNQbYy8Q2t80
-	 WT1c8scaKBp3ex9nmdD9K6KxSuEwKm8cDOnIA3uZAV+rkmsZkNV+NVsI/W+EFsbynUkaA
-	 I4KRd5/u+ikDQHg6Zkq9V/kRWAxzPo9Evu+xhGa/KGLD15sY9SayubjmW5CcQkSL0CQB3
-	 6c8ha28AwZq0wnS0PPRVMRAs+Z62VCeqM+v4XCZnRxGPBR2pZDV4fSNMW/16whROaWbsV
-	 ZQvhyWcjwhSL3K41AxfU5ibH6IFoD1LQhp3PUn8aRXqRWWrBujlXFYz1lVouhwx5Ppg==
+	bh=9scSNeFbYC6Yfnm2Bo2p1yQvLwrTgklHMx9RnMqNBuk=;
+	b=x4XNQPKZr0udTHpTmHoIvR0G8GJr6NZBXcXkP7g+1rftnCwE0yxefJ+Hvs+ZEvmST4rv
+	 z8X4UG2J8jy8pi1ALhdTf+Gk8Rs8tfpVjcGdQ0inYCvpNfv8a9fol4m4YCbmkJezTTSRg
+	 zuiSRpFMIjVV79t6nb1v9a9CP09EJl5D49riCbVFcZpjG1k8XWBrEMpL1NYAkTdP7Gc32
+	 PJVD0iO+u47LL4kDtWOOyjt2C4xYHygkIEJD+F70iZrwVDFis6+1NpaqE/w7zCjQIgdR5
+	 ySa0uesHxJME1cBXuLi7Y2i5cZdpHMXOAm0ow0ql0zm9tH57n3ZI/EvY3o1HgevUBYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eUuURD6M;
-	arc=none smtp.remote-ip=209.85.160.171
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=NLXqrSLy;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=k5nhrPKv;
+	arc=none smtp.remote-ip=125.209.209.78
+Received: from cvsmtppost105.wmail.worksmobile.com (cvsmtppost105.wmail.worksmobile.com [125.209.209.78])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 338A5606A32F
-	for <selinux@vger.kernel.org>; Fri,  4 Dec 2026 19:02:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 338A5606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA1CE606A32D
+	for <selinux@vger.kernel.org>; Fri,  4 Dec 2026 19:50:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA1CE606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eUuURD6M
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-5365d725440so11081881cf.0
-        for <selinux@vger.kernel.org>; Fri, 04 Dec 2026 11:02:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796410955; x=1797015755; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZDW7eKZIX3lVZa/Dmf/8/EM6MG/oHj+klrGfLhV560s=;
-        b=eUuURD6Mp/WgPSW9FaoUpfNzTbd0X7AWjrlksfYaHA6+LS6VEJBOtQORyp0Gy1gZnK
-         PeqV24sVPilnT4xgooTVbIIL9C7MewkThk7YzeH3JkWqfxAZC2jNvjwSDzhW7wTx8zUs
-         n7bQ3aOWAKkJ6/mgNGhBVZPyqxglEPD6g/YvInyK6jDKMNbExKieidCDKCCv3AcpAxNG
-         VlUvwTC0kTdmUDVMso7zeTkfRU/EJ5zhLRrw0R4O3lLdyNtnNlK93+5f51kMxUuae9Rr
-         TryvF+G0m+nn8hKG9hy+LgcJGS/s1JgRBnehh7LvK/oW8bThF+dgoMJHERLH8g2lcT8B
-         lQAA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796410955; x=1797015755;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZDW7eKZIX3lVZa/Dmf/8/EM6MG/oHj+klrGfLhV560s=;
-        b=hMM85hAxkJCKa/RQpMb+67ETTuB2GaXQvh/aJrubmEn6PzgQ9e+8CCQ56OfV8+iilb
-         zoN6eaOtN8DAQVbhGCv+o488a+AVNQ9wCtlo+E/7iyd0kzWDo0/G07QM7zfOBmWdq/hr
-         birDZY+1pPodPGbV3TWlUY/Md0Qpfk57u1DJRe86ZPMjPsYIWXgy1j/H5yTpbm0oPzLe
-         o7CWjuh7NIS9Cru/4zQf1PWt5EoePpM0KcCpy1IaiDEJ4BCrVSKSKdN2YIAUw22BBlzE
-         ZSfYpf3m4BnY0PrQlpOsQUDuPFSeU4O+jJNo/7xIr3rDj/jmleL9sS98IhMQWraLec1x
-         N09g==
-X-Gm-Message-State: APuU4Z/WBgCFVAJ7Y5c+DucHnFJhBZ7Q0GVyZMWqSfpRHAFgHpeNnip/
-	y8gL1wbkugxBhKnHkxoyekKfM/zWXcyejt971J7XHAOWzybQZg0qXsOzUO6KRxh3
-X-Gm-Gg: AZFdTZedwjB9Bp8iQ1MbvCxbii1GML3ohYpJ5zFL9Z/cx4ww9oLD/4C8noekJ0rhq55
-	RKg4NR3RRP5VWckrkGvrMycdqLIVJdCR7SFxP61c2Tr1Pj/alFPsO/u+GJ7CSnB46dFE+HO4+Wl
-	E+LCE4FRqObxGNAQyaKByMfkWdS0UMqnIXAddqGC1ug7FXSqlx39QferySUkr3wY+ysb/pkgdiv
-	5yLrTUJXj58JdfHj7FIYLJvB3NjDkPYkXZcRWvxHUp4bPjNPb7OPWddi3U60eJFN7y9eITDFpTg
-	Rhhn/ulhIpwl/y7P1sMr+s0pDAgHdP6SKauau7qUlxiGhOGUMzu2xCWzmu64dNJfPQ5l1TpU+b0
-	I+usOxJ/Ds5Q7Q14LQhkofHycN5fkmJVAVmv/vbs/y8M1kWCeQjRz7WanzQTG7rZYrXPkVBsuYs
-	aD15Uls8I/WIWBC6TipO/2oU/0H3pMYugKxCEBll57ngY8M49uw7jS7GUsvvocdocH6o+Zx2yX6
-	VOntvQpR7CVnreTdva0Z+9L2F+KYSsRbxeiXCGCKlUv+Ocq7e4tb5w9L2zmDkz5oSU7REkMlfdB
-	aSnEuKyxOSkJhXaZbpF+VWiZiy0M/HuHFhj5RWTCNSSX+9YXAbeIQklj3bJAfDvEl5Y1hFOpQQL
-	CUJ9ZyDTSr5zxdn0P66dm/shM3kZfM8hwgftxQmJvBB7rop5dgMCizG95tCelEhzEFJP0s8DJCm
-	acg6+6cCexGS/zwANLn7LZV276uE6xCnnAjePrHXmODPeosw==
-X-Received: by 2002:a05:620a:26a2:b0:949:a139:2f2a with SMTP id af79cd13be357-94a8268dc31mr447907485a.9.1796410955133;
-        Fri, 04 Dec 2026 11:02:35 -0800 (PST)
-Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f4f627esm297476585a.33.2026.12.04.11.02.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 11:02:34 -0800 (PST)
-From: Stephen Smalley <stephen.smalley.work@gmail.com>
-To: selinux@vger.kernel.org
-Cc: plautrba@redhat.com,
-	omosnacek@gmail.com,
-	jason@perfinion.com,
-	jwcart2@gmail.com,
-	cahu@suse.de,
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=NLXqrSLy;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=k5nhrPKv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796413838;
+	bh=7ovsWC6y3xaxGQQ58KTDWCxE3Vz8oKdepUVbOv8bvE0=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=NLXqrSLyP7xJ1EkI38z0ufj/f5Fo28z2jSacCYxgmyxd9MHgZhCfr0OYzY0pfFaVZ
+	 UEuhu4bUfWyRXfbiD7XIozOGQ5B3qMyUShENWzF1GXsBqhiqcUy1XUeUZG23ADjqS9
+	 YQeLyX/g+CXHd/vBusL1geKUv7Tipr4+ELYiAh4d0qIzFlqnEkrIJxycnXZ52I1P/D
+	 xuh0pKNpWbOEGFW9E3DTHeYGgBWwMGZ3lyYXqMnp0ODKvg7ql3+RkRK1lnrygw7/cT
+	 cdLdMCOitsAdiTcbpLUkFs6EiX1S931M3GJNOTT2x0VSyK0bgCEXBsZa/V+HM9NgVv
+	 NGTdYf7f7Qu/Q==
+Received: from kr1-hmac-real-2 ([10.174.201.129])
+  by cvsmtppost105.wmail.worksmobile.com with ESMTP id TWi9q5eYRo6HdiMQU69LaQ
+  for <selinux@vger.kernel.org>;
+  Fri, 04 Dec 2026 19:50:38 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796413838; bh=7ovsWC6y3xaxGQQ58KTDWCxE3Vz8oKdepUVbOv8bvE0=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=k5nhrPKvsyI0KKCYkTbEzGDZxLtWUjdjIXUR7SGN2l5xRoq8IAtllyClZWyF8bcCr
+	 IqiNr5DZTV4vb/pQ1/3frrByVJKHmjQPypMEQ821xNAogbGaY2GEEErH6fVQu4SijI
+	 ljAEYtx3YYrFYQkWzbEDTMHVFpqSNoeoVvMfoY5tpnfF47WCErtmMwcZio0mghQIQy
+	 qGpv1xOyDPJgo9QK+IANQeOOb68t7xzE+0pMCLIrYt22fLqujC9lXcMskJzqynZ2rK
+	 FIB+Ox0n4flHHu7ivYov63LHDRr51dmTihxbHOtqvQfM7/vm0SITpK10LccCPi3BdB
+	 1q2NRE8lLpwAw==
+X-Session-ID: Wdon+94yS1KXvWAwknI3Jw
+X-Works-Send-Opt: w/nXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAkYKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: VZY/KqMlFqJZ+HmXKqtw+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp103.wmail.worksmobile.com with ESMTP id Wdon+94yS1KXvWAwknI3Jw
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Fri, 04 Dec 2026 19:50:37 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Paul Moore <paul@paul-moore.com>,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 2/2] sandbox.8: document -Y and the -X/-Y combination
-Date: Fri,  4 Dec 2026 13:58:50 -0500
-Message-ID: <20261204185849.18343-4-stephen.smalley.work@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204185849.18343-2-stephen.smalley.work@gmail.com>
-References: <20261204185849.18343-2-stephen.smalley.work@gmail.com>
+Cc: =?UTF-8?q?Ondrej=20Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
+	sashiko-reviews@lists.linux.dev,
+	selinux@vger.kernel.org
+Subject: [PATCH v4] selinux: validate primary symbol count when loading policy
+Date: Sat,  5 Dec 2026 04:50:37 +0900
+Message-ID: <179641334208.1696188.13639506462697032325@skku.edu>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -104,38 +89,196 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Fixes: 157c7647e785 ("sandbox: drop wayland app test")
-Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
----
- sandbox/sandbox.8 | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+policydb_read() trusts each symbol table's primary count independently
+of its serialized entries. A malformed policy can therefore request
+oversized policy index arrays and trigger allocator warnings.
 
-diff --git a/sandbox/sandbox.8 b/sandbox/sandbox.8
-index 095b9e27..70e4c02e 100644
---- a/sandbox/sandbox.8
-+++ b/sandbox/sandbox.8
-@@ -3,7 +3,7 @@
- sandbox \- Run cmd under an SELinux sandbox
- .SH SYNOPSIS
- .B sandbox
--[\-C] [\-s] [ \-d DPI ] [\-l level ] [[\-M | \-X]  \-H homedir \-T tempdir ] [ \-R runuserdir ] [\-I includefile ] [ \-W windowmanager ] [ \-w windowsize ] [[\-i file ]...] [ \-t type ] cmd
-+[\-C] [\-s] [ \-d DPI ] [\-l level ] [[\-M | \-X [\-Y]]  \-H homedir \-T tempdir ] [ \-R runuserdir ] [\-I includefile ] [ \-W windowmanager ] [ \-w windowsize ] [[\-i file ]...] [ \-t type ] cmd
+Bound each count by the remaining policy size where the format guarantees
+at least a u32 of serialized data for every primary value. Exempt the type
+table before POLICYDB_VERSION_AVTAB because type attributes contribute to
+nprim but only version 20 and later serialize a type-attribute bitmap for
+every value. Exempt the role table at every version because role attributes
+contribute to nprim but are never serialized in kernel policies.
+
+Since class values are represented by u16, also reject a class primary
+count above U16_MAX before it reaches the later GFP_ATOMIC class-array
+allocation.
+
+The input-size bound can still permit large arrays when the policy contains
+padding. Allocate all policy index arrays with kvzalloc and __GFP_NOWARN,
+allowing an unreasonable request to fail quietly without requiring
+physically contiguous memory.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+---
+Changes in v4:
+- Keep the type-table gate at POLICYDB_VERSION_AVTAB per Stephen
+  Smalley's correction:
+  https://lore.kernel.org/all/CAEjxPJ7m4bFz3rFzixntHU2ZXMLApU3rYrUbPebFu9jQc5sR7w@mail.gmail.com/
+- Exclude role counts from the size bound after Stephen pointed out a
+  valid small v35 policy with two concrete roles and 1024 role attributes.
+- Cap the primary class count at U16_MAX. This addresses the Sashiko AI
+  review Stephen pointed to:
+  https://lore.kernel.org/all/sashiko-outbox-249131@kernel.org/
+
+v3: https://lore.kernel.org/all/179633283854.20472.2166041983398323812@skku.edu/
+v2: https://lore.kernel.org/all/179632334562.3849443.7476539692307740906@skku.edu/
+v1: https://lore.kernel.org/all/179621430413.2669974.16944159499886043558@skku.edu/
+
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype.
+
+The patch was tested in KVM with valid v15, v23, and v35 policies, the
+v35 role-attribute case, malformed type-count policies, and an oversized
+class-count policy.
+
+A reproducer is available on request.
+
+ security/selinux/ss/conditional.c | 16 ++++++-----
+ security/selinux/ss/policydb.c    | 45 ++++++++++++++++++++++---------
+ 2 files changed, 42 insertions(+), 19 deletions(-)
+
+diff --git a/security/selinux/ss/conditional.c b/security/selinux/ss/conditional.c
+index 2956dd7edea7..23928eb63120 100644
+--- a/security/selinux/ss/conditional.c
++++ b/security/selinux/ss/conditional.c
+@@ -158,16 +158,17 @@ static void cond_list_destroy(struct policydb *p)
  
- .br
- .B sandbox
-@@ -86,6 +86,12 @@ Default to /usr/bin/openbox.
- Create an X based Sandbox for gui apps, temporary files for
- $HOME and /tmp, secondary Xserver, defaults to sandbox_x_t
- .TP
-+\fB\-Y\fR
-+Run a native Wayland application within the sandbox.  Together with
-+\-X, the application is given the Wayland session instead of the
-+sandbox X Server.  Without \-Y, applications under \-X get the
-+sandbox X Server even if they link against a Wayland library.
-+.TP
- \fB\-d\fR \fB\-\-dpi\fR
- Set the DPI value for the sandbox X Server. Defaults to the current X Sever DPI.
- .TP
+ void cond_policydb_destroy(struct policydb *p)
+ {
+-	kfree(p->bool_val_to_struct);
++	kvfree(p->bool_val_to_struct);
+ 	avtab_destroy(&p->te_cond_avtab);
+ 	cond_list_destroy(p);
+ }
+ 
+ int cond_init_bool_indexes(struct policydb *p)
+ {
+-	kfree(p->bool_val_to_struct);
+-	p->bool_val_to_struct = kzalloc_objs(*p->bool_val_to_struct,
+-					     p->p_bools.nprim);
++	kvfree(p->bool_val_to_struct);
++	p->bool_val_to_struct = kvzalloc_objs(*p->bool_val_to_struct,
++					      p->p_bools.nprim,
++					      GFP_KERNEL | __GFP_NOWARN);
+ 	if (!p->bool_val_to_struct)
+ 		return -ENOMEM;
+ 
+@@ -722,15 +723,16 @@ static int duplicate_policydb_bools(struct policydb *newdb,
+ 	struct cond_bool_datum **cond_bool_array;
+ 	int rc;
+ 
+-	cond_bool_array = kzalloc_objs(*orig->bool_val_to_struct,
+-				       orig->p_bools.nprim);
++	cond_bool_array = kvzalloc_objs(*orig->bool_val_to_struct,
++					orig->p_bools.nprim,
++					GFP_KERNEL | __GFP_NOWARN);
+ 	if (!cond_bool_array)
+ 		return -ENOMEM;
+ 
+ 	rc = hashtab_duplicate(&newdb->p_bools.table, &orig->p_bools.table,
+ 			       cond_bools_copy, cond_bools_destroy, NULL);
+ 	if (rc) {
+-		kfree(cond_bool_array);
++		kvfree(cond_bool_array);
+ 		return -ENOMEM;
+ 	}
+ 
+diff --git a/security/selinux/ss/policydb.c b/security/selinux/ss/policydb.c
+index fe0c0792583f..ecbd85e58521 100644
+--- a/security/selinux/ss/policydb.c
++++ b/security/selinux/ss/policydb.c
+@@ -837,23 +837,27 @@ static int policydb_index(struct policydb *p)
+ 
+ 	symtab_hash_eval(p->symtab);
+ 
+-	p->class_val_to_struct = kzalloc_objs(*p->class_val_to_struct,
+-					      p->p_classes.nprim);
++	p->class_val_to_struct = kvzalloc_objs(*p->class_val_to_struct,
++					       p->p_classes.nprim,
++					       GFP_KERNEL | __GFP_NOWARN);
+ 	if (!p->class_val_to_struct)
+ 		return -ENOMEM;
+ 
+-	p->role_val_to_struct = kzalloc_objs(*p->role_val_to_struct,
+-					     p->p_roles.nprim);
++	p->role_val_to_struct = kvzalloc_objs(*p->role_val_to_struct,
++					      p->p_roles.nprim,
++					      GFP_KERNEL | __GFP_NOWARN);
+ 	if (!p->role_val_to_struct)
+ 		return -ENOMEM;
+ 
+-	p->user_val_to_struct = kzalloc_objs(*p->user_val_to_struct,
+-					     p->p_users.nprim);
++	p->user_val_to_struct = kvzalloc_objs(*p->user_val_to_struct,
++					      p->p_users.nprim,
++					      GFP_KERNEL | __GFP_NOWARN);
+ 	if (!p->user_val_to_struct)
+ 		return -ENOMEM;
+ 
+ 	p->type_val_to_struct = kvzalloc_objs(*p->type_val_to_struct,
+-					      p->p_types.nprim);
++					      p->p_types.nprim,
++					      GFP_KERNEL | __GFP_NOWARN);
+ 	if (!p->type_val_to_struct)
+ 		return -ENOMEM;
+ 
+@@ -863,7 +867,8 @@ static int policydb_index(struct policydb *p)
+ 
+ 	for (i = 0; i < SYM_NUM; i++) {
+ 		p->sym_val_to_name[i] = kvcalloc(p->symtab[i].nprim,
+-						 sizeof(char *), GFP_KERNEL);
++						 sizeof(char *),
++						 GFP_KERNEL | __GFP_NOWARN);
+ 		if (!p->sym_val_to_name[i])
+ 			return -ENOMEM;
+ 
+@@ -944,9 +949,9 @@ void policydb_destroy(struct policydb *p)
+ 	for (i = 0; i < SYM_NUM; i++)
+ 		kvfree(p->sym_val_to_name[i]);
+ 
+-	kfree(p->class_val_to_struct);
+-	kfree(p->role_val_to_struct);
+-	kfree(p->user_val_to_struct);
++	kvfree(p->class_val_to_struct);
++	kvfree(p->role_val_to_struct);
++	kvfree(p->user_val_to_struct);
+ 	kvfree(p->type_val_to_struct);
+ 
+ 	avtab_destroy(&p->te_avtab);
+@@ -3015,6 +3020,21 @@ int policydb_read(struct policydb *p, struct policy_file *fp)
+ 			goto bad;
+ 		nprim = le32_to_cpu(buf[0]);
+ 		nel = le32_to_cpu(buf[1]);
++		if (i == SYM_CLASSES && nprim > U16_MAX) {
++			pr_err("SELinux:  class table has an invalid primary symbol count %u\n",
++			       nprim);
++			goto bad;
++		}
++		if (i != SYM_ROLES &&
++		    (i != SYM_TYPES ||
++		     p->policyvers >= POLICYDB_VERSION_AVTAB)) {
++			rc = size_check(sizeof(u32), nprim, fp);
++			if (rc) {
++				pr_err("SELinux:  symbol table %u has an invalid primary symbol count %u\n",
++				       i, nprim);
++				goto bad;
++			}
++		}
+ 
+ 		/* every read_f() implementation reads at least 128 bytes
+ 		 * for any valid entry
+@@ -3184,7 +3204,8 @@ int policydb_read(struct policydb *p, struct policy_file *fp)
+ 
+ 	rc = -ENOMEM;
+ 	p->type_attr_map_array = kvzalloc_objs(*p->type_attr_map_array,
+-					       p->p_types.nprim);
++					       p->p_types.nprim,
++					       GFP_KERNEL | __GFP_NOWARN);
+ 	if (!p->type_attr_map_array)
+ 		goto bad;
+ 
 -- 
-2.56.1
+2.43.0
 
