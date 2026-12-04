@@ -1,101 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796390031;
-	b=RPlFgKRMhpiid3Nmg9hRa3/sW9Fxh5gDyFHMcw4R8EBGkD7KbrTjCcmrrsYCnyhpzNqo
-	 tNkcJpGdP0L7pwM+pEOl8f/fYBVgDLr/pJ/xDDcO2kglIodZ+wX/3mID69Saqxw3Q0b5p
-	 hNhdvjxPjJaZr4B/myW0l44APtsN50H6EF9kcXo11ux+O65sBFymeXk5pffTDRV/MwQZR
-	 8c93J5acwbmO98/5LmHLkfPA5WpwdYWyTJ4pt+cjw0RuJNBcJtSbDr+PBI6WIb4Q5tqjo
-	 qLol6QuUR+UqnXCnSxg3CmRZbYk+4Wg3Dela/n11mlAcxWftEHySLQk8gxtchQ5m1Kg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390031;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=J15Mt8e8YE3oJsgRZTmGM6V5U1uPX0fJ6FhcbHF6M6E=;
-	b=APyfjoHXa9Uq2wYgPUjhYCyvq+7GCsnrw2Uh7AO8RzSeKkx+wWY0/uexFsay9gy5Mw6Q
-	 1XFCR9T5KCiNsu8uwBK6nUiAJ1d1nZAVFMmna9n1rbJqq67M/vh8davt11Q12qczX/2Lo
-	 yUvR46u0yOW07vjMPwl8RLrtzOm2ne35MMW+3KEdIn713KJyqtmDPh7jT2VxA11b8hqRQ
-	 gwdM1PS8mZlPIVm3cm7OY0a4VEQUBSp9ioBv3PQz1KoeLTUZ50o2j4igav4x2hHWsjqdp
-	 74GR/KuKke0kT4rOYh8t08llDU9b2Tf2KP9k+ZjSog1/C/kGf0LGtIIDdxCF3OH5l0g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="tejT2A/P";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
-Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796390885;
+	b=aP6r83U2HtlptcbyL86hEuYOqH8IYSJ/xToXqN3UEmM9qXt3c0MF7AfEMB6JsRdPJyyw
+	 vNavyPOUd71xy9c10BOK8u8DoCgWmXPGEMtQuBOIU4Wv/3Tmyx0Q+qfgpqenFGgCbLlXY
+	 gzWzQ5zSc/fFUiLwv+1tZjFsC+HVX50sUR5MnMHjRXbrsOb1Fs6JxzgpC2w6bncgkDg47
+	 kaQaHqrZQx1FsW6KwCBssQyxjZX2kSERGt9ETu6CZkUVcE3jzDrC8hhLoCFRqs7m5hGRX
+	 hDrniaWidrAVrip7l0Kw+amPi7AzrsowEpiBJhv0JF4EpN1ixwEQFvEm96QAh4YDdIA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390885;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=9AAo3ciqtrRuwc2jW86Ce/5vDF/vxVjVCVIIdjq/N4c=;
+	b=YMdRrsIDSxeFGMCE/64yHL44Pr/J605yn18ljuRxaBC9WpC/096+exzKi1Dc6kPJPvvh
+	 A24YJPchQq9xuptIE9i7lKyNbkG88mSWcLL82xI4xTcOfKxf6U51cBxFdrdoR4ix+JQm8
+	 fDlIaGjr0dJxxZB/4854uy3aX/tQKzgyu3KHFsvXZvfiW1cNMCvvZINj1qZVwwOM5Cyvg
+	 gAH/IommUhXurH4YcOi6Oe2V5hu531PZphiNBfOLf7iltvcKttIPkttmSqpG5wPPkn5DT
+	 sE+zKUJwCD/uh85ln3pu/3H9UE+YYGixapfIOo/biO2RkftS1ePI8FAIvscGOCWQhig==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYUNLz4I;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C07F8606A322
-	for <selinux@vger.kernel.org>; Fri,  4 Dec 2026 13:13:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C07F8606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A63AD606A32D;
+	Fri,  4 Dec 2026 13:28:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tejT2A/P
-Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-67df3b1ca06so886988d50.2
-        for <selinux@vger.kernel.org>; Fri, 04 Dec 2026 05:13:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796390030; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ItXFH7/JFN6GVFL9mNCktpsO3E/gvBN/u3eX4ymd8LvzpeJmRPtp2FYAKf5torZ+/u
-         MpsLbEk13mPf8x7a1++iYvBRA8JWk0Oewvz6ZwnMxZRlrWXOnYwgUagbkwqexAqjc3n6
-         V9Jq3LgIkldOypSeyL+drJiTicUnhf5bI9m7gxkLAGpDgwKO+mZjySTH/3Z5u9mRVtLV
-         Hov+qsvm04v7JOtLmt333WUe93Ve4Ol5yrBQz9Ue6b/1XpJt5n5opxGUMOhjplJmjFE4
-         u31TXC6r2nHBXIh7q68CSOags3hjzxTlB61MwaSZ/XOa17F9OTYm6ttAecS/CvZ6Nu9j
-         Jrfw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=J15Mt8e8YE3oJsgRZTmGM6V5U1uPX0fJ6FhcbHF6M6E=;
-        fh=d8QGsxO2jtd8xcFWRfl7wxVp2RFnJvsKs3RKxXmWNEE=;
-        b=M3Doz4W5mDkxwER2xxaNI8mPcWMCIAzXkmL8G1o/j3QI4GfsUspqsDiDoFWoPcjRi8
-         wAzVk4i2/sRY2plN6kWeUS3tIpQ5R22l706qq5IQK772T+o7cNw0vqM8vXV5U8eGs9+H
-         o7OyDG0SixKuCtoe7p6r1SNXX2HZo+SZoeHvJ3/4djlMxVjymBb1gt01j8f8L0s5YI4w
-         tQKARg6HsWads6nNXHrgdLtCi9HS65I8p5uT6Ffu1bCaeqNHMzJcnLo6J4v+bjDqrYHr
-         tlm5Rdjmy5WJnCKx2yZJl5NrhctmH4rwCKI5Ju0smaFUhaLeco+qu+P53vXWCiMSQ2mC
-         +XcQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796390030; x=1796994830; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=J15Mt8e8YE3oJsgRZTmGM6V5U1uPX0fJ6FhcbHF6M6E=;
-        b=tejT2A/PWJplBx32vaXNVmqTIQFzOJbrVooZyjCJb/49AKnqseKyROVGNXE9DpJN2B
-         CxKOYpYdTZkR4bXsRycG1RVSxX72ZsyeLvfdlp0z4ceKMk7bdLSPNDtR2Iv2ba03VJpA
-         bjTJenn6O5YrXciKulgT/aNcBc7X9jb0KkfcNiP/YVLeuYFqh7Pjtqj3VXfd+3FHOyK6
-         mRROOd9aN3VNWQYMrblAbBXrkOjRIc4oJmKLXvnWZEFX6hm1hkSCvVS4RpSDdigfOD/n
-         Ggup6wHGv5PoxAN19hl0rkiG+FzhAn0T7hmMav0k73JoYKDe2ff3EsBn49ypYlPbTPcA
-         xRLQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796390030; x=1796994830;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=J15Mt8e8YE3oJsgRZTmGM6V5U1uPX0fJ6FhcbHF6M6E=;
-        b=xM53AIupkUZA8EJISOSm9b6tZ3ndqd/qtbAWRLjBzcuW4TkSRLGWtciJxzVOy/j4jX
-         xgG/eGNnGMIDdiu4cIq9Mi804tlnxjq+omO3YKE9Krc/pMsITPm+xJb/xJ1VGsXKwLZJ
-         gnD+0Z4Rh+zggUO8D6NYs2BuWeBXyP3j5avbs5vQytiBdlkopCeFxYUZXmK/Zmnbzryx
-         rv2YtwAU5GCrMHFoIsGGUPyWOGSK2yyNabi6KE17//OVdDA9GF3E8YqmGQqMksd1vcJC
-         O0/f5xTwFxW77hSHalbJW9MON84+8MriCMov9Ts3lAjAo6BYaIEC5gYow8PFGYWlSzjp
-         moBw==
-X-Gm-Message-State: AB4q+uFqZmRhWGTX2SbAT1iPh5FaAjaGGVrA5zglFrmz6kYgusZzMYNA
-	6ysjiiIPZ1TbKmXWGeNKBW/MPQFQrAm9FX73zKFWvFmKmv03mZZmzEWQpSyGoFleDwo9b3reD7R
-	dua3vaSJ8cq61j3WVMS0N6xHdVtvPBiM=
-X-Gm-Gg: AZFdTZff7R8/mbW9h34l05zhXdZiStdq4N7ebOcHPsEUW+NyQyG639n8+4HbijKAJkV
-	wH3zGsqVKgg3NrsH6ctNDczRYgPK5iSJ3M4nA1VNIC/5FHQSu2tea+v7+rd6YYVwRWYfMI15D+G
-	Hy1/GbDu7DajggP4qRSvit6Yrcrc8OEJxXrFaLBmN58tdyQjpB0jCW6QPKAJYi/6HPlJuU1uekb
-	EtKPouAQvLSmoU3ktxresVfEdKjyrveM+dcHt6ERosENAwB0S+OQwyKAGo/OE6h/am38g5D/FJH
-	TjPN7xsLrNTq+q1ivIS51kD2gLYVmGl/EWDrcBmaCy7LqOnwUnHDyOSu4Aq4Y7zW+hYWxG/lnj7
-	sCMSE31s8AIRzCL4W8s3OiETLZtgv5AZAvhw7Bg9jZMc8ydesI6OvxzCgHs3JdF8R7KYYHcKYQC
-	vzFaqodmEo5YldUgzxLJlNcCig3vjF/flMEhwt8lCTReSE7QWW7gAqaXv2Y+H2Xyjl+N8iUuYmv
-	UyeOjE=
-X-Received: by 2002:a05:690e:1446:b0:67c:257a:cba8 with SMTP id
- 956f58d0204a3-67f6ec583e9mr1364567d50.15.1796390029652; Fri, 04 Dec 2026
- 05:13:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYUNLz4I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 455441F00931;
+	Fri,  4 Dec 2026 13:27:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796390885;
+	bh=9AAo3ciqtrRuwc2jW86Ce/5vDF/vxVjVCVIIdjq/N4c=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XYUNLz4I0kWxzdA9eEquZiXN7/5VnUtCBoKYwJWYaXssWbWxhoWPMHlCb0v5Ry2TG
+	 ZAhYJPmqzkeHaqc3TLuCd8QI162Wrz8SiHmwWep3xegk7w90Q6WJFyBhcWyZyQFhWv
+	 Pe6dVj6TjMA80cByOv7w+kvXalGb0I0tmGdv/+R1SNmDeJcz4uYI/F7WAw1/rU5V2A
+	 lmyclgR2dA2cIxxda8i1C2lubqPw75zR/+kXKMLKBL+StW1SkwA6oCUE4Fe35kz2dl
+	 GRT1P4dVzutYvVDHifocXyj+81es5lKS6ZxgnSyAQSDRtPuelhE8Ee7OgE+Upm0Bpx
+	 SOBSuY6BCMzvg==
+Date: Fri, 4 Dec 2026 13:27:55 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: sashiko-reviews@lists.linux.dev, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	Andrii Nakryiko <andrii@kernel.org>, Nicolas Pitre <nico@fluxnic.net>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	Jan Kara <jack@suse.cz>, Stephen Smalley <stephen.smalley.work@gmail.com>, 
+	Paul Moore <paul@paul-moore.com>, Chris Mason <mason@kernel.org>, 
+	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, linux-mm@kvack.org, 
+	selinux@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] mm/memory: store the PFN of CoW PFNMAP mappings
+ in the anon page offset
+Message-ID: <axK_vSfKpeyLaVvX@gremlin>
+References: <20261203-cow_pfnmap_pgoff-v2-0-2e06735c100d@kernel.org>
+ <20261203-cow_pfnmap_pgoff-v2-2-2e06735c100d@kernel.org>
+ <sashiko-outbox-249809@kernel.org>
+ <c48802aa-fd04-4d5b-8e8c-b963940f9f66@kernel.org>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -105,33 +73,74 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202132549.117317-1-stephen.smalley.work@gmail.com> <axKrpnVB8EM5CuAp@00-E0-4C-68-00-17>
-In-Reply-To: <axKrpnVB8EM5CuAp@00-E0-4C-68-00-17>
-From: Stephen Smalley <stephen.smalley.work@gmail.com>
-Date: Fri, 4 Dec 2026 08:13:38 -0500
-X-Gm-Features: Aa3M54rz0mSRgJJ8AA_QBmkGyo2oVtfnA_i2y2vkBZzqx5bDqgjeLi3FTHrwiLk
-Message-ID: <CAEjxPJ7H15VVCfEat=eu5dP5OwQHVCkQ==dHdhRquzxtn_-hkw@mail.gmail.com>
-Subject: Re: [PATCH 01/19] newrole: re-open the tty via /proc/self/fd
-To: Kalevi Kolttonen <kalevi@kolttonen.fi>
-Cc: selinux@vger.kernel.org, plautrba@redhat.com, omosnacek@gmail.com, 
-	jason@perfinion.com, jwcart2@gmail.com, cahu@suse.de, jsegitz@suse.de, 
-	tweek@google.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <c48802aa-fd04-4d5b-8e8c-b963940f9f66@kernel.org>
 
-On Fri, Dec 4, 2026 at 7:01=E2=80=AFAM Kalevi Kolttonen <kalevi@kolttonen.f=
-i> wrote:
+On Fri, Dec 04, 2026 at 02:05:07PM +0100, David Hildenbrand (Arm) wrote:
+> On 12/4/26 13:34, sashiko-bot@kernel.org wrote:
+> > Thank you for your contribution! Sashiko AI review found 1 potential
+> > issue to consider:
+> > - [Low] mm: vma_cow_pfnmap_pfn() calls linear_anon_page_index() when
+> >   vm_ops is NULL
+> > --
+> >
+> > commit d7059d46ab28e030b7a6940fa6aec3969604cdc8
+> > Author: David Hildenbrand (Arm) <david@kernel.org>
+> >
+> > mm/memory: store the PFN of CoW PFNMAP mappings in the anon page offset
+> >
+> > This commit stores the base PFN of CoW VM_PFNMAP mappings in the VMA's
+> > anonymous page offset instead of vma->vm_pgoff, avoiding leaking physical
+> > addresses to user space.  It updates __vm_normal_page() and
+> > remap_pfn_range() accordingly, and keeps copy_vma() from resetting the
+> > anonymous page offset on non-mm-managed VMAs.
+> >
+> >> diff --git a/mm/memory.c b/mm/memory.c
+> >> index 90fc7c3951247..d11074b461e14 100644
+> >> --- a/mm/memory.c
+> >> +++ b/mm/memory.c
+> >> @@ -649,6 +649,30 @@ static void print_bad_pte(struct vm_area_struct *vma, unsigned long addr,
+> > [ ... ]
+> >> +static inline unsigned long vma_cow_pfnmap_pfn(const struct vm_area_struct *vma,
+> >> +		unsigned long addr)
+> >> +{
+> >> +	VM_WARN_ON_ONCE(!vma_test(vma, VMA_PFNMAP_BIT));
+> >> +	VM_WARN_ON_ONCE(!vma_is_cow_mapping(vma));
+> >> +
+> >> +	return linear_anon_page_index(vma, addr);
+> >> +}
+> >
+> > [Severity: Low]
+> > Can linear_anon_page_index() trigger a spurious VM_WARN_ON_ONCE() here when
+> > vma->vm_ops is temporarily NULL during an in-flight f_op->mmap() failure?
+> >
+> > Legacy f_op->mmap() paths like drm_gem_shmem_mmap() clear vma->vm_ops on
+> > imported dma-bufs and call dma_buf_mmap() -> system_heap_mmap() ->
+> > remap_pfn_range().  If remap_pfn_range_notrack() fails partway through a
+> > CoW mapping, zap_vma_range() runs before mmap_file() sets vma_dummy_vm_ops.
+> >
+> > On architectures without CONFIG_ARCH_HAS_PTE_SPECIAL and with
+> > CONFIG_DEBUG_VM enabled, zap_vma_range() reaches vma_cow_pfnmap_pfn() while
+> > vma_is_anonymous(vma) is still true and anon_pgoff (the PFN) differs from
+> > linear_page_index(vma, addr), firing the warning in linear_anon_page_index().
+> >
+> > Since vma_cow_pfnmap_pfn() already asserts vma_is_cow_mapping(vma), calling
+> > __linear_anon_page_index(vma, addr) directly would avoid this warning.
+> >
 >
-> On Wed, Dec 02, 2026 at 08:25:30AM -0500, Stephen Smalley wrote:
-> >       /* Re-open TTY descriptor */
-> > -     fd =3D open(ttyn, O_RDWR | O_NONBLOCK);
-> > +     fd =3D open("/proc/self/fd/0", O_RDWR | O_NONBLOCK);
-> >       if (fd < 0) {
-> >               fprintf(stderr, _("Error!  Could not open %s.\n"), ttyn);
+> Apparently this can happen when the stars align. Not sure if we care.
 >
-> The error message on failure still refers to ttyn.
+> @Lorenzo, should I just use __linear_anon_page_index here?
 
-IMHO that's ok because /proc/self/fd/0 is a reference to the earlier
-open of ttyn and using ttyn in an error message to the user is more
-meaningful than /proc/self/fd/0.
-Regardless, the patch has already been merged.
+Yeah that's fine maybe just add a comment to say /* Once in a blue moon < blah
+blah what the AI said > */ or what not to explain why.
+
+>
+> --
+> Cheers,
+>
+> David
+
+--
+Cheers, Lorenzo
