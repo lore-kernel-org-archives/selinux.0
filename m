@@ -1,100 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.214.177
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796567351;
-	b=KM6ce378jRpOfDae6VWOz60raDsS7UV+4lG8TOnh8tT5SeKsWcq/h6Zy6Y69h0/eY39n
-	 D+jzFhpyQHQ6ekOILGPfG7XXrW6lbr+g0HMM/BmG+k9p0uYocRDSIAqC9cf7QDzbkPxq+
-	 jcFeztjdyeTBurvoCTe4WLJOWkXhCuutag15kYHiKVsr2dqQb6vDhFKJnwCFtZXsa+/4H
-	 XkH48erRrWyGssBDI/rdy8d3hHqsdsSXIME2P0R0fIMURvKL36SJ5dAIDMaAsw5hmtgp8
-	 u2JslnRanJPvOkR8LTuaxIMjrOFel/UqN1LlGVulZQP9As3WoRgMwn+xRRT9wRRwEdA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796567351;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=xMz7oTUjrI4/wN4z+Dm2VEYaQHwLBAo1moOYBqejh70=;
-	b=GgGpxumkHsT7a+Ny6CmYzrvhkQ3HfokuLCKNc9XmDdQVoqF4h0EoXmvuSvFLQAzGfX01
-	 HBBpbik69GMU4QKyHwwM05QhLuipiimy9JeblgXy6tlEWVvh5adSAqYoQ45N9MFS0TbRB
-	 nYMkjoiFPax4NHdQwVFFjJAeS0nc3kRJeE2f79mEGdNM3RBGVGdJFDbxwdJZKas7iDw/R
-	 mOtUbsETdrc2IPtgQrx/ePSHjwikUy6WFlagQG0bzmZDYH305BvPzhFu2SsCSJRPgXRIc
-	 uo0e96Y6psQiKQYyN8/YOhr351hclkcDr580v4vZYgYjzN1GOGYNxmvzbTmBKgbsoRA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=paul-moore.com;
-	spf=pass smtp.mailfrom=paul-moore.com;
-	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=BofJRfem;
-	arc=fail smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.153
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796580259;
+	b=AgPppe71gjh8p9IdfqSNcYdyGL0TA/6MrSPR1icsdFXQHx8N7OpvfmXUFSdRdBJc2LdI
+	 JrZ7VfcRkLaKFSXSLd5BRpdCZ+IIdVqio2Z+eK5OQztRDrLrJu/20HOMOMXnR3VFrjiAO
+	 mTkHgTzzghfuevkej5qMWPuhwvOpppdmOAboQLb8w/utp4EI+F8OsTfidyD3nzvfynP0U
+	 fuP3qCq1lhOUMCDnxXO9RrQ6HUwJiEC3fi+XEv+iXQ8aMFb0Feq31HRiIJHt0tt/HTVIM
+	 ch2NQUXuRTRiefGolamEnHeBEWngrZ/bTel/n4F/iYbrVloWTBukCyZRyJLZy7KRK4Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796580259;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
+	 References:In-Reply-To;
+	bh=0X2QsN0Xv73eUYNwfHbTbkihAsvCIioW00Eyzkhx0Ec=;
+	b=c8qTYw6yAKIAm+wFjUHWB8A9ZpMen80gaxlJ3rqNYzoAdhO/ObLH39q3NCo1IdCH+cwr
+	 6HoZpSG3vxlKoFr5WJ8MaUbt9HGZHrZhD07EMYJHbCl9WSZsCYbFTbnrjcXYJ5d4AWXgi
+	 fIuEIqQnEs+KGHhsocLkIpIJShdFyPknlTcDizwO1Gq2WIw8iGFPTc5KetAgUVNWfMszl
+	 XoPtR3YrN87tECAS+9VffPM77ZQmnsnLbRzkRnu62LjT6xfUao7U/WxAR3KDLueftnuJy
+	 p0T9TLuebjEV3mFaIjuzS/gwp2bi4yja5pARcJ3gZwXi9SKvoFeBvgSzopnp35+zv6g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cepl.eu;
+	spf=pass smtp.mailfrom=cepl.eu;
+	dkim=pass header.d=cepl.eu header.i=@cepl.eu header.a=rsa-sha256 header.s=fm3 header.b=njoYmCM+;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=pPowxK5s;
+	arc=none smtp.remote-ip=202.12.124.153
+Received: from fhigh-b2-smtp.messagingengine.com (fhigh-b2-smtp.messagingengine.com [202.12.124.153])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 849CB606A31F
-	for <selinux@vger.kernel.org>; Sun,  6 Dec 2026 14:29:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 849CB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A9F1606A31F
+	for <selinux@vger.kernel.org>; Sun,  6 Dec 2026 18:04:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A9F1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cepl.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cepl.eu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=BofJRfem
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f0414c1062so14456445ad.2
-        for <selinux@vger.kernel.org>; Sun, 06 Dec 2026 06:29:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796567350; cv=none;
-        d=google.com; s=arc-20260327;
-        b=dh2BJ7mqAXy7PxyDsDi9XgHVU30jKUyMCfYjUxvj//W0894U5aLv0+Owivs6nAjy6m
-         ZGhu+VHJFzCUCtVAv1d6z2gmXaric+HCnztr3ITys/Mqux2WuSLtq0HJ5yuzpNSsPjXK
-         63xeOGjJfwuYIw6ifMZ6Fc9EVKH1H6zW53VQp5M5HET6xCl1cgb5qznp+n79CeaNwl1v
-         pTBdGVqdceiP9W70sWTm9pOf8xgnTA/qgFhhBV7jvq7bhBoR8ZAZtiFhJNEdlx6wrurZ
-         SYPRnxDAoFOcr84qc6cv+rjhTyqDQBqp8X4U93C6xjtgZAR0O13tJQ4wzuVlLxsHmihS
-         rw8A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=xMz7oTUjrI4/wN4z+Dm2VEYaQHwLBAo1moOYBqejh70=;
-        fh=NsXlplfOBDbMKrzGn9PirwzwEMVmHT28DncFVLgOUCI=;
-        b=HwZow4/KVCNfOF0CjhtTA5kk6Km3E7TObMqnuiuDinLqx2A95lY/3H1GGDG8VSDdgv
-         6kX16mxlk9+Oa5kJ7kBNe7c9NFwn6G0xb5D4629a7ER8+GzDI9c51oBm6TgkcZxlTZo2
-         sDYw89jlxQAJKCeFv3IML5o96jXBXNTpI1KxIH4jm0SXg8sxd09/Sz3WImVyS/uFKv5/
-         rSIksww9ao7JiTkMWcJ+8dwb8bMNOQOfw2As/VWb0vKeCA1eBWPHXTHxZWfagskib20v
-         ovxcxGG83KKIgZcTrLzsqgnAaydl1JX6GcSV4k6SEk1RFMZKf/7wKdvFAnILZMVwBimG
-         aBSw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1796567350; x=1797172150; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=xMz7oTUjrI4/wN4z+Dm2VEYaQHwLBAo1moOYBqejh70=;
-        b=BofJRfem2gw50pghIORXAANQoFyYcgnwUtROmV0IFF5dn673lN9MSne8dyGdhdXAUH
-         r3RTYBHnC2N0nlq34XDklJhTCOY6ub3E0ft1QWwnDWal8mCTD4Qg9F1Uo2Z22mkhZNts
-         KI3RuzwXSZYbkuMhTLWXufIIdznEm8xdxb1Yj04laYxQv+Ydpxc7j+BWNUzWH9JbCqKI
-         3kWKo+KHmuDpKw9PCiInYWqX2YqjcDvGm7MuYaHZCrhWFm6Np/6aHQDWyOkrnQm9uKMX
-         ZtWo+P5IwadxSb8jehLEkIthLqfOtI1gNxw0GGhTIhpb81xcH0F+2NFseqZmxOES3i5o
-         7fnw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796567350; x=1797172150;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xMz7oTUjrI4/wN4z+Dm2VEYaQHwLBAo1moOYBqejh70=;
-        b=FzeKIpDsj8wr+otApBM8aibBFO8nxkjZxeqVHnFrsqGOk0CLsC/spkfsgXI2CJvToM
-         AA+upb1aFBheqrOefbUIV4Ooem2FsT1oD+EMHGDOvuWpDyM23ZNwUuU8Qf8Kg0VBljia
-         PDzs1kGHjPbF6Ux48WBLL3OWli4UnSibGBaK5jZzFr7UDcgKPj/S9TqwcjRxwIzgS7yB
-         p3gML1Aw3LPom98886k/GRu32D0cftJlQ8qlQWNvB2mF4yAey32sZ5SQZ+9LXvPmNfhG
-         z7KjtpjwGVwsxYIXw2IZRyVWMiYzL4ztP9xoBOM8nA6f3rn7lBbi1wGSCNzqI2nu63w/
-         7vPw==
-X-Forwarded-Encrypted: i=1; AL+hErFDsrZkEZ41BBjw0GxLyFKPWSgE7T+vz9WnnVJACjecIaqxq5VnLZMhxUY1ykTu3BthBU+is42K@vger.kernel.org
-X-Gm-Message-State: AB4q+uGM8HainkQeltDKwyzoiEDqhbqAZZdnmWeZ6Kyyr91nsUhZZCVd
-	qqdb9BUQOivKkVW2AxlJf4Kbodj2Nhs/VovjWlVNPWaGxGZctU2sv7D07Cu6nktRxZtSJxRx56W
-	g1rAXCxR/Bi1gXabc7z6ekoXNFj9righmsPL/aihk
-X-Gm-Gg: AZFdTZes0G0+rc6eTLuLbw6JA9axm9QaFjKcqDP7Y2P/JLdCfT+oPxA2L/4eepVe7t6
-	iyyfhZzHOpnxIXA2inGh5XRdirl+RERcTjPbZ9DQT+dmIug36YbcD3RJCoCW5OUsi5nqvxnEf9N
-	Tu7pLexlyAXmVHlcQCBwxdOCgv6hFsL7iU92MjnFZGgK11PSGJtCaR0Hopez9/NypwTr8EBuc5g
-	Gw3ZI9JvpW1XDRg0jQUFvOOV+pcUYBLAsTXkr45JUNvZ7lWS7mc8NyTBcPgHpHtaA+QCT7ZaKCx
-	MG7ogI6kPHUoou45Gy6FSwzZWADTcTMaf3x9X66PLdC4m07HWKYG/SrmzUVMU7fOb3D1n+I+K1F
-	czf1UVElXHkpeOa7r1j0uqHOuKB65jQH6uIs3+N5boORiLOXC8vxh5kJR4i6KN5EU0It6GA==
-X-Received: by 2002:a17:902:ce10:b0:2df:9556:6848 with SMTP id
- d9443c01a7336-2f1ba008766mr68037535ad.4.1796567349843; Sun, 06 Dec 2026
- 06:29:09 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=cepl.eu header.i=@cepl.eu header.a=rsa-sha256 header.s=fm3 header.b=njoYmCM+;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=pPowxK5s
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 5926A7A0142
+	for <selinux@vger.kernel.org>; Sun,  6 Dec 2026 13:04:16 -0500 (EST)
+Received: from ams-imap-15 ([10.64.2.35])
+  by ams-compute-02.internal (MEProxy); Sun, 06 Dec 2026 13:04:16 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cepl.eu; h=cc:cc
+	:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm3; t=1796580254; x=1796666654; bh=0X2QsN0Xv7
+	3eUYNwfHbTbkihAsvCIioW00Eyzkhx0Ec=; b=njoYmCM+F3nz0oAbljjFCCmnDO
+	6syXn2sj1CgmiUEFiBG6RFwP5NgNshCKSvNxkH4hZi4ZEl78kQwx/0NYZWJIp5NO
+	miF8sPMZxFySX9h533Pucr0iZGwUdv7/YBCUkqJHlEdzCalqNh7pGColDwAf6+lv
+	MwRBhLltP25zraL6/dgqlLpuuIuRIa3eRYV3kxA2DRXQq4dzTrghwwayrHR0eqrl
+	kZ58Kf0G5jOtWE3bZichLuHodK2TkRWJ1OyTOEZWsjwqj2p68w4lEknViKsZ1G8f
+	awaM5sHACxe86Fvg18/6s+ZcEX/5Gom2kZYXByP+oOXgtQbhxrrCLk5qm7Xw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796580254; x=1796666654; bh=0X2QsN0Xv73eUYNwfHbTbkihAsvCIioW00E
+	yzkhx0Ec=; b=pPowxK5s+Qch8W8j/NPW0XSAZ4cdRKUrWh7IJV1Rntbnp3gxwgX
+	XY/2FfFlFaNW8mXQGXuDFEX3gYJfwKaqZcqp5ThlJHtmNbjUDamqbfBM8SOjZdzf
+	gE21I3ivunk5YJiKMIqUmvH3zZLIHQay8nLhcORGQ05j29tScuXirksvrVj7nYMT
+	X0K+7i0pQdX77xFRGKYBn2OzK09+E68gYm94HIR747SkbrpQAGeEWlxyD/8b7Vuf
+	3aQzTIF4yafSBjgP3OGqQ0Un/rGzxHz9zFDYsLdq8gpiuDaXvnJ7WSSiVEZhqPcj
+	pxIMJbVDsIPVBc2yumSFz5WeYqrR/Liwt6w==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=cepl.eu a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796580254; d=cepl.eu;
+	mf=PG1jZXBsQGNlcGwuZXU+;
+	rt=PHNlbGludXhAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm3:rsa-sha256:NnpfhTbbIRgi5ZINOMxcKSTAYBzmvOt4RyKLJuN/EAxZxfd
+	G1n4O/QxQpq4MLTk/ez2SVqXkIh4ZoHLE3Xc3tH7/F12KV2eqGhZBBybRqDtJy2E
+	OCf57wlBWbgJeaO7RoeplohpAozAvwWrKd5YJQ7SUgexXkMMmd8OqcqdU0o0rsfz
+	DQuPBO1o+Uem46pll0/jjiO+treodeth5E+2RMpUMQhEPH0ApvGGC5rFmAHxIkPN
+	1rTek3GhRuGxv/r/8bXF1eSgtkge0aBIoCaz+WGJZGDKBLPYF9keyBBN8gYbPNfI
+	OORNgd61dVjlKIXhV6TTkjhZHb6hMJGxGruz1Sw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:P90K8Qfbi4Zy1gMKeS7pVE7GURnMTQ/Xaj5w7xaaqRk=:9tnhFKPbeGU2y1xvfgAm4fqqnVevnjd2e0a59NzC2kc=;
+X-ME-Sender: <xms:nKMVazvXVvFz8eot3cA8XJjctC1ryVz9SVTz1S8JaVTJz5ITOO-Q1A>
+    <xme:nKMVa_R5Szf_-Epq94y_mLe-aqvAr4br4Jk-a0537Tl_3T8LB_jfafE5Afk_8mZZM
+    uYWHqaiiHwnVymXRO3c0B51YhliG0iQ4xd0NVc_XtRfdwk-AND6FkE>
+X-ME-Proxy-Cause: dmFkZTE9tuS+jxkRe/fKdiQRYrxSPa2QnNdK0/n9IGRAHXvdC/suyq39RlnwLyvY5pYOqh
+    bewr3Aea/qW5BEHBL72Po+1s/PW+J7HiO0eEby/mUjLflf16baew1ug2YrirWAZvGt6MWg
+    2iVnDxPRs8R0ZyFGP5CYV8NBWghhdwYaquXvr8wzIew2m6WBs5dL3EgcT4UApbptt/ipyA
+    GTU9zz4KztE1S5dVhAhwE30ITP6YQ1wf3H6KqYHonJD70fyAtTJ0uDz/0DS9uRR3mt2c3O
+    ugn+A328S9bJUA7F/vMNESE3ojcj/7EbLv16faDyDEvAxDZhSstDy/BurG3OZFnMyHIFgh
+    l3QOV2/mptE4/5thq4bmUBkg6beLkOOU8NaW7l6ecye7gmsmifF97RwKBry5ebZlOMgSOx
+    EckDUNylKzAYR/KsYAUs+WGKZmDl624/5hTiHRx9dymVMk9wJM/MgK/A4CpW2p8KRtc7A4
+    n4GqadywzrqOpKITtwoATN4aFyDBjMc3ydwDz6a7kt9vNMgondWhXwXPslFxBUlErAyLmD
+    WtjuNuz+cWfTn0NS8Bxf/geGkdLKn8aX8zl7RIOJOK94h2MCgppAvMYVDCzeLAjKlYbaNH
+    Q09NhMiM2RZWhW5Jvg/oLeTidLXNRAB1mXmbno7sjTZpKD9yQeIo3Boa0MiA
+X-ME-Proxy: <xmx:naMVayaDwZZOwUk-Dn1JFxQeY5YOweCZDO0iYPpSQS_RFvwlLTOylg>
+    <xmx:naMVazVEGw_rVusN1_OUNAoPwwzTbcZYjbjk-25fysJwLTgC17nKgg>
+    <xmx:naMVa0gmhq4hRSASPDIps6vh1zUrTjdpAeyxOgf0SK2xO9KFXlH7fQ>
+    <xmx:naMVaxXoei1-7liJL_kKOSJjiQ24LL80yNHxiYTOgxMIrUhmOaA8Qw>
+    <xmx:nqMVa0CzDe9BeaQmE7tle3hw42h1AhyivszCbdHWWwIow8pziYB6g94T>
+Feedback-ID: i8c5e488c:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id CBE4A22C009D; Sun,  6 Dec 2026 13:04:12 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -103,122 +112,130 @@ List-Subscribe: <mailto:selinux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <CAHC9VhSDYwekbzzZB3LwQG=hVVX0-wfFg0i2n2Y_MuyAtv7OWA@mail.gmail.com>
- <20261204163412.988198-1-luca.boccassi@gmail.com> <axNi4aU78yaigWx-@google.com>
- <DNCELO8NT5RN.PNBJWTFAIKO@gmail.com> <20261205-wimpel-mitmachen-wachsen-c767aabe9f96@brauner>
-In-Reply-To: <20261205-wimpel-mitmachen-wachsen-c767aabe9f96@brauner>
-From: Paul Moore <paul@paul-moore.com>
-Date: Sun, 6 Dec 2026 09:28:57 -0500
-X-Gm-Features: Aa3M54qeG4eAikzVRsXHz-1MfHY0BtZPOHIZ91KlLXtOkBgiy2JtONfcz35I5f0
-Message-ID: <CAHC9VhSzO7e16yPdEVRP20ZcJ08zy9v=YJeV0L5ypT4Hf4On1w@mail.gmail.com>
-Subject: Re: [PATCH v2 bpf-next 0/4] af_unix: Allow BPF LSM to filter
- SCM_RIGHTS at sendmsg()
-To: Christian Brauner <brauner@kernel.org>
-Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
-	luca.boccassi@gmail.com, andrii@kernel.org, bpf@vger.kernel.org, 
-	casey@schaufler-ca.com, daniel@iogearbox.net, eddyz87@gmail.com, 
-	gnoack@google.com, haoluo@google.com, jmorris@namei.org, 
-	john.fastabend@gmail.com, jolsa@kernel.org, kpsingh@kernel.org, 
-	kuni1840@gmail.com, linux-security-module@vger.kernel.org, 
-	martin.lau@linux.dev, memxor@gmail.com, mic@digikod.net, 
-	netdev@vger.kernel.org, omosnace@redhat.com, sdf@fomichev.me, 
-	selinux@vger.kernel.org, serge@hallyn.com, song@kernel.org, 
-	stephen.smalley.work@gmail.com, yonghong.song@linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=7fea5a88e76aa4c90add6e52d10785f3d5802d3ebac0f6af3846c5638165;
+ micalg=pgp-sha1; protocol="application/pgp-signature"
+Date: Sun, 06 Dec 2026 19:04:12 +0100
+Message-Id: <DNDUJQ1H6FKX.1SHY4QW6XIQGE@cepl.eu>
+Cc: <selinux@vger.kernel.org>
+Subject: Re: alternative to audit2* and semanage without Python?
+From: =?utf-8?q?Mat=C4=9Bj_Cepl?= <mcepl@cepl.eu>
+To: "Stephen Smalley" <stephen.smalley.work@gmail.com>
+X-Mailer: aerc 0.22.0
+References: <DNC591KC2LXD.29NDLC15TCZKL@cepl.eu>
+ <CAEjxPJ7+C6Bz4mMno0fVk86VC2464go_-gvhR9V87owfk5begw@mail.gmail.com>
+ <CAEjxPJ7A43QwEU+cZGuDZUonW-3yEj1F1JH8uzxAXe=QSMgF-w@mail.gmail.com>
+In-Reply-To: <CAEjxPJ7A43QwEU+cZGuDZUonW-3yEj1F1JH8uzxAXe=QSMgF-w@mail.gmail.com>
+
+--7fea5a88e76aa4c90add6e52d10785f3d5802d3ebac0f6af3846c5638165
+Content-Type: multipart/mixed;
+ boundary=3e71fd85dc200bd77b592991632f8978d0250ff101ec940ac2abcc99edcb
+
+--3e71fd85dc200bd77b592991632f8978d0250ff101ec940ac2abcc99edcb
+Content-Type: multipart/alternative;
+ boundary=47285d6df8aa0a3cbeb827f7aece2526ea4649d2fb454fabf9cd56be0db9
+
+--47285d6df8aa0a3cbeb827f7aece2526ea4649d2fb454fabf9cd56be0db9
 Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
 
-On Sat, Dec 5, 2026 at 6:42=E2=80=AFPM Christian Brauner <brauner@kernel.or=
-g> wrote:
-> On Sat, Dec 05, 2026 at 01:21:47AM +0000, Alexei Starovoitov wrote:
-> > On Fri, Dec 04, 2026 at 05:07 PM Kuniyuki Iwashima <kuniyu@google.com> =
-wrote:
-> > > What has been changed then ?  Any context ?
->
-> What I objected to last year was that
->
-> a) only having lsm support wasn't good enough. We also needed to be able
->    to turn this off completely without it.
-> b) fds cannot magically disappear or the fd list cut short as this
->    messes up the order. With -EBADF in the slot, an opt-in and a flag
->    the order is fine and it's transparent.
->
-> > bpf lsm can do a part of this filtering already:
-> >
-> >   hook                 runs in  socket types      limit
-> >   -------------------  -------  ----------------  ---------------------=
----
-> >   socket_sock_rcv_skb  sendmsg  dgram, seqpacket  silent drop of the sk=
-b
-> >   file_receive         recvmsg  all               final fput() in recei=
-ver
-> >
-> > unix_dgram_sendmsg() calls sk_filter() after unix_scm_to_skb().
-> > So socket_sock_rcv_skb sees the receiver and UNIXCB(skb).fp.
-> > unix_stream_sendmsg() has no such hook.
->
-> We woulde us it in at a bunch of cases. Two immediate ones that we
-> already tried writing:
->
-> (1) System services that have to accept fds from unprivileged peers
->     but must never end up holding certain types of files. FUSE files are
->     an obvious example but there's an a lot more.
->
->     SO_PASSRIGHTS doesn't help because we need ot receive some fds.
->     Filtering in recvmsg() doesn't help either because by then the
->     receiver may hold the last reference and has to put it.
->
-> (2) Request filtering. A service is sent sockets or pidfds with xattrs
->     set on them and wants to reject the ones for requests it doesn't
->     want to handle based on those xattrs (they can be read locklessly).
->
-> sk_filter() is a good place:
->
-> * we're in the sender's context
-> * we know the receiver
-> * the files haven't been queued yet
->
-> The crucial part for is that a file we reject is dropped right there and
-> never makes it to the receiver otherwise the receiver will be
-> responsible for cleaning it up which can be abused for a targeted DOS.
->
-> So file_receive() doesn't work for this. socket_sock_rcv_skb throws out
-> the whole skb so it doesn't work either. We need to be able to filter
-> for fds we expect and want.
->
-> The receive side has most of the pieces already since we did a lot of
-> work in that area in 2025. Ever since SO_RIGHTS_NOTRUNC a file that an
-> LSM denies in recvmsg() keeps its slot and gets the errno instead of
-> truncating the array naturally preserving the order and thus allowing
-> very targeted drops while leaving the array itself alone.
->
-> So what we need is:
->
-> * a per-file verdict in sendmsg() for all socket types, after
->   unix_scm_to_skb() and before scm_stat_add():
->   - unix_dgram_sendmsg() next to sk_filter()
->   - unix_stream_sendmsg() and queue_oob() for the skb carrying the fds
->
-> * the file needs to be dropped right in sendmsg(). It can never show up
->   in the receive queue, the inflight accounting of the gc graph
->
-> * recvmsg() puts -EBADF into the dropped slots and raises a new MSG_*
->   flag so the receiver knows fds were dropped. It can't be MSG_CTRUNC as
->   that will result in an abort in userspace.
->
-> * receivers without SO_RIGHTS_NOTRUNC don't expect holes, so for them a
->   drop fails sendmsg() with EPERM like SO_PASSRIGHTS does
->
-> Given that last time there was opposition to the idea of letting lsms
-> modify data there's no need to pursue an lsm implementation.
+On Fri Dec 4, 2026 at 7:47 PM CET, Stephen Smalley wrote:
+> I also wouldn't be opposed to upstreaming a Go or other
+> compiled-language version of semanage and perhaps audit2allow.
 
-While removing a portion of the data passed, e.g. dropping a passed
-file descriptor, isn't something we want to support in the LSM layer,
-but reassigning a file descriptor to a null/dummy/EBADF/etc. file
-based on a security configuration is reasonable for a LSM and
-something at least two of the LSMs do today; albeit not quite as
-needed/described above, but I see no reason why that couldn't be
-added.
+The first draft, which requires more testing
+and analysis before I post it, is on
+https://github.com/openSUSE-Python/selinux/tree/go_rewrite
 
+So, far I have tested only `semanage fscontext` and it seems to
+work just fine.
+
+Mat=C4=9Bj
 --=20
-paul-moore.com
+http://matej.ceplovi.cz/blog/, @mcepl@en.osm.town
+GPG Finger: 3C76 A027 CA45 AD70 98B5  BC1D 7920 5802 880B C9D8
+=20
+For a successful technology, reality must take precedence over
+public relations, for nature cannot be fooled.
+    -- R. P. Feynman=E2=80=99s concluding sentence
+       in his appendix to the Challenger Report
+
+
+--47285d6df8aa0a3cbeb827f7aece2526ea4649d2fb454fabf9cd56be0db9--
+
+--3e71fd85dc200bd77b592991632f8978d0250ff101ec940ac2abcc99edcb
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename=E09FEF25D96484AC.asc
+Content-Type: application/pgp-keys; charset=UTF-8
+
+LS0tLS1CRUdJTiBQR1AgUFVCTElDIEtFWSBCTE9DSy0tLS0tCgptUUdpQkQyZzVUMFJCQUNaZG5H
+LzlUNEpTMm1seHNIZUZiZXgxS1d3ZUtQdVlUcG5idThGZTdyTllNV1ovQUtjCjlWbStSdW9WRXJt
+NEhHc2IwcEw1WlBubmNBK204MFc4RXpRbTJyczhQRDJtSE5zVWhET0duayswZm0rMjVXU1UKNllM
+emQ4bHR0eFBpYTc1QTVPcUJFQW1KbHlKVVNtb1dLakFLL3ExVGo1SFczKy83WHFXWVlDSnpBd0Nn
+alIyRAppcnc4UVA4R0NvVVVYeGVOcElPVHF6TUQvajY2VlRsbityeFlUMTJVNGp4TGxzT3M1WTBM
+VlFmVWJwREZFWXk5Cm1rV1g4aU5UVVpzeCttNnVoeWxhbW0zRWtOL2RXMGIyc1E0RDNvY1pla3Jp
+TFBEUi9YMFAxWFBVZGN5MjhhNm8KV1pvVkFLTjI2WCtQd3hTcTNKQ2lRRUpnUEplS3hpTGlFeGgz
+bERpdE55QVMwV1VEL3hRT3FyeUVGYjlrc0d4TApSOVVDQS85V1VRTXdnUXZFVWh1VkI3cVNuUkVv
+MytrczM0S2x0cDcxdVVqdU1qTGszeWtTcHR5bjhvVitYWmd4CnJ4UEFEK1dPSm41MXlGeGJvK09Q
+TmRINndHMlphWEZqNDdyWDZHUTlXNndJN0swUWhkeVFUcHM4S05sc0p1RFEKcHo3WE1FOThvYjhT
+c3pzdmtQUG0vZ1gwb1dkT0lxSGlwSG5NbEw2ODRqUkhDV0hWanJRZFRXRjBaV29nUTJWdwpiQ0E4
+YldGMFpXcEFZMlZ3Ykc5MmFTNWplajZJWUFRVEVRSUFJQUllQVFJWGdBSVpBUVVDUlNvV0FnWUxD
+UWdICkF3SUVGUUlJQXdRV0FnTUJBQW9KRU9DZjd5WFpaSVNzcjVzQW9JQXFzTmNzMVNsOWpybXF2
+N3ZKekw0UUc2OFYKQUo5KzMwTm1CQ2xRd3BtcW5BMjZuQ2E0K1dTNWFiUWJUV0YwWldvZ1EyVndi
+Q0E4WTJWd2JDNXRRRzVsZFM1bApaSFUraUdBRUV4RUNBQ0FDR3dNQ0hnRUNGNEFGQWtVcUZna0dD
+d2tJQndNQ0JCVUNDQU1FRmdJREFRQUtDUkRnCm4rOGwyV1NFckFVTEFKb0M4eXJwdE9nb29KT3pM
+em1MeERjMW16ZUdEQUNkRkJ3Wmx2RmNqMVQyZG1DUk5kbjUKY0VyUnlCZTBHMDFoZE1TYmFpQkRa
+WEJzSUR4dFkyVndiRUJqWlhCc0xtVjFQb2hpQkJNUkFnQWlCUUpRaXhwdwpBaHNEQmdzSkNBY0RB
+Z1lWQ0FJSkNnc0VGZ0lEQVFJZUFRSVhnQUFLQ1JEZ24rOGwyV1NFckJNWUFKOWVRRXBpCmJMNlZt
+N3NVT2h1cHhEL1VzSGlXbFFDZEhZaStVTnB6QzFtS1l0RFNXYTFvY2ZPMVE3NjBIRTFoZEdWcUlF
+TmwKY0d3Z1BHTmxjR3h0UUhObGVtNWhiUzVqZWo2SVlBUVRFUUlBSUFJYkF3SWVBUUlYZ0FVQ1JT
+b1dDUVlMQ1FnSApBd0lFRlFJSUF3UVdBZ01CQUFvSkVPQ2Y3eVhaWklTc1AxNEFuaTZVODdoU1VY
+RFUrM1pUYURSWEl3YXNUdHRsCkFKMFFXaGpTbWFKVGRra3BmcW1SQjliUmk5cEFRYlFmVFdGMHhK
+dHFJRU5sY0d3Z1BHTmxjR3hBYzNWeVptSmwKYzNRdWJtVjBQb2hnQkJNUkFnQWdBaHNEQWg0QkFo
+ZUFCUUpGS2hZSkJnc0pDQWNEQWdRVkFnZ0RCQllDQXdFQQpDZ2tRNEovdkpkbGtoS3dCQndDYkJP
+b1RZNTJoWWVLbkt1VS91UmpPVHNVTWczSUFualRUclhZSEQ0OXh5THM4ClQvVnBzdWs2WlAvaHRD
+Rk5ZWFJsYWlCRFpYQnNJRHh0WVhSbGFpNWpaWEJzUUdkdFlXbHNMbU52YlQ2SVlBUVQKRVFJQUlB
+SWJBd0llQVFJWGdBVUNSU29XQ1FZTENRZ0hBd0lFRlFJSUF3UVdBZ01CQUFvSkVPQ2Y3eVhaWklT
+cwpraTBBbjBHdzFNalpKQVR0VnExMVN1MG1qZDNyRFFDaEFKMGVlUEUwYW1Td1lWR1NwU05iMjY0
+K1hqVW90clFzClRXRjBaV29nUTJWd2JDQW9VbVZrU0dGMElFTjZaV05vS1NBOGJXTmxjR3hBY21W
+a2FHRjBMbU52YlQ2SVlBUVQKRVFJQUlBVUNSU3ljaXdJYkF3WUxDUWdIQXdJRUZRSUlBd1FXQWdN
+QkFoNEJBaGVBQUFvSkVPQ2Y3eVhaWklTcwpieVFBbmlxdzFQWDI0QmxiQkQyMnpOcVl3emZJUERo
+d0FKNG0vM3l0dUp6c2Z4ckVhYzF0U29FYjIrSDl2clE1ClRXRjBaV29nUTJWd2JDQThZMlZ3YkMx
+YVR6UkdNRXR1YlVORVNHc3hkVTFLVTBKclVXMVJRSEIxWW14cFl5NW4KYldGdVpTNXZjbWMraUdB
+RUV4RUNBQ0FDR3dNQ0hnRUNGNEFGQWtVcUZna0dDd2tJQndNQ0JCVUNDQU1FRmdJRApBUUFLQ1JE
+Z24rOGwyV1NFckFuOUFKOWJPME5VcUxuTURUQ2NjaHRWeks2eUVPTGtDZ0NmWHdrdHkxdUVBelFJ
+CjVrdDlHZWM4eVFweERsaTBHazFoZEdWcUlFTmxjR3dnUEcxalpYQnNRSE4xYzJVdVpHVStpR01F
+RXhFQ0FDTUYKQWxyNjVDc0NHd01IQ3drSUJ3TUNBUVlWQ0FJSkNnc0VGZ0lEQVFJZUFRSVhnQUFL
+Q1JEZ24rOGwyV1NFckhqTwpBSjQ3eUY5U1RYL0VzNHFzSlBqVzk2MUhlOUgzYmdDZEVzak9ndDdj
+ekU4N0d5MEQxS1hXV05UZFR0VzBHMDFoCmRHVnFJRU5sY0d3Z1BHMWpaWEJzUUhOMWMyVXVZMjl0
+UG9oakJCTVJBZ0FqQlFKYSt1US9BaHNEQndzSkNBY0QKQWdFR0ZRZ0NDUW9MQkJZQ0F3RUNIZ0VD
+RjRBQUNna1E0Si92SmRsa2hLd3NRUUNkR21HWFc3M082UTNUQjBWMAp4UDl5THdNakR0RUFuaktX
+RFc4UEtPOTBueDhJa1BvZHhyMW5DdkpidEJwTllYUmxhaUJEWlhCc0lEeHRZMlZ3CmJFQnpkWE5s
+TG1ONlBvaGpCQk1SQWdBakJRSmErdVJQQWhzREJ3c0pDQWNEQWdFR0ZRZ0NDUW9MQkJZQ0F3RUMK
+SGdFQ0Y0QUFDZ2tRNEovdkpkbGtoS3lLdFFDZEhEcG9sSGcvMXFEYXcvNENReVV6QWZOdkhrMEFu
+aUVZTDZCRgpyZHlvbmhnUWYvWlh6WGpuS3pTZXVRRU5CRDJnNVVFUUJBQ2Z4b3oybm16R0p6NnVl
+S0hrVGVYY1Fadks0V3pLClROL3VKSmhFbVN1UW1PS3ltYklrR0w2dkJRYitXNEt4dkxsMmxBYk5s
+ZklnTEdETENzMVlBd2ZTcEo0dlM0bXQKbGlQZ0EyT3RaNWoxV1NPcXB4ZWRRUEdWYmE1Z1ZvN0hO
+U09NVXRaS1R6N1ZzQ3ZSOTR2MDVjb21oTzFHb2s3NQpaeEh0WXlWSHVrNVY4d0FEQlFQL2Z0K1c0
+RjB0Y2N3c2x6ejhPL2M5L01qOEtaRFltZk15TmI3aWVsVDJXZVEzCmlGRjlBeE1UNk92T3hBUWJE
+SnZ1cmZLZVlseWRjWExzNmN5NGxLY2UxaEZhSjRpK01PRkxWVjFablpERENoUlAKcFE2S3JSQ0hM
+YittTFkrU1lEMzdPN3Awc3BRQSs5Z3NFRS90bW4rNXNXN0xFOGhxU09vUFZkZjdZNXlVRGo2SQpS
+Z1FZRVFJQUJnVUNQYURsUVFBS0NSRGduKzhsMldTRXJFVVNBSjQyVDFsLzJURnlrYlVMQnFxQXRu
+YkM2a1IwCnd3Q2RFblJsQ0dsdm5PNzhSMEZnS1hsdDNSeXpHdUU9Cj1zeG9XCi0tLS0tRU5EIFBH
+UCBQVUJMSUMgS0VZIEJMT0NLLS0tLS0K
+--3e71fd85dc200bd77b592991632f8978d0250ff101ec940ac2abcc99edcb--
+
+--7fea5a88e76aa4c90add6e52d10785f3d5802d3ebac0f6af3846c5638165
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iIgEABECAEgWIQSJ70vGKIq/QxurJcPgn+8l2WSErAUCaxWjnBsUgAAAAAAEAA5t
+YW51MiwyLjUrMS4xMiwyLDIOHG1jZXBsQGNlcGwuZXUACgkQ4J/vJdlkhKzeSQCf
+XICF/daT6i+43KpeHgQX2PqcrOIAnRhrrgcCtk0ftN2tV9SBSHTFjbti
+=1Lyx
+-----END PGP SIGNATURE-----
+
+--7fea5a88e76aa4c90add6e52d10785f3d5802d3ebac0f6af3846c5638165--
