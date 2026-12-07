@@ -1,100 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796660387;
-	b=DA4giuvJcjDk8Jzn3cGGHSGM9JZov86QovoIJpCN3gK0woUiKzpipZpgXDq/XvVrP/CA
-	 mVi2CUsd8P7EKS5lDz0Lo88SvU21eM2ZH/bVC/GroyYjcLOxKtNZCxHqW6aZHF+KvknLb
-	 E+6M4R4THaOd9c3wFSaVdu9ZAHNKbExmiILUvK3RnAqVKQJEtFdxH5fTYowvFyjhiL1Od
-	 COBuxTM/JxOWeIkVBz+wuo3KSgG2g86KTUxXGrPw/9fNR0e80jQwrluV6CNmCx4bBihMA
-	 PGPqgv4CEWZh4EYhoH4NO3Uquvng9XL28aUBkjEFcA7r9ztN+/zppv5mJ3xc2tiwPZQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660387;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=O1O3GOPpD2Mn3KCcPJWcHCNZdrxlWj7s71kdi8KQdiA=;
-	b=Eud1IBd0yEbHoJAJG1CTPlaT+i5dtWm6777YKHfjy30asHetgtoPi0/pCXZ3OWYmX6QW
-	 73s8rW7R7f5DMGhnGXvCq30q+F/OXJqqoYpC8Mv2TTu9YPCyiKUDJZG4LJqwPeYG/5Exu
-	 t4b2Er/T7yXsaD/EoQhcxqoX8y5H80pZ8o+NlYOuVQHmSXyR3WzfCuH9Y0A7ZeDxAFnWb
-	 b7pgalGcRIw4FiLXbY9E5TsHem0gu57JwSN9EhEPbIPi6CpVhkCByKx3lGToEjDksrC78
-	 37gGsvlWYkxIzVuy0aLlO1L0DE4lOXV1Ee4ZYXb6C55wqyDpQMkP3j2mGItEsqjhS1Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="RzbYP/Bw";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
-Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796661352;
+	b=4cl07dXtHFDe+GbCadIVx/FWTmPfcHNPivHFeei7ZlziL191CiHb5fxGuDtbUyudRLhF
+	 OnS9wQs5927efl6jj+cvXqEpjKzCCGQekoedIVdudKp/g2Mb5T2cXHd7EiifG+eq05K1W
+	 ow2eCKuOGvXoJ1NcB/xQrAgFXdWSXFiuWBx+DRHGnw+efbAlznIhjRYAq/IP0cCXLl3tD
+	 KDJOuPZx1CR8xbfXQYoYGQWMO0w+asgE/eqKht5zZbNCpdNq5UEbfD14Ez2neGdHEAMJq
+	 6hEd+NJ9gr9oaEkGc7uqpuzOLUinO+xdM6R6uuuQ8M6q/8eQ7lAkMDa0InxuFp6Ybiw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796661352;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=y2/UFUe2B0DMt+fsungZlc09sElAy1w6Q/KvoaffUlc=;
+	b=3YIZFRYl505j9aqXUZgAqpwIDlxPUn5XESTAVNB+WNoK8E6Nn+pLBGBFvLIlvvCiyFvZ
+	 NDgHlWzFXbfrUL27ZSt+LM3nfpRHm/H1uzJNwfWZ3HKw/aWxVjt2w0awybEyzBmYdHHKr
+	 mT4n9FH6p/r7ajXInfepADAmRWdIqwE3AlJFy+UIA+lY6wnWDofWWifnkbPGyZouiRMbi
+	 qIDE+T1mRKn1G2LOTLnVwp7DplUKP2rMJXD8ffShIGTPow3fMWg+9+hfVWAA74z8NNgvC
+	 u4YJHYPC693sOlyl8xmV7nRQJ3XNndWJTg5uQswbnmU90zoaGFyaG5znU8stiAATuWw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZUZH5VTD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4AF1606A31D
-	for <selinux@vger.kernel.org>; Mon,  7 Dec 2026 16:19:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4AF1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDAC4606A321;
+	Mon,  7 Dec 2026 16:35:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RzbYP/Bw
-Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-675617e81f9so3008348d50.3
-        for <selinux@vger.kernel.org>; Mon, 07 Dec 2026 08:19:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796660386; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hArFFaVGoi3OUEeZQDdDG2TjcbwJhNWso/1eu63X4/UAQ7g4ncEKLt+or9u463xp79
-         wVLd/dUa4vxJ38DudAoUFpVDWyAGVc5hA4Y+BzOE+Z6gLA+hxPmojsGRQOUHNtX7pUjs
-         wUMhzCYele3aip63A0suvd6qBd2VrKec93tLtsefY9dWwHzdRxRfpKpSDMPiuTomhDKF
-         d44OvIpMLA8OlBWvlItPyxP8aMOE2QO21RKyws7uPiwesg3cqRuRjfSe3ribKQuD17xD
-         7uRbWOhOmR+jCFSlvx4QTMQntgCorztm2c+QCazx5Fe/nv+ez1MJaccXezmS/U+HT6zn
-         nm4A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=O1O3GOPpD2Mn3KCcPJWcHCNZdrxlWj7s71kdi8KQdiA=;
-        fh=iL8rwutMMxTF4dZhTlkU/O2I7iBj9Ylp5mV3tV4+Lcw=;
-        b=f81KWqvTsmYUNtj6FlWxUbMjmeUTCilRNnV+dXtPVwwInJAsc6LSygmlysL+vvLqEr
-         9KGh95wXugTqN4zlqH40VM5/m1eEbT1fZLrvEqrbX2DHmtjFvP4QLBialfAOdLUr0Doa
-         EvE8IFaZMrLisXnr0UAdUVcaKyrpyCv6Hs565X+RtO6VgWYHNPiq/CBG/ykY28au+fU4
-         nSu1EvZma/Vnwm/CRecgVDjFR68Iz/A+FHYIPnjy8GqD2xxKLwI7k7WHbzwatdQfx/ae
-         arYKpLC/BuZxJPwwH27H0hGV3YSGgGIbyzYPYtSeEKtUKQUZSoJp3a+rXGbBXmNSLVuI
-         sfqQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796660386; x=1797265186; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=O1O3GOPpD2Mn3KCcPJWcHCNZdrxlWj7s71kdi8KQdiA=;
-        b=RzbYP/BwmsHDpjIyXPWsQ5oj7xgsddOaGD/eQBJw1LJO08ZPBHXIWQbiHvjf2SsuBq
-         YhtD9ibTEzMxiX51L94pIsY0SYFhMubT+pPleZIjHTC+2yL8uFv78vpS9H0NMZETjfoK
-         EjjYkVq76jpKcxcqrRIgMnvq0iupxigagz49Bb+lgS340UywMKbrX4dN9CjT4gTQgnWc
-         DJ5CQRWJR5Q8Akl7oRYIE8KDYHbjeCPNaIbU1I4gJJ2PSmywukHENUqv2YPSG4sjdbvf
-         3MxzJ9oerb2frZxwwWlWxSdrOKFCMcD57FerKPeX2yR741ycjIDVGSYY1FOkXA1HWxVD
-         jURg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796660386; x=1797265186;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=O1O3GOPpD2Mn3KCcPJWcHCNZdrxlWj7s71kdi8KQdiA=;
-        b=GpZFGUuZCS6SFZILkmg4vfSvNrWYoWgcVyNkeSFYb6PsaQ4EiM9ke+AwWKoRXz3GSl
-         QyQYRIhsz77MoiAEZ/iBXswFGP3QXlCFIVkKwXPd1gVlh8+ctttuz0M1FzTHV+Tr04Fw
-         YC5tLCyBANiFWkHwyVvF8Q/kgiFhDOvvGr2kyfJzbpzXJ+vvLS/mpib5jcq2HyUKNYrC
-         eA5x1K84PwuZXIfdneUhk1CSgBKFhKRe2EMQehM6uUFDNYdEw1PMA/L9pkTGQZlubKBA
-         bf3jRpKADv69tBpNyRh+mJkyBvhIaW/0P25X8PogiK/6e0//cvRdsKrxTL8IUii0+Ytm
-         A1XQ==
-X-Gm-Message-State: AB4q+uF387mQLpmu3BUP7TJt1ehuheYGHvorJ/+DWzyqDIrs3vN3TSAr
-	KVohJzXUrcHOdgVJnqjFs4oqbYnyjFd+mjr9KOSJAHrHyv+bI+B2Y2lcJMCFlwgrSuCyN5r9aWw
-	D0upg5KR1XBQLFzPsZmOFkBO8toTqAnVx1RCt
-X-Gm-Gg: AZFdTZeIkZErNIA/JGs1jXpjtb6xkgQPPddlNZgI2SYbOHptFv19aBzFUKbF1GqhHfK
-	1J5pGvTGzoZyVFYhoV4Dv1U/SN+rs98hzj3HIGcbOn6A0iwpaQrTiCXnLwmCV+5Ehy7D2Qjt1IZ
-	N78lAJThssvKF00+sleTRdp9c7kJCeb+uQQHrnfCFeMQUI1PGQhzR3nW/xW+vgs15lHKUmqawfd
-	FuHzDeoOocZiRLK/XEcnMQS+K8FYqhoxDbWi3LxObbM5a4ZJ4iOmc60sr2HY7HBj6+QsjHGFwq2
-	mGOgho0hRTC0vGbqmofp4tcWXLfPwuBm6w/S5Z5sNLMncn2dtZTycn58m8FA3gL9UklUR84h9YV
-	anwwI1ozFFBr8c2lxwUNrx1JaIQhDTidohSNLBXSwkYLb0+6ISr+qQlNEUAFI5DhK5Cdw7CUVlU
-	9+Yg75r8L6H1t8ZKfAJxhXvbQcJFLiHxI9OWQxbjPGH6hxIPRjKEm/S4X/Lg==
-X-Received: by 2002:a05:690e:4890:20b0:679:97d1:4378 with SMTP id
- 956f58d0204a3-67f6ec82440mr2812638d50.51.1796660385665; Mon, 07 Dec 2026
- 08:19:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZUZH5VTD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 387F51F00936;
+	Mon,  7 Dec 2026 16:35:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796661351;
+	bh=y2/UFUe2B0DMt+fsungZlc09sElAy1w6Q/KvoaffUlc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZUZH5VTDlaEA3Byb3+0qy/gu3H4bd1X1llDuubvz0rAxE5Z/fxlsabT3omZvkqvlZ
+	 YAaBEYh9NGrp9lg4hOtkyYcqU/+E4Pyu549rx746SM8qVFMZsMvjXraeoTDQlHJvO0
+	 x2zNWagVTjFw4kkZD5RvNulth6UbRze0BTwK0fqjkFAueSrr3fJTa0MpcSCHxR3n8G
+	 JFTJO1n1p7b6O1Gmnj8Oe2k6/wvOKVbLFcbs351rB7UrpH5I6UZz/1iFHU2xd4Bz0Y
+	 dp9T+eutNsldhOegoeBV96FUL4raKC1rpAGVaEHi3F3i1SYgZwdDCskqlzb4DyqQHG
+	 y/b8uGGfVaIXQ==
+Message-ID: <sashiko-outbox-254485@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 03/20] fs: Introduce the Integrity Digest Cache
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Roberto Sassu" <roberto.sassu@huaweicloud.com>
+Cc: linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org, selinux@vger.kernel.org, bpf@vger.kernel.org, "Petr
+ Pavlu" <petr.pavlu@suse.com>
+In-Reply-To: <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 16:35:50 +0000
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -103,50 +60,101 @@ List-Subscribe: <mailto:selinux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <CAEjxPJ7zg-CAV1Q8SDc28jqfD1EwbF7qH97BY1MH8AycL-m-KA@mail.gmail.com>
- <20261204222139.1488541-1-vmojzis@redhat.com> <CAEjxPJ49c18-UzMcqizLKmUwtwWywRkyRBvJPnzixqsyxJMsKw@mail.gmail.com>
-In-Reply-To: <CAEjxPJ49c18-UzMcqizLKmUwtwWywRkyRBvJPnzixqsyxJMsKw@mail.gmail.com>
-From: Stephen Smalley <stephen.smalley.work@gmail.com>
-Date: Mon, 7 Dec 2026 11:19:34 -0500
-X-Gm-Features: Aa3M54qO2_73qX9QHkLluqLbvFgfBLfUn7eLiNS_VEt-H-X0CO13IeQm8X4iBd0
-Message-ID: <CAEjxPJ53WcYgD-Co81_z=fAeXZkBTOWHapTT+CA8HuP3CxwF3Q@mail.gmail.com>
-Subject: Re: [PATCH 1/2] libsepol: use primary type value for aliases in is_id_enabled()
-To: Vit Mojzis <vmojzis@redhat.com>, Petr Lautrbach <lautrbach@redhat.com>
-Cc: selinux@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 7, 2026 at 11:09=E2=80=AFAM Stephen Smalley
-<stephen.smalley.work@gmail.com> wrote:
->
-> On Fri, Dec 4, 2026 at 5:22=E2=80=AFPM Vit Mojzis <vmojzis@redhat.com> wr=
-ote:
-> >
-> > Thank you for the guidance! Your suggested fix also resolved the issue
-> > you described in the addendum, but only when served as monolithic polic=
-y
-> > directly to checkpolicy. When I tried to modify it to match the
-> > other tests I had in place (split it into a base policy and a separate
-> > module that are linked via semodule_link/semodule_expand), the resultin=
-g
-> > policy contained the write rule again.
-> >
-> > I have to admit that I'm out of my depth here. The third patch that
-> > appears to fix the linker issue is pure AI creation, so feel free to
-> > disregard it or fix to your liking.
->
-> Unfortunately, your new series still fails to work for
-> declare-before-requires among other cases.
-> Apologies for not finding it earlier, but it appears that among the
-> ~300 fixes sent to us by oss-scanner, there is already a series of
-> fixes for this bug that passes all your tests and the additional
-> cases.
-> I am going to dig out that series of patches and post it separately to
-> the list, and then you can follow up with any of your tests not
-> covered by what it produced.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] digest_cache: single global fsnotify_group serializes mark
+  add and eviction
+- [Low] digest_cache: digest_cache_put() logs itself instead of its
+  caller
+- [Low] digest_cache: digest_cache_do_init() omits SLAB_RECLAIM_ACCOUNT
+--
 
-BTW, Petr has access to the full set of oss-scanner fixes and can
-provide you with a copy if you want to avoid future such conflicts; I
-have been working through the security fixes first and hadn't yet
-gotten to the non-security bug fixes like this one.
+commit 8c8935b670bec69240441778e249f9c6b6b73c8b
+Author: Roberto Sassu <roberto.sassu@huawei.com>
+
+fs: Introduce the Integrity Digest Cache
+
+This commit introduces the Integrity Digest Cache infrastructure, adding
+the digest_cache and digest_cache_mark structures, reference counting
+helpers, a dedicated kmem cache, and a global fsnotify group to attach
+digest cache marks to inodes.
+
+> diff --git a/fs/digest_cache/main.c b/fs/digest_cache/main.c
+> new file mode 100644
+> index 0000000000000..78d062b0e3248
+> --- /dev/null
+> +++ b/fs/digest_cache/main.c
+> @@ -0,0 +1,169 @@
+
+[ ... ]
+
+> +struct digest_cache_mark *digest_cache_get_mark(struct inode *inode, boo=
+l alloc)
+> +{
+
+[ ... ]
+
+> +	fsnotify_init_mark(&dig_mark->mark, digest_cache_group);
+> +	dig_mark->mark.flags |=3D FSNOTIFY_MARK_FLAG_NO_IREF;
+> +
+> +	ret =3D fsnotify_add_inode_mark(&dig_mark->mark, inode, 0);
+
+[Severity: Medium]
+Can attaching all per-inode marks to the single global digest_cache_group
+create a system-wide lock contention bottleneck?
+
+Every first-time mark attachment in fsnotify_add_inode_mark() ->
+fsnotify_add_mark() acquires digest_cache_group->mark_mutex and increments
+digest_cache_group->refcnt.  Inode eviction (__destroy_inode() ->
+fsnotify_destroy_mark()) and filesystem unmounts acquire the same mutex.
+
+On multi-core workloads with frequent cold-inode lookups or inode reclaim,
+all CPUs serialize on this global mutex and bounce the group refcount.
+Since digest_cache_group is never iterated globally, sharding marks across
+multiple fsnotify_group buckets (e.g. hashed by inode) would avoid this.
+
+[ ... ]
+
+> +void digest_cache_put(struct digest_cache *digest_cache)
+> +{
+> +	_digest_cache_put(digest_cache, __func__, __LINE__);
+> +}
+> +EXPORT_SYMBOL_GPL(digest_cache_put);
+
+[Severity: Low]
+Will __func__ and __LINE__ here always log digest_cache_put() instead of
+its caller?
+
+Because digest_cache_put() is an out-of-line function rather than a macro
+and static _digest_cache_put() has no other callers, every pr_debug()
+message from _digest_cache_unref() reports digest_cache_put and its own
+line rather than the actual call site.
+
+Exporting _digest_cache_put() and making digest_cache_put() a macro in
+include/linux/digest_cache.h (like digest_cache_ref() and
+digest_cache_unref()), or logging _RET_IP_ with %pS, would preserve caller
+information.
+
+[ ... ]
+
+> +static int __init digest_cache_do_init(void)
+> +{
+> +	struct fsnotify_group *new_group;
+> +
+> +	digest_cache_mark_cachep =3D KMEM_CACHE(digest_cache_mark, SLAB_PANIC);
+
+[Severity: Low]
+Should digest_cache_mark_cachep include SLAB_RECLAIM_ACCOUNT?
+
+Every digest_cache_mark sets FSNOTIFY_MARK_FLAG_NO_IREF and is freed by the
+VFS inode shrinker on eviction, just like fsverity_info_cachep.  Without
+SLAB_RECLAIM_ACCOUNT, its slab pages are allocated from MIGRATE_UNMOVABLE
+pageblocks and accounted as NR_SLAB_UNRECLAIMABLE_B.
+
+On inode-heavy workloads this hurts compaction and causes MemAvailable to
+under-report reclaimable memory.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207144609.4014=
+39-1-roberto.sassu@huaweicloud.com?part=3D3
