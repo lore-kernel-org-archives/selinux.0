@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663882;
-	b=YhJyIhWpVX7BXFVfGD7v/H2Ljzg5yH7HMGSfIVdKz8RqKfYRYgigsm58YkSMDgdO3v2m
-	 78okE/l3AfeJmjGsaRuWieukc1Bw+ZEkg6K/0lCir67Tu9Y9E1LausEp2/4MLeiX9eKrB
-	 bRiXdNFx2ZhulKJFqXuenOhuUSAZ55MHETp1JiED6q/gTgvQpgnzBvC9wjHxs+zVj0rvU
-	 CALsf/boZGt4dEjLry8IY6YlFDAn+Bc/o56L8TcK03ph5n+fKSsoab16nvS29DbjSgUYy
-	 jGNjxfTJNLK/XkgMY5JHj4rWBv2qaH8BTdZToLS6OYf6fTUZb01jYjy5ii8LseCfXNQ==
+	t=1796664915;
+	b=Q/GDgOzZ0p+jth+LUzxqlRc0vcSNF869EXbObOqkPagGt5UHLfFMU3TT6XDctXFvREgZ
+	 jyOP02c3aUeB/wXEZvMZQTV7gbtri6UckLcPWiNNt0QS66IaNf1TenJuWDlKHl6hOT44f
+	 eSveW0mMkijk8RvoPeAr7mzBSvLCIpcpSyJWfkSaJXN/fNcpL9cY8opu7Nptc6hxEZnsB
+	 tfMDRTeikncjOAfHpxhecOGa1Z+dGmZDMhkpYP6DIde8ohwGqBVHGeYhTjaMvvK5iqZci
+	 uWzOnx20UNHtVHV55RpuuzO48yLD1Hy7QPzm0+ULRFLVZuwFjL1m64YDNaDnsV9hXfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663882;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796664915;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=YfCICO018/nlr9m8MlNnsRrPWZhS6mUwdRsalSTGHEE=;
-	b=fEjesoyUevYDK95ASPBsTkDM64NnVs4Ia0k4az8vqouK6+YRIa2RvWBU7o3uXuc3pRW8
-	 AHD3HfZtjvOo8/1xcYLKW0mHgKso+xH/YTduFDhrTUNf7tSXloiT7FNouXp91pbJJ2lxA
-	 GoSKTgGpDl+rLUSaV8wI4tMYVDPRkSux4fwQ1aGn+uaiZTKJgmJZYHhspf9g6SgLjIVC0
-	 ahjCKOpyqLlHCMkQeRjvvrYKF1wqpt6JCLEkX2Bh+r2qQQuu280QNB6G/2QeARTtdO+om
-	 cKuOJz4YY5fLf36w8yA5Qpt9mmtaNy+GsWgsgJs/DHWJSltpY/DvT16j/VhywGC+7JA==
+	bh=mqIK4GWoG0PMEKZSWQNUj5C5QOk9coaHhtMbSQqSE1E=;
+	b=yGeR20jKMiTKKC24aawfx31tMdTbRyx+PcZZm2PonklWH1g3IWXdc+tjDL7oPfiEieAc
+	 mao/3JD11UWsSCm2lE7bWuRJ+pJujSK3pmMiXQ7JChV6QmfYi++K1riHtLwq/HiHSn5Xh
+	 U4iVPG9lpw3iHYA+DAW1lVh088gEYkyRhY3vhDj5iM7QTkLCA5iPe/m3VWty8vtsVjjI7
+	 Y3WwkVxlLRxWAxeSMC27yuzZBNROp/WLcqBoz+/Tmwzlt9tUgcfB0kkjKPYuRNGZgFdpC
+	 f8xwJhAs/dPoci6zENC6provoK1PlSkXgoAebOCjgjpY9x8BmZUwIZ+UiiElWIUxTPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GO8G+zwT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OOnMAn9g;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AEE6606A31D;
-	Mon,  7 Dec 2026 17:18:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97D2E606A31D;
+	Mon,  7 Dec 2026 17:35:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GO8G+zwT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 621C81F00936;
-	Mon,  7 Dec 2026 17:18:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OOnMAn9g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 001761F00936;
+	Mon,  7 Dec 2026 17:35:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796663881;
-	bh=YfCICO018/nlr9m8MlNnsRrPWZhS6mUwdRsalSTGHEE=;
+	s=k20260515; t=1796664915;
+	bh=mqIK4GWoG0PMEKZSWQNUj5C5QOk9coaHhtMbSQqSE1E=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GO8G+zwT4fxZA8pBP7NDALiFmSjb9Zg65KE0rpI7KLxjbjRrKolzBiDSUvWGL1s0p
-	 k/NOfAaTbEiX+vCDDs5je8zlJ6CuxLYW1vTH1jIhgCKSDeM6hmS6HsgFaNSL2SrFT8
-	 Ws6W2rGBVZQ1VsR6t8a6qknyc4L80Us5Tgl7SMOKvEOqU8MUqjqOQZVZy5TlE/VdPt
-	 WbX/IySRpKQszIoX82I3DusXbkTw5gKNfiCq4oSoIZWI2UW8Nk9ACC8E8LJbGliebm
-	 lY/xOx1G3gt26cfGMKAwmtFxGWjoe7RrQfSX4cRwoiexqHVZR9XSPiKYtqDWzWWV3u
-	 Tx/HN9LdZfNZA==
-Message-ID: <sashiko-outbox-254578@kernel.org>
+	b=OOnMAn9gBeLjhzgzCBEHhloV21zCxTW+O3MGzcoOTUZFN0+i+ZaVpw3hNpHlsjWK5
+	 AJCIuI6BP0LGgzSaJtbgNauvyHfHK1Z36sMRwpSwfNMf7O7OPdYnEvDayH93X5ivP1
+	 ifM2CLwSk5LJhTvhVJWw3SLQeXBmtdBwxAyXqM9kb3NjNPWJZ1VDq2PBQRS11Z0I1R
+	 s5ikkO8T1zCdRDBUv6EYVff6KNvH/kfiqObB/BF5LyPIm5xYKiFF6IpOk8Jky+NFWC
+	 Y1OboUzW1g/W2HfNbjSRiVbvPh9k6NZ6T6LrRBeWPGzR8yqmm3soZbzOsyvvbdurPp
+	 aG+BuP5MfhBQQ==
+Message-ID: <sashiko-outbox-254619@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 05/20] digest_cache: Create digest caches
+Subject: Re: [PATCH v7 06/20] digest_cache: Initialize digest caches
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Roberto Sassu" <roberto.sassu@huaweicloud.com>
 Cc: linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org, selinux@vger.kernel.org, bpf@vger.kernel.org, "Petr
  Pavlu" <petr.pavlu@suse.com>
-In-Reply-To: <20261207145329.405000-3-roberto.sassu@huaweicloud.com>
+In-Reply-To: <20261207145329.405000-4-roberto.sassu@huaweicloud.com>
 References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
  <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
- <20261207145329.405000-3-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-4-roberto.sassu@huaweicloud.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 17:18:01 +0000
+Date: Mon, 07 Dec 2026 17:35:14 +0000
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -62,78 +62,69 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] digest_cache: path lookups use current_cred() instead of
-  digest_cache_cred
-- [Medium] digest_cache: global rwsem and false sharing in
-  digest_cache_new()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] digest_cache: unused file_user parameter in
+  digest_cache_init_wait_check()
 --
 
-commit 95757e6b265b0b4d9321c4bd75dd2bc111d433ad
+commit 4356781a0afa154ac7c3df1e126838e697900ed8
 Author: Roberto Sassu <roberto.sassu@huawei.com>
 
-digest_cache: Create digest caches
+digest_cache: Initialize digest caches
 
-This commit introduces digest_cache_new(), digest_cache_create(),
-digest_cache_get(), and digest_cache_get_from_serial() to locate, create,
-and index digest caches from the configured default path and optional
-trusted.digest_cache.list xattr.
+This commit adds digest cache initialization state flags and introduces
+digest_cache_init_wait_check() to synchronize concurrent callers of
+digest_cache_create() and discard invalid caches.
 
-> diff --git a/fs/digest_cache/new.c b/fs/digest_cache/new.c
-> new file mode 100644
-> index 0000000000000..ca71ab948a156
-> --- /dev/null
-> +++ b/fs/digest_cache/new.c
-> @@ -0,0 +1,104 @@
+> diff --git a/fs/digest_cache/main.c b/fs/digest_cache/main.c
+> index 73e2762fb6775..5820019de6413 100644
+> --- a/fs/digest_cache/main.c
+> +++ b/fs/digest_cache/main.c
+
 [ ... ]
-> +struct digest_cache *digest_cache_new(struct file *file_user)
-> +{
-[ ... ]
-> +	/* All the changes must be done under down_write() for consistency. */
-> +	down_read(&digest_cache_change_sem);
-> +	def_path_str =3D kstrdup(digest_cache_def_path_str, GFP_KERNEL);
-> +	seq_num =3D atomic64_read(&digest_cache_seq_num);
-> +	up_read(&digest_cache_change_sem);
 
-[Severity: Medium]
-Can taking the global digest_cache_change_sem across kstrdup() here
-become a scalability bottleneck?
+> @@ -164,6 +165,57 @@ static struct digest_cache *digest_cache_alloc_init(=
+const char *path_str,
+>  	return digest_cache;
+>  }
+> =20
+> +/**
+> + * digest_cache_init_wait_check - Init or wait for digest cache initiali=
+zation
+> + * @file_user: File descriptor of the inode the digest cache will be use=
+d for
+> + * @digest_list_path: Path structure of the digest list
+> + * @digest_cache: Digest cache being created
+> + * @init: Whether the digest cache should be initialized
+> + *
+> + * If the @init parameter is true, this function clears the INIT_IN_PROG=
+RESS bit
+> + * in the digest cache flags and wakes up the waiters. Otherwise, it wai=
+ts for
+> + * the INIT_IN_PROGRESS bit to be cleared. Finally, it checks if the ini=
+tialized
+> + * digest cache has the INVALID_KEEP or INVALID_CLEAR bits set, and rele=
+ases the
+> + * digest cache and returns NULL to the caller if they were.
+> + *
+> + * Return: The passed digest cache if valid, NULL otherwise.
+> + */
+> +static struct digest_cache *
+> +digest_cache_init_wait_check(struct file *file_user,
+> +			     struct path *digest_list_path,
+> +			     struct digest_cache *digest_cache, bool init)
 
-Every cold-inode lookup or miss calls digest_cache_new(), doing two global
-atomic operations on digest_cache_change_sem and holding the read lock
-across a sleeping GFP_KERNEL allocation.  Under memory pressure, direct
-reclaim in kstrdup() stalls down_write() and blocks new readers.
+[Severity: Low]
+Is the file_user parameter needed in digest_cache_init_wait_check()?
 
-In fs/digest_cache/main.c, digest_cache_change_sem also sits in .bss
-alongside digest_cache_serials and digest_cache_seq_num without cacheline
-isolation.  Dirtying the rwsem in digest_cache_new() therefore bounces the
-cacheline used by lockless lookups in digest_cache_get_from_serial().
-
-Publishing the path string and sequence number together in an
-RCU-protected immutable struct would avoid both the global rwsem and the
-allocation under lock.
-
-> +
-> +	if (!def_path_str)
-> +		return NULL;
-> +
-> +	scoped_with_init_fs()
-> +		ret =3D kern_path(def_path_str, 0, &default_path);
-
-[Severity: Medium]
-Should kern_path() here and lookup_one_positive_unlocked() in
-digest_cache_get_path() run under scoped_with_creds(digest_cache_cred)
-instead of current_cred()?
-
-Both helpers call inode_permission() with MAY_EXEC, checking DAC and LSM
-permissions against the calling task's credentials.  On a root-owned 0700
-directory, or under an enforcing LSM policy where confined domains lack
-search access, lookup fails with -EACCES before reusing an existing cache.
-
-Wrapping these lookups with scoped_with_creds(digest_cache_cred) would
-align path resolution with digest_cache_cred-based file opens.
+Unlike digest_list_path, which is passed to digest_cache_init() in commit
+"digest_cache: Populate the digest cache from a digest list", file_user is
+never used in this static helper here or in later patches of the series.
+Leaving it in place triggers a -Wunused-parameter warning on W=3D3 builds,
+so it can be removed along with its kernel-doc entry and caller argument
+in digest_cache_create().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207144609.4014=
-39-1-roberto.sassu@huaweicloud.com?part=3D5
+39-1-roberto.sassu@huaweicloud.com?part=3D6
