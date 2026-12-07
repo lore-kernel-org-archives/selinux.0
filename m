@@ -1,91 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796678874;
-	b=dfKH4Pz88Okvbydnd0jdQEQpQDqv0hSLjeDgHq4cIROY/frOssssHVx72XuVSzUPbx8/
-	 jiN+9CHb+/ldLLSZEBRaAlZzViwmmKVxfkvF/4gfJr7GzZvpi0sStqVIF4o9Cgf0QlKW7
-	 hS7sne33qPx0y6n7eo2m51fA6owR1zlZD1pnvWaJQ3u/lSIYw2L11blqTJ5M9be0affbb
-	 BgIv31TsJfuVFN+ArAFB2IEk0lele+WcFvB7EjSDkVrKkNIE4aJrokC3RTp7icPYcOqM6
-	 +YdSPA98Kzymw07+RovVeYV0t5+8uDEJo4EedXyQ6CKvcixFMRRhlFlp1rFCT7CH5fA==
+	t=1796679355;
+	b=V+g+k5lQ8b/xO5A+z2kyFl8q2TF6hxrxTOBWGDSIV4ZDNQK7J9Dqq8iEInJ5j5gc8LJy
+	 eBT9LTlQw49OS3uIWR6A5IsWrNjWjl48sNpROVrAMf1XSjY3qJ9EuQ2PyTYGXKxnoggGh
+	 QDFb8+qKsKeuk3G9eXaTBhGiJlqGjqYTs/8RQL2xjr1v394UHxWhUVClj39c1EoimGXzN
+	 1E2WdUCIZelyFXTdhi6enNo7pbiEOnfVnBmxUkHVxAfso7tcoMS/r1jx5bTi2NAYK7+nY
+	 +U1n8rZ9h0ZO1XraAORcRR7/fNLBPkiv+AkGMi7fkuOfNjYnhW+ix7T//6ZrpehaneA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796678874;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=sDnNl4v7MuzRsbnhk58i9MN0kK4JXdVK+Ncl6djbJ0g=;
-	b=cZp9Hr7foDAxVFcUAiiGSzPkQfpIGpZJ4+g21vSZbtwd5Qstf9fAJp0HJFW/Gp1dPQN8
-	 AH7Dwr4t03TP1zM10+PhilTY1k9U4z5ed4GI/2zAmkXv0s5gIyw0TlWeXEdhOTocZef2+
-	 sHwJlDAG/BTwqRBJXJaTQTj+osUH+ms3n1nwWPhSmhc8nASUz/Sp6JX0nU2CtY9L222LM
-	 dosKakogRpHnwqvamiFjq492B4gRmo/ByMD6An0e+ro7hcy26vP4JLyE9cluCWy8LeIuL
-	 VInyidLCwPsa/S8LGARebTElNsiMbE1OpdZluqVNAVw2VfH1XNoqmjauInzN4yo8twQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679355;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=TrYeU1pZNwm4uLCWaZqUdP04qo8Rld/hNFf4y+vdAb8=;
+	b=lUVaataN4Ck1FqRJqhXbrXoRbAvfYcsbOCMH/LV/Q48WF4Z/jNxLAZQulbkYAUMLX2h0
+	 gZnMOBZGbUXWhXrcMykjsnJpP1bZPaGQG8yp1DwRQ/TGMpP2Y/E6h0oBjtsfvlp3lI8Aq
+	 XZ4fJ9FT6QnKQL6jUkie6BHBF6zeh20BCLvpeLGvWB4KqXX5qEvC4MgMkWvoAzBvRiB4f
+	 bnkQoeoGDNnLdkX/i1dBhelPNXe5RFBJwYKOsWCe8mkl6zWV7lRu3Q5zKStafki/kGJ9t
+	 2VBMBjqje3j4+oGv7F0Jwhqs223u0paLIVzTgOqYC9PpOEWTdFMo0Jg+WrSCOd/Ne5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zYEI0Wtj;
-	arc=none smtp.remote-ip=209.85.160.180
-Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnRGf9Kh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F87A606A31C
-	for <selinux@vger.kernel.org>; Mon,  7 Dec 2026 21:27:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F87A606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81E4E606A685;
+	Mon,  7 Dec 2026 21:35:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zYEI0Wtj
-Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-537548b811aso30269141cf.3
-        for <selinux@vger.kernel.org>; Mon, 07 Dec 2026 13:27:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796678872; x=1797283672; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sDnNl4v7MuzRsbnhk58i9MN0kK4JXdVK+Ncl6djbJ0g=;
-        b=zYEI0WtjPUDkM2p83rrf231GDr6F7gQpLdHLPNq32CIdkJ/sTgcsyVYbCHOdRzLK78
-         whK4MgO/zSPDKi/n/GAi1J2IVavcxgUp1G5lvSktbxgMhtZNuihPVbxRmUIOdPCkldy/
-         aXYBlPME5+xheIy3ZHsQDegRgvaam2/tNEaJpFo76/tqp58hs16GXm3oKwm/NnrtmCFB
-         u/vorZrHvQ0pTFxpvLLcwb2gvVONm3cbu/r4kLWfgrHj5qw0NkrGDisgeTCwy6wLTbSR
-         pOz2Hf/MWEDR4bf4jbGa4/duBkyDcNSHdDPcw3oxSX3uEX7jzE2P5Asilag18gy80KkS
-         xjdA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796678872; x=1797283672;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sDnNl4v7MuzRsbnhk58i9MN0kK4JXdVK+Ncl6djbJ0g=;
-        b=aD3y8aWFepys2WeY/elGmT3igTyYZfSYw4n8qnDm9bNx31W+4ppaUueNqQxnwvdxf1
-         P9MtnLX3Ps9vIee6w7l/CLS0zAWhWHwUAK+NherIDw+812udk4GUvFj+GZBvVlPz7/qd
-         wXdbMkKGruARkRc0aIHrf+cyrKGQOdnsEZ26z+58BBoslcu0g6Fqeuk2KzE8c25T96jk
-         f9+bhqDb01UwG9z+O93/cgqIog+duvw4ApKM9pExV1qLK836vnN08G4qYepAf8DXjcVe
-         Mtb6Nr5xnzCJksakPdioUOevAyh0wKzmuutgpkTeKidXAXH7/BgriRewbpZNscTCjAde
-         13KA==
-X-Gm-Message-State: APuU4Z/7Ta2waqnHls5poqrvljyakCc4HF7/R+fcljWEeXvYYQg1QOby
-	14lR7qgjfCi6JnX3cQF9aSC0VVAWMYEnAu4xyBTKtG01H7NzNPGnZjhovvAc7wlw
-X-Gm-Gg: AZFdTZdEuHO/W0v1+Fgplf/89MPSRDbJEAt5pnFkFjh5FP8TeywpBo3M9YnPUqGlXoJ
-	z/5mWz5tNT1dtlnqF2nTlJTW/z7OFjJB7EdLlExq9R5WDoFlz8lbElHO9h5/+QJfNMEkT81SPNS
-	Ll4QMFu/iaZlf2PQFrHbeckskjYJfn6M5tP3i1RLU2I+Dklv8LuFGlozuEMM6KLSfOHYpRe/yhA
-	eRzMM3paMVFm6ST5NAbYa32U8vafi2l+scoyPfJq6gsrsE+AQG3DvR3p9BtD147laKZ6LtqXT1r
-	UDwNOp/vSnclwnfkhKaXzLs00qHSyX04tz6u2JJqNg2zz4boBLDNMqN8Uo53Ot9eEYuYzKHaldL
-	wdPhVa2jk6hFuFkhV46iOwqIcLd+KmL9NmOdUA9eoeYIGaaLs1NTFMoo+BxGh7LWk5cRf0RGpqN
-	JDB50qUSEXApJEhOmZZvguN4HfIGs+vu3m7qkL1ktztiB1XChpPt/DqTG6U5mSB2QHry/koRYlW
-	CUxg1OqF9js/PaxFdnWhB77mF/Zq1F5kgkaIQ1uEV198osdJSbErGJKE08aNN1/yWY7vmGMY2hn
-	g9m5oVWH1uGUsQ4r1c+X9KuBEuFmDGXqbdSdweGQydYhOn8Fu7sm8/ZMXrqXyAyn5/QMA76MAoo
-	h5c+kY9/0v3oFAnCi3n1+h13yqdgw353NreQPNgNZJqQgJKBRutHqG4ORGrQDmutorh+USuxeP6
-	FfngO0KwYTinHAEnuM6cuIQKZ9ggWIuGo8vrqomrFcno0FMg==
-X-Received: by 2002:a05:622a:5588:b0:533:42e0:a1ee with SMTP id d75a77b69052e-55e38c63e1cmr185232441cf.37.1796678872250;
-        Mon, 07 Dec 2026 13:27:52 -0800 (PST)
-Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e3669184csm101197621cf.27.2026.12.07.13.27.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 13:27:51 -0800 (PST)
-From: Stephen Smalley <stephen.smalley.work@gmail.com>
-To: selinux@vger.kernel.org
-Cc: paul@paul-moore.com,
-	omosnacek@gmail.com,
-	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH v3] tests/mmap: test MAP_SHARED_VALIDATE flag
-Date: Mon,  7 Dec 2026 16:27:35 -0500
-Message-ID: <20261207212736.126489-1-stephen.smalley.work@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnRGf9Kh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD83A1F0093B;
+	Mon,  7 Dec 2026 21:35:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796679355;
+	bh=TrYeU1pZNwm4uLCWaZqUdP04qo8Rld/hNFf4y+vdAb8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=lnRGf9Khv14B/IWOpJKSu7Zbph5+UfcxdP+arLjx8WsRBr1Hv7ngw99Hs8aZs5haw
+	 pQTDt+tjuKlGL3ep2232lHIYfiqnESmQwu/AaXe+ZK11ueKFozzLEJ9YFOdag9Fbrb
+	 BsKhEdfDWsdxvkra6U52oii+RddfVWI1e6x7ZqgjUNsxWQQvoBEmYIN44iZ3hu7BdR
+	 zp39w/331oDPeVRNdkgomnVUgZUpGiaIYV5m2FuWi5YEo6uBDr6beeb/ZnNvq8cNlr
+	 eKuWxMszSA+PyxdlUeUbLuGUnItDN/vS9IxtzBa4dUNBBOweWxOmyaR75DV0/Q06WH
+	 cy4pvzMg+zBuQ==
+Message-ID: <sashiko-outbox-255180@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 17/20] digest_cache: Track digest lookup results
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Roberto Sassu" <roberto.sassu@huaweicloud.com>
+Cc: linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org, selinux@vger.kernel.org, bpf@vger.kernel.org, "Petr
+ Pavlu" <petr.pavlu@suse.com>
+In-Reply-To: <20261207145329.405000-15-roberto.sassu@huaweicloud.com>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-15-roberto.sassu@huaweicloud.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 21:35:54 +0000
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -94,354 +61,214 @@ List-Subscribe: <mailto:selinux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-For each MAP_SHARED test that supports MAP_SHARED_VALIDATE, test
-MAP_SHARED_VALIDATE too. This will fail on kernels that lack commit
-beb0ae6bcd75 ("selinux: check MAP_SHARED_VALIDATE mappings as
-shared").
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] digest_cache: fast path skips path check and dir move fails to
+  reset children
+- [Medium] digest_cache: unconditional fsnotify mark attached on every
+  lookup
+- [Medium] digest_cache: check_path uses current_cred() and globally
+  sets RESET on error
+- [Low] digest_cache: unnecessary kern_path() on serial mismatch during
+  revalidation
+- [Low] digest_cache: inverted bool return in
+  digest_cache_lookup_revalidate()
+- [Low] digest_cache: duplicated result list teardown in
+  digest_cache_result_changed()
+--
 
-Link: https://github.com/SELinuxProject/selinux-kernel/issues/78
-Link: https://lore.kernel.org/selinux/20261106182913.15233-1-stephen.smalley.work@gmail.com/
-Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
----
- tests/mmap/mmap_file_shared.c             | 12 +++--
- tests/mmap/mmap_hugetlb_anon_shared.c     | 25 +++++++++-
- tests/mmap/mprotect_file_shared.c         | 32 +++++++++----
- tests/mmap/mprotect_hugetlb_anon_shared.c | 26 +++++++++--
- tests/mmap/test                           | 56 +++++++++++++++++++++--
- 5 files changed, 129 insertions(+), 22 deletions(-)
+commit 06414880a865fd098460496bd2fbc3ff12900e2f
+Author: Roberto Sassu <roberto.sassu@huawei.com>
 
-diff --git a/tests/mmap/mmap_file_shared.c b/tests/mmap/mmap_file_shared.c
-index ad349a4..2d719d4 100644
---- a/tests/mmap/mmap_file_shared.c
-+++ b/tests/mmap/mmap_file_shared.c
-@@ -8,16 +8,17 @@
- 
- void usage(const char *progname)
- {
--	fprintf(stderr, "usage: %s [-r] file\n", progname);
-+	fprintf(stderr, "usage: %s [-rs] file\n", progname);
- 	exit(1);
- }
- 
- int main(int argc, char **argv)
- {
- 	char *ptr;
--	int fd, opt, prot = PROT_READ | PROT_WRITE | PROT_EXEC;
-+	int fd, opt, shared = MAP_SHARED, prot = PROT_READ | PROT_WRITE | PROT_EXEC;
-+	const size_t length = 4096;
- 
--	while ((opt = getopt(argc, argv, "r")) != -1) {
-+	while ((opt = getopt(argc, argv, "rs")) != -1) {
- 		switch (opt) {
- 		case 'r':
- 			if (personality(READ_IMPLIES_EXEC) == -1) {
-@@ -26,6 +27,9 @@ int main(int argc, char **argv)
- 			}
- 			prot &= ~PROT_EXEC;
- 			break;
-+		case 's':
-+			shared = MAP_SHARED_VALIDATE;
-+			break;
- 		default:
- 			usage(argv[0]);
- 			break;
-@@ -41,7 +45,7 @@ int main(int argc, char **argv)
- 		exit(1);
- 	}
- 
--	ptr = mmap(NULL, 4096, prot, MAP_SHARED, fd, 0);
-+	ptr = mmap(NULL, length, prot, shared, fd, 0);
- 	if (ptr == MAP_FAILED) {
- 		perror("mmap");
- 		close(fd);
-diff --git a/tests/mmap/mmap_hugetlb_anon_shared.c b/tests/mmap/mmap_hugetlb_anon_shared.c
-index c1a8722..4abc917 100644
---- a/tests/mmap/mmap_hugetlb_anon_shared.c
-+++ b/tests/mmap/mmap_hugetlb_anon_shared.c
-@@ -9,13 +9,34 @@
- # define MAP_HUGETLB 0x40000
- #endif
- 
--int main(void)
-+void usage(const char *progname)
-+{
-+	fprintf(stderr, "usage: %s [-s]\n", progname);
-+	exit(1);
-+}
-+
-+int main(int argc, char **argv)
- {
- 	char *ptr;
-+	int opt, shared = MAP_SHARED;
- 	long length = getdefaulthugesize();
- 
-+	while ((opt = getopt(argc, argv, "s")) != -1) {
-+		switch (opt) {
-+		case 's':
-+			shared = MAP_SHARED_VALIDATE;
-+			break;
-+		default:
-+			usage(argv[0]);
-+			break;
-+		}
-+	}
-+
-+	if ((argc - optind) != 0)
-+		usage(argv[0]);
-+
- 	ptr = mmap(NULL, length, PROT_READ | PROT_WRITE | PROT_EXEC,
--		   MAP_SHARED | MAP_ANONYMOUS | MAP_HUGETLB, -1, 0);
-+		   shared | MAP_ANONYMOUS | MAP_HUGETLB, -1, 0);
- 	if (ptr == MAP_FAILED) {
- 		perror("mmap");
- 		exit(1);
-diff --git a/tests/mmap/mprotect_file_shared.c b/tests/mmap/mprotect_file_shared.c
-index d1e5465..0761de1 100644
---- a/tests/mmap/mprotect_file_shared.c
-+++ b/tests/mmap/mprotect_file_shared.c
-@@ -5,31 +5,47 @@
- #include <fcntl.h>
- #include <sys/mman.h>
- 
-+void usage(const char *progname)
-+{
-+	fprintf(stderr, "usage: %s [-s] file\n", progname);
-+	exit(1);
-+}
-+
- int main(int argc, char **argv)
- {
- 	char *ptr;
--	int rc;
-+	int rc, opt, shared = MAP_SHARED;
- 	int fd;
-+	const size_t length = 4096;
- 
--	if (argc != 2) {
--		fprintf(stderr, "usage: %s file\n", argv[0]);
--		exit(1);
-+	while ((opt = getopt(argc, argv, "s")) != -1) {
-+		switch (opt) {
-+		case 's':
-+			shared = MAP_SHARED_VALIDATE;
-+			break;
-+		default:
-+			usage(argv[0]);
-+			break;
-+		}
- 	}
- 
--	fd = open(argv[1], O_RDWR);
-+	if ((argc - optind) != 1)
-+		usage(argv[0]);
-+
-+	fd = open(argv[optind], O_RDWR);
- 	if (fd < 0) {
--		perror(argv[1]);
-+		perror(argv[optind]);
- 		exit(1);
- 	}
- 
--	ptr = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED, fd,
-+	ptr = mmap(NULL, length, PROT_READ | PROT_WRITE, shared, fd,
- 		   0);
- 	if (ptr == MAP_FAILED) {
- 		perror("mmap");
- 		exit(1);
- 	}
- 
--	rc = mprotect(ptr, 4096, PROT_READ | PROT_EXEC);
-+	rc = mprotect(ptr, length, PROT_READ | PROT_EXEC);
- 	if (rc < 0) {
- 		perror("mprotect");
- 		exit(1);
-diff --git a/tests/mmap/mprotect_hugetlb_anon_shared.c b/tests/mmap/mprotect_hugetlb_anon_shared.c
-index 52707ef..af78e0c 100644
---- a/tests/mmap/mprotect_hugetlb_anon_shared.c
-+++ b/tests/mmap/mprotect_hugetlb_anon_shared.c
-@@ -9,14 +9,34 @@
- # define MAP_HUGETLB 0x40000
- #endif
- 
--int main(void)
-+void usage(const char *progname)
-+{
-+	fprintf(stderr, "usage: %s [-s]\n", progname);
-+	exit(1);
-+}
-+
-+int main(int argc, char **argv)
- {
- 	char *ptr;
--	int rc;
-+	int rc, opt, shared = MAP_SHARED;
- 	long length = getdefaulthugesize();
- 
-+	while ((opt = getopt(argc, argv, "s")) != -1) {
-+		switch (opt) {
-+		case 's':
-+			shared = MAP_SHARED_VALIDATE;
-+			break;
-+		default:
-+			usage(argv[0]);
-+			break;
-+		}
-+	}
-+
-+	if ((argc - optind) != 0)
-+		usage(argv[0]);
-+
- 	ptr = mmap(NULL, length, PROT_READ | PROT_WRITE,
--		   MAP_SHARED | MAP_ANONYMOUS | MAP_HUGETLB, -1,
-+		   shared | MAP_ANONYMOUS | MAP_HUGETLB, -1,
- 		   0);
- 	if (ptr == MAP_FAILED) {
- 		perror("mmap");
-diff --git a/tests/mmap/test b/tests/mmap/test
-index b7cd56a..7801ed0 100755
---- a/tests/mmap/test
-+++ b/tests/mmap/test
-@@ -3,7 +3,7 @@
- use Test;
- 
- BEGIN {
--    $test_count            = 30;
-+    $test_count            = 34;
-     $test_hugepages        = 0;
-     $test_exec_checking    = 0;
-     $test_map_checking     = 0;
-@@ -12,23 +12,23 @@ BEGIN {
-     system("echo 1 > /proc/sys/vm/nr_hugepages 2> /dev/null");
-     if ( system("grep -q 1 /proc/sys/vm/nr_hugepages 2> /dev/null") == 0 ) {
-         $test_hugepages = 1;
--        $test_count += 8;
-+        $test_count += 12;
-     }
- 
-     if ( system("grep -q 0 /sys/fs/selinux/checkreqprot 2> /dev/null") == 0 ) {
-         $test_exec_checking = 1;
--        $test_count += 4;
-+        $test_count += 6;
-     }
- 
-     if ( system("grep -q '/dev .*noexec' /proc/self/mounts 2> /dev/null") != 0 )
-     {
-         $test_devzero_checking = 1;
--        $test_count += 4;
-+        $test_count += 8;
-     }
- 
-     if ( -e '/sys/fs/selinux/class/file/perms/map' ) {
-         $test_map_checking = 1;
--        $test_count += 1;
-+        $test_count += 2;
-     }
- 
-     plan tests => $test_count;
-@@ -79,6 +79,13 @@ if ($test_devzero_checking) {
-     $result = system
- "runcon -t test_no_mmap_dev_zero_t $basedir/mmap_file_shared /dev/zero 2>&1";
-     ok($result);
-+    $result =
-+      system
-+      "runcon -t test_mmap_dev_zero_t $basedir/mmap_file_shared -s /dev/zero";
-+    ok( $result, 0 );
-+    $result = system
-+"runcon -t test_no_mmap_dev_zero_t $basedir/mmap_file_shared -s /dev/zero 2>&1";
-+    ok($result);
- }
- 
- # Test success and failure for mprotect w/ anonymous shared memory.
-@@ -100,6 +107,12 @@ if ($test_devzero_checking) {
-     $result = system
- "runcon -t test_no_mprotect_dev_zero_t $basedir/mprotect_file_shared /dev/zero 2>&1";
-     ok($result);
-+    $result = system
-+"runcon -t test_mprotect_dev_zero_t $basedir/mprotect_file_shared -s /dev/zero";
-+    ok( $result, 0 );
-+    $result = system
-+"runcon -t test_no_mprotect_dev_zero_t $basedir/mprotect_file_shared -s /dev/zero 2>&1";
-+    ok($result);
- }
- 
- # Test success and failure for execheap, independent of execmem.
-@@ -139,6 +152,12 @@ ok( $result, 0 );
- $result = system
-   "runcon -t test_file_rw_t $basedir/mmap_file_shared $basedir/temp_file 2>&1";
- ok($result);
-+$result = system
-+  "runcon -t test_file_rwx_t $basedir/mmap_file_shared -s $basedir/temp_file";
-+ok( $result, 0 );
-+$result = system
-+"runcon -t test_file_rw_t $basedir/mmap_file_shared -s $basedir/temp_file 2>&1";
-+ok($result);
- 
- if ($test_exec_checking) {
- 
-@@ -149,12 +168,21 @@ if ($test_exec_checking) {
-     $result = system
- "runcon -t test_file_rw_t -- $basedir/mmap_file_shared -r $basedir/temp_file 2>&1";
-     ok($result);
-+    $result = system
-+"runcon -t test_file_rwx_t -- $basedir/mmap_file_shared -r -s $basedir/temp_file";
-+    ok( $result, 0 );
-+    $result = system
-+"runcon -t test_file_rw_t -- $basedir/mmap_file_shared -r -s $basedir/temp_file 2>&1";
-+    ok($result);
- }
- 
- if ($test_map_checking) {
-     $result = system
- "runcon -t test_no_map_t -- $basedir/mmap_file_shared $basedir/temp_file 2>&1";
-     ok($result);
-+    $result = system
-+"runcon -t test_no_map_t -- $basedir/mmap_file_shared -s $basedir/temp_file 2>&1";
-+    ok($result);
- }
- 
- # Test success and failure for file execute on mprotect w/ file shared mapping.
-@@ -164,6 +192,12 @@ ok( $result, 0 );
- $result = system
- "runcon -t test_file_rw_t $basedir/mprotect_file_shared $basedir/temp_file 2>&1";
- ok($result);
-+$result = system
-+"runcon -t test_file_rwx_t $basedir/mprotect_file_shared -s $basedir/temp_file";
-+ok( $result, 0 );
-+$result = system
-+"runcon -t test_file_rw_t $basedir/mprotect_file_shared -s $basedir/temp_file 2>&1";
-+ok($result);
- 
- # Test success and failure for execmem on mmap w/ file private mapping.
- $result = system
-@@ -206,6 +240,12 @@ if ($test_hugepages) {
-     $result = system
-       "runcon -t test_no_execmem_t $basedir/mmap_hugetlb_anon_shared 2>&1";
-     ok($result);
-+    $result =
-+      system "runcon -t test_execmem_t $basedir/mmap_hugetlb_anon_shared -s";
-+    ok( $result, 0 );
-+    $result = system
-+      "runcon -t test_no_execmem_t $basedir/mmap_hugetlb_anon_shared -s 2>&1";
-+    ok($result);
- 
- # Test success and failure for execmem on mprotect w/ hugetlb anonymous shared memory.
-     $result = system
-@@ -214,6 +254,12 @@ if ($test_hugepages) {
-     $result = system
- "runcon -t test_no_mprotect_anon_shared_t $basedir/mprotect_hugetlb_anon_shared 2>&1";
-     ok($result);
-+    $result = system
-+"runcon -t test_mprotect_anon_shared_t $basedir/mprotect_hugetlb_anon_shared -s";
-+    ok( $result, 0 );
-+    $result = system
-+"runcon -t test_no_mprotect_anon_shared_t $basedir/mprotect_hugetlb_anon_shared -s 2>&1";
-+    ok($result);
- 
- # Test success and failure for execmem on mmap w/ hugetlb anonymous private memory.
-     $result =
--- 
-2.56.1
+digest_cache: Track digest lookup results
 
+This commit tracks per-inode digest lookup results in the fsnotify mark to
+add a fast path to digest_cache_lookup_digest() and introduces
+digest_cache_lookup_revalidate() so callers can check if a previous lookup
+is still valid.
+
+> diff --git a/fs/digest_cache/htable.c b/fs/digest_cache/htable.c
+> index c55d2f111403a..25b57dfa62e9d 100644
+> --- a/fs/digest_cache/htable.c
+> +++ b/fs/digest_cache/htable.c
+
+[ ... ]
+
+> +u64 digest_cache_lookup_digest(struct file *file_user, const u8 *digest,
+> +			       enum hash_algo algo,
+> +			       enum digest_cache_types type)
+> +{
+> +	struct digest_cache *digest_cache, *found;
+> +	struct digest_cache_mark *dig_mark;
+> +	u64 found_serial =3D 0;
+> +	u64 xattr_gen;
+> +
+> +	if (!S_ISREG(file_inode(file_user)->i_mode) ||
+> +	    digest_cache_managed_file(file_user))
+> +		return 0;
+> +
+> +	lockdep_assert_not_held(&file_inode(file_user)->i_rwsem);
+> +
+> +	/* Attach the mark first, to receive the events during the lookup. */
+> +	dig_mark =3D digest_cache_get_mark(file_inode(file_user), true);
+> +	if (!dig_mark)
+> +		return 0;
+
+[Severity: Medium]
+Should this attach an fsnotify mark unconditionally before checking whether
+the default path or any digest list exists?
+
+digest_cache_get_mark() takes the global digest_cache_group->mark_mutex and
+attaches DIGEST_CACHE_FILE_MASK (FS_OPEN | FS_MODIFY | FS_ATTRIB |
+FS_MOVE_SELF) until inode eviction.  Even when no digest lists are
+configured, every queried file then defeats the fsnotify() fast path.
+
+Each subsequent open, write, attrib, and rename takes srcu_read_lock(), and
+FS_ATTRIB takes dig_mark->dig_mutex even when results is empty.  Could
+request inodes attach only after a digest list is found, or watch only
+FS_ATTRIB?
+
+> +
+> +	/* Fast path: search in the digest cache of a valid lookup result. */
+> +	digest_cache =3D digest_cache_result_get(file_user, dig_mark, algo, typ=
+e,
+> +					       false);
+
+[Severity: High]
+Can hardcoding check_path to false here cause a regression where revoked
+digest lists keep matching indefinitely?
+
+Before this commit, digest_cache_lookup_digest() walked the default path on
+every lookup, so replacing or overmounting the digest list directory took
+effect immediately.  Now the fast path validates only the cached child file
+digest cache serial with check_path disabled.
+
+When the digest list directory is renamed, fsnotify_move() notifies only
+the directory inode, so digest_cache_handle_inode_event() sets RESET only
+on the directory cache and leaves child file caches valid (and overmounting
+delivers no event at all).
+
+Callers that rely on digest_cache_lookup_digest() without calling
+digest_cache_lookup_revalidate(..., true) (such as IPE) will then keep
+accepting digests from the replaced directory indefinitely.
+
+[ ... ]
+
+> diff --git a/fs/digest_cache/result.c b/fs/digest_cache/result.c
+> new file mode 100644
+> index 0000000000000..7b6c212024766
+> --- /dev/null
+> +++ b/fs/digest_cache/result.c
+
+[ ... ]
+
+> +bool digest_cache_lookup_revalidate(struct file *file_user,
+> +				    enum hash_algo algo,
+> +				    enum digest_cache_types type,
+> +				    u64 digest_cache_serial, bool check_path)
+> +{
+> +	struct digest_cache_mark *dig_mark;
+> +	struct digest_cache *digest_cache;
+> +	bool valid =3D false;
+> +
+> +	if (!digest_cache_serial)
+> +		return true;
+> +
+> +	if (!S_ISREG(file_inode(file_user)->i_mode) ||
+> +	    digest_cache_managed_file(file_user))
+> +		return true;
+> +
+> +	/* The path walk might take directory locks. */
+> +	if (check_path)
+> +		lockdep_assert_not_held(&file_inode(file_user)->i_rwsem);
+> +
+> +	dig_mark =3D digest_cache_get_mark(file_inode(file_user), false);
+> +	if (!dig_mark)
+> +		return true;
+> +
+> +	digest_cache =3D digest_cache_result_get(file_user, dig_mark, algo, typ=
+e,
+> +					       check_path);
+
+[Severity: Medium]
+Can an unprivileged caller with check_path set to true poison the globally
+shared digest cache?
+
+This is the first path that passes check_path=3Dtrue to
+digest_cache_check_reset() -> digest_cache_check_path():
+
+fs/digest_cache/reset.c:digest_cache_check_path() {
+	...
+	scoped_with_init_fs()
+		ret =3D kern_path(digest_cache->path_str, 0, &digest_list_path);
+	if (ret < 0) {
+		pr_debug("Cannot find path %s\n", digest_cache->path_str);
+		return false;
+	}
+	...
+}
+
+scoped_with_init_fs() swaps current->fs but not current->cred, so
+kern_path() checks permissions against current_cred().  When the digest
+list directory is restricted, an unprivileged caller hits -EACCES and sets
+RESET on the shared digest_cache, forcing full reloads for all users.
+
+Overriding credentials with digest_cache_cred around kern_path() and not
+treating transient errors like -ENOMEM as a reset would prevent this.
+
+> +	if (digest_cache) {
+> +		valid =3D (digest_cache->serial =3D=3D digest_cache_serial);
+> +		digest_cache_put(digest_cache);
+> +	}
+
+[Severity: Low]
+Does calling digest_cache_result_get() before comparing the serial do
+unnecessary work when a caller revalidates a superseded serial?
+
+If dig_mark->results already holds a newer serial, digest_cache_result_get()
+still runs the xarray lookup and kern_path() (when check_path is true) only
+to discard the result.  Comparing result->serial against digest_cache_serial
+before calling digest_cache_result_check() would avoid this.
+
+> +
+> +	digest_cache_put_mark(dig_mark);
+> +	return !valid;
+> +}
+
+[Severity: Low]
+Returning true when the cached lookup is invalid is the opposite polarity
+of standard VFS revalidate helpers like d_revalidate(), which can easily
+trip up future callers of this exported API.  Should this return true when
+valid, or be named something like digest_cache_lookup_need_revalidate()?
+
+[ ... ]
+
+> +void digest_cache_result_changed(const char *filename,
+> +				 unsigned int filename_len,
+> +				 struct digest_cache_mark *dig_mark)
+> +{
+> +	struct digest_cache_result *result;
+> +	struct hlist_node *tmp;
+> +
+> +	lockdep_assert_held(&dig_mark->dig_mutex);
+> +
+> +	dig_mark->xattr_gen++;
+> +
+> +	pr_debug("File %.*s, bumped xattr gen to %llu\n", (int)filename_len,
+> +		 filename, dig_mark->xattr_gen);
+> +
+> +	hlist_for_each_entry_safe(result, tmp, &dig_mark->results, list) {
+> +		hlist_del(&result->list);
+> +		kfree(result);
+> +	}
+> +}
+
+[Severity: Low]
+This loop duplicates digest_cache_result_free() directly below it.  Since
+digest_cache_result_free() takes no locks and dig_mark->dig_mutex is already
+held here, could this just call digest_cache_result_free(dig_mark)?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207144609.4014=
+39-1-roberto.sassu@huaweicloud.com?part=3D17
