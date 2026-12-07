@@ -1,100 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796671087;
-	b=PQJPbNq3y7b+N+CQslJQ6GY7yP0SCti9FucySwmIAJoao7LyABR6OWD36JSxoj1B3+e6
-	 97ALpPL3mh78j0ObAjJiSDmGnH8Lvx2QnO+JRCAMvbD4YgFZtVodBFThgFdacezopaL+a
-	 T/Su966DEkndxd53h2CbwmjnpEGSqXK+88nAcP9lcDSh1Rq+/uA7khMyU2jFAHoMp00nm
-	 1EkFyGhJz1zWLal7R3cjI4VtxlNW3bQ5VQ/GMXoy6bVYtyrtp75JWFQbZDp8+B++ztLUq
-	 IwHSkoIvjMmV9rR9EEO/E3Puh/3oPR6BRZOvADkwf2DgjHoccqHlRra8Ir/V24aYKZw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671087;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=54nIx5SJNPiZJvSG3C5AaHtbnIduv9NR81kU6khw2R4=;
-	b=aSpKgYyUTc0YsHKyzTMe79RYXEbN5pA2+h6oLXiwaVuaWknC/SKgCjSHdHZ3LK1ASiGJ
-	 qw7WQ8zvcczw5hUyfe3ptBENULIt/7X2eh6+FGbLRm9Tyh6AE51a9yvEz8gtU8xSFza8Y
-	 Ps8H85tWuPe6ZKC212iM7qUbkiaMTce0SgWIEI5xaGklW4qaftt9Vt4Nnz2N28LWFujrw
-	 cRCh+tu9sBmsVFPkLOW6Qz116M1HmQ0E6v5byCgfh0Yjfb7L7yipkiS1H0tQ4JbyIqnHy
-	 +WIa63cpeLgul0qYrIcLQiPRgpVvE3r6xkWMX96KmB/El9J8E+1rD7/52i4HEFpEbQA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yGYSI8J3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
-Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796671136;
+	b=avuWGfv8zF9enTJzJHa7gZjdGrrBiFje5E2ACJPSN2vbpO4w832FCcmBip7VV5wgP4Go
+	 axAuIGzPWSnDiAn6yOyAoypHeqmPHSLiIAIiW7MrZS4HiTtVqlK5YrpualT5fb3RCwRo9
+	 Qcg6LEFVUXiQ4xKO9RE0qsn+fQWHyv4l6zyZs0au3+4OvZOl5pj0q6SCw76Az/4FoIwQy
+	 CetKkxMyqfmpDqD9UH1yN0bwwxotEy76XUjVuxmkLFJt1oe8mIV4BkBFGQiPf1vF+DcTI
+	 lHewoux7/b/O2f1h5vVBl/r+cFHPg2kOzgrP/WzwMuSt9Cy6p2vX22vxc/kyg2HnM9g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671136;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=KCVm+G71RzvMZy4TCxkSKJZolkWdILnI8u6T0nw0kR8=;
+	b=Vvj2yQxd35glDkiZ1DZ3WU4r2MG0VUD3ZBf5/M3wiq3gGXeDuDepSfh+RozKN0JMLjoR
+	 qe5DXGXVj4kEND8ahy6PutnbFLTfJ7iugOPg374Z4dLlB7xQT21WAANqWBmcbQGswG4eX
+	 4zstNDtnshTWfzAK1ejjmkqK/YpY2qJVUZCTmzgSW/X+ZI/hlRNCJwFfQx/TaEjE6oXgC
+	 hOSn4z8vj876uWjCf8xL9ujyfyOyGFavOuiV0jHYBYsNeML7wDzJOdi4MpWip8V5sq3/Q
+	 x3SlTVIsdzQFWnkCq3PoQa2tWmixu/5uMiX5rnlr2Y3flEx46ScfIUr7O8uh+9t0eTQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bNwkeyEL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EFAC606A31D
-	for <selinux@vger.kernel.org>; Mon,  7 Dec 2026 19:18:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EFAC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0BC3606A31D;
+	Mon,  7 Dec 2026 19:18:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yGYSI8J3
-Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b4d543b6b6so21142847b3.3
-        for <selinux@vger.kernel.org>; Mon, 07 Dec 2026 11:18:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796671085; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hrXNFGbsa+jeoi5b2/qg6C5QEMXhIb8qgEpj/DLxz0Y76DMFQnaWZCTl9dIRLAghIK
-         X3lI60H0OSQrkER0nGosj4WL5KcarT1quTRU4TxYgmSTJmMKeXCrITrU9B9KdgfdSvOn
-         jedWdjOKkKU1TnPidvomnzHsoGNSf/08K21Tk13qPihHMWxILzH3pNuKoJei3TmPx+GW
-         2RPnypDZ97G35H1m+1rtpE+/lChYvEjGYmHd5VjHK+En+GTixvwn9DfFnL5l89dkletU
-         +BNmGy+FG8zyb7fUgzVx6qri7s4YQhMxH9HpsclyY0A9nA32bSpU9QV/7v7XiFPJkoni
-         UI2w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=54nIx5SJNPiZJvSG3C5AaHtbnIduv9NR81kU6khw2R4=;
-        fh=FI/PfdRZ2Lz4Qx0n8jPAAJ3JkXy61tFrPS9hpnSBL+w=;
-        b=TxqGTYvLEiTwbbq3Hul3z9WL1Z9xZ0DemdwdKXXIRLzQk8b47EAnS0O3JB968z5dYE
-         ZpTBlnuhm5aIGwGltNVXFpWRkaDE+P3kNZjQuvf5LeucajG4/HGqt6EQoMqYC+9STtrQ
-         Z2thSSYv0NQI7M3dzMc82be7C9LAnxgCZMrSI42A7ssNWSfnUFDbe1ehiumA1evl4uRc
-         F7mUFOcCpnK1b0k10Ak1t/J9cQzjMgK+bul6hlh6xhD6f+fN/3QzCahY3S6ty+49Rs+Z
-         y4LZymmt+r4AXstNeXoBC7mwP9Ukc8H/m7E97SMzYzBFDHDyzxez5Q0FOO6bqWKNKr4o
-         R97Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796671085; x=1797275885; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=54nIx5SJNPiZJvSG3C5AaHtbnIduv9NR81kU6khw2R4=;
-        b=yGYSI8J3GyClkL+VIhBgwT0p6ge9fv6qbhEdjHlfVeq8sw5t0cwMP8NT1vyo+bKLEX
-         Z/F6UuLHMJ1aW4LVlQSqmRyFg6B3sjTQ8bDpQ6iYZlaxoQHHZDLP+zZpGZCVhpozLUkz
-         95VNdXAlTH17prwvhZAHIfGMoWNjq8VrstOznS7YJ5awJPlpDNy0ftn3qeYs21/t7bBu
-         ddifyczCqBCXwwbVwfchGMiV9RuzbtRopSMuiOt/ejWqXa9WSmqD5YvABN/q2qMFdp0K
-         OLlZiZX9L0JaCrkJFos4jq0/W4R6Pm8aio/yilKDgRR8JxRN65S4AObuHjCNKbCUKjJU
-         a4qQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796671085; x=1797275885;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=54nIx5SJNPiZJvSG3C5AaHtbnIduv9NR81kU6khw2R4=;
-        b=tkXf6Ggx0uCXMkc7oYQdi4HcCsHZh7KCaWlHz2pzuUPuCnRp/10wEPD3/2q6OR//HO
-         ++xUOX6xZTtPeFtWj0cZTE8s0KTzXO5rBj8Koc8rTcuIkxGIAwGohpjy8mzWjnrl91Oq
-         CracwMa3L//FcjBxNYif2Y7sYufRmr2T/owp7KxGqdTCiH409zdcRI5YujR7EpTbjZlJ
-         ewqzmAfkHc2LwUCKItHdKwXtfI1xcUpS8/qcLM6Ssp0Ax+wrvF7w6yx+uJfV6vYHYfTi
-         Vmuz6kFwiv5JxKQSzVoaTigxL8IFJ6bQDf+em1kLlsn1KaSSEorqesUyNG0wMPSDzLVf
-         K7KA==
-X-Gm-Message-State: AB4q+uHVIMvN+F/K56CLVci1z1nHafea1WWHG6+kOun6Mv5mdQdJzewa
-	EWRmRubMwkc/VDAk4uFwJMCw9DyLyWdnkKQx0xWX+L3R0zGmQtrBOMeViIJob8/+3rfD/figmT5
-	N21bnD1xQ6dr4Hw9lGIOo40nq4whMJuo=
-X-Gm-Gg: AZFdTZc+oy+Y/TTsK7arIOKAXPbmzcwTdP5CulBiJfCKMdBq9vid7xNDrOGkh+jxCgY
-	P8Yzy+4J8V6FKtsbERIkg/R63Nlr+fDcnMg0tNBvHWP6b6I0Yanp6Yw+UfZJENjsl44/rBtNIxc
-	YbzCi1MzYlpkwwOAjYbBcOWVX9toTFnOhCQMKzKpUUCIPgNr5V3TjEnqChgceefYSphphX0HDut
-	E1Z5GXiZN0/3h9ozDXq2fEO/f7qrIHzbI4/Lz7/nVaiWYNekqa8Sgnpu3lHTIfe+HuCWVbmjxNC
-	+1U6SQl9Z9yofpOf4BNn9+KxdM3Qws2p5VLwF+eRO1XDjWFYn4NOWJREQ3MNBThzRxgcsRVwwB6
-	I1EdMQR0xNcV3yoqANObG0tQryaDydKAERpF6wQ61ZDsYEYutGMlO3lvbzAbgBXcqobJ9QXw+U7
-	lYymzApkfonrhDCRW5tl78rat0pyJN+w2uRfNxn+4LYaQSR57WKzZKWj0ikA==
-X-Received: by 2002:a05:690c:586:b0:8b4:d66a:2017 with SMTP id
- 00721157ae682-8b660d9bdbemr47658727b3.94.1796671085104; Mon, 07 Dec 2026
- 11:18:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bNwkeyEL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3D9E1F00A07;
+	Mon,  7 Dec 2026 19:18:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796671136;
+	bh=KCVm+G71RzvMZy4TCxkSKJZolkWdILnI8u6T0nw0kR8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bNwkeyELdjGWYkXZWZ/gncdXeX/BzLt7UXv8zmUAxnljAJzlsVKPV1/KUrVW40wvb
+	 BW/xD/Wnn6J0m6QXpTrOkEu6Oz15dZiCMT200VWBV4+dW7iUm7wDjzHhxIG1NlORH9
+	 w4UYJ0FWq4un3cihMtOYxz2E/ZOs9u6PE/aXxFosMKK7SwSA36229WDKHmgzZhXZBC
+	 3HIzCNQiABxNjxf0XTaehPBPIKupgQfi6y7pmTz7Jt9IIW+X8cDNOi+Ik0Q6L/yF1O
+	 VHVBtAlFxdy9/SZPEOMcnl9SO0eH63H/HZJriD6TR1FiZkQGwdSKjqWrsyu2AtALqE
+	 m/oVHC407kWCQ==
+Message-ID: <sashiko-outbox-254863@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 11/20] digest_cache: Populate the digest cache from a
+ digest list
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Roberto Sassu" <roberto.sassu@huaweicloud.com>
+Cc: linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org, selinux@vger.kernel.org, bpf@vger.kernel.org, "Petr
+ Pavlu" <petr.pavlu@suse.com>
+In-Reply-To: <20261207145329.405000-9-roberto.sassu@huaweicloud.com>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-9-roberto.sassu@huaweicloud.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 19:18:55 +0000
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -103,42 +62,219 @@ List-Subscribe: <mailto:selinux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261018012855.1795025-1-phugen@redhat.com> <20261020180701.2710971-1-phugen@redhat.com>
- <CAEjxPJ5hHwmf7fMcrNwtW62Z_sSCsRfh5vvYBn0ZcyDGUHUtOQ@mail.gmail.com>
-In-Reply-To: <CAEjxPJ5hHwmf7fMcrNwtW62Z_sSCsRfh5vvYBn0ZcyDGUHUtOQ@mail.gmail.com>
-From: Stephen Smalley <stephen.smalley.work@gmail.com>
-Date: Mon, 7 Dec 2026 14:17:53 -0500
-X-Gm-Features: Aa3M54oyB_GEiZV8ytHeEy59X4an3ey_rAWR9sLy9HdKJsDtw2JmfdjF0hddqUo
-Message-ID: <CAEjxPJ6_GtqkTJUnv=QrM+brH+dV5MRt1b+JiJ-uKNM3Pm8ZoQ@mail.gmail.com>
-Subject: Re: [PATCH v2] tests/keys: skip KEYCTL_DH_COMPUTE when unavailable
-To: Pablo Alessandro Santos Hugen <phugen@redhat.com>
-Cc: selinux@vger.kernel.org, omosnacek@gmail.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Wed, Oct 21, 2026 at 8:57=E2=80=AFAM Stephen Smalley
-<stephen.smalley.work@gmail.com> wrote:
->
-> On Tue, Oct 20, 2026 at 2:07=E2=80=AFPM Pablo Alessandro Santos Hugen
-> <phugen@redhat.com> wrote:
-> >
-> > Since 32f07cc40c9b ("crypto: dh - disallow plain "dh" usage in
-> > FIPS mode") landed in linux 5.18, plain "dh" is disallowed in
-> > FIPS mode per SP800-56Arev3. keyctl(KEYCTL_DH_COMPUTE) returns
-> > ENOENT in FIPS mode.
-> >
-> > Treat ENOENT and EOPNOTSUPP as non-fatal in keyctl.c and
-> > request_keys.c (the operation is unavailable, not denied by
-> > policy). SELinux denials (EACCES) still exit 9/8.
-> >
-> > Fixes: 2d7aad8a1f8c ("selinux-testsuite: Add keys tests")
-> > Signed-off-by: Pablo Alessandro Santos Hugen <phugen@redhat.com>
->
-> Acked-by: Stephen Smalley <stephen.smalley.work@gmail.com>
->
-> Note that this will skip this testing on FIPS-enabled hosts so it
-> won't be exercised if your testing infrastructure always enables FIPS;
-> that's ok with me but noting for the record.
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] digest_cache: kernel_file_open() in caller context poisons
+  INVALID_KEEP
+- [Medium] digest_cache: partial htables retained on
+  digest_cache_populate() error
+- [Medium] ipe: READING_DIGEST_LIST as IPE_OP_INVALID triggers WARN and
+  denies loading
+- [Medium] selinux: BUILD_BUG_ON_MSG bumped without handling
+  READING_DIGEST_LIST
+- [Medium] digest_cache: digest_cache_populate() reads file before
+  checking parser
+- [Low] digest_cache: GPL-2.0 modsig.c linked into Dual MIT/GPL module
+--
 
-This patch has been merged.
+commit b862ea8f267946ac5068e3f48f2c2c52d99bf5d6
+Author: Roberto Sassu <roberto.sassu@huawei.com>
+
+digest_cache: Populate the digest cache from a digest list
+
+This commit adds digest_cache_populate() to open a digest list, read it via=
+ a
+workqueue item with the new READING_DIGEST_LIST file type, strip any append=
+ed
+module-style signature, and parse the digests into the digest cache.  It al=
+so
+updates SELinux and IPE hooks for the new kernel_read_file_id value.
+
+[ ... ]
+
+> diff --git a/fs/digest_cache/modsig.c b/fs/digest_cache/modsig.c
+> new file mode 100644
+> index 0000000000000..d7cc2e284dbc0
+> --- /dev/null
+> +++ b/fs/digest_cache/modsig.c
+> @@ -0,0 +1,67 @@
+> +// SPDX-License-Identifier: GPL-2.0
+
+[Severity: Low]
+modsig.c is licensed GPL-2.0 only and linked into digest_cache.o, while
+fs/digest_cache/main.c declares MODULE_LICENSE("Dual MIT/GPL") and the
+other files in fs/digest_cache/ are Dual MIT/GPL.  Should the
+MODULE_LICENSE() declaration in main.c be updated to match?
+
+[ ... ]
+
+> diff --git a/fs/digest_cache/populate.c b/fs/digest_cache/populate.c
+> new file mode 100644
+> index 0000000000000..5046b9728a7a3
+> --- /dev/null
+> +++ b/fs/digest_cache/populate.c
+> @@ -0,0 +1,131 @@
+
+[ ... ]
+
+> +int digest_cache_populate(struct path *digest_list_path,
+> +			  struct digest_cache *digest_cache)
+> +{
+> +	struct digest_cache_read_work w;
+> +	struct file *file;
+> +	void *data;
+> +	size_t data_len;
+> +	int ret;
+> +
+> +	file =3D kernel_file_open(digest_list_path, O_RDONLY, digest_cache_cred=
+);
+> +	if (IS_ERR(file)) {
+> +		pr_debug("Unable to open digest list %s, ret: %ld\n",
+> +			 digest_cache->path_str, PTR_ERR(file));
+> +		return PTR_ERR(file);
+> +	}
+
+[Severity: High]
+Can calling kernel_file_open() in the triggering task's context
+permanently poison the digest cache for all users?
+
+Unlike kernel_read_file(), kernel_file_open() still runs in current's
+context.  Under TOMOYO, tomoyo_file_open() checks tomoyo_domain()
+instead of f->f_cred and returns -EPERM if a confined task triggers the
+first lookup; fanotify FAN_OPEN_PERM watches or break_lease() can also
+return -ERESTARTSYS if current has a pending signal.
+
+digest_cache_init() treats neither -EPERM nor -ERESTARTSYS as transient,
+so it sets INVALID_KEEP and pins the failed cache in dig_mark->dig_owner,
+breaking lookups for all users until inode eviction.
+
+Moving kernel_file_open() and the xarray store/erase into
+digest_cache_read_digest_list() and treating -ERESTARTSYS as transient
+would avoid this.
+
+[ ... ]
+
+> +	queue_work(system_dfl_wq, &w.work);
+> +	flush_work(&w.work);
+> +	destroy_work_on_stack(&w.work);
+> +
+> +	xa_erase(&digest_cache_files, (unsigned long)file);
+> +	fput(file);
+> +
+> +	ret =3D w.ret;
+> +	data =3D w.data;
+> +
+> +	if (ret < 0) {
+> +		pr_debug("Unable to read digest list %s, ret: %d\n",
+> +			 digest_cache->path_str, ret);
+> +		return ret;
+> +	}
+> +
+> +	data_len =3D digest_cache_strip_modsig(data, ret);
+> +
+> +	/* Digest list parsers initialize the hash table and add the digests. */
+> +	ret =3D digest_cache_parse_digest_list(digest_cache, data, data_len);
+
+[Severity: Medium]
+Does digest_cache_populate() need to open, read, and verify the entire
+digest list before checking whether a parser is available?
+
+digest_cache_parse_digest_list() resolves the format from
+digest_cache->path_str and returns -EAGAIN without inspecting data when
+no parser is registered and the caller lacks CAP_SYS_MODULE.
+
+Because digest_cache_init() maps -EAGAIN to INVALID_CLEAR, every
+unprivileged lookup while a modular parser is unloaded repeats the open,
+kworker flush, vmalloc/vfree, full-file read, and LSM verification.
+
+Checking parser availability before reading the file would avoid this.
+
+> +	if (ret < 0)
+> +		pr_debug("Error parsing digest list %s, ret: %d\n",
+> +			 digest_cache->path_str, ret);
+> +
+> +	vfree(data);
+> +	return ret;
+> +}
+
+[Severity: Medium]
+On a parse error, does this leave partially populated hash tables
+attached to digest_cache->htables?
+
+Parsers like digest_list_parse_tlv() allocate hash tables and entries
+before finishing validation and can fail later with -EBADMSG.  When
+digest_cache_init() sets INVALID_KEEP, dig_mark->dig_owner retains its
+reference so the partial tables stay pinned until inode eviction.
+
+Calling digest_cache_htable_free(digest_cache) on failure would release
+them immediately.
+
+[ ... ]
+
+> diff --git a/security/ipe/hooks.c b/security/ipe/hooks.c
+> index d878b52ceec84..274d48476d074 100644
+> --- a/security/ipe/hooks.c
+> +++ b/security/ipe/hooks.c
+> @@ -161,6 +161,10 @@ int ipe_kernel_read_file(struct file *file, enum ker=
+nel_read_file_id id,
+>  	case READING_X509_CERTIFICATE:
+>  		op =3D IPE_OP_X509;
+>  		break;
+> +	case READING_DIGEST_LIST:
+> +		/* No dedicated operation yet, use the global default action. */
+> +		op =3D IPE_OP_INVALID;
+> +		break;
+
+[Severity: Medium]
+Can mapping READING_DIGEST_LIST to IPE_OP_INVALID trigger WARN(1) or
+permanently block digest list loading under IPE?
+
+validate_policy() allows IPE policies with no global default action when
+all per-operation defaults are set.  Under such a policy,
+ipe_evaluate_event() hits WARN(1, "no default rule set for unknown op,
+ALLOW it") on every digest list read and fails open.
+
+Under an enforcing policy with a global default deny rule,
+ipe_evaluate_event() skips rule evaluation and returns -EACCES with no
+way to allow digest lists, causing digest_cache_init() to mark the cache
+INVALID_KEEP permanently.
+
+> diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+> index 6c4c64d6e9042..cdd35ae2bd50e 100644
+> --- a/security/selinux/hooks.c
+> +++ b/security/selinux/hooks.c
+> @@ -4544,7 +4544,7 @@ static int selinux_kernel_read_file(struct file *fi=
+le,
+>  {
+>  	int rc =3D 0;
+> =20
+> -	BUILD_BUG_ON_MSG(READING_MAX_ID > 8,
+> +	BUILD_BUG_ON_MSG(READING_MAX_ID > 9,
+>  			 "New kernel_read_file_id introduced; update SELinux!");
+> =20
+>  	switch (id) {
+> @@ -4581,7 +4581,7 @@ static int selinux_kernel_load_data(enum kernel_loa=
+d_data_id id, bool contents)
+>  {
+>  	int rc =3D 0;
+> =20
+> -	BUILD_BUG_ON_MSG(LOADING_MAX_ID > 8,
+> +	BUILD_BUG_ON_MSG(LOADING_MAX_ID > 9,
+>  			 "New kernel_load_data_id introduced; update SELinux!");
+> =20
+>  	switch (id) {
+
+[Severity: Medium]
+Should selinux_kernel_read_file() and selinux_kernel_load_data() add a
+case for READING_DIGEST_LIST / LOADING_DIGEST_LIST instead of only
+bumping the BUILD_BUG_ON_MSG thresholds?
+
+As written, selinux_kernel_read_file() falls through default: break and
+returns 0 without checking any SELinux permission on the digest list
+file label, contradicting the commit message claim that SELinux handles
+READING_DIGEST_LIST.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207144609.4014=
+39-1-roberto.sassu@huaweicloud.com?part=3D11
