@@ -1,96 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.50
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796670860;
-	b=Y0i7LYb76I/Un0494PVHrtUwyTqxUfFnqWFyP9u9cTvTBuljzS6FAmnJqhoVdVad3X9Y
-	 MjBaqUidOHRxLISDFriaxDnfSXnbXi+8ijHWI3ZM7JvkB9GMTmDIEvp1drsvdAGerfkX/
-	 t7DobPz/8X7BNGbXaV5die32E5ID5RjP7Tq8/lQBnMQmrUN+8VZIWf6EmpxL3/CvxBOkK
-	 e5K4HrSiFXNPYDs+tNbc9nrHlRwJ+VPeWSWgeew9anV8zdI2dGf1BteL95wIMOZTh+td/
-	 TdD/vB7l8K+KIftaJnRNFqxo3cDmn/GB/DpuG+gSQOYrraX+Ow9rz7K90JRoO+Dg1Ew==
+	t=1796671087;
+	b=PQJPbNq3y7b+N+CQslJQ6GY7yP0SCti9FucySwmIAJoao7LyABR6OWD36JSxoj1B3+e6
+	 97ALpPL3mh78j0ObAjJiSDmGnH8Lvx2QnO+JRCAMvbD4YgFZtVodBFThgFdacezopaL+a
+	 T/Su966DEkndxd53h2CbwmjnpEGSqXK+88nAcP9lcDSh1Rq+/uA7khMyU2jFAHoMp00nm
+	 1EkFyGhJz1zWLal7R3cjI4VtxlNW3bQ5VQ/GMXoy6bVYtyrtp75JWFQbZDp8+B++ztLUq
+	 IwHSkoIvjMmV9rR9EEO/E3Puh/3oPR6BRZOvADkwf2DgjHoccqHlRra8Ir/V24aYKZw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670860;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671087;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=9yOHoyOh+U38KfZZ1SWIgpGLOBBIkfPG8H37tqnYX6Y=;
-	b=QF77Kgo5JQVgOY6ddPMmMWTPHy+ymT0E5sRbdyXbTNCF1X8fuDPo+Pb1R8ZNnSHfH44C
-	 o/HM8ps3OBEH1A/Dj7zHU6QeRXooFvT5sCz0AMuN8aBsobJtcKkOZEz6DLFWBFX+RYTuf
-	 39bunRP8GAFA2LQ/UXvxs+tXVHATY9PYADgEMMZj0BDwEW1iiSt6xd4sZuD9dyYWwTJJf
-	 EIkems4iRaiPhsqCjfiie0jHo/K8UyeZJdnNWWlQ9aSPOJpVfHhFGEIp9u0OVsDHo509I
-	 E5Prc9zWRhBpCEZ2GXd9U+xfkKbzSMnFDsyg0DX4shwjY5XgtH8egBMIIHZ7N0cDchg==
+	bh=54nIx5SJNPiZJvSG3C5AaHtbnIduv9NR81kU6khw2R4=;
+	b=aSpKgYyUTc0YsHKyzTMe79RYXEbN5pA2+h6oLXiwaVuaWknC/SKgCjSHdHZ3LK1ASiGJ
+	 qw7WQ8zvcczw5hUyfe3ptBENULIt/7X2eh6+FGbLRm9Tyh6AE51a9yvEz8gtU8xSFza8Y
+	 Ps8H85tWuPe6ZKC212iM7qUbkiaMTce0SgWIEI5xaGklW4qaftt9Vt4Nnz2N28LWFujrw
+	 cRCh+tu9sBmsVFPkLOW6Qz116M1HmQ0E6v5byCgfh0Yjfb7L7yipkiS1H0tQ4JbyIqnHy
+	 +WIa63cpeLgul0qYrIcLQiPRgpVvE3r6xkWMX96KmB/El9J8E+1rD7/52i4HEFpEbQA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ieee.org;
-	spf=pass smtp.mailfrom=ieee.org;
-	dkim=pass header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b=boTpKetw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.50
-Received: from mail-oo1-f50.google.com (mail-oo1-f50.google.com [209.85.161.50])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yGYSI8J3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
+Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9D9E606A32D
-	for <selinux@vger.kernel.org>; Mon,  7 Dec 2026 19:14:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9D9E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ieee.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ieee.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EFAC606A31D
+	for <selinux@vger.kernel.org>; Mon,  7 Dec 2026 19:18:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EFAC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b=boTpKetw
-Received: by mail-oo1-f50.google.com with SMTP id 006d021491bc7-71ab5e64742so1949180eaf.3
-        for <selinux@vger.kernel.org>; Mon, 07 Dec 2026 11:14:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796670858; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yGYSI8J3
+Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b4d543b6b6so21142847b3.3
+        for <selinux@vger.kernel.org>; Mon, 07 Dec 2026 11:18:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796671085; cv=none;
         d=google.com; s=arc-20260327;
-        b=k6Cjopt7Atqm+td95hoWG+5HL6g/VwAolrunugfb//URgf42Pc8uQl3IIc3YT88+/5
-         ASUyVMXQj92FJGfD5WnblI6U1eIJ2PLLQKHTmkvyThwhVS5rK2wH8wCjJv2ghQ+PS0li
-         GpO2zfy77hTzqD11x4pHJdglUL28sAhDb2zjw487QIwBQ5MAjT5++q3bq+LGyjUA4aXM
-         IewoDJmc7lrobiZzgF5wNJxcU39WNzMzdQ6oTLcRwsGOLoBLPBBcCvFkbI+x31lCsxYy
-         CnX90ieS1IcTe+DB9qMnBbnmRktqdzsBi/2AcouW/q1XwSqbzGPYB/MmCH3W5fgSGtWR
-         u9sQ==
+        b=hrXNFGbsa+jeoi5b2/qg6C5QEMXhIb8qgEpj/DLxz0Y76DMFQnaWZCTl9dIRLAghIK
+         X3lI60H0OSQrkER0nGosj4WL5KcarT1quTRU4TxYgmSTJmMKeXCrITrU9B9KdgfdSvOn
+         jedWdjOKkKU1TnPidvomnzHsoGNSf/08K21Tk13qPihHMWxILzH3pNuKoJei3TmPx+GW
+         2RPnypDZ97G35H1m+1rtpE+/lChYvEjGYmHd5VjHK+En+GTixvwn9DfFnL5l89dkletU
+         +BNmGy+FG8zyb7fUgzVx6qri7s4YQhMxH9HpsclyY0A9nA32bSpU9QV/7v7XiFPJkoni
+         UI2w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=9yOHoyOh+U38KfZZ1SWIgpGLOBBIkfPG8H37tqnYX6Y=;
-        fh=nOcPTm+jzSpUJDDJhvsoEQt/GcMQFmPB1BDsWNtwPZ8=;
-        b=NGN9Op7xxgPBCNlvjL8b0T54FwvBCVUERxZHVat3oY6meoMDcoW3vjvZA7d8Sm7smQ
-         ryoi44YO0IWNf0xXJcwUamxAoazuqgq854kahhyp0VTDksfTlYsBVPWfdVNM7JJ9Og2D
-         DWygL+4ZsDoWGOXGSSpnqhKB4jrSlxg/7vJEyuAekGNBSrEtZLqEluzh9uxW2L4UNBGn
-         noDK/0GLjTywe6PsZGKDHJ41WIbswS2+BMjwI+FO3QqhEsAfreN4nzd8KhTsyUAjWqGA
-         3D7bVhcODkXH7Gecs02WqtZ0Zn/EFdPhJ5vcL+2mLkcuyREh4XLF6Gv7aA01AiAMw/ay
-         Zauw==;
+        bh=54nIx5SJNPiZJvSG3C5AaHtbnIduv9NR81kU6khw2R4=;
+        fh=FI/PfdRZ2Lz4Qx0n8jPAAJ3JkXy61tFrPS9hpnSBL+w=;
+        b=TxqGTYvLEiTwbbq3Hul3z9WL1Z9xZ0DemdwdKXXIRLzQk8b47EAnS0O3JB968z5dYE
+         ZpTBlnuhm5aIGwGltNVXFpWRkaDE+P3kNZjQuvf5LeucajG4/HGqt6EQoMqYC+9STtrQ
+         Z2thSSYv0NQI7M3dzMc82be7C9LAnxgCZMrSI42A7ssNWSfnUFDbe1ehiumA1evl4uRc
+         F7mUFOcCpnK1b0k10Ak1t/J9cQzjMgK+bul6hlh6xhD6f+fN/3QzCahY3S6ty+49Rs+Z
+         y4LZymmt+r4AXstNeXoBC7mwP9Ukc8H/m7E97SMzYzBFDHDyzxez5Q0FOO6bqWKNKr4o
+         R97Q==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ieee.org; s=google; t=1796670858; x=1797275658; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796671085; x=1797275885; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=9yOHoyOh+U38KfZZ1SWIgpGLOBBIkfPG8H37tqnYX6Y=;
-        b=boTpKetwGRbs6hwGFFVaVG24Ff8GLmIcjhvsyC/5c6ji5tFM2scTKaKdIwqc7NGfvS
-         SVWjJu5ulYFVr8cM6FrpL/26/8XLHGf/Gnh3800yKLdCbXW7ChtwBNrY588Vlv5rVD3t
-         yU2NxOuAMjU9hAHVlPcIEPgAyoGN0LchXbz1A=
+        bh=54nIx5SJNPiZJvSG3C5AaHtbnIduv9NR81kU6khw2R4=;
+        b=yGYSI8J3GyClkL+VIhBgwT0p6ge9fv6qbhEdjHlfVeq8sw5t0cwMP8NT1vyo+bKLEX
+         Z/F6UuLHMJ1aW4LVlQSqmRyFg6B3sjTQ8bDpQ6iYZlaxoQHHZDLP+zZpGZCVhpozLUkz
+         95VNdXAlTH17prwvhZAHIfGMoWNjq8VrstOznS7YJ5awJPlpDNy0ftn3qeYs21/t7bBu
+         ddifyczCqBCXwwbVwfchGMiV9RuzbtRopSMuiOt/ejWqXa9WSmqD5YvABN/q2qMFdp0K
+         OLlZiZX9L0JaCrkJFos4jq0/W4R6Pm8aio/yilKDgRR8JxRN65S4AObuHjCNKbCUKjJU
+         a4qQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796670858; x=1797275658;
+        d=1e100.net; s=20260707; t=1796671085; x=1797275885;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9yOHoyOh+U38KfZZ1SWIgpGLOBBIkfPG8H37tqnYX6Y=;
-        b=slgeWIz3Pq8QeJ8GZb37bSf2CostY9hCgdv+CSerquCvnO5Xx0Z2uaBDUBcdSy/FLm
-         1YRaT1OJlqcGjuNMsb22AxfOeXJVzSJtpYFeI1eGr1JnPzMg0zodnRh/GL/dCg3+Ohm8
-         7ZvWjDXIxJzMC66ABcHyxBpS2oXMhrAngPxSaX+y1lANrouY9bFmet2Z8rwrVQqjxx58
-         uZ0PmJsSMGE9VazB7NnJ6tMiHLrjrzzBusxUtDo0UpOFmeS62uu/W4mOI45lzkFXYMS2
-         vgSYKSc47NVfWTgA5fPOPEFvKTK2n0l/G9nV+VbSbDYFrgnMYA1ZR/yDHvlUdk6jUfuE
-         llaQ==
-X-Gm-Message-State: APuU4Z9zY4gt+ky4kUrePvcRtAQ6Ru6QDeTQ9kp3uD0CxHiQPYqM0z4W
-	h6Op06FzPapbMedV8aT/CO4R0y+rhZ9ARBhzCuXuvLMoVnGWIfJcRGSt59i0GlPLgAxXdsr8nTS
-	GDDHul8lPyFkyYICnyBtEq5cXzfSN18fbB7HqlVoz
-X-Gm-Gg: AZFdTZeJgawgx7n+x+hPDO74HlbOa0on5cYqwBIRNRNaTzxsfKyM5ece/sP4Pj3Zc/D
-	/C8ppk02QclUlrqxcd7nNgmOD+XADDcK+bWxX8dJoV9+vys+jRG9nH+OThmd2uz5Y5G3wPo67gt
-	QmYZVhPm9FPmpnhulHVxbGrVxyuB9j2/8BjFvk0UAGEVZjshYSPgR78xRZIRRur7kUWKwhu+g12
-	/6WlpbBKahjg+wnGuiEJFiiQsVON7g/K3FPj6ANjTbtGjMD+fY787PWJjbXKDt1s8+4Gw5ec+Oc
-	4eV942lExyUuraUlx+s1ttcIIR6wu53WAusIAAUX/avk4R63QXALjvzS52ceMVaXoYRYmAk2hCL
-	tkcinOoo+k+vATfD/ooAMu9nTvZkoKblNeCV4effSyHoGY7AQFUVC3nl1hilsb+vOx0HGiA==
-X-Received: by 2002:a05:6820:f006:b0:709:f34e:e46e with SMTP id
- 006d021491bc7-71bf1aced59mr8481483eaf.1.1796670857649; Mon, 07 Dec 2026
- 11:14:17 -0800 (PST)
+        bh=54nIx5SJNPiZJvSG3C5AaHtbnIduv9NR81kU6khw2R4=;
+        b=tkXf6Ggx0uCXMkc7oYQdi4HcCsHZh7KCaWlHz2pzuUPuCnRp/10wEPD3/2q6OR//HO
+         ++xUOX6xZTtPeFtWj0cZTE8s0KTzXO5rBj8Koc8rTcuIkxGIAwGohpjy8mzWjnrl91Oq
+         CracwMa3L//FcjBxNYif2Y7sYufRmr2T/owp7KxGqdTCiH409zdcRI5YujR7EpTbjZlJ
+         ewqzmAfkHc2LwUCKItHdKwXtfI1xcUpS8/qcLM6Ssp0Ax+wrvF7w6yx+uJfV6vYHYfTi
+         Vmuz6kFwiv5JxKQSzVoaTigxL8IFJ6bQDf+em1kLlsn1KaSSEorqesUyNG0wMPSDzLVf
+         K7KA==
+X-Gm-Message-State: AB4q+uHVIMvN+F/K56CLVci1z1nHafea1WWHG6+kOun6Mv5mdQdJzewa
+	EWRmRubMwkc/VDAk4uFwJMCw9DyLyWdnkKQx0xWX+L3R0zGmQtrBOMeViIJob8/+3rfD/figmT5
+	N21bnD1xQ6dr4Hw9lGIOo40nq4whMJuo=
+X-Gm-Gg: AZFdTZc+oy+Y/TTsK7arIOKAXPbmzcwTdP5CulBiJfCKMdBq9vid7xNDrOGkh+jxCgY
+	P8Yzy+4J8V6FKtsbERIkg/R63Nlr+fDcnMg0tNBvHWP6b6I0Yanp6Yw+UfZJENjsl44/rBtNIxc
+	YbzCi1MzYlpkwwOAjYbBcOWVX9toTFnOhCQMKzKpUUCIPgNr5V3TjEnqChgceefYSphphX0HDut
+	E1Z5GXiZN0/3h9ozDXq2fEO/f7qrIHzbI4/Lz7/nVaiWYNekqa8Sgnpu3lHTIfe+HuCWVbmjxNC
+	+1U6SQl9Z9yofpOf4BNn9+KxdM3Qws2p5VLwF+eRO1XDjWFYn4NOWJREQ3MNBThzRxgcsRVwwB6
+	I1EdMQR0xNcV3yoqANObG0tQryaDydKAERpF6wQ61ZDsYEYutGMlO3lvbzAbgBXcqobJ9QXw+U7
+	lYymzApkfonrhDCRW5tl78rat0pyJN+w2uRfNxn+4LYaQSR57WKzZKWj0ikA==
+X-Received: by 2002:a05:690c:586:b0:8b4:d66a:2017 with SMTP id
+ 00721157ae682-8b660d9bdbemr47658727b3.94.1796671085104; Mon, 07 Dec 2026
+ 11:18:05 -0800 (PST)
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -100,59 +104,41 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CABqaJzoaJMVNNg+BdKrg0O8NUDsRy2R=YGotTG6c1zHO4ySMNA@mail.gmail.com>
- <CAEjxPJ6v+zSKsPYg4zdb0sY1UTT50Dj2QzXmXpX2KprG9k+n_g@mail.gmail.com>
- <CABqaJzrWvv2k8Uyy8_c8Fc-9dkDegmerJ28nLp2YqLJDoEzLkg@mail.gmail.com>
- <CABqaJzr3FYC5=JwVftAioh5VEfHEF2xec8iwD5GKAMSekO6fPA@mail.gmail.com> <CAEjxPJ53uP-sSfr5FfRdkScJmXAx5mnwdWLGRpj3YD1YEzvi4Q@mail.gmail.com>
-In-Reply-To: <CAEjxPJ53uP-sSfr5FfRdkScJmXAx5mnwdWLGRpj3YD1YEzvi4Q@mail.gmail.com>
-From: Daniel Tesfaye <dl@ieee.org>
-Date: Tue, 8 Dec 2026 03:14:07 +0800
-X-Gm-Features: Aa3M54pRHRN7aKmjFeSoEJc0zJvdUkZb7uyrRCRBaCfpAt3vzYa3-ROd7DHctWI
-Message-ID: <CABqaJzoWcJZEUi=E_CXKut1zvohpR4sL+=Wh9+L48apc=N2mCA@mail.gmail.com>
-Subject: Re: libsepol: sepol_node_set_con() crashes on an unset context
-To: Stephen Smalley <stephen.smalley.work@gmail.com>
-Cc: selinux@vger.kernel.org
+References: <20261018012855.1795025-1-phugen@redhat.com> <20261020180701.2710971-1-phugen@redhat.com>
+ <CAEjxPJ5hHwmf7fMcrNwtW62Z_sSCsRfh5vvYBn0ZcyDGUHUtOQ@mail.gmail.com>
+In-Reply-To: <CAEjxPJ5hHwmf7fMcrNwtW62Z_sSCsRfh5vvYBn0ZcyDGUHUtOQ@mail.gmail.com>
+From: Stephen Smalley <stephen.smalley.work@gmail.com>
+Date: Mon, 7 Dec 2026 14:17:53 -0500
+X-Gm-Features: Aa3M54oyB_GEiZV8ytHeEy59X4an3ey_rAWR9sLy9HdKJsDtw2JmfdjF0hddqUo
+Message-ID: <CAEjxPJ6_GtqkTJUnv=QrM+brH+dV5MRt1b+JiJ-uKNM3Pm8ZoQ@mail.gmail.com>
+Subject: Re: [PATCH v2] tests/keys: skip KEYCTL_DH_COMPUTE when unavailable
+To: Pablo Alessandro Santos Hugen <phugen@redhat.com>
+Cc: selinux@vger.kernel.org, omosnacek@gmail.com
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi
-
-The only reason I have sent two emails, is because the list rejected
-my first reply because it contained HTML and sent me an automatic
-reply saying my reply was not delivered. There were no other
-intentions than this.
-
-Yes - I agree per the security model you pointed me to.
-
-Best regards
-
-On Tue, Dec 8, 2026 at 2:44=E2=80=AFAM Stephen Smalley
+On Wed, Oct 21, 2026 at 8:57=E2=80=AFAM Stephen Smalley
 <stephen.smalley.work@gmail.com> wrote:
 >
-> On Mon, Dec 7, 2026 at 1:09=E2=80=AFAM Daniel Tesfaye <dl@ieee.org> wrote=
-:
+> On Tue, Oct 20, 2026 at 2:07=E2=80=AFPM Pablo Alessandro Santos Hugen
+> <phugen@redhat.com> wrote:
 > >
-> > Hi Stephen,
-> > I hope you're well.
-> > I really appreciate the quick reply.
+> > Since 32f07cc40c9b ("crypto: dh - disallow plain "dh" usage in
+> > FIPS mode") landed in linux 5.18, plain "dh" is disallowed in
+> > FIPS mode per SP800-56Arev3. keyctl(KEYCTL_DH_COMPUTE) returns
+> > ENOENT in FIPS mode.
 > >
-> > I am terribly sorry for the late reply - this somehow got left in my in=
-box.
+> > Treat ENOENT and EOPNOTSUPP as non-fatal in keyctl.c and
+> > request_keys.c (the operation is unavailable, not denied by
+> > policy). SELinux denials (EACCES) still exit 9/8.
 > >
-> > Yes I agree with your assessment per security file you sent.
-> >
-> > We would appreciate if you could handle this - we just ask you to
-> > confirm for now that this bug is new/and will be handled as it is part
-> > of our fuzzing research.
+> > Fixes: 2d7aad8a1f8c ("selinux-testsuite: Add keys tests")
+> > Signed-off-by: Pablo Alessandro Santos Hugen <phugen@redhat.com>
 >
-> First, try to remember that on public mailing lists, top-posting is
-> discouraged and pruning replies is requested (i.e. reply inline after
-> what you are replying to, and delete any extraneous content before or
-> after the portion to which you are replying).
+> Acked-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 >
-> Second, this "bug" has been present since the initial import of this
-> code and it needs a programming error in the calling process rather
-> than untrusted input to reach, so it is a robustness fix rather than a
-> security one, and not a very high priority one for us at the moment.
-> Maybe when we are doing dealing with the ~300 more significant bugs
-> reported by oss-scanner.
+> Note that this will skip this testing on FIPS-enabled hosts so it
+> won't be exercised if your testing infrastructure always enables FIPS;
+> that's ok with me but noting for the record.
+
+This patch has been merged.
