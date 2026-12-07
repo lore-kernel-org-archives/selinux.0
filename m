@@ -1,99 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663620;
-	b=5tS8ku1a1tbU0c0dKQ8XOn51Q+tYUZbWt5/WfSLaFGVwdFo5xXCcwoDxhc9u1Zrjkssk
-	 6Mdsbu6B1BzpF7OqQdL0TwKV4k+biZ1rfeGoXsgJYgEc4MKbZxzEOhQNUWNXeRKYdRJpq
-	 J2v/96CwdedAW7Dvrz8Pi3HMAanPRfdpdt0HyK6edsG1mkCNNLgGxjLRKWt5tSytZDsgn
-	 YctUDARwclgpDXMTP3/KNo/Oa/RliFmj8p2A2lOGf24qqfe3FHehZ2366u7b+hItHOfjE
-	 cXpoB23vgYckfg0yCDbVQAdUcIy1dILLbhs/JIpviDHtqLWfQHF058t+aYUsVaOoTBw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663620;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796663728;
+	b=PLhGg2BrApLc9DMFHqsnkFePmUQhzoszmaHzmY6CP6dyj/tuHKhW+isOKBJ5/xJ0eVAQ
+	 wg7H+Y6lgQW5mHHa45RzdMiStQBcY8dhFBCwjLvDYY/zxMuEFhOnytjSDsW95xtDWVPw3
+	 Dd3p1ZPNlwOV0toi7Pwdwl1jGVI4km2Vn3D1JiO3E86VYseiuAzcEL7YL+JU7ixRGnBfs
+	 P0O/9mxIYZJYiLA4lar67GsSD1qyR50mjpKOATs3002IDz424OQkuEl+vK8d5VaOXukSr
+	 0d3BXCwhEmOJDiWXxjaQmiCUwrKdEaWQcMVLetAvvntD+xXCGkus1/Pa+ykhFP6rv3A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663728;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=hNvFZQXjBOxBGPXP+q+PIGT3mvdAq/YotaOvftU73K4=;
-	b=ALWVp9qUJgynmhxuw547datLRIMvVUB8kLejK9YfrDM1e1nN1ZQJ5xuIXfn9RF+csf1N
-	 N2WR39dLyHiek/vCTkydM4BpODGhNqO2DliTuFgreNVxlbV/TUeRixrdlkbLsA8tyP5Dj
-	 SgTqApt8IhC1YGgqTzS7+NQuVwvzUdLwvyKgfIik1HZOLP9xr6M0zr5Ja5XfAejmCvL8E
-	 NLPWAMfUBLHOO3RUjTWh3df4/CRpF0Lnphl1AklSbciIRWCVpQi69qo+CZndRr4IeBery
-	 D4QwnjWfdgvmtr5a/iDI41pN4ZxgVRXYJ4GADcxcQTiNG0Lvuz7Vt8uJFuGpACe7G/g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=FYeOGHUpfJ+6pxFCG/9uMTXTRL6SNO0z8XEwPRRRC0M=;
+	b=HM7Y1pADypvt3Uq7/T29K7ENku0cosGT8uIiGTakm/5AoqqWdpdYWsg44DkMe4vZQ6LB
+	 f6Rv4/HMYIpjlJj3KXgYCdAdYxAz1h6ygN7V/9cUFJDvtClt9bvfsFqUP8RtDpJmVw0Uf
+	 RzsnscQpH/786oLy4g+6D2nKiY6z38sZp6ZVMJiqabO5Fczh4ZXuvKp2ABDI4gwTRf9EI
+	 LoF7kX1TlMSlnjszr12hVGObPEynbJBiLx98WfHmQUH2vud1A6yV/Nt5NYmmnrj2W5hkq
+	 Wf/UQifxzNF1QdogokLWVaZgHWl2KzJFBoQIiUEgKz/qT+l+UbD/s3JFl8u5pZi27Kg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PwsVPsfc;
-	arc=none smtp.remote-ip=209.85.222.176
-Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A10hYoqS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
+Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com [74.125.224.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7269606A32F
-	for <selinux@vger.kernel.org>; Mon,  7 Dec 2026 17:13:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7269606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64107606A31D
+	for <selinux@vger.kernel.org>; Mon,  7 Dec 2026 17:15:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64107606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PwsVPsfc
-Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-94961bfe1a0so239676285a.3
-        for <selinux@vger.kernel.org>; Mon, 07 Dec 2026 09:13:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A10hYoqS
+Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-67be9601f31so2797388d50.3
+        for <selinux@vger.kernel.org>; Mon, 07 Dec 2026 09:15:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796663727; cv=none;
+        d=google.com; s=arc-20260327;
+        b=e6RLixzGuB9gj00CQxSG/GIcmDcOnGL+uinDo0wbSuNABvBCWj2zS7ANHrWGqn3uLR
+         ox6cWNq5elJaJr6qNMVxW+HDaQ1k7Mf+ur5e2kz9gEHQtn6UMIhAESV083Yzf97HS3XA
+         B9Ha1pe1GwRBZFVTy84yvkyarzXUd9SmhxvROLfmpTbiu73RsIjBIyxFxy0IRW86kKbg
+         87swi1wRZ+9l/JAYcBtxMPVePq3d9PZkuI3fMmG+VnSxAdKjGA8AsyDVPmE4sqKoAnpJ
+         5UFBYY3k3dah6v0qyleF+QuhE4HxSXePn3AmMa2Iw9cSQyRQcKYBqE90lIEy+geEhcqg
+         FLow==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=FYeOGHUpfJ+6pxFCG/9uMTXTRL6SNO0z8XEwPRRRC0M=;
+        fh=XCM8fo7IfM89sTn06SjGxcUqBXOhXzH4qY9c7awlrP0=;
+        b=QXGJsPN9zyPGEgkEXoykeTXkI//Ux3I1W0XYsDVGzHGi4FonDib44sTKS5n3OH2i11
+         LuwaAIXdwdb0+V2kvXT2TA9+0VU796Q/dODqlbNyy6+wTAY7XrOgivJVPs/igl5ed+um
+         ImLshyQKVOYl4CELvFLozlZOLS47lUNt1d5dYcg+qJI/nD3FAf1vLJuTxQ0s/48bRJwm
+         Ec9SQ9jSHUtGBJtpyAq40GBTx/r1m+QWYVe7xnc3BtaT/h0nYndhIbcIq5UJxtcTx4qu
+         JmdJFjzUR/1auqiRd5oP5AWFsG5b9xVuIhYH+faABI86f8xF9QAYkdvCVlnrrwHsCMqh
+         R/zQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796663619; x=1797268419; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hNvFZQXjBOxBGPXP+q+PIGT3mvdAq/YotaOvftU73K4=;
-        b=PwsVPsfcwi+H/CFiDkGv1DyS/3Lys3nIL4k3efmo4yaZ6BOpqwNgXKJXyAc5Ax8Hn4
-         19UeHqljqZvtt0hw6nZNVOe1aaTvhgpSThBcxsJqgWMLMSr6N2IyqYwbO0+lqOKg3lDi
-         FD+su1unmIKweufl80jb5g5HgqML7NIc6xb6HwWsX2rMQsRCvFdC55aFBc7JrJXuTVgQ
-         Wdv3/wiD5U6j9qXotmDbhiOt29yb7tKRjUS3EQEzmhE2yQPO83YQHlQDmzxharTVlFY8
-         ypHJK7K8fUGPPjMGrMVNn0gD7YY/YHJ4DiEKOUVw5O3GhG+cHYpWYRww9W/IRpVrEpsD
-         nxWg==
+        d=gmail.com; s=20260707; t=1796663727; x=1797268527; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FYeOGHUpfJ+6pxFCG/9uMTXTRL6SNO0z8XEwPRRRC0M=;
+        b=A10hYoqSqrPB4Vw9gPYuE6ar2e6AdcjC6QcB6aQZBqO4AQZw/JFzJS9auCGP4zPDaU
+         XbLTt06B7keR5hBTFTr8wn2zkgwjhiaBj85232FkSNdKn8kmWQbRpGnwwBkwGguTF3gk
+         jwx/grOaXFHrtuG8lg2BgRofk8chptSgJi4wZdQ2tTzAJLViiv7dxF1sE3CDxqDOpnPV
+         DWj4c5LBhD3c7zL0Hgm0xRbiJC+/DuLlcZRG/eRLAxNUqWUxBQTP0j/rUfcoPJ0Yzcaf
+         TLKB/bmtVp6GEGv6dchYPqwrV/27kV1yU1adqaKhoERSKHscdTkVeHOY/2sSiGau1W02
+         1d/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796663619; x=1797268419;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hNvFZQXjBOxBGPXP+q+PIGT3mvdAq/YotaOvftU73K4=;
-        b=N/F1a5UsZz10tRoYI3QCyFuXfD4chsELokQP0yHRUr+y+1tpTTIgV8Eu1Y9RiI09ei
-         +WSKcHeabcukhOUj7DIk3TQIp81F2/hRku2siDqkoKIvg1NeDra1GW1LghFowaJxJge+
-         pnNbACpikUY/6rYnkqL/WiBYC/THfGDu4JtRIZhFbGZe+1hkaMfu6dZ3ZlVpZae0rTPR
-         4aJqDZs+o1cSxQJhwdsxW8+lNohXADBfsaF+ril4pJsBB1la60azapdQltAy4XFZgEuF
-         avu02GkOYh3ajfWtIz66V5WIaxJr6MNvs+MqTjh0lV+++X5O1zQHy8reJflOq4hFn1IV
-         t1vw==
-X-Gm-Message-State: APuU4Z8YV/TCcGrdaUCxRoADpd44D/x5Qk4BSpZg2REukw6TyR33H+AA
-	BNjGYf1BJNDOvTdidXz28lf2hBNjuX2GuzpT6rbF7R72ngu4l63cLaRyStizhNWG
-X-Gm-Gg: AZFdTZesiBjufyMrAZRAT8aP16mJtpw6rDmtXuSrR34HOFxp34d0thIAWdw5VKk/q45
-	GD669Il1dT0Gl45U7lrfeDOJXzzPJ7yl/JDKUUuOp8xmjEGu3LyQB7gxiY1BzKZ8qzgHiHNgPqI
-	QsyYRcMD5cpmKLBz867QotpNfPm47ok+zVKbseICQIjEs5mTRk7D+7JzM9BUh6BGvUiLMDhl3wR
-	l500MJ2AYvx3ILEAPq3cyY7i1uOaI+c7gLcjjFsha08RB1YJrV8w0Fcw0kUIcLW9kecOw6WF7Uj
-	uiIncs3fF3W+TXmg6k3nfxJLDwsejvGj2WtsYYTVmDmpTPfMYYc8H3g2IML/Drn7KoujpkD7dxE
-	22nCLcZm1oUDn/Zq6g/L4jlFs4SCD6RgvthZP/p3yLIwSxwchxDlsAl1ZD22tjF3cpADbVEcsLO
-	w5mai+QuczBKINbDU8q6wfrBTZ/dwmxGqofKZZsfYhxjkVuDe0wMOlcxwb8tWYQ0gnh/rnsPeb6
-	M/kTopm9VBWPsm7+meTpeG5BOKMgmbWyPsMHSbFNFUQh3leQW3M3MhxF4Apo0WgnU/4mbkr7E9N
-	h/0VYRPNusXcXuQagHsvFabAphPe6iB88c5fqzPCzdQeRPuATujjFTFyO9GnG14XtXBKwZjq3tw
-	XaXLDNiat8dHBRutbvOGGL2HUnWAvbsGQiv71VSWicSaciaE5Z31XI4G2/DdPC9ItF4J3huztHG
-	pk1eb+op+pwdDooJHt8iZDuamaF2eMpWypMEZwhFxPD/UQoA==
-X-Received: by 2002:a05:620a:472b:b0:949:78dc:f90c with SMTP id af79cd13be357-94a82ddc06fmr1543238285a.60.1796663618788;
-        Mon, 07 Dec 2026 09:13:38 -0800 (PST)
-Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f4a379asm980839085a.19.2026.12.07.09.13.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 09:13:38 -0800 (PST)
-From: Stephen Smalley <stephen.smalley.work@gmail.com>
-To: selinux@vger.kernel.org
-Cc: plautrba@redhat.com,
-	omosnacek@gmail.com,
-	jason@perfinion.com,
-	jwcart2@gmail.com,
-	cahu@suse.de,
-	vmojzis@redhat.com,
-	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 4/4] libsepol: use the alias declaration predicate during expansion
-Date: Mon,  7 Dec 2026 12:13:14 -0500
-Message-ID: <20261207171314.9853-4-stephen.smalley.work@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261207171314.9853-1-stephen.smalley.work@gmail.com>
-References: <20261207171314.9853-1-stephen.smalley.work@gmail.com>
+        d=1e100.net; s=20260707; t=1796663727; x=1797268527;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FYeOGHUpfJ+6pxFCG/9uMTXTRL6SNO0z8XEwPRRRC0M=;
+        b=VwtNkDAZwyiQLc+q3FjBbT8EGxyiy6IFWi9f57qyGSCxecTAX/amfj10HP2ZnoCNXG
+         9Gb8kkoSGFjsAbZhvYdIaAzN+ncvn0psvDk367T5sBBaRMHA0kRCGlkK9pV0HNNoVZq6
+         o0zw/ENW9WDvsKmm/mRM4d/THkUds2WcxIKy+lA+I8KG5WhhTAB6rGLtvy479rOS7WGQ
+         UTrf/3sw+X7CvX2uaAt59ZzWiqIxGCPBLZlBDQNRKoJQTK0gPMg90FH5k1ttthbZq3C/
+         a3E9Mo+pxvvRLTH0jiPRyoQ2kakJrXRT9y9Q9k7M0nRJepbEqxFXulsEdguB8Hzkj1zz
+         103Q==
+X-Gm-Message-State: AB4q+uHGwHd5n7FMKs8q2RCCX+bZgsQ/Ouvyrn3MUJdt1FP08tQdIuv+
+	o68bNAaRAXEFz29rWYQUIm22pagIooD9TWYbWxSkMbo/Uq0MwkgUDIODb6cdsC0iRJv0sJQEY3G
+	CZV5qfR5XRq4pVulPwKcUlKdLoVkCHTCcqrZD
+X-Gm-Gg: AZFdTZfcXiZglyOwCP6IpQodJ+42l7taD49GhRERcJBRl0ekSLTv/8Kl+zo1oBWsM2g
+	l4NDA44ZY+uN2OaDRQzRh8EYjVMDmiznQWB3VpdsDsogcEN77Z5EYOgKqMVvFdVAn3kp/bRTXZM
+	OHs/VYH+LU8uHZ1hcIyA3tzFjKcGKwhujx7fQ3Wfn7Wr/xZBieiJOBSNC2jvqy6NznuE+ICiGBW
+	C0i8BFA6PIyizESHziAK8W7MN1G1xJAfKBhRdnqyk5FxRde2UMs2omPXovUFcVGXPX/hI5lIo5+
+	SScKt2YFQxUJQxAlUNO5qRNoXk2C6Yklw6cAZNjddpSMSd/jaNn6TjNIymZW/QbmiIORK7dlCQT
+	/Z42bFhi0Tac+BlMkatGpPSXSwCPnu/IYdYAxVGwklLdzPCnCLO+7V2KJh+2nNTYzq44O0+6Xry
+	XUpv6qveWLDGpFNWnDKFHxF23NJaU2FCQZuW6L3G3MdNeXEcjCCIX6OZHVyw==
+X-Received: by 2002:a05:690e:4885:20b0:67d:e36c:6bee with SMTP id
+ 956f58d0204a3-67f6ecabd7dmr2472219d50.51.1796663727439; Mon, 07 Dec 2026
+ 09:15:27 -0800 (PST)
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -103,63 +104,49 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <CAEjxPJ7zg-CAV1Q8SDc28jqfD1EwbF7qH97BY1MH8AycL-m-KA@mail.gmail.com>
+ <20261204222139.1488541-1-vmojzis@redhat.com> <20261204222139.1488541-2-vmojzis@redhat.com>
+In-Reply-To: <20261204222139.1488541-2-vmojzis@redhat.com>
+From: Stephen Smalley <stephen.smalley.work@gmail.com>
+Date: Mon, 7 Dec 2026 12:15:16 -0500
+X-Gm-Features: Aa3M54oEPAFU1Cu9LYjkwIjpOB5vJ7NynQw0Xi8_kUT-yYf-jf5N3sf9j0TcqA0
+Message-ID: <CAEjxPJ4Vu1TwUcfYjV-WDJLasbO71k8LQ3y=0aStNohGV+xOaA@mail.gmail.com>
+Subject: Re: [PATCH 1/3] libsepol: resolve type aliases by their last
+ declaring block
+To: Vit Mojzis <vmojzis@redhat.com>
+Cc: selinux@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The predicate now checks the declaring block for both forms of alias.
-Do not override its result with a lookup of the primary type.
+On Fri, Dec 4, 2026 at 5:22=E2=80=AFPM Vit Mojzis <vmojzis@redhat.com> wrot=
+e:
+>
+> is_id_enabled() checks the enabled block's declared bitmap to decide
+> whether a type is available.  That works for types and attributes, which
+> may be declared more than once and are made available by any enabled
+> declaring block.
+>
+> An alias is different: it cannot be declared more than once, not even
+> with --multiple-decls, and its declaring block is kept at the end of the
+> scope list.  The only bit the current alias lookup finds in the declared
+> bitmap belongs to the primary type, set by add_aliases_to_type() when it
+> passes the primary's value to declare_symbol().  That records the
+> typealias statement as a declaration of its primary, which is wrong: it
+> lets a block satisfy its own requirement on the primary type even though
+> no enabled block declares it.
+>
+> Resolve aliases by checking the last block in the scope list, the
+> pre-5db3451844f4 behavior still used for classes, bools, sensitivities,
+> and categories.  Also stop recording aliases in the declared bitmap in
+> declare_symbol(), so a typealias statement no longer masquerades as a
+> declaration of the aliased symbol.  symtab_insert() keeps the declaring
+> block behind the blocks that require it, so the last-block rule holds for
+> the required-before-declared case.
+>
+> Fixes: 5db3451844f4 ("libsepol: check all declaring blocks when enabling =
+types")
+> Signed-off-by: Vit Mojzis <vmojzis@redhat.com>
+> Co-authored-by: DeepSeek V4.1 Flash
 
-Reference: ANT-2026-9T48X7VT
-Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
----
- libsepol/src/expand.c | 28 +++-------------------------
- 1 file changed, 3 insertions(+), 25 deletions(-)
-
-diff --git a/libsepol/src/expand.c b/libsepol/src/expand.c
-index 0d76794c..d2130e72 100644
---- a/libsepol/src/expand.c
-+++ b/libsepol/src/expand.c
-@@ -746,9 +746,7 @@ static int alias_copy_callback(hashtab_key_t key, hashtab_datum_t datum,
- 	char *id, *new_id;
- 	type_datum_t *alias, *new_alias;
- 	expand_state_t *state;
--	const scope_datum_t *scope;
--	const avrule_decl_t *decl;
--	uint32_t prival, decl_id, i;
-+	uint32_t prival;
- 
- 	id = (char *)key;
- 	alias = (type_datum_t *)datum;
-@@ -774,28 +772,8 @@ static int alias_copy_callback(hashtab_key_t key, hashtab_datum_t datum,
- 		return 0;
- 	}
- 
--	if (!is_id_enabled(id, state->base, SYM_TYPES)) {
--		/* The block declaring the alias has to be enabled as well. It
--		 * records the alias under the value of the primary, which is
--		 * not where is_id_enabled() looks for an alias that has a
--		 * value of its own, so search the declaring blocks here. */
--		scope = hashtab_search(state->base->p_types_scope.table, id);
--		if (alias->flavor != TYPE_ALIAS || !scope ||
--		    scope->scope != SCOPE_DECL)
--			return 0;
--		for (i = 0; i < scope->decl_ids_len; i++) {
--			decl_id = scope->decl_ids[i];
--			decl = state->base->decl_val_to_struct[decl_id - 1];
--			if (decl && decl->enabled &&
--			    ebitmap_get_bit(&decl->declared.p_types_scope,
--					    prival - 1))
--				break;
--		}
--		if (i == scope->decl_ids_len) {
--			/* identifier's scope is not enabled */
--			return 0;
--		}
--	}
-+	if (!is_id_enabled(id, state->base, SYM_TYPES))
-+		return 0;
- 
- 	if (state->typemap[prival - 1] == 0) {
- 		/* The primary is another alias that has yet to be copied.
--- 
-2.56.1
-
+See the alternative patch series from the oss-scanner-provided bug
+fixes related to this bug.
