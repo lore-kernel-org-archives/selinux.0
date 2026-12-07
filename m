@@ -1,100 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796669097;
-	b=V3BIiHHmfMXPbDAp19Q0BVZWE+t+9EDUVTFyGfZ1dfmxBrzltoHVo0UP7lt/og5YA+4O
-	 l+w0xToYcGeNW9VAemoSqFy+MMkl96ScpouSwLAhFp6YS2MvetbTj3XrcvWmxKmGFq9g2
-	 F5lVePTrhd8wRDZppqTlCWgiI1sTEkdINMUS3NCcN5UX+wAdPhNmw0ubFd6x4VzMrkZk5
-	 3vQu2Zex2lAt0NfID/9f6NT4k/HC5wOLo2E9JuuR45xz/oZUu1YfrJXTP9ZW8s76J66J1
-	 4Vg8+yzuPs6hWCsVKheyLw1IWPmfP+LvjUgnLT3IFIOPj2vwFegLWipHuzmVRzOojTA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669097;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Bb9KDUieSCH42RZsZzzr2V4c/xoZDBImZRSqP0Y74nc=;
-	b=4ixYve5AJihXyt6tAyefyf2Me0ILToVa6was88ae3Fp/oT+XIJImu9B4a7bDGdyTQ6Zy
-	 4++p6wsbD285Kw5dXMTr37q7nD2HTEnzS24wEv6tuBp81GwWGHx/ZChqXRZ9jAosPw+VL
-	 1Npda0feNiBeDQbxxCptaLTjXx/rW5pF9lcypFs9Mij5GE0qZLqEEYQLQNC0Xjf7p3YnJ
-	 qEoGJ35OUobmxc5KbTp8TTDVxLQkF7T/mjM4utMh+YoPE4ufSS4i+ODVx475TqG5s2cEm
-	 LgI2VXMlIz2ZPP6pe5Xuiax3wWfKUJD9m8iI+ZZ5TpRDJyms1kPUJtKzmguWGokm07Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XkvW1kst;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
-Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796669551;
+	b=NJfFapx0Gy7rwPkhygaJEh8vNBNOtPV13ITTQgAfvRXC+krkVmxcIdvKXsfscO5azx2d
+	 Cn5zQ82hBLZKyiLa686EN246oCjlJvyQbywiTv712aAziPA9hLiRxI6N8ARSndCCyoCan
+	 3UmhD51B7NJmXG+JKHzwBCIvOnj7O0SrOYssFixHdq6vYW1wIAJWWMRb1hSiQ3XobljNb
+	 WtDEQ1cuuX/WtRWitiO6emYrfdLzwaFtPXeJ4p/L4M2VxYWO/YmUN+xrYaN9Wf1tJt6EF
+	 QB82EsOt2x1pTrcZw2B96qBBJ31hblSS/TFVvKKXgw8q29oIJekyPPASQPyWCQUsS4A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669551;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=aZW3aX7zayM767fbO/DeFEg/rQR5YHNtKBMueJKlbug=;
+	b=E/lcPw+Wvy+HpOm/aHeA/K5d96BxBLn8LBkRUmydpQn97kVvG0RivvqduFjmkSocQ4m+
+	 thCBAdNRkh0+dzJhgxN3zfse8QZZuaXGuyYCSc9VvyOy7RKcT8xb9hVTYBsbSEbHIb+45
+	 4ml/iONNGySKdB7VhC12nG+EVDuhTjMMpTpzJ+cA+uTzq37ZA6ZpvasKQr9pAdegLRK8f
+	 GKramtvNp1Zt1NDNshgNrEA+n9C7PnZ9uOoJXK666x6JB6gc2nSG046o9LcQk7ZO2o0tZ
+	 VTjQnH9xA/35YIbLH7VQi90zh3S3/ZoagDNKORK7LbEq+1ahBXWm5SAPAF6rvKgE6fg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ipcWWJYP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5869E606A31D
-	for <selinux@vger.kernel.org>; Mon,  7 Dec 2026 18:44:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5869E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DD1B606A32D;
+	Mon,  7 Dec 2026 18:52:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XkvW1kst
-Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-67db5e13b0cso3591712d50.3
-        for <selinux@vger.kernel.org>; Mon, 07 Dec 2026 10:44:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796669096; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pgx1oEoL5zUkDQxDhWC6YyPVtxV7jmz1we0//8BLvbVVlzjYaEOv7JTR3ofF4wfaJk
-         oDCtaEiW2fhTQVA4wjkVqu03w9tFpXJUFx+4JLofyOl5BvOXO5+DoDXc5Eu0PK2iaF+U
-         NBro5E714RnR3i8KGvxCAS9zZJ4VebmzWb1IcmTanr+1zz2pIUZP8QFoAkxYk1GQZ5BP
-         HF2nFi6l6DtdMoZ0DFVIZ05urthog47KScNAxHfxShSJkXvQT8POAg278bbETKAe9kSJ
-         nxJ1C+yaM9SbFVyK+nUmOhmJx8/Wu+ijSmFgS7WTXtxZJJQ0dMtDHC3MSxMgxMN9y3+P
-         TyHA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Bb9KDUieSCH42RZsZzzr2V4c/xoZDBImZRSqP0Y74nc=;
-        fh=2kSvFokoyR7P6Kzm73UdicZpH3MPCSagWFj9Uo8DjbA=;
-        b=CoCVMK2nS3VEKd8Z3CfvGnBVwJwPbyJruimnuTrBfdcMPvHjmttoKMUrvagIILf6zx
-         LrR4l9s8K3QEyZbkzh6Y4f//uy6UY7rnOQus1ZgmXr2l623sj/F6WftaHenoSmU3PRux
-         LW1Tko5OeJEr9OBGvyFbpQvO1ol3UDfgTd4kLQzXaZr0MBz2N4Mu3vuYDcqVmf4y1qkl
-         5GQkmNPfhrGoKAB3A/+GwnsQN5H03dBOfqORjY0kpDZzFHcWaZkKqAcfLikP56OH2fm1
-         4ttT0ALcrHk6a4yjOBEk+Xb7RlRd1nEDly+KEB1nWFwr1HNgoqVRfR4wDh5Ed+iPADcw
-         5rMQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796669096; x=1797273896; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Bb9KDUieSCH42RZsZzzr2V4c/xoZDBImZRSqP0Y74nc=;
-        b=XkvW1kstgLGMz2EbSEC5DrOEedjlNBhFf277tk4JpyuwOXOJHDPJXDqJ/pf81Z/xLr
-         8uqDYsz28HR7RJSPGvGYvcGnnBj56BJlocl8PbYvIrRWNYX+mzo51GvrZ6pHy0fAVTVD
-         GwGVDc672cF4mobSIg9oTYyLBCE0KSBIW8LWgpYhqjS6QGbLRdAH8tSpP611pyi9VXZq
-         Tl1Ymt/73Cr1hTe4t8TWi0trOb8rtQE+B2asoQD/709q7puYfVOydIhkxLKPjJQX2NS8
-         zsq9153fXMiaNCIjaJDA+nxodTzzVUtboQGdtbH/XaWVx6ESrGIYlsWQ1b4Jon79GO01
-         vS1Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796669096; x=1797273896;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Bb9KDUieSCH42RZsZzzr2V4c/xoZDBImZRSqP0Y74nc=;
-        b=yLCmo5IpNibzGQEPcPLVuy60h65jrv9iPqPx/5goJycBj/zgrj2sK6ffrNl1kg6oEr
-         u3k+1a8ktrS1t7AMZoMtK6646cuu6GQbI5YJJRw7mJVkzMEpkEUjY9vVW+Nj/1vVYZmZ
-         7sidhplSlFxSX7NvFGHO4ChKyBrtkV/MphA532yjauKlBZcXc4r0PFRLXnCC96/vWZwb
-         ZJvgzEAMl28eMgg8IOWJueiyhBYG2lb8HhokYm+zqUdqPZfeRggJD05mSf/w4LdPbYHh
-         O9VyJd9f1x7KZaoVZub957NRCgof0ZGu2//nSCTdV6NSWXciWOQtvP8kq+WcJRz1+ho7
-         wTvg==
-X-Gm-Message-State: AB4q+uEAeOny/cCp+UHJiB9NuldnQF6UlCf/4uAW73tAth0KtXKjA6wZ
-	BNd30n4EhRH0R2RlQrnQMm+FMZSwQm4vPCpy6h4st5matRSmcljx32reECZ6a4tWjXbZWelN9kg
-	VLcsf1j1CdKqNzfRKWz02NGM0HwYhNGE=
-X-Gm-Gg: AZFdTZfC8xEDeMCk/0XfO33x5tUdlM48oeTswW03F/3jt2uZ2PVASr/+zJzHWXYN+UC
-	sJqXP/4irsgQRk5TEL9gshnaey+5ZYVXnHDDPJxF1HJcgX5j5TvHAUzudWZaS7iB0QpxfggMfC0
-	DUvM4ERcI0zNth4KLa2LKIqhiijqmuff4uyHghnGCruwq0HaSR96TVtOnDAz6IJvg4PYrIpiCVp
-	MXSiuzjI/NnLtPcvNksWpKFFgmE5WJgcNMTA+kEhJNFkkfwYs82VFlz01YqD3o5xf5AWGVxOL0M
-	VTcqjihrpe3Y/OlBuw2b66YkhkwKVBDhoplnijwbG21MwIZTS0IcrzrxMv3AEfyLpQwaWzApCJF
-	3wuoDxUJkeK8unULBKdR5H+r9ycHlJTmzjvOFUrftDHsccERhv9LREuPavlsRb76ctCRAC53I4W
-	/8VmIvZS6VnKAQicrS7IU3TTcSu5p9at0+9MUM5MZw+2wud9er8h/fRnyygQ==
-X-Received: by 2002:a05:690e:418a:b0:67c:7317:de79 with SMTP id
- 956f58d0204a3-67f7249c0fcmr3582106d50.107.1796669096321; Mon, 07 Dec 2026
- 10:44:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ipcWWJYP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A84661F00936;
+	Mon,  7 Dec 2026 18:52:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796669550;
+	bh=aZW3aX7zayM767fbO/DeFEg/rQR5YHNtKBMueJKlbug=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ipcWWJYPL3/MBahmZ99+oPc1CZHDiPEnlNPgBig8T69vWpOeyg5CHGkbNY9EgJ6Ix
+	 leTZ834EG5VeJh2Yy4wzfBSKMJ3rkbRCHAeq7aqpdzOjcKRxERpZ9REAky4u6EV2fY
+	 oqCXiEUZ7yz0qivGc5sC+cP52/Rsdg+lfTMFE+pJpBjAHVtY47/lGzHd0/0wnyDDvL
+	 KEOO+SOPxeo8Q3EWZBouHBB+nJzjGbdzxMxKB8/p78hG8neC09Uym3QiJ98lmsOKHH
+	 XSmNEYriW4PJHFm4KXu83SdpgLcdmfV308+D2iV8ENmHUt9tSQSQygDkmDpxw4yHBo
+	 tuj9M8I8svpvA==
+Message-ID: <sashiko-outbox-254791@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 10/20] digest_cache: Parse tlv digest lists
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Roberto Sassu" <roberto.sassu@huaweicloud.com>
+Cc: linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org, selinux@vger.kernel.org, bpf@vger.kernel.org, "Petr
+ Pavlu" <petr.pavlu@suse.com>
+In-Reply-To: <20261207145329.405000-8-roberto.sassu@huaweicloud.com>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-8-roberto.sassu@huaweicloud.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 18:52:30 +0000
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -103,44 +61,189 @@ List-Subscribe: <mailto:selinux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <CABqaJzoaJMVNNg+BdKrg0O8NUDsRy2R=YGotTG6c1zHO4ySMNA@mail.gmail.com>
- <CAEjxPJ6v+zSKsPYg4zdb0sY1UTT50Dj2QzXmXpX2KprG9k+n_g@mail.gmail.com>
- <CABqaJzrWvv2k8Uyy8_c8Fc-9dkDegmerJ28nLp2YqLJDoEzLkg@mail.gmail.com> <CABqaJzr3FYC5=JwVftAioh5VEfHEF2xec8iwD5GKAMSekO6fPA@mail.gmail.com>
-In-Reply-To: <CABqaJzr3FYC5=JwVftAioh5VEfHEF2xec8iwD5GKAMSekO6fPA@mail.gmail.com>
-From: Stephen Smalley <stephen.smalley.work@gmail.com>
-Date: Mon, 7 Dec 2026 13:44:44 -0500
-X-Gm-Features: Aa3M54qgE8hFqXoNWVGk3NorMGIuHMHIiS2EKO4cFZ-CB8nu_SkH3uhWdMOYsXU
-Message-ID: <CAEjxPJ53uP-sSfr5FfRdkScJmXAx5mnwdWLGRpj3YD1YEzvi4Q@mail.gmail.com>
-Subject: Re: libsepol: sepol_node_set_con() crashes on an unset context
-To: Daniel Tesfaye <dl@ieee.org>
-Cc: selinux@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 7, 2026 at 1:09=E2=80=AFAM Daniel Tesfaye <dl@ieee.org> wrote:
->
-> Hi Stephen,
-> I hope you're well.
-> I really appreciate the quick reply.
->
-> I am terribly sorry for the late reply - this somehow got left in my inbo=
-x.
->
-> Yes I agree with your assessment per security file you sent.
->
-> We would appreciate if you could handle this - we just ask you to
-> confirm for now that this bug is new/and will be handled as it is part
-> of our fuzzing research.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] digest_cache: missing select CRYPTO_HASH_INFO for TLV parser
+- [Medium] digest_cache: missing duplicate check for
+  TLV_DIGEST_LIST_ENTRY_DIGEST
+- [Low] digest_cache: incomplete UAPI wire-format docs and unused
+  include
+- [Low] digest_cache: parse_digest_list_num_entries() lacks data_len
+  upper bound
+--
 
-First, try to remember that on public mailing lists, top-posting is
-discouraged and pruning replies is requested (i.e. reply inline after
-what you are replying to, and delete any extraneous content before or
-after the portion to which you are replying).
+commit def7ce6b880b4db0c4967811935fa17975419bfc
+Author: Roberto Sassu <roberto.sassu@huawei.com>
 
-Second, this "bug" has been present since the initial import of this
-code and it needs a programming error in the calling process rather
-than untrusted input to reach, so it is a robustness fix rather than a
-security one, and not a very high priority one for us at the moment.
-Maybe when we are doing dealing with the ~300 more significant bugs
-reported by oss-scanner.
+digest_cache: Parse tlv digest lists
+
+This commit adds a TLV digest list parser module for the Integrity Digest
+Cache, along with its Kconfig option and UAPI header defining the TLV
+field and digest type enums.
+
+> diff --git a/fs/digest_cache/Kconfig b/fs/digest_cache/Kconfig
+> index 61571afd99392..9fb9781a55eaf 100644
+> --- a/fs/digest_cache/Kconfig
+> +++ b/fs/digest_cache/Kconfig
+> @@ -39,3 +39,14 @@ config DIGEST_CACHE_HTABLE_DEPTH
+>  	  A smaller number will increase the amount of hash table slots, and
+>  	  make the search faster. A bigger number will decrease the number of
+>  	  hash table slots, but make the search slower.
+> +
+> +config DIGEST_CACHE_TLV_PARSER
+> +	tristate "TLV digest list parser"
+> +	depends on INTEGRITY_DIGEST_CACHE
+> +	select TLV_PARSER
+> +	help
+> +	  Add support for parsing TLV-formatted (Type Length Value)
+> +	  digest list.
+
+[Severity: Medium]
+Does DIGEST_CACHE_TLV_PARSER (or INTEGRITY_DIGEST_CACHE) need to select
+CRYPTO_HASH_INFO?
+
+parse_digest_list_entry_digest() uses hash_digest_size and
+parse_digest_list_algo() uses hash_algo_name, both built only when
+CONFIG_CRYPTO_HASH_INFO is enabled.  Without another subsystem selecting
+it, the build fails with undefined references at link or modpost time.
+
+> diff --git a/fs/digest_cache/parsers/tlv.c b/fs/digest_cache/parsers/tlv.c
+> new file mode 100644
+> index 0000000000000..a871b2e9bff1f
+> --- /dev/null
+> +++ b/fs/digest_cache/parsers/tlv.c
+
+[ ... ]
+
+> +static int parse_digest_list_num_entries(struct tlv_callback_data *tlv_d=
+ata,
+> +					 enum tlv_digest_list_fields field,
+> +					 const u8 *field_data,
+> +					 u32 field_data_len)
+> +{
+> +	u32 num_entries;
+> +	int ret =3D 0;
+
+[ ... ]
+
+> +	num_entries =3D get_unaligned_be32(field_data);
+> +	if (!num_entries) {
+> +		pr_debug("Number of entries cannot be zero\n");
+> +		ret =3D -EBADMSG;
+> +		goto out;
+> +	}
+> +
+> +	tlv_data->exp_num_entries =3D num_entries;
+> +	tlv_data->exp_num_entries_parsed =3D true;
+> +out:
+> +	kleave(" =3D %d", ret);
+> +	return ret;
+> +}
+
+[Severity: Low]
+Should parse_digest_list_num_entries() bound num_entries against the
+remaining or total data_len?
+
+A tiny malformed list declaring UINT_MAX entries passes this check and
+causes parse_digest_list_entry() to allocate up to 65,536 hlist_head
+slots (512 KiB on 64-bit) in digest_cache_htable_init() before
+digest_list_parse_tlv() rejects it with -EBADMSG.
+
+Storing data_len in tlv_callback_data and rejecting num_entries larger
+than data_len / sizeof(struct tlv_entry) would avoid the wasted
+allocation.
+
+[ ... ]
+
+> +static int parse_digest_list_entry(struct tlv_callback_data *tlv_data,
+> +				   enum tlv_digest_list_fields field,
+> +				   const u8 *field_data, u32 field_data_len)
+> +{
+> +	int ret;
+> +
+> +	kenter(",%u,%u", field, field_data_len);
+> +
+> +	if (tlv_data->algo =3D=3D HASH_ALGO__LAST ||
+> +	    tlv_data->digest_type =3D=3D DIGEST_CACHE_TYPE__LAST) {
+> +		pr_debug("Digest algo/type not set\n");
+> +		ret =3D -EBADMSG;
+> +		goto out;
+> +	}
+> +
+> +	if (tlv_data->cur_num_entries =3D=3D 1) {
+> +		ret =3D digest_cache_htable_init(tlv_data->digest_cache,
+> +					       tlv_data->exp_num_entries,
+> +					       tlv_data->algo,
+> +					       tlv_data->digest_type);
+> +		if (ret < 0)
+> +			goto out;
+> +	}
+> +
+> +	ret =3D tlv_parse(digest_list_entry_callback, tlv_data, field_data,
+> +			field_data_len);
+> +out:
+> +	kleave(" =3D %d", ret);
+> +	return ret;
+> +}
+
+[Severity: Medium]
+Can a single TLV_DIGEST_LIST_ENTRY contain multiple
+TLV_DIGEST_LIST_ENTRY_DIGEST fields (or none at all)?
+
+digest_cache_htable_init() sizes the hash table from exp_num_entries, but
+parse_digest_list_entry_digest() inserts every nested digest with no
+duplicate check.  A list declaring one entry with N digests packed inside
+gets a single-slot table, degrading lookups to O(N) linear scans.
+
+Tracking a per-entry digest-seen flag in tlv_callback_data would reject
+both duplicate and missing digests within an entry.
+
+> diff --git a/include/uapi/linux/tlv_digest_list.h b/include/uapi/linux/tl=
+v_digest_list.h
+> new file mode 100644
+> index 0000000000000..96ecf34f04053
+> --- /dev/null
+> +++ b/include/uapi/linux/tlv_digest_list.h
+
+[ ... ]
+
+> +#include <linux/types.h>
+> +
+> +/**
+> + * enum tlv_digest_list_fields - TLV digest list fields
+> + * @TLV_DIGEST_LIST_ALGO: Digest algorithm
+> + * @TLV_DIGEST_LIST_NUM_ENTRIES: Number of TLV_DIGEST_LIST_ENTRY records
+> + * @TLV_DIGEST_LIST_ENTRY: Digest list entry record
+> + * @TLV_DIGEST_LIST_DIGEST_TYPE: Type of digest
+> + * @TLV_DIGEST_LIST_FIELD__LAST: Last element
+> + *
+> + * Enumerates the digest list fields.
+> + */
+
+[ ... ]
+
+> +/**
+> + * enum tlv_digest_types - Digest types
+> + * @TLV_DIGEST_TYPE_CONTENT: Digest of the file content
+> + * @TLV_DIGEST_TYPE_FSVERITY: fsverity file digest
+> + * @TLV_DIGEST_TYPE__LAST: Last element
+> + *
+> + * Enumerates the type of digests (written as big endian in
+> + * TLV_DIGEST_LIST_DIGEST_TYPE).
+> + */
+
+[Severity: Low]
+Should this UAPI header document the exact wire widths and algorithm enum
+required by the parser?
+
+tlv.c enforces __be16 for TLV_DIGEST_LIST_ALGO (using enum hash_algo from
+linux/hash_info.h) and TLV_DIGEST_LIST_DIGEST_TYPE, and a non-zero __be32
+for TLV_DIGEST_LIST_NUM_ENTRIES.  Userspace tools reading only this
+header cannot tell the required widths and may emit rejected lists.
+
+Also, #include <linux/types.h> is unused here and can be dropped.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207144609.4014=
+39-1-roberto.sassu@huaweicloud.com?part=3D10
