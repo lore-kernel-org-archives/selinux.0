@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796636615;
-	b=tnR3DI3KpL3BzS/tfn0M+UzuaBbBpLMKB5wYRarxcx1hGgaus2N1LOxo8VLpi6tEIqsn
-	 HWFQZPTDTKedQpiFIs0I+5Oin/c2kKuolZ/01RfAEi9daYdyehGippUn8BEWjqMTIeS+3
-	 A3LUww2E9oAZs1LunhRmhAL81JHkEz9ZmfaxXLPF7VjbIVgywoheRkX+GLn3a4CKB0rHo
-	 FZqvE9feLrMgXu5vJU+nyQ3SKpye7Yjj5rihNUlr3Z1hHTy0MkFW7JyAQHxUh/XVKxLLz
-	 4I8E8kUtJCzv+QNZ6fZRMWkOeQJE1FEfWFVU+HL2NqRyO09tKAozWBajpg3WARBLIKA==
+	t=1796636627;
+	b=ZY2oE7cO64K5ethWmqnNYVN11J+ygzGfwv54to5Dya0w+JiyY1jkubvg20sx1u8lIdwF
+	 yZtmMMNVNgCiugpqiHn3F4jcABlHqRG3/C+bJurk2LSLyBXnZZGrv3hpRzgfayv5q4nYv
+	 u5YdgK9q7hd0evBwpdLPkLBAxJqK0juR2QXVC9kSinSuHa+DWDaxmFfEaoZLDMNL0M3w3
+	 jQZCMP1+Eq3+GO1RW1EkaU7teDcTRUaz9GbXNZZbyNRlZRgS3ozFb78rACYGr6+fpgbx9
+	 +200scxvuj/lwYba8hANpPKKB40Oyr+Ud62aHAL+ptOrV7Ay0AkvPhJXE8MxG2P6exA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796636615;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636627;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=YPI9D38VIGtzsIFOVzzZESH5PsE5hRbWbRQ6bLI3QAo=;
-	b=yMspQT0Pzf6wJeJWGumHwtv4RatReAU1DEuLb0a9sieFwVM5xEbsHedyktA2Q0ilNcDk
-	 Ye7vTuILYmMpOp3qDoKy4Jxw5VUzcaqhw9ryVbZQ+bIdIN5rGz1CuiBAFS5bjWfLGuKm4
-	 wZf2SDY42+4RhVUrKy0vFIRZJyrgwXPeSbZnfLBwgHCNka2K1bUdrUHHy2OzqxvbJzK1C
-	 0ugrA6o5TT/w+cPAl7+CVTOlMe4A/SRSLelJAawokwmBKVu3M5m774BL48+4XGLuvKmcV
-	 S5n94bINDQtnNVGvQ82cDZ9c9ZbdKsR3OuFSIU21Dn03jFu5xG95e6+OrF463y9WKug==
+	bh=Sl8tb8c9B73UErlf/S/w5HGziNSF4JzbANXLG3AlFw0=;
+	b=zLS9CkiuLx92BUJsKCe+EP4p1X3PK2U5/oUwM16rj1WBjWADTEESdKbvXOGtChcwZrAj
+	 5KMj4IhQP5ouiXr/2tG/kKFlwreDqn+2n082lXX4q66Y8c9wIyRYDIjPBCJRC4ZX6pUqc
+	 cUynEUCAlqiz9ZZaKNmrZsWUlVDQS3x5FmPUqmqwNaMfA/lmKVZ0+iln0fsO8/gUaqg+z
+	 0ZPi90igO+xa6jG8i/P4CIzshj1VA6F5QnYzaFUMqFE9fs5QadYCym9GCpZTspTp2d3zz
+	 cIg2MgU1c6lwkzJJGGgF3cooPX8E5R7Vh5Sk0aYms/BjwzwYJg8KfWufI1h1QajPhvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QqoFTdxc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZIbvQgS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C767606A31F;
-	Mon,  7 Dec 2026 09:43:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADBBA606A33F;
+	Mon,  7 Dec 2026 09:43:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QqoFTdxc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6AEE1F00936;
-	Mon,  7 Dec 2026 09:43:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZIbvQgS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 251DD1F00A11;
+	Mon,  7 Dec 2026 09:43:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796636615;
-	bh=YPI9D38VIGtzsIFOVzzZESH5PsE5hRbWbRQ6bLI3QAo=;
+	s=k20260515; t=1796636627;
+	bh=Sl8tb8c9B73UErlf/S/w5HGziNSF4JzbANXLG3AlFw0=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=QqoFTdxcNiCWgpu/FiK9kjP1eWHcL0poKuF+VbvVY60uXJysOUgk7HXcyCerIggcZ
-	 OwNFxTj0D/dIQiTeaUWH1h3ST66fYbiITP+kdNMhRPG46rSFg/ZcKGzsxbz+5m7qyK
-	 lUIhbRjDn0NvasY2QbBf3Y/94ChcwgaTaLmH6Vov2o+4+sXTwkg7OApL2dkKEXBgYF
-	 K+P3QDa5v1D2LkPVwGXBaTuELr9lioM5tvBjqNlml3vUrNym1OUGY/4Am9xociNY3W
-	 +srPUGFAv8F4gqCrOC4VZjuosfZGaH3Nyq0BgSiHn0ywxJNdESBXSqqzXWZFhBbdZm
-	 aiY84gK6UpLgg==
-Message-ID: <fb398f5a-713c-46c5-ad45-3500d5c925e0@kernel.org>
-Date: Mon, 7 Dec 2026 10:43:19 +0100
+	b=KZIbvQgSPAkyQX901PokQMajqZYSCOlq5zurXK68HQQPnD+YCK2l0G5YcsxkKpDt/
+	 tKUJPtPwfljKhAcP6HOv0J8G7vXLE6/vO0l3s2OWfHtjqh3R4RavymbpDqrhkg/9xv
+	 mOzIDwqD/Ra8Wa3fSLeUP2RDp/hDU5N8lC6AchzuDF0g41oS0/g+vr7HahI8oSq9uQ
+	 Juzwisl66Uil1dOtG0bjgKTrqblJn1CPTgkazVn/ycVux3OJr0hc10uAyD0uxiVaEH
+	 gGgN58BKJWUXpbvu755M2xnxov8QFyHWnsF0VZJ+zQ9GW93sdbdS4QbkoQCNlOPURz
+	 FgMyPqZn8CaSQ==
+Message-ID: <e63bb019-0117-41c9-80de-0a4ece25b440@kernel.org>
+Date: Mon, 7 Dec 2026 10:43:32 +0100
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -54,7 +54,7 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH v2 1/2] uprobes: skip mappings not managed by core mm
 To: Andrii Nakryiko <andrii.nakryiko@gmail.com>,
- "Lorenzo Stoakes (Arm)" <ljs@kernel.org>
+ Oleg Nesterov <oleg@redhat.com>
 Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
  Arnaldo Carvalho de Melo <acme@kernel.org>,
  Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
@@ -62,10 +62,10 @@ Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
  Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
  Adrian Hunter <adrian.hunter@intel.com>, James Clark
  <james.clark@linaro.org>, Masami Hiramatsu <mhiramat@kernel.org>,
- Oleg Nesterov <oleg@redhat.com>, Andrii Nakryiko <andrii@kernel.org>,
- Nicolas Pitre <nico@fluxnic.net>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Andrii Nakryiko <andrii@kernel.org>, Nicolas Pitre <nico@fluxnic.net>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Lorenzo Stoakes <ljs@kernel.org>,
  Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
  <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
  Jann Horn <jannh@google.com>, Jan Kara <jack@suse.cz>,
@@ -75,7 +75,8 @@ Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
  linux-perf-users@vger.kernel.org, linux-mm@kvack.org, selinux@vger.kernel.org
 References: <20261203-cow_pfnmap_pgoff-v2-0-2e06735c100d@kernel.org>
  <20261203-cow_pfnmap_pgoff-v2-1-2e06735c100d@kernel.org>
- <CAEf4BzaZCcCUi4Gb7euH=cB1Oqy06hiw7nF5L72VA0fh_HUjHQ@mail.gmail.com>
+ <axF0VqUwSjUTIZWY@redhat.com>
+ <CAEf4BzaV--9sZ5S8PsV21xX4SPf=CBktr7yimY1b4CD3LcGhWQ@mail.gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -122,89 +123,36 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <CAEf4BzaZCcCUi4Gb7euH=cB1Oqy06hiw7nF5L72VA0fh_HUjHQ@mail.gmail.com>
+In-Reply-To: <CAEf4BzaV--9sZ5S8PsV21xX4SPf=CBktr7yimY1b4CD3LcGhWQ@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 12/4/26 22:30, Andrii Nakryiko wrote:
-> On Thu, Dec 3, 2026 at 4:33 AM David Hildenbrand (Arm) <david@kernel.org> wrote:
+On 12/4/26 22:17, Andrii Nakryiko wrote:
+> On Thu, Dec 3, 2026 at 5:53 AM Oleg Nesterov <oleg@redhat.com> wrote:
 >>
->> Uprobe writes breakpoints and updates the reference counters of SDT
->> markers through GUP, which refuses VM_IO and VM_PFNMAP mappings, and which
->> cannot access the parts of VM_MIXEDMAP mappings that are not backed by
->> "struct page".
+>> On 12/03, David Hildenbrand (Arm) wrote:
+>>>
+>>> Further, since commit 83e3dc9a5d4d ("uprobes: simplify
+>>> find_active_uprobe_rcu() VMA checks"), the uprobe lookups no longer check
+>>> the VMA flags, assuming that a trap instruction in a VMA implies that we
+>>> installed a breakpoint there. But we never install breakpoints into
+>>> some VMAs, such as MAP_SHARED mappings. If the file itself contains a
+>>> trap instruction at the offset of a uprobe, executing it in such a VMA
+>>> will find the uprobe, and instead of delivering SIGTRAP, > we let the task
+>>> loop on that trap instruction forever.
 >>
->> However, valid_vma() and valid_ref_ctr_vma() never excluded such
->> mappings. For example, cramfs XIP file mappings use either
->> remap_pfn_range() or VM_MIXEDMAP mappings. For such file mappings,
->> enabling a uprobe fails with -EFAULT, and disabling a uprobe that was
->> enabled before such a mapping appeared fails with -EFAULT as well,
->> leaking the uprobe.
+>> OK, I guess this can really happen if prepare_uprobe() wasn't called...
 >>
->> Further, since commit 83e3dc9a5d4d ("uprobes: simplify
->> find_active_uprobe_rcu() VMA checks"), the uprobe lookups no longer check
->> the VMA flags, assuming that a trap instruction in a VMA implies that we
->> installed a breakpoint there. But we never install breakpoints into
->> some VMAs, such as MAP_SHARED mappings. If the file itself contains a
->> trap instruction at the offset of a uprobe, executing it in such a VMA
->> will find the uprobe, and instead of delivering SIGTRAP, we let the task
->> loop on that trap instruction forever.
+>> LGTM,
 >>
->> Let's fix it by only considering VMAs managed by core mm, using
->> vma_is_mm_managed().
+>> Acked-by: Oleg Nesterov <oleg@redhat.com>
 >>
->> Move the existing VMA flag checks in valid_vma() into a new helper
->> valid_vma_flags(), and call vma_is_mm_managed() from there.
->>
->> Then, check valid_vma() also in find_active_uprobe_rcu(), and
->> valid_vma_flags() in find_active_uprobe_speculative(), essentially
->> reverting 83e3dc9a5d4d.
->>
->> In valid_ref_ctr_vma(), only call vma_is_mm_managed(): using
->> valid_vma_flags() would be wrong as we don't need exec permissions.
->>
->> vma_is_mm_managed() refuses VM_PFNMAP and VM_MIXEDMAP mappings, which
->> covers VM_IO mappings as well for anything we would probe. For example,
->> remap_pfn_range() sets VM_IO together with VM_PFNMAP.
->>
->> This has low urgency and is likely not stable-worthy.
->>
->> Fixes: 2b1444983508 ("uprobes, mm, x86: Add the ability to install and remove uprobes breakpoints")
->> Fixes: 83e3dc9a5d4d ("uprobes: simplify find_active_uprobe_rcu() VMA checks")
->> Cc: Andrii Nakryiko <andrii@kernel.org>
->> Cc: Oleg Nesterov <oleg@redhat.com>
->> Reported-by: Chris Mason <mason@kernel.org>
->> Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
->> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
->> ---
->>  kernel/events/uprobes.c | 30 ++++++++++++++++++++----------
->>  1 file changed, 20 insertions(+), 10 deletions(-)
->>
->> diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
->> index 6015289fd92c6..a6c178f99ea11 100644
->> --- a/kernel/events/uprobes.c
->> +++ b/kernel/events/uprobes.c
->> @@ -124,6 +124,22 @@ static void uprobe_warn(struct task_struct *t, const char *msg)
->>         pr_warn("uprobe: %s:%d failed to %s\n", t->comm, t->pid, msg);
->>  }
->>
->> +static bool valid_vma_flags(struct vm_area_struct *vma, bool is_register)
->> +{
->> +       vma_flags_t forbidden = mk_vma_flags(VMA_HUGETLB_BIT,
->> +                                            VMA_MAYSHARE_BIT);
 > 
-> so my AI asked me to point out that on GCC mk_vma_flags() is not
-> inlined nicely unlike with Clang, and that mm folks might want to look
-> into making this GCC-friendly.
-
-Ack, that's something for Lorenzo.
-
+> LGTM as well
 > 
-> just FYI. But also because modern AI is notorious overachiever, here's
-> what it proposed and "validated" (I loled at "one-word request for
-> David's v3"):
+> Acked-by: Andrii Nakryiko <andrii@kernel.org>
 
-Sorry, no time for unfiltered AI schlop ;)
+Thanks!
 
 -- 
 Cheers,
