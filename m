@@ -1,57 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660168;
-	b=WMAcp8bUYsEVD0Jmm5Dw9x156ccrqE0M0jOxk67uRrn4o6dZIdodvrWvF+Lhi8kJIewU
-	 r2br5BZYWNZzAKC5gx2OJjmdutmvMZ4BBUnk7r7pC4LqhOul9cYAGv/V1gIToysUU/e+T
-	 DDYHYwC7tepphFrHyYfGxjzqEeVMV6f+GgShqWCn6TqooUfDVAMHf8I1S7HzrZPskL14m
-	 QPEMlIz8NnBuaTOta/nLb67HNVJ+SGG7mwOzkcrA0PLhXemTDO/hVWUskJosaAx86FccS
-	 LX3xZJHv11DE5W+ZtnUDPZKT20ERNr1nRBOXQZ7Uc1Djs/pR+yhwQ+ixgPQ0Q5rwmvg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660168;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=sq6uLmKHrG+GSNqTsqKBnJA7d4LcSHTzh6bnT8cJhbM=;
-	b=IW9QthisAOtSQVNpaqpWGK2CjqCax/NFYl1p+aEgEYVjXpDn1cLnatK4VabSKFEk1EuA
-	 SS9g62YIVg8vQ2UHhz25NDbscnpp3zSvZRCzFfvI0o9YgzaJ7//oN1qzRDcoZ5HS2Yxh+
-	 MEXlkPDO6HWe5jncsWcc2748mbeXNrqDA/xj3XMYo6lVp1XEewGaLZrNscdLz+843DNyS
-	 KDEwnwR33812RC0lP64Lbu8HWfADhwUrCFSRHvz2rxn74KEgq8vIE062v2175T+0QGLeO
-	 giCrsuXTl7FWJGZJWQsdKGgeJSpzavKycdXzdASIM3yD0EUqhjLgm8ITYtt/HI8QrNw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VOkb+0cv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796660387;
+	b=DA4giuvJcjDk8Jzn3cGGHSGM9JZov86QovoIJpCN3gK0woUiKzpipZpgXDq/XvVrP/CA
+	 mVi2CUsd8P7EKS5lDz0Lo88SvU21eM2ZH/bVC/GroyYjcLOxKtNZCxHqW6aZHF+KvknLb
+	 E+6M4R4THaOd9c3wFSaVdu9ZAHNKbExmiILUvK3RnAqVKQJEtFdxH5fTYowvFyjhiL1Od
+	 COBuxTM/JxOWeIkVBz+wuo3KSgG2g86KTUxXGrPw/9fNR0e80jQwrluV6CNmCx4bBihMA
+	 PGPqgv4CEWZh4EYhoH4NO3Uquvng9XL28aUBkjEFcA7r9ztN+/zppv5mJ3xc2tiwPZQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660387;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=O1O3GOPpD2Mn3KCcPJWcHCNZdrxlWj7s71kdi8KQdiA=;
+	b=Eud1IBd0yEbHoJAJG1CTPlaT+i5dtWm6777YKHfjy30asHetgtoPi0/pCXZ3OWYmX6QW
+	 73s8rW7R7f5DMGhnGXvCq30q+F/OXJqqoYpC8Mv2TTu9YPCyiKUDJZG4LJqwPeYG/5Exu
+	 t4b2Er/T7yXsaD/EoQhcxqoX8y5H80pZ8o+NlYOuVQHmSXyR3WzfCuH9Y0A7ZeDxAFnWb
+	 b7pgalGcRIw4FiLXbY9E5TsHem0gu57JwSN9EhEPbIPi6CpVhkCByKx3lGToEjDksrC78
+	 37gGsvlWYkxIzVuy0aLlO1L0DE4lOXV1Ee4ZYXb6C55wqyDpQMkP3j2mGItEsqjhS1Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="RzbYP/Bw";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
+Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7C6A606A32F;
-	Mon,  7 Dec 2026 16:16:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4AF1606A31D
+	for <selinux@vger.kernel.org>; Mon,  7 Dec 2026 16:19:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4AF1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VOkb+0cv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E9BE1F00936;
-	Mon,  7 Dec 2026 16:16:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796660168;
-	bh=sq6uLmKHrG+GSNqTsqKBnJA7d4LcSHTzh6bnT8cJhbM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VOkb+0cvggEecJ2yck4GPRABWV+mvEua4SpSclTLNiBz94AlNWRa4TovTFDizDDnH
-	 I+azZ+6/9QlhrrpyWLYwYjCTzC8tmyPc8djwC15hpO+Zg0dqUhKsrmTJjzvZDovxMw
-	 MT65fa8XaIXizwwsdaaf5w1c4kXmyVXF+8rg/wbduCLzMRqkNapAVnfyr/u9HpC7nx
-	 p0T8PWWAyXFF+lYDKBO4TeiambM/sW/m2MqzwWBUFjI6hNbEkbFWXTSFXX6Vvy/CER
-	 +QJOqX/V9RxbqqqCOC9IHh0zIBpZauSmWJ5IESt7z8y8yeLzmXDvvEeHbmsboFLhF8
-	 q2jdRz/EL6hgg==
-Message-ID: <sashiko-outbox-254442@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 02/20] module: Introduce ksys_finit_module()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Roberto Sassu" <roberto.sassu@huaweicloud.com>
-Cc: linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org, selinux@vger.kernel.org, bpf@vger.kernel.org, "Petr
- Pavlu" <petr.pavlu@suse.com>
-In-Reply-To: <20261207144609.401439-3-roberto.sassu@huaweicloud.com>
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
- <20261207144609.401439-3-roberto.sassu@huaweicloud.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 16:16:07 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RzbYP/Bw
+Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-675617e81f9so3008348d50.3
+        for <selinux@vger.kernel.org>; Mon, 07 Dec 2026 08:19:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796660386; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hArFFaVGoi3OUEeZQDdDG2TjcbwJhNWso/1eu63X4/UAQ7g4ncEKLt+or9u463xp79
+         wVLd/dUa4vxJ38DudAoUFpVDWyAGVc5hA4Y+BzOE+Z6gLA+hxPmojsGRQOUHNtX7pUjs
+         wUMhzCYele3aip63A0suvd6qBd2VrKec93tLtsefY9dWwHzdRxRfpKpSDMPiuTomhDKF
+         d44OvIpMLA8OlBWvlItPyxP8aMOE2QO21RKyws7uPiwesg3cqRuRjfSe3ribKQuD17xD
+         7uRbWOhOmR+jCFSlvx4QTMQntgCorztm2c+QCazx5Fe/nv+ez1MJaccXezmS/U+HT6zn
+         nm4A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=O1O3GOPpD2Mn3KCcPJWcHCNZdrxlWj7s71kdi8KQdiA=;
+        fh=iL8rwutMMxTF4dZhTlkU/O2I7iBj9Ylp5mV3tV4+Lcw=;
+        b=f81KWqvTsmYUNtj6FlWxUbMjmeUTCilRNnV+dXtPVwwInJAsc6LSygmlysL+vvLqEr
+         9KGh95wXugTqN4zlqH40VM5/m1eEbT1fZLrvEqrbX2DHmtjFvP4QLBialfAOdLUr0Doa
+         EvE8IFaZMrLisXnr0UAdUVcaKyrpyCv6Hs565X+RtO6VgWYHNPiq/CBG/ykY28au+fU4
+         nSu1EvZma/Vnwm/CRecgVDjFR68Iz/A+FHYIPnjy8GqD2xxKLwI7k7WHbzwatdQfx/ae
+         arYKpLC/BuZxJPwwH27H0hGV3YSGgGIbyzYPYtSeEKtUKQUZSoJp3a+rXGbBXmNSLVuI
+         sfqQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796660386; x=1797265186; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=O1O3GOPpD2Mn3KCcPJWcHCNZdrxlWj7s71kdi8KQdiA=;
+        b=RzbYP/BwmsHDpjIyXPWsQ5oj7xgsddOaGD/eQBJw1LJO08ZPBHXIWQbiHvjf2SsuBq
+         YhtD9ibTEzMxiX51L94pIsY0SYFhMubT+pPleZIjHTC+2yL8uFv78vpS9H0NMZETjfoK
+         EjjYkVq76jpKcxcqrRIgMnvq0iupxigagz49Bb+lgS340UywMKbrX4dN9CjT4gTQgnWc
+         DJ5CQRWJR5Q8Akl7oRYIE8KDYHbjeCPNaIbU1I4gJJ2PSmywukHENUqv2YPSG4sjdbvf
+         3MxzJ9oerb2frZxwwWlWxSdrOKFCMcD57FerKPeX2yR741ycjIDVGSYY1FOkXA1HWxVD
+         jURg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796660386; x=1797265186;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=O1O3GOPpD2Mn3KCcPJWcHCNZdrxlWj7s71kdi8KQdiA=;
+        b=GpZFGUuZCS6SFZILkmg4vfSvNrWYoWgcVyNkeSFYb6PsaQ4EiM9ke+AwWKoRXz3GSl
+         QyQYRIhsz77MoiAEZ/iBXswFGP3QXlCFIVkKwXPd1gVlh8+ctttuz0M1FzTHV+Tr04Fw
+         YC5tLCyBANiFWkHwyVvF8Q/kgiFhDOvvGr2kyfJzbpzXJ+vvLS/mpib5jcq2HyUKNYrC
+         eA5x1K84PwuZXIfdneUhk1CSgBKFhKRe2EMQehM6uUFDNYdEw1PMA/L9pkTGQZlubKBA
+         bf3jRpKADv69tBpNyRh+mJkyBvhIaW/0P25X8PogiK/6e0//cvRdsKrxTL8IUii0+Ytm
+         A1XQ==
+X-Gm-Message-State: AB4q+uF387mQLpmu3BUP7TJt1ehuheYGHvorJ/+DWzyqDIrs3vN3TSAr
+	KVohJzXUrcHOdgVJnqjFs4oqbYnyjFd+mjr9KOSJAHrHyv+bI+B2Y2lcJMCFlwgrSuCyN5r9aWw
+	D0upg5KR1XBQLFzPsZmOFkBO8toTqAnVx1RCt
+X-Gm-Gg: AZFdTZeIkZErNIA/JGs1jXpjtb6xkgQPPddlNZgI2SYbOHptFv19aBzFUKbF1GqhHfK
+	1J5pGvTGzoZyVFYhoV4Dv1U/SN+rs98hzj3HIGcbOn6A0iwpaQrTiCXnLwmCV+5Ehy7D2Qjt1IZ
+	N78lAJThssvKF00+sleTRdp9c7kJCeb+uQQHrnfCFeMQUI1PGQhzR3nW/xW+vgs15lHKUmqawfd
+	FuHzDeoOocZiRLK/XEcnMQS+K8FYqhoxDbWi3LxObbM5a4ZJ4iOmc60sr2HY7HBj6+QsjHGFwq2
+	mGOgho0hRTC0vGbqmofp4tcWXLfPwuBm6w/S5Z5sNLMncn2dtZTycn58m8FA3gL9UklUR84h9YV
+	anwwI1ozFFBr8c2lxwUNrx1JaIQhDTidohSNLBXSwkYLb0+6ISr+qQlNEUAFI5DhK5Cdw7CUVlU
+	9+Yg75r8L6H1t8ZKfAJxhXvbQcJFLiHxI9OWQxbjPGH6hxIPRjKEm/S4X/Lg==
+X-Received: by 2002:a05:690e:4890:20b0:679:97d1:4378 with SMTP id
+ 956f58d0204a3-67f6ec82440mr2812638d50.51.1796660385665; Mon, 07 Dec 2026
+ 08:19:45 -0800 (PST)
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -60,163 +103,50 @@ List-Subscribe: <mailto:selinux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <CAEjxPJ7zg-CAV1Q8SDc28jqfD1EwbF7qH97BY1MH8AycL-m-KA@mail.gmail.com>
+ <20261204222139.1488541-1-vmojzis@redhat.com> <CAEjxPJ49c18-UzMcqizLKmUwtwWywRkyRBvJPnzixqsyxJMsKw@mail.gmail.com>
+In-Reply-To: <CAEjxPJ49c18-UzMcqizLKmUwtwWywRkyRBvJPnzixqsyxJMsKw@mail.gmail.com>
+From: Stephen Smalley <stephen.smalley.work@gmail.com>
+Date: Mon, 7 Dec 2026 11:19:34 -0500
+X-Gm-Features: Aa3M54qO2_73qX9QHkLluqLbvFgfBLfUn7eLiNS_VEt-H-X0CO13IeQm8X4iBd0
+Message-ID: <CAEjxPJ53WcYgD-Co81_z=fAeXZkBTOWHapTT+CA8HuP3CxwF3Q@mail.gmail.com>
+Subject: Re: [PATCH 1/2] libsepol: use primary type value for aliases in is_id_enabled()
+To: Vit Mojzis <vmojzis@redhat.com>, Petr Lautrbach <lautrbach@redhat.com>
+Cc: selinux@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] module: ksys_finit_module() clobbers audit_context union and
-  leaks module name
-- [Medium] module: idempotent() lacks recursion check for re-entrant
-  ksys_finit_module()
-- [Low] module: ksys_finit_module() breaks ksys_* API conventions and
-  lacks docs
---
+On Mon, Dec 7, 2026 at 11:09=E2=80=AFAM Stephen Smalley
+<stephen.smalley.work@gmail.com> wrote:
+>
+> On Fri, Dec 4, 2026 at 5:22=E2=80=AFPM Vit Mojzis <vmojzis@redhat.com> wr=
+ote:
+> >
+> > Thank you for the guidance! Your suggested fix also resolved the issue
+> > you described in the addendum, but only when served as monolithic polic=
+y
+> > directly to checkpolicy. When I tried to modify it to match the
+> > other tests I had in place (split it into a base policy and a separate
+> > module that are linked via semodule_link/semodule_expand), the resultin=
+g
+> > policy contained the write rule again.
+> >
+> > I have to admit that I'm out of my depth here. The third patch that
+> > appears to fix the linker issue is pure AI creation, so feel free to
+> > disregard it or fix to your liking.
+>
+> Unfortunately, your new series still fails to work for
+> declare-before-requires among other cases.
+> Apologies for not finding it earlier, but it appears that among the
+> ~300 fixes sent to us by oss-scanner, there is already a series of
+> fixes for this bug that passes all your tests and the additional
+> cases.
+> I am going to dig out that series of patches and post it separately to
+> the list, and then you can follow up with any of your tests not
+> covered by what it produced.
 
-commit ad0000a497fb5e44a4dc5979a88ca4387cd21dca
-Author: Roberto Sassu <roberto.sassu@huawei.com>
-
-module: Introduce ksys_finit_module()
-
-This commit adds ksys_finit_module() so in-kernel callers can load a
-module from an open struct file with kernel-space parameters.
-
-> diff --git a/include/linux/syscalls.h b/include/linux/syscalls.h
-> index 552d9710a0d57..c78eb2dcb6b7c 100644
-> --- a/include/linux/syscalls.h
-> +++ b/include/linux/syscalls.h
-> @@ -1270,6 +1270,16 @@ int ksys_ipc(unsigned int call, int first, unsigne=
-d long second,
->  int compat_ksys_ipc(u32 call, int first, int second,
->  	u32 third, u32 ptr, u32 fifth);
-> =20
-> +#ifdef CONFIG_MODULES
-> +int ksys_finit_module(struct file *f, const char *kargs, int flags);
-> +#else
-> +static inline int ksys_finit_module(struct file *f, const char *kargs,
-> +				    int flags)
-> +{
-> +	return -EOPNOTSUPP;
-> +}
-> +#endif
-> +
-
-[Severity: Low]
-Should this helper use the ksys_* prefix and live in
-include/linux/syscalls.h?  Existing ksys_*() helpers keep the syscall's
-user-facing signature (int fd, __user pointers) and are shared with
-SYSCALL_DEFINE*(), whereas this takes a struct file * and kernel kargs.
-
-Declaring it in include/linux/syscalls.h rather than a module header also
-leaves callers without the MODULE_INIT_* flags and relies on an indirect
-forward declaration of struct file.
-
-When CONFIG_MODULES is disabled, the stub returns -EOPNOTSUPP instead of
--ENOSYS like COND_SYSCALL(finit_module) and request_module(), diverging
-from the commit message claim that it behaves like finit_module().
-
-The new public API also lacks kernel-doc describing its context
-requirements (sleepable non-async process context), struct file
-expectations, NULL kargs handling, accepted flags, capability checks, and
-return values.
-
-> diff --git a/kernel/module/main.c b/kernel/module/main.c
-> index 34e0204ea37c1..9024d8e728ff8 100644
-> --- a/kernel/module/main.c
-> +++ b/kernel/module/main.c
-
-[ ... ]
-
-> @@ -3810,10 +3817,11 @@ static int init_module_from_file(struct file *f, =
-const char __user * uargs, int
->  		info.len =3D len;
->  	}
-> =20
-> -	return load_module(&info, uargs, flags);
-> +	return load_module(&info, uargs, kargs, flags);
->  }
-> =20
-> -static int idempotent_init_module(struct file *f, const char __user * ua=
-rgs, int flags)
-> +static int idempotent_init_module(struct file *f, const char __user *uar=
-gs,
-> +				  const char *kargs, int flags)
->  {
->  	struct idempotent idem;
-> =20
-> @@ -3822,7 +3830,7 @@ static int idempotent_init_module(struct file *f, c=
-onst char __user * uargs, int
-> =20
->  	/* Are we the winners of the race and get to do this? */
->  	if (!idempotent(&idem, file_inode(f))) {
-> -		int ret =3D init_module_from_file(f, uargs, flags);
-> +		int ret =3D init_module_from_file(f, uargs, kargs, flags);
->  		return idempotent_complete(&idem, ret);
->  	}
-> =20
-> @@ -3832,23 +3840,46 @@ static int idempotent_init_module(struct file *f,=
- const char __user * uargs, int
->  	return idempotent_wait_for_completion(&idem);
->  }
-
-[Severity: Medium]
-Can re-entering idempotent_init_module() via ksys_finit_module() on the
-same file inode self-deadlock the calling task?
-
-idempotent() hashes &idem solely by file_inode(f) without recording the
-owning task.  When userspace loads a parser module via finit_module() and
-an LSM hook inside kernel_read_file() triggers ksys_finit_module() on the
-same module file, the inner call matches the outer entry on its own stack:
-
-finit_module()
-  idempotent_init_module()
-    idempotent(&idem_outer, inode)     /* inserted into idem_hash */
-    init_module_from_file()
-      kernel_read_file()
-        security_kernel_read_file()
-          ...
-            ksys_finit_module()
-              idempotent_init_module()
-                idempotent(&idem_inner, inode)  /* matches idem_outer */
-                idempotent_wait_for_completion(&idem_inner)
-                  <-- waits forever for current to unwind
-    idempotent_complete(&idem_outer, ret)
-
-Because idempotent_complete() on the outer entry only runs after
-init_module_from_file() returns, the task blocks indefinitely in
-wait_for_completion_interruptible().  Tracking the owning task in
-struct idempotent would let idempotent() detect same-task recursion.
-
-[ ... ]
-
-> +int ksys_finit_module(struct file *f, const char *kargs, int flags)
-> +{
-> +	int err =3D finit_module_check(-1, NULL, kargs, flags);
-> +
-> +	if (err)
-> +		return err;
-> +
-> +	return idempotent_init_module(f, NULL, kargs ?: "", flags);
-> +}
-
-[Severity: Medium]
-Can calling ksys_finit_module() inside another audited syscall clobber
-current->audit_context and leak context->module.name?
-
-load_module() unconditionally calls audit_log_kern_module(), which sets
-context->module.name =3D kstrdup(...) and context->type =3D AUDIT_KERN_MODU=
-LE.
-In struct audit_context, module shares an anonymous union with execve,
-openat2, and mmap, discriminated only by context->type.
-
-When ksys_finit_module() runs during an audited execve() (for example from
-security_bprm_check()), exec_binprm() later calls audit_bprm() and
-overwrites context->type =3D AUDIT_EXECVE and context->execve.argc without
-freeing context->module.name.
-
-At syscall exit, audit_free_module() only frees context->module.name when
-context->type =3D=3D AUDIT_KERN_MODULE, permanently leaking the module name
-string and losing the AUDIT_KERN_MODULE record.  Calling it during
-openat2() or mmap() similarly clobbers the parent syscall's audit data.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207144609.4014=
-39-1-roberto.sassu@huaweicloud.com?part=3D2
+BTW, Petr has access to the full set of oss-scanner fixes and can
+provide you with a copy if you want to avoid future such conflicts; I
+have been working through the security fixes first and hadn't yet
+gotten to the non-security bug fixes like this one.
