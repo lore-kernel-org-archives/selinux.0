@@ -1,76 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796611085;
-	b=WNhw2o3i27mpCQ8Fkg+Z8JNcbyfvOR489dAV+fmfk4+svnxiH7B1j/J3TQx/bDH9FAlj
-	 IMrUwzHHZ4J4DrnhlhziYV5KeNmjKQ8e90FOsYlY5lDtoxHwoNABai/bE6bZ2ROtDUNAE
-	 TosDlpMk2w+I0yHtoyxpDxPQOuWHuvipAUESHLAV+W/Jhroo2PqVX8AsYOndX0IrpqTh4
-	 j7tILL1TTe4QTfSaZ/uv0YDKO104cUYPYpPw39HDPbCaQZ6G5eVX8wlTKoL8Y80YGRVTy
-	 sO5g935D7g21qqylEqvry1ijumVtiP755d8q3a5ZTHwL8T0L1lL+WuRTBdesunJ5tZg==
+	t=1796621671;
+	b=a9Y0BCe9TtJVjje5tGCADgyNvc2maF8Uo79ZKS4jirCKq+Mh+qnxdc3lga4TPSANS1a/
+	 9NgSDvkivf1MuZXUrzJB1hrud5gISgbYSF7iN/xe2eRkdFDaaJYVg/t1aDqXQhd/pMsV6
+	 iEJ7Q2kbiuqP2+Ack5bjy7rji6Hoehp66FyftaGwFXk6vL2eNUQGRxCnJbgQS3FW1ruPe
+	 NEpSBEw43KZKMlI+c62aeZ9waYMeNbon5RYGweA+O1lhM7tE22qgTTtbRKpWgKeETbHbJ
+	 jy1w5kRBcJUmVXgZeN7jco8OjX/PRoonKR5MtCG5i8u3wD1nedEPOtneEAM0aWRaNQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796611085;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796621671;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=QRalPuYXGHDnbRVNfyWRLWeRF0R8RdmSiZwp6YFErFs=;
-	b=lkl5ih2wad4rjYqUjJn4RAiIZaqopeic5cI/dc+INOVxfSWZAOmnC9mwwU0X4VCc7iuB
-	 IPlXP+ZaF/VoEurhz/QqMLw/POe5ss7LXz14NqVGI/0n9+t8CpZMsS85Hg2skQfGIVz2J
-	 C/rWJCobquNqAI40fYw4PmlwZR3v+pQohMVM0cHSnP9nrBc6DezJEW1UIy5IKKYQ1bprG
-	 xXhf150RV1rcT23xa8UgW4Wed9Dxp3p6ksheX42rG4cGvLwvIqxXlTfucHYWuV4Abehk1
-	 wjL6PhovVybZGaOwtxAFJ0y0r0x8uoHDwoBfZUbCnd4Wfdrnic0DzVnnzP8vhGFJyhA==
+	bh=iBIvFGokxbdZZa3IkZPiVwzIVFGdaKMbm8MqZjR8Ivo=;
+	b=d1+2FVSr9SiomzbGArGO+WmvmRgkErUOESwSu7PdiF0WnyRUIUzb1dmJCV4YMl+DiXN9
+	 YOT2Z+VBpTUln2yX7KT8bJdET8VmNg6m5lWMd6cezRBCD6XhRfGSYQmtYMa1Px2rnj5Tq
+	 vZWWNsKGPfImheCyhGw7k8sQXkEQdjx832+fOfLf4wPtlyZExw87yiJbOt0xOawbos0tv
+	 pnkvCT1THKncvUbl1oARw7OBl9fsPUuV2tJ9TfHtdr22NpvuoMh3dviu9lSC64BgJkVsW
+	 gY3COjjoxi6ZwsA2TT520HXYUdPqM2eD5FfDKUiqtiWE0eJnioRSTfVyFgWdXxmgRSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--tweek.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CAT5cic9;
-	arc=none smtp.remote-ip=209.85.160.69
-Received: from mail-oa1-f69.google.com (mail-oa1-f69.google.com [209.85.160.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=Q5GUUuM8;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=fRDfcwfb;
+	arc=none smtp.remote-ip=125.209.209.16
+Received: from cvsmtppost104.wmail.worksmobile.com (cvsmtppost104.wmail.worksmobile.com [125.209.209.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76F0A606A322
-	for <selinux@vger.kernel.org>; Mon,  7 Dec 2026 02:38:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76F0A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tweek.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABF20606A31F
+	for <selinux@vger.kernel.org>; Mon,  7 Dec 2026 05:34:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABF20606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CAT5cic9
-Received: by mail-oa1-f69.google.com with SMTP id 586e51a60fabf-466d41a1d9aso2815270fac.0
-        for <selinux@vger.kernel.org>; Sun, 06 Dec 2026 18:38:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796611084; x=1797215884; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=QRalPuYXGHDnbRVNfyWRLWeRF0R8RdmSiZwp6YFErFs=;
-        b=CAT5cic9ebPyqkAZfAfqR9Ib0FSnKBkG1gmEzpVaNAN/+TsPXgdPVPCKNrrbTpf0Ig
-         vT3jXQ0CdVyePOggu7g+Xgfr3XOZ7Xpc39GUK3POFARnZkmRg+IorZ5Kf1VedoAzvdyj
-         M8RoChlc8dw5cFR4f5/KBpLlpLFpRM93rJRqZqxiONm3ndun77KU8Fn1Uo8LOv//59fs
-         rTuS2IvhMXbX7vJboO+S8CTqFQcfZWu69uncP0ZySRjKpr9osISTexMnop6VBwsEo2AA
-         432gQ7++UM4VDG/89YPyx/8hKKWUJbD6USOo/RU8KE6FmUHLUF72OBAcqF9HmoRID6Ui
-         PFCw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796611084; x=1797215884;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QRalPuYXGHDnbRVNfyWRLWeRF0R8RdmSiZwp6YFErFs=;
-        b=f5iGO51PaBqJSJ5S8BVoyAn6M5/zqGu/KBOlDUBQgs7hHRlWIiXFDdaS5aHCMDlK34
-         yy0eSknzA3+XXehj9YsQQ96O1iNltKmE8OeZcPcjCHaVnRrToWs2EoMt7OSJpD4yjfsN
-         3xxI9NaTNfQlLiYd+sb7iZMxG+6XfMrukLhz7tGYSbA1QtffSKHo513EhW0J0jYF4jX6
-         CcQcqh7V0Xlb0XoMcjrCgBU4xLNUFcv5l/Mv7V3fUqyiQeFaXSLqJ6EX07Kz9E3KcxIs
-         wGEu6v4wLBGFT3/sQtI1XJIXq2q8kpqPpIP3UIyzFadQPmj/NJ0u72v6rV8vhNd4dwch
-         TLtw==
-X-Gm-Message-State: AB4q+uFLaxpxua1aHeKxsODEYPxsU/YhLy8YehiCjXdHWjxIugWu/NzT
-	6Z4Ib5nHsHRJlsZXKski/VWjyUIqsUXucBzpGr+HNCkquhmmMkTRhUeIQYeURuC3Hs9hpVfPQP3
-	cfuYAmxjfmIbGW8QaIR5ylDdfvXL9FS6WH+f3kRJolCm+i0nLTVgqtJ49oiJFqc0KTBYQa2HWm+
-	gWCxfEQRgPUpUgzpXM/mdzCVe6SHeUuGR4
-X-Received: from oafe1.prod.google.com ([2002:a05:6870:9201:b0:4a7:13ab:40d9])
- (user=tweek job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6870:212:b0:47c:4f69:3f1f
- with SMTP id 586e51a60fabf-4e3d5d35507mr8156730fac.14.1796611083973; Sun, 06
- Dec 2026 18:38:03 -0800 (PST)
-Date: Mon,  7 Dec 2026 13:37:44 +1100
-In-Reply-To: <20261207023744.597805-1-tweek@google.com>
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=Q5GUUuM8;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=fRDfcwfb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796621661;
+	bh=LKH56ZnV5smkvD2RJSzJbz6hpHLGYroSEjTLucKKSUM=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=Q5GUUuM8LXmA6yte8nNJa5l8RWLQyXxTaRmFS+/2o3sSSJAKWugnEZ54r3cCcKt7/
+	 QevicT+2fPcoKnkR/y67POu3Ur67CM6fDU5ROgYyPlqP1OdsefNEuROBOCE368GrKi
+	 0HsTVPGvxja0JtG/HTb3txndRvCfuNzAy/DHUFT6Nven/RVg+sO3ndyP1uMcjIml77
+	 hFqX2SR22QLCRlex1RQqYdiCz2CTVswO34+nRvCxKMTcBUZq6RhFFQaywDSxMHKHBa
+	 HcW8qj5PZCdEx/PzweN6dO06B+iwRK8RTqGpqMQW+J1ADFRbhYJ5SpNXkCJWpsBI2m
+	 FGE1xivsUlw5g==
+Received: from kr1-hmac-real-4 ([10.174.201.129])
+  by cvsmtppost104.wmail.worksmobile.com with ESMTP id BSb8-9EOQPW+K7Sedf57SQ
+  for <selinux@vger.kernel.org>;
+  Mon, 07 Dec 2026 05:34:21 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796621661; bh=LKH56ZnV5smkvD2RJSzJbz6hpHLGYroSEjTLucKKSUM=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=fRDfcwfbK8ml6mRVRLrSvYUpOUb11rADKrqusL9WXlF2+wQnbPDGjH9miw8p76KOl
+	 BQRhj0EBEPi2sbaKnLmHhIS2qdkhKm3w9aYdAlI2VcrXvEV98UkY/SuFYXxVd7akkm
+	 jVTGyrC175pwuW3CdNcTqNZRMteDv/XsILeyDs8QI51RmvjSTEn1SrwaaWTxzfggUx
+	 WqGmywsuGe7319dSygWrzAQHyQzOyqAFhx6a822NRXE3FjfSfeVDEwkgJe3KyiE58G
+	 A/g9xxnSOxOTxCtZz+l2qU1rJ8IPBsLQ3fwOV7JrBziO+5Dza0HNfACCF6RQ3vi6U1
+	 CVOZFupA98HUQ==
+X-Session-ID: SynD1LYXQ5m6CbD2p+Vzew
+X-Works-Send-Opt: w/YXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjApYKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: uqb/FxMlFqJZ+HmmFoUl+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp101.wmail.worksmobile.com with ESMTP id SynD1LYXQ5m6CbD2p+Vzew
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Mon, 07 Dec 2026 05:34:20 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Paul Moore <paul@paul-moore.com>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>
+Cc: =?UTF-8?q?Ondrej=20Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
+	sashiko-reviews@lists.linux.dev,
+	selinux@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v6] selinux: validate primary symbol count when loading policy
+Date: Mon,  7 Dec 2026 14:34:20 +0900
+Message-ID: <179658091337.2387411.9246076824763501981@skku.edu>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -79,476 +87,227 @@ List-Subscribe: <mailto:selinux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261207023744.597805-1-tweek@google.com>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261207023744.597805-3-tweek@google.com>
-Subject: [PATCH userspace v2 2/2] checkpolicy: warn on negative-only type sets
-From: "=?UTF-8?q?Thi=C3=A9baud=20Weksteen?=" <tweek@google.com>
-To: selinux@vger.kernel.org
-Cc: "=?UTF-8?q?Thi=C3=A9baud=20Weksteen?=" <tweek@google.com>, Stephen Smalley <stephen.smalley.work@gmail.com>, 
-	James Carter <jwcart2@gmail.com>, Petr Lautrbach <lautrbach@redhat.com>, 
-	"=?UTF-8?q?Christian=20G=C3=B6ttsche?=" <cgzones@googlemail.com>, Inseob Kim <inseob@google.com>, 
-	Jeff Vander Stoep <jeffv@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Policy authors sometimes write "{ -foo }" expecting set complement
-("~foo"), when in fact "-" is set subtraction from the positive set in
-the same expression.  Without any positive types (and without "*"),
-"{ -foo }" evaluates to the empty set and "~{ -foo }" evaluates to all
-types, silently turning rules such as "neverallow { -foo } ..." into
-no-ops.
+policydb_read() trusts each symbol table's primary count independently
+of its serialized entries. A malformed policy can therefore request
+oversized policy index arrays and trigger allocator warnings.
 
-Emit a warning via yywarn() when a parsed type set has an empty positive
-set, a non-empty negative set, and does not have TYPE_STAR set.  Using
-yywarn() avoids breaking existing policies on upgrade while still
-failing strict builds that pass -E / --werror.
+Bound each count by the remaining policy size where the format guarantees
+at least a u32 of serialized data for every primary value. Exempt the type
+table before POLICYDB_VERSION_AVTAB because type attributes contribute to
+nprim but only version 20 and later serialize a type-attribute bitmap for
+every value. Exempt the role table at every version because role attributes
+contribute to nprim but are never serialized in kernel policies.
 
-Because the check inspects the parsed type_set_t bitmaps before
-expansion and takes the rule's self/notself flags into account on target
-type sets, standard cases that are non-empty or legitimately expand to
-an empty set are unaffected:
-- Target sets containing "self" or "-self" (e.g. "{ self -foo }",
-  "{ -self -foo }", "~{ self -foo }", "{ -self }", and "~self"), where
-  self/notself is recorded in the rule flags rather than ttypes.types.
-- Empty attributes (e.g. "{ empty_attr -foo }"), where the positive set
-  contains the attribute symbol and types may be associated in other
-  files or modules.
-- Self-canceling sets (e.g. "{ foo -foo }" or "{ attr -foo }" when attr
-  only contains foo), which can occur via macro expansion and already
-  have identical empty semantics in expand.c and module_to_cil.c.
+Since class values are represented by u16, also reject a class primary
+count above U16_MAX before it reaches the later GFP_ATOMIC class-array
+allocation.
 
-Add a regression test script covering AV rules, extended permission
-rules, transition rules, role-types statements, checkmodule -m, and
-valid set-subtraction/complement controls (including self/notself
-target sets, empty attributes, and self-canceling sets).
+The input-size bound can still permit large arrays when the policy contains
+padding. Allocate the bounded policy index arrays with kvzalloc and
+__GFP_NOWARN, allowing an unreasonable request to fail quietly without
+requiring physically contiguous memory. Keep role_val_to_struct on kzalloc
+because role counts cannot be bounded by the policy size; this preserves
+the existing KMALLOC_MAX_SIZE ceiling for the two role index arrays.
 
-Signed-off-by: Thi=C3=A9baud Weksteen <tweek@google.com>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 ---
- checkpolicy/Makefile                       |   1 +
- checkpolicy/policy_define.c                |  27 +++
- checkpolicy/tests/test_negative_typeset.sh | 267 +++++++++++++++++++++
- 3 files changed, 295 insertions(+)
- create mode 100644 checkpolicy/tests/test_negative_typeset.sh
+Changes in v6:
+- Keep role_val_to_struct on kzalloc so an unbounded role count fails
+  before the two role index arrays can consume gigabytes. This addresses
+  the Sashiko AI review:
+  https://lore.kernel.org/all/sashiko-outbox-252154@kernel.org/
 
-diff --git a/checkpolicy/Makefile b/checkpolicy/Makefile
-index 9d5b7123..9d0c69d6 100644
---- a/checkpolicy/Makefile
-+++ b/checkpolicy/Makefile
-@@ -57,6 +57,7 @@ test: checkpolicy checkmodule tests/test-type-enabled
- 	sh ./tests/test_conditional_count.sh
- 	./tests/test-type-enabled
- 	sh ./tests/test_multiple_decls.sh
-+	sh ./tests/test_negative_typeset.sh
-=20
- tests/test-type-enabled: tests/test_type_enabled.c $(LIBSEPOLA)
- 	$(CC) $(CPPFLAGS) $(CFLAGS) -o $@ $^ $(LDFLAGS) $(LDLIBS_LIBSEPOLA)
-diff --git a/checkpolicy/policy_define.c b/checkpolicy/policy_define.c
-index 349cd355..b99666ea 100644
---- a/checkpolicy/policy_define.c
-+++ b/checkpolicy/policy_define.c
-@@ -1729,6 +1729,21 @@ oom:
- 	return -1;
- }
-=20
-+static void check_type_set(const type_set_t *set, uint32_t rule_flags)
-+{
-+	if (rule_flags & (RULE_SELF | RULE_NOTSELF))
-+		return;
-+
-+	if (ebitmap_is_empty(&set->types) && !ebitmap_is_empty(&set->negset) &&
-+	    !(set->flags & TYPE_STAR)) {
-+		if (set->flags & TYPE_COMP) {
-+			yywarn("complemented type set has no positive types and matches all typ=
-es");
-+		} else {
-+			yywarn("type set has no positive types and evaluates to the empty set")=
-;
-+		}
-+	}
-+}
-+
- static int define_compute_type_helper(int which, avrule_t **rule)
+Changes in v5:
+- Set rc to -EINVAL before rejecting an oversized class count. This
+  addresses the Sashiko AI review:
+  https://lore.kernel.org/all/sashiko-outbox-250600@kernel.org/
+
+Changes in v4:
+- Keep the type-table gate at POLICYDB_VERSION_AVTAB per Stephen
+  Smalley's correction:
+  https://lore.kernel.org/all/CAEjxPJ7m4bFz3rFzixntHU2ZXMLApU3rYrUbPebFu9jQc5sR7w@mail.gmail.com/
+- Exclude role counts from the size bound after Stephen pointed out a
+  valid small v35 policy with two concrete roles and 1024 role attributes.
+- Cap the primary class count at U16_MAX. This addresses the Sashiko AI
+  review Stephen pointed to:
+  https://lore.kernel.org/all/sashiko-outbox-249131@kernel.org/
+
+Changes in v3:
+- Preserve valid v15-v19 policies whose type attributes are counted but not
+  serialized (Sashiko review).
+- Use non-contiguous, warning-suppressed allocations for policy index arrays
+  that a padded image can still make large (Sashiko review).
+- Rebase onto selinux next.
+
+Changes in v2:
+- Bound nprim by the remaining policy image instead of comparing it with
+  nel, as suggested by the Sashiko review.
+- Loaded versions 15, 20, 23, 24, 30, and 35 generated by both checkpolicy
+  and secilc, as requested by Stephen Smalley.
+
+v5: https://lore.kernel.org/all/179643369147.1996725.5532974391711154788@skku.edu/
+v4: https://lore.kernel.org/all/179641334208.1696188.13639506462697032325@skku.edu/
+v3: https://lore.kernel.org/all/179633283854.20472.2166041983398323812@skku.edu/
+v2: https://lore.kernel.org/all/179632334562.3849443.7476539692307740906@skku.edu/
+v1: https://lore.kernel.org/all/179621430413.2669974.16944159499886043558@skku.edu/
+
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype.
+
+The patch was tested in KVM with valid v15, v23, and v35 policies, the
+v35 role-attribute case, the original malformed policy, and an unbounded
+role count. The unbounded role count fails without allocating the two
+gigabyte-sized role index arrays.
+
+A reproducer is available on request.
+
+ security/selinux/ss/conditional.c | 16 ++++++------
+ security/selinux/ss/policydb.c    | 42 +++++++++++++++++++++++--------
+ 2 files changed, 41 insertions(+), 17 deletions(-)
+
+diff --git a/security/selinux/ss/conditional.c b/security/selinux/ss/conditional.c
+index b517e31959f5..3cff01927016 100644
+--- a/security/selinux/ss/conditional.c
++++ b/security/selinux/ss/conditional.c
+@@ -158,16 +158,17 @@ static void cond_list_destroy(struct policydb *p)
+ 
+ void cond_policydb_destroy(struct policydb *p)
  {
- 	char *id;
-@@ -1761,6 +1776,7 @@ static int define_compute_type_helper(int which, avru=
-le_t **rule)
- 		if (set_types(&avrule->stypes, id, &add, 0))
- 			goto bad;
- 	}
-+	check_type_set(&avrule->stypes, 0);
- 	add =3D 1;
- 	while ((id =3D queue_remove(id_queue))) {
- 		if (strcmp(id, "self") =3D=3D 0) {
-@@ -1775,6 +1791,7 @@ static int define_compute_type_helper(int which, avru=
-le_t **rule)
- 		if (set_types(&avrule->ttypes, id, &add, 0))
- 			goto bad;
- 	}
-+	check_type_set(&avrule->ttypes, avrule->flags);
-=20
- 	if (read_classes(&tclasses))
- 		goto bad;
-@@ -2236,6 +2253,7 @@ static int define_te_avtab_xperms_helper(int which, a=
-vrule_t **rule)
- 			goto out;
- 		}
- 	}
-+	check_type_set(&avrule->stypes, 0);
- 	add =3D 1;
- 	while ((id =3D queue_remove(id_queue))) {
- 		if (strcmp(id, "self") =3D=3D 0) {
-@@ -2268,6 +2286,7 @@ static int define_te_avtab_xperms_helper(int which, a=
-vrule_t **rule)
- 			avrule->flags |=3D RULE_NOTSELF;
- 		}
- 	}
-+	check_type_set(&avrule->ttypes, avrule->flags);
-=20
- 	ebitmap_init(&tclasses);
- 	ret =3D read_classes(&tclasses);
-@@ -2867,6 +2886,7 @@ static int define_te_avtab_helper(int which, avrule_t=
- **rule)
- 			goto out;
- 		}
- 	}
-+	check_type_set(&avrule->stypes, 0);
- 	add =3D 1;
- 	while ((id =3D queue_remove(id_queue))) {
- 		if (strcmp(id, "self") =3D=3D 0) {
-@@ -2903,6 +2923,7 @@ static int define_te_avtab_helper(int which, avrule_t=
- **rule)
- 			avrule->flags |=3D RULE_NOTSELF;
- 		}
- 	}
-+	check_type_set(&avrule->ttypes, avrule->flags);
-=20
- 	ret =3D read_classes(&tclasses);
- 	if (ret)
-@@ -3092,6 +3113,7 @@ int define_role_types(void)
- 		if (set_types(&role->types, id, &add, 0))
- 			return -1;
- 	}
-+	check_type_set(&role->types, 0);
-=20
- 	return 0;
+-	kfree(p->bool_val_to_struct);
++	kvfree(p->bool_val_to_struct);
+ 	avtab_destroy(&p->te_cond_avtab);
+ 	cond_list_destroy(p);
  }
-@@ -3330,6 +3352,7 @@ int define_role_trans(int class_specified)
- 		if (set_types(&types, id, &add, 0))
- 			goto bad;
+ 
+ int cond_init_bool_indexes(struct policydb *p)
+ {
+-	kfree(p->bool_val_to_struct);
+-	p->bool_val_to_struct = kzalloc_objs(*p->bool_val_to_struct,
+-					     p->p_bools.nprim);
++	kvfree(p->bool_val_to_struct);
++	p->bool_val_to_struct = kvzalloc_objs(*p->bool_val_to_struct,
++					      p->p_bools.nprim,
++					      GFP_KERNEL | __GFP_NOWARN);
+ 	if (!p->bool_val_to_struct)
+ 		return -ENOMEM;
+ 
+@@ -722,15 +723,16 @@ static int duplicate_policydb_bools(struct policydb *newdb,
+ 	struct cond_bool_datum **cond_bool_array;
+ 	int rc;
+ 
+-	cond_bool_array = kzalloc_objs(*orig->bool_val_to_struct,
+-				       orig->p_bools.nprim);
++	cond_bool_array = kvzalloc_objs(*orig->bool_val_to_struct,
++					orig->p_bools.nprim,
++					GFP_KERNEL | __GFP_NOWARN);
+ 	if (!cond_bool_array)
+ 		return -ENOMEM;
+ 
+ 	rc = hashtab_duplicate(&newdb->p_bools.table, &orig->p_bools.table,
+ 			       cond_bools_copy, cond_bools_destroy, NULL);
+ 	if (rc) {
+-		kfree(cond_bool_array);
++		kvfree(cond_bool_array);
+ 		return -ENOMEM;
  	}
-+	check_type_set(&types, 0);
-=20
- 	if (class_specified) {
- 		if (read_classes(&e_classes))
-@@ -3532,6 +3555,7 @@ int define_filename_trans(void)
- 		if (set_types(&stypes, id, &add, 0))
+ 
+diff --git a/security/selinux/ss/policydb.c b/security/selinux/ss/policydb.c
+index 1849505e97f8..66c0040059ad 100644
+--- a/security/selinux/ss/policydb.c
++++ b/security/selinux/ss/policydb.c
+@@ -831,23 +831,27 @@ static int policydb_index(struct policydb *p)
+ 
+ 	symtab_hash_eval(p->symtab);
+ 
+-	p->class_val_to_struct = kzalloc_objs(*p->class_val_to_struct,
+-					      p->p_classes.nprim);
++	p->class_val_to_struct = kvzalloc_objs(*p->class_val_to_struct,
++					       p->p_classes.nprim,
++					       GFP_KERNEL | __GFP_NOWARN);
+ 	if (!p->class_val_to_struct)
+ 		return -ENOMEM;
+ 
+ 	p->role_val_to_struct = kzalloc_objs(*p->role_val_to_struct,
+-					     p->p_roles.nprim);
++					     p->p_roles.nprim,
++					     GFP_KERNEL | __GFP_NOWARN);
+ 	if (!p->role_val_to_struct)
+ 		return -ENOMEM;
+ 
+-	p->user_val_to_struct = kzalloc_objs(*p->user_val_to_struct,
+-					     p->p_users.nprim);
++	p->user_val_to_struct = kvzalloc_objs(*p->user_val_to_struct,
++					      p->p_users.nprim,
++					      GFP_KERNEL | __GFP_NOWARN);
+ 	if (!p->user_val_to_struct)
+ 		return -ENOMEM;
+ 
+ 	p->type_val_to_struct = kvzalloc_objs(*p->type_val_to_struct,
+-					      p->p_types.nprim);
++					      p->p_types.nprim,
++					      GFP_KERNEL | __GFP_NOWARN);
+ 	if (!p->type_val_to_struct)
+ 		return -ENOMEM;
+ 
+@@ -862,7 +866,8 @@ static int policydb_index(struct policydb *p)
+ 
+ 	for (i = 0; i < SYM_NUM; i++) {
+ 		p->sym_val_to_name[i] = kvcalloc(p->symtab[i].nprim,
+-						 sizeof(char *), GFP_KERNEL);
++						 sizeof(char *),
++						 GFP_KERNEL | __GFP_NOWARN);
+ 		if (!p->sym_val_to_name[i])
+ 			return -ENOMEM;
+ 
+@@ -943,9 +948,9 @@ void policydb_destroy(struct policydb *p)
+ 	for (i = 0; i < SYM_NUM; i++)
+ 		kvfree(p->sym_val_to_name[i]);
+ 
+-	kfree(p->class_val_to_struct);
++	kvfree(p->class_val_to_struct);
+ 	kfree(p->role_val_to_struct);
+-	kfree(p->user_val_to_struct);
++	kvfree(p->user_val_to_struct);
+ 	kvfree(p->type_val_to_struct);
+ 	kvfree(p->level_val_to_struct);
+ 
+@@ -3016,6 +3021,22 @@ int policydb_read(struct policydb *p, struct policy_file *fp)
  			goto bad;
- 	}
-+	check_type_set(&stypes, 0);
-=20
- 	self =3D 0;
- 	add =3D 1;
-@@ -3548,6 +3572,7 @@ int define_filename_trans(void)
- 		if (set_types(&ttypes, id, &add, 0))
- 			goto bad;
- 	}
-+	check_type_set(&ttypes, self ? RULE_SELF : 0);
-=20
- 	if (read_classes(&e_tclasses))
+ 		nprim = le32_to_cpu(buf[0]);
+ 		nel = le32_to_cpu(buf[1]);
++		if (i == SYM_CLASSES && nprim > U16_MAX) {
++			pr_err("SELinux:  class table has an invalid primary symbol count %u\n",
++			       nprim);
++			rc = -EINVAL;
++			goto bad;
++		}
++		if (i != SYM_ROLES &&
++		    (i != SYM_TYPES ||
++		     p->policyvers >= POLICYDB_VERSION_AVTAB)) {
++			rc = size_check(sizeof(u32), nprim, fp);
++			if (rc) {
++				pr_err("SELinux:  symbol table %u has an invalid primary symbol count %u\n",
++				       i, nprim);
++				goto bad;
++			}
++		}
+ 
+ 		/* every read_f() implementation reads at least 128 bytes
+ 		 * for any valid entry
+@@ -3185,7 +3206,8 @@ int policydb_read(struct policydb *p, struct policy_file *fp)
+ 
+ 	rc = -ENOMEM;
+ 	p->type_attr_map_array = kvzalloc_objs(*p->type_attr_map_array,
+-					       p->p_types.nprim);
++					       p->p_types.nprim,
++					       GFP_KERNEL | __GFP_NOWARN);
+ 	if (!p->type_attr_map_array)
  		goto bad;
-@@ -6257,11 +6282,13 @@ int define_range_trans(int class_specified)
- 		if (set_types(&rule->stypes, id, &add, 0))
- 			goto out;
- 	}
-+	check_type_set(&rule->stypes, 0);
- 	add =3D 1;
- 	while ((id =3D queue_remove(id_queue))) {
- 		if (set_types(&rule->ttypes, id, &add, 0))
- 			goto out;
- 	}
-+	check_type_set(&rule->ttypes, 0);
-=20
- 	if (class_specified) {
- 		if (read_classes(&rule->tclasses))
-diff --git a/checkpolicy/tests/test_negative_typeset.sh b/checkpolicy/tests=
-/test_negative_typeset.sh
-new file mode 100644
-index 00000000..26204073
---- /dev/null
-+++ b/checkpolicy/tests/test_negative_typeset.sh
-@@ -0,0 +1,267 @@
-+#!/bin/sh
-+set -eu
-+
-+BASEDIR=3D$(CDPATH=3D cd -- "$(dirname -- "$0")" && pwd)
-+CHECKPOLICY=3D${CHECKPOLICY:-"${BASEDIR}/../checkpolicy"}
-+CHECKMODULE=3D${CHECKMODULE:-"${BASEDIR}/../checkmodule"}
-+OUTDIR=3D$(mktemp -d "${TMPDIR:-/tmp}/negative-typeset.XXXXXX")
-+trap 'rm -rf "$OUTDIR"' EXIT HUP INT TERM
-+
-+WARN_EMPTY=3D"type set has no positive types and evaluates to the empty se=
-t"
-+WARN_COMP=3D"complemented type set has no positive types and matches all t=
-ypes"
-+PASS=3D0
-+
-+write_conf() {
-+	out=3D$1
-+	mls=3D$2
-+	extra=3D$3
-+
-+	{
-+		printf '%s\n' \
-+			'class CLASS1' \
-+			'sid kernel' \
-+			'class CLASS1 { PERM1 ioctl }'
-+		if [ "$mls" =3D "1" ]; then
-+			printf '%s\n' \
-+				'sensitivity s0;' \
-+				'dominance { s0 }' \
-+				'category c0;' \
-+				'level s0:c0;' \
-+				'mlsconstrain CLASS1 { PERM1 } l1 =3D=3D l2;'
-+		fi
-+		printf '%s\n' \
-+			'attribute ATTR1;' \
-+			'type TYPE1, ATTR1;' \
-+			'type TYPE2, ATTR1;' \
-+			'allow TYPE1 self:CLASS1 PERM1;' \
-+			'role ROLE1;' \
-+			'role ROLE1 types { TYPE1 TYPE2 };'
-+		printf '%s\n' "$extra"
-+		if [ "$mls" =3D "1" ]; then
-+			printf '%s\n' \
-+				'user USER1 roles ROLE1 level s0 range s0 - s0;' \
-+				'sid kernel USER1:ROLE1:TYPE1:s0 - s0'
-+		else
-+			printf '%s\n' \
-+				'user USER1 roles ROLE1;' \
-+				'sid kernel USER1:ROLE1:TYPE1'
-+		fi
-+	} > "$out"
-+}
-+
-+expect_conf_warn() {
-+	desc=3D$1
-+	mls=3D$2
-+	rule=3D$3
-+	pattern=3D$4
-+
-+	conf=3D"$OUTDIR/policy.conf"
-+	bin=3D"$OUTDIR/policy.bin"
-+	err=3D"$OUTDIR/stderr.txt"
-+	opts=3D""
-+	if [ "$mls" =3D "1" ]; then
-+		opts=3D"-M"
-+	fi
-+
-+	write_conf "$conf" "$mls" "$rule"
-+
-+	rm -f "$bin"
-+	# Without -E: succeeds with a warning on stderr.
-+	"$CHECKPOLICY" $opts -o "$bin" "$conf" 2> "$err"
-+	if ! grep -Fq "$pattern" "$err"; then
-+		echo "FAIL ($desc): expected warning '$pattern'" >&2
-+		cat "$err" >&2
-+		exit 1
-+	fi
-+
-+	rm -f "$bin"
-+	# With -E: fails and produces no output file.
-+	if "$CHECKPOLICY" $opts -E -o "$bin" "$conf" 2> "$err"; then
-+		echo "FAIL ($desc): expected failure with -E" >&2
-+		exit 1
-+	fi
-+	if [ -f "$bin" ]; then
-+		echo "FAIL ($desc): unexpected output file on -E failure" >&2
-+		exit 1
-+	fi
-+	if ! grep -Fq "$pattern" "$err"; then
-+		echo "FAIL ($desc): expected error '$pattern' with -E" >&2
-+		cat "$err" >&2
-+		exit 1
-+	fi
-+
-+	PASS=3D$((PASS + 1))
-+}
-+
-+expect_conf_clean() {
-+	desc=3D$1
-+	mls=3D$2
-+	rule=3D$3
-+
-+	conf=3D"$OUTDIR/policy.conf"
-+	bin=3D"$OUTDIR/policy.bin"
-+	err=3D"$OUTDIR/stderr.txt"
-+	opts=3D""
-+	if [ "$mls" =3D "1" ]; then
-+		opts=3D"-M"
-+	fi
-+
-+	write_conf "$conf" "$mls" "$rule"
-+	rm -f "$bin"
-+	if ! "$CHECKPOLICY" $opts -E -o "$bin" "$conf" 2> "$err"; then
-+		echo "FAIL ($desc): unexpected failure with -E" >&2
-+		cat "$err" >&2
-+		exit 1
-+	fi
-+	if [ ! -s "$bin" ]; then
-+		echo "FAIL ($desc): expected non-empty output" >&2
-+		exit 1
-+	fi
-+
-+	PASS=3D$((PASS + 1))
-+}
-+
-+expect_mod_warn() {
-+	desc=3D$1
-+	rule=3D$2
-+	pattern=3D$3
-+
-+	te=3D"$OUTDIR/testmod.te"
-+	mod=3D"$OUTDIR/testmod.mod"
-+	err=3D"$OUTDIR/stderr.txt"
-+
-+	cat > "$te" <<EOF
-+module testmod 1.0;
-+require {
-+	attribute ATTR1;
-+	type TYPE1, TYPE2;
-+	role ROLE1;
-+	class CLASS1 { PERM1 };
-+}
-+$rule
-+EOF
-+
-+	rm -f "$mod"
-+	"$CHECKMODULE" -m -o "$mod" "$te" 2> "$err"
-+	if ! grep -Fq "$pattern" "$err"; then
-+		echo "FAIL ($desc): expected warning '$pattern'" >&2
-+		cat "$err" >&2
-+		exit 1
-+	fi
-+
-+	rm -f "$mod"
-+	if "$CHECKMODULE" -m -E -o "$mod" "$te" 2> "$err"; then
-+		echo "FAIL ($desc): expected failure with -E" >&2
-+		exit 1
-+	fi
-+	if [ -f "$mod" ]; then
-+		echo "FAIL ($desc): unexpected output module on -E failure" >&2
-+		exit 1
-+	fi
-+
-+	PASS=3D$((PASS + 1))
-+}
-+
-+expect_mod_clean() {
-+	desc=3D$1
-+	rule=3D$2
-+
-+	te=3D"$OUTDIR/testmod.te"
-+	mod=3D"$OUTDIR/testmod.mod"
-+	err=3D"$OUTDIR/stderr.txt"
-+
-+	cat > "$te" <<EOF
-+module testmod 1.0;
-+require {
-+	attribute ATTR1;
-+	type TYPE1, TYPE2;
-+	role ROLE1;
-+	class CLASS1 { PERM1 };
-+}
-+$rule
-+EOF
-+
-+	rm -f "$mod"
-+	if ! "$CHECKMODULE" -m -E -o "$mod" "$te" 2> "$err"; then
-+		echo "FAIL ($desc): unexpected failure with -E" >&2
-+		cat "$err" >&2
-+		exit 1
-+	fi
-+
-+	PASS=3D$((PASS + 1))
-+}
-+
-+# Negative-only type sets must warn (and fail with -E).
-+expect_conf_warn "neverallow source" 0 \
-+	"neverallow { -TYPE1 } self:CLASS1 PERM1;" "$WARN_EMPTY"
-+expect_conf_warn "allow source" 0 \
-+	"allow { -TYPE1 } self:CLASS1 PERM1;" "$WARN_EMPTY"
-+expect_conf_warn "allow target" 0 \
-+	"allow TYPE1 { -TYPE2 }:CLASS1 PERM1;" "$WARN_EMPTY"
-+expect_conf_warn "neverallow complemented" 0 \
-+	"neverallow ~{ -TYPE1 } self:CLASS1 ioctl;" "$WARN_COMP"
-+expect_conf_warn "neverallowxperm source" 0 \
-+	"neverallowxperm { -TYPE1 } self:CLASS1 ioctl 0x1;" "$WARN_EMPTY"
-+expect_conf_warn "type_transition source" 0 \
-+	"type_transition { -TYPE1 } TYPE2:CLASS1 TYPE1;" "$WARN_EMPTY"
-+expect_conf_warn "filename type_transition source" 0 \
-+	'type_transition { -TYPE1 } TYPE2:CLASS1 TYPE1 "foo";' "$WARN_EMPTY"
-+expect_conf_warn "role_transition target" 0 \
-+	"role_transition ROLE1 { -TYPE1 }:CLASS1 ROLE1;" "$WARN_EMPTY"
-+expect_conf_warn "range_transition source" 1 \
-+	"range_transition { -TYPE1 } TYPE2:CLASS1 s0;" "$WARN_EMPTY"
-+expect_conf_warn "role types negative-only" 0 \
-+	"role ROLE2; role ROLE2 types { -TYPE1 };" "$WARN_EMPTY"
-+
-+expect_mod_warn "module allow negative-only" \
-+	"allow { -TYPE1 } self:CLASS1 PERM1;" "$WARN_EMPTY"
-+expect_mod_warn "module neverallow complemented negative-only" \
-+	"neverallow ~{ -TYPE1 } self:CLASS1 PERM1;" "$WARN_COMP"
-+expect_mod_warn "module role types negative-only" \
-+	"role ROLE1 types { -TYPE1 };" "$WARN_EMPTY"
-+
-+# Valid type sets must compile cleanly with -E.
-+expect_conf_clean "set subtraction with positive attr" 0 \
-+	"allow { ATTR1 -TYPE1 } self:CLASS1 PERM1;"
-+expect_conf_clean "set subtraction with empty attr" 0 \
-+	"attribute EMPTY_ATTR; allow { EMPTY_ATTR -TYPE1 } self:CLASS1 PERM1;"
-+expect_conf_clean "self-canceling set" 0 \
-+	"allow { TYPE1 -TYPE1 } self:CLASS1 PERM1;"
-+expect_conf_clean "set complement" 0 \
-+	"neverallow ~TYPE1 self:CLASS1 ioctl;"
-+expect_conf_clean "complemented subtraction with positive attr" 0 \
-+	"neverallow ~{ ATTR1 -TYPE1 } self:CLASS1 ioctl;"
-+expect_conf_clean "star wildcard" 0 \
-+	"neverallow * self:CLASS1 ioctl;"
-+expect_conf_clean "neverallow -self" 0 \
-+	"neverallow TYPE1 { -self }:CLASS1 ioctl;"
-+expect_conf_clean "neverallow ~self" 0 \
-+	"neverallow TYPE1 ~self:CLASS1 ioctl;"
-+expect_conf_clean "allow target self with negset" 0 \
-+	"allow TYPE1 { self -TYPE2 }:CLASS1 PERM1;"
-+expect_conf_clean "allow target negset with self" 0 \
-+	"allow TYPE1 { -TYPE2 self }:CLASS1 PERM1;"
-+expect_conf_clean "allowxperm target self with negset" 0 \
-+	"allowxperm TYPE1 { self -TYPE2 }:CLASS1 ioctl 0x1;"
-+expect_conf_clean "neverallow target self with negset" 0 \
-+	"neverallow TYPE1 { self -TYPE2 }:CLASS1 ioctl;"
-+expect_conf_clean "neverallow target -self with negset" 0 \
-+	"neverallow TYPE1 { -self -TYPE2 }:CLASS1 ioctl;"
-+expect_conf_clean "neverallow target complemented self with negset" 0 \
-+	"neverallow TYPE1 ~{ self -TYPE2 }:CLASS1 ioctl;"
-+expect_conf_clean "neverallowxperm target -self with negset" 0 \
-+	"neverallowxperm TYPE1 { -self -TYPE2 }:CLASS1 ioctl 0x1;"
-+expect_conf_clean "neverallowxperm target complemented self with negset" 0=
- \
-+	"neverallowxperm TYPE1 ~{ self -TYPE2 }:CLASS1 ioctl 0x1;"
-+expect_conf_clean "type_transition target self with negset" 0 \
-+	"type_transition TYPE1 { self -TYPE2 }:CLASS1 TYPE1;"
-+expect_conf_clean "filename type_transition target self with negset" 0 \
-+	'type_transition TYPE1 { self -TYPE2 }:CLASS1 TYPE1 "foo";'
-+expect_conf_clean "role types subtraction after positive types" 0 \
-+	"role ROLE1 types { -TYPE2 };"
-+expect_mod_clean "module set subtraction with positive attr" \
-+	"allow { ATTR1 -TYPE1 } self:CLASS1 PERM1;"
-+expect_mod_clean "module target self with negset" \
-+	"allow TYPE1 { self -TYPE2 }:CLASS1 PERM1;"
-+
-+printf 'PASS %s negative-only type set tests\n' "$PASS"
---=20
-2.56.1.915.g69d5ec7298-goog
+ 
+-- 
+2.43.0
 
