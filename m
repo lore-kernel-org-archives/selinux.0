@@ -1,109 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796626899;
-	b=PcHlpSyUqAR9ISatyA4aJjqCmMN+jQOMSnBWtCbPG/G+gJcyC0Ji+475ZZLdBls/FNQF
-	 L0teGTJH8YNRj3HsTM8nvZhxky4FDYUXxsfOym6B7J0KkitknCCg5ZVYB/xVdLMHzEAbN
-	 raQy/Xgw/clE1WdXJQvjj7x8qWCbGIjB0r1Mq4tS/ubzsQVKKIAinNRl/kAGe+6366xfO
-	 zd8kskpPpz0O5aGQMqL3mb7NFptOTPprb1nr7e7FA7S7LLKhjddv+nt4ADvR8Y1xGEuLW
-	 WeMLyFLwyhbLB74Ed7WTM5whg0vJOQIAMb9U6emgWFrwLvWvIcjWGVMwf5ibrJDgF7Q==
+	t=1796636615;
+	b=tnR3DI3KpL3BzS/tfn0M+UzuaBbBpLMKB5wYRarxcx1hGgaus2N1LOxo8VLpi6tEIqsn
+	 HWFQZPTDTKedQpiFIs0I+5Oin/c2kKuolZ/01RfAEi9daYdyehGippUn8BEWjqMTIeS+3
+	 A3LUww2E9oAZs1LunhRmhAL81JHkEz9ZmfaxXLPF7VjbIVgywoheRkX+GLn3a4CKB0rHo
+	 FZqvE9feLrMgXu5vJU+nyQ3SKpye7Yjj5rihNUlr3Z1hHTy0MkFW7JyAQHxUh/XVKxLLz
+	 4I8E8kUtJCzv+QNZ6fZRMWkOeQJE1FEfWFVU+HL2NqRyO09tKAozWBajpg3WARBLIKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796626899;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
-	 References:In-Reply-To;
-	bh=a3owdWsukgtRFWwJwClYonM/mhoEXHB704dbPHsDrFU=;
-	b=shxHEJE36cVFICNlWJlSBu4927X5v85xYTh+DkUiFqEgFiJV3Um4HuQBQjdFO3LyKqnt
-	 NK3ZZ/HAPi1gHtyfVU4u2fmwnl1dBwtqVqJ9qyuz/dhAsBO+iSqHWqXJBu3iZyseu3T2L
-	 8whGVaoFpPxtDQNuG5WhBZlt4oM5vlns90lCni2aYBReEewV7Hk+kIi1HV4L0YSXlQuLS
-	 5W7QnKOhOVRfGVamcSahPegNK2poEp0hOZp3IkepwtxsJKrGP/hx7vEOlQvpimIBRNf7Q
-	 ZcWMIdwdQbBMpPezO7Gi7B3zfinAN31RIgFmtJt/q3vMqzzPtnSL748c+NUXV+DbUYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636615;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=YPI9D38VIGtzsIFOVzzZESH5PsE5hRbWbRQ6bLI3QAo=;
+	b=yMspQT0Pzf6wJeJWGumHwtv4RatReAU1DEuLb0a9sieFwVM5xEbsHedyktA2Q0ilNcDk
+	 Ye7vTuILYmMpOp3qDoKy4Jxw5VUzcaqhw9ryVbZQ+bIdIN5rGz1CuiBAFS5bjWfLGuKm4
+	 wZf2SDY42+4RhVUrKy0vFIRZJyrgwXPeSbZnfLBwgHCNka2K1bUdrUHHy2OzqxvbJzK1C
+	 0ugrA6o5TT/w+cPAl7+CVTOlMe4A/SRSLelJAawokwmBKVu3M5m774BL48+4XGLuvKmcV
+	 S5n94bINDQtnNVGvQ82cDZ9c9ZbdKsR3OuFSIU21Dn03jFu5xG95e6+OrF463y9WKug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cepl.eu;
-	spf=pass smtp.mailfrom=cepl.eu;
-	dkim=pass header.d=cepl.eu header.i=@cepl.eu header.a=rsa-sha256 header.s=fm3 header.b=VgxDPqBA;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=GulvyMCY;
-	arc=none smtp.remote-ip=103.168.172.152
-Received: from fhigh-a1-smtp.messagingengine.com (fhigh-a1-smtp.messagingengine.com [103.168.172.152])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QqoFTdxc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7480F606A32F
-	for <selinux@vger.kernel.org>; Mon,  7 Dec 2026 07:01:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7480F606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cepl.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cepl.eu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C767606A31F;
+	Mon,  7 Dec 2026 09:43:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cepl.eu header.i=@cepl.eu header.a=rsa-sha256 header.s=fm3 header.b=VgxDPqBA;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=GulvyMCY
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 0CF6F1400035
-	for <selinux@vger.kernel.org>; Mon,  7 Dec 2026 02:01:36 -0500 (EST)
-Received: from ams-imap-15 ([10.64.2.35])
-  by ams-compute-02.internal (MEProxy); Mon, 07 Dec 2026 02:01:37 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cepl.eu; h=cc:cc
-	:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1796626895; x=1796713295; bh=a3owdWsukg
-	tRFWwJwClYonM/mhoEXHB704dbPHsDrFU=; b=VgxDPqBAQUro/Jy6kZAw8k5x+Q
-	TNqSXEhFtunXWTs+ZwybnLXKjkLo5YyrfunjAkNHD1a6r1ueNbpE/W6y3QENlPwv
-	0eEYK/5adsEznWFxuuwamavmGAll3nKoanH2muGJJCN6l83Byxch9G+OPLWYHSpJ
-	0LE8s/l/dbGvu0FcVXADhXqcFB+j67IBIGtrV4yVEOJ8/sQc0M0nweg/1ZTPSD5p
-	lkag54P8gACrXCGUAK/ULYBBwC7E7lSBGV4gQmLSyAwhg7S6i73MKPkk2wgTsxWK
-	FUsa+dJ6emwzbpwm0heq04ElOQlm7k2oKtNEnDe7YvqMpGjWlHxJ8jXxMrHw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796626895; x=1796713295; bh=a3owdWsukgtRFWwJwClYonM/mhoEXHB704d
-	bPHsDrFU=; b=GulvyMCYX2OX+ykBk5b2d8IALl8hk+h28a7n7kWuuxqX7fKpM4U
-	svizipc0DaE8TB5b3eteSP53Vfp4GqEzW/ZCw69XE3b9YKP6jLfVsph0hYW4/U6C
-	TxPuDH7/liBB37g6Ez6NH0M7T0nIVYG1bJQpC15iDk/OuqKsxPSsw9unFO2xRX2b
-	CnCu3N5/34wZakG5iArnr/uz4cbjVBYp1aodBZEPsPRz7zSlhrj9Z9mCroE2yYJy
-	IkOrH3UhTcDoU9wWiKuAnK8zDHrl2FK5E7A7NT0Dz4Us/9pIp78ZJ/VnhzzWKuiK
-	7jzYh6J/px4861ko+B9hbjnXCNwqzQFok6A==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=cepl.eu a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796626895; d=cepl.eu;
-	mf=PG1jZXBsQGNlcGwuZXU+;
-	rt=PHNlbGludXhAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm3:rsa-sha256:ajmjBtDDa8TBJk4qFVTj4Mv9vt5PfXbWI6tKtcXaX/O/iKv
-	FzlC6SpLcHpZXQ/bbKEdMfZln2vFwqx4m5EIiZyHbwWWtYfgnf422WtLqpJr1Fqm
-	ZJW5aaoELXoFg1jtztWW2w0y5oH4wLiDi0GCdzbV/3RtavyyTg+fnodOCPycrD7d
-	yc3imaMkcX3pQFPceec+P8OMWDb7LHALfTRcuEmi8FpFD533zljiCJ6OI7+EHo7q
-	CJPiZ87i86toJY9J+0X69SnNsyaHf7f9mVNwkJaQA5dSFB6B2i4MCwuU4/flz6eC
-	oROrvPWspBBrje0dyqcqo2mWg7lDcM82AbmPPcQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:IAQdJCPyXVqdhZHydXd07RAHw7ImumKPSt7q2ncEk7s=:bzVXHm+sM7qp/2xgkTjqlieOYRkIW9SBmWXMS9uGBdg=;
-X-ME-Sender: <xms:zFkWax7C5dEyMRWkhXkZ2Z3PJxIaa_en-f8TKrGr3P_YG0e043FIdg>
-    <xme:zFkWa5tucZ62b1ddoX-ypg0Ai-Y-VrPlqu-Rhk02PtSnN2VSktQJNS1tFZFe-x-PM
-    P22Du4B1B1Ztlf04mmilImL6OCevP-je21Axgz_Mdao-tcJFXg_Zs_slg>
-X-ME-Proxy-Cause: dmFkZTGw7Fj4Q74KZlgKxH3BGxe3lBOz4KrK+bO1kph2BVJFaB+6cA2dOsai+RzPgd/QLS
-    qGcZU2ktglvLUKnOF2PLQDBJRfzOznVR8WUnRJxY6LiUSnD//vYJw7YNpGhoT8y9nh7kQZ
-    bjmKw7Yp/3NIHsAdi1Subobu3zcInuI6Esq+SQs17+7RKWeYxM9K7q/083TDOi4G0xW2xc
-    XZzGgvrKmElC0bguMI9/cekP6zcZasVYpbLHULV7jPVPWfkN6eQjodsNGFpaq8HGx1Fpgw
-    dUOeMRiMCBI1J2lBMGAgtJR9Jm8XDWlBKRMrq/r5yF3S2UaIS0MImBib3LLmWrY0n7CIgj
-    ymP4vJizBoK5oaVW7q+o9RpFThUW2U6eW+s2PmYDQLq8udUZwRokq/Q+gPyI41Vy8S3gzs
-    rVlUO/E02MIW+ry00c0oA2bjP3Vp/+xcTqUEZ9fDj58ZrA4V51v1U6Oiuq30TRW5+9xkK3
-    mHJmM8PO/zhQ6c0gFz0xw83skV8NqoL1Lo9uueo1BBXSVbAub6TgwZF3iqKNGS+NcJ66QH
-    5HYg3LJFZGijVPF7K4vQJ7NC7lKMIzkRklh/s6xftJaYNDiDK2MRsDySris+2A9H6kt6Sm
-    fvkqJni9XAzFfA/HZ/HMlJ/TnNUoHy+6gUA48xIDKlUEvk4WSd8IwDx0shsA
-X-ME-Proxy: <xmx:zVkWawV2ACa_pxOep73iE8kaHc9Kn4bhbl_QSf-Jn1WIfMyilFxftg>
-    <xmx:zVkWa8VBoaMqYvJsbo00HHvHNTNBaWwUJw4PcBJS_xHcU2ZIvBg6hg>
-    <xmx:zVkWa3d6vW6JJJMwVXjVTST8rS8V2ai86BF8aeCXUmr2aNscxOAmYw>
-    <xmx:zVkWa9WP-YRCAqEmb9nPmQuATF0Lo37dDZMlg3SX3TXibKnBzMF-OQ>
-    <xmx:z1kWayWgEKYFWV8hxsprEGyqMWPsfGw8uCXHGDNcyWR_rZgVY_pMHv-M>
-Feedback-ID: i8c5e488c:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 303E322C00A8; Mon,  7 Dec 2026 02:01:32 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QqoFTdxc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6AEE1F00936;
+	Mon,  7 Dec 2026 09:43:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796636615;
+	bh=YPI9D38VIGtzsIFOVzzZESH5PsE5hRbWbRQ6bLI3QAo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=QqoFTdxcNiCWgpu/FiK9kjP1eWHcL0poKuF+VbvVY60uXJysOUgk7HXcyCerIggcZ
+	 OwNFxTj0D/dIQiTeaUWH1h3ST66fYbiITP+kdNMhRPG46rSFg/ZcKGzsxbz+5m7qyK
+	 lUIhbRjDn0NvasY2QbBf3Y/94ChcwgaTaLmH6Vov2o+4+sXTwkg7OApL2dkKEXBgYF
+	 K+P3QDa5v1D2LkPVwGXBaTuELr9lioM5tvBjqNlml3vUrNym1OUGY/4Am9xociNY3W
+	 +srPUGFAv8F4gqCrOC4VZjuosfZGaH3Nyq0BgSiHn0ywxJNdESBXSqqzXWZFhBbdZm
+	 aiY84gK6UpLgg==
+Message-ID: <fb398f5a-713c-46c5-ad45-3500d5c925e0@kernel.org>
+Date: Mon, 7 Dec 2026 10:43:19 +0100
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -112,183 +50,163 @@ List-Subscribe: <mailto:selinux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=44f9f73b5bc2f4d304d838f0c9bcb2c3f9920033f41d53d63442d8a839fe;
- micalg=pgp-sha1; protocol="application/pgp-signature"
-Date: Mon, 07 Dec 2026 08:01:31 +0100
-Message-Id: <DNEB2VV6LN7X.1Y15J7DDHHMXG@cepl.eu>
-Cc: <selinux@vger.kernel.org>
-Subject: Re: alternative to audit2* and semanage without Python?
-From: =?utf-8?q?Mat=C4=9Bj_Cepl?= <mcepl@cepl.eu>
-To: "Rahul Sandhu" <nvraxn@posteo.uk>, "Stephen Smalley"
- <stephen.smalley.work@gmail.com>
-X-Mailer: aerc 0.22.0
-References: <DNC591KC2LXD.29NDLC15TCZKL@cepl.eu>
- <CAEjxPJ7+C6Bz4mMno0fVk86VC2464go_-gvhR9V87owfk5begw@mail.gmail.com>
- <DNDX2L5DEQLC.1RDLG10J9WJGK@cepl.eu> <DNE0JT74HVON.22EH58BTIE6MM@posteo.uk>
-In-Reply-To: <DNE0JT74HVON.22EH58BTIE6MM@posteo.uk>
-
---44f9f73b5bc2f4d304d838f0c9bcb2c3f9920033f41d53d63442d8a839fe
-Content-Type: multipart/mixed;
- boundary=c5161eed1fc27c484d8bcba9777c03696e71c80ee642282a69f7a75541d5
-
---c5161eed1fc27c484d8bcba9777c03696e71c80ee642282a69f7a75541d5
-Content-Type: multipart/alternative;
- boundary=d5b6e87317d234dce33246376aa40bf7170febd3cbcd59755ef6a1e382da
-
---d5b6e87317d234dce33246376aa40bf7170febd3cbcd59755ef6a1e382da
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] uprobes: skip mappings not managed by core mm
+To: Andrii Nakryiko <andrii.nakryiko@gmail.com>,
+ "Lorenzo Stoakes (Arm)" <ljs@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, James Clark
+ <james.clark@linaro.org>, Masami Hiramatsu <mhiramat@kernel.org>,
+ Oleg Nesterov <oleg@redhat.com>, Andrii Nakryiko <andrii@kernel.org>,
+ Nicolas Pitre <nico@fluxnic.net>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Jan Kara <jack@suse.cz>,
+ Stephen Smalley <stephen.smalley.work@gmail.com>,
+ Paul Moore <paul@paul-moore.com>, Chris Mason <mason@kernel.org>,
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, linux-mm@kvack.org, selinux@vger.kernel.org
+References: <20261203-cow_pfnmap_pgoff-v2-0-2e06735c100d@kernel.org>
+ <20261203-cow_pfnmap_pgoff-v2-1-2e06735c100d@kernel.org>
+ <CAEf4BzaZCcCUi4Gb7euH=cB1Oqy06hiw7nF5L72VA0fh_HUjHQ@mail.gmail.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <CAEf4BzaZCcCUi4Gb7euH=cB1Oqy06hiw7nF5L72VA0fh_HUjHQ@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Sun Dec 6, 2026 at 11:46 PM CET, Rahul Sandhu wrote:
-> My biggest concern is with the potential for regressions, especially as
-> semodule is used in a lot of scripting, etc already.  I had a look at
-> the link you posted on the ML and to be honest I have serious quality
-> concerns.
+On 12/4/26 22:30, Andrii Nakryiko wrote:
+> On Thu, Dec 3, 2026 at 4:33 AM David Hildenbrand (Arm) <david@kernel.org> wrote:
+>>
+>> Uprobe writes breakpoints and updates the reference counters of SDT
+>> markers through GUP, which refuses VM_IO and VM_PFNMAP mappings, and which
+>> cannot access the parts of VM_MIXEDMAP mappings that are not backed by
+>> "struct page".
+>>
+>> However, valid_vma() and valid_ref_ctr_vma() never excluded such
+>> mappings. For example, cramfs XIP file mappings use either
+>> remap_pfn_range() or VM_MIXEDMAP mappings. For such file mappings,
+>> enabling a uprobe fails with -EFAULT, and disabling a uprobe that was
+>> enabled before such a mapping appeared fails with -EFAULT as well,
+>> leaking the uprobe.
+>>
+>> Further, since commit 83e3dc9a5d4d ("uprobes: simplify
+>> find_active_uprobe_rcu() VMA checks"), the uprobe lookups no longer check
+>> the VMA flags, assuming that a trap instruction in a VMA implies that we
+>> installed a breakpoint there. But we never install breakpoints into
+>> some VMAs, such as MAP_SHARED mappings. If the file itself contains a
+>> trap instruction at the offset of a uprobe, executing it in such a VMA
+>> will find the uprobe, and instead of delivering SIGTRAP, we let the task
+>> loop on that trap instruction forever.
+>>
+>> Let's fix it by only considering VMAs managed by core mm, using
+>> vma_is_mm_managed().
+>>
+>> Move the existing VMA flag checks in valid_vma() into a new helper
+>> valid_vma_flags(), and call vma_is_mm_managed() from there.
+>>
+>> Then, check valid_vma() also in find_active_uprobe_rcu(), and
+>> valid_vma_flags() in find_active_uprobe_speculative(), essentially
+>> reverting 83e3dc9a5d4d.
+>>
+>> In valid_ref_ctr_vma(), only call vma_is_mm_managed(): using
+>> valid_vma_flags() would be wrong as we don't need exec permissions.
+>>
+>> vma_is_mm_managed() refuses VM_PFNMAP and VM_MIXEDMAP mappings, which
+>> covers VM_IO mappings as well for anything we would probe. For example,
+>> remap_pfn_range() sets VM_IO together with VM_PFNMAP.
+>>
+>> This has low urgency and is likely not stable-worthy.
+>>
+>> Fixes: 2b1444983508 ("uprobes, mm, x86: Add the ability to install and remove uprobes breakpoints")
+>> Fixes: 83e3dc9a5d4d ("uprobes: simplify find_active_uprobe_rcu() VMA checks")
+>> Cc: Andrii Nakryiko <andrii@kernel.org>
+>> Cc: Oleg Nesterov <oleg@redhat.com>
+>> Reported-by: Chris Mason <mason@kernel.org>
+>> Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+>> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+>> ---
+>>  kernel/events/uprobes.c | 30 ++++++++++++++++++++----------
+>>  1 file changed, 20 insertions(+), 10 deletions(-)
+>>
+>> diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
+>> index 6015289fd92c6..a6c178f99ea11 100644
+>> --- a/kernel/events/uprobes.c
+>> +++ b/kernel/events/uprobes.c
+>> @@ -124,6 +124,22 @@ static void uprobe_warn(struct task_struct *t, const char *msg)
+>>         pr_warn("uprobe: %s:%d failed to %s\n", t->comm, t->pid, msg);
+>>  }
+>>
+>> +static bool valid_vma_flags(struct vm_area_struct *vma, bool is_register)
+>> +{
+>> +       vma_flags_t forbidden = mk_vma_flags(VMA_HUGETLB_BIT,
+>> +                                            VMA_MAYSHARE_BIT);
+> 
+> so my AI asked me to point out that on GCC mk_vma_flags() is not
+> inlined nicely unlike with Clang, and that mm folks might want to look
+> into making this GCC-friendly.
 
-Concerning 100% compatibility, I completely agree with the
-point, and that was the reason why I was asking for alternative
-implementations of those utilities first. Stephen seemed to be OK
-with reimplementation, so I went ahead.
+Ack, that's something for Lorenzo.
 
-> The diff overall is pretty huge (10,000 lines) and appears to be mostly
-> LLM generated.
+> 
+> just FYI. But also because modern AI is notorious overachiever, here's
+> what it proposed and "validated" (I loled at "one-word request for
+> David's v3"):
 
-So far, it is 100% vibe-coded, yes. I plan to do much more
-testing and reviewing before I post it here.
+Sorry, no time for unfiltered AI schlop ;)
 
-> It seems to be an LLM attempt to "reimplement" half of
-> python (more on this in a minute) instead of attempting to seriously
-> architect a new maintainable codebase.
+-- 
+Cheers,
 
-That's again back to the reimplementation/alternative debate. I
-was torturing Opus and Neon hard and long to persuade them to
-make it as compatible as possible, and it is all documented at
-https://github.com/openSUSE-Python/selinux/blob/go_rewrite/go/README.md
-
-So, yes, it for example, basically reimplements `argparse`,
-because it seems we haven=E2=80=99t found 100% equivalent of it in
-the Go-land. If I didn=E2=80=99t try that hard I would switch to some
-standard Golang standard command line arguments parser and be
-done with it.
-
-So, back to the original question: do you want reimplementation
-or do you want to kick me out and make me to have an alternative
-implementation?
-
-> Then, there's the problem of regressions in platform support.
-> Indeed, golang is less portable than Python, and we run the
-> risk of needing to drop support for platforms we currently
-> have no issues with... so that the python interpreter can be
-> avoided? I'm not really sure I see the upside.
-
-5.1M instead of 250+M size, not pulling complete Python standard
-library with its many security issues (I know, I am a Python
-maintainer at SUSE), not enough?
-
-> even using golang instead off C is frankly incredibly
-> questionable to me. Not that I'm married to C (indeed, a great
-> many critisms I'd levy on C are... very much applicable to
-> golang imho), but that we're adding in not only a _whole_ new
-> dependency for downstreams that risks dropping targets, we
-> _also_ now have a huge set of bindings to maintain.
-
-You propose to write a new end-user non-system code, where speed
-is not the highest concern, in C in this day and age? That sounds
-strange to me. Really?
-
-Yes, I was thinking about now so fashionable Rust, but I wanted
-to write it in a language which I have at least chance to
-theoretically understand.
-
-Best,
-
-Mat=C4=9Bj
-
---=20
-http://matej.ceplovi.cz/blog/, @mcepl@en.osm.town
-GPG Finger: 3C76 A027 CA45 AD70 98B5  BC1D 7920 5802 880B C9D8
-=20
-Do not pity the dead, Harry. Pity the living, and above all, the
-people who watched [Harry Potter and the Cursed Child].
-  -- Philami on https://is.gd/f9VMaC
-
-
---d5b6e87317d234dce33246376aa40bf7170febd3cbcd59755ef6a1e382da--
-
---c5161eed1fc27c484d8bcba9777c03696e71c80ee642282a69f7a75541d5
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename=E09FEF25D96484AC.asc
-Content-Type: application/pgp-keys; charset=UTF-8
-
-LS0tLS1CRUdJTiBQR1AgUFVCTElDIEtFWSBCTE9DSy0tLS0tCgptUUdpQkQyZzVUMFJCQUNaZG5H
-LzlUNEpTMm1seHNIZUZiZXgxS1d3ZUtQdVlUcG5idThGZTdyTllNV1ovQUtjCjlWbStSdW9WRXJt
-NEhHc2IwcEw1WlBubmNBK204MFc4RXpRbTJyczhQRDJtSE5zVWhET0duayswZm0rMjVXU1UKNllM
-emQ4bHR0eFBpYTc1QTVPcUJFQW1KbHlKVVNtb1dLakFLL3ExVGo1SFczKy83WHFXWVlDSnpBd0Nn
-alIyRAppcnc4UVA4R0NvVVVYeGVOcElPVHF6TUQvajY2VlRsbityeFlUMTJVNGp4TGxzT3M1WTBM
-VlFmVWJwREZFWXk5Cm1rV1g4aU5UVVpzeCttNnVoeWxhbW0zRWtOL2RXMGIyc1E0RDNvY1pla3Jp
-TFBEUi9YMFAxWFBVZGN5MjhhNm8KV1pvVkFLTjI2WCtQd3hTcTNKQ2lRRUpnUEplS3hpTGlFeGgz
-bERpdE55QVMwV1VEL3hRT3FyeUVGYjlrc0d4TApSOVVDQS85V1VRTXdnUXZFVWh1VkI3cVNuUkVv
-MytrczM0S2x0cDcxdVVqdU1qTGszeWtTcHR5bjhvVitYWmd4CnJ4UEFEK1dPSm41MXlGeGJvK09Q
-TmRINndHMlphWEZqNDdyWDZHUTlXNndJN0swUWhkeVFUcHM4S05sc0p1RFEKcHo3WE1FOThvYjhT
-c3pzdmtQUG0vZ1gwb1dkT0lxSGlwSG5NbEw2ODRqUkhDV0hWanJRZFRXRjBaV29nUTJWdwpiQ0E4
-YldGMFpXcEFZMlZ3Ykc5MmFTNWplajZJWUFRVEVRSUFJQUllQVFJWGdBSVpBUVVDUlNvV0FnWUxD
-UWdICkF3SUVGUUlJQXdRV0FnTUJBQW9KRU9DZjd5WFpaSVNzcjVzQW9JQXFzTmNzMVNsOWpybXF2
-N3ZKekw0UUc2OFYKQUo5KzMwTm1CQ2xRd3BtcW5BMjZuQ2E0K1dTNWFiUWJUV0YwWldvZ1EyVndi
-Q0E4WTJWd2JDNXRRRzVsZFM1bApaSFUraUdBRUV4RUNBQ0FDR3dNQ0hnRUNGNEFGQWtVcUZna0dD
-d2tJQndNQ0JCVUNDQU1FRmdJREFRQUtDUkRnCm4rOGwyV1NFckFVTEFKb0M4eXJwdE9nb29KT3pM
-em1MeERjMW16ZUdEQUNkRkJ3Wmx2RmNqMVQyZG1DUk5kbjUKY0VyUnlCZTBHMDFoZE1TYmFpQkRa
-WEJzSUR4dFkyVndiRUJqWlhCc0xtVjFQb2hpQkJNUkFnQWlCUUpRaXhwdwpBaHNEQmdzSkNBY0RB
-Z1lWQ0FJSkNnc0VGZ0lEQVFJZUFRSVhnQUFLQ1JEZ24rOGwyV1NFckJNWUFKOWVRRXBpCmJMNlZt
-N3NVT2h1cHhEL1VzSGlXbFFDZEhZaStVTnB6QzFtS1l0RFNXYTFvY2ZPMVE3NjBIRTFoZEdWcUlF
-TmwKY0d3Z1BHTmxjR3h0UUhObGVtNWhiUzVqZWo2SVlBUVRFUUlBSUFJYkF3SWVBUUlYZ0FVQ1JT
-b1dDUVlMQ1FnSApBd0lFRlFJSUF3UVdBZ01CQUFvSkVPQ2Y3eVhaWklTc1AxNEFuaTZVODdoU1VY
-RFUrM1pUYURSWEl3YXNUdHRsCkFKMFFXaGpTbWFKVGRra3BmcW1SQjliUmk5cEFRYlFmVFdGMHhK
-dHFJRU5sY0d3Z1BHTmxjR3hBYzNWeVptSmwKYzNRdWJtVjBQb2hnQkJNUkFnQWdBaHNEQWg0QkFo
-ZUFCUUpGS2hZSkJnc0pDQWNEQWdRVkFnZ0RCQllDQXdFQQpDZ2tRNEovdkpkbGtoS3dCQndDYkJP
-b1RZNTJoWWVLbkt1VS91UmpPVHNVTWczSUFualRUclhZSEQ0OXh5THM4ClQvVnBzdWs2WlAvaHRD
-Rk5ZWFJsYWlCRFpYQnNJRHh0WVhSbGFpNWpaWEJzUUdkdFlXbHNMbU52YlQ2SVlBUVQKRVFJQUlB
-SWJBd0llQVFJWGdBVUNSU29XQ1FZTENRZ0hBd0lFRlFJSUF3UVdBZ01CQUFvSkVPQ2Y3eVhaWklT
-cwpraTBBbjBHdzFNalpKQVR0VnExMVN1MG1qZDNyRFFDaEFKMGVlUEUwYW1Td1lWR1NwU05iMjY0
-K1hqVW90clFzClRXRjBaV29nUTJWd2JDQW9VbVZrU0dGMElFTjZaV05vS1NBOGJXTmxjR3hBY21W
-a2FHRjBMbU52YlQ2SVlBUVQKRVFJQUlBVUNSU3ljaXdJYkF3WUxDUWdIQXdJRUZRSUlBd1FXQWdN
-QkFoNEJBaGVBQUFvSkVPQ2Y3eVhaWklTcwpieVFBbmlxdzFQWDI0QmxiQkQyMnpOcVl3emZJUERo
-d0FKNG0vM3l0dUp6c2Z4ckVhYzF0U29FYjIrSDl2clE1ClRXRjBaV29nUTJWd2JDQThZMlZ3YkMx
-YVR6UkdNRXR1YlVORVNHc3hkVTFLVTBKclVXMVJRSEIxWW14cFl5NW4KYldGdVpTNXZjbWMraUdB
-RUV4RUNBQ0FDR3dNQ0hnRUNGNEFGQWtVcUZna0dDd2tJQndNQ0JCVUNDQU1FRmdJRApBUUFLQ1JE
-Z24rOGwyV1NFckFuOUFKOWJPME5VcUxuTURUQ2NjaHRWeks2eUVPTGtDZ0NmWHdrdHkxdUVBelFJ
-CjVrdDlHZWM4eVFweERsaTBHazFoZEdWcUlFTmxjR3dnUEcxalpYQnNRSE4xYzJVdVpHVStpR01F
-RXhFQ0FDTUYKQWxyNjVDc0NHd01IQ3drSUJ3TUNBUVlWQ0FJSkNnc0VGZ0lEQVFJZUFRSVhnQUFL
-Q1JEZ24rOGwyV1NFckhqTwpBSjQ3eUY5U1RYL0VzNHFzSlBqVzk2MUhlOUgzYmdDZEVzak9ndDdj
-ekU4N0d5MEQxS1hXV05UZFR0VzBHMDFoCmRHVnFJRU5sY0d3Z1BHMWpaWEJzUUhOMWMyVXVZMjl0
-UG9oakJCTVJBZ0FqQlFKYSt1US9BaHNEQndzSkNBY0QKQWdFR0ZRZ0NDUW9MQkJZQ0F3RUNIZ0VD
-RjRBQUNna1E0Si92SmRsa2hLd3NRUUNkR21HWFc3M082UTNUQjBWMAp4UDl5THdNakR0RUFuaktX
-RFc4UEtPOTBueDhJa1BvZHhyMW5DdkpidEJwTllYUmxhaUJEWlhCc0lEeHRZMlZ3CmJFQnpkWE5s
-TG1ONlBvaGpCQk1SQWdBakJRSmErdVJQQWhzREJ3c0pDQWNEQWdFR0ZRZ0NDUW9MQkJZQ0F3RUMK
-SGdFQ0Y0QUFDZ2tRNEovdkpkbGtoS3lLdFFDZEhEcG9sSGcvMXFEYXcvNENReVV6QWZOdkhrMEFu
-aUVZTDZCRgpyZHlvbmhnUWYvWlh6WGpuS3pTZXVRRU5CRDJnNVVFUUJBQ2Z4b3oybm16R0p6NnVl
-S0hrVGVYY1Fadks0V3pLClROL3VKSmhFbVN1UW1PS3ltYklrR0w2dkJRYitXNEt4dkxsMmxBYk5s
-ZklnTEdETENzMVlBd2ZTcEo0dlM0bXQKbGlQZ0EyT3RaNWoxV1NPcXB4ZWRRUEdWYmE1Z1ZvN0hO
-U09NVXRaS1R6N1ZzQ3ZSOTR2MDVjb21oTzFHb2s3NQpaeEh0WXlWSHVrNVY4d0FEQlFQL2Z0K1c0
-RjB0Y2N3c2x6ejhPL2M5L01qOEtaRFltZk15TmI3aWVsVDJXZVEzCmlGRjlBeE1UNk92T3hBUWJE
-SnZ1cmZLZVlseWRjWExzNmN5NGxLY2UxaEZhSjRpK01PRkxWVjFablpERENoUlAKcFE2S3JSQ0hM
-YittTFkrU1lEMzdPN3Awc3BRQSs5Z3NFRS90bW4rNXNXN0xFOGhxU09vUFZkZjdZNXlVRGo2SQpS
-Z1FZRVFJQUJnVUNQYURsUVFBS0NSRGduKzhsMldTRXJFVVNBSjQyVDFsLzJURnlrYlVMQnFxQXRu
-YkM2a1IwCnd3Q2RFblJsQ0dsdm5PNzhSMEZnS1hsdDNSeXpHdUU9Cj1zeG9XCi0tLS0tRU5EIFBH
-UCBQVUJMSUMgS0VZIEJMT0NLLS0tLS0K
---c5161eed1fc27c484d8bcba9777c03696e71c80ee642282a69f7a75541d5--
-
---44f9f73b5bc2f4d304d838f0c9bcb2c3f9920033f41d53d63442d8a839fe
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iIgEABECAEgWIQSJ70vGKIq/QxurJcPgn+8l2WSErAUCaxZZyxsUgAAAAAAEAA5t
-YW51MiwyLjUrMS4xMiwyLDIOHG1jZXBsQGNlcGwuZXUACgkQ4J/vJdlkhKw+eACe
-N9BeWNHlZCNdJV5CN8qU+kWECDMAni9a6gtMVAqONx9DcCOgAj8gBcDD
-=7Nks
------END PGP SIGNATURE-----
-
---44f9f73b5bc2f4d304d838f0c9bcb2c3f9920033f41d53d63442d8a839fe--
+David
