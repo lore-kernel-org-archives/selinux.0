@@ -1,82 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663618;
-	b=sd4d/citlcRw8ZpfHEOl41IH5LGbBT8vvSifz2PdCPTqXOV/x217NlvDN35j30aJYuQh
-	 UdUj1AuwWqIH1IyxOoUHowJ2jYi+rIwYfeG1t6wo/uFSOvHfLI0ig0ncJDSt/NT9SmdGZ
-	 3QUyhlN0I4ZiNtNVxg0ubm5EE2x3Bkb+ydrgBAHf+gQIGgHweaGugdptgti+8G+nhZocB
-	 uqao7UmKd+9spY4HOT0aNtzziAVpUuO2YukkJKWuxBrDYs1TQ2p/+hyC1iq6xaTdOMiV+
-	 melo7QjioTsjqb4CWXmTUO2wq1Nl91cNwGpFtsvUi0pHt/RtHX8bzSarJqUiRHMq6FA==
+	t=1796663619;
+	b=h0M2IrwCSg1uSfMSAIgIL4+kwHRBOxiyUvshhPGyanrOHWbtlH8Y15cManE5+q/Tjwsy
+	 AHZkAkAB/6DJ7hrriqe5K6EcsOG3x7E3W3Jy9Z631SOq0yPCTLVXo5SCASDjz1712nl15
+	 4bmlfzHvIlslgaevqLptPkT6oCHA/MPvJOoCBU8CBdK/wMAiy4wCSbuB78AFcXg26wJSu
+	 1P2nhpXJd9qSnTBeVXBTFxKsUSoPZexCSkCd/duLTb954YKxtRhtCS1ArhcTX7H7NwtmP
+	 AXS7ZJ76veG+brBiPLWGligYKFye7/BUg4ivrSd1OYItGvPlmYgjSCr9TgIsNvhj37A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663618;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663619;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=yXbtxGElOLzmkyrJIdve0c6G30JVLqZSqPDt5P9oQ/o=;
-	b=XotfGQF+8YtwhXeP27LHd+ughru9sAhrEAwT9D1HtYkkrAEAXMqWPrkCgORgPiDKVWxv
-	 LCTKWNQACJb6TVMfwQNFvJbprsR1OPDf3rVPCmqrBPmcLg2lw+xSLHuIvtUMHArW7qkyq
-	 7OqQRwq1k0UQp2ELX5q5Ek1XX4uETNQvC4eq978qgOOzYh0cXTnZTfXK2NNkpVCep+s4t
-	 EMQX09GaCa1C6lByOppnUcTdEBzOpkkOSZKl8vAkXQjrIbjHIyxkqnrvqeDP1uPYoR737
-	 f8cz5B3YW5/EgH1rRMNvs+0QT7mBxf6kq4HGEAqbsm09CeA8t25I04mu6pjqRwT0pVA==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=H+42TN3EOWIuz21JlpHcl3zOsdUqBjNV7PlY2pIMxeA=;
+	b=4tlJWrRkI9cFjPcixLBk0zi3Ius7eDqcccrMaa2a0ovTD53KLolXTF0ZKVcNb6dO8HZ9
+	 VKO9qjT1faPTJTFmqhe45MMuEgpDNxQxAKEq5kTJ+2f8WEWqv9u4mY4HVM5Bu3k/as2xN
+	 WImrv9V+Md1JZx/uYEc589ua3QMObydqiPo0QtLXAvaJ/bDPJAIWkvqL7AvXEw67RZ6Qg
+	 +eAoMtp5nxWD0POqtYLlFR+kX+3XF/f0Y4yl76FunH4xXb24vxYTKVdGHuNT09XmjT6bT
+	 XCOhNPu+9kR1zwXIQQAJlb0xGoqkaRmUFKWgkbXlvexL5OgvgK+z4mzis1DxbvK1PMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GKkAVMnV;
-	arc=none smtp.remote-ip=209.85.222.179
-Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com [209.85.222.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="fWISn1/h";
+	arc=none smtp.remote-ip=209.85.222.171
+Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2CA5606A31D
-	for <selinux@vger.kernel.org>; Mon,  7 Dec 2026 17:13:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2CA5606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31D44606A31D
+	for <selinux@vger.kernel.org>; Mon,  7 Dec 2026 17:13:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31D44606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GKkAVMnV
-Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-9496317b730so413352185a.1
-        for <selinux@vger.kernel.org>; Mon, 07 Dec 2026 09:13:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fWISn1/h
+Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-949680e6d83so316136785a.3
+        for <selinux@vger.kernel.org>; Mon, 07 Dec 2026 09:13:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796663617; x=1797268417; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yXbtxGElOLzmkyrJIdve0c6G30JVLqZSqPDt5P9oQ/o=;
-        b=GKkAVMnVKKsgYr+wLZcZPapNvLTkK1X88Lv6MEd3QCi9g6qMsB3DIM6XXVzojMYfJ/
-         EKAHLLk+0iT4gqjoqEpI1UsM+VdnXtBh7/3mksAO/7UlTinsS7ssIEwr6clapky9SJ0n
-         Lgz1v6W5cE0ur2rHx+jMGiov/lh0Qh4HvWbrObSr9t+Tre4+5fi3ZjNTuwFQLKYOFnR7
-         bWAGG67nfqPGYYNXnkTa+cA/zs93bIHkOVgzd5lxZWEjY8z0Ak26V34yZmcEv0ppe7dD
-         lacR9/PCYpGk57Gs4dSjkKI1fSpvA1EScH8y2nZ2tPjh0yRPlbPKctHJ7QvNl92yhTwZ
-         cL0w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796663617; x=1797268417;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796663618; x=1797268418; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yXbtxGElOLzmkyrJIdve0c6G30JVLqZSqPDt5P9oQ/o=;
-        b=g3uDr9a+rUsM0CHSwT7DGnIR75BhCl4C4Cm2x8SCvBJTpjEakO6EJH2qtalErT+gXU
-         Y/7jaqBu89gfY39zJv96Lq7qpUIBH7pdkwBm4BZFvjtADH95SpLcB55x28YNQs+8SqT4
-         2R/vJYVLcpUrN6gWKku91gYqVXvteCw1CjYqtqK08EbuHxUtoRfMO4GMkQKnPuXVIL/S
-         nCsrM8NotknAk51xVcJuFHy75MojI4J4kB61AWoxx40WVu5UoJuqttf2ZLpjkDAhNN9J
-         yOgoDa9mNv1Wz2mE/y//H11VZA20Vj3NHavX+xlGMWCcUQhXq3ctdF/Qb+I2a9TOmOhT
-         ZIZA==
-X-Gm-Message-State: APuU4Z8GNdJ5FBcLOc3hmXvUA0ryqy5Hn6TZTQIQXXnHw3vSJX2Ha01y
-	J/CDP7HsCZFyHw4iSGjM8hB9sEz2wN0XB5hGwatTVbY9sGLTeVAp50QwAkal4zX+
-X-Gm-Gg: AZFdTZfBuKxqejzfmXW0W+vsqZEDN7Tq71B64Nq5x9uMIhoCfw1hwel9Bu2TzkUrEAe
-	j2nA7TxgfC/dh8/HpH/lXhzzVrgXt4SmHN8gcBlMDH01lRxg4eawQpQ9pIQEecL74toaJpM4cFX
-	TpGVvbR2Y09L4XJf7lqOOWnWV7Hr0q7fcd/aVCRJWAgEi/K5Q72hyc0vcxzVKI889lD0Iu1Z+RJ
-	wDecU/1vJt3nyfstsKcGivhFGP3vGiZndyFuxFrmHLBauwsSxPzS979GR9FOZryWPHKjI2AOThi
-	HusjoAeT+ZglfDhkP/sSsII44Y05N82g2734nGVTBh+Q701iRya71wC9A2sAewA+TSotWSxY1hi
-	b4+JPnA2kjmuFan2sbHVQUIF03GlRP+dLFWxzoHYdTdYWnhWPx00Pwo16NYERZAyRYDdilB0aLH
-	2WYvUW1fv1H+wJPDMglNKGo6f0X+gray7jCEmN18iazD7nQb9FQxQIPDMRhCv1uflQutxxSutR4
-	lw/UZPRyHqKN+Tyg0P0dvU8YgQ5TXKkVwfxDff5NuLees29ZlQQnl01pU6oacwRYR/jB1zq/pI4
-	9geACC/NkaR0FLPSzBjZmw1M8y0gTxVZLSM9nFIy7LDu1EBD/ghavMJpYqO+sK7dK02JvOuebPI
-	7nMuYmsMEY0DvyhMvwz/Ts/1+JLhKbcQk42FrnzjU1xNV4nQ3oX2PhZ2MDZljRl96AXdXi+wNwc
-	0e7bvhr3BXTTMVHX63qbn3ygsAyW8sPtmXYosF5inL3mBixQ==
-X-Received: by 2002:a05:620a:198e:b0:946:2a0:a11b with SMTP id af79cd13be357-94a82804612mr1558802885a.35.1796663616858;
-        Mon, 07 Dec 2026 09:13:36 -0800 (PST)
+        bh=H+42TN3EOWIuz21JlpHcl3zOsdUqBjNV7PlY2pIMxeA=;
+        b=fWISn1/h4AU0e2O8uEwglZabg1pGac4JtKgpif6j9RzWSxX/6yi1to9hjYcxYZR1eW
+         F1V3IPSf/AYNmS5d1w7Xz0t/tZYNooMHJM4ansSZTwhLRGQqhLP24UHpNTvzw7UZ52+p
+         6m5aZRSOinSTKUSXqFkzbaJNEMZHRiymRP5uTOq0nBZBNEH2KOGb3ZC5jBd3teMweIB+
+         nSMS3WEATmiA7UlOOjgMnNmh/TgnadVQTYC+x5WDoFP6yCfYJUMWU+Xk3hrdEkXu4AyE
+         PX+DlOhXNRDf46y01DMRJn5yFnjHsgO9jOdbqrXpNfRgsS+RKtkbMXtqTvDlpxtjDDkh
+         3BPQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796663618; x=1797268418;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=H+42TN3EOWIuz21JlpHcl3zOsdUqBjNV7PlY2pIMxeA=;
+        b=QEXuGI+uD54IZ2Fx392m3XqjE4iqjhfSvumy2fXzJOJQKtlgeSi7Xq6kX32zKR7eSX
+         sTFeqdE7U8c2iW7JSMGCdNbE/ycQTeEXY1EqMNz9nLt07ak57bHWOOOzF/qrRruKEJhE
+         jGlvc12yaIHFWWU3OajLHQGbCgCTEJ7oJDvUv33UdKvXZ0Lg33U3PUVkRCmlUFuWyIE/
+         dHlmDGEJHgYpt7zPwhe+f4cx8PrThC4Y0d9aVX1xKrgMXd2ONh9A4zNsQrIz60IVcC78
+         KHOhQqw2zN0ts6ZKPSJ2cs23oN3ck46Rl420h3rgTh20cfd8zqsVpjZ39Um0cyT47W1M
+         HSMA==
+X-Gm-Message-State: APuU4Z/E+MgL+xXWLpRm90gcZQAktFy4b5DINjh5oPcR3g6xkNIUuKj+
+	a+8yEfZS53b7+ZqMGotF8LyMhGULEiczohdaiEJUkkg2wx2CqzQ1ADJqJSZjtkD/
+X-Gm-Gg: AZFdTZeYj1172DIA8ot5nbFh5Mtbxfy0U3CTvWl7uXR5RaG2cx1ShhU97N/ecyNtEOh
+	pytFUlx49pHddIwAdg8yiAlKJaq13qBTGicSdvOHcumw70bIpxgrY980eeGXVxNmHhShWuWoWUd
+	MQY4KY9RTI2MAdTxhyKF6K2FxoH56Kq0PFgxdWbLx+VmPtT/1JPP2bZ89jVIEu2UJNLaMNnF9eL
+	37R9TnDOPKvgOYerJ2FI/OqPWR+j+2V+lI9iVfaCpJKyyYq0WQUcIrqolJXhu2W7WJcYc03sR1o
+	NsAPtjSnUnkzLW8W3xU3b9nbDwCwzCW+CQqek/jQGtAPApfXXL4LdgqBgJ+CjU6YSbn5BstVCPH
+	igixeuEFiep6N7SWXTZeGrY6hCmpF1G5rT3YKAazL0EnHTztZmKx01340WTeZyTQZGCFFM6ylVF
+	CYn8jt/oEPzcbS38+BUGiEWcJPicZxtwE0HM0ii4ULedvOXbLU5fjL3ANAluWc6dvEAGH4pp6gl
+	8017wbwwY9XlftZo4S9p7CZHxlO5opSAaiqZVbHKnv2zlBb7CGLBKLTS6cZDUKSw0YFNb+Qr65q
+	P1tk0v3sogbM36hV1HMuOvggHTYfNK32KgF7eEfW6cyMGBDjagOIr6e3sNSKohCy104fhMOAErG
+	1ETp7RYOvPySZ1YuxTMJ0gweQyUjHzZ+St5j8Drk7CAc7glbukmXzB+mKaEct8PrJWr6FbCsOMj
+	C3ceDLKuI8o6dyKrgZ9PAeDGt5gJrZix3s/ZVA7hE+k4z8FA==
+X-Received: by 2002:a05:620a:1729:b0:949:5db7:b328 with SMTP id af79cd13be357-94a82ae80b0mr1602694285a.32.1796663618161;
+        Mon, 07 Dec 2026 09:13:38 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f4a379asm980839085a.19.2026.12.07.09.13.36
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f4a379asm980839085a.19.2026.12.07.09.13.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 09:13:36 -0800 (PST)
+        Mon, 07 Dec 2026 09:13:37 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -86,10 +88,12 @@ Cc: plautrba@redhat.com,
 	cahu@suse.de,
 	vmojzis@redhat.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 1/4] libsepol,checkpolicy: do not count a typealias as a declaration of its type
-Date: Mon,  7 Dec 2026 12:13:11 -0500
-Message-ID: <20261207171314.9853-1-stephen.smalley.work@gmail.com>
+Subject: [PATCH 3/4] libsepol: omit aliases declared in disabled blocks
+Date: Mon,  7 Dec 2026 12:13:13 -0500
+Message-ID: <20261207171314.9853-3-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261207171314.9853-1-stephen.smalley.work@gmail.com>
+References: <20261207171314.9853-1-stephen.smalley.work@gmail.com>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -101,216 +105,265 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Keep the primary type out of the block declaration bitmap when
-processing an alias. Check the declaring block directly for aliases;
-regular types and attributes still use the declared bitmap.
-
-Fixes: 5db3451844f4 ("libsepol: check all declaring blocks when enabling types")
-Reference: ANT-2026-TY2RQF93
+Reference: ANT-2026-9T48X7VT
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- checkpolicy/Makefile                         |  1 +
- checkpolicy/module_compiler.c                |  7 ++
- checkpolicy/tests/test_type_enabled.c        | 21 +++--
- checkpolicy/tests/test_typealias_optional.sh | 89 ++++++++++++++++++++
- libsepol/src/avrule_block.c                  | 11 ++-
- 5 files changed, 123 insertions(+), 6 deletions(-)
- create mode 100644 checkpolicy/tests/test_typealias_optional.sh
+ libsepol/src/expand.c                         | 27 +++++++-
+ .../test-expander/alias-optional-base.conf    | 61 +++++++++++++++++++
+ .../test-expander/alias-optional-module.conf  | 24 ++++++++
+ libsepol/tests/test-expander-alias.c          | 61 +++++++++++++++++++
+ libsepol/tests/test-expander-alias.h          |  6 ++
+ libsepol/tests/test-expander.c                |  6 ++
+ 6 files changed, 184 insertions(+), 1 deletion(-)
+ create mode 100644 libsepol/tests/policies/test-expander/alias-optional-base.conf
+ create mode 100644 libsepol/tests/policies/test-expander/alias-optional-module.conf
+ create mode 100644 libsepol/tests/test-expander-alias.c
+ create mode 100644 libsepol/tests/test-expander-alias.h
 
-diff --git a/checkpolicy/Makefile b/checkpolicy/Makefile
-index 9d5b7123..c6460dfe 100644
---- a/checkpolicy/Makefile
-+++ b/checkpolicy/Makefile
-@@ -57,6 +57,7 @@ test: checkpolicy checkmodule tests/test-type-enabled
- 	sh ./tests/test_conditional_count.sh
- 	./tests/test-type-enabled
- 	sh ./tests/test_multiple_decls.sh
-+	sh ./tests/test_typealias_optional.sh
+diff --git a/libsepol/src/expand.c b/libsepol/src/expand.c
+index 268fd5b8..0d76794c 100644
+--- a/libsepol/src/expand.c
++++ b/libsepol/src/expand.c
+@@ -746,7 +746,9 @@ static int alias_copy_callback(hashtab_key_t key, hashtab_datum_t datum,
+ 	char *id, *new_id;
+ 	type_datum_t *alias, *new_alias;
+ 	expand_state_t *state;
+-	uint32_t prival;
++	const scope_datum_t *scope;
++	const avrule_decl_t *decl;
++	uint32_t prival, decl_id, i;
  
- tests/test-type-enabled: tests/test_type_enabled.c $(LIBSEPOLA)
- 	$(CC) $(CPPFLAGS) $(CFLAGS) -o $@ $^ $(LDFLAGS) $(LDLIBS_LIBSEPOLA)
-diff --git a/checkpolicy/module_compiler.c b/checkpolicy/module_compiler.c
-index 07f2b3bd..e87b519d 100644
---- a/checkpolicy/module_compiler.c
-+++ b/checkpolicy/module_compiler.c
-@@ -193,6 +193,13 @@ int declare_symbol(uint32_t symbol_type, hashtab_key_t key,
- 		return ret;
+ 	id = (char *)key;
+ 	alias = (type_datum_t *)datum;
+@@ -772,6 +774,29 @@ static int alias_copy_callback(hashtab_key_t key, hashtab_datum_t datum,
+ 		return 0;
  	}
  
-+	/* As for symtab_insert(), no dest_value means that the symbol is
-+	 * not primary (i.e. an alias).  datum_value then is the value of
-+	 * its primary, which is not declared here. */
-+	if (dest_value == NULL) {
-+		return ret;
++	if (!is_id_enabled(id, state->base, SYM_TYPES)) {
++		/* The block declaring the alias has to be enabled as well. It
++		 * records the alias under the value of the primary, which is
++		 * not where is_id_enabled() looks for an alias that has a
++		 * value of its own, so search the declaring blocks here. */
++		scope = hashtab_search(state->base->p_types_scope.table, id);
++		if (alias->flavor != TYPE_ALIAS || !scope ||
++		    scope->scope != SCOPE_DECL)
++			return 0;
++		for (i = 0; i < scope->decl_ids_len; i++) {
++			decl_id = scope->decl_ids[i];
++			decl = state->base->decl_val_to_struct[decl_id - 1];
++			if (decl && decl->enabled &&
++			    ebitmap_get_bit(&decl->declared.p_types_scope,
++					    prival - 1))
++				break;
++		}
++		if (i == scope->decl_ids_len) {
++			/* identifier's scope is not enabled */
++			return 0;
++		}
 +	}
 +
- 	if (ebitmap_set_bit(decl->declared.scope + symbol_type,
- 			    *datum_value - 1, 1)) {
- 		return -3;
-diff --git a/checkpolicy/tests/test_type_enabled.c b/checkpolicy/tests/test_type_enabled.c
-index c05feb13..6c3e5a99 100644
---- a/checkpolicy/tests/test_type_enabled.c
-+++ b/checkpolicy/tests/test_type_enabled.c
-@@ -24,10 +24,17 @@ int main(void)
- 	assert(hashtab_insert(p.scope[SYM_TYPES].table, name, &scope) == 0);
- 	assert(hashtab_insert(p.p_types.table, name, &type) == 0);
- 	p.decl_val_to_struct = index;
--	/* Types, attributes, and aliases use the declared bitmap, not merely
--	 * the presence of an enabled block in the mixed scope list. */
--	for (unsigned int flavor = TYPE_TYPE; flavor <= TYPE_ALIAS; flavor++) {
--		type.flavor = flavor;
-+	/* Types and attributes use the declared bitmap, not merely the
-+	 * presence of an enabled block in the mixed scope list. Aliases are
-+	 * not in the bitmap, where their value stands for their primary:
-+	 * they are declared by the last block of the list. The kind after
-+	 * TYPE_ALIAS is an alias that shares the value of its primary. */
-+	for (unsigned int kind = TYPE_TYPE; kind <= TYPE_ALIAS + 1; kind++) {
-+		const int alias = kind >= TYPE_ALIAS;
-+
-+		type.flavor = kind > TYPE_ALIAS ? TYPE_TYPE : kind;
-+		type.primary = kind <= TYPE_ALIAS;
-+		type.s.value = kind == TYPE_ALIAS ? 2 : 1;
- 		for (unsigned int enabled = 0; enabled < 8; enabled++)
- 			for (unsigned int declared = 0; declared < 8;
- 			     declared++) {
-@@ -43,12 +50,16 @@ int main(void)
- 				}
- 				for (unsigned int order = 0; order < 6;
- 				     order++) {
-+					unsigned int declaring = declared;
-+
- 					for (unsigned int i = 0; i < 3; i++)
- 						ids[i] = orders[order][i];
-+					if (alias)
-+						declaring = 1U << (ids[2] - 1);
- 					scope.scope = SCOPE_DECL;
- 					assert(is_id_enabled(name, &p,
- 							     SYM_TYPES) ==
--					       !!(enabled & declared));
-+					       !!(enabled & declaring));
- 					scope.scope = SCOPE_REQ;
- 					assert(is_id_enabled(name, &p,
- 							     SYM_TYPES) == 0);
-diff --git a/checkpolicy/tests/test_typealias_optional.sh b/checkpolicy/tests/test_typealias_optional.sh
+ 	if (state->typemap[prival - 1] == 0) {
+ 		/* The primary is another alias that has yet to be copied.
+ 		 * Skip this alias for now and come back to it later. */
+diff --git a/libsepol/tests/policies/test-expander/alias-optional-base.conf b/libsepol/tests/policies/test-expander/alias-optional-base.conf
 new file mode 100644
-index 00000000..9c839aa1
+index 00000000..8a195b3d
 --- /dev/null
-+++ b/checkpolicy/tests/test_typealias_optional.sh
-@@ -0,0 +1,89 @@
-+#!/bin/sh
-+set -eu
-+
-+# A typealias statement declares the alias, not the type it names. An
-+# optional block that requires a type and gives it an alias must not count
-+# as a declaration of that type.
-+
-+BASEDIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-+CHECKPOLICY=${CHECKPOLICY:-"${BASEDIR}/../checkpolicy"}
-+tmp=$(mktemp -d "${TMPDIR:-/tmp}/typealias-optional.XXXXXX")
-+trap 'rm -rf "$tmp"' EXIT HUP INT TERM
-+
-+cat > "$tmp/prefix" <<'EOF'
++++ b/libsepol/tests/policies/test-expander/alias-optional-base.conf
+@@ -0,0 +1,61 @@
++class process
 +class file
++
 +sid kernel
++
++class process { fork }
 +class file { read write }
-+type source_t;
-+type ordinary_t;
-+allow source_t self:file read;
-+EOF
-+cat > "$tmp/suffix" <<'EOF'
-+role role_r;
-+role role_r types { source_t ordinary_t };
-+user user_u roles role_r;
-+sid kernel user_u:role_r:source_t
-+EOF
 +
-+# compile NAME: compile the statements on stdin and decompile the result
-+compile() {
-+    cat "$tmp/prefix" - "$tmp/suffix" > "$tmp/$1.conf"
-+    "$CHECKPOLICY" -o "$tmp/$1.bin" "$tmp/$1.conf"
-+    "$CHECKPOLICY" -b -F -o "$tmp/$1.out" "$tmp/$1.bin" > /dev/null
++ifdef(`enable_mls',`
++sensitivity s0;
++dominance { s0 }
++category c0;
++level s0:c0;
++
++mlsconstrain file { read } ( h1 dom h2 );
++')
++
++type alias_opt_t;
++type sys_isid;
++allow sys_isid self : process fork;
++allow sys_isid alias_opt_t : file read;
++
++# These aliases are required before they are declared below, which gives
++# them a value of their own.
++optional {
++	require {
++		type alias_opt_late_enabled_a;
++	}
++	allow sys_isid alias_opt_late_enabled_a : file write;
++}
++optional {
++	require {
++		type alias_opt_late_disabled_a;
++	}
++	allow sys_isid alias_opt_late_disabled_a : file write;
 +}
 +
-+# check NAME EXPECTED STATEMENT...: the statements must compile to the same
-+# policy as EXPECTED, which is written without optional blocks
-+count=0
-+check() {
-+    name=$1
-+    expected=$2
-+    shift 2
-+    printf '%s\n' "$expected" | compile expected
-+    printf '%s\n' "$@" | compile "$name"
-+    if ! diff -u "$tmp/expected.out" "$tmp/$name.out"; then
-+        echo "FAIL $name" >&2
-+        exit 1
-+    fi
-+    count=$((count + 1))
++# Enabled, the aliases must be expanded.
++optional {
++	require {
++		class file { read };
++	}
++	typealias alias_opt_t alias alias_opt_enabled_a;
++	typealias alias_opt_t alias alias_opt_late_enabled_a;
 +}
 +
-+# absent_t is declared only in an optional block that is disabled
-+absent='optional { require { type missing_t; } type absent_t; }'
-+typealias='typealias absent_t alias absent_alias_t;'
-+allow_write='allow ordinary_t self:file write;'
-+allow_read='allow ordinary_t self:file read;'
++# Disabled, alias_opt_missing_t is declared nowhere: neither the type nor the
++# aliases may be expanded.
++optional {
++	require {
++		type alias_opt_missing_t;
++	}
++	type alias_opt_gone_t;
++	typealias alias_opt_t alias alias_opt_disabled_a;
++	typealias alias_opt_t alias alias_opt_late_disabled_a;
++}
 +
-+# Neither the block that gives absent_t an alias nor another block that
-+# requires absent_t is enabled, whatever the order of the blocks.
-+check absent '' \
-+    "$absent" \
-+    "optional { require { type absent_t; } $typealias $allow_write }" \
-+    "optional { require { type absent_t; } $allow_read }"
-+check absent_last '' \
-+    "optional { require { type absent_t; } $allow_read }" \
-+    "optional { require { type absent_t; } $typealias $allow_write }" \
-+    "$absent"
-+# The else branch of the aliasing block is taken.
-+check absent_else "$allow_read" \
-+    "$absent" \
-+    "optional { require { type absent_t; } $typealias $allow_write }" \
-+    "else { $allow_read }"
++role sys_role;
++role sys_role types { sys_isid alias_opt_t };
++gen_user(sys_user,, sys_role, s0, s0 - s0:c0)
++sid kernel gen_context(sys_user:sys_role:sys_isid, s0)
+diff --git a/libsepol/tests/policies/test-expander/alias-optional-module.conf b/libsepol/tests/policies/test-expander/alias-optional-module.conf
+new file mode 100644
+index 00000000..f74165fa
+--- /dev/null
++++ b/libsepol/tests/policies/test-expander/alias-optional-module.conf
+@@ -0,0 +1,24 @@
++module alias_optional 1.0;
 +
-+# An alias of an available type is declared by its block and can be
-+# required by other blocks, before and after its declaration.
-+typealias='typealias ordinary_t alias ordinary_alias_t;'
-+allow_write='allow ordinary_alias_t self:file write;'
-+check present "$typealias $allow_write" \
-+    "optional { require { type ordinary_t; } $typealias $allow_write }"
-+check required_before "$typealias $allow_write" \
-+    "optional { require { type ordinary_alias_t; } $allow_write }" \
-+    "$typealias"
-+check required_after "$typealias $allow_write" \
-+    "$typealias" \
-+    "optional { require { type ordinary_alias_t; } $allow_write }"
-+check required_optional "$typealias $allow_write $allow_read" \
-+    "optional { require { type ordinary_alias_t; } $allow_write }" \
-+    "optional { require { type ordinary_t; } $typealias $allow_read }"
++require {
++	type alias_opt_t;
++	class file { read };
++}
 +
-+printf 'PASS %s typealias in optional block cases\n' "$count"
-diff --git a/libsepol/src/avrule_block.c b/libsepol/src/avrule_block.c
-index 7293b6fc..fdb31db3 100644
---- a/libsepol/src/avrule_block.c
-+++ b/libsepol/src/avrule_block.c
-@@ -166,10 +166,19 @@ int is_id_enabled(const char *id, const policydb_t *p, int symbol_table)
++typealias alias_opt_t alias alias_opt_mod_global_a;
++
++# Enabled, the alias must be expanded.
++optional {
++	require {
++		class file { write };
++	}
++	typealias alias_opt_t alias alias_opt_mod_enabled_a;
++}
++
++# Disabled, alias_opt_missing_t is declared nowhere.
++optional {
++	require {
++		type alias_opt_missing_t;
++	}
++	typealias alias_opt_t alias alias_opt_mod_disabled_a;
++}
+diff --git a/libsepol/tests/test-expander-alias.c b/libsepol/tests/test-expander-alias.c
+new file mode 100644
+index 00000000..8f4ca10c
+--- /dev/null
++++ b/libsepol/tests/test-expander-alias.c
+@@ -0,0 +1,61 @@
++#include "test-expander-alias.h"
++#include "test-common.h"
++#include "helpers.h"
++
++#include <sepol/policydb/policydb.h>
++#include <sepol/policydb/expand.h>
++#include <sepol/policydb/link.h>
++#include <CUnit/Basic.h>
++
++extern int mls;
++
++/*
++ * An alias is only expanded if the block declaring it is enabled, like a
++ * type. This has to hold for the aliases of the base, which share the value
++ * of their primary, as well as for the ones that have a value of their own:
++ * those required before their declaration and those of a linked module.
++ */
++void test_expander_alias_optional(void)
++{
++	const char *const enabled[] = { "alias_opt_enabled_a",
++					"alias_opt_late_enabled_a",
++					"alias_opt_mod_global_a",
++					"alias_opt_mod_enabled_a" };
++	const char *const disabled[] = { "alias_opt_gone_t",
++					 "alias_opt_disabled_a",
++					 "alias_opt_late_disabled_a",
++					 "alias_opt_mod_disabled_a" };
++	policydb_t base, mod, expanded;
++	policydb_t *mods[] = { &mod };
++	const type_datum_t *type;
++	unsigned int i;
++
++	if (test_load_policy(&base, POLICY_BASE, mls, "test-expander",
++			     "alias-optional-base.conf"))
++		CU_FAIL_FATAL("Failed to load base policy");
++
++	if (test_load_policy(&mod, POLICY_MOD, mls, "test-expander",
++			     "alias-optional-module.conf"))
++		CU_FAIL_FATAL("Failed to load module");
++
++	if (link_modules(NULL, &base, mods, 1, 0))
++		CU_FAIL_FATAL("Failed to link module");
++
++	if (policydb_init(&expanded))
++		CU_FAIL_FATAL("Failed to initialize policy");
++
++	if (expand_module(NULL, &base, &expanded, 0, 0))
++		CU_FAIL_FATAL("Failed to expand policy");
++
++	for (i = 0; i < sizeof(enabled) / sizeof(enabled[0]); i++)
++		test_alias_datum(&expanded, enabled[i], "alias_opt_t", 1, 0);
++
++	for (i = 0; i < sizeof(disabled) / sizeof(disabled[0]); i++) {
++		type = hashtab_search(expanded.p_types.table, disabled[i]);
++		CU_ASSERT_PTR_NULL(type);
++	}
++
++	policydb_destroy(&base);
++	policydb_destroy(&mod);
++	policydb_destroy(&expanded);
++}
+diff --git a/libsepol/tests/test-expander-alias.h b/libsepol/tests/test-expander-alias.h
+new file mode 100644
+index 00000000..64c29648
+--- /dev/null
++++ b/libsepol/tests/test-expander-alias.h
+@@ -0,0 +1,6 @@
++#ifndef TEST_EXPANDER_ALIAS_H__
++#define TEST_EXPANDER_ALIAS_H__
++
++void test_expander_alias_optional(void);
++
++#endif
+diff --git a/libsepol/tests/test-expander.c b/libsepol/tests/test-expander.c
+index 7fd4f421..21463acb 100644
+--- a/libsepol/tests/test-expander.c
++++ b/libsepol/tests/test-expander.c
+@@ -37,6 +37,7 @@
+ #include "test-expander-users.h"
+ #include "test-expander-roles.h"
+ #include "test-expander-attr-map.h"
++#include "test-expander-alias.h"
  
- 	if (symbol_table == SYM_TYPES) {
- 		const type_datum_t *type = hashtab_search(p->p_types.table, id);
--		uint32_t i;
-+		uint32_t i, last;
- 
- 		if (!type)
- 			return 0;
-+		/* Aliases are not in the declared bitmaps, where the value of
-+		 * an alias can be the one of its primary. An alias can only
-+		 * be declared once, by the last block on its scope list. */
-+		if (type->flavor == TYPE_ALIAS ||
-+		    (type->flavor == TYPE_TYPE && !type->primary)) {
-+			last = scope->decl_ids[len - 1];
-+			decl = p->decl_val_to_struct[last - 1];
-+			return decl != NULL && decl->enabled;
-+		}
- 		/* The scope list can also contain requirements. Only an enabled
- 		 * declaration can make a multiply declared type available. */
- 		for (i = 0; i < len; i++) {
+ #include <sepol/policydb/policydb.h>
+ #include <sepol/policydb/expand.h>
+@@ -355,5 +356,10 @@ int expander_add_tests(CU_pSuite suite)
+ 		CU_cleanup_registry();
+ 		return CU_get_error();
+ 	}
++	if (NULL == CU_add_test(suite, "expander_alias_optional",
++				test_expander_alias_optional)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
+ 	return 0;
+ }
 -- 
 2.56.1
 
