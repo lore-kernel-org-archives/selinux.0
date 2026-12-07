@@ -1,83 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796676546;
-	b=buF+SI+ggSpvuIkH7tYhUJe2VvWpS4a/AAoKfp4mm0OgZzF1Lol8kP84yUBkAQsmSM1a
-	 OqP8rf3EBHJMvvbU6oaQet6N3wE6DsZanhuY2xTSePAzQczS7OogzYXe7UjySlvi+yvFt
-	 A+tS/hC4HFQFDT8QT3PWAPwTplYmNzSMGcAipR6+nhzn/vjdNyPNE7IhVVWhDq7yzWyhW
-	 oErEeRtXJvTY+RrK2EmD9iPDCIkJU8vJPnrDGu2j1I5FutoCEDjNmYOP7rryRMaeqpbON
-	 yPxKaHBq1HhHPK0+d6iy63YpoKfXeeYATI/fCKtTOj6+8u+gKoKJTC6ltOzwijcfqmw==
+	t=1796677093;
+	b=3FIpVmXa7lBRBhHGgWiekOI/J1nzZhQrDKmzrozx/d7xScZazZcbPGGwKmmWa8SBPfYF
+	 u+SL5qphUWaVu0dA7qe4+4KxH5X5NRngdqwHx3Ta+8FSX+4NszBDm1E0EfRBbMe0ZZeg8
+	 bwN4Xmh2SOyZuQ1RE9zDg+ljI3fz1QhgEnNis5ixW0Sx0ZlUX/fhqjFk/SIe4H1ljqEj3
+	 AXAor2DAhdQo3zQ2bCwv+kRESDWoDpxMFaWR5H3QJftqPKlnCwfz3uTJ1tlkdzqTa6yNM
+	 gaweBLu6F5AvB6OVwuTiYgFICjSIViV4KrTQpaJGr5n2+z0dFrhIUTGPldoJZOpSoZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796676546;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=e2k6EIfF6tqv4zZ+dAvDCFH+nQU38HGCszLghAXIBE8=;
-	b=INv5alRRVC4mEXPm5wj4fh2Mh8sspDQpVlYTpWFiSNMlx362GcKNYBfVZVzxUf1Xw46x
-	 YUpZsHvLf9SP2rXeKEGNBWWAVp7wiJPQ33QkWET/garm3amhqjEzJeBOITEI+JFj9/JOd
-	 Ti59jnI9Q+nZGisFkV7K7xmVBWrp6pwog6zjr9D2II8SfIajIW5Ff3B0KZ+3NoX0hHk4J
-	 szMDiqwowCEaNBQ+T+qXwAQEi0yGcKHrX/Qkn7FGGbk4BPMDqSO2Xwv6op0aZPwhgJLQb
-	 h2OPRqr9UR/zJNC+IoXcGzNIAumlTJU5CdiyEWS95rOcFZ2C0iKK97rPRe423BDJ++g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677093;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=GHidhCX64pTTGzQBegSSpSSBcs/jAWtXkvHBTOXBqf8=;
+	b=TaomhemaKo18afMoTRifJVAyzT5X1DUvN8laxQ38W9iruF2188AaZdBPsXvD0PX6hysh
+	 n4gSsIfw3NQ2vtbvFvhvRSFySpEmNnZLRwP3X9Rbe14e9kfdnZvF6JUvZpM+8/bLdqk2w
+	 m/KH9v7EHMQGoVvYvdHUhOBvjCkWs23qYTPHYKAdx04ZigOiOc14l2hqCxYFjwsFrNR1U
+	 NBvIovHG8OVGgb63x91kTEIu33sBCuWj23JzSvkz8+OGXM7r9FbvnYEHXRDOV+MhM2HhO
+	 xA0nQy5U5vSYXsWcPO5f5wHptFlYIFME58laEty1QtvuNGk879OUFTk1Alpj4ytgYLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=n9EyduUt;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=Pb48ZJEy;
-	arc=none smtp.remote-ip=125.209.209.16
-Received: from cvsmtppost104.wmail.worksmobile.com (cvsmtppost104.wmail.worksmobile.com [125.209.209.16])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bTJMYNU6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53BCA606A689
-	for <selinux@vger.kernel.org>; Mon,  7 Dec 2026 20:49:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53BCA606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15422606A31C;
+	Mon,  7 Dec 2026 20:58:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=n9EyduUt;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=Pb48ZJEy
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796676540;
-	bh=lEt25p3I6piUqyC6+CCaCY+P/1gsJyTWvKIRN4dhq/E=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=n9EyduUtBDcFtUaGL57ttfZhzpzJFCZZMOF1TXaj0odpKfRIvtYlgN68+HFG0sSYC
-	 nruL0CGZkxxYkj9mKaBkeRuOgb7f9dyvymNG8je8H3sMvOFhRWaL/i7YmiYW7zVA9d
-	 ke855vBRLs9uZIdVsJfnTTSqfKjLrcLLV75+XwLEsyW20+5oc8fsww9k1PLfNCwKHu
-	 bjjGfd1pZLQkYFr3VOZMccEVMXnxU6qcGKytmx4RHV0v/HwBOK+aSqRyo6o8XW8B80
-	 xX8Vu6QrlFn+BpkMtOXKlqKMsbhHcpRxwa0OC8WtGriSe93d292o/J8Kwa+Q7hcFws
-	 OfqyIHYK2DEHg==
-Received: from kr1-hmac-real-2 ([10.174.201.129])
-  by cvsmtppost104.wmail.worksmobile.com with ESMTP id ZdyMJ0aYRx2DtUlldhHxUA
-  for <selinux@vger.kernel.org>;
-  Mon, 07 Dec 2026 20:49:00 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796676540; bh=lEt25p3I6piUqyC6+CCaCY+P/1gsJyTWvKIRN4dhq/E=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=Pb48ZJEyWFNUOYf+QVKTAFAAjVKVccD2HJjix7D7KqmJL+b30Riu5fZhzVcjCMAg8
-	 upcdq8sRvhbgQKF4gKHhoL9Pzggk9pYz9j+kH9bPQwfHOAdg1vIXOY+IfEKmix84Cc
-	 l418xiUvfHRAQw53/c84K7KOqCvi2dfoC79GTdKeF8prq38EeoeJ21LK7VqM5ypvnR
-	 jlneacuyHCfzRJ276/gRnaqH8/J1BHOuHS0XBOGksJor8F0LTaK49/yxyOUQIJ+N1x
-	 CdzwTKiDh3Y+bIpv3mShYOXk8oHgqPIpHY1MEndc+re866JLseKkeUJZDmctZZWWMf
-	 //yW9qkg+V17g==
-X-Session-ID: 0hLtGtquTBC1GJhjGWb+9Q
-X-Works-Send-Opt: w/nXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAkYKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: IqbdFoMlFqJZ+HmlKqud+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp101.wmail.worksmobile.com with ESMTP id 0hLtGtquTBC1GJhjGWb+9Q
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Mon, 07 Dec 2026 20:48:59 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Paul Moore <paul@paul-moore.com>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>
-Cc: =?UTF-8?q?Ondrej=20Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
-	selinux@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v7] selinux: validate primary symbol count when loading policy
-Date: Tue,  8 Dec 2026 05:48:59 +0900
-Message-ID: <179667071635.365795.6134294516477600043@skku.edu>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bTJMYNU6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89C781F00936;
+	Mon,  7 Dec 2026 20:58:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796677092;
+	bh=GHidhCX64pTTGzQBegSSpSSBcs/jAWtXkvHBTOXBqf8=;
+	h=From:Subject:Date:To:Cc;
+	b=bTJMYNU6OGdBZhCi9cKeohFYTZH0eU4D4eLAwva2uhounLa/OMRwqPr1YwtDBP2o4
+	 +LavJxe9B463Sz6vI5/285Hu3SVdk8jxnKN50PLb200oF4mE9LqmXAHpQCo+Eng1bs
+	 GVeIwqkvEHXQ6Hinz+OLpRMpumLJPZObtHFaLARDXxnqANbu1WRSnO8iwpNTvshLvt
+	 ubJxR7hMjItj9rq2HXhLpUj6sDsWnNXQhvq1O2vTCv8RZ7fpyE2OEZQZf7dRbWJMXa
+	 FZh/OW1+eh3OzAAeJsxOjTbYGEZo7urHelLldCXLksWW+K13Y0eU4UgIJOKRPCju5p
+	 IzS0c6pPiN9mA==
+From: Christian Brauner <brauner@kernel.org>
+Subject: [PATCH RFC v2 00/21] exec: move sleeping work out of
+ exec_update_lock
+Date: Mon, 07 Dec 2026 21:57:05 +0100
+Message-Id: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -87,239 +54,164 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WOyw6CMBREf4XctSUtDwVXJiZ+gFtDTFsuUCGUt
+ IAYwr9L0YUblzOZOTkzWDQKLRy9GQyOyirdriHYeSAr3pZIVL5mCGiwZyyg5KlNTXBCSYYu5z3
+ eGy1rcigigZJGIk8YrN/OYKGmjXuD6+UM2ae0g3ig7B3RzQS3SIThraxc5di+Y/s/bN+N3LhSt
+ tfmtamObCN/raI/ViMjlGCUpDSMwzQWyalG02Lja1NCtizLG4bXtWT/AAAA
+X-Change-ID: 20261120-work-exec-update_lock-7f4bec04bd81
+To: linux-fsdevel@vger.kernel.org
+Cc: Jann Horn <jannh@google.com>, 
+ Linus Torvalds <torvalds@linux-foundation.org>, 
+ Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, 
+ selinux@vger.kernel.org, Kees Cook <kees@kernel.org>, linux-mm@kvack.org, 
+ linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, 
+ David Hildenbrand <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+ "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org, 
+ "Serge Hallyn (AMD)" <sergeh@kernel.org>
+X-Mailer: b4 0.17-dev-79e7b
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6180; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=SekAvww8iCaEJNG5xWKLdt5fqw9wx42iFoZ/oZatkGI=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFx26dioj0BUKsJVEN2fMABOj8ur6fSHi2yUFk
+ xRtHTP0+jaJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxcdugAKCRCOsFbVPuyx
+ LVo3D/wM4kHbXiQlpdtf52SY2ve6/WDeFh9dFPDsIOfI3Os70aWGKGM1HX8BaUYDWNkr/73eEME
+ 5awhBae78qMtdje0PlxliW4GOVdwlsxGwWzXu/up6tLVk7sfRAdPnThx1wYnE1Dw5bel98x7Lh+
+ 6/hPDzIG401aqsXa77DZ2w//NPStqEwvnQ573duyFLKoq6TwvmdLGq4qXYY00+WeNpv+i8+aUox
+ 2nTIGWfoiLKO4RcDahV6H1l3zCVd0CxgwahGzbCRM8uHc2ePIF9rQSxuTJQLV/MmBegmdR2mx7C
+ uylqihMbD3/O8DFsuOUCUPzsB95z3rLvabqJchnK4qZCi7aHgLAV9er3eURovCgEpWcZ66FOUq/
+ KWWy/J/gHkVvN6hl5S/8Z++25bmBKWQH3ytSfELDz7soKnJMyNmZarzaVf1NvMenl55fC5PWYGn
+ KfvzLqWgV31930bcQO1zK0epAzl73aDyislueKr0lD5Ab20dXsLldMJ/swSdS6peFbRxN7endVj
+ Z3xz84g3kwp695NDWEXspGHnGFaRdVBsupnQijBGRbSsy6e7Oo8yfjgQJrZBtxhBJdKBBIicjGo
+ CA66qoScDBmlexGR6HFRw+QGM8KHNH1sbP0zAn3CALJkRAsrgQzcvnY+59wAopoxpgBQrc1+Mcf
+ rPC2i8suOesn3TA==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp;
+ fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-policydb_read() trusts each symbol table's primary count independently
-of its serialized entries. A malformed policy can therefore request
-oversized policy index arrays and trigger allocator warnings.
+I've been massaging exec quite a bit to move a bunch of stuff around
+and get rid of a lot of sleeping work out of that path or at least move
+it out from precious locks that are used for access checks.
 
-Bound each count by the remaining policy size where the format guarantees
-at least a u32 of serialized data for every primary value. Exempt the type
-table before POLICYDB_VERSION_AVTAB because type attributes contribute to
-nprim but only version 20 and later serialize a type-attribute bitmap for
-every value. Exempt the role table at every version because role attributes
-contribute to nprim but are never serialized in kernel policies.
+This is another round I plan to upstream. The gist is that we're relying
+on exec_update_lock in a bunch more places now and we've been
+willy-nilly moving stuff beneath that lock for a while. That's not
+sustainable. We need to clean that up and really only do the absolute
+minimum of work under that lock to avoid stalling tasks indefinitely
+just because stalls an exec. It's also just good hygiene because it's
+getting really hard to understand what that lock really protects.
 
-Since class values are represented by u16, also reject a class primary
-count above U16_MAX before it reaches the later GFP_ATOMIC class-array
-allocation.
+I've spent some time playing with various patches. Some of them went out
+independently. This is another core chunk:
 
-The input-size bound can still permit large arrays when the policy contains
-padding. Allocate the bounded policy index arrays with kvzalloc and
-__GFP_NOWARN, allowing an unreasonable request to fail quietly without
-requiring physically contiguous memory. Keep role_val_to_struct on kzalloc
-because role counts cannot be bounded by the policy size; this preserves
-the existing KMALLOC_MAX_SIZE ceiling for the two role index arrays.
+* proc_ns_readlink() copies the link to userspace with the lock held.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+* kcmp(KCMP_EPOLL_TFD) copies the epoll slot from userspace with the
+  lock of both tasks held and then waits for the epoll mutex which
+  epoll_wait() holds across a page fault.
+
+* perf_read() and perf_ioctl() copy to and from userspace with the mutex
+  of the perf context held. perf_event_exec() takes that mutex with
+  exec_update_lock held.
+
+* SELinux ignores a failing replace_fd() when it revokes inherited files
+  during exec.
+
+* A vfork() parent is woken up in exec_mmap() but a child that shares
+  its signal table with the parent only gets a private one after that.
+
+* SELinux and AppArmor revalidate the inherited files from the
+  bprm_committing_creds hook, i.e., with the lock held.
+
+* Move the time namespace switch out of the lock. It doesn't need it.
+
+* Drop the lock right after the new credentials are committed instead of
+  in setup_new_exec().
+
+* Don't take the mmap lock of the old mm in exec_mmap().
+
+* Look up the vma for a link in /proc/<pid>/map_files without
+  exec_update_lock held.
+
+While at it, don't take the mmap lock in exit_mm() either. It's the same
+leftover. A vfork() child that exits without having exec'ed waits on the
+mmap lock of the parent it has just woken up.
+
+* A vfork() parent is woken up before the child has left the mm, in exec
+  as well as in exit.
+
+What's left under the lock that can block is the hardware breakpoint
+flush in flush_thread(), perf_event_exec(), perf_event_exit_task(), the
+allocation in set_cred_ucounts() and a sleepable bpf lsm program on the
+bprm_committing_creds hook.
+
+The perf ones still take the mutex of the perf context but perf_read()
+and perf_ioctl() don't sleep in a page fault with it held anymore.
+
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
-Changes in v7:
-- Add __GFP_NOWARN to the level_val_to_struct allocation, as pointed out
-  by Stephen Smalley.
-- Link: https://lore.kernel.org/all/CAEjxPJ616H4d7kzWYRzKBc8UK=QKuX8xXaxKgSCGLsjYj7Smyw@mail.gmail.com/
-
-Changes in v6:
-- Keep role_val_to_struct on kzalloc so an unbounded role count fails
-  before the two role index arrays can consume gigabytes. This addresses
-  the Sashiko AI review:
-  https://lore.kernel.org/all/sashiko-outbox-252154@kernel.org/
-
-Changes in v5:
-- Set rc to -EINVAL before rejecting an oversized class count. This
-  addresses the Sashiko AI review:
-  https://lore.kernel.org/all/sashiko-outbox-250600@kernel.org/
-
-Changes in v4:
-- Keep the type-table gate at POLICYDB_VERSION_AVTAB per Stephen
-  Smalley's correction:
-  https://lore.kernel.org/all/CAEjxPJ7m4bFz3rFzixntHU2ZXMLApU3rYrUbPebFu9jQc5sR7w@mail.gmail.com/
-- Exclude role counts from the size bound after Stephen pointed out a
-  valid small v35 policy with two concrete roles and 1024 role attributes.
-- Cap the primary class count at U16_MAX. This addresses the Sashiko AI
-  review Stephen pointed to:
-  https://lore.kernel.org/all/sashiko-outbox-249131@kernel.org/
-
-Changes in v3:
-- Preserve valid v15-v19 policies whose type attributes are counted but not
-  serialized (Sashiko review).
-- Use non-contiguous, warning-suppressed allocations for policy index arrays
-  that a padded image can still make large (Sashiko review).
-- Rebase onto selinux next.
-
 Changes in v2:
-- Bound nprim by the remaining policy image instead of comparing it with
-  nel, as suggested by the Sashiko review.
-- Loaded versions 15, 20, 23, 24, 30, and 35 generated by both checkpolicy
-  and secilc, as requested by Stephen Smalley.
+- Rename the task before security_bprm_revalidate_files() is called so
+  that the denial records of the file revalidation keep carrying the
+  comm of the new program as requested by Paul.
+- Call security_bprm_revalidate_files() after would_dump().
+- Allocate the new exec state before the task is renamed.
+- Add Peter's rework of PERF_EVENT_IOC_SET_FILTER and rebase the perf
+  ioctl patch on top of it.
+- Add a patch to call task_vsize() without exec_update_lock held.
+- Minor commit message fixes.
+- Rebase onto current mainline.
+- Link to v1: https://patch.msgid.link/20261124-work-exec-update_lock-v1-0-e489035395b8@kernel.org
 
-v5: https://lore.kernel.org/all/179643369147.1996725.5532974391711154788@skku.edu/
-v4: https://lore.kernel.org/all/179641334208.1696188.13639506462697032325@skku.edu/
-v3: https://lore.kernel.org/all/179633283854.20472.2166041983398323812@skku.edu/
-v2: https://lore.kernel.org/all/179632334562.3849443.7476539692307740906@skku.edu/
-v1: https://lore.kernel.org/all/179621430413.2669974.16944159499886043558@skku.edu/
+---
+Christian Brauner (20):
+      proc: copy namespace link after dropping exec_update_lock
+      kcmp: look up epoll target without exec_update_lock held
+      perf: copy counter values after dropping ctx->mutex
+      perf: copy ioctl arguments without ctx->mutex held
+      selinux: close inherited files that can't be replaced
+      exec: move unshare_sighand() before exec_mmap()
+      selftests/exec: test exec with a task sleeping in a page fault
+      selftests/exec: test exec with a shared signal table
+      lsm: add security_bprm_revalidate_files()
+      bpf: mark bprm_revalidate_files as sleepable
+      selinux: revalidate inherited files before taking exec_update_lock
+      apparmor: revalidate inherited files before taking exec_update_lock
+      exec: drop exec_update_lock after the credentials are committed
+      exec: switch time namespace after dropping exec_update_lock
+      exec: don't take the mmap lock of the old mm
+      exit: don't take the mmap lock in exit_mm()
+      proc: look up map_files vma without exec_update_lock held
+      proc: call task_vsize() without exec_update_lock held
+      vfork: wake up the parent once the child has left the mm
+      selftests/exec: test when a vfork() parent is woken up
 
-The issue was found by an LLM-guided test generator that we are
-developing as a research prototype.
+Peter Zijlstra (1):
+      perf: look up address filter files without ctx->mutex held
 
-The patch was tested in KVM with valid v15, v23, and v35 policies, the
-v35 role-attribute case, the original malformed policy, and an unbounded
-role count. The unbounded role count fails without allocating the two
-gigabyte-sized role index arrays.
-
-A reproducer is available on request.
-
-
- security/selinux/ss/conditional.c | 16 ++++++-----
- security/selinux/ss/policydb.c    | 45 +++++++++++++++++++++++--------
- 2 files changed, 43 insertions(+), 18 deletions(-)
-
-diff --git a/security/selinux/ss/conditional.c b/security/selinux/ss/conditional.c
-index b517e31959f5..3cff01927016 100644
---- a/security/selinux/ss/conditional.c
-+++ b/security/selinux/ss/conditional.c
-@@ -158,16 +158,17 @@ static void cond_list_destroy(struct policydb *p)
- 
- void cond_policydb_destroy(struct policydb *p)
- {
--	kfree(p->bool_val_to_struct);
-+	kvfree(p->bool_val_to_struct);
- 	avtab_destroy(&p->te_cond_avtab);
- 	cond_list_destroy(p);
- }
- 
- int cond_init_bool_indexes(struct policydb *p)
- {
--	kfree(p->bool_val_to_struct);
--	p->bool_val_to_struct = kzalloc_objs(*p->bool_val_to_struct,
--					     p->p_bools.nprim);
-+	kvfree(p->bool_val_to_struct);
-+	p->bool_val_to_struct = kvzalloc_objs(*p->bool_val_to_struct,
-+					      p->p_bools.nprim,
-+					      GFP_KERNEL | __GFP_NOWARN);
- 	if (!p->bool_val_to_struct)
- 		return -ENOMEM;
- 
-@@ -722,15 +723,16 @@ static int duplicate_policydb_bools(struct policydb *newdb,
- 	struct cond_bool_datum **cond_bool_array;
- 	int rc;
- 
--	cond_bool_array = kzalloc_objs(*orig->bool_val_to_struct,
--				       orig->p_bools.nprim);
-+	cond_bool_array = kvzalloc_objs(*orig->bool_val_to_struct,
-+					orig->p_bools.nprim,
-+					GFP_KERNEL | __GFP_NOWARN);
- 	if (!cond_bool_array)
- 		return -ENOMEM;
- 
- 	rc = hashtab_duplicate(&newdb->p_bools.table, &orig->p_bools.table,
- 			       cond_bools_copy, cond_bools_destroy, NULL);
- 	if (rc) {
--		kfree(cond_bool_array);
-+		kvfree(cond_bool_array);
- 		return -ENOMEM;
- 	}
- 
-diff --git a/security/selinux/ss/policydb.c b/security/selinux/ss/policydb.c
-index 1849505e97f8..26558ca5f337 100644
---- a/security/selinux/ss/policydb.c
-+++ b/security/selinux/ss/policydb.c
-@@ -831,28 +831,33 @@ static int policydb_index(struct policydb *p)
- 
- 	symtab_hash_eval(p->symtab);
- 
--	p->class_val_to_struct = kzalloc_objs(*p->class_val_to_struct,
--					      p->p_classes.nprim);
-+	p->class_val_to_struct = kvzalloc_objs(*p->class_val_to_struct,
-+					       p->p_classes.nprim,
-+					       GFP_KERNEL | __GFP_NOWARN);
- 	if (!p->class_val_to_struct)
- 		return -ENOMEM;
- 
- 	p->role_val_to_struct = kzalloc_objs(*p->role_val_to_struct,
--					     p->p_roles.nprim);
-+					     p->p_roles.nprim,
-+					     GFP_KERNEL | __GFP_NOWARN);
- 	if (!p->role_val_to_struct)
- 		return -ENOMEM;
- 
--	p->user_val_to_struct = kzalloc_objs(*p->user_val_to_struct,
--					     p->p_users.nprim);
-+	p->user_val_to_struct = kvzalloc_objs(*p->user_val_to_struct,
-+					      p->p_users.nprim,
-+					      GFP_KERNEL | __GFP_NOWARN);
- 	if (!p->user_val_to_struct)
- 		return -ENOMEM;
- 
- 	p->type_val_to_struct = kvzalloc_objs(*p->type_val_to_struct,
--					      p->p_types.nprim);
-+					      p->p_types.nprim,
-+					      GFP_KERNEL | __GFP_NOWARN);
- 	if (!p->type_val_to_struct)
- 		return -ENOMEM;
- 
- 	p->level_val_to_struct = kvzalloc_objs(*p->level_val_to_struct,
--					       p->p_levels.nprim);
-+					       p->p_levels.nprim,
-+					       GFP_KERNEL | __GFP_NOWARN);
- 	if (!p->level_val_to_struct)
- 		return -ENOMEM;
- 
-@@ -862,7 +867,8 @@ static int policydb_index(struct policydb *p)
- 
- 	for (i = 0; i < SYM_NUM; i++) {
- 		p->sym_val_to_name[i] = kvcalloc(p->symtab[i].nprim,
--						 sizeof(char *), GFP_KERNEL);
-+						 sizeof(char *),
-+						 GFP_KERNEL | __GFP_NOWARN);
- 		if (!p->sym_val_to_name[i])
- 			return -ENOMEM;
- 
-@@ -943,9 +949,9 @@ void policydb_destroy(struct policydb *p)
- 	for (i = 0; i < SYM_NUM; i++)
- 		kvfree(p->sym_val_to_name[i]);
- 
--	kfree(p->class_val_to_struct);
-+	kvfree(p->class_val_to_struct);
- 	kfree(p->role_val_to_struct);
--	kfree(p->user_val_to_struct);
-+	kvfree(p->user_val_to_struct);
- 	kvfree(p->type_val_to_struct);
- 	kvfree(p->level_val_to_struct);
- 
-@@ -3016,6 +3022,22 @@ int policydb_read(struct policydb *p, struct policy_file *fp)
- 			goto bad;
- 		nprim = le32_to_cpu(buf[0]);
- 		nel = le32_to_cpu(buf[1]);
-+		if (i == SYM_CLASSES && nprim > U16_MAX) {
-+			pr_err("SELinux:  class table has an invalid primary symbol count %u\n",
-+			       nprim);
-+			rc = -EINVAL;
-+			goto bad;
-+		}
-+		if (i != SYM_ROLES &&
-+		    (i != SYM_TYPES ||
-+		     p->policyvers >= POLICYDB_VERSION_AVTAB)) {
-+			rc = size_check(sizeof(u32), nprim, fp);
-+			if (rc) {
-+				pr_err("SELinux:  symbol table %u has an invalid primary symbol count %u\n",
-+				       i, nprim);
-+				goto bad;
-+			}
-+		}
- 
- 		/* every read_f() implementation reads at least 128 bytes
- 		 * for any valid entry
-@@ -3185,7 +3207,8 @@ int policydb_read(struct policydb *p, struct policy_file *fp)
- 
- 	rc = -ENOMEM;
- 	p->type_attr_map_array = kvzalloc_objs(*p->type_attr_map_array,
--					       p->p_types.nprim);
-+					       p->p_types.nprim,
-+					       GFP_KERNEL | __GFP_NOWARN);
- 	if (!p->type_attr_map_array)
- 		goto bad;
- 
--- 
-2.43.0
+ fs/exec.c                                        | 160 ++++---
+ fs/proc/array.c                                  |  13 +-
+ fs/proc/base.c                                   |  68 ++-
+ fs/proc/namespaces.c                             |   7 +-
+ include/linux/lsm_hook_defs.h                    |   1 +
+ include/linux/sched/mm.h                         |   4 +-
+ include/linux/security.h                         |   5 +
+ kernel/bpf/bpf_lsm.c                             |   1 +
+ kernel/events/core.c                             | 257 ++++++-----
+ kernel/exit.c                                    |  10 +-
+ kernel/fork.c                                    |  24 +-
+ kernel/kcmp.c                                    |  72 ++-
+ security/apparmor/lsm.c                          |  23 +-
+ security/security.c                              |  28 +-
+ security/selinux/hooks.c                         |  22 +-
+ tools/testing/selftests/exec/.gitignore          |   3 +
+ tools/testing/selftests/exec/Makefile            |   6 +
+ tools/testing/selftests/exec/config              |   3 +
+ tools/testing/selftests/exec/unshare-sighand.c   | 236 ++++++++++
+ tools/testing/selftests/exec/update-lock-fault.c | 547 +++++++++++++++++++++++
+ tools/testing/selftests/exec/vfork-mm.c          | 363 +++++++++++++++
+ 21 files changed, 1597 insertions(+), 256 deletions(-)
+---
+base-commit: 55b53566aca7ffffa2b0447ffc02e6b1dabca634
+change-id: 20261120-work-exec-update_lock-7f4bec04bd81
 
