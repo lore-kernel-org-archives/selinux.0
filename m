@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796611080;
-	b=HnmJnwmd9VFGlrHF2JySZejdNn5Fb27A+B8H/dSHa8Guj6gd5vnFNcVi5iMljMIrWcoO
-	 IdONUdIM7iIM/9Qkqj2xqdM1aKlCPIQRy5dsIE55LogQUdgvlTydSYjSQKidxrpc34Hwn
-	 8z5Pa4RE69lverFRAixUgEpT+47bKNr/GMBOqM+xxJfvDqYzxJQ+eaSQaI7kZkXP+0i1F
-	 Mns8aJ3Mpy3qcwFPefehpkxU+msFbPD6xCT93EWEehj8M4H/y1vUro/aPieGnHHtUxfOM
-	 agyPHJHMZrczR2DiVswx2fw3IfiEo3Hou0nydgIrcR/fMF7LYny+u2MiPLd2R5z5gsg==
+	t=1796611085;
+	b=WNhw2o3i27mpCQ8Fkg+Z8JNcbyfvOR489dAV+fmfk4+svnxiH7B1j/J3TQx/bDH9FAlj
+	 IMrUwzHHZ4J4DrnhlhziYV5KeNmjKQ8e90FOsYlY5lDtoxHwoNABai/bE6bZ2ROtDUNAE
+	 TosDlpMk2w+I0yHtoyxpDxPQOuWHuvipAUESHLAV+W/Jhroo2PqVX8AsYOndX0IrpqTh4
+	 j7tILL1TTe4QTfSaZ/uv0YDKO104cUYPYpPw39HDPbCaQZ6G5eVX8wlTKoL8Y80YGRVTy
+	 sO5g935D7g21qqylEqvry1ijumVtiP755d8q3a5ZTHwL8T0L1lL+WuRTBdesunJ5tZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796611080;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796611085;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=bXc1O5HoDowOuZdy4lFkmN8zPoDIRv86Piz8tUZENeI=;
-	b=LHDu4AKBwzTFDgNfEcAZ1Fs+9d8qaefB5SBKhjOscDBC7cs4lxUwNk4AjPTNLUb4Fvf9
-	 LynY3nHUU2OHEi/CNvlekPjtOweRvmB3Xb+hbpomCPUwBk3nYmXMlyjMnUT0NcbATT3El
-	 S+yH5wsiynwG1g0eGiLNTQWxVAmgdbBa+eyFCLiSd6DQUXQXMpFBn7tpMxc0fIAJOMN3e
-	 IzBIe9a8/HRI0snVRFtWbiRe/Jw2sXhHSFsGRuH6k17C+VcEcZGu4rmarcAPE6xkWan82
-	 dpI/bgSROcV3tlURW0ZUWu0oSFM16xmEYDL4DkOvjO1vYDtpv8+YK8nT2khdwc+EBmQ==
+	bh=QRalPuYXGHDnbRVNfyWRLWeRF0R8RdmSiZwp6YFErFs=;
+	b=lkl5ih2wad4rjYqUjJn4RAiIZaqopeic5cI/dc+INOVxfSWZAOmnC9mwwU0X4VCc7iuB
+	 IPlXP+ZaF/VoEurhz/QqMLw/POe5ss7LXz14NqVGI/0n9+t8CpZMsS85Hg2skQfGIVz2J
+	 C/rWJCobquNqAI40fYw4PmlwZR3v+pQohMVM0cHSnP9nrBc6DezJEW1UIy5IKKYQ1bprG
+	 xXhf150RV1rcT23xa8UgW4Wed9Dxp3p6ksheX42rG4cGvLwvIqxXlTfucHYWuV4Abehk1
+	 wjL6PhovVybZGaOwtxAFJ0y0r0x8uoHDwoBfZUbCnd4Wfdrnic0DzVnnzP8vhGFJyhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--tweek.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="F7/sJy8a";
-	arc=none smtp.remote-ip=209.85.167.200
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CAT5cic9;
+	arc=none smtp.remote-ip=209.85.160.69
+Received: from mail-oa1-f69.google.com (mail-oa1-f69.google.com [209.85.160.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEFE9606A31F
-	for <selinux@vger.kernel.org>; Mon,  7 Dec 2026 02:37:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEFE9606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76F0A606A322
+	for <selinux@vger.kernel.org>; Mon,  7 Dec 2026 02:38:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76F0A606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tweek.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=F7/sJy8a
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4eb0b989f0eso3175099b6e.0
-        for <selinux@vger.kernel.org>; Sun, 06 Dec 2026 18:37:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CAT5cic9
+Received: by mail-oa1-f69.google.com with SMTP id 586e51a60fabf-466d41a1d9aso2815270fac.0
+        for <selinux@vger.kernel.org>; Sun, 06 Dec 2026 18:38:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796611079; x=1797215879; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796611084; x=1797215884; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=bXc1O5HoDowOuZdy4lFkmN8zPoDIRv86Piz8tUZENeI=;
-        b=F7/sJy8aktclkMaBpnINOMv6a3RwJNsWiHHQcS5izK53RbYq99uB1055rmOgFgcQ9Z
-         cML/VQOy1Z9aGKf6VlhIZoV3qsUE2Em/anoHE+zUonYl65IcQjp74nxeDvvbNeOpSxvT
-         ERhkkUbxaNUTSQqkmIScWFFvE0jVVgoIJVM2cU2mNWA5LcTC9xmn/qBqiTruN1/i8tQ1
-         qVk3BCb/46IatNM0DdIaEqrZL6hAcnGcQ9r1L25qWMILHf+/2hNxk3ya/FX3AsqQoz+J
-         3nO881Iyiwa3EBJVb2pT5FC//8xFv1xquWnDF4Xr0YqIHVoU6s7B9+Ab2gKRz4Mh4Cfq
-         Uh+A==
+        bh=QRalPuYXGHDnbRVNfyWRLWeRF0R8RdmSiZwp6YFErFs=;
+        b=CAT5cic9ebPyqkAZfAfqR9Ib0FSnKBkG1gmEzpVaNAN/+TsPXgdPVPCKNrrbTpf0Ig
+         vT3jXQ0CdVyePOggu7g+Xgfr3XOZ7Xpc39GUK3POFARnZkmRg+IorZ5Kf1VedoAzvdyj
+         M8RoChlc8dw5cFR4f5/KBpLlpLFpRM93rJRqZqxiONm3ndun77KU8Fn1Uo8LOv//59fs
+         rTuS2IvhMXbX7vJboO+S8CTqFQcfZWu69uncP0ZySRjKpr9osISTexMnop6VBwsEo2AA
+         432gQ7++UM4VDG/89YPyx/8hKKWUJbD6USOo/RU8KE6FmUHLUF72OBAcqF9HmoRID6Ui
+         PFCw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796611079; x=1797215879;
+        d=1e100.net; s=20260707; t=1796611084; x=1797215884;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=bXc1O5HoDowOuZdy4lFkmN8zPoDIRv86Piz8tUZENeI=;
-        b=E/WqKZLF2VtYCcoSEsKm2rz0/I8EdSA8n9ZPRuCBjIXLIlOY+ozCA4GXKf/TB+Him7
-         DozahAjolUazbSU545N9aB/WzPpcJ6Y+ZTSem+ivaxupFepOa7CzNsam8Du/JH6kQlsC
-         8MeCYBnRcqgDIkdu8J7xJlFUppLgECluajV6mvUfc6mqLHlXu4+q5VRd8lssPMlo4Ug2
-         sm90T3LbkDjkWAXTl7ozZzsTwPTALG2GBAelA73+cTU4ZtsLmAf5OzqoVGRDrGusvAgp
-         sofoRGFB+c+gLzczCR9MlZxliq86LIiXpBL+fGb0qGgObLTSBWKXmz6VBYCa+pEKb+Co
-         KeMA==
-X-Gm-Message-State: APuU4Z8kRdCPxupyzRHhMOHrDxOP5Mt63T5XEPHJuPT5+roh9B82duft
-	vuOh7uGlWkfsD0ipLGPi7DWIB9wnnfLiUZj19lQuAxVtdhGnOYXq3isbT6uZosYCbRkYHvXfJz3
-	INLlj5QlqRcRIdAkDc0lxkJuMCfnS8DGjYzfOn7t9c/OceCBiKDt4jWjiZjOOKhszZhLHkqvik+
-	pxdBlGlcsLFKJWXSxTu6r1fpJ2C0sZqGBl
-X-Received: from oixw2-n2.prod.google.com ([2002:a05:6809:3c2:20b0:57b:1d3a:4284])
- (user=tweek job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:4487:b0:4f1:a3ac:a637
- with SMTP id 5614622812f47-57f20811306mr6093229b6e.27.1796611078427; Sun, 06
- Dec 2026 18:37:58 -0800 (PST)
-Date: Mon,  7 Dec 2026 13:37:43 +1100
+        bh=QRalPuYXGHDnbRVNfyWRLWeRF0R8RdmSiZwp6YFErFs=;
+        b=f5iGO51PaBqJSJ5S8BVoyAn6M5/zqGu/KBOlDUBQgs7hHRlWIiXFDdaS5aHCMDlK34
+         yy0eSknzA3+XXehj9YsQQ96O1iNltKmE8OeZcPcjCHaVnRrToWs2EoMt7OSJpD4yjfsN
+         3xxI9NaTNfQlLiYd+sb7iZMxG+6XfMrukLhz7tGYSbA1QtffSKHo513EhW0J0jYF4jX6
+         CcQcqh7V0Xlb0XoMcjrCgBU4xLNUFcv5l/Mv7V3fUqyiQeFaXSLqJ6EX07Kz9E3KcxIs
+         wGEu6v4wLBGFT3/sQtI1XJIXq2q8kpqPpIP3UIyzFadQPmj/NJ0u72v6rV8vhNd4dwch
+         TLtw==
+X-Gm-Message-State: AB4q+uFLaxpxua1aHeKxsODEYPxsU/YhLy8YehiCjXdHWjxIugWu/NzT
+	6Z4Ib5nHsHRJlsZXKski/VWjyUIqsUXucBzpGr+HNCkquhmmMkTRhUeIQYeURuC3Hs9hpVfPQP3
+	cfuYAmxjfmIbGW8QaIR5ylDdfvXL9FS6WH+f3kRJolCm+i0nLTVgqtJ49oiJFqc0KTBYQa2HWm+
+	gWCxfEQRgPUpUgzpXM/mdzCVe6SHeUuGR4
+X-Received: from oafe1.prod.google.com ([2002:a05:6870:9201:b0:4a7:13ab:40d9])
+ (user=tweek job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6870:212:b0:47c:4f69:3f1f
+ with SMTP id 586e51a60fabf-4e3d5d35507mr8156730fac.14.1796611083973; Sun, 06
+ Dec 2026 18:38:03 -0800 (PST)
+Date: Mon,  7 Dec 2026 13:37:44 +1100
 In-Reply-To: <20261207023744.597805-1-tweek@google.com>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
@@ -82,9 +82,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261207023744.597805-1-tweek@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261207023744.597805-2-tweek@google.com>
-Subject: [PATCH userspace v2 1/2] libsepol: align module_to_cil type/role set
- handling with expand.c
+Message-ID: <20261207023744.597805-3-tweek@google.com>
+Subject: [PATCH userspace v2 2/2] checkpolicy: warn on negative-only type sets
 From: "=?UTF-8?q?Thi=C3=A9baud=20Weksteen?=" <tweek@google.com>
 To: selinux@vger.kernel.org
 Cc: "=?UTF-8?q?Thi=C3=A9baud=20Weksteen?=" <tweek@google.com>, Stephen Smalley <stephen.smalley.work@gmail.com>, 
@@ -94,573 +93,462 @@ Cc: "=?UTF-8?q?Thi=C3=A9baud=20Weksteen?=" <tweek@google.com>, Stephen Smalley <
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-cil_print_attr_strs() converts module type_set and role_set structures
-into CIL attributesets, but diverges from type_set_expand() and
-role_set_expand() in libsepol/src/expand.c in several edge cases:
+Policy authors sometimes write "{ -foo }" expecting set complement
+("~foo"), when in fact "-" is set subtraction from the positive set in
+the same expression.  Without any positive types (and without "*"),
+"{ -foo }" evaluates to the empty set and "~{ -foo }" evaluates to all
+types, silently turning rules such as "neverallow { -foo } ..." into
+no-ops.
 
-1. Negative-only type set ({ -t1 }, flags =3D=3D 0, empty positive set,
-   non-empty negset): type_set_expand() evaluates (empty \ negset) as
-   the empty set, whereas cil_print_attr_strs() omitted the "(and ...)"
-   wrapper and emitted "(not (t1 ))", matching all types except t1.
-   Notably, checkpolicy rejects "allow ~t1 ..." yet accepts
-   "allow { -t1 } ...", causing monolithic checkpolicy to grant nothing
-   while checkpolicy -C / semodule grants access to every type except
-   t1.
+Emit a warning via yywarn() when a parsed type set has an empty positive
+set, a non-empty negative set, and does not have TYPE_STAR set.  Using
+yywarn() avoids breaking existing policies on upgrade while still
+failing strict builds that pass -E / --werror.
 
-2. Complemented negative-only or empty set (~{ -t1 } or flags =3D=3D
-   TYPE_COMP / ROLE_COMP with an empty positive set): expand.c evaluates
-   ~empty as all types/roles, whereas cil_print_attr_strs() emitted
-   "(not (not (t1 )))" (matching only t1) or invalid "(not )".
+Because the check inspects the parsed type_set_t bitmaps before
+expansion and takes the rule's self/notself flags into account on target
+type sets, standard cases that are non-empty or legitimately expand to
+an empty set are unaffected:
+- Target sets containing "self" or "-self" (e.g. "{ self -foo }",
+  "{ -self -foo }", "~{ self -foo }", "{ -self }", and "~self"), where
+  self/notself is recorded in the rule flags rather than ttypes.types.
+- Empty attributes (e.g. "{ empty_attr -foo }"), where the positive set
+  contains the attribute symbol and types may be associated in other
+  files or modules.
+- Self-canceling sets (e.g. "{ foo -foo }" or "{ attr -foo }" when attr
+  only contains foo), which can occur via macro expansion and already
+  have identical empty semantics in expand.c and module_to_cil.c.
 
-3. TYPE_STAR with a non-empty negset (or extra flags/positive set):
-   type_set_expand() selects all types not in negset and ignores the
-   positive set and TYPE_COMP, whereas cil_print_attr_strs() emitted
-   invalid CIL such as "(all)(not (t1 ))".
-
-Update cil_print_attr_strs() to match expand.c semantics for all
-combinations of STAR, COMP, positive, and negative sets, leaving the
-attribute empty (no attributeset statement) when the resulting set is
-empty so rules referencing it remain valid CIL (including inside
-booleanif blocks) while expanding to no entries.
-
-Add unit tests covering negative-only, complemented negative-only, and
-star-with-negset conversion in libsepol/tests/test-module-to-cil.c.
+Add a regression test script covering AV rules, extended permission
+rules, transition rules, role-types statements, checkmodule -m, and
+valid set-subtraction/complement controls (including self/notself
+target sets, empty attributes, and self-canceling sets).
 
 Signed-off-by: Thi=C3=A9baud Weksteen <tweek@google.com>
 ---
- libsepol/src/module_to_cil.c                  |  69 +++--
- libsepol/tests/libsepol-tests.c               |   2 +
- .../test-module-to-cil/typeset-comp.conf      |  24 ++
- .../policies/test-module-to-cil/typeset.conf  |  34 +++
- libsepol/tests/test-module-to-cil.c           | 268 ++++++++++++++++++
- libsepol/tests/test-module-to-cil.h           |  10 +
- 6 files changed, 383 insertions(+), 24 deletions(-)
- create mode 100644 libsepol/tests/policies/test-module-to-cil/typeset-comp=
-.conf
- create mode 100644 libsepol/tests/policies/test-module-to-cil/typeset.conf
- create mode 100644 libsepol/tests/test-module-to-cil.c
- create mode 100644 libsepol/tests/test-module-to-cil.h
+ checkpolicy/Makefile                       |   1 +
+ checkpolicy/policy_define.c                |  27 +++
+ checkpolicy/tests/test_negative_typeset.sh | 267 +++++++++++++++++++++
+ 3 files changed, 295 insertions(+)
+ create mode 100644 checkpolicy/tests/test_negative_typeset.sh
 
-diff --git a/libsepol/src/module_to_cil.c b/libsepol/src/module_to_cil.c
-index 50b29b2e..7d9f02de 100644
---- a/libsepol/src/module_to_cil.c
-+++ b/libsepol/src/module_to_cil.c
-@@ -852,15 +852,17 @@ static int cil_print_attr_strs(int indent, struct pol=
-icydb *pdb, int is_type,
- 			       void *set, char *attr_name)
- {
- 	// CIL doesn't support anonymous positive/negative/complemented sets.  So
--	// instead we create a CIL type/roleattributeset that matches the set. If
--	// the set has a negative set, then convert it to is (P & !N), where P is
--	// the list of members in the positive set and N is the list of members
--	// in the negative set. Additionally, if the set is complemented, then wr=
-ap
--	// the whole thing with a negation.
-+	// instead we create a CIL type/roleattributeset that matches the set.
-+	// Match expand.c semantics (type_set_expand() / role_set_expand()):
-+	// - STAR selects all members except any in N (ignoring P and COMP).
-+	// - Otherwise, if P is empty, (P & !N) is empty: emit (all) if COMP is
-+	//   set, or leave the attribute empty otherwise.
-+	// - Otherwise, emit P (or (P & !N) if N is non-empty), wrapped in
-+	//   (not ...) if COMP is set.
+diff --git a/checkpolicy/Makefile b/checkpolicy/Makefile
+index 9d5b7123..9d0c69d6 100644
+--- a/checkpolicy/Makefile
++++ b/checkpolicy/Makefile
+@@ -57,6 +57,7 @@ test: checkpolicy checkmodule tests/test-type-enabled
+ 	sh ./tests/test_conditional_count.sh
+ 	./tests/test-type-enabled
+ 	sh ./tests/test_multiple_decls.sh
++	sh ./tests/test_negative_typeset.sh
 =20
- 	struct ebitmap_node *node;
- 	struct ebitmap *pos, *neg;
--	uint32_t flags;
-+	uint32_t flags, star_flag, comp_flag;
- 	unsigned i;
- 	struct type_set *ts;
- 	struct role_set *rs;
-@@ -876,6 +878,8 @@ static int cil_print_attr_strs(int indent, struct polic=
-ydb *pdb, int is_type,
- 		pos =3D &ts->types;
- 		neg =3D &ts->negset;
- 		flags =3D ts->flags;
-+		star_flag =3D TYPE_STAR;
-+		comp_flag =3D TYPE_COMP;
- 		has_positive =3D pos && !ebitmap_is_empty(pos);
- 		has_negative =3D neg && !ebitmap_is_empty(neg);
- 	} else {
-@@ -885,33 +889,54 @@ static int cil_print_attr_strs(int indent, struct pol=
-icydb *pdb, int is_type,
- 		pos =3D &rs->roles;
- 		neg =3D NULL;
- 		flags =3D rs->flags;
-+		star_flag =3D ROLE_STAR;
-+		comp_flag =3D ROLE_COMP;
- 		has_positive =3D pos && !ebitmap_is_empty(pos);
- 		has_negative =3D 0;
- 	}
+ tests/test-type-enabled: tests/test_type_enabled.c $(LIBSEPOLA)
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) -o $@ $^ $(LDFLAGS) $(LDLIBS_LIBSEPOLA)
+diff --git a/checkpolicy/policy_define.c b/checkpolicy/policy_define.c
+index 349cd355..b99666ea 100644
+--- a/checkpolicy/policy_define.c
++++ b/checkpolicy/policy_define.c
+@@ -1729,6 +1729,21 @@ oom:
+ 	return -1;
+ }
 =20
- 	cil_println(indent, "(%sattribute %s)", kind, attr_name);
--	cil_indent(indent);
--	cil_printf("(%sattributeset %s ", kind, attr_name);
-=20
--	if (flags & TYPE_STAR) {
--		cil_printf("(all)");
-+	if (flags & star_flag) {
-+		cil_indent(indent);
-+		if (has_negative) {
-+			cil_printf("(%sattributeset %s (not (", kind,
-+				   attr_name);
-+			ebitmap_for_each_positive_bit(neg, node, i) {
-+				cil_printf("%s ", val_to_name[i]);
-+			}
-+			cil_printf(")))\n");
++static void check_type_set(const type_set_t *set, uint32_t rule_flags)
++{
++	if (rule_flags & (RULE_SELF | RULE_NOTSELF))
++		return;
++
++	if (ebitmap_is_empty(&set->types) && !ebitmap_is_empty(&set->negset) &&
++	    !(set->flags & TYPE_STAR)) {
++		if (set->flags & TYPE_COMP) {
++			yywarn("complemented type set has no positive types and matches all typ=
+es");
 +		} else {
-+			cil_printf("(%sattributeset %s (all))\n", kind,
-+				   attr_name);
++			yywarn("type set has no positive types and evaluates to the empty set")=
+;
 +		}
-+		return rc;
 +	}
++}
 +
-+	if (!has_positive) {
-+		if (flags & comp_flag) {
-+			cil_println(indent, "(%sattributeset %s (all))", kind,
-+				    attr_name);
-+		}
-+		return rc;
+ static int define_compute_type_helper(int which, avrule_t **rule)
+ {
+ 	char *id;
+@@ -1761,6 +1776,7 @@ static int define_compute_type_helper(int which, avru=
+le_t **rule)
+ 		if (set_types(&avrule->stypes, id, &add, 0))
+ 			goto bad;
  	}
-=20
--	if (flags & TYPE_COMP) {
-+	cil_indent(indent);
-+	cil_printf("(%sattributeset %s ", kind, attr_name);
-+
-+	if (flags & comp_flag) {
- 		cil_printf("(not ");
++	check_type_set(&avrule->stypes, 0);
+ 	add =3D 1;
+ 	while ((id =3D queue_remove(id_queue))) {
+ 		if (strcmp(id, "self") =3D=3D 0) {
+@@ -1775,6 +1791,7 @@ static int define_compute_type_helper(int which, avru=
+le_t **rule)
+ 		if (set_types(&avrule->ttypes, id, &add, 0))
+ 			goto bad;
  	}
++	check_type_set(&avrule->ttypes, avrule->flags);
 =20
--	if (has_positive && has_negative) {
-+	if (has_negative) {
- 		cil_printf("(and ");
- 	}
-=20
--	if (has_positive) {
--		cil_printf("(");
--		ebitmap_for_each_positive_bit(pos, node, i) {
--			cil_printf("%s ", val_to_name[i]);
--		}
--		cil_printf(") ");
-+	cil_printf("(");
-+	ebitmap_for_each_positive_bit(pos, node, i) {
-+		cil_printf("%s ", val_to_name[i]);
- 	}
-+	cil_printf(") ");
-=20
- 	if (has_negative) {
- 		cil_printf("(not (");
-@@ -920,14 +945,10 @@ static int cil_print_attr_strs(int indent, struct pol=
-icydb *pdb, int is_type,
- 			cil_printf("%s ", val_to_name[i]);
+ 	if (read_classes(&tclasses))
+ 		goto bad;
+@@ -2236,6 +2253,7 @@ static int define_te_avtab_xperms_helper(int which, a=
+vrule_t **rule)
+ 			goto out;
  		}
-=20
--		cil_printf("))");
--	}
--
--	if (has_positive && has_negative) {
--		cil_printf(")");
-+		cil_printf(")))");
  	}
-=20
--	if (flags & TYPE_COMP) {
-+	if (flags & comp_flag) {
- 		cil_printf(")");
++	check_type_set(&avrule->stypes, 0);
+ 	add =3D 1;
+ 	while ((id =3D queue_remove(id_queue))) {
+ 		if (strcmp(id, "self") =3D=3D 0) {
+@@ -2268,6 +2286,7 @@ static int define_te_avtab_xperms_helper(int which, a=
+vrule_t **rule)
+ 			avrule->flags |=3D RULE_NOTSELF;
+ 		}
  	}
++	check_type_set(&avrule->ttypes, avrule->flags);
 =20
-diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-test=
-s.c
-index 1b70be01..c2746b8e 100644
---- a/libsepol/tests/libsepol-tests.c
-+++ b/libsepol/tests/libsepol-tests.c
-@@ -26,6 +26,7 @@
- #include "test-downgrade.h"
- #include "test-neverallow.h"
- #include "test-kernel-to-cil.h"
-+#include "test-module-to-cil.h"
- #include "test-ocontext.h"
+ 	ebitmap_init(&tclasses);
+ 	ret =3D read_classes(&tclasses);
+@@ -2867,6 +2886,7 @@ static int define_te_avtab_helper(int which, avrule_t=
+ **rule)
+ 			goto out;
+ 		}
+ 	}
++	check_type_set(&avrule->stypes, 0);
+ 	add =3D 1;
+ 	while ((id =3D queue_remove(id_queue))) {
+ 		if (strcmp(id, "self") =3D=3D 0) {
+@@ -2903,6 +2923,7 @@ static int define_te_avtab_helper(int which, avrule_t=
+ **rule)
+ 			avrule->flags |=3D RULE_NOTSELF;
+ 		}
+ 	}
++	check_type_set(&avrule->ttypes, avrule->flags);
 =20
- #include <CUnit/Basic.h>
-@@ -77,6 +78,7 @@ static bool do_tests(int interactive, int verbose)
- 	DECLARE_SUITE(downgrade);
- 	DECLARE_SUITE(neverallow);
- 	DECLARE_SUITE(kernel_to_cil);
-+	DECLARE_SUITE(module_to_cil);
- 	DECLARE_SUITE(ocontext);
+ 	ret =3D read_classes(&tclasses);
+ 	if (ret)
+@@ -3092,6 +3113,7 @@ int define_role_types(void)
+ 		if (set_types(&role->types, id, &add, 0))
+ 			return -1;
+ 	}
++	check_type_set(&role->types, 0);
 =20
- 	if (verbose)
-diff --git a/libsepol/tests/policies/test-module-to-cil/typeset-comp.conf b=
-/libsepol/tests/policies/test-module-to-cil/typeset-comp.conf
+ 	return 0;
+ }
+@@ -3330,6 +3352,7 @@ int define_role_trans(int class_specified)
+ 		if (set_types(&types, id, &add, 0))
+ 			goto bad;
+ 	}
++	check_type_set(&types, 0);
+=20
+ 	if (class_specified) {
+ 		if (read_classes(&e_classes))
+@@ -3532,6 +3555,7 @@ int define_filename_trans(void)
+ 		if (set_types(&stypes, id, &add, 0))
+ 			goto bad;
+ 	}
++	check_type_set(&stypes, 0);
+=20
+ 	self =3D 0;
+ 	add =3D 1;
+@@ -3548,6 +3572,7 @@ int define_filename_trans(void)
+ 		if (set_types(&ttypes, id, &add, 0))
+ 			goto bad;
+ 	}
++	check_type_set(&ttypes, self ? RULE_SELF : 0);
+=20
+ 	if (read_classes(&e_tclasses))
+ 		goto bad;
+@@ -6257,11 +6282,13 @@ int define_range_trans(int class_specified)
+ 		if (set_types(&rule->stypes, id, &add, 0))
+ 			goto out;
+ 	}
++	check_type_set(&rule->stypes, 0);
+ 	add =3D 1;
+ 	while ((id =3D queue_remove(id_queue))) {
+ 		if (set_types(&rule->ttypes, id, &add, 0))
+ 			goto out;
+ 	}
++	check_type_set(&rule->ttypes, 0);
+=20
+ 	if (class_specified) {
+ 		if (read_classes(&rule->tclasses))
+diff --git a/checkpolicy/tests/test_negative_typeset.sh b/checkpolicy/tests=
+/test_negative_typeset.sh
 new file mode 100644
-index 00000000..968ec7ac
+index 00000000..26204073
 --- /dev/null
-+++ b/libsepol/tests/policies/test-module-to-cil/typeset-comp.conf
-@@ -0,0 +1,24 @@
-+class process
++++ b/checkpolicy/tests/test_negative_typeset.sh
+@@ -0,0 +1,267 @@
++#!/bin/sh
++set -eu
 +
-+sid kernel
++BASEDIR=3D$(CDPATH=3D cd -- "$(dirname -- "$0")" && pwd)
++CHECKPOLICY=3D${CHECKPOLICY:-"${BASEDIR}/../checkpolicy"}
++CHECKMODULE=3D${CHECKMODULE:-"${BASEDIR}/../checkmodule"}
++OUTDIR=3D$(mktemp -d "${TMPDIR:-/tmp}/negative-typeset.XXXXXX")
++trap 'rm -rf "$OUTDIR"' EXIT HUP INT TERM
 +
-+class process { transition fork }
++WARN_EMPTY=3D"type set has no positive types and evaluates to the empty se=
+t"
++WARN_COMP=3D"complemented type set has no positive types and matches all t=
+ypes"
++PASS=3D0
 +
-+ifdef(`enable_mls',`
-+sensitivity s0;
-+dominance { s0 }
-+category c0;
-+level s0:c0;
-+mlsconstrain process { transition } ( h1 dom h2 );
-+')
++write_conf() {
++	out=3D$1
++	mls=3D$2
++	extra=3D$3
 +
-+type type1;
-+type type2;
-+
-+allow type1 self : process transition;
-+neverallow ~{ -type1 } self : process fork;
-+
-+role sys_role;
-+role sys_role types { type1 type2 };
-+gen_user(sys_user,, sys_role, s0, s0)
-+sid kernel gen_context(sys_user:sys_role:type1, s0)
-diff --git a/libsepol/tests/policies/test-module-to-cil/typeset.conf b/libs=
-epol/tests/policies/test-module-to-cil/typeset.conf
-new file mode 100644
-index 00000000..be48c632
---- /dev/null
-+++ b/libsepol/tests/policies/test-module-to-cil/typeset.conf
-@@ -0,0 +1,34 @@
-+class process
-+
-+sid kernel
-+
-+class process { transition fork }
-+
-+ifdef(`enable_mls',`
-+sensitivity s0;
-+dominance { s0 }
-+category c0;
-+level s0:c0;
-+mlsconstrain process { transition } ( h1 dom h2 );
-+')
-+
-+type type1;
-+type type2;
-+
-+bool test_bool false;
-+
-+allow type1 self : process transition;
-+allow { -type1 } self : process transition;
-+neverallow type2 self : process transition;
-+
-+allow type2 self : process fork;
-+neverallow { -type1 } self : process fork;
-+
-+if (test_bool) {
-+	allow { -type1 } self : process transition;
++	{
++		printf '%s\n' \
++			'class CLASS1' \
++			'sid kernel' \
++			'class CLASS1 { PERM1 ioctl }'
++		if [ "$mls" =3D "1" ]; then
++			printf '%s\n' \
++				'sensitivity s0;' \
++				'dominance { s0 }' \
++				'category c0;' \
++				'level s0:c0;' \
++				'mlsconstrain CLASS1 { PERM1 } l1 =3D=3D l2;'
++		fi
++		printf '%s\n' \
++			'attribute ATTR1;' \
++			'type TYPE1, ATTR1;' \
++			'type TYPE2, ATTR1;' \
++			'allow TYPE1 self:CLASS1 PERM1;' \
++			'role ROLE1;' \
++			'role ROLE1 types { TYPE1 TYPE2 };'
++		printf '%s\n' "$extra"
++		if [ "$mls" =3D "1" ]; then
++			printf '%s\n' \
++				'user USER1 roles ROLE1 level s0 range s0 - s0;' \
++				'sid kernel USER1:ROLE1:TYPE1:s0 - s0'
++		else
++			printf '%s\n' \
++				'user USER1 roles ROLE1;' \
++				'sid kernel USER1:ROLE1:TYPE1'
++		fi
++	} > "$out"
 +}
 +
-+role sys_role;
-+role sys_role types { type1 type2 };
-+gen_user(sys_user,, sys_role, s0, s0)
-+sid kernel gen_context(sys_user:sys_role:type1, s0)
-diff --git a/libsepol/tests/test-module-to-cil.c b/libsepol/tests/test-modu=
-le-to-cil.c
-new file mode 100644
-index 00000000..1d767058
---- /dev/null
-+++ b/libsepol/tests/test-module-to-cil.c
-@@ -0,0 +1,268 @@
-+#include "test-module-to-cil.h"
++expect_conf_warn() {
++	desc=3D$1
++	mls=3D$2
++	rule=3D$3
++	pattern=3D$4
 +
-+#include "helpers.h"
++	conf=3D"$OUTDIR/policy.conf"
++	bin=3D"$OUTDIR/policy.bin"
++	err=3D"$OUTDIR/stderr.txt"
++	opts=3D""
++	if [ "$mls" =3D "1" ]; then
++		opts=3D"-M"
++	fi
 +
-+#include <sepol/cil/cil.h>
-+#include <sepol/module_to_cil.h>
-+#include <sepol/policydb/expand.h>
-+#include <sepol/policydb/link.h>
++	write_conf "$conf" "$mls" "$rule"
 +
-+#include <fcntl.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <unistd.h>
++	rm -f "$bin"
++	# Without -E: succeeds with a warning on stderr.
++	"$CHECKPOLICY" $opts -o "$bin" "$conf" 2> "$err"
++	if ! grep -Fq "$pattern" "$err"; then
++		echo "FAIL ($desc): expected warning '$pattern'" >&2
++		cat "$err" >&2
++		exit 1
++	fi
 +
-+extern int mls;
++	rm -f "$bin"
++	# With -E: fails and produces no output file.
++	if "$CHECKPOLICY" $opts -E -o "$bin" "$conf" 2> "$err"; then
++		echo "FAIL ($desc): expected failure with -E" >&2
++		exit 1
++	fi
++	if [ -f "$bin" ]; then
++		echo "FAIL ($desc): unexpected output file on -E failure" >&2
++		exit 1
++	fi
++	if ! grep -Fq "$pattern" "$err"; then
++		echo "FAIL ($desc): expected error '$pattern' with -E" >&2
++		cat "$err" >&2
++		exit 1
++	fi
 +
-+int module_to_cil_test_init(void)
-+{
-+	return 0;
++	PASS=3D$((PASS + 1))
 +}
 +
-+int module_to_cil_test_cleanup(void)
-+{
-+	return 0;
++expect_conf_clean() {
++	desc=3D$1
++	mls=3D$2
++	rule=3D$3
++
++	conf=3D"$OUTDIR/policy.conf"
++	bin=3D"$OUTDIR/policy.bin"
++	err=3D"$OUTDIR/stderr.txt"
++	opts=3D""
++	if [ "$mls" =3D "1" ]; then
++		opts=3D"-M"
++	fi
++
++	write_conf "$conf" "$mls" "$rule"
++	rm -f "$bin"
++	if ! "$CHECKPOLICY" $opts -E -o "$bin" "$conf" 2> "$err"; then
++		echo "FAIL ($desc): unexpected failure with -E" >&2
++		cat "$err" >&2
++		exit 1
++	fi
++	if [ ! -s "$bin" ]; then
++		echo "FAIL ($desc): expected non-empty output" >&2
++		exit 1
++	fi
++
++	PASS=3D$((PASS + 1))
 +}
 +
-+static int quiet_cil_logs;
++expect_mod_warn() {
++	desc=3D$1
++	rule=3D$2
++	pattern=3D$3
 +
-+static void test_cil_log_handler(int lvl, const char *msg)
-+{
-+	(void)lvl;
-+	if (!quiet_cil_logs)
-+		fprintf(stderr, "%s", msg);
++	te=3D"$OUTDIR/testmod.te"
++	mod=3D"$OUTDIR/testmod.mod"
++	err=3D"$OUTDIR/stderr.txt"
++
++	cat > "$te" <<EOF
++module testmod 1.0;
++require {
++	attribute ATTR1;
++	type TYPE1, TYPE2;
++	role ROLE1;
++	class CLASS1 { PERM1 };
++}
++$rule
++EOF
++
++	rm -f "$mod"
++	"$CHECKMODULE" -m -o "$mod" "$te" 2> "$err"
++	if ! grep -Fq "$pattern" "$err"; then
++		echo "FAIL ($desc): expected warning '$pattern'" >&2
++		cat "$err" >&2
++		exit 1
++	fi
++
++	rm -f "$mod"
++	if "$CHECKMODULE" -m -E -o "$mod" "$te" 2> "$err"; then
++		echo "FAIL ($desc): expected failure with -E" >&2
++		exit 1
++	fi
++	if [ -f "$mod" ]; then
++		echo "FAIL ($desc): unexpected output module on -E failure" >&2
++		exit 1
++	fi
++
++	PASS=3D$((PASS + 1))
 +}
 +
-+static int compile_cil_buf(const char *buf, size_t len, const char *extra_=
-cil,
-+			   int quiet)
-+{
-+	cil_db_t *db =3D NULL;
-+	sepol_policydb_t *pdb =3D NULL;
-+	int rc;
++expect_mod_clean() {
++	desc=3D$1
++	rule=3D$2
 +
-+	quiet_cil_logs =3D quiet;
-+	cil_set_log_handler(test_cil_log_handler);
++	te=3D"$OUTDIR/testmod.te"
++	mod=3D"$OUTDIR/testmod.mod"
++	err=3D"$OUTDIR/stderr.txt"
 +
-+	cil_db_init(&db);
-+	cil_set_mls(db, mls);
++	cat > "$te" <<EOF
++module testmod 1.0;
++require {
++	attribute ATTR1;
++	type TYPE1, TYPE2;
++	role ROLE1;
++	class CLASS1 { PERM1 };
++}
++$rule
++EOF
 +
-+	rc =3D cil_add_file(db, "test.cil", buf, len);
-+	if (rc =3D=3D SEPOL_OK && extra_cil)
-+		rc =3D cil_add_file(db, "extra.cil", extra_cil,
-+				  strlen(extra_cil));
-+	if (rc =3D=3D SEPOL_OK)
-+		rc =3D cil_compile(db);
-+	if (rc =3D=3D SEPOL_OK)
-+		rc =3D cil_build_policydb(db, &pdb);
++	rm -f "$mod"
++	if ! "$CHECKMODULE" -m -E -o "$mod" "$te" 2> "$err"; then
++		echo "FAIL ($desc): unexpected failure with -E" >&2
++		cat "$err" >&2
++		exit 1
++	fi
 +
-+	sepol_policydb_free(pdb);
-+	cil_db_destroy(&db);
-+	quiet_cil_logs =3D 0;
-+
-+	return rc;
++	PASS=3D$((PASS + 1))
 +}
 +
-+static char *module_to_cil_buf(policydb_t *pdb, size_t *len)
-+{
-+	char *buf =3D NULL;
-+	FILE *out;
++# Negative-only type sets must warn (and fail with -E).
++expect_conf_warn "neverallow source" 0 \
++	"neverallow { -TYPE1 } self:CLASS1 PERM1;" "$WARN_EMPTY"
++expect_conf_warn "allow source" 0 \
++	"allow { -TYPE1 } self:CLASS1 PERM1;" "$WARN_EMPTY"
++expect_conf_warn "allow target" 0 \
++	"allow TYPE1 { -TYPE2 }:CLASS1 PERM1;" "$WARN_EMPTY"
++expect_conf_warn "neverallow complemented" 0 \
++	"neverallow ~{ -TYPE1 } self:CLASS1 ioctl;" "$WARN_COMP"
++expect_conf_warn "neverallowxperm source" 0 \
++	"neverallowxperm { -TYPE1 } self:CLASS1 ioctl 0x1;" "$WARN_EMPTY"
++expect_conf_warn "type_transition source" 0 \
++	"type_transition { -TYPE1 } TYPE2:CLASS1 TYPE1;" "$WARN_EMPTY"
++expect_conf_warn "filename type_transition source" 0 \
++	'type_transition { -TYPE1 } TYPE2:CLASS1 TYPE1 "foo";' "$WARN_EMPTY"
++expect_conf_warn "role_transition target" 0 \
++	"role_transition ROLE1 { -TYPE1 }:CLASS1 ROLE1;" "$WARN_EMPTY"
++expect_conf_warn "range_transition source" 1 \
++	"range_transition { -TYPE1 } TYPE2:CLASS1 s0;" "$WARN_EMPTY"
++expect_conf_warn "role types negative-only" 0 \
++	"role ROLE2; role ROLE2 types { -TYPE1 };" "$WARN_EMPTY"
 +
-+	/*
-+	 * sepol_module_policydb_to_cil() overwrites pdb->name for POLICY_BASE
-+	 * without freeing any existing name set by read_source_policy().
-+	 */
-+	free(pdb->name);
-+	pdb->name =3D NULL;
++expect_mod_warn "module allow negative-only" \
++	"allow { -TYPE1 } self:CLASS1 PERM1;" "$WARN_EMPTY"
++expect_mod_warn "module neverallow complemented negative-only" \
++	"neverallow ~{ -TYPE1 } self:CLASS1 PERM1;" "$WARN_COMP"
++expect_mod_warn "module role types negative-only" \
++	"role ROLE1 types { -TYPE1 };" "$WARN_EMPTY"
 +
-+	out =3D open_memstream(&buf, len);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(out);
-+	CU_ASSERT(sepol_module_policydb_to_cil(out, pdb, 1) =3D=3D 0);
-+	CU_ASSERT_FATAL(fclose(out) =3D=3D 0);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(buf);
++# Valid type sets must compile cleanly with -E.
++expect_conf_clean "set subtraction with positive attr" 0 \
++	"allow { ATTR1 -TYPE1 } self:CLASS1 PERM1;"
++expect_conf_clean "set subtraction with empty attr" 0 \
++	"attribute EMPTY_ATTR; allow { EMPTY_ATTR -TYPE1 } self:CLASS1 PERM1;"
++expect_conf_clean "self-canceling set" 0 \
++	"allow { TYPE1 -TYPE1 } self:CLASS1 PERM1;"
++expect_conf_clean "set complement" 0 \
++	"neverallow ~TYPE1 self:CLASS1 ioctl;"
++expect_conf_clean "complemented subtraction with positive attr" 0 \
++	"neverallow ~{ ATTR1 -TYPE1 } self:CLASS1 ioctl;"
++expect_conf_clean "star wildcard" 0 \
++	"neverallow * self:CLASS1 ioctl;"
++expect_conf_clean "neverallow -self" 0 \
++	"neverallow TYPE1 { -self }:CLASS1 ioctl;"
++expect_conf_clean "neverallow ~self" 0 \
++	"neverallow TYPE1 ~self:CLASS1 ioctl;"
++expect_conf_clean "allow target self with negset" 0 \
++	"allow TYPE1 { self -TYPE2 }:CLASS1 PERM1;"
++expect_conf_clean "allow target negset with self" 0 \
++	"allow TYPE1 { -TYPE2 self }:CLASS1 PERM1;"
++expect_conf_clean "allowxperm target self with negset" 0 \
++	"allowxperm TYPE1 { self -TYPE2 }:CLASS1 ioctl 0x1;"
++expect_conf_clean "neverallow target self with negset" 0 \
++	"neverallow TYPE1 { self -TYPE2 }:CLASS1 ioctl;"
++expect_conf_clean "neverallow target -self with negset" 0 \
++	"neverallow TYPE1 { -self -TYPE2 }:CLASS1 ioctl;"
++expect_conf_clean "neverallow target complemented self with negset" 0 \
++	"neverallow TYPE1 ~{ self -TYPE2 }:CLASS1 ioctl;"
++expect_conf_clean "neverallowxperm target -self with negset" 0 \
++	"neverallowxperm TYPE1 { -self -TYPE2 }:CLASS1 ioctl 0x1;"
++expect_conf_clean "neverallowxperm target complemented self with negset" 0=
+ \
++	"neverallowxperm TYPE1 ~{ self -TYPE2 }:CLASS1 ioctl 0x1;"
++expect_conf_clean "type_transition target self with negset" 0 \
++	"type_transition TYPE1 { self -TYPE2 }:CLASS1 TYPE1;"
++expect_conf_clean "filename type_transition target self with negset" 0 \
++	'type_transition TYPE1 { self -TYPE2 }:CLASS1 TYPE1 "foo";'
++expect_conf_clean "role types subtraction after positive types" 0 \
++	"role ROLE1 types { -TYPE2 };"
++expect_mod_clean "module set subtraction with positive attr" \
++	"allow { ATTR1 -TYPE1 } self:CLASS1 PERM1;"
++expect_mod_clean "module target self with negset" \
++	"allow TYPE1 { self -TYPE2 }:CLASS1 PERM1;"
 +
-+	return buf;
-+}
-+
-+static int has_cil_line_with(const char *buf, const char *prefix,
-+			     const char *suffix)
-+{
-+	const char *line =3D buf;
-+
-+	while (line && *line) {
-+		const char *nl =3D strchr(line, '\n');
-+		size_t line_len =3D nl ? (size_t)(nl - line) : strlen(line);
-+		size_t pre_len =3D strlen(prefix);
-+		size_t suf_len =3D strlen(suffix);
-+
-+		if (line_len >=3D pre_len + suf_len &&
-+		    strncmp(line, prefix, pre_len) =3D=3D 0 &&
-+		    strncmp(line + line_len - suf_len, suffix, suf_len) =3D=3D 0)
-+			return 1;
-+
-+		if (!nl)
-+			break;
-+		line =3D nl + 1;
-+	}
-+
-+	return 0;
-+}
-+
-+/*
-+ * Silence expected parser warnings when loading test policies that
-+ * intentionally use negative-only type sets.
-+ */
-+static int load_policy_quiet(policydb_t *p, const char *policy_name)
-+{
-+	int saved_stderr, devnull, rc;
-+
-+	fflush(stderr);
-+	saved_stderr =3D dup(STDERR_FILENO);
-+	devnull =3D open("/dev/null", O_WRONLY);
-+	if (saved_stderr >=3D 0 && devnull >=3D 0) {
-+		if (dup2(devnull, STDERR_FILENO) < 0) {
-+			close(saved_stderr);
-+			saved_stderr =3D -1;
-+		}
-+	}
-+	if (devnull >=3D 0)
-+		close(devnull);
-+
-+	rc =3D test_load_policy(p, POLICY_BASE, mls, "test-module-to-cil",
-+			      policy_name);
-+
-+	fflush(stderr);
-+	if (saved_stderr >=3D 0) {
-+		(void)dup2(saved_stderr, STDERR_FILENO);
-+		close(saved_stderr);
-+	}
-+
-+	return rc;
-+}
-+
-+/*
-+ * A type set with only negative types ({ -type1 }) and no flags expands t=
-o
-+ * the empty set in expand.c. module_to_cil must emit an empty attribute
-+ * rather than (not (type1 )), matching expand.c for allow, neverallow, an=
-d
-+ * conditional rules.
-+ */
-+static void test_module_to_cil_negset_without_positive(void)
-+{
-+	policydb_t basemod, expanded;
-+	char *buf =3D NULL;
-+	size_t len =3D 0;
-+
-+	if (load_policy_quiet(&basemod, "typeset.conf"))
-+		CU_FAIL_FATAL("Failed to load policy");
-+
-+	if (link_modules(NULL, &basemod, NULL, 0, 0))
-+		CU_FAIL_FATAL("Failed to link base module");
-+
-+	if (policydb_init(&expanded))
-+		CU_FAIL_FATAL("Failed to initialize policy");
-+
-+	CU_ASSERT(expand_module(NULL, &basemod, &expanded, 0, 1) =3D=3D 0);
-+
-+	buf =3D module_to_cil_buf(&basemod, &len);
-+	CU_ASSERT_PTR_NULL(strstr(buf, "(typeattributeset "));
-+	CU_ASSERT_PTR_NULL(strstr(buf, "(not (type1"));
-+	CU_ASSERT(compile_cil_buf(buf, len, NULL, 0) =3D=3D SEPOL_OK);
-+
-+	free(buf);
-+	policydb_destroy(&basemod);
-+	policydb_destroy(&expanded);
-+}
-+
-+/*
-+ * A complemented negative-only type set (~{ -type1 }) expands to ~empty =
-=3D all
-+ * in expand.c. module_to_cil must emit (all) rather than (not (not (type1=
- ))).
-+ */
-+static void test_module_to_cil_comp_negset_without_positive(void)
-+{
-+	policydb_t basemod;
-+	char *buf =3D NULL;
-+	size_t len =3D 0;
-+
-+	if (load_policy_quiet(&basemod, "typeset-comp.conf"))
-+		CU_FAIL_FATAL("Failed to load policy");
-+
-+	if (link_modules(NULL, &basemod, NULL, 0, 0))
-+		CU_FAIL_FATAL("Failed to link base module");
-+
-+	buf =3D module_to_cil_buf(&basemod, &len);
-+	CU_ASSERT(has_cil_line_with(buf, "(typeattributeset ", " (all))"));
-+	CU_ASSERT_PTR_NULL(strstr(buf, "(not (not"));
-+	CU_ASSERT(compile_cil_buf(buf, len, NULL, 0) =3D=3D SEPOL_OK);
-+
-+	/* ~{ -type1 } matches all types, including type2. */
-+	CU_ASSERT(compile_cil_buf(buf, len,
-+				  "(allow type2 self (process (fork)))",
-+				  1) !=3D SEPOL_OK);
-+
-+	free(buf);
-+	policydb_destroy(&basemod);
-+}
-+
-+/*
-+ * A type set with TYPE_STAR and a non-empty negset expands to all types
-+ * except negset in expand.c. module_to_cil must emit (not (<negset>)) rat=
-her
-+ * than invalid "(all)(not (<negset>))".
-+ */
-+static void test_module_to_cil_star_with_negset(void)
-+{
-+	policydb_t basemod;
-+	char *buf =3D NULL;
-+	size_t len =3D 0;
-+	avrule_t *na_rule;
-+
-+	if (load_policy_quiet(&basemod, "typeset-comp.conf"))
-+		CU_FAIL_FATAL("Failed to load policy");
-+
-+	if (link_modules(NULL, &basemod, NULL, 0, 0))
-+		CU_FAIL_FATAL("Failed to link base module");
-+
-+	na_rule =3D basemod.global->branch_list->avrules;
-+	while (na_rule && na_rule->specified !=3D AVRULE_NEVERALLOW)
-+		na_rule =3D na_rule->next;
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(na_rule);
-+
-+	/* Switch the neverallow's stypes from TYPE_COMP to TYPE_STAR + negset=3D=
-{type1}. */
-+	na_rule->stypes.flags =3D TYPE_STAR;
-+
-+	buf =3D module_to_cil_buf(&basemod, &len);
-+	CU_ASSERT(has_cil_line_with(buf, "(typeattributeset ",
-+				    " (not (type1 )))"));
-+	CU_ASSERT_PTR_NULL(strstr(buf, "(all)(not"));
-+
-+	/* type1 is excluded by negset; type2 is matched by TYPE_STAR \ {type1}. =
-*/
-+	CU_ASSERT(compile_cil_buf(buf, len,
-+				  "(allow type1 self (process (fork)))",
-+				  0) =3D=3D SEPOL_OK);
-+	CU_ASSERT(compile_cil_buf(buf, len,
-+				  "(allow type2 self (process (fork)))",
-+				  1) !=3D SEPOL_OK);
-+
-+	free(buf);
-+	policydb_destroy(&basemod);
-+}
-+
-+int module_to_cil_add_tests(CU_pSuite suite)
-+{
-+	if (NULL =3D=3D CU_add_test(suite, "module_to_cil_negset_without_positive=
-",
-+				test_module_to_cil_negset_without_positive)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	if (NULL =3D=3D
-+	    CU_add_test(suite, "module_to_cil_comp_negset_without_positive",
-+			test_module_to_cil_comp_negset_without_positive)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	if (NULL =3D=3D CU_add_test(suite, "module_to_cil_star_with_negset",
-+				test_module_to_cil_star_with_negset)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	return 0;
-+}
-diff --git a/libsepol/tests/test-module-to-cil.h b/libsepol/tests/test-modu=
-le-to-cil.h
-new file mode 100644
-index 00000000..0d20fd48
---- /dev/null
-+++ b/libsepol/tests/test-module-to-cil.h
-@@ -0,0 +1,10 @@
-+#ifndef TEST_MODULE_TO_CIL_H__
-+#define TEST_MODULE_TO_CIL_H__
-+
-+#include <CUnit/Basic.h>
-+
-+int module_to_cil_test_init(void);
-+int module_to_cil_test_cleanup(void);
-+int module_to_cil_add_tests(CU_pSuite suite);
-+
-+#endif
++printf 'PASS %s negative-only type set tests\n' "$PASS"
 --=20
 2.56.1.915.g69d5ec7298-goog
 
