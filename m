@@ -1,84 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.16
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796621671;
-	b=a9Y0BCe9TtJVjje5tGCADgyNvc2maF8Uo79ZKS4jirCKq+Mh+qnxdc3lga4TPSANS1a/
-	 9NgSDvkivf1MuZXUrzJB1hrud5gISgbYSF7iN/xe2eRkdFDaaJYVg/t1aDqXQhd/pMsV6
-	 iEJ7Q2kbiuqP2+Ack5bjy7rji6Hoehp66FyftaGwFXk6vL2eNUQGRxCnJbgQS3FW1ruPe
-	 NEpSBEw43KZKMlI+c62aeZ9waYMeNbon5RYGweA+O1lhM7tE22qgTTtbRKpWgKeETbHbJ
-	 jy1w5kRBcJUmVXgZeN7jco8OjX/PRoonKR5MtCG5i8u3wD1nedEPOtneEAM0aWRaNQA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796621671;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=iBIvFGokxbdZZa3IkZPiVwzIVFGdaKMbm8MqZjR8Ivo=;
-	b=d1+2FVSr9SiomzbGArGO+WmvmRgkErUOESwSu7PdiF0WnyRUIUzb1dmJCV4YMl+DiXN9
-	 YOT2Z+VBpTUln2yX7KT8bJdET8VmNg6m5lWMd6cezRBCD6XhRfGSYQmtYMa1Px2rnj5Tq
-	 vZWWNsKGPfImheCyhGw7k8sQXkEQdjx832+fOfLf4wPtlyZExw87yiJbOt0xOawbos0tv
-	 pnkvCT1THKncvUbl1oARw7OBl9fsPUuV2tJ9TfHtdr22NpvuoMh3dviu9lSC64BgJkVsW
-	 gY3COjjoxi6ZwsA2TT520HXYUdPqM2eD5FfDKUiqtiWE0eJnioRSTfVyFgWdXxmgRSg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=Q5GUUuM8;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=fRDfcwfb;
-	arc=none smtp.remote-ip=125.209.209.16
-Received: from cvsmtppost104.wmail.worksmobile.com (cvsmtppost104.wmail.worksmobile.com [125.209.209.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796623792;
+	b=i1gMLcKfZT86N3ZQIQkd8urkJB9054d6/K/cnlZg/qoUIIDw0wqyE4jJLu5OrqgKQXbP
+	 QojcnSveV2KgEqn4rAwVOvd4qiSKO8CvKjsyBCesOA46HDB/lwWFQm9LqDsGTOER42wu1
+	 gJ1ERHUhU3vBfHrbslFqYXGoiKbWUxdi/RTqnjtQdq5FFZWN4hIKuCyqFGuUFNVIxQnaO
+	 wkkWaeSJ8qOMLcMCaD+VeiPh8pKjfKGDMK7s5nTuhFOyhixfQWFzG8UQdhLu2A4EyQb/m
+	 rC0CMinQPb3rOuj8ay5T0CjCFxi9FyZmWuKbUpbj/uXQaHeqhD5VUT44woDGH+jEtbA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796623792;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=YBtEXTa5guEF6uPGo8AjDizqKX1TawyEoS+bDYECzT4=;
+	b=xDjaq5Z3mV2ffbVpV1dd7zq+dH94VyEySh1uU4d5T5g7JmefB4hRsg5po4o0t6S81j5Q
+	 qpAdoNBrHPTExaevR07jE3TN57wVCvVlAj40pZatldg5DinTltLhIOSO8PwY4QLe0zrZA
+	 4YXVxIxD+PI+1bGjuKlVqw4Ta11sQS5RxDT3niWPxsgzTFrgvSS3CLAIoS7Ei7wnvqlXc
+	 66x6vl3zKjTaFQUUq1AaUbHXdyJDXlEH7k11xfEbR5Gcgg6A4ByQL7cuabxCqSj7lLHT1
+	 aitAfQqN/CSk0JFsb5VZNBUOXYM2eobKU+zHZeALTTwBjOpDsEm5yLDL6ix9M31T5WA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ieee.org;
+	spf=pass smtp.mailfrom=ieee.org;
+	dkim=pass header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b=cC0xUjHB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.52
+Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABF20606A31F
-	for <selinux@vger.kernel.org>; Mon,  7 Dec 2026 05:34:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABF20606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA3D3606A31D
+	for <selinux@vger.kernel.org>; Mon,  7 Dec 2026 06:09:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA3D3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ieee.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ieee.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=Q5GUUuM8;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=fRDfcwfb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796621661;
-	bh=LKH56ZnV5smkvD2RJSzJbz6hpHLGYroSEjTLucKKSUM=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=Q5GUUuM8LXmA6yte8nNJa5l8RWLQyXxTaRmFS+/2o3sSSJAKWugnEZ54r3cCcKt7/
-	 QevicT+2fPcoKnkR/y67POu3Ur67CM6fDU5ROgYyPlqP1OdsefNEuROBOCE368GrKi
-	 0HsTVPGvxja0JtG/HTb3txndRvCfuNzAy/DHUFT6Nven/RVg+sO3ndyP1uMcjIml77
-	 hFqX2SR22QLCRlex1RQqYdiCz2CTVswO34+nRvCxKMTcBUZq6RhFFQaywDSxMHKHBa
-	 HcW8qj5PZCdEx/PzweN6dO06B+iwRK8RTqGpqMQW+J1ADFRbhYJ5SpNXkCJWpsBI2m
-	 FGE1xivsUlw5g==
-Received: from kr1-hmac-real-4 ([10.174.201.129])
-  by cvsmtppost104.wmail.worksmobile.com with ESMTP id BSb8-9EOQPW+K7Sedf57SQ
-  for <selinux@vger.kernel.org>;
-  Mon, 07 Dec 2026 05:34:21 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796621661; bh=LKH56ZnV5smkvD2RJSzJbz6hpHLGYroSEjTLucKKSUM=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=fRDfcwfbK8ml6mRVRLrSvYUpOUb11rADKrqusL9WXlF2+wQnbPDGjH9miw8p76KOl
-	 BQRhj0EBEPi2sbaKnLmHhIS2qdkhKm3w9aYdAlI2VcrXvEV98UkY/SuFYXxVd7akkm
-	 jVTGyrC175pwuW3CdNcTqNZRMteDv/XsILeyDs8QI51RmvjSTEn1SrwaaWTxzfggUx
-	 WqGmywsuGe7319dSygWrzAQHyQzOyqAFhx6a822NRXE3FjfSfeVDEwkgJe3KyiE58G
-	 A/g9xxnSOxOTxCtZz+l2qU1rJ8IPBsLQ3fwOV7JrBziO+5Dza0HNfACCF6RQ3vi6U1
-	 CVOZFupA98HUQ==
-X-Session-ID: SynD1LYXQ5m6CbD2p+Vzew
-X-Works-Send-Opt: w/YXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjApYKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: uqb/FxMlFqJZ+HmmFoUl+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp101.wmail.worksmobile.com with ESMTP id SynD1LYXQ5m6CbD2p+Vzew
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Mon, 07 Dec 2026 05:34:20 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Paul Moore <paul@paul-moore.com>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>
-Cc: =?UTF-8?q?Ondrej=20Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
-	sashiko-reviews@lists.linux.dev,
-	selinux@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v6] selinux: validate primary symbol count when loading policy
-Date: Mon,  7 Dec 2026 14:34:20 +0900
-Message-ID: <179658091337.2387411.9246076824763501981@skku.edu>
+	dkim=pass (1024-bit key) header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b=cC0xUjHB
+Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-716c0217635so3054039eaf.0
+        for <selinux@vger.kernel.org>; Sun, 06 Dec 2026 22:09:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796623791; cv=none;
+        d=google.com; s=arc-20260327;
+        b=NEzCq+c8ePN050oMyFiGNph/e5btjmg2Gd9iCEbaSfODJzR7mj6cup76p1+8xwCJJz
+         U2P9tEnCjZurxDcZ+gwKaFkYtymBjcwlLAlFVZOsVxExB43ILFafMIz9bdD6VHy8Vwl3
+         EmuM5qKkttgy87umGqm93VXFz9I1bnRfoWM+HbKw2Pj1wyEcJNzzfkhQbJGhi4xNC94T
+         Lvb/im+r85pO1okibWiHYcZEQa77ys47i8pGKgaguQCXVFuh7hJLUmZuDxQePDlkW4BZ
+         GDYLbHxavnTZSeujiFhC50Ct1NNQZVCjzlEfxxzj92B7GmZ+nXkS6F/1v7Mmb5xFtBmU
+         Yi+A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=YBtEXTa5guEF6uPGo8AjDizqKX1TawyEoS+bDYECzT4=;
+        fh=nOcPTm+jzSpUJDDJhvsoEQt/GcMQFmPB1BDsWNtwPZ8=;
+        b=DogLBH+DDAhojMFupBwsyLYcYDsQgGmUqvQ+CZQcIyQSVtFH3cAr/f4hVWrM3nfURE
+         6N2FPPgYcyc5c8vbzb2VTT7R2KCsrKKjP6EsOsWdEDe9apV1YP3EUP5DbMGJ+osE6aSb
+         SqRdcjjESW3DcxLkzmojf1v7U0v0jyH5L5P1ddr7nP1qHdvUgEFbzDgDKhzGR7KvlksP
+         yjGBH42m5dedE0q5YfL2ZSI3/JyN8xp3wHAV8WfYHQDPGwzcD4OPcDlllSetG6/qUtU7
+         Mp0IBJ7sm4+2aKIaqYeyVZyFkFnJo5XtEKOSWHqw9w8DaFYr866IOMXAUiI+Pj8gQsl4
+         pKcQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ieee.org; s=google; t=1796623791; x=1797228591; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=YBtEXTa5guEF6uPGo8AjDizqKX1TawyEoS+bDYECzT4=;
+        b=cC0xUjHBxa1vXXH+uLoUpSy//Uk3eqx623oWK1rvxLhTb6xj8od4Dg/Q6m7n3EaB/z
+         v699qBvpOFBYYP3PzY6gLabsITE/h3UsZ8giLEKKxoS8/WO1GVgmrIVsLci8sDeREaIF
+         B9LbimbXT5Ok3drJmxhXXoggfxKtNwEHiBgMA=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796623791; x=1797228591;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YBtEXTa5guEF6uPGo8AjDizqKX1TawyEoS+bDYECzT4=;
+        b=cRPDnEFEcnfo195cyz1rbj1cpV3BiD3+soZrf3ahJiouObXlhHrXrDFRwQDpaesMpg
+         DSOgPuIN3CUXdUlAfCTSPks5h/AMXEkDfXbOqY+wFvCd+Eqrv052nAP+HEyptxnsNArs
+         DEAxLZgidrCcW3Hcqbu4HpUzptdW6pNDRzQxkzPd7WuNuR36lf32mQqvEl4vsJfpU8Mm
+         89I8gFr9WAylosyaktbBVfO1/s9pEqReLl7iz4hfa4zE4PREvIn+TLYQcGkpLpDfbr9i
+         3akFBcaqthch42ujZPq+e6VK4p78VAhRMgP8PJnglp81b4tl8su2+knm7Bc9eDzYu8ly
+         7XLw==
+X-Gm-Message-State: APuU4Z9fDbMferaN0m+A8mGreazWWU4OmEPFIMWeObj3w4bcSIXOuA0G
+	xdJcC5edTnJf9z7L0Tk24InIYjfPrRHDtxvYQTKWQqHFMVIOS1nmN192f4pzNcO2o8ysK89PYV7
+	YjO7yPrlbwfelr2aUCJxiCDKZgsmWIh4Gs6QG9Os3
+X-Gm-Gg: AZFdTZd0J0pw1ltrxx9dP3VfiC3ctbmYkousgeJLzHrFqZyThOn8RiJjPbiJmnJIxuU
+	LC/rGDbwkoAEBSBp5hCV+dKPfgyQoqRJ8gSgjbN6Qsh7unDfWW/S9HFYImGk4byMtXLHyX2wfnv
+	4JYKca9Su6i+M5TJ0uYpDsjzEVCeCp/Mfcp4wjRACw7mPk65CotYgr5cnFh80mDHGvZqFcz5E+t
+	ZYUS+KAta6XlEvH79HQJGF9JmbdO7dhdk07xyK8Xq6CmcWj1rsjBa/8CC0z2kGDS63TFxv/v0AI
+	qrUqjChnuw1uHpV9ClBvn+qlnVGqTkpSHjA6X2pNgx/4+eXmSeG97f0xpJGnxnVCwl1kmkjoCrO
+	5qPE3+78ibVSRmMYFJbWGru+EWodBKs0cLYy58JG1V+QIw+JYMzUM3tVUdT3qPLrNCYbVog==
+X-Received: by 2002:a05:6820:1a08:b0:703:ad5d:e673 with SMTP id
+ 006d021491bc7-71bdf6a588cmr8697913eaf.30.1796623790766; Sun, 06 Dec 2026
+ 22:09:50 -0800 (PST)
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -88,226 +100,101 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <CABqaJzoaJMVNNg+BdKrg0O8NUDsRy2R=YGotTG6c1zHO4ySMNA@mail.gmail.com>
+ <CAEjxPJ6v+zSKsPYg4zdb0sY1UTT50Dj2QzXmXpX2KprG9k+n_g@mail.gmail.com> <CABqaJzrWvv2k8Uyy8_c8Fc-9dkDegmerJ28nLp2YqLJDoEzLkg@mail.gmail.com>
+In-Reply-To: <CABqaJzrWvv2k8Uyy8_c8Fc-9dkDegmerJ28nLp2YqLJDoEzLkg@mail.gmail.com>
+From: Daniel Tesfaye <dl@ieee.org>
+Date: Mon, 7 Dec 2026 14:09:42 +0800
+X-Gm-Features: Aa3M54p6bEN2skanTU3qQZYlM6XdcRJitZKFyQLb6QN1Y27nRYYqPKMXs7k9Qkg
+Message-ID: <CABqaJzr3FYC5=JwVftAioh5VEfHEF2xec8iwD5GKAMSekO6fPA@mail.gmail.com>
+Subject: Re: libsepol: sepol_node_set_con() crashes on an unset context
+To: Stephen Smalley <stephen.smalley.work@gmail.com>
+Cc: selinux@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-policydb_read() trusts each symbol table's primary count independently
-of its serialized entries. A malformed policy can therefore request
-oversized policy index arrays and trigger allocator warnings.
+Hi Stephen,
+I hope you're well.
+I really appreciate the quick reply.
 
-Bound each count by the remaining policy size where the format guarantees
-at least a u32 of serialized data for every primary value. Exempt the type
-table before POLICYDB_VERSION_AVTAB because type attributes contribute to
-nprim but only version 20 and later serialize a type-attribute bitmap for
-every value. Exempt the role table at every version because role attributes
-contribute to nprim but are never serialized in kernel policies.
+I am terribly sorry for the late reply - this somehow got left in my inbox.
 
-Since class values are represented by u16, also reject a class primary
-count above U16_MAX before it reaches the later GFP_ATOMIC class-array
-allocation.
+Yes I agree with your assessment per security file you sent.
 
-The input-size bound can still permit large arrays when the policy contains
-padding. Allocate the bounded policy index arrays with kvzalloc and
-__GFP_NOWARN, allowing an unreasonable request to fail quietly without
-requiring physically contiguous memory. Keep role_val_to_struct on kzalloc
-because role counts cannot be bounded by the policy size; this preserves
-the existing KMALLOC_MAX_SIZE ceiling for the two role index arrays.
+We would appreciate if you could handle this - we just ask you to
+confirm for now that this bug is new/and will be handled as it is part
+of our fuzzing research.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
----
-Changes in v6:
-- Keep role_val_to_struct on kzalloc so an unbounded role count fails
-  before the two role index arrays can consume gigabytes. This addresses
-  the Sashiko AI review:
-  https://lore.kernel.org/all/sashiko-outbox-252154@kernel.org/
+Thank you,
+Best
+Daniel
 
-Changes in v5:
-- Set rc to -EINVAL before rejecting an oversized class count. This
-  addresses the Sashiko AI review:
-  https://lore.kernel.org/all/sashiko-outbox-250600@kernel.org/
 
-Changes in v4:
-- Keep the type-table gate at POLICYDB_VERSION_AVTAB per Stephen
-  Smalley's correction:
-  https://lore.kernel.org/all/CAEjxPJ7m4bFz3rFzixntHU2ZXMLApU3rYrUbPebFu9jQc5sR7w@mail.gmail.com/
-- Exclude role counts from the size bound after Stephen pointed out a
-  valid small v35 policy with two concrete roles and 1024 role attributes.
-- Cap the primary class count at U16_MAX. This addresses the Sashiko AI
-  review Stephen pointed to:
-  https://lore.kernel.org/all/sashiko-outbox-249131@kernel.org/
 
-Changes in v3:
-- Preserve valid v15-v19 policies whose type attributes are counted but not
-  serialized (Sashiko review).
-- Use non-contiguous, warning-suppressed allocations for policy index arrays
-  that a padded image can still make large (Sashiko review).
-- Rebase onto selinux next.
+Best regards,
+Daniel Tesfaye
 
-Changes in v2:
-- Bound nprim by the remaining policy image instead of comparing it with
-  nel, as suggested by the Sashiko review.
-- Loaded versions 15, 20, 23, 24, 30, and 35 generated by both checkpolicy
-  and secilc, as requested by Stephen Smalley.
-
-v5: https://lore.kernel.org/all/179643369147.1996725.5532974391711154788@skku.edu/
-v4: https://lore.kernel.org/all/179641334208.1696188.13639506462697032325@skku.edu/
-v3: https://lore.kernel.org/all/179633283854.20472.2166041983398323812@skku.edu/
-v2: https://lore.kernel.org/all/179632334562.3849443.7476539692307740906@skku.edu/
-v1: https://lore.kernel.org/all/179621430413.2669974.16944159499886043558@skku.edu/
-
-The issue was found by an LLM-guided test generator that we are
-developing as a research prototype.
-
-The patch was tested in KVM with valid v15, v23, and v35 policies, the
-v35 role-attribute case, the original malformed policy, and an unbounded
-role count. The unbounded role count fails without allocating the two
-gigabyte-sized role index arrays.
-
-A reproducer is available on request.
-
- security/selinux/ss/conditional.c | 16 ++++++------
- security/selinux/ss/policydb.c    | 42 +++++++++++++++++++++++--------
- 2 files changed, 41 insertions(+), 17 deletions(-)
-
-diff --git a/security/selinux/ss/conditional.c b/security/selinux/ss/conditional.c
-index b517e31959f5..3cff01927016 100644
---- a/security/selinux/ss/conditional.c
-+++ b/security/selinux/ss/conditional.c
-@@ -158,16 +158,17 @@ static void cond_list_destroy(struct policydb *p)
- 
- void cond_policydb_destroy(struct policydb *p)
- {
--	kfree(p->bool_val_to_struct);
-+	kvfree(p->bool_val_to_struct);
- 	avtab_destroy(&p->te_cond_avtab);
- 	cond_list_destroy(p);
- }
- 
- int cond_init_bool_indexes(struct policydb *p)
- {
--	kfree(p->bool_val_to_struct);
--	p->bool_val_to_struct = kzalloc_objs(*p->bool_val_to_struct,
--					     p->p_bools.nprim);
-+	kvfree(p->bool_val_to_struct);
-+	p->bool_val_to_struct = kvzalloc_objs(*p->bool_val_to_struct,
-+					      p->p_bools.nprim,
-+					      GFP_KERNEL | __GFP_NOWARN);
- 	if (!p->bool_val_to_struct)
- 		return -ENOMEM;
- 
-@@ -722,15 +723,16 @@ static int duplicate_policydb_bools(struct policydb *newdb,
- 	struct cond_bool_datum **cond_bool_array;
- 	int rc;
- 
--	cond_bool_array = kzalloc_objs(*orig->bool_val_to_struct,
--				       orig->p_bools.nprim);
-+	cond_bool_array = kvzalloc_objs(*orig->bool_val_to_struct,
-+					orig->p_bools.nprim,
-+					GFP_KERNEL | __GFP_NOWARN);
- 	if (!cond_bool_array)
- 		return -ENOMEM;
- 
- 	rc = hashtab_duplicate(&newdb->p_bools.table, &orig->p_bools.table,
- 			       cond_bools_copy, cond_bools_destroy, NULL);
- 	if (rc) {
--		kfree(cond_bool_array);
-+		kvfree(cond_bool_array);
- 		return -ENOMEM;
- 	}
- 
-diff --git a/security/selinux/ss/policydb.c b/security/selinux/ss/policydb.c
-index 1849505e97f8..66c0040059ad 100644
---- a/security/selinux/ss/policydb.c
-+++ b/security/selinux/ss/policydb.c
-@@ -831,23 +831,27 @@ static int policydb_index(struct policydb *p)
- 
- 	symtab_hash_eval(p->symtab);
- 
--	p->class_val_to_struct = kzalloc_objs(*p->class_val_to_struct,
--					      p->p_classes.nprim);
-+	p->class_val_to_struct = kvzalloc_objs(*p->class_val_to_struct,
-+					       p->p_classes.nprim,
-+					       GFP_KERNEL | __GFP_NOWARN);
- 	if (!p->class_val_to_struct)
- 		return -ENOMEM;
- 
- 	p->role_val_to_struct = kzalloc_objs(*p->role_val_to_struct,
--					     p->p_roles.nprim);
-+					     p->p_roles.nprim,
-+					     GFP_KERNEL | __GFP_NOWARN);
- 	if (!p->role_val_to_struct)
- 		return -ENOMEM;
- 
--	p->user_val_to_struct = kzalloc_objs(*p->user_val_to_struct,
--					     p->p_users.nprim);
-+	p->user_val_to_struct = kvzalloc_objs(*p->user_val_to_struct,
-+					      p->p_users.nprim,
-+					      GFP_KERNEL | __GFP_NOWARN);
- 	if (!p->user_val_to_struct)
- 		return -ENOMEM;
- 
- 	p->type_val_to_struct = kvzalloc_objs(*p->type_val_to_struct,
--					      p->p_types.nprim);
-+					      p->p_types.nprim,
-+					      GFP_KERNEL | __GFP_NOWARN);
- 	if (!p->type_val_to_struct)
- 		return -ENOMEM;
- 
-@@ -862,7 +866,8 @@ static int policydb_index(struct policydb *p)
- 
- 	for (i = 0; i < SYM_NUM; i++) {
- 		p->sym_val_to_name[i] = kvcalloc(p->symtab[i].nprim,
--						 sizeof(char *), GFP_KERNEL);
-+						 sizeof(char *),
-+						 GFP_KERNEL | __GFP_NOWARN);
- 		if (!p->sym_val_to_name[i])
- 			return -ENOMEM;
- 
-@@ -943,9 +948,9 @@ void policydb_destroy(struct policydb *p)
- 	for (i = 0; i < SYM_NUM; i++)
- 		kvfree(p->sym_val_to_name[i]);
- 
--	kfree(p->class_val_to_struct);
-+	kvfree(p->class_val_to_struct);
- 	kfree(p->role_val_to_struct);
--	kfree(p->user_val_to_struct);
-+	kvfree(p->user_val_to_struct);
- 	kvfree(p->type_val_to_struct);
- 	kvfree(p->level_val_to_struct);
- 
-@@ -3016,6 +3021,22 @@ int policydb_read(struct policydb *p, struct policy_file *fp)
- 			goto bad;
- 		nprim = le32_to_cpu(buf[0]);
- 		nel = le32_to_cpu(buf[1]);
-+		if (i == SYM_CLASSES && nprim > U16_MAX) {
-+			pr_err("SELinux:  class table has an invalid primary symbol count %u\n",
-+			       nprim);
-+			rc = -EINVAL;
-+			goto bad;
-+		}
-+		if (i != SYM_ROLES &&
-+		    (i != SYM_TYPES ||
-+		     p->policyvers >= POLICYDB_VERSION_AVTAB)) {
-+			rc = size_check(sizeof(u32), nprim, fp);
-+			if (rc) {
-+				pr_err("SELinux:  symbol table %u has an invalid primary symbol count %u\n",
-+				       i, nprim);
-+				goto bad;
-+			}
-+		}
- 
- 		/* every read_f() implementation reads at least 128 bytes
- 		 * for any valid entry
-@@ -3185,7 +3206,8 @@ int policydb_read(struct policydb *p, struct policy_file *fp)
- 
- 	rc = -ENOMEM;
- 	p->type_attr_map_array = kvzalloc_objs(*p->type_attr_map_array,
--					       p->p_types.nprim);
-+					       p->p_types.nprim,
-+					       GFP_KERNEL | __GFP_NOWARN);
- 	if (!p->type_attr_map_array)
- 		goto bad;
- 
--- 
-2.43.0
-
+>
+> On Mon, 30 Nov 2026 at 23:51, Stephen Smalley <stephen.smalley.work@gmail=
+.com> wrote:
+>>
+>> On Sun, Nov 29, 2026 at 8:45=E2=80=AFPM Daniel Tesfaye <dl@ieee.org> wro=
+te:
+>> >
+>> > Hi,
+>> > We're reporting a bug we've found.
+>> >
+>> > sepol_node_set_con() crashes when the context attached to a freshly
+>> > created node record still has unset user, role, and type fields. The
+>> > sequence is public API. The process dies in sepol_context_clone().
+>> >
+>> > Reproduction:
+>> >
+>> >     sepol_handle_t *h =3D sepol_handle_create();
+>> >     sepol_node_t *n; sepol_context_t *c;
+>> >     sepol_node_create(h, &n);
+>> >     sepol_context_create(h, &c);
+>> >     sepol_node_set_con(h, n, c);    /* dies here */
+>> >
+>> >     ASan:
+>> >     SEGV, READ at 0x0
+>> >     #1 strdup (interceptor)
+>> >     #2 sepol_context_clone  (libsepol)
+>> >     #3 sepol_node_set_con   (libsepol)
+>> >
+>> > Root cause
+>> >
+>> > sepol_context_create() leaves user, role, and type NULL.
+>> > sepol_context_clone(), returns early only when the context pointer
+>> > itself is NULL, then calls strdup() on those three fields with no
+>> > check. mls is the field that is checked. sepol_node_set_con() clones
+>> > the context it is given, so the call above reaches strdup(NULL).
+>> >
+>> > sepol_context_clone() already returns when the context pointer is
+>> > null. This context is non-null. Its user, role, and type strings are
+>> > null.
+>> >
+>> > Observed with
+>> >
+>> > An ASan build of libsepol. The same three strdup() calls are in
+>> > current context_record.c on main.
+>> >
+>> > Expected
+>> >
+>> > sepol_context_clone(), or sepol_node_set_con(), should return an error
+>> > for a context whose user, role, or type is unset. The headers do not
+>> > say the caller must populate those fields first.
+>>
+>> Thanks for the report. selinux/main is currently frozen for the 3.12
+>> release except for medium or higher security fixes or medium or higher
+>> bug fixes for bugs introduced after 3.10.
+>> I don't think this qualifies so I will hold off on resolving this
+>> until after 3.12 is released later this week.
+>> If you disagree, let me know, but see our SECURITY.md file and
+>> https://github.com/anthropics/oss-scanner/blob/main/projects/selinux/thr=
+eat_model.md
+>> for how we categorize security bugs.
+>> Would you like to submit a patch fixing this yourself, or do you just
+>> want us to handle it?
+>> If the former, please see CONTRIBUTING.md and submit patches via git sen=
+d-email.
