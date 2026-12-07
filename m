@@ -1,100 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796663728;
-	b=PLhGg2BrApLc9DMFHqsnkFePmUQhzoszmaHzmY6CP6dyj/tuHKhW+isOKBJ5/xJ0eVAQ
-	 wg7H+Y6lgQW5mHHa45RzdMiStQBcY8dhFBCwjLvDYY/zxMuEFhOnytjSDsW95xtDWVPw3
-	 Dd3p1ZPNlwOV0toi7Pwdwl1jGVI4km2Vn3D1JiO3E86VYseiuAzcEL7YL+JU7ixRGnBfs
-	 P0O/9mxIYZJYiLA4lar67GsSD1qyR50mjpKOATs3002IDz424OQkuEl+vK8d5VaOXukSr
-	 0d3BXCwhEmOJDiWXxjaQmiCUwrKdEaWQcMVLetAvvntD+xXCGkus1/Pa+ykhFP6rv3A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663728;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=FYeOGHUpfJ+6pxFCG/9uMTXTRL6SNO0z8XEwPRRRC0M=;
-	b=HM7Y1pADypvt3Uq7/T29K7ENku0cosGT8uIiGTakm/5AoqqWdpdYWsg44DkMe4vZQ6LB
-	 f6Rv4/HMYIpjlJj3KXgYCdAdYxAz1h6ygN7V/9cUFJDvtClt9bvfsFqUP8RtDpJmVw0Uf
-	 RzsnscQpH/786oLy4g+6D2nKiY6z38sZp6ZVMJiqabO5Fczh4ZXuvKp2ABDI4gwTRf9EI
-	 LoF7kX1TlMSlnjszr12hVGObPEynbJBiLx98WfHmQUH2vud1A6yV/Nt5NYmmnrj2W5hkq
-	 Wf/UQifxzNF1QdogokLWVaZgHWl2KzJFBoQIiUEgKz/qT+l+UbD/s3JFl8u5pZi27Kg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A10hYoqS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
-Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com [74.125.224.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796663882;
+	b=YhJyIhWpVX7BXFVfGD7v/H2Ljzg5yH7HMGSfIVdKz8RqKfYRYgigsm58YkSMDgdO3v2m
+	 78okE/l3AfeJmjGsaRuWieukc1Bw+ZEkg6K/0lCir67Tu9Y9E1LausEp2/4MLeiX9eKrB
+	 bRiXdNFx2ZhulKJFqXuenOhuUSAZ55MHETp1JiED6q/gTgvQpgnzBvC9wjHxs+zVj0rvU
+	 CALsf/boZGt4dEjLry8IY6YlFDAn+Bc/o56L8TcK03ph5n+fKSsoab16nvS29DbjSgUYy
+	 jGNjxfTJNLK/XkgMY5JHj4rWBv2qaH8BTdZToLS6OYf6fTUZb01jYjy5ii8LseCfXNQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663882;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=YfCICO018/nlr9m8MlNnsRrPWZhS6mUwdRsalSTGHEE=;
+	b=fEjesoyUevYDK95ASPBsTkDM64NnVs4Ia0k4az8vqouK6+YRIa2RvWBU7o3uXuc3pRW8
+	 AHD3HfZtjvOo8/1xcYLKW0mHgKso+xH/YTduFDhrTUNf7tSXloiT7FNouXp91pbJJ2lxA
+	 GoSKTgGpDl+rLUSaV8wI4tMYVDPRkSux4fwQ1aGn+uaiZTKJgmJZYHhspf9g6SgLjIVC0
+	 ahjCKOpyqLlHCMkQeRjvvrYKF1wqpt6JCLEkX2Bh+r2qQQuu280QNB6G/2QeARTtdO+om
+	 cKuOJz4YY5fLf36w8yA5Qpt9mmtaNy+GsWgsgJs/DHWJSltpY/DvT16j/VhywGC+7JA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GO8G+zwT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64107606A31D
-	for <selinux@vger.kernel.org>; Mon,  7 Dec 2026 17:15:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64107606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AEE6606A31D;
+	Mon,  7 Dec 2026 17:18:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A10hYoqS
-Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-67be9601f31so2797388d50.3
-        for <selinux@vger.kernel.org>; Mon, 07 Dec 2026 09:15:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796663727; cv=none;
-        d=google.com; s=arc-20260327;
-        b=e6RLixzGuB9gj00CQxSG/GIcmDcOnGL+uinDo0wbSuNABvBCWj2zS7ANHrWGqn3uLR
-         ox6cWNq5elJaJr6qNMVxW+HDaQ1k7Mf+ur5e2kz9gEHQtn6UMIhAESV083Yzf97HS3XA
-         B9Ha1pe1GwRBZFVTy84yvkyarzXUd9SmhxvROLfmpTbiu73RsIjBIyxFxy0IRW86kKbg
-         87swi1wRZ+9l/JAYcBtxMPVePq3d9PZkuI3fMmG+VnSxAdKjGA8AsyDVPmE4sqKoAnpJ
-         5UFBYY3k3dah6v0qyleF+QuhE4HxSXePn3AmMa2Iw9cSQyRQcKYBqE90lIEy+geEhcqg
-         FLow==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=FYeOGHUpfJ+6pxFCG/9uMTXTRL6SNO0z8XEwPRRRC0M=;
-        fh=XCM8fo7IfM89sTn06SjGxcUqBXOhXzH4qY9c7awlrP0=;
-        b=QXGJsPN9zyPGEgkEXoykeTXkI//Ux3I1W0XYsDVGzHGi4FonDib44sTKS5n3OH2i11
-         LuwaAIXdwdb0+V2kvXT2TA9+0VU796Q/dODqlbNyy6+wTAY7XrOgivJVPs/igl5ed+um
-         ImLshyQKVOYl4CELvFLozlZOLS47lUNt1d5dYcg+qJI/nD3FAf1vLJuTxQ0s/48bRJwm
-         Ec9SQ9jSHUtGBJtpyAq40GBTx/r1m+QWYVe7xnc3BtaT/h0nYndhIbcIq5UJxtcTx4qu
-         JmdJFjzUR/1auqiRd5oP5AWFsG5b9xVuIhYH+faABI86f8xF9QAYkdvCVlnrrwHsCMqh
-         R/zQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796663727; x=1797268527; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FYeOGHUpfJ+6pxFCG/9uMTXTRL6SNO0z8XEwPRRRC0M=;
-        b=A10hYoqSqrPB4Vw9gPYuE6ar2e6AdcjC6QcB6aQZBqO4AQZw/JFzJS9auCGP4zPDaU
-         XbLTt06B7keR5hBTFTr8wn2zkgwjhiaBj85232FkSNdKn8kmWQbRpGnwwBkwGguTF3gk
-         jwx/grOaXFHrtuG8lg2BgRofk8chptSgJi4wZdQ2tTzAJLViiv7dxF1sE3CDxqDOpnPV
-         DWj4c5LBhD3c7zL0Hgm0xRbiJC+/DuLlcZRG/eRLAxNUqWUxBQTP0j/rUfcoPJ0Yzcaf
-         TLKB/bmtVp6GEGv6dchYPqwrV/27kV1yU1adqaKhoERSKHscdTkVeHOY/2sSiGau1W02
-         1d/g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796663727; x=1797268527;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FYeOGHUpfJ+6pxFCG/9uMTXTRL6SNO0z8XEwPRRRC0M=;
-        b=VwtNkDAZwyiQLc+q3FjBbT8EGxyiy6IFWi9f57qyGSCxecTAX/amfj10HP2ZnoCNXG
-         9Gb8kkoSGFjsAbZhvYdIaAzN+ncvn0psvDk367T5sBBaRMHA0kRCGlkK9pV0HNNoVZq6
-         o0zw/ENW9WDvsKmm/mRM4d/THkUds2WcxIKy+lA+I8KG5WhhTAB6rGLtvy479rOS7WGQ
-         UTrf/3sw+X7CvX2uaAt59ZzWiqIxGCPBLZlBDQNRKoJQTK0gPMg90FH5k1ttthbZq3C/
-         a3E9Mo+pxvvRLTH0jiPRyoQ2kakJrXRT9y9Q9k7M0nRJepbEqxFXulsEdguB8Hzkj1zz
-         103Q==
-X-Gm-Message-State: AB4q+uHGwHd5n7FMKs8q2RCCX+bZgsQ/Ouvyrn3MUJdt1FP08tQdIuv+
-	o68bNAaRAXEFz29rWYQUIm22pagIooD9TWYbWxSkMbo/Uq0MwkgUDIODb6cdsC0iRJv0sJQEY3G
-	CZV5qfR5XRq4pVulPwKcUlKdLoVkCHTCcqrZD
-X-Gm-Gg: AZFdTZfcXiZglyOwCP6IpQodJ+42l7taD49GhRERcJBRl0ekSLTv/8Kl+zo1oBWsM2g
-	l4NDA44ZY+uN2OaDRQzRh8EYjVMDmiznQWB3VpdsDsogcEN77Z5EYOgKqMVvFdVAn3kp/bRTXZM
-	OHs/VYH+LU8uHZ1hcIyA3tzFjKcGKwhujx7fQ3Wfn7Wr/xZBieiJOBSNC2jvqy6NznuE+ICiGBW
-	C0i8BFA6PIyizESHziAK8W7MN1G1xJAfKBhRdnqyk5FxRde2UMs2omPXovUFcVGXPX/hI5lIo5+
-	SScKt2YFQxUJQxAlUNO5qRNoXk2C6Yklw6cAZNjddpSMSd/jaNn6TjNIymZW/QbmiIORK7dlCQT
-	/Z42bFhi0Tac+BlMkatGpPSXSwCPnu/IYdYAxVGwklLdzPCnCLO+7V2KJh+2nNTYzq44O0+6Xry
-	XUpv6qveWLDGpFNWnDKFHxF23NJaU2FCQZuW6L3G3MdNeXEcjCCIX6OZHVyw==
-X-Received: by 2002:a05:690e:4885:20b0:67d:e36c:6bee with SMTP id
- 956f58d0204a3-67f6ecabd7dmr2472219d50.51.1796663727439; Mon, 07 Dec 2026
- 09:15:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GO8G+zwT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 621C81F00936;
+	Mon,  7 Dec 2026 17:18:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796663881;
+	bh=YfCICO018/nlr9m8MlNnsRrPWZhS6mUwdRsalSTGHEE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=GO8G+zwT4fxZA8pBP7NDALiFmSjb9Zg65KE0rpI7KLxjbjRrKolzBiDSUvWGL1s0p
+	 k/NOfAaTbEiX+vCDDs5je8zlJ6CuxLYW1vTH1jIhgCKSDeM6hmS6HsgFaNSL2SrFT8
+	 Ws6W2rGBVZQ1VsR6t8a6qknyc4L80Us5Tgl7SMOKvEOqU8MUqjqOQZVZy5TlE/VdPt
+	 WbX/IySRpKQszIoX82I3DusXbkTw5gKNfiCq4oSoIZWI2UW8Nk9ACC8E8LJbGliebm
+	 lY/xOx1G3gt26cfGMKAwmtFxGWjoe7RrQfSX4cRwoiexqHVZR9XSPiKYtqDWzWWV3u
+	 Tx/HN9LdZfNZA==
+Message-ID: <sashiko-outbox-254578@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 05/20] digest_cache: Create digest caches
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Roberto Sassu" <roberto.sassu@huaweicloud.com>
+Cc: linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org, selinux@vger.kernel.org, bpf@vger.kernel.org, "Petr
+ Pavlu" <petr.pavlu@suse.com>
+In-Reply-To: <20261207145329.405000-3-roberto.sassu@huaweicloud.com>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-3-roberto.sassu@huaweicloud.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 17:18:01 +0000
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -103,50 +61,79 @@ List-Subscribe: <mailto:selinux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <CAEjxPJ7zg-CAV1Q8SDc28jqfD1EwbF7qH97BY1MH8AycL-m-KA@mail.gmail.com>
- <20261204222139.1488541-1-vmojzis@redhat.com> <20261204222139.1488541-2-vmojzis@redhat.com>
-In-Reply-To: <20261204222139.1488541-2-vmojzis@redhat.com>
-From: Stephen Smalley <stephen.smalley.work@gmail.com>
-Date: Mon, 7 Dec 2026 12:15:16 -0500
-X-Gm-Features: Aa3M54oEPAFU1Cu9LYjkwIjpOB5vJ7NynQw0Xi8_kUT-yYf-jf5N3sf9j0TcqA0
-Message-ID: <CAEjxPJ4Vu1TwUcfYjV-WDJLasbO71k8LQ3y=0aStNohGV+xOaA@mail.gmail.com>
-Subject: Re: [PATCH 1/3] libsepol: resolve type aliases by their last
- declaring block
-To: Vit Mojzis <vmojzis@redhat.com>
-Cc: selinux@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 4, 2026 at 5:22=E2=80=AFPM Vit Mojzis <vmojzis@redhat.com> wrot=
-e:
->
-> is_id_enabled() checks the enabled block's declared bitmap to decide
-> whether a type is available.  That works for types and attributes, which
-> may be declared more than once and are made available by any enabled
-> declaring block.
->
-> An alias is different: it cannot be declared more than once, not even
-> with --multiple-decls, and its declaring block is kept at the end of the
-> scope list.  The only bit the current alias lookup finds in the declared
-> bitmap belongs to the primary type, set by add_aliases_to_type() when it
-> passes the primary's value to declare_symbol().  That records the
-> typealias statement as a declaration of its primary, which is wrong: it
-> lets a block satisfy its own requirement on the primary type even though
-> no enabled block declares it.
->
-> Resolve aliases by checking the last block in the scope list, the
-> pre-5db3451844f4 behavior still used for classes, bools, sensitivities,
-> and categories.  Also stop recording aliases in the declared bitmap in
-> declare_symbol(), so a typealias statement no longer masquerades as a
-> declaration of the aliased symbol.  symtab_insert() keeps the declaring
-> block behind the blocks that require it, so the last-block rule holds for
-> the required-before-declared case.
->
-> Fixes: 5db3451844f4 ("libsepol: check all declaring blocks when enabling =
-types")
-> Signed-off-by: Vit Mojzis <vmojzis@redhat.com>
-> Co-authored-by: DeepSeek V4.1 Flash
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] digest_cache: path lookups use current_cred() instead of
+  digest_cache_cred
+- [Medium] digest_cache: global rwsem and false sharing in
+  digest_cache_new()
+--
 
-See the alternative patch series from the oss-scanner-provided bug
-fixes related to this bug.
+commit 95757e6b265b0b4d9321c4bd75dd2bc111d433ad
+Author: Roberto Sassu <roberto.sassu@huawei.com>
+
+digest_cache: Create digest caches
+
+This commit introduces digest_cache_new(), digest_cache_create(),
+digest_cache_get(), and digest_cache_get_from_serial() to locate, create,
+and index digest caches from the configured default path and optional
+trusted.digest_cache.list xattr.
+
+> diff --git a/fs/digest_cache/new.c b/fs/digest_cache/new.c
+> new file mode 100644
+> index 0000000000000..ca71ab948a156
+> --- /dev/null
+> +++ b/fs/digest_cache/new.c
+> @@ -0,0 +1,104 @@
+[ ... ]
+> +struct digest_cache *digest_cache_new(struct file *file_user)
+> +{
+[ ... ]
+> +	/* All the changes must be done under down_write() for consistency. */
+> +	down_read(&digest_cache_change_sem);
+> +	def_path_str =3D kstrdup(digest_cache_def_path_str, GFP_KERNEL);
+> +	seq_num =3D atomic64_read(&digest_cache_seq_num);
+> +	up_read(&digest_cache_change_sem);
+
+[Severity: Medium]
+Can taking the global digest_cache_change_sem across kstrdup() here
+become a scalability bottleneck?
+
+Every cold-inode lookup or miss calls digest_cache_new(), doing two global
+atomic operations on digest_cache_change_sem and holding the read lock
+across a sleeping GFP_KERNEL allocation.  Under memory pressure, direct
+reclaim in kstrdup() stalls down_write() and blocks new readers.
+
+In fs/digest_cache/main.c, digest_cache_change_sem also sits in .bss
+alongside digest_cache_serials and digest_cache_seq_num without cacheline
+isolation.  Dirtying the rwsem in digest_cache_new() therefore bounces the
+cacheline used by lockless lookups in digest_cache_get_from_serial().
+
+Publishing the path string and sequence number together in an
+RCU-protected immutable struct would avoid both the global rwsem and the
+allocation under lock.
+
+> +
+> +	if (!def_path_str)
+> +		return NULL;
+> +
+> +	scoped_with_init_fs()
+> +		ret =3D kern_path(def_path_str, 0, &default_path);
+
+[Severity: Medium]
+Should kern_path() here and lookup_one_positive_unlocked() in
+digest_cache_get_path() run under scoped_with_creds(digest_cache_cred)
+instead of current_cred()?
+
+Both helpers call inode_permission() with MAY_EXEC, checking DAC and LSM
+permissions against the calling task's credentials.  On a root-owned 0700
+directory, or under an enforcing LSM policy where confined domains lack
+search access, lookup fails with -EACCES before reusing an existing cache.
+
+Wrapping these lookups with scoped_with_creds(digest_cache_cred) would
+align path resolution with digest_cache_cred-based file opens.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207144609.4014=
+39-1-roberto.sassu@huaweicloud.com?part=3D5
