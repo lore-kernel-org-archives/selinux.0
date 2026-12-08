@@ -1,98 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796758787;
-	b=YSU9ZidAzIIaFrcYtDW7BGCOirapKTieYfj1hY6cqA/TQkuqkHPXqVwK4Snnt8L55uSj
-	 /INTEuIlmBU/8C8DQp12eGf8SZJkKFco9NZewMaRouHD0O30wH6hMmYoQWzQk7SSGDv6L
-	 XoCEJ9kVa13Q2I8xQUcilq6iPXBJkAItLwtpUzrMb3BglBbpo0tDXsvSEIZcxQDTqWkYC
-	 Y0SyMfOCqeHjHlXdrm7/YZshPaAlcgLVkVaS2aOVYTgFfzA7AkXUhFj1yO3vTgACXPdAX
-	 zEqfJNTYm2/1AWZMM6v1exx5Jt+gZ/ZndMcwmRVAQJ4wIJYveGfxgCgcSleiszWAVRQ==
+	t=1796762040;
+	b=tmmcFDlsAmP1auJEoYRXUZdKCaeQR+B9bhMDNBNE7dGczBigOaGM59I8lVVMsPCnXrYK
+	 KBCCxOudDzyTbZ7uG/Lm0QurAXPkD/By2bkGkvAv7wNfimOP5taaBySHsYzVqE7MI+eo3
+	 7cJ+NTs6SsMO9nNMf8GAbB2nl9hYm4+SZgWtFJDgiCzFkfN0wktxpentj3HqS0IONP7kR
+	 ilLNEZZWeYQ1Hoegiqf7nKIb1R3Y4wf24T4491ynnl/ske7MxZkmYPyOGGtIiLf171XM7
+	 ZgthWCY9QG8MyPzTowUIJbwgZ6S1yVpL7DTIghQ/AEklFEAarGASUee6Cldc9Ms8D+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796758787;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796762040;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=lzz2lDTolcTbsXLGWq0iReRsNx07fK09TToCrSyTZj8=;
-	b=vIDQpBP+GnUPvRwILtXVDjaH3wWKrQszirnT5EXzOxv6wmV76mB6oZA5+Im/aENwPlZl
-	 RFwVe6A94aXOM0bMdUI7kwFSS+G8JWDWhv7z59LNDqXX+ZTR2JC5BLlOXIMA53co3qeGc
-	 exfcUB0BlFZgtzGVzuSnLJrVWuW1yZqDXhh2qln+Z4vm7Wr/zWIXyRrwps1V4iulUcntE
-	 gL4lDcAM4JRmNimZlVGQQJwoNIlHTRzIMQSit9l8w6PT0DoffAnI7MiRh/MwevtyfwgAx
-	 EmbQeMoVPSQi46HbWLSTh+PGKBjZcFMevR17hSMZLflC8q4I7CZ4S4GmcuxX0UgQGgg==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=vk7YdwqO7AB/i5tHQXGOu2H0ff+DYhnErLSqTDGfgYk=;
+	b=Jaaxyh3GJkwvP8aKRFnm2x5CdQRFfkRYlApmOG6vnEotgoX94aynDDc07x95BIRo15Mk
+	 9j4YyKLMtu2+Cwbwrk4bsifOFxZ0JB/Qhr/opHCNyVoAU2Op27jwXMPOyghv6fdbD7oEs
+	 PKUECPWN7ftyZ5R1KSRa3Uu6ZSrXXVmfnwu8cNDibpog/3fNjPnS2gzorr8+brlpY/DQ5
+	 t95SwgYbn31PqgXIq77cq/jBwAUxyCgPtfL66dg8wluiSxUC54q+0ffObAWNGycb/RXhv
+	 03459vuY+UYsOyqTOw3VbUFAGFmdFqQgvOFFYyZmTKFEtXUS6Ypc5AbEBP38oVeSuAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LJJzYYAJ;
-	arc=none smtp.remote-ip=209.85.160.172
-Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kqldiPim;
+	arc=none smtp.remote-ip=209.85.222.170
+Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52F7F606A32F
-	for <selinux@vger.kernel.org>; Tue,  8 Dec 2026 19:39:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52F7F606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBEA2606A32D
+	for <selinux@vger.kernel.org>; Tue,  8 Dec 2026 20:33:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBEA2606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LJJzYYAJ
-Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-55d3563e50eso1829361cf.0
-        for <selinux@vger.kernel.org>; Tue, 08 Dec 2026 11:39:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kqldiPim
+Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-9496317b730so29724285a.1
+        for <selinux@vger.kernel.org>; Tue, 08 Dec 2026 12:33:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796758786; x=1797363586; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lzz2lDTolcTbsXLGWq0iReRsNx07fK09TToCrSyTZj8=;
-        b=LJJzYYAJQWfWT1iet6SebzzkMiBMvkV2zi5i8hhPaAQPsy0U6EVbU5l+HnUkuT7p6K
-         4LwPjbXUcVFYrR5ov/d+MymclzWNcKLii0eJ3lEArzMrmtVFzvgPtX7nBoPzSIVJV6RE
-         kX2YOaUDi6rifhyrYg/s5SwRo8wqsjNbEYWNUv8MHjonBMSWJfaD6xiO83V3pX+Dw50x
-         /j1H6lDlKJBbiqK5NwvDtRsm7mSDN4oN8o2hOvG6wqM1JeH8lqltv1s0R4C7rQwJuQG4
-         u5xPxGlesfmUKceMyebFgelaFPRJlJI6OcF03tczuy8GPZUVELrlhr3ZYsgg0W93ydqp
-         CuKA==
+        d=gmail.com; s=20260707; t=1796762039; x=1797366839; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vk7YdwqO7AB/i5tHQXGOu2H0ff+DYhnErLSqTDGfgYk=;
+        b=kqldiPimA65NH3KXrblW/011Xj8ZgWT1mTYqc8QI4BNi26P4T7ShqnUEjP5Gq8BXxw
+         x5fsc/gbLDBsKdptsTWoG/HEC5YoQZ2oXXNWtmihBpwFkltG0dBs1J1RHU/yc9OX+9lZ
+         yCi4oJjDZG2G20gI/iyBDSq7RcroMLQMnflzppM4xvji5rleQwQJ4rZUZrM2gdTWujfB
+         86NN67vt/GAAcdL93byeW1/WDYwowXNOV5kwGlvrs8wg9hJPrTYZWoaTdtGn0uJmtvKw
+         bDUPIWEBKarwISbiele/403a1Qpnsuu/6oFC8etdg8CC8nVvJ3xLCVHPXn22swncYywz
+         PszA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796758786; x=1797363586;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lzz2lDTolcTbsXLGWq0iReRsNx07fK09TToCrSyTZj8=;
-        b=jwR6i8MZqB/vuZdCjTZRLY/9TvYYJdqHw5HzsmPDOatGz07kgWAbKfGjYLdalc8cie
-         OC03hOxI3FPyBY0IgBR5yfuD+zrzs4vwUSLDduG47BQnZSZvh9Ws1TG/YTNvJyMceD/8
-         vQg4I/Rc4Fee1OtSPz8t9flCCOGJLePRn9PGizt0V2cGecB4ftxlBeRHcH2hOPM+yUes
-         PpdaYQ2ilKWyu3u+9+kJTkkx4ML8IEKhE300vGf7YlKA5GRsWLCWQD+N088mqr78U1Bq
-         k6BkrhjusQN42SAwmaKg7T2mv0g+KRHOhKWxacaSST3zQBVvQnt8/C55n8HwyP/zL5lm
-         R2xQ==
-X-Gm-Message-State: APuU4Z8at3piStmHQVgwHLDdZ5SRBajT8mBmSJMPZ1PMBXDh9W2oJnic
-	c9kLpEfM9oTlGbcUyBLl614Mx2OVhE9Z6B5ytJg9WPUAslQPneGVD6lzHV/Xn4fL
-X-Gm-Gg: AZFdTZfVa6t7ZTktVkdrV7y3r5wq2+PN+g3YFbJS4lVdFtdCB1ngdLgKqtP8jHmTmlM
-	aI+URRSjl4JNGigNMXZ2M42qIbVoTOBfB8sEGB6lr2XCJTgIA1wajIz21snXGOoZUogQPnXP/M0
-	3m2WjQZrZPWTILYLKEOKT+/k9WMH0YQ6JkGaHUpNSmzHxz8WhQfXLnkHSJr+F3VxknQcyXwecq5
-	BgaQQTVWjTQmB4BCARWfXJqE15mp/tx53RPHFM9qRk+aZRn+mMtdTA7LJBZwnNwKTfV95T0LuYO
-	RQEyCNJX84iOHrNglGSNOjiNMS+2YQD6SVGETK++7IiZsnxJ9+fYeQ0qFTBmga3ex3vrBEkSjKE
-	rl6RVXYrgxash232XdG8NrIt+btE9/8RQ3Am0nRP++sG2iaOfRm9p+EVn1t5pAF49igqpNso8Zk
-	UJzZM0/Pz2o+TLhHeTj7925Q5w1wytbrSERWj5Ldf43Bv2FazzBn7Pt0GTzzhZ2PVH+0V1/7oYM
-	cNNsMM0R9gkv6YTgIIRpTY/9UbTylBzLxURyLuZMumsYNeIa8kKa9FupsUmzmxIitqJTS39LWf0
-	y8MVASDAAtBQfuegkyuP/ne/Fcojke2hDjiCGUwfQDNNlogNqpHuSOBQYeyOhGyUSYGTYHVstqJ
-	L1lbSix4jxgcUK7I8t2aUc3X4/bQqNLvYLIISIqv+eey/Ph5d7fU7M0c4Rl5UK7d9LPiizhaHtm
-	CdC/okYTqoNXyZacqFUFRIRJiio3Dq6/tU/FZTiT7+eMN8CA==
-X-Received: by 2002:a05:622a:1b13:b0:55d:3721:8733 with SMTP id d75a77b69052e-55e7da3a7b9mr1400611cf.33.1796758786213;
-        Tue, 08 Dec 2026 11:39:46 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796762039; x=1797366839;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vk7YdwqO7AB/i5tHQXGOu2H0ff+DYhnErLSqTDGfgYk=;
+        b=BP+HtcH8wkynt3Ts17TVXVpVZuaSqBy9/ZucTSSAAHf81tQ4qk85kxAIi9JgGjvpTj
+         hg1wm+opBQ5ZWxIMUTgd8q8mNSwWmuB7rhKSyFxtwGj0bbo7zPFnoQsGEZlggQv27Yrw
+         bXMtH1n5l8Sz8MVw2NtZ6JQE+0zK2jrgvPs+dws5FwI2D4M7oaLLit0zMhv3mBxrko1o
+         oVIwVzsoMJhxqFSGlN0uQdFqUDpKlctkllTEBS07leJAw2lOYqayofUU2iluXHUpvGKX
+         QniO+E+mEx+gg5UsHNI5m/fARKGMIoKO6oU1A2Lu5svOSuh/h/Zdx2jPruQpxc4hXXOI
+         aicg==
+X-Gm-Message-State: APuU4Z+HNn7QDG/YYlOyCtx0oEB7WA4qv3K6/K1UPUy7H5Yk+2nqrZgU
+	Ci9UD+xdvzZV13e2JPB3Z65HxL5KcXyHmAgiGh8jputeB/GHp1OkOdObpsPAaM04
+X-Gm-Gg: AZFdTZdKYJ6cF7w8rO+r5vQZGPDAIy4T2B/3d4oRBPrvki//TMFHF/zmikFDZeETxq/
+	xApe9oc+hlxsfoBkvvDbaAlxLjjKSmxjstv5Xc+BMNfFBMG4va58/7GG3/l95ehODOc5n0wvBw0
+	Tv5WNExAr6XfO8+4Lp6nBAubUWigYO8qlNTGq8Da8nkcep/D3Gy5qRnt2PfQ5vagy6PpGv/zxb+
+	hue9Ag8seXXomhIipk7BsWnsHJV3JIwMJa5Kvb5JAXmcFI52eGx4YBLxB/Ggy0kkIllrW+h6gTr
+	AU64uzEpn21PNzbFYNH775uB33c7hvoGnjkrPl/IvOZPaCCt8WDj9hAfK2bPaYtrG670qqO1Ots
+	b2M4xOCZk13x/AEwK5ZXgORYkFYqN5EbasKuEkIp2dpw3IOeSnumUlVyBwdsJzutCLB9g/KMsM+
+	7OTlWuQkXRxQqYfP8VjbLvzG3nOU36U7uPDEFODaCTJaSj/JAINYVt/GSSQjkG4wd73pDeupup7
+	i74hbPL1UmpmepgEQUxqFa/gkztCq2ecHodWNkZE1rekSt26nng9jmLymY8Idod1FxWitrtCMoP
+	F9mZS0NQyxrpUDb9IPB+BzRQhrtZhSBYjQx764oJf0/TG6sE76ENPXBzX6F3C42QcYyE9a0te8+
+	wQoel7EzC5nqYDlSHBX5AXAq7dyaKzBmH8aKcatSGf2wypwb0HCOLCuYW++wW9aemFx6TCsJNfq
+	lotc7g0e44DL0OmIdqtsKdirwXHWbwatthz8DR+ZI/69Addw==
+X-Received: by 2002:a05:620a:6c88:b0:949:a7d0:9fbd with SMTP id af79cd13be357-94ac2d4d08cmr143857385a.41.1796762038490;
+        Tue, 08 Dec 2026 12:33:58 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c230ea4sm4013931cf.2.2026.12.08.11.39.45
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac4466312sm11185185a.36.2026.12.08.12.33.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 11:39:45 -0800 (PST)
+        Tue, 08 Dec 2026 12:33:58 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
-Cc: plautrba@redhat.com,
+Cc: paul@paul-moore.com,
 	omosnacek@gmail.com,
-	jason@perfinion.com,
-	jwcart2@gmail.com,
-	cahu@suse.de,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 4/4] sepolicy: render file-context template fields in one pass
-Date: Tue,  8 Dec 2026 14:39:29 -0500
-Message-ID: <20261208193930.31603-4-stephen.smalley.work@gmail.com>
+Subject: [PATCH v2] selinux: do not include the creator sid as part of the superblock context comparison
+Date: Tue,  8 Dec 2026 15:33:08 -0500
+Message-ID: <20261208203307.32374-2-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261208193930.31603-1-stephen.smalley.work@gmail.com>
-References: <20261208193930.31603-1-stephen.smalley.work@gmail.com>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -104,65 +97,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Substitute the module name and escaped pathname only in the template.
-Keep the resulting fields intact for each kind of file-context rule.
+commit 5473a722f782 ("selinux: add support for BPF token access control")
+introduced a superblock creator_sid field for use in BPF token access
+controls based on the mounter of bpffs. This change added a comparison
+of the creator_sid to selinux_cmp_sb_context() when comparing the
+security options for two superblocks. However, this breaks mount(2)
+with EBUSY when mounters in differing security contexts mount the same
+superblock, as is the case for NFS submounts and exercised in the
+selinux-testsuite. Remove this comparison; the superblocks need not be
+identical in creator_sid, only in their security options.
 
-Reference: ANT-2026-U5WOFLW7
+Fixes: 5473a722f782 ("selinux: add support for BPF token access control")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- python/sepolicy/sepolicy/generate.py | 23 ++++++++++++-----------
- 1 file changed, 12 insertions(+), 11 deletions(-)
+v2 drops the RFC and fixes the description to avoid a spurious
+checkpatch.pl warning.
 
-diff --git a/python/sepolicy/sepolicy/generate.py b/python/sepolicy/sepolicy/generate.py
-index f3606a14..4a4faac8 100644
---- a/python/sepolicy/sepolicy/generate.py
-+++ b/python/sepolicy/sepolicy/generate.py
-@@ -1087,20 +1087,23 @@ allow %s_t %s_t:%s_socket name_%s;
-         return newte
- 
-     def generate_fc(self):
-+        def render(template, path):
-+            pattern = re.escape(path)
-+            return re.sub(r"TEMPLATETYPE|FILENAME|EXECUTABLE",
-+                          lambda m: self.name if m[0] == "TEMPLATETYPE" else pattern,
-+                          template)
-+
-         newfc = ""
-         fclist = []
-         for i in self.files.keys():
-             if os.path.exists(i) and stat.S_ISSOCK(os.stat(i)[stat.ST_MODE]):
--                t1 = re.sub("TEMPLATETYPE", self.name, self.files[i][2].fc_sock_file)
-+                template = self.files[i][2].fc_sock_file
-             else:
--                t1 = re.sub("TEMPLATETYPE", self.name, self.files[i][2].fc_file)
--            t2 = t1.replace("FILENAME", re.escape(i))
--            fclist.append(re.sub("FILETYPE", self.files[i][0], t2))
-+                template = self.files[i][2].fc_file
-+            fclist.append(render(template, i))
- 
-         for i in self.dirs.keys():
--            t1 = re.sub("TEMPLATETYPE", self.name, self.dirs[i][2].fc_dir)
--            t2 = t1.replace("FILENAME", re.escape(i))
--            fclist.append(re.sub("FILETYPE", self.dirs[i][0], t2))
-+            fclist.append(render(self.dirs[i][2].fc_dir, i))
- 
-         if self.type in USERS + [SANDBOX]:
-             if len(fclist) == 0:
-@@ -1110,12 +1113,10 @@ allow %s_t %s_t:%s_socket name_%s;
-             raise ValueError(_("You must enter the executable path for your confined process"))
- 
-         if self.program:
--            t1 = executable.fc_program.replace("EXECUTABLE", re.escape(self.program))
--            fclist.append(re.sub("TEMPLATETYPE", self.name, t1))
-+            fclist.append(render(executable.fc_program, self.program))
- 
-         if self.initscript != "":
--            t1 = executable.fc_initscript.replace("EXECUTABLE", re.escape(self.initscript))
--            fclist.append(re.sub("TEMPLATETYPE", self.name, t1))
-+            fclist.append(render(executable.fc_initscript, self.initscript))
- 
-         fclist.sort()
-         newfc = "\n".join(fclist)
+ security/selinux/hooks.c | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+index 7b1a0d9f8257..dd381cd7ab22 100644
+--- a/security/selinux/hooks.c
++++ b/security/selinux/hooks.c
+@@ -923,8 +923,6 @@ static int selinux_cmp_sb_context(const struct super_block *oldsb,
+ 		if (oldroot->sid != newroot->sid)
+ 			goto mismatch;
+ 	}
+-	if (old->creator_sid != new->creator_sid)
+-		goto mismatch;
+ 	return 0;
+ mismatch:
+ 	pr_warn("SELinux: mount invalid.  Same superblock, "
 -- 
 2.56.1
 
