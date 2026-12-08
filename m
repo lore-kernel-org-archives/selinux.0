@@ -1,100 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796737845;
-	b=Rg/quxaOa8JAgAE3C0LclmNrRYdGWqB9rcbhRskTuqteeWabJk86kMVkxDiXSF6bK+20
-	 IJy1osBcLX7PnG3rY5SG1Svc7rJX3CPR6b6IYdUwo6bZp2BBcKcbdDe4IF3w4R+vslWL5
-	 BWgtLEZJ8AGmhsdWZ6Qdmxejd8R3ExnsTcntxUTE5O9rUaTq+/ob2lIMPqOWX332u9R0S
-	 jlxH+uMSq8vqlmhZa7UptRR7MUlTknGVVcpbzGY4mNAXE11VHKf9XEZk0CgprH9zTmXns
-	 Fl6uFhWeK0lIfq7npC7Sj+1eXuoNAoYSZ0pmuaLbCuWOXzh7kODDDEyQ3xWKyPq2dJw==
+	t=1796738269;
+	b=Z2itJcB2EUKUSWcGHZhJZe0MUXUQuXe5NIsskLhYryGaW4MLfVBjHRGlN6IH2BXL9+1m
+	 Eo05+ikWrQQoi4jSYHQh1n4rAZIWkDVoHmhDeXLkuDOd+bcVfKVye++xz7fLZ0B5U38oz
+	 /FkOb/41sOvkHxEdDnbY+0cVkh1UiSxnkCMCPHjMuyuJ9gYkKW4m2eC8eh6Yl27H65ICs
+	 sitTwLeur8yOXx/nGDYfiRDfcUiDLTdFK2MN3keoV/NBsMhg3unql9P8gQLNdsaS6pgM+
+	 3TymMX/2issg5BbiW9kwxzY2N+IahXR7XoCq3LdfLrHIqqliM4NqhZJc4Fl7AUJFIHw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796737845;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738269;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ByPuCkNEH9pMS69xCQ2BYo5FeH6kQfdHrgU7CF2svWE=;
-	b=EtsnvPjDVCf8QXYL9huzZrQg9gXOA8TVurbL7m0CV6djCYtC4XFJ/xsLgqKzgVRwZBhD
-	 bxjmG/fiCw7gmwjRTP35M47TpIvtBzCOSMXP/NR6biuU3Js12KwLdfTGO8fpHrSfXOt8K
-	 fQZKrCpyx/2i3jFTeuBIFmCDmnEl3s9oCqfhPnPLjy8uoQ7er/BgDI0CjdKBJnEKF6Fu6
-	 3P4gDvy8jqILEfx7VxM1rAJ+outt1Di6DRXm4dmlrKoSEXxhWaBsuFK21HzpeJoZhIxqz
-	 qvIT5IarDpZo4SZ0Qior4q21xBqrnhGNil87jWiqrBcGCb2QV/AxTkwUix6oZAUowsg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=32dNuEggNxpVHQRU5tF8AjwkPE4CuYSbVaW4ZgOZNOc=;
+	b=ecaSuzcLvbUI2mZSDczAPVoaofxY8DN9rcqLWwjHqKGUpmn5yppmc7zNyMHHXNJHzIFb
+	 LZx7gi+GZjcQ6aGPxPijrhc+K8titlt+e4zyb3UwXBs6m1QAEo6fGuwzTDILYev7RxiAN
+	 8GtBOZCNlWm6ii3fhH0nRY8tuPnk6yHQ+Z54p9D9/ub6nsmbdGCbqPgFGUaAJkQj9ap8A
+	 XN8heyllFDNbquKxz7JXLjtsMAWVP5M0r3suEwPpt7ujWgQ2J5oGEIyiiP98IlFpWJJZ8
+	 4pNbsuiR5aSxOlrS8+6FyvAAVWyKlbLHMeiARpMZZiUjs3j26hsQV9SHpF8k1vf2cbg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rSby0veQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
-Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com [74.125.224.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ftel1GeG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
+Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B89DE606A31D
-	for <selinux@vger.kernel.org>; Tue,  8 Dec 2026 13:50:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B89DE606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E73B1606A32D
+	for <selinux@vger.kernel.org>; Tue,  8 Dec 2026 13:57:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E73B1606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rSby0veQ
-Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-67db1f6f50eso4528203d50.0
-        for <selinux@vger.kernel.org>; Tue, 08 Dec 2026 05:50:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796737844; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ftel1GeG
+Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-67583c777abso1164001d50.1
+        for <selinux@vger.kernel.org>; Tue, 08 Dec 2026 05:57:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796738268; cv=none;
         d=google.com; s=arc-20260327;
-        b=U/Mvqr8icB8AdzFZ3p03rA72zHo/QCCymMBygW4BkOuvGzLBDLCi7UzPMJUoYiAyB7
-         xOpEhnWBHl63M18O/dxoaPDOo4eE7NLVsbWK019u434lxMlZRp6twoAHZ+dvPOyPyg0F
-         +WA8MG2oIlO7K9iGtjGTz1ffcIkV/JKWe6T0l2b9SAqdLwy3NF8X20HYGdBU2Ja47uIy
-         rcJa13kuCvfmDZ3c/Mk6VkvQNc8NDauelxWWO5kBl0QBZIKIz6k0+rNfxkIcUhb6kcVq
-         ga74ANrYbzNhgI8O4vMKSIKFoSiYXub+nK39e9TEOvoNyApc12SY5FbKY6itd8ISTzdn
-         d9cw==
+        b=QdaeKbsja8mA1k6BdCrpL4hRNF14Y8KOJZUm4UGLtn7l5Eo2sbGBbo4C3iF03IO91K
+         KDn2FlITJaKWnr1kU18V3/dA0IucpIlt/3NRo1LXdUpo+XwLiDZbw4sthy/5uE7y0lH0
+         hCB56zOwyGA9AkoiTIssQ6EwxJvANsmpfE52UPC0lF4awOZFw5jhtOkatQc7NJcHINtn
+         mciMh8Sa/Qc9XIY39aexASKe0iIqcm4036GGXuaRk0CnurEtisUZWJ6ZiF5LfosLyham
+         0W1deWo2oLO4EtISEhY7fyuJaqbumcn220j2tP5T8SXgy92PFKcrrf8I9Pguuua2Ujga
+         qIQw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=ByPuCkNEH9pMS69xCQ2BYo5FeH6kQfdHrgU7CF2svWE=;
-        fh=XCM8fo7IfM89sTn06SjGxcUqBXOhXzH4qY9c7awlrP0=;
-        b=IaLe7LcwWiRe6amUmnpAu2sqV+yyjpUUFV/PDNKZfA5KNz6Ma501T3No8AyXkYzO0D
-         /UJ8ol0J1pAZR+GnXv25R+1fQhtIaY0LTebOKVKBkcRmqsgDME1j6rZeResxgr52NCQx
-         9dTeN51QVQKOjT+Motk7oSQwqlox0kft14xYxO2AZy+fSVlwg73hooWSG7+qimJesQCU
-         1W/M59KTa5AGBL6BxwYgiKYHqnWuDElekWaaoKZyTffTB76dSDwp81VOa18Brr1iwcue
-         fQ+ANpND+VKR1A4C+yNw1cZjRTLLePbUQjGGcn2tFf/gYJya8c0vfEhKntM8hs3NknXx
-         HnUw==;
+        bh=32dNuEggNxpVHQRU5tF8AjwkPE4CuYSbVaW4ZgOZNOc=;
+        fh=cWGZODDy4vWf7n+e/DJRcZBXVVgRYMS8z0C+8Kqi+c0=;
+        b=EirOGgXXALeFbxqdybrTEt7LLZultNbwK7vdciz9DhU60Ov+xz9EayNnJuz4vBYX+F
+         ru8fpPTHqz8/qJcGO+EMi+ncdOQknuwvT2edCl/5QJHWw7lAVp/neVH/X+5lzX0c7U8G
+         QCUk42Wg3domMiwFuLB1V13mnPfSkyp5GzurjEN9CwmnfDF6YqROhO7qdX6z23nup6Qv
+         cCSw2cuDsCZf96XNGlTr7VgL8wseYEQ6sQp6SHf+SQmx3MPpo7McnKr3IBb3PkNkwrWn
+         ntJG+xU8jC0gNUxFAijeSxGLstTI7l30sBjSsHAVugTWo+ybdfja322lT0zrszfSrM3y
+         BjkQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796737844; x=1797342644; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796738268; x=1797343068; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=ByPuCkNEH9pMS69xCQ2BYo5FeH6kQfdHrgU7CF2svWE=;
-        b=rSby0veQLxoPX1mT4i1V579ICb9OtMJ6P2H/3ESd2zx+2oT2lgRrC/uZmP1/e9CuT8
-         KKcz8QJ+x/lKze9nSXhMUo5QTUgnqlA7gpL87uwY4oKvdwufCPS6l8LyGpuxSwrewxQQ
-         El+p9XmOrlgDEa61RvYOuRVSPU45T5BZ3z54zxgpMzYdRdPRB/RrmNWAnshg9LuIbVhv
-         DWAhJq8qUKbnVrPADkG4rjQ2tn7o/a1+3kiUuXMHeazg+1LNGpazM9sSslNikme7wHsS
-         5g3422QpxGzbD04Tahx724n7QTBRRMgwaGqnJyVIQiLakvEcs7iEUUXa2DXMeWj3bj6J
-         v1zA==
+        bh=32dNuEggNxpVHQRU5tF8AjwkPE4CuYSbVaW4ZgOZNOc=;
+        b=ftel1GeGm3KcTaHy+HUx8yj+CIyXTLZV1I7mBm1RBhZSaZN3Cpad/ig5E8i89qgEMh
+         Lbl5Vknf1Qz6/yf9IIpxgf1+UBsqXRJ0tBYtE82T/EwChuEJfs80wZBwGfUa1T1F7rpf
+         6mbzjz0c79DsSeXpeKYQHRFO5NQwm8bHvMPOMZ+kAKW0ccjHzKBNMUrMp82karj526Fw
+         xLddqKlIO6VYIK7RKp1Nl3PWqUf5uk9aK0AYDlq4TIYrOno++K/nEqqaojzET52G78at
+         cHJ+ExSf2k33n8GLv2NMekgRlSKLpCoVsee3hWAsgOhrE5+ZYBXTeDi9Rt6dK8ryrYCd
+         d7Nw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796737844; x=1797342644;
+        d=1e100.net; s=20260707; t=1796738268; x=1797343068;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ByPuCkNEH9pMS69xCQ2BYo5FeH6kQfdHrgU7CF2svWE=;
-        b=sdKyvHthoJsBGlOXyj9gjg93rGwaIxRYEIBorjsEqoNKyyFkkfnC4H/2SSIGimTo7V
-         ouJBpUG6+793orvSGjxrEnypmzj0SpCfY9KU5Tdq5TistHncCm79n+cKVXeRcsoQbWN+
-         oeQKeU2y7zBLAmiKW258LDpdSMww140nNZLf014Rozx8/Qk7iY9NaZiZ1pata20WseeV
-         O1TqX4MYusAiJizi88/p8O08xfOq4dpHyHcL2NFIMUVOPMUasn9Ki2agjS9M/192Btep
-         +UdjHg9l4uJVu2pTYRJa86NCcv5bl9CmjfE/8g3OF2ropdxRS1J3OiINJwpLJIPAS+Sj
-         UEYQ==
-X-Gm-Message-State: AB4q+uHlwj6zPpFqDbFZtPy3ThtMiTwvLRTwjBEQwjE/EKwQoL1NP3JL
-	8fvCE3QIY0pfGWKU+kGb5MqUgDYRpmpENIQsjJpPZN5iLMFL02G0WoIY3dPvTCs5N1mXOH5qz3u
-	dND3vPtQxMmZ1EubHdrNDI7QVQeApE7HG5nq4Lwk=
-X-Gm-Gg: AZFdTZfh5H6xDEyWxa2dAkSp/7DlbYDNqjq49Hd6np1zcFtvG3eLLy0qERSpt1iOtms
-	4oy2vavoqWzOigSwbomdahweIdDs3I3Ci8/QL7d9jdKw+zYWh9biJrxP44pNVQZuiYqaBMZiiro
-	qsJLzScc0NvXLnz9vcxGRV55cHxzyRO/L4CCEuwmla5BJJjUSKk60Vlq2WjeCHRkJhxmnIzy33y
-	Qmr8HEiso+UlrEZYh2PHfhoJpbiSTBCBpkT6O9o24Tr63hrZ2kRubLdYVrsftVnN8Sq84ElUkNM
-	Ihud1QrTITvjcODm5XV0c2PbJXuklSlHAJS+0zoyfHOwWVltqDFrYhof+gSKfu4ZRJru/MUcnvD
-	uyd29pp7AZfhCV61dk37EUxjFvZw5GQwO81a+TTw6Xx5NcES99IJKO1D6qmHtdjSz6qwdUV+f6b
-	MNu+kCAVxgBFBqVZT8ywS73V27xuE9RlWtNQAol0wnKWqzGv396jt7NvCpHw==
-X-Received: by 2002:a05:690e:43cf:b0:67d:b1bf:c425 with SMTP id
- 956f58d0204a3-67f72479e17mr3942700d50.96.1796737843570; Tue, 08 Dec 2026
- 05:50:43 -0800 (PST)
+        bh=32dNuEggNxpVHQRU5tF8AjwkPE4CuYSbVaW4ZgOZNOc=;
+        b=CC4nWYpKo07tzh2cnxP1L0ydoEHF3DwgK9axlKaIF6bgMdoJntgkeX/M/Jz1IYREtm
+         BWKYHdLQRqoEueq/v3FppcInT18SVHN+zAKK47xB92td6g5dXdMYj2aSaM2KpcZ5UCBG
+         Bt4uVCU+MC4gHPN+EPl5XZy7lKaYZRUO3uvth0H64SMwjSAW8yfiDnAulTg1G7seQ5BH
+         keg6c7cSsjUp+lrVjivOQd5l2ETDeKpGTNqoOECOPh03BtzWLmfdgIDoUGF7mxUjg3nr
+         mkL5Xmb97pfbaAnf5gGa7yLp8fdY1DzGVzm9PLIwsaj2f/8hvMBW9Pe7Tq43l9z4f5Ni
+         zrig==
+X-Forwarded-Encrypted: i=1; AL+hErFpUyNxHwKoA5ZXf9KhhJhqYk4J7v8NWfOKhYZm9bs722q/sLSTuBOI7hkJx02lTOOBAmizGzpn@vger.kernel.org
+X-Gm-Message-State: AB4q+uFZLJcCcfRCMSmZORAUBan3JVXiPbxlLhChLlqxXLnIW8xgUsZZ
+	7HnxlIm69K5ExnKl/Kpaylwgn2W5I0FOLeYlsXRaGPuezTXbVykte0o6K/z7UmHTWIfwJ0qIdMc
+	8y71A7rCSpwiJpqy/gCp5z22pOlWYpAY=
+X-Gm-Gg: AZFdTZfiEjcDTUd+WkNFsqxXwL7wERf+XV+uWjQ8zTap5t2F7BfqJ35+c4GCxdCkZ4b
+	BFvIaKxKiM1y6mea9E0+y/UtzIEE0XRX37VIOX09h4iuptzdMcavd/yipvfu9tme0gy3BVx0uMp
+	mXEMQ01D9IN7aoZPVDXNXMdcIz2BfiYR55STmLIU6gFJodjQPDbQmffVQxnwnO1Y6W68ssMEYS5
+	t8MAan1QfgKdTuILUXzT/RBGD/rLNTLhg1jOW0xIfibveAokhar9i+LJMECWFs74oAnqM6FEc/c
+	qf9YWhTrqIGvhl0EgIPmxRdndCRoDd+t/ZMubqxySh3iqBmeFxG17kaG4kVqrB/EbX6J7rxwFzL
+	PK1g6SXDAniGPS6sTaVw7bO2H4YEodbctrcJ9VMVU1hng3BP8p0LAIQdHJfm5fcKRNxgJtIFTU2
+	7Ap2Q1uUSf8aVBBSBBSeZDEwDaaxlYFs/GQ/isErClFLAqBc+2R5r3WHJegqZfXQDOhvGVgvV2H
+	bsJ3gM=
+X-Received: by 2002:a05:690e:4809:b0:67d:c255:9c0b with SMTP id
+ 956f58d0204a3-680182f3114mr1007024d50.18.1796738267918; Tue, 08 Dec 2026
+ 05:57:47 -0800 (PST)
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -104,66 +106,49 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAEjxPJ7zg-CAV1Q8SDc28jqfD1EwbF7qH97BY1MH8AycL-m-KA@mail.gmail.com>
- <20261204222139.1488541-1-vmojzis@redhat.com> <20261204222139.1488541-2-vmojzis@redhat.com>
- <CAEjxPJ4Vu1TwUcfYjV-WDJLasbO71k8LQ3y=0aStNohGV+xOaA@mail.gmail.com>
-In-Reply-To: <CAEjxPJ4Vu1TwUcfYjV-WDJLasbO71k8LQ3y=0aStNohGV+xOaA@mail.gmail.com>
+References: <179667071635.365795.6134294516477600043@skku.edu>
+In-Reply-To: <179667071635.365795.6134294516477600043@skku.edu>
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
-Date: Tue, 8 Dec 2026 08:50:32 -0500
-X-Gm-Features: Aa3M54oHOWsdnZA2RypBwE6gIPFkSAMW-DdAuOiHgnl6i-U9-ZKu1v0Dt6kQz7s
-Message-ID: <CAEjxPJ4LUMabL=hpR49rdNQL3d3HxdCOKm091haPZdqn-_+PUA@mail.gmail.com>
-Subject: Re: [PATCH 1/3] libsepol: resolve type aliases by their last
- declaring block
-To: Vit Mojzis <vmojzis@redhat.com>
-Cc: selinux@vger.kernel.org
+Date: Tue, 8 Dec 2026 08:57:37 -0500
+X-Gm-Features: Aa3M54q3Jr2sedu7XQQ0x7rTujz_6Tlno5N1YS0m1kd2XAvuQPgIkWGAAmwcj44
+Message-ID: <CAEjxPJ7+-TGqbC_T7WJJ+hEQ8O9UQXBzP2aC=bJLBQ_Aig_mEg@mail.gmail.com>
+Subject: Re: [PATCH v7] selinux: validate primary symbol count when loading policy
+To: Kyuwon Cho <kyuwon.cho@skku.edu>
+Cc: Paul Moore <paul@paul-moore.com>, =?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>, 
+	selinux@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 7, 2026 at 12:15=E2=80=AFPM Stephen Smalley
-<stephen.smalley.work@gmail.com> wrote:
+On Mon, Dec 7, 2026 at 3:49=E2=80=AFPM Kyuwon Cho <kyuwon.cho@skku.edu> wro=
+te:
 >
-> On Fri, Dec 4, 2026 at 5:22=E2=80=AFPM Vit Mojzis <vmojzis@redhat.com> wr=
-ote:
-> >
-> > is_id_enabled() checks the enabled block's declared bitmap to decide
-> > whether a type is available.  That works for types and attributes, whic=
-h
-> > may be declared more than once and are made available by any enabled
-> > declaring block.
-> >
-> > An alias is different: it cannot be declared more than once, not even
-> > with --multiple-decls, and its declaring block is kept at the end of th=
+> policydb_read() trusts each symbol table's primary count independently
+> of its serialized entries. A malformed policy can therefore request
+> oversized policy index arrays and trigger allocator warnings.
+>
+> Bound each count by the remaining policy size where the format guarantees
+> at least a u32 of serialized data for every primary value. Exempt the typ=
 e
-> > scope list.  The only bit the current alias lookup finds in the declare=
-d
-> > bitmap belongs to the primary type, set by add_aliases_to_type() when i=
-t
-> > passes the primary's value to declare_symbol().  That records the
-> > typealias statement as a declaration of its primary, which is wrong: it
-> > lets a block satisfy its own requirement on the primary type even thoug=
-h
-> > no enabled block declares it.
-> >
-> > Resolve aliases by checking the last block in the scope list, the
-> > pre-5db3451844f4 behavior still used for classes, bools, sensitivities,
-> > and categories.  Also stop recording aliases in the declared bitmap in
-> > declare_symbol(), so a typealias statement no longer masquerades as a
-> > declaration of the aliased symbol.  symtab_insert() keeps the declaring
-> > block behind the blocks that require it, so the last-block rule holds f=
-or
-> > the required-before-declared case.
-> >
-> > Fixes: 5db3451844f4 ("libsepol: check all declaring blocks when enablin=
-g types")
-> > Signed-off-by: Vit Mojzis <vmojzis@redhat.com>
-> > Co-authored-by: DeepSeek V4.1 Flash
+> table before POLICYDB_VERSION_AVTAB because type attributes contribute to
+> nprim but only version 20 and later serialize a type-attribute bitmap for
+> every value. Exempt the role table at every version because role attribut=
+es
+> contribute to nprim but are never serialized in kernel policies.
 >
-> See the alternative patch series from the oss-scanner-provided bug
-> fixes related to this bug.
+> Since class values are represented by u16, also reject a class primary
+> count above U16_MAX before it reaches the later GFP_ATOMIC class-array
+> allocation.
+>
+> The input-size bound can still permit large arrays when the policy contai=
+ns
+> padding. Allocate the bounded policy index arrays with kvzalloc and
+> __GFP_NOWARN, allowing an unreasonable request to fail quietly without
+> requiring physically contiguous memory. Keep role_val_to_struct on kzallo=
+c
+> because role counts cannot be bounded by the policy size; this preserves
+> the existing KMALLOC_MAX_SIZE ceiling for the two role index arrays.
+>
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 
-An updated series can be found at:
-https://lore.kernel.org/selinux/20261208133927.5978-1-stephen.smalley.work@=
-gmail.com/T/#t
-
-Let me know if that fixes the problems you are seeing; it appears to
-pass all tests for me.
+Acked-by: Stephen Smalley <stephen.smalley.work@gmail.com>
