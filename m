@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796758181;
-	b=Ct0Myp/Rl71rwXC9YPxrP20MPvbQmvuzwUtEEgS52Ukl9MUmqCiNCPvFLEmmM7isWvi6
-	 KGqornRyvqGRwNfnQ+w4YdSASXaE9pqV/FAGmxS36xKu3KKWLyIFTIAMqBjNjsqS2KrMm
-	 eKUIJFa4yGDPO7A+WUOJPgmB+2292NL7v8tGAuDk+I99AjWmgIaL7BkvQ6syQ9sysZkz3
-	 J85K6q0c+pqAYi4Idw8qMgm/zsGNomDDUt18rCoGqagQJJg9+3f+qENomWhPB8h+sKXbS
-	 gKGbNq0JnIp21CDc/pcDm4rc7TtJ1kGMrWlxqkCs0BNunsqW0rmUTkSFHsaAa+yKrKQ==
+	t=1796758267;
+	b=A3NuoSQlJcSqftWjcbnFvN5YYD8oIxWOq6H0rCLxE2/ismqE+97424IIG3IizKi5eV7M
+	 84yXMlJ0vytDEs2yDggIidypQUtRt4GBiiLJF4SKsvGdNAnjC7/c5joVZQjjxpuNC+ax9
+	 L4K67NQedbLfVYo09pFrjk303u+uHRi5cjSZudMcA/uV0ynCywpFkZ3cJIAhwHokb7m6b
+	 80JkdeIOz1jK77lKz3tPPJ139SGZ9g0MIXXWNiW67Hw9d8HzYBpH7EcgVdaIPI7OpwvWr
+	 1sCkuScG3oCsLZZKK8NZ2+alvsMJzfEYgjl8Ph7+ZFUQuRUFlhv2mHHuYSiAEoVp4fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796758181;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796758267;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=d76f1KjBjjtSNDYV+QaL7jbpXaOY+Gi01X5KTT2ZwWo=;
-	b=gN4m0UsKDSTbHbq0paL8uk37Z8LNhDanweahQnAELz2kuPfkjWc+StCVVchJBBQf52Hb
-	 g4QNjqkrhSfA+0Jk42APz5rXfsoN4TJjne2ze1i7URY0zp5EKyb3FH2WU7Z2rHGuO4cL+
-	 U8DQJAiD3PjRZBjcQT4t0I5piiYlSPpEkZL8/ipkD73Vi7kr0ufl+BaEuzPmeW5YIokpo
-	 RiZAbMKNX/1sFJVhuKQ5w+jLdHfOPphONbsCQAINMgeWpT7qRguTgt7Odrr0kk5Dx3TOE
-	 Ig5DrZ65io5tFfWqTTOd9hAvn7WQOIF4tIRXOjGr9RYY3tzQHxuPJXHb5+/p1V58E/Q==
+	bh=iXT1J7Nv9+YU1HQCgVW5pxDMkoNCZcUsGPJEll7wOxk=;
+	b=DCRLTijPNrPL9lqqgmS+aySa4iHg2c8W9tbRX1wdRjW6EzDDYJzpeNa2xPTab65YsQp8
+	 FNvYCpogDUJ6N6byddzi498tV4ZHgOYECF8fvZqwrNjy2L3/ibXe/wNn9EJ0tvBz1yGBc
+	 aL1bpASgzE8Ll3tMMsRPH+KeV2eSqU7fjlfNNBqQBcAmxSc0Jnd9OpQ8Fs7GLiNHOuxeH
+	 WMBvTmN9ANRteLDmLK+oZ3oAhj8O1FiapDgJEKqclfZMvdL0Ckp7Ze6ZVa6+JdwW7c2yD
+	 N7udIM/ompJCcFfYMYQuFiyDvCnie/ek5eKlOvymxajDTpZjgWTXm1SZ19CORpKDBxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PevsIsZw;
-	arc=none smtp.remote-ip=209.85.160.169
-Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sGpvBoKo;
+	arc=none smtp.remote-ip=209.85.222.172
+Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A90F4606A335
-	for <selinux@vger.kernel.org>; Tue,  8 Dec 2026 19:29:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A90F4606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B9DF606A31D
+	for <selinux@vger.kernel.org>; Tue,  8 Dec 2026 19:31:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B9DF606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PevsIsZw
-Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-5364d86f7f0so1350161cf.1
-        for <selinux@vger.kernel.org>; Tue, 08 Dec 2026 11:29:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sGpvBoKo
+Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-93f2f2edb19so23250785a.0
+        for <selinux@vger.kernel.org>; Tue, 08 Dec 2026 11:31:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796758180; x=1797362980; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796758266; x=1797363066; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=d76f1KjBjjtSNDYV+QaL7jbpXaOY+Gi01X5KTT2ZwWo=;
-        b=PevsIsZwzw5g7/GCoP5dqhDMs9Mb/eaMBFMRi2LJ3+0NnQtkXbEoPCyB8i1EijPjjL
-         TlD8e4ogPNNUxpQx22FQZvCZ0LouUhRwVxG+8FiSLcM/Ox1IhcASTlul2B6eCc76LcQ3
-         pL2lVrDjezU2WgliudBeNaUldUZFYAC+foY3Sd/H1+Bd8aa06Ws6U2OC28KS/hgvqSJx
-         LiYNHT3aMFh3p+f1T9iT+HALfbVdCaAzewIqghTRMoJjr7sWF4fembFNV1mbCmuf/eCb
-         MNrVR6k+kpnnf3NXbsLHX+0FdV7XLaLAUGdIgjObPBuYywmnsKsonj+OnpSIgZST6zOB
-         iqlw==
+        bh=iXT1J7Nv9+YU1HQCgVW5pxDMkoNCZcUsGPJEll7wOxk=;
+        b=sGpvBoKoZAVx2eU0qh1qpxsLy5/Bb1L4WfpgFEPPnN6AU0SHgRohzFLHFu/t6eSU0p
+         hu2g46U9JN11U7Dy/iG8LpIMLerkoD3LQ+T09bSFDyV9mLsSIJWQtFjMRc7A8wyN45Ul
+         nI/OpNhjHpTeMZIBSAbzeALsROa4SnFTTDpkjbbfojd0wiXBk4EEwc4AaTLYMz+QVJ/T
+         44Sdouyt283AD2ppnh52334VWTFGc4CQEOSR7E8PlEzUQyIX7SqOaq9Y8CbaudCBuW0U
+         hmHcdlMQw8xHUE/y+SyAnsAZBdZUyXMnbrF+tSbtE2rXVVDpIe88Nj4zszzEGXMjRZFA
+         ta2w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796758180; x=1797362980;
+        d=1e100.net; s=20260707; t=1796758266; x=1797363066;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=d76f1KjBjjtSNDYV+QaL7jbpXaOY+Gi01X5KTT2ZwWo=;
-        b=gx5E4UjDwOJEXF58MpGi3AtYDXYniUtdwJe6CjGVJRJRtEXN10Kg3VvwNgay4C8Idt
-         quq8ZREY098u0NHWH7F4tEYnhu24/9h9LxHrdLgxtgai0qrXuipK8ezbWU3eoOJm0uyV
-         GIweC/HIyeF8d9W7heY6Q2a/QB8SjnuT+tH5w30esp14fuMKteDjHxs4zrQkR0Z2Uxrk
-         K+ocaIM263KX56ZhKXLoxiV3Gkj36z48g1Xvz27Rxf9dCELY9cjMjgCEG6s+REQ4q5aG
-         7T7BI7bgASB3rk5aGFMvikF8MIBev+u9xml9tQsn0sXXmHD0zW4j7B5q1OBNmue8AGLV
-         ES8A==
-X-Gm-Message-State: APuU4Z9mwatkQeT+B3JxOa2ejL/JCi+VD4LgGXfGvQZvUIjIn/2xFg65
-	QjRw5wY5dSL4ImkLc/1R1V5ZPrToYsYCXi9JG1QZdcskAu/qsPdyy8CLkxQDOcl1
-X-Gm-Gg: AZFdTZcSguizYvYS68jcJkMPiSCLebklDJXs6M/i6o73bLH2TUAafE9bCNQKq0UuIFK
-	/faswLPoRT7xn1agOkP7AHyGpAxLueMExtZyxVgrRjGfrvJ1sUCzcVdj70qPLopF6CZZsS++R2w
-	chAJWDRhr0Hp0JAbuOWJZaY9GMVGqyl6bWlMH6eEKNSOOzuKu578Ii5G6wzJmfUHYQQYlSOPNcJ
-	wnQH61W3uqhMjadz86MY3UoguU0jAiC/xoFOn9Kq2Z17rxE8W+3E4tMJ04UeYoKNTqmJ+jjqqYg
-	rSyKXn//M0UWAgLKnTO0JHpoQs277gDvLwb2IFZdhe1YhY2BH5QuXWNgRASzxF3F7rNPR4BE/Kl
-	hgl/G8aePVKf9a24oMLtnKiozX9NC/qRoG0dbERgmEN2cxd3rkYDqMFc869DG5TKbAqm5094KSx
-	j9flEhNJQxjroLFaAUj3l+9eaIxR2PY/OmssaAJt9wW6APSpe/dGYO75pDRmBO3IPxG7FeYRM/n
-	KW0csgvhAfgtktqAjgV42M9fUcG9PVZUq6xjSipwl5O0VsZXgPRgIktJCh938l4lyo15RvpKL7S
-	fyEc16CCOyZ9hCdDN1/sPLLWpqoAwTsf/xG3cYghMSagO96YWK3OcY4NGS0JRJMkQUejGQjwr4/
-	ThmyXcHoRfpNCHl60BFW8K/eFDgYTYDwJlyrCVG7BFFKCHSutyaE5Xm0UE/Sm7cTKssm/KVOqAF
-	vE/vT8nammvYB5Ee19gSSSsaFxDO3PYGdfokm316xBvTHPGw==
-X-Received: by 2002:a05:622a:1f09:b0:55d:6ac2:ceef with SMTP id d75a77b69052e-55e7d8fc83fmr1822141cf.2.1796758179641;
-        Tue, 08 Dec 2026 11:29:39 -0800 (PST)
+        bh=iXT1J7Nv9+YU1HQCgVW5pxDMkoNCZcUsGPJEll7wOxk=;
+        b=jijCY+Be9XEZKDwKSOhqbJQLtuWprR9XkKHC91nxx38ewM+XAEtjgoFmwy8YxEm6Pc
+         zSSOvb21gZmRVxp6KvuuSVVRqIzH0zpcLqeMQ2XqPWcJ8AEHONE8jAh6+Je/z5mrARfP
+         4UfjpwjwMkSP4m3hvBwL+3pvc5/wrspGz2vGGcLNhgQfWISpyhHGlCuv8JCVOFfszXxh
+         8zLaVvDatE4fRTMF1sSDrJgGlP1TFs1PqXRih6m9oAF6baETUbYrx5apvm5mE360BEBZ
+         IbP3Ksc90DAiaSEIKejO0HSPvc/BrNiJ6BL70Oi3VgAnL2HPlWW35NJDx8E56LB7tE/L
+         E6LQ==
+X-Gm-Message-State: APuU4Z98tf7JZ9bdzZSPXdgAcZbk3OAFNNF6NKn7d6VS6njGtZqbF+nQ
+	p3iTTrcCMyFx9/QpSP/+qRqyD9m0mWkpJq7wHzjlXTylgs1KEyxw7jy80kWp/1bD
+X-Gm-Gg: AZFdTZfdnu+MeGjRFe0aoUjgYAYCqSaHh3EKngkt04BZx+hrLC2ypHmaHcUDyCepqTM
+	xS8sjZWSJ0ar3DyNk5MWMsSjqnWVRSJ+mxRfkU5w/Z/lnZMEu+lI2jsyW+8T73bWwdj3ve1q3vm
+	QGiQ47fT3JA1wPWwDaoqKsrzd9kn5FsMC+Ppmk39nm/Bx8O9/TDillGOBhdkQ8hU6IXoSkeWWCd
+	MpQv/5GPyaIiwXRfHoptx4C648joO/XjU59eqSCJkY6rlJt2yNwmnlVQxcHAeihKGI+X44GKTVF
+	msxGL4ih7IEFR1/ve0OWfrL/HOxqFVPDmmGzqsOTFGvcnBnAy5lrVGS/h5ILRhREgFrp4nkHGka
+	aGrekUohALY067aV/ZpjQTWreS0kqM5sT4DSi2W0E1lsxT862gFQvBNSkcnpNwnHTtweXTGcUqe
+	gJbi5qWU6s+Pr4eFm8T6zzSNsGeFQ51d8ZR2Nh2QbIBo6GmlfdR1ZnfnqrgD0WbAPqGTeU25HBw
+	ImJMAVp1YCwQ/shBur2yonfimWMfATIPQwVdWTQ5r1wOCE1FKolBH2k0osBZ9c/wLj8wAVafo/X
+	afYitPdY0r2zYq1dv8id9SGP70oNlTezpOCCtOlre9Z8t7CD++FAXbEee8Sr9HypqAwOcxL4yYg
+	uDIIlUJACDpdra7PzlO+CHljXfg0NjEYEe2WrfYj1o4GOhsKOql77wUguviSbw0t/6wSgRgVyw0
+	++BVU0zWzAfE0ZRzGWvVYIR+xFjWrFWKN5qP0qydhORl1v5Q==
+X-Received: by 2002:a05:620a:4487:b0:93e:c12c:43fa with SMTP id af79cd13be357-94ac2eb6cd1mr97244285a.71.1796758266202;
+        Tue, 08 Dec 2026 11:31:06 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c4b6f74sm3551681cf.28.2026.12.08.11.29.39
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac43ebe5dsm972485a.7.2026.12.08.11.31.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 11:29:39 -0800 (PST)
+        Tue, 08 Dec 2026 11:31:05 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -85,9 +85,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cahu@suse.de,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH] policycoreutils/setfiles: take names read with -0 -f literally
-Date: Tue,  8 Dec 2026 14:29:23 -0500
-Message-ID: <20261208192924.31206-1-stephen.smalley.work@gmail.com>
+Subject: [PATCH 1/2] newrole: send the failed USER_ROLE_CHANGE audit record before writing the error message to the caller's stderr
+Date: Tue,  8 Dec 2026 14:30:51 -0500
+Message-ID: <20261208193052.31243-1-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
@@ -100,143 +100,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Process NUL-delimited file lists as literal paths. Keep pattern
-expansion for newline-delimited lists and command-line operands.
-
-Reference: ANT-2026-WR4RPHB5
+Reference: ANT-2026-D7LPHEWP
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- policycoreutils/setfiles/restore.c    | 33 +++++++++++++++++----------
- policycoreutils/setfiles/restore.h    |  2 ++
- policycoreutils/setfiles/restorecon.8 |  4 ++++
- policycoreutils/setfiles/setfiles.8   |  4 ++++
- policycoreutils/setfiles/setfiles.c   | 17 +++++++++++---
- 5 files changed, 45 insertions(+), 15 deletions(-)
+ policycoreutils/newrole/newrole.c | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/policycoreutils/setfiles/restore.c b/policycoreutils/setfiles/restore.c
-index edce44b5..b014883e 100644
---- a/policycoreutils/setfiles/restore.c
-+++ b/policycoreutils/setfiles/restore.c
-@@ -73,6 +73,25 @@ void restore_finish(void)
- 	}
- }
- 
-+/* Relabel the single pathname path, taken literally (no expansion). */
-+int process_path(const char *path, struct restore_opts *opts, size_t nthreads,
-+		 long unsigned *skipped_errors, long unsigned *relabeled_files)
-+{
-+	int rc;
-+
-+	rc = selinux_restorecon_parallel(path, opts->restorecon_flags,
-+					 nthreads);
-+	if (rc < 0)
-+		return rc;
-+
-+	if (opts->restorecon_flags & SELINUX_RESTORECON_COUNT_ERRORS)
-+		*skipped_errors += selinux_restorecon_get_skipped_errors();
-+	if (opts->restorecon_flags & SELINUX_RESTORECON_COUNT_RELABELED)
-+		*relabeled_files += selinux_restorecon_get_relabeled_files();
-+
-+	return 0;
-+}
-+
- int process_glob(char *name, struct restore_opts *opts, size_t nthreads,
- 		 long unsigned *skipped_errors, long unsigned *relabeled_files)
- {
-@@ -95,20 +114,10 @@ int process_glob(char *name, struct restore_opts *opts, size_t nthreads,
- 		if (len > 3 &&
- 		    strcmp(&globbuf.gl_pathv[i][len - 3], "/..") == 0)
- 			continue;
--		rc = selinux_restorecon_parallel(
--			globbuf.gl_pathv[i], opts->restorecon_flags, nthreads);
-+		rc = process_path(globbuf.gl_pathv[i], opts, nthreads,
-+				  skipped_errors, relabeled_files);
- 		if (rc < 0)
- 			errors = rc;
--		else {
--			if (opts->restorecon_flags &
--			    SELINUX_RESTORECON_COUNT_ERRORS)
--				*skipped_errors +=
--					selinux_restorecon_get_skipped_errors();
--			if (opts->restorecon_flags &
--			    SELINUX_RESTORECON_COUNT_RELABELED)
--				*relabeled_files +=
--					selinux_restorecon_get_relabeled_files();
--		}
- 	}
- 
- 	globfree(&globbuf);
-diff --git a/policycoreutils/setfiles/restore.h b/policycoreutils/setfiles/restore.h
-index bf3979f1..36bb1142 100644
---- a/policycoreutils/setfiles/restore.h
-+++ b/policycoreutils/setfiles/restore.h
-@@ -53,6 +53,8 @@ struct restore_opts {
- void restore_init(struct restore_opts *opts);
- void restore_finish(void);
- void add_exclude(const char *directory);
-+int process_path(const char *path, struct restore_opts *opts, size_t nthreads,
-+		 long unsigned *skipped_errors, long unsigned *relabeled_files);
- int process_glob(char *name, struct restore_opts *opts, size_t nthreads,
- 		 long unsigned *skipped_errors, long unsigned *relabeled_files);
- extern char **exclude_list;
-diff --git a/policycoreutils/setfiles/restorecon.8 b/policycoreutils/setfiles/restorecon.8
-index 3a8b8ee0..ca72d0a5 100644
---- a/policycoreutils/setfiles/restorecon.8
-+++ b/policycoreutils/setfiles/restorecon.8
-@@ -178,6 +178,10 @@ quote marks or backslashes.  The
- option of GNU
- .B find
- produces input suitable for this mode.
-+Input items are also taken literally in this mode: unlike items separated
-+by newlines, they are not expanded as
-+.BR glob (3)
-+patterns (wildcards, braces and tilde).
- .TP
- .B \-x
- prevent
-diff --git a/policycoreutils/setfiles/setfiles.8 b/policycoreutils/setfiles/setfiles.8
-index 88f4ecef..26f87601 100644
---- a/policycoreutils/setfiles/setfiles.8
-+++ b/policycoreutils/setfiles/setfiles.8
-@@ -186,6 +186,10 @@ quote marks or backslashes.  The
- option of GNU
- .B find
- produces input suitable for this mode.
-+Input items are also taken literally in this mode: unlike items separated
-+by newlines, they are not expanded as
-+.BR glob (3)
-+patterns (wildcards, braces and tilde).
- .TP
- .BI \-T \ nthreads
- use up to
-diff --git a/policycoreutils/setfiles/setfiles.c b/policycoreutils/setfiles/setfiles.c
-index 7f1c0a31..194dabb8 100644
---- a/policycoreutils/setfiles/setfiles.c
-+++ b/policycoreutils/setfiles/setfiles.c
-@@ -505,9 +505,20 @@ int main(int argc, char **argv)
- 				r_opts.restorecon_flags |=
- 					SELINUX_RESTORECON_MASS_RELABEL;
- 			}
--			errors |= process_glob(buf, &r_opts, nthreads,
--					       &skipped_errors,
--					       &relabeled_files) < 0;
+diff --git a/policycoreutils/newrole/newrole.c b/policycoreutils/newrole/newrole.c
+index 5f5d7ccc..acfc25d5 100644
+--- a/policycoreutils/newrole/newrole.c
++++ b/policycoreutils/newrole/newrole.c
+@@ -980,8 +980,13 @@ static int parse_command_line_arguments(int argc, char **argv, char *ttyn,
+ 	if (role_s && !type_s) {
+ 		/* get_default_type() returns malloc'd memory */
+ 		if (get_default_type(role_s, &type_ptr)) {
+-			fprintf(stderr, _("Couldn't get default type.\n"));
 +			/*
-+			 * Names separated by null characters, such as the
-+			 * output of find -print0, are literal pathnames and
-+			 * may be chosen by whoever owns the files: never
-+			 * expand them as glob(3) patterns.
++			 * Audit before reporting: stderr belongs to the
++			 * caller, who can make the write block or raise
++			 * SIGPIPE.
 +			 */
-+			if (null_terminated)
-+				errors |= process_path(buf, &r_opts, nthreads,
-+						       &skipped_errors,
-+						       &relabeled_files) < 0;
-+			else
-+				errors |= process_glob(buf, &r_opts, nthreads,
-+						       &skipped_errors,
-+						       &relabeled_files) < 0;
+ 			send_audit_message(0, old_context, new_con, ttyn);
++			fprintf(stderr, _("Couldn't get default type.\n"));
+ 			return -1;
  		}
- 		if (strcmp(input_filename, "-") != 0)
- 			fclose(f);
+ 		type_s = type_ptr;
+@@ -1032,8 +1037,9 @@ static int parse_command_line_arguments(int argc, char **argv, char *ttyn,
+ 	}
+ 
+ 	if (security_check_context(new_con) < 0) {
+-		fprintf(stderr, _("%s is not a valid context\n"), new_con);
++		/* As above, audit before writing to the caller's stderr. */
+ 		send_audit_message(0, old_context, new_con, ttyn);
++		fprintf(stderr, _("%s is not a valid context\n"), new_con);
+ 		goto err_free;
+ 	}
+ 
+@@ -1268,9 +1274,13 @@ int main(int argc, char *argv[])
+ 	if (!authenticate_via_shadow_passwd(pw.pw_name))
+ #endif
+ 	{
++		/*
++		 * Audit before reporting: stderr belongs to the caller, who
++		 * can make the write block or raise SIGPIPE.
++		 */
++		send_audit_message(0, old_context, new_context, ttyn);
+ 		fprintf(stderr, _("newrole: incorrect password for %s\n"),
+ 			pw.pw_name);
+-		send_audit_message(0, old_context, new_context, ttyn);
+ 		goto err_close_pam;
+ 	}
+ 
 -- 
 2.56.1
 
