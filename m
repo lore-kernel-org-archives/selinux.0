@@ -1,79 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796746668;
-	b=hSKj50Bkx0UbGghO5fNikkHYx7xNkl8Och4V298oCNnJ6l/w4Q0u1BQ4xX9VL+JPDf7G
-	 wRO2kCApUgnEjIVuzdDL2dFuVuFDJfap9rikWGNkXRrrU6om97R1ROPZ9w4XVGfd9vkZ+
-	 nZCtV+bxH6tkX1O2oBqurferUE/jE1Qs1QlG1UBEdPpEB60lln7WzP0VIeNXF2ia07s9c
-	 BulD/Xgn2hwlTg3OwrpgKQQU1ptjWH1+sE322I37+2/d6C+fdZsQcL4YnN6xCUMqI8Ouq
-	 2eXislVtJzCa3lXKFXE6sdP7usPtt/VAgBBaYQIOJjRjP91ygmI4Igj2xhsGK6L0H3w==
+	t=1796747612;
+	b=Cx4U6w3JOFXKM0AZSt8kAmnSjE5c+vTUcpxLEGSk6YHEJg//638Q/1R/0wK4N1z5ygNj
+	 AyLkSv7UuGIbjI4Y59r2fzRbAhEPBMHcO6/+2bFdJBp1pZsa8VmJFyakZiN6TSX6sPJ+J
+	 hqr90RGA9suKf1wmij++bftMqn38mA+wG2Ad7gz183V9dSYjBcczNdjcoaJFbbcZkuBrs
+	 qKVOM6R1bsUINuz3FpE+KUD9pS0DiKMN4KRBKlvkWBqYY3pA0z843Q23+kpVdFTHwkzzj
+	 uujyy1iw98XI0DJtPQzHOZRV21YCpO8Gn1wJJUpxA1hyjClI7Cgfpi4gtTRgPTsgGZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796746668;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=JxW4jDXJCUKNe5HEOVnH4PDDkv2rNcdRSST7StgRCQ4=;
-	b=lC5EEmsMeRBccrbOxSbNJw0IVrjLOY4SdYVVuk2+Z58KzqShAKGcw598hLnuDHvg1zGb
-	 3Qj5I/Wa5Dan5AL7yT+aCX62IR9vCNnbPcQayglbD2DR+eyiWjdUQG7Toez/JHM/4OGOi
-	 CfknZLNs3K7OcubZ9rf0Wd1hqGMYuLCzNtzh/ujwhHwXWQOZpi/BRKXIsIp+CxUwIk0QK
-	 9Q3pxKH5jcbdKChNdIDwi46nnEcwRv3FQvgNytXFnzySwExzb6LWk7Qm2GvUi/QUIemzj
-	 tBNngMcoE4okCipZVGGLR+N5Ykos9zR9L3rLj0eOfWVrrN2XDJh0pY9JZ+N375+LdMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747612;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=po57ULXxyAqGbesAfPVmGqqOOrw9bAJy3ll0+zyPFoY=;
+	b=5b0yDhvka3cUmXnydgTY4QZ2sXhPOlq+XiNAGuFpvuy0IGTHzEjjxOMJPMi7wKB8tIs4
+	 fSAwyLmnjJvHfhwUs9o4LwLQMydBddyrbNrHEmc/Usptp/nLJw0wfiKveFapL8HHH7ANv
+	 0xj3NYpEZrSrYBmy+dwhAkWAV38kl1aClSDwRYwUldQkEZG1qPt4m5e420yhmYofWpGPy
+	 Ff5pOkttGhpE6U7zbQre9mSFhi9y50v2pJrkq93LUXSsXxX3kmXdTtK+MuqcnQh3yMw+D
+	 MJ5XLUSp9YYiKK7ShoWp0+wus1CjjiM1+B9g/8gNHuSMYWce27HWcNmRGj+6Ely5s1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=b1LAlT+b;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZfUgvgVM;
+	arc=none smtp.remote-ip=209.85.222.169
+Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70151606A32D
-	for <selinux@vger.kernel.org>; Tue,  8 Dec 2026 16:17:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70151606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83B87606A330
+	for <selinux@vger.kernel.org>; Tue,  8 Dec 2026 16:33:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83B87606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=b1LAlT+b
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796746658;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=JxW4jDXJCUKNe5HEOVnH4PDDkv2rNcdRSST7StgRCQ4=;
-	b=b1LAlT+bXVAQj+7XnLt3J+74UifW84PvAhzy0Ktt3oNjvZqC/0jBqk25AKsMW8950CSuHw
-	A9PCTllBWs6nNMjxpDZH8UjAXBYKanpBSCRXLbrz10LQNWo/w15b0dz1cKPF7Q67YgRqcA
-	opTLawwi6Y89a15B4nZdZCxfmuBZ45o=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-664-ll_4LzzLOPq111z3p5HgGA-1; Tue,
- 8 Dec 2026 16:17:16 +0000
-X-MC-Unique: ll_4LzzLOPq111z3p5HgGA-1
-X-Mimecast-MFC-AGG-ID: ll_4LzzLOPq111z3p5HgGA_1796746632
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id EDC94196C99A;
-	Tue,  8 Dec 2026 16:17:11 +0000 (UTC)
-Received: from plautrba-thinkpadp16vgen1.rmtcz.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 92C7D2F1;
-	Tue,  8 Dec 2026 16:17:10 +0000 (UTC)
-From: Petr Lautrbach <lautrbach@redhat.com>
-To: Stephen Smalley <stephen.smalley.work@gmail.com>, Vit Mojzis
- <vmojzis@redhat.com>
-Cc: selinux@vger.kernel.org
-Subject: Re: [PATCH 1/3] libsepol: resolve type aliases by their last
- declaring block
-In-Reply-To: <CAEjxPJ4LUMabL=hpR49rdNQL3d3HxdCOKm091haPZdqn-_+PUA@mail.gmail.com>
-References: <CAEjxPJ7zg-CAV1Q8SDc28jqfD1EwbF7qH97BY1MH8AycL-m-KA@mail.gmail.com>
- <20261204222139.1488541-1-vmojzis@redhat.com>
- <20261204222139.1488541-2-vmojzis@redhat.com>
- <CAEjxPJ4Vu1TwUcfYjV-WDJLasbO71k8LQ3y=0aStNohGV+xOaA@mail.gmail.com>
- <CAEjxPJ4LUMabL=hpR49rdNQL3d3HxdCOKm091haPZdqn-_+PUA@mail.gmail.com>
-Date: Tue, 08 Dec 2026 17:17:07 +0100
-Message-ID: <pjda4mfvjb0.fsf@plautrba-thinkpadp16vgen1.rmtcz.csb>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZfUgvgVM
+Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-949680e6d82so3438585a.2
+        for <selinux@vger.kernel.org>; Tue, 08 Dec 2026 08:33:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796747611; x=1797352411; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=po57ULXxyAqGbesAfPVmGqqOOrw9bAJy3ll0+zyPFoY=;
+        b=ZfUgvgVM1WavdKA57I9gnN6WE/23lUM/bL4LJennPC900Nk1sEVsaxMdwW6Z0ZoCg0
+         RoEoaBgIcYEi8XnVZbcn/AdJduAjsiHd2LSgoYQjYhXXk5XzlShR+FspwpmW9FoB4ygF
+         oG5V2K07UftQ1spdAdgckRBqKo3hDG7FgEkP4Dvz4EAyhyU8fq5TO9KFTdMd2aSdXW6Y
+         3TuOqLK/FUliTKL88vhBN+uVeiAn3mvI9p+nDd44je+R6LVBUzRC6BTG5k61BZuG69bm
+         zbqa8x4TZSzVnqQUCy27kZLEjbyLW9gamO7e2U1R5UUSDrD36CiRjpcFz2Ou0FEie81h
+         f3sQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796747611; x=1797352411;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=po57ULXxyAqGbesAfPVmGqqOOrw9bAJy3ll0+zyPFoY=;
+        b=l8FCMWVYHc2qh+/PdVmt3b8I1essbkUsx24j0+aP9rIXLwck53Tgd1wI55Bt9C8ZBg
+         kVF5yoM52vpNMhpCiTSZMQaBRMUzY7PpYeddJkBSmFmWUDwiuZBQLQFjyg1YtIDcwisH
+         X77KmyqcfnM2JvY+BdyHaCsX4WcfY8Pq3A89sMMlRQiPuMKceH9jhkCAQHCxbVkVXacZ
+         N3EslCvrkGhLFTMUb2dC/JvmEcAcFgFETmdqo225FhMOjvloyExcc2mTB9cJ5Ml0/Uky
+         4KWDBa8DsuIiDfzo1BtzBej52LGs3A/NcfpE8vYIT3V9H9+UPM2Va7XBvWvC8axLBoey
+         wE1Q==
+X-Gm-Message-State: APuU4Z85USzoj/TFkjsitX1mE5/pP1BUoO0OUeBZVENlzDHhP0HJr04G
+	g6rC4bokdu7QQSx1y/Bnt6JfqdnouvibdaICiNFNhUhXdJgkqRiow8w3BM765cg/
+X-Gm-Gg: AZFdTZc7aoyHycdAXuDGpP8cZqjn1HqM5JJRMsWza0owl8uLMWYQ2BmBKPUFQFR9M5y
+	/jQfftz6oooQuSh0ILRj+woEbDguWSK5EenZbJ7qRWyrksHmhdC7mgux0BCAY3Oqr91NSV8iYCF
+	zdwF/2tYoNMOsymllNkcr+yt9o1SMMXkEZvTbDpC29U5ZUxz1ME4UgMS9zyvraUl5QQrHr2+7Gw
+	9mQkulot+UyWBmPHTCBaSCFjWT8jypv2WAmwzd2wJ4sHC7Bw4qC9f6SIAzoFK/Ce7GXi0HwjaEF
+	81qIw6imlQ8/5b3s1lCLtVosA807HDhG8VquBJ7oFKz+JOwKhS4SsfE7c3vyORje8wW5bf46q0P
+	Jfy3ZIX5tFXchHNN9kz/rECD9ni4KYDePJK5DIFCqhV/xuMK6QZ0lZXM6YSR2eHKykXm5mA7OWQ
+	zYeTb6wsxwBHKG48Jzk2ViD2BfQT1zywZwRF9gagjzHwhi9Kpjmfkv31jjXVoXGhCd3ubzprkCy
+	/9itkrrjyCGT13QxjO946fT4wTebJmHN27G9Ufox0X+mabUyJu6T0W4kYCgSacKU3dKu+FxNU76
+	FVSHS71aNxR+ETwYQTknuoZ1SGQ2X0W0HUG3mASMBV97ecEiiKY6ZG0PRB69ckMzzBhO60oIJ3X
+	rhox8FjC+OvN/RW/3xAHJVAg8ssSbuJ7PmWJd8Gqi9fJ7ff30PDL+76lwAiOAVHBnxKheGKT7JN
+	6btKyVnHlX/5Vv0GPq6huLrQNwT1FijrSfl0CX0kIZwRGJh4BACFTA0rsnZj0eGmSoer4=
+X-Received: by 2002:a05:620a:4495:b0:947:7f5e:2b63 with SMTP id af79cd13be357-94ac2e71818mr17389285a.34.1796747611328;
+        Tue, 08 Dec 2026 08:33:31 -0800 (PST)
+Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94abb11b3basm124549585a.5.2026.12.08.08.33.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 08:33:31 -0800 (PST)
+From: Stephen Smalley <stephen.smalley.work@gmail.com>
+To: selinux@vger.kernel.org
+Cc: plautrba@redhat.com,
+	omosnacek@gmail.com,
+	jason@perfinion.com,
+	jwcart2@gmail.com,
+	cahu@suse.de,
+	vmojzis@redhat.com,
+	Stephen Smalley <stephen.smalley.work@gmail.com>
+Subject: [PATCH] libsepol: preserve base alias identity in module requirements
+Date: Tue,  8 Dec 2026 11:32:57 -0500
+Message-ID: <20261208163256.26191-2-stephen.smalley.work@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -83,64 +99,157 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+Content-Transfer-Encoding: 8bit
 
-Stephen Smalley <stephen.smalley.work@gmail.com> writes:
+A base type alias can share the numeric value of its primary type.
+Using that value in a module requirement loses the identity of the
+alias.
 
-> On Mon, Dec 7, 2026 at 12:15=E2=80=AFPM Stephen Smalley
-> <stephen.smalley.work@gmail.com> wrote:
->>
->> On Fri, Dec 4, 2026 at 5:22=E2=80=AFPM Vit Mojzis <vmojzis@redhat.com> w=
-rote:
->> >
->> > is_id_enabled() checks the enabled block's declared bitmap to decide
->> > whether a type is available.  That works for types and attributes, whi=
-ch
->> > may be declared more than once and are made available by any enabled
->> > declaring block.
->> >
->> > An alias is different: it cannot be declared more than once, not even
->> > with --multiple-decls, and its declaring block is kept at the end of t=
-he
->> > scope list.  The only bit the current alias lookup finds in the declar=
-ed
->> > bitmap belongs to the primary type, set by add_aliases_to_type() when =
-it
->> > passes the primary's value to declare_symbol().  That records the
->> > typealias statement as a declaration of its primary, which is wrong: it
->> > lets a block satisfy its own requirement on the primary type even thou=
-gh
->> > no enabled block declares it.
->> >
->> > Resolve aliases by checking the last block in the scope list, the
->> > pre-5db3451844f4 behavior still used for classes, bools, sensitivities,
->> > and categories.  Also stop recording aliases in the declared bitmap in
->> > declare_symbol(), so a typealias statement no longer masquerades as a
->> > declaration of the aliased symbol.  symtab_insert() keeps the declaring
->> > block behind the blocks that require it, so the last-block rule holds =
-for
->> > the required-before-declared case.
->> >
->> > Fixes: 5db3451844f4 ("libsepol: check all declaring blocks when enabli=
-ng types")
->> > Signed-off-by: Vit Mojzis <vmojzis@redhat.com>
->> > Co-authored-by: DeepSeek V4.1 Flash
->>
->> See the alternative patch series from the oss-scanner-provided bug
->> fixes related to this bug.
->
-> An updated series can be found at:
-> https://lore.kernel.org/selinux/20261208133927.5978-1-stephen.smalley.wor=
-k@gmail.com/T/#t
->
-> Let me know if that fixes the problems you are seeing; it appears to
-> pass all tests for me.
+Copy requirements after all rule operands have been mapped. Give a
+required shared-value alias its own value and keep its primary type in
+the existing modular alias representation. The normal reindex then
+makes the alias available for dependency checking.
 
-I can confirm that the
-https://patchwork.kernel.org/project/selinux/list/?series=3D1235704 series
-fixes building of fedora-selinux/selinux-policy from sources, or from
-src.rpm
+Populate the module map even for an existing alias with the same
+primary. Leave duplicate declaration checking to the scope copy.
 
+Reference: ANT-2026-LNFBDO9W
+Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+---
+This patch is relative to the earlier 7-patch series.
+
+ libsepol/src/link.c | 69 +++++++++++++++++++++++++++++----------------
+ 1 file changed, 45 insertions(+), 24 deletions(-)
+
+diff --git a/libsepol/src/link.c b/libsepol/src/link.c
+index b63c883f..2ce027ee 100644
+--- a/libsepol/src/link.c
++++ b/libsepol/src/link.c
+@@ -29,6 +29,7 @@
+ 
+ #include <stdlib.h>
+ #include <stdarg.h>
++#include <stdbool.h>
+ #include <stdio.h>
+ #include <string.h>
+ #include <assert.h>
+@@ -950,23 +951,15 @@ static int alias_copy_callback(hashtab_key_t key, hashtab_datum_t datum,
+ 				    state->cur_mod_name, id, target_id);
+ 				return -1;
+ 			}
+-			/* error checking */
+-			assert(base_type->primary ==
+-			       mod->map[SYM_TYPES][primval - 1]);
+-			assert(mod->map[SYM_TYPES][type->s.value - 1] ==
+-			       base_type->primary);
+-			return 0;
+-		}
+-
+-		if (base_type->flavor == TYPE_ATTRIB) {
++		} else if (base_type->flavor == TYPE_ATTRIB) {
+ 			ERR(state->handle,
+ 			    "%s is an alias of an attribute, not allowed", id);
+ 			return -1;
++		} else {
++			base_type->flavor = TYPE_ALIAS;
++			base_type->primary = target_type->s.value;
++			base_type->flags |= target_type->flags;
+ 		}
+-
+-		base_type->flavor = TYPE_ALIAS;
+-		base_type->primary = target_type->s.value;
+-		base_type->flags |= target_type->flags;
+ 	}
+ 	/* the aliases map points from its value to its primary so when this module 
+ 	 * references this type the value it gets back from the map is the primary */
+@@ -1650,7 +1643,8 @@ static int copy_identifiers(link_state_t *state, symtab_t *src_symtab,
+ }
+ 
+ static int copy_scope_index(scope_index_t *src, scope_index_t *dest,
+-			    policy_module_t *module, link_state_t *state)
++			    policy_module_t *module, link_state_t *state,
++			    bool required)
+ {
+ 	unsigned int i, j;
+ 	uint32_t largest_mapped_class_value = 0;
+@@ -1671,10 +1665,18 @@ static int copy_scope_index(scope_index_t *src, scope_index_t *dest,
+ 				/* The map leads from an alias to its primary
+ 				 * type, but a block that requires an alias
+ 				 * depends on the declaration of the alias. */
+-				const type_datum_t *type = hashtab_search(
++				type_datum_t *type = hashtab_search(
+ 					state->base->p_types.table,
+ 					module->policy->p_type_val_to_name[j]);
+ 
++				if (required && type && type->flavor == TYPE_TYPE &&
++					!type->primary) {
++					if (state->base->p_types.nprim == UINT32_MAX)
++						goto cleanup;
++					type->primary = type->s.value;
++					type->s.value = ++state->base->p_types.nprim;
++					type->flavor = TYPE_ALIAS;
++				}
+ 				if (type != NULL && type->flavor == TYPE_ALIAS)
+ 					value = type->s.value;
+ 			}
+@@ -1757,15 +1759,8 @@ static int copy_avrule_decl(link_state_t *state, policy_module_t *module,
+ 		return ret;
+ 	}
+ 
+-	/* then copy required and declared scope indices here */
+-	if (copy_scope_index(&src_decl->required, &dest_decl->required, module,
+-			     state) == -1 ||
+-	    copy_scope_index(&src_decl->declared, &dest_decl->declared, module,
+-			     state) == -1) {
+-		return -1;
+-	}
+-
+-	return 0;
++	return copy_scope_index(&src_decl->declared, &dest_decl->declared, module,
++				state, false);
+ }
+ 
+ static int copy_avrule_block(link_state_t *state, policy_module_t *module,
+@@ -1959,6 +1954,24 @@ static int copy_module(link_state_t *state, policy_module_t *module)
+ 	return 0;
+ }
+ 
++static int copy_module_requirements(link_state_t *state, policy_module_t *module)
++{
++	avrule_block_t *block;
++	avrule_decl_t *src;
++
++	for (block = module->policy->global; block; block = block->next) {
++		for (src = block->branch_list; src; src = src->next) {
++			uint32_t id = module->avdecl_map[src->decl_id];
++			avrule_decl_t *dest = state->base->decl_val_to_struct[id - 1];
++
++			if (copy_scope_index(&src->required, &dest->required, module,
++						state, true))
++				return -1;
++		}
++	}
++	return 0;
++}
++
+ /***** functions that check requirements and enable blocks in a module ******/
+ 
+ /* borrowed from checkpolicy.c */
+@@ -2508,6 +2521,14 @@ int link_modules(sepol_handle_t *handle, policydb_t *b, policydb_t **mods,
+ 		}
+ 	}
+ 
++	/*
++	 * Assign separate values to required base aliases only after all
++	 *  modules have finished mapping their rule operands.
++	 */
++	for (i = 0; i < len; i++)
++		if (copy_module_requirements(&state, modules[i]))
++			goto cleanup;
++
+ 	/* re-index base, for symbols were added to symbol tables  */
+ 	if (policydb_index_classes(state.base)) {
+ 		ERR(state.handle, "Error while indexing classes");
+-- 
+2.56.1
 
