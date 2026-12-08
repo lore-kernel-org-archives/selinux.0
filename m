@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796758352;
-	b=B3v9hxPySnXdXFbRS/sAG3pLEWPOoSkuoSiglIqgyR63kV5tA/Yme3W6cHfnNcvZ0WXP
-	 VG+NlMgXYZUpmkjnKQCxd2Php3LCORq/gZ1tCn7hACcwmfCA521PY9P1c93MejWxeoENn
-	 zEffEK7xtuxmmK04hu5SLZqzoJj7/snXfwXIAL4w/qXSxSHldLff8SPTxW9kPnsmNoTDq
-	 FC1NPtVy+d/mVC/vaH8SLBPoi/gTsbctCWW00yiXzzp7CPLcNdDeKeWMQgVsaLcmdQ2lC
-	 V94aCVIBHqU1EQ6VEMss07OeojtD2CcuZ1Xc0IQE83hYx/AQ9VM5xwRx9qwMh7mib+Q==
+	t=1796758785;
+	b=5IumXuvrYSy7inrMkHdzTrTTnvzLlJwpuroV31LYDxa/ELkFQdR9PI2qwmdhWlnSVeVz
+	 h3jbiEwfOLNpXEzu41H5vxuxWtBz1nXwJTMqFo7N4bEVwvHPjqzziFgWs7H71/SPqeuhX
+	 qGBuSEo0h+B02AQPl1/NFvPD8znsgXLTrPSpdGLQsBI7QZJC0RDrO67wcEojCtfWJsvIj
+	 5IKHC/KBCt6QpeR3zOPbVchUU9EigKQwJUj1lhy2QgTpC5uevG8wlN/ZaHnq7F8AANj+z
+	 dlig3Gn75Vi4LsBpSDnLboGADr2CWcv7qbPzjhdHjoao/1O6zyqgDzozA/SZM6BFOBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796758352;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796758785;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=I8WwMY6oDyPQvIZweLNFIhwQ6Rt3BpdyjR5PMmVcUtQ=;
-	b=qBFHVBZ5AEBTfsML21PiOGIQqqujextv5xre25uum85evoI/yHXOAo/igfY2AQGa1W7a
-	 sTGX2C/swOqUfDztjm+t1nrxjkej4b+7qWF0RkuCUpNNvBRPXO3gXOaAz4RgWc1q1/q9Z
-	 oBMtWg3kcWzKTOKfhzTvSJvJLc24vYBYSdwNXSXY1Kc9wOFkcjwHtrJ5bCSbaGXTmBzxB
-	 J5NsDu9AgKsDNqhZCvOoSywTBG+ZJBS/z0GvEVCtUlZwv+QSDGPlC/gpfx4Z2wGRg+TP2
-	 RuL3+hdLM74BEHOaMWzK9qScZJbP6BH+mvDUfml99EZEg3/ZWY085qEEiiuBw6ei0nw==
+	bh=bKtVJtLSZnA1m8rZOfnNAbqadiIDAIzVi00s00G+oUc=;
+	b=AC71tmshmy22vCYjIZ4Hy7sjHF5+7TJMajxR5FziJoHrpe0lNQcAUuFiCL/MmFrQZLKS
+	 szCwQteZmw8Obev0Hz2F27QdJveieAC2GOMMXJZQCHOjx2/ZAGI2uU+Wrz0ulJEZW9/65
+	 Hj0sECs+Z7b/GeRvTIaNMjhrIukT0sdjH/cKHKidMxHncOkizJDZaETk0m5d6WUHhn01Q
+	 zQk+bBKz9BUNpGZmOi4wPLD4LPKX5+nDhC1QylCD7DHMKAKnTHAS7MggH8dp3p5gPOnT7
+	 xVy8hd0UB3C5ENUvJTESeO9rww9r2kIW+rKJA3uT1qljEZHJh2HL3+Oty5XS5ak+xZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cDnWXvfO;
-	arc=none smtp.remote-ip=209.85.222.171
-Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pq+mp460;
+	arc=none smtp.remote-ip=209.85.160.176
+Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F032606A33B
-	for <selinux@vger.kernel.org>; Tue,  8 Dec 2026 19:32:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F032606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EFDE606A31D
+	for <selinux@vger.kernel.org>; Tue,  8 Dec 2026 19:39:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EFDE606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cDnWXvfO
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-94a7badcc59so20932685a.2
-        for <selinux@vger.kernel.org>; Tue, 08 Dec 2026 11:32:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pq+mp460
+Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-5430f70c827so1319351cf.2
+        for <selinux@vger.kernel.org>; Tue, 08 Dec 2026 11:39:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796758351; x=1797363151; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796758784; x=1797363584; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=I8WwMY6oDyPQvIZweLNFIhwQ6Rt3BpdyjR5PMmVcUtQ=;
-        b=cDnWXvfOdx1jQvjIOzo3aFF7gg4L+sSfukjnOWwxY61k+EOqujIfptSy6TavjIB2+z
-         /0EdsKDgxTlTeWDUgME6qLeI1QyGIUNf4NeqBUJu5Ki5sJpS40HP6JQpblpjK39JAyvD
-         xXZfzCp3ePeXQEi1mp1Oxerlcod7gZu1CMsaVQ9eNFf+hWGSFGq/bfRAXHy+13Y+BnSh
-         +wsjBlBP82XRNbtGP5Xn3PTeplyn0yh+Hxt8aq60h5goV97xU5LifS/jF1R/dvHJTNeq
-         ojVzBxVjlR9eF/GHej3HdEj17lBn/2LnUitqPqhmaxPJYtTe0K7oQUrVm3DZUP9qYOWR
-         BA+A==
+        bh=bKtVJtLSZnA1m8rZOfnNAbqadiIDAIzVi00s00G+oUc=;
+        b=pq+mp460uPVx0gDZU8xMS6OOA9CjESzzgVoNWANS3qa9KCol92c6/63nFmz5hu9dPK
+         8vBkAPvzjOLfMYEJtsliNZjcDYF1KZvnE2hGXuAJZYB1a3w00m92ppOOu/JRNsQBHOXk
+         Ol1/WvbNBOqIWvpMsn/96vZS1I9QPWW4KLXh9oJfmJ4HKqGC0dDEBK0v2o8jMktFQJdX
+         keqFolOqN7aY+xTgL8FCWxI+kaNac9g4gtuKekpRuIrjvF4lsls7ajDuy6dkJ4exuJHz
+         lYSPwLn/c1e1Dbfsrt/wL2HtnCpfD4ex4eTMiWxfVnUZtIO2BYqzpbmd2kQNvi+wUg37
+         2uIg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796758351; x=1797363151;
+        d=1e100.net; s=20260707; t=1796758784; x=1797363584;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=I8WwMY6oDyPQvIZweLNFIhwQ6Rt3BpdyjR5PMmVcUtQ=;
-        b=1eJrjFb8lplrrrQD2JKu8ofqBaYPz5trLAv4h9PwPJSHvEuficgWalQdxmSCHIwoKI
-         Ud+NLJyXXSjXiFghvG64CLFxRdeM9Ecrz2EETH2RtxW8RqreGOupFQrn8ziAArz0wYK5
-         KaV/aluvJCf+wi5Qxb6+3f0kQ9TinAgZekqwty60kqel9dxGmhd3YRcV7AuIyRrMahxS
-         EdIoZm5fUro7Jbx+eOOShHc+0yY8rsYyGxXBnRP7Qdmf0N3SwIZ5hARj+T39Wnb+LUdh
-         DEdTTeJnBKuWPbw+pJZ2kOnSIPzhfZOn7lngHd+TAGiYuFjoJtoBwQIkp+r9qTQNR+Bk
-         RCww==
-X-Gm-Message-State: APuU4Z+ymqD0c2y2DxR/P63UqOv1NBDM/nYYs1Ykll+szeIAoYWOe6Bp
-	CShbQ58baER+JwRTeBMXLU6VfA7pcwepNsQkA/a7uoW+Piqbsbq3fE3L+9IPkMVw
-X-Gm-Gg: AZFdTZd+ZUtA25+rSeEnHBTauYKUtoFda4B5Y63PcU4K4B1wYllX6n+GLerKuilDEh4
-	eUwGuIzypCdlW4+6PNzQBus43DJpQ4BZDFDJkgPJ8FJu9ZDI5bxG8tg3yGxlTAos11zwF69vAfG
-	3aFpRV9XaSzZfPSnYl2uqVzumOKSq+n61MFGlOLYicd1xaDnBSpmZVDn/6yLFgFI0eXtzf3KVsD
-	R0zuEYtkdDyD3SoaSbwKBQ29id/jrLE7A0Ai0PfY0kxivXbYi0ybBSxaqR9llvzRKbkL0+o7L5z
-	upmRWtrGLORc3bi51Zv6oKtACQrdRONs1G3fQ4kbUlmqv4FkhyuQM/dWPAwjSzxM3fl/gaM+3g/
-	sfv3zRcphJS0LIoPKs3o8ZFh5J7pOXVAZJ7msnA4h8xiQMTnEXZXCorSw/LxJdMkQY7x/jQ7vSU
-	8tsNpI627h5vYLSiyilCO5/PPjs+NF6iEi4IPboVgHWu2lsKVCb7IikTA6rWWu7PgBMShLKa6XJ
-	VT9cGi1XHQj/pzB7HalJgrtUn7jNdv4qrdr9BIYj+uNGpyed+efw6+c1cD899qpa5T8NB1rHYxr
-	00TB9THJbpOo51e6ov181FDiG5JlWsL7Z3y33rF1AVi/WqgK2yNr88rDPaf+sujKNVZucp/E6tb
-	GO3lfa9iVFLpAUXMLESxTlwi1TxdQAis9eVRzzHvodeB+7DAO0BBYbPtfQtpeWBLU1VllIOEpff
-	AOcubzfkBiy+IbESGk6IrW54OZF/2a/+1pbYgP8zYlLmP/sA==
-X-Received: by 2002:a05:620a:4483:b0:94a:8bf:19b7 with SMTP id af79cd13be357-94ac2e4a43emr108403785a.18.1796758350953;
-        Tue, 08 Dec 2026 11:32:30 -0800 (PST)
+        bh=bKtVJtLSZnA1m8rZOfnNAbqadiIDAIzVi00s00G+oUc=;
+        b=HkmPsJtj1wlAecBhN5GoaQh531Tuy00Jq4YzPiW7cHbrs13/vMU7zY4ulqYuNor0y6
+         lq1j57qeOjbqzpc7FAPuXUnvlKHkmNGBYe6bAU1iXpTXWo/PinzvqwpQDS0phYARnuDh
+         tMeG6ebtb/IyOhrjgdWH2rijHqowB+0mo/VAfJHii1VcA/N0u4a7wWwtmVM9d/n3SQgq
+         NL4Hef7Lix7lHz3MF9B5n8or8BHYJBFFiWHD/XeX6YV4URzifIpaWkeebyaKwpDxqYqv
+         L7AqMAIuAKn+KwTC6X3UDMzd2uGRRwGlR9DdyJ3xtEbG1kBvhMXyUuuFVl23DBX16qId
+         11Uw==
+X-Gm-Message-State: APuU4Z86cdU6TAVdISgq+a1MvJvmMy80iJFVb3Z7o9lufZw7LnakgL9w
+	BaF4iKHcHXdNiBl1rQej7pIw8IhK+8J4TXIk1j3xrxzVujJ8eecnns5OsP9ScFT2
+X-Gm-Gg: AZFdTZco6P9/lHesDCXz9RP7QVMSgIOniSciW1fLLaNkdGEoS2WQMNRNOXSqIVqnT+w
+	WXxK1NxRwH9Xe3LwWQabSm70VPrK8Ca7M2fWxWW4o4g+jWqnSaI38A5/Y8ux70+kPeTx1/0WBk9
+	h8d1YR47tbSpkcyLivnlQlyw7MVGA72zlwyt+Qa5xAmodVuCLShsPP31VFEqGw0+034/f36hGVi
+	6iQztM2H3MZ4grOS3kvwSMPwtfoLdFXcLMB9ECr6gP5VMoEZJ/Povn8rhv32juXRWQiGjZb8bS4
+	n59vD+OU/NWgtgdb5zx2ofxWJzfDGXrc5l2cEKWf/KlXTq4zKSr3iEEkZqk69ORAAi8++99LCVk
+	bqRUmfCx7NLaOY4b1jeAhHEk4lhlVC15yaJ5iJiUHu0bfcpUyynIUal1MAMdTewiX4DfoCYYpgj
+	wS1d5RLnMFUrwB5LX1Wc8M9opbPkuvUrTLWCm665bHUCQs48c1TsPGmOS92ACyQHkl+QRf2ksb1
+	5BXeI4g1ZAbPt8xkxDHo6usIB59NeeVUy22WdjYgrHZByw0cK/epFZK7YkLyAoJtT3y/P9BrtJR
+	avlnsGxZcnr/SsASY8613GwugO/ApL7XBRDEjgP4PMUY4/vTghY9Fw7ZCTTxZeLt9Id26FuFlcR
+	9cOQs+dUEFWNhGWtXigPVDyGXfHBkiOt+vX3KpbEfs7I6vd1mMymkWENUnWRfbOZevKKBgqnDjX
+	QI+mHyM3xMIEOKqP7Cd6o+hFiMJ9XOkye988Wvuk3Py00KKw==
+X-Received: by 2002:ac8:5c89:0:b0:535:a5fb:6459 with SMTP id d75a77b69052e-55e7da6ce37mr1332531cf.68.1796758784204;
+        Tue, 08 Dec 2026 11:39:44 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac442bb74sm856385a.23.2026.12.08.11.32.30
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c230ea4sm4013931cf.2.2026.12.08.11.39.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 11:32:30 -0800 (PST)
+        Tue, 08 Dec 2026 11:39:43 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -85,9 +85,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cahu@suse.de,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH] dbus: reopen the file contexts for every restorecon request in selinux_server.py so labels follow the installed policy
-Date: Tue,  8 Dec 2026 14:32:17 -0500
-Message-ID: <20261208193217.31338-1-stephen.smalley.work@gmail.com>
+Subject: [PATCH 1/4] sepolicy: print audit records to audit2allow without expansion
+Date: Tue,  8 Dec 2026 14:39:26 -0500
+Message-ID: <20261208193930.31603-1-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
@@ -100,30 +100,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Reference: ANT-2026-DRZP5PSA
+Use printf to preserve audit records in generated update scripts.
+
+Reference: ANT-2026-22DGMGV5
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- dbus/selinux_server.py | 7 +++++++
- 1 file changed, 7 insertions(+)
+ python/sepolicy/sepolicy/templates/script.py | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/dbus/selinux_server.py b/dbus/selinux_server.py
-index 3da2ef30..4bb60ff6 100644
---- a/dbus/selinux_server.py
-+++ b/dbus/selinux_server.py
-@@ -74,6 +74,13 @@ class selinux_server(dbus.service.Object):
-     def restorecon(self, path, sender):
-         if not self.is_authorized(sender, "org.selinux.restorecon"):
-             raise dbus.exceptions.DBusException("Not authorized")
-+        # libselinux opens the file contexts once per process, but this
-+        # service outlives policy updates: reopen them for every request so
-+        # that the label applied is the one the installed policy specifies.
-+        handle = selinux.selinux_restorecon_default_handle()
-+        if handle is None:
-+            raise OSError("Failed to open the SELinux file contexts")
-+        selinux.selinux_restorecon_set_sehandle(handle)
-         selinux.restorecon(str(path), recursive=1)
- 
-     #
+diff --git a/python/sepolicy/sepolicy/templates/script.py b/python/sepolicy/sepolicy/templates/script.py
+index 564a6b38..b84b487a 100644
+--- a/python/sepolicy/sepolicy/templates/script.py
++++ b/python/sepolicy/sepolicy/templates/script.py
+@@ -38,12 +38,12 @@ if [ $# -eq 1 ]; then
+ 		rules=`ausearch --start $time -m avc --raw -se TEMPLATETYPE`
+ 		if [ x"$rules" != "x" ] ; then
+ 			echo "Found avc's to update policy with"
+-			echo -e "$rules" | audit2allow -R
++			printf '%s\\n' "$rules" | audit2allow -R
+ 			echo "Do you want these changes added to policy [y/n]?"
+ 			read ANS
+ 			if [ "$ANS" = "y" -o "$ANS" = "Y" ] ; then
+ 				echo "Updating policy"
+-				echo -e "$rules" | audit2allow -R >> TEMPLATEFILE.te
++				printf '%s\\n' "$rules" | audit2allow -R >> TEMPLATEFILE.te
+ 				# Fall though and rebuild policy
+ 			else
+ 				exit 0
 -- 
 2.56.1
 
