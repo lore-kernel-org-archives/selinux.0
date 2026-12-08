@@ -1,100 +1,101 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796763490;
-	b=47MdgEzRklzreKHz85+8KJYNR8sBD21aby16HR26/xGJi6pbIWOJQ8By0O2Gt7hc0rcq
-	 SA6UVXVyFAiOQMebhyAwAw4TCF9xGWkqiysHKgQPmzvupSY9mP78GcyNOrzsafLQahtdg
-	 a+GD78ElCIKjq0klEjLOTOrk3H7cf5aT1g0RmrfIYS+7co5uSh0tzQzereSKwWbw7gEZ5
-	 ncLLyzRpA781wMmqC5j89Js/m689PJzY3MHewGnQKryS7Lds4PQ9nBEZ4qLStNml5d3xj
-	 VNiOTd55jKOMPgk2hkF4V+ORpcVBATpwgGpa4TPUT0roKWXlZHrfXZ6TMDwpiXeVOeg==
+	t=1796763590;
+	b=hmHo6eGfVa5259/k4xeeFF/jdFUTS/t+L6SE9FPRwAyc/zre2ohX/7OTwC4Qo6Qeh8kr
+	 eFsquLpp6skxTxdZatm8NA7wT5EwDM2P3QZ45n5iQvb9c0k8SoGa1nb23pcxw7drx2KLc
+	 WDHBHsxdc4WP/MIN5djPOJb4IhkTiKokmdsZrnRON2pNBU7Xr11wCi3j2rJadkNAZLbbo
+	 9/CK2LILu0SmmHjRdgsjAJX0anEqIOBrSIZMjgx7OpZMPgHnHtcCJrj05eG6BkATm+L1z
+	 SwjdV9La9VumhuazmpuUYvqMcTT7FMU2cO/q5F6n5Ql4FkCXqHcCjZzvTqlzBgKKJcg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796763490;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796763590;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=e76gYPKPFwLwUGFxCZTbOJqJEgr1xkbVjJKFFyOT6CI=;
-	b=nN0JCvdcqipaheqCh7Kgp8LMs0l5VWQKtCGJfHxTfPk7EWK65ZWYSLcfm19LbbrwPkrp
-	 msjmifOKfOwhpMcY261XHqSWRsMs98r8qpFhtTMb4V77NrbOKi/ob9T6bD0AfpSx4A49K
-	 oPrGwq3WqrlIbOauitfojZWZOW/DL4ADX016HSNk0v7hruM/0ZQn4lHRl1BYdmqCzVxzQ
-	 bzUJVxyA6lBI9LozsJLWgUrEXrkfrSU4vDVMvMR5lukZaVcZ8Jpa0mBfEeHUmcGnjRz+a
-	 GmwHS1EXwreE5TA6RZYwX58mAKSa9mTS5Ejhzp9Q5VSSH1Nhwp3riiDMocX53LAi6Lg==
+	bh=N59Ety0VjZ0rMVzshu4OZ8ZYKiHows+TytgwcRKY36I=;
+	b=dwvsmmGhG4OKqoy26OMwO8XBY0fZMzWUbbTsjnM3AIaxDbg8SMBpBWI+oiWQG28oBu3K
+	 vnnUe+dkaxTHnLi+Y5mZRIXsB09Z5uJIl0260sKuQwvo7fWZit+AlPGrk3LIh8Slmh8gF
+	 Et0qzCKqDGFq6JXd2yz27JfPX4Q9nzi53wsBb4ZFw/Ok1j7wBRJF5aXLgpD6u7WXRR90v
+	 SwxU3QcWQedzvbc7oxvFWgmcmR2DlRMKl9j3AvIHmJMBcteacfP4SstzT1XvMveioBiWK
+	 EL0hXAS2ApKc2EY/43SYpjh4IEUSE/Y00E16dZ7qZ0BraNSpYBx2kA71SxL4Ta9G6sg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=atwVCe6s;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KcAPWaXy;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
 Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFD24606A31D
-	for <selinux@vger.kernel.org>; Tue,  8 Dec 2026 20:58:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFD24606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24ECA606A31D
+	for <selinux@vger.kernel.org>; Tue,  8 Dec 2026 20:59:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24ECA606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=atwVCe6s
-Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-67df3b1ca06so304502d50.2
-        for <selinux@vger.kernel.org>; Tue, 08 Dec 2026 12:58:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796763489; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KcAPWaXy
+Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-67db8985419so323756d50.1
+        for <selinux@vger.kernel.org>; Tue, 08 Dec 2026 12:59:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796763589; cv=none;
         d=google.com; s=arc-20260327;
-        b=OgRcaHNYDAiODGxitjsp0W79QNqfruTDqJo7Oxb7vfVOYWbo1Zr2PXGyXakCObI5Uf
-         IOeHUBs2vqJPhqNcxQuAwxPlwAaexig0Lb9oqBClUkRS/pGx9j0MATyNKlczzUDrZ/+m
-         O1p1UQjpAv43MtoJPP5vOBZhvWcaOp+NPiFtJoLFVMXzDMsjuqYkzSULqj1zYzHBOzcm
-         WXYXMwNXnbHmkVLXARVgt9dW2llziz6ObHY2O81gWcMjYw/Y+zo/HtP9cFlbepHh2Wba
-         PjFtUQsR96GZcf4PPJ+CMOstNmtkht/mAkD7P8wIx2NncvWDzp6FXqxipvPQVjZ9q9+v
-         lXqg==
+        b=OxvsH0nchEfBooIo9fg37o/hiMBFbxuRXmGqQaA30sGgPPPB/3wxUVqozFMoI0eg8M
+         qq3hTXyaiIoYqnWbwpAA/HGVXbkajdZtxuLCjGNoaCkm1vICrYqdxuLitsaIRW/IvNHP
+         j9lCWUw7BYYOSd61xBxJIjj950rqFC+GA0Q59RM90qlGWiiA8Xf5cyXFECx+UK07Og9Y
+         js4L56eneGcn5ZuHJGEc3oYctEoKXZnsH4Nc4GG2tVfcZ0yehsI1PH5tcLvFNnR2DnST
+         1NcfCnFXpC6YhOw7f2wX9dD4siAJZyhhgG4UZQRGh8ev5yZKucM1WZ0y9cgGoSXeXF/+
+         eEdg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=e76gYPKPFwLwUGFxCZTbOJqJEgr1xkbVjJKFFyOT6CI=;
+        bh=N59Ety0VjZ0rMVzshu4OZ8ZYKiHows+TytgwcRKY36I=;
         fh=m742izxfU+gfuLZs7npES3SvQPnGwY3v+XXCGi1awJE=;
-        b=fAGBScDl8kS4xMhTiBitqJaW9tGEamNJA67qHS3YSi9D6/MdUJ26PIXefiFQEpJYxm
-         ZORkWf4DnB3K+dnkBmIYNb10h3uAFu69r4OLf7OhTCBroq7JIqS1IrYScS/WRjQ50kXy
-         viubcpG8YLkl06wIj+624FmPxW4sQqTq4QNd2M/mpXz1o2LyAF0jDIhlr6zZPOb7Igg0
-         I0nkok4ggPZzhS1tiaHLa931xYJ/q93+EvjMY16VcTOyU+m5ak+5HqFmSwso9E4DQVpr
-         Et2cxr7xYUYm+pitLRP6z1ff26yfwMY5R9J/gbyYj26SuEq+/5ap26P2CdfhhPxOqnHO
-         bZbw==;
+        b=QFJ54kfbMu19ysfv+R8uq1lA1v/3ds7f18V5tF0hF0S57if4BwOK4JoW000VB2zJ9/
+         r4kB0HEHD3Ni3W0kxEdH0V7XIqLIJg+9/27rdsl+cPVgbZSjB3PlRZLsBRmMkNLbFX1u
+         +oYt46yPtZyAV2RUE3XdVGihWIUdY69NJ1ARCEyZZfXaP2zEeN23JLYaC9tmKzcyhE8d
+         2S1jwIp/HukSy1bSaXLHit2GYkC642BwCCx1sN0oqZ+qmznoh23ABTAypjlqsHiNn43U
+         vG5jOK9HWlYB5dTFajy6jyPcuriL/8iRfMIbwd1iMjV30KsMD+KcnE/xi+VFo4pz8ieD
+         9i5Q==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796763489; x=1797368289; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796763589; x=1797368389; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=e76gYPKPFwLwUGFxCZTbOJqJEgr1xkbVjJKFFyOT6CI=;
-        b=atwVCe6sNhUkb5azEK0L9288CdK5fhVjQji/LWKQFbXito8229bsc2gMBBJwmUiOWk
-         /AZsWCWvd5ZA9FscPlGQF0Wlg39bru/KmJ3UTHF03SH33rhAOJOkWglhdod6JMM/+ljl
-         XOrbgNd3fZSS1yoj1SciBgVJq78MPZPoaOWGt9fhDYOL7J7KNvxROh2n3VGtpcMzeJ90
-         OLkfKDtdXRRBpn9aRd+rWAao+/lzRHmwiQaAbDc9auuGegjJitwCArPyK2UrfbQJtfkz
-         I49gNurNonRt+7mE6PARxoySv5ZbncmXUv/8pSCHKk96ZaJVzJPGOcE1y94nUvfhFPTW
-         /P9Q==
+        bh=N59Ety0VjZ0rMVzshu4OZ8ZYKiHows+TytgwcRKY36I=;
+        b=KcAPWaXyOxKcXzqHxwP+bGaGm9QFpzBx66sVmxBDgWe5Dp9qwv9R75KZwjBjB3Wazg
+         Hml3yA+nAcXLSMSdXR5CkWHSluQBCdwCIzvGRSbhlHGDhxxGo8M2nTEPZPT/iJeYAg2E
+         UQVc5cjYSM2JKC1HYuKrF3ngyL3VSXj/2Iu0aRP5tzswFipn8KbD0jfIEKGQlYdxQAnM
+         FV4DjuYpwSEWUhMDrnhAdKXvatbXjO2x5x3OUqqnH6xym+5zMJuwn/US//dtUNhUA7jF
+         kPgGzO4CyvfNGmJ62zBC5bqPqOSnRInl/u2FZvhhtDYQu2CagVxU76rtnOwyX0hymsVM
+         m4ng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796763489; x=1797368289;
+        d=1e100.net; s=20260707; t=1796763589; x=1797368389;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=e76gYPKPFwLwUGFxCZTbOJqJEgr1xkbVjJKFFyOT6CI=;
-        b=uyZSx9N2xivNzBmEeOoRHcIrngMv12YV7+mg3fC0tpBe+goX1i/14B9pKRRcvWGZFq
-         KyKMM9c9DesrMnoBI4Yfoewx109YlP+Oxuc+84r2fjcF6K4MJVNPBAHWbBgGL2k5TjC0
-         XxcONNTo/vJrdEG7b64WwQqSeZTRAWMQ/aMjK16vyf7+Vi5dP5R+CAMpM2el0Y4B4l5b
-         cJxxhm5bJ9/pWfiow7bXbGNJ+kHynV2wMptBQn11RP0A7fs2pe8RNBhK1zV0V/TEdJUu
-         l13plaISRDbiJz6uBygg4GKkGTGqAYvonRngYDbBql53z4LvKTkGfT+1r1o+RYlOxuuq
-         Aa+g==
-X-Gm-Message-State: AB4q+uGWWMUUSi6mkbs0htzhePci96IkfaeqohDYoWSvgR0BZf0C5KY9
-	2e6208RT++TTYxQTBLI1xd86+3HosCW5Rj+buvP491lizdfJMAnBBMiZjHhVpILubj1UBlPg7I1
-	pW/EiV2Uyq3rXHzL54ovrF+SiCdeQk87hDUbQ
-X-Gm-Gg: AZFdTZd6jzO7KWPGx8o0RdmW9aqg1M+WE6QIJ4jcKYbp9djcsrL4LqSVddngh0exDML
-	VcQDUFiyC+ZUjt65OIUCgO1f4rAYEvSCqxCJrY0KnRSMXmiFG6gX0m0XXLXeVMnc80VvHDeZkV8
-	WlK6/pvZOyPHDr5hoqYmcLFTM4xTttQACYQDseLRU8muUvqKCiNfPR4UsqOXO5vHwHb0gkAZayq
-	EHzFznagtwOHQEpKGq6f6NbK1DwSrpyhZEAtVTBDKZejLGC0/62DzTSnkvcCuM+o3BgWSsZio89
-	TfojvutZ7lIyoeTLXqor7EVMYc2d8Oe0vealGXWoP9BViaYRaVsRkOQTTtuP6K6nzsfkOdwyByR
-	fx820B7mCdRgPdkz8I8KHbvbkiLgQgYt4KwQ0gf1xJ1JVjDmcpg4QfAzhvnGR8CA7wTlwASN2id
-	uUPxXneTqbynh/H6298EKc9/bQ1fJjVrLXr3mp87gyt758q8wQYR7FiHaN/w==
-X-Received: by 2002:a05:690e:4843:b0:680:2929:8061 with SMTP id
- 956f58d0204a3-6802dafa2f4mr91401d50.37.1796763488885; Tue, 08 Dec 2026
- 12:58:08 -0800 (PST)
+        bh=N59Ety0VjZ0rMVzshu4OZ8ZYKiHows+TytgwcRKY36I=;
+        b=E6Fo8rRuJ72Lc8LzwEVVispC2XZh5MyA25tZiXkagO8Hn8DXK+8qceyphibO0w+g2Y
+         eFKHkGpGKKx/J6GQzeGBPdIcdHHNllv+fGI/lkh5maZzenFbsRjs+wCbjFIox4iX1ZGX
+         78ilfNtW9LUz6JlkVElvWWK/CJaigOrSqgkHOq1Zo6OEakBHUZH/TkO0hq/3iCwZothC
+         ohp89VFOsVULu8JgMmk5//nEDvIxDEgGJZEOqkPNlEEkzxBrjzJXgJrXLqGHOtMybBHr
+         PLZ/OWxR99zbtRejTSe3o1y4OKwAEKtXwBCGGlgR8NhbaOYXuDARuLaX1E8Jy+gkt68P
+         mc7A==
+X-Gm-Message-State: AB4q+uH9wVKOhLwsisy1nJ/4583oVDrVrxNYg81OmFDEwDYBtZCnqvWf
+	fp5cjoShbdTF5LXlrzCUJsCdnvmuVuZmrmgZa+JxCgjFjPDMHCNk+J4KpBh1cVUQZlcOxwTmV5K
+	pih+aRGRkqdkHLXUZdSk/4jc9Q1Yl/jPVMijd
+X-Gm-Gg: AZFdTZdyg5OmRyucMmyr9UU11oxozn+aI2uguwhpcgHgdFJVF4Yb9I2GBqHYW2Qccek
+	CsORBZ/G1OipGcCkyq8nhrAeXI4vG9GdfA+fedPO6SbXq2Wv+8e0/a1jmQtmjqcksKH2SjlGY02
+	v1t5C+Fgq5jan7CxMubeV0X5KYpU+l/rQeA5cFE+mZQu5mbQg+AhVWz0vWpZ/u0tjjjq4vm6QkG
+	vK8WbXwJhz2Lnho7F8xG9CCVq2uEOXuEdewzD6yHG5NZGT34B+wUvopulNvQz9T25KpIx6vvsR7
+	HlVihe+xIsrHay5jhSCwA0k6qdpCcx6dD7cskcY9P9SNhX1FHgBR0PL9/9SWIRfGSbblup243x/
+	Sg5OQehHnQBq8pBTN2nu+5Jhc/w1lEkTm4H0XkMXniUGGmit5meZUuerted68mxyPrRJZFzJDsC
+	hSUP3vsGIc8mF0HUt9sNUzTUznrj75VAlb/IubdAQQwifZj1zcuwFPhrr5e8MDa8AHj7/Ovp7wn
+	F5fRHY=
+X-Received: by 2002:a05:690e:43d6:b0:679:c12b:ec0c with SMTP id
+ 956f58d0204a3-6802dae04f6mr83185d50.53.1796763589042; Tue, 08 Dec 2026
+ 12:59:49 -0800 (PST)
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -104,14 +105,13 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208193052.31243-1-stephen.smalley.work@gmail.com>
-In-Reply-To: <20261208193052.31243-1-stephen.smalley.work@gmail.com>
+References: <20261208193142.31302-1-stephen.smalley.work@gmail.com>
+In-Reply-To: <20261208193142.31302-1-stephen.smalley.work@gmail.com>
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
-Date: Tue, 8 Dec 2026 15:57:57 -0500
-X-Gm-Features: Aa3M54pRUQqnySQvReQdr7_GsnaHXHaEeKhCzCVTIQmOP--DCF1vEfTfK7kieQI
-Message-ID: <CAEjxPJ7=VZfy_tA700D_n3ohbEf3mqs5Cj4bifMvTTzVsrxQJw@mail.gmail.com>
-Subject: Re: [PATCH 1/2] newrole: send the failed USER_ROLE_CHANGE audit
- record before writing the error message to the caller's stderr
+Date: Tue, 8 Dec 2026 15:59:38 -0500
+X-Gm-Features: Aa3M54oxSsuHS_xl2C7b6Ll35cIsGhow2W2WfaxTazYIPi_rAQRzlx7b1F0dp4o
+Message-ID: <CAEjxPJ6-P8RG9epSAv5yfKimCCzkHYf=9vZMscfHSN6ZA3qLag@mail.gmail.com>
+Subject: Re: [PATCH 1/3] seunshare: stop forwarding signals before reaping the sandbox
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com, omosnacek@gmail.com, jason@perfinion.com, 
 	jwcart2@gmail.com, cahu@suse.de
@@ -121,7 +121,10 @@ Content-Transfer-Encoding: quoted-printable
 On Tue, Dec 8, 2026 at 2:31=E2=80=AFPM Stephen Smalley
 <stephen.smalley.work@gmail.com> wrote:
 >
-> Reference: ANT-2026-D7LPHEWP
+> Reset SIGCHLD before forking and observe child exit before clearing
+> the forwarding target. Let the PID namespace handle descendant cleanup.
+>
+> Reference: ANT-2026-AGBGZBPG
 > Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 
 This series has been merged.
