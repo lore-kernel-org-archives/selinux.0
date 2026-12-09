@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796828025;
-	b=2ZHrnC1cvqVP9kUnmcfxcK+j8s/nreIL523uY4J9ReORXQY+mHK8Bcgjofld9A9saEfn
-	 5yMxPBr3YGjAhVXBYSdXyf2kcy6qGLI0pnLBqLVN5P+cmD2o0/CuL0ojEqSfVI0H6ST1V
-	 7k0hDzpEICM+MZ0CHnFJcRT7PIx7p6lXAY66jQbAnV4HfotyjZ2wn0rNnbaIz7QgFxUro
-	 Qbsz6t8HHWjm/Ce6WxyDZsP7jrJJ3zukjFOsCMqviYK+qpeh2l0cCCHhD7+DIqssz7qW6
-	 ZY9nffWnHEgid1TMnN5mnNJgabYD7+vbnHIzUI6uDB7Uvy5SomLn8MfbXZBZ+0BInNQ==
+	t=1796828035;
+	b=ldfcLz5rMGF/2SWZoRM5DyIR2KjgixQJs5hx7TkzBZBbdtM3F+xYSottgkRpCdSjML+t
+	 +CCSchYUroDKTQJe75nd51sZbQ/OE5XsfTunpJiZh6/mfAWEVcXmOaP4TN3+tMvYmG9dN
+	 7pqFr+1dN9++TVp4Wzqb6umLOHzENFC/2GfZ+TciVtUcerKxlxgS1rrkQsSoK080VAWgX
+	 mwzivoLFHadKMJ9yT9+veh2drd5gjegHFR85cFXVaS5y/tV5rnIWaipTpjew8G5ZiaiGu
+	 VT+6shVEBJ6snJt24MZpWy+kH7INZTcuRH4mXz8owC5lUmWRDtF+OgLPAHujLy26WrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796828025;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796828035;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=6KVD0cMIWR92CkXbNEihDBwgybSrScUQoCTKRJfQChc=;
-	b=UqF0tX97tuISaHETMFdnaAk25elpR3HF6BTQWuD+C6lotgCkXivBnlBcQ7q/c9022HsW
-	 wAgmyKAY2BeAIu2Ir++yMDLc2T0B5K2RsyNmGZ5hhnO9iCJ9dCfmkZ2Z61cJcW53in3Wt
-	 c22dNQKIporXFSD2ax+Ip9QBrq1DU/i55H+XH4mX0nJnTGpY9MhEvlJlrFYTtExaJ41B/
-	 /2uX4Out4Vh7UdOyg0g2otMCGoxZZi7QND7x8S49aPuLK6NDpg/YDFPSiAgWbhlSxVLnt
-	 JTfLQcaLCWJ5Uh0qucV7T5PAytgiGoxX0Bs5VYqtmChswC/ciDrShCeeqh0UtW/MPvw==
+	bh=5qKXF2UKwejTlOKwcC4et7v2DLWZfU+/2HXA3p1e72c=;
+	b=YagSTAPOvDi3VYFZa7DVeXfvijRtxL/UBJscGHAy+/n5E6i3qpW7UN9AEeLwezm6Rx8A
+	 R6am6Fq28itSHtDGyq7GsV9RZzUJCoAUgefTTflrfbwelajMm+8FcV7p1aphg2wnVVWS4
+	 VZnWqfy7scb+R8+evqNWvMb9+O3l3ot0PcBwBh1tRgIXLKA3IWYhO/jW+QTCcLVE2Ng0W
+	 iwfL9AWtpbFJNBi9pnIRYWgf7JWp1XdnrjjuatsRz4LZzMzidkgmZq+s+nAukOgg/s/EO
+	 2+cU4iYSEqcwoLCfyk8yo4ffdwUxVcgAgR2ZjwDTezl5oBCqT0VVdiaUwif4yOkjViw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBV3Eb6R;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iMBEYSmi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 860CA606ABA6;
-	Wed,  9 Dec 2026 14:53:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74BB0606A689;
+	Wed,  9 Dec 2026 14:53:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBV3Eb6R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E3BF1F00A10;
-	Wed,  9 Dec 2026 14:53:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iMBEYSmi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BE611F00A12;
+	Wed,  9 Dec 2026 14:53:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796828025;
-	bh=6KVD0cMIWR92CkXbNEihDBwgybSrScUQoCTKRJfQChc=;
+	s=k20260515; t=1796828035;
+	bh=5qKXF2UKwejTlOKwcC4et7v2DLWZfU+/2HXA3p1e72c=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=nBV3Eb6RIcRnh1AK0xsbozvbt1SnKoATQr3eeTDfiQLtzC94DO4z/PErihH31XYJo
-	 qTcGkKwEZUqT2H3vd/m5QBp5UGZrHOrt+K8UGit8EuR/F6pBU8gkwcPJwMApoPIGFj
-	 NR9lh4jt2ruupG4wZRS99TGc+cDuQkNBRwYrEKZnCdpqpnVD+qMCMuleZM97IbDvgz
-	 YAnA3Gs/lLeY10vePPcW4kg5yXS3l897cpmlvIR9q9ngWuJh4DXyWcXNBLLeBJAU0m
-	 CgC37ZiN0N3tUOiEi7zs9NOCPRTRcUhZekOD+cT+MSNk2lRP8nkQlw8JanJWv3YPwC
-	 htJZtHGpx4QDQ==
+	b=iMBEYSmiJYot0kikrJ9spBfgsbn7hxLyPUxNQT05dC2p4fV9vGkZYb4ZLVLdb8xaC
+	 9dQcfVjd2deDIn0AiFfbqcsG9ueC4Kp4mBbwK5sDmejhE4h+3OJJTVaWMIr2OrMFB3
+	 Ru2QmEo7EMwaOxY7ufG+rlB9W40luVTzMJ/bmGu3dqqCti2jKGGinsaoF/pD0NcxAH
+	 hqbMAVCotABj/zIm78Vm2XO11LYRYtUo9I8VH/mIDpcvKUdJNdq41SKmTqROcOqXfY
+	 qidTZSrF3EZl8X2/Q9619TmUq0ShMs++X0AS4DUus8e3OD7cGLMia9eG/pbp2UCTV8
+	 HoB5iTSSWJgCg==
 From: Christian Brauner <brauner@kernel.org>
-Date: Wed, 09 Dec 2026 15:51:58 +0100
-Subject: [PATCH RFC v3 15/26] tty: add no_tty_hangup() and no_tty_detach()
+Date: Wed, 09 Dec 2026 15:52:01 +0100
+Subject: [PATCH RFC v3 18/26] apparmor: detach the controlling terminal
+ without exec_update_lock held
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-work-exec-update_lock-v3-15-c581732d7247@kernel.org>
+Message-Id: <20261209-work-exec-update_lock-v3-18-c581732d7247@kernel.org>
 References: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
 In-Reply-To: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -67,237 +68,134 @@ Cc: Jann Horn <jannh@google.com>,
  David Hildenbrand <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7211; i=brauner@kernel.org;
- h=from:subject:message-id; bh=NJqvXBqdMhmBMJVeBk1RGuapnB5yAS4aJb+4UUXhJ4w=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWsrJNP3I78zRPBNyyqTVw8PNZCR6B7lUgi6Q
- vRVtQ8UPR2JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrKwAKCRCOsFbVPuyx
- LfTPEACdDJPUrQ1cg/9eBG5imtPiF1FZ3YKiORyIHutSWUy3cBTxoj8wNfkR3ReOlYFZWBNsaOk
- lj42IkHyepRiuTyr8nvFlMg2Zlm8RpIScbEKCNuO0DCGzxKPTmUNr476H8BGFTsMQTsxSq0yJsI
- Xtdf65Zz/euDl9m0J8Ab+z0Kl1nvGkO/rEISKI7UZZ7GAGVnbVOdWsAIcWMEn9aeAo2t4tPJq8z
- HZNJLOFyooVtbjSYXdjad4SwDDw8vCFFtwhCuO/eeI5c6TEurbNCoxgAZzK5OdxANZZ75H+YMZx
- fnqBMoky+vF65+hhaOJ1cT1JgM5xOTpStsiAxMUtmLrA58u12SgrS5jgi8VlfQ1DP4WWn6lBK6V
- tBfOLJiW/2bnp3r0kEeM8lR6gHVcHLzeXZcwcKw/uEUbeO+YcvNUTbzhyQztJj5i28LwAmDnM+u
- vF5Jaew3P10dxTm32M1hvA98bMNBeTyCkKvMplb4c8llp8yhQ4OV1xcPgCkjUrDBtySd64njkOX
- 8V4IuK01FTTU25mTPoCLXxCvz9/aZxJVbCACx71zu1hyUfdDsakkqMgoHj+xDWm+3tXBF70ZX1g
- WYHMclqq5uliwxFYFDtjw9xdZAJvFtYtPwdc407VqWauiTbp6IaRPnEVukXAD7bgbO8eFoGGkOJ
- s6WVHKuXE/mDtJA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4181; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=CG3xrSZSykq6p7lKTfYCtjtYgevxjGqA5SW60rMwoyk=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWswTzR2u4mmg1YNCMhixGqqe/J++n7w6jCJu
+ tFb7Oft12CJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrMAAKCRCOsFbVPuyx
+ LW6CD/9cMdPfBKktKuFVqnBBsLkhkKVLgYSygYpjzdWdCsl0lYquDScBa5iJReoWhGuDwSuZDkE
+ wnnLTjOQYAOJYQgiCgiIYwXOcrE7wI4h1OlkRSFO500XrjXkmLXMIurXzed32n0Whk1lIZjZioH
+ 7IwpOg3vuy/edlXxYFLS1ASSkKBIaaPFWB3IUy9dOPubBZc8LWr8/mdWDwBvK1GiJ9yevrjkmWD
+ QVE0Ze8HQqGahRdxXjD02ZXH4ZegAgptd4PQzOPRIPLcJPYQDumlnnDwqgFL6k9tCsVSXEIeaQ5
+ HzhUXFMN7DnAgtRNR1lWpE0Omvixp11BsOF4VHxwuNwkJ49Pl4KApdNYKmK9YCmXuO2hpvYEbcw
+ xwXdAZhFxOaUyJUG99BiTDN9VWyx9QaZN+Y4cHkQUMTjwyl5cc191FPbxHEuIEZqGdIipwHN04v
+ lUSXh4WDGyaF4vvZ1lftCgpAkB7plRz4EQ9GGrEwojTYpL+jmIvJLPqEYjKYzZVhe1uX6Kqdujp
+ KhzmJFXCMN3OA3+60WmqI5nbu7/Yptb78JUR6/vouA1KA7Jb9lNCyOL1SnjWF34rmCuDsoQmcDV
+ IaaiwH7h3R/NasR7m2syiYinyq22pki3Hs4CVyslFC/bYdmU9waREIKBFnM77nIaHTbq2EXpzXr
+ jDcDomfxECTYNKw==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-SELinux and AppArmor take the controlling terminal away from a task
-that execs into a context that may not use it. They call no_tty() for
-that with exec_update_lock held. For a session leader no_tty() sends
-SIGHUP and SIGCONT to the foreground process group and then takes
-tty_lock() to detach the terminal from the session.
+If the new label may not use the controlling terminal
+apparmor_bprm_committing_creds() takes it away with no_tty(). That runs
+with exec_update_lock held and for a session leader no_tty() takes
+tty_lock() which can be held for a long time.
 
-tty_lock() is a mutex that tty_release() holds across the close method
-of the driver. And tty_port_close_start() waits in there for the output
-to drain, for up to 30 seconds by default. So everyone who needs the
-exec_update_lock of that task waits for that as well.
+Use no_tty_hangup() there. It sends SIGHUP and SIGCONT to the foreground
+process group at the same place and with the same credentials as before
+and it doesn't sleep. Record in bprm->tty_detach that the terminal still
+has to be detached and do that with no_tty_detach() from
+apparmor_bprm_committed_creds() which is called after exec_update_lock
+has been dropped.
 
-The signals have to be sent where they are sent now. The task itself may
-be in the foreground process group and its SIGHUP has to meet the signal
-handlers that exec has just reset. But the terminal can be detached once
-exec_update_lock has been dropped.
-
-So allow to do no_tty() in two steps. no_tty_hangup() sends the signals
-and doesn't sleep. no_tty_detach() detaches the terminal. A task that
-isn't a session leader loses its terminal in the first step as that
-doesn't need tty_lock(). no_tty_hangup() returns whether the second step
-is needed.
-
-Split disassociate_ctty() into the two halves for that. No functional
-changes for the callers of no_tty() and disassociate_ctty().
+So the terminal is now detached right after the new credentials have
+been committed instead of right before. The task can't use it in
+between as it doesn't return to userspace.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- drivers/tty/tty_jobctrl.c | 121 +++++++++++++++++++++++++++++++++++-----------
- include/linux/tty.h       |   6 +++
- 2 files changed, 99 insertions(+), 28 deletions(-)
+ security/apparmor/file.c         | 12 ++++++++----
+ security/apparmor/include/file.h |  2 +-
+ security/apparmor/lsm.c          | 11 +++++++++--
+ 3 files changed, 18 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/tty/tty_jobctrl.c b/drivers/tty/tty_jobctrl.c
-index 37929fb56174..642bfe02417b 100644
---- a/drivers/tty/tty_jobctrl.c
-+++ b/drivers/tty/tty_jobctrl.c
-@@ -238,37 +238,15 @@ int tty_signal_session_leader(struct tty_struct *tty, int exit_session)
- 	return refs;
- }
- 
--/**
-- *	disassociate_ctty	-	disconnect controlling tty
-- *	@on_exit: true if exiting so need to "hang up" the session
-- *
-- *	This function is typically called only by the session leader, when
-- *	it wants to disassociate itself from its controlling tty.
-- *
-- *	It performs the following functions:
-- *	(1)  Sends a SIGHUP and SIGCONT to the foreground process group
-- *	(2)  Clears the tty from being controlling the session
-- *	(3)  Clears the controlling tty for all processes in the
-- *		session group.
-- *
-- *	The argument on_exit is set to 1 if called when a process is
-- *	exiting; it is 0 if called by the ioctl TIOCNOTTY.
-- *
-- *	Locking:
-- *		BTM is taken for hysterical raisons, and held when
-- *		  called from no_tty().
-- *		  tty_mutex is taken to protect tty
-- *		  ->siglock is taken to protect ->signal/->sighand
-- *		  tasklist_lock is taken to walk process list for sessions
-- *		    ->siglock is taken to protect ->signal/->sighand
-+/*
-+ * The first half of disassociate_ctty(): hang up the foreground process
-+ * group of the controlling tty. Doesn't sleep unless @on_exit is set.
-+ * Returns false if there's nothing left to detach.
-  */
--void disassociate_ctty(int on_exit)
-+static bool ctty_hangup(int on_exit)
- {
- 	struct tty_struct *tty;
- 
--	if (!current->signal->leader)
--		return;
--
- 	tty = get_current_tty();
- 	if (tty) {
- 		if (on_exit && tty->driver->type != TTY_DRIVER_TYPE_PTY) {
-@@ -297,9 +275,21 @@ void disassociate_ctty(int on_exit)
- 			kill_pgrp(old_pgrp, SIGCONT, on_exit);
- 			put_pid(old_pgrp);
- 		}
--		return;
-+		return false;
- 	}
- 
-+	return true;
-+}
-+
-+/*
-+ * The second half of disassociate_ctty(): the tty stops being the
-+ * controlling tty of the session and of its tasks. Takes tty_lock() and so
-+ * may sleep.
-+ */
-+static void ctty_detach(void)
-+{
-+	struct tty_struct *tty;
-+
- 	tty = get_current_tty();
- 	if (tty) {
- 		unsigned long flags;
-@@ -331,6 +321,39 @@ void disassociate_ctty(int on_exit)
- 	read_unlock(&tasklist_lock);
- }
- 
-+/**
-+ *	disassociate_ctty	-	disconnect controlling tty
-+ *	@on_exit: true if exiting so need to "hang up" the session
-+ *
-+ *	This function is typically called only by the session leader, when
-+ *	it wants to disassociate itself from its controlling tty.
-+ *
-+ *	It performs the following functions:
-+ *	(1)  Sends a SIGHUP and SIGCONT to the foreground process group
-+ *	(2)  Clears the tty from being controlling the session
-+ *	(3)  Clears the controlling tty for all processes in the
-+ *		session group.
-+ *
-+ *	The argument on_exit is set to 1 if called when a process is
-+ *	exiting; it is 0 if called by the ioctl TIOCNOTTY.
-+ *
-+ *	Locking:
-+ *		BTM is taken for hysterical raisons, and held when
-+ *		  called from no_tty().
-+ *		  tty_mutex is taken to protect tty
-+ *		  ->siglock is taken to protect ->signal/->sighand
-+ *		  tasklist_lock is taken to walk process list for sessions
-+ *		    ->siglock is taken to protect ->signal/->sighand
-+ */
-+void disassociate_ctty(int on_exit)
-+{
-+	if (!current->signal->leader)
-+		return;
-+
-+	if (ctty_hangup(on_exit))
-+		ctty_detach();
-+}
-+
- /*
+diff --git a/security/apparmor/file.c b/security/apparmor/file.c
+index 71fd10a5f18b..5d153692c6d9 100644
+--- a/security/apparmor/file.c
++++ b/security/apparmor/file.c
+@@ -681,9 +681,12 @@ int aa_file_perm(const char *op, const struct cred *subj_cred,
+  * aa_revalidate_tty - revalidate the controlling tty on exec
+  * @subj_cred: the new credentials of the exec
   *
-  *	no_tty	- Ensure the current process does not have a controlling tty
-@@ -348,6 +371,48 @@ void no_tty(void)
- 	proc_clear_tty(tsk);
+- * Reset the controlling tty if the new label may not use it.
++ * Reset the controlling tty if the new label may not use it. This only
++ * hangs up.
++ *
++ * Returns: true if the tty still has to be detached with no_tty_detach()
+  */
+-void aa_revalidate_tty(const struct cred *subj_cred)
++bool aa_revalidate_tty(const struct cred *subj_cred)
+ {
+ 	struct aa_label *label;
+ 	struct tty_struct *tty;
+@@ -691,7 +694,7 @@ void aa_revalidate_tty(const struct cred *subj_cred)
+ 
+ 	tty = get_current_tty();
+ 	if (!tty)
+-		return;
++		return false;
+ 
+ 	label = aa_get_newest_cred_label(subj_cred);
+ 	spin_lock(&tty->files_lock);
+@@ -712,7 +715,8 @@ void aa_revalidate_tty(const struct cred *subj_cred)
+ 	aa_put_label(label);
+ 
+ 	if (drop_tty)
+-		no_tty();
++		return no_tty_hangup();
++	return false;
  }
  
-+/**
-+ *	no_tty_hangup	-	first step of no_tty() for a caller that can't sleep
-+ *
-+ *	A task that isn't a session leader loses its controlling tty right
-+ *	away. A session leader only sends SIGHUP and SIGCONT to the foreground
-+ *	process group. The tty stays the controlling tty of the session until
-+ *	the caller calls no_tty_detach(). That has to happen before the task
-+ *	returns to userspace.
-+ *
-+ *	no_tty_hangup() followed by no_tty_detach() is no_tty().
-+ *
-+ *	Locking: doesn't sleep.
-+ *
-+ *	Return: true if no_tty_detach() has to be called.
-+ */
-+bool no_tty_hangup(void)
-+{
-+	struct task_struct *tsk = current;
-+
-+	if (!tsk->signal->leader) {
-+		proc_clear_tty(tsk);
-+		return false;
-+	}
-+
-+	ctty_hangup(0);
-+	return true;
-+}
-+
-+/**
-+ *	no_tty_detach	-	second step of no_tty()
-+ *
-+ *	Finish what no_tty_hangup() started for a session leader: the tty
-+ *	stops being the controlling tty of the session and of all its tasks.
-+ *
-+ *	Locking: takes tty_lock() and so may sleep.
-+ */
-+void no_tty_detach(void)
-+{
-+	ctty_detach();
-+	proc_clear_tty(current);
-+}
-+
+ /*
+diff --git a/security/apparmor/include/file.h b/security/apparmor/include/file.h
+index 807e8e49f36a..df478d832405 100644
+--- a/security/apparmor/include/file.h
++++ b/security/apparmor/include/file.h
+@@ -101,7 +101,7 @@ int aa_file_perm(const char *op, const struct cred *subj_cred,
+ 		 u32 request, bool in_atomic);
+ 
+ void aa_inherit_files(const struct cred *cred, struct files_struct *files);
+-void aa_revalidate_tty(const struct cred *subj_cred);
++bool aa_revalidate_tty(const struct cred *subj_cred);
+ 
+ 
  /**
-  *	tiocsctty	-	set controlling tty
-  *	@tty: tty structure
-diff --git a/include/linux/tty.h b/include/linux/tty.h
-index 833bb7b97ceb..6cb68185c0df 100644
---- a/include/linux/tty.h
-+++ b/include/linux/tty.h
-@@ -344,6 +344,8 @@ void disassociate_ctty(int priv);
- dev_t tty_devnum(struct tty_struct *tty);
- void proc_clear_tty(struct task_struct *p);
- struct tty_struct *get_current_tty(void);
-+bool no_tty_hangup(void);
-+void no_tty_detach(void);
- /* tty_io.c */
- int __init tty_init(void);
- const char *tty_name(const struct tty_struct *tty);
-@@ -366,6 +368,10 @@ static inline void proc_clear_tty(struct task_struct *p)
- { }
- static inline struct tty_struct *get_current_tty(void)
- { return NULL; }
-+static inline bool no_tty_hangup(void)
-+{ return false; }
-+static inline void no_tty_detach(void)
-+{ }
- /* tty_io.c */
- static inline int __init tty_init(void)
- { return 0; }
+diff --git a/security/apparmor/lsm.c b/security/apparmor/lsm.c
+index 95caf5646128..643da651cb8c 100644
+--- a/security/apparmor/lsm.c
++++ b/security/apparmor/lsm.c
+@@ -19,6 +19,7 @@
+ #include <linux/ctype.h>
+ #include <linux/sysctl.h>
+ #include <linux/sysfs.h>
++#include <linux/tty.h>
+ #include <linux/audit.h>
+ #include <linux/user_namespace.h>
+ #include <linux/netfilter_ipv4.h>
+@@ -988,9 +989,11 @@ static void apparmor_bprm_committing_creds(struct linux_binprm *bprm)
+ 	 * A session leader that loses its controlling tty hangs up its
+ 	 * foreground process group and so itself. That has to happen after
+ 	 * the signal handlers have been reset so the tty isn't revalidated
+-	 * together with the inherited files.
++	 * together with the inherited files. Detaching the tty takes tty_lock()
++	 * so that is left to apparmor_bprm_committed_creds().
+ 	 */
+-	aa_revalidate_tty(bprm->cred);
++	if (aa_revalidate_tty(bprm->cred))
++		bprm->tty_detach = 1;
+ 
+ 	current->pdeath_signal = 0;
+ 
+@@ -1007,6 +1010,10 @@ static void apparmor_bprm_committed_creds(const struct linux_binprm *bprm)
+ 	/* clear out temporary/transitional state from the context */
+ 	aa_clear_task_ctx_trans(task_ctx(current));
+ 
++	/* exec_update_lock isn't held anymore so this may take tty_lock(). */
++	if (bprm->tty_detach)
++		no_tty_detach();
++
+ 	return;
+ }
+ 
 
 -- 
 2.53.0
