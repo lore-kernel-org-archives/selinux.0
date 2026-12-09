@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836479;
-	b=K+qL1IQH/fTuYQ/7adWT2c1lL3ndzPGtjNc+9Xqvfw+lm3z5y++R9dK+asQ3OBb0mrDa
-	 VZaWfcvRymOvG0+h+nXdrr3l7F4rmMOwfpgeu41Feau3wgzZZbX01uFi5zBUmPcOkw7Mr
-	 j7nMWop/UPC0H7eCkpgFCVNu97lpaJfwuPKSA0aZVGThxY7lVzZpE09+e4RwUdBb5IFEm
-	 5FOf8jJyY+7p5ybiAgY7F4ssOxqSId55Lw8mzwcD8K513Nh/Q05otIVD221z53Wp+QfPi
-	 76Y7ZcolWcent0GNEioYxkS24AfDpfaXr2Rvdh7jTiNc7ypVdPP6k6NW3/QRcRcj11A==
+	t=1796836507;
+	b=heVqH2HryXrPJ+pKWB9Np4uxLgaPWx41lcTnu0qQi3i/XbR/HK3BSFyNaFtR76Z2hQJQ
+	 lfyUXTCyb2ClH+TXqSlygmdMkmk/z+JQdMdNfJuznN8WlxHAdCCw0yOE2nhWX3r2jy7+g
+	 Nz6n7Oxk/1adgAgP7x53rmVx9SbtvZ2Q+29TgPNpMYPIs9x0eKQkLI8OUZNfAHGfHWIRc
+	 gbM9tTuv/9d22ju3WU11sLj0nd+9ZQQcwJ5YjFdSnrXp0NifVI6KnFPtuS/lbNYfoGHVg
+	 ElnPg4YKvVxIa/N07OO7V2YYdvBhRtK7O75Lz+E+K75aTRQejq3mTU6LZvvPtpB2oIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836479;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836507;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=c2gsO/6dEqc+IYw6WdNcVOMWf9lWAR3x1SCyuZDCPFo=;
-	b=R9IsjuxaEBN1TPpSVs2HcUtv3LqO0ccnqGHGV3pupXtjMyigbINAi+woLTPsR6iIVteu
-	 dpupw+ZBIqQjwBLEU2IUovlHs3+r2WH6EpQoWoJcaBomp8RUbO22zKTsUQ7bz/tzDT6m0
-	 uFbW3h0irJNGdJdRU6UyCVWitXWbeClj43Jb+ty8chUPODG0uqIUYE/NVJeC5uZdeZ2hL
-	 Jj9uRQPn1XmbnsBSCOgi29dQfN9uvC37YQ9Gbf3LwelFt/UAI1OQjz86kd6B+ROhICcJy
-	 k3IdfXsNMIe6oe+l3ejz8cboevy1FbQyOaZp/5JUfqih3gXEgdlIoddjpwsKbhpTFUA==
+	bh=bMYV3olLvTHhHG7kts0rpEglH8vlBNHzl8KB0kF/ZIo=;
+	b=WBXTKY+SOYfjD81o2+tpUlDWZOPPF3lhYf+t1MGsN45MOij4oSVmJ/fzJn5i/RadDQUa
+	 0FK7d8iuD+NKDL14YYyTIK1WbHjBSQo01UY09fW7PM1Oo5Fc8xO1n9dI4xYzS6ahQRvdg
+	 yVEMrb6X5z005iy9O06X2zRI1ZFYyDlaD6EKyXzeXVKItemUz9jOkVDyt4PgXLgZ3Jx5F
+	 G+WhRwXDL6LeZDTpn/2LfMdTdhlBsnIJCRg52qS1yNl9Wu3ikvZ11NmfXyZIJNVlFM88g
+	 5wrptT1bGBKWSSDGcm3R3nl9DsvZbl88J5M2BPRvsq8vAuEdgIP3nu5T7q6hwO+kHwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o0IdbnZE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UaV8RG8w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9F16606A32D;
-	Wed,  9 Dec 2026 17:14:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5343606A334;
+	Wed,  9 Dec 2026 17:15:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o0IdbnZE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B27A01F0092B;
-	Wed,  9 Dec 2026 17:14:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UaV8RG8w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84E421F0092B;
+	Wed,  9 Dec 2026 17:15:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796836479;
-	bh=c2gsO/6dEqc+IYw6WdNcVOMWf9lWAR3x1SCyuZDCPFo=;
+	s=k20260515; t=1796836507;
+	bh=bMYV3olLvTHhHG7kts0rpEglH8vlBNHzl8KB0kF/ZIo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=o0IdbnZEs537smiTS0qNCV2fAR+wDjsy1HCRhGGmT26hOkAxHbTI0EFOn/3Yqczv3
-	 0DQ8iZan1pPenOH0SDAtozN8v+L0SkYDCnrvhDFNbNGfwXwk0+BjE06PmRbp4Y0WaE
-	 WDjWJCrrdHMzo31tQpoD65pL8LK/bBMkQr+4ABaZVQ3y58up2GT1DmY4guhbfTYaxC
-	 /j1hX87GqAOO+lL8A3QWT+I3mpL61uSNyqjUMPLjZMQaop4flICxL7n61D3AIQXL3i
-	 taw47nI8IM8B6gP4AlSxQEbGGyEqK2BoSmNkUE+wBPrvOZBDLN8vwipZWuy6udQOlR
-	 357/bOAXshR0w==
-Date: Wed, 9 Dec 2026 18:14:34 +0100
+	b=UaV8RG8wIgmdfLZLAsn1kJZpj6Ui7dZzb1CRc97xy+6nZY/w0xiMIjeUYL5XbUrrR
+	 kZF3XZnUmykECd5rCEAJ3UwV8eIqgRVso36UB7ZbCShfcI1+915VsEoc5LfQdOOEpF
+	 Mowo7UCdqHE2YTTV0m/D55spa917E2Hz2IYTdO+kbhE1BPauXbUhJ16qgnndHp5vo8
+	 svta4/Nm6iszdbS0lPshtTDaifahChXg1hdFp1viXgT2P3a9BMOQ/d1i+Jkn60SWtH
+	 8dB+Deo4JLIEAE+2tdnDBB57utdc+0O+vLAF1SQsAGM6dJht9erLh3M+ItWjz2N8+L
+	 HBwV1u6JE6viw==
+Date: Wed, 9 Dec 2026 18:15:02 +0100
 From: Christian Brauner <brauner@kernel.org>
 To: sashiko-reviews@lists.linux.dev
 Cc: Jann Horn <jannh@google.com>, 
@@ -48,12 +48,12 @@ Cc: Jann Horn <jannh@google.com>,
 	Kees Cook <kees@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, 
 	apparmor@lists.ubuntu.com, David Hildenbrand <david@kernel.org>, 
 	Peter Zijlstra <peterz@infradead.org>
-Subject: Re: [PATCH RFC v3 14/26] exec: drop exec_update_lock after the
- credentials are committed
-Message-ID: <20261209-jetzt-anklagen-gesegelt-657067604465@brauner>
+Subject: Re: [PATCH RFC v3 17/26] selinux: detach the controlling terminal
+ without exec_update_lock held
+Message-ID: <20261209-seepferdchen-modular-villa-239058781bbb@brauner>
 References: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
- <20261209-work-exec-update_lock-v3-14-c581732d7247@kernel.org>
- <sashiko-outbox-259049@kernel.org>
+ <20261209-work-exec-update_lock-v3-17-c581732d7247@kernel.org>
+ <sashiko-outbox-259034@kernel.org>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -65,17 +65,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-259049@kernel.org>
+In-Reply-To: <sashiko-outbox-259034@kernel.org>
 
-On Wed, Dec 09, 2026 at 03:30:29PM +0000, sashiko-bot@kernel.org wrote:
-> [Severity: Low]
-> Can dropping exec_update_lock before SET_PERSONALITY2() introduce an
-> unmarked data race on x86-64 mm->context.flags?
+On Wed, Dec 09, 2026 at 03:22:21PM +0000, sashiko-bot@kernel.org wrote:
+> [Severity: High]
+> Can calling no_tty_detach() at the end of selinux_bprm_committed_creds()
+> allow an unauthorized controlling tty to deliver signals that survive the
+> PROCESS__SIGINH flush?
 
-That's a single bit.
-
-> [Severity: Low]
-> Does leaving me->mm->task_size = TASK_SIZE outside exec_update_lock
-> introduce an unmarked data race with pagemap_read()?
-
-Fixed.
+Moved up.
