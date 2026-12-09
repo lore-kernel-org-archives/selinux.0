@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796828008;
-	b=Kj5Q3GcYGFklwrk62HU3K+HkMYOpRuJibvveEAY4125tbu/YulIFo/kqcUMNAqyN8blt
-	 RHIRAmLs1rUljFxyIJUNfZFZSTXAJKNpD/HjPIfN3OG+YVTANkzzPzdQn3OP36ndUrvch
-	 /FotEz6Vm/xPAkcEjpzRQEv9oAG/RxgI5fc0JhN+EejhPShNe8+8OzAkiHvbfcIkYWkAh
-	 l1izgMZquYnt9hfjxCZQ8TkJeBRiiBsyZVYWmG9m1R72PzMN8U6PBqTveWLhbkzAxXw5Y
-	 FD/gm7LkOOQhjzjfGAVPogOTcuG6AdF0WqrTkwbIw+CekvRD5S1/az8hbaGrQkunacw==
+	t=1796828015;
+	b=j/4v2ID6IIHvPpqf6tQsdZEMj5s7bZs+XxI+6K6pfYqUxbF1PqzXpuxir905HOdMs29e
+	 UVnbLjs7uJKcXXTtm5FwqAlCB0cdfwImg1ihp9XNescF4K1o9tJ3cVV/yWujLcL5qWbp6
+	 OV4ABVlwkz7eHVm3yq6XFpqNf0/yLwnpfQn5IhhHbHH25Mwlq3V7VdLZ3FPBNP2zVtDTo
+	 3rViJEEMSDQr264OOul3vrZWp0sKPxRbHpDx2ddObOv5xinOEYUcLgOO6PBum++vKvBPD
+	 NIX2lBrjWZbXIrAvWQaLCPhpsoOfQmClMgKGIRcoSaBP9r0xwnkuSARzMXRL3Z+OElA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796828008;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796828015;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=10zg7s84tg+opYaLRZqAm+z2MlzlvMjoTRP25SWxXto=;
-	b=o1gVi4YLZPuzpcetnX1m3NIv0fxNqKnGjHjLOsqkn3XxbGakDgHH5l5V0Ol6Ga6kCEJi
-	 p4bCLe3WxCZzSWByHJBHOLMziQH54ImBPe7VmRNsbxQ6aWf1qEpLxVg2ccM/K/EUco4h9
-	 KJ4Rg1zdtcrZVzTufT+MsND8P/7IfX9LlP931DwxtkWr5N+iheEnQCW/edtCsVKOmTplb
-	 01acjFTNmcbm+xldAGpF4JHosKha5Zo3ZF3tnsiFk9l2/hhSySIGUEx67wzZ0vlQxoHGP
-	 UXqZi61RRKAMbsB6/HuYFvnWsjeCA/KL4KuowV7HGak5M+EVEvJB+vIcXbJbOIaGu/w==
+	bh=E+GmoikyvcPbLgMwpi7XsdTsI6hPR09ctLdKHINFOxc=;
+	b=EKyPQbhO2Im+ibSHadhVU745GS10CLcOVW5aNFl9u3zYX3oU7NF4hAUWeVOeQrKw3rVm
+	 Sz/hBtrQGr30qAHNdDWVl3F349dT7WwvkmtyYUwRRx58gqmVCI+pf0oZjkdp3NwP0g+Pb
+	 SRp0VrLgp+BUP5rYCCVE2oJsXuZiRt/8/Ma0fZJL93d3osl8NGyb1c5kxQUGRSevt9b5R
+	 yrNKManizeGREUX6sBWZtZk1WNhL+LsbK17YgddvXAPyoNJOHeW2cyBJX3BvfcDqP9SZb
+	 XM0ADuD7MQzbdReHbFqBLnGul3VcSAjAndNEfwhWRuQHXsqy84zSjCzxSqcrYOCtv3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Q/tFrg1m";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oNXJOPRw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7092606A6B4;
-	Wed,  9 Dec 2026 14:53:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAAC4606DE0C;
+	Wed,  9 Dec 2026 14:53:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q/tFrg1m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BC7B1F00A04;
-	Wed,  9 Dec 2026 14:53:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oNXJOPRw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31CBA1F00A17;
+	Wed,  9 Dec 2026 14:53:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796828008;
-	bh=10zg7s84tg+opYaLRZqAm+z2MlzlvMjoTRP25SWxXto=;
+	s=k20260515; t=1796828015;
+	bh=E+GmoikyvcPbLgMwpi7XsdTsI6hPR09ctLdKHINFOxc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Q/tFrg1mRH/OPvZpQMGnuuMXXZfejyVX0ft/TbQk4+EwRM96mWSB10fBL9uL5q7RE
-	 3MoxfkyH4lBwpokOU8rfvlDzFxgngrnkIABCtgASVhdVcivcFKffIuh8tJTWoXS7sB
-	 HDraDPyZVv9+QfQ1u3k3nvOzUECt7xmuYaIzMWjMPKD/3OmeINYcyVCV36UTJB2PX+
-	 +/QJ5z1Q3i/YeFQlmvp9s+92Q/O8XVhGhg/qdhE1b5qheePXziaatzwGuSl6MoGRob
-	 6jq/X3GuYAa9zuxYjO/zQSJ6eexZfoQJyYnpttow/60Kg1V1MwcOeQWctMQxjhIEP8
-	 3IbMOLCc+HUiA==
+	b=oNXJOPRwbgwiEX6eEHCZEBtYTSjbXe34RG3NTUiAP+Jzyn+BijWBHMvwUpitoX1iU
+	 DPjL0jAiRgRb1/qxQwwUGxd2KiE9lGi9pQw3TwYXifVgjYhKcJbN+ZMbN35YLolZeL
+	 ajW5BuNuLebQ/oPbA52RWrPsQAaRR8koQsp+TPDxsPizeMFG3AinXyDeCdYUd/S1F+
+	 pV7EaVs8TrDn7QIHgAUKoFlnG47GHBWTG8iEsOad99AFuUyqCKH0JyMB2jBV1ZH0cz
+	 Fe3V+hwwErw1LMrMjxfcSV/KCSaHb5AOrVNBI82kP6W4xZF7nTno7jqXphgy5o0ERM
+	 VDPDLZPX/yM0Q==
 From: Christian Brauner <brauner@kernel.org>
-Date: Wed, 09 Dec 2026 15:51:53 +0100
-Subject: [PATCH RFC v3 10/26] lsm: add security_bprm_revalidate_files()
+Date: Wed, 09 Dec 2026 15:51:55 +0100
+Subject: [PATCH RFC v3 12/26] selinux: revalidate inherited files before
+ taking exec_update_lock
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-work-exec-update_lock-v3-10-c581732d7247@kernel.org>
+Message-Id: <20261209-work-exec-update_lock-v3-12-c581732d7247@kernel.org>
 References: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
 In-Reply-To: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -67,310 +68,192 @@ Cc: Jann Horn <jannh@google.com>,
  David Hildenbrand <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=12580; i=brauner@kernel.org;
- h=from:subject:message-id; bh=NdxWBKC88zArb9290tbiLbv+JqFz2F0eB9bpeTHJOIo=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWsjbLsNOWr7WCnk3miSn+5Xko+u/93c0gpQ6
- aeGRXtSa6CJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrIwAKCRCOsFbVPuyx
- LYrhEACGzoocuopMrsdiaHdwtEC1LnFnbFcWMT6NpohyanSqjXKSOCPX0TuNV92lYY1PT1s5vTt
- WEtulZVhbKsWVpDpiTAh88PmdmO12j1nD5IRDUHpTsE3G5uWQw1MvVcwkI1sOIKatrUiQObZVWx
- BYyMYAHDA0rDbJh7+QA6xIUzpkESaeY4g2crVqeFTR1bdpgZ3HUVb+2ZsQqXbnrZoWUyE1SAYFH
- N0DvTTF53RwoiZuse1Y9ov+7a0RBhV31r4J2LyosTjADO4Vy9pIPBHm1bPSG/FxRchPVFs6NpWO
- Qpr98hspStwVqOLEsQCf3OmQkhCuJCiqycu6tPvCUtVLeM4xxY4kHgtKnu23gPkoxacdAe5a+ii
- Rhp7wUNyF3d3X9CVKKimW1rrRpuoqU7HET+8jEdREd22IFghpbRevMT1cn2N+RHP9HBpT7geRPc
- aixCBMjFMIlZElvVRWLeUfvi0AKDeP1isAmpUHbac/CYG3ewrgZc3I/txQO1AypG2sIbeVXU3Y1
- kTV9CR5JY2yYYZDZqdebkyr9vG9R6zHkg15rktny9HRA2cxKGI4VaHlKNisypg/xn3uumL3p5q6
- S/BEvlC5wLNfDHXIO+TQGKL+fJLlXCbxpGQQhZB94QdHhKldttNaahASlw9B5FJLXs7bW/VE+Ar
- uJnZsWxvl3h6kMw==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6343; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=udUcaRc3DH/+bBb4OFkfUO7YoTBQRnYe4YLeIiShRIo=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWsm2Gp0elN8yYKneCnyjxzsmR2aNKRQAV0wO
+ TfNFeUQAjqJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrJgAKCRCOsFbVPuyx
+ LQjQEACA8+0oTDzBED0nQXA3XdiZKD9fVhXcJ4p7ujU6lfK/6+1BwJ7M+OSfHNVLCL200ek6HYe
+ W6QmZw6nF9MbMkPTWBsPd/cMD9yX2VjBAR6DRy3GyM8XYRwiMqPZhE6anKp5SOhX65v9kwnhvkt
+ 2d6bfQGBBBbaBdQMbV+2mHTOpEZ+YiTM5UTuMtCkq/tlLkTnaVGrdPN+h9gr1yNCg4ylZZ6FBze
+ yZUm1WOuf5ktB6IHBUusdn28fmlsRkrCORhSraouvwoCJjnp9QPi4kO18nzEo7yF2/UYPnlfm8E
+ d030pxkyymms8Da7pGo7V0+MsOJt4A/XQwe2QpXMqpvL3OXkMy268myIVHbpzKTvzDo9mT3xLc8
+ KKWLuq/yptYYr8cInDU9cIFIHks5a0UrmyKIrQtBTSRkj3GGCiWo3lBB/jpyKexbqJFHtPOoBW1
+ wntvEx0irMgtHw+PxyVaY7u16MsB3mxp6JRuV/EjfPbzHpuEVwkmcBuUi+R3yOIIfwTcaFPmwS8
+ +LWI5GzP07nmiRMd2Z1tLbGe3P4bpoq++ZnLHuP2ISBRnWsut0Y4i7HDSQsSSdBuzV/u7YcMQbr
+ f0pawxmQvxubQs+peXYVO038cnFBcr4GvsXWYVUO0M0yKMtO3jE4GeCVhTzjkM6Y9ZjMDQwVE2Q
+ +vTS7SHMm35xs7A==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-SELinux and AppArmor revalidate the controlling terminal and the
-inherited files during exec when the security context changes. Files
-the new credentials aren't allowed to use are replaced with the null
-device or closed and a controlling terminal they aren't allowed to use
-is dropped. Currently, they do this from the bprm_committing_creds hook
-which begin_new_exec() calls with exec_update_lock held.
+When an exec transitions to a new SID flush_unauthorized_files()
+revalidates the controlling terminal and the inherited files against the
+new SID. Files the new SID isn't allowed to use are replaced with the
+null device. This is done from selinux_bprm_committing_creds() which
+runs with exec_update_lock held for writing.
 
-Closing a file calls into the filesystem's ->flush() method and that may
-block for a long time. For the same reason commit e780259b54e6 ("exec:
-do_close_on_exec() before taking exec_update_lock") moved the closing of
-close-on-exec files in front of exec_update_lock.
+Replacing a file closes the old one and so calls its ->flush() method
+which can block waiting on the filesystem. So a hung filesystem blocks
+everyone who needs the exec_update_lock of that task. And a FUSE server
+that looks at the task it serves the flush request for deadlocks:
 
-Add a new hook that is called after the close-on-exec files have been
-closed and right before exec_mmap() takes exec_update_lock. At that
-point we're past the point of no return, all other threads are gone and
-the file descriptor table isn't shared anymore. So nobody but the task
-itself can install new files or acquire a new controlling terminal until
-the new credentials are committed. And nothing between the new hook and
-the bprm_committing_creds hook touches the file descriptor table.
+  exec                                 FUSE server
+  begin_new_exec()
+    exec_mmap()
+      down_write(exec_update_lock)
+    security_bprm_committing_creds()
+      flush_unauthorized_files()
+        replace_fd()
+          filp_close()
+            fuse_flush()
+                                       do_task_stat()
+                                         down_read(exec_update_lock)
 
-LSM audit records take the comm from current. So far the revalidation
-ran after the task had been renamed and its denial records carried the
-comm of the new program. Keep it that way and rename the task right
-before the hook is called. Both happen after would_dump() so a denial
-record from its permission check still carries the old comm with the old
-credentials. The task_rename tracepoint moves with the rename as it
-reads the old name from the task.
+With a FUSE server that reads /proc/<pid>/stat of the task that sent the
+flush request the exec hangs until the server is killed:
 
-The PERF_RECORD_COMM record has to stay where it is though. Events with
-enable_on_exec are only enabled by perf_event_exec() and disabled events
-don't get the record. So perf record would lose the comm of its
-workload. Let __set_task_comm() skip the record for exec and emit it
-after perf_event_exec() as before.
+  task:se-target       state:S pid:143
+  Call Trace:
+   __schedule+0x53e/0x13f0
+   schedule+0x36/0x100
+   request_wait_answer+0x1a9/0x320
+   fuse_chan_send+0x110/0x250
+   fuse_flush+0x1af/0x1f0
+   filp_flush+0x33/0x90
+   filp_close+0x12/0x30
+   do_dup2+0xbf/0x1b0
+   replace_fd+0x7e/0xd0
+   selinux_bprm_committing_creds+0x1a7/0x2d0
+   security_bprm_committing_creds+0x1e/0x30
+   begin_new_exec+0x6dc/0xf90
+   load_elf_binary+0x12a/0x1990
+   bprm_execve+0x39d/0x870
+   do_execveat_common.isra.0+0x165/0x180
+   __x64_sys_execve+0x38/0x50
+   do_syscall_64+0x110/0x600
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-Allocate the new exec state before the task is renamed so that only a
-fatal signal can fail the exec between the rename and the mm switch.
+  task:se-fuse         state:D pid:142
+  Call Trace:
+   __schedule+0x53e/0x13f0
+   schedule+0x36/0x100
+   schedule_preempt_disabled+0x11/0x20
+   rwsem_down_read_slowpath+0x186/0x5f0
+   down_read_killable+0x78/0x1b0
+   do_task_stat+0x87/0x10c0
+   proc_single_show+0x67/0xe0
+   seq_read_iter+0x11c/0x480
+   seq_read+0x127/0x1c0
+   vfs_read+0xd8/0x4a0
+   ksys_read+0x7c/0x110
+   do_syscall_64+0x110/0x600
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-Note that the new comm is now visible while the task still has its old
-mm and that an exec that is killed while it waits for exec_update_lock
-dies under the new comm.
+The flush is a forced request so the exec can't even be killed while it
+waits for the reply.
 
-The hook has no users yet. SELinux and AppArmor are switched over
-separately. Note that bpf lsm programs can attach to it like to any
-other LSM hook.
+This is the same problem that commit e780259b54e6 ("exec:
+do_close_on_exec() before taking exec_update_lock") fixed for
+close-on-exec files.
+
+Fix this by moving the revalidation of the inherited files into the new
+bprm_revalidate_files hook which is called before exec_update_lock is
+taken.
+
+Note that the files are now revalidated before exec resets the signal
+handlers. If the new SID may not inherit the signal state a signal that
+the old image handles and that arrives in between is now flushed instead
+of killing the task. That's what already happens to such a signal if it
+arrives a moment earlier during exec.
 
 Fixes: 6650527444da ("proc: protect ptrace_may_access() with exec_update_lock (part 1)")
 Cc: stable@vger.kernel.org
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/exec.c                     | 85 +++++++++++++++++++++++++++----------------
- include/linux/lsm_hook_defs.h |  1 +
- include/linux/security.h      |  5 +++
- security/security.c           | 31 ++++++++++++++--
- 4 files changed, 88 insertions(+), 34 deletions(-)
+ security/selinux/hooks.c | 40 +++++++++++++++++++++++++++++++++-------
+ 1 file changed, 33 insertions(+), 7 deletions(-)
 
-diff --git a/fs/exec.c b/fs/exec.c
-index 87b78fce609d..767ba093f649 100644
---- a/fs/exec.c
-+++ b/fs/exec.c
-@@ -840,18 +840,15 @@ EXPORT_SYMBOL(read_code);
-  * held for writing. The replaced address space is stashed in
-  * bprm->old_mm for setup_new_exec() to release outside the lock.
-  */
--static int exec_mmap(struct linux_binprm *bprm)
-+static int exec_mmap(struct linux_binprm *bprm,
-+		     struct task_exec_state *new_state)
- {
--	struct task_exec_state *exec_state __free(put_task_exec_state) = NULL;
-+	struct task_exec_state *exec_state __free(put_task_exec_state) = new_state;
- 	struct mm_struct *mm = bprm->mm;
- 	struct task_struct *tsk;
- 	struct mm_struct *old_mm, *active_mm;
- 	int ret;
- 
--	exec_state = alloc_task_exec_state(bprm->user_ns);
--	if (!exec_state)
--		return -ENOMEM;
--
- 	/* Notify parent that we're no longer interested in the old VM */
- 	tsk = current;
- 	old_mm = current->mm;
-@@ -1094,6 +1091,9 @@ static int unshare_sighand(struct task_struct *me)
- /*
-  * This is unlocked -- the string will always be NUL-terminated, but
-  * may show overlapping contents if racing concurrent reads.
-+ *
-+ * exec renames the task before perf_event_exec() has enabled the events
-+ * that want the new name, so it tells perf itself later.
-  */
- void __set_task_comm(struct task_struct *tsk, const char *buf, bool exec)
- {
-@@ -1102,7 +1102,8 @@ void __set_task_comm(struct task_struct *tsk, const char *buf, bool exec)
- 	trace_task_rename(tsk, buf);
- 	memcpy(tsk->comm, buf, len);
- 	memset(&tsk->comm[len], 0, sizeof(tsk->comm) - len);
--	perf_event_comm(tsk, exec);
-+	if (!exec)
-+		perf_event_comm(tsk, false);
+diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+index ebad9760038b..5c964602b110 100644
+--- a/security/selinux/hooks.c
++++ b/security/selinux/hooks.c
+@@ -2480,14 +2480,12 @@ static int match_file(const void *p, struct file *file, unsigned fd)
+ 	return file_has_perm(p, file, file_to_av(file)) ? fd + 1 : 0;
  }
  
- /*
-@@ -1124,6 +1125,7 @@ static struct file *bprm_identity_file(const struct linux_binprm *bprm)
-  */
- int begin_new_exec(struct linux_binprm * bprm)
+-/* Derived from fs/exec.c:flush_old_files. */
+-static inline void flush_unauthorized_files(const struct cred *cred,
+-					    struct files_struct *files)
++/* Reset the controlling tty if the new task SID isn't authorized to use it. */
++static void flush_unauthorized_tty(const struct cred *cred)
  {
-+	struct task_exec_state *exec_state __free(put_task_exec_state) = NULL;
- 	struct task_struct *me = current;
- 	struct files_struct *files = NULL;
- 	int retval;
-@@ -1217,11 +1219,52 @@ int begin_new_exec(struct linux_binprm * bprm)
- 	if (bprm->have_execfd)
- 		would_dump(bprm, bprm->executable);
+-	struct file *file, *devnull = NULL;
+ 	struct tty_struct *tty;
++	struct file *file;
+ 	int drop_tty = 0;
+-	unsigned n;
  
-+	/*
-+	 * Allocate the exec state before the task is renamed so that only a
-+	 * fatal signal can fail the exec between the rename and the mm
-+	 * switch.
-+	 */
-+	exec_state = alloc_task_exec_state(bprm->user_ns);
-+	if (!exec_state) {
-+		retval = -ENOMEM;
-+		goto out;
-+	}
-+
-+	/*
-+	 * Rename the task before the LSMs revalidate the inherited files so
-+	 * that their audit records carry the new name.
-+	 *
-+	 * If the original filename was empty, alloc_bprm() made up a path
-+	 * that will probably not be useful to admins running ps or similar.
-+	 * Let's fix it up to be something reasonable.
-+	 */
-+	if (bprm->comm_from_dentry) {
-+		struct file *comm_file = bprm_identity_file(bprm);
-+
-+		/*
-+		 * Hold RCU lock to keep the name from being freed behind our back.
-+		 * Use acquire semantics to make sure the terminating NUL from
-+		 * __d_alloc() is seen.
-+		 *
-+		 * Note, we're deliberately sloppy here. We don't need to care about
-+		 * detecting a concurrent rename and just want a terminated name.
-+		 */
-+		rcu_read_lock();
-+		__set_task_comm(me, smp_load_acquire(&comm_file->f_path.dentry->d_name.name),
-+				true);
-+		rcu_read_unlock();
-+	} else {
-+		__set_task_comm(me, kbasename(bprm->filename), true);
-+	}
-+
-+	/* Let LSMs revoke inherited files the new creds may not use. */
-+	security_bprm_revalidate_files(bprm);
-+
- 	/*
- 	 * Release all of the old mmap stuff
- 	 */
- 	acct_arg_size(bprm, 0);
--	retval = exec_mmap(bprm);
-+	retval = exec_mmap(bprm, no_free_ptr(exec_state));
- 	if (retval)
- 		goto out;
- 
-@@ -1269,29 +1312,8 @@ int begin_new_exec(struct linux_binprm * bprm)
- 
- 	perf_event_exec();
- 
--	/*
--	 * If the original filename was empty, alloc_bprm() made up a path
--	 * that will probably not be useful to admins running ps or similar.
--	 * Let's fix it up to be something reasonable.
--	 */
--	if (bprm->comm_from_dentry) {
--		struct file *comm_file = bprm_identity_file(bprm);
--
--		/*
--		 * Hold RCU lock to keep the name from being freed behind our back.
--		 * Use acquire semantics to make sure the terminating NUL from
--		 * __d_alloc() is seen.
--		 *
--		 * Note, we're deliberately sloppy here. We don't need to care about
--		 * detecting a concurrent rename and just want a terminated name.
--		 */
--		rcu_read_lock();
--		__set_task_comm(me, smp_load_acquire(&comm_file->f_path.dentry->d_name.name),
--				true);
--		rcu_read_unlock();
--	} else {
--		__set_task_comm(me, kbasename(bprm->filename), true);
--	}
-+	/* The task was renamed before exec_mmap(). Tell perf now. */
-+	perf_event_comm(me, true);
- 
- 	/* An exec changes our domain. We are no longer part of the thread
- 	   group */
-@@ -1563,6 +1585,7 @@ static struct linux_binprm *alloc_bprm(int fd, struct filename *filename, int fl
- 	 * be called:
- 	 * - security_bprm_check()
- 	 * - security_bprm_creds_from_file()
-+	 * - security_bprm_revalidate_files()
- 	 * - security_bprm_committing_creds()
- 	 * - security_bprm_committed_creds()
- 	 */
-diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
-index 87d9d06710cb..c1bb7501d530 100644
---- a/include/linux/lsm_hook_defs.h
-+++ b/include/linux/lsm_hook_defs.h
-@@ -52,6 +52,7 @@ LSM_HOOK(int, 0, vm_enough_memory, struct mm_struct *mm, long pages)
- LSM_HOOK(int, 0, bprm_creds_for_exec, struct linux_binprm *bprm)
- LSM_HOOK(int, 0, bprm_creds_from_file, struct linux_binprm *bprm, const struct file *file)
- LSM_HOOK(int, 0, bprm_check_security, struct linux_binprm *bprm)
-+LSM_HOOK(void, LSM_RET_VOID, bprm_revalidate_files, const struct linux_binprm *bprm)
- LSM_HOOK(void, LSM_RET_VOID, bprm_committing_creds, const struct linux_binprm *bprm)
- LSM_HOOK(void, LSM_RET_VOID, bprm_committed_creds, const struct linux_binprm *bprm)
- LSM_HOOK(int, 0, fs_context_submount, struct fs_context *fc, struct super_block *reference)
-diff --git a/include/linux/security.h b/include/linux/security.h
-index 40831fab5470..e1a85b2f7005 100644
---- a/include/linux/security.h
-+++ b/include/linux/security.h
-@@ -360,6 +360,7 @@ int security_vm_enough_memory_mm(struct mm_struct *mm, long pages);
- int security_bprm_creds_for_exec(struct linux_binprm *bprm);
- int security_bprm_creds_from_file(struct linux_binprm *bprm, const struct file *file);
- int security_bprm_check(struct linux_binprm *bprm);
-+void security_bprm_revalidate_files(const struct linux_binprm *bprm);
- void security_bprm_committing_creds(const struct linux_binprm *bprm);
- void security_bprm_committed_creds(const struct linux_binprm *bprm);
- int security_fs_context_submount(struct fs_context *fc, struct super_block *reference);
-@@ -753,6 +754,10 @@ static inline int security_bprm_check(struct linux_binprm *bprm)
- 	return 0;
- }
- 
-+static inline void security_bprm_revalidate_files(const struct linux_binprm *bprm)
-+{
+ 	tty = get_current_tty();
+ 	if (tty) {
+@@ -2512,6 +2510,14 @@ static inline void flush_unauthorized_files(const struct cred *cred,
+ 	/* Reset controlling tty. */
+ 	if (drop_tty)
+ 		no_tty();
 +}
 +
- static inline void security_bprm_committing_creds(const struct linux_binprm *bprm)
- {
- }
-diff --git a/security/security.c b/security/security.c
-index c50f833d55a6..8fc135e6cf08 100644
---- a/security/security.c
-+++ b/security/security.c
-@@ -834,6 +834,29 @@ int security_bprm_check(struct linux_binprm *bprm)
- 	return call_int_hook(bprm_check_security, bprm);
++/* Derived from fs/exec.c:flush_old_files. */
++static inline void flush_unauthorized_files(const struct cred *cred,
++					    struct files_struct *files)
++{
++	struct file *devnull = NULL;
++	unsigned n;
+ 
+ 	/* Revalidate access to inherited open files. */
+ 	n = iterate_fd(files, 0, match_file, cred);
+@@ -2531,6 +2537,20 @@ static inline void flush_unauthorized_files(const struct cred *cred,
+ 		fput(devnull);
  }
  
-+/**
-+ * security_bprm_revalidate_files() - Revalidate open files during exec()
-+ * @bprm: binary program information
-+ *
-+ * Revalidate access to the open file descriptors of a process being
-+ * transformed by an execve operation, based on the old credentials pointed to
-+ * by @current->cred and the information set in @bprm->cred by the
-+ * bprm_creds_for_exec hook.  Files to which access will no longer be granted
-+ * may be closed or replaced.  @bprm points to the linux_binprm structure.  This
-+ * is called after the point of no return, once the file descriptor table has
-+ * been unshared and close-on-exec files have been closed, but before
-+ * exec_update_lock is taken, as closing a file may block in the filesystem.
-+ * The task has been renamed already, so audit records carry the comm of the new
-+ * program.  The controlling tty must not be revalidated here.  A session leader
-+ * that loses it hangs up its foreground process group and that has to happen
-+ * after the signal handlers have been reset.  Use the bprm_committing_creds
-+ * hook for that.
++/*
++ * Close files for which the new task SID is not authorized. Called before
++ * exec_update_lock is taken as closing files may block in the filesystem.
 + */
-+void security_bprm_revalidate_files(const struct linux_binprm *bprm)
++static void selinux_bprm_revalidate_files(const struct linux_binprm *bprm)
 +{
-+	call_void_hook(bprm_revalidate_files, bprm);
++	const struct cred_security_struct *new_crsec = selinux_cred(bprm->cred);
++
++	if (new_crsec->sid == new_crsec->osid)
++		return;
++
++	flush_unauthorized_files(bprm->cred, current->files);
 +}
 +
- /**
-  * security_bprm_committing_creds() - Install creds for a process during exec()
-  * @bprm: binary program information
-@@ -842,9 +865,11 @@ int security_bprm_check(struct linux_binprm *bprm)
-  * transformed by an execve operation, based on the old credentials pointed to
-  * by @current->cred and the information set in @bprm->cred by the
-  * bprm_creds_for_exec hook.  @bprm points to the linux_binprm structure.  This
-- * hook is a good place to perform state changes on the process such as closing
-- * open file descriptors to which access will no longer be granted when the
-- * attributes are changed.  This is called immediately before commit_creds().
-+ * hook is a good place to perform state changes on the process such as
-+ * resetting resource limits.  It is called with exec_update_lock held so it
-+ * should not block on a filesystem.  In particular, it must not close files.
-+ * Use the bprm_revalidate_files hook for that.  This is called immediately
-+ * before commit_creds().
+ /*
+  * Prepare a process for imminent new credential changes due to exec
   */
- void security_bprm_committing_creds(const struct linux_binprm *bprm)
- {
+@@ -2544,8 +2564,13 @@ static void selinux_bprm_committing_creds(const struct linux_binprm *bprm)
+ 	if (new_crsec->sid == new_crsec->osid)
+ 		return;
+ 
+-	/* Close files for which the new task SID is not authorized. */
+-	flush_unauthorized_files(bprm->cred, current->files);
++	/*
++	 * A session leader that loses its controlling tty hangs up its
++	 * foreground process group and so itself. That has to happen after
++	 * the signal handlers have been reset so the tty isn't revalidated
++	 * together with the inherited files.
++	 */
++	flush_unauthorized_tty(bprm->cred);
+ 
+ 	/* Always clear parent death signal on SID transitions. */
+ 	current->pdeath_signal = 0;
+@@ -7695,6 +7720,7 @@ static struct security_hook_list selinux_hooks[] __ro_after_init = {
+ 	LSM_HOOK_INIT(netlink_send, selinux_netlink_send),
+ 
+ 	LSM_HOOK_INIT(bprm_creds_for_exec, selinux_bprm_creds_for_exec),
++	LSM_HOOK_INIT(bprm_revalidate_files, selinux_bprm_revalidate_files),
+ 	LSM_HOOK_INIT(bprm_committing_creds, selinux_bprm_committing_creds),
+ 	LSM_HOOK_INIT(bprm_committed_creds, selinux_bprm_committed_creds),
+ 
 
 -- 
 2.53.0
