@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796828048;
-	b=22LHA6JAxHlppx6O2+CUmzYG1Teo8DV0xCzvUaZmG9Z1B7lGTuqz/ClUBKd5F0/qcNDU
-	 KS52WQGWCmrufPfp6csTXnviOQIy9Qmlz4yoObb31zw7e1g+GGBhuO6zG0Oyk3nGB5kYB
-	 8+Qy8T6GEQH9E7AKy40Vgk+kj0nNdy9WXImyumWdhirzmVCXMGVuuQbncMnm7gCt6lQDQ
-	 7/AoN7eB8dsXew0V79u6miPZVMs7c8E7Sxw3UTs1hNA28G2QpGFjTw977gUzrdQzWF3rn
-	 sSvVZDiQV4cCC0K+9/5Eu9QRJSMjUhYB48uv4PWZk/pGRujO4HWYnRlzEktjQnfZisw==
+	t=1796828052;
+	b=mPt4o3PYrKWbHRp3HWIH+VbK6A0QWMxEFl2Z2mABn5r3f+6KDVtstd2KgtnqDUed2Z3J
+	 eaa0/h4CzXGc5yFKDOgdHULxZ2q1yDstaRE5ze2KxqaQO/HCW+75Gc2CfZXkl0cI5dofD
+	 ovbPoFu585PD2gi0CqZuyqE2dnXMV9Otk4vtmTHYyPcc78ueNDCO/Zyt/nVUPS19b/WHp
+	 VN8vpAvhWlLV+HEhLKd0froPOUSRyea0spfqOQ8sWmcv88ldVp4Sx3jDLi5Q2igJOutEl
+	 BBdi90nQA5fw3k9njaNfLH3Ekmv+CnLL5uXASBRymEZXnlRFROuGzuxvpLJ8iaWYnSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796828048;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796828052;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=wr5M978uz6+6IxdA86DVDRpBdxoqopzVTS0L6YAYybo=;
-	b=rJ8iBPK0HQqeUDCOAa8458M7GfUbCGXN7fPCE7RpWh/nOVpFlDdJrGdNSbaFgzhLCKjm
-	 qR5IPl3XhwFso5wclIYvhad4/QNiTWRh0scGHhjBS8m4E/9P0pWJ3fj3M4qDgncXtccTb
-	 yXIeBG5It7uVfyaQmSdFIYWBZ/h0eIKTbosEeyRKwdo4tZ6Wi+hp1lZx+BN6oSlU9t7P+
-	 rQgH8bfv6icK573ktz+SbVY19fnmioJkUS0Y1AsaacgkoRNYI+e7bnanhdSByGei2NnHv
-	 AU3LJVLeTN2IbUhDwN3HsxHb7vnz/Vv0NEh4CxPyUtl+oH3hs7vOXPLmg3wotSZU+wg==
+	bh=J3s0SUuAnZjLSOIM25zJN/QCtdV3TW1WtHfc2PzftPI=;
+	b=YTKsIfhIRxKQ8JRQqWCgSw8SguY1AouuoTkqwr9PocPEQej9XVvSV+5dlAP17kCORczx
+	 J0IBQE/01lwDzuR2W4clygL7u5b8IPvTBvaYdnb04C/C/l0DVds2La67mEE8IiXnDuMYy
+	 lOhhoogZsMaKoLv0zIyZQRPCwNpzsDvaMCcPh05IdE8HBN/j4TGM/XNhWlQZnC8e4r78Z
+	 XBDrRcvYGoOKftFoRAEnwwja3vXKHmNmTlqf9amIDqGOYN335Gr/MiPhjG3RcerJetPA+
+	 FVBDwLaqS7HtYkCWR8TVsiFomDMZKAmpSPHlwIHeqYOPVZaoRXHGEDRNq9j5C+XNo2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KHOThU3J;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kfQyNGMc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEC7D606C381;
-	Wed,  9 Dec 2026 14:54:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69BE5606A68D;
+	Wed,  9 Dec 2026 14:54:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KHOThU3J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5B8B1F00A1B;
-	Wed,  9 Dec 2026 14:54:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kfQyNGMc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 223301F00A1C;
+	Wed,  9 Dec 2026 14:54:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796828048;
-	bh=wr5M978uz6+6IxdA86DVDRpBdxoqopzVTS0L6YAYybo=;
+	s=k20260515; t=1796828052;
+	bh=J3s0SUuAnZjLSOIM25zJN/QCtdV3TW1WtHfc2PzftPI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=KHOThU3J0wlI6ybB69bCaJPrLAOJmh8F/5CxlRcS5UxbBI7yPtwlbkiNCd9fRx4tE
-	 CTViPudL5AdTc9n2jMdhZTI/K3OKYhqU/ui8/08vi8Z6xGOIKrf0ngAkEhMkSDcSwm
-	 Vpq8BubkERlTruQ5EK8DrkyHOtNFMKLb9ZWqhZ9E/8sRl/Kytfiiq77rwKDmvMsUgB
-	 H0sXdphXP/U2KqTAx8szzXwGMbsQEyqPJYe7NyvhFGCSOVeqSsfNmz7ZvRech4UGCV
-	 9sqBCNF9OJiqDA5nYiZqrlfHzUHF2/DWt6nbBc1f1TvBFRVIPjc17h7nzydD0OFBRL
-	 GZAG+SZ+CMvQQ==
+	b=kfQyNGMcjW2qiN6+qaAV/w8/A0jjccsji5oRUuSIEzF0iESnS0Q/AmyeJBBsbOeBg
+	 oDwZ/7FloxrAAFsS9lGIauoki5DILmM9MnijRInqR7zzUQ9u/8DKpmmUnFMEJ5KJdg
+	 foCjF96Tru1BFmAwVDQaS/tOV/bUlbFKaew1Ole9lP1dOVXJsCaLmARjXxEqeo5PKz
+	 mbZaQa+nEYE1A6mdv8Ffk+i9aclw62KriUGrCW5LqiZtEniG83yRWbWR9HvOW1dbUg
+	 O97c9WncQVGAPf2PgXetD9Y5GW10sa/rPRyKy60zs5Uqea3bLDmmExBwivekopcpA0
+	 QNrmbpsszlozw==
 From: Christian Brauner <brauner@kernel.org>
-Date: Wed, 09 Dec 2026 15:52:05 +0100
-Subject: [PATCH RFC v3 22/26] exit: don't take the mmap lock in exit_mm()
+Date: Wed, 09 Dec 2026 15:52:06 +0100
+Subject: [PATCH RFC v3 23/26] proc: look up map_files vma without
+ exec_update_lock held
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-work-exec-update_lock-v3-22-c581732d7247@kernel.org>
+Message-Id: <20261209-work-exec-update_lock-v3-23-c581732d7247@kernel.org>
 References: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
 In-Reply-To: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -67,72 +68,164 @@ Cc: Jann Horn <jannh@google.com>,
  David Hildenbrand <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1830; i=brauner@kernel.org;
- h=from:subject:message-id; bh=CaYSwCwf/fMoSViY/vIeFS7FrBHZLRthgFYXR8dWoo8=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWs2JpXi42WvNMxophigfBGpJO4/dmMdul8+F
- rzxfvEqLzCJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrNgAKCRCOsFbVPuyx
- LRvGEADjhwK7F263p4mM5S3fI4ObdIAJxxQdvxLvRnvVvdFlYVGhZkOqClVuabBpEGDsBBnp0mW
- Jwg9Nq411MExo76FH8z2QuXX60xSJ34xZHKz1hVSNzwHmM5GLm6xYIWjOxEyZe76kUHZc/n0L51
- 9vfi+904b66x1EZ4ZYIk0wOtwoCyAFW/EGDql2oatjxEGUiEDuucmnSGHGacjl5w6t21SNf+Hpj
- v92RSMQwtUrdjsmyv/s6L2kx0QTtY5fpEapl0SkWIz6h9tHd/GhH8hEXTmYnlRX1eAWo9GeRoUE
- 9t83EmUMtSnXk6DIixzWMKqz1FMYdebzhKqOgjacC6vNFcaO8kRdlVB7S4qTRP5r4385EZ4wThe
- +KuRpr/FfDPWzvT8Jf9iicBuVKxfJAI3gcpwNtjWu2E1JtZ5v7l2NT8HIUgQmKUJkCDvNv1sIUC
- yi55eLTFyxJ9nRgDqKa7MWUH7c+STirBLIyNk52RX3Aul05eEEmxly+Fr0U4qd7ffm9VRoc67N4
- aoKacLjH5aG/4O85u49dW+1wT4rQEQ0YzP+sFwDL3gYFLjfwskh/anRx9wMX8pye4QA1u6mg1pC
- 9C8nMFzhrcpZgjsQug17DZVvJlno212U3Mu9MkWaiuXGdSJB8oRG5wg68AW9RFzcpD/z9j9hTHf
- ugeW+z0opBQ5PgQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4343; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=iSpmaZVDptxFSg0JLLYXYolpfRTdIVQ8NhPiSsHE3pg=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWs4Js+ycy/oV+U2ULM7yV4ixRzUpOWGjZXRB
+ 7fulM2eApyJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrOAAKCRCOsFbVPuyx
+ La2oD/9SwB0kYaSc1WhePoCLZwB1jklgcSt6nsazPpR972vwSnv1Y0kzZX+LVk+htA3ACYm3lKi
+ odijNr8aC3+on/JacaC6qU0iHN+AKmICnEA44+yNl8b0agFNPix2Tofsw11Rw8LLIEMNX22pXYX
+ fXNrBk43mZAASz7Ul6nQZSMIQIa/aRA+9G4rHu+YUrr9sH9SQPvFqOwv9CVv3rr6nw5jvITZKtr
+ WmOn6yLSFAK5kltQXRj/kwofQqsrIGhzETG/ZaXCoN0Xp81sjwfnT4N3V7OQpFWOkWRNaD4tQG+
+ DBz3N5fDE8FknjCTcRyG6J+m4d/RcIEofXUIWlNIn7RNl7i1rqkTd7D3pp34mg1uzFffZZGEj0o
+ lUco9my483LdwSbEOchCrkia0UTYqcRau0NnmIrYg73Oe9A20cpZO+EGPXY52BYkJKgOEsBh0P8
+ szGfyWVO/5yCQ6cpEjCRtveINwnHKSRb6eqARORugg+qZOPq97KtGXaXSNnO/OB3VVkiaHDhHx9
+ JiikZFYBsT0D1JPnykzkHbW0KN7oKeuZTDt7/kUfGbhdc37U7HKF6EabJr8PJvV+32CcrJz1THm
+ a2/zrAo2QGAr4z/dgZxWMOvtrncPGF78rS7zu8Tc0GaCObUG2D7Zj06jAgOa8X7+5MoDt6XSpcr
+ 6BuwHLdFPlPRsiA==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-exit_mm() takes the mmap lock for reading around clearing current->mm.
-That goes back to 2003 (cf. [1]). A coredump took the lock for writing
-and counted every thread that had an mm in mm->core_waiters. An exiting
-thread had to look at core_waiters and clear its mm without the dumping
-thread getting in between.
+Since commit 6255da28d4bb ("proc: protect ptrace_may_access() with
+exec_update_lock (FD links)") the links in /proc/<pid>/map_files are
+resolved with exec_update_lock of the task held. To find the file
+map_files_get_link() looks up the vma and for that it waits for the mmap
+lock of the mm.
 
-Commit 92307383082d ("coredump:  Don't perform any cleanups before
-dumping core") moved that check into coredump_task_exit() which runs
-before exit_mm(). And commit 0258b5fd7c71 ("coredump: Limit coredumps to
-a single thread group") moved core_state into signal_struct and the
-check under siglock. Since then the lock in exit_mm() doesn't protect
-anything a coredump looks at.
+So whoever reads such a link makes an exec of the task wait for the mmap
+lock of its old mm although exec_mmap() doesn't take that lock anymore.
+And everyone else who wants to look at the task queues up behind the
+exec.
 
-So don't take it.
+The lock is only needed for the access check and to get at the mm the
+check was made for. So only do that with the lock held and look up the
+vma afterwards.
 
-While at it, drop the comment that calls task_lock() more a memory
-barrier than a real lock. It's the only lock that's left around clearing
-current->mm.
-
-[1]: https://git.kernel.org/pub/scm/linux/kernel/git/history/history.git/commit/?id=99365bd4725d431255ff4bdd51fb3dca60c47322
+The links don't go through call_proc_get_link() anymore so they don't
+need ->proc_get_link().
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- kernel/exit.c | 3 ---
- 1 file changed, 3 deletions(-)
+ fs/proc/base.c | 67 ++++++++++++++++++++++++++++++++++++++++++++--------------
+ 1 file changed, 51 insertions(+), 16 deletions(-)
 
-diff --git a/kernel/exit.c b/kernel/exit.c
-index d5e7bc2af804..38de318a07aa 100644
---- a/kernel/exit.c
-+++ b/kernel/exit.c
-@@ -559,10 +559,8 @@ static void exit_mm(void)
+diff --git a/fs/proc/base.c b/fs/proc/base.c
+index 7685660c3624..dfc9e15b396c 100644
+--- a/fs/proc/base.c
++++ b/fs/proc/base.c
+@@ -2228,18 +2228,39 @@ static const struct dentry_operations tid_map_files_dentry_operations = {
+ 	.d_delete	= pid_delete_dentry,
+ };
  
- 	sched_cache_exit_mm(current);
+-static int map_files_get_link(struct dentry *dentry, struct path *path,
+-			      struct task_struct *task)
++/* Check the access and pin the mm with exec_update_lock held. */
++static struct mm_struct *map_files_mm(struct inode *inode)
++{
++	struct task_struct *task __free(put_task) = get_proc_task(inode);
++	struct mm_struct *mm;
++	int err;
++
++	if (!task)
++		return ERR_PTR(-ENOENT);
++
++	err = down_read_killable(&task->signal->exec_update_lock);
++	if (err)
++		return ERR_PTR(err);
++	if (ptrace_may_access(task, PTRACE_MODE_READ_FSCREDS))
++		mm = get_task_mm(task) ?: ERR_PTR(-ENOENT);
++	else
++		mm = ERR_PTR(-EACCES);
++	up_read(&task->signal->exec_update_lock);
++	return mm;
++}
++
++/* The vma lookup waits for the mmap lock so do it without exec_update_lock. */
++static int map_files_get_link(struct dentry *dentry, struct inode *inode,
++			      struct path *path)
+ {
+ 	unsigned long vm_start, vm_end;
+ 	struct vm_area_struct *vma;
+ 	struct mm_struct *mm;
+ 	int rc;
  
--	mmap_read_lock(mm);
- 	mmgrab_lazy_tlb(mm);
- 	BUG_ON(mm != current->active_mm);
--	/* more a memory barrier than a real lock */
- 	task_lock(current);
- 	/*
- 	 * When a thread stops operating on an address space, the loop
-@@ -581,7 +579,6 @@ static void exit_mm(void)
- 	enter_lazy_tlb(mm, current);
- 	local_irq_enable();
- 	task_unlock(current);
--	mmap_read_unlock(mm);
- 	mm_update_next_owner(mm);
+-	rc = -ENOENT;
+-	mm = get_task_mm(task);
+-	if (!mm)
+-		goto out;
++	mm = map_files_mm(inode);
++	if (IS_ERR(mm))
++		return PTR_ERR(mm);
+ 
+ 	rc = dname_to_vma_addr(dentry, &vm_start, &vm_end);
+ 	if (rc)
+@@ -2260,7 +2281,6 @@ static int map_files_get_link(struct dentry *dentry, struct path *path,
+ 
+ out_mmput:
  	mmput(mm);
- 	if (test_thread_flag(TIF_MEMDIE))
+-out:
+ 	return rc;
+ }
+ 
+@@ -2280,17 +2300,36 @@ proc_map_files_get_link(struct dentry *dentry,
+ 			struct inode *inode,
+ 		        struct delayed_call *done)
+ {
++	struct path path;
++	int error;
++
+ 	if (!checkpoint_restore_ns_capable(&init_user_ns))
+ 		return ERR_PTR(-EPERM);
+ 
+-	return proc_pid_get_link(dentry, inode, done);
++	if (!dentry)
++		return ERR_PTR(-ECHILD);
++	error = map_files_get_link(dentry, inode, &path);
++	if (!error)
++		error = nd_jump_link(&path);
++	return ERR_PTR(error);
++}
++
++static int proc_map_files_readlink(struct dentry *dentry, char __user *buffer,
++				   int buflen)
++{
++	struct path path;
++	int error;
++
++	error = map_files_get_link(dentry, d_inode(dentry), &path);
++	if (!error) {
++		error = do_proc_readlink(&path, buffer, buflen);
++		path_put(&path);
++	}
++	return error;
+ }
+ 
+-/*
+- * Identical to proc_pid_link_inode_operations except for get_link()
+- */
+ static const struct inode_operations proc_map_files_link_inode_operations = {
+-	.readlink	= proc_pid_readlink,
++	.readlink	= proc_map_files_readlink,
+ 	.get_link	= proc_map_files_get_link,
+ 	.setattr	= proc_nochmod_setattr,
+ };
+@@ -2300,7 +2339,6 @@ proc_map_files_instantiate(struct dentry *dentry,
+ 			   struct task_struct *task, const void *ptr)
+ {
+ 	fmode_t mode = (fmode_t)(unsigned long)ptr;
+-	struct proc_inode *ei;
+ 	struct inode *inode;
+ 
+ 	inode = proc_pid_make_inode(dentry->d_sb, task, S_IFLNK |
+@@ -2309,9 +2347,6 @@ proc_map_files_instantiate(struct dentry *dentry,
+ 	if (!inode)
+ 		return ERR_PTR(-ENOENT);
+ 
+-	ei = PROC_I(inode);
+-	ei->op.proc_get_link = map_files_get_link;
+-
+ 	inode->i_op = &proc_map_files_link_inode_operations;
+ 	inode->i_size = 64;
+ 
 
 -- 
 2.53.0
