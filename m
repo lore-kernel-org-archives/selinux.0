@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796828002;
-	b=OZEmpmRobLEUz8gigSHy2CuEPsIGkq+DsBUDikbq7ixHng/BUOIy3n8PnniL6LYivNfp
-	 tt8SU+JsvEev9tDA5TTzC4qKMfDSMDwViZ8FdWa9aQMKWzms5AB2/8MfQDZpQATpVP4jJ
-	 v7Q+jIhGowcbnvbiMESP/FgQuvlYTBgJ9SUCb4CASpcUkTZR9qp8BG53IeAONYPF1IfdB
-	 DrH3exBfkxvQWXTqH4LsRIPJq8bok6easzyvo8QtNZRWMiD8xK/AjxMpfdk9NUIFO5agE
-	 pEYP6G7nPc8utP6HYj0wgW2llYe4GCocAnwCqG6gdk8uYmGVDlMzWgBtBbZ19NRe3cw==
+	t=1796828008;
+	b=Kj5Q3GcYGFklwrk62HU3K+HkMYOpRuJibvveEAY4125tbu/YulIFo/kqcUMNAqyN8blt
+	 RHIRAmLs1rUljFxyIJUNfZFZSTXAJKNpD/HjPIfN3OG+YVTANkzzPzdQn3OP36ndUrvch
+	 /FotEz6Vm/xPAkcEjpzRQEv9oAG/RxgI5fc0JhN+EejhPShNe8+8OzAkiHvbfcIkYWkAh
+	 l1izgMZquYnt9hfjxCZQ8TkJeBRiiBsyZVYWmG9m1R72PzMN8U6PBqTveWLhbkzAxXw5Y
+	 FD/gm7LkOOQhjzjfGAVPogOTcuG6AdF0WqrTkwbIw+CekvRD5S1/az8hbaGrQkunacw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796828002;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796828008;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=X5McmjB3WvDjZcTWwOcErVQ6AkvsIRlEDGVY2xHmlUo=;
-	b=L2kHHn7VxzV7zf2tI+Dfxi1fJP2Dike0QPfb1JJ6QxmjmWuToLQX564hYmrJwJoQGTAH
-	 lbR29C864imzRxeuWhvvQLi4khsOzQl6nlu+MPFuN26S2H5PnYlvwkpznF1AmD2562EDy
-	 I3NCadF4x7r3FF0XK7bfls2l0YlHBsHYN5vRa70I+8hjl6LS83WNTFnlPNR/dn7pgm3Gh
-	 gzr44ql/m98jLTOpPms0pRRCHCB7b8QBzRu5eLJjXywGVoSb3+/tT/YNJA3YNumMELejI
-	 guOrPgdbGC40GP6NJCuRfr0dmrNjV0Fv44IZOhi1BMKDeVWa70dB9EPL2jZrZxqqdgg==
+	bh=10zg7s84tg+opYaLRZqAm+z2MlzlvMjoTRP25SWxXto=;
+	b=o1gVi4YLZPuzpcetnX1m3NIv0fxNqKnGjHjLOsqkn3XxbGakDgHH5l5V0Ol6Ga6kCEJi
+	 p4bCLe3WxCZzSWByHJBHOLMziQH54ImBPe7VmRNsbxQ6aWf1qEpLxVg2ccM/K/EUco4h9
+	 KJ4Rg1zdtcrZVzTufT+MsND8P/7IfX9LlP931DwxtkWr5N+iheEnQCW/edtCsVKOmTplb
+	 01acjFTNmcbm+xldAGpF4JHosKha5Zo3ZF3tnsiFk9l2/hhSySIGUEx67wzZ0vlQxoHGP
+	 UXqZi61RRKAMbsB6/HuYFvnWsjeCA/KL4KuowV7HGak5M+EVEvJB+vIcXbJbOIaGu/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9veBeAf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Q/tFrg1m";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 081CC606A6AA;
-	Wed,  9 Dec 2026 14:53:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7092606A6B4;
+	Wed,  9 Dec 2026 14:53:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9veBeAf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5A111F00A17;
-	Wed,  9 Dec 2026 14:53:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q/tFrg1m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BC7B1F00A04;
+	Wed,  9 Dec 2026 14:53:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796828001;
-	bh=X5McmjB3WvDjZcTWwOcErVQ6AkvsIRlEDGVY2xHmlUo=;
+	s=k20260515; t=1796828008;
+	bh=10zg7s84tg+opYaLRZqAm+z2MlzlvMjoTRP25SWxXto=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=X9veBeAflObbIdn1QfqGZL/0NYJBqCcoHQKkcG4jaMcOjxH+d/09nHCeDZOAvp7xG
-	 M1LgtP+1FTwuAvo7v0UQyBPI4FbVwp/QNOqxqQLhW+z4HfhehCsp+ZzaCX7JTPyk6j
-	 5YmrXNRnMu10LbPVwG+KNIZlaJczePlF3TONfqicvpnlMh4CtmZREh5ysydztI9Sru
-	 Tgbos4/SfIUNYorP/jkhR82wUkl/1SUnYHfecLg7Z5eUpF+tJXMKOiZvXdx447XmNK
-	 ymIYwUNU3CinpYKsDFmxbylQoqU+m3cwDNvnfvYcbVlH7Fln2r9uiIveOvmq7782Xl
-	 8oFnmJVB9XvNw==
+	b=Q/tFrg1mRH/OPvZpQMGnuuMXXZfejyVX0ft/TbQk4+EwRM96mWSB10fBL9uL5q7RE
+	 3MoxfkyH4lBwpokOU8rfvlDzFxgngrnkIABCtgASVhdVcivcFKffIuh8tJTWoXS7sB
+	 HDraDPyZVv9+QfQ1u3k3nvOzUECt7xmuYaIzMWjMPKD/3OmeINYcyVCV36UTJB2PX+
+	 +/QJ5z1Q3i/YeFQlmvp9s+92Q/O8XVhGhg/qdhE1b5qheePXziaatzwGuSl6MoGRob
+	 6jq/X3GuYAa9zuxYjO/zQSJ6eexZfoQJyYnpttow/60Kg1V1MwcOeQWctMQxjhIEP8
+	 3IbMOLCc+HUiA==
 From: Christian Brauner <brauner@kernel.org>
-Date: Wed, 09 Dec 2026 15:51:51 +0100
-Subject: [PATCH RFC v3 08/26] selftests/exec: test exec with a task
- sleeping in a page fault
+Date: Wed, 09 Dec 2026 15:51:53 +0100
+Subject: [PATCH RFC v3 10/26] lsm: add security_bprm_revalidate_files()
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-work-exec-update_lock-v3-8-c581732d7247@kernel.org>
+Message-Id: <20261209-work-exec-update_lock-v3-10-c581732d7247@kernel.org>
 References: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
 In-Reply-To: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -66,660 +65,312 @@ Cc: Jann Horn <jannh@google.com>,
  selinux@vger.kernel.org, Kees Cook <kees@kernel.org>, linux-mm@kvack.org, 
  linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, 
  David Hildenbrand <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>
+ "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=18707; i=brauner@kernel.org;
- h=from:subject:message-id; bh=4GtIWq2doraTXiYIjXOHxUfQQdl/uSTgtJuLa9TID5Q=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWsf503nZ3I+PaD3uHS2+H1wvdBFfVhk4w8qd
- lyAdKaW28WJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrHwAKCRCOsFbVPuyx
- LUW8D/wKb/m9fJNgr4ckZAwrhwBfrzGu8QFUzdQNfxMyo1QXZ3jdLTLeU+6jBLlp0vxTqQy4KAQ
- fPmTCblJ5BRIjrMfVICNb1dOP4in1HC6soxSZKikko2hOBCrCPuPUsGPDy/kCqAnI4WeZmMLnLM
- h5fGY91sUpmVUHdhL+4wp0v0ICiIVwFJHOypjtJMZa3WbOVPTPb78mUq1MeExfD8ZyhXLk3EPkN
- GA2qlJZCq5Ncum3L8wKywFj0gv+mS4ODkpoUFypJq1vVjW+HCtiS4bQ4y2toYenAazphlnFAGrB
- 9BIHLTvLJ1U+rdWdQM5paUfgt7xhNk59PG5SnOapbThI/2tOpi7ZYvmWxbfY6qgH6Dq1ei13UGx
- 7/+ha+SYTgQ7zcN2jeQQhVnv6RAepS3paYPvYyPJXcV0IoaM4oxWXo8Xl2rRNtM0RhfxYdUSytp
- GfxK9yiOeEnlchKV5g/KR4P+aIq2HUPopNJzD9xxIf7BUB6XSQkb25EQEqG3SjcwzKhh1xSEXwY
- KVvQz0mnjuBN9dIT8n9Sk3DX19Y0I5JnaDVz1fx2BK5mmn1dchzdlyBXPdTt066WCN5bOcKnnog
- qJpPqRmAWfH3Th+eL1yyGeUIeKbe8gM9VqM1pMlM/p7bRWCHe3boCEQ+O6fn8jiGiFgT3xSVpMm
- hOHTkGmqiNePA8A==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=12580; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=NdxWBKC88zArb9290tbiLbv+JqFz2F0eB9bpeTHJOIo=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWsjbLsNOWr7WCnk3miSn+5Xko+u/93c0gpQ6
+ aeGRXtSa6CJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrIwAKCRCOsFbVPuyx
+ LYrhEACGzoocuopMrsdiaHdwtEC1LnFnbFcWMT6NpohyanSqjXKSOCPX0TuNV92lYY1PT1s5vTt
+ WEtulZVhbKsWVpDpiTAh88PmdmO12j1nD5IRDUHpTsE3G5uWQw1MvVcwkI1sOIKatrUiQObZVWx
+ BYyMYAHDA0rDbJh7+QA6xIUzpkESaeY4g2crVqeFTR1bdpgZ3HUVb+2ZsQqXbnrZoWUyE1SAYFH
+ N0DvTTF53RwoiZuse1Y9ov+7a0RBhV31r4J2LyosTjADO4Vy9pIPBHm1bPSG/FxRchPVFs6NpWO
+ Qpr98hspStwVqOLEsQCf3OmQkhCuJCiqycu6tPvCUtVLeM4xxY4kHgtKnu23gPkoxacdAe5a+ii
+ Rhp7wUNyF3d3X9CVKKimW1rrRpuoqU7HET+8jEdREd22IFghpbRevMT1cn2N+RHP9HBpT7geRPc
+ aixCBMjFMIlZElvVRWLeUfvi0AKDeP1isAmpUHbac/CYG3ewrgZc3I/txQO1AypG2sIbeVXU3Y1
+ kTV9CR5JY2yYYZDZqdebkyr9vG9R6zHkg15rktny9HRA2cxKGI4VaHlKNisypg/xn3uumL3p5q6
+ S/BEvlC5wLNfDHXIO+TQGKL+fJLlXCbxpGQQhZB94QdHhKldttNaahASlw9B5FJLXs7bW/VE+Ar
+ uJnZsWxvl3h6kMw==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-Test that a task which sleeps in a page fault while it looks at another
-task doesn't block an exec of that task:
+SELinux and AppArmor revalidate the controlling terminal and the
+inherited files during exec when the security context changes. Files
+the new credentials aren't allowed to use are replaced with the null
+device or closed and a controlling terminal they aren't allowed to use
+is dropped. Currently, they do this from the bprm_committing_creds hook
+which begin_new_exec() calls with exec_update_lock held.
 
-- readlink() on /proc/<pid>/ns/mnt with a buffer that faults
+Closing a file calls into the filesystem's ->flush() method and that may
+block for a long time. For the same reason commit e780259b54e6 ("exec:
+do_close_on_exec() before taking exec_update_lock") moved the closing of
+close-on-exec files in front of exec_update_lock.
 
-- kcmp() with KCMP_EPOLL_TFD and a slot that faults
+Add a new hook that is called after the close-on-exec files have been
+closed and right before exec_mmap() takes exec_update_lock. At that
+point we're past the point of no return, all other threads are gone and
+the file descriptor table isn't shared anymore. So nobody but the task
+itself can install new files or acquire a new controlling terminal until
+the new credentials are committed. And nothing between the new hook and
+the bprm_committing_creds hook touches the file descriptor table.
 
-- kcmp() with KCMP_EPOLL_TFD while another thread faults in epoll_wait()
-  on the same epoll file
+LSM audit records take the comm from current. So far the revalidation
+ran after the task had been renamed and its denial records carried the
+comm of the new program. Keep it that way and rename the task right
+before the hook is called. Both happen after would_dump() so a denial
+record from its permission check still carries the old comm with the old
+credentials. The task_rename tracepoint moves with the rename as it
+reads the old name from the task.
 
-- read() on a perf event of the task with a buffer that faults
+The PERF_RECORD_COMM record has to stay where it is though. Events with
+enable_on_exec are only enabled by perf_event_exec() and disabled events
+don't get the record. So perf record would lose the comm of its
+workload. Let __set_task_comm() skip the record for exec and emit it
+after perf_event_exec() as before.
 
-- ioctl() on a perf event of the task with an argument that faults, for
-  each command that copies to or from userspace
+Allocate the new exec state before the task is renamed so that only a
+fatal signal can fail the exec between the rename and the mm switch.
 
-The buffer is registered with userfaultfd so the fault only completes
-after the exec had its chance.
+Note that the new comm is now visible while the task still has its old
+mm and that an exec that is killed while it waits for exec_update_lock
+dies under the new comm.
 
+The hook has no users yet. SELinux and AppArmor are switched over
+separately. Note that bpf lsm programs can attach to it like to any
+other LSM hook.
+
+Fixes: 6650527444da ("proc: protect ptrace_may_access() with exec_update_lock (part 1)")
+Cc: stable@vger.kernel.org
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- tools/testing/selftests/exec/.gitignore          |   1 +
- tools/testing/selftests/exec/Makefile            |   3 +
- tools/testing/selftests/exec/config              |   3 +
- tools/testing/selftests/exec/update-lock-fault.c | 553 +++++++++++++++++++++++
- 4 files changed, 560 insertions(+)
+ fs/exec.c                     | 85 +++++++++++++++++++++++++++----------------
+ include/linux/lsm_hook_defs.h |  1 +
+ include/linux/security.h      |  5 +++
+ security/security.c           | 31 ++++++++++++++--
+ 4 files changed, 88 insertions(+), 34 deletions(-)
 
-diff --git a/tools/testing/selftests/exec/.gitignore b/tools/testing/selftests/exec/.gitignore
-index e42ecd4c908d..4613c6853739 100644
---- a/tools/testing/selftests/exec/.gitignore
-+++ b/tools/testing/selftests/exec/.gitignore
-@@ -16,6 +16,7 @@ null-argv
- !load_address.c
- /recursion-depth
- /set-exec
-+/update-lock-fault
- xxxxxxxx*
- pipe
- S_I*.test
-diff --git a/tools/testing/selftests/exec/Makefile b/tools/testing/selftests/exec/Makefile
-index 91decfa8ff2c..3756a250f959 100644
---- a/tools/testing/selftests/exec/Makefile
-+++ b/tools/testing/selftests/exec/Makefile
-@@ -20,6 +20,7 @@ TEST_FILES := Makefile
- TEST_GEN_PROGS += recursion-depth
- TEST_GEN_PROGS += null-argv
- TEST_GEN_PROGS += check-exec
-+TEST_GEN_PROGS += update-lock-fault
+diff --git a/fs/exec.c b/fs/exec.c
+index 87b78fce609d..767ba093f649 100644
+--- a/fs/exec.c
++++ b/fs/exec.c
+@@ -840,18 +840,15 @@ EXPORT_SYMBOL(read_code);
+  * held for writing. The replaced address space is stashed in
+  * bprm->old_mm for setup_new_exec() to release outside the lock.
+  */
+-static int exec_mmap(struct linux_binprm *bprm)
++static int exec_mmap(struct linux_binprm *bprm,
++		     struct task_exec_state *new_state)
+ {
+-	struct task_exec_state *exec_state __free(put_task_exec_state) = NULL;
++	struct task_exec_state *exec_state __free(put_task_exec_state) = new_state;
+ 	struct mm_struct *mm = bprm->mm;
+ 	struct task_struct *tsk;
+ 	struct mm_struct *old_mm, *active_mm;
+ 	int ret;
  
- # binfmt_misc must not be reachable as an exec source or as a stacking layer,
- # or an 'F' entry can pin the instance that owns it. Unprivileged, no bpf.
-@@ -115,6 +116,8 @@ $(OUTPUT)/binfmt_misc_selfpin: ../filesystems/utils.c
- $(OUTPUT)/binfmt_misc_interplimit: CFLAGS += $(TOOLS_INCLUDES)
- $(OUTPUT)/binfmt_misc_interplimit: ../filesystems/utils.c
- 
-+$(OUTPUT)/update-lock-fault: LDLIBS += -lpthread
-+
- # --- binfmt_misc bpf ('B') handler test ---------------------------------
- # The struct_ops bpf objects are compiled against the running kernel's BTF.
- # CLANG/BPFTOOL/VMLINUX_BTF are set above next to the toolchain check;
-diff --git a/tools/testing/selftests/exec/config b/tools/testing/selftests/exec/config
-index ea359a929ae8..2b7563a23411 100644
---- a/tools/testing/selftests/exec/config
-+++ b/tools/testing/selftests/exec/config
-@@ -4,9 +4,12 @@ CONFIG_BINFMT_MISC=y
- CONFIG_BINFMT_MISC_BPF=y
- CONFIG_BPF_JIT=y
- CONFIG_BPF_SYSCALL=y
-+CONFIG_CHECKPOINT_RESTORE=y
- CONFIG_DEBUG_INFO=y
- CONFIG_DEBUG_INFO_BTF=y
- CONFIG_DEBUG_INFO_DWARF4=y
- CONFIG_OVERLAY_FS=y
-+CONFIG_PERF_EVENTS=y
- CONFIG_TMPFS=y
-+CONFIG_USERFAULTFD=y
- CONFIG_USER_NS=y
-diff --git a/tools/testing/selftests/exec/update-lock-fault.c b/tools/testing/selftests/exec/update-lock-fault.c
-new file mode 100644
-index 000000000000..2d79d61c91ad
---- /dev/null
-+++ b/tools/testing/selftests/exec/update-lock-fault.c
-@@ -0,0 +1,553 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Test that a task which sleeps in a page fault while it looks at another
-+ * task doesn't hold a lock that an exec in that task needs: the
-+ * exec_update_lock of the task or the mutex of its perf context. Otherwise
-+ * the exec hangs until the fault is resolved.
+-	exec_state = alloc_task_exec_state(bprm->user_ns);
+-	if (!exec_state)
+-		return -ENOMEM;
+-
+ 	/* Notify parent that we're no longer interested in the old VM */
+ 	tsk = current;
+ 	old_mm = current->mm;
+@@ -1094,6 +1091,9 @@ static int unshare_sighand(struct task_struct *me)
+ /*
+  * This is unlocked -- the string will always be NUL-terminated, but
+  * may show overlapping contents if racing concurrent reads.
 + *
-+ * The buffer handed to the kernel is registered with userfaultfd so the
-+ * fault only completes once the test says so.
-+ */
-+#define _GNU_SOURCE
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <poll.h>
-+#include <pthread.h>
-+#include <sched.h>
-+#include <signal.h>
-+#include <stdbool.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/epoll.h>
-+#include <sys/ioctl.h>
-+#include <sys/mman.h>
-+#include <sys/syscall.h>
-+#include <sys/wait.h>
-+#include <unistd.h>
-+#include <linux/kcmp.h>
-+#include <linux/perf_event.h>
-+#include <linux/userfaultfd.h>
-+
-+#include "kselftest_harness.h"
-+
-+/* Makes the exec'd image exit right away. */
-+#define EXECED_ARG	"execed"
-+
-+/* How long the exec'd image gets to exit before the exec counts as stuck. */
-+#define EXEC_TIMEOUT_MS	5000
-+
-+/* A page that faults until fault_resolve() is called. */
-+struct fault {
-+	int uffd;
-+	void *buf;
-+	size_t size;
-+};
-+
-+static bool fault_setup(struct __test_metadata *_metadata, struct fault *fault)
-+{
-+	struct uffdio_api api = { .api = UFFD_API };
-+	struct uffdio_register reg = {};
++ * exec renames the task before perf_event_exec() has enabled the events
++ * that want the new name, so it tells perf itself later.
+  */
+ void __set_task_comm(struct task_struct *tsk, const char *buf, bool exec)
+ {
+@@ -1102,7 +1102,8 @@ void __set_task_comm(struct task_struct *tsk, const char *buf, bool exec)
+ 	trace_task_rename(tsk, buf);
+ 	memcpy(tsk->comm, buf, len);
+ 	memset(&tsk->comm[len], 0, sizeof(tsk->comm) - len);
+-	perf_event_comm(tsk, exec);
++	if (!exec)
++		perf_event_comm(tsk, false);
+ }
+ 
+ /*
+@@ -1124,6 +1125,7 @@ static struct file *bprm_identity_file(const struct linux_binprm *bprm)
+  */
+ int begin_new_exec(struct linux_binprm * bprm)
+ {
++	struct task_exec_state *exec_state __free(put_task_exec_state) = NULL;
+ 	struct task_struct *me = current;
+ 	struct files_struct *files = NULL;
+ 	int retval;
+@@ -1217,11 +1219,52 @@ int begin_new_exec(struct linux_binprm * bprm)
+ 	if (bprm->have_execfd)
+ 		would_dump(bprm, bprm->executable);
+ 
++	/*
++	 * Allocate the exec state before the task is renamed so that only a
++	 * fatal signal can fail the exec between the rename and the mm
++	 * switch.
++	 */
++	exec_state = alloc_task_exec_state(bprm->user_ns);
++	if (!exec_state) {
++		retval = -ENOMEM;
++		goto out;
++	}
 +
 +	/*
-+	 * Faults from kernel mode need CAP_SYS_PTRACE or
-+	 * vm.unprivileged_userfaultfd=1. poll() only works on a nonblocking
-+	 * userfaultfd.
++	 * Rename the task before the LSMs revalidate the inherited files so
++	 * that their audit records carry the new name.
++	 *
++	 * If the original filename was empty, alloc_bprm() made up a path
++	 * that will probably not be useful to admins running ps or similar.
++	 * Let's fix it up to be something reasonable.
 +	 */
-+	fault->uffd = syscall(SYS_userfaultfd, O_CLOEXEC | O_NONBLOCK);
-+	if (fault->uffd < 0)
-+		SKIP(return false, "userfaultfd: %s", strerror(errno));
-+	ASSERT_EQ(ioctl(fault->uffd, UFFDIO_API, &api), 0);
++	if (bprm->comm_from_dentry) {
++		struct file *comm_file = bprm_identity_file(bprm);
 +
-+	fault->size = sysconf(_SC_PAGESIZE);
-+	fault->buf = mmap(NULL, fault->size, PROT_READ | PROT_WRITE,
-+			  MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+	ASSERT_NE(fault->buf, MAP_FAILED);
-+	reg.range.start = (unsigned long)fault->buf;
-+	reg.range.len = fault->size;
-+	reg.mode = UFFDIO_REGISTER_MODE_MISSING;
-+	ASSERT_EQ(ioctl(fault->uffd, UFFDIO_REGISTER, &reg), 0);
-+	return true;
-+}
-+
-+/* Someone sleeps in a fault on the page now. */
-+static void fault_read(struct __test_metadata *_metadata, struct fault *fault)
-+{
-+	struct uffd_msg msg;
-+
-+	ASSERT_EQ(read(fault->uffd, &msg, sizeof(msg)), (ssize_t)sizeof(msg));
-+	ASSERT_EQ(msg.event, UFFD_EVENT_PAGEFAULT);
-+}
-+
-+static void fault_resolve(struct __test_metadata *_metadata,
-+			  struct fault *fault)
-+{
-+	struct uffdio_zeropage zeropage = {};
-+
-+	zeropage.range.start = (unsigned long)fault->buf;
-+	zeropage.range.len = fault->size;
-+	ASSERT_EQ(ioctl(fault->uffd, UFFDIO_ZEROPAGE, &zeropage), 0);
-+}
-+
-+static void fault_cleanup(struct __test_metadata *_metadata,
-+			  struct fault *fault)
-+{
-+	EXPECT_EQ(munmap(fault->buf, fault->size), 0);
-+	EXPECT_EQ(close(fault->uffd), 0);
-+}
-+
-+/* A child that execs when it is told to. */
-+struct child {
-+	pid_t pid;
-+	int pidfd;
-+	int exec_fd;
-+};
-+
-+static void child_start(struct __test_metadata *_metadata, struct child *child)
-+{
-+	int exec_pipe[2];
-+	char c;
-+
-+	ASSERT_EQ(pipe2(exec_pipe, O_CLOEXEC), 0);
-+	child->pid = fork();
-+	ASSERT_GE(child->pid, 0);
-+	if (child->pid == 0) {
-+		close(exec_pipe[1]);
-+		if (read(exec_pipe[0], &c, 1) == 1)
-+			execl("/proc/self/exe", "update-lock-fault", EXECED_ARG,
-+			      (char *)NULL);
-+		_exit(EXIT_FAILURE);
++		/*
++		 * Hold RCU lock to keep the name from being freed behind our back.
++		 * Use acquire semantics to make sure the terminating NUL from
++		 * __d_alloc() is seen.
++		 *
++		 * Note, we're deliberately sloppy here. We don't need to care about
++		 * detecting a concurrent rename and just want a terminated name.
++		 */
++		rcu_read_lock();
++		__set_task_comm(me, smp_load_acquire(&comm_file->f_path.dentry->d_name.name),
++				true);
++		rcu_read_unlock();
++	} else {
++		__set_task_comm(me, kbasename(bprm->filename), true);
 +	}
-+	ASSERT_EQ(close(exec_pipe[0]), 0);
-+	child->exec_fd = exec_pipe[1];
-+	child->pidfd = syscall(SYS_pidfd_open, child->pid, 0);
-+	ASSERT_GE(child->pidfd, 0);
-+}
 +
-+/* Whether the exec'd image ran and exited in time. */
-+static bool child_exec(struct __test_metadata *_metadata, struct child *child)
++	/* Let LSMs revoke inherited files the new creds may not use. */
++	security_bprm_revalidate_files(bprm);
++
+ 	/*
+ 	 * Release all of the old mmap stuff
+ 	 */
+ 	acct_arg_size(bprm, 0);
+-	retval = exec_mmap(bprm);
++	retval = exec_mmap(bprm, no_free_ptr(exec_state));
+ 	if (retval)
+ 		goto out;
+ 
+@@ -1269,29 +1312,8 @@ int begin_new_exec(struct linux_binprm * bprm)
+ 
+ 	perf_event_exec();
+ 
+-	/*
+-	 * If the original filename was empty, alloc_bprm() made up a path
+-	 * that will probably not be useful to admins running ps or similar.
+-	 * Let's fix it up to be something reasonable.
+-	 */
+-	if (bprm->comm_from_dentry) {
+-		struct file *comm_file = bprm_identity_file(bprm);
+-
+-		/*
+-		 * Hold RCU lock to keep the name from being freed behind our back.
+-		 * Use acquire semantics to make sure the terminating NUL from
+-		 * __d_alloc() is seen.
+-		 *
+-		 * Note, we're deliberately sloppy here. We don't need to care about
+-		 * detecting a concurrent rename and just want a terminated name.
+-		 */
+-		rcu_read_lock();
+-		__set_task_comm(me, smp_load_acquire(&comm_file->f_path.dentry->d_name.name),
+-				true);
+-		rcu_read_unlock();
+-	} else {
+-		__set_task_comm(me, kbasename(bprm->filename), true);
+-	}
++	/* The task was renamed before exec_mmap(). Tell perf now. */
++	perf_event_comm(me, true);
+ 
+ 	/* An exec changes our domain. We are no longer part of the thread
+ 	   group */
+@@ -1563,6 +1585,7 @@ static struct linux_binprm *alloc_bprm(int fd, struct filename *filename, int fl
+ 	 * be called:
+ 	 * - security_bprm_check()
+ 	 * - security_bprm_creds_from_file()
++	 * - security_bprm_revalidate_files()
+ 	 * - security_bprm_committing_creds()
+ 	 * - security_bprm_committed_creds()
+ 	 */
+diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
+index 87d9d06710cb..c1bb7501d530 100644
+--- a/include/linux/lsm_hook_defs.h
++++ b/include/linux/lsm_hook_defs.h
+@@ -52,6 +52,7 @@ LSM_HOOK(int, 0, vm_enough_memory, struct mm_struct *mm, long pages)
+ LSM_HOOK(int, 0, bprm_creds_for_exec, struct linux_binprm *bprm)
+ LSM_HOOK(int, 0, bprm_creds_from_file, struct linux_binprm *bprm, const struct file *file)
+ LSM_HOOK(int, 0, bprm_check_security, struct linux_binprm *bprm)
++LSM_HOOK(void, LSM_RET_VOID, bprm_revalidate_files, const struct linux_binprm *bprm)
+ LSM_HOOK(void, LSM_RET_VOID, bprm_committing_creds, const struct linux_binprm *bprm)
+ LSM_HOOK(void, LSM_RET_VOID, bprm_committed_creds, const struct linux_binprm *bprm)
+ LSM_HOOK(int, 0, fs_context_submount, struct fs_context *fc, struct super_block *reference)
+diff --git a/include/linux/security.h b/include/linux/security.h
+index 40831fab5470..e1a85b2f7005 100644
+--- a/include/linux/security.h
++++ b/include/linux/security.h
+@@ -360,6 +360,7 @@ int security_vm_enough_memory_mm(struct mm_struct *mm, long pages);
+ int security_bprm_creds_for_exec(struct linux_binprm *bprm);
+ int security_bprm_creds_from_file(struct linux_binprm *bprm, const struct file *file);
+ int security_bprm_check(struct linux_binprm *bprm);
++void security_bprm_revalidate_files(const struct linux_binprm *bprm);
+ void security_bprm_committing_creds(const struct linux_binprm *bprm);
+ void security_bprm_committed_creds(const struct linux_binprm *bprm);
+ int security_fs_context_submount(struct fs_context *fc, struct super_block *reference);
+@@ -753,6 +754,10 @@ static inline int security_bprm_check(struct linux_binprm *bprm)
+ 	return 0;
+ }
+ 
++static inline void security_bprm_revalidate_files(const struct linux_binprm *bprm)
 +{
-+	struct pollfd pfd = { .fd = child->pidfd, .events = POLLIN };
-+	int ret;
-+
-+	ASSERT_EQ(write(child->exec_fd, "", 1), 1);
-+	ret = poll(&pfd, 1, EXEC_TIMEOUT_MS);
-+	ASSERT_GE(ret, 0);
-+	return ret > 0;
 +}
 +
-+static void child_reap(struct __test_metadata *_metadata, struct child *child,
-+		       bool kill_it)
-+{
-+	int status;
-+
-+	if (kill_it)
-+		ASSERT_EQ(kill(child->pid, SIGKILL), 0);
-+	ASSERT_EQ(waitpid(child->pid, &status, 0), child->pid);
-+	if (!kill_it) {
-+		ASSERT_TRUE(WIFEXITED(status));
-+		ASSERT_EQ(WEXITSTATUS(status), EXIT_SUCCESS);
-+	}
-+	EXPECT_EQ(close(child->pidfd), 0);
-+	EXPECT_EQ(close(child->exec_fd), 0);
-+}
-+
-+/* A thread that makes one system call. */
-+struct caller {
-+	long (*fn)(struct caller *caller);
-+	pid_t pid;
-+	void *buf;
-+	unsigned long cmd;
-+	int epfd;
-+	int tfd;
-+	pthread_t thread;
-+	int pipe[2];
-+	pid_t tid;
-+	long ret;
-+	int err;
-+	bool skip;
-+};
-+
-+/* The kernel copies the name of the namespace to the buffer. */
-+static long do_ns_readlink(struct caller *caller)
-+{
-+	char path[64];
-+
-+	snprintf(path, sizeof(path), "/proc/%d/ns/mnt", caller->pid);
-+	return readlink(path, caller->buf, 64);
-+}
-+
-+/* The kernel copies a struct kcmp_epoll_slot from the buffer. */
-+static long do_kcmp_epoll_tfd(struct caller *caller)
-+{
-+	return syscall(SYS_kcmp, getpid(), caller->pid, KCMP_EPOLL_TFD, 0,
-+		       caller->buf);
-+}
-+
-+/* The kernel copies an event to the buffer with the epoll mutex held. */
-+static long do_epoll_wait(struct caller *caller)
-+{
-+	return epoll_wait(caller->epfd, caller->buf, 1, -1);
-+}
-+
-+/* The kernel takes the epoll mutex to look up the target file. */
-+static long do_kcmp_epoll_mutex(struct caller *caller)
-+{
-+	struct kcmp_epoll_slot slot = {
-+		.efd = caller->epfd,
-+		.tfd = caller->tfd,
-+	};
-+
-+	return syscall(SYS_kcmp, getpid(), caller->pid, KCMP_EPOLL_TFD,
-+		       caller->tfd, &slot);
-+}
-+
-+static int tracepoint_id(void)
-+{
-+	static const char * const paths[] = {
-+		"/sys/kernel/tracing/events/sched/sched_switch/id",
-+		"/sys/kernel/debug/tracing/events/sched/sched_switch/id",
-+	};
-+	char buf[16];
-+	ssize_t len;
-+	size_t i;
-+	int fd;
-+
-+	for (i = 0; i < ARRAY_SIZE(paths); i++) {
-+		fd = open(paths[i], O_RDONLY | O_CLOEXEC);
-+		if (fd < 0)
-+			continue;
-+		len = read(fd, buf, sizeof(buf) - 1);
-+		close(fd);
-+		if (len <= 0)
-+			break;
-+		buf[len] = '\0';
-+		return atoi(buf);
-+	}
-+	return -1;
-+}
-+
-+/*
-+ * read() or an ioctl() on a perf event that counts for the other task. The
-+ * kernel copies to or from the buffer.
+ static inline void security_bprm_committing_creds(const struct linux_binprm *bprm)
+ {
+ }
+diff --git a/security/security.c b/security/security.c
+index c50f833d55a6..8fc135e6cf08 100644
+--- a/security/security.c
++++ b/security/security.c
+@@ -834,6 +834,29 @@ int security_bprm_check(struct linux_binprm *bprm)
+ 	return call_int_hook(bprm_check_security, bprm);
+ }
+ 
++/**
++ * security_bprm_revalidate_files() - Revalidate open files during exec()
++ * @bprm: binary program information
++ *
++ * Revalidate access to the open file descriptors of a process being
++ * transformed by an execve operation, based on the old credentials pointed to
++ * by @current->cred and the information set in @bprm->cred by the
++ * bprm_creds_for_exec hook.  Files to which access will no longer be granted
++ * may be closed or replaced.  @bprm points to the linux_binprm structure.  This
++ * is called after the point of no return, once the file descriptor table has
++ * been unshared and close-on-exec files have been closed, but before
++ * exec_update_lock is taken, as closing a file may block in the filesystem.
++ * The task has been renamed already, so audit records carry the comm of the new
++ * program.  The controlling tty must not be revalidated here.  A session leader
++ * that loses it hangs up its foreground process group and that has to happen
++ * after the signal handlers have been reset.  Use the bprm_committing_creds
++ * hook for that.
 + */
-+static long do_perf(struct caller *caller)
++void security_bprm_revalidate_files(const struct linux_binprm *bprm)
 +{
-+	struct perf_event_attr attr = {
-+		.type		= PERF_TYPE_SOFTWARE,
-+		.size		= sizeof(attr),
-+		.config		= PERF_COUNT_SW_TASK_CLOCK,
-+		.exclude_kernel	= 1,
-+	};
-+	int fd, err, id;
-+	long ret;
-+
-+	/* Only a tracepoint can be asked for its bpf programs. */
-+	if (caller->cmd == PERF_EVENT_IOC_QUERY_BPF) {
-+		id = tracepoint_id();
-+		if (id < 0) {
-+			caller->skip = true;
-+			return -1;
-+		}
-+		attr.type = PERF_TYPE_TRACEPOINT;
-+		attr.config = id;
-+		attr.exclude_kernel = 0;
-+	}
-+
-+	fd = syscall(SYS_perf_event_open, &attr, caller->pid, -1, -1,
-+		     PERF_FLAG_FD_CLOEXEC);
-+	if (fd < 0) {
-+		caller->skip = true;
-+		return -1;
-+	}
-+
-+	if (caller->cmd)
-+		ret = ioctl(fd, caller->cmd, caller->buf);
-+	else
-+		ret = read(fd, caller->buf, sizeof(__u64));
-+	err = errno;
-+	close(fd);
-+	/* The bpf programs can only be queried with CAP_PERFMON. */
-+	if (caller->cmd == PERF_EVENT_IOC_QUERY_BPF && ret < 0 &&
-+	    (err == EPERM || err == EACCES))
-+		caller->skip = true;
-+	errno = err;
-+	return ret;
++	call_void_hook(bprm_revalidate_files, bprm);
 +}
 +
-+static void *caller_thread(void *arg)
-+{
-+	struct caller *caller = arg;
-+
-+	caller->tid = syscall(SYS_gettid);
-+	if (write(caller->pipe[1], "", 1) != 1)
-+		return NULL;
-+	caller->ret = caller->fn(caller);
-+	caller->err = caller->ret < 0 ? errno : 0;
-+	if (write(caller->pipe[1], "", 1) != 1)
-+		caller->err = EIO;
-+	return NULL;
-+}
-+
-+/* The pipe is readable again once the system call is back. */
-+static void caller_start(struct __test_metadata *_metadata,
-+			 struct caller *caller)
-+{
-+	char c;
-+
-+	ASSERT_EQ(pipe2(caller->pipe, O_CLOEXEC), 0);
-+	ASSERT_EQ(pthread_create(&caller->thread, NULL, caller_thread, caller),
-+		  0);
-+	ASSERT_EQ(read(caller->pipe[0], &c, 1), 1);
-+}
-+
-+static void caller_join(struct __test_metadata *_metadata,
-+			struct caller *caller)
-+{
-+	ASSERT_EQ(pthread_join(caller->thread, NULL), 0);
-+	EXPECT_EQ(close(caller->pipe[0]), 0);
-+	EXPECT_EQ(close(caller->pipe[1]), 0);
-+}
-+
-+/*
-+ * Whether a thread of this process sleeps in system call @nr.
-+ * /proc/<pid>/syscall only has the number for a task that isn't running.
-+ * Returns -1 if that file can't be read.
-+ */
-+static int thread_sleeps_in(pid_t tid, long nr)
-+{
-+	char path[64], buf[64];
-+	ssize_t len;
-+	int fd;
-+
-+	snprintf(path, sizeof(path), "/proc/self/task/%d/syscall", tid);
-+	fd = open(path, O_RDONLY | O_CLOEXEC);
-+	if (fd < 0)
-+		return -1;
-+	len = read(fd, buf, sizeof(buf) - 1);
-+	close(fd);
-+	if (len <= 0)
-+		return -1;
-+	buf[len] = '\0';
-+	/* "running" if it doesn't sleep, -1 if it sleeps outside of a syscall */
-+	return strtol(buf, NULL, 10) == nr;
-+}
-+
-+/*
-+ * Wait until the thread sleeps in system call @nr. Returns 1 if it does, 0
-+ * if the call is back already and -1 if there's no way to tell.
-+ */
-+static int caller_wait_sleeping(struct __test_metadata *_metadata,
-+				struct caller *caller, long nr)
-+{
-+	struct pollfd pfd = { .fd = caller->pipe[0], .events = POLLIN };
-+	int ret;
-+
-+	for (;;) {
-+		ret = poll(&pfd, 1, 0);
-+		ASSERT_GE(ret, 0);
-+		if (ret > 0)
-+			return 0;
-+		ret = thread_sleeps_in(caller->tid, nr);
-+		if (ret < 0) {
-+			/* The thread is gone if the call came back meanwhile. */
-+			ret = poll(&pfd, 1, 0);
-+			ASSERT_GE(ret, 0);
-+			return ret > 0 ? 0 : -1;
-+		}
-+		if (ret)
-+			return ret;
-+		sched_yield();
-+	}
-+}
-+
-+static bool not_supported(const struct caller *caller)
-+{
-+	return caller->skip || caller->err == ENOSYS ||
-+	       caller->err == EOPNOTSUPP;
-+}
-+
-+static void exec_with_reader_in_fault(struct __test_metadata *_metadata,
-+				      long (*fn)(struct caller *caller),
-+				      unsigned long cmd)
-+{
-+	struct caller reader = { .fn = fn, .cmd = cmd };
-+	struct pollfd pfds[2];
-+	struct fault fault;
-+	struct child child;
-+	bool exec_done;
-+
-+	if (!fault_setup(_metadata, &fault))
-+		return;
-+	child_start(_metadata, &child);
-+
-+	reader.pid = child.pid;
-+	reader.buf = fault.buf;
-+	caller_start(_metadata, &reader);
-+
-+	pfds[0].fd = fault.uffd;
-+	pfds[0].events = POLLIN;
-+	pfds[1].fd = reader.pipe[0];
-+	pfds[1].events = POLLIN;
-+	ASSERT_GT(poll(pfds, 2, -1), 0);
-+	if (!(pfds[0].revents & POLLIN)) {
-+		/* The reader came back without touching the buffer. */
-+		caller_join(_metadata, &reader);
-+		child_reap(_metadata, &child, true);
-+		if (not_supported(&reader))
-+			SKIP(return, "not supported: %s", strerror(reader.err));
-+		ASSERT_TRUE(false) {
-+			TH_LOG("reader returned %ld without a fault: %s",
-+			       reader.ret, strerror(reader.err));
-+		}
-+	}
-+	fault_read(_metadata, &fault);
-+
-+	/* The reader sleeps in the fault now. The exec must not wait for it. */
-+	exec_done = child_exec(_metadata, &child);
-+
-+	/* Let the reader finish and with it an exec that waits for it. */
-+	fault_resolve(_metadata, &fault);
-+	caller_join(_metadata, &reader);
-+	if (fn == do_ns_readlink)
-+		EXPECT_GT(reader.ret, 0);
-+	child_reap(_metadata, &child, false);
-+
-+	EXPECT_TRUE(exec_done) {
-+		TH_LOG("exec waited for a task sleeping in a page fault");
-+	}
-+
-+	fault_cleanup(_metadata, &fault);
-+}
-+
-+/* readlink() on /proc/<pid>/ns/<name> */
-+TEST(ns_readlink)
-+{
-+	exec_with_reader_in_fault(_metadata, do_ns_readlink, 0);
-+}
-+
-+/* kcmp(KCMP_EPOLL_TFD) */
-+TEST(kcmp_epoll_tfd)
-+{
-+	exec_with_reader_in_fault(_metadata, do_kcmp_epoll_tfd, 0);
-+}
-+
-+/*
-+ * kcmp(KCMP_EPOLL_TFD) with the mutex of the epoll file held by a thread
-+ * that sleeps in a page fault in epoll_wait().
-+ */
-+TEST(kcmp_epoll_mutex)
-+{
-+	struct epoll_event ev = { .events = EPOLLIN };
-+	struct caller waiter = { .fn = do_epoll_wait };
-+	struct caller comparer = { .fn = do_kcmp_epoll_mutex };
-+	struct pollfd pfd = { .events = POLLIN };
-+	int epfd, ready[2], sleeping;
-+	struct fault fault;
-+	struct child child;
-+	bool exec_done;
-+
-+	if (!fault_setup(_metadata, &fault))
-+		return;
-+
-+	/* An epoll file with an event that is ready right away. */
-+	epfd = epoll_create1(EPOLL_CLOEXEC);
-+	if (epfd < 0 && errno == ENOSYS)
-+		SKIP(return, "epoll: %s", strerror(errno));
-+	ASSERT_GE(epfd, 0);
-+	ASSERT_EQ(pipe2(ready, O_CLOEXEC), 0);
-+	ASSERT_EQ(write(ready[1], "", 1), 1);
-+	ASSERT_EQ(epoll_ctl(epfd, EPOLL_CTL_ADD, ready[0], &ev), 0);
-+
-+	/* The child inherits the epoll file. kcmp() looks it up there. */
-+	child_start(_metadata, &child);
-+
-+	waiter.epfd = epfd;
-+	waiter.buf = fault.buf;
-+	caller_start(_metadata, &waiter);
-+	pfd.fd = fault.uffd;
-+	ASSERT_EQ(poll(&pfd, 1, -1), 1);
-+	fault_read(_metadata, &fault);
-+
-+	/* epoll_wait() sleeps in the fault now. kcmp() waits for the mutex. */
-+	comparer.pid = child.pid;
-+	comparer.epfd = epfd;
-+	comparer.tfd = ready[0];
-+	caller_start(_metadata, &comparer);
-+	sleeping = caller_wait_sleeping(_metadata, &comparer, SYS_kcmp);
-+	if (sleeping < 0 || (!sleeping && comparer.err)) {
-+		/* It can't be watched or it failed before it got anywhere. */
-+		fault_resolve(_metadata, &fault);
-+		caller_join(_metadata, &waiter);
-+		caller_join(_metadata, &comparer);
-+		child_reap(_metadata, &child, true);
-+		if (sleeping < 0)
-+			SKIP(return, "can't read /proc/<pid>/syscall");
-+		if (not_supported(&comparer))
-+			SKIP(return, "not supported: %s", strerror(comparer.err));
-+		ASSERT_EQ(comparer.err, 0) {
-+			TH_LOG("kcmp() failed: %s", strerror(comparer.err));
-+		}
-+	}
-+
-+	/* The exec must not wait for either of them. */
-+	exec_done = child_exec(_metadata, &child);
-+
-+	/* Let epoll_wait() finish and with it kcmp() and the exec. */
-+	fault_resolve(_metadata, &fault);
-+	caller_join(_metadata, &waiter);
-+	caller_join(_metadata, &comparer);
-+	EXPECT_EQ(waiter.ret, 1);
-+	child_reap(_metadata, &child, false);
-+
-+	EXPECT_TRUE(exec_done) {
-+		TH_LOG("exec waited for a task sleeping on the epoll mutex");
-+	}
-+
-+	EXPECT_EQ(close(ready[0]), 0);
-+	EXPECT_EQ(close(ready[1]), 0);
-+	EXPECT_EQ(close(epfd), 0);
-+	fault_cleanup(_metadata, &fault);
-+}
-+
-+/* read() on a perf event */
-+TEST(perf_read)
-+{
-+	exec_with_reader_in_fault(_metadata, do_perf, 0);
-+}
-+
-+/* The ioctls of a perf event that copy to or from userspace. */
-+TEST(perf_ioctl_id)
-+{
-+	exec_with_reader_in_fault(_metadata, do_perf, PERF_EVENT_IOC_ID);
-+}
-+
-+TEST(perf_ioctl_period)
-+{
-+	exec_with_reader_in_fault(_metadata, do_perf, PERF_EVENT_IOC_PERIOD);
-+}
-+
-+TEST(perf_ioctl_set_filter)
-+{
-+	exec_with_reader_in_fault(_metadata, do_perf,
-+				  PERF_EVENT_IOC_SET_FILTER);
-+}
-+
-+TEST(perf_ioctl_modify_attributes)
-+{
-+	exec_with_reader_in_fault(_metadata, do_perf,
-+				  PERF_EVENT_IOC_MODIFY_ATTRIBUTES);
-+}
-+
-+/* Needs CAP_PERFMON and tracefs. */
-+TEST(perf_ioctl_query_bpf)
-+{
-+	exec_with_reader_in_fault(_metadata, do_perf, PERF_EVENT_IOC_QUERY_BPF);
-+}
-+
-+int main(int argc, char **argv)
-+{
-+	if (argc == 2 && !strcmp(argv[1], EXECED_ARG))
-+		return EXIT_SUCCESS;
-+	return test_harness_run(argc, argv);
-+}
+ /**
+  * security_bprm_committing_creds() - Install creds for a process during exec()
+  * @bprm: binary program information
+@@ -842,9 +865,11 @@ int security_bprm_check(struct linux_binprm *bprm)
+  * transformed by an execve operation, based on the old credentials pointed to
+  * by @current->cred and the information set in @bprm->cred by the
+  * bprm_creds_for_exec hook.  @bprm points to the linux_binprm structure.  This
+- * hook is a good place to perform state changes on the process such as closing
+- * open file descriptors to which access will no longer be granted when the
+- * attributes are changed.  This is called immediately before commit_creds().
++ * hook is a good place to perform state changes on the process such as
++ * resetting resource limits.  It is called with exec_update_lock held so it
++ * should not block on a filesystem.  In particular, it must not close files.
++ * Use the bprm_revalidate_files hook for that.  This is called immediately
++ * before commit_creds().
+  */
+ void security_bprm_committing_creds(const struct linux_binprm *bprm)
+ {
 
 -- 
 2.53.0
