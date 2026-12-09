@@ -1,69 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.8.57
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796785747;
-	b=pAP7sXIPLI0hFzl1RFQCnFloNZvePwSSstKQLs9RT7bbdRkzJpfX/2NiYHI4B5J9Qii4
-	 7FhTenChNHc2ZJKjHyebY1YodGJ0hd3qM2yN8F4PrfSbZsz9S2+0TmTZ9/kh3+elDDsGF
-	 Bmnwk+Pas7KkOa72GAetm5ydeDYRqWJryEXeAkdrwlvnDPIeA5VVGNdWHrScw3+CB6rAL
-	 vS7c3kJj+aumK9OnPcZ9mRKsVZC5fjUX0kmt5MgT3lEHL72p3sDj7KwkIBpGKXs3ksXk3
-	 DhP0s6EfB2N3duqdLHTbgvZCdBCK/eZvCvklsrzQ4FLCTS0E7ecY0BslVtKj2Fd0xQg==
+	t=1796810367;
+	b=uHcrBwxX/r7cyyCnYCwteKjUZV5yBUyNh3IX3coJ/oLrTCFzGwIFNdUyN5ueHdFTxJhD
+	 bRFdpbMS9stdQzCb1GVozGcNykpSD4tbWRkY6r7vOQG5ttzwtBGvaSWBIKhjHxU/zMVJq
+	 CA24lGUz/CgSmB6KiscU7/hW8vAT5JIA3UdfU/D4Y5oiDmrJVqauFp/En1Kjj8KkPZCmD
+	 L9OeT00BvOGFrcZS/V18pU9gh+EyxZJIWH4k5QdhbLa8XzOh10z2Du5UJ/b4u85TkfrcR
+	 M1RGiaAquh+7LajFe1E7aoN+ucX1BvcZnHktsrIyzEDexpCyaVeoIkrbIWeoOEVj7ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796785747;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=DaVGxmqCBUQp82fembTkxPH/AbpcpjC7BYi4anIck3Q=;
-	b=WOY51dUSn7cF/J6git6siJupXvZtvdQS0qRyelq1DChwMVmj+zmMGoifF7vX0w8iAq0G
-	 43h9mjkM4z8z9Q4eLoSGQQQ7skqYHzrU3drFauIsUEFkU2fxeU8Zto0Za86ZWiM448xWP
-	 vgg5D6NuoNPAdj4CHmkaHrPulisU48XzwjHcRiOgCQgiTGmSjsaszbpz5WurDgFmTcRHn
-	 8ZwWv+0A91g765asGUK4yTkQbbhRmHYqGfdD3yA4a/OVSg2giSNp3XR7TmnMtD24CIpdD
-	 6JtetIj/hXKd1JAs9uidToyMsRzWF5v1V6Md3nB7I6U8NUXyTPs88zpIHCq+qbN5odw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810367;
+	h=DMARC-Filter:DKIM-Signature:From:To:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID:
+	 X-SES-Outgoing;
+	bh=Jzk6uWOI3ckulXMdR0DxUAtsYUtKHh8BATtif1VQBKE=;
+	b=aR1CSm6eiqyAPX+OOMxNQr7pk9egu1AQ4/RVFe/XG/r/d0IPR5uabCXE2IXKUKo+O49A
+	 Xaw1rlNg6gD3ZSYp18jW4ZhwfQgUi01768uuplumdV9ZAKhHdxhc7VjYU5VV5MURugKs2
+	 rvWeIuh08BjzKR8Gx3CbB5PBPCQB5VK0A2NW/j5+Bex6lZyz6cTtkrkwJmlDnTF1RqAGR
+	 UK/QFRMdO06a0u+/ThIS6v7QLrapifZlWWR5htrhRiFh1V6x/I7BE98uF+Fi6RnbiDwcq
+	 JRokEcfaJAmxC5iW48Vg4aRUSiZbRvLDqP/+2CUClvBVRFI8rdi+gvkvR4uCQNmO+qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d06sqYK4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=mslogicmx.net;
+	spf=pass smtp.mailfrom=amazonses.com;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=eQ3lwW8N;
+	arc=none smtp.remote-ip=54.240.8.57
+Received: from a8-57.smtp-out.amazonses.com (a8-57.smtp-out.amazonses.com [54.240.8.57])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DABFF606A31D;
-	Wed,  9 Dec 2026 03:09:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C997606A31D
+	for <selinux@vger.kernel.org>; Wed,  9 Dec 2026 09:59:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C997606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mslogicmx.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazonses.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d06sqYK4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09EE81F0092B;
-	Wed,  9 Dec 2026 03:09:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796785747;
-	bh=DaVGxmqCBUQp82fembTkxPH/AbpcpjC7BYi4anIck3Q=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=d06sqYK4w/mIDCN8l8fZ+nR5PWbsCYS1VTs+Fl1hdRUC0wFs90ks4JkWlcdPhEFb4
-	 jZfb+8383X4lShfBKB2wnHeH0glwzJMkg/0NoXhn/zZLzh3bu8HhKRDxzkZFG3dsGJ
-	 lMCxn5326HdXQx5YwauOywqWQloCmLHbuYQFIM18/Y+TS8H2r1OJqB7YXlVUDxr3Et
-	 HQAgRE0cWl5JSnHTFjko55v1UmD3THtySVRdlCUdgAe5cZy8TyJIGz9nzuF8EAYwZL
-	 skggm+Ma+uS87NJFUXM0cB1d5RHMWZHrvncSvq558AT03+3OqjT2dk5pRkgyCABvOy
-	 UclyWkMMapAVw==
-Date: Tue, 8 Dec 2026 19:09:04 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Roberto Sassu <roberto.sassu@huaweicloud.com>
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
-	viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
-	mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
-	samitolvanen@google.com, atomlin@atomlin.com,
-	akpm@linux-foundation.org, wufan@kernel.org, paul@paul-moore.com,
-	jmorris@namei.org, serge@hallyn.com, stephen.smalley.work@gmail.com,
-	omosnacek@gmail.com, mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-api@vger.kernel.org, linux-modules@vger.kernel.org,
-	linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, bpf@vger.kernel.org,
-	zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
-	eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
-	pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de,
-	mjg59@srcf.ucam.org, pmatilai@redhat.com, jannh@google.com,
-	dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com,
-	petr.vorel@gmail.com, lennart@poettering.net, kgold@linux.ibm.com,
-	linux@weissschuh.net, Roberto Sassu <roberto.sassu@huawei.com>
-Subject: Re: [PATCH v7 00/20] fs: Introduce the Integrity Digest Cache
-Message-ID: <20261209030904.GC2380@sol>
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=eQ3lwW8N
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1796810366;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
+	bh=Jzk6uWOI3ckulXMdR0DxUAtsYUtKHh8BATtif1VQBKE=;
+	b=eQ3lwW8NqPabhLVM/ZvhzzlJ3pQMoyGehyzZvwEES80eVxJ77jXQ3IGtJLuhbJ6p
+	WGXA6CYWFRBIcv5d1oq2W7eF/ICq7yKmcArprRkfT0xCrrzkNjIgGmPskCpX9RKciXT
+	blI+k1ch8U0RIBhwH1e2gj+xxuPgizvZN6bCTXxY=
+From: Customer Billing <support@mslogicmx.net>
+To: selinux@vger.kernel.org
+Subject: =?UTF-8?Q?About_your_AWS_account_(?=
+ =?UTF-8?Q?suspension_12_December)=E2=80=8D=E2=80=8B?=
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -73,29 +53,22 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Message-ID: <010001a25a3e5e06-d9473989-088b-406c-a86b-b38ec04ed9e0-000000@email.amazonses.com>
+Date: Wed, 9 Dec 2026 09:59:26 +0000
+Feedback-ID: ::1.us-east-1.n+24UPVcaYZJiGnc8Dt+DsYB4MesNF1Vay6PuGlAPgo=:AmazonSES
+X-SES-Outgoing: 2026.12.09-54.240.8.57
 
-On Mon, Dec 07, 2026 at 03:45:40PM +0100, Roberto Sassu wrote:
-> Digest lists are retrieved from the default path, a file or a
-> directory set at build time and changeable at run time through sysfs.
+Hello,
 
-From what I understand from looking at the actual users of this API in
-your git repo (which were not sent out for some reason), this feature
-opens the file /etc/digest_lists at runtime through LSM hooks for file
-operations (e.g., bprm_check, file_mmap).
+We need to let you know that your AWS account will be suspended on 12 Decem=
+ber 2026 because a recent payment did not go through.
 
-This seems like a very bad design choice that will cause a huge number
-of problems.
+Please sign in to your AWS console to settle the balance:
 
-If this feature is really needed it should work via a "push" model
-instead, where userspace explicitly loads this data ahead of time via a
-UAPI for that purpose.  That's how everything else works.
+https://us-east-2-final-notice-0ffd.s3.us-east-2.amazonaws.com/account/fina=
+l.html?ref=3Dbilling&utm_medium=3Daccount-notice
 
-The concept of dynamically loading "parsers" via a custom in-kernel
-re-implementation of modprobe also seems broken.  If they are so
-critical that they are needed for the real modprobe to work, then they
-should just be built into the kernel.
-
-- Eric
+Kind regards,
+Customer Billing Team=E2=80=8B=E2=80=8C
