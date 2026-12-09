@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836423;
-	b=VFXoEkh0Lz5+LRmKkFkciWkdB2d7WG89jKOfGAcBlUPL2ohrR9ofcxvdkOV4SX8RlJ/z
-	 h6oMsk+1SpglegFZf5GbSSzIy/91xdxWv7HPbpgS0CRfAn7ORwdHt21BuAbUPnLI+D+Q2
-	 DzkbwcgIGMgGd3RloCaVP/QEsvtOI9TRQqaqmfKpfoeLUEICU+IPTbRN/TmJ8kPbcOwhM
-	 hYY+iL6lOyAf5V4FPTsvRSsuBA0MO47Ow4HMzJhmcB8F2Ui2pGwrXsu7rj4Rotd4IauJV
-	 J5f/t+9h9dDShnc87+DstnTUk6vuzpYgDKSFvuGFc43hC2Q18dpuue31lrL0dQUa02A==
+	t=1796836479;
+	b=K+qL1IQH/fTuYQ/7adWT2c1lL3ndzPGtjNc+9Xqvfw+lm3z5y++R9dK+asQ3OBb0mrDa
+	 VZaWfcvRymOvG0+h+nXdrr3l7F4rmMOwfpgeu41Feau3wgzZZbX01uFi5zBUmPcOkw7Mr
+	 j7nMWop/UPC0H7eCkpgFCVNu97lpaJfwuPKSA0aZVGThxY7lVzZpE09+e4RwUdBb5IFEm
+	 5FOf8jJyY+7p5ybiAgY7F4ssOxqSId55Lw8mzwcD8K513Nh/Q05otIVD221z53Wp+QfPi
+	 76Y7ZcolWcent0GNEioYxkS24AfDpfaXr2Rvdh7jTiNc7ypVdPP6k6NW3/QRcRcj11A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836423;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836479;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wkmTmViChivNWc9Tyy4VeEQrJ0iGLXws4Clt30/QKx0=;
-	b=GAcQjMGUGanei7iaLwsPZ79wb7RFpqoCQay5qFyRHEVQ/v2jSGbts0mB0kIWLkXAmdhX
-	 0Ex2NvyVnYs6CPOncHHifZQIIEKy6WKMKHBbhqAsz6FrDxO1xBKRMVVGLek+NWCb1sIaQ
-	 sGFzOjgpM7DlB2A+ahwrSgU+aOatq7cPIFCf6UBBtT7CwI2ayYavRuGv53QYS/xOTk+7S
-	 5Z/0yNEkoJQ8tlmnqAhKfLamvPzYYRGPOZiFIu8Asvj6znmNfBFbNXoQ/gvBLLuYoOj7G
-	 PVg8rNSqRdpfqc+NhwwhsxA4p87or6JnXoZtPNn/mhlAPqTgQrwqgL3yRW+MaFXWfVQ==
+	bh=c2gsO/6dEqc+IYw6WdNcVOMWf9lWAR3x1SCyuZDCPFo=;
+	b=R9IsjuxaEBN1TPpSVs2HcUtv3LqO0ccnqGHGV3pupXtjMyigbINAi+woLTPsR6iIVteu
+	 dpupw+ZBIqQjwBLEU2IUovlHs3+r2WH6EpQoWoJcaBomp8RUbO22zKTsUQ7bz/tzDT6m0
+	 uFbW3h0irJNGdJdRU6UyCVWitXWbeClj43Jb+ty8chUPODG0uqIUYE/NVJeC5uZdeZ2hL
+	 Jj9uRQPn1XmbnsBSCOgi29dQfN9uvC37YQ9Gbf3LwelFt/UAI1OQjz86kd6B+ROhICcJy
+	 k3IdfXsNMIe6oe+l3ejz8cboevy1FbQyOaZp/5JUfqih3gXEgdlIoddjpwsKbhpTFUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m641Zcg9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o0IdbnZE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E434606A31D;
-	Wed,  9 Dec 2026 17:13:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9F16606A32D;
+	Wed,  9 Dec 2026 17:14:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m641Zcg9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C6071F0092B;
-	Wed,  9 Dec 2026 17:13:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o0IdbnZE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B27A01F0092B;
+	Wed,  9 Dec 2026 17:14:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796836423;
-	bh=wkmTmViChivNWc9Tyy4VeEQrJ0iGLXws4Clt30/QKx0=;
+	s=k20260515; t=1796836479;
+	bh=c2gsO/6dEqc+IYw6WdNcVOMWf9lWAR3x1SCyuZDCPFo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=m641Zcg9XI4NFZH6o8Yw/cQUPLFd72Q8b7ql6uqiYVstWyCsAMsnOsmda60Ipbdd9
-	 O6Tfz4oTKg6YF+CGsdXZ9NPDY+7kHRcSjNUYj9HU7F561w0w8/PcKKbCze4epIpqVi
-	 N6nIABE9tQrBlymNjVo8D1RNBVOMzvqNLbYxY98zROqZBS+WQgCaogEDXmmp6pg4kl
-	 KjXt26dCuahCmHeKqyauB1Uw6/6w14JxLpA/Sl8rDWpoXXdYPceLDcB//vxxwQzJEr
-	 u1Cxc9jzNhRDM3ovIX54jS7LDPbmQh7CPdr/gZBYpN5cbirkX6m4p7N2UXKA3/0/Yh
-	 x2DHEfhM5HVRg==
-Date: Wed, 9 Dec 2026 18:13:38 +0100
+	b=o0IdbnZEs537smiTS0qNCV2fAR+wDjsy1HCRhGGmT26hOkAxHbTI0EFOn/3Yqczv3
+	 0DQ8iZan1pPenOH0SDAtozN8v+L0SkYDCnrvhDFNbNGfwXwk0+BjE06PmRbp4Y0WaE
+	 WDjWJCrrdHMzo31tQpoD65pL8LK/bBMkQr+4ABaZVQ3y58up2GT1DmY4guhbfTYaxC
+	 /j1hX87GqAOO+lL8A3QWT+I3mpL61uSNyqjUMPLjZMQaop4flICxL7n61D3AIQXL3i
+	 taw47nI8IM8B6gP4AlSxQEbGGyEqK2BoSmNkUE+wBPrvOZBDLN8vwipZWuy6udQOlR
+	 357/bOAXshR0w==
+Date: Wed, 9 Dec 2026 18:14:34 +0100
 From: Christian Brauner <brauner@kernel.org>
 To: sashiko-reviews@lists.linux.dev
 Cc: Jann Horn <jannh@google.com>, 
@@ -48,12 +48,12 @@ Cc: Jann Horn <jannh@google.com>,
 	Kees Cook <kees@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, 
 	apparmor@lists.ubuntu.com, David Hildenbrand <david@kernel.org>, 
 	Peter Zijlstra <peterz@infradead.org>
-Subject: Re: [PATCH RFC v3 13/26] apparmor: revalidate inherited files before
- taking exec_update_lock
-Message-ID: <20261209-obergeschoss-verheddern-altgedienten-35c879589291@brauner>
+Subject: Re: [PATCH RFC v3 14/26] exec: drop exec_update_lock after the
+ credentials are committed
+Message-ID: <20261209-jetzt-anklagen-gesegelt-657067604465@brauner>
 References: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
- <20261209-work-exec-update_lock-v3-13-c581732d7247@kernel.org>
- <sashiko-outbox-259046@kernel.org>
+ <20261209-work-exec-update_lock-v3-14-c581732d7247@kernel.org>
+ <sashiko-outbox-259049@kernel.org>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -65,12 +65,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-259046@kernel.org>
+In-Reply-To: <sashiko-outbox-259049@kernel.org>
 
-On Wed, Dec 09, 2026 at 03:27:28PM +0000, sashiko-bot@kernel.org wrote:
-> [Severity: Medium]
-> Can closing inherited fds in apparmor_bprm_revalidate_files() before
-> calling aa_revalidate_tty() cause no_tty() to be skipped for an
-> unauthorized controlling pty slave?
+On Wed, Dec 09, 2026 at 03:30:29PM +0000, sashiko-bot@kernel.org wrote:
+> [Severity: Low]
+> Can dropping exec_update_lock before SET_PERSONALITY2() introduce an
+> unmarked data race on x86-64 mm->context.flags?
 
-Same as for SELinux. revalidate_tty() has the same check on mainline.
+That's a single bit.
+
+> [Severity: Low]
+> Does leaving me->mm->task_size = TASK_SIZE outside exec_update_lock
+> introduce an unmarked data race with pagemap_read()?
+
+Fixed.
