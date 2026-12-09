@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796829891;
-	b=XsDp8vgQpgc3IuuHn1OmLPQOtg/2LGoMI+irWUuBvcqaa2h4TIWtW9eUHHe2fimPvfAr
-	 6kg7QT9c0/1A2v6awjTp08ZPbUsR66DjkBv4AId/Gut+RMfAcuyW7JPV1wwRfhVP81Qpf
-	 5+ODWZw6YtGm6o5n1y1jmiBSN4s2OW4vnjvSFeG0hHtLECGvVnRPscZxlBc0R617XXKgv
-	 svyRQkB9Bn3unEqHgmC8SPOXKVQHxbdhmbNwVeSyDbUrus+GScqZAYT1ykMxC2wZnF1MD
-	 65D0E1sOPZUohiRT3tjDD2fNDBdPPT71pZ1UM+Gra+cGtZ0HP1RTQcT9lcQkAps0atQ==
+	t=1796830051;
+	b=opbJeX88h4Fcxn2IMdkMk7Z3sSsHYhNQH8q8ex2TGpZmN3SU5LENJzl6x5V2DOdFZEZp
+	 VKs/lxEymEnfBP9fTnG8vGM5t+wzjfrVu8Wq7E56tUTDZnWfOecHc+c6Pi/bFZj1UsPPw
+	 wB72c5FbRWcuFchwMwY2rtTtRqeaNcO1pBy3JApQhg6tKLaOHh61hUXPJWLayD25n/PcO
+	 lOqzHH3XLol3RfYaXPcr+7vJ949BvOOBc60FRrNqCKrZkLGFuWrwOilpbcmkDE4hFfD8H
+	 O0foaCuWuLZIIdCzsUEisUbZOb7MGluJ8lbtA1vjeTeyK3fx4dHp/QHH8AVvwgzT1Yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796829891;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796830051;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=7GVLvuR1MdpEGJdYCCRHEZKIA2QOL5cwh4EvGM6CIug=;
-	b=FAglL2ThMNWWkGGzwRPJycGt6d8LqyfRe3z/p/uqCeZK+C7xmpoUB5GnCBFAETxWcMVG
-	 bcJj0AG3rkSAPskAJcbpbY2/7VvklSAdzGQDDOeqaGC+QKJ9yqfZnhRMGTA9nvqQGvdM7
-	 h8MtgxSlz7QPWK8YLIrlAdY9p9i7ZgXDMEZN9ig1A7voYpkZcSahST/l1LqSl/Me9I8qE
-	 feznLq7+4rb6fonU3nv0/kyk7b3tkSzwqB7bfnfVufU8FvGV2b+Rgddh1s2+r9f/KziIQ
-	 h3kMX4QOeh9gsnTG+lKX1YlgY4blPdC+PGKdU2Ab3kG+Cdcrq7YvbTFLAVPQiKnU3gQ==
+	bh=ZpjM5X/Hf/Q+kJvkZezNhST3L8E2jI8qlM+dMnVsF8Y=;
+	b=jLG6SW1HL5rJb6y8I6KIdE5Li/RPFholeWJSYR9gTUKxazEbGUtF8DGgHrk3XQe8Y6hd
+	 1gYPgGArqNej3ZO6AF+FaIU4a3RXeL6Y+dtk9eLucWp2NXiW3xyzlE4RI+PMjppa7XXig
+	 8+3u7tVkZ8IZZMfoYjwv3c1bndytsKwOgvU2o+OgRTCxTIjToNgk/4US87UZ/mlu0ilip
+	 LbCAMR/JGG5A/yKv9bXsfinQXx+//4EE6Vm7ipqj0Un26z4bm8lJapM6lZRfQz+cPCcwP
+	 hlUBd7OPoHQDOYZjJBhDNRQe6IrgVa4ZpweBgXU5gKVZAmy8ABiBqI3OU37Q8ulQvRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DyBgWTrX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7RGw8hy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B92EF606A692;
-	Wed,  9 Dec 2026 15:24:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 860B9606A68A;
+	Wed,  9 Dec 2026 15:27:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DyBgWTrX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D34921F0092B;
-	Wed,  9 Dec 2026 15:24:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7RGw8hy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 082E31F00A10;
+	Wed,  9 Dec 2026 15:27:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796829891;
-	bh=7GVLvuR1MdpEGJdYCCRHEZKIA2QOL5cwh4EvGM6CIug=;
+	s=k20260515; t=1796830051;
+	bh=ZpjM5X/Hf/Q+kJvkZezNhST3L8E2jI8qlM+dMnVsF8Y=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DyBgWTrXugZ4zrMtrXxu2cDKsVppL8e0g3xWnJJ0T9NBpFiXjoq9FlddyVbhdrmr8
-	 wbjS2VNQvdBXgsnwHFh5CVcI3ei41v5/3leye8/TF++VH5ClzhtuREj45EUrfjdAFc
-	 JPCgC7dqFwb1A5P6AL3HnZ0lOAapjRpjRfu89lCIdupTaweHByG63W1zcSHEROx94/
-	 1L1HBLwlvQe8A7H0ts29NEEirCjyNv5xU4xikEHmPogcbUbuKKmxwFNiGQeYnj/XGE
-	 DG1UM+4SvJ4zIoaDUQ0G5u5ZRW84qYSysxLfW7v/H2J2T/jwHm49O0piIPH2y/PW6s
-	 nmO3TwhelNFXA==
-Message-ID: <sashiko-outbox-259038@kernel.org>
+	b=H7RGw8hyr4tXfCsqq4HovQoXVazxt7frRqB+05FkK2stxvjExJnLjckNUhvPZWB5z
+	 x47XR67VgJFNBnYiK9kLCKNPg+PocJIk2l678eVFIYgt7NED8hLJlDbUNEyuALlexB
+	 efPRZJgotkJDxxK9Ahu7DG+VUTkZ2SgFDAonHjwoALQKgrt2iWW/NG3UEmlsuGE607
+	 b0uJarJuLZKyVUY0z//8iWGdHXhv/vhhW0W+5wIlDJs2FDJkUw1C89julM5YUZrYRU
+	 XmUCIqvitG2SI/HsJtQLvUCV9oWh4ll1Bo61gGQft2vuRm4zRLdzonvQ6nzXmJg6h5
+	 zx/Y6LBDcSddg==
+Message-ID: <sashiko-outbox-259046@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v3 12/26] selinux: revalidate inherited files before
- taking exec_update_lock
+Subject: Re: [PATCH RFC v3 13/26] apparmor: revalidate inherited files
+ before taking exec_update_lock
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Brauner" <brauner@kernel.org>
 Cc: "Jann Horn" <jannh@google.com>, "Linus Torvalds" <torvalds@linux-foundation.org>, "Arnaldo
  Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, selinux@vger.kernel.org, "Kees
  Cook" <kees@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, "David
  Hildenbrand" <david@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>
-In-Reply-To: <20261209-work-exec-update_lock-v3-12-c581732d7247@kernel.org>
+In-Reply-To: <20261209-work-exec-update_lock-v3-13-c581732d7247@kernel.org>
 References: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
- <20261209-work-exec-update_lock-v3-12-c581732d7247@kernel.org>
+ <20261209-work-exec-update_lock-v3-13-c581732d7247@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: selinux@vger.kernel.org
@@ -64,121 +64,105 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 15:24:50 +0000
+Date: Wed, 09 Dec 2026 15:27:28 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] selinux: closing PTY fds before flush_unauthorized_tty()
-  bypasses tty check
+- [Medium] apparmor: closing inherited fds before aa_revalidate_tty()
+  can skip no_tty()
 --
 
-commit 3b99026933a32d249318b3593ebafa4107c2325d
+commit 3eab11eda9ff93c0c620484f45afd86611f42b28
 Author: Christian Brauner <brauner@kernel.org>
 
-selinux: revalidate inherited files before taking exec_update_lock
+apparmor: revalidate inherited files before taking exec_update_lock
 
-This commit splits controlling-tty revalidation out of
-flush_unauthorized_files() and moves inherited file revalidation into the
-new bprm_revalidate_files hook so files are closed before exec_update_lock
-is acquired.
+This commit moves inherited file revalidation out of
+apparmor_bprm_committing_creds() into the new bprm_revalidate_files hook so
+denied files are closed before exec_update_lock is held, while leaving
+controlling terminal revalidation in apparmor_bprm_committing_creds().
 
-> diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-> index ebad9760038b8..5c964602b110f 100644
-> --- a/security/selinux/hooks.c
-> +++ b/security/selinux/hooks.c
-
-[ ... ]
-
-> @@ -2531,6 +2537,20 @@ static inline void flush_unauthorized_files(const =
-struct cred *cred,
->  		fput(devnull);
+> diff --git a/security/apparmor/lsm.c b/security/apparmor/lsm.c
+> index eaebc3c60c5af..e3d047f18be26 100644
+> --- a/security/apparmor/lsm.c
+> +++ b/security/apparmor/lsm.c
+> @@ -950,6 +950,26 @@ static int apparmor_setprocattr(const char *name, vo=
+id *value,
+>  	return -EINVAL;
 >  }
 > =20
-> +/*
-> + * Close files for which the new task SID is not authorized. Called befo=
-re
-> + * exec_update_lock is taken as closing files may block in the filesyste=
-m.
+> +/**
+> + * apparmor_bprm_revalidate_files - revalidate inherited files on exec
+> + * @bprm: binprm for the exec  (NOT NULL)
+> + *
+> + * Called before exec_update_lock is taken as closing files may block in
+> + * the filesystem.
 > + */
-> +static void selinux_bprm_revalidate_files(const struct linux_binprm *bpr=
-m)
+> +static void apparmor_bprm_revalidate_files(const struct linux_binprm *bp=
+rm)
 > +{
-> +	const struct cred_security_struct *new_crsec =3D selinux_cred(bprm->cre=
-d);
+> +	struct aa_label *label =3D aa_current_raw_label();
+> +	struct aa_label *new_label =3D cred_label(bprm->cred);
 > +
-> +	if (new_crsec->sid =3D=3D new_crsec->osid)
+> +	/* bail out if unconfined or not changing profile */
+> +	if ((new_label->proxy =3D=3D label->proxy) ||
+> +	    (unconfined(new_label)))
 > +		return;
 > +
-> +	flush_unauthorized_files(bprm->cred, current->files);
+> +	aa_inherit_files(bprm->cred, current->files);
 > +}
 > +
->  /*
->   * Prepare a process for imminent new credential changes due to exec
->   */
-> @@ -2544,8 +2564,13 @@ static void selinux_bprm_committing_creds(const st=
-ruct linux_binprm *bprm)
->  	if (new_crsec->sid =3D=3D new_crsec->osid)
+>  /**
+>   * apparmor_bprm_committing_creds - do task cleanup on committing new cr=
+eds
+>   * @bprm: binprm for the exec  (NOT NULL)
+> @@ -964,7 +984,13 @@ static void apparmor_bprm_committing_creds(const str=
+uct linux_binprm *bprm)
+>  	    (unconfined(new_label)))
 >  		return;
 > =20
-> -	/* Close files for which the new task SID is not authorized. */
-> -	flush_unauthorized_files(bprm->cred, current->files);
+> -	aa_inherit_files(bprm->cred, current->files);
 > +	/*
 > +	 * A session leader that loses its controlling tty hangs up its
 > +	 * foreground process group and so itself. That has to happen after
 > +	 * the signal handlers have been reset so the tty isn't revalidated
 > +	 * together with the inherited files.
 > +	 */
-> +	flush_unauthorized_tty(bprm->cred);
-> =20
->  	/* Always clear parent death signal on SID transitions. */
->  	current->pdeath_signal =3D 0;
+> +	aa_revalidate_tty(bprm->cred);
 
-[Severity: High]
-Can closing inherited files before flush_unauthorized_tty() let a concurrent
-close bypass SELinux controlling-tty revocation?
+[Severity: Medium]
+Can closing inherited fds in apparmor_bprm_revalidate_files() before
+calling aa_revalidate_tty() cause no_tty() to be skipped for an
+unauthorized controlling pty slave?
 
-Previously, flush_unauthorized_files() checked tty->tty_files before
-replacing current's fds, so an inherited fd to /dev/pts/N pinned that file
-on tty->tty_files during the check.
+Previously, aa_inherit_files() ran revalidate_tty() before closing denied
+fds, keeping the pty slave on tty->tty_files.  With the split, a shared pty
+slave struct file (for example after fork()) can be removed from
+tty->tty_files between the two hooks while the pty master stays open:
 
-Now, when a parent still shares the slave struct file (as after forkpty()
-and fork()), replace_fd() -> filp_close() -> fput_close() drops the child's
-reference without deferring __fput() onto current->task_works, so the parent
-can close the last slave reference before selinux_bprm_committing_creds():
+CPU0 (exec)                          CPU1 (sharing task)
+apparmor_bprm_revalidate_files()
+  aa_inherit_files()
+    replace_fd() /* f_ref 2->1 */
+                                     close()
+                                       tty_release()
+                                         tty_del_file() /* list empty */
+                                         /* tty->count 2->1 */
+apparmor_bprm_committing_creds()
+  aa_revalidate_tty()
+    if (!list_empty(&tty->tty_files))
+      <-- false, skips no_tty()
 
-CPU0 (child)                       CPU1 (parent)
-begin_new_exec()
-  selinux_bprm_revalidate_files()
-    flush_unauthorized_files()
-      replace_fd() -> fput_close()
-                                   close(slave_fd)
-                                     __fput() -> tty_release()
-                                       tty_del_file(filp)
-                                       (tty->tty_files now empty;
-                                        tty->count stays 1 for master)
-  ...
-  selinux_bprm_committing_creds()
-    flush_unauthorized_tty()
-      list_empty(&tty->tty_files)  <-- drop_tty stays 0, no_tty() skipped
+Because pty_common_install() holds an extra count on the pty slave for the
+open master, tty_release() leaves tty->count at 1 and skips
+session_clear_tty().  When aa_revalidate_tty() runs, tty->tty_files is
+empty, so aa_file_perm() is skipped and current->signal->tty stays set.
 
-Because the open pty master keeps the slave's tty->count at 1 (from
-pty_common_install()), tty_release() skips session_clear_tty().  That leaves
-current->signal->tty pointing to the unauthorized pty slave and skips
-foreground process group hangup for session leaders.
-
-The confined domain can then call open(/dev/tty, O_RDWR) to regain a
-read/write descriptor to the unauthorized pty, since selinux_file_open()
-only checks the /dev/tty inode label.
-
-Similarly, if another task holds /dev/tty open on that tty and removing the
-child's /dev/pts/N entry leaves /dev/tty at the head of tty->tty_files,
-flush_unauthorized_tty() checks the /dev/tty inode label instead of
-/dev/pts/N.
-
-Checking tty->tty_files authorization before closing inherited files in
-selinux_bprm_revalidate_files() and recording whether to call no_tty() later
-in selinux_bprm_committing_creds() would preserve the pre-patch invariant.
+If the new profile permits /dev/tty, the confined process can open /dev/tty
+to regain read and write access to the denied pty slave, and a session
+leader also avoids disassociate_ctty(0).  Deciding whether to drop the
+controlling tty before aa_inherit_files() closes fds would avoid this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-work-exec-=
-update_lock-v3-0-c581732d7247@kernel.org?part=3D12
+update_lock-v3-0-c581732d7247@kernel.org?part=3D13
