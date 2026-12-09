@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796777766;
-	b=WY4nqMP2jsnI1w3GS5bghqNAuLIE1CDSJlJGDAE0ECZR0f2+HLX11VGlAWKwwOOyX0Ms
-	 uW8aZg1CQXhtemd8CB8BYUrCweEfN8Ecy1T/bCjxQG3cQxEKWqJtX/PPa7dyHXtLMr+11
-	 pOQCi8gjkXN/ntmaHLqBRB943U1b72aPlH2AnxfNvmr2Q/e47m8CPvPCQ3iMegRjlWiMN
-	 CsETJrhb9XXfCt7DrIw5MHxY8768q7I4QwuNveTp8ub586/1qGR9yu5CjdO2vsT6eeLx7
-	 ebP8Rn7zTZ7hhEbHwHvzEKz7MrxwxYdNFjFUO8TTjH2Lf04+vU483ZV8r5MrD3axIfg==
+	t=1796777768;
+	b=nqwhL8oS4slGYlSJm7zUU+eyXI7T5nzuSk+CNidS8z9ZSUrFARiUpzBV32zcPwALZxBd
+	 PM5QSv/12QfkTJBmtLNt1bmXHZkvjMNK+mYGHq1Zz6Csik1+c8/rcpP5weNDZEYTORB5i
+	 9tSxA/tI3MDUECd8sXN/Z8LcKTdhGQpPpV6rC1RiVmLB/iOtkirCEmbaL07zU+7/l203q
+	 7o3f8KP2qL7ckSJxoCAwtR0WtLaFwFpiRkmyaQhoC+F/8KJP2XPOsdSZA8uMfp46GEpRD
+	 iuw9JposxR77k1frzC1Wv2pnwa9NSFXkQ49+mzWChI2l0mvcvxTnbhlw5eLFVoY/+0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796777766;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796777768;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:From:To:Cc:Subject:References:In-Reply-To;
-	bh=zzkYrtIOrOSKgqoAc3JDP6stu9jJFZzY1YgKue0wM7g=;
-	b=0TxysVZj687EqlX1xSU+Zr9ggzZbMxW5Ki+bYXiXQHbqv0DP1B8v5t9yrr/5OjI9McWo
-	 o9BFtU9Jda8faKvj8BUpLR3JMHZT4z/jOCOJstsIAfxfwI8lMMMyjO96yjAPVX5udjVTy
-	 jysvN2XnrGgiyixF8jUuOJ6zFOdTwnp6QrI1KxHIdc62Zjr8HqXK7MJqMkjJIvnNRhs19
-	 IGX5kEzeOyoXUd2WirzzG2uyLBy+9BfO3Azcl66u+UcRUy3e06q1Q9cTCCLaZIili7Dvd
-	 g4XMtXXiNObO5ojFgXx5nlGA5iWm0MTjWU2LZoHyLa80vyybelH2wfoI25lWQq7FfOg==
+	bh=MDCi2J2TfJ87O773k1AxB3pJTOlNqsKM/6+8fk+/9fw=;
+	b=IWkNyOwAJ1mMGivUt/j/cq8G+fIpTDWQmRNAr463JRiRoXj1vklAW94/YDGpJhrpcYht
+	 PHNN8gwh+qldKS1FV4uZXKEU232WgBqlBXvpjgNWe0Zi8c/NoGWaLdHsl3Q+RazMg/Wvv
+	 K1x1gtqrtt9cCTPGTAN3LQWUHnBBS+GUj6CP4nIJCCn9zsQE+UVVBMOIbtrytwRiSn3R8
+	 FZ7w0qY4gKnwayJ98c1cbtCV2ntL0m963hI+HnUWFs9QDGKHw9oKu8RpFmbjhZBMIK1YV
+	 nQnV54LpAyx0onb7NHKXSf9n8HnsdgQrXUmwHSps69lPXeHaegllbR79ezDyy8QC+vA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=paul-moore.com;
 	spf=pass smtp.mailfrom=paul-moore.com;
-	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=FJY+lIFx;
-	arc=none smtp.remote-ip=209.85.219.47
-Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=dcs3jgF2;
+	arc=none smtp.remote-ip=209.85.160.178
+Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26639606A31D
-	for <selinux@vger.kernel.org>; Wed,  9 Dec 2026 00:56:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26639606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA6B6606A31D
+	for <selinux@vger.kernel.org>; Wed,  9 Dec 2026 00:56:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA6B6606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=FJY+lIFx
-Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-921e49d62d4so2784996d6.0
-        for <selinux@vger.kernel.org>; Tue, 08 Dec 2026 16:56:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=dcs3jgF2
+Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-53644ab1f7bso2679641cf.3
+        for <selinux@vger.kernel.org>; Tue, 08 Dec 2026 16:56:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1796777765; x=1797382565; darn=vger.kernel.org;
+        d=paul-moore.com; s=google; t=1796777767; x=1797382567; darn=vger.kernel.org;
         h=in-reply-to:references:subject:cc:to:from:content-transfer-encoding
          :content-type:mime-version:message-id:date:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zzkYrtIOrOSKgqoAc3JDP6stu9jJFZzY1YgKue0wM7g=;
-        b=FJY+lIFxfmFhs3V/TPQzcdTxBTIlY/Y8XcxFHGZg4GLUPCBUYZ5v/mPE14JxSRXZAd
-         BNH99/MPJ0FlNDRTfR/5+RGtS8gAf9UOWqpjyfNFqyhWSuLYOPUeziNDeqmXgwyVFPUd
-         xM9i4boksrnsnSbekjWCBRieMOXcagbEDOlH9kJr62ZFDLYuQBO86/0OXHG6flHHNuh+
-         NN9Az1lh0t+WbkMqbE3fOytOUPgu1ndE46FY47e5Te2/YDMhl4hmpfB26woO+VrOZfEZ
-         2Ox22H5wb5vLQHg3kB3MbAJNz7Iro99nbqxBpDhj+xULldbEaUYFsPYqom1h3t/xPGUc
-         Xn5A==
+        bh=MDCi2J2TfJ87O773k1AxB3pJTOlNqsKM/6+8fk+/9fw=;
+        b=dcs3jgF20Zz9n+9CPREVp4kRoDA18UIlRHul3wDHyCe6hFU8la32YpFKbJv++IECuY
+         GqsGK00PceUYR9D9hE4gf2iZIMHkiuC/ficXP/bPr/CvSKpA0sRMfPGmByI8VjqUvnbY
+         fBvVGkcATESusKqr+/VHOIxhSDPqiq09bxLb0+8BXWCGShNGMuMXCxibBkqym/ksYFQq
+         PJzjBQ521mclCr2eahiMUepi/IalrIMyMD3CWdLxl4hrUCK7b6dX+LuBgjEytOW2DTDk
+         g1nkYRs9gv94bUVxFrk3nY80CvFSHsEvqEmyddGOgJun9X2wIEZmTRy7Nm6uU1KdOSAu
+         oSDg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796777765; x=1797382565;
+        d=1e100.net; s=20260707; t=1796777767; x=1797382567;
         h=in-reply-to:references:subject:cc:to:from:content-transfer-encoding
          :content-type:mime-version:message-id:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zzkYrtIOrOSKgqoAc3JDP6stu9jJFZzY1YgKue0wM7g=;
-        b=seK+xDwIFkI5Xo5pwb77b9jgipw6UI7fopm94rxzEIds8xhvjchtbHT4W1luTDA/Uj
-         zlb6/4O02VM2n0GHpr3fghlyAYnrz9NepnP2MXrAfwEYwbagt2YQQaHPDLBtCBgFwaHJ
-         Qjlc0h5n9DQ0KXQUvpTy5/ixIKr0/He6fQ9YbYfe/L1Zc1blC/+x0EOHbpZeQf7+7j+Z
-         oITQGvF8MAce463FlRuXN1lEdxBgWCVc+4yWA7RVKrUxp/+OohwgpOMKwW4upwdYDMNj
-         Pho3Kig6CrDPjsqvqci97+hcZXmIwJaEYt7BmlxL6fKx10E6ulRHtCpM01ufetN5J94u
-         I2Kw==
-X-Forwarded-Encrypted: i=1; AL+hErGfStZxuRgfjaXctrPFwlXPTRGJZ9A7bJGjWAYilDcDnjtcbsUXwDLfB2Ae5wIYfStgA3yhNXE4@vger.kernel.org
-X-Gm-Message-State: APuU4Z+lr93NTgYkTIX3bBk2vK8+x3tbpjXDt17meM7XI7nUwP+fuci6
-	/4eCsAnDP9nC79ZZxqTSvTfu5dzdCu6FN5gZLax8o71NoiXjWsNzK2w0sd0Wc6hajA==
-X-Gm-Gg: AZFdTZc6qIc64sB8TGKEKG1j3sFVIr0KQMZILccw2cXu+oOI5F7R6rd7b2WADmSmllO
-	f/MF/Ag6BmaEH6RbiTPunh7cRTiM1Yjc+sjmJqc+LXGM6g9m6VhBFT5nHijS0FoEXkLY+Abvv22
-	6jr13PfRnccNJfGwYmrBMhl+lZu/LF49XiZoLkWZDZaEqU9YevV3CRRw5Hq0NF1RJoED/XpLG0p
-	UN+E5vqvbZKmshJqgI0WoKttLEcsQpCQmxlt0Ir2MXtWsZn1IUGYTtbOmIYl4kPXlabMy/caRq0
-	C6qUI6Op0kRUlO985tD8iZWGnnz/i4HHKc7hULiHSPQzua6T3KVxkqIfxoc0TgS+R0iZWYj7NRh
-	hCIqzGNnr34JmMVkTNPub0qbFCB5jBKpiFT7INNf4yK5VyArltCOpJbClwW+QpiRuJxb+Mgkiba
-	P8eoer080QBmlffZ0/qidNZKhdsY4Yf+2KVvm/311lgT1r43ureeUoHxxqeN/nfQahxTdBTVM9b
-	A9NQnXukTRLijb9+uCqQwNQLE3199Eca+A4dW6AzLXZVyrM4w0erBeVz9gbw4TbQNCYYrNkPLXJ
-	MoiqT9O+y5F+Dcm5vrWilc3cpTktuTg43n1z2a7PAVZvKhuEIWZc50iGeL9yyc9SUrKnjh3107y
-	0JriemmflIaqLQvItzOb8yLJUNr88GG1BmhSmu9Oo6X8zDyDgwqM=
-X-Received: by 2002:a05:622a:1b8e:b0:536:48df:345a with SMTP id d75a77b69052e-55e7d9db9a4mr13190141cf.32.1796777764928;
-        Tue, 08 Dec 2026 16:56:04 -0800 (PST)
+        bh=MDCi2J2TfJ87O773k1AxB3pJTOlNqsKM/6+8fk+/9fw=;
+        b=mP/deA0b15oJP3mZ82kHVjfvG7IiDFchr7cBgiEO/UITTBL/o+zAwd4uEwmWFHyl9C
+         5S21FpyXbb/zo8A7QSAK5ars4gUjEkxE+OER2rCsed3PJ2IsDiAEyOYAsDkDwJ3fqVUW
+         5fz7Lxvd/7+938j01XFrDCXWvFWF800gk3Tf2I6ebLaSprPZzkymsJBidEjkbs6InfX2
+         k9zsnQ5GLT51yah5W0VM1OyJR7ZcaIX5IPmblpCk1GdhJw72MYaSaV4aUD8CjUKFVqx3
+         TccGYMPRFulNjwePOsZgjgSB+qW0jHellzgfSQHrEpZyTUzq0yP6xJ2MEINnfrIhA4hC
+         v23g==
+X-Forwarded-Encrypted: i=1; AL+hErG1d9x2GrLeXqlBSxeFJn2soE1vvKDGdUZDI4q8kqjUTUthAF6IiRjTQvk2neTz9pB9EgvbYOUO@vger.kernel.org
+X-Gm-Message-State: APuU4Z/lsQFFac4DS8a3QWSyYvHokCAstrz5uiUiX830BoGDi9KjB2gz
+	U3y+Peb0o/8qN7cATcha5aHUN0KmKm9YH5W7ADoBUBeYbKR+z/MI0+BLUA6jFggllg==
+X-Gm-Gg: AZFdTZdHjqV4k1PrGaESxrW/oUWd5IELDKchD3meLlXWwWg6cPhcdRKJ+otKxl859yX
+	KZ1hJmr4BiziUjyZgVGfZ5gEiOmiBpaU6ZBHcYvSevobR6zTH5XasnF84wMq+I9mhJLRS7LclmJ
+	wqi4rvPiFgaWiaBnP3mQBfefrJCiO92aVMrocG20/otLdrZTVULZ5ZHrag6K13Y3oHKlh7QEYs3
+	NtRSp2v98wzyGcTq3jquTlC8ToBbTe9bVpRoejeGEmDns7fqXJ1SappqwFfo7+QyPY/vFEOf6N3
+	20U1RPBFLDZSTwAJH6D1BYvCA2A7mOCMYlM0YZuC0Z1M1DvFxyGgDHdUhW6wgSk9GAFUw/Quga8
+	spLxEgpFD8zPVV8vdZJ8A5EdU7RF6RpzZhnPQmEx9v7VbUwX5s0QEQeCCwd3IZW4BlRrJNiYv55
+	6zfkhtoRxICbLsaqAVfKvONNCgNW+unkl0K9LWvPJhXmF6ptkJpF2ol2JKCtXZrGf3204/Wc1oZ
+	qQ9mGl9hDW25/kWUJP6qVJ9DxilyRM7CmuvDVIAusHatzX0Eg55WvMnyKXYc5qAIToxokN0T1qy
+	aYB+unDG/xDg7oN5N8bXdVUEXubsaerbG4q4ruD2QnPk38Ld9IK3+j79rpGa61VU7LOd/sC+TBH
+	fCSaowRaXC0S+hSX0+tcDT8EkxsMKBQ==
+X-Received: by 2002:a05:622a:4085:b0:55d:3347:8138 with SMTP id d75a77b69052e-55e7d9f73f6mr14358651cf.44.1796777766660;
+        Tue, 08 Dec 2026 16:56:06 -0800 (PST)
 Received: from localhost (pool-71-126-255-178.bstnma.fios.verizon.net. [71.126.255.178])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c43b6fasm8897291cf.10.2026.12.08.16.56.04
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c5d6b4dsm8579541cf.0.2026.12.08.16.56.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 16:56:04 -0800 (PST)
-Date: Tue, 08 Dec 2026 19:56:03 -0500
-Message-ID: <b0260fa1b79bafac7a7b5bc260aba139@paul-moore.com>
+        Tue, 08 Dec 2026 16:56:06 -0800 (PST)
+Date: Tue, 08 Dec 2026 19:56:05 -0500
+Message-ID: <a998ac2be39f721b1bb2317e74cae731@paul-moore.com>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -96,39 +96,24 @@ Content-Transfer-Encoding: 8bit
 X-Mailer: pstg-pwork:20261208_1847/pstg-lib:20261208_1629/pstg-pwork:20261208_1847
 From: Paul Moore <paul@paul-moore.com>
 To: Stephen Smalley <stephen.smalley.work@gmail.com>, selinux@vger.kernel.org
-Cc: omosnacek@gmail.com, Ziyang Guo <guoziyang25@nudt.edu.cn>, miklos@szeredi.hu, akpm@linux-foundation.org, 18670333770@163.com
-Subject: Re: [PATCH v2 1/2] selinux: recheck backing files on  remap_file_pages()
-References: <20261204211116.32439-2-stephen.smalley.work@gmail.com>
-In-Reply-To: <20261204211116.32439-2-stephen.smalley.work@gmail.com>
+Cc: omosnacek@gmail.com, Stephen Smalley <stephen.smalley.work@gmail.com>, miklos@szeredi.hu, akpm@linux-foundation.org, 18670333770@163.com, guoziyang25@nudt.edu.cn
+Subject: Re: [PATCH v2 2/2] selinux: check FILE__MAP when rechecking remapped  backing files
+References: <20261204211116.32439-4-stephen.smalley.work@gmail.com>
+In-Reply-To: <20261204211116.32439-4-stephen.smalley.work@gmail.com>
 
 On Dec  4, 2026 Stephen Smalley <stephen.smalley.work@gmail.com> wrote:
 > 
-> remap_file_pages() re-runs the mmap permission check on the file that is
-> already installed in the VMA.  On a stacked filesystem that file is the
-> backing file, but the check is still the plain mmap_file hook: it checks
-> the backing inode with the caller's credentials instead of the mounter's,
-> skips the intermediate backing layers, and can deny a valid remap with a
-> spurious fd { use } check between the caller and the mounter domain.
-> 
-> Reuse the backing-file recheck that mprotect() performs: check the user
-> file with the caller's credentials, then every saved mounter and the
-> lowest backing file with the mounter's credentials.  The helper is shared
-> with selinux_file_mprotect() so the two paths cannot drift apart again.
-> 
-> With an overlayfs mount and a policy that grants the user access to the
-> top-level file but no fd { use } to the mounter domain,
-> remap_file_pages() fails with EACCES and logs the following denial, while
-> it succeeds after this change:
-> 
->   avc:  denied  { use } for pid=123 comm="remap"
->     scontext=...user_t tcontext=...mounter_t tclass=fd
-> 
-> Policies that deny the user file or a backing layer still deny the remap.
+> remap_file_pages() establishes a new mapping at a caller-chosen page
+> offset, so it must pass the FILE__MAP check that mmap() performs.
+> Give selinux_backing_file_recheck() a bool map argument:
+> remap_file_pages() requires map on the user-visible file with the
+> caller's credentials, and on every saved layer and the lowest backing
+> file with the respective mounter's credentials. mprotect() keeps its
+> existing checks, where map is not required on any layer.
 > 
 > Link: https://lore.kernel.org/lkml/CAEjxPJ5tOwBfXpqbb_pFkjtHGtrHYL_idAj=es9QDGE1qPLDBA@mail.gmail.com/#r
 > Fixes: 82544d36b172 ("selinux: fix overlayfs mmap() and mprotect() access checks")
-> Signed-off-by: Ziyang Guo <guoziyang25@nudt.edu.cn>
-> 
+> Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 > cc: miklos@szeredi.hu
 > cc: akpm@linux-foundation.org
 > cc: 18670333770@163.com
@@ -143,8 +128,8 @@ On Dec  4, 2026 Stephen Smalley <stephen.smalley.work@gmail.com> wrote:
 > to further optimization if someone finds it matters, but I don't think
 > it will.
 > 
->  security/selinux/hooks.c | 56 +++++++++++++++++++++++++++++-----------
->  1 file changed, 41 insertions(+), 15 deletions(-)
+>  security/selinux/hooks.c | 33 +++++++++++++++++++++++++++------
+>  1 file changed, 27 insertions(+), 6 deletions(-)
 
 Merged into selinux/stable-7.4, thanks!
 
