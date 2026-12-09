@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796830160;
-	b=K4iuhCiM6WZ4X77ra4SRR0l/cwVqt/tmcFmmGUiFI6vDrpHlWdUbbJ3t6+ieTMqH7TGI
-	 2Z9gBIpXMHSZClDOXOPjRduLgxK2TqGsPg3+RYSiR0vV1kSGWDmegzlGdkfGzN8Bhfe/J
-	 nkodE9A9zQ4Iu67XGotIy3HPDlXXUJoHH5SdXwcCT8zfPZnJAv1a1i6LY9zEbPi+tE8YU
-	 kq/zFICWmKVsUJz0m2zgPppG7XF7Tcxw723CDNYVtMtxilY8B5JXTR7opFzDjXUti+tK5
-	 UyUL75Jx1j1gTvkWVs90I4CIgwH7hg6RrOgTUAwfdxuBoS+D8cqkeTHHtVcD9ruKhIA==
+	b=JARHiJ9f9ovT2DBo3hZAsoNbm4r9vdEBH7Qk/WWppPjTj/I0F1VJlk3UgVx6RSh+NmOg
+	 UkTkLAm/9V32QqvGlbxBmLYGjGOCP9mQ20pg3Eo5oQzsRQH0Rl956VcjJiIEoi8oo+CNV
+	 1i0VNoVqotzRYe7b0EGZkn/j3m/5i5vuAkFao68vttLgdNSif+nwK2RplntsE+Eld0Gf6
+	 mnlQHba3lI+I1Hlg1ywIS4q/sWVYlZutWoxho17fhei6Y9KvQ+YXr7TNfw9SsB4VXgEym
+	 iSOhgy2DhkAdTCO4wHfyMzV72V59p0zHavFCN8M93fn5j0maBHHI4a9mQ8rcojh+nkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796830160;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=C/JKbOP8ITxTRSoJdFPrCJZ4uATbUQCsalqtLX51RWo=;
-	b=jETZMwns/TD9rrs5Nue2ktAjgyrhspDWd30cFmbSrC4UgMVLx8nXKqb6XtcTLgi3zglt
-	 OUMLaMMh6s9T4imFKPX4GT+Op830LbKgS2RPAraBKugPx4CLFn/ObbThEUQcGP50TsmBJ
-	 31qur+9k+scYIkojzn6gpLEzOFkBMWjitMM1K8fW9L2CEodrR1X1BOTUqauDV1M7rGMD1
-	 6sPtQ2rW1sZhnMQ2TAZzZcOKYlJ+yx/LAaajZQPEdFIF6quxadTGf8J4rISzHM0L2NQ3U
-	 /mXzGjmdHFpFISUwDDobs+zIKPIVeBQ0tgGGY5Tgfi66JEaixmyoltOrMtxErXDLsMw==
+	bh=pOQxsrsZ5cHFV+PoRS3djRZg/CyU0GlNPzG3WDukZk8=;
+	b=Hw+spmZLTZchLwaFbFiSOyVD3yTYaYBfgX6fwvYXfVsbexBoFUimp9a21gWEpdLdn1Nd
+	 mmKquTfoaZ6JkdZtF/G2a5oBkWAQW5Ct/8Fik0ZTVXFXADpKbt3fH1idl+lCLyB9ijJCo
+	 9fyMwIPjqluh8Rch+pfRJgL8MDehGCx0HJy0/hujrOyQ6y/58X2XHJcWNqVZn28ZDdSIE
+	 vDRJu6zYIaPcrKWJFWrP4dHBj38d2VWtfaJwNRtPBpo4/ik5r+AxPK4bXCNrYnnvsY/TE
+	 PBbjp5hfOtJ10B5ed2l5nDO/VBIOM9fELYr6DfE/8sMALfIkdj6xWFqyBgGx/L566AA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aaYlgbKj;
-	arc=none smtp.remote-ip=209.85.160.177
-Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m5nEEAac;
+	arc=none smtp.remote-ip=209.85.160.176
+Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ED20606A685
-	for <selinux@vger.kernel.org>; Wed,  9 Dec 2026 15:29:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9ED20606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31DDC606A689
+	for <selinux@vger.kernel.org>; Wed,  9 Dec 2026 15:29:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31DDC606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aaYlgbKj
-Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-55d30c054dfso10913251cf.0
-        for <selinux@vger.kernel.org>; Wed, 09 Dec 2026 07:29:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m5nEEAac
+Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-53664b4860bso9854141cf.1
+        for <selinux@vger.kernel.org>; Wed, 09 Dec 2026 07:29:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796830158; x=1797434958; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796830156; x=1797434956; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=C/JKbOP8ITxTRSoJdFPrCJZ4uATbUQCsalqtLX51RWo=;
-        b=aaYlgbKj/HG9+w36Plp46fba1AwyJBvT4kIfOAXrn22fK+QtrEWENKLEWbDkc1sC/5
-         USyJzKTMt9LxqglfG3FleAtArkFHizsuxrA+pfqwaH+UWoBSULpDA9uvANzq3R7Y9vv0
-         HpLU6EJvvtLf/jX2/K8y7goD+lDgRUVNDeYDi8WHml01yDrfm8DzFjRFl7KS0GwSh8O0
-         NepNdDh9rS1Fwa3A19GQf+MOuzTWVNg7TtbkxnmwqT6sAeLjfDAiZSyfHEBlcr+I+DJh
-         Al2b/OpzqXew98nBFcMzESTW24czJH7eaXIkhH1YovwrTjwZxDOIdO6XEFfyCJpXByip
-         yrJg==
+        bh=pOQxsrsZ5cHFV+PoRS3djRZg/CyU0GlNPzG3WDukZk8=;
+        b=m5nEEAacLRMNwo411Tb9CAMjgUOBBD2DfJd1A8h6zQgTagXkDQKF4H7mZFXF/NqInq
+         IP4Trwe7Ehku0ZwRg3Ge1z6Q9YBJ4ZTTn/Q/4Fsq78jVIK2/h6CPhV42i9XDvXXHShOP
+         gtz9ZWV+5FH77z5Iigu2o1ra8quXz7/nl6N6QCVKrLdc1fGmCvIixq8E5lXQpdWxEM5k
+         IjlvICCeCthn82WEtdGrvRqnRjRtdjbLCw3mKzuCbXuJCWe9XWKXTRZfIMjGf0RpGWWw
+         7AEXKxfKyzNfJScIsq+b7r2sMf/paKtYK5XeULM49+hWMoKPPWngYqVN6KkItFOIrdpJ
+         yMCw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796830158; x=1797434958;
+        d=1e100.net; s=20260707; t=1796830156; x=1797434956;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=C/JKbOP8ITxTRSoJdFPrCJZ4uATbUQCsalqtLX51RWo=;
-        b=aESfNc8UpN1jNGGpLA+KnpehphvsKpjzQVO+VyYu9uQXNvvZ9MXJE3RqVF5QAYL/8z
-         oqQbXA1HppxQ2uFh8yJbwZe90b5Och9mf+O16Z7WDiSQ0h8UifgICEexguU9Hr5exKpN
-         Mt1a4iVIT6492SBcF9+Jp9QOl1J7TuhfQXDfg0PsD2Ux94fimO5xPxYN14sYtlhZBkxn
-         XPWKSi0eXEsXQ6utg5Q/kympVMVXBEbFvVqLFB8OBvSBmjIo54je5e9drDp10Xxp0xw+
-         5XN9DTduDel/ZNz3B884sYxmsDqmX7PpLPNyUj2RPfGllmWHkxdJoWSNjX+vCNmcr4L8
-         tuxA==
-X-Gm-Message-State: APuU4Z986u5I2Eoa4SP4v5lPqyiVC/DAxeoJalLkUUIWhoogkHHFROm0
-	tQyUm87Dpmnz/BXtweq07DIKKaNZKeBr4/h9AeY1/dabovDXLnRO23NYrT9WnR7+
-X-Gm-Gg: AZFdTZcUhysucdP8d2jovfjUCuKN05nzcVf4XQdKbGFv5EUWKF4CqbjErxyHSQkdpmy
-	EjI4zln7SLh8p7roh3kBWENlMo11hdRiGl0wsAsnuD25lB8yVGLCgys1VfA3z+eNs4W/mgSkWIC
-	yyN7+ZP2Vg5A3S4i3XrMj8dGQfKhhD1bRJ7xwFxoOo7VcO2a6DteFsM1NpgMsPndfdFBw9y0Poz
-	jR0lOYd9NwZ+719aWaTvmyjG4m/jIScqqj7ZYd60wlKAuqCF1HsQ3oZo7OqgiSwPNzp0zopwxIe
-	zBj9slUSE4Ruy8dSFKKOqYa+074CqhYF4yRRIyykqnujWkdPO7TGnXVQWU5GdTcq+wNMmRA97WY
-	L6jnsbA/LIw4a4FAOXTrQgYHslhjOnqPE6AsR//WW9obEb/4bWSIwR9xgEQNCcYn33TkvTae7iC
-	2nkrVFoQn48crIliv7UDDg2BB1kBdaW6dswIt9nKlP5zLz69aCda/h0eNZY45ZYjPd//vemo0M+
-	i/LSyWiNTmtrRXS5ppY0xFl6HKn5kEnebafUkUfJ12hC7VGyIEBqEOb0XUV5twi9kXK4RJgcsGC
-	REJ/npA1TxT0UDvNxn/kgIMRbeAuqcOsniFawCIZHW8OUmRTXgmJXRoJ0BMLNwTq8Mjmz48Rrwn
-	0NtYStKO121WSkq1WwqixjPdQ9ObwenHtcn/Wl6gjufpOQ2CF6aY1dEaYoqP3kwS/AtdIFRltuH
-	qNIa+KHuYaMfyju6wAlg10mzQNKNW9egEF4d76TCzbt6z5va8=
-X-Received: by 2002:ac8:6105:0:b0:536:6516:2d8b with SMTP id d75a77b69052e-55e7da91929mr41248191cf.68.1796830158391;
-        Wed, 09 Dec 2026 07:29:18 -0800 (PST)
+        bh=pOQxsrsZ5cHFV+PoRS3djRZg/CyU0GlNPzG3WDukZk8=;
+        b=oFe7xSrMqZoitsb2qTXHXtpGS09YQcHlhNKcKE3569CbifIazjfmvXG/h9ThTiCqdU
+         ZSWt8s8E9PqaxjCDvAZ4AjxA+i0Q2E5eX2S2AFMk10daBxFOraAarFM/9gCCG41Jq/Gk
+         KjgUsaB80WAIk3rCWGA/LzXTdhG1gPNnaleCNNEJzUUoNuiC6arK5KX6xcDMfwj2A+Fg
+         /nGsruuDQFUdOPw6rjZzzE0Dda90lp6u8f4L5/3Bk7FTbu02MYp0k5tZqJMcrRtGPbuN
+         90QM0eWPsyki3cgRRZ3tiZKsPm44dCc6G/V6zTfOe3TcJhHcLf++Jiqo40tk/34Vh6ks
+         tNvQ==
+X-Gm-Message-State: AB4q+uHVaSD8GMJOyoK9TIlp8PMCT0qSTxlJwoxUrs66mV+rcxegfgL1
+	4SDfboNuof1IlZi0ygixVwTN9aWvO7ORqKvG+CH3OgA54VmD4fzUVGrBaifsiEXR
+X-Gm-Gg: AZFdTZeKaTRTjwalkfm47CeGksdtzjenGfjE6JfEJPpGLAlN9FPXbT9EkWTRONleYGm
+	JizY93PfOJ7v4+gVuiVRLgWl4NyMaygNey71uh6GXB8osRKLHytGy2Lmy7zQrmFw8hAqzlt8uRz
+	XcVCv6Ezf99rvOYbx7QJHFTJUfxB+Qc4ceTo7FshdAnYO/YbqAuL0r1eqD6zRCW79PtNUPpiUgn
+	vpMgVV8MXdphVJDEzSOVWX+vZNUPMuaPxtIf9wDCCbwUkef9fUZ7AsVLbDwEnlTr0phXFsWyb3m
+	av4chhwepHpVCT3oVfIKTHeZW/zBssnXGKKbpfiu89KYPR0UYtnSCdHwpgOuESXgAT627HeFF4f
+	HrQWVUyurJ61ezVPUjHNltRE0ad2yCC7raZCNlH4cxsMN+vExU5CVFwjl9kkAMIwekaacucy6oa
+	xINq/Be/aQRE2GDgJgL5d8XNJ33++xhqVprp8sHUbw2MZtE4NOGXzoOn1wouCpBuj1PPCIZAWMU
+	bUPnJhdQTFCHi9c75Nsv2Q5M0aWS7xklIen1EzEOkbOzGMaIP57h1hU/O+V4pwBCcomNA+TYRLL
+	uWDmShB5YfT0jgmX7gRoxNX2X20fii/BxcI//XhSHQv0cGK6o+YZy489dGZpPR+uEKox+FEpvdZ
+	k8/2SNIGX019VMVJc4WdVvzY8lKtfOKr828kNhi9dM+RqGNzSc1RowwE2jTq5dPdjGbDXlmOevv
+	aHgywvrqxHlwAoJiPriVdItdGalupUQWJCNOp/Y+GlfCtmEg==
+X-Received: by 2002:ac8:5d02:0:b0:533:33ed:c39d with SMTP id d75a77b69052e-55e7d9044f5mr39741891cf.7.1796830155997;
+        Wed, 09 Dec 2026 07:29:15 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c45bee0sm23557121cf.15.2026.12.09.07.29.17
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c45bee0sm23557121cf.15.2026.12.09.07.29.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 07:29:18 -0800 (PST)
+        Wed, 09 Dec 2026 07:29:15 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -86,11 +86,10 @@ Cc: plautrba@redhat.com,
 	jason@perfinion.com,
 	jwcart2@gmail.com,
 	cahu@suse.de,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Joe Nall <joe@nall.com>
-Subject: [PATCH v2 07/11] mcstrans: accept a modifier word in compute_raw_from_trans() only at a word boundary and fail instead of dropping text it cannot split
-Date: Wed,  9 Dec 2026 10:28:45 -0500
-Message-ID: <20261209152850.17653-7-stephen.smalley.work@gmail.com>
+	Stephen Smalley <stephen.smalley.work@gmail.com>
+Subject: [PATCH v2 03/11] libselinux: load customizable_types before the restorecon walk and fail the relabel instead of resetting the label when the list cannot be read
+Date: Wed,  9 Dec 2026 10:28:41 -0500
+Message-ID: <20261209152850.17653-3-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261209152850.17653-1-stephen.smalley.work@gmail.com>
 References: <20261209152850.17653-1-stephen.smalley.work@gmail.com>
@@ -105,62 +104,143 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Reference: ANT-2026-0R3C8BVF
+Reference: ANT-2026-NYZBT40P
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
-cc: Joe Nall <joe@nall.com>
 ---
- mcstrans/src/mcstrans.c | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+ libselinux/man/man3/is_context_customizable.3 |  6 ++++-
+ libselinux/src/is_customizable_type.c         | 18 +++++++++++---
+ libselinux/src/selinux_restorecon.c           | 24 +++++++++++++++++--
+ 3 files changed, 42 insertions(+), 6 deletions(-)
 
-diff --git a/mcstrans/src/mcstrans.c b/mcstrans/src/mcstrans.c
-index 6f4f97c7..891780f2 100644
---- a/mcstrans/src/mcstrans.c
-+++ b/mcstrans/src/mcstrans.c
-@@ -1363,6 +1363,14 @@ static char *compute_raw_from_trans(const char *level, domain_t *domain)
- 		goto err;
+diff --git a/libselinux/man/man3/is_context_customizable.3 b/libselinux/man/man3/is_context_customizable.3
+index 3c04f377..24810abf 100644
+--- a/libselinux/man/man3/is_context_customizable.3
++++ b/libselinux/man/man3/is_context_customizable.3
+@@ -15,7 +15,11 @@ administrators set on files, usually to allow certain domains to share the file
+ .
+ .SH "RETURN VALUE"
+ Returns 1 if security context is customizable or 0 if it is not.
+-Returns \-1 on error.
++Returns \-1 on error and sets
++.I errno
++appropriately;
++.B ENOENT
++means that the file is missing or empty, so that no type is customizable.
+ .
+ .SH "FILE"
+ .TP
+diff --git a/libselinux/src/is_customizable_type.c b/libselinux/src/is_customizable_type.c
+index b39539bd..6325e61f 100644
+--- a/libselinux/src/is_customizable_type.c
++++ b/libselinux/src/is_customizable_type.c
+@@ -10,6 +10,8 @@
+ #include "context_internal.h"
+ 
+ static char **customizable_list = NULL;
++/* errno to report while customizable_list is NULL */
++static int customizable_errno;
+ static pthread_once_t customizable_once = PTHREAD_ONCE_INIT;
+ 
+ static void customizable_init(void)
+@@ -20,11 +22,14 @@ static void customizable_init(void)
+ 	char **list = NULL;
+ 
+ 	fp = selinux_policy_fopen(selinux_customizable_types_path(), "re");
+-	if (!fp)
++	if (!fp) {
++		customizable_errno = errno;
+ 		return;
++	}
+ 
+ 	buf = malloc(selinux_page_size);
+ 	if (!buf) {
++		customizable_errno = ENOMEM;
+ 		fclose(fp);
+ 		return;
+ 	}
+@@ -33,6 +38,7 @@ static void customizable_init(void)
  	}
  
-+	/*
-+	 * word_regexp matches every word as \bWORD\b.  Split the text it matched
-+	 * the same way: a word ends at the end of the match or at a \b, which is
-+	 * between a word character (\w) and any other one, so that "ATLAS B" is
-+	 * not taken from "ATLAS BRAVO".
-+	 */
-+#define IS_WORD(c) (isalnum((unsigned char)(c)) || (c) == '_')
-+
- 	int complete = 0;
- 	int change = 1;
- 	while (change && !complete) {
-@@ -1479,7 +1487,11 @@ static char *compute_raw_from_trans(const char *level, domain_t *domain)
- 								    !strncasecmp(
- 									    w->text,
- 									    p,
--									    strlen(w->text))) {
-+									    strlen(w->text)) &&
-+								    (plen == wlen ||
-+								     IS_WORD(p[wlen -
-+									       1]) !=
-+									     IS_WORD(p[wlen]))) {
- 									if (ebitmap_andnot(
- 										    &set,
- 										    &w->cat,
-@@ -1538,7 +1550,7 @@ static char *compute_raw_from_trans(const char *level, domain_t *domain)
- 							if (i == g->sword_len) {
- 								syslog(LOG_ERR,
- 								       "conversion error");
--								break;
-+								goto err;
- 							}
- 							p = triml(
- 								p,
-@@ -1573,6 +1585,7 @@ no_word_match:
- 			}
- 		}
+ 	if (fseek(fp, 0L, SEEK_SET) == -1) {
++		customizable_errno = errno;
+ 		free(buf);
+ 		fclose(fp);
+ 		return;
+@@ -61,8 +67,11 @@ static void customizable_init(void)
  	}
-+#undef IS_WORD
- 	free(work);
- 	if (violates_constraints(mraw)) {
- 		complete = 0;
+ 	fclose(fp);
+ 	free(buf);
+-	if (!list)
++	if (!list) {
++		/* An empty file defines no types, like a missing one. */
++		customizable_errno = ctr ? ENOMEM : ENOENT;
+ 		return;
++	}
+ 	customizable_list = list;
+ }
+ 
+@@ -73,8 +82,10 @@ int is_context_customizable(const char *scontext)
+ 	context_t c;
+ 
+ 	__selinux_once(customizable_once, customizable_init);
+-	if (!customizable_list)
++	if (!customizable_list) {
++		errno = customizable_errno;
+ 		return -1;
++	}
+ 
+ 	c = context_new(scontext);
+ 	if (!c)
+@@ -83,6 +94,7 @@ int is_context_customizable(const char *scontext)
+ 	type = context_type_get(c);
+ 	if (!type) {
+ 		context_free(c);
++		errno = EINVAL;
+ 		return -1;
+ 	}
+ 
+diff --git a/libselinux/src/selinux_restorecon.c b/libselinux/src/selinux_restorecon.c
+index 73f66435..0cb4c878 100644
+--- a/libselinux/src/selinux_restorecon.c
++++ b/libselinux/src/selinux_restorecon.c
+@@ -811,8 +811,20 @@ static int restorecon_sb(int fd, const char *pathname, const struct stat *sb,
+ 	}
+ 
+ 	if (curcon == NULL || strcmp(curcon, newcon) != 0) {
+-		if (!flags->set_specctx && curcon &&
+-		    (is_context_customizable(curcon) > 0)) {
++		int customizable = 0;
++
++		if (!flags->set_specctx && curcon) {
++			customizable = is_context_customizable(curcon);
++			/*
++			 * ENOENT: no customizable types are defined. Any
++			 * other error leaves the answer unknown, so do not
++			 * reset the context.
++			 */
++			if (customizable < 0 && errno != ENOENT)
++				goto err;
++		}
++
++		if (customizable > 0) {
+ 			if (flags->verbose) {
+ 				selinux_log(
+ 					SELINUX_INFO,
+@@ -1646,6 +1658,14 @@ static int selinux_restorecon_common(const char *pathname_orig,
+ 	if (!fc_sehandle)
+ 		return -1;
+ 
++	/*
++	 * Load the customizable types before the tree walk: the walk keeps
++	 * a descriptor open per directory level, so the owner of a deep
++	 * tree could otherwise make opening the list fail.
++	 */
++	if (!state.flags.set_specctx)
++		(void)is_context_customizable("");
++
+ 	/*
+ 	 * If selabel_no_digest = true then no digest has been requested by
+ 	 * an external selabel_open(3) call.
 -- 
 2.56.1
 
