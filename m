@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796826391;
-	b=sg0y290xmY5q9AdKbH8Q7cFOWR+8mwpKWVSjOtbTm+IThRTWpNwjMJsqMzsByzjvIz6J
-	 GD3DJWdLWHOEUu4vd/g6LR5AuKnYNbcitvx2mMLwVak/Fq1LbCfgf9hugpYaK2PTIY3HY
-	 /smjKYepxHv7gVdjCi71otKrStvY0wOrrEU9lt3PfRYeZEYVCcOHzbTdm6Jq3JGt6zUGq
-	 YyeBshZKeI3h4PqDL+INWgoSPh4ubsL8mnBE0dpQFkP3BjAn14WpFIoeXf4l/BIWcoN1Z
-	 PGkrZCXzFPuiaqp1pSm+VBbr/PoyQlpzcYO2e7H5NvArzy+GSlG0s6r2KkAXU0I0mEQ==
+	t=1796826392;
+	b=TjYY8Itv00vS7gJlzdNxTMtOAooIDYWjFJdzupueaHumbkZ6ugBJSfikfPn4vKoA4dT6
+	 oH0frcK0/FAl6EHf6IgyUql5uVWKUm1eBM57g/tsRL7OfITc/Zn1RidYd8BDCMvTLv5qR
+	 8FI+f6+uFnQEEjzkrFJylicloTTVW3LwuIv+wANcb5uVMgNKHeUFlyoMCMFjo35teVyD4
+	 UBt9N7cGFYGYMGRSi2DyTC/tyzASnIc7SA4r4jfxBv6d9jQ1fNJmvTCGW9pddK8bFw9dd
+	 tqk820CQmag7bP2DasYnkZRxxeocjmYMQHQbuxIduVyeWyzUr0YQkQfGK2xPl9WroQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826391;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826392;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=KV0lNu+XqnDzwFRb+YwHBgb0LoedvnFH0LXAcuhQCag=;
-	b=X7ZLl1faepAdQu0NkoHum7flAD8Sz23eK63dpKTJZkHhr+kd0Q6jT6TNmtjBJhPZprvS
-	 iGmHDjZ8Ad5cE8YZr8wQikbvCDkK5+4jfshkgqFfPgVlYo1RZ9c1ULWKc80/vJXr6ExD7
-	 oq2uHNQD1McteFNy+Igefg6fQHHDe38j6GTwGKZsPmYp8kSvEAfYgh3rv1SSYLr6q42s1
-	 FCTaGC7HAGxv7N9gkYroZbINKbauC/YAotKgQLyzftPi+qmqBcxRAWl8hp/5HJSPmU1fF
-	 RG14YSzsMR5vbNqBA+cxD3GPANPh2yzcoxwn16mKXuuwVs63MTq0K8AGlZO5ai5qV3A==
+	bh=Rr0jjEuU9jVnsKpXl7pFnzqxAW7SePJG1HOmEiNQXFE=;
+	b=ZR0mu5FH6/BmJy5MS82Gn8YAdWcXhokbqdp3mm7Ey9ixO9060cvHTu2WNdUw76vfxn9o
+	 uApXVxaadM8jaPQB1/WGEeYBOZ3akX0WgexslBOt5cQVyt28mt3xYAoWkKYsXS4bU56q/
+	 AVz5Gu7CnRg/j/BuXGF6x5JawFMOn13Tm5z8sS5C26qTXsUV7VBffpuU1/dwVG9pntYKg
+	 tbM1ZmdJ73rw3AKm3OkQFf+r+KcF/T7My1VmpTDZeiD9oiPJ90bYiNdPTTmghKLn4rqhp
+	 2xioz3nNzTCSq5dmtNUClr+lZRv7nv/FZNHWN4d81F/xv/VmuUZxcASGOwuUc+WMy3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y3m+stiP;
-	arc=none smtp.remote-ip=209.85.222.170
-Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kZ2XSTOo;
+	arc=none smtp.remote-ip=209.85.222.182
+Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D50B606A32F
-	for <selinux@vger.kernel.org>; Wed,  9 Dec 2026 14:26:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D50B606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96131606A31D
+	for <selinux@vger.kernel.org>; Wed,  9 Dec 2026 14:26:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96131606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y3m+stiP
-Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-93f2049ea7aso76674585a.2
-        for <selinux@vger.kernel.org>; Wed, 09 Dec 2026 06:26:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kZ2XSTOo
+Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-9495f083657so115804785a.0
+        for <selinux@vger.kernel.org>; Wed, 09 Dec 2026 06:26:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1796826390; x=1797431190; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KV0lNu+XqnDzwFRb+YwHBgb0LoedvnFH0LXAcuhQCag=;
-        b=Y3m+stiPG2HSXSJ8qLwubUxNKgM+ZSfsanyMwhF7YMX25qXwwI20S7poRGfh47n3QD
-         bG3Ss8JR/zre0sURgVy45Gvt21CirlegYIiRyQClIfVpznD46Q5mQ9lKxWoZV0pTKRyL
-         MOx4zxqXmubm7Z74vp67RGaVOrm4PkLfPZtOWsTldtZNOiWbwxgYTGjyxZVzmdFh9QSg
-         djCGgpofH/uWninFkxNIWCJnShNrwl0FdvXmj62tdn70zVZomqkmtNjc7KGg5Gv6hFxl
-         l5NJSFrUSP0Md6ENSxPhCJQaqJPld/kGTgBsy8LBNykpq7r4mrCNkHj/PtngcH1XdA6s
-         IacA==
+        bh=Rr0jjEuU9jVnsKpXl7pFnzqxAW7SePJG1HOmEiNQXFE=;
+        b=kZ2XSTOo4HxSfYhCBf0UIhOh4tpVPWVeNKpjVw+6K4j5wG8RJ2MEN6A7Wv5Pf8gXId
+         XsYTLLbarzI3POTjoIA2Tbt2aiTLDt9NQHj0VTagjf+TiMv7/aQyyr0/AtSU6jdCLE7s
+         X9bAHR3qfrJzcQdpGBCqPoqbRzOFZTjFCkxhqiCbHDOzexbLHHdbhCyphsqxJAtWwGsY
+         Cyt6CEGIhx8X7BPK1OW6h18koMYh4/8uWBcF2ydyZCUJWSwt/lg7S9KHfL3a5QAzPslW
+         s4Q8YT55VkMNTwV3AlLiAbYYnwJGwAsgSLePghniDfKoz1vBc8Lbj1eZytEAWr3pxE8z
+         LWyQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796826390; x=1797431190;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KV0lNu+XqnDzwFRb+YwHBgb0LoedvnFH0LXAcuhQCag=;
-        b=EyGeMDoeHG8kQdi0ZVbgs1L5epv6L8yXSUqFIT3qiP9oJ86rKl+IuXJsnh20GSscdQ
-         w7oq/qSF65HPjWOflly6BVbbA1MwQMjCk/O6W+ruCiAl6gBGmk/PhO0qoDdLg/R7baUs
-         zg0SgeovWJkr1Vkq9KhfzPa07ZlDZnSKKMtIL++ZTDJJgBoAA8mj+2iOgmYmwmVZSNN+
-         kAZ3pvd/8/hPkt6XWdHk3iZXKqozdp2ffkhR5Uy9trg8qAvARFu7IJrliE44YqxWIXuo
-         OdhquXFbvCI41W7qhnHq5M2wVdMPmMXzXqeBWzZcsHW662hRbqV7YXWHLESfloigY3wy
-         3ozw==
-X-Gm-Message-State: APuU4Z8r1U1gNm/1c9ML3zql6OollTH0MonfhHTXfYOMVIGKzJ08dhiM
-	V0P4MR0gYJL+n6jdnzLO6/mg83M5jNpMY0sxy+M1s34X2HLTVmHp10wbYa9XYubE
-X-Gm-Gg: AZFdTZfjqSfKlz8GUQso7CfRmiXHev+hmlhUmb/pMVyRDRe5sN57zMkO0jI27O2l9Cu
-	RgpDjBGGr79Zv7hRdoVoVzd7FTeZxLLgRGJNzinkvQs4CZdE0sU5DaFNuov5T3SYIcwwq4SGc9d
-	GQibzeHzHrGlfXrFQ6NsL+XLOsHN2FW9VyZQA0xnsmLPKA5wocCs1CUnvrEodrAJhBOB8p8m8Zt
-	G2pxQzLrcNYhfsA13zRxGem0Rx9NjfAepnUoEspKaMjeqDj0yNYbxe/MS86/gmEDhkaaqUrlyGN
-	ZbfE2o42/jJXzdlvP4NuRik6z/t/VMGgXZ3iTTeZME2wTNeyVUkHT1ldcRUrr9ZKh1Ou+PcScBp
-	HpcwcwPCm6y6XecGZ+NMcnC/GZ9JPiIXltdxzHf711Ls05ETR1Cl8Of+5PX1fn3wsEisyGFnr4s
-	mr33Hw1HBt2ppLFVbh7ZpJKixhVmUuUGJkOAQpR1zRxEuBs7Xz48V9OwuK82RPs7xhNG1g+IaWN
-	T4/GbG5YUEHBpIjLJp47JxsdPJkxRpZ3jOZDSfpAkYS6UDoQILf6o+r7AXwhfQ2IQgf/OWkQSHS
-	tR+ZWJ8E+ZsPq5weySMob9hxCrpzzr2koMf24YfYcCGEa/8eWzgWhz4iSVm4PZd5yKjG+mWTcC9
-	po12oBFCpABQj/i1Y03sonE2mJ+m0ZEHAQyyVRJ2Rg4gJdxrBq22TuAfHLyb+qp/sccSJitb0HW
-	aOx1pTz/QJK0WxHx52Q2cOWjme1X4VRqCk5sv78tOibM50Kg==
-X-Received: by 2002:a05:620a:2710:b0:949:7bb1:ac62 with SMTP id af79cd13be357-94ac2ea79a1mr454734885a.25.1796826389934;
-        Wed, 09 Dec 2026 06:26:29 -0800 (PST)
+        bh=Rr0jjEuU9jVnsKpXl7pFnzqxAW7SePJG1HOmEiNQXFE=;
+        b=yEXcXcs/k5QLlxyViPVEnCyNeyvjpeFnavQX6t/oMmdYSROKeotaxjcQ+4gR4WzqxX
+         oUHEGnywEgqTjkUEOlyCtT6d5RCoq6rfv2+0lvvn3aQZ7E/o1P0DE7Lg8lpkdTDqSMpx
+         QqxLBkQZ3qvo+/S0ep3DA1BAREvx0ydh+ZXwUR69ItcoHf1wW8xnGIcyrkk2qSzsxD7Q
+         8oXQyAMcJOwEpDvZM0n+d7l/rqXay+roPyG5LDJN8vqizLTXBieWm3rJ7aufAR9uL2f9
+         Yw+C2NB4mtA005ev7toMWzN73F9ro5IDpMHtdQlGjJEVW37FpdLLiQCDKY1h1LZuq8sq
+         3VGA==
+X-Gm-Message-State: APuU4Z/YJEJdv8osdBeanNa0gVdbUSN1+zO7MpACm9+QvLqSF0siZkNm
+	huRgClYpq/EoHh1F/8CS8kb3z1N1wSeHF0IhcmaMBfW9wAc5dRI5SkLf+oTf+1Jm
+X-Gm-Gg: AZFdTZcGIlLaDfMQO6KOlWaSPbvLa4/VaRWN75s+vn/7ZtWC8+zrgbEHjpkbkhJJ9oB
+	y1cmuSVVTuaPquZlBETJu++fntraH5H4kjdBtajKeIzjMVBZ0cKCjeSlMEZaVv6Lbuyy/FvMpNb
+	gsqDb2OmTyQwrAosWa7NpW6yUl6ERxOVb6uQlREXJknHwjLOrkERWDldVoSVxdy/+zJpcH6IVet
+	exxNa6MPTo2fRuRZokulNVG8m7nUG9mbW2JhkOowyQoOYXcbg0Fi0+pUHM28teltLUxXJ0gtoHo
+	6+Dqbj/rHaTw3/GgRk8JU8zS/pp/0nwuy/IfvOgtwCgKb85VNIdOyzVOO3DATR/Sfv/Om2xiavb
+	1pTa4h2QlwBlQvtbm/zPlTXkrSuMwLsTfrA/ZSm6RUverRMea6aFrwn/32OdYOCAjNM0kw5IJT8
+	VHUtEh9er+/5ff8TvN4Tz7JgMDTq+li8b2D1IrhTvNrKAT6oR4SfDqTBobmvRlXh+44YjvBfouR
+	hW3noRMIrN/qXXVggVRcv6tIkR4pLYzBi0yZVQIa41hUIfD77vU87jn1ZUsYu1luXXobzMlU7j+
+	vhf2qMUNETII2HllGd6qA44T+U2Ok3C+vhUufZmkGTN9imeZ/NZQIu+JfTSshKxS73s4WEq7gtG
+	mViq1UqtEONaAy4CtJK100GTlLYdG805b524SaTHwA67gIVBtPwyrCJZkWQMIT4vzWQ9A9GFB+h
+	qEB9QdFiSwbn9dQI9LsV/73RWfIE0bbsmp147A1VI44oOUEw==
+X-Received: by 2002:a05:620a:2301:10b0:94a:4246:d608 with SMTP id af79cd13be357-94ac2d28663mr341895585a.15.1796826390463;
+        Wed, 09 Dec 2026 06:26:30 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac44289eesm189947085a.20.2026.12.09.06.26.29
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac44289eesm189947085a.20.2026.12.09.06.26.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:26:29 -0800 (PST)
+        Wed, 09 Dec 2026 06:26:30 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cahu@suse.de,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 07/13] libselinux: make selinux_check_access() name lookups atomic
-Date: Wed,  9 Dec 2026 09:26:05 -0500
-Message-ID: <20261209142611.127630-7-stephen.smalley.work@gmail.com>
+Subject: [PATCH 08/13] libselinux: accept logins/<user> entries without a range in getseuser() instead of silently falling back to seusers
+Date: Wed,  9 Dec 2026 09:26:06 -0500
+Message-ID: <20261209142611.127630-8-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261209142611.127630-1-stephen.smalley.work@gmail.com>
 References: <20261209142611.127630-1-stephen.smalley.work@gmail.com>
@@ -104,123 +104,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Look up the permission in the same cached class entry used for the
-class value. Retry class discovery when a cache flush removes the entry
-before the permission lookup.
-
-Fixes: b891ad6d0cf1 ("libselinux: stringrep: serialize access to the discover_class_cache")
-Reference: ANT-2026-HA3EHYEI
+Reference: ANT-2026-SY2PVETF
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libselinux/src/checkAccess.c      |  3 +-
- libselinux/src/selinux_internal.h |  5 +++
- libselinux/src/stringrep.c        | 56 +++++++++++++++++++++++++++++++
- 3 files changed, 62 insertions(+), 2 deletions(-)
+ libselinux/src/seusers.c | 29 ++++++++++++++++++-----------
+ 1 file changed, 18 insertions(+), 11 deletions(-)
 
-diff --git a/libselinux/src/checkAccess.c b/libselinux/src/checkAccess.c
-index 3cdd2413..ea5bb20c 100644
---- a/libselinux/src/checkAccess.c
-+++ b/libselinux/src/checkAccess.c
-@@ -47,7 +47,7 @@ int selinux_check_access(const char *scon, const char *tcon, const char *class,
+diff --git a/libselinux/src/seusers.c b/libselinux/src/seusers.c
+index df9385eb..8b7426fb 100644
+--- a/libselinux/src/seusers.c
++++ b/libselinux/src/seusers.c
+@@ -337,23 +337,30 @@ int getseuser(const char *username, const char *service, char **r_seuser,
+ 		goto err;
  
- 	(void)selinux_status_updated();
- 
--	sclass = string_to_security_class(class);
-+	selinux_string_to_class_perm(class, perm, &sclass, &av);
- 	if (sclass == 0) {
- 		rc = errno;
- 		avc_log(SELINUX_ERROR, "Unknown class %s", class);
-@@ -57,7 +57,6 @@ int selinux_check_access(const char *scon, const char *tcon, const char *class,
- 		return -1;
- 	}
- 
--	av = string_to_av_perm(sclass, perm);
- 	if (av == 0) {
- 		rc = errno;
- 		avc_log(SELINUX_ERROR, "Unknown permission %s for class %s",
-diff --git a/libselinux/src/selinux_internal.h b/libselinux/src/selinux_internal.h
-index 0d47f40f..717a578d 100644
---- a/libselinux/src/selinux_internal.h
-+++ b/libselinux/src/selinux_internal.h
-@@ -9,6 +9,11 @@
- extern int require_seusers;
- extern size_t selinux_page_size;
- 
-+/* Look up a class and one of its permissions in a single class cache entry. */
-+extern void selinux_string_to_class_perm(const char *class, const char *perm,
-+					 security_class_t *tclass,
-+					 access_vector_t *av);
+ 	seuser++;
++	len = strlen(seuser);
++	if (len && seuser[len - 1] == '\n')
++		seuser[len - 1] = 0;
 +
- /* Make pthread_once optional */
- #pragma weak pthread_once
- #pragma weak pthread_key_create
-diff --git a/libselinux/src/stringrep.c b/libselinux/src/stringrep.c
-index 6a59f1c0..558bea1d 100644
---- a/libselinux/src/stringrep.c
-+++ b/libselinux/src/stringrep.c
-@@ -297,6 +297,62 @@ access_vector_t string_to_av_perm(security_class_t tclass, const char *s)
- 	return 0;
- }
- 
-+/*
-+ * Translate a class name and one of its permission names using a
-+ * single class cache entry. Separate string_to_security_class() and
-+ * string_to_av_perm() calls drop discover_class_lock in between; if
-+ * another thread flushes the cache for a policy reload at that point,
-+ * string_to_av_perm() cannot rediscover the class from its value and
-+ * reports a permission that the policy defines as unknown.
-+ *
-+ * *tclass is 0 if the class is unknown and *av is 0 if the class or
-+ * the permission is unknown, with errno set.
-+ */
-+void selinux_string_to_class_perm(const char *class, const char *perm,
-+				  security_class_t *tclass, access_vector_t *av)
-+{
-+	struct discover_class_node *node;
-+	security_class_t kclass;
-+	access_vector_t kperm = 0;
-+	size_t i;
-+
-+	*av = 0;
-+
-+	for (;;) {
-+		/* Discovers the class if it is not in the cache */
-+		*tclass = string_to_security_class(class);
-+		if (*tclass == 0)
-+			return;
-+
-+		__pthread_mutex_lock(&discover_class_lock);
-+		node = get_class_cache_entry_name(class);
-+		if (node != NULL)
-+			break;
-+		/* Flushed since it was discovered; discover it again */
-+		__pthread_mutex_unlock(&discover_class_lock);
++	/* The range is optional: service:seuser[:range]. */
+ 	level = strchr(seuser, ':');
+-	if (!level)
++	if (level) {
++		*level = 0;
++		level++;
 +	}
-+
-+	kclass = node->value;
-+	for (i = 0; i < MAXVECTORS && node->perms[i] != NULL; i++)
-+		if (strcmp(node->perms[i], perm) == 0) {
-+			kperm = UINT32_C(1) << i;
-+			break;
++	if (!*seuser)
+ 		goto err;
+-	*level = 0;
+-	level++;
+ 	*r_seuser = strdup(seuser);
+ 	if (!*r_seuser)
+ 		goto err;
+ 
+-	len = strlen(level);
+-	if (len && level[len - 1] == '\n')
+-		level[len - 1] = 0;
+-
+-	*r_level = strdup(level);
+-	if (!*r_level) {
+-		free(*r_seuser);
+-		goto err;
++	if (level) {
++		*r_level = strdup(level);
++		if (!*r_level) {
++			free(*r_seuser);
++			goto err;
 +		}
-+	__pthread_mutex_unlock(&discover_class_lock);
-+
-+	/* The class may have been rediscovered with another value */
-+	*tclass = map_class(kclass);
-+	if (*tclass == 0)
-+		return;
-+
-+	if (kperm == 0) {
-+		errno = EINVAL;
-+		return;
-+	}
-+
-+	*av = map_perm(*tclass, kperm);
-+}
-+
- const char *security_class_to_string(security_class_t tclass)
- {
- 	struct discover_class_node *node;
++	} else {
++		*r_level = NULL;
+ 	}
+ 	ret = 0;
+ 
 -- 
 2.56.1
 
