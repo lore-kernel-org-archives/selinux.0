@@ -1,60 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796830051;
-	b=opbJeX88h4Fcxn2IMdkMk7Z3sSsHYhNQH8q8ex2TGpZmN3SU5LENJzl6x5V2DOdFZEZp
-	 VKs/lxEymEnfBP9fTnG8vGM5t+wzjfrVu8Wq7E56tUTDZnWfOecHc+c6Pi/bFZj1UsPPw
-	 wB72c5FbRWcuFchwMwY2rtTtRqeaNcO1pBy3JApQhg6tKLaOHh61hUXPJWLayD25n/PcO
-	 lOqzHH3XLol3RfYaXPcr+7vJ949BvOOBc60FRrNqCKrZkLGFuWrwOilpbcmkDE4hFfD8H
-	 O0foaCuWuLZIIdCzsUEisUbZOb7MGluJ8lbtA1vjeTeyK3fx4dHp/QHH8AVvwgzT1Yg==
+	t=1796830156;
+	b=inOqXAaB7gi7OlrGIdjtVTGYKX1jdKR/q8HHZLvVux+vTptlyQ2Yk8ZUfPKg0oISJxe1
+	 6F4vZxPrnwNz+0hXuoI8QqAye56fX3VR6CUBEH/xVeU+2k4RIy8zMkeWh2SmO7K8T/pCL
+	 gJhCcJk9q+MK/cfNwRCFJ+7nJIGG5JojLyjbYSozYrs3IbOO82RUxON+6p/xfCqPNMm//
+	 0idItryNSxYcPrU9PgZ2HhRrZsX83QnYEZ4mFljGTphppIIxolXbRyD8i63YR0sSZ6p8U
+	 5iw79ZFUQ4LvbW42UNQqYvXZkrOFgGlRFjkvVRWEu2ZhJvOHOqEeoSX23jPNE23wUjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830051;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ZpjM5X/Hf/Q+kJvkZezNhST3L8E2jI8qlM+dMnVsF8Y=;
-	b=jLG6SW1HL5rJb6y8I6KIdE5Li/RPFholeWJSYR9gTUKxazEbGUtF8DGgHrk3XQe8Y6hd
-	 1gYPgGArqNej3ZO6AF+FaIU4a3RXeL6Y+dtk9eLucWp2NXiW3xyzlE4RI+PMjppa7XXig
-	 8+3u7tVkZ8IZZMfoYjwv3c1bndytsKwOgvU2o+OgRTCxTIjToNgk/4US87UZ/mlu0ilip
-	 LbCAMR/JGG5A/yKv9bXsfinQXx+//4EE6Vm7ipqj0Un26z4bm8lJapM6lZRfQz+cPCcwP
-	 hlUBd7OPoHQDOYZjJBhDNRQe6IrgVa4ZpweBgXU5gKVZAmy8ABiBqI3OU37Q8ulQvRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796830156;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=54Lyh9mXa8mwl1jjKD4womF2Ql51ndHvWMHDOGrZg0U=;
+	b=xPtxKoYo4o0Db/JufbOE6Q5btldkPu+Pj4BYNJ+NPqB3lK0ACeD7GbCXohr376MJaQB4
+	 P5F0FcmpGpB1Sue0X7yqSOjFvPze+Aw0jT03MmHq6N3/RJZ2HGL91Pu2I0R8fi/mxmrQQ
+	 1BSig4grrBlk3NKriwE+U5WjXNNK/Jvh3t8cCpLmcdu15KbkxZGGKvdC4o86p98uHYN8y
+	 tHoMN1/hp5orpCcQlaCF360yfHMv3UlJBxGmUfByZ448TQQ5AuBOcmTTMP8oXEqHEL3I1
+	 UbBXEOQhO5tD5TjmubIEMqoV2IYv5zQEKWTjnusL9X1WJHfrPWcEsiYgT/lgJoy6Ptw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7RGw8hy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="L/ybGdvK";
+	arc=none smtp.remote-ip=209.85.160.176
+Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 860B9606A68A;
-	Wed,  9 Dec 2026 15:27:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50C90606A689
+	for <selinux@vger.kernel.org>; Wed,  9 Dec 2026 15:29:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50C90606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7RGw8hy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 082E31F00A10;
-	Wed,  9 Dec 2026 15:27:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796830051;
-	bh=ZpjM5X/Hf/Q+kJvkZezNhST3L8E2jI8qlM+dMnVsF8Y=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=H7RGw8hyr4tXfCsqq4HovQoXVazxt7frRqB+05FkK2stxvjExJnLjckNUhvPZWB5z
-	 x47XR67VgJFNBnYiK9kLCKNPg+PocJIk2l678eVFIYgt7NED8hLJlDbUNEyuALlexB
-	 efPRZJgotkJDxxK9Ahu7DG+VUTkZ2SgFDAonHjwoALQKgrt2iWW/NG3UEmlsuGE607
-	 b0uJarJuLZKyVUY0z//8iWGdHXhv/vhhW0W+5wIlDJs2FDJkUw1C89julM5YUZrYRU
-	 XmUCIqvitG2SI/HsJtQLvUCV9oWh4ll1Bo61gGQft2vuRm4zRLdzonvQ6nzXmJg6h5
-	 zx/Y6LBDcSddg==
-Message-ID: <sashiko-outbox-259046@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v3 13/26] apparmor: revalidate inherited files
- before taking exec_update_lock
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Christian Brauner" <brauner@kernel.org>
-Cc: "Jann Horn" <jannh@google.com>, "Linus Torvalds" <torvalds@linux-foundation.org>, "Arnaldo
- Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, selinux@vger.kernel.org, "Kees
- Cook" <kees@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, "David
- Hildenbrand" <david@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>
-In-Reply-To: <20261209-work-exec-update_lock-v3-13-c581732d7247@kernel.org>
-References: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
- <20261209-work-exec-update_lock-v3-13-c581732d7247@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L/ybGdvK
+Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-55d6deecef6so10094591cf.2
+        for <selinux@vger.kernel.org>; Wed, 09 Dec 2026 07:29:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796830155; x=1797434955; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=54Lyh9mXa8mwl1jjKD4womF2Ql51ndHvWMHDOGrZg0U=;
+        b=L/ybGdvKow6YRP7RzejBwduWvqXcxvcTR5qokD228Ey5fdB59OWqZZ3tolPFBVBjPQ
+         MQkikoJGkniYQlAn494erIVjrwQzYsIfg5+ZZGpcqVAI/LnGbR1lg9WLclYkwOD+3SfA
+         AD0rGMiFP8FVuNk8TWtkRFqlI2SsVQbQBWXLY9gA25o4FL6fFoSfRaujPB2bA2K19tF2
+         6NGsEYzxgcGDpRGx5B9DKBgXOUdn7iF0dwMNoF3SzLk4Ail/kRyP9+wlYOMEpl5/umWk
+         CJYbP6dZP9goqf2tHkOvfTQ7MRIY7yctHBi5E6ZW2DdT0/NoPNnBE6xVSC/HYTFxPkvj
+         xk0Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796830155; x=1797434955;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=54Lyh9mXa8mwl1jjKD4womF2Ql51ndHvWMHDOGrZg0U=;
+        b=iXKD7Gu80dOUI9tzVMbzucQJg3gYiXuWXArHzztvctOn5Kzv1/ZvHJadN1vPgZxq1v
+         pIVuv+vmF+PAyJ0wCwyy0v9K3f9aGHs2FC8QKAH+HTp5EuqXoz4k5UjE2q+fTg1fFNDz
+         9GFBGt4ixFGHpJzc7iWNw1mOEtrgkXOs6xqAm5HSUlyHPFjjnBDYVn0rzbyQjikvXfZe
+         Dpe2d6daz7bMnBE/jyx4GlBpMoOcvBTrrqiOD03Bu2hT7aoAWIYgHMYibOZIoHsJGFEz
+         HaCEixclYW0uyhOWq2cWsDjVB3UPvT7Fgl9OmHlrPWX8LNsuYy8pou75K8aerfdlDKHH
+         TpUg==
+X-Gm-Message-State: AB4q+uGF2kQQp1a3il4VNcZRiLOqR5mNytk0QUpLwF/KaCcjySpIo2I7
+	/OXZAHgxo6BqugqHGySnPGUPDCJlC4wocqo6jRx/Vo6eJZI8VPx/nEdB+NnV3peM
+X-Gm-Gg: AZFdTZeYTUnSqenpNjx1cYixJ54/DeT0P3i5D1EPekKU75HBUQHynvgSY36wqmG1JeR
+	NOwE9PjhwBYeZ/qNiUlzMlXi7nHQ7imi6bIgt0AxcCiW9/lqcebYittgHsQukQL/JT6F0mJxXs2
+	wPlPFmNdb4n5l1UjBFF2KXzjPmEkaiKVn9JEaATWZRMpQnojmISsqwhM20BhwTx+rXuS1xan0Ez
+	y8ZpdV2tAdPSHd96aIPq63QF+Ifb3ha5F2z7aU8ORz/g6UIqBy5FWTHZAu1XKKO8I8vGUSY1NT8
+	QzTmlXNoR+b/cKG8neRHrKkVRGfaisH+THp+69nHp4unjAwvBtAZrjCTybZW8o/17xjbanReGyN
+	1hZjVS3REpsL2kITrlwZm7Xgj0Ax05xfPnQZAlw0j4J7kznyRwHdiXymuCbYa145A9v00OLQS9V
+	Ym4NmP41WxY//T/Im7dPmm4bXOeiOi+cuYf5ZbjEHywUT+Z0QnB+vkyW6X8CPTyJQfIgmDWFYqj
+	WcBspr4veHQdKg6+mXui7h0BGYCGaai762tMByFrgd8TYeEUBRVEtfVMAkvDhZEdnTahuLlSNWe
+	szCCP2RntcyV6q8Piggk+0IohzHEIRa73QhLyv6ofR0rBkaR7dppb2/2y5OsKUqbXMRVwZmshIZ
+	tZMf2S/C9p49pF8DdF/SB1XlNgttlWYDV7s94KrUVpkEv12Niovubp8/1lh1qLf2+J7dRUJk45t
+	bG8ALARimrUTLeqW2kOXipuej6dDLvEUdzqZQzQmsIY5Xy3A==
+X-Received: by 2002:a05:622b:101:20b0:536:69d:9cd3 with SMTP id d75a77b69052e-55e7da33881mr28446421cf.77.1796830155475;
+        Wed, 09 Dec 2026 07:29:15 -0800 (PST)
+Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c45bee0sm23557121cf.15.2026.12.09.07.29.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 07:29:15 -0800 (PST)
+From: Stephen Smalley <stephen.smalley.work@gmail.com>
+To: selinux@vger.kernel.org
+Cc: plautrba@redhat.com,
+	omosnacek@gmail.com,
+	jason@perfinion.com,
+	jwcart2@gmail.com,
+	cahu@suse.de,
+	Stephen Smalley <stephen.smalley.work@gmail.com>
+Subject: [PATCH v2 02/11] restorecond: install a libselinux log callback that escapes control characters in messages written to stderr
+Date: Wed,  9 Dec 2026 10:28:40 -0500
+Message-ID: <20261209152850.17653-2-stephen.smalley.work@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261209152850.17653-1-stephen.smalley.work@gmail.com>
+References: <20261209152850.17653-1-stephen.smalley.work@gmail.com>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -64,105 +102,88 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 15:27:28 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] apparmor: closing inherited fds before aa_revalidate_tty()
-  can skip no_tty()
---
+Reference: ANT-2026-EYRTWR7N
+Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+---
+ restorecond/restore.c | 54 +++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
 
-commit 3eab11eda9ff93c0c620484f45afd86611f42b28
-Author: Christian Brauner <brauner@kernel.org>
+diff --git a/restorecond/restore.c b/restorecond/restore.c
+index d46439ad..bd645c5d 100644
+--- a/restorecond/restore.c
++++ b/restorecond/restore.c
+@@ -1,8 +1,59 @@
+ #include "restore.h"
++#include <stdarg.h>
++
++/*
++ * Log callback for libselinux.  Its messages name the files that appear in
++ * the watched directories, and those names are not to be trusted.  Write
++ * control characters as octal escapes, so that a file name cannot end the
++ * line and start one of its own in whatever collects stderr (the journal,
++ * when started by restorecond.service).  Tabs and the newline that ends the
++ * message are kept.
++ */
++static int __attribute__((format(printf, 2, 3)))
++log_callback(int type __attribute__((unused)), const char *fmt, ...)
++{
++	char *msg, *buf, *p;
++	int len, i;
++	size_t n;
++	va_list ap;
++
++	va_start(ap, fmt);
++	len = vasprintf(&msg, fmt, ap);
++	va_end(ap);
++	if (len < 0)
++		return -1;
++
++	/* An escaped byte takes four bytes. */
++	buf = calloc((size_t)len + 1, 4);
++	if (!buf) {
++		free(msg);
++		return -1;
++	}
++
++	for (i = 0, p = buf; i < len; i++) {
++		unsigned char c = (unsigned char)msg[i];
++
++		if ((c < 0x20 && c != '\t' && !(c == '\n' && i == len - 1)) ||
++		    c == 0x7f)
++			p += sprintf(p, "\\%03o", c);
++		else
++			*p++ = (char)c;
++	}
++
++	/* A single write, so that concurrent messages do not interleave. */
++	n = (size_t)(p - buf);
++	if (fwrite(buf, 1, n, stderr) != n)
++		len = -1;
++
++	free(buf);
++	free(msg);
++	return len;
++}
+ 
+ void restore_init(struct restore_opts *opts)
+ {
+ 	int rc;
++	union selinux_callback cb;
+ 
+ 	struct selinux_opt selinux_opts[] = {
+ 		{ SELABEL_OPT_VALIDATE, opts->selabel_opt_validate },
+@@ -10,6 +61,9 @@ void restore_init(struct restore_opts *opts)
+ 		{ SELABEL_OPT_DIGEST, opts->selabel_opt_digest }
+ 	};
+ 
++	cb.func_log = log_callback;
++	selinux_set_callback(SELINUX_CB_LOG, cb);
++
+ 	opts->hnd = selabel_open(SELABEL_CTX_FILE, selinux_opts, 3);
+ 	if (!opts->hnd) {
+ 		perror(opts->selabel_opt_path);
+-- 
+2.56.1
 
-apparmor: revalidate inherited files before taking exec_update_lock
-
-This commit moves inherited file revalidation out of
-apparmor_bprm_committing_creds() into the new bprm_revalidate_files hook so
-denied files are closed before exec_update_lock is held, while leaving
-controlling terminal revalidation in apparmor_bprm_committing_creds().
-
-> diff --git a/security/apparmor/lsm.c b/security/apparmor/lsm.c
-> index eaebc3c60c5af..e3d047f18be26 100644
-> --- a/security/apparmor/lsm.c
-> +++ b/security/apparmor/lsm.c
-> @@ -950,6 +950,26 @@ static int apparmor_setprocattr(const char *name, vo=
-id *value,
->  	return -EINVAL;
->  }
-> =20
-> +/**
-> + * apparmor_bprm_revalidate_files - revalidate inherited files on exec
-> + * @bprm: binprm for the exec  (NOT NULL)
-> + *
-> + * Called before exec_update_lock is taken as closing files may block in
-> + * the filesystem.
-> + */
-> +static void apparmor_bprm_revalidate_files(const struct linux_binprm *bp=
-rm)
-> +{
-> +	struct aa_label *label =3D aa_current_raw_label();
-> +	struct aa_label *new_label =3D cred_label(bprm->cred);
-> +
-> +	/* bail out if unconfined or not changing profile */
-> +	if ((new_label->proxy =3D=3D label->proxy) ||
-> +	    (unconfined(new_label)))
-> +		return;
-> +
-> +	aa_inherit_files(bprm->cred, current->files);
-> +}
-> +
->  /**
->   * apparmor_bprm_committing_creds - do task cleanup on committing new cr=
-eds
->   * @bprm: binprm for the exec  (NOT NULL)
-> @@ -964,7 +984,13 @@ static void apparmor_bprm_committing_creds(const str=
-uct linux_binprm *bprm)
->  	    (unconfined(new_label)))
->  		return;
-> =20
-> -	aa_inherit_files(bprm->cred, current->files);
-> +	/*
-> +	 * A session leader that loses its controlling tty hangs up its
-> +	 * foreground process group and so itself. That has to happen after
-> +	 * the signal handlers have been reset so the tty isn't revalidated
-> +	 * together with the inherited files.
-> +	 */
-> +	aa_revalidate_tty(bprm->cred);
-
-[Severity: Medium]
-Can closing inherited fds in apparmor_bprm_revalidate_files() before
-calling aa_revalidate_tty() cause no_tty() to be skipped for an
-unauthorized controlling pty slave?
-
-Previously, aa_inherit_files() ran revalidate_tty() before closing denied
-fds, keeping the pty slave on tty->tty_files.  With the split, a shared pty
-slave struct file (for example after fork()) can be removed from
-tty->tty_files between the two hooks while the pty master stays open:
-
-CPU0 (exec)                          CPU1 (sharing task)
-apparmor_bprm_revalidate_files()
-  aa_inherit_files()
-    replace_fd() /* f_ref 2->1 */
-                                     close()
-                                       tty_release()
-                                         tty_del_file() /* list empty */
-                                         /* tty->count 2->1 */
-apparmor_bprm_committing_creds()
-  aa_revalidate_tty()
-    if (!list_empty(&tty->tty_files))
-      <-- false, skips no_tty()
-
-Because pty_common_install() holds an extra count on the pty slave for the
-open master, tty_release() leaves tty->count at 1 and skips
-session_clear_tty().  When aa_revalidate_tty() runs, tty->tty_files is
-empty, so aa_file_perm() is skipped and current->signal->tty stays set.
-
-If the new profile permits /dev/tty, the confined process can open /dev/tty
-to regain read and write access to the denied pty slave, and a session
-leader also avoids disassociate_ctty(0).  Deciding whether to drop the
-controlling tty before aa_inherit_files() closes fds would avoid this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-work-exec-=
-update_lock-v3-0-c581732d7247@kernel.org?part=3D13
