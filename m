@@ -1,80 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796826392;
-	b=TjYY8Itv00vS7gJlzdNxTMtOAooIDYWjFJdzupueaHumbkZ6ugBJSfikfPn4vKoA4dT6
-	 oH0frcK0/FAl6EHf6IgyUql5uVWKUm1eBM57g/tsRL7OfITc/Zn1RidYd8BDCMvTLv5qR
-	 8FI+f6+uFnQEEjzkrFJylicloTTVW3LwuIv+wANcb5uVMgNKHeUFlyoMCMFjo35teVyD4
-	 UBt9N7cGFYGYMGRSi2DyTC/tyzASnIc7SA4r4jfxBv6d9jQ1fNJmvTCGW9pddK8bFw9dd
-	 tqk820CQmag7bP2DasYnkZRxxeocjmYMQHQbuxIduVyeWyzUr0YQkQfGK2xPl9WroQA==
+	b=mVigK9RWj5kHtc1s7YEt7jZvuntcC7+U5swe2MFZMqmn4S12H7Y+9UUYihtZKaMabSty
+	 XUg0adqZe8E50xnBCSlFhybWh4GyvaxwNXfoK0b3h9qE5zzWDiWhZ1Ngj9Q3xspJy7Fma
+	 ezr5it3HLX3PGLHHdUNxS9ZdL5C56z4cPAqezYhqULOppA606SqeLQGEex1gIoIf4pn16
+	 Z2fa1E59kaWps1lYcporqktm8orU69/Yr8wWNDBgTB1WnwnJXUGtcyJudkHVzdVdTBLTK
+	 6sgdhfWGds91vQ9DBvUxafW3Labi6YZzRXWTXAhXubBYDkyz1eBGa1AsTwenVBYzX9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796826392;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Rr0jjEuU9jVnsKpXl7pFnzqxAW7SePJG1HOmEiNQXFE=;
-	b=ZR0mu5FH6/BmJy5MS82Gn8YAdWcXhokbqdp3mm7Ey9ixO9060cvHTu2WNdUw76vfxn9o
-	 uApXVxaadM8jaPQB1/WGEeYBOZ3akX0WgexslBOt5cQVyt28mt3xYAoWkKYsXS4bU56q/
-	 AVz5Gu7CnRg/j/BuXGF6x5JawFMOn13Tm5z8sS5C26qTXsUV7VBffpuU1/dwVG9pntYKg
-	 tbM1ZmdJ73rw3AKm3OkQFf+r+KcF/T7My1VmpTDZeiD9oiPJ90bYiNdPTTmghKLn4rqhp
-	 2xioz3nNzTCSq5dmtNUClr+lZRv7nv/FZNHWN4d81F/xv/VmuUZxcASGOwuUc+WMy3A==
+	bh=C/JKbOP8ITxTRSoJdFPrCJZ4uATbUQCsalqtLX51RWo=;
+	b=XqVvR255gKzRLRv5XKTTXnlUmejpVQgis+tUCg8/FubS1HN5hs1a1EleLXxsWUl3Gu/g
+	 zr1ZyqII/qKQF0emOJjryMff3z2gGlrVsXppQBqatKridHDXLnib21fAf8Q9nm0XFwJzQ
+	 g5UDmLK9RTO1dq+Bcb6uXt5P75c8hC19LtcPIMR7CT0AKqna0Yn8xwadRR0R9djSkhVjc
+	 eo62FObMxDhfeESYVJSpnaLP3gJtMItjv2FSgnWNAJqd4dM8ovi+Twhi2U/SfhmppUEuX
+	 jubHIlZWIDrjQV4TRndxO9N5ybw2dAuFYprxHMhMci7UYEFDK+om2SDHulWiFIzKO5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kZ2XSTOo;
-	arc=none smtp.remote-ip=209.85.222.182
-Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="SrYZbA/H";
+	arc=none smtp.remote-ip=209.85.222.169
+Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96131606A31D
-	for <selinux@vger.kernel.org>; Wed,  9 Dec 2026 14:26:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96131606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 718E4606A31D
+	for <selinux@vger.kernel.org>; Wed,  9 Dec 2026 14:26:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 718E4606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kZ2XSTOo
-Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-9495f083657so115804785a.0
-        for <selinux@vger.kernel.org>; Wed, 09 Dec 2026 06:26:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SrYZbA/H
+Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-94958650b09so93959785a.1
+        for <selinux@vger.kernel.org>; Wed, 09 Dec 2026 06:26:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796826390; x=1797431190; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796826391; x=1797431191; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Rr0jjEuU9jVnsKpXl7pFnzqxAW7SePJG1HOmEiNQXFE=;
-        b=kZ2XSTOo4HxSfYhCBf0UIhOh4tpVPWVeNKpjVw+6K4j5wG8RJ2MEN6A7Wv5Pf8gXId
-         XsYTLLbarzI3POTjoIA2Tbt2aiTLDt9NQHj0VTagjf+TiMv7/aQyyr0/AtSU6jdCLE7s
-         X9bAHR3qfrJzcQdpGBCqPoqbRzOFZTjFCkxhqiCbHDOzexbLHHdbhCyphsqxJAtWwGsY
-         Cyt6CEGIhx8X7BPK1OW6h18koMYh4/8uWBcF2ydyZCUJWSwt/lg7S9KHfL3a5QAzPslW
-         s4Q8YT55VkMNTwV3AlLiAbYYnwJGwAsgSLePghniDfKoz1vBc8Lbj1eZytEAWr3pxE8z
-         LWyQ==
+        bh=C/JKbOP8ITxTRSoJdFPrCJZ4uATbUQCsalqtLX51RWo=;
+        b=SrYZbA/HPh5WpjR6jGBph33JE+KLxBcziilcZpvi/mqmJDf9C3vxtUi/bHQeO8jX/S
+         aQXCyGdCMQfzQMLmv1NULz68Igs4RgStqVSDxqV97RaLU4TcM5CFT0h5aBt2yFK8Vsw2
+         U7Thj0eb5P9qijPazqef3berVoqPXCO5Yr19WyaVDAL/CVoqk+MfT2CxqBn+K8KQxxI/
+         kiWjHJdN4Qpu8hBAHz5ixpuMyHra5vEwlwmFOxoDcsMcf7bDfDW63oywOLU1Qjjk+7X4
+         u+9eeYGONlymnRfo9RZSpnPVNRwUVFJhghIcSlAASV/7i61/h+Ues4+yYStge2KHZXgg
+         4LWA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796826390; x=1797431190;
+        d=1e100.net; s=20260707; t=1796826391; x=1797431191;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Rr0jjEuU9jVnsKpXl7pFnzqxAW7SePJG1HOmEiNQXFE=;
-        b=yEXcXcs/k5QLlxyViPVEnCyNeyvjpeFnavQX6t/oMmdYSROKeotaxjcQ+4gR4WzqxX
-         oUHEGnywEgqTjkUEOlyCtT6d5RCoq6rfv2+0lvvn3aQZ7E/o1P0DE7Lg8lpkdTDqSMpx
-         QqxLBkQZ3qvo+/S0ep3DA1BAREvx0ydh+ZXwUR69ItcoHf1wW8xnGIcyrkk2qSzsxD7Q
-         8oXQyAMcJOwEpDvZM0n+d7l/rqXay+roPyG5LDJN8vqizLTXBieWm3rJ7aufAR9uL2f9
-         Yw+C2NB4mtA005ev7toMWzN73F9ro5IDpMHtdQlGjJEVW37FpdLLiQCDKY1h1LZuq8sq
-         3VGA==
-X-Gm-Message-State: APuU4Z/YJEJdv8osdBeanNa0gVdbUSN1+zO7MpACm9+QvLqSF0siZkNm
-	huRgClYpq/EoHh1F/8CS8kb3z1N1wSeHF0IhcmaMBfW9wAc5dRI5SkLf+oTf+1Jm
-X-Gm-Gg: AZFdTZcGIlLaDfMQO6KOlWaSPbvLa4/VaRWN75s+vn/7ZtWC8+zrgbEHjpkbkhJJ9oB
-	y1cmuSVVTuaPquZlBETJu++fntraH5H4kjdBtajKeIzjMVBZ0cKCjeSlMEZaVv6Lbuyy/FvMpNb
-	gsqDb2OmTyQwrAosWa7NpW6yUl6ERxOVb6uQlREXJknHwjLOrkERWDldVoSVxdy/+zJpcH6IVet
-	exxNa6MPTo2fRuRZokulNVG8m7nUG9mbW2JhkOowyQoOYXcbg0Fi0+pUHM28teltLUxXJ0gtoHo
-	6+Dqbj/rHaTw3/GgRk8JU8zS/pp/0nwuy/IfvOgtwCgKb85VNIdOyzVOO3DATR/Sfv/Om2xiavb
-	1pTa4h2QlwBlQvtbm/zPlTXkrSuMwLsTfrA/ZSm6RUverRMea6aFrwn/32OdYOCAjNM0kw5IJT8
-	VHUtEh9er+/5ff8TvN4Tz7JgMDTq+li8b2D1IrhTvNrKAT6oR4SfDqTBobmvRlXh+44YjvBfouR
-	hW3noRMIrN/qXXVggVRcv6tIkR4pLYzBi0yZVQIa41hUIfD77vU87jn1ZUsYu1luXXobzMlU7j+
-	vhf2qMUNETII2HllGd6qA44T+U2Ok3C+vhUufZmkGTN9imeZ/NZQIu+JfTSshKxS73s4WEq7gtG
-	mViq1UqtEONaAy4CtJK100GTlLYdG805b524SaTHwA67gIVBtPwyrCJZkWQMIT4vzWQ9A9GFB+h
-	qEB9QdFiSwbn9dQI9LsV/73RWfIE0bbsmp147A1VI44oOUEw==
-X-Received: by 2002:a05:620a:2301:10b0:94a:4246:d608 with SMTP id af79cd13be357-94ac2d28663mr341895585a.15.1796826390463;
-        Wed, 09 Dec 2026 06:26:30 -0800 (PST)
+        bh=C/JKbOP8ITxTRSoJdFPrCJZ4uATbUQCsalqtLX51RWo=;
+        b=NGgEM2tg5oAln3zqDfYdUZH342yOFFyJlHfQnwbs1OOJ3KiOJ0DDZpJGZKU2Q8CihU
+         FtK61qOzmS4Bo5VSfAU0JqsI4o+oddm56mwGyYzh3LFDXAOXekDxyhEELj6W5UWHdr2Q
+         FNqVqFLjIt8blBnytdhQA76hEDZv20PLU6UCzgd1m1Tn6elUSTWXI/4QfO0IxAlcqEn7
+         IO9pCELiDKMPqSgSzyOdTPv7CBqehOmg3a1XDVCfloKu6S0gUfNowmPOKZ2bzpE743wm
+         PK857CFPE79T8VfGlhlsVLEcpG1mqOuepfR9q1aWXLLh8T2pvKETUY0Q2JGvtuEKfmxA
+         Wb1Q==
+X-Gm-Message-State: APuU4Z800gt+POyegKYZjhzQ5ZVX7jZdy0Q+7F22bxYuKvk6sL9LkkFL
+	bE4+D14mAES9YyljWYISrZGcpEhItrnN9a9nez1SNL5JlKcg8ACoc0LQ61D+VPRc
+X-Gm-Gg: AZFdTZdIGPY+iqfpneVUMcBY6WlEZBWmAfX2NAJiHL3U7dt5LuduZwIcBi0jPcW+ScI
+	wZcp1mSphbUMNRbXP0Mrz4TnIfjNQbZpAiQqjXo8QQt45woDcJGKwtghgXjNlUFlwv4Fn6Dxaty
+	iMdMk69CSODyZRQ86+6ROGxFG7xEOpwQwyw1Wznu28LJC5dvF4u70auGqGf31s0iOgajijp2D4R
+	KIsAX0nviA2bKMXXh9crLxOHFLnS7DyLyrQrl68OtEf4NNGBZQVPtuH9SmNy9s8RjQRyV+kktm7
+	JN/Q/brfr9fNFQu9/EhZYt9oWXkDTHY/HNuJt9XqsR85p2L+1SOW3rrRNL5pZdDA0HJYmd5Slf2
+	JE5X8MxEe69LUdPDZxMOdNz0sWGMhZxqyGvMxBjXSbtJXnUwZRvsJgZCoWcsrcsGFqWtSuXzISd
+	uo/7G5itQNfbT+n2zS4xkLPVmGlcKsu3SGqjl2Jtp5kWScoMPujmQrd7MfsiDPMT5NzQVL6+OKJ
+	GlNxQ0dBR/nzfBlWln2FuVtmWslGeS19iZSlqMq2IKPheWLJ+hcmcaqMp4/02iMnU/VUw8QPzZO
+	bqHUKzSo3ng1c0zf6bQiwdCBj9PpfumApWvbCHw7VT77/e+E2PEMw+PSNRTCvRhVYHxcbWKmgyo
+	XUVWnlRgCqmcGLeyzmVV8oM6+mYIpLwTznYN1lnoqU3iAgYAEfd12cvDWaNByUFlsNmW5z9rCUH
+	tATrVBf2x5g3b8zVpDGwUr0xF4gONlctjR7PWtJYOKXmBY6A==
+X-Received: by 2002:a05:620a:440c:b0:949:7792:1106 with SMTP id af79cd13be357-94ac2ea78a4mr459172785a.1.1796826391099;
+        Wed, 09 Dec 2026 06:26:31 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac44289eesm189947085a.20.2026.12.09.06.26.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
@@ -86,10 +86,11 @@ Cc: plautrba@redhat.com,
 	jason@perfinion.com,
 	jwcart2@gmail.com,
 	cahu@suse.de,
-	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 08/13] libselinux: accept logins/<user> entries without a range in getseuser() instead of silently falling back to seusers
-Date: Wed,  9 Dec 2026 09:26:06 -0500
-Message-ID: <20261209142611.127630-8-stephen.smalley.work@gmail.com>
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Joe Nall <joe@nall.com>
+Subject: [PATCH 09/13] mcstrans: accept a modifier word in compute_raw_from_trans() only at a word boundary and fail instead of dropping text it cannot split
+Date: Wed,  9 Dec 2026 09:26:07 -0500
+Message-ID: <20261209142611.127630-9-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261209142611.127630-1-stephen.smalley.work@gmail.com>
 References: <20261209142611.127630-1-stephen.smalley.work@gmail.com>
@@ -104,58 +105,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Reference: ANT-2026-SY2PVETF
+Reference: ANT-2026-0R3C8BVF
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+cc: Joe Nall <joe@nall.com>
 ---
- libselinux/src/seusers.c | 29 ++++++++++++++++++-----------
- 1 file changed, 18 insertions(+), 11 deletions(-)
+ mcstrans/src/mcstrans.c | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/libselinux/src/seusers.c b/libselinux/src/seusers.c
-index df9385eb..8b7426fb 100644
---- a/libselinux/src/seusers.c
-+++ b/libselinux/src/seusers.c
-@@ -337,23 +337,30 @@ int getseuser(const char *username, const char *service, char **r_seuser,
+diff --git a/mcstrans/src/mcstrans.c b/mcstrans/src/mcstrans.c
+index 6f4f97c7..891780f2 100644
+--- a/mcstrans/src/mcstrans.c
++++ b/mcstrans/src/mcstrans.c
+@@ -1363,6 +1363,14 @@ static char *compute_raw_from_trans(const char *level, domain_t *domain)
  		goto err;
- 
- 	seuser++;
-+	len = strlen(seuser);
-+	if (len && seuser[len - 1] == '\n')
-+		seuser[len - 1] = 0;
-+
-+	/* The range is optional: service:seuser[:range]. */
- 	level = strchr(seuser, ':');
--	if (!level)
-+	if (level) {
-+		*level = 0;
-+		level++;
-+	}
-+	if (!*seuser)
- 		goto err;
--	*level = 0;
--	level++;
- 	*r_seuser = strdup(seuser);
- 	if (!*r_seuser)
- 		goto err;
- 
--	len = strlen(level);
--	if (len && level[len - 1] == '\n')
--		level[len - 1] = 0;
--
--	*r_level = strdup(level);
--	if (!*r_level) {
--		free(*r_seuser);
--		goto err;
-+	if (level) {
-+		*r_level = strdup(level);
-+		if (!*r_level) {
-+			free(*r_seuser);
-+			goto err;
-+		}
-+	} else {
-+		*r_level = NULL;
  	}
- 	ret = 0;
  
++	/*
++	 * word_regexp matches every word as \bWORD\b.  Split the text it matched
++	 * the same way: a word ends at the end of the match or at a \b, which is
++	 * between a word character (\w) and any other one, so that "ATLAS B" is
++	 * not taken from "ATLAS BRAVO".
++	 */
++#define IS_WORD(c) (isalnum((unsigned char)(c)) || (c) == '_')
++
+ 	int complete = 0;
+ 	int change = 1;
+ 	while (change && !complete) {
+@@ -1479,7 +1487,11 @@ static char *compute_raw_from_trans(const char *level, domain_t *domain)
+ 								    !strncasecmp(
+ 									    w->text,
+ 									    p,
+-									    strlen(w->text))) {
++									    strlen(w->text)) &&
++								    (plen == wlen ||
++								     IS_WORD(p[wlen -
++									       1]) !=
++									     IS_WORD(p[wlen]))) {
+ 									if (ebitmap_andnot(
+ 										    &set,
+ 										    &w->cat,
+@@ -1538,7 +1550,7 @@ static char *compute_raw_from_trans(const char *level, domain_t *domain)
+ 							if (i == g->sword_len) {
+ 								syslog(LOG_ERR,
+ 								       "conversion error");
+-								break;
++								goto err;
+ 							}
+ 							p = triml(
+ 								p,
+@@ -1573,6 +1585,7 @@ no_word_match:
+ 			}
+ 		}
+ 	}
++#undef IS_WORD
+ 	free(work);
+ 	if (violates_constraints(mraw)) {
+ 		complete = 0;
 -- 
 2.56.1
 
