@@ -1,55 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796817013;
-	b=nDVpZx5xkwuKTb3DlLwA4a1V6e9v5yOsdSknoXAAanUZYIX6QmuE+1aOdX6Qc35eTgQ8
-	 XNeBwHbZjFBRVWYfF4geWdO5BKzPnPJVpuWb/19jO+4Eeuebe04SPr7EaK6iu2qjQ1XKS
-	 d3dyrb222emKvluJnZhreh8kHzCthua4n6sb2785He8+grAM1K9H2D2+/IZDXMbPSRJfk
-	 wMHINDmMzbY7kMfab8BXHdgrNQDkbvDc/5YnOf0eNeblPkud1SxKLpVONjkzLmXL9ipRn
-	 pHtvzewVoUWPiNlymKuvlbjfXBeptEGJ7wTys5KNcFvqGlNLsXM/MAYQqZo9f12HX+A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796817013;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Bb0MTI7ocyfUG0oIgAm33ktU/RJeu4QjLxBuOsgoBuM=;
-	b=a28ZYPTOCMikYXXrQRawMwwYgPsibrcibX4LZMXUmkvJJ/gZTDbFBL5/VRA2ExhzKB5M
-	 V7vIImZyGFZxIRpw6t5MIbdZZsBh78YmB1lO4GMeEXplJCZ3eQSvMoPOqtrN8QJCgR/sD
-	 //bLto7CKTXioQw2KQKihH+gyKWYq8NLTDFxsEsdDxefkiwO/Jq26gPX/Cvvk2cHEaVYK
-	 byhrnEWS+sMrx5wegxIpK95AP2751gATmpn/nS7bhcDkWlGR3rwUJrTE08R7qYlcZdYbY
-	 4yvcGRPKfHMvRUnzqdZteLkneXTTg61Ui5tmqAbmf/Ktvf9zavGYe0gI3LCGDs+x1PA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B9vBpmwM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796825042;
+	b=g2HhKmwfBt0+vMQSTxQ3ZKj/Qu/s9YpYXki6NDndTdfaQdHZBZDxzsJwD2NLdHG/D+P8
+	 U3b/pbkNQI7uiAUamdMIchPrTdmM0gWixHCl2xjHMyRvrlXu7DwmEZK+/As/HlwBqnQ2D
+	 0ALR1Tv7zWYKnUZsQ669hhp/xKKyKnOpkj3KLSthae291IyGD4/ccXH3C3Yfa/6Q1Ascd
+	 CKdd3jCHAPgZ1y2xMTJcSsn6NSVUFisPRv41LUKqVyvtoM1eJEeBUWsyySNpTPcKot1GE
+	 t85p4g0+UDd48uwgzknyWJl5/q5B+tJ/MPabSVhs+NODM/ck45jw2EH53kzNLHzP6Gg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796825042;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=fwYfzNhoU1iB38o3dADwHxOdKCvYrecUUlQfKCmkJzI=;
+	b=WiBkEYxMONFdlKhCoeFsNXbEFPUQoRrjvSLpwjleDK3QhcSXKZKIrJfcWMbM5tHt8CB8
+	 TMXX3IdhVGZaNrGDyRVw3pgjNhGWehtej7/3RZ8yzVx268b7oBZtOTBfazltr5HnKLAgl
+	 b9ByLwknY6JLWr+dTux3E02YycucyVnER17mQrQvs41S73/PxFt4EgYL13RDYquPJNePj
+	 rkeqZvqwyAoVeJy+20gYGVrzY73Nsl+K25ZcTJXyL1w/+SclGod4OOQ+YsFU0+g8jbsXJ
+	 6WdXlf3BeLI7IxjVVThqzc3AL5dESHKL+L1TY62bHYBscx1foJep6Uw6Xo8G3xRKt+w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SsPV4GI2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
+Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E990B606A335
-	for <selinux@vger.kernel.org>; Wed,  9 Dec 2026 11:50:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74DBE606A31D
+	for <selinux@vger.kernel.org>; Wed,  9 Dec 2026 14:04:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74DBE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B9vBpmwM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 243A61F00A07
-	for <selinux@vger.kernel.org>; Wed,  9 Dec 2026 11:50:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796817012;
-	bh=Bb0MTI7ocyfUG0oIgAm33ktU/RJeu4QjLxBuOsgoBuM=;
-	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=B9vBpmwMEEiGklsr6qK3OMihgRoCaRyFENfLnK9XxYxoKDhMgnRoFdDOBSaRQdodE
-	 2IDk74tFuP52bIqKI0lNqKR5pxwkMcJ6H0mUUVhAnvpjW2u3Yt8ArdzniZByPGD8u0
-	 GOH2+DNrKDGtm4V0WcGcbzP0+nbQ0puKBvRHKSPNYMDjseix/zZK1ORKpiaguAXLpm
-	 txDTrP6N8xIpCC1dnohlwGbPDUPJFnftMSm1dcSC/ez/bBnbc72K8XR9LmiBY2cFGB
-	 9m76zFqzxNjdzp6g2F5/d6IxEGZSDmGrDJSyKAeQ2Jb0XQxAiyxYbdy4akKGLFh1tT
-	 i01Abvp6wa4ew==
-Message-ID: <sashiko-outbox-258632@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] selinux: take the inode reference before unlisting it
- in sb_finish_set_opts()
-Reply-To: sashiko-reviews@lists.linux.dev
-Cc: selinux@vger.kernel.org
-In-Reply-To: <20261209-selinux-isec-igrab-v1-1-05173c1bbc4e@jamessawyer.co.uk>
-References: <20261209-selinux-isec-igrab-v1-1-05173c1bbc4e@jamessawyer.co.uk>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SsPV4GI2
+Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-67db6d4054eso915208d50.1
+        for <selinux@vger.kernel.org>; Wed, 09 Dec 2026 06:04:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796825041; cv=none;
+        d=google.com; s=arc-20260327;
+        b=oU5gKllZx36jk05yX3g3Ezynm2Zz0ohNgI6C2RB4IcQlpw/DTtm22AlW+YAtOXCgE5
+         cv0syL24Dwak8wgZzh/b1PJowpi1b+tdeIla5wioPl+tVd9yQjRBuSRET9VY/LRaIHT3
+         RHGiVa47bkQWfPzINdM9WSakLXv9VrWeF1O1I7oleg6fD646887kL01Ii1ATWsH4NL1v
+         vW0Wh5aIGRS0fD0Cj9XDMmRyO1AIIWtm99rL/RXjAKhRwy0MuwORa4RNbO+ugwWlHKsM
+         3Jh5IFLcID5iarjrF918XSKpoVaOy4GUkhK0eB7ewmQtBnY+lm9hCR7aQBAFz7iy7W5v
+         CYcQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=fwYfzNhoU1iB38o3dADwHxOdKCvYrecUUlQfKCmkJzI=;
+        fh=krxca63MdChbeZV+fPWBXhuU2WoSamrPK22qDCPnDnE=;
+        b=d110Tmx+hlcOiVolPP7DuIiUBHeT7PFuf7t0dNwaU5oN8vo8N9lhMLy+NpR4z7p7D/
+         kLm7nr0Xd871l3PmGbWk4cb53bNFw4aucxGNP2ta5IWaDWGRLqXlvIXnLyEZwE1Yxit0
+         CdCHqtN1ii57G/lWjlH95NVJysww5jWP/9+qIfxOYDiy5nW6VOPFhDbayLgC8c0aqH7w
+         rVZwE3VORtmz5B01166heXI5n7qkAvU/5zzWIAKpE3l/WruKkJgQaPZC8wEl1ereFzjG
+         PxU7UJssLZ7jyyDQOX0HUHna4dSzqWdhSUZdlPV0MH6td6ky+1eaqqclYad5WTm7fzVT
+         13hQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796825041; x=1797429841; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fwYfzNhoU1iB38o3dADwHxOdKCvYrecUUlQfKCmkJzI=;
+        b=SsPV4GI2uqjhBwEZSIpqx4VeSPsHGLfrP1S1fsg90Pii04FfS7pnZtYE0bXm9zUD6X
+         7Z59vxsjWlgxVUP7bbw5js7CdY2+wVesAEMIONQiZQ3mnnsW4b59Kcog2jrc5H+jLMJY
+         njQJj/kH6jVgqVBPurvwkzhrZ+7Hs9+ImNOcRC4MqzGzAYOEuWgcFC/clZUoP2hkPFyD
+         hM+7/JKjhJ500h6tTujpHOETQatS8pEWislcOfrzZwHLeUCu2SCZ8uTk1cRnvsGQkgAn
+         efNkeikhtExN92tJJsiYEIw8k1cKk9Um91DNPWjfuZ89q83SXwxr5ILOOCo45hBuSIKm
+         2XEQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796825041; x=1797429841;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fwYfzNhoU1iB38o3dADwHxOdKCvYrecUUlQfKCmkJzI=;
+        b=edUHj6pHMKLBsVIKb9Whvbwcsh4rk7HWwRILzjN7z1/uY5mk9iycfCkyPvAPKyisrC
+         7pCRzKiSI2wgfi+qTFofO25aYYOwHXq6N45l4wAivrYRrKVYshZEbSHswVP98g2ekR0Y
+         uGWYt3CWMpyeJ48bzpAxS45XNjCqG/EQ2AlyvOVH9w4i+u9tUD1/uAOYKvQ0v+aN9RRM
+         K7XKytA2fbXw8FBaPK/y6fxsSpR9fD/9XMHt5N7TqCfQlqF0D3wxmFiIX7/mx5Wt/4XY
+         GRHNIGf1CIJyoYg4EeYBvtYvk56eD+dqr4sjdtY4LCSNC084XdzF5eIaIxThC/ajsi5c
+         4GXA==
+X-Forwarded-Encrypted: i=1; AL+hErHgiMD1+QdaqeoWJVy9jGgYPCC+mxOAVqOrsVTd3xxdb1ue4/Y03/c6Zbm6PImsNdtYdiQdYq4s@vger.kernel.org
+X-Gm-Message-State: APuU4Z9SnXwXsfkG+GvdLfbx3PU4sjVHB5z5Z7qR8GnQvJ+3onFRi2fc
+	jSq3Wqkg5F8eAaMYxrHeoUkS6TLqmyAS+nXsP20wEjEROwIfOCNy25+/Ln7KKGmmk38VJtZmcnP
+	q4FaVbeDpgLboOaSyfILlGMGcIYPAPx0=
+X-Gm-Gg: AZFdTZcEMtFU7DLjk00CiXiRHUk8ihVlf9KxVre6YrT3ry9ZP5t7J6nrDWnOtUA37er
+	27aHC5/dvHFGthGoYozWkyDaF0ZZyR1c2UF7JtluyyX9PHLjnY74ScxV7c+q1LyvH9FU0Mim+JH
+	LtPdf6YGvHnS+dkBihX8MIFbAR/6bRbg0JvbIo6BF2LeWspEyKLssy8WfkKfMm5ov3Ngf+d5OP8
+	IBO6PqXYYVCZLus3Vdima9aw28fRSE3bYpFlneUiM6y08/UPI8WxTV5yJNcP5jiqrsZmxfjgeiL
+	guSu1oSDtZ+fIKoclh3RYfgNpSQCqHxLmgjH1OlmRNl6AmBQYR9pqSRotnzq8vP+XEX88sqr3tm
+	1+qzT1St+Kb7mC+ejobS00XNvmlLC4tFQFWQ6rv//GIYNyGapa7Bnuu/RYnwUsZAKKE5ajocOfq
+	e4jrTXn9NmPHEYi2+QP+dgRscVdHD2DHcFkvytmCoou9uYmyCGULY54gB6EA==
+X-Received: by 2002:a05:690e:4504:10b0:67b:e862:e228 with SMTP id
+ 956f58d0204a3-6802db47b44mr738034d50.86.1796825041061; Wed, 09 Dec 2026
+ 06:04:01 -0800 (PST)
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -59,23 +105,27 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 11:50:11 +0000
+References: <20261209-selinux-isec-igrab-v1-1-05173c1bbc4e@jamessawyer.co.uk>
+In-Reply-To: <20261209-selinux-isec-igrab-v1-1-05173c1bbc4e@jamessawyer.co.uk>
+From: Stephen Smalley <stephen.smalley.work@gmail.com>
+Date: Wed, 9 Dec 2026 09:03:49 -0500
+X-Gm-Features: Aa3M54rq3LNuh1lfhxOGthMI69Bz_lBlhJw1DyikWWCxBnqViNKYVVI02-9Xgog
+Message-ID: <CAEjxPJ5MDgYLxtzz3FF-4F2vfubCvXot218Xc9hP=a1J3Cs+EA@mail.gmail.com>
+Subject: Re: [PATCH] selinux: take the inode reference before unlisting it in sb_finish_set_opts()
+To: james@jamessawyer.co.uk
+Cc: Paul Moore <paul@paul-moore.com>, Ondrej Mosnacek <omosnacek@gmail.com>, selinux@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Al Viro <viro@zeniv.linux.org.uk>, 
+	Christian Brauner <brauner@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] selinux: missing mandatory Signed-off-by trailer in commit
-  message
-- [Medium] selinux: sb_finish_set_opts() misses list_del_init_careful()
-  release barrier
---
-
-commit 4195e63dbc1091b0cd0ae6d184a7c329ef39b292
-Author: James Sawyer <james@jamessawyer.co.uk>
-
-> selinux: take the inode reference before unlisting it in sb_finish_set_op=
-ts()
+On Wed, Dec 9, 2026 at 6:37=E2=80=AFAM James Sawyer via B4 Relay
+<devnull+james.jamessawyer.co.uk@kernel.org> wrote:
 >
-> sb_finish_set_opts() walks the superblock's list of inodes whose labelling
+> From: James Sawyer <james@jamessawyer.co.uk>
+>
+> sb_finish_set_opts() walks the superblock's list of inodes whose labellin=
+g
 > was deferred. For each one it removes the isec from the list, drops
 > isec_lock and only then calls igrab() on the inode, which it holds no
 > reference to.
@@ -126,67 +176,69 @@ ts()
 > Fixes: c9180a57a9ab ("Security: add get, set, and cloning of superblock s=
 ecurity information")
 
-[Severity: High]
-This commit message is missing a Signed-off-by: trailer, which is required
-for merging into the Linux kernel.
+I might be wrong, but the above-cited commit just moved the
+already-buggy code which seemingly dates back to the initial git
+import.
+Missing Signed-off-by: line, which is required for patches to be merged.
+See sashiko feedback in
+https://lore.kernel.org/selinux/sashiko-outbox-258632@kernel.org/ .
+I added vfs maintainers to the cc because I thought the original logic
+here was given to me verbatim by viro but possibly I broke it and/or
+someone else did later.
 
+> ---
+> Notes for reviewers (not for the commit):
+> - Reachability: the window only exists while a superblock's deferred
+>   inode list is walked, which is the first policy load or the first
+>   initialisation of a superblock. Both need privilege, so I am treating
+>   this as an ordinary bug fix, not a security report.
+> - The reproducer needs a diagnostic msleep() after the spin_unlock() to
+>   hit the window on demand; without it I have not seen it trigger. The
+>   diagnostic patch and the initramfs script are available on request.
+> - The new nesting is isec_lock -> inode->i_lock. I found no path that
+>   takes isec_lock under i_lock (every security_d_instantiate() caller in
+>   fs/dcache.c runs before the dcache takes i_lock), and the patched run
+>   under PROVE_LOCKING was clean.
+> - Found and fixed with AI assistance, per
+>   Documentation/process/coding-assistants.rst.
+> ---
+>  security/selinux/hooks.c | 10 ++++++++--
+>  1 file changed, 8 insertions(+), 2 deletions(-)
+>
 > diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-> index 5f6a81868341c..3aed44c76e334 100644
+> index 5f6a81868341..3aed44c76e33 100644
 > --- a/security/selinux/hooks.c
 > +++ b/security/selinux/hooks.c
 > @@ -601,10 +601,16 @@ static int sb_finish_set_opts(struct super_block *s=
 b)
->  		struct inode_security_struct *isec =3D
->  				list_first_entry(&sbsec->isec_head,
->  					   struct inode_security_struct, list);
-> -		struct inode *inode =3D isec->inode;
-> +		struct inode *inode;
+>                 struct inode_security_struct *isec =3D
+>                                 list_first_entry(&sbsec->isec_head,
+>                                            struct inode_security_struct, =
+list);
+> -               struct inode *inode =3D isec->inode;
+> +               struct inode *inode;
 > +
-> +		/*
-> +		 * Take the reference while isec is still listed: once it is
-> +		 * off the list, inode_free_security() no longer waits for
-> +		 * isec_lock and the inode can be freed under us.
-> +		 */
-> +		inode =3D igrab(isec->inode);
->  		list_del_init(&isec->list);
->  		spin_unlock(&sbsec->isec_lock);
-> -		inode =3D igrab(inode);
-
-[Severity: Medium]
-Should this use list_del_init_careful(&isec->list) instead of
-list_del_init()?
-
-inode_free_security() checks list_empty_careful(&isec->list) locklessly
-before taking sbsec->isec_lock, while plain list_del_init() emits unordered
-WRITE_ONCE() stores without a release barrier.
-
-When igrab() hits the concurrent eviction path (i_count =3D=3D 0),
-spin_unlock(&inode->i_lock) only provides one-way release semantics and does
-not stop the subsequent stores in list_del_init() from reordering before it
-on weakly ordered architectures such as arm64:
-
-CPU0                                   CPU1
-sb_finish_set_opts()                   evict() -> destroy_inode()
-  spin_lock(&sbsec->isec_lock)           __destroy_inode()
-  igrab(isec->inode)                       inode_free_security()
-    spin_lock(&inode->i_lock)
-    [list_del_init() stores reordered]
-                                             list_empty_careful() =3D=3D tr=
-ue
-                                             /* skips sbsec->isec_lock */
-                                           free_inode_nonrcu(inode)
-                                             kmem_cache_free(..., inode)
-    spin_unlock(&inode->i_lock)
-      <-- use-after-free
-
-For filesystems that free inodes synchronously without an RCU grace period,
-such as pipefs via free_inode_nonrcu(), CPU1 can free the inode while CPU0
-is still finishing igrab(), causing a slab use-after-free.
-
-Using list_del_init_careful(&isec->list) pairs with list_empty_careful() via
-smp_store_release() so all accesses in igrab() complete before
-inode_free_security() can observe the list as empty.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-selinux-is=
-ec-igrab-v1-1-05173c1bbc4e@jamessawyer.co.uk?part=3D1
+> +               /*
+> +                * Take the reference while isec is still listed: once it=
+ is
+> +                * off the list, inode_free_security() no longer waits fo=
+r
+> +                * isec_lock and the inode can be freed under us.
+> +                */
+> +               inode =3D igrab(isec->inode);
+>                 list_del_init(&isec->list);
+>                 spin_unlock(&sbsec->isec_lock);
+> -               inode =3D igrab(inode);
+>                 if (inode) {
+>                         if (!IS_PRIVATE(inode))
+>                                 inode_doinit_with_dentry(inode, NULL);
+>
+> ---
+> base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
+> change-id: 20261209-selinux-isec-igrab-39227db91816
+>
+> Best regards,
+> --
+> James Sawyer <james@jamessawyer.co.uk>
+>
+>
