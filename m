@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796826394;
-	b=3XC+1K4LakdoZ9XSvmJgWEfDhNplkqCV+gJOV1l0tATm47aUnQGPpVQombtE1CQsii3H
-	 iEPI6YgbUZpV9WZu9qy64Qoe5QRKVtkeEAfEPINsX07CF5jDqV2wipTc55TG6ymrbH95/
-	 iaB1pCuyOXlMBvZh742G2ArURqmvrqXtQ61UZTBNTMGAVgylRsEEsNv/+L65DfHIElx/8
-	 btmmeynzDAgSHuxq53DFw1VQvCLt2dw3fLJ/fa5k9BEbxT7vb8LC2DYTYvkuvYgr5WIbQ
-	 QHyOh/nay2ZAlgM2dH7KFzlwLT90b6/1IqzEULoApkWGSrvKfb0NviNi6dHJFBcBgRA==
+	t=1796826395;
+	b=RZh1K6w7VxtGY1DusSlMTcA1Ibsrp8IbLWRcS4WAesmeEMHHmkhb16GX3kdhC3I8g0O2
+	 pw4Z5gaZ0SUoPYBKvwYVPWNJi0Kxo2oGoFhgNHpqV1wIKrSALvukd/ToM5oU5bpldN/n1
+	 vSERH+Vv+UM37/RMaCMBPTfrup/03W1ZyOWH4lRgv4Wm/lPDt5kPWzRtjrpiviurh08HI
+	 2lt4GvBCQ8kewo0tUeGwjT0US1a69eTqTWkgE13UppIDvzqeW1CSLsjh/NvAAV9uYcuIB
+	 TkMYiotXfIfV8yMt516cpv8xjbL4AHAIo5mVZvxldbXZdPDzptg6oCrAnXuHx1cCL9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826394;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826395;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=3yqowTwI9ddMBGRXnKgRd31b5/baqPNFdb2I8z5Jou8=;
-	b=KAxp27UxTcXWSK32klLHlmDZgu2wE6o24ZjK7SeyBcaijq9go2I+o+ODHp8gUqbElYLN
-	 ZkT2ev9+IbcdoGvYC6t6S2PjFgaO4XouPuic3EGf7l7Nyx72h+USbPCp7Irrs5wbFWCsl
-	 rs7bun9gRosORfXAWggPDGaKJU92VGuCWXBCjqH+LMf9EQIu43Q+ZIDFtlBjsnIhYr1/K
-	 Cdiu19m67MS3dLGxm3E9NvvTXpzDs7NtTBAcoKQ9Fnx4M2amNhON7ilpdzXhk9mpqEzZL
-	 Gw0XVL21T1BkGxdAVDx5LaD7qILA3TMMWaUcorJ6e9mjf5bwYjV40TXFjRxmXk1nWqw==
+	bh=R0KeCWVHfYi0U+xHRtSrbOoFjypOXspYIakz4PnyoGI=;
+	b=LccoI0tWsnJDx8arWchr1rvlhJhHS4noe0XrEkKmWgnlUc+JckH9mbf7ebLGoWFpfHYz
+	 bpCcO3mCmRKJCnTYs8a6nUkdF2OlLkXTWhH8H8pcTGqOBVxn6OvZrCan8y95VXYT7ABZP
+	 NTx4KhbZbvNI3CIKJfNHFG9b7T+HNOmMXCFzfTypq9bOuFVyJVI+f+DNouX24n1VaLh34
+	 1v9Zvkg7Ii6Cq41hvrOII5uZOncXW9x1ct3rK4fAK7ZOd6nN0AuncGWXCA1mWZdZV67H+
+	 dr0BM9SLJbbaAgzlqpzwfjAfzeUUkMz2rd+jI3NCM5g68uXbn0J8mpgAz+J31ibIAgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hFwLbiPL;
-	arc=none smtp.remote-ip=209.85.222.171
-Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="xn/ixim2";
+	arc=none smtp.remote-ip=209.85.222.173
+Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02E49606A330
-	for <selinux@vger.kernel.org>; Wed,  9 Dec 2026 14:26:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02E49606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0392606A335
+	for <selinux@vger.kernel.org>; Wed,  9 Dec 2026 14:26:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0392606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hFwLbiPL
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-949664ee41cso124411785a.3
-        for <selinux@vger.kernel.org>; Wed, 09 Dec 2026 06:26:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xn/ixim2
+Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-94958650b09so93963485a.1
+        for <selinux@vger.kernel.org>; Wed, 09 Dec 2026 06:26:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1796826393; x=1797431193; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3yqowTwI9ddMBGRXnKgRd31b5/baqPNFdb2I8z5Jou8=;
-        b=hFwLbiPL7spthBIAW4SRGZ3DC1tnyNxYxtqGVbxtuWUvYR3GCjMQfqaxMunXVHDvUt
-         hz0YHMfgR0RkKObNbZQTZBAQV+vKtEYZOMZjTQ9SPYjl2s93rK5zzAHDlCLR5jfkSMo/
-         k6i6TDo+zCfM1Nyb9RD/4KYyF0jfZ5wFhCy3fOfInPwBoxOOaL60SfMshbf3tkvekvKY
-         q1iOYrdPp/ckOJXd32Gguj1RupFBlcfTM7WsfakCFUQdWjMTTO8739XHub+5nI3VoYJd
-         Wemc5UCdygKVYyLH8EPKd1WokbD6UMKOgGi90jDJDHeF2M5p0Oy7Atdht9QOEHZe6g58
-         nYtA==
+        bh=R0KeCWVHfYi0U+xHRtSrbOoFjypOXspYIakz4PnyoGI=;
+        b=xn/ixim2In3qWib+OIhSjwJmn5UKn8vbyJPipT7DOnTSlshLxqVqux9cr7AlciBoAh
+         uNjqOmVkbPDTOTaNkO56j4+vfiTjBDSsqlaAFK5piqFWhesFNtHYqdt1ARKIk9APLN44
+         RnPnc3YTejRX2X38I5qTSTeaMxLSBMA8ol1m9EQgP1SRijsTuHaBbisu3GMYjTf+kVaE
+         +EHJ0tHxfakx0WfhsNq0my4b/zId6QSaWbZMECXm8IZY7PgiT1VqpsJ0UkYg37wFV10R
+         BIwv9Bpz16LceTwc0tMUrBglWuLxX0G8xchsbMz5BEgF8ZqpaHzWooTjogZApx/O/k0i
+         bKgg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796826393; x=1797431193;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3yqowTwI9ddMBGRXnKgRd31b5/baqPNFdb2I8z5Jou8=;
-        b=M/WSl9eJVMSSQ9ypprlq9QLPzcEz/OLpxF5mVku/UnLsJAfV40OZHaRITqtHOes+8M
-         Dm27zHPRw9LsosO3S5msQqMcKmf2UORpRL2TasfMdCPNRQ4Yy18oYQBmNE+Hg/oIP642
-         nBcV4nh8o1//RnXiSYehxv48rd37lwLajkU5NK9BBMeUVGrfaziocxiFhqfqU+BXuDLh
-         +D3RhcX8rMFP5QCP81U7073KzbP4RrG5FWb9yRN44n6YhJW3CqUzYIVdt+sHvpDOqO0s
-         BwWcBX+bZC1ccJwcz42oiqBmF2RPx9/jWXigUYgSH58rVufc9JmpNMQ6v2HsdSOPN4ex
-         /rjA==
-X-Gm-Message-State: APuU4Z+canWPS+BI/IQ4uoFNUByOE6uZrkAdNaHfrBQNaQaFqKBd6MOJ
-	DBNpTNye6fnxwZdz250rawcnI7ToTVeHu4LkczjwiTV0iaJHLNXwsGzfKFFhDbmj
-X-Gm-Gg: AZFdTZft/cqAfbIOP8VFTOUgwzP55aBJCpe1QIJlo2w8EqvaJ6QcyFC8hhmMWXtPiPl
-	eU/PL1u9r+M1xnn1U0J/MMmDukREamT1LcoacETShz9aC7EVwCQFiTvTqEbIYDTnaDJtTtL0uEZ
-	zvXRASyQ271l3oVv2Ks8dwKMmE5mLJBqgvQNfpJrpjfgH2AbkPAquVJZidGpWsZaaqfRaw8wlYZ
-	zRaZitpy7uVNOfvoLqwb9ARQ5ghTP88RSEw5Psea2IJHMDv8Q7RIET/km849Ec1N/jzDZ7T4JFd
-	WSpCklJh8yc1KV+JJrMH4DrzpfSyPFv2+nWxyJg9IcCHGN8kZXEABgoZ+qhWd0T1jvE+tpioELm
-	nR9D3COJXiIj2/C09/ZYO4NZIao2DtyV90aF9TmAmiYbOuKMpUWOZ4iqeHWuX0eoY8z+NNLV67m
-	0Sc51xJ9rFAbaFmaY8GJFAQcbez8B/7DTc2l5+Qd9E5ClOXTQqThVre95BZcGGuXesC7nEHjkT7
-	teFxJRRflcQQC9MO1g/0BabI9vdbTPpQG0MsT8hrDOzMqyaO3sR02tQuMwCPeXKoYbDIoR2/Xwh
-	pgkSaFsXH4KFybKZP3EOc3412Yu9tZP4kpXYptYisX/8nx+Z94bbQIU3c3vUIiSZ48BE0s/65R/
-	CG+JHn6tr5U2vZDnd28C5jKyNjs4zlFnTkI+ILIDfjIhjhwK8GehR2Po1KLBW1OIjRZsKhnL9jR
-	3bwlLXkPoW1TFkDYjUN/C/aWHYFb8yHNCwipjQt9t1TT3MCQ==
-X-Received: by 2002:a05:620a:4895:b0:93f:23ef:d6ad with SMTP id af79cd13be357-94ac2c07bdamr543334185a.0.1796826392881;
-        Wed, 09 Dec 2026 06:26:32 -0800 (PST)
+        bh=R0KeCWVHfYi0U+xHRtSrbOoFjypOXspYIakz4PnyoGI=;
+        b=h2yUxOF0qWJaFD7HE3dxkkCDAKZvdUjMYg4KyxJXXj4hmR5o0YpUc91YHatprrP8ww
+         bm+mcEPquBBubXG4zO2UeDwYXNF1f4W+nBGknzrbJmV8JFFTN/dcPTOuaQNrPMnIinNW
+         U2927W6ovXhq/Q2J0cidq8UZA6kt0g3z7h7KOSOrYGZ3DuVov82A44Lmqt5IYuHocJZc
+         UkEJ9RZ3vjUwGSpK5UsPyNkQpkfYVZTW6zl9fDhQWLJI9T/uFrV5xB+zQEfxfBmYhxmY
+         /ej6ji6wGAqjDFf+bylLp2wrFOINP2M5OOUMgCz6eZ/ppF59g4BmaHwkFi+64sjTL+hs
+         WrVw==
+X-Gm-Message-State: APuU4Z++Ru1ayX4QeIz1vaykpQTZHPRcVWDcDeOjSeb9aLxQS29KC40p
+	IQQ5R6OMoOmjUr/NTSSHhcWqGx395xxwn1wRrxasP+chwhw6H3Od8cH6FaF6P+C8
+X-Gm-Gg: AZFdTZcXKNGQTeKDzA21pSoonrgaJuL+0X9wp7bE4Luo4Mbhbl4QWJANp/BK4e3USLC
+	xzC6i6Zem+UKtevsODPbcCgi8uXJitx28FZRY2hK+w+6aGR0iQ60WAUkLjuz0Tl0zK/wjYRr/XM
+	aiJwselYNfs5MZjrxyP/qB31F/Stcd13vJ/73B7dWxhDK8kxhLNfk72jWqv9+H9hcIkLrBPDqPT
+	Op7E0OLG8aRb6iaT1PYVSEKpKCwOA7l/S169fHXAIqASVZ8BN3zHAu8Iw2kDkF9dWxEiFOxLbSz
+	NOK9Pmxpn3fVqTBfzB3vgMUxMvwrXa/pMJa8JqBlX4rmnKKX+xjQM0jCTpKTIOmZO0gdSfUIlPZ
+	rbziXPFptVcd5Ir7z96nAm/abZT9RoRxwvwCyInOoA8prUQUeMnxPzhJMiIyKnxFib/T42GNPxg
+	JMZ7rBNTm/fm4RwpL+kwC35lyFZQ0wELh2zjpm9NlZUJ1SvciKsTcY/DRRHl2j17TT+jGRk++Oh
+	3vjx6nFkNAcAsCWki4xMXN5nTEBhdNJ2u1axEIA/4oM6vbIKEJJmzra2TgfT33iZ33vIQMHc+J4
+	FM3gAta2/3bqa9G5sWVSbdg0iBnVZhdDk1eaiL9ONYUfapYaM0Nhm4yyChDZPut5EocA8R1BBax
+	CpjOlhfn7mVRTQj2A3oOE4/X38ne5vx7gO92/Z8id1RBSaYKzHzx+asAVKyF/c4CSoVFmK5t99d
+	nvvIztIbgOn6BR99VBWIRLPVzRX6qUTU9lWLoycrhvdjaU2A==
+X-Received: by 2002:a05:620a:404b:b0:949:a254:706a with SMTP id af79cd13be357-94ac2f2fc6dmr545311885a.14.1796826393444;
+        Wed, 09 Dec 2026 06:26:33 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac44289eesm189947085a.20.2026.12.09.06.26.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:26:32 -0800 (PST)
+        Wed, 09 Dec 2026 06:26:33 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cahu@suse.de,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 12/13] python/chcat: pass "--" to chcon before the file names so a name starting with '-' is labelled as a file, not parsed as a chcon option
-Date: Wed,  9 Dec 2026 09:26:10 -0500
-Message-ID: <20261209142611.127630-12-stephen.smalley.work@gmail.com>
+Subject: [PATCH 13/13] python/sepolicy: make gui browse_for_files() reset the shared file chooser's Import/Export mode, action and title so Browse never imports or exports
+Date: Wed,  9 Dec 2026 09:26:11 -0500
+Message-ID: <20261209142611.127630-13-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261209142611.127630-1-stephen.smalley.work@gmail.com>
 References: <20261209142611.127630-1-stephen.smalley.work@gmail.com>
@@ -104,43 +104,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Reference: ANT-2026-IYEBOVSY
+Reference: ANT-2026-KUST8T3G
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- python/chcat/chcat | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ python/sepolicy/sepolicy/gui.py | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/python/chcat/chcat b/python/chcat/chcat
-index 5a9e94fb..27d8e63e 100755
---- a/python/chcat/chcat
-+++ b/python/chcat/chcat
-@@ -136,7 +136,7 @@ def chcat_add(orig, newcat, objects, login_ind):
-         else:
-             cat_string = cat
+diff --git a/python/sepolicy/sepolicy/gui.py b/python/sepolicy/sepolicy/gui.py
+index 04208049..795b1654 100644
+--- a/python/sepolicy/sepolicy/gui.py
++++ b/python/sepolicy/sepolicy/gui.py
+@@ -2614,7 +2614,13 @@ class SELinuxGui():
+         renderer = self.boolean_column_1.get_cell_renderers()
  
--        cmd = ["chcon", "-l", "%s:%s" % (sensitivity, cat_string), f]
-+        cmd = ["chcon", "-l", "%s:%s" % (sensitivity, cat_string), "--", f]
-         try:
-             subprocess.check_call(cmd, stderr=subprocess.STDOUT, shell=False)
-         except subprocess.CalledProcessError:
-@@ -225,7 +225,7 @@ def chcat_remove(orig, newcat, objects, login_ind):
-         else:
-             new_serange = '%s:%s' % (sensitivity, cat)
+     def browse_for_files(self, *args):
++        # The chooser is shared with import_config_show() and
++        # export_config_show(): undo what they set, or on_browse_select()
++        # would import from or export to the path chosen for labeling.
++        self.file_dialog.set_action(Gtk.FileChooserAction.SAVE)
++        self.file_dialog.set_title("")
+         self.file_dialog.show()
++        self.import_export = None
  
--        cmd = ["chcon", "-l", new_serange, f]
-+        cmd = ["chcon", "-l", new_serange, "--", f]
-         try:
-             subprocess.check_call(cmd, stderr=subprocess.STDOUT, shell=False)
-         except subprocess.CalledProcessError:
-@@ -273,7 +273,7 @@ def chcat_replace(newcat, objects, login_ind):
-         for cat in newcat[2:]:
-             new_serange = '%s,%s' % (new_serange, cat)
- 
--    cmd = ["chcon", "-l", new_serange] + objects
-+    cmd = ["chcon", "-l", new_serange, "--"] + objects
-     try:
-         subprocess.check_call(cmd, stderr=subprocess.STDOUT, shell=False)
-     except subprocess.CalledProcessError:
+     def close_config_window(self, *args):
+         self.file_dialog.hide()
 -- 
 2.56.1
 
