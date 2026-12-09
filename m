@@ -1,101 +1,151 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.209.55
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796842949;
-	b=YaSEigRmngO/LOcCweni8+hDiFVlRnGreaqhkDJKCgrN87nBsoYLtr/800JwXaUJDA3f
-	 L8ewp51Vxir9CMBlgozJq8D+PUmHjUrG2kkHK9dk+E4mJnsQdo7K3t/8auty+qfw2Yi4g
-	 5nn425bt331I/euIpPbX6CxImXgVzOs/2czSEGOkYHKoRhvcbFLPgt9DwC143/NwlL0f8
-	 1d0eYNsRBadDpGlWEPGAIT8dSBqkyZ9NGr4BWKkBmdwxcf2z+df3yj3osDRWpe/LYKTdq
-	 I5wEhRbJnK0Th8hweqXYpbuUP81a7ZH7VlAcuAcg7jnOKa5NstKIXVKIdCKKzI0jYvQ==
+	t=1796846777;
+	b=R1JZnDtHE9WryJbhUi9vPqUUrOULotymX/ruNRH1UL6FX7EmEF4D39SveAQKuHq0qZ4j
+	 Mg4lmm0U33Sngfw5Zlsq1gRmi9//7QZWDXE7dh2sjOOk8lAjCajeqnqX7ZL/DA3dOEXvO
+	 70tbKNwAQ2U8nLTn7PG8TJDcnxib/yaUe5hFF4jbOa/rFHBAI+wQeLwtjcJRvxAZZL5Uu
+	 rmV2OuuUAyB+FcI+AJ4UO8fiKdLOnn4Cp1ATJTNkWQmVxohA7RKznGlRyD0mLkKiUUHgF
+	 12emuj12m4Den/mVGi9S0pzDZoHB0bagdCh6tg319tbisL+pp9tOa99GBw3tr6u8j5A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796842949;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=FxOQF06NMxKo+8PoZfjTPRAJRtwmL5EbB1OzauR1zN0=;
-	b=WLNzUKBLw8cYcsMabZ7DwsGjmchara5OkbIZHOB/dHPP0Dx4zINDOH6zRDFdvvTf3dUb
-	 7y72x6e4ExILZjwLDbiZikQGKCiEg5mdgKOVX7aiP1sR+51ehtgZBLnuSsxUx+3GP/QYF
-	 Hx12/7yVXghtj37vuEP8I/mQwPKXA3U7XrUvgiJh9reIqCfbyTQXTkO7Uvb5NJyzCkIao
-	 D7DU3+25gK7+9FEndDqgvJnn7jlzh4E4FxYpil/SUBr1J/08/qA+wnz0lLswGBLclOiV/
-	 U3bZQiUFhztdEiWBUkgnQ9V/aq9B5ykOJ7xRsYgvHccVtoB63zc//wWNkzVOvpjTyKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796846777;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-atpmessageproperties:x-ms-exchange-senderadcheck:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Qzr2Ba3YVr5udEd/MIyfWC+dte7/GwZ4GAFXfVVnnDc=;
+	b=gqBFmGBqD1kvHLONcwEVWwKwNyxCGzxX17leINwYsN27Qd/DKqKUgjGtLDMSC8mRtSSP
+	 AM35VhuvdJyahI77VVMuqjRKl/m2WVwGh1ov4MdmQ+5Ad/CR7GtV01kGaWf2gq2O8uo3s
+	 aGHO0JfTrZ4USaL9wU0/ssHl9UT6JVWoTE12OqNS9wkYNzxuyh/pddCHeVInt60l5JIiA
+	 K+WBU/PssD58sCNSrSaQKl33idEGpm71ZsJuy5L/ATZmHRyJoqF5oHRtQB1FJcgiGK3QN
+	 XjSsUBZFmmrlczjhYBXWSuQXFjwSnOGjSVGslsLVg1XigBc2I7rT5O/TNcyHDMIh7uw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AUgU8giA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
-Received: from mail-yx1-f41.google.com (mail-yx1-f41.google.com [74.125.224.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=owlcyberdefense.com;
+	spf=pass smtp.mailfrom=owlcyberdefense.com;
+	dkim=pass header.d=owlcyberdefense.com header.i=@owlcyberdefense.com header.a=rsa-sha256 header.s=selector2 header.b="MdPfH3/G";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.209.55
+Received: from USG02-CY1-obe.outbound.protection.office365.us (mail-cy1usg02on0055.outbound.protection.office365.us [23.103.209.55])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A82E606A331
-	for <selinux@vger.kernel.org>; Wed,  9 Dec 2026 19:02:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A82E606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF78F606A329
+	for <selinux@vger.kernel.org>; Wed,  9 Dec 2026 20:06:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF78F606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=owlcyberdefense.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=owlcyberdefense.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AUgU8giA
-Received: by mail-yx1-f41.google.com with SMTP id 956f58d0204a3-67dae7d3f7dso1316715d50.2
-        for <selinux@vger.kernel.org>; Wed, 09 Dec 2026 11:02:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796842948; cv=none;
-        d=google.com; s=arc-20260327;
-        b=MevPOcZFp/F+uVvfbPCClzcLUAT2rTYclk+ji+Z8B5g4n7CyBrZAjx6eKPbIeyT7BX
-         Gu/SgCI+1btqI0TGKS51l0l/vduVxWkFDvoeN4nKq7fqhykYFFBBvqrMHtIdyGanwAsy
-         RPYahKerqIddy4yToYVbcQNGJt4oV3mIKA7ewHHqsTM7GRI683QaI2SA3aUsNfVaIXEN
-         q2Fuo5yKsv2k5++GsGlFxTo/U4zjtWJ9ePVgN+IzqhoDimD8LmlklfsdtUZyBLFROLVC
-         jP/Y6KsvHTr+l9dSvQFZiX8+dkC1NUxUDqsjCWwiYZgW5v0MFjda8oC2jJmdqq1CP3MQ
-         M9Bg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=FxOQF06NMxKo+8PoZfjTPRAJRtwmL5EbB1OzauR1zN0=;
-        fh=BszdgkZjMgwmyY4h0WGUR/y/DgLsg4KSM8NxxdpgErE=;
-        b=bJIkdXMZbrv9iRRYD9AAt2aEG2hp7FDEdbUi7I9iMeQlMYKirxhoXeAblbZMD/8TJ7
-         W4DzRi8BtKuiRkguhBWE6dJzqYRC63erJCCXx7SXxAlYt5fYHNZoXH+rOsdQPBmc5wqR
-         /xj9/LymzfAq1LK4LhbzZWiEeIk3u/qzO5IvWqIfS8syhbk237OA0WecCqa089AeIzHX
-         YGLQ6bcsxglJlvapL0NDFTTyGYuJ39ipX7lAQofypI1vk1s9OYUcwEBdqqoj+4/dBSyU
-         CDNaV24OYUbj5DXvkrJW9KAk2oQmqnWyfhLEJxl90LPTryS4338DJNKdwVFBtPOtnxvC
-         5pIg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796842948; x=1797447748; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FxOQF06NMxKo+8PoZfjTPRAJRtwmL5EbB1OzauR1zN0=;
-        b=AUgU8giA6RqyeU6OaJwdiD4W9maW1Hu46GdeTpB3FBT3YR4pPq+YxzPzVtrMP/IZei
-         Da+7nGFdmhZqjtzvg/IsycVIhB3kf9/vHHXnyAORDcn9o71d5SiGL3BkvNXG80sGlmFg
-         RsH0wHSYdQVwUghfFVh2rfwyaiKAI4ldSz2PXb/1IoBCUnrxyubK+9MEH1oHU5914LJQ
-         toxXgzI/QTOcyHJxRzrffmIpxUepdIbjp0b7dlsw7Un22XbMPBtKaPhMzlwtSK2EF/7X
-         aTO/Hni8yTvxZLqarNl8tYqL7UK3CMgMo3ABYHtLkoa1PbFKJypBuF6CoEsDzPlRorUA
-         X0hA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796842948; x=1797447748;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FxOQF06NMxKo+8PoZfjTPRAJRtwmL5EbB1OzauR1zN0=;
-        b=UBRhfAeNNC9Pnk1ZaGJhvElTsh2n/lz7PCFbvqD3eN1Ke6VL/tkPV/mDupG8NfInYP
-         NVSsuXaXmJzftE8s9xe9SdpbBNvrjY5XevyOgwRzRqQbcwv2z1lm065mqsHsI+UMCMbi
-         HiJRai2DFGg5b1OhpRqMnJhQhtAGvuXe7qspaQM2We4AEWXfm4nk0E5RXBsNSaIvQX7C
-         rlHH8l1L3/rJZBbzkl67WnyQzJC2y3kgeefUVeMgom1PNREbDd4j+XbTfJOaYvFAZ2Jk
-         u9eiowEDopNpLcJe7oldXqFqWG0nvwax8dc1d/K47VfBGa9vwmKYSRID8soW5y6AC2zJ
-         8FWw==
-X-Gm-Message-State: APuU4Z99KgI13ZZ1V8aujaY1rtYYIgNTirWtne2CdSgrsfjKBm4fbZB7
-	kzsg5ubWpduTGlPY6cjWqPYlz7iXB4GdpyR5buwAkFYD5guOmCQ81bCfrrlSGq6/yB8lQnjXJxe
-	d9yZLm6AdRv1Mtut81Bj8g+RWGsiwiE8=
-X-Gm-Gg: AZFdTZcHAmHfpmTE8MGN6DZyns3iL+evs+ueMuEJZtoHYYYir2yrM4K7nUQ7o2OkZf9
-	QEOSH2nE6AmUP0T73ln46WhvkwWaBQ5LQbnR/LsJfeV3SWX+4xjriFL1LnlhVPZPalmjMGixcPT
-	MqK4UF9LUuabOMjg6kJR2Yx+lCUja48Xwn6YreeOA9BpzugwcOoXvDBg8IUgBxuZ3v1iO1lVvq/
-	sAUWfRTY3u2djM3GluftPrzG9gcVIpLaDvbhp9IoNtZgdNQKypkuqrJZSW6kCfAuo0Sua6Lk2nT
-	8S/icw+wS4iM3/qnrEOP16+vBvHRBmMM1jcyvzrBqmxJuJFaQYFVzE3ThHs7Kt4HAdc1Ivaunxg
-	siC7NbilOdh54EhCqFgONxca7x+HrwDg/wALPX14vxIs9WZSN9/glBPDMu+Dm/dxthZEr3V6upj
-	zNXW1guq+QUcn0OXi6F/zyMgKtgyoMbeE8SzEDFMCnJsXdZMdRP3GR4EMBmhJaMVCGDajIqbMzI
-	Bg7/nQ=
-X-Received: by 2002:a05:690e:4797:20b0:679:a03c:3cef with SMTP id
- 956f58d0204a3-6802db4cf4fmr897934d50.102.1796842948052; Wed, 09 Dec 2026
- 11:02:28 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=owlcyberdefense.com header.i=@owlcyberdefense.com header.a=rsa-sha256 header.s=selector2 header.b=MdPfH3/G
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector5401; d=microsoft.com; cv=none;
+ b=UvMLPsX3lbqSBq3JQhawAOhm9HpLpagMoNRdsVF70ilj5E4StCYwi1J6O30kmpfUUeM8jZg4LcwAnI2CkDfGmQmIaQ0v072n9K/wyu0Fx1GriWVQeu3yxKDcayzlnAfMBoWFTAjdXNWd1NqCn0Y9c8OrAUP7BdkJULM2g/FFBw0dEjgB5RleHlUbRnZsclj01gZLFnZOyffY4V7e5NdMgooajBfh8+2iF873DFpqEbk1uA5AgOUWRXY5sumRD+CH9rDg3npOS+Rb7ayWjkuh5vnpqEgXTYe2F86f/Vm5VH0LvbEjcQpMCHkt/0+1kpqgpst97/hCZnlzaqHwYg3aXQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector5401;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Qzr2Ba3YVr5udEd/MIyfWC+dte7/GwZ4GAFXfVVnnDc=;
+ b=cZ+xbjfSsC734y6o705UgciEduZ+2+nnvlylrIZYOKMUIn1a0bHLGCPkobtIRg5k9yRSWC8z4CDmVbLG7U97QZ76p8QXPcwViXAgivDAWP5pRxK/3Wpg66E7dMbqQit2QuRBx5JNKmyixiykqlhr0zIEa4nHS9neo7c+ueuGWwqlRWuXv2qjhMMkZS9RbK6hkJqFB4XUkMPT+jpY6HZC5WYbbQgtgbUIdeIdUF9I+paqfoKvZFMlqorFsFsbu05pKz6K8vYlkEtvsKoKkDPc1Qcsw6maUqWeGmxXAlIOMO+gLyYcNdvE4xWb/HodBy1WHlLQHYcxhbi450+yJCnnNg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=owlcyberdefense.com; dmarc=pass action=none
+ header.from=owlcyberdefense.com; dkim=pass header.d=owlcyberdefense.com;
+ arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=owlcyberdefense.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Qzr2Ba3YVr5udEd/MIyfWC+dte7/GwZ4GAFXfVVnnDc=;
+ b=MdPfH3/G0kPrcevjiMVF2QN10tLiTZS9Ie4BI/aZHpFyGYKr+odbqfY+Cd6wq2uIxel1U/DfqVLy9wNV2CJVhzzJiBIPfRdsAtXznicJCC9gymCJxAehDdkHAGqe17H4D4M0IQsKn2tVKkmcsYtFzw+ssEGx86o+OQKu5hBhxNaD8Jl7aoQG5HVAxrba2N/IpUwYCDlKPakf+pGjTgFfZg+OELJm9oTeKU4SFNhrLR7lxOFUe0hUEXC49+Xut/HMr45g4dhVSMYVyOZnNRpdypsWsKmpeovMMWoBK2cYC13TPNhz/mpCn1EK9iMh+9agQ/x0WRxnol2IsnIO5pd0nA==
+Received: from SA1P110MB1661.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:195::18)
+ by BN0P110MB2018.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:19d::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.18; Wed, 9 Dec
+ 2026 20:06:06 +0000
+Received: from SA1P110MB1661.NAMP110.PROD.OUTLOOK.COM
+ ([fe80::1bbe:c51b:38ca:2a40]) by SA1P110MB1661.NAMP110.PROD.OUTLOOK.COM
+ ([fe80::1bbe:c51b:38ca:2a40%5]) with mapi id 15.21.0662.017; Wed, 9 Dec 2026
+ 20:06:06 +0000
+From: "Sloane, Brandon" <bsloane@owlcyberdefense.com>
+To: Stephen Smalley <stephen.smalley.work@gmail.com>, OWL Patch Submission -
+ Brandon Sloane <bsloane_git@owlcyberdefense.com>
+CC: "selinux@vger.kernel.org" <selinux@vger.kernel.org>
+Subject: RE: [PATCH v2] libselinux: Allow unknown permissions in permissive
+ mode
+Thread-Topic: [PATCH v2] libselinux: Allow unknown permissions in permissive
+ mode
+Thread-Index: AQHdh/3HVGODRg7fwEK2KQm4JQWjObdVD6KAgAALfmA=
+Date: Wed, 9 Dec 2026 20:06:05 +0000
+Message-ID:
+ <SA1P110MB16615BA66DDD78A3126CCE87AC55A@SA1P110MB1661.NAMP110.PROD.OUTLOOK.COM>
+References: <20261209165237.2178-1-bsloane_git@owlcyberdefense.com>
+ <CAEjxPJ6to7jnaWZcVBRHsc7JMXgQznoVrfopQKCPtzuP920okw@mail.gmail.com>
+In-Reply-To:
+ <CAEjxPJ6to7jnaWZcVBRHsc7JMXgQznoVrfopQKCPtzuP920okw@mail.gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=owlcyberdefense.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: SA1P110MB1661:EE_|BN0P110MB2018:EE_
+x-ms-office365-filtering-correlation-id: dcbe36d0-838d-4699-5258-08df562fdbc1
+x-ms-exchange-atpmessageproperties: SA
+x-ms-exchange-senderadcheck: 1
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|366016|1800799024|41320700013|5023799004|56012099006|4143699003|261009223027099003|6133799003|22082099003|55112099003|18002099003|261022105027099003|261102123227099003|261026121527099003|10067099003|261021121427099003|261022075727099003|261028144727099003|261026140227099003|38070700021;
+x-microsoft-antispam-message-info:
+ Vf+ObS0XxPIY8miDJaqD07yLFIwbPKdrvYWfkRfO0uoyZH8gQ7IzquZANPA9PnKgkFwipi9vz1G+rHs8c/G+S1mmNj3isJz2GXU2wF0PZzc9fehJtG4BQNbXsfSldCfxHEc/qH3Ctm9K4HV6R+VThvtJnV8zMMaM6ddaCsWGYCep1GGCnclMD3edl/pA9eBUOwnJtEcstJ83xJ/2TP30EyZ5TyiVzrvCQ3MaCCK/70+44r/85JeK5wneY0JbWbxo7s3cK4iPb+9ZrFOBRjTX8gTDSJROhoz/9NEebOgkKL8pi7v/xNNo6vTCQIB7hJKJl2COALWYFaRtYpmUE/Kra757f/8Tx5c2Y+18zc/3layx0eqVUdtkN7G04c46/cKNTeXlG0jZFiuRwzYrkjd6UdFtu2Wh0+F/Xm5qmJbwp9YmNuoPCnO6SbCcM2dcmMKzzF9eeN10dDZUqvzaLX39jO6j2R+VlxUB5TUGrhcUBZBb9XhAGXrz7/VknSUPRDrpj2D4OnZEu6Q4yRbq4okVHxkKFMa+98+UVWemKEyVNz7YJ56yRgaNjeC769avUnevKpLXXUgMvrjJsM+0mHbcTwItudLd6E1hFhe6PB+TiZUbeFEktQuZNswxT+9vPIt31u57pBvgVlEcqLcyF5ovKohm4G8o8u8LSrXGj2irXZd+KaJx317BkDNSoAPEVGVIiMULId2t7gT/VO1cU2WMYuDRY2mpupsJdKP1KjMwh88=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1P110MB1661.NAMP110.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(41320700013)(5023799004)(56012099006)(4143699003)(261009223027099003)(6133799003)(22082099003)(55112099003)(18002099003)(261022105027099003)(261102123227099003)(261026121527099003)(10067099003)(261021121427099003)(261022075727099003)(261028144727099003)(261026140227099003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?cVlCaWhUdXlYL3JPNHNINDJ5bEhoY3VCRlpObHd2NHNuaVpEQUFGOGIzNlox?=
+ =?utf-8?B?Rkl3Y1hTbjRvdlRNMWJTRjErV2pIRnp6ZEUwbk5BRjhMNDNmcmNuYm1US1lT?=
+ =?utf-8?B?RG5sTXZ5c0JTSms1YXNVOFM1T3dhbXJBYXBBbVpKcWt5R3ZTZ2R4dGV6bXJs?=
+ =?utf-8?B?NDFraUs1NGM1NGkzNkFZNFRuOVcvNC8zVnhyYTBDeGhHUjVkS1lqbDh1N3kx?=
+ =?utf-8?B?Z0p1QXlRTmhHTmRWNVdLVW9ROEtwMFJiZkhLM3VXMVlEZEJob1NFOGhnZUJp?=
+ =?utf-8?B?MllqekVOaGIwZDhuUkdocnF5Mk1iYWhtNkFYZnFuSkEzbmlONmxFVGw3aDdQ?=
+ =?utf-8?B?YzY1NEoyVDJSakZDb2laUzl2UnB4SEY3K1pDbVVUajlNOEtlN3hOc2EzQUJ6?=
+ =?utf-8?B?aEFYZHN6QllWWU1mVWV2ZWp5UTRSVEJicFh0dUcydjJ2UjlRWkdiUnZvZWZs?=
+ =?utf-8?B?WHJQV3BLaTNJU1VNR1FQcEdkcWtiaXNEQko2SVh3R2Q4NThuOXdFaStrZUJU?=
+ =?utf-8?B?RWhjL1ErS1hMMmFHVkpVcjhiYWpIRUF3VkdVd0U3bWZLZnJKMFNXRU5iaHVB?=
+ =?utf-8?B?V0N1aU5tY2xJRDVQcm9jcXRpdy9PQ0NaRFFCakg5dkViNWRXbnEzL0JHZnph?=
+ =?utf-8?B?dnV2Z05aWUtRZDJZRDJMQ0JWRzN2eGRRcXNxckhVQ29aVUp3ODVYSnFPYTNL?=
+ =?utf-8?B?cUIwZFNOWEwxQmdMZjIzQUR4Yk9EWndib0l5OHY0R1M3QTlhcjFRKzYwT3Q1?=
+ =?utf-8?B?NXFaZ0tUeEFnb1BhWE92U2lxa0dhdnJmTElMTm8rQ0ZtZ0J4bzk1eitOd0Rl?=
+ =?utf-8?B?anpOeFlNY3JDOWdOVzF6RG4xWU9nZVQxbWRFZmtmQUVvaUdrSXNIWHNkd0g2?=
+ =?utf-8?B?TlhGWTBiQVhMS2pyazlCRlNJV1EvTkt3c1RKTGF4azhCNWpHMmR6a3JnTGY4?=
+ =?utf-8?B?TVNrQ3Ryak5WYVhZU3RLSG51MkdLUVlIV3VmUGhDcjFQajJsZXdpT09pa3BN?=
+ =?utf-8?B?STBVSWlmc3NpNzM3KzhtSWlSSURncXVaUkt1Q0xJZ01mWUVFWTM0ZEFJSDhD?=
+ =?utf-8?B?UzhlVWgxdXIrSTNaV3ZWM1paZzYzbWlaSlNCK0t3T1ZQVUlaV0JNWUlTdGRX?=
+ =?utf-8?B?MVZGL3paYWRWWk5XYzNWM0htT3ZnQzlOMkg3Rm0rSUdrQnVzU01waXY2SEpU?=
+ =?utf-8?B?V2hOZkpkVVRpamhLM21FSm1saW9xZVM2OTdUUTdCRjVvVTZScFE1Nm9Za3FP?=
+ =?utf-8?B?ZFBlTG1PcTh4RncwYWN5bE1OZXNRYWlsdDJHMmlCcnZiejlYK29FUFZ2MS90?=
+ =?utf-8?B?OG5Ra0JDV3E0d1NiajhYeWFlK3JzdW5xTitCSlAyNnEyRklQdy8xWFkzdkFt?=
+ =?utf-8?B?cjN2SlhDMG5icHpOT084NjVrUFpoSGRQekZtTWgydm5ocHF6b2NRV3pTaFd0?=
+ =?utf-8?B?cFBlYWxmcERQNURKRmdWTTVoODZjaDNpREo0RU5QbnJPMWJuaXcwRzJTU1ZT?=
+ =?utf-8?B?WktGL0pYblR5R1BBQ2dXS2IxS2k1emtBaTlDZDA4YUNobHdJVnhjWFVVdHhM?=
+ =?utf-8?B?UExldUZtc1dlQXI0YWFtQjRWYldaVjZtZFNtZ2trakxDd3dNQ2s0aVlLZ1JY?=
+ =?utf-8?B?K09uWFFDQjhETi96bkhmcU5sSktzcWx0R3c3NWFRenBtUEhGUXEyTTFKbnFX?=
+ =?utf-8?B?RzU1ZG9FNXpqN2RKM2R4eCtMUFgzdG5takFoK080ekdFY05MTFdydWYyTnpF?=
+ =?utf-8?B?YWdXam1zS2FoQmMxNUZOaG81cnpyOG9mK2NnWGpRdW8velFWZkR5OGluUUtZ?=
+ =?utf-8?B?blNmRkdYY0lxUzhtVlFjL0xGaS9pSm84VG1XNzBtQ1k2THg4VGJVRkV3d3hQ?=
+ =?utf-8?B?N0FyeDNvdTcyUGJKRVp6VE5MYVcvenYvVGZOakNNdXpSR0pZSDBQYXNpZjJQ?=
+ =?utf-8?B?NlBoQm9zaTROSElqM0hzNVVDK0dRZW1mcWtYeHlKYjNwQmJOVmdXMytyVTI0?=
+ =?utf-8?B?K2pML2o0dTRSdU5TSXNpQllYQ2lZLzBLcWJBYzcyMSt0RlBXWWUxc21ZdUh5?=
+ =?utf-8?B?cXlucFJ5MDkremlQZW1PUFdLZnFvZ2ZLalkvU2tXTG5DNmZhSDBxR2xWSWJY?=
+ =?utf-8?B?VVZGa0JQQWFZNDIvSDF2TTBJd25OT2lIZnpiaXhVczNqOTRyclovZ3ZQRk5W?=
+ =?utf-8?B?R1doNVNuZFJKMVZ4cXc4UDJnaUtqNFIzVFJZYmZwaThtTVJxNmNUZTZhMVpx?=
+ =?utf-8?B?NU0zRm9ZT0FRYVFoVVhvRHJwQURBPT0=?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -105,105 +155,104 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209165237.2178-1-bsloane_git@owlcyberdefense.com>
-In-Reply-To: <20261209165237.2178-1-bsloane_git@owlcyberdefense.com>
-From: Stephen Smalley <stephen.smalley.work@gmail.com>
-Date: Wed, 9 Dec 2026 14:02:17 -0500
-X-Gm-Features: Aa3M54p6TvOmgm7tXaXbJ8dLqdsRT-1mGOCrKM8i1ip7rec8vV8HiUcBGbtJ9ds
-Message-ID: <CAEjxPJ6to7jnaWZcVBRHsc7JMXgQznoVrfopQKCPtzuP920okw@mail.gmail.com>
-Subject: Re: [PATCH v2] libselinux: Allow unknown permissions in permissive mode
-To: bsloane_git@owlcyberdefense.com
-Cc: selinux@vger.kernel.org, Brandon Sloane <bsloane@owlcyberdefense.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-OriginatorOrg: owlcyberdefense.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: SA1P110MB1661.NAMP110.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-Network-Message-Id: dcbe36d0-838d-4699-5258-08df562fdbc1
+X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 20:06:05.9912
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 0c7a5d8a-53f7-44d2-b6c9-63bab40ba995
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN0P110MB2018
 
-On Wed, Dec 9, 2026 at 12:00=E2=80=AFPM <bsloane_git@owlcyberdefense.com> w=
-rote:
->
-> From: Brandon Sloane <bsloane@owlcyberdefense.com>
->
-> In selinux_check_access, we first check security_deny_unknown, and allow
-> unknown permissions if that is not set. If the permission is known, we
-> proceed to invoke avc_has_perm, which handles permissive mode.
->
-> The above leaves a gap when security_deny_unknown is set and the system
-> is in permissive mode. Under such a configuration, selinux_check_access
-> would fail on unknown permissions prior to invoking avc_has_perm. This
-> commit updates that behaviour so that selinux_check_access treats
-> security_deny_unknown as unset when in permissive mode.
->
-> This new behaviour is consistent with the Linux kernel's behaviour,
-> which allows access in permissive mode for unknown permissions, even
-> when deny_unknown is set.
->
-> Signed-off-by: Brandon Sloane <bsloane@owlcyberdefense.com>
-
-Unfortunately, this collided with a patch that was just merged so you
-will need to re-base, but see the feedback below.
-
-> diff --git a/libselinux/src/checkAccess.c b/libselinux/src/checkAccess.c
-> index 3cdd2413..9894a193 100644
-> --- a/libselinux/src/checkAccess.c
-> +++ b/libselinux/src/checkAccess.c
-> @@ -1,9 +1,11 @@
->  /*-*- Mode: C; c-basic-offset: 8; indent-tabs-mode: nil -*-*/
->  #include <unistd.h>
->  #include <sys/types.h>
-> +#include <stdbool.h>
->  #include <stdlib.h>
->  #include <errno.h>
->  #include "selinux_internal.h"
-> +#include "avc_internal.h"
-
-This is already included two lines later.
-
->  #include <selinux/avc.h>
->  #include "avc_internal.h"
->
-> @@ -47,11 +50,13 @@ int selinux_check_access(const char *scon, const char=
- *tcon, const char *class,
->
->         (void)selinux_status_updated();
->
-> +       allow_unknown =3D !selinux_status_deny_unknown() || !avc_enforcin=
-g;
-> +
-
-selinux_status_deny_unknown() calls security_deny_unknown() on the
-fallback path (if we fail to map the selinux status page), so that
-would impose the cost on every selinux_check_access() call. Better to
-defer it until we know we need it. Note that security_deny_unknown()
-can also fail if we hit the fd limit, and avc_enforcing might not have
-been updated yet since the first selinux_status_updated() adopts the
-current sequence number without processing the change. Consider
-instead computing it on the error paths with something like:
-      allow_unknown =3D security_deny_unknown() =3D=3D 0 ||
-                                   (avc_setenforce ? !avc_enforcing :
-                                     selinux_status_getenforce() =3D=3D 0)?
-
->         sclass =3D string_to_security_class(class);
->         if (sclass =3D=3D 0) {
->                 rc =3D errno;
->                 avc_log(SELINUX_ERROR, "Unknown class %s", class);
-> -               if (security_deny_unknown() =3D=3D 0)
-> +               if (allow_unknown)
->                         return 0;
-
-This changes behavior in the case where the lookup fails due to
-hitting the fd limit rather than being unknown; before, the
-security_deny_unknown() call would then fail for the same reason and
-we'd return an error rather than allowing it blindly. Better to leave
-the security_deny_unknown() check here at least until we resolve that
-more broadly; we don't need to optimize this code path.
-
-> @@ -62,7 +67,7 @@ int selinux_check_access(const char *scon, const char *=
-tcon, const char *class,
->                 rc =3D errno;
->                 avc_log(SELINUX_ERROR, "Unknown permission %s for class %=
-s",
->                         perm, class);
-> -               if (security_deny_unknown() =3D=3D 0)
-> +               if (allow_unknown)
->                         return 0;
-
-Same concern here.
+DQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogU3RlcGhlbiBTbWFsbGV5
+IDxzdGVwaGVuLnNtYWxsZXkud29ya0BnbWFpbC5jb20+DQo+IFNlbnQ6IFdlZG5lc2RheSwgRGVj
+ZW1iZXIgOSwgMjAyNiAyOjAyIFBNDQo+IFRvOiBPV0wgUGF0Y2ggU3VibWlzc2lvbiAtIEJyYW5k
+b24gU2xvYW5lDQo+IDxic2xvYW5lX2dpdEBvd2xjeWJlcmRlZmVuc2UuY29tPg0KPiBDYzogc2Vs
+aW51eEB2Z2VyLmtlcm5lbC5vcmc7IFNsb2FuZSwgQnJhbmRvbg0KPiA8YnNsb2FuZUBvd2xjeWJl
+cmRlZmVuc2UuY29tPg0KPiBTdWJqZWN0OiBSZTogW1BBVENIIHYyXSBsaWJzZWxpbnV4OiBBbGxv
+dyB1bmtub3duIHBlcm1pc3Npb25zIGluIHBlcm1pc3NpdmUNCj4gbW9kZQ0KPiANCj4gT24gV2Vk
+LCBEZWMgOSwgMjAyNiBhdCAxMjowMOKAr1BNIDxic2xvYW5lX2dpdEBvd2xjeWJlcmRlZmVuc2Uu
+Y29tPg0KPiB3cm90ZToNCj4gPg0KPiA+IEZyb206IEJyYW5kb24gU2xvYW5lIDxic2xvYW5lQG93
+bGN5YmVyZGVmZW5zZS5jb20+DQo+ID4NCj4gPiBJbiBzZWxpbnV4X2NoZWNrX2FjY2Vzcywgd2Ug
+Zmlyc3QgY2hlY2sgc2VjdXJpdHlfZGVueV91bmtub3duLCBhbmQNCj4gPiBhbGxvdyB1bmtub3du
+IHBlcm1pc3Npb25zIGlmIHRoYXQgaXMgbm90IHNldC4gSWYgdGhlIHBlcm1pc3Npb24gaXMNCj4g
+PiBrbm93biwgd2UgcHJvY2VlZCB0byBpbnZva2UgYXZjX2hhc19wZXJtLCB3aGljaCBoYW5kbGVz
+IHBlcm1pc3NpdmUNCj4gbW9kZS4NCj4gPg0KPiA+IFRoZSBhYm92ZSBsZWF2ZXMgYSBnYXAgd2hl
+biBzZWN1cml0eV9kZW55X3Vua25vd24gaXMgc2V0IGFuZCB0aGUNCj4gPiBzeXN0ZW0gaXMgaW4g
+cGVybWlzc2l2ZSBtb2RlLiBVbmRlciBzdWNoIGEgY29uZmlndXJhdGlvbiwNCj4gPiBzZWxpbnV4
+X2NoZWNrX2FjY2VzcyB3b3VsZCBmYWlsIG9uIHVua25vd24gcGVybWlzc2lvbnMgcHJpb3IgdG8N
+Cj4gPiBpbnZva2luZyBhdmNfaGFzX3Blcm0uIFRoaXMgY29tbWl0IHVwZGF0ZXMgdGhhdCBiZWhh
+dmlvdXIgc28gdGhhdA0KPiA+IHNlbGludXhfY2hlY2tfYWNjZXNzIHRyZWF0cyBzZWN1cml0eV9k
+ZW55X3Vua25vd24gYXMgdW5zZXQgd2hlbiBpbg0KPiBwZXJtaXNzaXZlIG1vZGUuDQo+ID4NCj4g
+PiBUaGlzIG5ldyBiZWhhdmlvdXIgaXMgY29uc2lzdGVudCB3aXRoIHRoZSBMaW51eCBrZXJuZWwn
+cyBiZWhhdmlvdXIsDQo+ID4gd2hpY2ggYWxsb3dzIGFjY2VzcyBpbiBwZXJtaXNzaXZlIG1vZGUg
+Zm9yIHVua25vd24gcGVybWlzc2lvbnMsIGV2ZW4NCj4gPiB3aGVuIGRlbnlfdW5rbm93biBpcyBz
+ZXQuDQo+ID4NCj4gPiBTaWduZWQtb2ZmLWJ5OiBCcmFuZG9uIFNsb2FuZSA8YnNsb2FuZUBvd2xj
+eWJlcmRlZmVuc2UuY29tPg0KPiANCj4gVW5mb3J0dW5hdGVseSwgdGhpcyBjb2xsaWRlZCB3aXRo
+IGEgcGF0Y2ggdGhhdCB3YXMganVzdCBtZXJnZWQgc28geW91IHdpbGwgbmVlZA0KPiB0byByZS1i
+YXNlLCBidXQgc2VlIHRoZSBmZWVkYmFjayBiZWxvdy4NCj4gDQo+ID4gZGlmZiAtLWdpdCBhL2xp
+YnNlbGludXgvc3JjL2NoZWNrQWNjZXNzLmMNCj4gPiBiL2xpYnNlbGludXgvc3JjL2NoZWNrQWNj
+ZXNzLmMgaW5kZXggM2NkZDI0MTMuLjk4OTRhMTkzIDEwMDY0NA0KPiA+IC0tLSBhL2xpYnNlbGlu
+dXgvc3JjL2NoZWNrQWNjZXNzLmMNCj4gPiArKysgYi9saWJzZWxpbnV4L3NyYy9jaGVja0FjY2Vz
+cy5jDQo+ID4gQEAgLTEsOSArMSwxMSBAQA0KPiA+ICAvKi0qLSBNb2RlOiBDOyBjLWJhc2ljLW9m
+ZnNldDogODsgaW5kZW50LXRhYnMtbW9kZTogbmlsIC0qLSovDQo+ID4gI2luY2x1ZGUgPHVuaXN0
+ZC5oPiAgI2luY2x1ZGUgPHN5cy90eXBlcy5oPg0KPiA+ICsjaW5jbHVkZSA8c3RkYm9vbC5oPg0K
+PiA+ICAjaW5jbHVkZSA8c3RkbGliLmg+DQo+ID4gICNpbmNsdWRlIDxlcnJuby5oPg0KPiA+ICAj
+aW5jbHVkZSAic2VsaW51eF9pbnRlcm5hbC5oIg0KPiA+ICsjaW5jbHVkZSAiYXZjX2ludGVybmFs
+LmgiDQo+IA0KPiBUaGlzIGlzIGFscmVhZHkgaW5jbHVkZWQgdHdvIGxpbmVzIGxhdGVyLg0KPiAN
+Cj4gPiAgI2luY2x1ZGUgPHNlbGludXgvYXZjLmg+DQo+ID4gICNpbmNsdWRlICJhdmNfaW50ZXJu
+YWwuaCINCj4gPg0KPiA+IEBAIC00NywxMSArNTAsMTMgQEAgaW50IHNlbGludXhfY2hlY2tfYWNj
+ZXNzKGNvbnN0IGNoYXIgKnNjb24sIGNvbnN0DQo+ID4gY2hhciAqdGNvbiwgY29uc3QgY2hhciAq
+Y2xhc3MsDQo+ID4NCj4gPiAgICAgICAgICh2b2lkKXNlbGludXhfc3RhdHVzX3VwZGF0ZWQoKTsN
+Cj4gPg0KPiA+ICsgICAgICAgYWxsb3dfdW5rbm93biA9ICFzZWxpbnV4X3N0YXR1c19kZW55X3Vu
+a25vd24oKSB8fA0KPiA+ICsgIWF2Y19lbmZvcmNpbmc7DQo+ID4gKw0KPiANCj4gc2VsaW51eF9z
+dGF0dXNfZGVueV91bmtub3duKCkgY2FsbHMgc2VjdXJpdHlfZGVueV91bmtub3duKCkgb24gdGhl
+DQo+IGZhbGxiYWNrIHBhdGggKGlmIHdlIGZhaWwgdG8gbWFwIHRoZSBzZWxpbnV4IHN0YXR1cyBw
+YWdlKSwgc28gdGhhdCB3b3VsZCBpbXBvc2UNCj4gdGhlIGNvc3Qgb24gZXZlcnkgc2VsaW51eF9j
+aGVja19hY2Nlc3MoKSBjYWxsLiBCZXR0ZXIgdG8gZGVmZXIgaXQgdW50aWwgd2Uga25vdw0KPiB3
+ZSBuZWVkIGl0LiBOb3RlIHRoYXQgc2VjdXJpdHlfZGVueV91bmtub3duKCkgY2FuIGFsc28gZmFp
+bCBpZiB3ZSBoaXQgdGhlIGZkDQo+IGxpbWl0LCBhbmQgYXZjX2VuZm9yY2luZyBtaWdodCBub3Qg
+aGF2ZSBiZWVuIHVwZGF0ZWQgeWV0IHNpbmNlIHRoZSBmaXJzdA0KPiBzZWxpbnV4X3N0YXR1c191
+cGRhdGVkKCkgYWRvcHRzIHRoZSBjdXJyZW50IHNlcXVlbmNlIG51bWJlciB3aXRob3V0DQo+IHBy
+b2Nlc3NpbmcgdGhlIGNoYW5nZS4gQ29uc2lkZXIgaW5zdGVhZCBjb21wdXRpbmcgaXQgb24gdGhl
+IGVycm9yIHBhdGhzIHdpdGgNCj4gc29tZXRoaW5nIGxpa2U6DQo+ICAgICAgIGFsbG93X3Vua25v
+d24gPSBzZWN1cml0eV9kZW55X3Vua25vd24oKSA9PSAwIHx8DQo+ICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgKGF2Y19zZXRlbmZvcmNlID8gIWF2Y19lbmZvcmNpbmcgOg0KPiAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgc2VsaW51eF9zdGF0dXNfZ2V0ZW5m
+b3JjZSgpID09IDApPw0KPiANCj4gPiAgICAgICAgIHNjbGFzcyA9IHN0cmluZ190b19zZWN1cml0
+eV9jbGFzcyhjbGFzcyk7DQo+ID4gICAgICAgICBpZiAoc2NsYXNzID09IDApIHsNCj4gPiAgICAg
+ICAgICAgICAgICAgcmMgPSBlcnJubzsNCj4gPiAgICAgICAgICAgICAgICAgYXZjX2xvZyhTRUxJ
+TlVYX0VSUk9SLCAiVW5rbm93biBjbGFzcyAlcyIsIGNsYXNzKTsNCj4gPiAtICAgICAgICAgICAg
+ICAgaWYgKHNlY3VyaXR5X2RlbnlfdW5rbm93bigpID09IDApDQo+ID4gKyAgICAgICAgICAgICAg
+IGlmIChhbGxvd191bmtub3duKQ0KPiA+ICAgICAgICAgICAgICAgICAgICAgICAgIHJldHVybiAw
+Ow0KPiANCj4gVGhpcyBjaGFuZ2VzIGJlaGF2aW9yIGluIHRoZSBjYXNlIHdoZXJlIHRoZSBsb29r
+dXAgZmFpbHMgZHVlIHRvIGhpdHRpbmcgdGhlIGZkDQo+IGxpbWl0IHJhdGhlciB0aGFuIGJlaW5n
+IHVua25vd247IGJlZm9yZSwgdGhlDQo+IHNlY3VyaXR5X2RlbnlfdW5rbm93bigpIGNhbGwgd291
+bGQgdGhlbiBmYWlsIGZvciB0aGUgc2FtZSByZWFzb24gYW5kIHdlJ2QNCj4gcmV0dXJuIGFuIGVy
+cm9yIHJhdGhlciB0aGFuIGFsbG93aW5nIGl0IGJsaW5kbHkuIEJldHRlciB0byBsZWF2ZSB0aGUN
+Cj4gc2VjdXJpdHlfZGVueV91bmtub3duKCkgY2hlY2sgaGVyZSBhdCBsZWFzdCB1bnRpbCB3ZSBy
+ZXNvbHZlIHRoYXQgbW9yZQ0KPiBicm9hZGx5OyB3ZSBkb24ndCBuZWVkIHRvIG9wdGltaXplIHRo
+aXMgY29kZSBwYXRoLg0KPiANCg0KTGVhdmluZyB0aGlzIGFzIGp1c3Qgc2VjdXJpdHlfZGVueV91
+bmtub3duKCkgbGVhdmUgYmVoaW5kIHRoZSBvcmlnaW5hbCBpc3N1ZSB0aGF0IHBlcm1pc3NpdmUg
+bW9kZSBpcyBub3QgcmVzcGVjdGVkLiBXaGF0IGlmIHdlIHdlcmUgdG8gZG8gc29tZXRoaW5nIGxp
+a2U6DQoNCnN0YXRpYyBpbnQgZGVueV91bmtub3duX3dpdGhfcGVybWlzc2l2ZSh2b2lkKQ0Kew0K
+CWludCByYyA9IHNlY3VyaXR5X2RlbnlfdW5rbm93bigpOw0KCWlmIChyYyA8PSAwKQ0KCQlyZXR1
+cm4gcmM7DQoJaWYgKGF2Y19zZXRlbmZvcmNlKQ0KCQlyZXR1cm4gYXZjX2VuZm9yY2luZzsNCgly
+ZXR1cm4gc2VsaW51eF9zdGF0dXNfZ2V0ZW5mb3JjZSgpOw0KfQ0KDQpUaGVuIGludm9rZSB0aGlz
+IGluc3RlYWQgb2Ygc2VjdXJpdHlfZGVueV91bmtub3duKCkuIEkgdGhpbmsgdGhpcyBwcmVzZXJ2
+ZXMgdGhlIG9yaWdpbmFsIGJlaGF2aW9yIGluIHRoZSBjYXNlIG9mIGVycm9ycy4NCg0KTG9va2lu
+ZyBhdCB0aGUgc3Vycm91bmRpbmcgY29kZSB0aG91Z2gsIGl0IGxvb2tzIGxpa2UgZXhpc3Rpbmcg
+YmVoYXZpb3VyIHdvdWxkIGJlIHRvIG92ZXJ3cml0ZSBhbnkgY2hhbmdlIHNlY3VyaXR5X2VueV91
+bmtub3duKCkgd3JvdGUgdG8gZXJybm8sIHNvIHRoZSBjYXNlIHdoZXJlIGRlbnlfdW5rbm93biBh
+bmQgZW5mb3JjaW5nIGlzIHNldCB3b3VsZCBiZSBpbmRpc3Rpbmd1aXNoYWJsZSBmcm9tIHRoZSBj
+YXNlIHdoZXJlIHRoZXJlIHdhcyBhbiBlcnJvciBsb29raW5nIHVwIG9uZSBvZiB0aGVtLiBUaGF0
+IGlzIHRoZSBleGlzdGluZyBiZWhhdmlvdXIsIGJ1dCBJJ20gbm90IHN1cmUgaXQgaXMgd2hhdCB3
+ZSB3YW50Lg0KDQo+ID4gQEAgLTYyLDcgKzY3LDcgQEAgaW50IHNlbGludXhfY2hlY2tfYWNjZXNz
+KGNvbnN0IGNoYXIgKnNjb24sIGNvbnN0IGNoYXINCj4gKnRjb24sIGNvbnN0IGNoYXIgKmNsYXNz
+LA0KPiA+ICAgICAgICAgICAgICAgICByYyA9IGVycm5vOw0KPiA+ICAgICAgICAgICAgICAgICBh
+dmNfbG9nKFNFTElOVVhfRVJST1IsICJVbmtub3duIHBlcm1pc3Npb24gJXMgZm9yIGNsYXNzICVz
+IiwNCj4gPiAgICAgICAgICAgICAgICAgICAgICAgICBwZXJtLCBjbGFzcyk7DQo+ID4gLSAgICAg
+ICAgICAgICAgIGlmIChzZWN1cml0eV9kZW55X3Vua25vd24oKSA9PSAwKQ0KPiA+ICsgICAgICAg
+ICAgICAgICBpZiAoYWxsb3dfdW5rbm93bikNCj4gPiAgICAgICAgICAgICAgICAgICAgICAgICBy
+ZXR1cm4gMDsNCj4gDQo+IFNhbWUgY29uY2VybiBoZXJlLg0K
