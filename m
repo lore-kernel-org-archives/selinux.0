@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796826388;
-	b=JGRkSiLwd+Ipj/9IsR8P78R20Y/u6uws00/Zzeopg1G+9NS7u/D5HZyHH7b63LcQyXQ7
-	 ExXrov+BULS/B5jgN3gzKYtjZ6CHLCA8uz3fCXrv5JK0TMMGkv1Q4O9ntJshiMoUCu99a
-	 aASHlaSUABExeZT44u0LQRynZNfvQeizDKpUUEJTsAx4H32cP6RL5f+2NZ/502qPFRXL6
-	 AEGrF59C/0tcXjq8hh1WgZAiIKjcpLfdiUXYAcHCSz898nBY1++b8w55GgGKowx/bcHz0
-	 6MNfzoMUcuh13KTNjNoe4lo2l19rHQIu4mddDYyqIsdlgEJqeX48UK8V/HljHXsGxSg==
+	t=1796826389;
+	b=mfY0OP/n69/tpSnsM0SZ8suf90dTwToPkSw9IUOFHpci6DY6dwXXwQ9wx3iGR+t31tow
+	 re8RBd+SDFX6Or5D5zAY+nhukdKiQLKUgWDx6I/Am6HAFDvRemGvBeqr7a79WevPpgenJ
+	 s5ThYGuPtMX+sCj1yl1veSpfg4x+M1veESVYQ/vISm7FlsVZGp+rZ0CVUsFtOzzc75zCm
+	 7I7cmvcWRdJG2L2iIUgDygVVTTTes99U3Jrg6/woVD3qj7W2/6k6GTvmkpdjAL2zmF1+8
+	 ZJvwmhumIqlPwDalPJgI6sRuadoPY2khyxzMjzQ0eNA6D5M7oX1/UUZoVhtRAcu2+Ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826388;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826389;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=54Lyh9mXa8mwl1jjKD4womF2Ql51ndHvWMHDOGrZg0U=;
-	b=ZDASdsjqwwze9NSGt8Sc8k/kGFUcCQNK/n9DV27uJUKB0FQ0lnDOuxT6MVllukK94uJK
-	 kXUVrBMNeMO+YM+uYQMa0a2XTYi6VEHrxouxVyT2xBJfvxA4WG7iSBzpZ2YDoWlude7eR
-	 cCK1QQW5ln+ck3mJUQej6N5y+eLa4pYik3hKc0IuO/Zql8BY/aXvK0Bt+OF7byhU18G6h
-	 YKO2tKbola85T/tKJ8j9niodSgq5/we8Ne74peyj7aRgGPtniG36nth6+gBBywwjb1wTF
-	 3kcc7/hDb6H8oG+Lq1QkiC8tpYoGoRrjCD0A5m9CgGGybg2qZ1VclrP6M4xPrn3800Q==
+	bh=pOQxsrsZ5cHFV+PoRS3djRZg/CyU0GlNPzG3WDukZk8=;
+	b=R8JflQewva1Mw55rN3MlCCjy3REreCrrNnxdJx121rWkxltGtucsRfm70UmeSK3uIJD0
+	 AsrUz9h8W63kZb3Xd24L+8d0qOaIdzpZJfrSzGxbedac+BqesIp4+e/lCWWpaPQ/kJ2Yi
+	 QdNc6GITHud/4nhezK4QMy5VUT3UrrI7S7bl+0jwtYJmkYlUupkFLUuOgzE8KuxK/fMtO
+	 syHVg4elIrvo/ifw6w/jMIFatCTEdOrmvjX+249Vr0ps9lPSJJwy7gwcc/a+46InLiuBp
+	 tHIbbHKgapI+Leu+VJ/HfXDTZjToXlyF0BNflMfdy5fTkeS4q+yOnEEtGcp0B9Y75gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MxGVxTkr;
-	arc=none smtp.remote-ip=209.85.219.49
-Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SVqxOst6;
+	arc=none smtp.remote-ip=209.85.222.180
+Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D5F9606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0B24606A335
 	for <selinux@vger.kernel.org>; Wed,  9 Dec 2026 14:26:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D5F9606A32F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0B24606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MxGVxTkr
-Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-9213eb1f3a7so10583546d6.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SVqxOst6
+Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-949664ee41cso124401685a.3
         for <selinux@vger.kernel.org>; Wed, 09 Dec 2026 06:26:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796826387; x=1797431187; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796826388; x=1797431188; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=54Lyh9mXa8mwl1jjKD4womF2Ql51ndHvWMHDOGrZg0U=;
-        b=MxGVxTkrhwAu8+qIJigT60wIm73uMpUoLANOv4Pg7vKiI+0YcuOl19nDMhP9mbBgx2
-         IvvEDa+W5frr9Gyf006ntagvz6lXi/exlub3WWfaDmksxvjaj8pFk/mIEkdMu9/UjjCA
-         MsBgb5VdDwK+YNt7lKAFTYe19SRUlVJmpFLIkZRMeYFr3RoluuCyocR87acGJXLZ/V1M
-         QXkxZtCorxV1u6MpN2nP5uuIhr+KziIu0qsyTdBCSYweEK2+hMDX8Y0umaeVGUKHmOFU
-         DoHJheSOhbFQZQt3BBdXtUO6wo/Q4tenv9wOIqUu3o2Pb8dFRg1E2Wy4F3S/+3epnFmr
-         46Dw==
+        bh=pOQxsrsZ5cHFV+PoRS3djRZg/CyU0GlNPzG3WDukZk8=;
+        b=SVqxOst69WM0cw2DWccVqioGXfr5Q2r/we/d55hogwSCd0UWPG1yC0VCg8f+dfV2NG
+         wJ6sslBPOKfZr5q0eznBJw32NeyvTOdXoBJrk655a3wulwE2/VfCa6bDVveqy0YyaHOz
+         d5hn5vcirXcoYhrgpyDdXCrT61zb9Tkx0t0hfB76m+QUe04wU8p1PotC/GnLjFzE4pHI
+         Vd54c+yEaoXSoN2UodmMJH+b4SJxbIUiAqnsCXx84JPTmqYEvtFoij4+1H7N3UrFeuOU
+         53jUEy19FftYJOffZqwlHBOfE8B8SkzRdWoEzHuWoiv5tceMLeLTnC8WJ9gQJyEowKWP
+         iYBA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796826387; x=1797431187;
+        d=1e100.net; s=20260707; t=1796826388; x=1797431188;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=54Lyh9mXa8mwl1jjKD4womF2Ql51ndHvWMHDOGrZg0U=;
-        b=dx7M68t7Q9Shy71g8T2y1dwmnC4PiuCgi5MTp3VmB7xKDHHPjE4403K8SqHvzs8WcC
-         bw3ALWLRbzqJ5XH20L+rxfOk8V3t38BSjG0l5YgDf2eKLZtS6sUptS1EhWANI31eUxs2
-         pi0/0QDSvjKNGeMmlvR4Lplu5Um30ADrXXaXRwGKn1wSAriAvZJKEipUUC7Q4/8FEHYV
-         2XG70mQNHvzu8UMx4cHBaY+CMxTc0rCdLAfHWnoQYDOsz33prpMI+6B8DTD1WTRMns+b
-         Slh/6KlgAdBlLYlk74ibSHZycjX/zazYrFz+2b7kxELs4NCwYgrLaSG3sV2FQqJ1cRAp
-         hsQg==
-X-Gm-Message-State: APuU4Z9QJTL0BSlAK9QMx2tYxt5Zluq9KN0as0uUrubzxE4Lm74M9tG4
-	0D8+c7x2JVG183sIexeD+DRfdnAITzToTOjNX2Rbk9At3UyOlwr/8+Wu+K/GqsIi
-X-Gm-Gg: AZFdTZcWmnxhHVW0RzVKDm1tU1KjRv748ByBkmVstXU45RUGO9CsZ/6IqWamXhVZpIU
-	KXoH/nWW0haQHbtRvRo0YUrij2CU9EeXpO6LK9HF09jiOiRVVivjrVU37br4ijstavvJOnr0KXa
-	RQC8BUFeVKNlmv+iQq0HMjhRNWTL79nUPNCOi4IiTF/li2ACqFrFdyQjYa2gpO/HseZEB2zfh5i
-	E9Zm4IJZHPSITx3UmuRMeLpkWx1P+pLZQZACXfd+itq4aWlAOsNTGgz8reijlBb4x11y3csn+u/
-	fC+UuIyLhvuEDOiO5vGMpflY5DELOjWKuyBwSbHNKvalmVjHZ9oneHCygbfJnWsPj24no9N2ntY
-	UqtBsnxzgG1upgYMx1GMcZg6c9EtZD8kHZQMFOQYQ5vpUnhU7p/EpImLzYYDlbPUVdnUR4oRas9
-	BPhi5yUD5t/7KAePAIegHQ0nCmBM5XO1af75NizofXSFXX9+RgxciotMewU71LE2mcs1PM7wG2X
-	vl3o336nv5NjAk5RwkcYAbSYq2PZXAOwcnjOAVPl/5sHAVJmEMvt4fNyVLVZIH4nEpSftGAK8na
-	oDx6g2KOsedSOUL8W9VRh+5+vw1gn1LrkV/tIsav1ToQH7Ja0KJuSf2OtNBP+6oPxXXMQCfiHUd
-	0o187YoY/V3SD/i3iGs5gNkwC0IWlTog3oCCX2gpECCMPq6zIUZ1W7f11JeSglZBvXM+tCrf3ei
-	eIJ7gM4tV40KSXTW83C6x4VXO03q5qCu3iCq1MAvhY0NOHcQ==
-X-Received: by 2002:a05:620a:4710:b0:949:3ec9:9d6 with SMTP id af79cd13be357-94ac2f446bbmr536903285a.43.1796826387194;
+        bh=pOQxsrsZ5cHFV+PoRS3djRZg/CyU0GlNPzG3WDukZk8=;
+        b=s5oi0JxUbU5h0g5ShVJ8cIBFK1igA37y3rvayvoDZzPJr+BHOdu0EY3Dx1kKW4rhm4
+         REm7hNuajc8lMUlsXd/bwkrKMHrGsFzoY6gXC8r6FlsdaejyKjJ4/lauklaqnibWKNKQ
+         kCF8Nq4tn9ntbgDuNqhGfmiU89e3T3x48ZaISSVbZBpuRxCvZpU5zo1QZalQHrAfeh76
+         yJOjpMGGL8BM4nbDiavspS4ssOHL2iSMEqK8tT/EL6N2NA/bVXEqPq6yoHGqTAGMn/1x
+         Rb+Ksa/JizdyqHuJwn8tfwWst8RMWtMkhCOAno+EXXpcXf5yqxR7bO0yYCbqwQQTEdQ/
+         T8Ow==
+X-Gm-Message-State: APuU4Z/KEphd5JW1Z8vrgiWelGjW4GqXTEbq81ReQ9+mGRMjR/VC6lNl
+	W7qp0mmgUQjcXucc0B/9TkLr0yYiFmnOA0ZvkyQT7X70umiAAHI8ePCyclWFNkjR
+X-Gm-Gg: AZFdTZfD7JVWgxrpT8iaS9bUyTJWWl86a4IdFO0VNUsJofysMOr+DWxfYxuAjfOog6d
+	YqVxTPlwD/danzWFrCeRXuv3P8XGZgYwQtq24zAEfI0hCt50B0n8WXr34JZaZ5zEeRGmhlNO5Lf
+	LqIb1ISscUW+SxMa/IIG8Mc7TJghClI+xgBEMM3hvQoE1QPV/g5KOMT4+RwE9vj67xIiud88e3y
+	zOSEZepmsy3TbFd5wh5efJBM3a1Ipo2fEdS3TvAxtvJyhHnjalakxP9VOKn5f9KcGgZ4CqLZuWM
+	mV/aLJ/e6CLliICliD4LcJCp4X6+AuQ/CmyxdfSHF4+/Zt3TXY7djK+BlNVI/aJRuRo5Uij3BEh
+	ndGnDFwP6HnT9adhocn6XD7tzcGh5C1jktotakV42W69rjeflVOHIBoDSYKS2G0trry0Scv+hiq
+	UHQwDj7ISglZIlswT8TQsmO5a36ypV+XagadAfTxNwA65hW0BkGNIwTHbuiAv88UCyLyvvZe0X2
+	xehquCjvVMTe3uRD57Ow1j4QNz+EMz+UllF30kB8urEBTWpWUgmE5bYN9shpn3BNer2qHWzxJGK
+	K9moUYbxIRHXbWmPxQ011hSkhsZidnA36EwRoXq9jqPT3L6jmm+O/aTflA4z/bB7guchQpjBEiu
+	lbKdI3bBpGkLz55wBnl+lkaaP+wbHN80cDzgYtjITQELHdGedmASXgpgaHp4KK9878O5eL2TTrZ
+	T4Zl8SkyGDRk87O1MLsnaemcE+hqI9dpE7SpGqHiGpDsdgK7w=
+X-Received: by 2002:a05:620a:4446:b0:949:81fb:c7d7 with SMTP id af79cd13be357-94ac2e8fee3mr476230385a.83.1796826387759;
         Wed, 09 Dec 2026 06:26:27 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac44289eesm189947085a.20.2026.12.09.06.26.26
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac44289eesm189947085a.20.2026.12.09.06.26.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:26:26 -0800 (PST)
+        Wed, 09 Dec 2026 06:26:27 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cahu@suse.de,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 02/13] restorecond: install a libselinux log callback that escapes control characters in messages written to stderr
-Date: Wed,  9 Dec 2026 09:26:00 -0500
-Message-ID: <20261209142611.127630-2-stephen.smalley.work@gmail.com>
+Subject: [PATCH 03/13] libselinux: load customizable_types before the restorecon walk and fail the relabel instead of resetting the label when the list cannot be read
+Date: Wed,  9 Dec 2026 09:26:01 -0500
+Message-ID: <20261209142611.127630-3-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261209142611.127630-1-stephen.smalley.work@gmail.com>
 References: <20261209142611.127630-1-stephen.smalley.work@gmail.com>
@@ -104,86 +104,143 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Reference: ANT-2026-EYRTWR7N
+Reference: ANT-2026-NYZBT40P
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- restorecond/restore.c | 54 +++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
+ libselinux/man/man3/is_context_customizable.3 |  6 ++++-
+ libselinux/src/is_customizable_type.c         | 18 +++++++++++---
+ libselinux/src/selinux_restorecon.c           | 24 +++++++++++++++++--
+ 3 files changed, 42 insertions(+), 6 deletions(-)
 
-diff --git a/restorecond/restore.c b/restorecond/restore.c
-index d46439ad..bd645c5d 100644
---- a/restorecond/restore.c
-+++ b/restorecond/restore.c
-@@ -1,8 +1,59 @@
- #include "restore.h"
-+#include <stdarg.h>
-+
-+/*
-+ * Log callback for libselinux.  Its messages name the files that appear in
-+ * the watched directories, and those names are not to be trusted.  Write
-+ * control characters as octal escapes, so that a file name cannot end the
-+ * line and start one of its own in whatever collects stderr (the journal,
-+ * when started by restorecond.service).  Tabs and the newline that ends the
-+ * message are kept.
-+ */
-+static int __attribute__((format(printf, 2, 3)))
-+log_callback(int type __attribute__((unused)), const char *fmt, ...)
-+{
-+	char *msg, *buf, *p;
-+	int len, i;
-+	size_t n;
-+	va_list ap;
-+
-+	va_start(ap, fmt);
-+	len = vasprintf(&msg, fmt, ap);
-+	va_end(ap);
-+	if (len < 0)
-+		return -1;
-+
-+	/* An escaped byte takes four bytes. */
-+	buf = calloc((size_t)len + 1, 4);
-+	if (!buf) {
-+		free(msg);
-+		return -1;
+diff --git a/libselinux/man/man3/is_context_customizable.3 b/libselinux/man/man3/is_context_customizable.3
+index 3c04f377..24810abf 100644
+--- a/libselinux/man/man3/is_context_customizable.3
++++ b/libselinux/man/man3/is_context_customizable.3
+@@ -15,7 +15,11 @@ administrators set on files, usually to allow certain domains to share the file
+ .
+ .SH "RETURN VALUE"
+ Returns 1 if security context is customizable or 0 if it is not.
+-Returns \-1 on error.
++Returns \-1 on error and sets
++.I errno
++appropriately;
++.B ENOENT
++means that the file is missing or empty, so that no type is customizable.
+ .
+ .SH "FILE"
+ .TP
+diff --git a/libselinux/src/is_customizable_type.c b/libselinux/src/is_customizable_type.c
+index b39539bd..6325e61f 100644
+--- a/libselinux/src/is_customizable_type.c
++++ b/libselinux/src/is_customizable_type.c
+@@ -10,6 +10,8 @@
+ #include "context_internal.h"
+ 
+ static char **customizable_list = NULL;
++/* errno to report while customizable_list is NULL */
++static int customizable_errno;
+ static pthread_once_t customizable_once = PTHREAD_ONCE_INIT;
+ 
+ static void customizable_init(void)
+@@ -20,11 +22,14 @@ static void customizable_init(void)
+ 	char **list = NULL;
+ 
+ 	fp = selinux_policy_fopen(selinux_customizable_types_path(), "re");
+-	if (!fp)
++	if (!fp) {
++		customizable_errno = errno;
+ 		return;
 +	}
-+
-+	for (i = 0, p = buf; i < len; i++) {
-+		unsigned char c = (unsigned char)msg[i];
-+
-+		if ((c < 0x20 && c != '\t' && !(c == '\n' && i == len - 1)) ||
-+		    c == 0x7f)
-+			p += sprintf(p, "\\%03o", c);
-+		else
-+			*p++ = (char)c;
+ 
+ 	buf = malloc(selinux_page_size);
+ 	if (!buf) {
++		customizable_errno = ENOMEM;
+ 		fclose(fp);
+ 		return;
+ 	}
+@@ -33,6 +38,7 @@ static void customizable_init(void)
+ 	}
+ 
+ 	if (fseek(fp, 0L, SEEK_SET) == -1) {
++		customizable_errno = errno;
+ 		free(buf);
+ 		fclose(fp);
+ 		return;
+@@ -61,8 +67,11 @@ static void customizable_init(void)
+ 	}
+ 	fclose(fp);
+ 	free(buf);
+-	if (!list)
++	if (!list) {
++		/* An empty file defines no types, like a missing one. */
++		customizable_errno = ctr ? ENOMEM : ENOENT;
+ 		return;
 +	}
-+
-+	/* A single write, so that concurrent messages do not interleave. */
-+	n = (size_t)(p - buf);
-+	if (fwrite(buf, 1, n, stderr) != n)
-+		len = -1;
-+
-+	free(buf);
-+	free(msg);
-+	return len;
-+}
+ 	customizable_list = list;
+ }
  
- void restore_init(struct restore_opts *opts)
- {
- 	int rc;
-+	union selinux_callback cb;
+@@ -73,8 +82,10 @@ int is_context_customizable(const char *scontext)
+ 	context_t c;
  
- 	struct selinux_opt selinux_opts[] = {
- 		{ SELABEL_OPT_VALIDATE, opts->selabel_opt_validate },
-@@ -10,6 +61,9 @@ void restore_init(struct restore_opts *opts)
- 		{ SELABEL_OPT_DIGEST, opts->selabel_opt_digest }
- 	};
+ 	__selinux_once(customizable_once, customizable_init);
+-	if (!customizable_list)
++	if (!customizable_list) {
++		errno = customizable_errno;
+ 		return -1;
++	}
  
-+	cb.func_log = log_callback;
-+	selinux_set_callback(SELINUX_CB_LOG, cb);
+ 	c = context_new(scontext);
+ 	if (!c)
+@@ -83,6 +94,7 @@ int is_context_customizable(const char *scontext)
+ 	type = context_type_get(c);
+ 	if (!type) {
+ 		context_free(c);
++		errno = EINVAL;
+ 		return -1;
+ 	}
+ 
+diff --git a/libselinux/src/selinux_restorecon.c b/libselinux/src/selinux_restorecon.c
+index 73f66435..0cb4c878 100644
+--- a/libselinux/src/selinux_restorecon.c
++++ b/libselinux/src/selinux_restorecon.c
+@@ -811,8 +811,20 @@ static int restorecon_sb(int fd, const char *pathname, const struct stat *sb,
+ 	}
+ 
+ 	if (curcon == NULL || strcmp(curcon, newcon) != 0) {
+-		if (!flags->set_specctx && curcon &&
+-		    (is_context_customizable(curcon) > 0)) {
++		int customizable = 0;
 +
- 	opts->hnd = selabel_open(SELABEL_CTX_FILE, selinux_opts, 3);
- 	if (!opts->hnd) {
- 		perror(opts->selabel_opt_path);
++		if (!flags->set_specctx && curcon) {
++			customizable = is_context_customizable(curcon);
++			/*
++			 * ENOENT: no customizable types are defined. Any
++			 * other error leaves the answer unknown, so do not
++			 * reset the context.
++			 */
++			if (customizable < 0 && errno != ENOENT)
++				goto err;
++		}
++
++		if (customizable > 0) {
+ 			if (flags->verbose) {
+ 				selinux_log(
+ 					SELINUX_INFO,
+@@ -1646,6 +1658,14 @@ static int selinux_restorecon_common(const char *pathname_orig,
+ 	if (!fc_sehandle)
+ 		return -1;
+ 
++	/*
++	 * Load the customizable types before the tree walk: the walk keeps
++	 * a descriptor open per directory level, so the owner of a deep
++	 * tree could otherwise make opening the list fail.
++	 */
++	if (!state.flags.set_specctx)
++		(void)is_context_customizable("");
++
+ 	/*
+ 	 * If selabel_no_digest = true then no digest has been requested by
+ 	 * an external selabel_open(3) call.
 -- 
 2.56.1
 
