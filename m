@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796826392;
-	b=mVigK9RWj5kHtc1s7YEt7jZvuntcC7+U5swe2MFZMqmn4S12H7Y+9UUYihtZKaMabSty
-	 XUg0adqZe8E50xnBCSlFhybWh4GyvaxwNXfoK0b3h9qE5zzWDiWhZ1Ngj9Q3xspJy7Fma
-	 ezr5it3HLX3PGLHHdUNxS9ZdL5C56z4cPAqezYhqULOppA606SqeLQGEex1gIoIf4pn16
-	 Z2fa1E59kaWps1lYcporqktm8orU69/Yr8wWNDBgTB1WnwnJXUGtcyJudkHVzdVdTBLTK
-	 6sgdhfWGds91vQ9DBvUxafW3Labi6YZzRXWTXAhXubBYDkyz1eBGa1AsTwenVBYzX9A==
+	t=1796826393;
+	b=nsFiDltft6H1gmwtfkEao33ibdSd/1w9OvlPx76EtTHvqtnP8EelMdw9PfU+QX7lXjgX
+	 1TUSgLP39QrG4YPSN6F+5iAR1tAKesv4M/jD+6wg2J+GB59bvJ9S7+cVVwVBdh/2NesA8
+	 fitGHEJJjtT6qOKOfkmeIbTIkGTZB/zjtLfzWgU0iWD11BIArBqHZlJk9SmQrj4HSIL3M
+	 kjwT5OXSqJ3omwRSmis6aBL8PfO8FabNYPHdxwplVpp8UvyZqlpmOibDNSorOa4Ewi5Im
+	 Hj43olA1H7MyHybkXqQJULd4djr9a93SS/QbOIT0hFGYQKBdSDBXGRqiy2nXvTjvQRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826392;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826393;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=C/JKbOP8ITxTRSoJdFPrCJZ4uATbUQCsalqtLX51RWo=;
-	b=XqVvR255gKzRLRv5XKTTXnlUmejpVQgis+tUCg8/FubS1HN5hs1a1EleLXxsWUl3Gu/g
-	 zr1ZyqII/qKQF0emOJjryMff3z2gGlrVsXppQBqatKridHDXLnib21fAf8Q9nm0XFwJzQ
-	 g5UDmLK9RTO1dq+Bcb6uXt5P75c8hC19LtcPIMR7CT0AKqna0Yn8xwadRR0R9djSkhVjc
-	 eo62FObMxDhfeESYVJSpnaLP3gJtMItjv2FSgnWNAJqd4dM8ovi+Twhi2U/SfhmppUEuX
-	 jubHIlZWIDrjQV4TRndxO9N5ybw2dAuFYprxHMhMci7UYEFDK+om2SDHulWiFIzKO5A==
+	bh=v4FyqBR57UPI0JV6HOjus49zlX+YfhtmyU2kuQ75yYQ=;
+	b=m5pqpR0D5iRkfHCPpDO5Sn636Ov5spoz8cMxEK7G0j6W8pWal1WlW50WCxDScwjs31hB
+	 1SJYdqtUGoRrZYKlaY7vq1P/uXxGH0jqNPuzFolSiQTVTIeyzlStBPZJFnmWhNhlVEj3N
+	 mpTpkfpoFbk9r+bM0yyv8P4rGKDfNHpaSfrSOKOpW2KbPgSDMtwdipiEq3H3BeaHDOBE9
+	 GNDCCbZeaYyXcEFk/S4qWdATgC08Ij41C5e5UaPK2PUwOVl4rrnDuFZvzmy7MMPQPUnox
+	 kOVayKu6odkHsemVLfcvaIyU2Wv74KdXY+czqdRAVsLEl/ZC6obeWPUgfE6lLuK1TZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="SrYZbA/H";
-	arc=none smtp.remote-ip=209.85.222.169
-Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y55wm4Ml;
+	arc=none smtp.remote-ip=209.85.222.177
+Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 718E4606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01163606A32F
 	for <selinux@vger.kernel.org>; Wed,  9 Dec 2026 14:26:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 718E4606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01163606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SrYZbA/H
-Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-94958650b09so93959785a.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y55wm4Ml
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-9495d543b91so68731985a.0
         for <selinux@vger.kernel.org>; Wed, 09 Dec 2026 06:26:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796826391; x=1797431191; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796826392; x=1797431192; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=C/JKbOP8ITxTRSoJdFPrCJZ4uATbUQCsalqtLX51RWo=;
-        b=SrYZbA/HPh5WpjR6jGBph33JE+KLxBcziilcZpvi/mqmJDf9C3vxtUi/bHQeO8jX/S
-         aQXCyGdCMQfzQMLmv1NULz68Igs4RgStqVSDxqV97RaLU4TcM5CFT0h5aBt2yFK8Vsw2
-         U7Thj0eb5P9qijPazqef3berVoqPXCO5Yr19WyaVDAL/CVoqk+MfT2CxqBn+K8KQxxI/
-         kiWjHJdN4Qpu8hBAHz5ixpuMyHra5vEwlwmFOxoDcsMcf7bDfDW63oywOLU1Qjjk+7X4
-         u+9eeYGONlymnRfo9RZSpnPVNRwUVFJhghIcSlAASV/7i61/h+Ues4+yYStge2KHZXgg
-         4LWA==
+        bh=v4FyqBR57UPI0JV6HOjus49zlX+YfhtmyU2kuQ75yYQ=;
+        b=y55wm4Mlm+plM+oAZlpUCKWVHfZfo+SYA/yOplfW4hvFip0m2zgXFgxMoS9Mf62NBC
+         O8/OhqOisTYN6xOUhsUIPOw6e/S4zDcx92KQyZEIE8LS9di+1iqt9eCH3eKkUY2LLQTY
+         Izdg+ZqN3gSJxkPmzfVrO/CiUda04YQtzgR4n/3xYcpbTcTV62UyC1TBZM2ELgDEX+TI
+         XMbAm/hYx9vscE4dQIl7yeApM+LZ913iGpJjACZohvzPjIHsc2zPAXHAQuQAhRLmV8RP
+         75Qq/pK9fFeFoVeck/F/rcPr94K6NcwTHVz1Hxw0hP+i05VC6zi+b3Hrmh6xuZ7EqPG5
+         ksyg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796826391; x=1797431191;
+        d=1e100.net; s=20260707; t=1796826392; x=1797431192;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=C/JKbOP8ITxTRSoJdFPrCJZ4uATbUQCsalqtLX51RWo=;
-        b=NGgEM2tg5oAln3zqDfYdUZH342yOFFyJlHfQnwbs1OOJ3KiOJ0DDZpJGZKU2Q8CihU
-         FtK61qOzmS4Bo5VSfAU0JqsI4o+oddm56mwGyYzh3LFDXAOXekDxyhEELj6W5UWHdr2Q
-         FNqVqFLjIt8blBnytdhQA76hEDZv20PLU6UCzgd1m1Tn6elUSTWXI/4QfO0IxAlcqEn7
-         IO9pCELiDKMPqSgSzyOdTPv7CBqehOmg3a1XDVCfloKu6S0gUfNowmPOKZ2bzpE743wm
-         PK857CFPE79T8VfGlhlsVLEcpG1mqOuepfR9q1aWXLLh8T2pvKETUY0Q2JGvtuEKfmxA
-         Wb1Q==
-X-Gm-Message-State: APuU4Z800gt+POyegKYZjhzQ5ZVX7jZdy0Q+7F22bxYuKvk6sL9LkkFL
-	bE4+D14mAES9YyljWYISrZGcpEhItrnN9a9nez1SNL5JlKcg8ACoc0LQ61D+VPRc
-X-Gm-Gg: AZFdTZdIGPY+iqfpneVUMcBY6WlEZBWmAfX2NAJiHL3U7dt5LuduZwIcBi0jPcW+ScI
-	wZcp1mSphbUMNRbXP0Mrz4TnIfjNQbZpAiQqjXo8QQt45woDcJGKwtghgXjNlUFlwv4Fn6Dxaty
-	iMdMk69CSODyZRQ86+6ROGxFG7xEOpwQwyw1Wznu28LJC5dvF4u70auGqGf31s0iOgajijp2D4R
-	KIsAX0nviA2bKMXXh9crLxOHFLnS7DyLyrQrl68OtEf4NNGBZQVPtuH9SmNy9s8RjQRyV+kktm7
-	JN/Q/brfr9fNFQu9/EhZYt9oWXkDTHY/HNuJt9XqsR85p2L+1SOW3rrRNL5pZdDA0HJYmd5Slf2
-	JE5X8MxEe69LUdPDZxMOdNz0sWGMhZxqyGvMxBjXSbtJXnUwZRvsJgZCoWcsrcsGFqWtSuXzISd
-	uo/7G5itQNfbT+n2zS4xkLPVmGlcKsu3SGqjl2Jtp5kWScoMPujmQrd7MfsiDPMT5NzQVL6+OKJ
-	GlNxQ0dBR/nzfBlWln2FuVtmWslGeS19iZSlqMq2IKPheWLJ+hcmcaqMp4/02iMnU/VUw8QPzZO
-	bqHUKzSo3ng1c0zf6bQiwdCBj9PpfumApWvbCHw7VT77/e+E2PEMw+PSNRTCvRhVYHxcbWKmgyo
-	XUVWnlRgCqmcGLeyzmVV8oM6+mYIpLwTznYN1lnoqU3iAgYAEfd12cvDWaNByUFlsNmW5z9rCUH
-	tATrVBf2x5g3b8zVpDGwUr0xF4gONlctjR7PWtJYOKXmBY6A==
-X-Received: by 2002:a05:620a:440c:b0:949:7792:1106 with SMTP id af79cd13be357-94ac2ea78a4mr459172785a.1.1796826391099;
+        bh=v4FyqBR57UPI0JV6HOjus49zlX+YfhtmyU2kuQ75yYQ=;
+        b=Dv57kEeVEk59QK4Ix6RrtNmoSScLmTrLAtIk/2EDgtd9UAduv0sphWxfwJRK0W2mJp
+         7+9VvsdL0Y5CxApYfRGYdVL8I2vUlX7A3uYFkzH1PaGVeRfC/Kh4QmFLYO+e3ZHKwJuj
+         jI+x+76Mph0n1muEbYIaVTPUd3kXBLdc/HENFwN3HzST6gtu3o3ywoMcz46eOEUN4hJy
+         ZX2vurZzOlAN927bwtRTymmEv6q8uUX2j/WuWd1aILaWQYJeG4/exRNvmnFfqI5FuAMb
+         xEwaJxIoG/r1cgRanEOlG6a+G8Yof7WBJpjlGami9AgzhbYnxIUfbIs5uQ3xdK0EUrm2
+         8Ylg==
+X-Gm-Message-State: APuU4Z/eTuxRRtxc0BrLmNJ/cfPucNZYYJ9+hCb8ePkG0XqIikiCVE1a
+	5MzpiH5JlVAoCq8QiRo7yqfDwQBeMUgwVdYlUqe+Wfu4fZcvmceE8I6kOyouG9Zn
+X-Gm-Gg: AZFdTZf4oWl3HSH5OCiovNm7RnwqcMFfXt08Dla0TJaFXFnpBlN+CkhUhFOcAGbv718
+	8NkhzRN/SEV6h96YJ/0X+gPzqOz+755nnH0+tYrEtGSyRi7ZsXA0bah2MbufI3ZJT5RdWfHicMG
+	KLQp7Vds/smSIn+e9AIVAHSRrI3Sr21h2/kJLXDn6na4b9r0L5vsX0tjvGp0ymueaw6m+HYiKwQ
+	iBZS3I5eyIUcr8tsSQeM5TqVJZcwL3R4ugKrvXTvJI7ISm83cQ/eFBGsA+YEvLeKXJEl37lLDWp
+	WqDnBYHoHEfFGzJv2QED3F9LCdBNpMcOBjMKCjyUAsqinNqGT1fBh7/+9omhIMB7/Nga6y7cvr3
+	aTgpVSNdB2oJVIhVXSHTcdoSAK1yA5A/XNAIULd6wASVXitNjHCdQKMLbot6qc7I8ORopV1T9LO
+	mPYa1LChL71TNQ4p3E8YEW4yAqeZ9MELr5B4x4DH4FvIwt4+AhFkt58rKgeY+nAjVioYSI8x94J
+	L5H0DufJ7GTUJLCAUZS3jC++7gbDbV3VGuKYXudE2NeArDO3SqcpVsHNYNl+d5B/OLdt3hNLHgR
+	yIofrU2llu6J15d+E6lKEvQHVb7TaLsoTFvbE0dK1toIUwUFyQCDoOpuYnwt8ycXhHwmZIuenJc
+	98d1ZSUZlsJlqw+pJEdgncpSOJ3KccJj9efM6RooZf5wzXuExgrCiDyF4ikZj28CnlmEIx/LoCs
+	azqniVsOUQrBGNJTCpmgL6e6clLqcOYUUG8J/iAuM5+HMNrg==
+X-Received: by 2002:a05:620a:290e:b0:94a:5241:1e with SMTP id af79cd13be357-94ac2e64283mr484071285a.1.1796826391716;
         Wed, 09 Dec 2026 06:26:31 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac44289eesm189947085a.20.2026.12.09.06.26.30
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac44289eesm189947085a.20.2026.12.09.06.26.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:26:30 -0800 (PST)
+        Wed, 09 Dec 2026 06:26:31 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -88,9 +88,9 @@ Cc: plautrba@redhat.com,
 	cahu@suse.de,
 	Stephen Smalley <stephen.smalley.work@gmail.com>,
 	Joe Nall <joe@nall.com>
-Subject: [PATCH 09/13] mcstrans: accept a modifier word in compute_raw_from_trans() only at a word boundary and fail instead of dropping text it cannot split
-Date: Wed,  9 Dec 2026 09:26:07 -0500
-Message-ID: <20261209142611.127630-9-stephen.smalley.work@gmail.com>
+Subject: [PATCH 10/13] mcstrans: end a category range at the last set category in mls_level_to_string() and mls_compute_string_len() instead of at the next visited ebitmap bit
+Date: Wed,  9 Dec 2026 09:26:08 -0500
+Message-ID: <20261209142611.127630-10-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261209142611.127630-1-stephen.smalley.work@gmail.com>
 References: <20261209142611.127630-1-stephen.smalley.work@gmail.com>
@@ -105,62 +105,144 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Reference: ANT-2026-0R3C8BVF
+Reference: ANT-2026-BYRPWS4I
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 cc: Joe Nall <joe@nall.com>
 ---
- mcstrans/src/mcstrans.c | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+ mcstrans/src/mls_level.c | 84 ++++++++++++++++++++--------------------
+ 1 file changed, 43 insertions(+), 41 deletions(-)
 
-diff --git a/mcstrans/src/mcstrans.c b/mcstrans/src/mcstrans.c
-index 6f4f97c7..891780f2 100644
---- a/mcstrans/src/mcstrans.c
-+++ b/mcstrans/src/mcstrans.c
-@@ -1363,6 +1363,14 @@ static char *compute_raw_from_trans(const char *level, domain_t *domain)
- 		goto err;
+diff --git a/mcstrans/src/mls_level.c b/mcstrans/src/mls_level.c
+index 7235fdb5..df82926c 100644
+--- a/mcstrans/src/mls_level.c
++++ b/mcstrans/src/mls_level.c
+@@ -83,7 +83,7 @@ unsigned int mls_compute_string_len(mls_level_t *l)
+ {
+ 	unsigned int len = 0;
+ 	char temp[16];
+-	unsigned int i, level = 0;
++	unsigned int i, last = 0, level = 0;
+ 	ebitmap_node_t *cnode;
+ 
+ 	if (!l)
+@@ -91,35 +91,37 @@ unsigned int mls_compute_string_len(mls_level_t *l)
+ 
+ 	len += snprintf(temp, sizeof(temp), "s%d", l->sens);
+ 
+-	ebitmap_for_each_bit(&l->cat, cnode, i) {
+-		if (ebitmap_node_get_bit(cnode, i)) {
+-			if (level) {
+-				level++;
+-				continue;
+-			}
+-
+-			len++; /* : or ,` */
+-
+-			len += snprintf(temp, sizeof(temp), "c%d", i);
++	/*
++	 * Only the nodes present in the ebitmap are visited, so a level
++	 * ends when the next set bit does not directly follow the last one.
++	 */
++	ebitmap_for_each_positive_bit(&l->cat, cnode, i) {
++		if (level && i == last + 1) {
+ 			level++;
+-		} else {
+-			if (level > 1)
+-				len += snprintf(temp, sizeof(temp), ".c%d",
+-						i - 1);
+-			level = 0;
++			last = i;
++			continue;
+ 		}
++
++		if (level > 1)
++			len += snprintf(temp, sizeof(temp), ".c%d", last);
++
++		len++; /* : or ,` */
++
++		len += snprintf(temp, sizeof(temp), "c%d", i);
++		level = 1;
++		last = i;
  	}
  
-+	/*
-+	 * word_regexp matches every word as \bWORD\b.  Split the text it matched
-+	 * the same way: a word ends at the end of the match or at a \b, which is
-+	 * between a word character (\w) and any other one, so that "ATLAS B" is
-+	 * not taken from "ATLAS BRAVO".
-+	 */
-+#define IS_WORD(c) (isalnum((unsigned char)(c)) || (c) == '_')
+ 	/* Handle case where last category is the end of level */
+ 	if (level > 1)
+-		len += snprintf(temp, sizeof(temp), ".c%d", i - 1);
++		len += snprintf(temp, sizeof(temp), ".c%d", last);
+ 	return len;
+ }
+ 
+ char *mls_level_to_string(mls_level_t *l)
+ {
+ 	unsigned int wrote_sep, len = mls_compute_string_len(l);
+-	unsigned int i, level = 0;
++	unsigned int i, last = 0, level = 0;
+ 	ebitmap_node_t *cnode;
+ 	wrote_sep = 0;
+ 
+@@ -134,31 +136,31 @@ char *mls_level_to_string(mls_level_t *l)
+ 	p += sprintf(p, "s%d", l->sens);
+ 
+ 	/* categories */
+-	ebitmap_for_each_bit(&l->cat, cnode, i) {
+-		if (ebitmap_node_get_bit(cnode, i)) {
+-			if (level) {
+-				level++;
+-				continue;
+-			}
++	ebitmap_for_each_positive_bit(&l->cat, cnode, i) {
++		if (level && i == last + 1) {
++			level++;
++			last = i;
++			continue;
++		}
+ 
+-			if (!wrote_sep) {
+-				*p++ = ':';
+-				wrote_sep = 1;
+-			} else
++		/* The previous level ended before this category */
++		if (level > 1) {
++			if (level > 2)
++				*p++ = '.';
++			else
+ 				*p++ = ',';
+-			p += sprintf(p, "c%d", i);
+-			level++;
+-		} else {
+-			if (level > 1) {
+-				if (level > 2)
+-					*p++ = '.';
+-				else
+-					*p++ = ',';
+-
+-				p += sprintf(p, "c%d", i - 1);
+-			}
+-			level = 0;
 +
- 	int complete = 0;
- 	int change = 1;
- 	while (change && !complete) {
-@@ -1479,7 +1487,11 @@ static char *compute_raw_from_trans(const char *level, domain_t *domain)
- 								    !strncasecmp(
- 									    w->text,
- 									    p,
--									    strlen(w->text))) {
-+									    strlen(w->text)) &&
-+								    (plen == wlen ||
-+								     IS_WORD(p[wlen -
-+									       1]) !=
-+									     IS_WORD(p[wlen]))) {
- 									if (ebitmap_andnot(
- 										    &set,
- 										    &w->cat,
-@@ -1538,7 +1550,7 @@ static char *compute_raw_from_trans(const char *level, domain_t *domain)
- 							if (i == g->sword_len) {
- 								syslog(LOG_ERR,
- 								       "conversion error");
--								break;
-+								goto err;
- 							}
- 							p = triml(
- 								p,
-@@ -1573,6 +1585,7 @@ no_word_match:
- 			}
++			p += sprintf(p, "c%d", last);
  		}
++
++		if (!wrote_sep) {
++			*p++ = ':';
++			wrote_sep = 1;
++		} else
++			*p++ = ',';
++		p += sprintf(p, "c%d", i);
++		level = 1;
++		last = i;
  	}
-+#undef IS_WORD
- 	free(work);
- 	if (violates_constraints(mraw)) {
- 		complete = 0;
+ 	/* Handle case where last category is the end of level */
+ 	if (level > 1) {
+@@ -167,7 +169,7 @@ char *mls_level_to_string(mls_level_t *l)
+ 		else
+ 			*p++ = ',';
+ 
+-		p += sprintf(p, "c%d", i - 1);
++		p += sprintf(p, "c%d", last);
+ 	}
+ 
+ 	*(result + len) = '\0';
 -- 
 2.56.1
 
