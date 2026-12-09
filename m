@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796830160;
-	b=JARHiJ9f9ovT2DBo3hZAsoNbm4r9vdEBH7Qk/WWppPjTj/I0F1VJlk3UgVx6RSh+NmOg
-	 UkTkLAm/9V32QqvGlbxBmLYGjGOCP9mQ20pg3Eo5oQzsRQH0Rl956VcjJiIEoi8oo+CNV
-	 1i0VNoVqotzRYe7b0EGZkn/j3m/5i5vuAkFao68vttLgdNSif+nwK2RplntsE+Eld0Gf6
-	 mnlQHba3lI+I1Hlg1ywIS4q/sWVYlZutWoxho17fhei6Y9KvQ+YXr7TNfw9SsB4VXgEym
-	 iSOhgy2DhkAdTCO4wHfyMzV72V59p0zHavFCN8M93fn5j0maBHHI4a9mQ8rcojh+nkg==
+	b=GHmBNXLgu5gqHtbuyku2W83oMBeTI9XjOkOM2AZ0ohOy82i/Wa0Zic0H44jrYxpn5ahF
+	 dkB5w5KTw4lRP/yfKmqK5PpQNdGfyRlYSKfdQSTV9XyKCSbItYx1pJc4Tmx1HX3gkvlrq
+	 kJ2sVqVtjElJwcRAGW9mkvMmUUxUjO6OVgMDcH8rZw92UdbAeX88hYnp5qudF6+gV1hVb
+	 NmdJlHk0lSQMDCkV7TqwVd4Xkx1hcgLngT0qAXstQzQXe3vR+9u1LchE0DXy6hAgNpwgt
+	 vKUbPQAttoNqBilllf+cg3JSUWXDzOhWsPKJp+1oQaOJA2TVmdSxJ8qKHAhCj9foJbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796830160;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=pOQxsrsZ5cHFV+PoRS3djRZg/CyU0GlNPzG3WDukZk8=;
-	b=Hw+spmZLTZchLwaFbFiSOyVD3yTYaYBfgX6fwvYXfVsbexBoFUimp9a21gWEpdLdn1Nd
-	 mmKquTfoaZ6JkdZtF/G2a5oBkWAQW5Ct/8Fik0ZTVXFXADpKbt3fH1idl+lCLyB9ijJCo
-	 9fyMwIPjqluh8Rch+pfRJgL8MDehGCx0HJy0/hujrOyQ6y/58X2XHJcWNqVZn28ZDdSIE
-	 vDRJu6zYIaPcrKWJFWrP4dHBj38d2VWtfaJwNRtPBpo4/ik5r+AxPK4bXCNrYnnvsY/TE
-	 PBbjp5hfOtJ10B5ed2l5nDO/VBIOM9fELYr6DfE/8sMALfIkdj6xWFqyBgGx/L566AA==
+	bh=v4FyqBR57UPI0JV6HOjus49zlX+YfhtmyU2kuQ75yYQ=;
+	b=glrk0zKa6fhd1ZzxA8rf58shvjAThwYozypEL8I3HptltFHvnkGVmKfyylaP6ilnO6M2
+	 tQhb3rWBJz8MZfX+KsatqZBAeJ5tfA6iFwtDgGIPR86ntkwLn7KJT4anIH6CDpSrINtsj
+	 tdBjkNBZgjfI4qLvJMpS57I5PSxWgK1Y1orizTNR4H8rXw0SghFLO7UNNJIGdtbG9p6qA
+	 y9Ldu26/Q2BT9vZ1Ug4RsSRXFJ5WqiX1UvN1j4fY+qDtpp2ly5zu2piDF0O3T/Tsdjsfx
+	 mOa4o5dpCcSDWHP4fxJ7WagCcYUi69VXUWscQKguISMi9BPr52Cn2925LnL+4j1LtGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m5nEEAac;
-	arc=none smtp.remote-ip=209.85.160.176
-Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LorP9xJI;
+	arc=none smtp.remote-ip=209.85.160.178
+Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31DDC606A689
-	for <selinux@vger.kernel.org>; Wed,  9 Dec 2026 15:29:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31DDC606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77EB3606A680
+	for <selinux@vger.kernel.org>; Wed,  9 Dec 2026 15:29:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77EB3606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m5nEEAac
-Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-53664b4860bso9854141cf.1
-        for <selinux@vger.kernel.org>; Wed, 09 Dec 2026 07:29:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LorP9xJI
+Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-53639b8903bso10620941cf.0
+        for <selinux@vger.kernel.org>; Wed, 09 Dec 2026 07:29:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796830156; x=1797434956; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796830159; x=1797434959; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pOQxsrsZ5cHFV+PoRS3djRZg/CyU0GlNPzG3WDukZk8=;
-        b=m5nEEAacLRMNwo411Tb9CAMjgUOBBD2DfJd1A8h6zQgTagXkDQKF4H7mZFXF/NqInq
-         IP4Trwe7Ehku0ZwRg3Ge1z6Q9YBJ4ZTTn/Q/4Fsq78jVIK2/h6CPhV42i9XDvXXHShOP
-         gtz9ZWV+5FH77z5Iigu2o1ra8quXz7/nl6N6QCVKrLdc1fGmCvIixq8E5lXQpdWxEM5k
-         IjlvICCeCthn82WEtdGrvRqnRjRtdjbLCw3mKzuCbXuJCWe9XWKXTRZfIMjGf0RpGWWw
-         7AEXKxfKyzNfJScIsq+b7r2sMf/paKtYK5XeULM49+hWMoKPPWngYqVN6KkItFOIrdpJ
-         yMCw==
+        bh=v4FyqBR57UPI0JV6HOjus49zlX+YfhtmyU2kuQ75yYQ=;
+        b=LorP9xJI8MCDVpJ2AbGGsaHB/6q7BohsBTEi7/fWh3Zk4Sr/qXAGqvYhdDHpnaunxE
+         ucuobpUNWJK2TkYmoRntE8AAOeiu20c0YSlEmWCxqbPEYl73tWp3NERLk1P4iqxwR/vZ
+         Zi+uPTTBJ11SbkXXkwvpAVp/9Oljeg2wBsiKjpyJGfaEVcersQrM/RC27SvnhdU8JU8q
+         bxuyBX0UYAAFqZRDX4YDskqrBVOHS99FRdIs1b/VAgjE/FtiyRU9e5Ad6Bw+MEm6z8a3
+         tRo+gFQUXivM1jzFJx3mGeFVafegQ9iznp50r0wDKINmf9ygKqFVQMDH3FMAlXc9AiwL
+         8NKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796830156; x=1797434956;
+        d=1e100.net; s=20260707; t=1796830159; x=1797434959;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pOQxsrsZ5cHFV+PoRS3djRZg/CyU0GlNPzG3WDukZk8=;
-        b=oFe7xSrMqZoitsb2qTXHXtpGS09YQcHlhNKcKE3569CbifIazjfmvXG/h9ThTiCqdU
-         ZSWt8s8E9PqaxjCDvAZ4AjxA+i0Q2E5eX2S2AFMk10daBxFOraAarFM/9gCCG41Jq/Gk
-         KjgUsaB80WAIk3rCWGA/LzXTdhG1gPNnaleCNNEJzUUoNuiC6arK5KX6xcDMfwj2A+Fg
-         /nGsruuDQFUdOPw6rjZzzE0Dda90lp6u8f4L5/3Bk7FTbu02MYp0k5tZqJMcrRtGPbuN
-         90QM0eWPsyki3cgRRZ3tiZKsPm44dCc6G/V6zTfOe3TcJhHcLf++Jiqo40tk/34Vh6ks
-         tNvQ==
-X-Gm-Message-State: AB4q+uHVaSD8GMJOyoK9TIlp8PMCT0qSTxlJwoxUrs66mV+rcxegfgL1
-	4SDfboNuof1IlZi0ygixVwTN9aWvO7ORqKvG+CH3OgA54VmD4fzUVGrBaifsiEXR
-X-Gm-Gg: AZFdTZeKaTRTjwalkfm47CeGksdtzjenGfjE6JfEJPpGLAlN9FPXbT9EkWTRONleYGm
-	JizY93PfOJ7v4+gVuiVRLgWl4NyMaygNey71uh6GXB8osRKLHytGy2Lmy7zQrmFw8hAqzlt8uRz
-	XcVCv6Ezf99rvOYbx7QJHFTJUfxB+Qc4ceTo7FshdAnYO/YbqAuL0r1eqD6zRCW79PtNUPpiUgn
-	vpMgVV8MXdphVJDEzSOVWX+vZNUPMuaPxtIf9wDCCbwUkef9fUZ7AsVLbDwEnlTr0phXFsWyb3m
-	av4chhwepHpVCT3oVfIKTHeZW/zBssnXGKKbpfiu89KYPR0UYtnSCdHwpgOuESXgAT627HeFF4f
-	HrQWVUyurJ61ezVPUjHNltRE0ad2yCC7raZCNlH4cxsMN+vExU5CVFwjl9kkAMIwekaacucy6oa
-	xINq/Be/aQRE2GDgJgL5d8XNJ33++xhqVprp8sHUbw2MZtE4NOGXzoOn1wouCpBuj1PPCIZAWMU
-	bUPnJhdQTFCHi9c75Nsv2Q5M0aWS7xklIen1EzEOkbOzGMaIP57h1hU/O+V4pwBCcomNA+TYRLL
-	uWDmShB5YfT0jgmX7gRoxNX2X20fii/BxcI//XhSHQv0cGK6o+YZy489dGZpPR+uEKox+FEpvdZ
-	k8/2SNIGX019VMVJc4WdVvzY8lKtfOKr828kNhi9dM+RqGNzSc1RowwE2jTq5dPdjGbDXlmOevv
-	aHgywvrqxHlwAoJiPriVdItdGalupUQWJCNOp/Y+GlfCtmEg==
-X-Received: by 2002:ac8:5d02:0:b0:533:33ed:c39d with SMTP id d75a77b69052e-55e7d9044f5mr39741891cf.7.1796830155997;
-        Wed, 09 Dec 2026 07:29:15 -0800 (PST)
+        bh=v4FyqBR57UPI0JV6HOjus49zlX+YfhtmyU2kuQ75yYQ=;
+        b=InECEMhuzjJmcP++JRSftWQFJ2HxnB1YYEOewVOqnZPHcGL3P5rXxD2lZWg80SJeNO
+         xcqNr/OTpaNvCg/TSPaGtuGy+/upSbuuKW9Wo65r9Z0N5K47Dr5jJhiQKmCMyv2W4F6K
+         tuQsLdkIeKmPGEAANDymx1XH12MF8FVmkpiWX2g4vwYfjjbFkdzSIgNRE/0YzcWcP646
+         GMRr/Qnn6+fljI2Uy4rXUYCToPd58iE0ZmUEf+fytSqwdneM7rOm+dIuJu/V9iyDJQgx
+         k2IXow9XKgRJkz9hGvpiuPl0CS7p+PZ/6+0TiXAqkgm54kU3MvqeNP4bzItX87CWn49e
+         tqNg==
+X-Gm-Message-State: APuU4Z+Fqio0ryss1xGSWphd3WfJZdbIY7zx5xt3c/Y9+yrrjRrN7WzP
+	ImhayRsT7/nIoiyIMoXGDOZXtK16+skSgHD3fxHLnXmvzW/SIsEH5UWyfLm/ZfiH
+X-Gm-Gg: AZFdTZeRh1D2h18aA962DWgZX2YUK8pJw8o7mCgcW2cWGKpf0Twlot3MhAQdlZ1Oy05
+	kXuXe2kDSZ6of2vULivp3EFCXMNQ9XyLJXy0PrJXgYvM8pywMWYzxHhk7nZHsC3D6FMCsKGBisf
+	Pu8TFXAHhQC9HoSxIT2J8qlD0CAynmYoxBWWzOF4J84pJGsyec4sTrknlLvlRgebYhWKr4nocRl
+	FhVNx+GRL8RRJyzD/2/c+Rm65rL8johdWNjWfnEdsmuZFmouOuke/b36EFVLxVpRwlklyswYSr+
+	wwAFi2dXqEiSZVtuHStMjg5+FUq10n770odrR5NbqsyzXXw9G2bGINBran8iFvL0hL9hDAcsUkg
+	/AStDMn7MH2HWPbqvpgBvME3i1vbKeAo1b3jPBfes313t6T5Kd3Rw1hxHplnrfFPOF0RyXmvIb9
+	S8NK+M3F5g37mWtQ+A0p9YvpzUmQx65EQcdIyluWyI2rxmJL1Bzx90ISxs1o86HHieERRqxInfy
+	0ORMAjQwWFnLsCmxhdWclN5bqO92OuUhG0yA0nUtunk0E5IpQvGcy1sBrEEY9xEnfJUoJHG5bGj
+	P9oSqrpkHD4h5ehkOhlqxhUy8ZQc0BvEk7KF3ldU97etr86Sk5unEmhVEtDdywQwHdcfqdhZH9R
+	9R+yWvKAJ/2S6nYqwHiEGc1dg3TSRrUqlLh1JaLZSuGTXr4RN7LQHTTnHBJM+4Mt1A5CuSWIblS
+	IyWY5JoJ9dR2wSlruLwFs0m7ympXoB6WDGJu+n8xwTzFg6IvvZzRxCwRwCjssG1RYllvI=
+X-Received: by 2002:a05:622a:1ba3:b0:531:2eb:be76 with SMTP id d75a77b69052e-55e67b4281amr90197651cf.22.1796830159171;
+        Wed, 09 Dec 2026 07:29:19 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c45bee0sm23557121cf.15.2026.12.09.07.29.15
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c45bee0sm23557121cf.15.2026.12.09.07.29.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 07:29:15 -0800 (PST)
+        Wed, 09 Dec 2026 07:29:18 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -86,10 +86,11 @@ Cc: plautrba@redhat.com,
 	jason@perfinion.com,
 	jwcart2@gmail.com,
 	cahu@suse.de,
-	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH v2 03/11] libselinux: load customizable_types before the restorecon walk and fail the relabel instead of resetting the label when the list cannot be read
-Date: Wed,  9 Dec 2026 10:28:41 -0500
-Message-ID: <20261209152850.17653-3-stephen.smalley.work@gmail.com>
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Joe Nall <joe@nall.com>
+Subject: [PATCH v2 08/11] mcstrans: end a category range at the last set category in mls_level_to_string() and mls_compute_string_len() instead of at the next visited ebitmap bit
+Date: Wed,  9 Dec 2026 10:28:46 -0500
+Message-ID: <20261209152850.17653-8-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261209152850.17653-1-stephen.smalley.work@gmail.com>
 References: <20261209152850.17653-1-stephen.smalley.work@gmail.com>
@@ -104,143 +105,144 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Reference: ANT-2026-NYZBT40P
+Reference: ANT-2026-BYRPWS4I
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+cc: Joe Nall <joe@nall.com>
 ---
- libselinux/man/man3/is_context_customizable.3 |  6 ++++-
- libselinux/src/is_customizable_type.c         | 18 +++++++++++---
- libselinux/src/selinux_restorecon.c           | 24 +++++++++++++++++--
- 3 files changed, 42 insertions(+), 6 deletions(-)
+ mcstrans/src/mls_level.c | 84 ++++++++++++++++++++--------------------
+ 1 file changed, 43 insertions(+), 41 deletions(-)
 
-diff --git a/libselinux/man/man3/is_context_customizable.3 b/libselinux/man/man3/is_context_customizable.3
-index 3c04f377..24810abf 100644
---- a/libselinux/man/man3/is_context_customizable.3
-+++ b/libselinux/man/man3/is_context_customizable.3
-@@ -15,7 +15,11 @@ administrators set on files, usually to allow certain domains to share the file
- .
- .SH "RETURN VALUE"
- Returns 1 if security context is customizable or 0 if it is not.
--Returns \-1 on error.
-+Returns \-1 on error and sets
-+.I errno
-+appropriately;
-+.B ENOENT
-+means that the file is missing or empty, so that no type is customizable.
- .
- .SH "FILE"
- .TP
-diff --git a/libselinux/src/is_customizable_type.c b/libselinux/src/is_customizable_type.c
-index b39539bd..6325e61f 100644
---- a/libselinux/src/is_customizable_type.c
-+++ b/libselinux/src/is_customizable_type.c
-@@ -10,6 +10,8 @@
- #include "context_internal.h"
+diff --git a/mcstrans/src/mls_level.c b/mcstrans/src/mls_level.c
+index 7235fdb5..df82926c 100644
+--- a/mcstrans/src/mls_level.c
++++ b/mcstrans/src/mls_level.c
+@@ -83,7 +83,7 @@ unsigned int mls_compute_string_len(mls_level_t *l)
+ {
+ 	unsigned int len = 0;
+ 	char temp[16];
+-	unsigned int i, level = 0;
++	unsigned int i, last = 0, level = 0;
+ 	ebitmap_node_t *cnode;
  
- static char **customizable_list = NULL;
-+/* errno to report while customizable_list is NULL */
-+static int customizable_errno;
- static pthread_once_t customizable_once = PTHREAD_ONCE_INIT;
+ 	if (!l)
+@@ -91,35 +91,37 @@ unsigned int mls_compute_string_len(mls_level_t *l)
  
- static void customizable_init(void)
-@@ -20,11 +22,14 @@ static void customizable_init(void)
- 	char **list = NULL;
+ 	len += snprintf(temp, sizeof(temp), "s%d", l->sens);
  
- 	fp = selinux_policy_fopen(selinux_customizable_types_path(), "re");
--	if (!fp)
-+	if (!fp) {
-+		customizable_errno = errno;
- 		return;
-+	}
- 
- 	buf = malloc(selinux_page_size);
- 	if (!buf) {
-+		customizable_errno = ENOMEM;
- 		fclose(fp);
- 		return;
+-	ebitmap_for_each_bit(&l->cat, cnode, i) {
+-		if (ebitmap_node_get_bit(cnode, i)) {
+-			if (level) {
+-				level++;
+-				continue;
+-			}
+-
+-			len++; /* : or ,` */
+-
+-			len += snprintf(temp, sizeof(temp), "c%d", i);
++	/*
++	 * Only the nodes present in the ebitmap are visited, so a level
++	 * ends when the next set bit does not directly follow the last one.
++	 */
++	ebitmap_for_each_positive_bit(&l->cat, cnode, i) {
++		if (level && i == last + 1) {
+ 			level++;
+-		} else {
+-			if (level > 1)
+-				len += snprintf(temp, sizeof(temp), ".c%d",
+-						i - 1);
+-			level = 0;
++			last = i;
++			continue;
+ 		}
++
++		if (level > 1)
++			len += snprintf(temp, sizeof(temp), ".c%d", last);
++
++		len++; /* : or ,` */
++
++		len += snprintf(temp, sizeof(temp), "c%d", i);
++		level = 1;
++		last = i;
  	}
-@@ -33,6 +38,7 @@ static void customizable_init(void)
- 	}
  
- 	if (fseek(fp, 0L, SEEK_SET) == -1) {
-+		customizable_errno = errno;
- 		free(buf);
- 		fclose(fp);
- 		return;
-@@ -61,8 +67,11 @@ static void customizable_init(void)
- 	}
- 	fclose(fp);
- 	free(buf);
--	if (!list)
-+	if (!list) {
-+		/* An empty file defines no types, like a missing one. */
-+		customizable_errno = ctr ? ENOMEM : ENOENT;
- 		return;
-+	}
- 	customizable_list = list;
+ 	/* Handle case where last category is the end of level */
+ 	if (level > 1)
+-		len += snprintf(temp, sizeof(temp), ".c%d", i - 1);
++		len += snprintf(temp, sizeof(temp), ".c%d", last);
+ 	return len;
  }
  
-@@ -73,8 +82,10 @@ int is_context_customizable(const char *scontext)
- 	context_t c;
+ char *mls_level_to_string(mls_level_t *l)
+ {
+ 	unsigned int wrote_sep, len = mls_compute_string_len(l);
+-	unsigned int i, level = 0;
++	unsigned int i, last = 0, level = 0;
+ 	ebitmap_node_t *cnode;
+ 	wrote_sep = 0;
  
- 	__selinux_once(customizable_once, customizable_init);
--	if (!customizable_list)
-+	if (!customizable_list) {
-+		errno = customizable_errno;
- 		return -1;
-+	}
+@@ -134,31 +136,31 @@ char *mls_level_to_string(mls_level_t *l)
+ 	p += sprintf(p, "s%d", l->sens);
  
- 	c = context_new(scontext);
- 	if (!c)
-@@ -83,6 +94,7 @@ int is_context_customizable(const char *scontext)
- 	type = context_type_get(c);
- 	if (!type) {
- 		context_free(c);
-+		errno = EINVAL;
- 		return -1;
- 	}
- 
-diff --git a/libselinux/src/selinux_restorecon.c b/libselinux/src/selinux_restorecon.c
-index 73f66435..0cb4c878 100644
---- a/libselinux/src/selinux_restorecon.c
-+++ b/libselinux/src/selinux_restorecon.c
-@@ -811,8 +811,20 @@ static int restorecon_sb(int fd, const char *pathname, const struct stat *sb,
- 	}
- 
- 	if (curcon == NULL || strcmp(curcon, newcon) != 0) {
--		if (!flags->set_specctx && curcon &&
--		    (is_context_customizable(curcon) > 0)) {
-+		int customizable = 0;
-+
-+		if (!flags->set_specctx && curcon) {
-+			customizable = is_context_customizable(curcon);
-+			/*
-+			 * ENOENT: no customizable types are defined. Any
-+			 * other error leaves the answer unknown, so do not
-+			 * reset the context.
-+			 */
-+			if (customizable < 0 && errno != ENOENT)
-+				goto err;
+ 	/* categories */
+-	ebitmap_for_each_bit(&l->cat, cnode, i) {
+-		if (ebitmap_node_get_bit(cnode, i)) {
+-			if (level) {
+-				level++;
+-				continue;
+-			}
++	ebitmap_for_each_positive_bit(&l->cat, cnode, i) {
++		if (level && i == last + 1) {
++			level++;
++			last = i;
++			continue;
 +		}
-+
-+		if (customizable > 0) {
- 			if (flags->verbose) {
- 				selinux_log(
- 					SELINUX_INFO,
-@@ -1646,6 +1658,14 @@ static int selinux_restorecon_common(const char *pathname_orig,
- 	if (!fc_sehandle)
- 		return -1;
  
-+	/*
-+	 * Load the customizable types before the tree walk: the walk keeps
-+	 * a descriptor open per directory level, so the owner of a deep
-+	 * tree could otherwise make opening the list fail.
-+	 */
-+	if (!state.flags.set_specctx)
-+		(void)is_context_customizable("");
+-			if (!wrote_sep) {
+-				*p++ = ':';
+-				wrote_sep = 1;
+-			} else
++		/* The previous level ended before this category */
++		if (level > 1) {
++			if (level > 2)
++				*p++ = '.';
++			else
+ 				*p++ = ',';
+-			p += sprintf(p, "c%d", i);
+-			level++;
+-		} else {
+-			if (level > 1) {
+-				if (level > 2)
+-					*p++ = '.';
+-				else
+-					*p++ = ',';
+-
+-				p += sprintf(p, "c%d", i - 1);
+-			}
+-			level = 0;
 +
- 	/*
- 	 * If selabel_no_digest = true then no digest has been requested by
- 	 * an external selabel_open(3) call.
++			p += sprintf(p, "c%d", last);
+ 		}
++
++		if (!wrote_sep) {
++			*p++ = ':';
++			wrote_sep = 1;
++		} else
++			*p++ = ',';
++		p += sprintf(p, "c%d", i);
++		level = 1;
++		last = i;
+ 	}
+ 	/* Handle case where last category is the end of level */
+ 	if (level > 1) {
+@@ -167,7 +169,7 @@ char *mls_level_to_string(mls_level_t *l)
+ 		else
+ 			*p++ = ',';
+ 
+-		p += sprintf(p, "c%d", i - 1);
++		p += sprintf(p, "c%d", last);
+ 	}
+ 
+ 	*(result + len) = '\0';
 -- 
 2.56.1
 
