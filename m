@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796920790;
-	b=xyS+lEAuAoIiVxURzOrXiIQuh7p0r2eyEWFuIOLv9LyQGAt/r1l55W5k80sT9tLKX+yW
-	 iwSb9hG7C3Mx3PyZx5ZZX/qyj79Eot3z0iHCmetiJFmz6Yq6xq4eRUUBTFX8XKKsVw1z8
-	 94lSZAanNctwbFtZQz43Xr3U2tqkBvzG71qkTJ1bHsxmvb+rSvlU+yQvie3dXzU50shCJ
-	 NuRx5bi7fzWXZhDYgxGKLD5nywkdIwa1LXv6aWItDbS6CCWAvRKocThYjZpPPa4On5yBy
-	 sRLJS2Tzu1e91osoXLBLJuxeOciwhB6EenSGkTQ88WRk1wrBFVzwEhJnKlY/ENBL2rQ==
+	t=1796920792;
+	b=BzOfI9n66GrRCGOshiF4KbuLytq5oUaVQv1xdvQbkgX0NRbbPvOJQHqqSkyNoQZp6m3j
+	 4xbDkWl37/uA7/nQN4QLnvAZXmuLPGaGn5pMf0GmLxKxWzMXrez9GnNW3RL2skGq9EoV3
+	 RHldx2EgqN95/czHgXtpcT+Tj0izRs875XW4yhec7dfDsnK3T9/0vby7IBSOTly77lC+K
+	 Ja8KzhrGpFaihEh4V3KDQstwWfN9w6fVO0ErqBOp4cukJ39K5rW5pP5DWQd69YVdhkNDw
+	 fT8ECVEUIn6clY/A3NnLd4nHwRHllC64HegUhNNlnbstGslDRuP8h8EkuvIQPLM+IhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920790;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920792;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=+yr0N/LSabJK/IOC7wDJ/2SK5E/JW7mjo3qK+ikYVoM=;
-	b=fnwdSoTqD7uOfrF18DoYTVqCrj6pI53kp2rAF0EPTWyaRT0cbprZDFfhDOXq+IAfh41e
-	 BfDcA2C9miMMg4BgQKEG4sM1luPpIb0wIijY63NZfGEKf8PBjMLG4x9Q58JxPIQpfYJD1
-	 WtDb576Y1i5F9lgGYWe3sq4HHvN190TuZinYS0JAhd2hIXD2LyjuTdfAafzPh89lj4oMJ
-	 pFoQW1nHPECN3x5FdI1YBTsK9+LhhYJ+tGy/eXUfRRUxClTmYLDJCpnjivSUGe5UWEgNU
-	 Sot0k0q6u232xUrwsqNosLa6c49hNCgaa4cLlb/80OXopob2rjupGTmDSslSSKyomYw==
+	bh=Zth7o6zACR1tGQV1jfB5ol0diBlErWNT8q5/CoyNKTI=;
+	b=x09PzzViknWbAkm8nUaLrj3ouCf6MJpDCX3AY3OOuNnLB7BYetmeqNNZIgXtyK/Hy5R6
+	 IQ3LRPqT+PunbzYr0/UwGkd/sXo7f3xgRyZoma+ddt9ktoEjW3J9dCZ6pLBLvwmcNqj+W
+	 yQMUaitss1Q8shKj3euecr7kBMOQ2SrKyzZYtfNkvm8GEBm6F856BKCCALJ1vV5MFX5aq
+	 iaLORrlg2q5lBhwykOUudSYBrJ72aHvHvI7q1WFGctIQEJ8wve5KMlUDJgiOIcrPly+5h
+	 GTTPOD8bSooL3SjABNy5AgTa69UVri1rgUMMIfJMXuH3In/eNFYeqYcFvF7nTWuLcWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Szj0FPEV;
-	arc=none smtp.remote-ip=209.85.160.180
-Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TrijXYBD;
+	arc=none smtp.remote-ip=209.85.160.181
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BF5E606A68C
-	for <selinux@vger.kernel.org>; Thu, 10 Dec 2026 16:39:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BF5E606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70F0E606A33A
+	for <selinux@vger.kernel.org>; Thu, 10 Dec 2026 16:39:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70F0E606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Szj0FPEV
-Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-55d846e884eso5507141cf.2
-        for <selinux@vger.kernel.org>; Thu, 10 Dec 2026 08:39:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TrijXYBD
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-55e297d7a51so14847111cf.0
+        for <selinux@vger.kernel.org>; Thu, 10 Dec 2026 08:39:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796920789; x=1797525589; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796920791; x=1797525591; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+yr0N/LSabJK/IOC7wDJ/2SK5E/JW7mjo3qK+ikYVoM=;
-        b=Szj0FPEVRhH2zAdKh/lal2eGG8TDfPeHrM3XxUBAsiRUwadXbv1JwKmNGnG1EsVzmX
-         UNw5VMbJbIDKNgWTH57EE9f19jmyOIF99PITfKcmJfo7cDM1gSBLBD3YfhhED6iGk5/w
-         sSAU6cmAJckcB0bXltpBTn7AuVEUGuNJhOOOmR1swLGKqn1URCBWq9EMOTBWPdRcM3Cz
-         /KhLUPuxrliP9LFt2JbER4inYBEWpDwgqQZPiCJffO6UM9d3pQgtpdgMd3mGlrkJlfiA
-         QiC6InpzMX5k/MLU9gLAQUstE6aVZzsWv9+1pecf2ogGJvm5UoxsBxzjtAEJHnbZaI9k
-         kmWw==
+        bh=Zth7o6zACR1tGQV1jfB5ol0diBlErWNT8q5/CoyNKTI=;
+        b=TrijXYBDNRLGZ7qLaaOS95NppDTR6b4Pbb/pgk2xOj+L1a8fzCTQsezNaVl2sQyCs+
+         rAYsrG8tMW5Q9sIIu9HbNxc7fj8WJEDzdUWoH2lng/1GULpNKvv+EE0yaMjeeRyfVdPC
+         g8o87I4tpgAyKhsKiG8/d1iRNPIQlEuMS/iPWFgWHy3qGK7/FqqTXbA+ZYSPnkDiMYjZ
+         HgfgmtvxIEkZEz/Ln9WCBQ/w6vnirjHvp1Ei0nCa5WlqpuLpGnMWjElTQ+qAK27pISKJ
+         zNCVyQDBfQg8J7Pt6cYvJ7MAnkHhJtbEmvOSUq9zd0/rY350AlOiH0DYgCxYTPAYu8Rf
+         SFig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796920789; x=1797525589;
+        d=1e100.net; s=20260707; t=1796920791; x=1797525591;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+yr0N/LSabJK/IOC7wDJ/2SK5E/JW7mjo3qK+ikYVoM=;
-        b=k2E+z7N4U1XIWhdvC/Tkjp8YjLehVPadNHACUDBWMR81pSelXvdF8ku4BUO0fDS4Gq
-         XEqsYYQBAZRWE4PQZ6v7A6F2kBJ54GzBgt+gDZxCk48mUyk55hkT+qa3KXnVqui0zALv
-         Px6Fe09rprzU6LwSBHpHCnj7dJqBCOadBtGhWnnLU9EDANKZyjEG77SH/CwUFSrgrA1x
-         saxWAKfjECBZPGvbKODCT6OW0U5ueFvks/XLa5i7xgMoOftrdGvpA+k/pulZteF7hoB1
-         f07ihnnJvW7nNwZz3ik5H+F9EV0HNakokwYvUfVlFebbfcrJ49auJBgbYejhf5C9h3O9
-         QrhQ==
-X-Gm-Message-State: APuU4Z8bCoZC9MYb4BvDNHoukx21YzbGHv1BLyXzsVTj4HNpBj4957bt
-	XnppEoXCoLRzLspVqXYDqTla/iKyMtHVOinGh28CC44O7HTssZKRjD9eTC1iOTVF
-X-Gm-Gg: AZFdTZdpKmYMs4VzV8NhjXHTyyTDQrVJ1ViNXAfkMy+KeueMdLzTsHtQ4NipMjueNPj
-	PJ/QQLQ5/z6JpjUuqgnGtij4wet3gyrDNOOY9lU5x8xPTlUal+ElVAZXqO8Njsr2E24lTWq0QIX
-	GUFO0oO5BFnaWZ7K/KKXoaQI74Mgjc+R43TRppKPvAs5176x1Gn0iowaNZT7YAVAUMJ1wLkytJK
-	g0HUgzVxb1MoWUMFCQ49q/Cnc8vgzcGuNoVIyyVCXlvfcrxtDq+yLIzDV8qUqta9meS5sHf08Oz
-	ZIfpo3UCgLDr5Nj72x3yiX8q2pwoJQyqssnp7TrKwJcWW6VdHrMbjAYSbW2OlIOIC3gmwS5cY2u
-	zfmSZk9aevEcbMN62sXbpKKUZAYd302LTnRpv5aF/opR/vBtvAXlJQgAEwoHPUG0AGnUdq6rB0l
-	3IrunWv3hLrptkEEPA4dHOdfAgkIbO2L5AiPsjpmqy1ZGNkUYriVa9pcgIoh1LadhmKxlE67EzD
-	GerKMgrOGvnlCYmDjZjKShw9mvaHqnSQ0jPwuYbXgwMzrGrppt82cRU4t2pRegjXTqBlnGrC0vX
-	V1h2tiMxVgzGgK0c61drMw6Zph7wfFEz0toSNV8B9nTwo3qfHB7EwRZO8eag5ZuJVaPpPDb4ibe
-	UgO9a+lDzi0+sdjeWt1g/mMqa0nO5HcomkYwkkT9lLga7UJTD9gBbQZc0vVyWu9QMQkTlr6oqO8
-	BZQZjqhuja2YpWuVp9SkM421zdDCH1UwZcP2DNZ55+bU4ObA==
-X-Received: by 2002:ac8:5d56:0:b0:55d:33e9:59c with SMTP id d75a77b69052e-55e9908fb8cmr3239491cf.15.1796920784413;
-        Thu, 10 Dec 2026 08:39:44 -0800 (PST)
+        bh=Zth7o6zACR1tGQV1jfB5ol0diBlErWNT8q5/CoyNKTI=;
+        b=JIq/d7PlKIEXJEZrC26474Z4HqS58lng3AK8ZxS+kRD2Cfl1dG/DWADoMP0sfOu8lS
+         OnuFHeM6DBwp3k1SqvIhME6G9tjZZj/zlGzBJ8KnMLL/WW9+ZY9nrTgt/yyBp3WcYa3w
+         QBnDB41dEW6cwMFFcyTahqQR5znvXmmDhrevaceZYyaX3etm2RsC0KM4sLX6ivx/GKFQ
+         Ye9D8AI8qhfpaopJbu1zk8x6ssfo4ek2/4776Wh5C4TKmboa4XhGjYIQ4TWRVEQnAB1t
+         RWlALsMDKZpK3XdpeJdyohCU07jWygXjxXPr6KnXRYOPqdidQKTrSmthpTfiOMytqk9N
+         +Krw==
+X-Gm-Message-State: APuU4Z84vRJJV9deV8Jxp7Yl1ur7roIcSdED5L0aPgl9M/ZqOhk+6xe5
+	jW5TSloPdyVKnXLUMiVZKWpNRgZ/n0F78+MieVNPCEJlrYZJFfGV3+AJaRI5VCB6
+X-Gm-Gg: AZFdTZd0gneWn76TUpR1TXbS9wBaVMl3eCr7Pp3BnVqMly3s6MzXS11oDQT7xQIdH0S
+	a1zGmpnl+mIHwWOSd+/qsaUr5mINmk4BZHlzEcV2Vh76+iw2dBZRbfiFC3mF/LvXBSsJKaT6bS/
+	BjaqO8KRMFSMsYKOEgAPPZEmFq/pUUfPzn3w/FFH1kkwzz0kScyb90M+vUSbCWX29BBQqpfyCtU
+	RCKk/h3rOuWYcowewbUrTQKPVSmUkqTJKa0UXCxqrMN6gZjde/HiHcOf5XAGkkimp2JPbRd0tBC
+	uh+l8K6VtEOS4DzJakzZLV0MSkagurwnmAXXYMRp7u0/DQQ75sp2pDnVlos+wfMhQ83nDHb0xJu
+	ca/HN63mg8AIu6y4+JPR2ZA/GnzR1e6FMXUucAxOg/oLHIcJiW+RDeB1CFIS5xGxJIy9eoL1oJO
+	pFtAH/k6Bi1eLwNMAA/ozv6eRi6wUpbzSHW1sCjRuDDmfqbgm/oIHmhuGMLmrSqEUUIxA/o+mAD
+	IvzmjtRP7sS5NdE35USj2apovefzO4V7eJrTKUsWqj8rmmMI2C3jFcalWDRRsikYYFtzaO/QpmM
+	vV59/2L3h6HtW0p7TtT390PxQ93Ob56SpNbzJB4143SCWe1TB7d3lBjcrZEHuGO7ImxOZL1g8QX
+	ebm3TRxRPWZQRa8ctjyyhU2Pk0hAo1Q9ux6okbjciQIr5FVqJom9BN6h9aB0XZ+0Zz3udrfWSK4
+	gNDrqQpcWj3U+H/qV7JC1wXugMcnelEjzng5Z8tEbxsNmoI+KQ4Zn5VuIa6m1M0pg33g==
+X-Received: by 2002:ac8:5d4d:0:b0:55d:3721:872c with SMTP id d75a77b69052e-55e9922466cmr2467431cf.72.1796920790833;
+        Thu, 10 Dec 2026 08:39:50 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c318a79dsm45013926d6.39.2026.12.10.08.39.44
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c318a79dsm45013926d6.39.2026.12.10.08.39.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 08:39:44 -0800 (PST)
+        Thu, 10 Dec 2026 08:39:50 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [RFC PATCH 15/35] libsemanage: distinguish incomplete writable HLL modules from caches
-Date: Thu, 10 Dec 2026 11:38:59 -0500
-Message-ID: <20261210163920.26034-15-stephen.smalley.work@gmail.com>
+Subject: [RFC PATCH 28/35] libsemanage: recheck fallback identity when creating a store
+Date: Thu, 10 Dec 2026 11:39:12 -0500
+Message-ID: <20261210163920.26034-28-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210163920.26034-1-stephen.smalley.work@gmail.com>
 References: <20261210163920.26034-1-stephen.smalley.work@gmail.com>
@@ -99,114 +99,151 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When listing a layered store, check writable module contents before
-ignoring an orphan CIL cache. Report inconsistent local HLL metadata
-instead of skipping the module or inheriting a vendor language.
+When the writable store cannot be identified at initialization, compare
+active directories once the writable skeleton exists. Preserve the order
+of distinct fallback layers and keep previously returned path strings
+valid for connected databases.
 
-Reference: ANT-2026-87ASFN4F
+Reference: ANT-2026-L31PZ5MG
 ---
- libsemanage/src/direct_api.c | 66 +++++++++++++++++++++++++++++-------
- 1 file changed, 53 insertions(+), 13 deletions(-)
+ libsemanage/src/semanage_store.c | 64 ++++++++++++++++++++++++++------
+ 1 file changed, 53 insertions(+), 11 deletions(-)
 
-diff --git a/libsemanage/src/direct_api.c b/libsemanage/src/direct_api.c
-index b989a9db363c..1be50ec73f58 100644
---- a/libsemanage/src/direct_api.c
-+++ b/libsemanage/src/direct_api.c
-@@ -95,6 +95,49 @@ static int semanage_direct_get_module_info(semanage_handle_t *sh,
- 					   const semanage_module_key_t *modkey,
- 					   semanage_module_info_t **modinfo);
+diff --git a/libsemanage/src/semanage_store.c b/libsemanage/src/semanage_store.c
+index bc7179a8f0df..ec57a9a7d60f 100644
+--- a/libsemanage/src/semanage_store.c
++++ b/libsemanage/src/semanage_store.c
+@@ -77,8 +77,10 @@ enum semanage_file_defs {
+ static char *semanage_paths[SEMANAGE_NUM_STORES][SEMANAGE_STORE_NUM_PATHS];
+ static char *semanage_files[SEMANAGE_NUM_FILES] = { NULL };
  
-+/* A vendor HLL cache has a regular writable CIL but no writable HLL
-+ * or language file. Missing metadata alone does not identify a cache. */
-+static int orphan_cil_cache(semanage_handle_t *sh,
-+			    const semanage_module_info_t *modinfo)
-+{
-+	struct stat st;
-+	char path[PATH_MAX];
-+
-+	if (semanage_module_get_path(sh, modinfo, SEMANAGE_MODULE_PATH_LANG_EXT,
-+				     path, sizeof(path)) < 0)
-+		return -1;
-+	if (lstat(path, &st) == 0)
-+		return 0;
-+	if (errno != ENOENT)
-+		return -1;
-+
-+	if (semanage_module_get_path(sh, modinfo, SEMANAGE_MODULE_PATH_HLL,
-+				     path, sizeof(path)) < 0)
-+		return -1;
-+	if (lstat(path, &st) == 0) {
-+		ERR(sh,
-+		    "Missing language for writable module %s at priority %u.",
-+		    modinfo->name, modinfo->priority);
-+		return -1;
-+	}
-+	if (errno != ENOENT)
-+		return -1;
-+	if (semanage_module_find_path(sh, modinfo,
-+				      SEMANAGE_MODULE_PATH_LANG_EXT, path,
-+				      sizeof(path)) < 0)
-+		return -1;
-+	if (lstat(path, &st) == 0)
-+		return 0;
-+	if (errno != ENOENT)
-+		return -1;
-+	if (semanage_module_get_path(sh, modinfo, SEMANAGE_MODULE_PATH_CIL,
-+				     path, sizeof(path)) < 0)
-+		return -1;
-+	if (lstat(path, &st) < 0)
-+		return errno == ENOENT ? 0 : -1;
-+	return S_ISREG(st.st_mode);
-+}
-+
- static int semanage_direct_list_all(semanage_handle_t *sh,
- 				    semanage_module_info_t **modinfo,
- 				    int *num_modules);
-@@ -938,8 +981,8 @@ static int semanage_direct_write_langext(semanage_handle_t *sh,
- 					 const semanage_module_info_t *modinfo)
- {
- 	int ret = -1;
--	char fn[PATH_MAX];
- 	FILE *fp = NULL;
-+	char fn[PATH_MAX];
+-static char **semanage_ro_active_paths;
++static char *(*semanage_ro_active_paths)[SEMANAGE_STORE_NUM_PATHS];
++static unsigned int *semanage_ro_order;
+ static unsigned int semanage_n_ro_roots;
++static bool recheck_ro_roots;
+ static int semanage_paths_initialized = 0;
  
- 	ret = semanage_module_get_path(
- 		sh, modinfo, SEMANAGE_MODULE_PATH_LANG_EXT, fn, sizeof(fn));
-@@ -2825,7 +2868,6 @@ static int semanage_direct_list_all(semanage_handle_t *sh,
+ /* These are paths relative to the bottom of the module store */
+@@ -215,16 +217,19 @@ static int semanage_init_ro_store_paths(semanage_handle_t *sh)
+ 	if (n == 0)
+ 		return 0;
  
- 	int i = 0;
- 	unsigned int r;
--	char fn[PATH_MAX];
+-	semanage_ro_active_paths = calloc((size_t)n * SEMANAGE_STORE_NUM_PATHS,
+-					  sizeof(*semanage_ro_active_paths));
++	semanage_ro_active_paths = calloc(n, sizeof(*semanage_ro_active_paths));
+ 	if (!semanage_ro_active_paths)
+ 		return -1;
++	semanage_ro_order = calloc(n, sizeof(*semanage_ro_order));
++	if (!semanage_ro_order)
++		goto err;
++	recheck_ro_roots = stat(semanage_files[SEMANAGE_ROOT], &store_sb) < 0;
  
- 	struct raw_module *raw = NULL;
- 	int raw_len = 0;
-@@ -2902,17 +2944,15 @@ static int semanage_direct_list_all(semanage_handle_t *sh,
- 			goto cleanup;
+ 	for (i = 0; i < n; i++) {
+ 		if (asprintf(&store, "%s%s/%s", semanage_root(),
+ 			     sh->conf->ro_store_root_paths[i],
+ 			     sh->conf->store_path) < 0)
+-			return -1;
++			goto err;
+ 
+ 		/*
+ 		 * The writable store is not a fallback for itself, e.g. when
+@@ -235,8 +240,7 @@ static int semanage_init_ro_store_paths(semanage_handle_t *sh)
+ 		 * directory (trailing slash, symlink), by identity.
+ 		 */
+ 		if (strcmp(store, semanage_files[SEMANAGE_ROOT]) == 0 ||
+-		    (stat(store, &sb) == 0 &&
+-		     stat(semanage_files[SEMANAGE_ROOT], &store_sb) == 0 &&
++		    (!recheck_ro_roots && stat(store, &sb) == 0 &&
+ 		     sb.st_dev == store_sb.st_dev &&
+ 		     sb.st_ino == store_sb.st_ino)) {
+ 			free(store);
+@@ -244,20 +248,31 @@ static int semanage_init_ro_store_paths(semanage_handle_t *sh)
  		}
  
--		/*
--		 * A writable directory without lang_ext only caches the CIL
--		 * compiled from a read-only HLL module. Once no read-only
--		 * root provides that module any more, it is not a module.
--		 */
--		if (semanage_ro_root_count() > 0 &&
--		    semanage_module_find_path(sh, &modinfo,
--					      SEMANAGE_MODULE_PATH_LANG_EXT, fn,
--					      sizeof(fn)) == 0 &&
--		    access(fn, F_OK) != 0 && errno == ENOENT)
--			continue;
-+		if (semanage_ro_root_count() > 0) {
-+			ret = orphan_cil_cache(sh, &modinfo);
-+			if (ret < 0) {
-+				status = -1;
-+				goto cleanup;
-+			}
-+			if (ret)
-+				continue;
-+		}
+ 		for (j = 0; j < SEMANAGE_STORE_NUM_PATHS; j++) {
+-			if (asprintf(&semanage_ro_active_paths
+-					     [k * SEMANAGE_STORE_NUM_PATHS + j],
+-				     "%s%s%s", store,
++			char *path;
++			if (asprintf(&path, "%s%s%s", store,
+ 				     semanage_store_paths[SEMANAGE_ACTIVE],
+ 				     semanage_sandbox_paths[j]) < 0) {
+ 				free(store);
+-				return -1;
++				goto err;
+ 			}
++			semanage_ro_active_paths[k][j] = path;
+ 		}
+ 		free(store);
++		semanage_ro_order[k] = k;
+ 		k++;
+ 	}
+ 	semanage_n_ro_roots = k;
+ 	return 0;
++
++err:
++	for (i = 0; i < n; i++)
++		for (j = 0; j < SEMANAGE_STORE_NUM_PATHS; j++)
++			free(semanage_ro_active_paths[i][j]);
++	free(semanage_ro_active_paths);
++	semanage_ro_active_paths = NULL;
++	free(semanage_ro_order);
++	semanage_ro_order = NULL;
++	return -1;
+ }
  
- 		ret = semanage_direct_get_module_info(
- 			sh, (const semanage_module_key_t *)(&modinfo),
+ static int semanage_init_final(semanage_handle_t *sh, const char *prefix)
+@@ -524,7 +539,7 @@ const char *semanage_ro_active_path(unsigned int idx,
+ {
+ 	if (idx >= semanage_n_ro_roots)
+ 		return NULL;
+-	return semanage_ro_active_paths[idx * SEMANAGE_STORE_NUM_PATHS + file];
++	return semanage_ro_active_paths[semanage_ro_order[idx]][file];
+ }
+ 
+ /*
+@@ -688,6 +703,25 @@ static int mkdir_recursive(const char *path, mode_t mode)
+ 
+ /**************** functions that create module store ***************/
+ 
++/* Connected databases can retain path pointers. Filter the search order,
++ * not the backing strings, once the writable tree has an identity. */
++static void filter_ro_active_paths(const struct stat *active)
++{
++	unsigned int i, k = 0;
++	struct stat sb;
++
++	for (i = 0; i < semanage_n_ro_roots; i++) {
++		const char *path =
++			semanage_ro_active_path(i, SEMANAGE_TOPLEVEL);
++		if (stat(path, &sb) == 0 && sb.st_dev == active->st_dev &&
++		    sb.st_ino == active->st_ino)
++			continue;
++		semanage_ro_order[k++] = semanage_ro_order[i];
++	}
++	semanage_n_ro_roots = k;
++	recheck_ro_roots = false;
++}
++
+ /* Check that the semanage store exists.  If 'create' is non-zero then
+  * create the directories.  Returns 0 if module store exists (either
+  * already or just created), -1 if does not exist or could not be
+@@ -760,6 +794,14 @@ int semanage_create_store(semanage_handle_t *sh, int create)
+ 			return -1;
+ 		}
+ 	}
++	if (recheck_ro_roots) {
++		if (stat(path, &sb) < 0) {
++			ERR(sh, "Could not stat active module store at %s.",
++			    path);
++			return -1;
++		}
++		filter_ro_active_paths(&sb);
++	}
+ 	path = semanage_path(SEMANAGE_ACTIVE, SEMANAGE_MODULES);
+ 	if (stat(path, &sb) == -1) {
+ 		if (errno == ENOENT && create) {
 -- 
 2.56.1
 
