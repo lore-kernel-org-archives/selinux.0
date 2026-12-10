@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.23
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796895259;
-	b=1G6Pa5h3GlCpBjCqn5BT24I6wJLuIa52jvmKyh1DSzEa5uPGSPTpaQav+irw1CeQL/7L
-	 hDZcbMb1FsiCn97nPTpUff4nMmtE5i0z89tMPKN2oW6715MJTqC2GRp7s17DSODcoUTjk
-	 tyWXi9xtn35T2p1hbL2CPcCgiOOZok5z6PTP0XEHhrg5VLwkSPxVIGZRHMJw6Pgcu/x3a
-	 3ejf273NkmFuYMpmXNzlLqaAZIsJlkexhukw+5UJ35rGbibS1hFTdxGCjLyfFOdKysGJR
-	 Vx/Nh671OXmAn5k4YZpxKRfXtXwcNHzmcPL8MM5S3rCT256xzgMPLXSZpYS0s3XeE8Q==
+	t=1796906385;
+	b=KoxLVqfodIXdeF/TgJq9LRe+ntpogDTV7CUTuSRDJ1DR8hhAl10zMer56NxSJ/hdRlkE
+	 9aWFhjR2buNLqvD5TCTVJH6I1P1tWoolzbyCBhlM10hAKYaAmsQug1LnpeOPOHsgIYYOb
+	 mtjIC0vSsjb3ec2JBsOXAdos2VyXiOHO1wmM0PWbuaSuPqnmoZn4CUyyPXbT3ETosMiYM
+	 DVKf/8KPPq3EBkF2AMvLqkHE1dbLIOU3fw/DID/JGvSXis3SpflsPyAEPv2gfwYCHcMxd
+	 ot07zlNlOjEZA/Y2Ud8DFcTe3jakqbkPjOnSq2XasafbhHxho3I9QeWlBdMKPgDsySw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895259;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=dpxsv0eCzNHI+XxRpm+bfAypkzNReVzEVsUjO4sA1qg=;
-	b=KUoaXI+sShNxOnak+VEqZh1bcIiAqClz3zSWKP5zU/cKj4aSWlfyOh8tMLDBe8kkrwMw
-	 IFB7V7VV6xmIRs5fGXD9KDnn6Ii+IGutFi1J/0Aarx3tE7uhxdM6iw09p+1l81NdmxK0X
-	 idPiC2ATB0xh9ZbWqDAoMSPt/Yyt+2Bkb5WBv4MbTexXPgpI7mwv7k8cSPWw43v11ugW4
-	 ecbHKU2xeC9PqBMaV8vFkkxXwQ/uZLzUd45NK5np/ibGw7W3M9OZRb8yv6/Sj/iRei6P0
-	 1Sch02S6pGfaDG6WEfzDu7HtgnnIvz9UBAKgqpAEKp0thRziAOfYWb7A0gVT0ERk/wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796906385;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=CqauBJdZRkHJ0FsGbVhnrCBPtFsr1ZjO0gGYjwTSv88=;
+	b=sqyMXP8MG/eqN6gUGlWzYkoaXR4i104LZrs/rpYJW1c7x9YQs9HVhq62fmj35nMyCw7c
+	 J5P/pNZUe7TD+aMzZCaHAN72QX4Ef+bJbyModHeCEJWwf2/Wn/vKC3tVV+cy0glVfLf/E
+	 ASq7CW1BzNleaeDV5Zd8vd9NiJyIBr6HZq63UspyZM+QBo1XMjwXgpgxBpXUkFLP6vd0s
+	 rVH0QKpqwv55keMsZlhPHGMQmhrSJG047HGzyGl/ol1/Qh+snA7rFpTE43ZjAUGfxJr4E
+	 XJqIFe7McMZ5anF5ooVPtOkbm9ML7fqvzkOLqRUArIgFA6ReyfXYbUqmKSoc6Nwb6gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=14.137.139.23
-Received: from frasgout11.his.huawei.com (frasgout11.his.huawei.com [14.137.139.23])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V3YCW638;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21BF0606A31D;
-	Thu, 10 Dec 2026 09:34:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21BF0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.18.224.196])
-	by frasgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jlSDb36Snz1HCdW;
-	Thu, 10 Dec 2026 17:33:03 +0800 (CST)
-Received: from mail02.huawei.com (unknown [7.182.16.157])
-	by mail.maildlp.com (Postfix) with ESMTP id 6B95C404A2;
-	Thu, 10 Dec 2026 17:34:08 +0800 (CST)
-Received: from [10.224.107.86] (unknown [10.224.107.86])
-	by dep2_app1 (Coremail) with UTF8SMTPA id nRC2B0D2Ot31cRpru6oKAA--.5174S2;
-	Thu, 10 Dec 2026 10:34:07 +0100 (CET)
-Message-ID: <56ae1089-c682-4ff8-be56-8296e85d0ae3@huaweicloud.com>
-Date: Thu, 10 Dec 2026 10:33:38 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DFD4606A31D;
+	Thu, 10 Dec 2026 12:39:45 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V3YCW638
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 147941F00A11;
+	Thu, 10 Dec 2026 12:39:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796906385;
+	bh=CqauBJdZRkHJ0FsGbVhnrCBPtFsr1ZjO0gGYjwTSv88=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=V3YCW638oWGw545aOkrNMhB1qT49vT9gnxlKENjP7OQJHL1wyfcxIQMO+MAyUVbdY
+	 nt+EQB8mJmLZW+zY5KTPFsAokrvZaF2M/PPGayFDeS+krITTCeZoyOID4NMn327Eyq
+	 rhCMyMiwqZvmrl/tAQDwNuczGRguFNrscMNprePHBqutPdsW+BMBo29s52CWzQgJZn
+	 lCYtmF71vI0mg7xbxfTNv2DNB1hE9ERrHGL8kedP8P//SeGj+cPw2xrEXarXulaDJj
+	 N/rv8sED5CbJXF5fB13sxyekLi7npI0LZlLEfGRaYGDN2M/NFajdib2FCDlEYQ0RDf
+	 05BWdXN5RVYqw==
+Message-ID: <8b6e4570-edf4-4915-a6f6-147e68855ac2@kernel.org>
+Date: Thu, 10 Dec 2026 13:39:33 +0100
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -52,125 +52,109 @@ List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 00/20] fs: Introduce the Integrity Digest Cache
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
- viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
- mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
- samitolvanen@google.com, atomlin@atomlin.com, akpm@linux-foundation.org,
- wufan@kernel.org, paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com,
- stephen.smalley.work@gmail.com, omosnacek@gmail.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-api@vger.kernel.org,
- linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org,
- selinux@vger.kernel.org, linux-kselftest@vger.kernel.org,
- bpf@vger.kernel.org, zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
- eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
- pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de, mjg59@srcf.ucam.org,
- pmatilai@redhat.com, jannh@google.com, dhowells@redhat.com,
- jikos@kernel.org, mkoutny@suse.com, petr.vorel@gmail.com,
- lennart@poettering.net, kgold@linux.ibm.com, linux@weissschuh.net,
- Roberto Sassu <roberto.sassu@huawei.com>
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
- <20261209030904.GC2380@sol>
+Subject: Re: [PATCH v2 0/2] mm: don't leak PFNs of CoW PFNMAP mappings to user
+ space
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, James Clark
+ <james.clark@linaro.org>, Masami Hiramatsu <mhiramat@kernel.org>,
+ Oleg Nesterov <oleg@redhat.com>, Andrii Nakryiko <andrii@kernel.org>,
+ Nicolas Pitre <nico@fluxnic.net>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Jan Kara <jack@suse.cz>,
+ Stephen Smalley <stephen.smalley.work@gmail.com>,
+ Paul Moore <paul@paul-moore.com>
+Cc: Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
+ linux-mm@kvack.org, selinux@vger.kernel.org
+References: <20261203-cow_pfnmap_pgoff-v2-0-2e06735c100d@kernel.org>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
-From: Roberto Sassu <roberto.sassu@huaweicloud.com>
-In-Reply-To: <20261209030904.GC2380@sol>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261203-cow_pfnmap_pgoff-v2-0-2e06735c100d@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:nRC2B0D2Ot31cRpru6oKAA--.5174S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxGFyfAw15GF13ZF43GrWrGrg_yoW5KrW8pa
-	yagry0kwn5try8C3Z7A3W7uF4rZ3yrJ3y3GF18XryrZws8Grn2vr1xKa1j9a4UGr4rXFy7
-	Ars0gFy5KFWqyaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUv0b4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
-	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7Cj
-	xVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIEc7CjxV
-	AFwI0_Gr0_Gr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40E
-	x7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x
-	0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AF
-	wI0_Wrv_ZF1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4
-	xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26rWY6r4U
-	JwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x
-	0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_
-	Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU0
-	EksDUUUUU==
-X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAgAJDWsaHmtFUQACsU
 
-On 12/9/2026 4:09 AM, Eric Biggers wrote:
-> On Mon, Dec 07, 2026 at 03:45:40PM +0100, Roberto Sassu wrote:
->> Digest lists are retrieved from the default path, a file or a
->> directory set at build time and changeable at run time through sysfs.
+On 12/3/26 13:33, David Hildenbrand (Arm) wrote:
+> remap_pfn_range() stores the first PFN of CoW mappings in vm_pgoff, which
+> is exposed to user space as the file offset, for example through
+> /proc/pid/maps. Ever since commit 8be71e1ba093 ("selinux: mark status and
+> policy inodes as immutable, drop status mmap write checks"), this exposes
+> the PFN of the selinux status page to any process. Let's store it in the
+> anon page offset instead.
 > 
->  From what I understand from looking at the actual users of this API in
-> your git repo (which were not sent out for some reason), this feature
-> opens the file /etc/digest_lists at runtime through LSM hooks for file
-> operations (e.g., bprm_check, file_mmap).
+> In patch #1, we teach uprobes to skip any mappings not managed by core
+> mm. So far, uprobes only skipped CoW PFNMAP mappings by accident,
+> because the lookup by file offset did not find them. This also fixes
+> existing issues with VM_MIXEDMAP mappings, such as cramfs XIP files.
+> 
+> In patch #2, we then stop storing the PFN of CoW PFNMAP mappings in
+> vm_pgoff and instead store it in the anon page offset that Lorenzo
+> introduced recently. In contrast to vm_pgoff, the anon page offset is
+> never exposed to user space.
+> 
+> As a side effect, such mappings are now found in the i_mmap tree by
+> their file offset, and cramfs direct mappings no longer report the
+> physical address in /proc/pid/maps.
+> 
+> I ran targeted tests (PFN leak, CoW behavior, fork, mremap) on x86-64 and
+> 32bit arm (without LPAE -> no pte_special() support) and selftests on
+> x86-64.
+> 
+> I'll route this through my tree, likely after the next merge window.
 
-I haven't sent out the use cases patch set, due to the already high 
-number of patches in this patch set, and so that people focus on the 
-actual mechanism before looking at the rest. I can post them together 
-with the next version, if you prefer.
+I'll send a v3 after the merge window.
 
-Yes, the Integrity Digest Cache internally reads a file or enumerates 
-the entries of a directory when its users query it from their LSM hooks 
-(e.g. bprm_check_security, mmap_file and file_post_open for IMA).
+-- 
+Cheers,
 
-> This seems like a very bad design choice that will cause a huge number
-> of problems.
-
-Could you please be more specific?
-
-> If this feature is really needed it should work via a "push" model
-> instead, where userspace explicitly loads this data ahead of time via a
-> UAPI for that purpose.  That's how everything else works.
-
-That is how the old IMA Digest Lists/DIGLIM worked. Unfortunately, it is 
-not the most efficient design, because it forces you to load all the 
-digest lists in memory, since you don't know which ones will be used.
-
-The Integrity Digest Cache solves this problem by loading the digest 
-lists on demand, and by making them evictable at any time together with 
-the inodes.
-
-> The concept of dynamically loading "parsers" via a custom in-kernel
-> re-implementation of modprobe also seems broken.  If they are so
-> critical that they are needed for the real modprobe to work, then they
-> should just be built into the kernel.
-
-It is not a re-implementation of modprobe. It is an alternative way to
-call the finit_module system call, with arguments allocated by the
-kernel rather than user space.
-
-At the very beginning of the boot, modprobe cannot be used, because
-there are no digest lists yet to appraise it and its shared libraries.
-Loading the parser module directly from the kernel solves this, since
-the parser module is verified with its own module signature and does
-not need a digest list.
-
-It would have been great to build all the required parsers into the
-kernel, but Linus objected to parsing RPM files in the kernel [1]. This 
-is why I left the rpm parser [2] out, and allowed it to be loaded from a 
-separate kernel module, so that Linux distributions can keep their 
-existing RPM headers.
-
-In case there was a misunderstanding in the discussion, the RPM parser 
-does not unpack packages or verify signatures: it only reads the file 
-digests and their algorithm from the RPM header that user space stores 
-as a digest list. The parser is minimal (about 200 lines) and was 
-formally verified with Frama-C.
-
-Beyond appraising a full Linux distribution with the rpm parser, the 
-Integrity Digest Cache enables a variety of use cases, as I explained in 
-Documentation/filesystems/digest_cache/use_cases.rst (patch 20). I hope 
-to settle on a good way to support external parsers, so that we can 
-focus more on the Integrity Digest Cache benefits.
-
-[1] 
-https://lore.kernel.org/all/CAHk-=wiU24MGO7LZ1ZZYpQJr1+CSFG9VnB0Nyy4xZSSc_Zu0rg@mail.gmail.com/
-[2] 
-https://github.com/linux-integrity/digest-cache-tools/blob/dev/kernel-parsers/rpm/rpm.c
-
-Roberto
-
+David
