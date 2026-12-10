@@ -1,153 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.209.58
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796853021;
-	b=SXha80uiMC9Ivn3mlF1lZRR+vbJCMkpuEBEWup27bQGsusT8cRlw5YyfeUFBL1JdSDnu
-	 BlpTXjZYsYC1oLkv7+1wj3Ev2zMXFlo2fYkPm9HLcYUhNfPY/UcI1+xcPBwoQ1U9CWWP2
-	 IIxWhm37HN4SNpqOeyE1VSbD/oMef24ZbRJXNsj55L/uUQYOmkpI2tNSQr7qNwG8vmlJV
-	 BndqDmZ3CPrYMzCTHF+d0S7JMmJ1AHPrbBLAxlpL3EZoIZEoGfWb/WZNRaKrRu1qgGjrl
-	 vYLWjgbOVgo6GlQXgiMULyu5jc+SMOQo1w3+XICE+LTjxkM2dCRoLPTpq91CZcGfw9w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796853021;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-atpmessageproperties:x-ms-exchange-senderadcheck:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=7qqEURNwT8QctEYZZ65hVNPufMTemcNcUI7jtevHwD8=;
-	b=aloeelKcd52DammIo89jSXEsGe2Do8V+DY83x1cd7XgvqMWIqCRDNkAH6r7n2xTXrnvi
-	 pjvUjRDaehFmSZwFd7YB4tAS2IuLg6zqTd6ehVr8WxK9QzYIZobOVOamNrtMkL1JBK6u2
-	 cLvRbmYYSbfMcfjhKmMOcSM110gGXwaXgxLOaMa7sntQLvPd32ZdLtoASMicoWI/rDmvq
-	 AcwwYosI9IcNePdtH+OOwJkbNiUOSwYyWhQKiLvfvoBO+lIj0MGTkfdSZ0oHUSUWv4VOd
-	 S7+KmtEbZtwcYR41GXzKUbOqStGS/CmZe2/h0zxq+p6iwchO5h6AI5yTuxo+/j1G8ug==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=owlcyberdefense.com;
-	spf=pass smtp.mailfrom=owlcyberdefense.com;
-	dkim=pass header.d=owlcyberdefense.com header.i=@owlcyberdefense.com header.a=rsa-sha256 header.s=selector2 header.b=NhgBMslH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.209.58
-Received: from USG02-CY1-obe.outbound.protection.office365.us (mail-cy1usg02on0058.outbound.protection.office365.us [23.103.209.58])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796866036;
+	b=vWYBHLOrCzci2oTRZfvrDuAKS2adkCV1RWif9fZCrPsMUDw810tVNWZRxuEiHqZjPLQo
+	 W4P1fSuhSPWZ99IXMcOjkOf1iM+un50OMjcg1/2nzVWoNPzrVdh03RN2XnDXJLpVEP5fn
+	 UONV3t6eAMS3WpS1mejIdMWhX3wysXbrk4++vNxCX253vukfl9mKAVKQa6lhR9CVyGPWe
+	 DTVvqjbyIZIIPEW0OFw1U764m9NF9V0sVAk0Tjr3+9DE7c5Yet7hDtCZ53e6zMaby0Gbb
+	 JggDOpalvNoxokeXP1RQxQAek/zmOOYOQlZkPt2s2AQVdaQLPw1eyk95QZ2IX01777Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796866036;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:From:To:Cc:Subject:References:In-Reply-To;
+	bh=jMbaAPspLGfMOqXB8QGbfepLr1UIhxHj6cRC+3eXx0E=;
+	b=QP12XVaHe6y4EfgJd3fjfhoSo/d/DfBDRNnQscvmiUik16XhlLu7Nu/x0TdWEu/t1DaI
+	 Xdx8DvBuDvt7na1Kvx26eKJkUJ8KtPZpNfyM3bBqdfHN1herXXP9MVsPxhnghkXOwnHId
+	 Iv/9IQtxBbcfjAIb6A7GIQVXQl6rSmEC7pWeFsoctgM/E7yoHrg6Z+O3plV5UccTXIIDZ
+	 h88qxErlIlhPs9Yt/62ma2T4t1rVoNhGZcfkGQY+afAz1D8beIejSnR8l5nqD3rt6lWrZ
+	 mKsqSHy3HPeX27geXQDS+BY82IILabT+Hj8hOBndikeORZLZbDRQ19TSBOsyU5/PZEA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=paul-moore.com;
+	spf=pass smtp.mailfrom=paul-moore.com;
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=PzPs1hnd;
+	arc=none smtp.remote-ip=209.85.160.171
+Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39952606A31A
-	for <selinux@vger.kernel.org>; Wed,  9 Dec 2026 21:50:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39952606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=owlcyberdefense.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=owlcyberdefense.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FACF606A31D
+	for <selinux@vger.kernel.org>; Thu, 10 Dec 2026 01:27:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FACF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=owlcyberdefense.com header.i=@owlcyberdefense.com header.a=rsa-sha256 header.s=selector2 header.b=NhgBMslH
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector5401; d=microsoft.com; cv=none;
- b=hJejugnPJ+60ab+RLVorXs/PgYzOFPO/Ms/Pb4c62XC0xUqAW4lRTL9iymCrjtHPeDdKpRy7nkIHUJqpTI1NHhgXCe1y9+YDX/7ge8OEXYURoFbc1HvL0ucN4BVKccu/HRUEjPOCQAeIemcfgdGjSwt99Zhf8L/y/OXm4UtscyqQQ+FrgRqAzVQZ2QfF9GzWNQtbqXsM0Q1uBKsCucXpdojci3RqCVU7AikZBkEFVUEOgh7ccMckd/6LGqUEmsgK77Huhp8U8+/GxKuH9ylQ6HbU7M2w5YqV0cYY1MSHAE2aNQJx3MU2VH8EV+SxbbG88T6Rn+XRVZq4qh0wJlSmxw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector5401;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7qqEURNwT8QctEYZZ65hVNPufMTemcNcUI7jtevHwD8=;
- b=ScKI+rmrY2O6JmPmvtM+TNJsXV7J0+XlR1bPU3OJrYoDuFe8biHcXB3Q2DknSHAeDFf5JDolor2Qe8B3rz7mznm93xIHcpB7hL0qFzPPBuVu5B+WkqA6l80zchUOB83gwKqqG9zgeg5y7xKpwy6ncEKcoJoM09bVZLQsW1eyBjHDORMSpzlh1DIei1p3m+NYhc1fqdBiyGuCabfEWZ691AFG4ZqSfoIDkSdBUqNAXBCBNHuqUcanGff3dd1+puWU5/N9loBw+v1i2pvLbNcVSBjgFnyTmwfMZke5SmtxXAdmN+tgyUCQjL3xX4gjxs7gL8wHVBblJKIZ2IjhKjZzhg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=owlcyberdefense.com; dmarc=pass action=none
- header.from=owlcyberdefense.com; dkim=pass header.d=owlcyberdefense.com;
- arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=owlcyberdefense.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=7qqEURNwT8QctEYZZ65hVNPufMTemcNcUI7jtevHwD8=;
- b=NhgBMslHu1jvI6r3Sv3QWZcMox5ymFhoNII2G6T0sbxpqApjrIwx4ReVUDOGj9fORL0qoIiuiF28ySkb9bBGJvrkucYL580S0z8EJGtTKn2Kg/ESErn16KPpMfVxy7fU2C6uo33Rvr2sfpokLLj65EdCMNMkb4G3HkufHyp1AzWQQhm82Qi4h6ij7CQ3uIqRa8kkdyNrpQHdbp0z8V3ANNN+4i6ho52nWq5VXRV44fvpZtiRjlziQmcJNBBZuAsgBV1qFSY7NwA6ZtTuFEE56eitC7UvaF+RZIeQUeFKbhF6de2c704c+zGYr05d7YZBiCZrA9eNgWR697LNhN251g==
-Received: from SA1P110MB1661.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:195::18)
- by BNAP110MB1997.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:1a8::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.18; Wed, 9 Dec
- 2026 21:50:09 +0000
-Received: from SA1P110MB1661.NAMP110.PROD.OUTLOOK.COM
- ([fe80::1bbe:c51b:38ca:2a40]) by SA1P110MB1661.NAMP110.PROD.OUTLOOK.COM
- ([fe80::1bbe:c51b:38ca:2a40%5]) with mapi id 15.21.0662.017; Wed, 9 Dec 2026
- 21:50:09 +0000
-From: "Sloane, Brandon" <bsloane@owlcyberdefense.com>
-To: Stephen Smalley <stephen.smalley.work@gmail.com>
-CC: OWL Patch Submission - Brandon Sloane <bsloane_git@owlcyberdefense.com>,
-	"selinux@vger.kernel.org" <selinux@vger.kernel.org>
-Subject: RE: [PATCH v2] libselinux: Allow unknown permissions in permissive
- mode
-Thread-Topic: [PATCH v2] libselinux: Allow unknown permissions in permissive
- mode
-Thread-Index: AQHdh/3HVGODRg7fwEK2KQm4JQWjObdVD6KAgAALfmCAAAjugIAAGFmw
-Date: Wed, 9 Dec 2026 21:50:08 +0000
-Message-ID:
- <SA1P110MB166117487DCB5AEE82969D00AC55A@SA1P110MB1661.NAMP110.PROD.OUTLOOK.COM>
-References: <20261209165237.2178-1-bsloane_git@owlcyberdefense.com>
- <CAEjxPJ6to7jnaWZcVBRHsc7JMXgQznoVrfopQKCPtzuP920okw@mail.gmail.com>
- <SA1P110MB16615BA66DDD78A3126CCE87AC55A@SA1P110MB1661.NAMP110.PROD.OUTLOOK.COM>
- <CAEjxPJ71DdXD5u512L+JNJ4ThomRApKLupCP3GnnRedG-G2M-Q@mail.gmail.com>
-In-Reply-To:
- <CAEjxPJ71DdXD5u512L+JNJ4ThomRApKLupCP3GnnRedG-G2M-Q@mail.gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=owlcyberdefense.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: SA1P110MB1661:EE_|BNAP110MB1997:EE_
-x-ms-office365-filtering-correlation-id: ea7456fb-16fe-4caf-55b0-08df563e64d9
-x-ms-exchange-atpmessageproperties: SA
-x-ms-exchange-senderadcheck: 1
-x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|23010399003|41320700013|1800799024|55112099003|18002099003|22082099003|38070700021|261028144727099003|261022105027099003|261102123227099003|261022075727099003|10067099003|261021121427099003|261026140227099003|261026121527099003|261009223027099003|6133799003|5023799004|4143699003|56012099006;
-x-microsoft-antispam-message-info:
- On1OlqaT47hiceh2h45ZlywTG7pApg316W4Siiwzqd3tBABcnrn5zUTtuT9YMEvF0pJfFwgbRx7DbF5TgAQXb6n2mkKKmc/FPcsgYOuZ7WuaoUEJl0JB7al2/CK8Bik12MlkUpYqCTGV8hOMO/WaV5reBjdRR7Inl2Uk5CBsA6JmsBOJ2kScxr63/wHoIuB68JQayfh/TrYm/OTpqBeFV6oHZwPYvTqbpIXbLNa7+4Vx7AjrG4n6Y2/PMRyjlQxTN3UF6+yyZ+UHKy8ikCvwgnhopRyxm6/GnlfQfAHKkqN4PTNnjlGY+Bfxd+4+WHKKMfBwtPdyByVoZYCh8PqsMayellYgJfn/W+x+ix+8c3ZIOGipSx2j4IwuT7p3y83ttp8n+HVM6e2+CwHMO3linf09hnYJpseanBWDNlxEeLAZifWcg2fXfAp+1535SGkN9JoBwrmoFTaH26x8zI2Sfph6GUoNi50O5dFEZXiPc8WJTLBtuovVbCaTZtvhpoAgth1xG3oyrjDTfpx6Ld7hsiMiQMBOF2eRmMA3sT5QMLpH3vBtDPUzb1mpS7JbLJVxK88wo3TM4/zap1qaMmwpNxLX23cMRPzg/PBhK2VwO2NRXOdLIxFNegPbgg+0SegVhcPWgBB+Dms/5rDe/3sMXm+j+90Jf26CcAF0RNBDUy6eMBpa1CEF2vb5w0s1iMpJrzirLdZgomDV4IkyFVz8Vg8sSTTfQDA7upYc5x9IpBo=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1P110MB1661.NAMP110.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(41320700013)(1800799024)(55112099003)(18002099003)(22082099003)(38070700021)(261028144727099003)(261022105027099003)(261102123227099003)(261022075727099003)(10067099003)(261021121427099003)(261026140227099003)(261026121527099003)(261009223027099003)(6133799003)(5023799004)(4143699003)(56012099006);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?WENPQzV1YkJmdllpck8rN3ovYW1BL1NES2VlY2VjUDd4Wlh5bUMwRTczelFw?=
- =?utf-8?B?elJGSFBTSmYzNkhjMVJSYjJpY1ZDS1h1V1k1Z3ZXMXBCY0VSR1l2dUNSVUNG?=
- =?utf-8?B?a1RUN3MwaWgyQUF5VHRmSlVhQ1pwVmVscTBnbi9qd1B4WSs1ckhHM1pzT0c5?=
- =?utf-8?B?N3c4Q0I5UjQyakw2TUxtMkhKRldxaGVyZ3pIaEs2L2ZCYnlLMkZnWTdTR2xC?=
- =?utf-8?B?SWxPYmlsenRuQXN3TkFIc1lzN0U1Rk9pcUkrNm1GcEZheG1nY3RXZXRlMStO?=
- =?utf-8?B?UHpkNkJnWi96bk0vWkpRbjNnZDFDa0pFb1BWMnIrc28xeTUzOXJHZzNqVHAx?=
- =?utf-8?B?a2hpR0tlMXYvR1pqZzh2Z1RPL29ad2NlcjJnaWM2amhpYU1rQ0hxTmJVS0FR?=
- =?utf-8?B?b1dOZXpKb2Z0dHE3V3JDUFh0NnBndmJyTmN3WmluM2FtNTRyS1U5bStxaHlS?=
- =?utf-8?B?SEdHbHpJN1ZKV3g2cG9nRVFDRFdDUzZLMXVyY3VNRWFUSEJjOHJEOFRPOWp2?=
- =?utf-8?B?aFUwbVlFL0FsU0pOdGYvcnFnM0JtTXJqUktpa3QwVkJtd2tVZnpxTTg0VW1C?=
- =?utf-8?B?M00xRjhJZ2tzMThWakk1cGVKOVlQY2UxZUdHSTZnNXlSNWxHWEJqZTc1S09Y?=
- =?utf-8?B?TWxQNndLM2p1Vk4wR2g2cHVhNUxjM3lqRlBGRm40VWszNE5OUGU0ckhNdzZX?=
- =?utf-8?B?aS9zWVJ1NG5TOXV4dFNHQVE1VGJBZXdFZUJnWnkvMHRwMU00c1JkbGN4bmtT?=
- =?utf-8?B?aDlqTVRKZXloK1I3ZVptQWV1VXVxVkh1eXNqMTdMVXhPUWJMMG9wb2RvRXdw?=
- =?utf-8?B?cnZyTUNaTDZKYk4weTRiRVZzTGgzbmlxTTM1cFlzamtwRWJVU3RZcHlwNUVP?=
- =?utf-8?B?NVh5dytFR2IwZXdKMmxCOE15czFLTWJXeTVCREJJcFRoYk1OdUQ4NXJQZTBX?=
- =?utf-8?B?N3JKOFNvM3JwaTFPcTBSTStGRDQyWEswa2hIV05BdTRFQXdlTWJYalQ5em42?=
- =?utf-8?B?QTRET2UrZU5FUG5jVnQ5RUN5ZTNyUXRBcm9palluOFFrT0J0Rm4xMG5mUFJG?=
- =?utf-8?B?WGRZTGhhck42Mi9FSGJEWm9wRTVhMTc2RGU2d1l3akFYNWdSMVYybnZVS0pQ?=
- =?utf-8?B?QVlYKzNjSmRZM3IyclhGdzJVZkRUUGFmeDZWZkxBc2QrVllpendDSWQxRGJM?=
- =?utf-8?B?U1dmVEMydm5sWVVZOGhiVm9waWFrK2o5TlBGSlBZVmRqb3o1NzlMTUVpZ0JC?=
- =?utf-8?B?K2xMWXV5aEROU21LS1FqUjlXK3VLcmRoc2R1NmJqcGJqbnNQOXloRUw4VjZM?=
- =?utf-8?B?dU9EK1JoK1ppWFAxUkdjb1pncW55WERNTExKd01vTEUrZXBkZGZtcnRTT1FY?=
- =?utf-8?B?eGU0UytMRG96dVA1UnZONmNDWXlSSUJhd2VuNjlwcmZUQUR2SFMrTXplLzdy?=
- =?utf-8?B?YVFZektab3YxQ2pIbFc4NUg0VE9vbTU0YWZ5YnRucWVZUXdsT2xVUjhibXFk?=
- =?utf-8?B?cU9HWXBlMFFwWXVtQU5wQmtTMWJZaGM2QzVka3Jwa2V3a21VcjF5a3FoaXR6?=
- =?utf-8?B?Qk80NzJ6dXVSTVR3VWVNOHlWcnBSUlk1eFhKL0JXNEpKMDVxMVZOYTliNWtp?=
- =?utf-8?B?d2NqZ2ZHVWp5WmVETXI1REJMMGxzN2ZVZXd2T2JKUEFlYzNOTEdzbzdTcW4w?=
- =?utf-8?B?c21YWUZVbjMwNVB0SnNOZjNwbnA2WUxmenZUU2NydTBPbktVNjh6VzRQRWNm?=
- =?utf-8?B?UXNPT3JPRU1zdVh2c0hwZ3dWQjlKQVF5ODB6UWNiK1oweVV1Y1puYnRjbzNr?=
- =?utf-8?B?OGVZWFphSmR0S1BHRzZKeWhpTWM4NVBRZnV1YnRtRnNiUU9icTJqc01ybzFL?=
- =?utf-8?B?Q3J2QXlPZkhLUU5FMmRadSsvT3ZNMEg5RnlzS1lCWS9VTjQ4dFVsTE55eVUw?=
- =?utf-8?B?TXJqbzR4cm9haGZRRG43d2hXN0FWajRtNnRGYndIalE5ZFBId3QwaWFDZ1BO?=
- =?utf-8?B?NVdaQ1IxWWVLbVFXNTRoaU5oWWljM2Y4T1FRVU0rRHJmejd1QlUvWFI1VS9u?=
- =?utf-8?B?N0pzUzA0dHNFbHNmT0FqckFlbTROQWVURmNEZDZSWi85NXBmRjdlWjZjRkt5?=
- =?utf-8?B?Vk80QUt4dURjOHNsR01XV2crb0FOcUJGeE50Y1hKMmh4YjFvWjIwZ3ZZQldR?=
- =?utf-8?B?TXlGVml4NDZuTno5VnRDT1dmRlgyOEpxSlNELy9mcWl5U3NpbVNTdGtVSm9j?=
- =?utf-8?B?L0NMQmFYOFMwUEJwc09JWmFiaHNRPT0=?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=PzPs1hnd
+Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-55d6deecef6so15354501cf.2
+        for <selinux@vger.kernel.org>; Wed, 09 Dec 2026 17:27:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=paul-moore.com; s=google; t=1796866034; x=1797470834; darn=vger.kernel.org;
+        h=in-reply-to:references:subject:cc:to:from:content-transfer-encoding
+         :content-type:mime-version:message-id:date:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jMbaAPspLGfMOqXB8QGbfepLr1UIhxHj6cRC+3eXx0E=;
+        b=PzPs1hnde3O30i/7t7GFtGK7jYmGV4y8rVvc7TOoyKLgZEY70mFVgGnbqXpvXDEdDu
+         LF2tGg7i1PSIDVvj0eiJAQ+y5D1lOQB8wYfaDrsbTPCJe7TfAOUARG0FJd6bdz+20pDJ
+         Y1bx3PfnzepEnF7j1QOjNDAg+LWi+2F+GCj//o019RrarDhaJd4916MRDt07Ftdw2cVR
+         bTh4PUp0dWhST+LiGylsx6pjbZ52EMI9O26XJkKzsWMNH+ICyMwQjsKDMX8iPpIR7qEo
+         SSfVi2aD8GnQnRWPJVmmQl6yYf3PKV9astCRr/uW603h/Za5p6+oKTD7dXClbURSoZBl
+         5NZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796866034; x=1797470834;
+        h=in-reply-to:references:subject:cc:to:from:content-transfer-encoding
+         :content-type:mime-version:message-id:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jMbaAPspLGfMOqXB8QGbfepLr1UIhxHj6cRC+3eXx0E=;
+        b=dg7/fv29npF+2ST6oh269a0YEZQWZqF50dIWyg2/TSRydMJOM7bXUWbbjdEsbk91zt
+         ho5r9Ay9wxxyTcozFN/k4EyZB5uTFGhtrpKcbbb0xQxn54+xWoU+afljomPr2sXLq9xu
+         eIxvE0IpNZaf21aQohH7gjilDuGQuePCAI/dPMh6hzLH8PZ1CBzTB7PHP3HL/Nsj0mJW
+         JChbyh56riEdktVDV+Pu3f5gFEOOgL3CFq8MMySH5qLCvxSmU2q3+XGkzAnl5Ti8+YLV
+         g3iWl8HsHnsAhRY1kARUhgjaZsEoSfKyD/9TAZxjMRAE6/ux/V97+mdoeXIoaYNjUJuc
+         UveQ==
+X-Forwarded-Encrypted: i=1; AL+hErEAHdS/S+loln5EJ3qxuqbL23hLcxrELvqi79jy5RS7ZAig8jpvjs01b7o7gLzZLjbHq08qCYY8@vger.kernel.org
+X-Gm-Message-State: APuU4Z/geBuJ7g3iUKV0j1qAOKcPfrFemP74qECzicEvI51tBBYEK4aI
+	xAE1xRTkB1keVX++L0yaLbcQkln57RCo35JMVJsl4E1p6F035ZC0tdfidPlpCNgXjQ==
+X-Gm-Gg: AZFdTZe7P9swIyTViXqVjXHSYG30wYbAWPR59apzkhu9QDbuf898fjfMBkBxNsk7O/n
+	6F3GZndfrr0uKvAn2QuXLcS2vntHeoW2KHCiyt0WbL+ugS6IUng80ipa60HAzmzO7oKDrgUZB4h
+	tIOgNsBgOE28RDVPLI56d7Fv2iMeokOg8OLVnLAFSEix84E2VislbH8N4ENJ4Itf/HzW4feGtBm
+	r9kJaciNTjtdkveQaChjw2tNAxI4Mb8MxPL/03Cay0nhWV7AYuQKsmAuw9iIWcznqz+m2eARxUj
+	TN028iNvpRpM/7P+rlBPBqR8PNYa77q9d5zHX90tK9tw9aenk47/jrivAdNVNYkV6GiR9hEiPMo
+	KCi1sOuD/oJT5b7Xuj9z6N2JVPceiF2Naq/kFmz7Fa0Ns+skZi/N9Gt9txpEtvZhYsC0Q3ymJa8
+	fPiDYEWYP8FvMG7L7ojdpAL+cYmVB5vH+DcfCesLqarmYepZY4+lhxi2Sp5T02BAR1gCPnUKmMN
+	iM1Seb7apDi/kv9SFfBQ2hiaS1CxhSp0is+dTJ1MSpiwEaDj/fnTppf+Btd8i/5iKuib0avI+pn
+	gJ8aeoQTpJjK2jQM9RUo2xYDv81QK8qXlyd54A/VLhmZKo2vEPzv2ZypeqMor2GBMNu6n1WHUFj
+	6a4qsKBMvraL47KNCvbL1hxPbN0rFBQ==
+X-Received: by 2002:a05:622a:2a12:b0:54b:8145:dd3f with SMTP id d75a77b69052e-55e7d9bb8e5mr63618561cf.17.1796866034104;
+        Wed, 09 Dec 2026 17:27:14 -0800 (PST)
+Received: from localhost (pool-71-126-255-178.bstnma.fios.verizon.net. [71.126.255.178])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c41f1c1sm35085111cf.9.2026.12.09.17.27.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 17:27:13 -0800 (PST)
+Date: Wed, 09 Dec 2026 20:27:12 -0500
+Message-ID: <2cbf5103ef61858be287b4320a02dd15@paul-moore.com>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -156,128 +90,180 @@ List-Subscribe: <mailto:selinux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-OriginatorOrg: owlcyberdefense.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: SA1P110MB1661.NAMP110.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: ea7456fb-16fe-4caf-55b0-08df563e64d9
-X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 21:50:08.9595
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 0c7a5d8a-53f7-44d2-b6c9-63bab40ba995
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BNAP110MB1997
+MIME-Version: 1.0 
+Content-Type: text/plain; charset=UTF-8 
+Content-Transfer-Encoding: 8bit 
+X-Mailer: pstg-pwork:20261209_2027/pstg-lib:20261209_1724/pstg-pwork:20261209_2027
+From: Paul Moore <paul@paul-moore.com>
+To: Casey Schaufler <casey@schaufler-ca.com>, casey@schaufler-ca.com, linux-security-module@vger.kernel.org, pablo@netfilter.org, fw@strlen.de, phil@nwl.cc
+Cc: linux-kernel@vger.kernel.org, netfilter-devel@vger.kernel.org, coreteam@netfilter.org, jmorris@namei.org, serge@hallyn.com, keescook@chromium.org, john.johansen@canonical.com, penguin-kernel@i-love.sakura.ne.jp, stephen.smalley.work@gmail.com, selinux@vger.kernel.org
+Subject: Re: [PATCH v2 0/7] Change skb secmarks to x-array indexes
+References: <20260902220150.18586-1-casey@schaufler-ca.com>
+In-Reply-To: <20260902220150.18586-1-casey@schaufler-ca.com>
 
-DQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogU3RlcGhlbiBTbWFsbGV5
-IDxzdGVwaGVuLnNtYWxsZXkud29ya0BnbWFpbC5jb20+DQo+IFNlbnQ6IFdlZG5lc2RheSwgRGVj
-ZW1iZXIgOSwgMjAyNiAzOjE1IFBNDQo+IFRvOiBTbG9hbmUsIEJyYW5kb24gPGJzbG9hbmVAb3ds
-Y3liZXJkZWZlbnNlLmNvbT4NCj4gQ2M6IE9XTCBQYXRjaCBTdWJtaXNzaW9uIC0gQnJhbmRvbiBT
-bG9hbmUNCj4gPGJzbG9hbmVfZ2l0QG93bGN5YmVyZGVmZW5zZS5jb20+OyBzZWxpbnV4QHZnZXIu
-a2VybmVsLm9yZw0KPiBTdWJqZWN0OiBSZTogW1BBVENIIHYyXSBsaWJzZWxpbnV4OiBBbGxvdyB1
-bmtub3duIHBlcm1pc3Npb25zIGluIHBlcm1pc3NpdmUNCj4gbW9kZQ0KPiANCj4gT24gV2VkLCBE
-ZWMgOSwgMjAyNiBhdCAzOjA24oCvUE0gU2xvYW5lLCBCcmFuZG9uDQo+IDxic2xvYW5lQG93bGN5
-YmVyZGVmZW5zZS5jb20+IHdyb3RlOg0KPiA+DQo+ID4NCj4gPg0KPiA+ID4gLS0tLS1PcmlnaW5h
-bCBNZXNzYWdlLS0tLS0NCj4gPiA+IEZyb206IFN0ZXBoZW4gU21hbGxleSA8c3RlcGhlbi5zbWFs
-bGV5LndvcmtAZ21haWwuY29tPg0KPiA+ID4gU2VudDogV2VkbmVzZGF5LCBEZWNlbWJlciA5LCAy
-MDI2IDI6MDIgUE0NCj4gPiA+IFRvOiBPV0wgUGF0Y2ggU3VibWlzc2lvbiAtIEJyYW5kb24gU2xv
-YW5lDQo+ID4gPiA8YnNsb2FuZV9naXRAb3dsY3liZXJkZWZlbnNlLmNvbT4NCj4gPiA+IENjOiBz
-ZWxpbnV4QHZnZXIua2VybmVsLm9yZzsgU2xvYW5lLCBCcmFuZG9uDQo+ID4gPiA8YnNsb2FuZUBv
-d2xjeWJlcmRlZmVuc2UuY29tPg0KPiA+ID4gU3ViamVjdDogUmU6IFtQQVRDSCB2Ml0gbGlic2Vs
-aW51eDogQWxsb3cgdW5rbm93biBwZXJtaXNzaW9ucyBpbg0KPiA+ID4gcGVybWlzc2l2ZSBtb2Rl
-DQo+ID4gPg0KPiA+ID4gT24gV2VkLCBEZWMgOSwgMjAyNiBhdCAxMjowMOKAr1BNIDxic2xvYW5l
-X2dpdEBvd2xjeWJlcmRlZmVuc2UuY29tPg0KPiA+ID4gd3JvdGU6DQo+ID4gPiA+DQo+ID4gPiA+
-IEZyb206IEJyYW5kb24gU2xvYW5lIDxic2xvYW5lQG93bGN5YmVyZGVmZW5zZS5jb20+DQo+ID4g
-PiA+DQo+ID4gPiA+IEluIHNlbGludXhfY2hlY2tfYWNjZXNzLCB3ZSBmaXJzdCBjaGVjayBzZWN1
-cml0eV9kZW55X3Vua25vd24sIGFuZA0KPiA+ID4gPiBhbGxvdyB1bmtub3duIHBlcm1pc3Npb25z
-IGlmIHRoYXQgaXMgbm90IHNldC4gSWYgdGhlIHBlcm1pc3Npb24gaXMNCj4gPiA+ID4ga25vd24s
-IHdlIHByb2NlZWQgdG8gaW52b2tlIGF2Y19oYXNfcGVybSwgd2hpY2ggaGFuZGxlcyBwZXJtaXNz
-aXZlDQo+ID4gPiBtb2RlLg0KPiA+ID4gPg0KPiA+ID4gPiBUaGUgYWJvdmUgbGVhdmVzIGEgZ2Fw
-IHdoZW4gc2VjdXJpdHlfZGVueV91bmtub3duIGlzIHNldCBhbmQgdGhlDQo+ID4gPiA+IHN5c3Rl
-bSBpcyBpbiBwZXJtaXNzaXZlIG1vZGUuIFVuZGVyIHN1Y2ggYSBjb25maWd1cmF0aW9uLA0KPiA+
-ID4gPiBzZWxpbnV4X2NoZWNrX2FjY2VzcyB3b3VsZCBmYWlsIG9uIHVua25vd24gcGVybWlzc2lv
-bnMgcHJpb3IgdG8NCj4gPiA+ID4gaW52b2tpbmcgYXZjX2hhc19wZXJtLiBUaGlzIGNvbW1pdCB1
-cGRhdGVzIHRoYXQgYmVoYXZpb3VyIHNvIHRoYXQNCj4gPiA+ID4gc2VsaW51eF9jaGVja19hY2Nl
-c3MgdHJlYXRzIHNlY3VyaXR5X2RlbnlfdW5rbm93biBhcyB1bnNldCB3aGVuIGluDQo+ID4gPiBw
-ZXJtaXNzaXZlIG1vZGUuDQo+ID4gPiA+DQo+ID4gPiA+IFRoaXMgbmV3IGJlaGF2aW91ciBpcyBj
-b25zaXN0ZW50IHdpdGggdGhlIExpbnV4IGtlcm5lbCdzDQo+ID4gPiA+IGJlaGF2aW91ciwgd2hp
-Y2ggYWxsb3dzIGFjY2VzcyBpbiBwZXJtaXNzaXZlIG1vZGUgZm9yIHVua25vd24NCj4gPiA+ID4g
-cGVybWlzc2lvbnMsIGV2ZW4gd2hlbiBkZW55X3Vua25vd24gaXMgc2V0Lg0KPiA+ID4gPg0KPiA+
-ID4gPiBTaWduZWQtb2ZmLWJ5OiBCcmFuZG9uIFNsb2FuZSA8YnNsb2FuZUBvd2xjeWJlcmRlZmVu
-c2UuY29tPg0KPiA+ID4NCj4gPiA+IFVuZm9ydHVuYXRlbHksIHRoaXMgY29sbGlkZWQgd2l0aCBh
-IHBhdGNoIHRoYXQgd2FzIGp1c3QgbWVyZ2VkIHNvDQo+ID4gPiB5b3Ugd2lsbCBuZWVkIHRvIHJl
-LWJhc2UsIGJ1dCBzZWUgdGhlIGZlZWRiYWNrIGJlbG93Lg0KPiA+ID4NCj4gPiA+ID4gZGlmZiAt
-LWdpdCBhL2xpYnNlbGludXgvc3JjL2NoZWNrQWNjZXNzLmMNCj4gPiA+ID4gYi9saWJzZWxpbnV4
-L3NyYy9jaGVja0FjY2Vzcy5jIGluZGV4IDNjZGQyNDEzLi45ODk0YTE5MyAxMDA2NDQNCj4gPiA+
-ID4gLS0tIGEvbGlic2VsaW51eC9zcmMvY2hlY2tBY2Nlc3MuYw0KPiA+ID4gPiArKysgYi9saWJz
-ZWxpbnV4L3NyYy9jaGVja0FjY2Vzcy5jDQo+ID4gPiA+IEBAIC0xLDkgKzEsMTEgQEANCj4gPiA+
-ID4gIC8qLSotIE1vZGU6IEM7IGMtYmFzaWMtb2Zmc2V0OiA4OyBpbmRlbnQtdGFicy1tb2RlOiBu
-aWwgLSotKi8NCj4gPiA+ID4gI2luY2x1ZGUgPHVuaXN0ZC5oPiAgI2luY2x1ZGUgPHN5cy90eXBl
-cy5oPg0KPiA+ID4gPiArI2luY2x1ZGUgPHN0ZGJvb2wuaD4NCj4gPiA+ID4gICNpbmNsdWRlIDxz
-dGRsaWIuaD4NCj4gPiA+ID4gICNpbmNsdWRlIDxlcnJuby5oPg0KPiA+ID4gPiAgI2luY2x1ZGUg
-InNlbGludXhfaW50ZXJuYWwuaCINCj4gPiA+ID4gKyNpbmNsdWRlICJhdmNfaW50ZXJuYWwuaCIN
-Cj4gPiA+DQo+ID4gPiBUaGlzIGlzIGFscmVhZHkgaW5jbHVkZWQgdHdvIGxpbmVzIGxhdGVyLg0K
-PiA+ID4NCj4gPiA+ID4gICNpbmNsdWRlIDxzZWxpbnV4L2F2Yy5oPg0KPiA+ID4gPiAgI2luY2x1
-ZGUgImF2Y19pbnRlcm5hbC5oIg0KPiA+ID4gPg0KPiA+ID4gPiBAQCAtNDcsMTEgKzUwLDEzIEBA
-IGludCBzZWxpbnV4X2NoZWNrX2FjY2Vzcyhjb25zdCBjaGFyICpzY29uLA0KPiA+ID4gPiBjb25z
-dCBjaGFyICp0Y29uLCBjb25zdCBjaGFyICpjbGFzcywNCj4gPiA+ID4NCj4gPiA+ID4gICAgICAg
-ICAodm9pZClzZWxpbnV4X3N0YXR1c191cGRhdGVkKCk7DQo+ID4gPiA+DQo+ID4gPiA+ICsgICAg
-ICAgYWxsb3dfdW5rbm93biA9ICFzZWxpbnV4X3N0YXR1c19kZW55X3Vua25vd24oKSB8fA0KPiA+
-ID4gPiArICFhdmNfZW5mb3JjaW5nOw0KPiA+ID4gPiArDQo+ID4gPg0KPiA+ID4gc2VsaW51eF9z
-dGF0dXNfZGVueV91bmtub3duKCkgY2FsbHMgc2VjdXJpdHlfZGVueV91bmtub3duKCkgb24gdGhl
-DQo+ID4gPiBmYWxsYmFjayBwYXRoIChpZiB3ZSBmYWlsIHRvIG1hcCB0aGUgc2VsaW51eCBzdGF0
-dXMgcGFnZSksIHNvIHRoYXQNCj4gPiA+IHdvdWxkIGltcG9zZSB0aGUgY29zdCBvbiBldmVyeSBz
-ZWxpbnV4X2NoZWNrX2FjY2VzcygpIGNhbGwuIEJldHRlcg0KPiA+ID4gdG8gZGVmZXIgaXQgdW50
-aWwgd2Uga25vdyB3ZSBuZWVkIGl0LiBOb3RlIHRoYXQNCj4gPiA+IHNlY3VyaXR5X2RlbnlfdW5r
-bm93bigpIGNhbiBhbHNvIGZhaWwgaWYgd2UgaGl0IHRoZSBmZCBsaW1pdCwgYW5kDQo+ID4gPiBh
-dmNfZW5mb3JjaW5nIG1pZ2h0IG5vdCBoYXZlIGJlZW4gdXBkYXRlZCB5ZXQgc2luY2UgdGhlIGZp
-cnN0DQo+ID4gPiBzZWxpbnV4X3N0YXR1c191cGRhdGVkKCkgYWRvcHRzIHRoZSBjdXJyZW50IHNl
-cXVlbmNlIG51bWJlciB3aXRob3V0DQo+ID4gPiBwcm9jZXNzaW5nIHRoZSBjaGFuZ2UuIENvbnNp
-ZGVyIGluc3RlYWQgY29tcHV0aW5nIGl0IG9uIHRoZSBlcnJvcg0KPiA+ID4gcGF0aHMgd2l0aCBz
-b21ldGhpbmcgbGlrZToNCj4gPiA+ICAgICAgIGFsbG93X3Vua25vd24gPSBzZWN1cml0eV9kZW55
-X3Vua25vd24oKSA9PSAwIHx8DQo+ID4gPiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgIChhdmNfc2V0ZW5mb3JjZSA/ICFhdmNfZW5mb3JjaW5nIDoNCj4gPiA+ICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICBzZWxpbnV4X3N0YXR1c19nZXRlbmZvcmNlKCkgPT0g
-MCk/DQo+ID4gPg0KPiA+ID4gPiAgICAgICAgIHNjbGFzcyA9IHN0cmluZ190b19zZWN1cml0eV9j
-bGFzcyhjbGFzcyk7DQo+ID4gPiA+ICAgICAgICAgaWYgKHNjbGFzcyA9PSAwKSB7DQo+ID4gPiA+
-ICAgICAgICAgICAgICAgICByYyA9IGVycm5vOw0KPiA+ID4gPiAgICAgICAgICAgICAgICAgYXZj
-X2xvZyhTRUxJTlVYX0VSUk9SLCAiVW5rbm93biBjbGFzcyAlcyIsIGNsYXNzKTsNCj4gPiA+ID4g
-LSAgICAgICAgICAgICAgIGlmIChzZWN1cml0eV9kZW55X3Vua25vd24oKSA9PSAwKQ0KPiA+ID4g
-PiArICAgICAgICAgICAgICAgaWYgKGFsbG93X3Vua25vd24pDQo+ID4gPiA+ICAgICAgICAgICAg
-ICAgICAgICAgICAgIHJldHVybiAwOw0KPiA+ID4NCj4gPiA+IFRoaXMgY2hhbmdlcyBiZWhhdmlv
-ciBpbiB0aGUgY2FzZSB3aGVyZSB0aGUgbG9va3VwIGZhaWxzIGR1ZSB0bw0KPiA+ID4gaGl0dGlu
-ZyB0aGUgZmQgbGltaXQgcmF0aGVyIHRoYW4gYmVpbmcgdW5rbm93bjsgYmVmb3JlLCB0aGUNCj4g
-PiA+IHNlY3VyaXR5X2RlbnlfdW5rbm93bigpIGNhbGwgd291bGQgdGhlbiBmYWlsIGZvciB0aGUg
-c2FtZSByZWFzb24gYW5kDQo+ID4gPiB3ZSdkIHJldHVybiBhbiBlcnJvciByYXRoZXIgdGhhbiBh
-bGxvd2luZyBpdCBibGluZGx5LiBCZXR0ZXIgdG8NCj4gPiA+IGxlYXZlIHRoZQ0KPiA+ID4gc2Vj
-dXJpdHlfZGVueV91bmtub3duKCkgY2hlY2sgaGVyZSBhdCBsZWFzdCB1bnRpbCB3ZSByZXNvbHZl
-IHRoYXQNCj4gPiA+IG1vcmUgYnJvYWRseTsgd2UgZG9uJ3QgbmVlZCB0byBvcHRpbWl6ZSB0aGlz
-IGNvZGUgcGF0aC4NCj4gPiA+DQo+ID4NCj4gPiBMZWF2aW5nIHRoaXMgYXMganVzdCBzZWN1cml0
-eV9kZW55X3Vua25vd24oKSBsZWF2ZSBiZWhpbmQgdGhlIG9yaWdpbmFsIGlzc3VlDQo+IHRoYXQg
-cGVybWlzc2l2ZSBtb2RlIGlzIG5vdCByZXNwZWN0ZWQuIFdoYXQgaWYgd2Ugd2VyZSB0byBkbyBz
-b21ldGhpbmcgbGlrZToNCj4gPg0KPiA+IHN0YXRpYyBpbnQgZGVueV91bmtub3duX3dpdGhfcGVy
-bWlzc2l2ZSh2b2lkKQ0KPiA+IHsNCj4gPiAgICAgICAgIGludCByYyA9IHNlY3VyaXR5X2Rlbnlf
-dW5rbm93bigpOw0KPiA+ICAgICAgICAgaWYgKHJjIDw9IDApDQo+ID4gICAgICAgICAgICAgICAg
-IHJldHVybiByYzsNCj4gPiAgICAgICAgIGlmIChhdmNfc2V0ZW5mb3JjZSkNCj4gPiAgICAgICAg
-ICAgICAgICAgcmV0dXJuIGF2Y19lbmZvcmNpbmc7DQo+ID4gICAgICAgICByZXR1cm4gc2VsaW51
-eF9zdGF0dXNfZ2V0ZW5mb3JjZSgpOyB9DQo+ID4NCj4gPiBUaGVuIGludm9rZSB0aGlzIGluc3Rl
-YWQgb2Ygc2VjdXJpdHlfZGVueV91bmtub3duKCkuIEkgdGhpbmsgdGhpcyBwcmVzZXJ2ZXMNCj4g
-dGhlIG9yaWdpbmFsIGJlaGF2aW9yIGluIHRoZSBjYXNlIG9mIGVycm9ycy4NCj4gPg0KPiA+IExv
-b2tpbmcgYXQgdGhlIHN1cnJvdW5kaW5nIGNvZGUgdGhvdWdoLCBpdCBsb29rcyBsaWtlIGV4aXN0
-aW5nIGJlaGF2aW91cg0KPiB3b3VsZCBiZSB0byBvdmVyd3JpdGUgYW55IGNoYW5nZSBzZWN1cml0
-eV9lbnlfdW5rbm93bigpIHdyb3RlIHRvIGVycm5vLCBzbw0KPiB0aGUgY2FzZSB3aGVyZSBkZW55
-X3Vua25vd24gYW5kIGVuZm9yY2luZyBpcyBzZXQgd291bGQgYmUgaW5kaXN0aW5ndWlzaGFibGUN
-Cj4gZnJvbSB0aGUgY2FzZSB3aGVyZSB0aGVyZSB3YXMgYW4gZXJyb3IgbG9va2luZyB1cCBvbmUg
-b2YgdGhlbS4gVGhhdCBpcyB0aGUNCj4gZXhpc3RpbmcgYmVoYXZpb3VyLCBidXQgSSdtIG5vdCBz
-dXJlIGl0IGlzIHdoYXQgd2Ugd2FudC4NCj4gDQo+IFRoZSBpbnRlbnQgd2FzIHRvIHVzZSB0aGUg
-bG9naWMgSSBzdWdnZXN0ZWQgaW4gdGhlIGVhcmxpZXIgcG9ydGlvbiBvZiBteSByZXBseToNCj4g
-ICAgICAgYWxsb3dfdW5rbm93biA9IHNlY3VyaXR5X2RlbnlfdW5rbm93bigpID09IDAgfHwNCj4g
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgKGF2Y19zZXRlbmZvcmNlID8gIWF2
-Y19lbmZvcmNpbmcgOg0KPiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHNl
-bGludXhfc3RhdHVzX2dldGVuZm9yY2UoKSA9PSAwKT8NCj4gaW4gYm90aCBwbGFjZXMsIG9yIGlu
-dHJvZHVjZSBhbiBpbmxpbmUgaGVscGVyIHRoYXQgcmV0dXJucyB0aGUgYWJvdmUgYW5kIGNhbGwg
-aXQNCj4gZnJvbSBib3RoIHBsYWNlcy4NCg0KVGhhdCBzdGlsbCBsZWF2ZXMgdGhlIGNvbmNlcm4g
-dGhhdCB3ZSB3b3VsZCBzd2FsbG93IHRoZSBmZCBsaW1pdCBlcnJvci4gVW5sZXNzIHRoZSB0aGlu
-a2luZyBpcyB0aGF0IGluIHRoYXQgZXJyb3IgY2FzZSwgYm90aCBzZWN1cml0eV9kZW55X3Vua25v
-d24oKSBhbmQgc2VsaW51eF9zdGF0dXNfZ2V0ZW5mb3JjZSgpIHdvdWxkIGFsc28gZXJyb3IsIHNv
-IHdlIHdvdWxkIG9ubHkgc3dhbGxvdyB0aGUgZXJyb3IgaWYgdGhlIGFwcGxpY2F0aW9uIHVzZWQg
-QVZDX09QVF9TRVRFTkZPUkNFIHRvIGZvcmNlIHVzIGludG8gcGVybWlzc2l2ZSwgaW4gd2hpY2gg
-Y2FzZSBtYXliZSBzd2FsbG93aW5nIGl0IGlzIG9rPw0K
+On Sep  2, 2026 Casey Schaufler <casey@schaufler-ca.com> wrote:
+> 
+> When security secmarks were added to the Linux network stack there was
+> only one Linux Security Module (LSM), SELinux.  SELinux already used the
+> concept of a security ID (secid) as the representation of the security
+> information about a system subject (active entity) or object (passive
+> entity). Adding a container for a secid, the secmark, to the sk_buff
+> structure allowed for efficient transmission of the SELinux secid for
+> socket based access controls.
+> 
+> Subsequent LSMs have chosen to represent security information more
+> directly. Smack and AppArmor use pointers to structures containing
+> relevant information. Alas, these pointers do not fit in the u32 secmark
+> on most modern architectures. These LSMs are required to provide a secid
+> mapping to use secmarks.
+> 
+> Even with all LSMs that use secmarks having a secid to reference the
+> security information the mechanism is imperfect. A system that wants
+> to use multiple LSMs that use secmarks is constrained by the size
+> of the secmark. There is no rational way to fit multiple secids in a
+> secmark. While it would be possible to allow one LSM to use the secmark
+> and any others to be told it is unavailable, this has been deemed an
+> unacceptable limitation.
+> 
+> There is a lsm_prop structure available that contains security information
+> for any LSM that maintains it. The secmark cannot, unfortunately,
+> contain one. Instead, an x-array of lsm_prop structures is maintained,
+> and the index (secxa) is used in the secmark instead of the single LSM
+> restricted secid.
+> 
+> Uses of security_secctx_to_secid() have been changed to
+> security_secctx_to_lsmprop() in the netfilter and iptables code.
+> The security_secmark_relabel_packet() function has been updated to accept
+> an lsm_prop pointer rather than a secid.
+> To support multiple LSMs using a secmark it is necessary to re-evaluate
+> which lsm_prop structure represents the current security information
+> at each step where the secmark can be set. Smack sets the secmark for
+> every packet.  Netfilter, used by SELinux, Smack and AppArmor, will set
+> the secmark on selected packets at a later time. If Smack and AppArmor
+> are active on a system Smack will set the secmark initially, and AppArmor
+> may reset it by netfilter rule.
+> 
+> v2: Address issues raised by Sashiko
+>  - Configuration option insufficiencies
+>  - Locking issues
+> 
+> https://github.com/cschaufler/lsm-stacking#secmark-xa-7.2-rc7-v2
+> 
+> Casey Schaufler (7):
+>   net, smack: Create a function to set secmarks
+>   LSM: Implement x array functions for secmarks
+>   LSM: Two hooks for manipulating struct lsm_prop
+>   SELinux: hooks for secctx_to_lsmprop and update_lsmprop
+>   Smack: hooks for secctx_to_lsmprop and update_lsmprop
+>   Apparmor: hooks for secctx_to_lsmprop and update_lsmprop
+>   net, lsm: Change skb secmarks to x-array indexes
+> 
+>  include/linux/lsm_hook_defs.h     |   6 +-
+>  include/linux/lsm_secxa.h         |  33 ++++++++
+>  include/linux/security.h          |  20 ++++-
+>  net/netfilter/nfnetlink_queue.c   |  12 ++-
+>  net/netfilter/nft_meta.c          |  20 +++--
+>  net/netfilter/xt_CONNSECMARK.c    |   3 +-
+>  net/netfilter/xt_SECMARK.c        |  19 +++--
+>  security/Makefile                 |   1 +
+>  security/apparmor/include/secid.h |   4 +
+>  security/apparmor/lsm.c           |   2 +
+>  security/apparmor/net.c           |   8 +-
+>  security/apparmor/secid.c         |  21 +++++
+>  security/lsm_secxa.c              | 127 ++++++++++++++++++++++++++++++
+>  security/security.c               |  38 ++++++++-
+>  security/selinux/hooks.c          |  87 +++++++++++++++++---
+>  security/smack/smack_lsm.c        |  43 +++++++++-
+>  security/smack/smack_netfilter.c  |  11 ++-
+>  17 files changed, 417 insertions(+), 38 deletions(-)
+>  create mode 100644 include/linux/lsm_secxa.h
+>  create mode 100644 security/lsm_secxa.c
+> 
+> -- 
+> 2.54.0
+
+I probably did a poor job explaining myself when we've talked about this
+in the past, but I've always envisioned this as a more generic mechanism
+rather than something dedicated to just secmarks.  As we all know, the
+netdev folks are very strongly against adding a security blob pointer to
+the sk_buff struct, which bring a number of challenges not only for LSM
+stacking, but even traditional single-LSM use cases that rely heavily on
+explicit packet labeling.  My thinking was that we could allocate and
+manage a security blob for packets, just as we do for other kernel
+entities, but instead of linking it directly to the sk_buff via a void
+pointer, we would like to the sk_buff via an xarray index that we would
+store in the existing secmark field.  Those LSMs which support secmarks
+today would simply place their secmarks in their new skb security blob
+as opposed to directly in the sk_buff itself.
+
+I'm sure there are a lot of tricky bits, mostly around properly matching
+up with the sk_buff's lifecycle, but I'm somewhat hopeful we could follow
+in the skb_ext footsteps as I believe both behave similarly.  In fact,
+it may be worth checking to see if netdev is now open to the idea of
+using a skb_ext entry as a security blob; they haven't been willing to
+do that in the past, but it has been a few years, maybe things are
+different now?  We may be able to sweeten the deal by offering to hand
+the secmark's 32-bits back over to them in trade (assuming we are able
+to make secmarks work inside the new skb_ext security blob idea).
+
+I don't think the LSM framework code would be too awful.  I imagine one
+would need a security/lsm_skb.c file implementing these four basic
+functions (and probably some additional fluff):
+
+/**
+ * security_skb_alloc_blob - allocate a packet's security blob
+ * @skb: the packet
+ * @gfp: allocation flags
+ *
+ * Ensure that @skb has a security blob allocated and assigned to it,
+ * if a blob has already been assigned to the packet it will remain
+ * unchanged.
+ *
+ * Return: Returns 0 if successful or a blob was already assigned,
+ *         otherwise a negative error code is returned.
+ */
+int security_skb_alloc_blob(struct sk_buff *skb, gfp_t gfp);
+
+/**
+ * security_skb_free_blob - free a packet's security blob
+ * @skb: the packet
+ *
+ * Free a packet's security blob and release any associated LSM state.
+ */
+void security_skb_free_blob(struct sk_buff *skb)
+
+/**
+ * security_skb_clone_blob - clone a packet's security blob
+ * @dst: destination packet
+ * @src: source packet
+ * @gfp: allocation flags
+ *
+ * Clone the security blob in @src to @dst.
+ *
+ * Return: Returns 0 if successful, otherwise a negative error code is
+ *         returned.
+ */
+int security_skb_clone_blob(struct sk_buff *dst, struct sk_buff *src,
+                            gfp_t gfp);
+
+/**
+ * security_skb_get_blob - get a LSM's share of a packet's security blob
+ * @skb: the packet
+ * @lsm_id: the LSM
+ *
+ * Looks up the security blob associated with @skb and return a pointer
+ * to the start of the buffer assigned to the LSM specified by @lsm_id.
+ *
+ * Return: Pointer to the security blob buffer assigned to @lsm_id, NULL
+ *         on error.
+ */
+void *security_skb_get_blob(struct sk_buff *skb, int lsm_id);
+
+... beyond that, I would expect that individual LSMs would interoperate
+with the new skb security blobs similar to how they interoperate with
+other security blobs today.  The only significant difference is that
+instead of fetching the blob via adding an offset to a void security
+pointer, they would fetch the blob via a call to security_skb_get_blob().
+
+--
+paul-moore.com
