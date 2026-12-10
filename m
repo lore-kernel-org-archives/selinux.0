@@ -1,100 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.209.87
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796915960;
-	b=05RulycwlX0X2TfvS7jWGJROgq3fWdl/L8w/7qOhZ3NNPBJ5bGGEKwYTnoX1yK/MVZST
-	 wPWi+s1byUl0MxwrWKPs9NNt6p0l3sQUBkBFHue11ZPv7g22e6+WcUiv4lGnhLu1DXYUe
-	 nobzqi/mw47Gb6H2hiJh210l0FB9zABBfhTkwIlRKFLhw0SvuQT8WXvgSOiwRVuC2NqRR
-	 nGm+1R1UTekQBGT8zCYMaTv3EPertyjcQkcydHinoECtMgDImelsruiHWBFOIcFJCR0Nw
-	 wLr0S4UAfI8zowd8uZyvXrYYPMfuZe3sAfAaC49wF0cSo+7XmFJ4mIXIgTyBPfziSbA==
+	t=1796920460;
+	b=r0M69yhUuNTsOnqUA3tnQDVQtYPjq/6DMvqUzWlabq+E1co46Ce3QmuK6let+5HTh++A
+	 Ohyhy71Dm+eNmO0nc61/6ONvcGYjf+4NepjILDieLToyEp08cqRgnCuryiU+PlLmhrgxd
+	 HXqpmFfUtpq5/muK9kURwBQ3qU7VoPKQyZQ9PMkG31dT4p7U7tzInh9EDFrEyLmrKa54/
+	 bFLfXHrEh+1pwMNT2xAJ7o92WjyeDQjoch6AEC0TBsXADy1qJXnlVVcc+eEBVfhCR9zTC
+	 JrQnPBO/U9LPy/K6rWEkukPRqKFEGTVH6zgDQ3agAo+I+qdHsTCwYlqMlOxbd7wibxA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915960;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=AbAcXgznsnKI2Ux4SXdqUOvGIrIim/kWfuYwo1sr4iU=;
-	b=qjXFrw3dIahJzNXgnfj5t8BZ1rJnSYtAqZpNrXlMP2y2bRndUvWqoFJtpNOPBSBO2Wj6
-	 3l4gWUqZQRMyv7uXTskHfqZCDk9N8qN9R8pF0LlPeitY4tgO64CtPl9V+1sQmOsRGoCja
-	 iPUfR4GaGrMmhV9sxu/3XAHbE6xYITicr891PgHoYIp3wGyIkS6BLDNPPUN6wz6RFgpTk
-	 3m7lZZ7nVQhIoqCcTOr/AGZTCMIZrJ9l2c49yVTmdl0CQks9d/vN3XIiL2p5yWDNdwQ4N
-	 S0HMV+iAl1nucLqleL6Tzp03BGgKiAaDNj+dlhzQI9rZ2ixNzkBv9Qhj20o2ctlDiqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920460;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=590YBSDIK9O1PGPvkLXkGwJ0pBxpwQD08zhK7olmuOc=;
+	b=HTeiGkQfTV8t1C47eDHaABkCv/EgwFi/C1simWkUBXJmrduqwBFmNHL08UuydHomZEF7
+	 EBvzTOyPsGyTjt+giZN7AzHfJV1JRwqZkIXEYOUQ4DBaLsq1XlQXvyt04rqy+lUFVdjWD
+	 tPW9mQpJY7zLGUsqHtQC2z8fs5RFUC5LP66UipsFRjKa16qwGYbpMUMzyYBk0aSaLyfqs
+	 iATOxP4OgmBHLASxERGnvIAIYh5QIk3j7f9Mt5smTicHGi9XRMUZwk1IycFn+5Bsfj7dS
+	 OZZ5NqrVwoJBMoesjHopBcD4+aVhzrARECwYomSfkxCnQIFAiBjf+RhaH2P0xtmVXeQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o20Rs1l6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
-Received: from mail-yx1-f43.google.com (mail-yx1-f43.google.com [74.125.224.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=owlcyberdefense.com;
+	spf=pass smtp.mailfrom=owlcyberdefense.com;
+	dkim=pass header.d=owlcyberdefense.com header.i=@owlcyberdefense.com header.a=rsa-sha256 header.s=selector2 header.b=NFfQNTee;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.209.87
+Received: from USG02-CY1-obe.outbound.protection.office365.us (mail-cy1usg02on0087.outbound.protection.office365.us [23.103.209.87])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8D9E606A31A
-	for <selinux@vger.kernel.org>; Thu, 10 Dec 2026 15:19:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8D9E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59BD3606A31A
+	for <selinux@vger.kernel.org>; Thu, 10 Dec 2026 16:34:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59BD3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=owlcyberdefense.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=owlcyberdefense.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o20Rs1l6
-Received: by mail-yx1-f43.google.com with SMTP id 956f58d0204a3-67c58f18765so489144d50.1
-        for <selinux@vger.kernel.org>; Thu, 10 Dec 2026 07:19:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796915959; cv=none;
-        d=google.com; s=arc-20260327;
-        b=QHYAu+UVJbUOceh/taAsltkCzm19FGo2vA1RU9yRvpdL6L7kcOVlizqqpXb3t6xx62
-         p6eWSZMu0c2C/pAMR86zY6KY24HrXG4f+gqG/M5qvTEGYF9TUiCefgEmEURMrOBkuzbz
-         2FzD4t+z5IcpoSXUgvUGeCwjGq/z/06xTJL3laGgglBJksNqi3VhLwfFAK8tAUWPC6r8
-         jgb8LKhc6HDjmHRO8pWE7jPdxTt6tWegvitsGtCpaSukoOmMRMWLgBaF+TufHYkEw6N2
-         41aMJrQ4bZcTSLF/n/KPSpo9rHBSbTFAldowmDhe/+VVpVIsgaavEyyJWZWbCm21ANWa
-         sdEw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=AbAcXgznsnKI2Ux4SXdqUOvGIrIim/kWfuYwo1sr4iU=;
-        fh=gF5Izt+qmn4TQbnQ6t1xMXpsLcUKXNRVc7EXqM2JYfQ=;
-        b=PG/JAGZwHwUtW5SmQP0BmK5a05LcHDZOIxqnofq+0pZhg0rq95YA5Cw5azb3FtQCjR
-         SkalW6fcPraiaEbzrFGWBB8MRIffBducfbtx6wn3SuFMBT8rYqpVE9qpWUCEtamslqb1
-         iPEaWM6tOrDUIOys11r/K6Wm+bYPr6zXeyaP9c5iE5trRT6kMsZ7yBOxxfPIs64eDNe1
-         lF3qGdooEj8A1K53kmPu0mbTVd0tVy2aqYYeWYnn77+PDun8P2CTCJdt5oQd7cqSYSLt
-         gh4rUSltUupjXs7Xs9Jemm/FQhjVdXLHvbZYl4wKIwxzu7CWS059s2saxn/k3+gZgw5N
-         +J1A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796915959; x=1797520759; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=AbAcXgznsnKI2Ux4SXdqUOvGIrIim/kWfuYwo1sr4iU=;
-        b=o20Rs1l6YtFVWwBddUW+3VuDgDqKSuGf3BsF7G2aH99qDnaZBcMUo7ObbnRscVU2Js
-         qX4h6tydI/U6uttccRjFRQPPECjnRz4afQ0Ypr70o03L6Ibspdj1acE3xh+j8lJ7rH/D
-         oFux3efM7bhjwa8W28izcyfDHL+8vDFu8DP1yGU2X5voxO4G/29lq6vEbK0xFvrjOfqr
-         x0eccEK9sGLCUE8Yjcz6nUK/6s+nJuCPZgIC406bgeB8Y03uJcZ5/+4LmISSURFzEwAw
-         ZU4q31OZxwMaBwvXDb4VTFCfv6giXdGDeIcNBrvB6RHJjCQ3MgN1RiFAi9M1kxbT7fDY
-         2kyg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796915959; x=1797520759;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AbAcXgznsnKI2Ux4SXdqUOvGIrIim/kWfuYwo1sr4iU=;
-        b=bq6FhHu6Ypv08HFz1tcWYprG8WXiRVrlFg7of6dGsgLc+MS76kIz0PWnoqhAlZkjyk
-         BP+2wfxvdqOHGG1kKEP8gkAKNnuireUKaHvRSrOK59hHFHw0K4udxS8Uv+tduKQJ0SGv
-         aku6FTHded+HXuVvlkFmzRMLC+BIkKw4jZONbt+y1JNqBfTNi2EQRDIqzV1VwvwOwUUN
-         06MDcAOv0XoiJ2mfAQSeLE18fZG/IlmpcxJa3pMMxoiaavClgCDv+UzFcX6ger0YpeEw
-         Y3KZXYVwxdO0pVnQ/0MeHuGYDfDQYgsvZybri01BbMVkEq5TnaT4832dFkw/9/w6d7DU
-         prfQ==
-X-Gm-Message-State: APuU4Z8wr75v+rf5Hr+yI5m//Y1dhI5fSwfrGCTlx30Vr+cIilCqLlKw
-	0o++w1Op9ejnWPxtbRsT4QrdbiYcWxMOOYhlPfbsYabkkFC+6gITfapqvBRWALRCEx0mBa1MPQe
-	qvnb90i+3Dl35YnpdqVyAqCTPx8i7z4cVBZaFsvQ=
-X-Gm-Gg: AZFdTZe9kffVxdqjtoX2a/6/UnizdzHS7Q6uyxfSRZW5bbeBRU6t5Psen/KnHRdE7Vg
-	KScAw7MJ8jAo6sYmQKhsgeUqOI4UyHE7VRnPWOFohFnQhr/I96MjgAsZfPe/R8AetCRy3FehfD1
-	0YcAQRC1FvuRQ3mq5uKpO36kire1RzCTcyWDEUmcIds/+SI88jlVGnf2nM4jh4V3JiLpjlN1dRD
-	eM3RkkfFPAeQ3g9t3hb73z62AqK621vipBKfhJLo4AVV6UhcdTNZR4FWDiQJkrqOru1D2VQvXVy
-	lp0RX9I0FGAW/ksBat9sYdWJ57wxYi5SrU/2uyTCnwsErey6nACQXilDII2C16OWKF9Kb2kcqx1
-	zf8H8ukzbOosnrvBzUnwsLNiIQRY65yfrgIs1bDEQ8982WD0OV6QjskvbF0TKgV4E8AGDTKPlxU
-	S7dtNaQ8LP3yetI1RRv5Sc5hA0nMWDTd0KKKkxGjxxDPFvJqvtwxpVKYue8w==
-X-Received: by 2002:a05:690e:13ca:b0:680:4819:bcf2 with SMTP id
- 956f58d0204a3-6804819c969mr467091d50.98.1796915958511; Thu, 10 Dec 2026
- 07:19:18 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=owlcyberdefense.com header.i=@owlcyberdefense.com header.a=rsa-sha256 header.s=selector2 header.b=NFfQNTee
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector5401; d=microsoft.com; cv=none;
+ b=1gtZ9lhQfnrmmHPYKwRdUFxnamiG0M6TKi50PjO6bMqo1SbzVUV0yOnOb9bZ/glBoLT13cRGyhSuQTx3eVb+dw3oEsSm0H6o9mUx4FmfkD34O1HaKo5uHxj5qVWsDXr85NX3qnZKUvT0ogkpEsLfz7ZEClfJ7nK8SZhCXmmhbZZ08e+0ZbVOxFeyN56z5rfkkrUP3wryXM7D/WgIpnVB9hDjncyrIVlJZah2Cxng2ONnZiAbhduVo7AE09+iAEcLCyofIshyfdPC1k2LXZi0j2+HQ2JFk9u08HsdhZYehToLgxLGQlodmsY9Z1C9VyfVOrdkAkhFDdf091AwfOk0/g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector5401;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=590YBSDIK9O1PGPvkLXkGwJ0pBxpwQD08zhK7olmuOc=;
+ b=TwGDqIHlpRaTcdLXNNwlyLUfghNNa/WRmWKcUPCi9atCUh3yAjpKEq7DqXUu8Kl2beEWQnWl43OeOHAoXmhHk5ktJJ3MNriTC4hx53xzPKOuxAsQcohUhJHci+ShYLAgsGRSz+U/nllNh9W4stFcaUq4qSSyEPx49u5y/nSX6MoxKrsJ+rMeKgCv1TI1iwF7fcgbnXt/+sxVHUm/q8o2g0lyYZO914DZEM19vqI36w6cwvjWHwb9FH/47PaiZ1y1oYZpVGDMZN+ElQtd54kgBjmHaEwArA7RA+FxLlS6wnG/Igh9jNQnMx00xjoF0rd0tAz5n67S+M5zwqK00it9gw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=owlcyberdefense.com; dmarc=pass action=none
+ header.from=owlcyberdefense.com; dkim=pass header.d=owlcyberdefense.com;
+ arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=owlcyberdefense.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=590YBSDIK9O1PGPvkLXkGwJ0pBxpwQD08zhK7olmuOc=;
+ b=NFfQNTeeAGfEANEPOQLbzz3PfXp5PoOCqAhYCtAa61vqNiKFTDgp4dAPtcz/gO7WMdZekL6yihIgKggrSH5Hz24osnkhqWT24hDjI1Wwby8nToTeYI4KVOLH+VjdrkF0dXkwyT2wvsroVzndqr6MinjUV7TTENWIdkfGu+iday78E9iryQyxRDdGfrBgufqz+0B1IpFz7J5dQ8h66yR08ECUsghGTTTztUn1VWtHs1ZfYk8mZPw3xF3aHgUz4UYi6ndyfg+6kWrRKzz0lpdMTqVc4P7QBJGzgmw9dsUMol1evIXTjI0h8DZPutP3ARU2hSvWf7SSC2K6RC4k4JVAag==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=owlcyberdefense.com;
+Received: from PH1P110MB1773.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:175::16)
+ by BN8P110MB2498.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:4c3::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
+ 2026 16:34:07 +0000
+Received: from PH1P110MB1773.NAMP110.PROD.OUTLOOK.COM
+ ([fe80::fcb6:58c5:2fc7:239]) by PH1P110MB1773.NAMP110.PROD.OUTLOOK.COM
+ ([fe80::fcb6:58c5:2fc7:239%6]) with mapi id 15.21.0662.017; Thu, 10 Dec 2026
+ 16:34:07 +0000
+From: bsloane_git@owlcyberdefense.com
+To: selinux@vger.kernel.org
+Cc: Brandon Sloane <bsloane@owlcyberdefense.com>
+Subject: [PATCH v3] libselinux: Allow unknown permissions in permissive mode
+Date: Thu, 10 Dec 2026 11:33:54 -0500
+Message-ID: <20261210163354.688-1-bsloane_git@owlcyberdefense.com>
+X-Mailer: git-send-email 2.56.1.windows.2
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: BN0P110CA0093.NAMP110.PROD.OUTLOOK.COM
+ (2001:489a:200:1b7::25) To PH1P110MB1773.NAMP110.PROD.OUTLOOK.COM
+ (2001:489a:200:175::16)
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -104,169 +93,125 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203172115.9176-1-stephen.smalley.work@gmail.com> <20261210033158.31371-1-abjoshi@redhat.com>
-In-Reply-To: <20261210033158.31371-1-abjoshi@redhat.com>
-From: Stephen Smalley <stephen.smalley.work@gmail.com>
-Date: Thu, 10 Dec 2026 10:19:07 -0500
-X-Gm-Features: Aa3M54pIAGoPH4Apofxa8zsYFIs1NQG1XAXV7ECa8UDrvV8712znomij9ihjQpU
-Message-ID: <CAEjxPJ65PQL1h_UC78THorJMb7+j7+AHW1tDqtM2dLOb7KGkEQ@mail.gmail.com>
-Subject: Re: [PATCH userspace v2] policycoreutils: honor fixfiles_exclude_dirs
- for fixfiles -N and -B
-To: Abhijeet Joshi <abjoshi@redhat.com>
-Cc: selinux@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH1P110MB1773:EE_|BN8P110MB2498:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9f4c2a27-2e25-4242-4eff-08df56db6904
+X-MS-Exchange-AtpMessageProperties: SA
+X-MS-Exchange-SenderADCheck: 1
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|52116014|23010399003|1800799024|366016|5023799004|56012099006|261009223027099003|6133799003|55112099003|10067099003|18002099003|261102123227099003|261022105027099003|261026121527099003|261022075727099003|261026140227099003|261028144727099003|261021123027099003|261021121427099003|38350700014;
+X-Microsoft-Antispam-Message-Info:
+	DZoebKkC1ixFU4BrsrzATktJvpnwoEftRaK3ot4DYX6MmG54y5yeM+rflsONrJsvR+dvMQejm6zSueLXGMvs8u765cwa3k8BBD2vcTV/iyoBxuQ17OMptLjnIrhfdMYKs1Um/qGhSuQ+LIXY6mI7ZW6Ip26V50nVP4R+eGz4H4WWQFThAetGFU/4+no1nUYYphh4B+7ZqGtt+6/MfrVrbOiK2Y9okHVaYjP5gYfrIUYjPephF6RlzZF0AhpKsDnMNjRzZYQRxhzw5JQvoxETSNTmu/53n8QWHjJ+2qNvHKPtQ0jlorrHMSmv3IvCFQjaY8HLKGPjqwahAfwlrpic6VtSYO4jUJ97qoI0y8dJ7e9HRnf5z2PRXwDc5GAwFBnqYpbzmX3sKp94vUKcBk/xadAsz+zmPLFw17wB1BLIHrM+atMuBQAIOHHM3onESYsB191p2MA1jXFyl+7J3iEwiGyrK9E4/UAJgE/1Kgv7rWUed29t6xAOP+k1WwAiaCSHB9nMlYqobGD3zaIVh2XcnYumJO+4gg4gTDh19Vas3+Wh5WBAczDVGlai35it+ntrd7Psd3hKnu6XTDSYKKWFdQPmwr9nWYlbr4PjV7ho6GJgog3kltpOsr45soV2R0XO+03Dx6FUeQn/LS+LU08U0T6GkUbvLv0amdRHAOoc/CUACxRxb+AMPs02ZW6wv0o2P+Y61P1MuvUYbgRZuQaxLk0Al4luDdZhXs4BEV0+51Q=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH1P110MB1773.NAMP110.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(52116014)(23010399003)(1800799024)(366016)(5023799004)(56012099006)(261009223027099003)(6133799003)(55112099003)(10067099003)(18002099003)(261102123227099003)(261022105027099003)(261026121527099003)(261022075727099003)(261026140227099003)(261028144727099003)(261021123027099003)(261021121427099003)(38350700014);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?zrM3/Fd6xtdFT9B8q70GIaSiSH/mPxUVeqPryPm81RiUo/z8yhl7j1ijR8oV?=
+ =?us-ascii?Q?wG1nLowgEPwZ8HhnndWFGberCih6Hx+jR+IDvYNZM/FG6qVa1v+v4Le0vEAb?=
+ =?us-ascii?Q?fwrQZdf4ZytbGsqY7eL/mE6QB8WBMIRoB5XvWdvXwEKjtXtIbjKzYokmG4pa?=
+ =?us-ascii?Q?VJ5EELCIv2OnGR3ainPtildr5xfBvjGTpRKshT+7SFT0RPa+TZBBlog/+VkG?=
+ =?us-ascii?Q?4Yrrn00p6t0RgZXeJtzw1rt0Vd7Juw+E71hrkCMc8QmeDcnbUPR1UYgUdX6b?=
+ =?us-ascii?Q?dQT4DAOacwAHGbMDDTIMSMAEcp+DqsEQMN+T2e3U+OBrrrO0vtY5rcvHuT9l?=
+ =?us-ascii?Q?zWKdSEi6PFaB78E/mKP+vO7ZIwriFDjE0S/uvAcAvd2bHyTk3BQlXk+c9yo3?=
+ =?us-ascii?Q?2FcS254i3IewarTdtuRksVUQu+FDCvZ5rR52SMNruvwYIPmCi/fXoYRUXeZV?=
+ =?us-ascii?Q?3FLftm1sRLMVw9fbo7SXBfSp55LbeGJ0XJjAhsTj4HDCBHobrXgPflgH2V3n?=
+ =?us-ascii?Q?Vi/8I+G6lr2dxQSqhpa0maAGTLWsQmqEKdUL86Z3FgnaJs82/RG329cPf3NV?=
+ =?us-ascii?Q?tfqGt1YIDdu9KHVu/Myn9dfLRZtAsds5b0rdFJ1JZDySW4qBiMUbpl01DUEX?=
+ =?us-ascii?Q?XEBf1KhcBisCj0504W8vzFdVz3PlgyNhU48JN9M1nBdjLLpf/oxvCy9yl06t?=
+ =?us-ascii?Q?hogjrqd/r34sOGqiE5n7S6L8qthpGFvK8sB9sb6rixW7dO4/6tJrNkdeyqMQ?=
+ =?us-ascii?Q?ugX9cbduJh/6uRGBiU596HakHwR/RAfjc0LvNgi3q5FdKdBlGWc6F7TKads0?=
+ =?us-ascii?Q?3EA8TkHC3wDr9elO5xUFkeAAvbzDFP1QfNxmrJZsXWNL2pAqB5GZ10Ps7rul?=
+ =?us-ascii?Q?YpKQL1bpjgMOFWhA0vDJMCP035mMKpIcsdNO91LaUG57tAMQ5WWcnmU/WldV?=
+ =?us-ascii?Q?cLgimeZDwhaSfzFv1BokjT6ZY3VRq7xY7GTMREh8ij+OzPJw4ZK/7tWr86zB?=
+ =?us-ascii?Q?ZKkmRayb951O7IdDmQAgrbGQfCGCU5uGU6CixCfpTi0ay6d/5NxAQMH6roOK?=
+ =?us-ascii?Q?aRUj4nAuM/mIonMOXb758yeS+aYRWa0uKQR8HhjZhGyv+I7Io3NSgGy7n5Kq?=
+ =?us-ascii?Q?oGLB86NRC+2iLCJynAZQ/X5BCvpwySokZSLA8d5/khjG/VXmJNVb72VJG05W?=
+ =?us-ascii?Q?xh6vHWZBSV5hpO5+x60/nvf58Lg65oUb9cfEIPRhwYa16jMXtHQzvsByzIGB?=
+ =?us-ascii?Q?o9VX80Bj/2Wu6+eh8mi/18lCu9UZysIGoiqt+ZRAc3UCmkTLc+vtrYWoogG/?=
+ =?us-ascii?Q?f+ASXNiGv7Ko4riJYyXrAzoPCTnUXTETz1IGJHEADILkDlsbbOZtHuSSqIOL?=
+ =?us-ascii?Q?PtIm4ewYP+eTh68jlk+dLtpTSambRZ8KdwwIJCmthchVzL01JDg7ptyZ0ilh?=
+ =?us-ascii?Q?Vwa01iXSnZZVSPTOTwD15ca9AG7xFukH1ajDPYWXlyH/KZsG3ZnyDRT3ztVY?=
+ =?us-ascii?Q?5ood3q3DHZN2LixAheS1fPO2CXWG7PpZLaeOPnQN9TVpP7tEnKojjuYdL21Q?=
+ =?us-ascii?Q?olyOyrfK9U8xa3c7LSKJ+a+p68CZ40cTbxFolo593TghN5poiw44F32VUoB5?=
+ =?us-ascii?Q?R/Hxa/gvyxLDgKcN1QrfuVon5xD9hqL0ff1sBJHeQ+pwjIanrol2INTjP7b+?=
+ =?us-ascii?Q?sOwnc3M6a0I4O0q7khNgLbgNeCA=3D?=
+X-OriginatorOrg: owlcyberdefense.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9f4c2a27-2e25-4242-4eff-08df56db6904
+X-MS-Exchange-CrossTenant-AuthSource: PH1P110MB1773.NAMP110.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 16:34:07.2820
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 0c7a5d8a-53f7-44d2-b6c9-63bab40ba995
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN8P110MB2498
 
-On Wed, Dec 9, 2026 at 10:32=E2=80=AFPM Abhijeet Joshi <abjoshi@redhat.com>=
- wrote:
->
-> restore() returns through newer() before EXCLUDEDIRS is set, so
-> fixfiles -N and fixfiles -B walk and relabel directories listed in
-> /etc/selinux/fixfiles_exclude_dirs. Load that list first, prune those
-> directories in find, and pass them to restorecon with -e.
->
-> Quote the timestamp. man fixfiles documents -N as YYYY-MM-DD HH:MM, and
-> the unquoted value was split across find and restorecon.
->
-> Keep the validated paths in an array and build the restorecon -e
-> arguments from that array. Escape find -path metacharacters, drop one
-> trailing slash while preserving /, and skip a mount root that is equal
-> to or below an excluded directory. Call exclude_dirs_from_relabelling
-> directly so the array is not discarded by a command substitution.
->
-> Resolves: https://redhat.atlassian.net/browse/RHEL-279400
->
-> Signed-off-by: Abhijeet Joshi <abjoshi@redhat.com>
-> ---
-> v2:
-> - Keep validated fixfiles_exclude_dirs entries in an array and build
->   the restorecon -e arguments from that array.
-> - Escape find -path metacharacters so private[1] does not match private1.
-> - Drop one trailing slash, preserving /.
-> - Skip a mount root that is equal to or below an excluded directory.
-> - Call exclude_dirs_from_relabelling directly so the array is not lost
->   in a command-substitution subshell.
->
->
->
->  policycoreutils/scripts/fixfiles | 80 ++++++++++++++++++++++++++++----
->  1 file changed, 71 insertions(+), 9 deletions(-)
->
-> diff --git a/policycoreutils/scripts/fixfiles b/policycoreutils/scripts/f=
-ixfiles
-> index d6ce37aa..39b3b3af 100755
-> --- a/policycoreutils/scripts/fixfiles
-> +++ b/policycoreutils/scripts/fixfiles
-> @@ -78,20 +78,31 @@ selinux_resolve() {
->  }
->
->  exclude_dirs_from_relabelling() {
-> -    local f
-> +    local f i
-> +    EXCLUDE_PATHS=3D()
->      exclude_from_relabelling=3D
-> -    f=3D$(selinux_resolve fixfiles_exclude_dirs) || return 0
-> +    f=3D$(selinux_resolve fixfiles_exclude_dirs) || {
-> +       EXCLUDEDIRS=3D
-> +       return 0
-> +    }
->      while read -r i || [ -n "$i" ]
->      do
->         # skip blank line and comment
->         # skip not absolute path
->         # skip not directory
-> +       # drop one trailing slash; "/" alone must stay "/"
->         [ -z "${i}" ] && continue
->         [[ "${i}" =3D~ ^[[:blank:]]*# ]] && continue
->         [[ ! "${i}" =3D~ ^/.* ]] && continue
-> +       i=3D"${i%/}"
-> +       [ -z "$i" ] && i=3D/
->         [[ ! -d "${i}" ]] && continue
-> +       EXCLUDE_PATHS+=3D("$i")
->         exclude_from_relabelling=3D"$exclude_from_relabelling -e $i"
+From: Brandon Sloane <bsloane@owlcyberdefense.com>
 
-This changes ordinary `fixfiles restore DIR`, not just -N/-B. Consider
-a tree with a directory `private[1]/`, a file inside it, and a regular
-file `private1` alongside it. The config contains the absolute
-directory name with its trailing slash. Main passes  `-e
-.../private[1]/`: the regular sibling cannot match a shell glob ending
-in `/`, so bash leaves the pattern alone. On v2 the legacy unquoted
-${EXCLUDEDIRS} expands the stripped pattern to `-e.../private1`. The
-file in the excluded directory is then relabeled.
+In selinux_check_access, we first check security_deny_unknown, and allow
+unknown permissions if that is not set. If the permission is known, we
+proceed to invoke avc_has_perm, which handles permissive mode.
 
-Please leave the original spelling in the legacy scalar. For the new
-array, normalize a separate copy with e.g.
+The above leaves a gap when security_deny_unknown is set and the system
+is in permissive mode. Under such a configuration, selinux_check_access
+would fail on unknown permissions prior to invoking avc_has_perm. This
+commit updates that behaviour so that selinux_check_access treats
+security_deny_unknown as unset when in permissive mode.
 
-    while [[ $p !=3D / && $p =3D=3D */ ]]; do p=3D${p%}; done
+This new behaviour is consistent with the Linux kernel's behaviour,
+which allows access in permissive mode for unknown permissions, even
+when deny_unknown is set.
 
-Removing only one slash also misses `.../private//` in find and at a
-nested mount start.
-In particular `///` will end up passing -e // which will end up
-wrongly relabeling.
+Signed-off-by: Brandon Sloane <bsloane@owlcyberdefense.com>
+---
+ libselinux/src/checkAccess.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-> @@ -167,16 +188,55 @@ filesystems_to_relabel() {
->      echo "${result# }"
->  }
->
-> +#
-> +# Escape find -path metacharacters so the exclude entry stays a literal =
-path.
-> +#
-> +escape_find_path() {
-> +       local p=3D$1
-> +       p=3D${p//\\/\\\\}
-> +       p=3D${p//\*/\\*}
-> +       p=3D${p//\?/\\?}
-> +       p=3D${p//\[/\\[}
-> +       p=3D${p//\]/\\]}
-> +       printf '%s' "$p"
-> +}
-> +
-> +#
-> +# True when this mount root is an exclude entry, or is already inside on=
-e.
-> +#
-> +mount_excluded() {
-> +       local m=3D$1 e
-> +       for e in "${EXCLUDE_PATHS[@]}"; do
-> +               if [ "$e" =3D / ] || [ "$m" =3D "$e" ] || [[ "$m" =3D=3D =
-"$e"/* ]]; then
-> +                       return 0
-> +               fi
-> +       done
-> +       return 1
-> +}
-> +
->  #
->  # Find files newer then the passed in date and fix the label
->  #
->  newer() {
-> -    DATE=3D$1
-> -    shift
-> -    LogReadOnly
-> -    for m in `echo $FILESYSTEMSRW`; do
-> -       find $m -mount -newermt $DATE -print0 2>/dev/null | ${RESTORECON}=
- ${FORCEFLAG} ${DIGESTFLAG} ${VERBOSE} ${THREADS} $* -i -0 -f -
-> -    done;
-> +       DATE=3D$1
-> +       shift
-> +       LogReadOnly
-> +
-> +       local -a prune=3D()
-> +       local -a exclude_args=3D()
-> +       local e m escaped
-> +       for e in "${EXCLUDE_PATHS[@]}"; do
-> +               escaped=3D$(escape_find_path "$e")
-> +               prune+=3D(-path "$escaped" -prune -o)
-> +               exclude_args+=3D(-e "$e")
-> +       done
-> +
-> +       for m in ${FILESYSTEMSRW}; do
-> +               mount_excluded "$m" && continue
+diff --git a/libselinux/src/checkAccess.c b/libselinux/src/checkAccess.c
+index ea5bb20c..8f8739b5 100644
+--- a/libselinux/src/checkAccess.c
++++ b/libselinux/src/checkAccess.c
+@@ -1,6 +1,7 @@
+ /*-*- Mode: C; c-basic-offset: 8; indent-tabs-mode: nil -*-*/
+ #include <unistd.h>
+ #include <sys/types.h>
++#include <stdbool.h>
+ #include <stdlib.h>
+ #include <errno.h>
+ #include "selinux_internal.h"
+@@ -18,6 +19,13 @@ static void avc_init_once(void)
+ 		avc_ok = 1;
+ }
+ 
++static bool allow_unknown(void)
++{
++	return security_deny_unknown() == 0 ||
++	       (avc_setenforce ? !avc_enforcing :
++				 selinux_status_getenforce() == 0);
++}
++
+ int selinux_check_access(const char *scon, const char *tcon, const char *class,
+ 			 const char *perm, void *aux)
+ {
+@@ -51,7 +59,8 @@ int selinux_check_access(const char *scon, const char *tcon, const char *class,
+ 	if (sclass == 0) {
+ 		rc = errno;
+ 		avc_log(SELINUX_ERROR, "Unknown class %s", class);
+-		if (security_deny_unknown() == 0)
++
++		if (allow_unknown())
+ 			return 0;
+ 		errno = rc;
+ 		return -1;
+@@ -61,7 +70,7 @@ int selinux_check_access(const char *scon, const char *tcon, const char *class,
+ 		rc = errno;
+ 		avc_log(SELINUX_ERROR, "Unknown permission %s for class %s",
+ 			perm, class);
+-		if (security_deny_unknown() == 0)
++		if (allow_unknown())
+ 			return 0;
+ 		errno = rc;
+ 		return -1;
+-- 
+2.56.1.windows.2
 
-With two mount starts, the second excluded, and an unavailable
-file_contexts, your patched version will return 1 because its final
-iteration will continue; keep a non-zero restorecon status across the
-loop and return it after the walk or propagate failure immediately if
-that is preferred. An all-excluded run with no failures should still
-succeed.
