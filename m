@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796920789;
-	b=LK52ki0jcW2CqLPdIfTKISqtwdTNfbILrbrlIoQzxPdUKJSe65vZROS/5kGCM38AH3Je
-	 rrItvWexH4coPozXV0aFPuACUrRHb0uj8xOTzwtlSLT+AQ4YBUvZLHrpW0JHaSqKiGgiv
-	 GZ/+6PLNCiL1NJPkIDyo1AuGvYztKkeXAjZZZ30q8siZo9x0BWdR1Rb3wydNsc0+pKOOY
-	 YFor3I3b10ePLIO3NuL8b52c0aQDqzo4/vbyu9D8YGnCgbbdt0HEZ/eqCdPJ2I5OmVek7
-	 u3qgPQMVjGWb6BFDAharMFjXGFaO/spgK7woN4cIX6BLDouGheWxt05DEmCKk3+kurw==
+	b=3gbXiJNw2IRahxypJ8wTelY1bKHgB00kafVdULyvcD8yGYeHvjbBVMZIVqTRJB6/azQz
+	 UaVWEmeGkBjNubrkFHBLuXitJ/4hdduHyarpgpWk2s08yey7Gf6c87SEQQTwD5LMwxUz8
+	 6Nut0Jbr+sQMIDQ7dF0uEwMk1s9T79blkyp/nMN8YE5iLEcP1ZQBs6tMogrsu5UcpAltP
+	 +VsKgCtIyN7tjYNriNnoK9F+a2zBI0SxYN2ucPG1sFjOWBl60e/emE8412aOQpV9xqQOt
+	 gtLJtpi0Hs9YLj1xIAD3V+UW8pEsFc6dEyTCY/eJ83jC/qsjvnVZxA8jUVDhHsEwlJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796920789;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=1jqSv6zVIAlFNk4Hs18/OD75SkWUIqHE2KnA9cSJ/6E=;
-	b=Ga5TnlFbQcZnfpBISruxnqBzN+Ur+XNO4JZjJsQ298lq+tNF4YGIVNrKZeueeSaqOhiC
-	 FMXYRsHjqls1hHa+5AKWkZq5vtCoYog5V6mQQVOLRB2bSpN8lnPiBz3hg/dV8eFHcm8zb
-	 jS65N5mfk6fqKzuzyPhqc40+QBrlHdQrBx8/MhDpDPbAXthNYCAEbKZ0I7VJa8jdhRqiT
-	 tSA9TTooIA3biCoOorUK1jYBnPU+NNHSyzMIj76QK5xSblbAnoZUnnUGi2wsAWWr+/y5a
-	 M13uCiLKK6u7h0hOsmitcZ2FGsEWJb6OqGmd9i/38y3YqwfgbUmgh9rYVsjUdwxm3jA==
+	bh=fatG/ZqCK0W4gY9xGATv06K0lyD3Mjq5q3v1i0GKQ70=;
+	b=Wv2EOK/+2gpUjSO8pW8pAF1rIeQoviO0IK5d9TS50cjOGEPP5rbki4DjQf0dAK4V8ZV5
+	 azeYy5mQkzsq7CBlpvShK+oqGNHRRZuce/hYm0XjF7F1qiGB3EK2TPSZhiiUomoSdajFl
+	 M4e5QVE1HuVBjFZtfIEITbmifGOoFRx91ghLEBtHanDaENhQeBU/HESKftnd5MkhIIH7S
+	 cZkE0VdQh0jlQUYqFisiD3H53tfDI+NIv2sN0D5mpUPz4HHx3UItpwyfxPp2oUnTfZGyh
+	 xhhGGIxGVafHkevNNbcxuYNO4dMxzG1dX/MzV6E96kGJWlSoZY3cslM8bDVq+xDH2LA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eYoOQz+M;
-	arc=none smtp.remote-ip=209.85.160.180
-Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ACZrpxBe;
+	arc=none smtp.remote-ip=209.85.219.42
+Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0237606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 016E8606A684
 	for <selinux@vger.kernel.org>; Thu, 10 Dec 2026 16:39:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0237606A680
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 016E8606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eYoOQz+M
-Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-55c5b6584ceso7399701cf.2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ACZrpxBe
+Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-91c847584b8so103056d6.0
         for <selinux@vger.kernel.org>; Thu, 10 Dec 2026 08:39:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1796920788; x=1797525588; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1jqSv6zVIAlFNk4Hs18/OD75SkWUIqHE2KnA9cSJ/6E=;
-        b=eYoOQz+MVPCAMoiuyK7JKE5yAjwZFm4HVtxrkU3X7pftaHS/lAwjBahwO3VtwEnU8Y
-         NDO79tE/s6AYA1gSzAHwBef2UMDK4KhQtWlt2GExdHM0QjDaYxyh2GZlD+LoQwbSQIFR
-         tMNisKcjHON+14XzQWWWs9U8oLHUwctMgcvu97PxF1LLiXqMWxYNTVodmeyUD/7KVM6D
-         N/FY2hRgU27/vb86GOzVQczqQW+Ns0BAnNB+ysWM6kfOpzIaUivXn57gdJcfU9Bg96Fd
-         BK89B8l9YafI1USOkvTuGnvBGXGyTtYcBbggZXhKU1ZjaTm9GMrEv/HlRwlsIXs+EpfJ
-         Lb1g==
+        bh=fatG/ZqCK0W4gY9xGATv06K0lyD3Mjq5q3v1i0GKQ70=;
+        b=ACZrpxBemf13JSGZLmDmnz5YAEaRWXk42Ve5I6Zr/Wk8jhTDFTF85Dd7aAeOFqITVh
+         sTYKJvEiFytfdHrrxD8vj6QmFXfpLI75SoLk0LBmoR9oOq4d8mAQ2cA7svOHX8g6wLTY
+         AEvg7KT0yDRH//pIvyA9r9TmT3wDbsUjyC/3Mv6mNpwwfGPQSdVCqSQZrUQAvMnlkqX+
+         QuG9KeUxpMNNxLeSiOVK1tu6FaPJjDC9KmDGe045xz0lB5jFUrv3iWNUNVeX9nIUys/i
+         yKBFoZc/d826szWto1/3wBrQVHnrkU16kVlZwsP8wYhr1oKK1ghkh4InWUMxbdEeQKbR
+         2iXA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796920788; x=1797525588;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1jqSv6zVIAlFNk4Hs18/OD75SkWUIqHE2KnA9cSJ/6E=;
-        b=FT3ZzwjIqGbwKPIdqqdIpCwoAZY9Jo/MMFyPoo/Ziyvw6aPvWsmLFSs/fMHbeKd0Cr
-         nkefeTRlgnhrVTfE4/Psg4SRWlxeKBYfmYKlLwxinUak6KNMx8ijaxGf3zcK5H6RBNjq
-         Wg8/nrehkIzZtw7B8pd8dsm/pTzlSsaPE7AI/Yb47Csuf8e8u2K7PNesc4EZ66QxWIBg
-         Rum4rL+WV8AekLRKnNqPdV3FYjPUD4ugEPr5sXqNieTpKv2no3iDUBExYsnMifmIapUH
-         U0VOtn/jC+1ikiG3uZCbONu7WmOneGx7UzzqFbmwo75AjiaFOOxG+mjnU1STm8ZP6jTB
-         ZeEg==
-X-Gm-Message-State: APuU4Z/WolVoj9+vOKbQ0EkVB/FKzAEbE+ylivagu3KfUEzwQz1I8ae2
-	zQW35DTSvr5PW//+QBfJB64E90KMhx07G0VlcpLp1iUwXHK7wLGpImkVb1sIL0jJ
-X-Gm-Gg: AZFdTZfHYQ6qncMlXvkzTkWqL/X8VjdqrQgSJt8JrRzgRs7/TRaNCozA3Yy7Hyi2Ceh
-	TF2KE0f3AbdWvO5G084XPKisGc6AHnoOGOBal+RjiJgNST0pOYf2dI1LsejMKmfeN0HQXiw3Yyn
-	AizrV9dXVxlkyp3Bafy6Av6SyFxmEJdaMrJg50yH06EHIJSrLSEZjIYuxPZbC4hrq5JnODsyjcR
-	v0cH53Ve8RAoScu48ZncqoheXZWCK6Vrl8f2zZ0JB/URLdZGJiC1Lm1Bl5JFJKsSCbH2AyavVyU
-	txHO+VpoApK4ygnoxvXNJzI9FE2QU6dtP9jZz+FhCDVCu/VJGzwLr0gk4P4N3oyp7OYN+hGMpcN
-	/XpAIIbFRah2XNh0UVGO0On5G6M/82kO/nDjIQwHJDmAee2gfJP26h/CljdQ9L+S3kSm/tZWjPv
-	dilvD0IQ3JemR3K1yd4p/O4IzD4B+BuB1mcgvuVCyDzqdeiKIDu/s5asDKmG+rd0vFJlpPwqMpj
-	daSCew40Io0IadiL4cerzd3MWnKFDkHhwvyG+f3cdHmzMC8yAvcuLkhKkmVNOhAHb4LMGSWSBfr
-	kJdq8nTXFkiBygO5ozYVQ17gSHoPdBFHElyNS4kQQ2DwVBeTWpCfounSnTIYtxFRTKV0ziTnYNU
-	fLjkx2I/nLAQy5Nkn8VzidQr9KesQPh9Pgw0GajUYc7BzNO6tVBt8IjAfIe+hTuvKtz2Ktz+KsZ
-	lfr8b8u954VA1DYbUDjEz3hcmG6YUqW8z7Tdzc/3xqKcaRHedSTBMfNhdYzTJe0SeQNg==
-X-Received: by 2002:a05:622a:14cd:b0:55c:abad:a72c with SMTP id d75a77b69052e-55e99113af4mr2897111cf.56.1796920783083;
-        Thu, 10 Dec 2026 08:39:43 -0800 (PST)
+        bh=fatG/ZqCK0W4gY9xGATv06K0lyD3Mjq5q3v1i0GKQ70=;
+        b=FGBb2ql70TNUsn8Qr0eAtu+SXNxoQJTmYcIePnb1TIfqsI4Yp2jmYi8mGTUyfyt4FA
+         jEeA09bz/HtIWKhFqKwwvj7FLuEX7vSlXsQOxtOV3+zFdLt29rEDvKAu6BxL9Q3E4A55
+         w/bBGA5ljx5AKbUWyYi2qpovvfJu6dV9lUAU/iMH+RCDzMEG63/9I+LCH4kkCMMcTvQG
+         qbwGzd0NLFE7Za/CtzziStlTFaBXuXPlsWjUKNI1Ocfu0jjqU6RcW9wMBj2vurZHFLWU
+         HAc9jzJgScInJRvOegGmtaSSUqbaOZuCqcYYkA2Nxn4GP7S32k8yiNfJHDhKVrSVM3j3
+         i+hg==
+X-Gm-Message-State: AB4q+uG60MsjC9LihM8OYtiBvrtKUdZDIgwBmk94jk2S7Das/sxEOszJ
+	K7U7w35wi0H2E10EmLk81zyoNcqPiaQKHU8X8KxbMNIxQ/+QFX6f3W0cwOLmdkfP
+X-Gm-Gg: AZFdTZc+MLtl0XYFiWW86rK65BVYVT9abLxgD545P7RFqBBZgEPdrFDWs3KutxYvTE2
+	A8X96ZgC3NgcWwlhp8pI/TkTbkAdrL00anbPNWE/kYgRD2IlMugJ9xFAVg7EqWczOJwn9MYk0Lb
+	aQuC8qCnK7yUf7AOuxU4437poTlIkH4Ew9Wg8trcKKne97Ebb88fFznlBweF/lmUEGa8YDtkPAt
+	dRsqJLNQrriC7jVqQONv6SQgNQ9gEzddS6eub0L5KX/g3kAQf4q2EUiX+s6CbtAuDAeKKOw84yB
+	LTAAPmhB6hL+g+BXE4dkZG3CCE8yCvqYRTCFc7kmc4dlyGAVEelFl94ZWnTLCyGHOVTr7T3DiXu
+	79IYzPBB6TCiqMizySzmlketJliCbYp3NkS1B7Ws31uGMmnq/EZwGQJJUW5hlSQgddnG1dY7W0V
+	kdOBmBDgL48QDQIzMB5CSVcjcg30G5h4FJub9KqZLnpQwjAiTMZ6HfkuSCu3b3eKc4SILJq2kkq
+	+fhB/iw7M8VHI4hmNbxVqZtV3NFYqEOWkszWbrStwEd+nYwntIl2G2/YIjMpWOgw1jjXkOrCFtC
+	VVYfwCp6cOxGaRXxX2siOg8K7WtHpobaEqHUbNL/kYzqQzhiZwZiTo6YcqVdPpo3UReCWr0pLr4
+	/ZMkzKhWyMTbAbadVyj6hPw79tPnBt4ZyrKsWFAoWJ+OvG5POjoludi0OdVXFAZjmUMT4WpIm1w
+	+w1IGnz/HaHK+cDsaTfNTGgexAfjfj5kDsoaF6nSrWZgKYsqup3IOJdkaCE8MHVrm2UA==
+X-Received: by 2002:a05:6214:5d0c:b0:920:f523:a79d with SMTP id 6a1803df08f44-923d267183dmr54603206d6.12.1796920781676;
+        Thu, 10 Dec 2026 08:39:41 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c318a79dsm45013926d6.39.2026.12.10.08.39.42
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c318a79dsm45013926d6.39.2026.12.10.08.39.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 08:39:42 -0800 (PST)
+        Thu, 10 Dec 2026 08:39:41 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [RFC PATCH 13/35] libselinux: keep AVC contexts within their audit fields
-Date: Thu, 10 Dec 2026 11:38:57 -0500
-Message-ID: <20261210163920.26034-13-stephen.smalley.work@gmail.com>
+Subject: [RFC PATCH 10/35] libselinux: skip a subtree if its stale digest cannot be removed
+Date: Thu, 10 Dec 2026 11:38:54 -0500
+Message-ID: <20261210163920.26034-10-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210163920.26034-1-stephen.smalley.work@gmail.com>
 References: <20261210163920.26034-1-stephen.smalley.work@gmail.com>
@@ -99,88 +99,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Format the source and target as unquoted audit values. Replace
-unsuitable bytes, including the field separator, in a temporary copy.
-Use a placeholder if the copy cannot be allocated. Leave the stored
-contexts and the access decision unchanged.
+Handle digest removal failures as traversal errors before relabeling the
+directory or descending into it. Preserve the removal errno and honor
+the existing count and abort modes.
 
-Reference: ANT-2026-OAFUS2E2
+Reference: ANT-2026-H5JTK74F
 ---
- libselinux/src/avc.c | 34 +++++++++++++++++++++++++++++++++-
- 1 file changed, 33 insertions(+), 1 deletion(-)
+ libselinux/src/selinux_restorecon.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/libselinux/src/avc.c b/libselinux/src/avc.c
-index 546ea3e01e04..cdbeea1980aa 100644
---- a/libselinux/src/avc.c
-+++ b/libselinux/src/avc.c
-@@ -10,6 +10,7 @@
- #include <selinux/avc.h>
- #include "selinux_internal.h"
- #include <assert.h>
-+#include <stdbool.h>
- #include "avc_sidtab.h"
- #include "avc_internal.h"
+diff --git a/libselinux/src/selinux_restorecon.c b/libselinux/src/selinux_restorecon.c
+index 2689579bf781..59a15cd93033 100644
+--- a/libselinux/src/selinux_restorecon.c
++++ b/libselinux/src/selinux_restorecon.c
+@@ -1509,10 +1509,17 @@ static void *selinux_restorecon_thread(void *arg)
+ 			    fremovexattr(rd_fd,
+ 					 RESTORECON_PARTIAL_MATCH_DIGEST) < 0 &&
+ 			    errno != ENODATA) {
++				int saved_errno = errno;
+ 				selinux_log(
+ 					SELINUX_ERROR,
+ 					"Could not remove digest on %s: %m\n",
+ 					ent_path);
++				close(ent_fd);
++				close(rd_fd);
++				prune_pathbuf(state);
++				if (note_walk_error(state, saved_errno))
++					goto unlock;
++				continue;
+ 			}
  
-@@ -702,12 +703,39 @@ static void avc_dump_av(security_class_t tclass, access_vector_t av)
- 	log_append(avc_audit_buf, " }");
- }
- 
-+static bool audit_context_byte_is_safe(unsigned char c)
-+{
-+	return c >= 0x21 && c <= 0x7e && c != '"' && c != '=';
-+}
-+
-+/* Keep the SID unchanged; only allocate if the logged value differs. */
-+static const char *audit_context(const char *ctx, char **copy)
-+{
-+	size_t i = 0;
-+
-+	while (ctx[i] && audit_context_byte_is_safe(ctx[i]))
-+		i++;
-+	if (!ctx[i])
-+		return ctx;
-+
-+	*copy = strdup(ctx);
-+	if (!*copy)
-+		return "?";
-+	for (; (*copy)[i]; i++) {
-+		if (!audit_context_byte_is_safe((*copy)[i]))
-+			(*copy)[i] = '?';
-+	}
-+	return *copy;
-+}
-+
- void avc_audit(security_id_t ssid, security_id_t tsid, security_class_t tclass,
- 	       access_vector_t requested, struct av_decision *avd, int result,
- 	       void *a)
- {
- 	access_vector_t denied, audited;
- 	const char *permissive = "";
-+	const char *scon, *tcon;
-+	char *scopy = NULL, *tcopy = NULL;
- 
- 	denied = requested & ~avd->allowed;
- 	if (denied)
-@@ -736,14 +764,18 @@ void avc_audit(security_id_t ssid, security_id_t tsid, security_class_t tclass,
- 	if (denied)
- 		permissive = result ? " permissive=0" : " permissive=1";
- 
-+	scon = audit_context(ssid->ctx, &scopy);
-+	tcon = audit_context(tsid->ctx, &tcopy);
- 	/*
- 	 * The callback may have used all of the space left in the buffer,
- 	 * so do not append the query and the result there, where they
- 	 * would be truncated.
- 	 */
- 	avc_log(SELINUX_AVC, "%.*s scontext=%s tcontext=%s tclass=%s%s",
--		AVC_AUDIT_BUFSIZE, avc_audit_buf, ssid->ctx, tsid->ctx,
-+		AVC_AUDIT_BUFSIZE, avc_audit_buf, scon, tcon,
- 		security_class_to_string(tclass), permissive);
-+	free(tcopy);
-+	free(scopy);
- 
- 	avc_release_lock(avc_log_lock);
- }
+ 			if (descend) {
 -- 
 2.56.1
 
