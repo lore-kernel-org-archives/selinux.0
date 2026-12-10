@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796920793;
-	b=fonfehpZ2szMNXlau+2hB6Ei3Yo6aqeHmkybF5Pi981Kwh4XZMHIYnvtIumU17EsNehz
-	 sJL7/smou+vYTpp2rwOFgZ6Gl+rTCjOHBunfKm+tL6X7rEPo7XyKsBplAR77zfWaPYgFh
-	 uAH+rglPxhVxm4H4ZGhuHNQyoqdW63DAwYg6ZIcEmvcXvgMmRWQsCZg/Nm96oM7PdJjAv
-	 PLNmT1+JxgIvhlT6kK/OyZXOPX5hQ+QqxtbBKfp9Ha/bLbvlPFquFRjiU44RtftTkUzaI
-	 A+KeN1jarlfNlBpvzEINYp9OrkRiRvbt6B6E2mN+JGDMBjrSVj1Nz1A04OSnXS4HoYg==
+	b=sJ3X1Aj9kFermrII8jr3R1VqQMlOXSlfbOvMPoz4I6wJfNEM5O/KcswLFGK4vqvNcQIe
+	 jZeDIhgorge4mMjwLr1VnySBxMOWeg+l+M7TbaagdWFCH1Q+V2/CfNdmuj+egeBBwE4wk
+	 H0Ufee+j3Wnp9VxiXeZxiLaqp24DajAw2nz+oYVjgACsiv4emWQvqsnnpJKyKvpg0yjf2
+	 YhcoNGhtoDYYk5uSuAe30pSfwN5QUI/1AfAnRuh8syAq+7kqnymYCu0MaTWQGFsgDBAK6
+	 U6Torb3ULD/9bWG0NNa4B5ruVEb0PQZp1vChZmxXylxrT0hegTus+GwTzULCFYfVYDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796920793;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=nixw3i+P1+pHbT1kdGUYKitHK1/Ie+1QnsogCDebUJ4=;
-	b=KyclmjcpPQkQocglphKA36xbybc96OUzONh2aPfMcLM6e04DGEX/R20QFRFxMwgbMNXU
-	 WjyDKUwSwjYggBhbue2UeoDH935XSUw2RlhYl24dUQ8VZdgK1zbIRMeS2nYFjOvUZ8ULg
-	 CY4uj5McCEP29Isi2A2F7XT1MJx8LamydlXo6nj6mI8bgL9P0ouSPkOvPM7yxLF59alof
-	 p82aOrPMfq/MWhXCnTeOTZAz6zjA84TuqAzQAtdsAao8c13dgf67f9HlGN5Z03ruUuGpq
-	 Nnb1BHkXsjkAdU3sHIJZ7TdCH6ru88bPr2PEVO68Y4fDlys5l2y58QSC35pCIl369xQ==
+	bh=UFDwRQpDKlKzgVk8j22Wj+X4wySq9We8/NXxjpLbdd4=;
+	b=Vt5w+7MXcFbHUmeNVYmNSPFczr61v6tJse1ZJ+8Ihk8Zhsf03rvLbJ4zmSLKczI6QHpP
+	 Tpbr1HziyynDR4plcWADi7HmTc4PzLYQTJmUipdRBeR6fYp0K7usz0oOjTXK5MLd2wVFt
+	 eXy3J7etDTTxufJ1VpzR2Nb+bnwv79IoZc3NBiDx56RM6yR+16HMZpKaoHC0U47Akdgam
+	 lmzWmyE1kVpYq31butIJ2Q8rJJSUnnm9SzRaQwX1KxjbIUttNubNPX4yDGeJRb5S3uQB0
+	 hppVg9pQsEkcN+6TEjW230PdZ5slC4xCKWjuU09eqqVce/Ie8FO/bgwb6V7nsuYpDWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aWl4cawA;
-	arc=none smtp.remote-ip=209.85.219.41
-Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nQISUKYX;
+	arc=none smtp.remote-ip=209.85.219.54
+Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBBDC606A684
-	for <selinux@vger.kernel.org>; Thu, 10 Dec 2026 16:39:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBBDC606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50AF8606A681
+	for <selinux@vger.kernel.org>; Thu, 10 Dec 2026 16:39:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50AF8606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aWl4cawA
-Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-921e1922e92so107196d6.3
-        for <selinux@vger.kernel.org>; Thu, 10 Dec 2026 08:39:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nQISUKYX
+Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-92123971d1bso20841316d6.1
+        for <selinux@vger.kernel.org>; Thu, 10 Dec 2026 08:39:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1796920792; x=1797525592; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nixw3i+P1+pHbT1kdGUYKitHK1/Ie+1QnsogCDebUJ4=;
-        b=aWl4cawAVXDy2G2oGrWidbQKDjtx9LB2BU+v5LyHJXkVRV1yP8ZQR81Y5yuu1tlNDn
-         ZZiVyEAdhf7UiAGF3VocpqMMc27oB+Jumu/C01yuJHOnVECuH2MQR5JMM/riWAwrVk8N
-         K+3EefgiDfo9RgHHKcrT3iqJandNKLJeUkfk5Il+1eqLj7jDuVn8nd/KwSbh52zyfq01
-         Su8wmDd//dPs0U3ywxgzOHqVR8uOjFRFtLiT9d4q3BmyWwwPYnL9C/tgizp8LgKzYQnm
-         i7jur4+7yJamQ65riU3vR5wjbZxanB31F5jnPyzfaC5VaR4wke3lhvrLMWbtq9+8qMg8
-         58hQ==
+        bh=UFDwRQpDKlKzgVk8j22Wj+X4wySq9We8/NXxjpLbdd4=;
+        b=nQISUKYXOPq0CqkoOEC4lFM7GKi3nNlvoYTk/l0cc1oF0Cl/lZFdGS+cIn5GuGkOGf
+         Jwo04K5WEsWTlHnzJpzERlQBom0RspOitwSqAOtmkGQ8fsCTPmO8OEo2lqFUBPQNk8Nd
+         DDi+glt5z5VtSbTsAdFeUl+XuFD5kbtUq5j0YnIzL3Uoz5+yegAMpXWtVyDHmVvr3Ck1
+         QdjK8+CX1kpyfIgzWa5C6YnCu389T0ivY8Ul3+w3SQtuJ1SU/2+IUUUZvmlsXNtSk+gw
+         Du+668VLta4XGV0VuaroQjy0TPIdBUvrDDhqGGD5KHU2ixgcT3I/hmpL6VG+ub2jkJcX
+         xc9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796920792; x=1797525592;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nixw3i+P1+pHbT1kdGUYKitHK1/Ie+1QnsogCDebUJ4=;
-        b=TjxVz404RI0tVMRE1BLygieqCcvq31G0kpFsfFNa750TJoXOYoDSX8JMF08sxblaPJ
-         6MFlWdssM1Lr0zV0WEJBTYZNEMG1tLPKOCKKHdLBq6rLenyR637q3d7Vr0nv/W5bcgQ6
-         T+0+AfKcw3wm7zIC99I/Wa+0wyWIKI9ZWEY0x/cJP5km8x30ki+MXvstjbKDzowz7UBb
-         Q0LxRrRLiGJLEerH1w4DEBVK7E7JPEdVpHY96BvOBt7r4MyVa3JdSHCfnJ5x229yZ2tS
-         KKqH4t/V+hMj+SBPMg23Z/zgqZDLQ8RQq4zCihvipHF85xoOudiV4FN4tWUdoyK0vohH
-         yHYA==
-X-Gm-Message-State: AB4q+uHiDizzNZG4eCn1WXo8ndit5hlVE8IFGWhjdeuyY9nkFgaJ0E/e
-	0vccJbW44kuafI9Neai1PnHVVxbwKkC5G8IGm4W8ViKw7wSQ0wa01YNVNdGsE0a+
-X-Gm-Gg: AZFdTZcASbSXTFQRCDIsrrETKD61THSOOXETisBHKLmABNmidF6jQNEaNprC0Xmz5FW
-	Jkrvcd6nn/Bm1w+DCslxl3TyaeZz5Fnh1LQs5tIatWJN1jo6zx20MKnA2POJQ1TYH4bzbJU3ZbM
-	E3Vboqdwidx0A9Y/4DtqejpfBuOniPy2VDkQM/I6rC0sa6h6Z0JDE92BjKdPJCfah/dz9Y0IAIa
-	xzYjt8qBmSG36cF4fXbNwO4RP9JWdCntxA25f6ls9xVdUZN4k5tdLg70i5xU9Lf9vVYpJVY6kPv
-	jCFtE8oJo/qoBRQJuzMMZuZ2nq8QuJkwU3oRAtG+owPBibxI+zOnXWyK350c5mclS+ca9G2KxS1
-	t3ziKt1LZu5pJOWsjq7Zt96AbilcV3Qs8lG4LfNOvh/Tcs4R/bnXZbXzN0fAD4emO9W8+ZtSEE6
-	AnFqECAyFwqqg96ijPUzEsIyxYQDVhdSP0GYBYmPxQdZP89KQIGpU0QvgoXXDFHv92JvYix5bYC
-	kshIrWxhiIfIDpk+5fJwZ1ShvOuxX7qYMT58vXBViNQnOFsyyc60Yf4Tn40kKnxdREZvK5SKp/a
-	88vXuD8gJlTOCElu6RiSwqX43E+UTskXIw2wbjzIb6SRWR8jx3icomRfO8TtcbMFJ9qAjZUzVo5
-	d7/LpPOxxCZFYQOMH/noLRjrH4WjjP7Rrc+4eyXTRYOXrjZpkqMn0p+eLVGv7y+dprdaC4Ff27T
-	0SHJrtq4m3Dex4zHBcevRm7TjStBxFCSoU4nqAHz0DjRU0
-X-Received: by 2002:a05:6214:6346:10b0:923:e145:82b2 with SMTP id 6a1803df08f44-923e14584cbmr6297206d6.5.1796920786375;
-        Thu, 10 Dec 2026 08:39:46 -0800 (PST)
+        bh=UFDwRQpDKlKzgVk8j22Wj+X4wySq9We8/NXxjpLbdd4=;
+        b=MsfUXGHArE1p8WHa775qVPQ4Ke/t/levazSQH9NVCbOiJXjL451xj+IwUC9hA+tabh
+         K0Jr6yDeyj+PWkRbTDYuYjIYTzutq57s9R2jN2Bcv03VLaLMBjjO7mBCpR6cYjEgX91s
+         6d+fZbE5XyBOxJsc6nWPLhsvbhL1i/K4jOGmlD28rO1Is2uPANNAF8g7AszMxrlcQImx
+         aiWMoWysWLJ17egGGVVn7KCinOJiT2/pvTDEusnX8W7vpLuL9+N8G2rAcN6Jidb8ECAy
+         Aoxk9Zy7QYvZqCTEHjx7VcFrbhgQtbmVL+bnrQi6r2RchqnSRxn2n3QKSwiK7OjDberU
+         InQw==
+X-Gm-Message-State: AB4q+uHCeVt/U+E3ecncqcWE68JyNeJuiRS9x1U91AbhVoNorigpDxzX
+	JXahgOalLUgAsQl3ujG4WEEz/jIE5SrZq+e9MwPkzR+iDsacW6WsRKdXkqhdyc2P
+X-Gm-Gg: AZFdTZc6yBgKaY1rpv/yzjLvPQnpM/0vm2T8mhUz7EhN1XUhsJpGB2Zj9HMnDhJRGyp
+	DAXZPNSeHzgAjSk6LNiR7zZWK2jagQZ7OUeWs0wWICNQCkiPRBP0aPF/s+r+/JjE0odfgGkFRR4
+	iKCd1ANtdzuaiyEubiDIilL3KFT/qIP9bPrWI1hdeR1TrWWVn5UrR+6ZyEq8vkvbwjTMyxKimJy
+	cHgKz9hz8mn1QX8Pubi8SRlm/MHFDeRP0lcuco3b6rXufqmkNgcRrpxrkvizGNaUxoNPTNTATGv
+	OZQTAJf2kI0DpKCldqrX0kLk9HmFh9ZV8c57o1EqxR0tcn7pY5Yjnp1lbwz7YITocULvG+tS9/m
+	/lQN+VAJU6TV95uhPcpFtsVCoZGr3pTShbyRIXUggDa68rOONCUjitwRG2W/OOJhUewCss61ij0
+	fNJngI1BxZHIpyAw7qHVATZePFcwQ0816x/v4IiHtklJ+rS1W1cMZOPWsb3SfPG/1OFvjxr8aJo
+	r9yh0UNjBA7NKcebLMAoRMnb39cuFENyrpBfkFntTS8jcRGoIIvSZKaS9tNUtuey+FrOsd77Zz4
+	juUjr8NNEnjd2MehxRlLcp625cWqISZweMpnpBE68YhVbFhFiF69Ece5mDkxbjr900Qx7l8AC8E
+	tgQa8ROp8jjHcUxdd06nMLKsSmnvRXIofWpcUlbDPZQj6w6exxMXcgd0LYrNAxWMWJ25jSPmIeZ
+	J1/VkW/S4GYPcD9VNcmioH7Gv5fePvWawpO+8BC9AFo03sUw==
+X-Received: by 2002:a05:6214:2dc2:b0:921:20c5:e3f9 with SMTP id 6a1803df08f44-923c36a5064mr98605986d6.15.1796920787279;
+        Thu, 10 Dec 2026 08:39:47 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c318a79dsm45013926d6.39.2026.12.10.08.39.45
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c318a79dsm45013926d6.39.2026.12.10.08.39.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 08:39:46 -0800 (PST)
+        Thu, 10 Dec 2026 08:39:47 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [RFC PATCH 19/35] libsemanage: test layered policy record lookup after an open error
-Date: Thu, 10 Dec 2026 11:39:03 -0500
-Message-ID: <20261210163920.26034-19-stephen.smalley.work@gmail.com>
+Subject: [RFC PATCH 21/35] libselinux: give a forked process its own netlink socket in selinux_status fallback mode and resync its enforcing mode and caches
+Date: Thu, 10 Dec 2026 11:39:05 -0500
+Message-ID: <20261210163920.26034-21-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210163920.26034-1-stephen.smalley.work@gmail.com>
 References: <20261210163920.26034-1-stephen.smalley.work@gmail.com>
@@ -99,109 +99,137 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Exercise a failing high-priority policy with a readable lower policy.
-Repair the high layer and repeat the query on the same handle both
-inside and outside a transaction.
-
-Reference: ANT-2026-GSKKJRAO
+Reference: ANT-2026-POTQQK1I
 ---
- .../tests/regression/test_ro_store_policydb.c | 56 ++++++++++++++++++-
- 1 file changed, 54 insertions(+), 2 deletions(-)
+ libselinux/man/man3/selinux_status_open.3 | 10 ++++
+ libselinux/src/sestatus.c                 | 58 +++++++++++++++++++++--
+ 2 files changed, 65 insertions(+), 3 deletions(-)
 
-diff --git a/libsemanage/tests/regression/test_ro_store_policydb.c b/libsemanage/tests/regression/test_ro_store_policydb.c
-index ff58f4521f41..3d5310d0b7f9 100644
---- a/libsemanage/tests/regression/test_ro_store_policydb.c
-+++ b/libsemanage/tests/regression/test_ro_store_policydb.c
-@@ -7,6 +7,7 @@
- #include <stdio.h>
- #include <stdlib.h>
- #include <sys/stat.h>
-+#include <unistd.h>
- #include <semanage/semanage.h>
+diff --git a/libselinux/man/man3/selinux_status_open.3 b/libselinux/man/man3/selinux_status_open.3
+index 558d1b158639..11e31c63af9b 100644
+--- a/libselinux/man/man3/selinux_status_open.3
++++ b/libselinux/man/man3/selinux_status_open.3
+@@ -51,6 +51,16 @@ In this case, this function tries to open a netlink socket using
+ and overwrite corresponding callbacks (setenforce and policyload).
+ Thus, we need to pay attention to the interaction with these interfaces,
+ when fallback mode is enabled.
++A netlink socket delivers each event to only one of the processes that
++share it, so a child process created by
++.BR fork (2)
++replaces the inherited socket with its own one when it first calls
++.BR selinux_status_updated (),
++.BR selinux_status_getenforce ()
++or
++.BR selinux_status_policyload ()
++in fallback mode. As it may have missed events, that call reads the enforcing
++mode from the kernel and is handled as if the policy had been reloaded.
+ .sp
+ .BR selinux_status_close ()
+ unmap the kernel status page and close its file descriptor, or close the
+diff --git a/libselinux/src/sestatus.c b/libselinux/src/sestatus.c
+index 6a320cb65dc1..a1d058f3208f 100644
+--- a/libselinux/src/sestatus.c
++++ b/libselinux/src/sestatus.c
+@@ -45,6 +45,9 @@ static int fallback_enforcing;
+ static int fallback_policyload;
  
- static char root[] = "/tmp/semanage-ro-store-XXXXXX";
-@@ -81,9 +82,49 @@ static void check(int in_transaction, int expect_bool, int expect_port)
- 	semanage_handle_destroy(sh);
+ static void *fallback_netlink_thread = NULL;
++/* the process that opened the netlink socket of the fallback mode */
++static pid_t fallback_pid;
++static int fallback_resyncs;
+ 
+ int avc_status_is_open(void)
+ {
+@@ -84,6 +87,54 @@ static inline uint32_t read_sequence(struct selinux_status_t *status)
+ 	return seqno;
  }
  
-+static void check_error_retry(int in_transaction, int denied)
++/*
++ * fallback_check_nb
++ *
++ * It processes the pending event messages of the fallback mode.
++ * A netlink socket inherited across fork(2) has one receive queue for all
++ * the processes that hold it, so each event is only seen by the process
++ * that reads it first. A process that did not open the socket itself
++ * therefore replaces it with its own one. Since events may already have
++ * been consumed by another process, it also reads the enforcing mode from
++ * the kernel again and flushes the caches as a policy reload would.
++ * The caller must hold `status_lock'.
++ */
++static int fallback_check_nb(void)
 +{
-+	char policy[256];
-+	semanage_handle_t *sh = semanage_handle_create();
-+	semanage_bool_key_t *key;
-+	int exists = -1;
++	pid_t pid = getpid();
++	int enforcing;
 +
-+	snprintf(policy, sizeof(policy), "%s/high/store/active/policy.kern",
-+		 root);
-+	if (denied) {
-+		install_policy("test_bool.policy",
-+			       "/high/store/active/policy.kern");
-+		assert(chmod(policy, 0) == 0);
-+	} else {
-+		assert(symlink("policy.kern", policy) == 0);
++	if (fallback_pid != pid) {
++		avc_netlink_close();
++		if (avc_netlink_open(0) < 0)
++			return -1;
++
++		/* read it after the bind, a later change is in our queue */
++		enforcing = security_getenforce();
++		if (enforcing < 0)
++			return -1;
++		if (enforcing != fallback_enforcing) {
++			fallback_enforcing = enforcing;
++			if (avc_process_setenforce(enforcing) < 0)
++				return -1;
++		}
++
++		if (avc_ss_reset(0) < 0)
++			return -1;
++		selinux_flush_class_cache();
++
++		/*
++		 * The number of policy reloads is unknown here, so report
++		 * one that neither a reload nor an ancestor has reported.
++		 */
++		fallback_policyload = INT_MAX - fallback_resyncs++;
++		fallback_sequence += 2;
++		fallback_pid = pid;
 +	}
 +
-+	assert(sh);
-+	semanage_select_store(sh, "store", SEMANAGE_CON_DIRECT);
-+	assert(semanage_connect(sh) >= 0);
-+	if (in_transaction)
-+		assert(semanage_begin_transaction(sh) >= 0);
-+	assert(semanage_bool_key_create(sh, "first_bool", &key) >= 0);
-+	assert(semanage_bool_exists(sh, key, &exists) < 0);
-+
-+	if (denied) {
-+		assert(chmod(policy, 0600) == 0);
-+	} else {
-+		assert(unlink(policy) == 0);
-+		install_policy("test_bool.policy",
-+			       "/high/store/active/policy.kern");
-+	}
-+	assert(semanage_bool_exists(sh, key, &exists) >= 0);
-+	assert(exists == 1);
-+	semanage_bool_key_free(key);
-+	assert(semanage_disconnect(sh) >= 0);
-+	semanage_handle_destroy(sh);
-+	assert(unlink(policy) == 0);
++	return avc_netlink_check_nb();
 +}
 +
- int main(void)
- {
--	const char conf[] = "store-root = /rw\nro-store-root = /ro\n";
-+	const char conf[] = "store-root = /rw\nro-store-root = /high:/ro\n";
+ /*
+  * selinux_status_updated
+  *
+@@ -120,7 +171,7 @@ int selinux_status_updated(void)
+ 	__pthread_mutex_lock(&status_lock);
  
- 	assert(mkdtemp(root));
- 	make_dir("/etc");
-@@ -97,11 +138,22 @@ int main(void)
- 	make_dir("/ro");
- 	make_dir("/ro/store");
- 	make_dir("/ro/store/active");
-+	make_dir("/high");
-+	make_dir("/high/store");
-+	make_dir("/high/store/active");
- 	install_policy("test_bool.policy", "/ro/store/active/policy.kern");
- 	check(0, 1, 0);
- 	check(1, 1, 0);
- 	check(0, 1, 0);
+ 	if (selinux_status == MAP_FAILED) {
+-		if (avc_netlink_check_nb() < 0) {
++		if (fallback_check_nb() < 0) {
+ 			__pthread_mutex_unlock(&status_lock);
+ 			return -1;
+ 		}
+@@ -188,7 +239,7 @@ int selinux_status_getenforce(void)
+ 		int rc;
  
-+	install_policy("test_port.policy", "/ro/store/active/policy.kern");
-+	for (int transaction = 0; transaction <= 1; transaction++) {
-+		check_error_retry(transaction, 0);
-+		if (geteuid() != 0)
-+			check_error_retry(transaction, 1);
-+	}
-+	install_policy("test_bool.policy", "/ro/store/active/policy.kern");
-+
- 	/* A policy in the writable store shadows the read-only one. */
- 	make_dir("/rw");
- 	make_dir("/rw/store");
-@@ -111,6 +163,6 @@ int main(void)
- 	check(1, 0, 1);
+ 		__pthread_mutex_lock(&status_lock);
+-		rc = (avc_netlink_check_nb() < 0) ? -1 : fallback_enforcing;
++		rc = (fallback_check_nb() < 0) ? -1 : fallback_enforcing;
+ 		__pthread_mutex_unlock(&status_lock);
+ 		return rc;
+ 	}
+@@ -227,7 +278,7 @@ int selinux_status_policyload(void)
+ 		int rc;
  
- 	assert(nftw(root, remove_entry, 16, FTW_DEPTH | FTW_PHYS) == 0);
--	printf("Read-only store policy records: 5 cases passed.\n");
-+	puts("Read-only store policy records and error recovery passed.");
- 	return 0;
- }
+ 		__pthread_mutex_lock(&status_lock);
+-		rc = (avc_netlink_check_nb() < 0) ? -1 : fallback_policyload;
++		rc = (fallback_check_nb() < 0) ? -1 : fallback_policyload;
+ 		__pthread_mutex_unlock(&status_lock);
+ 		return rc;
+ 	}
+@@ -373,6 +424,7 @@ error:
+ 
+ 		/* mark as fallback mode */
+ 		selinux_status = MAP_FAILED;
++		fallback_pid = getpid();
+ 		last_seqno = 0; /* fallback_sequence starts at 0 below */
+ 
+ 		if (avc_using_threads) {
 -- 
 2.56.1
 
