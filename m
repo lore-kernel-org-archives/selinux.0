@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796920796;
-	b=HMebXR7kyca/odB3TFNuv9Lh0MglrboAXIBlbd3nmEIQy8Iw0O3FAST5adma9d1qxs/+
-	 MyXRjD5+InSf7uTuWf9F2Qz62zsZN606i5ygq4AZ1JomqhzlZDbKEupp5rBRl9SJ9BiXt
-	 I3VBv00ZJCdkJs4BUpQn3u+sqEP+4h2ZeI/BihpW4Vt30a3VBMIVBuvrTMIxoJQ+sxj2/
-	 WTVlMLr1Ix1EIq1MONZYGn9W01XSCqlChFXSDXobIR0WrsweoPvRa/MT59rD7GUlo6O2C
-	 Zl3zwkrfwk7VYRF+pZq0XHtu3+KJ/y9qnJfzaCtxB/14S5GkDoNok6RtD5grcpiFqsA==
+	b=Ezo71l3QuM6J1vC/0p1EN3WmK+gRD8BND7gXhJcPFeH6ai3Hmjk+0ThqAPTk71nZJw4T
+	 Dt+EFl5t/jfhLWA82C+Q3eeDkBbxEbxzTHWNXTk7LPJXJp6seDOp1xen686LLs3UMfn1G
+	 cv5BrZ7QvvHpaXMH2RaX5lgyhf59fsyHSI3RRUO++/G0Wt8FEeU7syO4PvSQhhAxGy/fz
+	 /NFFybXIWWJ3p3H+5VGuml6h3eU74ps3T03EZtk4w5/KiLPFJ/siwUppzkMoQut88yLC5
+	 2+M1MEAOVXru2Cc9gJdt4g1cQp2iIBLgqMm9c/DdIVak32iu4kg2BI434OXLkJ75ZqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796920796;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=W9K8d2xuSXZG5UPDctRf+0OVnWIkJgcpRUJOmNfj1Vs=;
-	b=JGpwv+5icmjT6CiS/QDcwlfW8cvs37r+qgJkUuvDP8OuEwIoGTc351/eM8idRi32mS4f
-	 FEwVzdwMSrc5A9WCNUI8OtCNw0reW9EtxzvDiZH0vOXXnChoUcN0VqiEavLhekipOJstg
-	 c4RF6YXqPj0h2akscnuu422pq1LWMa92aR753c0WCQt8fXkubkpvAG4OXjXFKtZVi+VpF
-	 tLoFn+9ldjOCZH9gbDgbn+JKiTwQMRQNYDniWvtrC+FeIWBwUuc6WMlZlWNpNxayT/Uzv
-	 uI482W9hRi/KxDE27rfksrY2eiIButQLUViE8PqDbpdVZVdR/ddnFtGlx5n44RkVJUg==
+	bh=8zLBMcoichd8seozjeRUyIVv5DXLi0u9E68DfphtsGY=;
+	b=PKYsd/sZpWpd0i4X1ORyXv6wcXXDrJeZhgylahFeyq2wTJ1guXpvomdZu4OOYvh/6tZJ
+	 UuoiiDX2dNi4qkdo25MstHcyIye07Gbk8nF5ubuqHyqLOVoEk4bFY2H/gCTj+W9xB0aSw
+	 wp8+Tizzz0VG81m1JhTCejB4R0nxmCI56+lMQJ4YUHxOC21cH/MbevfqM5zvPdIcg6s59
+	 6F/56lwIwndJTnPMHJyKyymTJSb+P+EeHwQrZ8yTWlsBSTs+TV+GoX7tx8TjcPIozSkDU
+	 l4mslztIgo2BDXEcF+uzvXx96Gm4ZAzu647zw5aukY2ff9clRiQ/98b7X3vCy6M9UfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c5L2JZR8;
-	arc=none smtp.remote-ip=209.85.219.46
-Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="mcJ1Mke/";
+	arc=none smtp.remote-ip=209.85.219.42
+Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0ABB606A325
-	for <selinux@vger.kernel.org>; Thu, 10 Dec 2026 16:39:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0ABB606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25EB1606A329
+	for <selinux@vger.kernel.org>; Thu, 10 Dec 2026 16:39:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25EB1606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c5L2JZR8
-Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-921e1922e92so107846d6.3
-        for <selinux@vger.kernel.org>; Thu, 10 Dec 2026 08:39:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mcJ1Mke/
+Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-921365696d9so234246d6.1
+        for <selinux@vger.kernel.org>; Thu, 10 Dec 2026 08:39:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1796920795; x=1797525595; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=W9K8d2xuSXZG5UPDctRf+0OVnWIkJgcpRUJOmNfj1Vs=;
-        b=c5L2JZR8PNTvg3/kKLye+RAT+Hf2IK/ieX7PeS7AzCk6IGT6XuO6/OVybZ6kcxje6P
-         9Im/sIcOxoP3ZkH9MmH/zjXiCjU1Jbg6YxZ05sMzvGmp4zbDtG8NVquJe5gtIhqSpG8B
-         g/q3FNDDU49RM6XN+zdTe3TkbrdM2ksM+DRNjzaMgUyOOCyPmgc6Roaygvb4Fnwobp4r
-         AZIaxIecziK3IdOJQmb6YjLGzn0DbYcJNY9/8zK2FCiHMmEHiErQ8QXFySYI6yQS3LVo
-         kSF2wBTkga82QuRAYtZqY1zZOTAJNxel++qjkLh4ylEEfvqz4RDDRQ0ZQp0OoOv3SgPK
-         YAuQ==
+        bh=8zLBMcoichd8seozjeRUyIVv5DXLi0u9E68DfphtsGY=;
+        b=mcJ1Mke/jmqD5lA9Wd8IHzR8pMsYrsVvVNLPuyJWYTXPbBTQ7BhSfkpXp1w+/cFnOU
+         SBeahk1O1lCtjMiWCv4R+omIgoa0JxQzhMytxlngcZkXHyu6Zu6cl3v7UgCKCwQebMOf
+         wUo7socJsLT7LlbVmWCvuycAnxaJZ9VJB/03wSz1cVJydcolDq1vb+Ljj4nvRrb3ymCg
+         Laz+ekoyKsPTdYaAioXVrLb9eWDaAYklR3AOZPuQDkmgfug+YTXWUl7RqWYeRZR4qNRe
+         n0xOi+jqIzB4fo+XpuAVWmgsJeulCQuTjTXAtdDj4JY9IyMCHKMxTKYSwsVcUA+c7P2w
+         zeiw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796920795; x=1797525595;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=W9K8d2xuSXZG5UPDctRf+0OVnWIkJgcpRUJOmNfj1Vs=;
-        b=wAWZMWNBF8hOiw/9RdJp/tHxzEjJ00yqbbH6r4XZH1LrC7/VfXSCJZz3HuCOf44wYa
-         3HkTJe4sratP+8RmXBHol05QZxISNLqZytUT+Af9YYEXQC0BEGNXXFuHlNsTsEm9OxYz
-         I0sSJTq1sK9HzEkdh0TXDwBgGjKlDtPiox2eGQnl5w0gBMuvT0L2fFhb4voMJgf7XpwB
-         HZz5gMphRQc7S9TrY0AH27ZF/oyOY9UWW8xlnfVcKi9VWkUakBC4uwq9b4k5+DixhUc7
-         MyZS/cLbWN3FQTSkI0kcOO/4JdG0VDpL8O90ViaoOJE3G5AE/IZMfxSpMCIXbPT98teL
-         ldMg==
-X-Gm-Message-State: AB4q+uHVn62tc/j06cqTLrFd7Z2Emn8vUVvaTCo99r+bj+eZnJ3r1lgs
-	tSyhBjXv/OqVaFHclBk5NVem6Y774dAj0NTRe/STipj7mWQ7hn1hDeKTRjke92V1
-X-Gm-Gg: AZFdTZez5ZCYJXNX0u+J5eNv4g/s+Kj9oFK2GrKk+6ic3debsbtno0H3x2IHR+LRKEF
-	mZWN12p8Nk2Pj4MaVYgAJC6eDEssvBsf+bbqGtwy6XY0iyjz+jKnHdKh5LcGS98YOcwbTxtSMnl
-	+Z1iRTnQXui81Y9x8ggSjVE4MJ4LFz1AJgiMbisUdEY/5a7BTvTUmHPqbOAsHapT5N7SqpFK9t6
-	fBu1Z6O1pdLe1Mk8HI9R2EBtz9hh1Lht9h9IBfExfuojMRphuNhklwpqeVTIFSqHLfF8zee9ujM
-	Bep3VPhKV03zVa4ezFaHllVmCWv+PX5RGUxB0qv6t2m2kZRB3Tyd0AMk4DjKnic2l7Q+iGcqGJ1
-	2XgHLTNHBq3uFl7AKXaqS6w4C9HPEvlmX7w3VJbgz+L7yOMPKHjJHF4wKL66g9PBluWUFBVvRhd
-	ZfRBRiUzWkWZdRfxdin3Tt+uN89zVW1JaUZ4SqkPN9KdC4E5ngZAQxA4V3ogJNfZxmDwrt6Khnw
-	LFGuSJBdMqFqwUi94fzgzKHSsEmFEWTyHspdG9ZCLN365cHo4LdgBVh5TuFu6fvoxHxbnWVgqXE
-	TsbteIXS0xLXOyuf/m/HPuYsYsq593LgnwxXArva55ZAcA9Rsx1yNFPX+Mh3h5Iyw9DPqFZQAEB
-	K4D1knChpMuFOzS48JsIaS5jb0F/32+PwCU8/RkakkOA1kSI07y405kw6X0qIRG8xsR3yHsu5ed
-	O8E8g6KV4QsWenGr5RZg8eAkFip33XBjEHhXusxzFURWIM
-X-Received: by 2002:a05:6214:202e:b0:91f:17ad:633b with SMTP id 6a1803df08f44-923c37196f5mr102337896d6.49.1796920789356;
+        bh=8zLBMcoichd8seozjeRUyIVv5DXLi0u9E68DfphtsGY=;
+        b=QGBkIl8HJQcAA6qjk6Lf3oqpYVQL//ohp13on4TgDhgOzYe6D74ybcd7P8hcZC5Z9w
+         rWfSnkNMKKcMPfN2s3eIyFRyEnqhla87QDAhpXLLB0lV9PTux4HHSaLIujbJzAJwDXUp
+         9AU5KB7CrwXKetihdDqzaTPM03DzJPkAxlKXSc6L8u1fpJ/Xn7+eCqN/PPtWrGAvYPb9
+         77BGaireMVePf9tR6emIrJuDUYo2Zh01Yloyl/hFRij1YD2Ake6crQmUP/d8zC3FpMgH
+         ZcEPZVCnt+PPFj7foRRVxkeP0PiDDt+pmw7HQUwcsbfd4NjPpiCnZyvYZqSnSZpJmOjH
+         Bagg==
+X-Gm-Message-State: AB4q+uH+00WNZrL2JWDXKoijkXC1I6yqfPQ2vkR26MgaRzivq1SM6bFM
+	2HtJ3mupZ50GUrbn6CEYoURCmyIGzjLql9KPUk1WCJook4mb1ylrUkMtkeNEC47c
+X-Gm-Gg: AZFdTZcMoquJeZgY6w81HGo7m3uo6gCWvO0GhVeUitEQhsCjx6xIgNIlIDwkZemHrfP
+	PC5gRlzhUMKYT+7nKn1yiABh9KJpuA0b61Z63H6OslEOtCdwQTf4HAGybaI0sRhTdIw61Ra9n0G
+	Bpdsc+7mVMOLEBPu983GPv2BSo5LzonSJBDrztbJZdJgf2Rs+BDm75uxNyssdzR4kzy7wqUvm67
+	IiAMoQAjiJnrc/N1jPLEaZI/KWXmTomhhSIrqwXzkjjQB5kKEuJQqA0RF3e1iVFVFnr4syQLL7J
+	96wCq6cheziP1HAxxgxMJvoQaUAys+KfHZO1J245LbLA8kbgrfj4+tMhmqzaLQvjX7p4+FGbU5x
+	jGfE7ridTdULsyQJYxNaC/rLrT9HWlV0vfCMlsUNzaTHo2EcCRE/0yPnor+qvOYl0cZO4tbZ0Zd
+	t0D+V6LgchNAWti7jRtqYQC2Lusgma/4nUgiT7Wbmwy1exMyz5zu+EwJl+MStaeqgD7CHOBa3Dj
+	sIMyWOJgp1p+PhhgEGqBXEY9GSandeab+0ImPltH6rWhhp/o5ZTeersFfXrps2fcPkEursfhfrH
+	ewFRai2BezWLo3UN8ZG7c4riFoITNst/lUx55voUobBUQDLxbh93SlwxCR2vdFVGglaawP2bD7r
+	aAEnRJsHWq8vmJBv4b8V23vdDOW4pjg4DzWjeMwf+/n2WqE8eARg1fVdHXBnb5wMiOyzzZqEoqI
+	UuaZcBg16PA6tNhlhXuTwxPB5MMmlEOqckqOrPDzVWg/8fVQ==
+X-Received: by 2002:a05:6214:858b:10b0:923:d885:e3e1 with SMTP id 6a1803df08f44-923d885e4a8mr21330556d6.17.1796920789870;
         Thu, 10 Dec 2026 08:39:49 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c318a79dsm45013926d6.39.2026.12.10.08.39.48
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c318a79dsm45013926d6.39.2026.12.10.08.39.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Thu, 10 Dec 2026 08:39:49 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [RFC PATCH 25/35] libsemanage: validate writable module metadata before extraction
-Date: Thu, 10 Dec 2026 11:39:09 -0500
-Message-ID: <20261210163920.26034-25-stephen.smalley.work@gmail.com>
+Subject: [RFC PATCH 26/35] libsemanage: validate writable module metadata before extraction
+Date: Thu, 10 Dec 2026 11:39:10 -0500
+Message-ID: <20261210163920.26034-26-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210163920.26034-1-stephen.smalley.work@gmail.com>
 References: <20261210163920.26034-1-stephen.smalley.work@gmail.com>
@@ -108,10 +108,10 @@ Reference: ANT-2026-87ASFN4F
  1 file changed, 6 insertions(+)
 
 diff --git a/libsemanage/src/direct_api.c b/libsemanage/src/direct_api.c
-index 6ca69e06fcc7..cbb27986c8a4 100644
+index cbb27986c8a4..7b892eb0d119 100644
 --- a/libsemanage/src/direct_api.c
 +++ b/libsemanage/src/direct_api.c
-@@ -2103,6 +2103,12 @@ static int semanage_direct_extract(semanage_handle_t *sh,
+@@ -2109,6 +2109,12 @@ static int semanage_direct_extract(semanage_handle_t *sh,
  		goto cleanup;
  	}
  
