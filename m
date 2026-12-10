@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796933308;
-	b=fshJ2Rs89njWLZSy2+q0p3SiPuKC6DlUlxZgxjFglyycxbsH/92yS1t+v29CnU30DX+v
-	 pUjUvCl1q2XKu0vFJBGRmT+grqHXF1ODFTOSMR2PGRcJ79VoDqHu8NPCAuONcbyU8ftx8
-	 viIykCu0tagAOdLsU/5tpccCFfbU+Vn0NNiu00mEwBPZjtQOayakAZebPcm3tWw435xO7
-	 I6CmodVzrGBujlwui2NOeRmoWQGFSTu5x874iwn6D/CzJPn2rY2J7Zydr58uTcuqaeLER
-	 QO+RBSmWdEmkDNst7voisEbjeC2r3IxkIMlSvSzY0YGGojH2RFacF4J9azo/CWDueAg==
+	t=1796933429;
+	b=PVI0YjQfyYKoe6jGTk5Hxr7rY/sFcIJsLRG4fzvwLZpdW3HvgZx4n8MV8Oi7VzCkNB8N
+	 tyk668tlCQOqd5w0ZauDSk4JR9QIXN1gPbUaPfEVRm0Zj82PMjq8kWJkqzHo93+61j2S3
+	 vNBrTkTwMqsYrfPjU2DxOQCNpWZdB40o1pXMQPdKnYCPbfr3r7OFwskx6lXvMOMn6ItXf
+	 PvLs3BxLte8zdsu7mccBrlYYEyYRxa89Bs8UKG+V2ha+1k7ZOcB2XwTgnyjpPMxISdt+c
+	 zNd3u/nJD53neG762q0QMhezfm3XLhH+o03gzVSswTxUCzQxNCoDIOSaWcrVndBpGcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796933308;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796933429;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=ks7WP0EX5FaoseNz9ZKFjdk1r6b0mkmZ/PCF+RFgcfg=;
-	b=JGpLf7XTcA/r4C+RjEDydjLAfXJGwJt5WRl+nginLpPEmH303zRNF28n5NDLOZQnhK0m
-	 3YkKGv6zzfjdX3Ov3qG1OFwQRx2cGdbFK5nFwQ/8l8MabkN90s0usOupf96zwIxZLvGCR
-	 MVA6yJcoj0snAhfnfwuULCKlygE0njK0zX60RDSLJaIC086TFwtt4W7CmJUHqG7RhAbLz
-	 1d/6jc5okg5u0XGrdK4tlS/+yc1CaRHctAQ/2wLnHYHGZZbJBSYpIUAYRTdXpTh+g4+6m
-	 W0W5zIpqOIwbJpyyKfjOZQNpSOQFGo6AK5xzpHcOi2grM8Fum4GGnesnVtN11lo0LVg==
+	bh=1MHoPItBZ++CKkKd3Kr+BMV/W0EgnO06dJqOdmYBpBY=;
+	b=0squI4DD2C0uVaS+I0Mmdsk7En/9apo9I43QodtDJHAk0RiGLmnPEijrmjNUzY+7hKTO
+	 uclgwIzsjpOWQyU/NuY1GzhH1/gHiIQLnyw0rcgzM7gUUU8YJXIzfVZTkHXo8xGdfXzGR
+	 BnsXo1AAi5nfFSew1EuxCdwsnEYzOtYZms3kKmyitF6pwl+m71FZgd0O7XnEnGMKUJZUf
+	 X1neTwEm5c7jaZiXCFtECTq3OaNvNI0TpB944FhaOT5ZPpMGWsKXfvOPHAKx2+1pb4205
+	 tuj9L2E24X5cgrncc8sC2fpgI64rdA6iXiJW7lFnXjCBnY0wvDjXXNyp1hYc/a9eYdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rwPJHF7I;
-	arc=none smtp.remote-ip=209.85.219.53
-Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TWVJlFw3;
+	arc=none smtp.remote-ip=209.85.222.170
+Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E05AF606A698
-	for <selinux@vger.kernel.org>; Thu, 10 Dec 2026 20:08:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E05AF606A698
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8793F606A32F
+	for <selinux@vger.kernel.org>; Thu, 10 Dec 2026 20:10:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8793F606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rwPJHF7I
-Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-921d4d38913so2491736d6.1
-        for <selinux@vger.kernel.org>; Thu, 10 Dec 2026 12:08:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TWVJlFw3
+Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-94965745d92so16715685a.2
+        for <selinux@vger.kernel.org>; Thu, 10 Dec 2026 12:10:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796933307; x=1797538107; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796933427; x=1797538227; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ks7WP0EX5FaoseNz9ZKFjdk1r6b0mkmZ/PCF+RFgcfg=;
-        b=rwPJHF7I9ZU7vZFDAo5rM5RjjpQ3ioBl+J4yQuMsW6ah5Nzq4B/Gy/tY34BgRxCCoH
-         a+nv/ncUtbGm2kDwmwA1+mf0N9MHS63LvpbXa9K6BxB+wK4tMikmeL3Rtv/qfQnchrRZ
-         YQI404RZKTjTtQzo0HVEhkyLh0J1iwSffdfSQ35kNnZCrF0bO61vcRWNFJ1DJtKv+LmI
-         1xJU37CRgymgnFMDheT9F2qaPFl2DrgAiwABGtrxy6ekJ8t7KovHb/gNp7OvjpK7pvq9
-         XQSXUny5a32b1a5yPuYJeGuUlg24HbcrCSdchQ/qHBmK1VMM8OKpToFPvwy/jP6CyMlA
-         WIlg==
+        bh=1MHoPItBZ++CKkKd3Kr+BMV/W0EgnO06dJqOdmYBpBY=;
+        b=TWVJlFw3aMAij5BosnYcWbfaLsXCBIoeDJhFLNGHCRwZA9HPmxDPGdhN3AXlEikfMU
+         JHyKQljwI0lEJ6sWpOUDNKrt4KEvtA2xARWCJsVDro14ZG9O02Y1P1e08aiOqBSljF6P
+         lFUGdibArK/CJoP+N0bCJQsWTCvbrtj4WatrMPEG05MMlwmHxaQORB3K2GYoS1jFjJXJ
+         0tidAmYdxkJz2qlJzak1k/0NHxjz3CXKRFy03LgnP5VknCRHcjxVlUTpY93W+rZH20kj
+         lNLx3Oks0y6SEX0KJzi0kWBhhF6Es5hKE3oG1bszVA61LHb0rmiYYSJqkDZ4Dqjzm4eS
+         XYaQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796933307; x=1797538107;
+        d=1e100.net; s=20260707; t=1796933427; x=1797538227;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ks7WP0EX5FaoseNz9ZKFjdk1r6b0mkmZ/PCF+RFgcfg=;
-        b=CRCXAuh5Rkv08dskWigwNAeH0qkTrj3Lf2yUtIHI6Mav/7xD6VXaJRmxeC6+VExTyR
-         qOmworXBtHILlsfkXcUatWmikPOS2hNZVxBXruu60HBA/2dL3+JNbE9Fxi9YDAfxWrKi
-         raHyOds3kdKNRXNtawLpQBzqhAahtb4VVujxHr00l+QClHaZdfZFNMpXJ+lrAle+lgdz
-         8qC6LHvEUTmDzMEZttedAJqoWmdwYsoaR2fDsadGOBGCnAbcdyQjNpXaIE+bjbLZR+aZ
-         bVq5yjbH2XYV9GObY9T2qjmNZsHAuDbkcJgS536rAeiZKhCIXu2csq52BbkAFL4I9Lbw
-         F+1A==
-X-Gm-Message-State: AB4q+uH8Lj4ghTCH/FeoH44ASif4Tz9JRKpVX1u5mZ/TyPfsnEb02zDY
-	1BHN2d8j37SRVIRcI5jDNl7TwilJ4ZXcVJnxkB0kd8agNPBd+NQxugH4imWcHylU
-X-Gm-Gg: AZFdTZdGGx3Dk9XB5e4rDhtmpnQWhQHyDMtQe6DfsbjRICM3OCy+ONK7xUUaMd2ah6W
-	N2N6gnBE+QtdpwiQIW1naUUe3rzHbM58M+F0V+WiPj76JLd7zmL1YXH5yt1JzIYR8ki2tUZeP7I
-	DxkPecaqtgwTBHXZZ4CymkGhbU4Mzswa70fBDIfdv3oW8eNy1jeMLGJbrS6Tp3VEXYomwEE5KKZ
-	oBhcIwZnkzr9F1uhPn5eosNC39mL3Ud2tBKfTF3mtuyMQWilCHTlg2hvX2eYB45BL4CR9W80SFq
-	aFcmO0XGsVSOj1bJzt7mKal02dOICLL9Ivyr96ZNDT2yo4cY+tSBVkMhrd109McwOi/1Z+FCMef
-	owjXe55zqx9g6mFgM/ylV9AMiPDE4HI/+5mJLulIcJRcsJ8FvRbrdNipDiZ06Py1lMbOo1XPWlq
-	ENbaiyTChWVRTKMSUqz7wKPNQr8rBYQhIGzRsf87TK9I5HEO6+AfKfGiM8p4ns09j0YWLqEPp0r
-	dF0crbMgfaIRWfIjZ+oMkFzwJY5Kl02OM51tMFnKvCplyhGc8ImeMap/pCSaIeUXLAwWXyTy5ub
-	62pkk7MeFV+4Xicbkyr/UpXYu6TazPNrA0UdNQY+/YNOlOXEB5AKvM4wey+uLkgLRrbdXHzhDQi
-	owRuTfUJnt5/EXXapOWXexiDtUV1bJN6yaR4Zv1GzftT8qksaLAxGi+SGCGwwjinX5lA6uw9/mC
-	Ebjw3qK6cEYJaNxvLgJ9UkU4A0eWT6/qIdr/1w6PaLy24BPg==
-X-Received: by 2002:a05:6214:570a:b0:921:5577:a429 with SMTP id 6a1803df08f44-923e49d5056mr3494786d6.6.1796933306587;
-        Thu, 10 Dec 2026 12:08:26 -0800 (PST)
+        bh=1MHoPItBZ++CKkKd3Kr+BMV/W0EgnO06dJqOdmYBpBY=;
+        b=dckucJCZy0H3hWsVFx28Aza4vqo/GFp2rEEKD9ptFh7fqDPH7zGRmZwhnxCb4OLjZB
+         02LAPya3lkFgkEmAwqmnfom/kXmiMMHNXXDc/aX2q7o6eqTPN/fsp+lEjQ9xO73RdFQE
+         YnVpGYwx424xPGGu30snGy9NEBQmspS/rBU4EnmbpRFrXF1f0EfyLTHoFk8il3u5mEYm
+         ZUqjjt8drMsIPZ8aGEJwDDrh6ITQgtzlyd/mClfBVuocEb8L5CojPa9zHCuGte3qGV3B
+         XtELHeEwmwsj+tGeJO3un36glOY/YPxizS+DMYHOXtPBqhNKdUvEtBnOb44nVmeOspKD
+         iW9g==
+X-Gm-Message-State: APuU4Z/hdVPZLqI0QyxaAc+lcjK1HJ5WOtDnP1RQhC9/NU78CrJocvpQ
+	UBWvFeFWotIiroZDQMqXog0huR/fkimEYeayeuIh+WrC7cWhWKkqfReJD8TuKWPO
+X-Gm-Gg: AZFdTZf0vQ6OkSQVusc93Wb0uW8vQOGVHWDKMy0M5VO0bGYxDc02tSkaAtV8pMFstOa
+	kIwU+hqb1N5ja46MuvLA6r/EQHCX3vW4qWcLozm2R7+dZc5tIS7rnRQKaAM9cNTUGDF7+xfs79u
+	FSDXfxR1VKeNsk87hGDJ/i16HKItM19kXOlBz6pmekoQNmTFMx83kE7qXbPf3FOgU3gV7qo48S8
+	7VqV6OoGrF27AugX+i8S4c4PsMf9DeNhLWX40k+XL1hbWYcCjbAxhZo10VAfUCTI7Vz8v7vqB0S
+	WGSJQ8lBFfbOpTSIqK+XglHy15b0XC4SFh3aM/uG66CQQ63c3aJ+1vJxPW2JeUOiQxgYZtItlkx
+	yxM4xYGLJ6LYkHfLA6TkrT+PrJk8WD/W91xhZJV4yUsZO/xntSpAiJwyO8cHm/w57jVHNJU+Xil
+	B/85O58FKTNqz7b9AUXFOgiKyWHYCQbYECPS208+SE6lACr1HxwH+05mr2hLW5eIiUfP+YBphPS
+	2H2yIIGjNOpcCGU8zzb1IQFt12T2oWXba40SMmw0eKv7lNAYH6tbnybowioDHyhIMCvXCgoAnA7
+	gqQeKHF1HymdeGYHYY37JP9oqSuZKCR0RsMTJgkZ3PodKAPNQhAkbOOcNTG+haWHMBDsNEid4Xp
+	TQZIUs04jFPXrrVWQ9r3Xn/LFpTod4gjjqQsajBdaKUEpHVosvmilWJmU9LOk/KyWfVMVJOdi7E
+	BOyUQvpNkwTIYq92Zf5mY2DUG0ixx6saKz7gs3ij49ovLbOA==
+X-Received: by 2002:a05:620a:4727:b0:93c:7f48:8f46 with SMTP id af79cd13be357-94ae6a80266mr25984685a.4.1796933427321;
+        Thu, 10 Dec 2026 12:10:27 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3eaf8b2sm2990156d6.18.2026.12.10.12.08.26
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae4c1919dsm43891185a.32.2026.12.10.12.10.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 12:08:26 -0800 (PST)
+        Thu, 10 Dec 2026 12:10:27 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -85,9 +85,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH] restorecond: read whole inotify events in the user instance
-Date: Thu, 10 Dec 2026 15:08:10 -0500
-Message-ID: <20261210200811.28074-1-stephen.smalley.work@gmail.com>
+Subject: [PATCH 1/5] libselinux: clear the AVC lock pointers when the locks are freed
+Date: Thu, 10 Dec 2026 15:10:08 -0500
+Message-ID: <20261210201013.28123-1-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
@@ -100,47 +100,377 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Reference: ANT-2026-46QWN4RT
+Clear the AVC lock pointers when the locks are freed and skip the lock
+in avc_ss_reset() while the AVC is not running.
+
+Reference: ANT-2026-0DAFQ478
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- restorecond/user.c | 22 +++++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+ libselinux/src/avc.c                    |  10 +
+ libselinux/tests/.gitignore             |   1 +
+ libselinux/tests/Makefile               |   7 +-
+ libselinux/tests/test_avc_stale_locks.c | 262 ++++++++++++++++++++++++
+ 4 files changed, 279 insertions(+), 1 deletion(-)
+ create mode 100644 libselinux/tests/test_avc_stale_locks.c
 
-diff --git a/restorecond/user.c b/restorecond/user.c
-index 5be9e2d7fbf5..b84f1c504827 100644
---- a/restorecond/user.c
-+++ b/restorecond/user.c
-@@ -109,15 +109,23 @@ static gboolean io_channel_callback(GIOChannel *source, GIOCondition condition,
- 				    gpointer data __attribute__((__unused__)))
- {
- 	char buffer[BUF_LEN + 1];
--	gsize bytes_read;
--	unsigned int i = 0;
-+	ssize_t bytes_read;
-+	ssize_t i = 0;
+diff --git a/libselinux/src/avc.c b/libselinux/src/avc.c
+index e9def111e8f0..ccd0ccccb4a0 100644
+--- a/libselinux/src/avc.c
++++ b/libselinux/src/avc.c
+@@ -165,6 +165,8 @@ static int avc_init_internal(const char *prefix,
+ 	if (!avc_func_alloc_lock && (!avc_lock || !avc_log_lock)) {
+ 		avc_free_lock(avc_lock);
+ 		avc_free_lock(avc_log_lock);
++		avc_lock = NULL;
++		avc_log_lock = NULL;
+ 		errno = ENOMEM;
+ 		return -1;
+ 	}
+@@ -239,6 +241,8 @@ err_sidtab:
+ err_locks:
+ 	avc_free_lock(avc_lock);
+ 	avc_free_lock(avc_log_lock);
++	avc_lock = NULL;
++	avc_log_lock = NULL;
+ 	return rc;
+ }
  
- 	if (condition & G_IO_IN) {
--		/* Data is available. */
--		g_io_channel_read_chars(source, buffer, sizeof(buffer),
--					&bytes_read, NULL);
--
--		if (!bytes_read) {
-+		/*
-+		 * Data is available. Read it from the inotify descriptor
-+		 * itself, as watch() does: read(2) only returns whole events,
-+		 * whereas the buffered channel hands out exactly the number
-+		 * of bytes asked for and so cuts an event in two as soon as
-+		 * more than that is pending.
-+		 */
-+		bytes_read = read(g_io_channel_unix_get_fd(source), buffer,
-+				  sizeof(buffer));
-+		if (bytes_read < 0 && (errno == EAGAIN || errno == EINTR))
-+			return TRUE;
+@@ -591,6 +595,8 @@ void avc_destroy(void)
+ 	sidtab_destroy(&avc_sidtab);
+ 	avc_free_lock(avc_lock);
+ 	avc_free_lock(avc_log_lock);
++	avc_lock = NULL;
++	avc_log_lock = NULL;
+ 	avc_free(avc_audit_buf);
+ 	avc_running = 0;
+ }
+@@ -1132,6 +1138,10 @@ int avc_ss_reset(uint32_t seqno)
+ 
+ 	rc = avc_reset();
+ 
++	/* the locks only exist while the AVC is running */
++	if (!avc_running)
++		return rc;
 +
-+		if (bytes_read <= 0) {
- 			/* Session/Terminal Ended */
- 			exit(0);
- 		}
+ 	avc_get_lock(avc_lock);
+ 	if (seqno > avc_cache.latest_notif)
+ 		avc_cache.latest_notif = seqno;
+diff --git a/libselinux/tests/.gitignore b/libselinux/tests/.gitignore
+index ce2c26fc504c..ff1c6a7314c4 100644
+--- a/libselinux/tests/.gitignore
++++ b/libselinux/tests/.gitignore
+@@ -20,3 +20,4 @@ test-restorecon-digest
+ /test-descendant-oom
+ /test-regex-context-lifetime
+ /test-context-level
++/test-avc-stale-locks
+diff --git a/libselinux/tests/Makefile b/libselinux/tests/Makefile
+index 531c46dff62c..4f9f918a33b5 100644
+--- a/libselinux/tests/Makefile
++++ b/libselinux/tests/Makefile
+@@ -26,7 +26,7 @@ test: test-context-level
+ test-context-level: test_context_level.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=getcon,--wrap=security_check_context,--wrap=context_new,--wrap=context_range_set,--wrap=context_to_str $(PCRE_LDLIBS) -ldl -pthread
+ 
+-test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-restorecon-exclude test-restorecon-xdev test-label-init-oom test-label-merge test-substitution-hash test-substitution-restorecon test-readable-fallback test-digest-inputs test-load-policy-version test-auxiliary-duplicates test-android-specfiles test-regex-tls test-policy-root-boundary test-match-limit test-avc-lock-failure test-descendant-oom test-regex-context-lifetime
++test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-restorecon-exclude test-restorecon-xdev test-label-init-oom test-label-merge test-substitution-hash test-substitution-restorecon test-readable-fallback test-digest-inputs test-load-policy-version test-auxiliary-duplicates test-android-specfiles test-regex-tls test-policy-root-boundary test-match-limit test-avc-lock-failure test-descendant-oom test-regex-context-lifetime test-avc-stale-locks
+ 	./test-restorecon-digest
+ 	./test-restorecon-errors
+ 	./test-restorecon-errno
+@@ -49,6 +49,7 @@ test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-r
+ 	./test-descendant-oom
+ 	./test-regex-context-lifetime ../src/libselinux.so.1
+ 	./test-context-level
++	./test-avc-stale-locks
+ 
+ clean:
+ 	rm -f test-context-level
+@@ -62,6 +63,7 @@ clean:
+ 	rm -f test-avc-lock-failure
+ 	rm -f test-descendant-oom
+ 	rm -f test-regex-context-lifetime
++	rm -f test-avc-stale-locks
+ 
+ test-restorecon-exclude: test_restorecon_exclude.c ../src/libselinux.a
+ 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(EXCLUDE_WRAPS)) $(PCRE_LDLIBS) -ldl -pthread
+@@ -110,6 +112,9 @@ test-match-limit: test_match_limit.c ../src/libselinux.a
+ test-avc-lock-failure: test_avc_lock_failure.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=malloc,--wrap=free,--wrap=security_getenforce,--wrap=selinux_status_open,--wrap=selinux_status_close $(PCRE_LDLIBS) -ldl -pthread
+ 
++test-avc-stale-locks: test_avc_stale_locks.c ../src/libselinux.a
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=malloc,--wrap=pthread_mutex_init,--wrap=pthread_mutex_destroy,--wrap=pthread_mutex_lock $(PCRE_LDLIBS) -ldl -pthread
++
+ test-descendant-oom: test_descendant_oom.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=malloc,--wrap=free,--wrap=getxattr $(PCRE_LDLIBS) -ldl -pthread
+ 
+diff --git a/libselinux/tests/test_avc_stale_locks.c b/libselinux/tests/test_avc_stale_locks.c
+new file mode 100644
+index 000000000000..4b733ebc0eb1
+--- /dev/null
++++ b/libselinux/tests/test_avc_stale_locks.c
+@@ -0,0 +1,262 @@
++/*
++ * The AVC locks are released when avc_open()/avc_init() fails and when
++ * avc_destroy() is called. A policy load seen through the status page still
++ * reaches avc_ss_reset() afterwards; it must not use the released locks.
++ */
++#define _GNU_SOURCE
++#include <assert.h>
++#include <errno.h>
++#include <fcntl.h>
++#include <pthread.h>
++#include <selinux/avc.h>
++#include <selinux/selinux.h>
++#include <stdbool.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <unistd.h>
++
++#define MAX_TRACKED 8
++
++/* struct selinux_status_t as exported by the kernel */
++static struct {
++	uint32_t version;
++	uint32_t sequence;
++	uint32_t enforcing;
++	uint32_t policyload;
++	uint32_t deny_unknown;
++} status = { 1, 2, 1, 1, 1 };
++
++static char mnt[] = "/tmp/selinux-avc-stale-locks-XXXXXX";
++static char path[sizeof(mnt) + 16];
++static int status_fd = -1;
++
++static pthread_mutex_t *destroyed[MAX_TRACKED];
++static unsigned mutex_destroys, stale_mutex_locks;
++static unsigned malloc_calls, malloc_fail_at;
++
++static struct token {
++	bool live;
++} tokens[MAX_TRACKED];
++static unsigned ntokens, token_gets, token_frees, stale_token_gets;
++
++void *__real_malloc(size_t size);
++int __real_pthread_mutex_init(pthread_mutex_t *m,
++			      const pthread_mutexattr_t *attr);
++int __real_pthread_mutex_destroy(pthread_mutex_t *m);
++int __real_pthread_mutex_lock(pthread_mutex_t *m);
++
++void *__wrap_malloc(size_t size);
++int __wrap_pthread_mutex_init(pthread_mutex_t *m,
++			      const pthread_mutexattr_t *attr);
++int __wrap_pthread_mutex_destroy(pthread_mutex_t *m);
++int __wrap_pthread_mutex_lock(pthread_mutex_t *m);
++
++void *__wrap_malloc(size_t size)
++{
++	if (malloc_fail_at && ++malloc_calls == malloc_fail_at) {
++		errno = ENOMEM;
++		return NULL;
++	}
++	return __real_malloc(size);
++}
++
++int __wrap_pthread_mutex_init(pthread_mutex_t *m,
++			      const pthread_mutexattr_t *attr)
++{
++	for (unsigned i = 0; i < MAX_TRACKED; i++) {
++		if (destroyed[i] == m)
++			destroyed[i] = NULL;
++	}
++	return __real_pthread_mutex_init(m, attr);
++}
++
++int __wrap_pthread_mutex_destroy(pthread_mutex_t *m)
++{
++	unsigned i;
++
++	for (i = 0; i < MAX_TRACKED && destroyed[i]; i++) {
++	}
++	assert(i < MAX_TRACKED);
++	destroyed[i] = m;
++	mutex_destroys++;
++	return __real_pthread_mutex_destroy(m);
++}
++
++/* Record, rather than perform, an attempt to lock a destroyed mutex. */
++int __wrap_pthread_mutex_lock(pthread_mutex_t *m)
++{
++	for (unsigned i = 0; i < MAX_TRACKED; i++) {
++		if (destroyed[i] == m) {
++			stale_mutex_locks++;
++			return EINVAL;
++		}
++	}
++	return __real_pthread_mutex_lock(m);
++}
++
++static void *token_alloc(void)
++{
++	assert(ntokens < MAX_TRACKED);
++	tokens[ntokens].live = true;
++	return &tokens[ntokens++];
++}
++
++static void token_get(void *p)
++{
++	struct token *t = p;
++
++	if (!t || !t->live)
++		stale_token_gets++;
++	token_gets++;
++}
++
++static void token_release(void *p)
++{
++	(void)p;
++}
++
++static void token_free(void *p)
++{
++	struct token *t = p;
++
++	assert(t && t->live);
++	t->live = false;
++	token_frees++;
++}
++
++static int quiet_log(int type, const char *fmt, ...)
++{
++	(void)type;
++	(void)fmt;
++	return 0;
++}
++
++/* With no enforce file security_getenforce() fails, and so does avc_open(). */
++static void set_enforce_file(bool present)
++{
++	int fd;
++
++	snprintf(path, sizeof(path), "%s/enforce", mnt);
++	if (!present) {
++		assert(unlink(path) == 0 || errno == ENOENT);
++		return;
++	}
++	fd = open(path, O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0600);
++	assert(fd >= 0);
++	assert(write(fd, "1", 1) == 1);
++	close(fd);
++}
++
++static void write_status(void)
++{
++	assert(pwrite(status_fd, &status, sizeof(status), 0) ==
++	       (ssize_t)sizeof(status));
++}
++
++/* What the kernel does to the status page on a policy load. */
++static void policy_load(void)
++{
++	status.sequence += 2;
++	status.policyload++;
++	write_status();
++}
++
++/* (Re)attach to the status page; the first update only records its state. */
++static void open_status(void)
++{
++	assert(selinux_status_open(0) == 0);
++	assert(selinux_status_updated() == 0);
++}
++
++/* A policy load must be processed without touching a released lock. */
++static void check_policy_load(void)
++{
++	policy_load();
++	assert(selinux_status_updated() == 1);
++	assert(stale_mutex_locks == 0);
++	assert(stale_token_gets == 0);
++}
++
++/*
++ * avc_av_stats() takes the AVC lock without requiring a running AVC; after a
++ * failed avc_open() the cache is empty and only the lock can be stale.
++ */
++static void check_av_stats(void)
++{
++	avc_av_stats();
++	assert(stale_mutex_locks == 0);
++}
++
++int main(void)
++{
++	struct avc_lock_callback lock_cb = { token_alloc, token_get,
++					     token_release, token_free };
++	union selinux_callback cb = { .func_log = quiet_log };
++	long pagesize = sysconf(_SC_PAGESIZE);
++
++	selinux_set_callback(SELINUX_CB_LOG, cb);
++
++	/* a directory that answers like selinuxfs */
++	assert(pagesize > 0);
++	assert(mkdtemp(mnt));
++	snprintf(path, sizeof(path), "%s/status", mnt);
++	status_fd = open(path, O_RDWR | O_CREAT | O_EXCL | O_CLOEXEC, 0600);
++	assert(status_fd >= 0);
++	assert(ftruncate(status_fd, pagesize) == 0);
++	write_status();
++	set_selinuxmnt(mnt);
++	open_status();
++
++	/* default pthread locks: the second lock cannot be allocated */
++	set_enforce_file(true);
++	malloc_fail_at = 2;
++	errno = 0;
++	assert(avc_open(NULL, 0) == -1 && errno == ENOMEM);
++	malloc_fail_at = 0;
++	assert(mutex_destroys == 1);
++	check_policy_load();
++	check_av_stats();
++
++	/* default pthread locks: avc_open() fails after both were allocated */
++	set_enforce_file(false);
++	assert(avc_open(NULL, 0) == -1);
++	assert(mutex_destroys == 3);
++	check_policy_load();
++	check_av_stats();
++
++	/* default pthread locks: avc_destroy() */
++	set_enforce_file(true);
++	assert(avc_open(NULL, 0) == 0);
++	check_policy_load();
++	avc_destroy();
++	assert(mutex_destroys == 5);
++	open_status();
++	check_policy_load();
++
++	/* application lock callbacks: avc_init() fails */
++	set_enforce_file(false);
++	assert(avc_init("test", NULL, NULL, NULL, &lock_cb) == -1);
++	assert(ntokens == 2 && token_frees == 2);
++	check_policy_load();
++
++	/* application lock callbacks: avc_destroy() */
++	set_enforce_file(true);
++	assert(avc_init("test", NULL, NULL, NULL, &lock_cb) == 0);
++	token_gets = 0;
++	check_policy_load();
++	assert(token_gets);
++	avc_destroy();
++	assert(ntokens == 4 && token_frees == 4);
++	open_status();
++	check_policy_load();
++
++	selinux_status_close();
++	close(status_fd);
++	set_enforce_file(false);
++	snprintf(path, sizeof(path), "%s/status", mnt);
++	assert(unlink(path) == 0);
++	assert(rmdir(mnt) == 0);
++	puts("AVC stale locks: policy loads after failed open and destroy passed");
++	return 0;
++}
 -- 
 2.56.1
 
