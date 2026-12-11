@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797008597;
-	b=jgwoj8coS4PgbIaYY1GcNOx8sozPUNI0wXe2yDeOhKkkFEPR5hISh00bDVBkBVdwSTez
-	 yB9aI4TfR7IJ7wU3mtLppQaLZ3KFk+ECgfs4PCHRy6d11TOuHNspii6lAJdbbjE7YWefW
-	 mqlcpBnsjaqcCDbLiI1sLD7Qua1xcUlm3lH4o4QlTu6CC+XRaqrMXufes5SMc64a+k8Ji
-	 Qk/1i4SvX55Cxb3Et4LcKNVd8ryF9uDkScASkivVhUWvksHfNVPOSelbB4PwhqeW4UJFo
-	 mlWVj0Dez9sSbYRA10kUDBtXkemoK9+YJlROSZj+pVP93/Rb9QGMurX5OVU9i217JuA==
+	t=1797010705;
+	b=UvnXNyH2EGgsQwEONSy/eA8ghzDXdF6B+bF3ELYEEm0k3f/hAOeR0deIaw9LSBeFahwJ
+	 DSL9hPWgBfJonywFnSJZnaINv7IxDzvnI2WF7issgFqmj623mpB9PAlHOKgTZANMU5UoH
+	 Ck6aMiJLqQ8OJqVaYaelhdEkhDN7CsEgZJ7VU4u+4qNvy6s3OMq8smoYIGZKkH8P3CAwp
+	 6F/hfwT4Uelen8KQOUc3iC325heGatd7/5lSye2Cgj3+lCznKqg+hWE0PhUo3ghaFMZ6G
+	 Ui2l2tfRihLUTqp4yNyWl7GsmpvD21kLvjNsTLlSBPEhX6XtncuT0zd2yzrn3IfsVWw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008597;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797010705;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=TcuEq8GyDCQDK+FS9OX0NjGFByMLRJ3oSxL4zuMF2BI=;
-	b=WvCMb8nURKJbm2lanfHH4Ug1l5gZmnRPz7hAvibrjtVU2kTyE2JuhYZroEk6qyLuUza5
-	 hgkDy/P7/rF+iW3IPmqHkJuaBwHdACbgn15QGMlAUkfoOj0gBKcMw8yZUz04N1792C9AE
-	 qWd1YAGtjI2VTMytkwzchYEll2/InmuJQZasTyGWFuyBATeEg3N8RSxX21Ih2nCOeQ/ba
-	 O50ULe26XCK8VoE2Gt+k0Nygk89d0QvBwGLOkGTJ27xylIlihIiU6btBLlI5D43CxR2gT
-	 /9yW14uRBMz/3uwtBAwc0euRDs739OiKevZBiFM9dz5olTC0cq/qdD1RMLPTYyVhFDA==
+	bh=z3iPdWm0WCIqAuMFpbCGu8MqrjX90yMwjBPb3ghEwSc=;
+	b=bT1hkLLy/RW7HYaW9F74yfMJyyXvjcVGQ/r40ubbnyerC2cjhQuB7VhMPzODiDKXEDuc
+	 e0QrcZYGZf4Hv/fVZ2y7Nkt0IJuDgttR4JtnzRTa6Vra+Kn3z90HP0/IisnwnzPNdLhE6
+	 TbyGHYT25UiCpYL5nXFVS8RznHrSSUqZBrWGkgYnrRCWYswdWwlmDpf35GWdKD7h2JJSA
+	 I8w9aUUNhwXTRDVHD5255OZ3UNJQqhqkLHedwtSItLcUlNWWNfoFTdE2eeiMqz7VjONdZ
+	 DKe83J2qEjCRJbyCUcoAo3dgsb9gK20NhUBiQj+zmbpTc4Xmr9xMltaYqCzaNNZkDUg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kxz4z3qw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
-Received: from mail-yx1-f43.google.com (mail-yx1-f43.google.com [74.125.224.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oWSxSZke;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
+Received: from mail-yx1-f41.google.com (mail-yx1-f41.google.com [74.125.224.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BFC7606A31A
-	for <selinux@vger.kernel.org>; Fri, 11 Dec 2026 17:03:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BFC7606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90DE9606A31A
+	for <selinux@vger.kernel.org>; Fri, 11 Dec 2026 17:38:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90DE9606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kxz4z3qw
-Received: by mail-yx1-f43.google.com with SMTP id 956f58d0204a3-67db5e13b0cso1171860d50.3
-        for <selinux@vger.kernel.org>; Fri, 11 Dec 2026 09:03:17 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797008596; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oWSxSZke
+Received: by mail-yx1-f41.google.com with SMTP id 956f58d0204a3-67da7d18f2fso1234670d50.0
+        for <selinux@vger.kernel.org>; Fri, 11 Dec 2026 09:38:24 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797010703; cv=none;
         d=google.com; s=arc-20260327;
-        b=C3L4EG1DD0/x6VMhcUE3rm/MPwyNwDZuyXk1jCtkGr0YxYVtHGJ3LcPAh9Clh5tS/7
-         UZm0xHp0bw3CM2N3nE5WJRao59ci6EYnaBh2qNjBRK3FMHLh+xbf16yadjFOuU/rUFi5
-         /lRLVYj/ueeXdZA+kqjAbFvnHwPLGrQ/XwNLqOKAtCRgnravxxV38lkvK8+KVwM7wj0l
-         ONrJHDfnsc7vqUYBrSa6nWSO2uRb0cSYreLgrBxeS9Ko0bHDECmi0OdHZAOQGMcIJmQb
-         luMlDnojTse46LjnEevRqDu+fhYfJbEnV/BA9yRgsK+5ODG732AHHN4sV45SU4VOFcdT
-         laZA==
+        b=IoaEtQYvbdmifWGHOZhSb7Zf55wA6MRze5kCdVhcZHwmT0AJeYQeZP59dF0BlmS3CY
+         1M4pFRQy6SIbI2eCzjyTjtVDdsh0ii4AtoDcma0p+NFLjKGqh3ogjSS4kxcMl2OxBknp
+         W5lZ5HNULPvw81pwFCi2C8mIoL/n91uCcRlADrxABMfXrAlM15vKwFjMHcaKe3kPsOdB
+         BEB3LKjhNzU8q54LGvXXrdF5OD1SRjOXbceHW7j6QkikFaRBIeHQ1zxdSpRF5WzRlQcf
+         1vlY+G14xXVUy1w4qTnUQI0laHY3VKnrDHEuCpQhy7vcOBb+0wEWFKZw6v6a8y6+ctkQ
+         xTmQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=TcuEq8GyDCQDK+FS9OX0NjGFByMLRJ3oSxL4zuMF2BI=;
-        fh=9TX/2lb/JaRxmHjXV2NLj47IM5V1gooFbjmurRAvFLg=;
-        b=EiZCiDGmwKhRQFL7hBQfV0yk4CkdJ1D84EIFpThFoE9PGyZpM8yTvNra44jpN0DUDT
-         nN/OmhtNwG8kiu1y/zKf6K5bfzfJOWJYcPe6D+6YSDLIvVPuv9WRpoG9sLyxtjovQlgR
-         h9FKcjPlHDQjSAcAmF16B2KLRS0h9k2N40iIFEcyTIhcak2hdDkU0OET0DEpQ4z50lK4
-         F7Sc9y7SDGOi3qicT4IRu9L4zH+NoHXGraz5Q+T7ZwrjAKktRoHxnR7R7QvR60Z7bFjv
-         MLWjVDEzb+GNtmMayVH24Kkl9z7eYsyZUfmYLmfSILE3QcrB2BKQXJpGLawsqhw+BoQD
-         DEtQ==;
+        bh=z3iPdWm0WCIqAuMFpbCGu8MqrjX90yMwjBPb3ghEwSc=;
+        fh=5+QJzvROxDCOLyqLZu15Mecc6E6RMVWMDE7QEnHFDSI=;
+        b=gN6Tb4bSWSfunin8qRq8s57qP01ANP8p9K+DYgys0Phg1RAY0JvDF15h5t+z7+AOJh
+         yNlIZbzMhKWbhZkHTCiDABS/0g1JaP9cHUGCFkCa2J+jm/5Ne0PclnjcvLomd5Ueahvn
+         9witwCGwerckpqZYYfSynskjuZzk1PqYNRy0/aIS7KT1o8LdYcAiTZdljbLwL+gWSqaR
+         rjHGQyOOvn/Job+3Te68oBMeXBiSJ78vHkkIlhmX7a5U4fCA0+v0WHWBF21t9vVmHFKw
+         xh4fuoH+c/CMlhwPB0jKj7fEQXdpAZMz6I2xVpupIb2/t0qHhu5w1ZJCC8TOil06ux56
+         oYLA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797008596; x=1797613396; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797010703; x=1797615503; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=TcuEq8GyDCQDK+FS9OX0NjGFByMLRJ3oSxL4zuMF2BI=;
-        b=kxz4z3qwgt/mzkRsJynpfWaxZ2F6JHdvrH6w6XHOfjqqmt0dMrAJjDJ0EipYnJ+VmK
-         iqCTzweiuBjzxgF3WrC0NGJwI97cc4CqzCFbly9v6CtRcOMT/B/gqURfd12xmDclPHYy
-         AXZidfzVjaZIUPGmOgHfCTXhgC112F84VFASN1If2v3uLjgpGKD6GAPrvY8gU4+4CnHV
-         MoA1kC/2NqHuO3HoV+JFSOc3K0P8ZbEnIw7gJf+UavaAhcjk8i7dlyPOJVuQbAf/vflQ
-         PB0IzbWg0p8AcdZ3ycpvqjXxWujt93/5RTZUMhCKWJg0EUNR1TzK1IwlR4+WfCK0OtxG
-         drRw==
+        bh=z3iPdWm0WCIqAuMFpbCGu8MqrjX90yMwjBPb3ghEwSc=;
+        b=oWSxSZke4kvZoIB2F0qWv6MZDLue078U0Fri/lFJUs7gburRkug0dSk4XFitBBwkl6
+         moQqUfpJkM9KMU46nMxCXqv5dg6KXb5vjGb+fdTaJGo5+JDgtxamjfJF3yyIAEoQk570
+         nQIchX2tqb79ou1jZyti6hPEUubSqeSfFk5Knv02x9TTdEVV/h99c1rVF2GQD6z/95aT
+         F423COrZi95yBh6aEqQPJJlw10qFeOWap1JzC1VEzx3XzUz1C8bJwQsVhwZKkrK6iMtX
+         NsHsrDew41wgGsAZJFRLeImHMkoycn7cVL53wxMRReOq8sczGGbKLBVgrjkZBW/4Qj6P
+         xkzQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797008596; x=1797613396;
+        d=1e100.net; s=20260707; t=1797010703; x=1797615503;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=TcuEq8GyDCQDK+FS9OX0NjGFByMLRJ3oSxL4zuMF2BI=;
-        b=cTIyiX6zOE/EBeoX0QyeUYC3sC37+8ljp2waDL2gi1aLBx+S2mB2oKIsps3r3Qa/AD
-         2GqopMtpaJ+erqR8zTdWqWlwoTxGBe7MXFyHGCVXwlUhkJ60H3kQaDcAd3UlMaTiI7UK
-         FHsRhBzS+TAWH9uKiIV9SUR+Spbz/ib8AvyCUTyAluVNmDnZ/GDzApnInrzItZm7RC2o
-         ttfmZmDoao1YnqEelYaIba/C7RRhAuFljOGp1PMQPKc9d/M+qqgg3WeiQO2u/5cYhll9
-         fVqp0tHXDN0CjWS/qDMuzsZE1KB/+e0Wu6Dkn7m2uaWzmKxyjP0DDfg6Su5c+FOCB1Si
-         IaeA==
-X-Gm-Message-State: AB4q+uFIqQ7d1JoM+ab+0WRKan3osTY7sYg9ye4rqlddzrPwv2US5Ufa
-	oNtL1T30+HB8N+1AI7JAhF2DA/wO3iWyd2No613lDyvzBkgvWtfMCSeSWEyjumCJoQK0oyIWX5P
-	geDe/YUYk8kbnpiMbXAPV6fcucGXx5wA=
-X-Gm-Gg: AZFdTZdbdhQhNTKPF/LoS8knbsGt014QPBQIlpePWLBHzMoZJSJfDT53GMBiCF+Teci
-	IDj/wQDGMP0gCTAYxPi0lKrNreIzWhabSwjK2sFU9LF7qN0lNwXM9wfjRBjPV9MZKq6upmaUCG+
-	z4cN932BsGPGQSgMUfpPuQvCBn/x5AdVpiU2UZQBrnp5vXLwkCwEKl5TkuQRQQnEF+oAYLQ9Oti
-	6E9emNKXxLEdWj6HvMX2Ty7qMwWg2hpqXGEP1FENh2Uo5UwPT68Ij+QW19041j90ENcgpB9Yhr1
-	73rWxw2R4y+d9sMkNhMJcygn6zd5sbEXJxvsG9X+P83M+azDHbYQ5VVN/cl9bd+Cn/hjzpM+7PL
-	gO5N20+Sqs3FkOW7w/8G4QhHt9kUD5MyWwa9gvN9qA6ny7vR+s2EVIeN1E253djJNKFOaOkKFAJ
-	1n6dGps6X1Pu5gOi526l/A9I/0reSd3/9lS5Lu4VHn5UHyOdTVY9en2xnhv6GxpL+MW3H6JfgDG
-	rlUA6Ki
-X-Received: by 2002:a05:690e:1207:b0:680:1732:22f7 with SMTP id
- 956f58d0204a3-6804fee0771mr1707369d50.6.1797008596221; Fri, 11 Dec 2026
- 09:03:16 -0800 (PST)
+        bh=z3iPdWm0WCIqAuMFpbCGu8MqrjX90yMwjBPb3ghEwSc=;
+        b=tMyzoilui6+/c7T1cLx1n6hhDb68q43MYjRMNudKTLOk/i361dm3awf2qXAWfqO+2g
+         i+3D2rNdYJhUPKYBBXxAWqFxXoXFz7T0imvII5p2Dpli17hEQNz0GJVFD0epKNSjJRv6
+         W+HdwNHSpEYfYIN9Ll1aUV+Up8/aah/5GYbuls4X5fDXaqEnxLseLKtbo/A5qXs630H6
+         YCRbPsS0rkPoGBmkvJABLlOIDgM7VDTWoQFf/118/PpYQV2JD5Q9RyQX1IDD1/FoaB4Z
+         1AMUv5Zwui7svQzBeLHQqxIqjOSi/N3xwvSqNrPW253S63txVMQnmT0inK6GwvAfwJev
+         93zA==
+X-Gm-Message-State: AB4q+uEKl4H958o/onup5NsFnaXgy+AsJM7PzT9f3ERAVfvRcv29Mwtz
+	xEgebfAk9375FDymh5C7DvasIsI7TlXMBF1QxTMaw2IRBTn13cgycRXqUG1ydEeX2HSpikxC2kx
+	JbDOPiQEky50zO/i6vb6K1siEEbVWq6AEK6aSGH4=
+X-Gm-Gg: AZFdTZfQNfbXjXvAYuXv697JjRneaoEtyeYZslYwYryeeP4N/Gngo8fDZE7yx9BNJDC
+	Fgs9qL9CfleHQQ/qCoAVypInWoNpVWFc1rvjyUZzfYTH7/0vntnrhBhhlXqRUzWszixkMpWNv+6
+	ObxOczPTluv/OuxyFWSKUg+in8D5jg7gD0ep0ZmyZy6zqVbR6T8e3DId112TTHoqaMtv5HStp+e
+	Cd4Xb2TfPrtG0OZmBMowxt1e2hiZfFckC+bYrdfykV7wT1ST2QmPeEWinGI6BXfaoGFobmqk5UO
+	Ty4h+2G0abLtBStOeJuZTmal/9BD/DpwI42NlXp2cr4todXyLwYK8wX6GJ3hMizvQSZiIJQW1bA
+	3um+E06w3AeV1QbUhINtS56l+yjyj4nJiQLIjYQ8dZAKrywm6yKhuvi0JVtuBCnajGDrr8Pv26Q
+	6SEs0ZVmtt3spAMg4mWFuEo/cfz0qmqTgVEBTFjsWiVpiMzwLNwnkQGvDNIHkmKlpRNz+bPljUp
+	bxs1J/5
+X-Received: by 2002:a05:690e:11ce:b0:680:175b:5f15 with SMTP id
+ 956f58d0204a3-6805e5ab0b1mr5713d50.4.1797010703452; Fri, 11 Dec 2026 09:38:23
+ -0800 (PST)
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -105,48 +105,402 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211135105.905254-1-jjanasek@redhat.com>
-In-Reply-To: <20261211135105.905254-1-jjanasek@redhat.com>
+References: <20261211135105.905254-1-jjanasek@redhat.com> <20261211135105.905254-4-jjanasek@redhat.com>
+In-Reply-To: <20261211135105.905254-4-jjanasek@redhat.com>
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
-Date: Fri, 11 Dec 2026 12:03:05 -0500
-X-Gm-Features: Aa3M54pTqVUBwy9w_uF69HsX-vsr1S5DevNbcKOib_6j0bb6Cwl1Yr6TBtbVmwc
-Message-ID: <CAEjxPJ7Mxs5+nzkdd2cnZX3+Lh=QpjypgJeemP_y_N0W-7JqXA@mail.gmail.com>
-Subject: Re: [RFC PATCH userspace v3 00/17] libsepol: add public API for
- policy introspection
+Date: Fri, 11 Dec 2026 12:38:12 -0500
+X-Gm-Features: Aa3M54rYVd9SbIJi2YKzKRBaMKDqacjsRnPBXIR524kxTee5kD3XnGdkAawemqM
+Message-ID: <CAEjxPJ4N5=hqS-dmv3HBKzn+zapz_BtOqCiX6Q6JRdX1_cfCaw@mail.gmail.com>
+Subject: Re: [RFC PATCH userspace v3 03/17] libsepol: add public type record
+ structure and iterator
 To: Jan Janasek <jjanasek@redhat.com>
-Cc: selinux@vger.kernel.org, "Christopher J . PeBenito" <pebenito@ieee.org>
+Cc: selinux@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
 On Fri, Dec 11, 2026 at 8:51=E2=80=AFAM Jan Janasek <jjanasek@redhat.com> w=
 rote:
 >
-> Hi all,
+> Introduce sepol_type_t with a getter/setter API for a type's name,
+> flavor (type/attribute/alias), alias target, bounds, subtype
+> (attribute membership) list, and flag bits, without exposing
+> type_datum_t. The flags are SEPOL_TYPE_FLAGS_PERMISSIVE,
+> SEPOL_TYPE_FLAGS_NEVERAUDIT and the SEPOL_TYPE_FLAGS_EXPAND_ATTR_*
+> pair.
 >
-> This is v3 of the RFC series that adds a public, stable libsepol API for
-> introspection of a loaded/compiled policydb (iterators and accessors
-> for types, roles, users, classes/permissions, booleans, conditionals,
-> AV rules, MLS/category sets, contexts, ocontexts, filename/range/role
-> transitions, permissive types and policy capabilities, plus a small
-> "record" layer and limited source-format mutators such as
-> sepol_type_modify()).
+> There is deliberately no accessor for a type's numeric value: callers
+> are only meant to obtain a value from a value-returning API, never to
+> mint one. Add sepol_type_iter for iterating all types in a policy via
+> the hashtab iterator, sepol_type_count(), sepol_type_exists() and
+> sepol_type_query() for the usual lookup-by-key operations, plus
+> sepol_type_value_to_name() and sepol_type_query_by_value() for
+> resolving a 1-based type value without touching internal symtab
+> structures.
 >
-> Thank you, Stephen, for the v2 review. Both defects you reported are
-> fixed. Chasing them turned up the same bug class, latent, in several
-> other symbol families, and showed that the v2 cover letter's claim of a
-> unified iterator exhaustion model was not actually true; both are
-> addressed below. Repeated self-review since then found further defects,
-> mostly of my own making; they are listed under "Other defects fixed
-> since v2" so that you do not have to find them. As in v2, all changes
-> are folded into the introducing commits (17 patches, same topics as v2)
-> so the series stays bisectable. The series is rebased onto current main
-> (after the 3.12 release); it applied without conflicts.
+> sepol_type_modify() can add or update a type in a source-format
+> policydb. New types are registered in scope[SYM_TYPES] and in the
+> global avrule_decl's declared.scope[SYM_TYPES] bitmap so
+> is_id_enabled() keeps them through a later link_modules()/
+> expand_module() pass. It rejects up front anything a later
+> policydb_read() would reject in validate_type_datum(): an attribute
+> with a bounds, an attribute used as a bounds target, any flag
+> combination outside the set the validator accepts, and - for a
+> source-format policydb below MOD_POLICYDB_VERSION_TYPE_ATTR_ATTRS,
+> where validate_types_in_attribute() runs validate_simpletype() over
+> every member - an attribute given another attribute as a member. That
+> last check tests the member's flavor after this call rather than
+> before it, so that a type being converted to an attribute by the same
+> call cannot slip through by naming itself as a member.
 >
-> Note: the independent module-scope user-registration bug fix is still
-> sent separately as a non-RFC patch and is not part of this series. It
-> touches libsepol users.h/users.c, so applying both onto the same tree
-> will conflict there; please take the standalone fix first and I will
-> rebase this RFC afterward (or apply this series first and take a
-> refreshed standalone on top).
+> Co-developed-by: Juraj Marcin <juraj@jurajmarcin.com>
+> Signed-off-by: Juraj Marcin <juraj@jurajmarcin.com>
+> Signed-off-by: Jan Janasek <jjanasek@redhat.com>
+> ---
 
-I don't see a v2 of that bug fix anywhere as of yet.
+> diff --git a/libsepol/src/types.c b/libsepol/src/types.c
+> new file mode 100644
+> index 00000000..d2eaf7ea
+> --- /dev/null
+> +++ b/libsepol/src/types.c
+> @@ -0,0 +1,847 @@
+<snip>
+> +int sepol_type_modify(sepol_handle_t *handle, sepol_policydb_t *p,
+> +                     const sepol_type_key_t *key, const sepol_type_t *da=
+ta)
+> +{
+> +       policydb_t *policydb;
+> +       const char *cname;
+> +       const char *alias_of, *bounds_name;
+> +       const char **subtypes =3D NULL;
+> +       uint32_t num_subtypes =3D 0;
+> +       uint32_t flavor;
+> +       uint32_t flags =3D 0;
+> +       uint32_t i;
+> +       char *name =3D NULL;
+> +       type_datum_t *typdatum =3D NULL;
+> +       type_datum_t *bounds_datum =3D NULL;
+> +       hashtab_key_t scope_key =3D NULL;
+> +       scope_datum_t *scope_datum =3D NULL;
+> +       uint32_t decl_id =3D 1;
+> +       int new =3D 0;
+> +       /*
+> +        * Built up from validated subtype names before touching any
+> +        * existing type_datum, so a lookup failure never leaves a
+> +        * previously-valid type wiped out in the live policydb (see
+> +        * below).
+> +        */
+> +       ebitmap_t new_types;
+> +
+> +       ebitmap_init(&new_types);
+> +
+> +       if (!p || !key || !data)
+> +               return STATUS_ERR;
+> +
+> +       policydb =3D &p->p;
+> +
+> +       /*
+> +        * Kernel-format policydbs represent type<->attribute membership
+> +        * via the derived attr_type_map/type_attr_map cross-reference
+> +        * tables rather than type_datum->types (see type_datum_to_record=
+()
+> +        * below). This function only updates type_datum itself, so it
+> +        * cannot correctly add or modify attribute membership -- and,
+> +        * more importantly, cannot safely grow those tables when adding =
+a
+> +        * brand new type -- on such a policydb; refuse rather than risk
+> +        * an inconsistent or corrupted policydb.
+> +        */
+> +       if (policydb->policy_type =3D=3D POLICY_KERN) {
+> +               ERR(handle,
+> +                   "sepol_type_modify is not supported on a kernel-forma=
+t "
+> +                   "policydb");
+> +               return STATUS_ERR;
+> +       }
+> +
+> +       sepol_type_key_unpack(key, &cname);
+> +       if (!cname)
+> +               return STATUS_ERR;
+> +
+> +       flavor =3D sepol_type_get_flavor(data);
+> +       if (flavor =3D=3D SEPOL_TYPE_ALIAS) {
+> +               ERR(handle, "sepol_type_modify does not support aliases")=
+;
+> +               return STATUS_ERR;
+> +       }
+> +
+> +       alias_of =3D sepol_type_get_alias_of(data);
+> +       if (alias_of) {
+> +               ERR(handle,
+> +                   "sepol_type_modify does not support setting alias-of =
+"
+> +                   "on non-alias type %s",
+> +                   cname);
+> +               return STATUS_ERR;
+> +       }
+> +
+> +       bounds_name =3D sepol_type_get_bounds(data);
+> +
+> +       if (sepol_type_get_subtypes(handle, data, &subtypes, &num_subtype=
+s))
+> +               return STATUS_ERR;
+> +
+> +       if (flavor !=3D SEPOL_TYPE_ATTRIB && num_subtypes > 0) {
+> +               ERR(handle, "type %s is not an attribute but has member t=
+ypes",
+> +                   cname);
+> +               goto err;
+> +       }
+> +
+> +       /*
+> +        * Reject up front anything validate_type_datum() would reject on
+> +        * the next read. Without these the call succeeds but produces a
+> +        * policydb that policydb_read() refuses to load, so the damage
+> +        * surfaces far away from the call that caused it - the same trap
+> +        * as the alias case above.
+> +        */
+> +       if (flavor =3D=3D SEPOL_TYPE_ATTRIB && bounds_name) {
+> +               ERR(handle, "attribute %s may not have a bounds type", cn=
+ame);
+> +               goto err;
+> +       }
+> +
+> +       if (sepol_type_has_flag(data, SEPOL_TYPE_FLAGS_PERMISSIVE))
+> +               flags |=3D SEPOL_TYPE_FLAGS_PERMISSIVE;
+> +       if (sepol_type_has_flag(data, SEPOL_TYPE_FLAGS_NEVERAUDIT))
+> +               flags |=3D SEPOL_TYPE_FLAGS_NEVERAUDIT;
+> +       if (sepol_type_has_flag(data, SEPOL_TYPE_FLAGS_EXPAND_ATTR_TRUE))
+> +               flags |=3D SEPOL_TYPE_FLAGS_EXPAND_ATTR_TRUE;
+> +       if (sepol_type_has_flag(data, SEPOL_TYPE_FLAGS_EXPAND_ATTR_FALSE)=
+)
+> +               flags |=3D SEPOL_TYPE_FLAGS_EXPAND_ATTR_FALSE;
+> +
+> +       switch (flags) {
+> +       case 0:
+> +       case SEPOL_TYPE_FLAGS_PERMISSIVE:
+> +       case SEPOL_TYPE_FLAGS_NEVERAUDIT:
+> +       case SEPOL_TYPE_FLAGS_PERMISSIVE | SEPOL_TYPE_FLAGS_NEVERAUDIT:
+> +       case SEPOL_TYPE_FLAGS_EXPAND_ATTR_TRUE:
+> +       case SEPOL_TYPE_FLAGS_EXPAND_ATTR_FALSE:
+> +       case SEPOL_TYPE_FLAGS_EXPAND_ATTR:
+> +               break;
+> +       default:
+> +               ERR(handle, "invalid flag combination 0x%x for type %s", =
+flags,
+> +                   cname);
+> +               goto err;
+> +       }
+> +
+> +       /*
+> +        * Resolve all name references before mutating the policydb, so a
+> +        * lookup failure never leaves a partially constructed entry
+> +        * behind.
+> +        */
+> +       if (bounds_name) {
+> +               bounds_datum =3D
+> +                       hashtab_search(policydb->p_types.table, bounds_na=
+me);
+> +               if (!bounds_datum) {
+> +                       ERR(handle, "undefined bounds type %s for type %s=
+",
+> +                           bounds_name, cname);
+> +                       goto err;
+> +               }
+> +               /*
+> +                * validate_simpletype() rejects an attribute as a bounds
+> +                * target, so accepting one here would again only fail on
+> +                * the next read.
+> +                */
+> +               if (bounds_datum->flavor =3D=3D TYPE_ATTRIB) {
+> +                       ERR(handle,
+> +                           "bounds type %s for type %s is an attribute",
+> +                           bounds_name, cname);
+> +                       goto err;
+> +               }
+> +       }
+> +
+> +       for (i =3D 0; i < num_subtypes; i++) {
+> +               type_datum_t *subdatum =3D
+> +                       hashtab_search(policydb->p_types.table, subtypes[=
+i]);
+> +               if (!subdatum) {
+> +                       ERR(handle, "undefined type %s for attribute %s",
+> +                           subtypes[i], cname);
+> +                       goto err;
+> +               }
+> +               /*
+> +                * An attribute may only contain another attribute from
+> +                * MOD_POLICYDB_VERSION_TYPE_ATTR_ATTRS onwards. Below th=
+at,
+> +                * validate_types_in_attribute() runs validate_simpletype=
+()
+> +                * over every member and rejects a TYPE_ATTRIB one, so
+> +                * accepting it here would again only fail on the next re=
+ad.
+> +                *
+> +                * Test the member's flavor *after* this call, not before=
+:
+> +                * subdatum is the pre-mutation datum, so a type being
+> +                * converted to an attribute by this very call still read=
+s
+> +                * as TYPE_TYPE. Naming itself as a member is the case th=
+at
+> +                * slips through otherwise - control reaches here only wh=
+en
+> +                * cname is becoming an attribute, since a non-attribute
+> +                * with members was rejected above.
+> +                *
+> +                * From MOD_POLICYDB_VERSION_TYPE_ATTR_ATTRS onwards noth=
+ing
+> +                * here rejects an attribute containing itself, or two
+> +                * attributes containing each other: the validator accept=
+s
+> +                * both, so this function does too.
+> +                */
+> +               if ((subdatum->flavor =3D=3D TYPE_ATTRIB ||
+> +                    strcmp(subtypes[i], cname) =3D=3D 0) &&
+> +                   policydb->policy_type !=3D POLICY_KERN &&
+> +                   policydb->policyvers <
+> +                           MOD_POLICYDB_VERSION_TYPE_ATTR_ATTRS) {
+> +                       ERR(handle,
+> +                           "attribute %s cannot contain attribute %s bef=
+ore module policy version %d",
+> +                           cname, subtypes[i],
+> +                           MOD_POLICYDB_VERSION_TYPE_ATTR_ATTRS);
+> +                       goto err;
+> +               }
+> +               if (ebitmap_set_bit(&new_types, subdatum->s.value - 1, 1)=
+)
+> +                       goto omem;
+> +       }
+> +
+> +       /*
+> +        * All name references are validated and new_types is fully built=
+;
+> +        * only now do we look up (and possibly destroy/reinitialize) the
+> +        * target type_datum, so a bad name in `data` can never leave an
+> +        * existing type blanked out.
+> +        *
+> +        * This is not full atomicity, and the limit is worth being preci=
+se
+> +        * about. Two fallible steps remain below: allocating a brand new
+> +        * type, which leaves an existing one untouched by construction,
+> +        * and promoting a require-only symbol to a declaration, which
+> +        * runs *after* the content rewrite. If that promotion hits OOM f=
+or
+> +        * a type that previously existed only via `require`, this return=
+s
+> +        * STATUS_ERR with the type's content already replaced. Callers
+> +        * must not read a failure here as "nothing changed" for an
+> +        * existing type; re-apply or discard the policydb. See the same
+> +        * caveat in types.h.
+> +        */
+> +
+> +       /* See if the type already exists; if so, we will modify it */
+> +       typdatum =3D hashtab_search(policydb->p_types.table, cname);
+> +       if (typdatum) {
+> +               uint32_t value_cp;
+> +
+> +               /*
+> +                * Rejecting an alias in `data` (above) is not enough: th=
+e
+> +                * entry already stored under `cname` may itself be an al=
+ias.
+> +                * An alias shares its target's s.value and is marked
+> +                * primary =3D=3D 0 (define_typealias() keeps flavor TYPE=
+_TYPE for
+> +                * one form and uses TYPE_ALIAS for the other). Reusing s=
+uch an
+> +                * entry as a primary type below would leave two primarie=
+s
+> +                * claiming a single value, which type_index() rejects wi=
+th
+> +                * -EINVAL the next time the policydb is indexed -- from
+> +                * expand_module() or policydb_write(), long after this c=
+all
+> +                * returned STATUS_SUCCESS. Refuse instead of silently
+> +                * producing a policydb that can no longer be written.
+> +                */
+> +               if (typdatum->flavor =3D=3D TYPE_ALIAS || !typdatum->prim=
+ary) {
+> +                       ERR(handle,
+> +                           "%s is an alias; sepol_type_modify does not s=
+upport aliases",
+> +                           cname);
+> +                       goto err;
+> +               }
+> +
+> +               value_cp =3D typdatum->s.value;
+> +               type_datum_destroy(typdatum);
+> +               type_datum_init(typdatum);
+> +               typdatum->s.value =3D value_cp;
+> +       } else {
+> +               typdatum =3D malloc(sizeof(type_datum_t));
+> +               if (!typdatum)
+> +                       goto omem;
+> +               type_datum_init(typdatum);
+> +               new =3D 1;
+> +       }
+> +
+> +       /*
+> +        * Aliases are rejected both in `data` and in any pre-existing en=
+try
+> +        * found under `cname` (above), so the result is always a genuine
+> +        * primary name rather than one sharing another type's value.
+> +        */
+> +       typdatum->primary =3D 1;
+> +       typdatum->flavor =3D (flavor =3D=3D SEPOL_TYPE_ATTRIB) ? TYPE_ATT=
+RIB :
+> +                                                          TYPE_TYPE;
+
+Changing the flavor of a referenced concrete type returns success but
+can leave the base unwritable.
+I compiled the series' iter.conf.std with checkmodule. Querying TYPE1
+and writing back unchanged produces a valid image.
+Changing only its flavor to SEPOL_TYPE_ATTRIB before the same call
+still returns 0; sepol_policydb_to_image() then reports "invalid
+security context" and returns -1.
+TYPE1 is used in the kernel initial SID. TYPE3 instead hits "Invalid
+avrule" on write.
+Reject flavor changes on existing symbols before destroying the old
+datum unless all references can be validated.
+These are successful calls, not the documented partial-update-on-OOM cases.
+
+> +               if (policydb->decl_val_to_struct && decl_id >=3D 1)
+> +                       decl =3D policydb->decl_val_to_struct[decl_id - 1=
+];
+> +               if (!decl && policydb->global &&
+> +                   policydb->global->branch_list &&
+> +                   policydb->global->branch_list->decl_id =3D=3D decl_id=
+)
+> +                       decl =3D policydb->global->branch_list;
+> +               if (!decl)
+> +                       goto err;
+> +               if (ebitmap_set_bit(&decl->declared.scope[SYM_TYPES],
+> +                                   typdatum->s.value - 1, 1))
+> +                       goto omem;
+
+Writing back an unchanged record for an already declared type can
+grant an extra permission.
+The global-bit update isn't restricted to the require-only promotion
+described in the comment: it also runs for a type declared only inside
+an optional.
+Consider this module:
+
+    require { type ordinary_t; class file { write }; }
+    optional { require { type missing_t; } type absent_t; }
+    optional { require { type absent_t; } typealias absent_t alias
+absent_alias_t; allow ordinary_t self:file write;  }
+
+With a base that grants ordinary_t self:file read and does not supply
+missing_t, current checkmodule + your patches gives {read }.
+Same module bytes, but sepol_type_query("absent_t") then
+sepol_type_modify() with that exact record before linking: both calls
+succeed, absent_t and its alias are emitted, and I get { read write }.
+
+Please preserve the declaring blocks and their bitmaps on an ordinary
+update of an existing declaration.
+A new global declaration or explicit require-to-declaration promotion
+is a different operation.
+Feel free to defer the mutation API from this introspection series
+(not a hard requirement, but may make your life simpler).
