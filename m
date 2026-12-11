@@ -1,94 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.187.38
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797013341;
-	b=I8M4ca26E/YXPqeDraPpx0EvxC+6xauqz9brwZ+dcfZqntt3QjqXiU+WRdhylLY6iqMC
-	 Fz/paPxg3DZzfp31VjyRf4Jmr7GlYKRSylN5QVz030rpMrVQsNXpjo1uttAZ0qMJ0zPpI
-	 Ge1KBz4g/ya49ooQ8BmAf/XJwS2Adbwhk1DbbaiKi54Jbslo5SMcu+T2LXjXH9oOlfl5M
-	 cOTwWF2rjibifEOVP4DSHIj3jRBlKGEJ1MkNJ11SHG/pVFRhYkNxtw3d/Ow3ZGCM6R8Wr
-	 MV4TlqhvpmCiS5+Vy76P9e816tW+ehftlCOvjpCiSR9yOHVQgqp2mgbpXxSi51Z4IGQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797013341;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=yino9OMDaGKa31EYrzIym2qAUDrO6QGA3K03qsdMJro=;
-	b=tQhK8dfnIJTetZY8RqG/GOpGfkICcl+bx4VU3yG0W7R+JsFjognZpQUvBShnHw7ryaGW
-	 NWJ7CXNdcP3sHG/uSAMSD38swAEHK22+c7UzNHjUkacRYEZ66Mc/thweTj49dUp0Kj+Hp
-	 tH4c/y1AlHc+DUo1iEtBvOnxc7CzebiBnQDbooxhx+4zQZz5bBUyZMPmgci8JSLZS57si
-	 TZmOS6eIhneHxS0DLSDrMW/tX2BhMx9WTAFkCr3SOOEZ82fEwWqb6orHeq76Q68RhEgrS
-	 Voh7NkcJow8pdNVQQB5QHCN0BDCKiBlWCyh8ouY0NatxPF0iwmlcd9yKnv9htpIP2WA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=schaufler-ca.com;
-	spf=pass smtp.mailfrom=schaufler-ca.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=hqCdvCXy;
-	arc=none smtp.remote-ip=66.163.187.38
-Received: from sonic308-15.consmr.mail.ne1.yahoo.com (sonic308-15.consmr.mail.ne1.yahoo.com [66.163.187.38])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797013569;
+	b=3wnmLNY2Nd10pZ082bs/JI/yuZHWoq+GIBuFnPha4euVqkCbV9VMsyEUN5j2yLmafgTC
+	 yIZ1haERsFPWzc+6WsjxRk1LZVX0KCoct8Ok5kD+tLO7FyT8mg4GKes/HiStP5lw0XBnZ
+	 IrN32rD6OHWR4n0BpznYuzAozAC4lEY8+G9nTSL+NLeZwKV1LtILlTwBqHGg0YsLMgapW
+	 nsAN9knzdSPXamyj0G3Hdqi+ZWhhgzc1+JCwlb6xkefuPfg8jfEYVrQ4+BT6mdN929Pyo
+	 X+AH/eEAAEgIq4IEclEDluP+7TMjtZdqXPXoorZhiQRgftJrqzm2TorJSSyybbxmYvA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797013569;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=euJ1PvTUJR4uHWj20g+EuoYR4QqmnBWu2F9LL5mjwf4=;
+	b=1hiZ6AZUak2NZ7c2WopiL94lHqmMI9QaGKc0tGdQsrqgSZVjewK5joAHcx67MiB0TzvX
+	 X5hirfL7jjGETk6wuw8CR+ja7mSVNIIc8adNiV0ctTd6FxGHc0b0UE8d8dELfIUvKjVx3
+	 DT5S8rUTZzEuSqE8TqCyNk4Zpl5O6ZeMPeG6lzP580zyE+eI4hcRuWtSXGCRlwk3omk0f
+	 hJkdeeBOIRkXS1Oli2x7poXQMNhiTPz0XzaMlvhKqsxIyySVjzQm/CNN+ScTbvPPn/Vsf
+	 DmuduV/mu77DqsmElzrvslJS1eDTlDKEri7FZimdj+fQwN3DEfPICkmZBOnAzOv6nkA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wayuEMOX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
+Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41887606A31D
-	for <selinux@vger.kernel.org>; Fri, 11 Dec 2026 18:22:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41887606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=schaufler-ca.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=schaufler-ca.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37A93606A31A
+	for <selinux@vger.kernel.org>; Fri, 11 Dec 2026 18:26:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37A93606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=hqCdvCXy
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797013339; bh=yino9OMDaGKa31EYrzIym2qAUDrO6QGA3K03qsdMJro=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type;
- b=hqCdvCXydJE4RbsSjgQQCQlHtfr2Sa6J5x+uYS4BVrdqoAjRdrItucZxH0EI7keFUPCFtBdFIYE
- KVdfEVfOM0QT7ZKbRM+Y6TlRQlLHUj65d2uWLsHGkSBgvWwhwdjt/Hm0a6JIrrL4l7ydBfpYXQl8l
- DgNjinwgdNFmH9cpbEHb2DhUrQQU2Hm4JqZNWq0Y6JO2Q5s+mBs4cplYg7vTe4NeHlxXyNOuSJpLH
- KhWJjT4nDnndy15DzRl/myB09DuSwn05elZAh5aMwuT+BCHJDOLEWhA1N2QLtc7Rm5slu6QYsOp0u
- lhJVsqaOi7tS5TV5nh+9q3ZseuWBBu8Vqa4g==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797013339; bh=TqqIpHQujV2E7UOduSSUtJ3bvacr6AVLXI3G256OUB6=;
- h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=aVBcelka5GG5VLrza32R6wsZHL1
- kAX41sn48NxVZPF6PmCcCEQFzKvawVOa/vOCyk06xOZJ7QtDPHv3ADJ7vFNXQtBezSWq11e6EY/mQ
- f2bD9R2y2YDj7qkc8qYTPq7jgIZXYOk2foKDbyaR375mRM0r6Q25HI/PhJKWiDHMUiUErfl2YWfZ3
- IsnZYHjxW/CiClHBaGLKa4CbQFayGJmxEZ1AUVNIspD+xGeBqXTqaQu4oCDoTE9E9R0+S0PR1L2xe
- XxHrpaY7QVCJtMqXLgVJk9kzegAZFmbTO7YL2i2MgBAWJ4ecpl5xkw5k2zWfgG2buV7c4lflvBqUs
- PsZqShQ==
-X-YMail-OSG: C46GM6kVM1lKolL29Fez61QmFjQbGdC5QDp7pbPCUnI8uOWgmwzsKb_r7z8JBQs
- kgqKlnJETs87cdAF7_qK1rPjyuTLd0AGPZusf0n8VLSnBBhB7vPCzhglrAtCBWmzvMTs4PH3DEzu
- 8XD6nScxKX1SC7OmyHGf6P8W2a.yzkec2wEqaaGHJf8PrxN_jJskH1KB4a8UuMVtbeESZbcTkIMr
- I.tEqwDeN7GVOc23fGgiVbY1X4cOZYlEBHE7amKTB1Fw_G8em3xB0Hz_VGAoVCIneYXOlnEVaibD
- 7xeMX7OF.UcFtY9qSL15Y7YctIvmqKwYE7DLHTy5WIig4BP_JXvSoM_dj2MMVsPZwmn8kPiRrFa6
- mi79bbKCHJ_2H.M9bfEw1i_Ah9KkrH_5FuOTuyaI8j7ok0Yes5yvsVMpTvTF_K_db43DnDW9l3ig
- ipWyBY6FkhK_7FilYKoqiWwKDtdquYaAAbFB3v_ffGmDJYyRwJTu2l0DHg6.tv.xISPLLr7Xx7jJ
- ZEr7YFAh_3jfk7PZWZqbrMmN71F.cn0.0ZdNg4jXQv3wE4apM9y6C3.GGw9oM3IXdjbP9DKvgI8O
- dDTNzGvOTsARXam3pLSW3M4uCqYPqW9ELKQ5cxkpE9ojOXjTSWwXhvBuXwzXAvPYyofBmmYw.rm0
- 9zQeSWI..2gcQJMi6Yx5m7iKOGN9AIjpstkNQQi2LbInoTRnEWxhJj8JJeaZwPLP8fbxJsr__W5I
- cSX4V27dH3h9f0IJToPoHYi_1VzkJzEWJIXrIQN1CPzdFmZZRLDQDEhsneCxx2xzTg9vGr1gec69
- 5SnATziTg.1V3aVgNq0YntdxRjfyKLTKDLIsnSJuf__KGB4t0o5vabZxxKUJ9W5zIgl.i1pWOvHH
- BODFKuKWgVJIl6F0HnzeDR35ZMpROSeIX1PJKO1GKrjAEdYPH0zuyxxh5AOxiINx0HmHG3aOddmD
- mMFQJzKXig95_QuASrzIyBCmyZjdcCyR9E63pD9.1zpGQK9F.R3rt2yp8wIxTuZMoeoVkuDFgdUw
- OZ2j91b.1CxJsS6E.2QLdnjj4mevOAnAnaRV_Noh2O6GBQ11ShIlU3IToy9J0xZbCShrbVPGelZc
- Z2kxStPkzJKcWeBflkb.lJY34FZtI8ojgmbmucMBZiOqy.1Gl4cK8WDK8M_8_d4T9vVbUWkIX._E
- 9kc.NybyN0Hqxr7fUTL0uhjjPq8WrF71T0Ji2.kMFbdzpwJ1IJnJQbeTO2CIkGv2OOM_N5a4RXnr
- Wdb7Mpb2Ttn8vBGMoGX02Dxp1FiW0GvZPWjafS4C9OT4wp61sqQT8oDQN.BVPK5.n.R0ihhmuSgO
- YGjQ7uyRYa7.CK2B4aBKMYDMDRod1ejvooQkz2jVG_nEfjNGUF_Ya.xuWD4rOxQZ8L_oC1v2YCyB
- dwzodP2dFpj8zR_f7.mHEes0xzKNqKB1zanXNjDgNnIw.a0iU9XOBAkM5ISfqyUGWQ0_0yPAQQxD
- oRwW2agLuoMczlKvXbh9VhZcmYclGFmRffKYjAHgC376Q5AlNrnhJdLQwp9j99ZLvcjsr7ZW9JkB
- y9dgV9aBS.YwtjpP2eaWD7e80xuackxIzEZaHie6ghu5pjsZhE7fNKH9c.WnTpkqGDExIoR0Ger3
- yHgy3FJnnmtgtHO4TrHvLYUfsUrEh7HuuQTorv9zxVurn83xpOUW6Nb.KdoAEWuMlkVmD0u9XhMD
- I5YK3JeE2qC_4boY.0eBn86hsnELj0AqXWneEfJxHvAI_Q0z0ST5uNgPNTUhdTldagUWqZ9oOVy6
- 8G7Wv2BmpLsJuLmN8L6Ly8iCoMiX9zyG9YVGfirOpI0omEcXou18pvkuS7rO2CFGguvuKW4WI9HK
- ixuxL6LFGJD_O1iERPtqMog8g14ER4F1pT9wMnEehj3.eRy9SeiOD11ln4nlDufZGQMvtsIZxmQI
- YnzvIIZSs.9M.ElKxkFmeTV8jHvpm5FpWf7JxY.t4l9.SjSbFVkHtvZZsfm4LHnWpOjhGHSUYx41
- FE9vLGRgXcIMyIHScBJ00LGE16TN5vPS9os9uDyLno39sV1N8HS4oMqdaUemoOI7GiWEjPP.ldi.
- h4Miu65e1cKygeUgy0zoag88NvlVwJ_cm2mwH97hI6elc_dJyqKbF_Wd7yzUb2bIuL176fDYxCqU
- YncbHkZIS91374tW_KOpqUy0TmScNv8juMXrPcEbFP8_IzDTk48c4PgIcWmxiCkccm3cHBguRZ99
- eoLn3rYUHpsArRcNXm.lbTVEVhyuOi6nMwXD6yvtyR5nm1y83H.Mjr8XwO0rWcy0KqUxkat5iXEF
- gkP1WTpJAM_EKldo-
-X-Sonic-MF: <casey@schaufler-ca.com>
-X-Sonic-ID: d2ed30d1-8f91-4ac6-b725-c3429beb63fe
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic308.consmr.mail.ne1.yahoo.com with HTTP; Fri, 11 Dec 2026 18:22:19 +0000
-Received: by hermes--production-gq1-7c58b65db6-g75bw (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 4556ec91869229a84bf176f33bf0af79;
-          Fri, 11 Dec 2026 18:22:14 +0000 (UTC)
-Message-ID: <d9c60e02-6a43-4cd6-8187-0ca643f39778@schaufler-ca.com>
-Date: Fri, 11 Dec 2026 10:22:10 -0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wayuEMOX
+Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-67db23d8892so1083326d50.2
+        for <selinux@vger.kernel.org>; Fri, 11 Dec 2026 10:26:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797013568; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Jmnoz9889FGWmnfa0XGteuwrAbX7AxPyqdU381N2AyDqfE1pWvvygu6QEwLXqMh+7G
+         i/E48uY0tDlVyvXnP9hEuxa5Hwss7tS6Gr78G+w1wlJ9oqZW3RDqRCqX5B2gOR8nw7ud
+         +Kl5qabnxHSvwR2iyhXUubq7sC253IMfQkdRjNU2AdXKIbT5sbd7VdUtFqMW5GH1JVgh
+         lwv27u3oYqc53WuicPReqxBF3spG+NJsfEroGrM+4t/rvmLFi02idsynOEMHS0xxLzdN
+         POQPgTQfcuIDCCBgscTC30a3M6wsmR3YtL2/T6S3aIW7QKTTFep9k6fN/0QkvgNLUcoE
+         UNKA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=euJ1PvTUJR4uHWj20g+EuoYR4QqmnBWu2F9LL5mjwf4=;
+        fh=9TX/2lb/JaRxmHjXV2NLj47IM5V1gooFbjmurRAvFLg=;
+        b=O+6CHkuyhcdhjjwKYJSWWtVv06/F/zyJcbxhHXdzDHn8BpBkul3igEKRmNirmA7UWU
+         pmeyEjmFOm9fizaYQkkj3fG6PguBjNoSIb7o+NSE73aPFkIzSomyVPi5QltsUqpX+tZx
+         MXlPKC4lKWxlhNG6soh9d2oIu9zdbrUjEzGpfNzXXTi00+AqAeWtk5rL6sDWupcACS7/
+         +ZyNFYtnfVrY0DWKY5lXq8GkI8OG4bs0UV96dFY6QME+fKzYkq8fjSXRLMWDFbDFgCJm
+         s5ntEmzcxKcCxZNX2iTk/8Kso/82/NH725J0F6xvL54M5NFYrL/1TDEaYGl32YlvyuJZ
+         axbg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797013568; x=1797618368; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=euJ1PvTUJR4uHWj20g+EuoYR4QqmnBWu2F9LL5mjwf4=;
+        b=wayuEMOXCRMV/slUHbO16VafdXzmQT7lTKkaQHYnAMVMJNd6eoZtc6+skYd66uxBg5
+         fsfhJzSHCm+72zXYfF0/s+Sd6Q829QiVyXi7WQ5Y/uDwqhc5lLUygVrZs3ONEg+q698S
+         uuz4Aa/XHJrRBI0ZJD5Sa8UqDt+2dJNZtQrEJ6gpvB921K1nIiABnSB9VoCfIXrVVMed
+         napT8zxgGd/LJaHPW1iY2e8ACBcIZYudl/J4d0rE0AI6uKLzLW9Pl1Vf4vFpskEVr2+t
+         WBLanHsUGvBiY1sIcHmDlyZZQZJpQ3PJXjdySUIQvU528aqHe8+8ykTtNZStqqjJ1sud
+         Bnbw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797013568; x=1797618368;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=euJ1PvTUJR4uHWj20g+EuoYR4QqmnBWu2F9LL5mjwf4=;
+        b=GOP7m3fcsrgsDnRugbtiGriBbj+p56zWL0NEgv7g2M+iDTCvagxmUTg+BDRU7frH84
+         qUcHqAIGeZveQUUv+AnEqLYGR7t4S8K7D+sgCH1zj3PfBSAFBQnv1ue6bjJ5hPCLs22V
+         EVh47fQzxrsLAnftRv1tUnAl1xru4b4Ho2C83vSuv8kRHpu8shOByWY+hT8dqU+tGaz/
+         015a4B1MpFSD9++fq5lAZjwjM8rmfZwCvjoazsO7ABRpKPtUglBHtHvyP8KKtaSCACFi
+         B+0y0ibwMl54Z4bZRqo4a/WTocUvdL57G4trKp9cctegtzV7SlZxNxrRQRd3jcFKKF7o
+         8vqg==
+X-Gm-Message-State: AB4q+uFK5dy8QaHOthrcyRdEnPgNcWuLFxKmXzSJpzAtN1SKyyg7uinO
+	9Q7Cz1QRqKjePa/HgMEH2jSD2CR8Z1izzpg9pqBGpYHw2Mu+uNqXOoo/e/k6HTpr9g4s4QXf1Q2
+	k0B9gRH2aTtptNDOOM7J/2WHI2qXIt9E=
+X-Gm-Gg: AZFdTZe4yJdxTcIE+rhQIGnhI+4s4M5B6GvRuIl9HmX4dE+nkE1Ex0utCh1PSe2X/dT
+	wIpvnc/N0jbYViKWdwmD5xxQdXwyo57kiHv7/hsrvIa0jX5vyvz0dX9kEzKTw0nQR5KEzjnJkdy
+	6JgwjEE+OoAeNK0BCCrBQVqeWFs3Ji6yjccC5yj6IeWUSo2fMOZA8cmojkwGpOoS07rXCeEMonH
+	8Q/mpGGTRz2S9Wl2Ux3XyquqT23EXecE3M3nn6/ZmQQqC9KDAt0HSW75/x57z5TuiVqknfVmp8J
+	6IvVW+UQTmOLs6lQyCMiEEralp0xeH1TTT2r7dqrAkGVa4kXVhYDNNOqwTOCPsT0tf8Sik6cLmL
+	7ciSGDHwbHJtyJAEh1WIrQ1IrdDKl0mlD0gf+yPfIsZcvsu+n6KELMYG2PyRd1ev8Mxh4AJHKDt
+	7CAUHYgiXOs+Ynvhteu6/slgtGeS7BJXTefz62UfuXrtAPal2aBG3xrwNgAJxLc1gcsH7CRlITM
+	o1qJdWU
+X-Received: by 2002:a05:690e:1382:b0:679:9b73:bfaa with SMTP id
+ 956f58d0204a3-680500a92bcmr2223486d50.35.1797013568268; Fri, 11 Dec 2026
+ 10:26:08 -0800 (PST)
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -98,225 +104,351 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/7] Change skb secmarks to x-array indexes
-To: Paul Moore <paul@paul-moore.com>
-Cc: linux-security-module@vger.kernel.org, pablo@netfilter.org, fw@strlen.de,
- phil@nwl.cc, linux-kernel@vger.kernel.org, netfilter-devel@vger.kernel.org,
- coreteam@netfilter.org, jmorris@namei.org, serge@hallyn.com,
- keescook@chromium.org, john.johansen@canonical.com,
- penguin-kernel@i-love.sakura.ne.jp, stephen.smalley.work@gmail.com,
- selinux@vger.kernel.org, Casey Schaufler <casey@schaufler-ca.com>
-References: <20260902220150.18586-1-casey@schaufler-ca.com>
- <2cbf5103ef61858be287b4320a02dd15@paul-moore.com>
- <72852dad-f35c-4fb3-9205-040c0560a723@schaufler-ca.com>
- <CAHC9VhRrdGecz68ehS2Cv8XA08YTPEaU0NDevA9q1-hWoUuZHQ@mail.gmail.com>
-Content-Language: en-US
-From: Casey Schaufler <casey@schaufler-ca.com>
-In-Reply-To: <CAHC9VhRrdGecz68ehS2Cv8XA08YTPEaU0NDevA9q1-hWoUuZHQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Mailer: WebService/1.1.27199 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
+References: <20261211135105.905254-1-jjanasek@redhat.com> <CAEjxPJ7Mxs5+nzkdd2cnZX3+Lh=QpjypgJeemP_y_N0W-7JqXA@mail.gmail.com>
+In-Reply-To: <CAEjxPJ7Mxs5+nzkdd2cnZX3+Lh=QpjypgJeemP_y_N0W-7JqXA@mail.gmail.com>
+From: Stephen Smalley <stephen.smalley.work@gmail.com>
+Date: Fri, 11 Dec 2026 13:25:56 -0500
+X-Gm-Features: Aa3M54o1SNqhdhtzVa9cCbM2AVXkrpia1c6Vc8a0Xkc1GCaWbhYqHaT_J75RrxY
+Message-ID: <CAEjxPJ4pzLhOYG_TAoQW15Gd3tQ9Cm8w3SFt2U8P+XEe8WvzKQ@mail.gmail.com>
+Subject: Re: [RFC PATCH userspace v3 00/17] libsepol: add public API for
+ policy introspection
+To: Jan Janasek <jjanasek@redhat.com>
+Cc: selinux@vger.kernel.org, "Christopher J . PeBenito" <pebenito@ieee.org>
+Content-Type: multipart/mixed; boundary="00000000000064e15506625fd362"
 
-On 12/10/2026 4:17 PM, Paul Moore wrote:
-> On Wed, Dec 9, 2026 at 10:00 PM Casey Schaufler <casey@schaufler-ca.com> wrote:
->> On 12/9/2026 5:27 PM, Paul Moore wrote:
->>> On Sep  2, 2026 Casey Schaufler <casey@schaufler-ca.com> wrote:
->>>> When security secmarks were added to the Linux network stack there was
->>>> only one Linux Security Module (LSM), SELinux.  SELinux already used the
->>>> concept of a security ID (secid) as the representation of the security
->>>> information about a system subject (active entity) or object (passive
->>>> entity). Adding a container for a secid, the secmark, to the sk_buff
->>>> structure allowed for efficient transmission of the SELinux secid for
->>>> socket based access controls.
->>>>
->>>> Subsequent LSMs have chosen to represent security information more
->>>> directly. Smack and AppArmor use pointers to structures containing
->>>> relevant information. Alas, these pointers do not fit in the u32 secmark
->>>> on most modern architectures. These LSMs are required to provide a secid
->>>> mapping to use secmarks.
->>>>
->>>> Even with all LSMs that use secmarks having a secid to reference the
->>>> security information the mechanism is imperfect. A system that wants
->>>> to use multiple LSMs that use secmarks is constrained by the size
->>>> of the secmark. There is no rational way to fit multiple secids in a
->>>> secmark. While it would be possible to allow one LSM to use the secmark
->>>> and any others to be told it is unavailable, this has been deemed an
->>>> unacceptable limitation.
->>>>
->>>> There is a lsm_prop structure available that contains security information
->>>> for any LSM that maintains it. The secmark cannot, unfortunately,
->>>> contain one. Instead, an x-array of lsm_prop structures is maintained,
->>>> and the index (secxa) is used in the secmark instead of the single LSM
->>>> restricted secid.
->>>>
->>>> Uses of security_secctx_to_secid() have been changed to
->>>> security_secctx_to_lsmprop() in the netfilter and iptables code.
->>>> The security_secmark_relabel_packet() function has been updated to accept
->>>> an lsm_prop pointer rather than a secid.
->>>> To support multiple LSMs using a secmark it is necessary to re-evaluate
->>>> which lsm_prop structure represents the current security information
->>>> at each step where the secmark can be set. Smack sets the secmark for
->>>> every packet.  Netfilter, used by SELinux, Smack and AppArmor, will set
->>>> the secmark on selected packets at a later time. If Smack and AppArmor
->>>> are active on a system Smack will set the secmark initially, and AppArmor
->>>> may reset it by netfilter rule.
->>>>
->>>> v2: Address issues raised by Sashiko
->>>>  - Configuration option insufficiencies
->>>>  - Locking issues
->>>>
->>>> https://github.com/cschaufler/lsm-stacking#secmark-xa-7.2-rc7-v2
->>>>
->>>> Casey Schaufler (7):
->>>>   net, smack: Create a function to set secmarks
->>>>   LSM: Implement x array functions for secmarks
->>>>   LSM: Two hooks for manipulating struct lsm_prop
->>>>   SELinux: hooks for secctx_to_lsmprop and update_lsmprop
->>>>   Smack: hooks for secctx_to_lsmprop and update_lsmprop
->>>>   Apparmor: hooks for secctx_to_lsmprop and update_lsmprop
->>>>   net, lsm: Change skb secmarks to x-array indexes
->>>>
->>>>  include/linux/lsm_hook_defs.h     |   6 +-
->>>>  include/linux/lsm_secxa.h         |  33 ++++++++
->>>>  include/linux/security.h          |  20 ++++-
->>>>  net/netfilter/nfnetlink_queue.c   |  12 ++-
->>>>  net/netfilter/nft_meta.c          |  20 +++--
->>>>  net/netfilter/xt_CONNSECMARK.c    |   3 +-
->>>>  net/netfilter/xt_SECMARK.c        |  19 +++--
->>>>  security/Makefile                 |   1 +
->>>>  security/apparmor/include/secid.h |   4 +
->>>>  security/apparmor/lsm.c           |   2 +
->>>>  security/apparmor/net.c           |   8 +-
->>>>  security/apparmor/secid.c         |  21 +++++
->>>>  security/lsm_secxa.c              | 127 ++++++++++++++++++++++++++++++
->>>>  security/security.c               |  38 ++++++++-
->>>>  security/selinux/hooks.c          |  87 +++++++++++++++++---
->>>>  security/smack/smack_lsm.c        |  43 +++++++++-
->>>>  security/smack/smack_netfilter.c  |  11 ++-
->>>>  17 files changed, 417 insertions(+), 38 deletions(-)
->>>>  create mode 100644 include/linux/lsm_secxa.h
->>>>  create mode 100644 security/lsm_secxa.c
->>>>
->>>> --
->>>> 2.54.0
->>> I probably did a poor job explaining myself when we've talked about this
->>> in the past, but I've always envisioned this as a more generic mechanism
->>> rather than something dedicated to just secmarks.
->> The secxa mechanisms I've presented will work for UDS and other secid
->> constrained mechanisms as well. OK, netlabel will continue to haunt us
->> because of the CIPSO/CALIPSO packet labeling requirements, but otherwise
->> secxa should extend just fine.
-> Unless I missed something, the secxa mechanism as proposed in this
-> patchset uses the xarray mechanism to hold a lsm_prop struct, I
-> believe we want it to hold a generic security blob just like the 'void
-> *security' fields in many kernel data structures.
+--00000000000064e15506625fd362
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-That's disappointing, as I prefer the notion of using thing->security.selinux over
-thing->security + selinux_blob_sizes.lbs_thing. There is value in typing. I have
-seriously considered replacing all of the dynamic blob sizing with structures
-built the same way as lsm_prop. Nonetheless, it's doable.
-
->   While the lsm_prop
-> struct does support LSM properties, e.g. secid vs secctx vs something
-> else, for multiple LSMs, it doesn't really have provisions for
-> additional state, labels, etc.  As an example, compare Smack's
-> lsm_prop_smack struct vs Smack's inode_smack struct; you can something
-> similar with SELinux and the lsm_prop_selinux and
-> inode_security_struct structs.
+On Fri, Dec 11, 2026 at 12:03=E2=80=AFPM Stephen Smalley
+<stephen.smalley.work@gmail.com> wrote:
 >
-> The goal should be to have a mechanism that would allow us to have a
-> security blob attached to a sk_buff, just as we have a security blob
-> attached to an inode.
-
-That's a significant departure from the existing secmark and scm (UDS)
-approaches, which completely avoid blob management issues using secids
-and counting on the LSMs to do any required management.
-
->>> As we all know, the
->>> netdev folks are very strongly against adding a security blob pointer to
->>> the sk_buff struct, which bring a number of challenges not only for LSM
->>> stacking, but even traditional single-LSM use cases that rely heavily on
->>> explicit packet labeling.  My thinking was that we could allocate and
->>> manage a security blob for packets, just as we do for other kernel
->>> entities, but instead of linking it directly to the sk_buff via a void
->>> pointer, we would like to the sk_buff via an xarray index that we would
->>> store in the existing secmark field.
->> This is what secxa does. Alas, the lifecycle of a secmark resembles the
->> lifecycle of a secid more than that of an ip packet. There is no way to
->> determine in the LSM infrastructure when the secmark is no longer used.
->> There is no security_release_secmark(), nor, as you've pointed out, likely
->> to ever be one.
-> If we go down the xarray route, this is more than just secmarks (see
-> above).  While a secmark would be something that would need to be
-> located in the LSM's sk_buff state, there is the potential for much
-> more than just a secmark; at the absolute least SELinux would want to
-> store both a secmark and a network peer label in it's per-skb LSM
-> state.
-
-Understandable. I was not thinking beyond supporting the current behavior.
-
->>> but I'm somewhat hopeful we could follow
->>> in the skb_ext footsteps as I believe both behave similarly.  In fact,
->>> it may be worth checking to see if netdev is now open to the idea of
->>> using a skb_ext entry as a security blob; they haven't been willing to
->>> do that in the past, but it has been a few years, maybe things are
->>> different now?  We may be able to sweeten the deal by offering to hand
->>> the secmark's 32-bits back over to them in trade (assuming we are able
->>> to make secmarks work inside the new skb_ext security blob idea).
->> I have very little interest in spending another painfully long review cycle
->> on the unrealistic possibility that netdev might have changed their attitude
->> just because time has passed, and they may have forgotten why they rejected
->> the option back then.
-> For those who might not remember, the skb extension rejection wasn't
-> based on anything tangible, it was more of a "we may need all of the
-> skb_ext slots for some unknown thing in the future" type of rejection.
+> On Fri, Dec 11, 2026 at 8:51=E2=80=AFAM Jan Janasek <jjanasek@redhat.com>=
+ wrote:
+> >
+> > Hi all,
+> >
+> > This is v3 of the RFC series that adds a public, stable libsepol API fo=
+r
+> > introspection of a loaded/compiled policydb (iterators and accessors
+> > for types, roles, users, classes/permissions, booleans, conditionals,
+> > AV rules, MLS/category sets, contexts, ocontexts, filename/range/role
+> > transitions, permissive types and policy capabilities, plus a small
+> > "record" layer and limited source-format mutators such as
+> > sepol_type_modify()).
+> >
+> > Thank you, Stephen, for the v2 review. Both defects you reported are
+> > fixed. Chasing them turned up the same bug class, latent, in several
+> > other symbol families, and showed that the v2 cover letter's claim of a
+> > unified iterator exhaustion model was not actually true; both are
+> > addressed below. Repeated self-review since then found further defects,
+> > mostly of my own making; they are listed under "Other defects fixed
+> > since v2" so that you do not have to find them. As in v2, all changes
+> > are folded into the introducing commits (17 patches, same topics as v2)
+> > so the series stays bisectable. The series is rebased onto current main
+> > (after the 3.12 release); it applied without conflicts.
+> >
+> > Note: the independent module-scope user-registration bug fix is still
+> > sent separately as a non-RFC patch and is not part of this series. It
+> > touches libsepol users.h/users.c, so applying both onto the same tree
+> > will conflict there; please take the standalone fix first and I will
+> > rebase this RFC afterward (or apply this series first and take a
+> > refreshed standalone on top).
 >
-> However, if you don't want to spend time on that discussion, I get it
-> (I was the one who did it in the first place), feel free to go ahead
-> with an xarray based approach.  However, please understand I'm not
-> really interested in the xarray storing a lsm_prop struct until you
-> convince me that it is *impossible* to have the xarray store a general
-> security blob.
+> I don't see a v2 of that bug fix anywhere as of yet.
 
-Okey Dokey. The xarray can hold a blob as easily as a lsm_prop.
-You lose the typing and add pointer math, but gain dynamic sizing.
+I posted a few comments on specific patches in the series. Beyond
+those comments and the above one, attached is an AI review; take with
+a grain of salt and feel free to disregard whenever it doesn't make
+sense.
 
->>> I don't think the LSM framework code would be too awful.  I imagine one
->>> would need a security/lsm_skb.c file implementing these four basic
->>> functions (and probably some additional fluff):
->> These functions assume that netdev has suddenly decided that LSM hooks in
->> the network stack are acceptable.
-> Previous discussions with netdev has indicated that LSM hooks in the
-> network stack are acceptable, the issue has primarily been around
-> space in the sk_buff struct.  Now, I don't think they are going to
-> wants hooks scattered carelessly in the stack, but I believe if we
-> explain what we are trying to accomplish (store an xarray index in
-> sk_buff->secmark which we can use to reference a security blob) I
-> think we can find a way to get the minimum necessary hooks in the key
-> places in the sk_buff's lifecycle.
+--00000000000064e15506625fd362
+Content-Type: text/markdown; charset="US-ASCII"; name="review.md"
+Content-Disposition: attachment; filename="review.md"
+Content-Transfer-Encoding: base64
+Content-ID: <f_mxjbgd8b0>
+X-Attachment-Id: f_mxjbgd8b0
 
-I have some ideas on how that might be done, but will have to whack
-on the code a bit to see if it is viable.
-
->> They also do not address the case where
->> Smack assigns a secmark and SELinux adds its information in netfilter.
->> That's the tricky bit.
-> I think you are misunderstanding how the SELinux packet level access
-> controls work.
->
-> SELinux assigns secmarks to packets using the normal network stack
-> netfiler/nft mechanisms, just as Smack does.  Where SELinux differs is
-> that it doesn't intermingle secmarks with other labeling mechanisms,
-> e.g. CIPSO.  In the case of SELinux, network peer labels are not
-> stored in a skb (there is no place to put them currently), instead
-> they are generated as needed using the packet's own information, e.g.
-> CIPSO/CALIPSO/IPsec.
-
-Yes, I understand that. Each of these mechanisms needs to be addressed.
-They are orthogonal. Netlabel has a different set of constraints than
-secmarks and UDS data.
-
-I'll stop here. I'll switch to a "traditional" blob, and see where that
-takes it. Thank you for the clarification.
-
+IyBSZXZpZXc6IGxpYnNlcG9saW50cm9zcGVjdCAobWFpbi4uSEVBRCwgMTcgY29tbWl0cykKClNl
+cmllczogYSBuZXcgcHVibGljIGludHJvc3BlY3Rpb24gQVBJIGZvciBsaWJzZXBvbCAoaXRlcmF0
+b3JzIGFuZCByZWNvcmQgYWNjZXNzb3JzCm92ZXIgYHBvbGljeWRiX3RgKSwgcGx1cyB0ZXN0cyBh
+bmQgYSBgTElCU0VQT0xfMy4xM2AgbWFwIG5vZGUgd2l0aCA0MDkgc3ltYm9scy4KU2NvcGU6IGFi
+b3V0IDIwayBsaW5lcyBhY3Jvc3MgOTAgZmlsZXMuCgpUaGlzIGlzIHRoZSBzZWNvbmQgcGFzcy4g
+SXQgcmVwbGFjZXMgdGhlIGZpcnN0IHZlcnNpb24gb2YgdGhpcyBmaWxlOiBvbmUgZmlyc3QtcGFz
+cwpmaW5kaW5nIHdhcyB3cm9uZyBhbmQgaXMgd2l0aGRyYXduLCBzZXZlcmFsIHdlcmUgb3ZlcnN0
+YXRlZCBhbmQgYXJlIGRvd25ncmFkZWQsIGFuZApuZXcgZmluZGluZ3MgYW5kIHJlYWwtcG9saWN5
+IHRlc3QgcmVzdWx0cyBhcmUgYWRkZWQuIFNlZSAiQ2hhbmdlcyBmcm9tIHRoZSBmaXJzdApwYXNz
+IiBhdCB0aGUgZW5kLgoKRWFjaCBmaW5kaW5nIGlzIHRhZ2dlZCB3aXRoIGhvdyBpdCB3YXMgY2hl
+Y2tlZDoKCi0gKipbcmVwcm9kdWNlZF0qKjogZGVtb25zdHJhdGVkIHdpdGggYSB0ZXN0IHByb2dy
+YW0gYWdhaW5zdCBgbGlic2Vwb2wuYWAgYXQgSEVBRC4KLSAqKltjb2RlXSoqOiBjb25maXJtZWQg
+YnkgcmVhZGluZyB0aGUgY29kZSBpbiB0aGlzIHBhc3MuCi0gKipbc3ViLXJldmlld10qKjogcmVw
+b3J0ZWQgYnkgYSBmaXJzdC1wYXNzIHN1Yi1yZXZpZXdlciBhbmQgbm90IGluZGVwZW5kZW50bHkK
+ICByZS1jaGVja2VkIGluIHRoaXMgcGFzcy4KCiMjIFN1bW1hcnkKClRoZSByZWFkLW9ubHkgcGFy
+dCBvZiB0aGUgc2VyaWVzIHdvcmtzLiBPbiByZWFsIHBvbGljaWVzIHRoZSBpdGVyYXRvcnMgcHJv
+ZHVjZQpjb3JyZWN0LCBjb21wbGV0ZSBvdXRwdXQgYW5kIGFyZSBtZW1vcnktY2xlYW4uIFRoZSBw
+cm9ibGVtcyBhcmUgaW4gdGhlIG9uZSBmdW5jdGlvbgp0aGF0IHdyaXRlcyB0byBhIHBvbGljeWRi
+IChgc2Vwb2xfdHlwZV9tb2RpZnkoKWApLCBpbiB0aGUgc2l6ZSBhbmQgc2hhcGUgb2YgdGhlIEFQ
+SSwKYW5kIGluIGEgbGFyZ2UgYW1vdW50IG9mIGRlZmVuc2l2ZSBjb2RlIGZvciBwb2xpY3lkYiBz
+dGF0ZXMgdGhlIGxpYnJhcnkgY2Fubm90CnByb2R1Y2UuCgpXaGF0IHdhcyBydW46CgotICoqQnVp
+bGQgYW5kIHRlc3RzLioqIFRoZSB0cmVlIGJ1aWxkcyB3aXRoIG5vIHdhcm5pbmdzLiBgbWFrZSAt
+QyBsaWJzZXBvbCB0ZXN0YAogIHBhc3NlczogMTUgc3VpdGVzLCAxNTkgdGVzdHMgaW4gdGhlIG5v
+bi1NTFMgcGFzcyBhbmQgMTU1IGluIHRoZSBNTFMgcGFzcy4KLSAqKkJpc2VjdGFiaWxpdHkuKiog
+RWFjaCBvZiB0aGUgMTcgY29tbWl0cyBidWlsZHMsIHBhc3NlcyBpdHMgdGVzdHMsIGFuZCBsZXRz
+CiAgY2hlY2twb2xpY3kgYnVpbGQuIFtzdWItcmV2aWV3XQotICoqRGVwZW5kZW50IGJ1aWxkcy4q
+KiBsaWJzZW1hbmFnZSwgcG9saWN5Y29yZXV0aWxzLCBjaGVja3BvbGljeSBhbmQgc2VjaWxjIGJ1
+aWxkCiAgd2l0aCBgLVdlcnJvcmAgYWdhaW5zdCB0aGUgSEVBRCBoZWFkZXJzLiBbc3ViLXJldmll
+d10KLSAqKlJlYWwgcG9saWNpZXMuKiogQSBoYXJuZXNzIHRoYXQgd2Fsa3MgZXZlcnkgaXRlcmF0
+b3Igd2FzIHJ1biBvbiBGZWRvcmEKICBgdGFyZ2V0ZWRgLCBgbWxzYCBhbmQgYHJlZnBvbGljeWAg
+a2VybmVsIHBvbGljaWVzIChwb2xpY3kuMzQgYW5kIHBvbGljeS4zNSkuCiAgLSBDb3VudHMgbWF0
+Y2ggYHNlaW5mb2Agb24gYHRhcmdldGVkYDogMTMzIGNsYXNzZXMsIDE1IHJvbGVzLCA4IHVzZXJz
+LCAzNjcKICAgIGJvb2xlYW5zLCA0MDIgY29uZGl0aW9uYWxzLCAyNyBpbml0aWFsIFNJRHMsIDM2
+IGZzX3VzZSwgMTEyIGdlbmZzY29uLCA2NjcKICAgIHBvcnRjb24sIDMxIHBlcm1pc3NpdmUsIDYg
+cG9sY2FwcywgNTMzNiByYW5nZV90cmFucywgNDAgcm9sZSBhbGxvdywgMzg4CiAgICByb2xlX3Ry
+YW5zLgogIC0gUnVsZSB0b3RhbHMgcmVjb25jaWxlIHdpdGggYHNlaW5mb2Agb25jZSBjb25kaXRp
+b25hbCBydWxlcyBhcmUgYWRkZWQgdG8gdGhlCiAgICB1bmNvbmRpdGlvbmFsIHRhYmxlOiBhbGxv
+dyA2ODAzNiwgZG9udGF1ZGl0IDg4OTAsIGF1ZGl0YWxsb3cgMTcwLCB0eXBlX3RyYW5zCiAgICAy
+NzA0MjUuCiAgLSBFdmVyeSBpdGVyYXRvcidzIGBnZXRfY291bnQoKWAgZXF1YWxzIHRoZSBudW1i
+ZXIgb2YgaXRlbXMgaXQgeWllbGRzLgogIC0gQWxsIGBzc2hkX3RgIGFsbG93LCBkb250YXVkaXQs
+IGF1ZGl0YWxsb3cgYW5kIHR5cGUgcnVsZXMgcHJvZHVjZWQgdGhyb3VnaCB0aGUKICAgIEFQSSBt
+YXRjaCBgc2VzZWFyY2ggLWRzYCBvdXRwdXQgZXhhY3RseSwgaW5jbHVkaW5nIHRoZSBkb250YXVk
+aXQgaW52ZXJzaW9uLgogIC0gVmFsZ3JpbmQgcmVwb3J0cyBubyBlcnJvcnMgb3IgbGVha3Mgb24g
+dGhlIGBtbHNgIGFuZCBgcmVmcG9saWN5YCB3YWxrcy4KICAtIFNwZWVkIGlzIGZpbmU6IDY4MjAg
+dHlwZSByZWNvcmRzIGluIDAuMSBzLCA4NmsgcnVsZXMgaW4gYSBmZXcgbXMuCgotLS0KCiMjIEJ1
+Z3MKCiMjIyAxLiBgc2Vwb2xfdHlwZV9tb2RpZnkoKWAgYWNjZXB0cyBhIGZsYXZvciBjaGFuZ2Ug
+dGhhdCBwcm9kdWNlcyBhbiB1bmxvYWRhYmxlIHBvbGljeSAqKltyZXByb2R1Y2VkXSoqCmBsaWJz
+ZXBvbC9zcmMvdHlwZXMuYzozODAtNDIzYAoKT24gdGhlIGV4aXN0aW5nLXR5cGUgcGF0aCB0aGUg
+ZnVuY3Rpb24gd2lwZXMgdGhlIGRhdHVtIGFuZCBzZXRzIGBmbGF2b3JgIGZyb20gdGhlCmNhbGxl
+cidzIHJlY29yZC4gSXQgZG9lcyBub3QgY2hlY2sgYW55dGhpbmcgdGhhdCByZWZlcnMgdG8gdGhl
+IHR5cGUuCgpSZXByb2R1Y3Rpb24gb24gdGhlIHRlc3QgZml4dHVyZSBidWlsdCBhcyBhIGJhc2Ug
+bW9kdWxlOiBxdWVyeSBgVFlQRTFgLCBzZXQgdGhlCmZsYXZvciB0byBgU0VQT0xfVFlQRV9BVFRS
+SUJgLCBjYWxsIG1vZGlmeS4gTW9kaWZ5IHJldHVybnMgMCBhbmQKYHNlcG9sX3BvbGljeWRiX3dy
+aXRlKClgIHJldHVybnMgMC4gUmVhZGluZyB0aGUgd3JpdHRlbiBmaWxlIGJhY2sgZmFpbHMgd2l0
+aApgY29udGV4dF9yZWFkX2FuZF92YWxpZGF0ZTogaW52YWxpZCBzZWN1cml0eSBjb250ZXh0YCwg
+YmVjYXVzZSBgVFlQRTFgIGlzIHVzZWQgaW4KY29udGV4dHMuIEFuIGFsaWFzIHBvaW50aW5nIGF0
+IHRoZSB0eXBlLCBhIGBib3VuZHNgIHJlZmVyZW5jZSwgb3IgYSByb2xlJ3MgdHlwZSBzZXQKd291
+bGQgYnJlYWsgaXQgdGhlIHNhbWUgd2F5LgoKVGhlIGNvbW1lbnQgaW4gdGhlIGZ1bmN0aW9uIHNh
+eXMgaXQgcmVqZWN0cyAiYW55dGhpbmcgYHZhbGlkYXRlX3R5cGVfZGF0dW0oKWAgd291bGQKcmVq
+ZWN0IG9uIHRoZSBuZXh0IHJlYWQiLiBUaGF0IG9ubHkgY292ZXJzIHRoZSBkYXR1bSBpdHNlbGYs
+IG5vdCByZWZlcmVuY2VzIHRvIGl0LgpSZWZ1c2UgYSBmbGF2b3IgY2hhbmdlIG9uIGFuIGV4aXN0
+aW5nIHR5cGU7IGEgZnVsbCByZXZlcnNlLXJlZmVyZW5jZSBjaGVjayBpcyBub3QKd29ydGggdGhl
+IGNvZGUuCgojIyMgMi4gYHNlcG9sX3R5cGVfbW9kaWZ5KClgIG9uIGFuIGV4aXN0aW5nIHR5cGUg
+dHVybnMgYW4gb3B0aW9uYWwgZGVjbGFyYXRpb24gaW50byBhIGdsb2JhbCBvbmUgKipbcmVwcm9k
+dWNlZF0qKgpgbGlic2Vwb2wvc3JjL3R5cGVzLmM6NTcwLTY0MWAKCkZvciBhbnkgZXhpc3Rpbmcg
+dHlwZSwgbW9kaWZ5IGFwcGVuZHMgdGhlIGdsb2JhbCBkZWNsIGlkIHRvIHRoZSB0eXBlJ3Mgc2Nv
+cGUgZW50cnkKYW5kIHNldHMgdGhlIGdsb2JhbCBkZWNsYXJlZCBiaXQuCgpSZXByb2R1Y3Rpb246
+IGEgYmFzZSBtb2R1bGUgd2l0aCBgb3B0aW9uYWwgeyByZXF1aXJlIHsgdHlwZSBUWVBFMjsgfSB0
+eXBlIE9QVDE7IC4uLiB9YC4KQmVmb3JlIHRoZSBjYWxsLCBgT1BUMWAgaGFzIGBkZWNsX2lkcyA9
+IHsyfWAuIEFmdGVyIGEgbm8tb3AgbW9kaWZ5IChxdWVyeSB0aGUgcmVjb3JkCmFuZCB3cml0ZSBp
+dCBiYWNrIHVuY2hhbmdlZCkgaXQgaGFzIGBkZWNsX2lkcyA9IHsyLCAxfWAuIFRoZSB0eXBlIGlz
+IG5vdyBkZWNsYXJlZAp1bmNvbmRpdGlvbmFsbHksIHNvIGl0IHN1cnZpdmVzIGV2ZW4gd2hlbiB0
+aGUgb3B0aW9uYWwgYmxvY2sgaXMgZGlzYWJsZWQuCgpUaGUgcG9saWN5IHN0aWxsIHdyaXRlcywg
+cmUtcmVhZHMsIGxpbmtzIGFuZCBleHBhbmRzLCBzbyB0aGlzIGlzIGEgc2lsZW50IHNlbWFudGlj
+CmNoYW5nZSBhbmQgbm90IGEgY3Jhc2guIFRoZSBzYW1lIGNvZGUgdHVybnMgYSB0eXBlIHRoYXQg
+YSBgUE9MSUNZX01PRGAgb25seQpgcmVxdWlyZWBzIGludG8gYSBkZWNsYXJhdGlvbiBbY29kZV0u
+IEEgbm8tb3Agcm91bmQgdHJpcCBzaG91bGQgbm90IGNoYW5nZSBzY29wZS4KCiMjIyAzLiBgY29u
+dGV4dF90b19zdHJpbmcoKWAgZ2FpbnMgZmFpbHVyZSByZXR1cm5zIHRoYXQgbGVhdmUgYCpyZXN1
+bHRgIHVuc2V0ICoqW2NvZGVdKioKYGxpYnNlcG9sL3NyYy9jb250ZXh0LmM6ODktOTlgOyBjYWxs
+ZXJzIGluIGBsaWJzZXBvbC9zcmMvc2VydmljZXMuY2AgYXJvdW5kIGxpbmVzCjE0MjEtMTQzMSwg
+MTY5NC0xNjk5IGFuZCAxNzc2LTE3NzkuCgpUaGUgbmV3IGJvdW5kcyBjaGVjayByZXR1cm5zIGBT
+VEFUVVNfRVJSYCB3aXRob3V0IHNldHRpbmcgYCpyZXN1bHRgIGFuZCB3aXRob3V0IGFuCmBFUlIo
+KWAuIFRocmVlIHBlcm1pc3NpdmUtbW9kZSBjYWxsZXJzIGluIHNlcnZpY2VzLmMgaWdub3JlIHRo
+ZSByZXR1cm4gdmFsdWUsIHRoZW4KYHByaW50ZigiJXMiKWAgYW5kIGBmcmVlKClgIHRoZSBwb2lu
+dGVyLCB3aGljaCBpcyBhbiB1bmluaXRpYWxpemVkIHN0YWNrIHZhcmlhYmxlLgoKU2V2ZXJpdHkg
+aXMgbG93LiBUaGUgY2FsbGVycycgdW5jaGVja2VkIHJldHVybiBwcmVkYXRlcyB0aGUgc2VyaWVz
+LCBhbmQgdGhlIGlucHV0cwp0aGF0IHJlYWNoIHRoZSBuZXcgcmV0dXJuIHByZXZpb3VzbHkgY2F1
+c2VkIGFuIG91dC1vZi1ib3VuZHMgcmVhZC4gU2V0dGluZwpgKnJlc3VsdCA9IE5VTExgIG9uIGVu
+dHJ5IGNsb3NlcyBpdC4KClRoZSBjb21taXQgbWVzc2FnZSBmb3IgNmVkMDExMCwgYW5kIHRoZSBj
+b21tZW50IGF0IGBjb250ZXh0LmM6fjI2OWAsIHNheQpgY29udGV4dF90b19zdHJpbmcoKWAgImFs
+cmVhZHkiIGhhZCB0aGVzZSBjaGVja3MuIEl0IGhhZCBub25lIG9uIGBtYWluYDsgdGhpcyBjb21t
+aXQKYWRkcyB0aGVtLgoKLS0tCgojIyBEZXNpZ24gY29uY2VybnMKClRoZXNlIG1hdHRlciBtb3Jl
+IHRoYW4gdGhlIHJlbWFpbmluZyBjb2RlLWxldmVsIGZpbmRpbmdzLgoKIyMjIEEuIEEgInJlYWQt
+b25seSBpbnRyb3NwZWN0aW9uIiBzZXJpZXMgZXhwb3J0cyBhIHBvbGljeSBtdXRhdG9yCmBzZXBv
+bF90eXBlX21vZGlmeSgpYCBpcyB0aGUgb25seSBuZXcgZnVuY3Rpb24gdGhhdCB3cml0ZXMgdG8g
+YSBwb2xpY3lkYiwgYW5kIGJvdGgKY29uZmlybWVkIGJ1Z3MgYWJvdmUgYXJlIGluIGl0LiBJdCB3
+b3JrcyBvbmx5IG9uIGJhc2UgYW5kIG1vZHVsZSBwb2xpY2llcyAoaXQKcmVmdXNlcyBrZXJuZWwg
+cG9saWNpZXMpLCBkb2VzIG5vdCBoYW5kbGUgYWxpYXNlcywgYW5kIGl0cyBoZWFkZXIgZG9jdW1l
+bnRzIGEKIm1lbW9yeS1zYWZlLWJ1dC1pbmNvbnNpc3RlbnQiIHN0YXRlIGFmdGVyIE9PTS4gTm90
+aGluZyBlbHNlIGluIHRoZSBzZXJpZXMgbmVlZHMKaXQuIERyb3AgaXQgZnJvbSB0aGlzIHNlcmll
+cyBhbmQgc3VibWl0IGl0IHNlcGFyYXRlbHkgaWYgdGhlcmUgaXMgYSB1c2VyIGZvciBpdC4KCiMj
+IyBCLiBBYm91dCA0MCBleHBvcnRlZCByZWNvcmQgc2V0dGVycyBoYXZlIG5vIGNvbnN1bWVyClRo
+ZSByb2xlLCBjbGFzcywgY29uc3RyYWludCBhbmQgY29uc3RyYWludC1leHByZXNzaW9uIHJlY29y
+ZHMgZXhwb3J0IGZ1bGwgc2V0dGVyCnNldHMgKGBzZXBvbF9jbGFzc19hZGRfY29uc3RyYWludGAs
+IGBzZXBvbF9jb25zdHJhaW50X2luc2VydF9leHByYCwKYHNlcG9sX3JvbGVfYWRkX3R5cGVgIGFu
+ZCBzbyBvbikuIFRoZXJlIGlzIG5vIGBzZXBvbF9yb2xlX21vZGlmeSgpYCBvcgpgc2Vwb2xfY2xh
+c3NfbW9kaWZ5KClgOyBgY2xhc3NfcmVjb3JkLmg6MjQxYCBzYXlzIHNvIGl0c2VsZi4gVGhlIGxp
+YnJhcnkgb25seSBldmVyCmJ1aWxkcyB0aGVzZSByZWNvcmRzIGludGVybmFsbHkuIEV2ZXJ5IGV4
+cG9ydGVkIHNldHRlciBpcyBwZXJtYW5lbnQgQUJJLiBLZWVwIHRoZQpnZXR0ZXJzLCBgZnJlZWAg
+YW5kIGBjbG9uZWAsIGFuZCBtYWtlIHRoZSBzZXR0ZXJzIGludGVybmFsLgoKIyMjIEMuIFR3byBj
+b252ZW50aW9ucyBpbiBvbmUgQVBJLCBhbmQgb3ZlcmxhcCB3aXRoIGV4aXN0aW5nIEFQSQotIFR5
+cGVzLCByb2xlcywgdXNlcnMsIGNsYXNzZXMgYW5kIGJvb2xlYW5zIGFyZSByZXR1cm5lZCBhcyBh
+bGxvY2F0ZWQgcmVjb3JkcwogIGNhcnJ5aW5nIG5hbWVzLiBSdWxlcyBhbmQgYWxsIG9jb250ZXh0
+cyBhcmUgcmV0dXJuZWQgYXMgcmF3IHZhbHVlcywgd2l0aCBzZXBhcmF0ZQogIGAqX3ZhbHVlX3Rv
+X25hbWUoKWAgY2FsbHMuCi0gVGhlIDEzIG9jb250ZXh0IGl0ZXJhdG9ycyBlYWNoIHJlcGVhdCB0
+aGUgc2FtZSBzZXZlbiBjb250ZXh0IGdldHRlcnMsIHdoaWNoIGlzCiAgcm91Z2hseSAxMDAgZXhw
+b3J0ZWQgc3ltYm9scyBhbmQgMTIzNiBsaW5lcyBpbiBgb2NvbnRleHQuY2AuIE9uZSBzaGFyZWQg
+Y29udGV4dAogIGFjY2Vzc29yIHdvdWxkIHJlbW92ZSBtb3N0IG9mIHRoZW0uCi0gbGlic2Vwb2wg
+YWxyZWFkeSBleHBvcnRzIHJlY29yZC1iYXNlZCBgc2Vwb2xfcG9ydF9pdGVyYXRlYCwgYHNlcG9s
+X2lmYWNlX2l0ZXJhdGVgLAogIGBzZXBvbF9ub2RlX2l0ZXJhdGVgLCBgc2Vwb2xfaWJwa2V5X2l0
+ZXJhdGVgIGFuZCBgc2Vwb2xfaWJlbmRwb3J0X2l0ZXJhdGVgLiBUaGUgbmV3CiAgcG9ydGNvbiwg
+bmV0aWZjb24sIG5vZGVjb24sIGlicGtleWNvbiBhbmQgaWJlbmRwb3J0Y29uIGl0ZXJhdG9ycyBj
+b3ZlciB0aGUgc2FtZQogIGRhdGEgd2l0aCBhIGRpZmZlcmVudCBjb252ZW50aW9uLgoKIyMjIEQu
+IE5ldyBwdWJsaWMgQVBJIGJ1aWx0IG9uIHByb2Nlc3MtZ2xvYmFsIHN0YXRlCmBzZXBvbF9zaWRf
+dGFibGVfYWN0aXZhdGUoKWAgYW5kIGBzZXBvbF9zaWRfdG9fY29udGV4dF9yZWNvcmQoKWAgdXNl
+IHRoZQpwcm9jZXNzLWdsb2JhbCBzaWR0YWIgYW5kIHBvbGljeWRiIGluIHNlcnZpY2VzLmMuIGBz
+aWRfdGFibGUuaGAgdGVsbHMgY2FsbGVycyB0bwpwYWlyIHRoZSB0YWJsZSB3aXRoIGBzZXBvbF9z
+ZXRfcG9saWN5ZGIoKWAsIGJ1dCB0aGF0IGZ1bmN0aW9uIGlzIG5vdCBleHBvcnRlZDsKc2hhcmVk
+LWxpYnJhcnkgdXNlcnMgY2FuIG9ubHkgcmVhY2ggYHNlcG9sX3NldF9wb2xpY3lkYl9mcm9tX2Zp
+bGUoKWAgW2NvZGVdLiBUaGUKc2VyaWVzIGFscmVhZHkgcHJvdmlkZXMgYHNlcG9sX3BvbGljeWRi
+X3NpZF90b19jb250ZXh0X3N0cmluZy9fcmVjb3JkKClgLCB3aGljaCB0YWtlCmFuIGV4cGxpY2l0
+IHBvbGljeWRiIGFuZCBuZWVkIG5vIGdsb2JhbCBzdGF0ZS4gVGhlIGBzZXBvbF9zaWRfdGFibGVf
+KmAgZnVuY3Rpb25zIGFuZApgc2Vwb2xfc2lkX3RvX2NvbnRleHRfcmVjb3JkKClgIGxvb2sgdW5u
+ZWNlc3NhcnkuCgpTZXBhcmF0ZWx5LCBgcG9saWN5ZGJfc2lkX2xvb2t1cF9jb250ZXh0KClgIChg
+Y29udGV4dC5jYCkgYnVpbGRzIGFuZCBkZXN0cm95cyBhIGZ1bGwKc2lkdGFiIGZvciBldmVyeSBs
+b29rdXAuIFdhbGtpbmcgYG9jb250ZXh0c1tPQ09OX0lTSURdYCBkaXJlY3RseSB3b3VsZCBiZSBz
+aW1wbGVyLgoKIyMjIEUuIERlZmVuc2l2ZSBjb2RlIGZvciAidW5pbmRleGVkIiBwb2xpY3lkYnMg
+aXMgbGFyZ2UsIGluY29uc2lzdGVudCwgYW5kIGd1YXJkcyBzdGF0ZXMgdGhlIGxpYnJhcnkgZG9l
+cyBub3QgcHJvZHVjZQpgcHJpdmF0ZS5oYCBkZWZpbmVzIGEgY29udHJhY3QgZm9yIHBvbGljeWRi
+cyB3aG9zZSByZXZlcnNlLWxvb2t1cCBhcnJheXMgYXJlIG1pc3NpbmcsCmFuZCBtb3N0IG5ldyBm
+dW5jdGlvbnMgY2FycnkgY2hlY2tzIGFuZCBsb25nIGNvbW1lbnRzIGZvciBpdC4gVGhlIG9ubHkg
+cm91dGUgdG8gc3VjaAphIHN0YXRlIHRocm91Z2ggdGhlIHB1YmxpYyBBUEkgaXMgdG8ga2VlcCB1
+c2luZyBhIGBzZXBvbF9wb2xpY3lkYl90YCBhZnRlcgpgc2Vwb2xfcG9saWN5ZGJfcmVhZCgpYCBm
+YWlsZWQuCgotIFRoZSBjaGVja3MgZGlzYWdyZWUgd2l0aCBlYWNoIG90aGVyLiBDb3VudCwgZXhp
+c3RzLCBxdWVyeSBhbmQgaXRlcmF0ZSB0ZXN0CiAgZGlmZmVyZW50IGFycmF5cyBmb3IgYm9vbGVh
+bnMsIHJvbGVzLCBjbGFzc2VzIGFuZCB1c2Vycywgc28gb24gYSBwYXJ0aWFsbHkgaW5kZXhlZAog
+IHBvbGljeWRiIHRoZXkgZ2l2ZSBkaWZmZXJlbnQgYW5zd2VycyBbc3ViLXJldmlld10uCi0gYHNl
+cG9sX2Jvb2xfZXhpc3RzKClgIG5vdyByZXR1cm5zIDAgd2hlbiBgYm9vbF92YWxfdG9fc3RydWN0
+YCBpcyBOVUxMLCBhbHRob3VnaCBpdHMKICBoYXNodGFiIGxvb2t1cCBkb2VzIG5vdCBuZWVkIHRo
+YXQgYXJyYXkgW3N1Yi1yZXZpZXddLgotIGB0eXBlcy5jOjQ4NS00OTlgIGdyb3dzIGEgTlVMTCBp
+bmRleCB3aXRoIGByZWFsbG9jYXJyYXlgIGFuZCB3cml0ZXMgb25seSB0aGUgbGFzdAogIHNsb3Qs
+IGxlYXZpbmcgdGhlIHJlc3QgdW5pbml0aWFsaXplZCwgd2hpY2ggbGF0ZXIgcmVhZGVycyB0aGVu
+IHRydXN0IFtjb2RlXS4KLSBgcm9sZXMuYzo3My05NGAgZG9jdW1lbnRzIHN1cHBvcnQgZm9yICJ0
+eXBlcyB1bmluZGV4ZWQiLCBidXQgY2FsbHMKICBgdHlwZV9zZXRfZXhwYW5kKClgIGJlZm9yZSBp
+dHMgb3duIGNoZWNrLiBUaGF0IHN0YXRlIGNhbm5vdCBhcmlzZSBmcm9tCiAgYHBvbGljeWRiX2lu
+ZGV4X290aGVycygpYCwgd2hpY2ggYWxsb2NhdGVzIGFsbCB0aHJlZSBgKl92YWxfdG9fc3RydWN0
+YCBhcnJheXMKICBiZWZvcmUgYnVpbGRpbmcgYW55IG5hbWUgaW5kZXggW2NvZGVdLCBzbyB0aGUg
+Y2hlY2sgaXMgZGVhZCBjb2RlIGFuZCBub3QgYQogIHJlYWNoYWJsZSBjcmFzaC4KClJlY29tbWVu
+ZGF0aW9uOiBtYWtlIGEgZmFpbGVkIHJlYWQgbGVhdmUgdGhlIHBvbGljeWRiIHVudXNhYmxlIChv
+ciBkb2N1bWVudCBpdCBhcwpzdWNoKSwgdXNlIG9uZSBwcmVkaWNhdGUgaW4gb25lIHBsYWNlLCBh
+bmQgZGVsZXRlIHRoZSBwZXItZnVuY3Rpb24gdmFyaWFudHMgYW5kCnRoZWlyIGNvbW1lbnRzLiBS
+b3VnaGx5IDE1JSBvZiB0aGUgYWRkZWQgbGluZXMgdW5kZXIgYHNyYy9gIGFyZSBjb21tZW50cywg
+bWFueSBvZgp0aGVtIG5hcnJhdGluZyBlYXJsaWVyIHJldmlzaW9ucyBvZiB0aGUgcGF0Y2guCgoj
+IyMgRi4gQ2h1cm4gaW4gaW5zdGFsbGVkIGludGVybmFsIGhlYWRlcnMKYHBvbGljeWRiL2F2dGFi
+LmhgLCBgcG9saWN5ZGIvcG9saWN5ZGIuaGAgYW5kIGBwb2xpY3lkYi9zZXJ2aWNlcy5oYCBhcmUg
+cmV3cml0dGVuIHNvCnRoZSBleGlzdGluZyBtYWNyb3MgYWxpYXMgbmV3IGBTRVBPTF8qYCBjb25z
+dGFudHMgKDM4MSBsaW5lcyBhZGRlZCwgMTQ3IHJlbW92ZWQpLgoKLSBFYWNoIGFsaWFzIGlzIHdy
+YXBwZWQgaW4gYCNpZm5kZWZgIFtjb2RlXS4gQSBjb25zdW1lciB0aGF0IGRlZmluZXMgb25lIG9m
+IHRoZXNlCiAgbmFtZXMgaXRzZWxmIG5vdyBzaWxlbnRseSBvdmVycmlkZXMgbGlic2Vwb2wncyB2
+YWx1ZSwgd2hlcmUgaXQgdXNlZCB0byBnZXQgYQogIHJlZGVmaW5pdGlvbiB3YXJuaW5nLiBVc2Ug
+cGxhaW4gYCNkZWZpbmVgcy4KLSBUaGUgY29tbWVudCBhdCBgcG9saWN5ZGIuaDoyODYtMjk2YCBz
+YXlzIHRoZSBgU1lNX05VTWAgYCNlcnJvcmAgcGF0dGVybiB0b2xlcmF0ZXMKICBhbiBlbnVtLXZh
+bHVlZCBkZWZpbml0aW9uLiBJdCBkb2VzIG5vdDsgZW51bSBjb25zdGFudHMgYXJlIDAgaW4gYCNp
+ZmAKICBbc3ViLXJldmlld10uCi0gYHBvbGljeWRiL3V0aWwuaGAgYW5kIGBwb2xpY3lkYi9oYXNo
+dGFiLmhgIG5vdyBkZWNsYXJlIGBzdHJpbmdfbGlzdF8qYCBhbmQKICBgaGFzaHRhYl9pdGVyXypg
+LiBUaGVzZSBhcmUgdW5wcmVmaXhlZCBnbG9iYWwgc3ltYm9scyBpbiBgbGlic2Vwb2wuYWAgW2Nv
+ZGVdLCB3aGljaAogIHN0YXRpYyBjb25zdW1lcnMgbGluay4gTW92ZSB0aGUgZGVjbGFyYXRpb25z
+IHRvIGBzcmMvYCBoZWFkZXJzLgoKIyMjIEcuIFNtYWxsZXIgQVBJIHBvaW50cwotICoqYGhhc19u
+ZXh0YCBpcyBtaXNuYW1lZC4qKiBJdCBtZWFucyAiYW4gaXRlbSB3YXMgcHJvZHVjZWQgYnkgdGhp
+cyBjYWxsIiwgbm90CiAgImFub3RoZXIgaXRlbSBmb2xsb3dzIiBbY29kZV0uCi0gKipUeXBlIHJl
+Y29yZHMgaG9sZCBkaWZmZXJlbnQgcmVsYXRpb25zIGJ5IHBvbGljeSB0eXBlLioqIE9uIGEga2Vy
+bmVsIHBvbGljeSBhCiAgdHlwZSdzICJzdWJ0eXBlcyIgYXJlIHRoZSBhdHRyaWJ1dGVzIGl0IGJl
+bG9uZ3MgdG87IG9uIGEgYmFzZSBvciBtb2R1bGUgcG9saWN5IHRoZQogIGxpc3QgaXMgZW1wdHkg
+W2NvZGVdLgotICoqVHlwZSBpdGVyYXRpb24gaW5jbHVkZXMgYWxpYXNlcy4qKiBgdGFyZ2V0ZWRg
+IHlpZWxkcyA2ODIwIHJlY29yZHMgZm9yIDUzMDEgdHlwZXMKICBhbmQgMjYyIGF0dHJpYnV0ZXMg
+W3JlcHJvZHVjZWRdLiBUaGlzIGlzIHJlYXNvbmFibGUgYnV0IHNob3VsZCBiZSBzdGF0ZWQgaW4K
+ICBgdHlwZXMuaGAuCi0gKipDb25zdHJhaW50IHJlY29yZHMgc2hvdyBuYW1lcyBhcyB3cml0dGVu
+LCBub3QgYXMgZW5mb3JjZWQuKiogT24gYSBrZXJuZWwgcG9saWN5CiAgYSB0eXBlIGF0dHJpYnV0
+ZSBpbiBhIGNvbnN0cmFpbnQgaXMgcmV0dXJuZWQgYXMgdGhlIGF0dHJpYnV0ZSBuYW1lOyB0aGUg
+cmVzb2x2ZWQKICB0eXBlIHNldCBpbiBgZXhwci0+bmFtZXNgIGlzIG5vdCBleHBvc2VkLiBUaGlz
+IGlzIGRvY3VtZW50ZWQuCi0gKipObyBicmFuY2ggc3RhdGUgZm9yIGNvbmRpdGlvbmFscy4qKiBU
+aGVyZSBpcyBubyBhY2Nlc3NvciBmb3IgYSBjb25kaXRpb25hbCdzCiAgY3VycmVudCBzdGF0ZSwg
+c28gYSBjYWxsZXIgbXVzdCBldmFsdWF0ZSB0aGUgZXhwcmVzc2lvbiB0byBrbm93IHdoaWNoIGxp
+c3QgaXMKICBhY3RpdmUgW3N1Yi1yZXZpZXddLgotICoqZG9udGF1ZGl0IGZpbHRlci4qKiBgU0VQ
+T0xfQVZSVUxFX0RPTlRBVURJVGAgaXMgZXhwb3J0ZWQgYnV0IG5ldmVyIG1hdGNoZXMgaW4gdGhl
+CiAgYXZ0YWIgZmlsdGVyOyBkb250YXVkaXQgaXMgYFNFUE9MX0FWVEFCX0FVRElUREVOWWAgd2l0
+aCBpbnZlcnRlZCBkYXRhLiBTYXkgc28gaW4KICBgYXZfcnVsZS5oYCBbc3ViLXJldmlld10uCi0g
+KipObyB3YXkgdG8gZ2V0IGEgdXNlciB2YWx1ZS4qKiBUaGUgdXNlciBNTFMgZ2V0dGVycyB0YWtl
+IGEgdXNlciB2YWx1ZSwgYnV0IG5vIHVzZXIKICBBUEkgcmV0dXJucyBvbmUgW3N1Yi1yZXZpZXdd
+LgotICoqSW52YWxpZC12YWx1ZSBjb252ZW50aW9ucyBkaWZmZXIuKiogYCpfcXVlcnlfYnlfdmFs
+dWVgIHJldHVybnMgc3VjY2VzcyB3aXRoCiAgTlVMTCwgYCpfdmFsdWVfdG9fbmFtZWAgcmV0dXJu
+cyBhbiBlcnJvciBbY29kZV0uCi0gKipNaXNzaW5nIGBjb25zdGAuKiogYHNlcG9sX3NpZF90YWJs
+ZV9sb2FkX2lzaWRzKClgIHRha2VzIGEgbm9uLWNvbnN0IHBvbGljeWRiCiAgW2NvZGVdLgotICoq
+RHVwbGljYXRlIGRlY2xhcmF0aW9uLioqIGBzZXBvbF9zaWRfdG9fY29udGV4dF9yZWNvcmQoKWAg
+aXMgZGVjbGFyZWQgaW4gYm90aAogIGBzZXBvbC9jb250ZXh0LmhgIGFuZCBgc2Vwb2wvcG9saWN5
+ZGIvc2VydmljZXMuaGAgW3N1Yi1yZXZpZXddLgotICoqTm8gYGZzY29uYCBpdGVyYXRvci4qKiBg
+T0NPTl9GU2AgZW50cmllcyBhcmUgbm90IHJlYWNoYWJsZSBbc3ViLXJldmlld10uCi0gKipJbml0
+aWFsIFNJRCBuYW1lcy4qKiBgc2Vwb2xfaXNpZF9pdGVyX2dldF9uYW1lKClgIHJldHVybnMgTlVM
+TCBmb3IgdW51c2VkIFNJRHMKICAoMTYgb2YgMjcgb24gYHRhcmdldGVkYCkgW3JlcHJvZHVjZWRd
+LiBDYWxsZXJzIG11c3QgaGFuZGxlIHRoYXQ7IGl0IGlzIGRvY3VtZW50ZWQuCi0gKipNYXAgZW50
+cmllcyBhcnJpdmUgaW4gdGhlIGxhc3QgY29tbWl0LioqIE1pZC1zZXJpZXMgYC5zb2AgYnVpbGRz
+IGV4cG9ydCBub25lIG9mCiAgdGhlIG5ldyBBUEkgW3N1Yi1yZXZpZXddLgoKLS0tCgojIyBOaXRz
+CgpBbGwgW3N1Yi1yZXZpZXddIHVubGVzcyBtYXJrZWQuCgoqKkJlaGF2aW91cioqCi0gYGNvbnN0
+cmFpbnRfYXJyYXlfZGVsYCBhbmQgYHN0cmluZ19saXN0X2RlbGAgc3dhcCBpbiB0aGUgbGFzdCBl
+bGVtZW50LCBzbyBhIGRlbGV0ZQogIHJlb3JkZXJzIHRoZSByZW1haW5pbmcgaXRlbXMuCi0gYHBl
+cm1pc3NpdmVfaXRlci5jOjc3LTgwYCBkb2VzIG5vdCB6ZXJvIGl0cyBvdXQtdmFsdWUgb24gZXho
+YXVzdGlvbiwgdW5saWtlIHRoZQogIG90aGVyIGl0ZXJhdG9ycy4KLSBgcm9sZXMuYzo4OC0xMDBg
+IHVzZXMgYHN0cmluZ19saXN0X2FkZF91bmlxdWVgLCB3aGljaCBpcyBxdWFkcmF0aWMgaW4gdGhl
+IG51bWJlciBvZgogIHR5cGVzLiBJdCBpcyBub3QgYSBwcmFjdGljYWwgcHJvYmxlbSAoMTUgcm9s
+ZSByZWNvcmRzIHRvb2sgMyBtcyBvbiBgdGFyZ2V0ZWRgCiAgW3JlcHJvZHVjZWRdKSwgYnV0IGEg
+cGxhaW4gYXBwZW5kIGlzIGVub3VnaCBiZWNhdXNlIHRoZSBiaXRtYXAgaGFzIG5vIGR1cGxpY2F0
+ZXMuCgoqKk1pc3NpbmcgYEVSUigpYCBtZXNzYWdlcyoqCi0gU2V2ZXJhbCBlcnJvciBwYXRocyBp
+biBgdHlwZV9kYXR1bV90b19yZWNvcmQoKWAgKGB0eXBlcy5jYCkgW2NvZGVdLgotIGBjYXRfc2V0
+LmM6MjItMzFgIGhhcyBubyBoYW5kbGUsIHNvIE9PTSBpcyBub3QgcmVwb3J0ZWQuCi0gVGhlIG5l
+dyBOVUxMIGNoZWNrcyBpbiB0aGUgYGNvbnRleHRfcmVjb3JkLmNgIHNldHRlcnMuCgoqKlJvYnVz
+dG5lc3MqKgotIGB0eXBlX3JlY29yZC5jYDogYHNlcG9sX3R5cGVfa2V5X3VucGFjaygpYCBkZXJl
+ZmVyZW5jZXMgYG5hbWVgIHVuY2hlY2tlZDsgdGhlCiAgYCpfa2V5X2V4dHJhY3QoKWAgZnVuY3Rp
+b25zIGxlYXZlIGAqa2V5X3B0cmAgdW5zZXQgb24gZWFybHkgZXJyb3JzOwogIGBzZXBvbF90eXBl
+X2Nsb25lKClgIGZhaWxzIG9uIGEgcmVjb3JkIHdpdGggbm8gbmFtZS4KLSBgdHlwZXMuYzo4MzVg
+IGNhc3RzIGB0eXBlX2RhdHVtX3QgKipgIHRvIGBoYXNodGFiX2RhdHVtX3QgKmAuCi0gYGluaXRp
+YWxfc2lkcy5oYCB1c2VzIGBOVUxMYCB3aXRob3V0IGluY2x1ZGluZyBgPHN0ZGRlZi5oPmAuCgoq
+KkRvY3VtZW50YXRpb24qKgotIGBvY29udGV4dC5oOjMyMi0zMzBgOiB0aGUgbm9kZWNvbjYgY29t
+bWVudCBjb250cmFkaWN0cyBpdHNlbGYgb24gcG9pbnRlciBsaWZldGltZS4KLSBgb2NvbnRleHQu
+aDo0MTMtNDE5YDogdGhlIGliZW5kcG9ydGNvbiBjb21tZW50IHNheXMgdG8gdGVzdCBgKmRldl9u
+YW1lYDsgZXZlcnkKICBvdGhlciBmYW1pbHkgc2F5cyBgKmhhc19uZXh0YC4KLSBgb2NvbnRleHQu
+aGA6IGZzX3VzZSBgYmVoYXZpb3JgIGNvbnN0YW50cyBhbmQgcG9ydGNvbiBgcHJvdG9jb2xgIGFy
+ZSBub3QgZGVzY3JpYmVkLgotIGByb2xlX3JlY29yZC5oOjQzLTQ1YDogd3JvbmcgYWJvdXQgd2hh
+dCBgc2V0X25hbWUoKWAgZnJlZXMuCi0gYHNpZF90YWJsZS5oYDogcmVmZXJzIHRvIGBzZXBvbF9z
+ZXRfcG9saWN5ZGIoKWAsIHdoaWNoIGlzIG5vdCBleHBvcnRlZCBbY29kZV0uCgoqKlRlc3RzIGFu
+ZCBjb21taXQgbWVzc2FnZXMqKgotIGB0ZXN0LXRpZXIyLmM6MjY1NmAgcmVmZXJzIHRvICJ0aGUg
+c2VyaWVzIGNvdmVyIGxldHRlciIuCi0gYHRlc3QtdGllcjIuYzoxODI5LTE4MzRgOiB0aGUgY29t
+bWVudCBjb250cmFkaWN0cyB0aGUgYXNzZXJ0aW9uIGJlbG93IGl0LgotICJ0aWVyLTIiIGlzIGlu
+dGVybmFsIGphcmdvbiBhbmQgaXMgYmFrZWQgaW50byBmaWxlIGFuZCBzdWl0ZSBuYW1lcy4KLSBm
+MjJmZjk0IGRlc2NyaWJlcyBiZWhhdmlvdXIgb2YgYW4gZWFybGllciByZXZpc2lvbiBvZiB0aGUg
+c2VyaWVzLgotIDVjYmIxYTggc2F5cyBvbmx5IHJjMSBhbmQgcmMyIGFyZSB0YWdnZWQ7IHJjMyBp
+cyB0b28uCgotLS0KCiMjIFRlc3QgY292ZXJhZ2UgZ2FwcwoKVGhlIGZpeHR1cmUgaXMgc21hbGwg
+KDMgdHlwZXMsIDcgY2xhc3NlcyksIHNvIHRoZSB0ZXN0cyBjYW5ub3QgY2F0Y2ggc2NhbGUgb3IK
+cmVhbC1wb2xpY3kgaXNzdWVzOyB0aGUgcmVhbC1wb2xpY3kgd2FsayBhYm92ZSB3YXMgZG9uZSBi
+eSBoYW5kLgoKLSBObyB0ZXN0IGNoYW5nZXMgYSB0eXBlJ3MgZmxhdm9yIHRocm91Z2ggYHNlcG9s
+X3R5cGVfbW9kaWZ5KClgIG9yIG1vZGlmaWVzIGEgdHlwZQogIGRlY2xhcmVkIGluIGFuIGBvcHRp
+b25hbGAgYmxvY2sgKGJ1Z3MgMSBhbmQgMikuCi0gTm8gZG9udGF1ZGl0IHJ1bGUgaW4gYGl0ZXIu
+Y29uZmAsIHNvIHRoZSBBVURJVERFTlkgaW52ZXJzaW9uIGlzIHVudGVzdGVkCiAgW3N1Yi1yZXZp
+ZXddLiBJdCBpcyBjb3JyZWN0IG9uIGB0YXJnZXRlZGAgW3JlcHJvZHVjZWRdLgotIGB0ZXN0X2Nv
+bmRfZXhwcl9pdGVyYCBjb3VudHMgZXhwcmVzc2lvbiBub2RlcyBidXQgZG9lcyBub3QgY2hlY2sg
+dGhlaXIgb3JkZXIgb3IKICB3aGljaCBib29sZWFucyB0aGV5IG5hbWUgW3N1Yi1yZXZpZXddLgot
+IFRoZSBmYWxzZS1icmFuY2ggcnVsZSBjb3VudCBpcyBub3QgY29tcGFyZWQgd2l0aAogIGBzZXBv
+bF9jb25kX3J1bGVfaXRlcl9nZXRfY291bnQoKWAgW3N1Yi1yZXZpZXddLgotIEZpbHRlcmVkIGF2
+dGFiIHRlc3RzIGFzc2VydCBvbmx5IGxvd2VyIGJvdW5kcyBvbiBjb3VudHMgW3N1Yi1yZXZpZXdd
+LgotIE5vIGNvdmVyYWdlIG9mIElPQ1RMRFJJVkVSIG9yIE5MTVNHIHhwZXJtcywgb3Igb2YgWGVu
+IG9jb250ZXh0cyBvbiBhIFhlbiBwb2xpY3kKICBbc3ViLXJldmlld10uCgotLS0KCiMjIENoYW5n
+ZXMgZnJvbSB0aGUgZmlyc3QgcGFzcwoKLSAqKldpdGhkcmF3bjogImNvbnN0cmFpbnQgcmVjb3Jk
+cyBkcm9wIG5lZ2F0ZWQgdHlwZXMiLioqIFRoZSBmaXJzdCBwYXNzIHNhaWQKICBjaGVja3BvbGlj
+eSBjYW4gZW1pdCBgdHlwZV9uYW1lcy0+bmVnc2V0YCBmb3IgYSBjb25zdHJhaW50IHN1Y2ggYXMK
+ICBgdDEgPT0geyBkb21haW4gLWZvb190IH1gIGFuZCBtYXJrZWQgaXQgdmVyaWZpZWQuIFRoYXQg
+d2FzIHdyb25nLiBDb25zdHJhaW50IG5hbWUKICBsaXN0cyB1c2UgdGhlIGBuYW1lc19wdXNoYCBn
+cmFtbWFyIHJ1bGUsIHdoaWNoIGhhcyBubyBgLWAgcHJvZHVjdGlvbjsgY2hlY2twb2xpY3kKICBy
+ZWplY3RzIHRoYXQgc3RhdGVtZW50IHdpdGggYSBzeW50YXggZXJyb3IgW3JlcHJvZHVjZWRdLiBU
+aGUgaGVhZGVyIGNvbW1lbnQgaW4KICBgY2xhc3NfcmVjb3JkLmhgIGlzIGNvcnJlY3QuCi0gKipE
+b3duZ3JhZGVkOiByb2xlIHJlY29yZCBOVUxMIGRlcmVmZXJlbmNlICh3YXMgYnVnIDMpLioqIFRo
+ZSBzdGF0ZSBpdCBuZWVkcwogIGNhbm5vdCBiZSBwcm9kdWNlZCBieSB0aGUgbGlicmFyeSdzIGlu
+ZGV4aW5nIGNvZGUuIEl0IGlzIG5vdyBwYXJ0IG9mIGRlc2lnbgogIGNvbmNlcm4gRSBhcyBkZWFk
+IGNvZGUuCi0gKipEb3duZ3JhZGVkOiBoYWxmLWJ1aWx0IGluZGV4IGFycmF5cyBhbmQgY291bnQv
+aXRlcmF0ZSBtaXNtYXRjaGVzICh3ZXJlIGJ1Z3MgNgogIGFuZCA3KS4qKiBUaGV5IG5lZWQgYSBw
+b2xpY3lkYiB0aGF0IGlzIHVzZWQgYWZ0ZXIgYSBmYWlsZWQgcmVhZC4gTm93IHBhcnQgb2YKICBk
+ZXNpZ24gY29uY2VybiBFLgotICoqRG93bmdyYWRlZDogYGNvbnRleHRfdG9fc3RyaW5nKClgICh3
+YXMgYnVnIDUpLioqIENvbmZpcm1lZCwgYnV0IGl0IHJlcGxhY2VzIGEKICBwcmUtZXhpc3Rpbmcg
+b3V0LW9mLWJvdW5kcyByZWFkOyBzZXZlcml0eSBpcyBsb3cuCi0gKipSZWZpbmVkOiBgc2Vwb2xf
+dHlwZV9tb2RpZnkoKWAgc2NvcGUgaGFuZGxpbmcuKiogUmVwcm9kdWNlZC4gVGhlIGVmZmVjdCBp
+cyBhCiAgc2lsZW50IG9wdGlvbmFsLXRvLWdsb2JhbCBjaGFuZ2UsIG5vdCBhIGxpbmsgb3IgZXhw
+YW5kIGZhaWx1cmUuCi0gKipBZGRlZDoqKiBkZXNpZ24gY29uY2VybnMgQSB0byBELCB0aGUgcmVh
+bC1wb2xpY3kgcmVzdWx0cywgYW5kIHRoZSBhbGlhcyBhbmQKICBpbml0aWFsLVNJRCBvYnNlcnZh
+dGlvbnMuCg==
+--00000000000064e15506625fd362--
