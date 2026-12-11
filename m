@@ -1,70 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796997094;
-	b=aw1OdL+QdetrnGqZcd81ENgguiuml21OOQIPFPOiHQmH5BnXsipWNv3A5z6uqATLU6ku
-	 Ij1QKvWGQcRpDcIFRbNmtspjZ9CvWWAfH5au+TMgduYDy1m3eHU4nrJYirH3bRR3GkikE
-	 KjvISp+X9EbDW6fsmDakiCJDO+CqU0rzYD0Mg3jRk6LxTd9CUlrHyKXiOrHoKsMGWlriy
-	 sjv9G2sH6G53zC14HzQY0SkYaj2ppa6yc89C/f2owDFl3ytRym0mtQr0dHTPw2COneQHT
-	 o5oP67AAhDvum7F584Wf5sZebR/kf9uy7YNuwXylwBMJB2Ad8K9lep+E3nhMzxo7ssg==
+	t=1796997096;
+	b=GLqvp2IKcgqmh8TsuuKfdSTVbqEl9fNdemeYqrMp5dcUR7df0ANviSXJm7lnkLWG650c
+	 j0MT8wlEMdT7wEsHc1drcD0a+ohJ+ANyBSqhAyg3S9NBde2qDjG6eOJzp3cCbFFfedBMx
+	 B5AlkBDGMLVnIHwAXNxFFXhQtbclA1GaSqTbgIjiCBpB98tjO+jsPw3c8VEaDD0lNIyx7
+	 CEGTaP48+L+kz8MiUmVlbx8MR86AW4yeY0vsDjFoHFl0rlXX7I494ECvc8c9mW94uH6WH
+	 urcicO/yTNWib+KynDiqavFvAMD5XSyTwQtrNubwTLeEe4w4ObkPFSyn43yRO/smAXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796997094;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796997096;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=i5uuTaO1Fw0LaoeprWfFuLkjm2opJN4dGB7BF/yUM88=;
-	b=ZOUdAWXabmqcn23lCsGqDoFxUfcHx3a93pJvZloGSKqAUh8pXnGiW+J3nzuYR2W/j4bc
-	 +TjfwOFokIJhQHBOyYqrEgfHr8Ti8SpQ23o5Q5TPLB9PGbdsgifea22nDro188cEVciin
-	 VO6VBc377wzSfj12wNMrWGNp4Ie5qYQBI9fRaKaNJYDmKjSsWXY0y9mB1EWX7ipdV1Y93
-	 pf/D5SlNfXhzkxl2XWOk622KNtykkqSUntsf+a/l97V70gKUHESj9zWUhtYmlZj36wwmy
-	 aornKTVF+OGnQSf+C3BQK3GCqrIpaCMABqrY06B61bNpsE2Ofc1MYdCcgkXtjt7PNqA==
+	bh=43pwbBgN9B94BDtiXHXzBUJD1yBkzuoHI2xo279ZU2A=;
+	b=SmezSvPIysEzNVrgyUsxkn0isAyABsmqZ8Bl2GkvJRUNJ+tWmhs8T3q0ASEW8ylTHnKe
+	 7RpzuwWtuxJrzyRXjgHmGKKzl2iBV/XuDC/I9t+nk41EpDRqJG/H4KneEgUR/S47b411S
+	 jJnZjrc2yx9ZNZ3ENAUFEeXKbHEAzRBBPCb2rrH7LbqLE4gaA1NsTZ20srksUkBY29h4N
+	 9hSLg6HX9KuOd1muvEIlOo4xWs4KpFDwXlgs68Lz/sgbhdNRvC/U+/qq7w2wtNIlfnoWU
+	 nSRZh+EljPzjYsqsgT9b0fdymiGAryYIJpr+BHQtCx5euq+bC/wzpjPq7WcvuL/nm5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="W+YekR/z";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UBjpGgMM;
 	arc=none smtp.remote-ip=170.10.133.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 571D8606A31D
-	for <selinux@vger.kernel.org>; Fri, 11 Dec 2026 13:51:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 571D8606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F66D606A31D
+	for <selinux@vger.kernel.org>; Fri, 11 Dec 2026 13:51:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F66D606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=W+YekR/z
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UBjpGgMM
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796997093;
+	s=mimecast20190719; t=1796997095;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=i5uuTaO1Fw0LaoeprWfFuLkjm2opJN4dGB7BF/yUM88=;
-	b=W+YekR/zV7rzm9NuVxbqIn2kaV4zUkJDzqQmlOwbo7rosb1boCQx+h+e07bRoJctTCCrVF
-	8lOFC3DKKpFdONVYJ91+9sBUDpRLtPRZlmX8zekRe/6EeS125UqRmIUL/0QXnF4PtPlARq
-	m3TWKMB7rNl1CiRFGcLZrIFrNwG6/MM=
+	bh=43pwbBgN9B94BDtiXHXzBUJD1yBkzuoHI2xo279ZU2A=;
+	b=UBjpGgMMfa9Q8FrTNGxcDd22QLHe20izDhmntAK64QNk2uwFMDERm914Kf9+FVxWTTesKA
+	o/ArWOIfVRWQdOZIs0b45t7dGDzj04bwV4xu4M0IAyliN8LiPIGQEhCpsP/NYZNMnwQVhP
+	4uzSdUbsX1YLBxQtfkihOQIKQVRwBnU=
 Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-352-ZCq1N4HwO1O1_dZCc7-eHQ-1; Fri,
- 11 Dec 2026 13:51:29 +0000
-X-MC-Unique: ZCq1N4HwO1O1_dZCc7-eHQ-1
-X-Mimecast-MFC-AGG-ID: ZCq1N4HwO1O1_dZCc7-eHQ_1796997088
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-196-xSMx6QPEOjGVsNb5XRQjbQ-1; Fri,
+ 11 Dec 2026 13:51:31 +0000
+X-MC-Unique: xSMx6QPEOjGVsNb5XRQjbQ-1
+X-Mimecast-MFC-AGG-ID: xSMx6QPEOjGVsNb5XRQjbQ_1796997090
 Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id B8F3419560AE
-	for <selinux@vger.kernel.org>; Fri, 11 Dec 2026 13:51:28 +0000 (UTC)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 98288195609E
+	for <selinux@vger.kernel.org>; Fri, 11 Dec 2026 13:51:30 +0000 (UTC)
 Received: from jjanasek-thinkpadt14gen5.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 09F03180047A
-	for <selinux@vger.kernel.org>; Fri, 11 Dec 2026 13:51:27 +0000 (UTC)
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id B5D18180047A
+	for <selinux@vger.kernel.org>; Fri, 11 Dec 2026 13:51:29 +0000 (UTC)
 From: Jan Janasek <jjanasek@redhat.com>
 To: selinux@vger.kernel.org
-Subject: [RFC PATCH userspace v3 08/17] libsepol: add public class iterator and tests
-Date: Fri, 11 Dec 2026 14:50:56 +0100
-Message-ID: <20261211135105.905254-9-jjanasek@redhat.com>
+Subject: [RFC PATCH userspace v3 09/17] libsepol: add public policy constants and policydb property getters
+Date: Fri, 11 Dec 2026 14:50:57 +0100
+Message-ID: <20261211135105.905254-10-jjanasek@redhat.com>
 In-Reply-To: <20261211135105.905254-1-jjanasek@redhat.com>
 References: <20261211135105.905254-1-jjanasek@redhat.com>
 X-Mailing-List: selinux@vger.kernel.org
@@ -79,1198 +79,900 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-Add sepol_class_iter for walking a policy's classes, together with
-sepol_class_count(), sepol_class_exists(), sepol_class_query(),
-sepol_class_value_to_name(), sepol_class_query_by_value(), and
-sepol_class_perm_value_to_name() for resolving classes and their
-permissions by name or by value.
+Add sepol/constants.h, which exports the AVTAB_*, OCON_*,
+SECURITY_FS_USE_* and related policydb constants under an SEPOL_
+namespace, so that a caller can interpret the values the introspection
+API returns without pulling in sepol/policydb/*.h. The internal headers
+keep their unprefixed names, now defined as aliases of the new SEPOL_
+ones and each wrapped in its own #ifndef, so a translation unit that
+includes both the public and the internal header does not hit a
+redefinition error.
 
-Like the other iterators in this series, sepol_class_iter_create()
-reports an unindexed policydb as an empty symbol space, and
-sepol_class_count() agrees with it.
+Three of those macros are deliberately left unguarded:
+EXTENDED_PERMS_LEN, SYM_NUM and OCON_NUM. Unlike the rest they are not
+semantic constants - they size arrays embedded by value in
+av_extended_perms_t, avrule_decl_t and policydb_t. Those structs cross
+the library boundary by value (checkpolicy declares a policydb_t and
+passes its address into libsepol), so letting a caller's pre-existing
+definition win would give that translation unit a differently sized
+struct than the library was built with, and the mismatch would corrupt
+memory with no diagnostic. They are instead guarded by an explicit #error
+on a conflicting value (a plain redefinition with a different value is
+only a warning, and silent under -w), followed by #undef/#define so a
+consumer who spelled the same value differently still builds. The
+reasoning is recorded next to each one.
 
-Tests cover the iterator and the per-class constraint and
-validatetrans data on real policy classes. iter.conf carries one
-validatetrans statement so that branch of class_datum_to_record(),
-which is separate code from the constraint branch beside it, is
-converted and checked rather than merely compiled.
+Add three getters alongside the opaque-policydb accessors already in
+policydb_public.c, each mirroring the sepol_policydb_set_*() next to it:
+
+  sepol_policydb_get_vers()
+  sepol_policydb_get_handle_unknown()
+  sepol_policydb_get_target_platform()
+
+Declare sepol_sid_to_context_record() in sepol/policydb/services.h.
+Only the declaration lands here, next to the SECURITY_FS_USE_* aliases
+this patch adds to the same header; the implementation and its tests
+come with the context-resolution patch later in the series, which is
+also where sepol/context.h cross-references it.
+
+Document in sepol/policydb.h the two conventions that hold across the
+whole introspection API: the shape and end-of-iteration contract shared
+by every sepol_*_iter_next(), including the rule that a policydb must
+not be mutated while an iterator over it is live; and how the API
+reports a policydb that has been created but never loaded or expanded
+(uniformly as an empty symbol space, so that a caller is never told a
+symbol exists and then unable to retrieve it).
+
+Harden sepol_policydb_mls_enabled() and sepol_policydb_compat_net()
+against a NULL policydb to match the rest of the API.
 
 Co-developed-by: Juraj Marcin <juraj@jurajmarcin.com>
 Signed-off-by: Juraj Marcin <juraj@jurajmarcin.com>
 Signed-off-by: Jan Janasek <jjanasek@redhat.com>
 ---
- libsepol/include/sepol/classes.h   |  82 ++++
- libsepol/src/classes.c             | 652 +++++++++++++++++++++++++++++
- libsepol/tests/test-iter-classes.c | 373 +++++++++++++++++
- libsepol/tests/test-iter-classes.h |   7 +
- libsepol/tests/test-iter.c         |   7 +
- 5 files changed, 1121 insertions(+)
- create mode 100644 libsepol/include/sepol/classes.h
- create mode 100644 libsepol/src/classes.c
- create mode 100644 libsepol/tests/test-iter-classes.c
- create mode 100644 libsepol/tests/test-iter-classes.h
+ libsepol/include/sepol/constants.h         | 119 ++++++++++
+ libsepol/include/sepol/policydb.h          |  96 +++++++-
+ libsepol/include/sepol/policydb/avtab.h    | 110 ++++++---
+ libsepol/include/sepol/policydb/policydb.h | 261 ++++++++++++++++-----
+ libsepol/include/sepol/policydb/services.h |  33 ++-
+ libsepol/src/policydb_public.c             |  20 ++
+ 6 files changed, 543 insertions(+), 96 deletions(-)
+ create mode 100644 libsepol/include/sepol/constants.h
 
-diff --git a/libsepol/include/sepol/classes.h b/libsepol/include/sepol/classes.h
+diff --git a/libsepol/include/sepol/constants.h b/libsepol/include/sepol/constants.h
 new file mode 100644
-index 00000000..dab755d3
+index 00000000..a9dbd02f
 --- /dev/null
-+++ b/libsepol/include/sepol/classes.h
-@@ -0,0 +1,82 @@
-+#ifndef _SEPOL_CLASSES_H_
-+#define _SEPOL_CLASSES_H_
++++ b/libsepol/include/sepol/constants.h
+@@ -0,0 +1,119 @@
++#ifndef _SEPOL_CONSTANTS_H_
++#define _SEPOL_CONSTANTS_H_
 +
-+#include <sepol/policydb.h>
-+#include <sepol/class_record.h>
-+#include <sepol/handle.h>
-+#include <stddef.h>
++/*
++ * Policy interpretation constants for public API consumers (e.g. SETools)
++ * that need stable numeric tokens without pulling in full policydb, avtab,
++ * or service API headers.
++ *
++ * Values match the kernel / policy binary format and must stay in sync
++ * with libsepol's internal policy representation.
++ *
++ * This header exports only the SEPOL_-prefixed names. Unprefixed
++ * compatibility spellings (AVTAB_*, OCON_*, ...) live in the
++ * sepol/policydb/ headers for code that already includes those
++ * internal headers.
++ */
++
 +#include <stdint.h>
 +
 +#ifdef __cplusplus
 +extern "C" {
 +#endif
 +
-+struct sepol_class_iter;
-+typedef struct sepol_class_iter sepol_class_iter_t;
++#define SEPOL_AVTAB_ALLOWED 0x0001
++#define SEPOL_AVTAB_AUDITALLOW 0x0002
++#define SEPOL_AVTAB_AUDITDENY 0x0004
++#define SEPOL_AVTAB_NEVERALLOW 0x0080
++#define SEPOL_AVTAB_AV \
++	(SEPOL_AVTAB_ALLOWED | SEPOL_AVTAB_AUDITALLOW | SEPOL_AVTAB_AUDITDENY)
++#define SEPOL_AVTAB_TRANSITION 0x0010
++#define SEPOL_AVTAB_MEMBER 0x0020
++#define SEPOL_AVTAB_CHANGE 0x0040
++#define SEPOL_AVTAB_TYPE \
++	(SEPOL_AVTAB_TRANSITION | SEPOL_AVTAB_MEMBER | SEPOL_AVTAB_CHANGE)
++#define SEPOL_AVTAB_XPERMS_ALLOWED 0x0100
++#define SEPOL_AVTAB_XPERMS_AUDITALLOW 0x0200
++#define SEPOL_AVTAB_XPERMS_DONTAUDIT 0x0400
++#define SEPOL_AVTAB_XPERMS_NEVERALLOW 0x0800
++#define SEPOL_AVTAB_XPERMS                                            \
++	(SEPOL_AVTAB_XPERMS_ALLOWED | SEPOL_AVTAB_XPERMS_AUDITALLOW | \
++	 SEPOL_AVTAB_XPERMS_DONTAUDIT)
++#define SEPOL_AVTAB_ENABLED_OLD 0x80000000
++#define SEPOL_AVTAB_ENABLED 0x8000
 +
-+/* Return the number of classes */
-+extern int sepol_class_count(sepol_handle_t *handle, const sepol_policydb_t *p,
-+			     unsigned int *response);
++#define SEPOL_AVTAB_XPERMS_IOCTLFUNCTION 0x01
++#define SEPOL_AVTAB_XPERMS_IOCTLDRIVER 0x02
++#define SEPOL_AVTAB_XPERMS_NLMSG 0x03
 +
-+/* Check if the specified class exists */
-+extern int sepol_class_exists(sepol_handle_t *handle,
-+			      const sepol_policydb_t *policydb,
-+			      const sepol_class_key_t *key, int *response);
++#define SEPOL_AVRULE_ALLOWED SEPOL_AVTAB_ALLOWED
++#define SEPOL_AVRULE_AUDITALLOW SEPOL_AVTAB_AUDITALLOW
++#define SEPOL_AVRULE_AUDITDENY SEPOL_AVTAB_AUDITDENY
++#define SEPOL_AVRULE_DONTAUDIT 0x0008
++#define SEPOL_AVRULE_NEVERALLOW SEPOL_AVTAB_NEVERALLOW
++#define SEPOL_AVRULE_AV                                    \
++	(SEPOL_AVRULE_ALLOWED | SEPOL_AVRULE_AUDITALLOW |  \
++	 SEPOL_AVRULE_AUDITDENY | SEPOL_AVRULE_DONTAUDIT | \
++	 SEPOL_AVRULE_NEVERALLOW)
++#define SEPOL_AVRULE_TRANSITION SEPOL_AVTAB_TRANSITION
++#define SEPOL_AVRULE_MEMBER SEPOL_AVTAB_MEMBER
++#define SEPOL_AVRULE_CHANGE SEPOL_AVTAB_CHANGE
++#define SEPOL_AVRULE_TYPE \
++	(SEPOL_AVRULE_TRANSITION | SEPOL_AVRULE_MEMBER | SEPOL_AVRULE_CHANGE)
++#define SEPOL_AVRULE_XPERMS_ALLOWED SEPOL_AVTAB_XPERMS_ALLOWED
++#define SEPOL_AVRULE_XPERMS_AUDITALLOW SEPOL_AVTAB_XPERMS_AUDITALLOW
++#define SEPOL_AVRULE_XPERMS_DONTAUDIT SEPOL_AVTAB_XPERMS_DONTAUDIT
++#define SEPOL_AVRULE_XPERMS_NEVERALLOW SEPOL_AVTAB_XPERMS_NEVERALLOW
++#define SEPOL_AVRULE_XPERMS                                             \
++	(SEPOL_AVRULE_XPERMS_ALLOWED | SEPOL_AVRULE_XPERMS_AUDITALLOW | \
++	 SEPOL_AVRULE_XPERMS_DONTAUDIT | SEPOL_AVRULE_XPERMS_NEVERALLOW)
++#define SEPOL_AVRULE_XPERMS_IOCTLFUNCTION SEPOL_AVTAB_XPERMS_IOCTLFUNCTION
++#define SEPOL_AVRULE_XPERMS_IOCTLDRIVER SEPOL_AVTAB_XPERMS_IOCTLDRIVER
++#define SEPOL_AVRULE_XPERMS_NLMSG SEPOL_AVTAB_XPERMS_NLMSG
 +
-+/* Query a class - returns the class or NULL if not found */
-+extern int sepol_class_query(sepol_handle_t *handle, const sepol_policydb_t *p,
-+			     const sepol_class_key_t *key,
-+			     sepol_class_t **response);
++#define SEPOL_RULE_SELF (1U << 0)
++#define SEPOL_RULE_NOTSELF (1U << 1)
 +
-+/* Resolve a class value to its name.  Returns non-zero on invalid value.
-+ * The returned pointer is borrowed from the policydb; do not free. */
-+extern int sepol_class_value_to_name(sepol_handle_t *handle,
-+				     const sepol_policydb_t *p, uint32_t value,
-+				     const char **name);
++#define SEPOL_SECURITY_FS_USE_XATTR 1
++#define SEPOL_SECURITY_FS_USE_TRANS 2
++#define SEPOL_SECURITY_FS_USE_TASK 3
++#define SEPOL_SECURITY_FS_USE_GENFS 4
++#define SEPOL_SECURITY_FS_USE_NONE 5
 +
-+/* Query a class by value - returns the class or NULL if not found */
-+extern int sepol_class_query_by_value(sepol_handle_t *handle,
-+				      const sepol_policydb_t *p, uint32_t value,
-+				      sepol_class_t **response);
++#define SEPOL_SYM_COMMONS 0
++#define SEPOL_SYM_CLASSES 1
++#define SEPOL_SYM_ROLES 2
++#define SEPOL_SYM_TYPES 3
++#define SEPOL_SYM_USERS 4
++#define SEPOL_SYM_BOOLS 5
++#define SEPOL_SYM_LEVELS 6
++#define SEPOL_SYM_CATS 7
++#define SEPOL_SYM_NUM 8
 +
-+/* Resolve a permission value to its name within a class.
-+ * Returns non-zero on invalid class value. A perm_value that is valid
-+ * for no permission of that class is not an error: the call returns 0
-+ * with *name set to NULL, so *name must be tested before use.
-+ * The returned pointer is borrowed from the policydb; do not free. */
-+extern int sepol_class_perm_value_to_name(sepol_handle_t *handle,
-+					  const sepol_policydb_t *p,
-+					  uint32_t class_value,
-+					  uint32_t perm_value,
-+					  const char **name);
++#define SEPOL_OCON_ISID 0
++#define SEPOL_OCON_FS 1
++#define SEPOL_OCON_PORT 2
++#define SEPOL_OCON_NETIF 3
++#define SEPOL_OCON_NODE 4
++#define SEPOL_OCON_FSUSE 5
++#define SEPOL_OCON_NODE6 6
++#define SEPOL_OCON_IBPKEY 7
++#define SEPOL_OCON_IBENDPORT 8
++#define SEPOL_OCON_XEN_ISID 0
++#define SEPOL_OCON_XEN_PIRQ 1
++#define SEPOL_OCON_XEN_IOPORT 2
++#define SEPOL_OCON_XEN_IOMEM 3
++#define SEPOL_OCON_XEN_PCIDEVICE 4
++#define SEPOL_OCON_XEN_DEVICETREE 5
++#define SEPOL_OCON_NUM 9
 +
-+/*
-+ * Iterating classes. Iteration order is unspecified (currently
-+ * hash-bucket order of the internal symbol table) and may change between
-+ * library versions or policydb loads; callers must not rely on it
-+ * matching declaration order or being stable across calls.
-+ *
-+ * Ownership: each successful sepol_class_iter_next() that produces an
-+ * item heap-allocates a fresh caller-owned sepol_class_t (free with
-+ * sepol_class_free()), including permission names and constraint
-+ * expression snapshots. Exhaustion: on success *_next() returns 0 and sets *has_next to
-+ * 1 when an item was produced, or 0 when the iterator is exhausted.
-+ * *item is additionally set to NULL on exhaustion, so either signal
-+ * may be tested. Returns non-zero on error.
-+ */
-+extern int sepol_class_iter_create(sepol_handle_t *handle,
-+				   const sepol_policydb_t *p,
-+				   sepol_class_iter_t **iter);
-+extern void sepol_class_iter_destroy(sepol_class_iter_t *iter);
-+
-+/* O(1) snapshot taken at *_create(); not refreshed if the policydb mutates. NULL iter returns 0. */
-+extern size_t sepol_class_iter_get_count(const sepol_class_iter_t *iter);
-+extern int sepol_class_iter_next(sepol_handle_t *handle,
-+				 sepol_class_iter_t *iter, sepol_class_t **item,
-+				 int *has_next);
++#define SEPOL_EXTENDED_PERMS_LEN 8
++#define SEPOL_MAX_AVTAB_HASH_BITS 20
++#define SEPOL_MAX_AVTAB_HASH_BUCKETS (1 << SEPOL_MAX_AVTAB_HASH_BITS)
++#define SEPOL_MAX_AVTAB_SIZE (SEPOL_MAX_AVTAB_HASH_BUCKETS << 1)
 +
 +#ifdef __cplusplus
 +}
 +#endif
 +
-+#endif
-diff --git a/libsepol/src/classes.c b/libsepol/src/classes.c
-new file mode 100644
-index 00000000..07f23a54
---- /dev/null
-+++ b/libsepol/src/classes.c
-@@ -0,0 +1,652 @@
-+#include <sepol/classes.h>
-+
-+#include <sepol/policydb/policydb.h>
-+#include <stdlib.h>
-+
-+#include "debug.h"
-+#include "sepol/handle.h"
-+#include "sepol/policydb/constraint.h"
-+#include "sepol/policydb/ebitmap.h"
-+#include "sepol/policydb/hashtab.h"
-+#include "sepol/class_record.h"
-+#include "private.h"
-+
-+struct sepol_class_iter {
-+	const sepol_policydb_t *p;
-+	hashtab_iter_t hashtab_iter;
-+	size_t count;
-+};
-+
-+struct class_add_perm_args {
-+	sepol_handle_t *handle;
-+	sepol_class_t *cls;
-+};
-+
-+static int class_add_perm(hashtab_key_t key,
-+			  hashtab_datum_t datum __attribute__((unused)),
-+			  void *arg)
-+{
-+	const char *perm = key;
-+	struct class_add_perm_args *args = arg;
-+
-+	return sepol_class_add_perm(args->handle, args->cls, perm);
-+}
-+
-+static char map_default(char from)
-+{
-+	switch (from) {
-+	case DEFAULT_SOURCE:
-+		return SEPOL_CLASS_DEFAULT_SOURCE;
-+	case DEFAULT_TARGET:
-+		return SEPOL_CLASS_DEFAULT_TARGET;
-+	}
-+	return 0;
-+}
-+
-+static int constraint_expr_datum_to_record(sepol_handle_t *handle,
-+					   const policydb_t *p,
-+					   const constraint_expr_t *expr_datum,
-+					   sepol_constraint_expr_t **expr)
-+{
-+	sepol_constraint_expr_t *tmp;
-+	if (sepol_constraint_expr_create(handle, &tmp))
-+		return STATUS_ERR;
-+
-+	/* Expr type */
-+	switch (expr_datum->expr_type) {
-+	case CEXPR_NOT:
-+		if (sepol_constraint_expr_set_type(handle, tmp,
-+						   SEPOL_CEXPR_TYPE_NOT))
-+			goto err;
-+		break;
-+	case CEXPR_AND:
-+		if (sepol_constraint_expr_set_type(handle, tmp,
-+						   SEPOL_CEXPR_TYPE_AND))
-+			goto err;
-+		break;
-+	case CEXPR_OR:
-+		if (sepol_constraint_expr_set_type(handle, tmp,
-+						   SEPOL_CEXPR_TYPE_OR))
-+			goto err;
-+		break;
-+	case CEXPR_ATTR:
-+		if (sepol_constraint_expr_set_type(handle, tmp,
-+						   SEPOL_CEXPR_TYPE_ATTR))
-+			goto err;
-+		break;
-+	case CEXPR_NAMES:
-+		if (sepol_constraint_expr_set_type(handle, tmp,
-+						   SEPOL_CEXPR_TYPE_NAMES))
-+			goto err;
-+		break;
-+	default:
-+		ERR(handle, "unknown constraint expression type %d",
-+		    expr_datum->expr_type);
-+		goto err;
-+	}
-+
-+	if (expr_datum->expr_type == CEXPR_ATTR ||
-+	    expr_datum->expr_type == CEXPR_NAMES) {
-+		/* Expr attr - use bitmask checks since attr can be a combined value */
-+		if (expr_datum->attr & CEXPR_USER)
-+			if (sepol_constraint_expr_set_attr(
-+				    handle, tmp, SEPOL_CEXPR_ATTR_USER))
-+				goto err;
-+		if (expr_datum->attr & CEXPR_ROLE)
-+			if (sepol_constraint_expr_set_attr(
-+				    handle, tmp, SEPOL_CEXPR_ATTR_ROLE))
-+				goto err;
-+		if (expr_datum->attr & CEXPR_TYPE)
-+			if (sepol_constraint_expr_set_attr(
-+				    handle, tmp, SEPOL_CEXPR_ATTR_TYPE))
-+				goto err;
-+		if (expr_datum->attr & CEXPR_TARGET)
-+			if (sepol_constraint_expr_set_attr(
-+				    handle, tmp, SEPOL_CEXPR_ATTR_TARGET))
-+				goto err;
-+		if (expr_datum->attr & CEXPR_XTARGET)
-+			if (sepol_constraint_expr_set_attr(
-+				    handle, tmp, SEPOL_CEXPR_ATTR_XTARGET))
-+				goto err;
-+		if (expr_datum->attr & CEXPR_L1L2)
-+			if (sepol_constraint_expr_set_attr(
-+				    handle, tmp, SEPOL_CEXPR_ATTR_L1L2))
-+				goto err;
-+		if (expr_datum->attr & CEXPR_L1H2)
-+			if (sepol_constraint_expr_set_attr(
-+				    handle, tmp, SEPOL_CEXPR_ATTR_L1H2))
-+				goto err;
-+		if (expr_datum->attr & CEXPR_H1L2)
-+			if (sepol_constraint_expr_set_attr(
-+				    handle, tmp, SEPOL_CEXPR_ATTR_H1L2))
-+				goto err;
-+		if (expr_datum->attr & CEXPR_H1H2)
-+			if (sepol_constraint_expr_set_attr(
-+				    handle, tmp, SEPOL_CEXPR_ATTR_H1H2))
-+				goto err;
-+		if (expr_datum->attr & CEXPR_L1H1)
-+			if (sepol_constraint_expr_set_attr(
-+				    handle, tmp, SEPOL_CEXPR_ATTR_L1H1))
-+				goto err;
-+		if (expr_datum->attr & CEXPR_L2H2)
-+			if (sepol_constraint_expr_set_attr(
-+				    handle, tmp, SEPOL_CEXPR_ATTR_L2H2))
-+				goto err;
-+		/* Expr op */
-+		switch (expr_datum->op) {
-+		case CEXPR_EQ:
-+			if (sepol_constraint_expr_set_op(handle, tmp,
-+							 SEPOL_CEXPR_OP_EQ))
-+				goto err;
-+			break;
-+		case CEXPR_NEQ:
-+			if (sepol_constraint_expr_set_op(handle, tmp,
-+							 SEPOL_CEXPR_OP_NEQ))
-+				goto err;
-+			break;
-+		case CEXPR_DOM:
-+			if (sepol_constraint_expr_set_op(handle, tmp,
-+							 SEPOL_CEXPR_OP_DOM))
-+				goto err;
-+			break;
-+		case CEXPR_DOMBY:
-+			if (sepol_constraint_expr_set_op(handle, tmp,
-+							 SEPOL_CEXPR_OP_DOMBY))
-+				goto err;
-+			break;
-+		case CEXPR_INCOMP:
-+			if (sepol_constraint_expr_set_op(handle, tmp,
-+							 SEPOL_CEXPR_OP_INCOMP))
-+				goto err;
-+			break;
-+		default:
-+			ERR(handle, "unknown constraint expression operator %d",
-+			    expr_datum->op);
-+			goto err;
-+		}
-+	}
-+
-+	/* Expr names */
-+	if (expr_datum->expr_type == CEXPR_NAMES) {
-+		const ebitmap_t *names = &expr_datum->names;
-+		char **val_to_name = NULL;
-+		uint32_t nprim = 0;
-+		if (expr_datum->attr & CEXPR_USER) {
-+			val_to_name = p->p_user_val_to_name;
-+			nprim = p->p_users.nprim;
-+		} else if (expr_datum->attr & CEXPR_ROLE) {
-+			val_to_name = p->p_role_val_to_name;
-+			nprim = p->p_roles.nprim;
-+		} else if (expr_datum->attr & CEXPR_TYPE) {
-+			/*
-+			 * type_names->types is always populated here:
-+			 * constraint_expr_init() unconditionally allocates
-+			 * and initializes type_names, and both
-+			 * type_set_read()/type_set_write() (policydb.c,
-+			 * write.c) are called unconditionally for every
-+			 * CEXPR_NAMES expression regardless of policy
-+			 * version or policy_type. There used to be a
-+			 * version carve-out here for kernel policies older
-+			 * than POLICYDB_VERSION_CONSTRAINT_NAMES, but that
-+			 * constant (and the policy versions it gated) were
-+			 * removed upstream once POLICYDB_VERSION_MIN moved
-+			 * past it (see commit "libsepol: drop support for
-+			 * policy versions before xperms_ioctl/
-+			 * xen_devicetree") -- every policy version this
-+			 * library still supports already has it.
-+			 */
-+			if (expr_datum->type_names) {
-+				names = &expr_datum->type_names->types;
-+			} else {
-+				goto err;
-+			}
-+			val_to_name = p->p_type_val_to_name;
-+			nprim = p->p_types.nprim;
-+		}
-+		if (!val_to_name)
-+			goto err;
-+		ebitmap_node_t *n;
-+		uint32_t bit;
-+		ebitmap_for_each_positive_bit(names, n, bit) {
-+			if (bit >= nprim)
-+				goto err;
-+			if (sepol_constraint_expr_add_name(handle, tmp,
-+							   val_to_name[bit]))
-+				goto err;
-+		}
-+	}
-+
-+	*expr = tmp;
-+	return STATUS_SUCCESS;
-+err:
-+	sepol_constraint_expr_free(tmp);
-+	*expr = NULL;
-+	return STATUS_ERR;
-+}
-+
-+struct add_perm_helper_args {
-+	sepol_handle_t *handle;
-+	const constraint_node_t *datum;
-+	sepol_constraint_t *constraint;
-+};
-+
-+static int add_perm_helper(hashtab_key_t key, hashtab_datum_t datum, void *data)
-+{
-+	perm_datum_t *perm = datum;
-+	struct add_perm_helper_args *args = data;
-+
-+	if (args->datum->permissions & (UINT32_C(1) << (perm->s.value - 1)))
-+		return sepol_constraint_add_perm(args->handle, args->constraint,
-+						 key);
-+	return 0;
-+}
-+
-+static int constraint_datum_to_record(sepol_handle_t *handle,
-+				      const policydb_t *p,
-+				      const class_datum_t *class_datum,
-+				      const constraint_node_t *constraint_datum,
-+				      sepol_constraint_t **constraint)
-+{
-+	sepol_constraint_t *tmp;
-+	sepol_constraint_expr_t *expr = NULL;
-+	if (sepol_constraint_create(handle, &tmp))
-+		return STATUS_ERR;
-+
-+	struct add_perm_helper_args args = {
-+		.handle = handle,
-+		.datum = constraint_datum,
-+		.constraint = tmp,
-+	};
-+	if (hashtab_map(class_datum->permissions.table, add_perm_helper, &args))
-+		goto err;
-+	if (class_datum->comdatum &&
-+	    hashtab_map(class_datum->comdatum->permissions.table,
-+			add_perm_helper, &args))
-+		goto err;
-+
-+	constraint_expr_t *expr_datum = constraint_datum->expr;
-+	uint32_t index = 0;
-+	while (expr_datum) {
-+		if (constraint_expr_datum_to_record(handle, p, expr_datum,
-+						    &expr))
-+			goto err;
-+		int rc = sepol_constraint_insert_expr(handle, tmp, index, expr);
-+		if (rc)
-+			goto err;
-+		expr = NULL;
-+		index++;
-+		expr_datum = expr_datum->next;
-+	}
-+
-+	*constraint = tmp;
-+	return STATUS_SUCCESS;
-+err:
-+	sepol_constraint_free(tmp);
-+	sepol_constraint_expr_free(expr);
-+	*constraint = NULL;
-+	return STATUS_ERR;
-+}
++#endif /* _SEPOL_CONSTANTS_H_ */
+diff --git a/libsepol/include/sepol/policydb.h b/libsepol/include/sepol/policydb.h
+index 98357ee4..2063256d 100644
+--- a/libsepol/include/sepol/policydb.h
++++ b/libsepol/include/sepol/policydb.h
+@@ -56,6 +56,63 @@ extern void sepol_policy_file_set_handle(sepol_policy_file_t *pf,
+ 
+ /* Policydb public interfaces. */
+ 
++/*
++ * Iterator conventions
++ * --------------------
++ * Every sepol_*_iter_next() in this library has the same shape and the
++ * same end-of-iteration contract:
++ *
++ *   int sepol_FOO_iter_next(sepol_handle_t *handle, sepol_FOO_iter_t *iter,
++ *                           <out params...>, int *has_next);
++ *
++ * On success it returns SEPOL_OK and sets *has_next to 1 when an entry was
++ * produced, or 0 when the iterator is exhausted; on error it returns
++ * non-zero. has_next is mandatory - passing NULL is an error - because for
++ * iterators whose outputs are all scalars no output value can serve as a
++ * sentinel (0 is a legitimate value for, e.g., a Xen pirq, ioport or PCI
++ * device).
++ *
++ * Where the first output is a pointer, it is additionally set to NULL on
++ * exhaustion, so `while (next(...), has_next)` and `while (item != NULL)`
++ * are both valid. New code should test has_next, since that is the one
++ * form which works for every iterator.
++ *
++ * sepol_*_iter_get_count() is an O(1) snapshot taken at _create() time and
++ * is not refreshed if the policydb is mutated afterwards.
++ *
++ * The policydb must not be mutated while an iterator over it is live.
++ * Adding or removing symbols invalidates any open iterator: the
++ * hashtab-backed ones (classes, types, commons, categories,
++ * sensitivities, filename and range transitions) hold a cursor into the
++ * table, so a rehash or a removal leaves them pointing at freed memory,
++ * while the value-indexed ones would silently skip or repeat entries.
++ * The AV rule iterator is in the same class: it holds a bucket index
++ * and node pointer into te_avtab, so inserting a rule can rehash the
++ * table under it. The same applies to the conditional iterators, which
++ * walk the per-condition rule lists. Finish iterating, or re-create the
++ * iterator after the change.
++ */
 +
 +/*
-+ * "name" is the class name if the caller already has it (e.g. the hashtab
-+ * key held by sepol_class_iter_next()), or NULL to look it up in the
-+ * policydb's reverse-lookup index. Mirrors type_datum_to_record().
++ * Introspecting a policydb that has not been populated
++ * ----------------------------------------------------
++ * The introspection APIs in this library (roles.h, types.h, users.h,
++ * classes.h, booleans.h, common_perm.h, mls_iter.h, context.h, ...) read a
++ * policydb's reverse-lookup indexes, which are built when a policy is read
++ * with sepol_policydb_read() or produced by expanding a module. A policydb
++ * that has only been through sepol_policydb_create() has no such indexes.
++ *
++ * All of those APIs report such a policydb as an empty symbol space:
++ * *_count() yields 0, *_exists() yields 0, *_iter_create() yields an empty
++ * iterator, *_query() and *_query_by_value() yield NULL with
++ * SEPOL_OK, and *_value_to_name() fails. This holds even where the
++ * underlying symbol table is not strictly empty - object_r is declared by
++ * sepol_policydb_create() - so that a caller is never told a symbol exists,
++ * or given a non-zero count for it, and then unable to retrieve it.
++ *
++ * Load or expand a policy first if you expect results.
 + */
-+static int class_datum_to_record(sepol_handle_t *handle, const policydb_t *p,
-+				 const class_datum_t *class_datum,
-+				 const char *name, sepol_class_t **cls)
-+{
-+	sepol_class_t *new_class = NULL;
-+	sepol_constraint_t *constraint = NULL;
 +
-+	if (sepol_class_create(handle, &new_class))
-+		goto err;
+ /* Create and free memory associated with a policydb. */
+ extern int sepol_policydb_create(sepol_policydb_t **p);
+ extern void sepol_policydb_free(sepol_policydb_t *p);
+@@ -87,6 +144,15 @@ extern int sepol_policydb_set_typevers(sepol_policydb_t *p, unsigned int type);
+  */
+ extern int sepol_policydb_set_vers(sepol_policydb_t *p, unsigned int vers);
+ 
++/*
++ * Get the policy version.
++ *
++ * `p` must not be NULL: the value returned for a NULL policydb is 0.
++ * Unlike the getters below, 0 is not a valid policy version, so it can
++ * be used to detect the error.
++ */
++extern unsigned int sepol_policydb_get_vers(const sepol_policydb_t *p);
 +
-+	/* Copy name */
-+	if (class_datum->s.value == 0 ||
-+	    class_datum->s.value > p->p_classes.nprim)
-+		goto err;
-+	/* See "Unindexed policydbs" in private.h. */
-+	if (!name) {
-+		if (POLICYDB_SYM_UNINDEXED(p, p_classes, p_class_val_to_name)) {
-+			ERR(handle, "policy class name index is not built");
-+			goto err;
-+		}
-+		name = p->p_class_val_to_name[class_datum->s.value - 1];
-+	}
-+	if (sepol_class_set_name(handle, new_class, name))
-+		goto err;
+ /* Set how to handle unknown class/perms. */
+ #define SEPOL_DENY_UNKNOWN 0
+ #define SEPOL_REJECT_UNKNOWN 2
+@@ -94,12 +160,32 @@ extern int sepol_policydb_set_vers(sepol_policydb_t *p, unsigned int vers);
+ extern int sepol_policydb_set_handle_unknown(sepol_policydb_t *p,
+ 					     unsigned int handle_unknown);
+ 
++/*
++ * Get how to handle unknown class/perms.
++ *
++ * `p` must not be NULL: the value returned for a NULL policydb is
++ * SEPOL_DENY_UNKNOWN, which is indistinguishable from a real policy
++ * that denies unknown classes and permissions, so it cannot be used to
++ * detect the error.
++ */
++extern unsigned int
++sepol_policydb_get_handle_unknown(const sepol_policydb_t *p);
 +
-+	/* Copy common */
-+	if (sepol_class_set_common(handle, new_class, class_datum->comkey))
-+		goto err;
+ /* Set the target platform */
+ #define SEPOL_TARGET_SELINUX 0
+ #define SEPOL_TARGET_XEN 1
+ extern int sepol_policydb_set_target_platform(sepol_policydb_t *p,
+ 					      int target_platform);
+ 
++/*
++ * Get the target platform.
++ *
++ * `p` must not be NULL: the value returned for a NULL policydb is
++ * SEPOL_TARGET_SELINUX, which is indistinguishable from a real SELinux
++ * policy, so it cannot be used to detect the error.
++ */
++extern int sepol_policydb_get_target_platform(const sepol_policydb_t *p);
 +
-+	/* Copy perms */
-+	struct class_add_perm_args args = {
-+		.handle = handle,
-+		.cls = new_class,
-+	};
-+	if (hashtab_map(class_datum->permissions.table, class_add_perm, &args))
-+		goto err;
+ /*
+  * Optimize the policy by removing redundant rules.
+  */
+@@ -137,14 +223,22 @@ extern int sepol_policydb_from_image(sepol_handle_t *handle, void *data,
+ extern int sepol_policydb_to_image(sepol_handle_t *handle, sepol_policydb_t *p,
+ 				   void **newdata, size_t *newlen);
+ 
+-/* 
++/*
+  * Check whether the policydb has MLS enabled.
++ *
++ * `p` must not be NULL: the value returned for a NULL policydb is 0,
++ * which is indistinguishable from a real policy without MLS, so it
++ * cannot be used to detect the error.
+  */
+ extern int sepol_policydb_mls_enabled(const sepol_policydb_t *p);
+ 
+ /*
+  * Check whether the compatibility mode for SELinux network
+  * checks should be enabled when using this policy.
++ *
++ * `p` must not be NULL: the value returned for a NULL policydb is 0,
++ * which is indistinguishable from a real policy that defines the
++ * "packet" class, so it cannot be used to detect the error.
+  */
+ extern int sepol_policydb_compat_net(const sepol_policydb_t *p);
+ 
+diff --git a/libsepol/include/sepol/policydb/avtab.h b/libsepol/include/sepol/policydb/avtab.h
+index 83e1033f..df76ca87 100644
+--- a/libsepol/include/sepol/policydb/avtab.h
++++ b/libsepol/include/sepol/policydb/avtab.h
+@@ -43,40 +43,98 @@
+ #include <sys/types.h>
+ #include <stdint.h>
+ 
++#include <sepol/constants.h>
 +
-+	for (constraint_node_t *constraint_datum = class_datum->constraints;
-+	     constraint_datum != NULL;
-+	     constraint_datum = constraint_datum->next) {
-+		if (constraint_datum_to_record(handle, p, class_datum,
-+					       constraint_datum, &constraint))
-+			goto err;
-+		if (sepol_class_add_constraint(handle, new_class, constraint))
-+			goto err;
-+		constraint = NULL;
-+	}
-+	for (constraint_node_t *validatetrans_datum =
-+		     class_datum->validatetrans;
-+	     validatetrans_datum != NULL;
-+	     validatetrans_datum = validatetrans_datum->next) {
-+		if (constraint_datum_to_record(handle, p, class_datum,
-+					       validatetrans_datum,
-+					       &constraint))
-+			goto err;
-+		if (sepol_class_add_validatetrans(handle, new_class,
-+						  constraint))
-+			goto err;
-+		constraint = NULL;
-+	}
+ #ifdef __cplusplus
+ extern "C" {
+ #endif
+ 
++/*
++ * Unprefixed aliases for internal / legacy callers of this header.
++ * Per-macro #ifndef guards keep a pre-existing definition from being
++ * redefined when both this header and an older include path are used
++ * together.
++ */
++#ifndef AVTAB_ALLOWED
++#define AVTAB_ALLOWED SEPOL_AVTAB_ALLOWED
++#endif
++#ifndef AVTAB_AUDITALLOW
++#define AVTAB_AUDITALLOW SEPOL_AVTAB_AUDITALLOW
++#endif
++#ifndef AVTAB_AUDITDENY
++#define AVTAB_AUDITDENY SEPOL_AVTAB_AUDITDENY
++#endif
++#ifndef AVTAB_NEVERALLOW
++#define AVTAB_NEVERALLOW SEPOL_AVTAB_NEVERALLOW
++#endif
++#ifndef AVTAB_AV
++#define AVTAB_AV SEPOL_AVTAB_AV
++#endif
++#ifndef AVTAB_TRANSITION
++#define AVTAB_TRANSITION SEPOL_AVTAB_TRANSITION
++#endif
++#ifndef AVTAB_MEMBER
++#define AVTAB_MEMBER SEPOL_AVTAB_MEMBER
++#endif
++#ifndef AVTAB_CHANGE
++#define AVTAB_CHANGE SEPOL_AVTAB_CHANGE
++#endif
++#ifndef AVTAB_TYPE
++#define AVTAB_TYPE SEPOL_AVTAB_TYPE
++#endif
++#ifndef AVTAB_XPERMS_ALLOWED
++#define AVTAB_XPERMS_ALLOWED SEPOL_AVTAB_XPERMS_ALLOWED
++#endif
++#ifndef AVTAB_XPERMS_AUDITALLOW
++#define AVTAB_XPERMS_AUDITALLOW SEPOL_AVTAB_XPERMS_AUDITALLOW
++#endif
++#ifndef AVTAB_XPERMS_DONTAUDIT
++#define AVTAB_XPERMS_DONTAUDIT SEPOL_AVTAB_XPERMS_DONTAUDIT
++#endif
++#ifndef AVTAB_XPERMS_NEVERALLOW
++#define AVTAB_XPERMS_NEVERALLOW SEPOL_AVTAB_XPERMS_NEVERALLOW
++#endif
++#ifndef AVTAB_XPERMS
++#define AVTAB_XPERMS SEPOL_AVTAB_XPERMS
++#endif
++#ifndef AVTAB_ENABLED_OLD
++#define AVTAB_ENABLED_OLD SEPOL_AVTAB_ENABLED_OLD
++#endif
++#ifndef AVTAB_ENABLED
++#define AVTAB_ENABLED SEPOL_AVTAB_ENABLED
++#endif
++#ifndef AVTAB_XPERMS_IOCTLFUNCTION
++#define AVTAB_XPERMS_IOCTLFUNCTION SEPOL_AVTAB_XPERMS_IOCTLFUNCTION
++#endif
++#ifndef AVTAB_XPERMS_IOCTLDRIVER
++#define AVTAB_XPERMS_IOCTLDRIVER SEPOL_AVTAB_XPERMS_IOCTLDRIVER
++#endif
++#ifndef AVTAB_XPERMS_NLMSG
++#define AVTAB_XPERMS_NLMSG SEPOL_AVTAB_XPERMS_NLMSG
++#endif
 +
-+	/* Copy default */
-+	if (sepol_class_set_default_user(
-+		    handle, new_class, map_default(class_datum->default_user)))
-+		goto err;
-+	if (sepol_class_set_default_role(
-+		    handle, new_class, map_default(class_datum->default_role)))
-+		goto err;
-+	if (sepol_class_set_default_type(
-+		    handle, new_class, map_default(class_datum->default_type)))
-+		goto err;
-+	char default_range = 0;
-+	switch (class_datum->default_range) {
-+	case DEFAULT_SOURCE_LOW:
-+		default_range = SEPOL_CLASS_DEFAULT_SOURCE_LOW;
-+		break;
-+	case DEFAULT_SOURCE_HIGH:
-+		default_range = SEPOL_CLASS_DEFAULT_SOURCE_HIGH;
-+		break;
-+	case DEFAULT_SOURCE_LOW_HIGH:
-+		default_range = SEPOL_CLASS_DEFAULT_SOURCE_LOW_HIGH;
-+		break;
-+	case DEFAULT_TARGET_LOW:
-+		default_range = SEPOL_CLASS_DEFAULT_TARGET_LOW;
-+		break;
-+	case DEFAULT_TARGET_HIGH:
-+		default_range = SEPOL_CLASS_DEFAULT_TARGET_HIGH;
-+		break;
-+	case DEFAULT_TARGET_LOW_HIGH:
-+		default_range = SEPOL_CLASS_DEFAULT_TARGET_LOW_HIGH;
-+		break;
-+	case DEFAULT_GLBLUB:
-+		default_range = SEPOL_CLASS_DEFAULT_GLBLUB;
-+		break;
-+	}
-+	if (sepol_class_set_default_range(handle, new_class, default_range))
-+		goto err;
++#ifndef MAX_AVTAB_HASH_BITS
++#define MAX_AVTAB_HASH_BITS SEPOL_MAX_AVTAB_HASH_BITS
++#endif
++#ifndef MAX_AVTAB_HASH_BUCKETS
++#define MAX_AVTAB_HASH_BUCKETS SEPOL_MAX_AVTAB_HASH_BUCKETS
++#endif
++#ifndef MAX_AVTAB_HASH_MASK
++#define MAX_AVTAB_HASH_MASK (MAX_AVTAB_HASH_BUCKETS - 1)
++#endif
++#ifndef MAX_AVTAB_SIZE
++#define MAX_AVTAB_SIZE SEPOL_MAX_AVTAB_SIZE
++#endif
 +
-+	*cls = new_class;
-+	return STATUS_SUCCESS;
+ typedef struct avtab_key {
+ 	uint16_t source_type;
+ 	uint16_t target_type;
+ 	uint16_t target_class;
+-#define AVTAB_ALLOWED 0x0001
+-#define AVTAB_AUDITALLOW 0x0002
+-#define AVTAB_AUDITDENY 0x0004
+-#define AVTAB_NEVERALLOW 0x0080
+-#define AVTAB_AV (AVTAB_ALLOWED | AVTAB_AUDITALLOW | AVTAB_AUDITDENY)
+-#define AVTAB_TRANSITION 0x0010
+-#define AVTAB_MEMBER 0x0020
+-#define AVTAB_CHANGE 0x0040
+-#define AVTAB_TYPE (AVTAB_TRANSITION | AVTAB_MEMBER | AVTAB_CHANGE)
+-#define AVTAB_XPERMS_ALLOWED 0x0100
+-#define AVTAB_XPERMS_AUDITALLOW 0x0200
+-#define AVTAB_XPERMS_DONTAUDIT 0x0400
+-#define AVTAB_XPERMS_NEVERALLOW 0x0800
+-#define AVTAB_XPERMS                                      \
+-	(AVTAB_XPERMS_ALLOWED | AVTAB_XPERMS_AUDITALLOW | \
+-	 AVTAB_XPERMS_DONTAUDIT)
+-#define AVTAB_ENABLED_OLD 0x80000000
+-#define AVTAB_ENABLED 0x8000 /* reserved for used in cond_avtab */
+-	uint16_t specified; /* what fields are specified */
++	uint16_t specified; /* what fields are specified; see AVTAB_* above */
+ } avtab_key_t;
+ 
+ typedef struct avtab_extended_perms {
+-#define AVTAB_XPERMS_IOCTLFUNCTION 0x01
+-#define AVTAB_XPERMS_IOCTLDRIVER 0x02
+-#define AVTAB_XPERMS_NLMSG 0x03
+-	/* extension of the avtab_key specified */
++	/* extension of the avtab_key specified; see AVTAB_XPERMS_* above */
+ 	uint8_t specified;
+ 	uint8_t driver;
+ 	uint32_t perms[8];
+@@ -139,12 +197,6 @@ extern avtab_ptr_t avtab_search_node(avtab_t *h, avtab_key_t *key);
+ 
+ extern avtab_ptr_t avtab_search_node_next(avtab_ptr_t node, int specified);
+ 
+-#define MAX_AVTAB_HASH_BITS 20
+-#define MAX_AVTAB_HASH_BUCKETS (1 << MAX_AVTAB_HASH_BITS)
+-#define MAX_AVTAB_HASH_MASK (MAX_AVTAB_HASH_BUCKETS - 1)
+-/* avtab_alloc uses one bucket per 2-4 elements, so adjust to get maximum buckets */
+-#define MAX_AVTAB_SIZE (MAX_AVTAB_HASH_BUCKETS << 1)
+-
+ #ifdef __cplusplus
+ }
+ #endif
+diff --git a/libsepol/include/sepol/policydb/policydb.h b/libsepol/include/sepol/policydb/policydb.h
+index a5f8f40b..28810a4e 100644
+--- a/libsepol/include/sepol/policydb/policydb.h
++++ b/libsepol/include/sepol/policydb/policydb.h
+@@ -57,6 +57,7 @@
+ #include <sepol/policydb.h>
+ 
+ #include <sepol/policydb/flask_types.h>
++#include <sepol/constants.h>
+ #include <sepol/policydb/symtab.h>
+ #include <sepol/policydb/avtab.h>
+ #include <sepol/policydb/context.h>
+@@ -252,15 +253,208 @@ typedef struct class_perm_node {
+ 	struct class_perm_node *next;
+ } class_perm_node_t;
+ 
++/*
++ * Unprefixed aliases for internal / legacy callers of this header.
++ * Per-macro #ifndef guards keep a pre-existing definition from being
++ * redefined when both this header and an older include path are used
++ * together.
++ */
++/*
++ * Left exactly as they were before the aliases were introduced: these
++ * are function-like macros with no SEPOL_-prefixed counterpart in
++ * sepol/constants.h, so there is nothing for a guard to resolve a
++ * conflict against, and UINT32_C(1) is deliberate - the shift below can
++ * reach bit 31, which is only well defined if the shifted operand is
++ * known to be at least 32 bits wide.
++ */
+ #define xperm_test(x, p) (UINT32_C(1) & ((p)[(x) >> 5] >> ((x) & 0x1f)))
+ #define xperm_set(x, p) ((p)[(x) >> 5] |= (UINT32_C(1) << ((x) & 0x1f)))
+ #define xperm_clear(x, p) ((p)[(x) >> 5] &= ~(UINT32_C(1) << ((x) & 0x1f)))
+-#define EXTENDED_PERMS_LEN 8
 +
-+err:
-+	*cls = NULL;
-+	if (new_class)
-+		sepol_class_free(new_class);
-+	sepol_constraint_free(constraint);
++/*
++ * Like SYM_NUM and OCON_NUM above, EXTENDED_PERMS_LEN is NOT
++ * #ifndef-guarded: it sizes the perms[] array inside
++ * av_extended_perms_t below, so it is part of this header's ABI rather
++ * than a semantic constant. Letting a consumer's pre-existing definition
++ * win would silently give that translation unit a differently sized
++ * struct than the one libsepol was built with - av_extended_perms_t is
++ * allocated in checkpolicy and passed into libsepol, so the result is a
++ * heap overflow with no diagnostic.
++ *
++ * A plain unguarded #define is not enough to catch that: a macro
++ * redefinition is only a warning, and is silent under -w, so a consumer
++ * without -Werror would still build. The explicit #error below is what
++ * actually makes a conflicting value fail the build; the #undef then
++ * lets a consumer who defined the same value a different way (say via
++ * an enum-like expression) through without a spurious warning.
++ */
++#if defined(EXTENDED_PERMS_LEN) && \
++	(EXTENDED_PERMS_LEN != SEPOL_EXTENDED_PERMS_LEN)
++#error "EXTENDED_PERMS_LEN already defined with a conflicting value; it sizes av_extended_perms_t and must match libsepol"
++#endif
++#undef EXTENDED_PERMS_LEN
++#define EXTENDED_PERMS_LEN SEPOL_EXTENDED_PERMS_LEN
 +
-+	return STATUS_ERR;
-+}
++#ifndef AVRULE_ALLOWED
++#define AVRULE_ALLOWED SEPOL_AVRULE_ALLOWED
++#endif
++#ifndef AVRULE_AUDITALLOW
++#define AVRULE_AUDITALLOW SEPOL_AVRULE_AUDITALLOW
++#endif
++#ifndef AVRULE_AUDITDENY
++#define AVRULE_AUDITDENY SEPOL_AVRULE_AUDITDENY
++#endif
++#ifndef AVRULE_DONTAUDIT
++#define AVRULE_DONTAUDIT SEPOL_AVRULE_DONTAUDIT
++#endif
++#ifndef AVRULE_NEVERALLOW
++#define AVRULE_NEVERALLOW SEPOL_AVRULE_NEVERALLOW
++#endif
++#ifndef AVRULE_AV
++#define AVRULE_AV SEPOL_AVRULE_AV
++#endif
++#ifndef AVRULE_TRANSITION
++#define AVRULE_TRANSITION SEPOL_AVRULE_TRANSITION
++#endif
++#ifndef AVRULE_MEMBER
++#define AVRULE_MEMBER SEPOL_AVRULE_MEMBER
++#endif
++#ifndef AVRULE_CHANGE
++#define AVRULE_CHANGE SEPOL_AVRULE_CHANGE
++#endif
++#ifndef AVRULE_TYPE
++#define AVRULE_TYPE SEPOL_AVRULE_TYPE
++#endif
++#ifndef AVRULE_XPERMS_ALLOWED
++#define AVRULE_XPERMS_ALLOWED SEPOL_AVRULE_XPERMS_ALLOWED
++#endif
++#ifndef AVRULE_XPERMS_AUDITALLOW
++#define AVRULE_XPERMS_AUDITALLOW SEPOL_AVRULE_XPERMS_AUDITALLOW
++#endif
++#ifndef AVRULE_XPERMS_DONTAUDIT
++#define AVRULE_XPERMS_DONTAUDIT SEPOL_AVRULE_XPERMS_DONTAUDIT
++#endif
++#ifndef AVRULE_XPERMS_NEVERALLOW
++#define AVRULE_XPERMS_NEVERALLOW SEPOL_AVRULE_XPERMS_NEVERALLOW
++#endif
++#ifndef AVRULE_XPERMS
++#define AVRULE_XPERMS SEPOL_AVRULE_XPERMS
++#endif
++#ifndef AVRULE_XPERMS_IOCTLFUNCTION
++#define AVRULE_XPERMS_IOCTLFUNCTION SEPOL_AVRULE_XPERMS_IOCTLFUNCTION
++#endif
++#ifndef AVRULE_XPERMS_IOCTLDRIVER
++#define AVRULE_XPERMS_IOCTLDRIVER SEPOL_AVRULE_XPERMS_IOCTLDRIVER
++#endif
++#ifndef AVRULE_XPERMS_NLMSG
++#define AVRULE_XPERMS_NLMSG SEPOL_AVRULE_XPERMS_NLMSG
++#endif
 +
-+DEFINE_VALUE_TO_NAME(sepol_class_value_to_name, "class", p_classes,
-+		     p_class_val_to_name)
++#ifndef RULE_SELF
++#define RULE_SELF SEPOL_RULE_SELF
++#endif
++#ifndef RULE_NOTSELF
++#define RULE_NOTSELF SEPOL_RULE_NOTSELF
++#endif
 +
-+int sepol_class_query_by_value(sepol_handle_t *handle,
-+			       const sepol_policydb_t *p, uint32_t value,
-+			       sepol_class_t **response)
-+{
-+	if (!response)
-+		return STATUS_ERR;
-+	if (!p) {
-+		*response = NULL;
-+		return STATUS_ERR;
-+	}
++#ifndef SYM_COMMONS
++#define SYM_COMMONS SEPOL_SYM_COMMONS
++#endif
++#ifndef SYM_CLASSES
++#define SYM_CLASSES SEPOL_SYM_CLASSES
++#endif
++#ifndef SYM_ROLES
++#define SYM_ROLES SEPOL_SYM_ROLES
++#endif
++#ifndef SYM_TYPES
++#define SYM_TYPES SEPOL_SYM_TYPES
++#endif
++#ifndef SYM_USERS
++#define SYM_USERS SEPOL_SYM_USERS
++#endif
++#ifndef SYM_BOOLS
++#define SYM_BOOLS SEPOL_SYM_BOOLS
++#endif
++#ifndef SYM_LEVELS
++#define SYM_LEVELS SEPOL_SYM_LEVELS
++#endif
++#ifndef SYM_CATS
++#define SYM_CATS SEPOL_SYM_CATS
++#endif
++/*
++ * SYM_NUM is NOT #ifndef-guarded, for the same reason as
++ * EXTENDED_PERMS_LEN below: it sizes symtab[], sym_val_to_name[] and
++ * scope[] inside policydb_t and avrule_decl_t, so it is part of this
++ * header's ABI rather than a semantic constant. policydb_t is not only
++ * reached through an opaque pointer - checkpolicy and the dispol/dismod
++ * tools instantiate it by value and pass its address into libsepol - so
++ * letting a caller's pre-existing definition win would give that
++ * translation unit a differently sized struct than the library was built
++ * with, and every libsepol access past the caller's shorter array would
++ * run off the end with no diagnostic. See EXTENDED_PERMS_LEN below for
++ * why this needs an explicit #error rather than just an unguarded
++ * #define.
++ */
++#if defined(SYM_NUM) && (SYM_NUM != SEPOL_SYM_NUM)
++#error "SYM_NUM already defined with a conflicting value; it sizes policydb_t and must match libsepol"
++#endif
++#undef SYM_NUM
++#define SYM_NUM SEPOL_SYM_NUM
 +
-+	/* See "Unindexed policydbs" in private.h. */
-+	if (!POLICYDB_SYM_INDEXED(&p->p, p_classes, class_val_to_struct) ||
-+	    value < 1 || value > p->p.p_classes.nprim) {
-+		*response = NULL;
-+		return STATUS_SUCCESS;
-+	}
++#ifndef OCON_ISID
++#define OCON_ISID SEPOL_OCON_ISID
++#endif
++#ifndef OCON_FS
++#define OCON_FS SEPOL_OCON_FS
++#endif
++#ifndef OCON_PORT
++#define OCON_PORT SEPOL_OCON_PORT
++#endif
++#ifndef OCON_NETIF
++#define OCON_NETIF SEPOL_OCON_NETIF
++#endif
++#ifndef OCON_NODE
++#define OCON_NODE SEPOL_OCON_NODE
++#endif
++#ifndef OCON_FSUSE
++#define OCON_FSUSE SEPOL_OCON_FSUSE
++#endif
++#ifndef OCON_NODE6
++#define OCON_NODE6 SEPOL_OCON_NODE6
++#endif
++#ifndef OCON_IBPKEY
++#define OCON_IBPKEY SEPOL_OCON_IBPKEY
++#endif
++#ifndef OCON_IBENDPORT
++#define OCON_IBENDPORT SEPOL_OCON_IBENDPORT
++#endif
++#ifndef OCON_XEN_ISID
++#define OCON_XEN_ISID SEPOL_OCON_XEN_ISID
++#endif
++#ifndef OCON_XEN_PIRQ
++#define OCON_XEN_PIRQ SEPOL_OCON_XEN_PIRQ
++#endif
++#ifndef OCON_XEN_IOPORT
++#define OCON_XEN_IOPORT SEPOL_OCON_XEN_IOPORT
++#endif
++#ifndef OCON_XEN_IOMEM
++#define OCON_XEN_IOMEM SEPOL_OCON_XEN_IOMEM
++#endif
++#ifndef OCON_XEN_PCIDEVICE
++#define OCON_XEN_PCIDEVICE SEPOL_OCON_XEN_PCIDEVICE
++#endif
++#ifndef OCON_XEN_DEVICETREE
++#define OCON_XEN_DEVICETREE SEPOL_OCON_XEN_DEVICETREE
++#endif
++/* Guarded by #error rather than #ifndef for the same ABI reason as
++ * SYM_NUM: it sizes policydb_t.ocontexts[]. */
++#if defined(OCON_NUM) && (OCON_NUM != SEPOL_OCON_NUM)
++#error "OCON_NUM already defined with a conflicting value; it sizes policydb_t and must match libsepol"
++#endif
++#undef OCON_NUM
++#define OCON_NUM SEPOL_OCON_NUM
+ 
+ typedef struct av_extended_perms {
+-#define AVRULE_XPERMS_IOCTLFUNCTION 0x01
+-#define AVRULE_XPERMS_IOCTLDRIVER 0x02
+-#define AVRULE_XPERMS_NLMSG 0x03
+ 	uint8_t specified;
+ 	uint8_t driver;
+ 	/* 256 bits of permissions */
+@@ -268,30 +462,8 @@ typedef struct av_extended_perms {
+ } av_extended_perms_t;
+ 
+ typedef struct avrule {
+-/* these typedefs are almost exactly the same as those in avtab.h - they are
+- * here because of the need to include neverallow and dontaudit messages */
+-#define AVRULE_ALLOWED AVTAB_ALLOWED
+-#define AVRULE_AUDITALLOW AVTAB_AUDITALLOW
+-#define AVRULE_AUDITDENY AVTAB_AUDITDENY
+-#define AVRULE_DONTAUDIT 0x0008
+-#define AVRULE_NEVERALLOW AVTAB_NEVERALLOW
+-#define AVRULE_AV                                                \
+-	(AVRULE_ALLOWED | AVRULE_AUDITALLOW | AVRULE_AUDITDENY | \
+-	 AVRULE_DONTAUDIT | AVRULE_NEVERALLOW)
+-#define AVRULE_TRANSITION AVTAB_TRANSITION
+-#define AVRULE_MEMBER AVTAB_MEMBER
+-#define AVRULE_CHANGE AVTAB_CHANGE
+-#define AVRULE_TYPE (AVRULE_TRANSITION | AVRULE_MEMBER | AVRULE_CHANGE)
+-#define AVRULE_XPERMS_ALLOWED AVTAB_XPERMS_ALLOWED
+-#define AVRULE_XPERMS_AUDITALLOW AVTAB_XPERMS_AUDITALLOW
+-#define AVRULE_XPERMS_DONTAUDIT AVTAB_XPERMS_DONTAUDIT
+-#define AVRULE_XPERMS_NEVERALLOW AVTAB_XPERMS_NEVERALLOW
+-#define AVRULE_XPERMS                                       \
+-	(AVRULE_XPERMS_ALLOWED | AVRULE_XPERMS_AUDITALLOW | \
+-	 AVRULE_XPERMS_DONTAUDIT | AVRULE_XPERMS_NEVERALLOW)
++	/* specified: AVRULE_* (same bits as AVTAB_*); flags: RULE_* */
+ 	uint32_t specified;
+-#define RULE_SELF (1U << 0)
+-#define RULE_NOTSELF (1U << 1)
+ 	uint32_t flags;
+ 	type_set_t stypes;
+ 	type_set_t ttypes;
+@@ -395,39 +567,6 @@ typedef struct genfs {
+ 	struct genfs *next;
+ } genfs_t;
+ 
+-/* symbol table array indices */
+-#define SYM_COMMONS 0
+-#define SYM_CLASSES 1
+-#define SYM_ROLES 2
+-#define SYM_TYPES 3
+-#define SYM_USERS 4
+-#define SYM_BOOLS 5
+-#define SYM_LEVELS 6
+-#define SYM_CATS 7
+-#define SYM_NUM 8
+-
+-/* object context array indices */
+-#define OCON_ISID 0 /* initial SIDs */
+-#define OCON_FS 1 /* unlabeled file systems */
+-#define OCON_PORT 2 /* TCP and UDP port numbers */
+-#define OCON_NETIF 3 /* network interfaces */
+-#define OCON_NODE 4 /* nodes */
+-#define OCON_FSUSE 5 /* fs_use */
+-#define OCON_NODE6 6 /* IPv6 nodes */
+-#define OCON_IBPKEY 7 /* Infiniband PKEY */
+-#define OCON_IBENDPORT 8 /* Infiniband End Port */
+-
+-/* object context array indices for Xen */
+-#define OCON_XEN_ISID 0 /* initial SIDs */
+-#define OCON_XEN_PIRQ 1 /* physical irqs */
+-#define OCON_XEN_IOPORT 2 /* io ports */
+-#define OCON_XEN_IOMEM 3 /* io memory */
+-#define OCON_XEN_PCIDEVICE 4 /* pci devices */
+-#define OCON_XEN_DEVICETREE 5 /* device tree node */
+-
+-/* OCON_NUM needs to be the largest index in any platform's ocontext array */
+-#define OCON_NUM 9
+-
+ /* section: module information */
+ 
+ /* scope_index_t holds all of the symbols that are in scope in a
+@@ -623,7 +762,7 @@ typedef struct policydb {
+ 	sepol_access_vector_t process_trans;
+ 	sepol_access_vector_t process_trans_dyntrans;
+ 
+-	/* avrules whose line markes will be printed. Defaults to neverallow and
++	/* avrules whose line markers will be printed. Defaults to neverallow and
+ 	   neverallowxperm */
+ 	uint32_t line_marker_avrules;
+ 
+diff --git a/libsepol/include/sepol/policydb/services.h b/libsepol/include/sepol/policydb/services.h
+index 4534c183..0320d770 100644
+--- a/libsepol/include/sepol/policydb/services.h
++++ b/libsepol/include/sepol/policydb/services.h
+@@ -12,6 +12,9 @@
+  * Security server interface.
+  */
+ 
++#include <sepol/constants.h>
++#include <sepol/context_record.h>
++#include <sepol/handle.h>
+ #include <sepol/policydb/flask_types.h>
+ #include <sepol/policydb/policydb.h>
+ #include <stddef.h>
+@@ -146,6 +149,16 @@ extern int sepol_sid_to_context(sepol_security_id_t sid, /* IN */
+ 				sepol_security_context_t *scontext, /* OUT */
+ 				size_t *scontext_len); /* OUT */
+ 
++/*
++ * Allocate and return a new sepol_context_t with the context associated
++ * with `sid'. The caller owns *record and must free it with
++ * sepol_context_free().
++ * Requires an active policydb and sidtab (see sepol_set_policydb / sepol_set_sidtab).
++ */
++extern int sepol_sid_to_context_record(sepol_handle_t *handle,
++				       sepol_security_id_t sid,
++				       sepol_context_t **record);
 +
-+	class_datum_t *class_datum = p->p.class_val_to_struct[value - 1];
-+	if (!class_datum) {
-+		*response = NULL;
-+		return STATUS_SUCCESS;
-+	}
-+
-+	return class_datum_to_record(handle, &p->p, class_datum, NULL,
-+				     response);
-+}
-+
-+struct perm_search {
-+	uint32_t val;
-+	const char *name;
-+};
-+
-+static int match_perm_value(hashtab_key_t key, hashtab_datum_t datum,
-+			    void *data)
-+{
-+	struct perm_search *s = data;
-+	perm_datum_t *perm = (perm_datum_t *)datum;
-+	if (perm->s.value == s->val) {
-+		s->name = key;
-+		return 1;
-+	}
-+	return 0;
-+}
-+
-+int sepol_class_perm_value_to_name(sepol_handle_t *handle,
-+				   const sepol_policydb_t *p,
-+				   uint32_t class_value, uint32_t perm_value,
-+				   const char **name)
-+{
-+	if (!name)
-+		return STATUS_ERR;
-+	if (!p) {
-+		ERR(handle,
-+		    "invalid argument to sepol_class_perm_value_to_name");
-+		*name = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	if (class_value < 1 || class_value > p->p.p_classes.nprim) {
-+		ERR(handle, "invalid class value %u", class_value);
-+		*name = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	/* See "Unindexed policydbs" in private.h. */
-+	if (POLICYDB_SYM_UNINDEXED(&p->p, p_classes, class_val_to_struct)) {
-+		ERR(handle, "policy class index is not built");
-+		*name = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	const class_datum_t *cladatum =
-+		p->p.class_val_to_struct[class_value - 1];
-+	if (!cladatum) {
-+		ERR(handle, "no class datum for value %u", class_value);
-+		*name = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	struct perm_search s = { .val = perm_value, .name = NULL };
-+	int rc = hashtab_map(cladatum->permissions.table, match_perm_value, &s);
-+	if (!rc && cladatum->comdatum)
-+		rc = hashtab_map(cladatum->comdatum->permissions.table,
-+				 match_perm_value, &s);
-+
-+	*name = (rc == 1) ? s.name : NULL;
-+	return STATUS_SUCCESS;
-+}
-+
-+/* Return the number of classes */
-+int sepol_class_count(sepol_handle_t *handle __attribute__((unused)),
-+		      const sepol_policydb_t *p, unsigned int *response)
-+{
-+	if (!p || !response)
-+		return STATUS_ERR;
-+
-+	/* Must agree with sepol_class_iter_*(); see "Unindexed policydbs". */
-+	if (!POLICYDB_SYM_INDEXED(&p->p, p_classes, p_class_val_to_name) ||
-+	    !p->p.p_classes.table) {
-+		*response = 0;
-+		return STATUS_SUCCESS;
-+	}
-+
-+	*response = p->p.p_classes.table->nel;
-+	return STATUS_SUCCESS;
-+}
-+
-+/* Check if the specified class exists */
-+int sepol_class_exists(sepol_handle_t *handle __attribute__((unused)),
-+		       const sepol_policydb_t *policydb,
-+		       const sepol_class_key_t *key, int *response)
-+{
-+	if (!policydb || !response)
-+		return STATUS_ERR;
-+
-+	const char *name;
-+	sepol_class_key_unpack(key, &name);
-+
-+	/* See "Unindexed policydbs" in private.h. */
-+	if (POLICYDB_SYM_UNINDEXED(&policydb->p, p_classes,
-+				   p_class_val_to_name)) {
-+		*response = 0;
-+		return STATUS_SUCCESS;
-+	}
-+
-+	*response = name &&
-+		    hashtab_search(policydb->p.p_classes.table, name) != NULL;
-+
-+	return STATUS_SUCCESS;
-+}
-+
-+/* Query a class - returns the class or NULL if not found */
-+int sepol_class_query(sepol_handle_t *handle, const sepol_policydb_t *p,
-+		      const sepol_class_key_t *key, sepol_class_t **response)
-+{
-+	if (!response)
-+		return STATUS_ERR;
-+	if (!p) {
-+		*response = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	const char *name;
-+	sepol_class_key_unpack(key, &name);
-+
-+	if (!name) {
-+		*response = NULL;
-+		return STATUS_SUCCESS;
-+	}
-+
-+	/* See "Unindexed policydbs" in private.h. */
-+	if (POLICYDB_SYM_UNINDEXED(&p->p, p_classes, p_class_val_to_name)) {
-+		*response = NULL;
-+		return STATUS_SUCCESS;
-+	}
-+
-+	class_datum_t *class_datum = hashtab_search(p->p.p_classes.table, name);
-+	if (!class_datum) {
-+		*response = NULL;
-+		return STATUS_SUCCESS;
-+	}
-+
-+	return class_datum_to_record(handle, &p->p, class_datum, name,
-+				     response);
-+}
-+
-+/* Iterators */
-+int sepol_class_iter_create(sepol_handle_t *handle, const sepol_policydb_t *p,
-+			    sepol_class_iter_t **iter)
-+{
-+	if (!iter)
-+		return STATUS_ERR;
-+	if (!p) {
-+		ERR(handle, "invalid argument to sepol_class_iter_create");
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
-+	sepol_class_iter_t *new = malloc(sizeof(sepol_class_iter_t));
-+	if (!new) {
-+		ERR(handle, "out of memory");
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
-+	new->p = p;
-+	/*
-+	 * Building a class record needs the user/role/type name indexes for
-+	 * its constraint expressions, so an unindexed policydb yields an
-+	 * empty iterator rather than records it cannot complete.
-+	 * hashtab_iter_init(NULL, ...) produces exactly that. See
-+	 * "Unindexed policydbs" in private.h.
-+	 */
-+	if (POLICYDB_SYM_INDEXED(&p->p, p_classes, p_class_val_to_name)) {
-+		hashtab_iter_init(p->p.p_classes.table, &new->hashtab_iter);
-+		new->count = p->p.p_classes.table ? p->p.p_classes.table->nel :
-+						    0;
-+	} else {
-+		hashtab_iter_init(NULL, &new->hashtab_iter);
-+		new->count = 0;
-+	}
-+	*iter = new;
-+
-+	return STATUS_SUCCESS;
-+}
-+
-+void sepol_class_iter_destroy(sepol_class_iter_t *iter)
-+{
-+	free(iter);
-+}
-+
-+size_t sepol_class_iter_get_count(const sepol_class_iter_t *iter)
-+{
-+	if (!iter)
-+		return 0;
-+	return iter->count;
-+}
-+
-+int sepol_class_iter_next(sepol_handle_t *handle, sepol_class_iter_t *iter,
-+			  sepol_class_t **item, int *has_next)
-+{
-+	char *key;
-+	class_datum_t *datum;
-+	int status;
-+
-+	if (!item || !has_next)
-+		return STATUS_ERR;
-+	*has_next = 0;
-+	if (!iter) {
-+		*item = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	hashtab_iter_next(&iter->hashtab_iter, &key, (hashtab_datum_t *)&datum);
-+	if (!key) {
-+		*item = NULL;
-+		return STATUS_SUCCESS;
-+	}
-+
-+	status = class_datum_to_record(handle, &iter->p->p, datum, key, item);
-+	if (status)
-+		return status;
-+
-+	*has_next = 1;
-+	return STATUS_SUCCESS;
-+}
-diff --git a/libsepol/tests/test-iter-classes.c b/libsepol/tests/test-iter-classes.c
-new file mode 100644
-index 00000000..41dc523e
---- /dev/null
-+++ b/libsepol/tests/test-iter-classes.c
-@@ -0,0 +1,373 @@
-+#include "test-iter-classes.h"
-+
-+#include <CUnit/CUnit.h>
-+#include <stdbool.h>
-+#include <stdlib.h>
-+#include <string.h>
-+
+ /*
+  * Return a SID associated with the security context that
+  * has the string representation specified by `scontext'.
+@@ -221,11 +234,21 @@ extern int sepol_node_sid(uint16_t domain, void *addr, size_t addrlen,
+  * the specified filesystem type, and optionally return a SID
+  * for the filesystem object.  
+  */
+-#define SECURITY_FS_USE_XATTR 1 /* use xattr */
+-#define SECURITY_FS_USE_TRANS 2 /* use transition SIDs, e.g. devpts/tmpfs */
+-#define SECURITY_FS_USE_TASK 3 /* use task SIDs, e.g. pipefs/sockfs */
+-#define SECURITY_FS_USE_GENFS 4 /* use the genfs support */
+-#define SECURITY_FS_USE_NONE 5 /* no labeling support */
++#ifndef SECURITY_FS_USE_XATTR
++#define SECURITY_FS_USE_XATTR SEPOL_SECURITY_FS_USE_XATTR
++#endif
++#ifndef SECURITY_FS_USE_TRANS
++#define SECURITY_FS_USE_TRANS SEPOL_SECURITY_FS_USE_TRANS
++#endif
++#ifndef SECURITY_FS_USE_TASK
++#define SECURITY_FS_USE_TASK SEPOL_SECURITY_FS_USE_TASK
++#endif
++#ifndef SECURITY_FS_USE_GENFS
++#define SECURITY_FS_USE_GENFS SEPOL_SECURITY_FS_USE_GENFS
++#endif
++#ifndef SECURITY_FS_USE_NONE
++#define SECURITY_FS_USE_NONE SEPOL_SECURITY_FS_USE_NONE
++#endif
+ extern int sepol_fs_use(const char *fstype, /* IN */
+ 			unsigned int *behavior, /* OUT */
+ 			sepol_security_id_t *sid); /* OUT  */
+diff --git a/libsepol/src/policydb_public.c b/libsepol/src/policydb_public.c
+index e45e1a70..d203cb70 100644
+--- a/libsepol/src/policydb_public.c
++++ b/libsepol/src/policydb_public.c
+@@ -1,6 +1,7 @@
+ #include <stdlib.h>
+ 
+ #include "debug.h"
 +#include <sepol/policydb.h>
-+#include <sepol/class_record.h>
-+#include <sepol/classes.h>
-+#include <sepol/policydb/constraint.h>
-+#include <sepol/policydb/hashtab.h>
-+#include <sepol/policydb/policydb.h>
-+#include <sepol/policydb/symtab.h>
-+
-+#include "helpers.h"
-+
-+extern sepol_handle_t *handle;
-+extern sepol_policydb_t *empty_policy;
-+extern sepol_policydb_t *iter_policy;
-+extern int mls;
-+
-+/*
-+ * CLASS1's constraints, from policies/test-iter/iter.conf:
-+ *
-+ *   constrain CLASS1 { PERM1 } ( t1 == { TYPE1 } );
-+ *   constrain CLASS1 { PERM1 } ( ( r1 == ROLE1 ) or ( u2 == USER1 ) );
-+ *   mlsconstrain CLASS1 { PERM1 } ( h1 dom h2 );   -- MLS builds only
-+ *
-+ * The middle constraint's expression is a boolean combination (`or`),
-+ * which is represented as multiple constraint_expr nodes in an
-+ * unspecified (postfix) order, so it is not practical to assert its
-+ * exact expression list here. Instead, verify_class1_constraints()
-+ * below checks the one property shared by every CLASS1 constraint
-+ * (permissions == {PERM1}) plus the exact expression contents of the
-+ * single unambiguous, single-expression constraint (`t1 == TYPE1`).
-+ */
-+
-+struct expected_class {
-+	int seen;
-+
-+	const char *name;
-+	const char *common;
-+	uint32_t nperms;
-+	const char *perms[32];
-+	char default_user;
-+	char default_role;
-+	char default_type;
-+	char default_range;
-+};
-+
-+struct expected_class expected_classes[] = {
-+	{ 0, "CLASS1", "COMMON1", 2, { "PERM1", "ioctl" }, 0, 0, 0, 0 },
-+	{ 0, "CLASS01", NULL, 1, { "PERM01" }, 0, 0, 0, 0 },
-+	{ 0, "CLASS02", NULL, 1, { "PERM02" }, 0, 0, 0, 0 },
-+	{ 0, "CLASS03", NULL, 1, { "PERM03" }, 0, 0, 0, 0 },
-+	{ 0, "CLASS04", NULL, 1, { "PERM04" }, 0, 0, 0, 0 },
-+	{ 0, "CLASS05", NULL, 1, { "PERM05" }, 0, 0, 0, 0 },
-+	{ 0, "CLASS06", NULL, 1, { "PERM06" }, 0, 0, 0, 0 },
-+	{ 0, NULL, NULL, 0, { NULL }, 0, 0, 0, 0 },
-+};
-+
-+/*
-+ * iter.conf declares exactly one validatetrans, on CLASS1:
-+ *   validatetrans CLASS1 (t1 == TYPE1);
-+ * This is the only thing that exercises the validatetrans branch of
-+ * class_datum_to_record(), which is otherwise distinct code from the
-+ * constraint branch above it.
-+ */
-+static void verify_class1_validatetrans(const sepol_constraint_t **vt,
-+					uint32_t nvt)
-+{
-+	CU_ASSERT_EQUAL(nvt, 1u);
-+	if (nvt != 1)
-+		return;
-+
-+	/* A validatetrans carries no permission list, unlike a constrain. */
-+	const char **perms = NULL;
-+	uint32_t nperms = 0;
-+	/* Non-fatal throughout: the caller's class iterator is still live. */
-+	int rc = sepol_constraint_get_perms(handle, vt[0], &perms, &nperms);
-+	CU_ASSERT_EQUAL(rc, 0);
-+	if (rc)
-+		return;
-+	CU_ASSERT_EQUAL(nperms, 0);
-+	free(perms);
-+
-+	const sepol_constraint_expr_t **exprs = NULL;
-+	uint32_t nexprs = 0;
-+	rc = sepol_constraint_get_exprs(handle, vt[0], &exprs, &nexprs);
-+	CU_ASSERT_EQUAL(rc, 0);
-+	if (rc)
-+		return;
-+	CU_ASSERT_EQUAL(nexprs, 1u);
-+	if (nexprs != 1) {
-+		free(exprs);
-+		return;
-+	}
-+
-+	const char **names = NULL;
-+	uint32_t nnames = 0;
-+	rc = sepol_constraint_expr_get_names(handle, exprs[0], &names, &nnames);
-+	CU_ASSERT_EQUAL(rc, 0);
-+	if (!rc) {
-+		CU_ASSERT_EQUAL(nnames, 1u);
-+		if (nnames == 1)
-+			CU_ASSERT_STRING_EQUAL(names[0], "TYPE1");
-+		free(names);
-+	}
-+	free(exprs);
-+}
-+
-+static void verify_class1_constraints(const sepol_constraint_t **constraints,
-+				      uint32_t nconstraints)
-+{
-+	int found_type_names_constraint = 0;
-+	int found_role_names_constraint = 0;
-+	int found_user_names_constraint = 0;
-+
-+	/* Two plain `constrain` statements always apply; the `mlsconstrain`
-+	 * only applies to MLS builds. */
-+	CU_ASSERT_EQUAL(nconstraints, mls ? 3u : 2u);
-+
-+	for (uint32_t i = 0; i < nconstraints; i++) {
-+		const char **perms = NULL;
-+		uint32_t nperms = 0;
-+		/*
-+		 * Non-fatal throughout: the caller still owns the live
-+		 * class iterator and the current item, so a longjmp from
-+		 * here would skip their cleanup (see seen() below).
-+		 */
-+		int rc = sepol_constraint_get_perms(handle, constraints[i],
-+						    &perms, &nperms);
-+		CU_ASSERT_EQUAL(rc, 0);
-+		if (rc)
-+			return;
-+		CU_ASSERT_EQUAL(nperms, 1);
-+		if (nperms == 1)
-+			CU_ASSERT_STRING_EQUAL(perms[0], "PERM1");
-+		free(perms);
-+
-+		const sepol_constraint_expr_t **exprs = NULL;
-+		uint32_t nexprs = 0;
-+		rc = sepol_constraint_get_exprs(handle, constraints[i], &exprs,
-+						&nexprs);
-+		CU_ASSERT_EQUAL(rc, 0);
-+		if (rc)
-+			return;
-+
-+		if (nexprs == 1 &&
-+		    sepol_constraint_expr_get_type(exprs[0]) ==
-+			    SEPOL_CEXPR_TYPE_NAMES &&
-+		    sepol_constraint_expr_get_op(exprs[0]) ==
-+			    SEPOL_CEXPR_OP_EQ &&
-+		    sepol_constraint_expr_has_attr(exprs[0],
-+						   SEPOL_CEXPR_ATTR_TYPE)) {
-+			const char **names = NULL;
-+			uint32_t nnames = 0;
-+			rc = sepol_constraint_expr_get_names(handle, exprs[0],
-+							     &names, &nnames);
-+			CU_ASSERT_EQUAL(rc, 0);
-+			if (rc) {
-+				free(exprs);
-+				return;
-+			}
-+			if (nnames == 1 && names[0] &&
-+			    !strcmp(names[0], "TYPE1"))
-+				found_type_names_constraint = 1;
-+			free(names);
-+		}
-+
-+		/*
-+		 * constraint_expr_datum_to_record() resolves CEXPR_NAMES
-+		 * through a different val_to_name array per attribute
-+		 * (p_user_val_to_name / p_role_val_to_name /
-+		 * p_type_val_to_name). Checking only the TYPE branch above
-+		 * would leave a swapped USER/ROLE array undetected, so scan
-+		 * for the role and user expressions of the second CLASS1
-+		 * constraint -- `(r1 == ROLE1) or (u2 == USER1)` -- and
-+		 * content-check them too. Done by scanning rather than by
-+		 * index because expression order within a constraint is not
-+		 * part of the API contract.
-+		 */
-+		for (uint32_t j = 0; j < nexprs; j++) {
-+			if (sepol_constraint_expr_get_type(exprs[j]) !=
-+			    SEPOL_CEXPR_TYPE_NAMES)
-+				continue;
-+
-+			int is_role = sepol_constraint_expr_has_attr(
-+				exprs[j], SEPOL_CEXPR_ATTR_ROLE);
-+			int is_user = sepol_constraint_expr_has_attr(
-+				exprs[j], SEPOL_CEXPR_ATTR_USER);
-+			if (!is_role && !is_user)
-+				continue;
-+
-+			const char **names = NULL;
-+			uint32_t nnames = 0;
-+			rc = sepol_constraint_expr_get_names(handle, exprs[j],
-+							     &names, &nnames);
-+			CU_ASSERT_EQUAL(rc, 0);
-+			if (rc)
-+				continue;
-+			if (nnames == 1 && names[0]) {
-+				if (is_role && !strcmp(names[0], "ROLE1"))
-+					found_role_names_constraint = 1;
-+				if (is_user && !strcmp(names[0], "USER1"))
-+					found_user_names_constraint = 1;
-+			}
-+			free(names);
-+		}
-+		free(exprs);
-+	}
-+
-+	CU_ASSERT_TRUE(found_type_names_constraint);
-+	CU_ASSERT_TRUE(found_role_names_constraint);
-+	CU_ASSERT_TRUE(found_user_names_constraint);
-+}
-+
-+static void unseen(void)
-+{
-+	for (struct expected_class *e = expected_classes; e->name; e++) {
-+		e->seen = 0;
-+	}
-+}
-+
-+static void seen(const sepol_class_t *item)
-+{
-+	const char *actual_name = sepol_class_get_name(item);
-+	const char *actual_common = sepol_class_get_common(item);
-+	uint32_t nactual_perms;
-+	const char **actual_perms;
-+	/*
-+	 * Deliberately non-fatal, for the same reason as seen() in
-+	 * test-iter-types.c: this runs inside the walk loop of
-+	 * test_iter_classes_non_empty(), which still owns the live
-+	 * iterator and the current item, so a CU_ASSERT_*_FATAL here would
-+	 * longjmp past sepol_class_free(item) and
-+	 * sepol_class_iter_destroy().
-+	 */
-+	int rc = sepol_class_get_perms(handle, item, &actual_perms,
-+				       &nactual_perms);
-+	CU_ASSERT_EQUAL(rc, 0);
-+	if (rc)
-+		return;
-+	uint32_t nactual_constraints;
-+	const sepol_constraint_t **actual_constraints;
-+	rc = sepol_class_get_constraints(handle, item, &actual_constraints,
-+					 &nactual_constraints);
-+	CU_ASSERT_EQUAL(rc, 0);
-+	if (rc) {
-+		free(actual_perms);
-+		return;
-+	}
-+	uint32_t nactual_vt;
-+	const sepol_constraint_t **actual_vt;
-+	rc = sepol_class_get_validatetrans(handle, item, &actual_vt,
-+					   &nactual_vt);
-+	CU_ASSERT_EQUAL(rc, 0);
-+	if (rc) {
-+		free(actual_perms);
-+		free(actual_constraints);
-+		return;
-+	}
-+	char actual_default_user = sepol_class_get_default_user(item);
-+	char actual_default_role = sepol_class_get_default_role(item);
-+	char actual_default_type = sepol_class_get_default_type(item);
-+	char actual_default_range = sepol_class_get_default_range(item);
-+
-+	struct expected_class *e;
-+	for (e = expected_classes; e->name; e++) {
-+		if (strcmp(actual_name, e->name) == 0)
-+			break;
-+	}
-+	CU_ASSERT_PTR_NOT_NULL(e->name);
-+	if (!e->name) {
-+		free(actual_perms);
-+		free(actual_constraints);
-+		free(actual_vt);
-+		return;
-+	}
-+	e->seen = 1;
-+
-+	if (e->common) {
-+		CU_ASSERT_STRING_EQUAL(actual_common, e->common);
-+	} else {
-+		CU_ASSERT_PTR_NULL(actual_common);
-+	}
-+
-+	CU_ASSERT_EQUAL(nactual_perms, e->nperms);
-+	/* qsort()'s base is declared nonnull; skip the call entirely for
-+	 * an empty (possibly NULL) array rather than relying on nmemb==0
-+	 * making the NULL harmless. */
-+	if (nactual_perms > 0)
-+		qsort(actual_perms, nactual_perms, sizeof(char *), qstrcmp);
-+	for (size_t i = 0; i < nactual_perms && i < e->nperms; i++) {
-+		CU_ASSERT_STRING_EQUAL(actual_perms[i], e->perms[i]);
-+	}
-+
-+	if (strcmp(e->name, "CLASS1") == 0) {
-+		verify_class1_constraints(actual_constraints,
-+					  nactual_constraints);
-+		verify_class1_validatetrans(actual_vt, nactual_vt);
-+	} else {
-+		CU_ASSERT_EQUAL(nactual_constraints, 0);
-+		CU_ASSERT_EQUAL(nactual_vt, 0);
-+	}
-+
-+	CU_ASSERT_EQUAL(actual_default_user, e->default_user);
-+	CU_ASSERT_EQUAL(actual_default_role, e->default_role);
-+	CU_ASSERT_EQUAL(actual_default_type, e->default_type);
-+	CU_ASSERT_EQUAL(actual_default_range, e->default_range);
-+
-+	free(actual_perms);
-+	free(actual_constraints);
-+	free(actual_vt);
-+}
-+
-+void test_iter_classes_empty(void)
-+{
-+	sepol_class_iter_t *class_iter;
-+	CU_ASSERT_EQUAL_FATAL(
-+		sepol_class_iter_create(handle, empty_policy, &class_iter), 0);
-+
-+	sepol_class_t *item;
-+	int has_next;
-+	CU_ASSERT_EQUAL(
-+		sepol_class_iter_next(handle, class_iter, &item, &has_next), 0);
-+	CU_ASSERT_PTR_NULL(item);
-+	CU_ASSERT_EQUAL(has_next, 0);
-+	CU_ASSERT_EQUAL(
-+		sepol_class_iter_next(handle, class_iter, &item, &has_next), 0);
-+	CU_ASSERT_PTR_NULL(item);
-+	CU_ASSERT_EQUAL(has_next, 0);
-+
-+	sepol_class_iter_destroy(class_iter);
-+}
-+
-+void test_iter_classes_non_empty(void)
-+{
-+	unseen();
-+	sepol_class_t *item;
-+	int has_next;
-+	sepol_class_iter_t *class_iter;
-+	CU_ASSERT_EQUAL_FATAL(
-+		sepol_class_iter_create(handle, iter_policy, &class_iter), 0);
-+	CU_ASSERT_EQUAL(sepol_class_iter_get_count(NULL), 0);
-+	size_t expected = sepol_class_iter_get_count(class_iter);
-+	CU_ASSERT(expected > 0);
-+
-+	size_t walked = 0;
-+	while (1) {
-+		CU_ASSERT_EQUAL(sepol_class_iter_next(handle, class_iter, &item,
-+						      &has_next),
-+				0);
-+		if (!has_next)
-+			break;
-+		CU_ASSERT_PTR_NOT_NULL(item);
-+		walked++;
-+		seen(item);
-+		sepol_class_free(item);
-+	}
-+	CU_ASSERT_EQUAL(walked, expected);
-+	CU_ASSERT_EQUAL(
-+		sepol_class_iter_next(handle, class_iter, &item, &has_next), 0);
-+	CU_ASSERT_PTR_NULL(item);
-+	CU_ASSERT_EQUAL(has_next, 0);
-+
-+	for (struct expected_class *e = expected_classes; e->name; e++) {
-+		CU_ASSERT_TRUE(e->seen);
-+	}
-+
-+	sepol_class_iter_destroy(class_iter);
-+}
-diff --git a/libsepol/tests/test-iter-classes.h b/libsepol/tests/test-iter-classes.h
-new file mode 100644
-index 00000000..e85bab43
---- /dev/null
-+++ b/libsepol/tests/test-iter-classes.h
-@@ -0,0 +1,7 @@
-+#ifndef TEST_ITER_CLASSES_H
-+#define TEST_ITER_CLASSES_H
-+
-+void test_iter_classes_empty(void);
-+void test_iter_classes_non_empty(void);
-+
-+#endif
-diff --git a/libsepol/tests/test-iter.c b/libsepol/tests/test-iter.c
-index 216c25fa..2095bfdf 100644
---- a/libsepol/tests/test-iter.c
-+++ b/libsepol/tests/test-iter.c
-@@ -13,6 +13,7 @@
- #include "test-iter-types.h"
- #include "test-iter-users.h"
- #include "test-iter-roles.h"
-+#include "test-iter-classes.h"
+ #include <sepol/policydb/policydb.h>
+ #include "policydb_internal.h"
  
- extern int mls;
- 
-@@ -118,5 +119,11 @@ int iter_add_tests(CU_pSuite suite)
- 	if (CU_add_test(suite, "iter_roles_non_empty",
- 			test_iter_roles_non_empty) == NULL)
- 		return CU_get_error();
-+	if (CU_add_test(suite, "iter_classes_empty", test_iter_classes_empty) ==
-+	    NULL)
-+		return CU_get_error();
-+	if (CU_add_test(suite, "iter_classes_non_empty",
-+			test_iter_classes_non_empty) == NULL)
-+		return CU_get_error();
+@@ -130,6 +131,11 @@ int sepol_policydb_set_vers(sepol_policydb_t *sp, unsigned int vers)
  	return 0;
+ }
+ 
++unsigned int sepol_policydb_get_vers(const sepol_policydb_t *sp)
++{
++	return sp ? sp->p.policyvers : 0;
++}
++
+ int sepol_policydb_set_handle_unknown(sepol_policydb_t *sp,
+ 				      unsigned int handle_unknown)
+ {
+@@ -148,6 +154,11 @@ int sepol_policydb_set_handle_unknown(sepol_policydb_t *sp,
+ 	return 0;
+ }
+ 
++unsigned int sepol_policydb_get_handle_unknown(const sepol_policydb_t *sp)
++{
++	return sp ? sp->p.handle_unknown : 0;
++}
++
+ int sepol_policydb_set_target_platform(sepol_policydb_t *sp,
+ 				       int target_platform)
+ {
+@@ -165,6 +176,11 @@ int sepol_policydb_set_target_platform(sepol_policydb_t *sp,
+ 	return 0;
+ }
+ 
++int sepol_policydb_get_target_platform(const sepol_policydb_t *sp)
++{
++	return sp ? sp->p.target_platform : SEPOL_TARGET_SELINUX;
++}
++
+ int sepol_policydb_optimize(sepol_policydb_t *p)
+ {
+ 	return policydb_optimize(&p->p);
+@@ -194,6 +210,8 @@ int sepol_policydb_to_image(sepol_handle_t *handle, sepol_policydb_t *p,
+ 
+ int sepol_policydb_mls_enabled(const sepol_policydb_t *p)
+ {
++	if (!p)
++		return 0;
+ 	return p->p.mls;
+ }
+ 
+@@ -204,6 +222,8 @@ int sepol_policydb_mls_enabled(const sepol_policydb_t *p)
+ #define PACKET_CLASS_NAME "packet"
+ int sepol_policydb_compat_net(const sepol_policydb_t *p)
+ {
++	if (!p)
++		return 0;
+ 	return (hashtab_search(p->p.p_classes.table, PACKET_CLASS_NAME) ==
+ 		NULL);
  }
 -- 
 2.56.1
