@@ -1,91 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.208.75
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797024466;
-	b=qheQRi+//V6OPtbapiSqzOGp8+sBKLsi1wj1LJhv6ze6BjwDn5rLPd7PvRl6kNxnWbed
-	 c0w0ihABro051yglzhfFsewoEyVKJ1Yf7FrYt4wz/a3MC0oGpPqSKaiaoxV5hfRS7Xu/v
-	 aBX07E43MHj0l8RHz1ohpdhmwZalhzgP/sidODBaAnFOASYQ14LVkURFP0bWe+icdOxyT
-	 J+llP+ExzlIDWWZo8Q8XFofmm/mImPdWMSv/bd3+epmdvPuI5cCsyXwpJbBx3t4k50iDS
-	 y7xv9ceNW6v/rMreip42KWbaVg+m86rEUYV2qJVGNjiWV7ppNIZivn0tH7H5IdLWUWg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797024466;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=m7mGeGBiyRd9DwrUr38kaS8KFyB0dzsCpiF6xR5iDF0=;
-	b=1XWbSjPe180jkh/Yx/PjfxVNyPpai9xTBhPKQwF7gtVKthIC5q4+9Xcs/nyANR8drrMr
-	 539z6h9e+swnkdVeB9zFCpav6HpHW2exlSYGLSLPOcVHbIGuupsDUh7+WY5x4nKZwnPnE
-	 pMl0MVz/jY5KjIjiUqkl9arLNmuRen6hPIiNSVPMUQ56MRW6AP4kq8I3Wjn+ldfL9aAlQ
-	 x1rdCxsvooygwCGcgWdd8GuQ0eHmfUN6uH5UH4ByIf7FOd8KZ0Z52Er9AyBJb4/B/hmqN
-	 tK+4cn5D6dWqiJh4pB5zN+TqaSPFkg4zafKeGIRQyPxmfAFlyTfbJGrLBuhu0L5Sdtg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=owlcyberdefense.com;
-	spf=pass smtp.mailfrom=owlcyberdefense.com;
-	dkim=pass header.d=owlcyberdefense.com header.i=@owlcyberdefense.com header.a=rsa-sha256 header.s=selector2 header.b=PI3eVXrN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.208.75
-Received: from USG02-BN3-obe.outbound.protection.office365.us (mail-bn3usg02on0075.outbound.protection.office365.us [23.103.208.75])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797027928;
+	b=5S1YOBxLPOzyzLJmvP4NlcdJF6G8m4tEW3KC70eTPXO8pvLDGC5KVprJv+9ljkZjQzUn
+	 pthmTFFgS0BpgbOTF+USOkhw3Uv1R2v5omngPPDQUHGOYFuaFj7Ckj3BlPcrOYfA/B+ur
+	 efZUiIutmak93J2JQNjFCGzqLLAhYriIiTUP0IYdndz6V8v7vXfw/bxjQQDE/pkaCj2oh
+	 XCBTG+QAhcstx9yzlK4FTkEtiVRv4MMPLR45DyaHA2rPkSkX0W6hfFmt7GK3DBHllnOrn
+	 PlSnrtjshNwgukE4VIEWHQcV8gKl2dvQtax0aCbmdyHvtckRtwt3F28I4QaIywOzMdg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797027928;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:Message-ID:From:
+	 To:Cc:Subject;
+	bh=GWcBCgFP6Z+R6tjpqHrwWqG30SP0GwOJKZP8svAKZkE=;
+	b=V7gpfQNv6udYzNDP1tUoXVtOdUHz2vb82YaG/uIKdkEGFvRQFqGejUnPEr+k0DDbLUIP
+	 ZrHcwaewdF4OQ2CkYPJg7tBpeWEzp32BMLYhWe7fpIgKT/C05bFOeWTJfFZLwh7jAywK8
+	 U3OUNSnLohO88M7/CoxM9xx+nSmnEP3gcZYJSmG7Vv9XBWrStIGDmsstEzvhOUX+hb5zg
+	 ddvWxIvAPwaEBT1KQlcSJyyGgQqrEh4KnSq7ZZZBaE3fRt075qnM6vjYQ6XBFrPguN/M7
+	 /TIC8D/4Eg8ryJ2eRdI6w0LssvHEM9TT0VrnUH0YzQMF9n+RsFQ5gg60dKqWIMhsK/Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=paul-moore.com;
+	spf=pass smtp.mailfrom=paul-moore.com;
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=bdk9Ffqq;
+	arc=none smtp.remote-ip=209.85.160.176
+Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2410606A329
-	for <selinux@vger.kernel.org>; Fri, 11 Dec 2026 21:27:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2410606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=owlcyberdefense.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=owlcyberdefense.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB814606A31D
+	for <selinux@vger.kernel.org>; Fri, 11 Dec 2026 22:25:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB814606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=owlcyberdefense.com header.i=@owlcyberdefense.com header.a=rsa-sha256 header.s=selector2 header.b=PI3eVXrN
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector5401; d=microsoft.com; cv=none;
- b=zwyQFw/fWkAx369RNKI97795K3mzs+nWLGePryGL0rxY2aJBbuRa+6IdeCmG0yBM5HSPrXwHml7AWqfdOYwLHNiNw+jm56LKn9lAZ5cPOF4oGV23OyTZVxRy0q7yp9Z9S7yPEvOxtQgrWu8/8QvrN1hi2/lc6S+yuj5jyB4Y8S6deAlMfO8N9MtjNxf2FaIajSNX2epDBiAq1ZVyJeVZOK9S8giaG3/25Obu2TAIVhZzx9daNfpXaUC+ywkrl0PMgL8K5vuEQpYXF/dm9e9NhOhR0rtITMYgtR8U8bxsNvIkPkqsgqeFdMq5soZIKdKSa3BFkZ7pB+8UoMXc2maYhg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector5401;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=m7mGeGBiyRd9DwrUr38kaS8KFyB0dzsCpiF6xR5iDF0=;
- b=1mTm3nQn2Pl1ZT9Ubp5UJvSMbb7MtTejLELZ+Bf6lLxK67Ek0BSUeN2Y5TM8KtLUCMXUrgVjRbDRLXaClg+ATOWwGHlDGQ3E0weYtDXS33utCO9CdzalHZCPWuBjre5rPjfXaYdoVhN0JLCZ5WSjg/A85vOMb1FvofTZhxWdGK89C8u2EVl9DxF5ogogV/r+CyP484/bK9tWBQP5jkgOwSErlH1sYik3e62hWUbasQ8ifA8Mv2jMieNuOQcBaxcClkSb0YC/1A/a0BNE4TZW5sdOoOB1oHvjp5wJnRo+m5s0Qnqh/zcnf53FTaMAxljeUv+wtG6VxOBH3hNv+Bp15A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=owlcyberdefense.com; dmarc=pass action=none
- header.from=owlcyberdefense.com; dkim=pass header.d=owlcyberdefense.com;
- arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=owlcyberdefense.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=m7mGeGBiyRd9DwrUr38kaS8KFyB0dzsCpiF6xR5iDF0=;
- b=PI3eVXrNpfsg4j8NP7BJ/yhJUTldACRQCKD0TzR7a2WbV+I6qossW3ZJ5jHWWaH/7Rr8gjtjQcKFcprenWTSUxlBtvfDZu7NXlWdQm9hk467nrx5IYMDeA5xpqVJXIHKV0QBkJJ5OEqU5lx4yG2ECM1aIpsGHnPevsFZLLsPz5jA7JJsGRvt1bSi8EDJSUrqaTLr6nM9fjfbNLbHrzNPJkwAiY85y7+wtCrdy64ulQRzi1dMrNo8uTjxhxs8t/CL//5jm69S94ccMK9pGsN/x5o0eqcR+sMg2b1pKJJ92bw9amNiN6pJDuwfOeVzNuY7WsAm1x2yIkaDL7bd7TN+cw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=owlcyberdefense.com;
-Received: from PH1P110MB1773.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:175::16)
- by PH3P110MB2101.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:1b0::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.18; Fri, 11 Dec
- 2026 21:27:36 +0000
-Received: from PH1P110MB1773.NAMP110.PROD.OUTLOOK.COM
- ([fe80::fcb6:58c5:2fc7:239]) by PH1P110MB1773.NAMP110.PROD.OUTLOOK.COM
- ([fe80::fcb6:58c5:2fc7:239%6]) with mapi id 15.21.0662.017; Fri, 11 Dec 2026
- 21:27:36 +0000
-From: bsloane_git@owlcyberdefense.com
-To: selinux@vger.kernel.org
-Cc: Brandon Sloane <bsloane@owlcyberdefense.com>
-Subject: [PATCH userspace 5/5] mcstrans: Support relative includes.
-Date: Fri, 11 Dec 2026 16:27:13 -0500
-Message-ID: <20261211212714.1174-6-bsloane_git@owlcyberdefense.com>
-X-Mailer: git-send-email 2.56.1.windows.2
-In-Reply-To: <20261211212714.1174-1-bsloane_git@owlcyberdefense.com>
-References: <20261211212714.1174-1-bsloane_git@owlcyberdefense.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: PH3P110CA0007.NAMP110.PROD.OUTLOOK.COM
- (2001:489a:200:1ba::7) To PH1P110MB1773.NAMP110.PROD.OUTLOOK.COM
- (2001:489a:200:175::16)
+	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=bdk9Ffqq
+Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-55d3563e50eso19525731cf.0
+        for <selinux@vger.kernel.org>; Fri, 11 Dec 2026 14:25:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=paul-moore.com; s=google; t=1797027927; x=1797632727; darn=vger.kernel.org;
+        h=subject:cc:to:from:message-id:date:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GWcBCgFP6Z+R6tjpqHrwWqG30SP0GwOJKZP8svAKZkE=;
+        b=bdk9FfqqZnBtj65FO2BLx9Roe1NICMIwxGcdkmn3sNls2cwOikMv0XvICmy8yYv63e
+         XTt3K6tgXc50RWclI57k61bWsFSmrKhycdn2Ziwue7SBtuneG3Fjbd2gYkgSYHQWyyqC
+         rt2gQGlQu9LofpWRLYDKBSyCvB+4FmBrr2OWvuu+eyiuJZ/lXdu4ogNo7+19XyvdCXAz
+         75qEBRhd2Iy+OxU63ikJc0PSCq+T64JnFDEUBovOM18ZHmDZRw2mAxCeD7UKWA9reN7O
+         lV1MQ0xFUFrlZkqxonDsnxeE4uYEJnGbXE1+t8y81QIQuGNhgvGSovlVBTIPne77X/A6
+         fIjA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797027927; x=1797632727;
+        h=subject:cc:to:from:message-id:date:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GWcBCgFP6Z+R6tjpqHrwWqG30SP0GwOJKZP8svAKZkE=;
+        b=CrAaZ2R69NSlYzRkQhA2W7iRu5M88qYuLw6/seY5Iylsdo2cb+3/jj9PcbCtoe2g1t
+         GWyXRO9R5/h+U7cqWVf3MCQ70fhofOVJtRWNaQ0IK4jRz0ab36v6CVMW4MWYCLpQMlXH
+         Ahz+u96MymCwaWFzPib1ItgWuVhaXc6zNgkDuuRj+4EMtecyVtytQCVfCLBrxqzfD8nx
+         OCdNRChB2QzuFLiWhJygHDurzquB+/WS0nisfVmqbOOlc6EF4RRF/K/IVUkGWkRqj6TX
+         KP3ILrqjFFvCTRbOsKmvyULZoEZ2qjNm3MKLVmA8oTvzw0UNrXUtZXx2VzKEUTVHZTRV
+         ur/Q==
+X-Gm-Message-State: APuU4Z/gFQ5/qXIT6IVdDqzT1gWhYmRzGrDxS/hkrKAhhlMxxY5W4iWj
+	W8tqmyccmQkvxr0caU7N4+4cwkZGCsKG5wQD54C1f85UkMPNs6CgN7i2EkcAI7Vxzw==
+X-Gm-Gg: AZFdTZcgMyWwVE+EJIzQ8EvSOlX4XUXhBQcp/4EmJZ66WYSnd+seQTzpSvwFPzfAHEp
+	r2/eeaEhAN3mo+PHSx2zEKmX/lLhvebCJt8CnH1LWsGcpIGzWmHS2tWq+tBQacs7hxHiXpZa5BU
+	r12VNqNzIg22IebSaOiqPYBjWkSb3BCibAJi+nnOgP7qTeWcSGYF19ThygHn4hooeC/YCisMZPA
+	ULhsb4NGCPc1gygnqBQQZyVsI2tZlLZJboS/TCFNLRuBSFe0bTJMuXNVaWpJae/P+TDEdJ9xTV7
+	dMo60hxza9WzaBeuqZGtaj4zN44W5uoeb5HK/f0A1UdCeRc5z6Bc/tX6KYOHm0juLpEQPjpsIHg
+	+HIosTOEb6y5w1ce/ASgbtk8tMDMnYjM/LphyUdKm1CN33kJ3ck3osWnWYyrU8aVkI/ghxUBISd
+	/bjcU8jINCkJ4uH6J6NdoCa7uhrtmjjgBPxmFZJ985AYfSn2xE1rzHv86qWwvGxPyHJpG/0AQs9
+	agOJRwXWpA444B41sTeJHL4WUwKPjq5+fnk05rkaQq6jHghuLv36GDmy9pFxreoXSn/cJTmQjiJ
+	FBLZz15akkpUktEKm2IQzV1K0/Usl+wObzz4CRFwjtYd2j/7hbitKu7K3reU1XnH2Ln0xbvRSy1
+	GtLCIOhx9HM9gjgU8YvwcnU+nvVxr6g==
+X-Received: by 2002:ac8:5e0c:0:b0:55e:e89:9d79 with SMTP id d75a77b69052e-55e9912ebfdmr77296101cf.52.1797027926461;
+        Fri, 11 Dec 2026 14:25:26 -0800 (PST)
+Received: from localhost (pool-71-126-255-178.bstnma.fios.verizon.net. [71.126.255.178])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e9a5636c9sm25922261cf.8.2026.12.11.14.25.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 14:25:25 -0800 (PST)
+Date: Fri, 11 Dec 2026 17:25:24 -0500
+Message-ID: <dbbda2dc395444b9d61ce9743eac7dc4@paul-moore.com>
+From: Paul Moore <paul@paul-moore.com>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: selinux@vger.kernel.org, linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [GIT PULL] selinux/selinux-pr-20261211
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -94,126 +89,128 @@ List-Subscribe: <mailto:selinux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH1P110MB1773:EE_|PH3P110MB2101:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8e1c11e4-4b53-4524-d1e4-08df57cd9347
-X-MS-Exchange-AtpMessageProperties: SA
-X-MS-Exchange-SenderADCheck: 1
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|52116014|366016|1800799024|23010399003|18002099003|55112099003|22082099003|38350700014|261021123027099003|261022075727099003|10067099003|261021121427099003|261009223027099003|261102123227099003|261028144727099003|261026140227099003|261026121527099003|261022105027099003|56012099006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	toQocrJ5Fff1WaA1U/l/pcAuuBp8adu8wODN5iclMKdrYakdvshIX7odQA3Oz4w+oNeBT+QpB1qzfS3goaRidBoDwGvK0o4lVUr3VQ7x0xBY48k8QS84e3Xf2Qb6irX4xv0GfLbxR3VgvYi+7s+pgS6QzwSXQnn9rEJg91GTs8kx1JwFgBojQ3daYCoG0FDGHwmhLrz9kTV0ByLKeuMnVT9IbUwWxp1zTmut8/Ve1r/pk9VXH+NHNmlhlzwcFv4YnajuI5CKKI674pjtgbq/hg5wPVg7QmQ/lEfB4pOeEWRdceyrxXQ7/uD9RnaOE7Gz4Dtn0aRn2Vfh46MzbkwBBBsO7FE9qMBWEnsQ6wlwojqFhAq9uWZVDI6CpnjItzwDzQaPuZlA3V+FmYXFiKe+CGOYjIPG8dSFET7IwbeRw/nydm67cAbny+DjOo82ffcoMgtabhWkv6h5Lgzx9pHeJPj+kfyjyqSnPujjqZdOtCUgMOAaV3PYitNugXRUQtcLATl6hFyoq5/fM+UUIoQBmokzWgUu2EzGE7rPQYpnTox+AS53/nBzpapF3QUZFz1zC96nAWtU51tDvwQ7f1A03HRnzpl5j6dtvtc43dOFgYueOihZ7VryoRTOWkn4JyA7t2DjPYMXvTbjf9TC4fKAlVmT2RsaZtCVFQ01YqDeTC7PegcGEZKaVImeKCxVfGSg3NooDCdVecui4nyFfgHq/N15PvjPW0Njv/1GewICbV4=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH1P110MB1773.NAMP110.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(52116014)(366016)(1800799024)(23010399003)(18002099003)(55112099003)(22082099003)(38350700014)(261021123027099003)(261022075727099003)(10067099003)(261021121427099003)(261009223027099003)(261102123227099003)(261028144727099003)(261026140227099003)(261026121527099003)(261022105027099003)(56012099006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?PJp/yo5DNxThsN3i8RAKrSUZfMhLWLhIuiATS/nIWeqiPLEp6SjZvy3/bO9f?=
- =?us-ascii?Q?Dr76oYfFYKCLwk8NAPEoN3hu5AXb2a3wXHCxLx1DLCUwEpnNfdRDhAgmKrj+?=
- =?us-ascii?Q?+/+SIBgejJEmMXWtJj6OaNC3oGyS2IEYHk3NIBmRnuQaFxjdyMPRLsdRgyhH?=
- =?us-ascii?Q?kayCvNdmWTA2TrkBxFUccpmmsVT9EaNNtxytLj8XEHW9KhmWyuBSjrtcOBTD?=
- =?us-ascii?Q?oq/P5wo8TAos/EwtZ/Kuj8F06RRWKRWS4tgEInP/sKotbUEN/WsAudchi3cB?=
- =?us-ascii?Q?G0o3ecc6DZuuJ/NlwjgjMpgh+V6MukAjBz9NjMWvlKOOWkIwG6fxpx2dwV00?=
- =?us-ascii?Q?kteSHKLuNHam+xVyfOrh/IaDtdPKjsWy0jux5wpBGBuvyMQ8X9hzs9GCfuDr?=
- =?us-ascii?Q?ThQEmg9QhSGuAdJIWWJOUfq9wSvBlF/moNrV0Oe/76aPbXtKNuyu6KNpYa/m?=
- =?us-ascii?Q?zUNdhVFa1MIsdqX4ICacJfMumxWmXjCHmlYF8FV/bUBUSpPj1paqRGgrfep1?=
- =?us-ascii?Q?3iiVztk++Oyq9exJWyNLOu0ZeIO5eXwb5EWfqEN+dsIXpWZN+sOget7nh4OE?=
- =?us-ascii?Q?34oU5XNGVznuLijPPGK9Eky98hW6SnhULqAEGw3gSPfOIuQrGYz2FFQgiF3E?=
- =?us-ascii?Q?zRa5IbQbyXQDg53kUDraA8H+jVvkgq+PtGbwV/oBPTvfzNh4qE/fnc0pnhfr?=
- =?us-ascii?Q?PQuqi1pJ4odBMDmwhhzc3nhOD32vV/LTI/uGzdDsGUINBs/uwJZnRXUnr/1V?=
- =?us-ascii?Q?g3cWD9Dyu9rfMTmLrvEqMREt4mv9+nH1L8OysCBHqCfoRnWEB8XTr4B3afK+?=
- =?us-ascii?Q?axuTdhEwwrxwerqu3dPfEmJTmYyreEc134TBubFhP5pWmcIBREG2L93FvJJu?=
- =?us-ascii?Q?Cxi/Z0vcNngfNupTpUzUuAhl3RXGmZw26lPJFTIGylzN/2qmCy+F889/RyJ2?=
- =?us-ascii?Q?JJ0RiftdiVnUCOgelZqY4ujiGEex012TIsMFdGxMM8X5hmUkqKxtry+Ydqv4?=
- =?us-ascii?Q?PccvuDAwNCfOL/yob9Ltsb5DO9vkyAsJ7l17mgVCfWI1H0TqqHk/GLg461Lm?=
- =?us-ascii?Q?fxugMxgmzor+JhGNKsP4iOPzmMyX/jgVTqBgFjldCNCtZXou1+UhC3SBvrub?=
- =?us-ascii?Q?8SWk/dwXkEO7l7JbFEdUehXMMCIIlZr2Uxj9+DG7icyTUh2i2HW+xCvkgZGk?=
- =?us-ascii?Q?ispFcghIAvPIwU25lV0rgSCB5oJFUNQG9DT2MV/xOqdunkhFHDaftA0g75hZ?=
- =?us-ascii?Q?a878DHVs9xZiIRc7ZTNMo1VXA0Mg9og/VfIuAgBHeD/3UBLPJSX4hbhaVbzy?=
- =?us-ascii?Q?P6OfrvFwmIogy9qJ3m0pxW2O7pxnFnZp7cWra7ujWlVn0Am7c5ipTprDLK+z?=
- =?us-ascii?Q?ae29xEfpLGp1ImDz4r495LDcMINGAO5VMHfaucl2BYCl4BKUn/3em4I7MCUw?=
- =?us-ascii?Q?c4O0JWZQei9Lz7LQRpLW6/9biUwwc/nPsvq751OPIta4XGWIWEyouLRKFSoB?=
- =?us-ascii?Q?nwDgM+VuHNgNgH0xNNDZgV+M+OJ7slQnJ0gUqsxrFXXmQaijfC9N+IJ1TV1L?=
- =?us-ascii?Q?XtKxoB/vY+hYtyGVj1Mhd4LGUl8J3OimORAYCakCtOYS6Tw4tuCNoar1/qKk?=
- =?us-ascii?Q?Zr73KIiI59hT4g3v0XM78VObEV39m9B+W0/wQchVOeVUCaiCGW8+lnEZzyNQ?=
- =?us-ascii?Q?RFwVx+50mBlUdo0p1yZ7N4mUUhY=3D?=
-X-OriginatorOrg: owlcyberdefense.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8e1c11e4-4b53-4524-d1e4-08df57cd9347
-X-MS-Exchange-CrossTenant-AuthSource: PH1P110MB1773.NAMP110.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 21:27:36.1936
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0c7a5d8a-53f7-44d2-b6c9-63bab40ba995
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH3P110MB2101
 
-From: Brandon Sloane <bsloane@owlcyberdefense.com>
+Linus,
 
-When parsing an setrans config file, we now update our working directory
-to match the location of the config file. As a result, we are able to
-handle relative includes as being relative to the location of the file
-specifying them.
+Ten SELinux fixes for Linux v7.4-rcX:
 
-Signed-off-by: Brandon Sloane <bsloane@owlcyberdefense.com>
----
- mcstrans/share/examples/nato/setrans.conf |  6 +++---
- mcstrans/src/mcstrans.c                   | 12 ++++++++++++
- 2 files changed, 15 insertions(+), 3 deletions(-)
+- Fix potential concurrency problems with inode labels
 
-diff --git a/mcstrans/share/examples/nato/setrans.conf b/mcstrans/share/examples/nato/setrans.conf
-index 63251849..c0e56d93 100644
---- a/mcstrans/share/examples/nato/setrans.conf
-+++ b/mcstrans/share/examples/nato/setrans.conf
-@@ -16,8 +16,8 @@ s3:c1,c200.c511=NATO RESTRICTED
- s4:c1,c200.c511=NATO CONFIDENTIAL
- s5:c1,c200.c511=NATO SECRET
- 
--Include=/etc/selinux/mls/setrans.d/rel.conf
--Include=/etc/selinux/mls/setrans.d/eyes-only.conf
--Include=/etc/selinux/mls/setrans.d/constraints.conf
-+Include=./setrans.d/rel.conf
-+Include=./setrans.d/eyes-only.conf
-+Include=./setrans.d/constraints.conf
- 
- # UNCLASSIFIED
-diff --git a/mcstrans/src/mcstrans.c b/mcstrans/src/mcstrans.c
-index 3ed616b0..ff091c27 100644
---- a/mcstrans/src/mcstrans.c
-+++ b/mcstrans/src/mcstrans.c
-@@ -31,6 +31,7 @@
- #include <pcre2.h>
- #include <ctype.h>
- #include <time.h>
-+#include <libgen.h>
- #include <sys/time.h>
- 
- #include "mls_level.h"
-@@ -981,6 +982,14 @@ int read_translations(const char *filename, process_trans_state *state)
- 		return -1;
- 	}
- 
-+	// We update our working directory to be the location of the file we are activly parsing.
-+	// This allows for include statements to use relative paths
-+	char *orig_cwd = get_current_dir_name();
-+	char *filename_cpy = strdup(filename);
-+	char *cwd = dirname(filename_cpy);
-+	chdir(cwd);
-+	free(filename_cpy);
-+
- 	state->depth++;
- 	__fsetlocking(cfg, FSETLOCKING_BYCALLER);
- 	while (getline(&buffer, &size, cfg) > 0) {
-@@ -997,6 +1006,9 @@ int read_translations(const char *filename, process_trans_state *state)
- 	state->lineno = orig_lineno;
- 	state->filename = orig_filename;
- 
-+	chdir(orig_cwd);
-+	free(orig_cwd);
-+
- 	return rval;
- }
- 
--- 
-2.56.1.windows.2
+KCSAN flagged a data race due to multiple inode label reads during a
+single access control check.  Fix this by reading the label once and
+passing the read value throughout the access control check while also
+making use of READ_ONCE() and WRITE_ONCE().
 
+- Fix overlayfs/backing-file issues with remap_file_pages()
+
+We've recently been fixing a number of issues related to backing files
+and memory mappings, this pull request adds the remap_file_pages()
+syscall to the list of fixes.  We missed remap_file_pages() during
+the signficant mmap()/mprotect() rework for overlayfs/backing-files
+and this pull request includes two patches that apply the same basic
+approach we used previously to the SELinux remap_file_pages() code path.
+
+- Ensure AVC grants are correct across enforcing changes
+
+It was possible for an Access Vector Cache (AVC) update to race with
+a change to enforcing mode causing a bogus value to remain in the
+cache after the mode change.  This fix ensures this doesn't happen
+by checking the enforcing state when synchronization with a mode change
+is assured.
+
+- Ensure stale AVC updates are not cached
+
+A change to the SELinux policy flushes the Access Vector Cache (AVC),
+but in some cases it was possible for an in-flight AVC addition from
+the old policy to be added to the new policy's AVC.  This pull request
+includes a patch which fixes this race and ensures that all pending AVC
+additions take place before the AVC is flushed for the new policy.
+
+- Validate sockaddr lengths on connect operations
+
+Prior to this pull request we were only verifying the sockaddr length
+for TCP and SCTP operations, notably leaving UDP and RAW sockaddrs
+unchecked.  We now check the sockaddr length for all socket types.
+
+- Skip checking the creator label when comparing superblocks
+
+The creator label check was added as part of the BPF token support,
+but it proves to both be unnecessary and problematic for cases where
+the same superblock is mounted under different security domains, as
+can happen with NFS submounts.  The fix is to simply remove the
+creator label check when comparing superblocks to avoid a "mismatch"
+verdict.
+
+- Don't lose boolean changes across policy loads
+
+Due to the two step nature of changing SELinux policy booleans under
+/sys/fs/selinux/booleans, it was possible that a policy load could upset
+a boolean change and restore the previous value.  This pull request
+ensures that pending boolean changes are preserved across policy loads.
+
+- Fix interrupted string to sid label conversions during policy loads
+
+A policy reload can interrupt converting a SELinux string label to an
+internal integer/sid representation; while the code has provisions for
+handling this, the code ends up mangling the string label during the
+retry attempt, effectively invalidating the label.  Fix this by
+restoring the string label to its original value before attempting to
+retry the conversion.
+
+- Zero initialize permission names in the dumped access vector list
+
+Ensures that the reported access vector list properly displays undefined
+slots.
+
+Paul
+
+--
+The following changes since commit 292ac9b693fa0ccb541abb54c60a8507507ce364:
+
+  Linux 7.4-rc6 (2026-12-06 14:33:56 -0800)
+
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/selinux.git
+    tags/selinux-pr-20261211
+
+for you to fetch changes up to 8dfe78633ca298f3917c927019fbdd0d6381d431:
+
+  selinux: read the inode SID once in selinux_inode_permission()
+    (2026-12-08 20:12:01 -0500)
+
+----------------------------------------------------------------
+selinux/stable-7.4 PR 20261211
+----------------------------------------------------------------
+
+Christian Göttsche (5):
+      selinux: zero-initialize permission name array in masked av dump
+      selinux: restore the context string on -ESTALE retry
+      selinux: prevent stale AVC insertions after policy changes
+      selinux: keep pending boolean values across policy loads
+      selinux: do not cache permissive grants after enabling enforcing
+         mode
+
+Jiayi Zhang (1):
+      selinux: read the inode SID once in selinux_inode_permission()
+
+Petr Vaganov (1):
+      selinux: fix uninit-value in selinux_socket_connect_helper()
+
+Stephen Smalley (2):
+      selinux: check FILE__MAP when rechecking remapped backing files
+      selinux: do not include the creator sid as part of the superblock
+         context comparison
+
+Ziyang Guo (1):
+      selinux: recheck backing files on remap_file_pages()
+
+ security/selinux/avc.c                 |   20 ++
+ security/selinux/hooks.c               |  167 +++++++++++++++++--------
+ security/selinux/include/conditional.h |    2 
+ security/selinux/selinuxfs.c           |   23 +++
+ security/selinux/ss/services.c         |   29 +++-
+ 5 files changed, 186 insertions(+), 55 deletions(-)
+
+--
+paul-moore.com
