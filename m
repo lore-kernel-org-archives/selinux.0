@@ -1,70 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796997078;
-	b=AMmvFUKaZu4wJRgpqfRFbrD4uLPOhMNru4dI+WrXo96QaHNnwXYxyJ3Kf57WVu1rxYvC
-	 FO22dy2P+18DKnOE3T2Vd936b/AvMVI7J6Co0xFEwk+TJNpXjynQCaWiK4H2tYp5dgUNA
-	 aB+CO11+ozFOz054cjtE2Je/2UvHvYJK+ynhtHs5IyfJdC+WCJAiMOdMVLWeNymXv1uPZ
-	 u/GOXzwArsE70GtNP9YIMty7er9U2GsEc2pkBP1VSVyhM1D+fQd/Zn8rkGSuRzQKnFjLc
-	 R/1fD+B+596nfJAjJLivPH5eZy0TH9r9FuPo2A02cLXSy5wq0yqA+LPALo4tKuGGXYA==
+	t=1796997081;
+	b=XExkfPM7TGfspCSWocQdKdWWxxhsTtOkgElwPfFJrv54JjLSGYkPDCoCXSyPGQqvC2Xf
+	 s0G4vjfjQFFAjTq0Jiu+HEWDjZ5Pad4qamg//td366HKri1K/HoL4tznlOo+pP31t4o2U
+	 +8ExonCx2iPkxooMp/S1IObn/Q9pErj7btg8dAO2V3gO/QD53D6w44zdemFWCZlW4FiFv
+	 IfQJ5N44F8q+SUjLQ/bTk3omIp1b9QTSfI1g2Uri15SVGAHe0NMQX/An5abGKvdWL7Orl
+	 dfRzzr2bbCA+dbqVS/Mh0nyTNPVji8WPgq4bzkXDqE3ZfCS8T0s7VzkgC+Z/qcACxcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796997078;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796997081;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=fvxpbqdPW4oWBWC0c4lEyE+Turc/xkMXUsaLmrdFiu0=;
-	b=1IJlWxEW0YnZWRYYMX5t1vbrIexCEKCKg1N8h1ILP6h7b9i+NG4TE2/EHpjPV2gjgyqz
-	 DdriZc7Kk4+yV8TxUnRv1V2RE/4pFkKYMD0CesatRZ4WP/L5rgUpxLGRUzTKc9tNlhq7J
-	 HYcrJpPoFoMaUrgu3nPrOJ8giAjSA7n+C/idx/eUTtIOAzDRYO1rYPzlCFQhxAKdLXTx6
-	 gb/rhVbUqAPG01ySemgqeISOrtZNsMhFlO7wYPmKsJ0ju1+ygpEQMhpUTtZCa673jwNE3
-	 XYoZgaNHRRlqK/x4L/hQ+B1kwwNL/THzlqvFJ1CuaXOAeTgzK1E1L/4iZYrA6vZBnzQ==
+	bh=63cZ4138C7CEKM3ioy0oN/ePE299Ha5+fDX5gHGWa4M=;
+	b=wIa9XYemmv7eSlK2i+vMjd2F1/cWruQgD5LlX3B0KuGfPS8oWrkrPqWwvI5ica7UfHBb
+	 tiylYXFKezqo+0F8CJXVjFMQfJfAR7yfEfDiprBaLXv/ohkpxLiWA9lZSF9FqnE77xJds
+	 mbOox5wq/LPHZ2Z005JGj2T8ggZn2S4/3ERG54MuHhdVcb9LeC8aqyM7V6Xi8CF0vFJUl
+	 hPg1YrVAmhKljBnpa9kojZi/J4U9MYkZUFen1lfpZ7rBapuLOiiNt3jgQc5h8bV24isdh
+	 67HEtAcUbbmy6mgSTrtjWbM41k+mZohR0fufDlzw0zpZXxIeNYwjqvRoUdzZ8kTTnFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SsFr8SyI;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MKYZUvtm;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69BC7606A31D
-	for <selinux@vger.kernel.org>; Fri, 11 Dec 2026 13:51:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69BC7606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9981606A325
+	for <selinux@vger.kernel.org>; Fri, 11 Dec 2026 13:51:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9981606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SsFr8SyI
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MKYZUvtm
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796997077;
+	s=mimecast20190719; t=1796997079;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=fvxpbqdPW4oWBWC0c4lEyE+Turc/xkMXUsaLmrdFiu0=;
-	b=SsFr8SyItdzZdEBYOAV7Z65m35gDstgn6xu8CDPFbsoZwDzpDw41yEgfE6SMoWyptlbkAz
-	D0tlAMfYWxo7g6SB+/eYNk3oGsAygQLz0NjLimD2vpohdEiv0eE1EFCP2QQis6tNI3/JnA
-	dlUt9PRMeePRBSiQSJb/GY+ezFVjy8s=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+	bh=63cZ4138C7CEKM3ioy0oN/ePE299Ha5+fDX5gHGWa4M=;
+	b=MKYZUvtmMsS5q5QSqiOZBhdjJdtoPQRKJn4GLnIojNuZwi1kfHYbS5tbI8nPMKq514jDc2
+	YE7g8Yzct9b2zEUH9v2nfwfymTnBB8dIpRvgBq8uPqbgXdZlbkoj+c1dcHBTYIm4R8dK9D
+	yQs5WuTI27pAWf5ZKQSUxFICMgr3grQ=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-168-LrB2p2SrMtK_Se-PcED_Ew-1; Fri,
- 11 Dec 2026 13:51:14 +0000
-X-MC-Unique: LrB2p2SrMtK_Se-PcED_Ew-1
-X-Mimecast-MFC-AGG-ID: LrB2p2SrMtK_Se-PcED_Ew_1796997073
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-683-kxES4BzrPs-75OMyoZnGMg-1; Fri,
+ 11 Dec 2026 13:51:16 +0000
+X-MC-Unique: kxES4BzrPs-75OMyoZnGMg-1
+X-Mimecast-MFC-AGG-ID: kxES4BzrPs-75OMyoZnGMg_1796997075
 Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 6651B1956046
-	for <selinux@vger.kernel.org>; Fri, 11 Dec 2026 13:51:13 +0000 (UTC)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 51126195608D
+	for <selinux@vger.kernel.org>; Fri, 11 Dec 2026 13:51:15 +0000 (UTC)
 Received: from jjanasek-thinkpadt14gen5.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id B6CB9180047A
-	for <selinux@vger.kernel.org>; Fri, 11 Dec 2026 13:51:12 +0000 (UTC)
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 6D1AF180047A
+	for <selinux@vger.kernel.org>; Fri, 11 Dec 2026 13:51:14 +0000 (UTC)
 From: Jan Janasek <jjanasek@redhat.com>
 To: selinux@vger.kernel.org
-Subject: [RFC PATCH userspace v3 02/17] libsepol: add MLS, category set, and common permission iterators
-Date: Fri, 11 Dec 2026 14:50:50 +0100
-Message-ID: <20261211135105.905254-3-jjanasek@redhat.com>
+Subject: [RFC PATCH userspace v3 03/17] libsepol: add public type record structure and iterator
+Date: Fri, 11 Dec 2026 14:50:51 +0100
+Message-ID: <20261211135105.905254-4-jjanasek@redhat.com>
 In-Reply-To: <20261211135105.905254-1-jjanasek@redhat.com>
 References: <20261211135105.905254-1-jjanasek@redhat.com>
 X-Mailing-List: selinux@vger.kernel.org
@@ -79,810 +79,1496 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-Add sepol_cat_set_iter for iterating an ebitmap-backed category set
-without exposing struct ebitmap, together with
-sepol_cat_set_iter_destroy()/_get_count()/_next().
+Introduce sepol_type_t with a getter/setter API for a type's name,
+flavor (type/attribute/alias), alias target, bounds, subtype
+(attribute membership) list, and flag bits, without exposing
+type_datum_t. The flags are SEPOL_TYPE_FLAGS_PERMISSIVE,
+SEPOL_TYPE_FLAGS_NEVERAUDIT and the SEPOL_TYPE_FLAGS_EXPAND_ATTR_*
+pair.
 
-Add sepol_sens_iter and sepol_cat_iter for MLS sensitivities and
-categories, plus sepol_sens_value_to_name()/sepol_cat_value_to_name()
-for resolving a 1-based value. sepol_sens_iter_get_level_cat() bridges
-the two: it produces a sepol_cat_set_iter over the category set of the
-level the sensitivity iterator currently sits on.
+There is deliberately no accessor for a type's numeric value: callers
+are only meant to obtain a value from a value-returning API, never to
+mint one. Add sepol_type_iter for iterating all types in a policy via
+the hashtab iterator, sepol_type_count(), sepol_type_exists() and
+sepol_type_query() for the usual lookup-by-key operations, plus
+sepol_type_value_to_name() and sepol_type_query_by_value() for
+resolving a 1-based type value without touching internal symtab
+structures.
 
-Add sepol_common_iter and sepol_common_value_to_name() for the common
-permission sets shared across classes, and sepol_common_perm_iter, a
-second iterator that walks the permissions of one common.
+sepol_type_modify() can add or update a type in a source-format
+policydb. New types are registered in scope[SYM_TYPES] and in the
+global avrule_decl's declared.scope[SYM_TYPES] bitmap so
+is_id_enabled() keeps them through a later link_modules()/
+expand_module() pass. It rejects up front anything a later
+policydb_read() would reject in validate_type_datum(): an attribute
+with a bounds, an attribute used as a bounds target, any flag
+combination outside the set the validator accepts, and - for a
+source-format policydb below MOD_POLICYDB_VERSION_TYPE_ATTR_ATTRS,
+where validate_types_in_attribute() runs validate_simpletype() over
+every member - an attribute given another attribute as a member. That
+last check tests the member's flavor after this call rather than
+before it, so that a type being converted to an attribute by the same
+call cannot slip through by naming itself as a member.
 
-All three creators report an unindexed policydb as an empty symbol
-space, matching the contract in private.h and the behaviour of the
-matching *_value_to_name() functions, so that iterating and resolving
-do not disagree about whether a symbol is there.
-
+Co-developed-by: Juraj Marcin <juraj@jurajmarcin.com>
+Signed-off-by: Juraj Marcin <juraj@jurajmarcin.com>
 Signed-off-by: Jan Janasek <jjanasek@redhat.com>
 ---
- libsepol/include/sepol/cat_set.h     |  57 ++++++++
- libsepol/include/sepol/common_perm.h |  84 ++++++++++++
- libsepol/include/sepol/mls_iter.h    | 115 ++++++++++++++++
- libsepol/src/cat_set.c               |  78 +++++++++++
- libsepol/src/cat_set_internal.h      |  10 ++
- libsepol/src/common_perm.c           | 188 ++++++++++++++++++++++++++
- libsepol/src/mls_iter.c              | 193 +++++++++++++++++++++++++++
- 7 files changed, 725 insertions(+)
- create mode 100644 libsepol/include/sepol/cat_set.h
- create mode 100644 libsepol/include/sepol/common_perm.h
- create mode 100644 libsepol/include/sepol/mls_iter.h
- create mode 100644 libsepol/src/cat_set.c
- create mode 100644 libsepol/src/cat_set_internal.h
- create mode 100644 libsepol/src/common_perm.c
- create mode 100644 libsepol/src/mls_iter.c
+ libsepol/include/sepol/type_record.h | 104 ++++
+ libsepol/include/sepol/types.h       | 119 ++++
+ libsepol/src/type_record.c           | 351 +++++++++++
+ libsepol/src/types.c                 | 847 +++++++++++++++++++++++++++
+ 4 files changed, 1421 insertions(+)
+ create mode 100644 libsepol/include/sepol/type_record.h
+ create mode 100644 libsepol/include/sepol/types.h
+ create mode 100644 libsepol/src/type_record.c
+ create mode 100644 libsepol/src/types.c
 
-diff --git a/libsepol/include/sepol/cat_set.h b/libsepol/include/sepol/cat_set.h
+diff --git a/libsepol/include/sepol/type_record.h b/libsepol/include/sepol/type_record.h
 new file mode 100644
-index 00000000..24a45cd0
+index 00000000..621e0c22
 --- /dev/null
-+++ b/libsepol/include/sepol/cat_set.h
-@@ -0,0 +1,57 @@
-+#ifndef _SEPOL_CAT_SET_H_
-+#define _SEPOL_CAT_SET_H_
++++ b/libsepol/include/sepol/type_record.h
+@@ -0,0 +1,104 @@
++#ifndef _SEPOL_TYPE_RECORD_H_
++#define _SEPOL_TYPE_RECORD_H_
 +
 +#include <sepol/handle.h>
 +#include <stdint.h>
-+#include <stddef.h>
 +
 +#ifdef __cplusplus
 +extern "C" {
 +#endif
 +
++struct sepol_type;
++typedef struct sepol_type sepol_type_t;
++struct sepol_type_key;
++typedef struct sepol_type_key sepol_type_key_t;
++
++/* Key */
++extern int sepol_type_key_create(sepol_handle_t *handle, const char *name,
++				 sepol_type_key_t **key);
++
++extern void sepol_type_key_unpack(const sepol_type_key_t *key,
++				  const char **name);
++
++extern int sepol_type_key_extract(sepol_handle_t *handle,
++				  const sepol_type_t *type,
++				  sepol_type_key_t **key_ptr);
++
++extern void sepol_type_key_free(sepol_type_key_t *key);
++
++extern int sepol_type_compare(const sepol_type_t *type,
++			      const sepol_type_key_t *key);
++
++extern int sepol_type_compare2(const sepol_type_t *type,
++			       const sepol_type_t *type2);
++
++/* Name */
++extern const char *sepol_type_get_name(const sepol_type_t *type);
++extern int sepol_type_set_name(sepol_handle_t *handle, sepol_type_t *type,
++			       const char *name);
++
++/* Flavor */
++#define SEPOL_TYPE_TYPE 0 /* regular type */
++#define SEPOL_TYPE_ATTRIB 1 /* attribute */
++#define SEPOL_TYPE_ALIAS 2 /* alias */
++
++extern uint32_t sepol_type_get_flavor(const sepol_type_t *type);
++extern int sepol_type_set_flavor(sepol_handle_t *handle, sepol_type_t *type,
++				 uint32_t flavor);
++
 +/*
-+ * Category set iterators are not created directly. Obtain instances from
-+ * MLS-related APIs such as sepol_sens_iter_get_level_cat(),
-+ * sepol_isid_iter_get_mls_range_low_cat(), etc.
++ * Subtypes/Attributes
 + *
-+ * Ownership: every function that hands out a sepol_cat_set_iter_t **
-+ * (throughout ocontext.h, mls_iter.h, range_trans.h, and users.h) heap
-+ * allocates a new, caller-owned iterator whenever it returns 0 with a
-+ * non-NULL *cat_iter. The caller must call sepol_cat_set_iter_destroy()
-+ * on it exactly once when done. This applies even when the
-+ * underlying category set is empty: *cat_iter is only left NULL on
-+ * success when the *outer* iterator argument (e.g. the sepol_isid_iter_t)
-+ * is itself NULL or already exhausted, not merely because the category
-+ * set has no members -- an empty set still yields a real iterator whose
-+ * first sepol_cat_set_iter_next() call sets *has_next to 0.
-+ *
-+ * Lifetime: the iterator walks the policydb's own category bitmap in
-+ * place rather than copying it, so it is valid only for as long as the
-+ * policydb it came from. Destroy it, or finish with it, before freeing
-+ * that policydb; calling sepol_cat_set_iter_next() afterwards reads
-+ * freed memory. The iterator does, however, keep no reference to the
-+ * outer iterator it was obtained from: that one may be advanced to the
-+ * next item or destroyed while this one is still in use.
-+ *
-+ * Exhaustion: on success, *_next() returns 0. *has_next is set to 1 when
-+ * a category was produced (*cat_value is the 1-based category value), or
-+ * 0 when the iterator is exhausted. *cat_value is additionally set to 0
-+ * on exhaustion, which is never a valid category value, so either signal
-+ * may be tested. Returns non-zero on error.
++ * sepol_type_get_subtypes() returns a freshly allocated array of
++ * pointers that are BORROWED from the type: the strings still belong to
++ * it. free() the array when done, never its elements, and do not use it
++ * after any call that mutates the same type -- sepol_type_del_subtype()
++ * and sepol_type_free() each free strings the array still points at.
 + */
-+typedef struct sepol_cat_set_iter sepol_cat_set_iter_t;
++extern int sepol_type_has_subtype(const sepol_type_t *type,
++				  const char *subtype);
++extern int sepol_type_get_subtypes(sepol_handle_t *handle,
++				   const sepol_type_t *type,
++				   const char ***subtypes,
++				   uint32_t *num_subtypes);
++extern int sepol_type_add_subtype(sepol_handle_t *handle, sepol_type_t *type,
++				  const char *subtype);
++extern int sepol_type_del_subtype(sepol_handle_t *handle, sepol_type_t *type,
++				  const char *subtype);
 +
-+extern int sepol_cat_set_iter_next(sepol_handle_t *handle,
-+				   sepol_cat_set_iter_t *iter,
-+				   uint32_t *cat_value, int *has_next);
++/* Flags */
++#define SEPOL_TYPE_FLAGS_PERMISSIVE (1 << 0)
++#define SEPOL_TYPE_FLAGS_EXPAND_ATTR_TRUE (1 << 1)
++#define SEPOL_TYPE_FLAGS_EXPAND_ATTR_FALSE (1 << 2)
++#define SEPOL_TYPE_FLAGS_EXPAND_ATTR \
++	(SEPOL_TYPE_FLAGS_EXPAND_ATTR_TRUE | SEPOL_TYPE_FLAGS_EXPAND_ATTR_FALSE)
++#define SEPOL_TYPE_FLAGS_NEVERAUDIT (1 << 3)
++extern int sepol_type_has_flag(const sepol_type_t *type, uint32_t flag);
++extern int sepol_type_set_flag(sepol_handle_t *handle, sepol_type_t *type,
++			       uint32_t flag);
++extern int sepol_type_unset_flag(sepol_handle_t *handle, sepol_type_t *type,
++				 uint32_t flag);
 +
-+extern void sepol_cat_set_iter_destroy(sepol_cat_set_iter_t *iter);
++/* Primary names of aliases */
++extern const char *sepol_type_get_alias_of(const sepol_type_t *type);
++extern int sepol_type_set_alias_of(sepol_handle_t *handle, sepol_type_t *type,
++				   const char *name);
 +
-+/* O(1) snapshot taken at *_create(); not refreshed if the policydb mutates. NULL iter returns 0. */
-+extern size_t sepol_cat_set_iter_get_count(const sepol_cat_set_iter_t *iter);
++/* Bounds */
++extern const char *sepol_type_get_bounds(const sepol_type_t *type);
++extern int sepol_type_set_bounds(sepol_handle_t *handle, sepol_type_t *type,
++				 const char *bounds);
++
++/* Create/Clone/Destroy */
++extern int sepol_type_create(sepol_handle_t *handle, sepol_type_t **type_ptr);
++
++extern int sepol_type_clone(sepol_handle_t *handle, const sepol_type_t *type,
++			    sepol_type_t **type_ptr);
++
++extern void sepol_type_free(sepol_type_t *type);
 +
 +#ifdef __cplusplus
 +}
 +#endif
 +
 +#endif
-diff --git a/libsepol/include/sepol/common_perm.h b/libsepol/include/sepol/common_perm.h
+diff --git a/libsepol/include/sepol/types.h b/libsepol/include/sepol/types.h
 new file mode 100644
-index 00000000..dc1a6c15
+index 00000000..85efcbc7
 --- /dev/null
-+++ b/libsepol/include/sepol/common_perm.h
-@@ -0,0 +1,84 @@
-+#ifndef _SEPOL_COMMON_PERM_H_
-+#define _SEPOL_COMMON_PERM_H_
++++ b/libsepol/include/sepol/types.h
+@@ -0,0 +1,119 @@
++#ifndef _SEPOL_TYPES_H_
++#define _SEPOL_TYPES_H_
 +
-+#include <sepol/handle.h>
 +#include <sepol/policydb.h>
-+#include <stdint.h>
++#include <sepol/type_record.h>
++#include <sepol/handle.h>
 +#include <stddef.h>
++#include <stdint.h>
 +
 +#ifdef __cplusplus
 +extern "C" {
 +#endif
 +
-+typedef struct sepol_common_iter sepol_common_iter_t;
++struct sepol_type_iter;
++typedef struct sepol_type_iter sepol_type_iter_t;
 +
-+/*
-+ * Iteration order is unspecified (currently hash-bucket order of the
-+ * internal symbol table) and may change between library versions or
-+ * policydb loads; callers must not rely on it matching declaration order
-+ * or being stable across calls.
-+ */
-+extern int sepol_common_iter_create(sepol_handle_t *handle,
-+				    const sepol_policydb_t *p,
-+				    sepol_common_iter_t **iter);
-+
-+extern void sepol_common_iter_destroy(sepol_common_iter_t *iter);
-+
-+/* O(1) snapshot taken at *_create(); not refreshed if the policydb mutates. NULL iter returns 0. */
-+extern size_t sepol_common_iter_get_count(const sepol_common_iter_t *iter);
-+
-+/*
-+ * Exhaustion: on success, *_next() returns 0. *has_next is set to 1 when
-+ * a common was produced (*name is borrowed from the policydb; *value is
-+ * 1-based), or 0 when the iterator is exhausted, in which case *name is
-+ * set to NULL and *value to 0. Returns non-zero on error.
-+ */
-+extern int sepol_common_iter_next(sepol_handle_t *handle,
-+				  sepol_common_iter_t *iter, const char **name,
-+				  uint32_t *value, int *has_next);
-+
-+typedef struct sepol_common_perm_iter sepol_common_perm_iter_t;
-+
-+/*
-+ * Create an iterator over the permissions of one common, identified by
-+ * its 1-based value as reported by sepol_common_iter_next(). Returns
-+ * non-zero if `common_value` does not name a common in `p`.
++/* Modify the type, or add it, if the key is not found.
++ * Only supported on source-format (POLICY_BASE/POLICY_MOD) policydbs,
++ * where type<->attribute membership lives directly on the type_datum;
++ * returns an error for a kernel-format (POLICY_KERN) policydb, since
++ * that format tracks membership via derived attr_type_map/
++ * type_attr_map tables that this function does not maintain. Aliases
++ * (SEPOL_TYPE_ALIAS) are not supported.
++ * A failure return does not mean "nothing changed".
 + *
-+ * The caller owns the returned iterator and must release it with
-+ * sepol_common_perm_iter_destroy().
-+ */
-+extern int sepol_common_perm_iter_create(sepol_handle_t *handle,
-+					 const sepol_policydb_t *p,
-+					 uint32_t common_value,
-+					 sepol_common_perm_iter_t **iter);
-+
-+extern void sepol_common_perm_iter_destroy(sepol_common_perm_iter_t *iter);
-+
-+/* O(1) snapshot taken at *_create(); not refreshed if the policydb mutates. NULL iter returns 0. */
-+extern size_t
-+sepol_common_perm_iter_get_count(const sepol_common_perm_iter_t *iter);
-+
-+/*
-+ * Exhaustion: on success, *_next() returns 0. *has_next is set to 1 when
-+ * a permission was produced (*perm_name is borrowed from the policydb;
-+ * *value is the 1-based permission value), or 0 when the iterator is
-+ * exhausted, in which case *perm_name is set to NULL and *value to 0.
-+ * Returns non-zero on error.
-+ */
-+extern int sepol_common_perm_iter_next(sepol_handle_t *handle,
-+				       sepol_common_perm_iter_t *iter,
-+				       const char **perm_name, uint32_t *value,
-+				       int *has_next);
-+
-+/* Resolve a common permission set value to its name.
-+ * Returns non-zero on invalid value.
-+ * The returned pointer is borrowed from the policydb; do not free. */
-+extern int sepol_common_value_to_name(sepol_handle_t *handle,
-+				      const sepol_policydb_t *p, uint32_t value,
-+				      const char **name);
-+
-+#ifdef __cplusplus
-+}
-+#endif
-+
-+#endif
-diff --git a/libsepol/include/sepol/mls_iter.h b/libsepol/include/sepol/mls_iter.h
-new file mode 100644
-index 00000000..e49e1294
---- /dev/null
-+++ b/libsepol/include/sepol/mls_iter.h
-@@ -0,0 +1,115 @@
-+#ifndef _SEPOL_MLS_ITER_H_
-+#define _SEPOL_MLS_ITER_H_
-+
-+#include <sepol/cat_set.h>
-+#include <sepol/handle.h>
-+#include <sepol/policydb.h>
-+#include <stdint.h>
-+#include <stddef.h>
-+
-+#ifdef __cplusplus
-+extern "C" {
-+#endif
-+
-+/*
-+ * NOTE on sepol_cat_set_iter_t **cat_iter parameters below: see the
-+ * ownership contract documented in cat_set.h. On success the callee sets
-+ * *cat_iter to a new, caller-owned iterator that must be freed with
-+ * sepol_cat_set_iter_destroy(), except that it sets it to NULL when there is
-+ * no category set to walk, such as before the first _next() call or once the
-+ * iterator is exhausted.
-+ */
-+
-+/* Category iterator */
-+
-+typedef struct sepol_cat_iter sepol_cat_iter_t;
-+
-+/*
-+ * Iteration order is unspecified (currently hash-bucket order of the
-+ * internal symbol table) and may change between library versions or
-+ * policydb loads; callers must not rely on it matching declaration order
-+ * or being stable across calls.
-+ */
-+extern int sepol_cat_iter_create(sepol_handle_t *handle,
-+				 const sepol_policydb_t *p,
-+				 sepol_cat_iter_t **iter);
-+
-+extern void sepol_cat_iter_destroy(sepol_cat_iter_t *iter);
-+
-+/* O(1) snapshot taken at *_create(); not refreshed if the policydb mutates. NULL iter returns 0. */
-+extern size_t sepol_cat_iter_get_count(const sepol_cat_iter_t *iter);
-+
-+/*
-+ * Exhaustion: on success, *_next() returns 0. *has_next is set to 1 when
-+ * a category was produced (*name is borrowed from the policydb; *value is
-+ * 1-based; *isalias is non-zero when this entry is an alias rather than
-+ * the category's primary name), or 0 when the iterator is exhausted, in
-+ * which case *name is set to NULL and *value and *isalias to 0. Returns
-+ * non-zero on error.
-+ */
-+extern int sepol_cat_iter_next(sepol_handle_t *handle, sepol_cat_iter_t *iter,
-+			       const char **name, uint32_t *value, int *isalias,
-+			       int *has_next);
-+
-+/* Sensitivity iterator */
-+
-+typedef struct sepol_sens_iter sepol_sens_iter_t;
-+
-+/*
-+ * Iteration order is unspecified (currently hash-bucket order of the
-+ * internal symbol table) and may change between library versions or
-+ * policydb loads; callers must not rely on it matching declaration order
-+ * or being stable across calls.
-+ */
-+extern int sepol_sens_iter_create(sepol_handle_t *handle,
-+				  const sepol_policydb_t *p,
-+				  sepol_sens_iter_t **iter);
-+
-+extern void sepol_sens_iter_destroy(sepol_sens_iter_t *iter);
-+
-+/* O(1) snapshot taken at *_create(); not refreshed if the policydb mutates. NULL iter returns 0. */
-+extern size_t sepol_sens_iter_get_count(const sepol_sens_iter_t *iter);
-+
-+/*
-+ * Exhaustion: on success, *_next() returns 0. *has_next is set to 1 when
-+ * a sensitivity was produced (*name is borrowed from the policydb;
-+ * *sens_value is 1-based; *isalias is non-zero when this entry is an
-+ * alias rather than the sensitivity's primary name), or 0 when the
-+ * iterator is exhausted, in which case *name is set to NULL and
-+ * *sens_value and *isalias to 0. Returns non-zero on error.
-+ */
-+extern int sepol_sens_iter_next(sepol_handle_t *handle, sepol_sens_iter_t *iter,
-+				const char **name, uint32_t *sens_value,
-+				int *isalias, int *has_next);
-+
-+/*
-+ * Create an iterator over the categories of the level belonging to the
-+ * sensitivity the parent iterator last produced. Call only after a
-+ * sepol_sens_iter_next() that set *has_next to 1.
++ * When adding a new type, it may still have been inserted in a
++ * partially-populated state (for example present in p_types without a
++ * matching scope[SYM_TYPES] entry, or with scope but without the
++ * declared.scope[SYM_TYPES] bit).
 + *
-+ * The caller owns the returned iterator and must release it with
-+ * sepol_cat_set_iter_destroy(). It borrows from the policydb, not from
-+ * `iter`: see the lifetime rules in <sepol/cat_set.h>, which apply
-+ * here in full. Returns non-zero on error.
-+ */
-+extern int sepol_sens_iter_get_level_cat(sepol_handle_t *handle,
-+					 const sepol_sens_iter_t *iter,
-+					 sepol_cat_set_iter_t **cat_iter);
++ * When modifying an existing type, all name references in `data` are
++ * resolved before anything is touched, so a bad name fails cleanly.
++ * One case can still fail after the type's content has been replaced:
++ * a type that so far existed only via a `require` is promoted to a
++ * declaration after the rewrite, and that promotion allocates. On OOM
++ * there, this returns an error with the new content already in place.
++ *
++ * In all of these the policydb remains memory-safe to use and destroy,
++ * but should not be relied upon to be fully consistent for that type. */
++extern int sepol_type_modify(sepol_handle_t *handle, sepol_policydb_t *policydb,
++			     const sepol_type_key_t *key,
++			     const sepol_type_t *data);
 +
-+/* Resolve a category value to its name.  Returns non-zero on invalid value.
-+ * The returned pointer is borrowed from the policydb; do not free. */
-+extern int sepol_cat_value_to_name(sepol_handle_t *handle,
-+				   const sepol_policydb_t *p, uint32_t value,
-+				   const char **name);
++/* Return the number of types */
++extern int sepol_type_count(sepol_handle_t *handle, const sepol_policydb_t *p,
++			    unsigned int *response);
 +
-+/* Resolve a sensitivity value to its name.  Returns non-zero on invalid value.
++/* Check if the specified type exists */
++extern int sepol_type_exists(sepol_handle_t *handle,
++			     const sepol_policydb_t *policydb,
++			     const sepol_type_key_t *key, int *response);
++
++/* Query a type - returns the type or NULL if not found.
++ * The subtypes/attributes reported via sepol_type_get_subtypes() on
++ * the returned record come from different sources depending on the
++ * policydb's format: for source-format (POLICY_BASE/POLICY_MOD)
++ * policydbs they are read directly off the type; for kernel-format
++ * (POLICY_KERN) policydbs they come from the derived attr_type_map/
++ * type_attr_map tables, which are only populated after loading a
++ * binary policy or expanding a module (see policydb_read()/
++ * expand_module()) -- a policydb that has neither happened to it
++ * (e.g. one freshly created via sepol_policydb_create()) will report
++ * an empty set rather than an error.
++ *
++ * For a plain (non-attribute) type the attributes it belongs to are reported
++ * only for kernel-format policydbs. In a source-format policydb the
++ * membership is recorded on the attribute, not on the type, so the same type
++ * reports an empty set. */
++extern int sepol_type_query(sepol_handle_t *handle, const sepol_policydb_t *p,
++			    const sepol_type_key_t *key,
++			    sepol_type_t **response);
++
++/* Resolve a type value to its name.  Returns non-zero on invalid value.
 + * The returned pointer is borrowed from the policydb; do not free. */
-+extern int sepol_sens_value_to_name(sepol_handle_t *handle,
++extern int sepol_type_value_to_name(sepol_handle_t *handle,
 +				    const sepol_policydb_t *p, uint32_t value,
 +				    const char **name);
 +
++/* Query a type by value - returns the type or NULL if not found */
++extern int sepol_type_query_by_value(sepol_handle_t *handle,
++				     const sepol_policydb_t *p, uint32_t value,
++				     sepol_type_t **response);
++
++/*
++ * Iterating types. Iteration order is unspecified (currently hash-bucket
++ * order of the internal symbol table) and may change between library
++ * versions or policydb loads; callers must not rely on it matching
++ * declaration order or being stable across calls.
++ *
++ * Ownership / cost: each successful sepol_type_iter_next() that produces
++ * an item heap-allocates a fresh caller-owned sepol_type_t (free with
++ * sepol_type_free()). Materializing a type record copies every member of
++ * the type's attribute/subtype lists via strdup, which on a real
++ * refpolicy can mean thousands of types times tens of attributes -- a
++ * significant allocation cost for a full walk. A cheap name+value+flavor
++ * iterator is intentionally not provided here and may arrive in a
++ * follow-up series.
++ *
++ * Exhaustion: on success *_next() returns 0 and sets *has_next to 1 when
++ * an item was produced, or 0 when the iterator is exhausted. *item is
++ * additionally set to NULL on exhaustion, so either signal may be
++ * tested. Returns non-zero
++ * on error.
++ */
++extern int sepol_type_iter_create(sepol_handle_t *handle,
++				  const sepol_policydb_t *p,
++				  sepol_type_iter_t **iter);
++extern void sepol_type_iter_destroy(sepol_type_iter_t *iter);
++
++/* O(1) snapshot taken at *_create(); not refreshed if the policydb mutates. NULL iter returns 0. */
++extern size_t sepol_type_iter_get_count(const sepol_type_iter_t *iter);
++extern int sepol_type_iter_next(sepol_handle_t *handle, sepol_type_iter_t *iter,
++				sepol_type_t **item, int *has_next);
++
 +#ifdef __cplusplus
 +}
 +#endif
 +
 +#endif
-diff --git a/libsepol/src/cat_set.c b/libsepol/src/cat_set.c
+diff --git a/libsepol/src/type_record.c b/libsepol/src/type_record.c
 new file mode 100644
-index 00000000..c7be4010
+index 00000000..cd427640
 --- /dev/null
-+++ b/libsepol/src/cat_set.c
-@@ -0,0 +1,78 @@
-+#include <sepol/cat_set.h>
++++ b/libsepol/src/type_record.c
+@@ -0,0 +1,351 @@
++#include <sepol/type_record.h>
 +
-+#include <sepol/policydb/ebitmap.h>
-+#include <stddef.h>
 +#include <stdlib.h>
++#include <string.h>
 +
-+#include "cat_set_internal.h"
++#include "sepol/policydb/util.h"
 +#include "debug.h"
 +
-+struct sepol_cat_set_iter {
-+	ebitmap_node_t *node;
-+	uint32_t bit;
-+	uint32_t highbit;
-+	size_t count;
++struct sepol_type {
++	/* This type's name */
++	char *name;
++
++	/* This type's flavor */
++	uint32_t flavor;
++	/* This type attribute's subtypes */
++	uint32_t num_types;
++	char **types;
++	/* This type's flags */
++	uint32_t flags;
++
++	/* This type's bounds type, if exists */
++	char *bounds;
++
++	/* This alias' primary type name */
++	char *alias_of;
 +};
 +
-+int cat_set_iter_create_from_ebitmap(const ebitmap_t *map,
-+				     sepol_cat_set_iter_t **iter)
++struct sepol_type_key {
++	/* This type's name */
++	char *name;
++};
++
++int sepol_type_key_create(sepol_handle_t *handle, const char *name,
++			  sepol_type_key_t **key_ptr)
 +{
-+	if (!iter)
++	if (!key_ptr)
 +		return STATUS_ERR;
-+	if (!map) {
-+		*iter = NULL;
++	if (!name) {
++		ERR(handle, "name is NULL");
++		*key_ptr = NULL;
++		return STATUS_ERR;
++	}
++	sepol_type_key_t *tmp_key = malloc(sizeof(sepol_type_key_t));
++
++	if (!tmp_key) {
++		ERR(handle, "out of memory, could not create selinux type key");
++		*key_ptr = NULL;
 +		return STATUS_ERR;
 +	}
 +
-+	sepol_cat_set_iter_t *tmp = malloc(sizeof(*tmp));
-+	if (!tmp) {
-+		*iter = NULL;
++	tmp_key->name = strdup(name);
++	if (!tmp_key->name) {
++		ERR(handle, "out of memory, could not create selinux type key");
++		free(tmp_key);
++		*key_ptr = NULL;
 +		return STATUS_ERR;
 +	}
 +
-+	/*
-+	 * ebitmap_start() hands back the map's own node chain rather than a
-+	 * copy, so this iterator walks the policydb in place and must not
-+	 * outlive it. That lifetime rule is documented in cat_set.h.
-+	 */
-+	tmp->bit = ebitmap_start(map, &tmp->node);
-+	tmp->highbit = ebitmap_length(map);
-+	tmp->count = ebitmap_cardinality(map);
-+
-+	*iter = tmp;
++	*key_ptr = tmp_key;
 +	return STATUS_SUCCESS;
 +}
 +
-+int sepol_cat_set_iter_next(sepol_handle_t *handle __attribute__((unused)),
-+			    sepol_cat_set_iter_t *iter, uint32_t *cat_value,
-+			    int *has_next)
++void sepol_type_key_unpack(const sepol_type_key_t *key, const char **name)
 +{
-+	if (!iter || !cat_value || !has_next)
++	*name = key ? key->name : NULL;
++}
++
++int sepol_type_key_extract(sepol_handle_t *handle, const sepol_type_t *type,
++			   sepol_type_key_t **key_ptr)
++{
++	if (!type) {
++		ERR(handle, "type is NULL");
++		return STATUS_ERR;
++	}
++	if (!type->name) {
++		ERR(handle, "type name is NULL");
++		return STATUS_ERR;
++	}
++	if (sepol_type_key_create(handle, type->name, key_ptr) < 0)
++		return STATUS_ERR;
++	return STATUS_SUCCESS;
++}
++
++void sepol_type_key_free(sepol_type_key_t *key)
++{
++	if (!key)
++		return;
++	free(key->name);
++	free(key);
++}
++
++int sepol_type_compare(const sepol_type_t *type, const sepol_type_key_t *key)
++{
++	if (!type || !key || !type->name || !key->name)
++		return -1;
++	return strcmp(type->name, key->name);
++}
++
++int sepol_type_compare2(const sepol_type_t *type, const sepol_type_t *type2)
++{
++	if (!type || !type2 || !type->name || !type2->name)
++		return -1;
++	return strcmp(type->name, type2->name);
++}
++
++/* Name */
++const char *sepol_type_get_name(const sepol_type_t *type)
++{
++	return type ? type->name : NULL;
++}
++
++int sepol_type_set_name(sepol_handle_t *handle, sepol_type_t *type,
++			const char *name)
++{
++	if (!type || !name) {
++		ERR(handle, "type or name is NULL");
++		return STATUS_ERR;
++	}
++	char *tmp_name = strdup(name);
++	if (!tmp_name) {
++		ERR(handle, "out of memory, could not set name");
++		return STATUS_ERR;
++	}
++	free(type->name);
++	type->name = tmp_name;
++	return STATUS_SUCCESS;
++}
++
++/* Flavor */
++uint32_t sepol_type_get_flavor(const sepol_type_t *type)
++{
++	return type ? type->flavor : 0;
++}
++
++int sepol_type_set_flavor(sepol_handle_t *handle, sepol_type_t *type,
++			  uint32_t flavor)
++{
++	if (!type) {
++		ERR(handle, "type is NULL");
++		return STATUS_ERR;
++	}
++	type->flavor = flavor;
++	return STATUS_SUCCESS;
++}
++
++/* Subtypes/Attributes */
++int sepol_type_has_subtype(const sepol_type_t *type, const char *subtype)
++{
++	if (!type)
++		return 0;
++	return string_list_contains(type->types, type->num_types, subtype);
++}
++
++int sepol_type_get_subtypes(sepol_handle_t *handle, const sepol_type_t *type,
++			    const char ***subtypes, uint32_t *num_subtypes)
++{
++	if (!subtypes || !num_subtypes)
++		return STATUS_ERR;
++	if (!type) {
++		*subtypes = NULL;
++		*num_subtypes = 0;
++		return STATUS_ERR;
++	}
++
++	return string_list_scopy(handle, type->types, type->num_types, subtypes,
++				 num_subtypes);
++}
++
++int sepol_type_add_subtype(sepol_handle_t *handle, sepol_type_t *type,
++			   const char *subtype)
++{
++	if (!type || !subtype)
 +		return STATUS_ERR;
 +
-+	if (!ebitmap_find_next_set_bit(&iter->node, &iter->bit,
-+				       iter->highbit)) {
-+		*cat_value = 0;
-+		*has_next = 0;
++	if (sepol_type_has_subtype(type, subtype))
++		return STATUS_SUCCESS;
++
++	return string_list_add(handle, &type->types, &type->num_types, subtype);
++}
++
++int sepol_type_del_subtype(sepol_handle_t *handle __attribute__((unused)),
++			   sepol_type_t *type, const char *subtype)
++{
++	if (!type || !subtype)
++		return STATUS_ERR;
++
++	return string_list_del(type->types, &type->num_types, subtype);
++}
++
++/* Flags */
++int sepol_type_has_flag(const sepol_type_t *type, uint32_t flag)
++{
++	if (!type)
++		return 0;
++	return (type->flags & flag) != 0;
++}
++
++int sepol_type_set_flag(sepol_handle_t *handle, sepol_type_t *type,
++			uint32_t flag)
++{
++	if (!type) {
++		ERR(handle, "type is NULL");
++		return STATUS_ERR;
++	}
++	type->flags |= flag;
++	return STATUS_SUCCESS;
++}
++
++int sepol_type_unset_flag(sepol_handle_t *handle, sepol_type_t *type,
++			  uint32_t flag)
++{
++	if (!type) {
++		ERR(handle, "type is NULL");
++		return STATUS_ERR;
++	}
++	type->flags &= ~flag;
++	return STATUS_SUCCESS;
++}
++
++/* Aliases */
++const char *sepol_type_get_alias_of(const sepol_type_t *type)
++{
++	return type ? type->alias_of : NULL;
++}
++
++int sepol_type_set_alias_of(sepol_handle_t *handle, sepol_type_t *type,
++			    const char *name)
++{
++	if (!type) {
++		ERR(handle, "type is NULL");
++		return STATUS_ERR;
++	}
++	if (!name) {
++		free(type->alias_of);
++		type->alias_of = NULL;
 +		return STATUS_SUCCESS;
 +	}
++	char *tmp = strdup(name);
++	if (!tmp) {
++		ERR(handle,
++		    "out of memory, cannot set selinux alias primary type name");
++		return STATUS_ERR;
++	}
++	free(type->alias_of);
++	type->alias_of = tmp;
++	return STATUS_SUCCESS;
++}
 +
-+	*cat_value = iter->bit + 1;
-+	*has_next = 1;
++/* Bounds */
++const char *sepol_type_get_bounds(const sepol_type_t *type)
++{
++	return type ? type->bounds : NULL;
++}
 +
-+	iter->bit = ebitmap_next(&iter->node, iter->bit);
++int sepol_type_set_bounds(sepol_handle_t *handle, sepol_type_t *type,
++			  const char *bounds)
++{
++	if (!type) {
++		ERR(handle, "type is NULL");
++		return STATUS_ERR;
++	}
++	if (!bounds) {
++		free(type->bounds);
++		type->bounds = NULL;
++		return STATUS_SUCCESS;
++	}
++	char *tmp = strdup(bounds);
++	if (!tmp) {
++		ERR(handle,
++		    "out of memory, cannot set selinux type bounds name");
++		return STATUS_ERR;
++	}
++	free(type->bounds);
++	type->bounds = tmp;
++	return STATUS_SUCCESS;
++}
++
++/* Create/Clone/Destroy */
++int sepol_type_create(sepol_handle_t *handle, sepol_type_t **type_ptr)
++{
++	sepol_type_t *tmp;
++
++	if (!type_ptr)
++		return STATUS_ERR;
++
++	tmp = malloc(sizeof(sepol_type_t));
++	if (!tmp) {
++		ERR(handle, "out of memory, could not create type record");
++		*type_ptr = NULL;
++		return STATUS_ERR;
++	}
++
++	memset(tmp, 0, sizeof(sepol_type_t));
++	*type_ptr = tmp;
 +
 +	return STATUS_SUCCESS;
 +}
 +
-+void sepol_cat_set_iter_destroy(sepol_cat_set_iter_t *iter)
++int sepol_type_clone(sepol_handle_t *handle, const sepol_type_t *type,
++		     sepol_type_t **type_ptr)
 +{
-+	free(iter);
++	if (!type_ptr)
++		return STATUS_ERR;
++	if (!type) {
++		*type_ptr = NULL;
++		return STATUS_ERR;
++	}
++
++	sepol_type_t *tmp;
++	if (sepol_type_create(handle, &tmp)) {
++		*type_ptr = NULL;
++		return STATUS_ERR;
++	}
++
++	if (sepol_type_set_name(handle, tmp, type->name))
++		goto err;
++	if (type->bounds && sepol_type_set_bounds(handle, tmp, type->bounds))
++		goto err;
++	if (type->alias_of &&
++	    sepol_type_set_alias_of(handle, tmp, type->alias_of))
++		goto err;
++	for (size_t i = 0; i < type->num_types; i++) {
++		if (sepol_type_add_subtype(handle, tmp, type->types[i]))
++			goto err;
++	}
++	tmp->flags = type->flags;
++	if (sepol_type_set_flavor(handle, tmp, type->flavor))
++		goto err;
++
++	*type_ptr = tmp;
++	return STATUS_SUCCESS;
++
++err:
++	sepol_type_free(tmp);
++	*type_ptr = NULL;
++	return STATUS_ERR;
 +}
 +
-+size_t sepol_cat_set_iter_get_count(const sepol_cat_set_iter_t *iter)
++void sepol_type_free(sepol_type_t *type)
 +{
-+	if (!iter)
-+		return 0;
-+	return iter->count;
++	if (!type)
++		return;
++
++	free(type->name);
++	for (size_t i = 0; i < type->num_types; i++)
++		free(type->types[i]);
++	free(type->types);
++	free(type->bounds);
++	free(type->alias_of);
++	free(type);
 +}
-diff --git a/libsepol/src/cat_set_internal.h b/libsepol/src/cat_set_internal.h
+diff --git a/libsepol/src/types.c b/libsepol/src/types.c
 new file mode 100644
-index 00000000..c8b9df41
+index 00000000..d2eaf7ea
 --- /dev/null
-+++ b/libsepol/src/cat_set_internal.h
-@@ -0,0 +1,10 @@
-+#ifndef _SEPOL_CAT_SET_INTERNAL_H_
-+#define _SEPOL_CAT_SET_INTERNAL_H_
++++ b/libsepol/src/types.c
+@@ -0,0 +1,847 @@
++#include <sepol/types.h>
 +
-+#include <sepol/cat_set.h>
-+#include <sepol/policydb/ebitmap.h>
-+
-+int cat_set_iter_create_from_ebitmap(const ebitmap_t *map,
-+				     sepol_cat_set_iter_t **iter);
-+
-+#endif
-diff --git a/libsepol/src/common_perm.c b/libsepol/src/common_perm.c
-new file mode 100644
-index 00000000..3f79d09f
---- /dev/null
-+++ b/libsepol/src/common_perm.c
-@@ -0,0 +1,188 @@
-+#include <sepol/common_perm.h>
-+
-+#include <sepol/policydb/hashtab.h>
 +#include <sepol/policydb/policydb.h>
-+#include <stddef.h>
++#include <stdint.h>
 +#include <stdlib.h>
++#include <string.h>
 +
 +#include "debug.h"
++#include "sepol/policydb/ebitmap.h"
++#include "sepol/policydb/hashtab.h"
++#include "sepol/policydb/util.h"
++#include "sepol/type_record.h"
 +#include "private.h"
 +
-+struct sepol_common_iter {
-+	hashtab_iter_t ht_iter;
++struct sepol_type_iter {
++	const sepol_policydb_t *p;
++	hashtab_iter_t hashtab_iter;
 +	size_t count;
 +};
 +
-+int sepol_common_iter_create(sepol_handle_t *handle, const sepol_policydb_t *p,
-+			     sepol_common_iter_t **iter)
++static int type_datum_to_record(sepol_handle_t *handle, const policydb_t *p,
++				const type_datum_t *type_datum,
++				const char *name, sepol_type_t **type)
 +{
-+	if (!iter)
-+		return STATUS_ERR;
-+	if (!p) {
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
++	sepol_type_t *new_type = NULL;
 +
-+	sepol_common_iter_t *tmp = malloc(sizeof(*tmp));
-+	if (!tmp) {
-+		ERR(handle, "out of memory");
-+		*iter = NULL;
++	if (type_datum->s.value == 0 ||
++	    type_datum->s.value > p->p_types.nprim) {
++		*type = NULL;
 +		return STATUS_ERR;
 +	}
 +
 +	/*
-+	 * Report an unindexed policydb as an empty symbol space, the same
-+	 * way sepol_common_value_to_name() does, so that iterating and
-+	 * resolving never disagree. See "Unindexed policydbs" in private.h.
++	 * Besides the primary name (which the caller may supply), a type
++	 * record carries the names of its attribute members, its alias
++	 * target and its bounds type, all read from p_type_val_to_name
++	 * below. One check up front covers all of them. See "Unindexed
++	 * policydbs" in private.h.
 +	 */
-+	if (POLICYDB_SYM_INDEXED(&p->p, p_commons, p_common_val_to_name)) {
-+		hashtab_iter_init(p->p.p_commons.table, &tmp->ht_iter);
-+		tmp->count = p->p.p_commons.table ? p->p.p_commons.table->nel :
-+						    0;
-+	} else {
-+		hashtab_iter_init(NULL, &tmp->ht_iter);
-+		tmp->count = 0;
++	if (POLICYDB_SYM_UNINDEXED(p, p_types, p_type_val_to_name)) {
++		ERR(handle, "policy type name index is not built");
++		*type = NULL;
++		return STATUS_ERR;
 +	}
-+	*iter = tmp;
++
++	if (sepol_type_create(handle, &new_type))
++		goto err;
++
++	/* Copy name */
++	if (!name)
++		name = p->p_type_val_to_name[type_datum->s.value - 1];
++	if (sepol_type_set_name(handle, new_type, name))
++		goto err;
++
++	/* Copy flavor */
++	switch (type_datum->flavor) {
++	case TYPE_TYPE:
++		if (!type_datum->primary)
++			sepol_type_set_flavor(handle, new_type,
++					      SEPOL_TYPE_ALIAS);
++		else
++			sepol_type_set_flavor(handle, new_type,
++					      SEPOL_TYPE_TYPE);
++		break;
++	case TYPE_ATTRIB:
++		sepol_type_set_flavor(handle, new_type, SEPOL_TYPE_ATTRIB);
++		break;
++	case TYPE_ALIAS:
++		sepol_type_set_flavor(handle, new_type, SEPOL_TYPE_ALIAS);
++		break;
++	default:
++		ERR(handle, "unknown type flavor");
++		goto err;
++	}
++
++	/* Copy types */
++	const ebitmap_t *subtypes_bitmap = NULL;
++	ebitmap_node_t *node;
++	uint32_t bit;
++	if (p->policy_type == POLICY_KERN) {
++		/*
++		 * In kernel policy, attribute type relations are stored in a
++		 * global bitmap. These tables are derived/rebuilt after
++		 * loading a binary policy (see policydb_read()/
++		 * expand_module()) and may be absent -- e.g. for a policydb
++		 * freshly created via sepol_policydb_create(), which
++		 * defaults to POLICY_KERN but has no maps yet; treat that
++		 * as "no membership information available" rather than
++		 * dereferencing a NULL array.
++		 */
++		if (type_datum->flavor == TYPE_ATTRIB) {
++			if (p->attr_type_map)
++				subtypes_bitmap =
++					&p->attr_type_map[type_datum->s.value -
++							  1];
++		} else {
++			if (p->type_attr_map)
++				subtypes_bitmap =
++					&p->type_attr_map[type_datum->s.value -
++							  1];
++		}
++	} else {
++		subtypes_bitmap = &type_datum->types;
++	}
++	if (subtypes_bitmap) {
++		ebitmap_for_each_positive_bit(subtypes_bitmap, node, bit) {
++			if (bit >= p->p_types.nprim)
++				goto err;
++			if (type_datum->s.value != bit + 1 &&
++			    sepol_type_add_subtype(handle, new_type,
++						   p->p_type_val_to_name[bit]))
++				goto err;
++		}
++	}
++
++	/* Copy flags */
++	if ((type_datum->flags & TYPE_FLAGS_PERMISSIVE ||
++	     /* Kernel policy stores the permissive flag separately, in
++	      * the policydb-wide permissive_map bitmap keyed by type
++	      * value, rather than in type_datum->flags. */
++	     (p->policy_type == POLICY_KERN &&
++	      ebitmap_get_bit(&p->permissive_map, type_datum->s.value))) &&
++	    sepol_type_set_flag(handle, new_type, SEPOL_TYPE_FLAGS_PERMISSIVE))
++		goto err;
++	if (type_datum->flags & TYPE_FLAGS_EXPAND_ATTR_TRUE &&
++	    sepol_type_set_flag(handle, new_type,
++				SEPOL_TYPE_FLAGS_EXPAND_ATTR_TRUE))
++		goto err;
++	if (type_datum->flags & TYPE_FLAGS_EXPAND_ATTR_FALSE &&
++	    sepol_type_set_flag(handle, new_type,
++				SEPOL_TYPE_FLAGS_EXPAND_ATTR_FALSE))
++		goto err;
++	if ((type_datum->flags & TYPE_FLAGS_NEVERAUDIT ||
++	     /* Stored separately in neveraudit_map for a kernel policy,
++	      * exactly as the permissive flag is above. */
++	     (p->policy_type == POLICY_KERN &&
++	      ebitmap_get_bit(&p->neveraudit_map, type_datum->s.value))) &&
++	    sepol_type_set_flag(handle, new_type, SEPOL_TYPE_FLAGS_NEVERAUDIT))
++		goto err;
++
++	/* Copy alias' primary name */
++	if (!type_datum->primary && type_datum->flavor == TYPE_TYPE) {
++		if (sepol_type_set_alias_of(
++			    handle, new_type,
++			    p->p_type_val_to_name[type_datum->s.value - 1]))
++			goto err;
++	} else if (type_datum->flavor == TYPE_ALIAS) {
++		if (type_datum->primary < 1 ||
++		    type_datum->primary > p->p_types.nprim)
++			goto err;
++		if (sepol_type_set_alias_of(
++			    handle, new_type,
++			    p->p_type_val_to_name[type_datum->primary - 1]))
++			goto err;
++	}
++
++	/* Copy bounds name */
++	if (type_datum->bounds &&
++	    (type_datum->bounds > p->p_types.nprim ||
++	     sepol_type_set_bounds(
++		     handle, new_type,
++		     p->p_type_val_to_name[type_datum->bounds - 1])))
++		goto err;
++
++	*type = new_type;
 +	return STATUS_SUCCESS;
++
++err:
++	*type = NULL;
++	if (new_type)
++		sepol_type_free(new_type);
++
++	return STATUS_ERR;
 +}
 +
-+void sepol_common_iter_destroy(sepol_common_iter_t *iter)
++int sepol_type_modify(sepol_handle_t *handle, sepol_policydb_t *p,
++		      const sepol_type_key_t *key, const sepol_type_t *data)
 +{
-+	free(iter);
-+}
++	policydb_t *policydb;
++	const char *cname;
++	const char *alias_of, *bounds_name;
++	const char **subtypes = NULL;
++	uint32_t num_subtypes = 0;
++	uint32_t flavor;
++	uint32_t flags = 0;
++	uint32_t i;
++	char *name = NULL;
++	type_datum_t *typdatum = NULL;
++	type_datum_t *bounds_datum = NULL;
++	hashtab_key_t scope_key = NULL;
++	scope_datum_t *scope_datum = NULL;
++	uint32_t decl_id = 1;
++	int new = 0;
++	/*
++	 * Built up from validated subtype names before touching any
++	 * existing type_datum, so a lookup failure never leaves a
++	 * previously-valid type wiped out in the live policydb (see
++	 * below).
++	 */
++	ebitmap_t new_types;
 +
-+size_t sepol_common_iter_get_count(const sepol_common_iter_t *iter)
-+{
-+	if (!iter)
-+		return 0;
-+	return iter->count;
-+}
++	ebitmap_init(&new_types);
 +
-+int sepol_common_iter_next(sepol_handle_t *handle __attribute__((unused)),
-+			   sepol_common_iter_t *iter, const char **name,
-+			   uint32_t *value, int *has_next)
-+{
-+	if (!iter || !name || !value || !has_next)
++	if (!p || !key || !data)
 +		return STATUS_ERR;
 +
-+	hashtab_key_t hkey;
-+	hashtab_datum_t hdatum;
++	policydb = &p->p;
 +
-+	hashtab_iter_next(&iter->ht_iter, &hkey, &hdatum);
-+	if (!hkey) {
-+		*has_next = 0;
-+		*name = NULL;
-+		*value = 0;
-+		return STATUS_SUCCESS;
++	/*
++	 * Kernel-format policydbs represent type<->attribute membership
++	 * via the derived attr_type_map/type_attr_map cross-reference
++	 * tables rather than type_datum->types (see type_datum_to_record()
++	 * below). This function only updates type_datum itself, so it
++	 * cannot correctly add or modify attribute membership -- and,
++	 * more importantly, cannot safely grow those tables when adding a
++	 * brand new type -- on such a policydb; refuse rather than risk
++	 * an inconsistent or corrupted policydb.
++	 */
++	if (policydb->policy_type == POLICY_KERN) {
++		ERR(handle,
++		    "sepol_type_modify is not supported on a kernel-format "
++		    "policydb");
++		return STATUS_ERR;
 +	}
 +
-+	common_datum_t *d = (common_datum_t *)hdatum;
++	sepol_type_key_unpack(key, &cname);
++	if (!cname)
++		return STATUS_ERR;
 +
-+	*name = hkey;
-+	*value = d->s.value;
-+	*has_next = 1;
++	flavor = sepol_type_get_flavor(data);
++	if (flavor == SEPOL_TYPE_ALIAS) {
++		ERR(handle, "sepol_type_modify does not support aliases");
++		return STATUS_ERR;
++	}
 +
++	alias_of = sepol_type_get_alias_of(data);
++	if (alias_of) {
++		ERR(handle,
++		    "sepol_type_modify does not support setting alias-of "
++		    "on non-alias type %s",
++		    cname);
++		return STATUS_ERR;
++	}
++
++	bounds_name = sepol_type_get_bounds(data);
++
++	if (sepol_type_get_subtypes(handle, data, &subtypes, &num_subtypes))
++		return STATUS_ERR;
++
++	if (flavor != SEPOL_TYPE_ATTRIB && num_subtypes > 0) {
++		ERR(handle, "type %s is not an attribute but has member types",
++		    cname);
++		goto err;
++	}
++
++	/*
++	 * Reject up front anything validate_type_datum() would reject on
++	 * the next read. Without these the call succeeds but produces a
++	 * policydb that policydb_read() refuses to load, so the damage
++	 * surfaces far away from the call that caused it - the same trap
++	 * as the alias case above.
++	 */
++	if (flavor == SEPOL_TYPE_ATTRIB && bounds_name) {
++		ERR(handle, "attribute %s may not have a bounds type", cname);
++		goto err;
++	}
++
++	if (sepol_type_has_flag(data, SEPOL_TYPE_FLAGS_PERMISSIVE))
++		flags |= SEPOL_TYPE_FLAGS_PERMISSIVE;
++	if (sepol_type_has_flag(data, SEPOL_TYPE_FLAGS_NEVERAUDIT))
++		flags |= SEPOL_TYPE_FLAGS_NEVERAUDIT;
++	if (sepol_type_has_flag(data, SEPOL_TYPE_FLAGS_EXPAND_ATTR_TRUE))
++		flags |= SEPOL_TYPE_FLAGS_EXPAND_ATTR_TRUE;
++	if (sepol_type_has_flag(data, SEPOL_TYPE_FLAGS_EXPAND_ATTR_FALSE))
++		flags |= SEPOL_TYPE_FLAGS_EXPAND_ATTR_FALSE;
++
++	switch (flags) {
++	case 0:
++	case SEPOL_TYPE_FLAGS_PERMISSIVE:
++	case SEPOL_TYPE_FLAGS_NEVERAUDIT:
++	case SEPOL_TYPE_FLAGS_PERMISSIVE | SEPOL_TYPE_FLAGS_NEVERAUDIT:
++	case SEPOL_TYPE_FLAGS_EXPAND_ATTR_TRUE:
++	case SEPOL_TYPE_FLAGS_EXPAND_ATTR_FALSE:
++	case SEPOL_TYPE_FLAGS_EXPAND_ATTR:
++		break;
++	default:
++		ERR(handle, "invalid flag combination 0x%x for type %s", flags,
++		    cname);
++		goto err;
++	}
++
++	/*
++	 * Resolve all name references before mutating the policydb, so a
++	 * lookup failure never leaves a partially constructed entry
++	 * behind.
++	 */
++	if (bounds_name) {
++		bounds_datum =
++			hashtab_search(policydb->p_types.table, bounds_name);
++		if (!bounds_datum) {
++			ERR(handle, "undefined bounds type %s for type %s",
++			    bounds_name, cname);
++			goto err;
++		}
++		/*
++		 * validate_simpletype() rejects an attribute as a bounds
++		 * target, so accepting one here would again only fail on
++		 * the next read.
++		 */
++		if (bounds_datum->flavor == TYPE_ATTRIB) {
++			ERR(handle,
++			    "bounds type %s for type %s is an attribute",
++			    bounds_name, cname);
++			goto err;
++		}
++	}
++
++	for (i = 0; i < num_subtypes; i++) {
++		type_datum_t *subdatum =
++			hashtab_search(policydb->p_types.table, subtypes[i]);
++		if (!subdatum) {
++			ERR(handle, "undefined type %s for attribute %s",
++			    subtypes[i], cname);
++			goto err;
++		}
++		/*
++		 * An attribute may only contain another attribute from
++		 * MOD_POLICYDB_VERSION_TYPE_ATTR_ATTRS onwards. Below that,
++		 * validate_types_in_attribute() runs validate_simpletype()
++		 * over every member and rejects a TYPE_ATTRIB one, so
++		 * accepting it here would again only fail on the next read.
++		 *
++		 * Test the member's flavor *after* this call, not before:
++		 * subdatum is the pre-mutation datum, so a type being
++		 * converted to an attribute by this very call still reads
++		 * as TYPE_TYPE. Naming itself as a member is the case that
++		 * slips through otherwise - control reaches here only when
++		 * cname is becoming an attribute, since a non-attribute
++		 * with members was rejected above.
++		 *
++		 * From MOD_POLICYDB_VERSION_TYPE_ATTR_ATTRS onwards nothing
++		 * here rejects an attribute containing itself, or two
++		 * attributes containing each other: the validator accepts
++		 * both, so this function does too.
++		 */
++		if ((subdatum->flavor == TYPE_ATTRIB ||
++		     strcmp(subtypes[i], cname) == 0) &&
++		    policydb->policy_type != POLICY_KERN &&
++		    policydb->policyvers <
++			    MOD_POLICYDB_VERSION_TYPE_ATTR_ATTRS) {
++			ERR(handle,
++			    "attribute %s cannot contain attribute %s before module policy version %d",
++			    cname, subtypes[i],
++			    MOD_POLICYDB_VERSION_TYPE_ATTR_ATTRS);
++			goto err;
++		}
++		if (ebitmap_set_bit(&new_types, subdatum->s.value - 1, 1))
++			goto omem;
++	}
++
++	/*
++	 * All name references are validated and new_types is fully built;
++	 * only now do we look up (and possibly destroy/reinitialize) the
++	 * target type_datum, so a bad name in `data` can never leave an
++	 * existing type blanked out.
++	 *
++	 * This is not full atomicity, and the limit is worth being precise
++	 * about. Two fallible steps remain below: allocating a brand new
++	 * type, which leaves an existing one untouched by construction,
++	 * and promoting a require-only symbol to a declaration, which
++	 * runs *after* the content rewrite. If that promotion hits OOM for
++	 * a type that previously existed only via `require`, this returns
++	 * STATUS_ERR with the type's content already replaced. Callers
++	 * must not read a failure here as "nothing changed" for an
++	 * existing type; re-apply or discard the policydb. See the same
++	 * caveat in types.h.
++	 */
++
++	/* See if the type already exists; if so, we will modify it */
++	typdatum = hashtab_search(policydb->p_types.table, cname);
++	if (typdatum) {
++		uint32_t value_cp;
++
++		/*
++		 * Rejecting an alias in `data` (above) is not enough: the
++		 * entry already stored under `cname` may itself be an alias.
++		 * An alias shares its target's s.value and is marked
++		 * primary == 0 (define_typealias() keeps flavor TYPE_TYPE for
++		 * one form and uses TYPE_ALIAS for the other). Reusing such an
++		 * entry as a primary type below would leave two primaries
++		 * claiming a single value, which type_index() rejects with
++		 * -EINVAL the next time the policydb is indexed -- from
++		 * expand_module() or policydb_write(), long after this call
++		 * returned STATUS_SUCCESS. Refuse instead of silently
++		 * producing a policydb that can no longer be written.
++		 */
++		if (typdatum->flavor == TYPE_ALIAS || !typdatum->primary) {
++			ERR(handle,
++			    "%s is an alias; sepol_type_modify does not support aliases",
++			    cname);
++			goto err;
++		}
++
++		value_cp = typdatum->s.value;
++		type_datum_destroy(typdatum);
++		type_datum_init(typdatum);
++		typdatum->s.value = value_cp;
++	} else {
++		typdatum = malloc(sizeof(type_datum_t));
++		if (!typdatum)
++			goto omem;
++		type_datum_init(typdatum);
++		new = 1;
++	}
++
++	/*
++	 * Aliases are rejected both in `data` and in any pre-existing entry
++	 * found under `cname` (above), so the result is always a genuine
++	 * primary name rather than one sharing another type's value.
++	 */
++	typdatum->primary = 1;
++	typdatum->flavor = (flavor == SEPOL_TYPE_ATTRIB) ? TYPE_ATTRIB :
++							   TYPE_TYPE;
++
++	/*
++	 * `flags` was validated above. NEVERAUDIT must be carried over
++	 * like the rest: the existing-type branch destroys and re-inits
++	 * typdatum, so any flag not written back here is silently lost
++	 * from a type that had it.
++	 */
++	if (flags & SEPOL_TYPE_FLAGS_PERMISSIVE)
++		typdatum->flags |= TYPE_FLAGS_PERMISSIVE;
++	if (flags & SEPOL_TYPE_FLAGS_NEVERAUDIT)
++		typdatum->flags |= TYPE_FLAGS_NEVERAUDIT;
++	if (flags & SEPOL_TYPE_FLAGS_EXPAND_ATTR_TRUE)
++		typdatum->flags |= TYPE_FLAGS_EXPAND_ATTR_TRUE;
++	if (flags & SEPOL_TYPE_FLAGS_EXPAND_ATTR_FALSE)
++		typdatum->flags |= TYPE_FLAGS_EXPAND_ATTR_FALSE;
++
++	typdatum->bounds = bounds_datum ? bounds_datum->s.value : 0;
++
++	/* Transfer ownership of the validated subtype bitmap to typdatum */
++	typdatum->types = new_types;
++	ebitmap_init(&new_types);
++
++	/* If there were no errors, and this is a new type, add it to the policy */
++	if (new) {
++		void *tmp_ptr;
++
++		if (policydb->p_types.nprim == UINT32_MAX) {
++			ERR(handle, "too many types");
++			goto err;
++		}
++
++		/*
++		 * Prepare (but do not yet insert) a scope_datum for the new
++		 * type up front, alongside the rest of this function's
++		 * "resolve everything fallible before committing" style.
++		 * Mirrors symtab_insert()'s scope bookkeeping (policydb.c)
++		 * plus declare_symbol()'s declared-bitmap update
++		 * (module_compiler.c): without both a SCOPE_DECL scope entry
++		 * and the corresponding bit in decl->declared.scope[SYM_TYPES],
++		 * is_id_enabled() treats the type as undeclared and
++		 * expand_module()/link_modules() silently drop it. A type
++		 * added through this public API is always an unconditional,
++		 * top-level declaration -- there is no avrule-block/
++		 * conditional context here. Use the global avrule declaration
++		 * id (policydb_init creates decl 1 as global->branch_list).
++		 */
++		scope_key = strdup(cname);
++		if (!scope_key)
++			goto omem;
++		scope_datum = malloc(sizeof(*scope_datum));
++		if (!scope_datum)
++			goto omem;
++		scope_datum->scope = SCOPE_DECL;
++		scope_datum->decl_ids = NULL;
++		scope_datum->decl_ids_len = 0;
++		if (policydb->global && policydb->global->branch_list)
++			decl_id = policydb->global->branch_list->decl_id;
++		if (add_i_to_a(decl_id, &scope_datum->decl_ids_len,
++			       &scope_datum->decl_ids) == -1)
++			goto omem;
++
++		tmp_ptr = reallocarray(policydb->type_val_to_struct,
++				       policydb->p_types.nprim + 1,
++				       sizeof(type_datum_t *));
++		if (!tmp_ptr)
++			goto omem;
++		policydb->type_val_to_struct = tmp_ptr;
++		policydb->type_val_to_struct[policydb->p_types.nprim] = NULL;
++
++		tmp_ptr = reallocarray(policydb->sym_val_to_name[SYM_TYPES],
++				       policydb->p_types.nprim + 1,
++				       sizeof(char *));
++		if (!tmp_ptr)
++			goto omem;
++		policydb->sym_val_to_name[SYM_TYPES] = tmp_ptr;
++		policydb->p_type_val_to_name[policydb->p_types.nprim] = NULL;
++
++		name = strdup(cname);
++		if (!name)
++			goto omem;
++
++		typdatum->s.value = policydb->p_types.nprim + 1;
++		if (hashtab_insert(policydb->p_types.table, name,
++				   (hashtab_datum_t)typdatum) < 0)
++			goto omem;
++		policydb->p_types.nprim++;
++
++		policydb->p_type_val_to_name[typdatum->s.value - 1] = name;
++		policydb->type_val_to_struct[typdatum->s.value - 1] = typdatum;
++		name = NULL;
++
++		/* policydb now owns typdatum; error path must not free it */
++		new = 0;
++
++		/*
++		 * The type itself is now fully committed above; register
++		 * its scope so it survives a later expand/link pass. This
++		 * insert can only fail on OOM here -- scope[SYM_TYPES].table
++		 * and p_types.table are kept in lockstep by every insertion
++		 * path in this file and in policydb.c, so `cname` cannot
++		 * already be present. On that (OOM) failure the type is
++		 * left in the pre-existing documented, memory-safe-but-
++		 * inconsistent partially-populated state described in
++		 * types.h.
++		 */
++		if (hashtab_insert(policydb->scope[SYM_TYPES].table, scope_key,
++				   scope_datum) < 0)
++			goto omem;
++		scope_key = NULL;
++		scope_datum = NULL;
++
++		/*
++		 * Record the declaration in the avrule_decl declared bitmap.
++		 * Required by is_id_enabled() for SYM_TYPES (see avrule_block.c);
++		 * scope_datum alone is not enough after multiple-decls support.
++		 */
++		{
++			avrule_decl_t *decl = NULL;
++
++			if (policydb->decl_val_to_struct && decl_id >= 1)
++				decl = policydb->decl_val_to_struct[decl_id - 1];
++			if (!decl && policydb->global &&
++			    policydb->global->branch_list &&
++			    policydb->global->branch_list->decl_id == decl_id)
++				decl = policydb->global->branch_list;
++			if (!decl)
++				goto err;
++			if (ebitmap_set_bit(&decl->declared.scope[SYM_TYPES],
++					    typdatum->s.value - 1, 1))
++				goto omem;
++		}
++	} else {
++		/*
++		 * The entry already existed, but not necessarily as a
++		 * declaration: a type that so far only appeared in a
++		 * `require` block has a SCOPE_REQ scope entry and no bit in
++		 * the decl's declared bitmap. is_id_enabled() needs both
++		 * SCOPE_DECL and that bit, so without this promotion filling
++		 * such a type in through this API returns STATUS_SUCCESS
++		 * while link_modules()/expand_module() still drop it -- a
++		 * silent no-op. Writing a type through this API is an
++		 * unconditional, top-level declaration, so promote the scope
++		 * entry (creating one if the symbol somehow has none) and set
++		 * the declared bit. Both steps are idempotent for a type that
++		 * was already declared.
++		 */
++		scope_datum_t *existing_scope;
++		avrule_decl_t *decl = NULL;
++
++		if (policydb->global && policydb->global->branch_list)
++			decl_id = policydb->global->branch_list->decl_id;
++
++		existing_scope =
++			hashtab_search(policydb->scope[SYM_TYPES].table, cname);
++		if (existing_scope) {
++			uint32_t j;
++			int have_decl = 0;
++
++			for (j = 0; j < existing_scope->decl_ids_len; j++) {
++				if (existing_scope->decl_ids[j] == decl_id) {
++					have_decl = 1;
++					break;
++				}
++			}
++			if (!have_decl) {
++				if (add_i_to_a(decl_id,
++					       &existing_scope->decl_ids_len,
++					       &existing_scope->decl_ids) == -1)
++					goto omem;
++			} else if (existing_scope->scope == SCOPE_REQ) {
++				/*
++				 * The declaring block's id must be the last
++				 * one in decl_ids: readers take the last id
++				 * as the declaration. This block already
++				 * required the type, possibly before other
++				 * blocks did, so move its id to the end, as
++				 * symtab_insert() does on the same promotion.
++				 */
++				uint32_t *ids = existing_scope->decl_ids;
++				uint32_t last =
++					existing_scope->decl_ids_len - 1;
++
++				memmove(ids + j, ids + j + 1,
++					(last - j) * sizeof(*ids));
++				ids[last] = decl_id;
++			}
++			existing_scope->scope = SCOPE_DECL;
++		} else {
++			scope_key = strdup(cname);
++			if (!scope_key)
++				goto omem;
++			scope_datum = malloc(sizeof(*scope_datum));
++			if (!scope_datum)
++				goto omem;
++			scope_datum->scope = SCOPE_DECL;
++			scope_datum->decl_ids = NULL;
++			scope_datum->decl_ids_len = 0;
++			if (add_i_to_a(decl_id, &scope_datum->decl_ids_len,
++				       &scope_datum->decl_ids) == -1)
++				goto omem;
++			if (hashtab_insert(policydb->scope[SYM_TYPES].table,
++					   scope_key, scope_datum) < 0)
++				goto omem;
++			scope_key = NULL;
++			scope_datum = NULL;
++		}
++
++		if (policydb->decl_val_to_struct && decl_id >= 1)
++			decl = policydb->decl_val_to_struct[decl_id - 1];
++		if (!decl && policydb->global &&
++		    policydb->global->branch_list &&
++		    policydb->global->branch_list->decl_id == decl_id)
++			decl = policydb->global->branch_list;
++		if (!decl)
++			goto err;
++		if (ebitmap_set_bit(&decl->declared.scope[SYM_TYPES],
++				    typdatum->s.value - 1, 1))
++			goto omem;
++	}
++
++	free(subtypes);
 +	return STATUS_SUCCESS;
++
++omem:
++	ERR(handle, "out of memory");
++err:
++	ERR(handle, "could not load type %s into policy", cname);
++	free(name);
++	free(subtypes);
++	ebitmap_destroy(&new_types);
++	free(scope_key);
++	if (scope_datum) {
++		free(scope_datum->decl_ids);
++		free(scope_datum);
++	}
++	if (new && typdatum) {
++		type_datum_destroy(typdatum);
++		free(typdatum);
++	}
++	return STATUS_ERR;
 +}
 +
-+struct sepol_common_perm_iter {
-+	hashtab_iter_t ht_iter;
-+	size_t count;
-+};
++DEFINE_VALUE_TO_NAME(sepol_type_value_to_name, "type", p_types,
++		     p_type_val_to_name)
 +
-+int sepol_common_perm_iter_create(sepol_handle_t *handle,
-+				  const sepol_policydb_t *p,
-+				  uint32_t common_value,
-+				  sepol_common_perm_iter_t **iter)
++int sepol_type_query_by_value(sepol_handle_t *handle, const sepol_policydb_t *p,
++			      uint32_t value, sepol_type_t **response)
 +{
-+	if (!iter)
++	if (!response)
 +		return STATUS_ERR;
 +	if (!p) {
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	if (common_value == 0 || common_value > p->p.p_commons.nprim) {
-+		ERR(handle, "invalid common value %u", common_value);
-+		*iter = NULL;
++		*response = NULL;
 +		return STATUS_ERR;
 +	}
 +
 +	/* See "Unindexed policydbs" in private.h. */
-+	if (POLICYDB_SYM_UNINDEXED(&p->p, p_commons, p_common_val_to_name)) {
-+		ERR(handle, "policy common name index is not built");
-+		*iter = NULL;
++	if (!POLICYDB_SYM_INDEXED(&p->p, p_types, type_val_to_struct) ||
++	    value < 1 || value > p->p.p_types.nprim) {
++		*response = NULL;
++		return STATUS_SUCCESS;
++	}
++
++	type_datum_t *type_datum = p->p.type_val_to_struct[value - 1];
++	if (!type_datum) {
++		*response = NULL;
++		return STATUS_SUCCESS;
++	}
++
++	return type_datum_to_record(handle, &p->p, type_datum, NULL, response);
++}
++
++/* Return the number of types */
++int sepol_type_count(sepol_handle_t *handle __attribute__((unused)),
++		     const sepol_policydb_t *p, unsigned int *response)
++{
++	if (!p || !response)
++		return STATUS_ERR;
++
++	/* Must agree with sepol_type_iter_*(); see "Unindexed policydbs". */
++	if (!POLICYDB_SYM_INDEXED(&p->p, p_types, p_type_val_to_name) ||
++	    !p->p.p_types.table) {
++		*response = 0;
++		return STATUS_SUCCESS;
++	}
++
++	*response = p->p.p_types.table->nel;
++	return STATUS_SUCCESS;
++}
++
++/* Check if the specified type exists */
++int sepol_type_exists(sepol_handle_t *handle __attribute__((unused)),
++		      const sepol_policydb_t *policydb,
++		      const sepol_type_key_t *key, int *response)
++{
++	if (!policydb || !response)
++		return STATUS_ERR;
++
++	const char *name;
++	sepol_type_key_unpack(key, &name);
++
++	/* See "Unindexed policydbs" in private.h. */
++	if (POLICYDB_SYM_UNINDEXED(&policydb->p, p_types, p_type_val_to_name)) {
++		*response = 0;
++		return STATUS_SUCCESS;
++	}
++
++	*response = name &&
++		    hashtab_search(policydb->p.p_types.table, name) != NULL;
++
++	return STATUS_SUCCESS;
++}
++
++/* Query a type - returns the type or NULL if not found */
++int sepol_type_query(sepol_handle_t *handle, const sepol_policydb_t *p,
++		     const sepol_type_key_t *key, sepol_type_t **response)
++{
++	if (!response)
++		return STATUS_ERR;
++	if (!p) {
++		*response = NULL;
 +		return STATUS_ERR;
 +	}
 +
-+	const char *name = p->p.p_common_val_to_name[common_value - 1];
++	const char *name;
++	sepol_type_key_unpack(key, &name);
++
 +	if (!name) {
-+		ERR(handle, "no name for common value %u", common_value);
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	common_datum_t *d = hashtab_search(p->p.p_commons.table, name);
-+	if (!d) {
-+		ERR(handle, "common %s not found", name);
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	sepol_common_perm_iter_t *tmp = malloc(sizeof(*tmp));
-+	if (!tmp) {
-+		ERR(handle, "out of memory");
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	hashtab_iter_init(d->permissions.table, &tmp->ht_iter);
-+
-+	tmp->count = d->permissions.table ? d->permissions.table->nel : 0;
-+	*iter = tmp;
-+	return STATUS_SUCCESS;
-+}
-+
-+void sepol_common_perm_iter_destroy(sepol_common_perm_iter_t *iter)
-+{
-+	free(iter);
-+}
-+
-+size_t sepol_common_perm_iter_get_count(const sepol_common_perm_iter_t *iter)
-+{
-+	if (!iter)
-+		return 0;
-+	return iter->count;
-+}
-+
-+int sepol_common_perm_iter_next(sepol_handle_t *handle __attribute__((unused)),
-+				sepol_common_perm_iter_t *iter,
-+				const char **perm_name, uint32_t *value,
-+				int *has_next)
-+{
-+	if (!iter || !perm_name || !value || !has_next)
-+		return STATUS_ERR;
-+
-+	hashtab_key_t hkey;
-+	hashtab_datum_t hdatum;
-+
-+	hashtab_iter_next(&iter->ht_iter, &hkey, &hdatum);
-+	if (!hkey) {
-+		*has_next = 0;
-+		*perm_name = NULL;
-+		*value = 0;
++		*response = NULL;
 +		return STATUS_SUCCESS;
 +	}
 +
-+	perm_datum_t *d = (perm_datum_t *)hdatum;
++	/* See "Unindexed policydbs" in private.h. */
++	if (POLICYDB_SYM_UNINDEXED(&p->p, p_types, p_type_val_to_name)) {
++		*response = NULL;
++		return STATUS_SUCCESS;
++	}
 +
-+	*perm_name = hkey;
-+	*value = d->s.value;
-+	*has_next = 1;
++	type_datum_t *type_datum = hashtab_search(p->p.p_types.table, name);
++	if (!type_datum) {
++		*response = NULL;
++		return STATUS_SUCCESS;
++	}
 +
-+	return STATUS_SUCCESS;
++	return type_datum_to_record(handle, &p->p, type_datum, name, response);
 +}
 +
-+DEFINE_VALUE_TO_NAME(sepol_common_value_to_name, "common", p_commons,
-+		     p_common_val_to_name)
-diff --git a/libsepol/src/mls_iter.c b/libsepol/src/mls_iter.c
-new file mode 100644
-index 00000000..1e1b82e2
---- /dev/null
-+++ b/libsepol/src/mls_iter.c
-@@ -0,0 +1,193 @@
-+#include <sepol/mls_iter.h>
-+
-+#include <sepol/policydb/hashtab.h>
-+#include <sepol/policydb/policydb.h>
-+#include <stddef.h>
-+#include <stdlib.h>
-+
-+#include "cat_set_internal.h"
-+#include "debug.h"
-+#include "private.h"
-+
-+/* ---- Category iterator ---- */
-+
-+struct sepol_cat_iter {
-+	hashtab_iter_t ht_iter;
-+	size_t count;
-+};
-+
-+int sepol_cat_iter_create(sepol_handle_t *handle, const sepol_policydb_t *p,
-+			  sepol_cat_iter_t **iter)
++/* Iterators */
++int sepol_type_iter_create(sepol_handle_t *handle, const sepol_policydb_t *p,
++			   sepol_type_iter_t **iter)
 +{
 +	if (!iter)
 +		return STATUS_ERR;
 +	if (!p) {
++		ERR(handle, "invalid argument to sepol_type_iter_create");
 +		*iter = NULL;
 +		return STATUS_ERR;
 +	}
-+
-+	sepol_cat_iter_t *tmp = malloc(sizeof(*tmp));
-+	if (!tmp) {
-+		ERR(handle, "out of memory");
++	sepol_type_iter_t *new = malloc(sizeof(sepol_type_iter_t));
++	if (!new) {
++		ERR(handle, "cannot allocate memory for sepol_type_iter_t");
 +		*iter = NULL;
 +		return STATUS_ERR;
 +	}
-+
++	new->p = p;
 +	/*
-+	 * Report an unindexed policydb as an empty symbol space, the same
-+	 * way sepol_cat_value_to_name() does, so that iterating and
-+	 * resolving never disagree. See "Unindexed policydbs" in
-+	 * private.h.
++	 * Building a type record needs p_type_val_to_name for aliases,
++	 * bounds and attribute members even though the iterator supplies
++	 * the primary name from the hashtab key, so an unindexed policydb
++	 * yields an empty iterator rather than records it cannot complete.
++	 * hashtab_iter_init(NULL, ...) produces exactly that. See
++	 * "Unindexed policydbs" in private.h.
 +	 */
-+	if (POLICYDB_SYM_INDEXED(&p->p, p_cats, p_cat_val_to_name)) {
-+		hashtab_iter_init(p->p.p_cats.table, &tmp->ht_iter);
-+		tmp->count = p->p.p_cats.table ? p->p.p_cats.table->nel : 0;
++	if (POLICYDB_SYM_INDEXED(&p->p, p_types, p_type_val_to_name)) {
++		hashtab_iter_init(p->p.p_types.table, &new->hashtab_iter);
++		new->count = p->p.p_types.table ? p->p.p_types.table->nel : 0;
 +	} else {
-+		hashtab_iter_init(NULL, &tmp->ht_iter);
-+		tmp->count = 0;
++		hashtab_iter_init(NULL, &new->hashtab_iter);
++		new->count = 0;
 +	}
-+	*iter = tmp;
++	*iter = new;
++
 +	return STATUS_SUCCESS;
 +}
 +
-+void sepol_cat_iter_destroy(sepol_cat_iter_t *iter)
++void sepol_type_iter_destroy(sepol_type_iter_t *iter)
 +{
 +	free(iter);
 +}
 +
-+size_t sepol_cat_iter_get_count(const sepol_cat_iter_t *iter)
++size_t sepol_type_iter_get_count(const sepol_type_iter_t *iter)
 +{
 +	if (!iter)
 +		return 0;
 +	return iter->count;
 +}
 +
-+int sepol_cat_iter_next(sepol_handle_t *handle __attribute__((unused)),
-+			sepol_cat_iter_t *iter, const char **name,
-+			uint32_t *value, int *isalias, int *has_next)
++int sepol_type_iter_next(sepol_handle_t *handle, sepol_type_iter_t *iter,
++			 sepol_type_t **item, int *has_next)
 +{
-+	if (!iter || !name || !value || !isalias || !has_next)
++	char *key;
++	type_datum_t *datum;
++	int status;
++
++	if (!item || !has_next)
 +		return STATUS_ERR;
++	*has_next = 0;
++	if (!iter) {
++		*item = NULL;
++		return STATUS_ERR;
++	}
 +
-+	hashtab_key_t hkey;
-+	hashtab_datum_t hdatum;
-+
-+	hashtab_iter_next(&iter->ht_iter, &hkey, &hdatum);
-+	if (!hkey) {
-+		*has_next = 0;
-+		*name = NULL;
-+		*value = 0;
-+		*isalias = 0;
++	hashtab_iter_next(&iter->hashtab_iter, &key, (hashtab_datum_t *)&datum);
++	if (!key) {
++		*item = NULL;
 +		return STATUS_SUCCESS;
 +	}
 +
-+	cat_datum_t *d = (cat_datum_t *)hdatum;
-+	*name = hkey;
-+	*value = d->s.value;
-+	*isalias = d->isalias;
++	status = type_datum_to_record(handle, &iter->p->p, datum, key, item);
++	if (status)
++		return status;
++
 +	*has_next = 1;
-+
 +	return STATUS_SUCCESS;
 +}
-+
-+/* ---- Sensitivity iterator ---- */
-+
-+struct sepol_sens_iter {
-+	hashtab_iter_t ht_iter;
-+	const level_datum_t *last;
-+	size_t count;
-+};
-+
-+int sepol_sens_iter_create(sepol_handle_t *handle, const sepol_policydb_t *p,
-+			   sepol_sens_iter_t **iter)
-+{
-+	if (!iter)
-+		return STATUS_ERR;
-+	if (!p) {
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	sepol_sens_iter_t *tmp = malloc(sizeof(*tmp));
-+	if (!tmp) {
-+		ERR(handle, "out of memory");
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	tmp->last = NULL;
-+
-+	/* See sepol_cat_iter_create() above. */
-+	if (POLICYDB_SYM_INDEXED(&p->p, p_levels, p_sens_val_to_name)) {
-+		hashtab_iter_init(p->p.p_levels.table, &tmp->ht_iter);
-+		tmp->count = p->p.p_levels.table ? p->p.p_levels.table->nel : 0;
-+	} else {
-+		hashtab_iter_init(NULL, &tmp->ht_iter);
-+		tmp->count = 0;
-+	}
-+	*iter = tmp;
-+	return STATUS_SUCCESS;
-+}
-+
-+void sepol_sens_iter_destroy(sepol_sens_iter_t *iter)
-+{
-+	free(iter);
-+}
-+
-+size_t sepol_sens_iter_get_count(const sepol_sens_iter_t *iter)
-+{
-+	if (!iter)
-+		return 0;
-+	return iter->count;
-+}
-+
-+int sepol_sens_iter_next(sepol_handle_t *handle __attribute__((unused)),
-+			 sepol_sens_iter_t *iter, const char **name,
-+			 uint32_t *sens_value, int *isalias, int *has_next)
-+{
-+	if (!iter || !name || !sens_value || !isalias || !has_next)
-+		return STATUS_ERR;
-+
-+	hashtab_key_t hkey;
-+	hashtab_datum_t hdatum;
-+
-+	hashtab_iter_next(&iter->ht_iter, &hkey, &hdatum);
-+	if (!hkey) {
-+		iter->last = NULL;
-+		*has_next = 0;
-+		*name = NULL;
-+		*sens_value = 0;
-+		*isalias = 0;
-+		return STATUS_SUCCESS;
-+	}
-+
-+	level_datum_t *d = (level_datum_t *)hdatum;
-+	iter->last = d;
-+	*name = hkey;
-+	*sens_value = d->level->sens;
-+	*isalias = d->isalias;
-+	*has_next = 1;
-+
-+	return STATUS_SUCCESS;
-+}
-+
-+int sepol_sens_iter_get_level_cat(sepol_handle_t *handle
-+				  __attribute__((unused)),
-+				  const sepol_sens_iter_t *iter,
-+				  sepol_cat_set_iter_t **cat_iter)
-+{
-+	if (!cat_iter)
-+		return STATUS_ERR;
-+	if (!iter || !iter->last) {
-+		*cat_iter = NULL;
-+		return STATUS_SUCCESS;
-+	}
-+	return cat_set_iter_create_from_ebitmap(&iter->last->level->cat,
-+						cat_iter);
-+}
-+
-+DEFINE_VALUE_TO_NAME(sepol_cat_value_to_name, "category", p_cats,
-+		     p_cat_val_to_name)
-+
-+DEFINE_VALUE_TO_NAME(sepol_sens_value_to_name, "sensitivity", p_levels,
-+		     p_sens_val_to_name)
 -- 
 2.56.1
 
