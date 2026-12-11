@@ -1,70 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796997086;
-	b=sulbn/+NKz3H+2A3cva7vb5gqAilavAM4NI/amBIJ0vLXQB4Pjox8WMKZKqs/7vPBNay
-	 hnMARVv61MPenGEM9oTr02Yh2T1hk+hCxftqpbh+LEdrWYMV9/1hkmMgvgjLG9jwLbtQ3
-	 VibCa40GwJRPnyPQ0FzLywdxPhpQO2P+lXAGRIktiZTkGfbu9V1uD9ko7fwsHKdzcApqQ
-	 W33Am9DAmtt4O/5wxnxFrg942yKtR/9aI9YSiSFc07yGq4yp1V2/jj3n3Fagaj3LlC571
-	 0tD0dkcbJEAOVx6sNQyTZi3L+0zyNs0kKSLC67XFq6KRbl25PldSkwweI7EVQmQf7ZA==
+	t=1796997091;
+	b=AuhbgTYgUhb23cg+YSbUED4HIhr8feeLEZsK0TKsGabkKOSBrZe1227qc7ygTOHKJEYa
+	 S822Fontz71FvGTAZEUuCm4Z846eo5Rk7TLTH25RzbBkIsFCynYeUWVqD6B0n/3aCJhFI
+	 VFVZ/FMrvsyLuD1ysYe5y5ZDd5jmBlFBavcOIsFAHD/noXgj6XNNbMYu7f/IqtIOC+GoN
+	 Npp8Z/97wFvcKrIq2KRQUXqgxPxfrjr7pax/fjObpUwbwOD9DTtIFWp/pr2rYfjgadnSR
+	 vLb1FuQRbVMwqjQFpttfl9Ov+Fp9695zgHmXtK9YZFP+gnhRHmaf54Qv2SgViUEhnNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796997086;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796997091;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=9ClxQBrNssK+FoPnd7thlstN4oRyE6Cr5KPtV8dho5A=;
-	b=B+H+zTmy2L0rpx+Q712b10E+ApiRKbvSHPATwGAWXjlg2d2FMs2ZtDZJD24FDo33LQKO
-	 qjDYcb3N34DamIy0pzYm6Qovs9ZgzGn3riFUjHcEoHS160dQtDmYZDxpWhZ2WtLSBVl5W
-	 WnuxwcXleQE6qSqAMuuvQsUKnSQ9oGr31xHSHUqRJXTKGuHcYgCRDTfrf1d7k56Uv4Y3E
-	 EndXU6yhLoLt5qmzKxbHM0hMDhKt9hpj9G0dazU3wzJFiDvsSZu9mnyRg3WF/DyuAcwsH
-	 6vNXZ7BZ79XVnPX+z7VYWG6VUVGPnrczwIV5XdAxdr+jHrGeCyvY6hlJuN4wBssL7gQ==
+	bh=0/8SH1Dh9ogUPAgS9otM3TbwZLqsNDcRaAlWSIubpjg=;
+	b=h+/aqG4+Aw7D44wVJ7VOS3IywP11KV5l8H9qrMa4DYdwb2k4/qf/lJB9Bi8rBvLHQRGl
+	 uG29RiCfwKOLKn4JN89Tvvi/jRNWsFR3+Xw8jCdqDnBcbprPMQQxKM2ik7Ja7r0iXn3bz
+	 8CQVE1QcFJlPIBNdB25LxKOC3xP0nL8XFfG93yX+w6k5b3OavHZ/eoiezDPZxXaMbYjsl
+	 ZSo81FM7Hd0+gioktE+6foUtc/NVVXE4beyOtu+c92fwE1PqwhxPvHrBwb9Gb3zvr6FHz
+	 tz+JlYA2p/gue+DETGHY8L0ZoeNKpNScMf+OO4UFx6hsyd7DyXfmJJQIC+dutYJDn9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GMCrasgi;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=J2FtZpbI;
 	arc=none smtp.remote-ip=170.10.129.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6142D606A31A
-	for <selinux@vger.kernel.org>; Fri, 11 Dec 2026 13:51:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6142D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77584606A31A
+	for <selinux@vger.kernel.org>; Fri, 11 Dec 2026 13:51:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77584606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GMCrasgi
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=J2FtZpbI
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796997085;
+	s=mimecast20190719; t=1796997090;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=9ClxQBrNssK+FoPnd7thlstN4oRyE6Cr5KPtV8dho5A=;
-	b=GMCrasgiPIocFdycLL9g2Ost0AN7H9I4VryYcqYXBnbr1/dq1SPPUe/emCcLDscIhuwOjl
-	hS4X/ciIcoMw2xC9/qWYayec/dx5W2fHj/N30ppom6g7JF/ccGswCheciF7WJvJZfnrTJj
-	nbosO9nXGJztDlQBQmr5BktauuQ1VCE=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+	bh=0/8SH1Dh9ogUPAgS9otM3TbwZLqsNDcRaAlWSIubpjg=;
+	b=J2FtZpbI5ekKh8LKPzmVsvJN6DF9OsmybLxi9+/gS11ktOwpYkxHssseEK2jBdte8DP+p6
+	cBnQuujqvTJ0WjtemFzAVCzNQkkKO/ce8cDiiGT0F42jBe1hVA8XJ28xARq09qt+4bi1Vu
+	SPOD9yJz6lvq9u1J9/dFcND6w1Rto+Q=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-387-4rJmp33DMb6oS2rEZ75RiA-1; Fri,
- 11 Dec 2026 13:51:22 +0000
-X-MC-Unique: 4rJmp33DMb6oS2rEZ75RiA-1
-X-Mimecast-MFC-AGG-ID: 4rJmp33DMb6oS2rEZ75RiA_1796997081
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-275-qA5SvjbRMGS1o954kYrSkw-1; Fri,
+ 11 Dec 2026 13:51:27 +0000
+X-MC-Unique: qA5SvjbRMGS1o954kYrSkw-1
+X-Mimecast-MFC-AGG-ID: qA5SvjbRMGS1o954kYrSkw_1796997086
 Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 87FD6180048E
-	for <selinux@vger.kernel.org>; Fri, 11 Dec 2026 13:51:21 +0000 (UTC)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id C3E7219560AB
+	for <selinux@vger.kernel.org>; Fri, 11 Dec 2026 13:51:26 +0000 (UTC)
 Received: from jjanasek-thinkpadt14gen5.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id D7555180047A
-	for <selinux@vger.kernel.org>; Fri, 11 Dec 2026 13:51:20 +0000 (UTC)
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id DF2D1180034C
+	for <selinux@vger.kernel.org>; Fri, 11 Dec 2026 13:51:25 +0000 (UTC)
 From: Jan Janasek <jjanasek@redhat.com>
 To: selinux@vger.kernel.org
-Subject: [RFC PATCH userspace v3 06/17] libsepol: add public role record structure and iterator
-Date: Fri, 11 Dec 2026 14:50:54 +0100
-Message-ID: <20261211135105.905254-7-jjanasek@redhat.com>
+Subject: [RFC PATCH userspace v3 07/17] libsepol: add public class record structure
+Date: Fri, 11 Dec 2026 14:50:55 +0100
+Message-ID: <20261211135105.905254-8-jjanasek@redhat.com>
 In-Reply-To: <20261211135105.905254-1-jjanasek@redhat.com>
 References: <20261211135105.905254-1-jjanasek@redhat.com>
 X-Mailing-List: selinux@vger.kernel.org
@@ -79,57 +79,43 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-Introduce sepol_role_t with a getter/setter API for a role's name,
-type membership, subrole (role-attribute membership) list, bounds, and
-flavor, without exposing role_datum_t. As with sepol_type_t there is
-no accessor for the numeric value, and no accessor for the dominance
-set: dominance is unused by the kernel policy format.
+Introduce sepol_class_t with a getter/setter API for a class's name,
+common, permissions, constraints, validatetrans expressions, and the
+four default_* object-labelling rules (default_user, default_role,
+default_type, default_range), without exposing internal class_datum_t
+or constraint_node_t. As with sepol_type_t and sepol_role_t there is
+no accessor for the numeric value.
 
-Add sepol_role_iter for iterating all roles in a policy, together
-with sepol_role_count(), sepol_role_exists() and sepol_role_query()
-for the usual lookup-by-key operations, and
-sepol_role_value_to_name()/sepol_role_query_by_value() for resolving
-a 1-based role value.
+sepol_class_add_constraint() and sepol_class_add_validatetrans() take
+ownership of the constraint, and the matching del_* functions match by
+pointer identity and free it, so a constraint belongs to exactly one
+class and one list.
 
-The bounds field is carried through the record and the iterator for
-completeness, but note it is not reachable from a checkpolicy source
-policy: the grammar has no rolebounds production, so only CIL sets
-it. It is therefore exercised by no test in this series.
-
-role_datum_to_record() checks the type name index at the point of
-use rather than up front, for the same reason user_to_record() does:
-a role with an empty type set must stay retrievable on a policydb
-whose type symbol space is unindexed, or count()/exists() could
-report a role that query() refuses to return.
+The same rule applies one level down:
+sepol_constraint_insert_expr() takes ownership of the
+sepol_constraint_expr_t, which is then freed by
+sepol_constraint_free() along with the rest of the constraint. A
+caller that builds an expression and fails to insert it still owns it
+and must free it itself.
 
 Co-developed-by: Juraj Marcin <juraj@jurajmarcin.com>
 Signed-off-by: Juraj Marcin <juraj@jurajmarcin.com>
 Signed-off-by: Jan Janasek <jjanasek@redhat.com>
 ---
- libsepol/include/sepol/role_record.h        |  94 ++++++
- libsepol/include/sepol/roles.h              |  69 ++++
- libsepol/src/role_record.c                  | 316 +++++++++++++++++++
- libsepol/src/roles.c                        | 328 ++++++++++++++++++++
- libsepol/tests/policies/test-iter/iter.conf |   2 +
- libsepol/tests/test-iter-roles.c            | 200 ++++++++++++
- libsepol/tests/test-iter-roles.h            |   7 +
- libsepol/tests/test-iter.c                  |   7 +
- 8 files changed, 1023 insertions(+)
- create mode 100644 libsepol/include/sepol/role_record.h
- create mode 100644 libsepol/include/sepol/roles.h
- create mode 100644 libsepol/src/role_record.c
- create mode 100644 libsepol/src/roles.c
- create mode 100644 libsepol/tests/test-iter-roles.c
- create mode 100644 libsepol/tests/test-iter-roles.h
+ libsepol/include/sepol/class_record.h |  319 ++++++++
+ libsepol/src/class_record.c           | 1007 +++++++++++++++++++++++++
+ 2 files changed, 1326 insertions(+)
+ create mode 100644 libsepol/include/sepol/class_record.h
+ create mode 100644 libsepol/src/class_record.c
 
-diff --git a/libsepol/include/sepol/role_record.h b/libsepol/include/sepol/role_record.h
+diff --git a/libsepol/include/sepol/class_record.h b/libsepol/include/sepol/class_record.h
 new file mode 100644
-index 00000000..7684041e
+index 00000000..9e620f0a
 --- /dev/null
-+++ b/libsepol/include/sepol/role_record.h
-@@ -0,0 +1,94 @@
-+#ifndef _SEPOL_ROLE_RECORD_H_
-+#define _SEPOL_ROLE_RECORD_H_
++++ b/libsepol/include/sepol/class_record.h
+@@ -0,0 +1,319 @@
++#ifndef _SEPOL_CLASS_RECORD_H_
++#define _SEPOL_CLASS_RECORD_H_
 +
 +#include <stdint.h>
 +
@@ -139,171 +125,321 @@ index 00000000..7684041e
 +extern "C" {
 +#endif
 +
-+struct sepol_role;
-+typedef struct sepol_role sepol_role_t;
-+struct sepol_role_key;
-+typedef struct sepol_role_key sepol_role_key_t;
++struct sepol_class;
++typedef struct sepol_class sepol_class_t;
++struct sepol_class_key;
++typedef struct sepol_class_key sepol_class_key_t;
++
++struct sepol_constraint;
++typedef struct sepol_constraint sepol_constraint_t;
++struct sepol_constraint_expr;
++typedef struct sepol_constraint_expr sepol_constraint_expr_t;
 +
 +/* Key */
-+extern int sepol_role_key_create(sepol_handle_t *handle, const char *name,
-+				 sepol_role_key_t **key);
-+extern void sepol_role_key_unpack(const sepol_role_key_t *key,
-+				  const char **name);
-+extern int sepol_role_key_extract(sepol_handle_t *handle,
-+				  const sepol_role_t *role,
-+				  sepol_role_key_t **key);
-+extern void sepol_role_key_free(sepol_role_key_t *key);
++extern int sepol_class_key_create(sepol_handle_t *handle, const char *name,
++				  sepol_class_key_t **key);
++extern void sepol_class_key_unpack(const sepol_class_key_t *key,
++				   const char **name);
++extern int sepol_class_key_extract(sepol_handle_t *handle,
++				   const sepol_class_t *cls,
++				   sepol_class_key_t **key);
++extern void sepol_class_key_free(sepol_class_key_t *key);
 +
-+extern int sepol_role_compare(const sepol_role_t *role,
-+			      const sepol_role_key_t *key);
-+extern int sepol_role_compare2(const sepol_role_t *role,
-+			       const sepol_role_t *role2);
++extern int sepol_class_compare(const sepol_class_t *cls,
++			       const sepol_class_key_t *key);
++extern int sepol_class_compare2(const sepol_class_t *cls,
++				const sepol_class_t *class2);
 +
-+/* Role name */
-+extern const char *sepol_role_get_name(const sepol_role_t *role);
-+extern int sepol_role_set_name(sepol_handle_t *handle, sepol_role_t *role,
-+			       const char *name);
++/* Class name */
++extern const char *sepol_class_get_name(const sepol_class_t *cls);
++extern int sepol_class_set_name(sepol_handle_t *handle, sepol_class_t *cls,
++				const char *name);
 +
-+/*
-+ * Authorized types
-+ *
-+ * sepol_role_get_types() returns a freshly allocated array of pointers
-+ * that are BORROWED from the role: the strings themselves still belong
-+ * to it. free() the array when done, never its elements, and do not use
-+ * it after any call that mutates the same role -- sepol_role_del_type(),
-+ * sepol_role_set_name() and sepol_role_free() each free strings the
-+ * array still points at, so reading it afterwards is a use-after-free.
-+ */
-+extern int sepol_role_has_type(const sepol_role_t *role, const char *type);
-+extern int sepol_role_get_types(sepol_handle_t *handle,
-+				const sepol_role_t *role, const char ***types,
-+				uint32_t *num_types);
-+extern int sepol_role_add_type(sepol_handle_t *handle, sepol_role_t *role,
-+			       const char *type);
-+extern int sepol_role_del_type(sepol_handle_t *handle, sepol_role_t *role,
-+			       const char *type);
++/* Common name */
++extern const char *sepol_class_get_common(const sepol_class_t *cls);
++extern int sepol_class_set_common(sepol_handle_t *handle, sepol_class_t *cls,
++				  const char *common);
 +
-+/* Bounds role */
-+extern const char *sepol_role_get_bounds(const sepol_role_t *role);
-+extern int sepol_role_set_bounds(sepol_handle_t *handle, sepol_role_t *role,
-+				 const char *bounds);
-+
-+/* Flavor */
-+#define SEPOL_ROLE_ROLE 0
-+#define SEPOL_ROLE_ATTRIB 1
-+extern uint32_t sepol_role_get_flavor(const sepol_role_t *role);
-+extern int sepol_role_set_flavor(sepol_handle_t *handle, sepol_role_t *role,
-+				 uint32_t flavor);
++/* Class-specific permissions */
++extern int sepol_class_has_perm(const sepol_class_t *cls, const char *perm);
++extern int sepol_class_get_perms(sepol_handle_t *handle,
++				 const sepol_class_t *cls, const char ***perms,
++				 uint32_t *num_perms);
++extern int sepol_class_add_perm(sepol_handle_t *handle, sepol_class_t *cls,
++				const char *perm);
++extern int sepol_class_del_perm(sepol_handle_t *handle, sepol_class_t *cls,
++				const char *perm);
 +
 +/*
-+ * Subroles in attribute
++ * Constraints
 + *
-+ * Same ownership rules as sepol_role_get_types() above: the returned
-+ * array is the caller's to free(), the strings in it are not, and the
-+ * array must not outlive the next mutation of the role.
++ * The *_get_* accessors below (sepol_class_get_constraints(),
++ * sepol_class_get_validatetrans(), sepol_constraint_get_exprs(), and
++ * their perm/name siblings) allocate the outer array but fill it with
++ * pointers BORROWED from the record. free() the array; never call
++ * sepol_constraint_free() / sepol_constraint_expr_free() on an element,
++ * since those objects are still owned by the class and will be freed
++ * again by sepol_class_free(). The array is also invalidated by the
++ * next mutation of the same record.
 + */
-+extern int sepol_role_get_subroles(sepol_handle_t *handle,
-+				   const sepol_role_t *role,
-+				   const char ***subroles,
-+				   uint32_t *num_subroles);
-+extern int sepol_role_add_subrole(sepol_handle_t *handle, sepol_role_t *role,
-+				  const char *subrole);
-+extern int sepol_role_del_subrole(sepol_handle_t *handle, sepol_role_t *role,
-+				  const char *subrole);
++extern int sepol_class_get_constraints(sepol_handle_t *handle,
++				       const sepol_class_t *cls,
++				       const sepol_constraint_t ***constraints,
++				       uint32_t *num_constraints);
++/*
++ * On success, cls takes ownership of constraint: it is stored by
++ * reference (not copied) and will be freed when cls is freed or when
++ * constraint is removed via sepol_class_del_constraint(). The caller
++ * must not free or otherwise reuse constraint after a successful call.
++ * On failure, ownership is not transferred and the caller remains
++ * responsible for freeing constraint.
++ *
++ * A constraint can be owned only once. Passing one that has already
++ * been accepted -- by this function, by sepol_class_add_validatetrans(),
++ * or by either of them on a different class -- fails with SEPOL_ERR
++ * rather than storing a second reference that would later be freed
++ * twice. To use the same rule as both a constraint and a validatetrans,
++ * pass a sepol_constraint_clone().
++ */
++extern int sepol_class_add_constraint(sepol_handle_t *handle,
++				      sepol_class_t *cls,
++				      sepol_constraint_t *constraint);
++/*
++ * Removes and frees exactly the constraint object passed in, matched by
++ * pointer identity (i.e. it must be a value previously passed to
++ * sepol_class_add_constraint() on this cls, such as one obtained from
++ * sepol_class_get_constraints()), not by comparing field values. Two
++ * structurally-identical but distinct constraint objects are never
++ * conflated: adding both and deleting one leaves the other untouched.
++ * Returns an error, without freeing anything, if constraint is not
++ * currently stored in cls.
++ */
++extern int sepol_class_del_constraint(sepol_handle_t *handle,
++				      sepol_class_t *cls,
++				      const sepol_constraint_t *constraint);
++
++/* Validate transitions */
++extern int
++sepol_class_get_validatetrans(sepol_handle_t *handle, const sepol_class_t *cls,
++			      const sepol_constraint_t ***validatetrans,
++			      uint32_t *num_validatetrans);
++/*
++ * On success, cls takes ownership of validatetrans: it is stored by
++ * reference (not copied) and will be freed when cls is freed or when
++ * validatetrans is removed via sepol_class_del_validatetrans(). The
++ * caller must not free or otherwise reuse validatetrans after a
++ * successful call. On failure, ownership is not transferred and the
++ * caller remains responsible for freeing validatetrans.
++ */
++extern int sepol_class_add_validatetrans(sepol_handle_t *handle,
++					 sepol_class_t *cls,
++					 sepol_constraint_t *validatetrans);
++/*
++ * Removes and frees exactly the validatetrans object passed in, matched
++ * by pointer identity, not by comparing field values -- see
++ * sepol_class_del_constraint()'s documentation for the rationale, which
++ * applies identically here. Returns an error, without freeing anything,
++ * if validatetrans is not currently stored in cls.
++ */
++extern int
++sepol_class_del_validatetrans(sepol_handle_t *handle, sepol_class_t *cls,
++			      const sepol_constraint_t *validatetrans);
++
++/* Defaults */
++#define SEPOL_CLASS_DEFAULT_SOURCE 1
++#define SEPOL_CLASS_DEFAULT_TARGET 2
++extern int sepol_class_get_default_user(const sepol_class_t *cls);
++extern int sepol_class_set_default_user(sepol_handle_t *handle,
++					sepol_class_t *cls, int default_user);
++extern int sepol_class_get_default_role(const sepol_class_t *cls);
++extern int sepol_class_set_default_role(sepol_handle_t *handle,
++					sepol_class_t *cls, int default_role);
++extern int sepol_class_get_default_type(const sepol_class_t *cls);
++extern int sepol_class_set_default_type(sepol_handle_t *handle,
++					sepol_class_t *cls, int default_type);
++
++#define SEPOL_CLASS_DEFAULT_SOURCE_LOW 1
++#define SEPOL_CLASS_DEFAULT_SOURCE_HIGH 2
++#define SEPOL_CLASS_DEFAULT_SOURCE_LOW_HIGH 3
++#define SEPOL_CLASS_DEFAULT_TARGET_LOW 4
++#define SEPOL_CLASS_DEFAULT_TARGET_HIGH 5
++#define SEPOL_CLASS_DEFAULT_TARGET_LOW_HIGH 6
++#define SEPOL_CLASS_DEFAULT_GLBLUB 7
++extern int sepol_class_get_default_range(const sepol_class_t *cls);
++extern int sepol_class_set_default_range(sepol_handle_t *handle,
++					 sepol_class_t *cls, int default_range);
 +
 +/* Create/Clone/Destroy */
-+extern int sepol_role_create(sepol_handle_t *handle, sepol_role_t **role_ptr);
-+extern int sepol_role_clone(sepol_handle_t *handle, const sepol_role_t *role,
-+			    sepol_role_t **role_ptr);
-+extern void sepol_role_free(sepol_role_t *role);
++extern int sepol_class_create(sepol_handle_t *handle,
++			      sepol_class_t **class_ptr);
++extern int sepol_class_clone(sepol_handle_t *handle, const sepol_class_t *cls,
++			     sepol_class_t **class_ptr);
++extern void sepol_class_free(sepol_class_t *cls);
 +
-+#ifdef __cplusplus
-+}
-+#endif
++/* Constraints */
++extern int sepol_constraint_create(sepol_handle_t *handle,
++				   sepol_constraint_t **constraint_ptr);
++extern int sepol_constraint_clone(sepol_handle_t *handle,
++				  const sepol_constraint_t *constraint,
++				  sepol_constraint_t **constraint_ptr);
++extern void sepol_constraint_free(sepol_constraint_t *constraint);
 +
-+#endif
-diff --git a/libsepol/include/sepol/roles.h b/libsepol/include/sepol/roles.h
-new file mode 100644
-index 00000000..9952bc31
---- /dev/null
-+++ b/libsepol/include/sepol/roles.h
-@@ -0,0 +1,69 @@
-+#ifndef _SEPOL_ROLES_H_
-+#define _SEPOL_ROLES_H_
++/* Constrained permissions */
++extern int sepol_constraint_has_perm(const sepol_constraint_t *constraint,
++				     const char *perm);
++extern int sepol_constraint_get_perms(sepol_handle_t *handle,
++				      const sepol_constraint_t *constraint,
++				      const char ***perms, uint32_t *num_perms);
++extern int sepol_constraint_add_perm(sepol_handle_t *handle,
++				     sepol_constraint_t *constraint,
++				     const char *perm);
++extern int sepol_constraint_del_perm(sepol_handle_t *handle,
++				     sepol_constraint_t *constraint,
++				     const char *perm);
 +
-+#include <sepol/policydb.h>
-+#include <sepol/role_record.h>
-+#include <sepol/handle.h>
-+#include <stdint.h>
-+#include <stddef.h>
-+
-+#ifdef __cplusplus
-+extern "C" {
-+#endif
-+
-+struct sepol_role_iter;
-+typedef struct sepol_role_iter sepol_role_iter_t;
-+
-+/* Return the number of roles */
-+extern int sepol_role_count(sepol_handle_t *handle, const sepol_policydb_t *p,
-+			    unsigned int *response);
-+
-+/* Check if the specified role exists */
-+extern int sepol_role_exists(sepol_handle_t *handle, const sepol_policydb_t *p,
-+			     const sepol_role_key_t *key, int *response);
-+
-+/* Query a role - returns the role or NULL if not found */
-+extern int sepol_role_query(sepol_handle_t *handle, const sepol_policydb_t *p,
-+			    const sepol_role_key_t *key,
-+			    sepol_role_t **response);
-+
-+/* Resolve a role value to its name.  Returns non-zero on invalid value.
-+ * The returned pointer is borrowed from the policydb; do not free. */
-+extern int sepol_role_value_to_name(sepol_handle_t *handle,
-+				    const sepol_policydb_t *p, uint32_t value,
-+				    const char **name);
-+
-+/* Query a role by value - returns the role or NULL if not found */
-+extern int sepol_role_query_by_value(sepol_handle_t *handle,
-+				     const sepol_policydb_t *p, uint32_t value,
-+				     sepol_role_t **response);
-+
++/* Constraint sub expressions */
++extern int sepol_constraint_get_exprs(sepol_handle_t *handle,
++				      const sepol_constraint_t *constraint,
++				      const sepol_constraint_expr_t ***exprs,
++				      uint32_t *num_exprs);
 +/*
-+ * Iterating roles. Iteration order follows ascending internal value
-+ * assignment, which typically -- but is not guaranteed to -- match
-+ * declaration order; callers should not treat it as a stable guarantee
-+ * across policydb versions.
++ * Insert `expr` at `index`, shifting any later expressions up. `index`
++ * may equal the current count, which appends.
 + *
-+ * Ownership: each successful sepol_role_iter_next() that produces an
-+ * item heap-allocates a fresh caller-owned sepol_role_t (free with
-+ * sepol_role_free()), including strdup'd type/subrole name lists.
-+ * Exhaustion: on success *_next() returns 0 and sets *has_next to
-+ * 1 when an item was produced, or 0 when the iterator is exhausted.
-+ * *item is additionally set to NULL on exhaustion, so either signal
-+ * may be tested. Returns non-zero on error.
++ * On success the constraint takes ownership of `expr`: it is stored by
++ * reference, not copied, and sepol_constraint_free() will free it. An
++ * expression may therefore belong to at most one constraint, and to only
++ * one slot of it. A second insert of the same expression - into another
++ * constraint, or again into this one - is rejected with SEPOL_ERR rather
++ * than aliased, because both slots would later be freed. Use
++ * sepol_constraint_expr_clone() to put an equivalent expression in two
++ * places. On failure ownership stays with the caller.
 + */
-+extern int sepol_role_iter_create(sepol_handle_t *handle,
-+				  const sepol_policydb_t *p,
-+				  sepol_role_iter_t **iter);
-+extern void sepol_role_iter_destroy(sepol_role_iter_t *iter);
++extern int sepol_constraint_insert_expr(sepol_handle_t *handle,
++					sepol_constraint_t *constraint,
++					uint32_t index,
++					sepol_constraint_expr_t *expr);
++/*
++ * Remove and free the expression at `index`, shifting any later ones
++ * down. The expression is destroyed, so any pointer the caller still
++ * holds to it - including one returned by sepol_constraint_get_exprs() -
++ * is dangling afterwards.
++ */
++extern int sepol_constraint_remove_expr(sepol_handle_t *handle,
++					sepol_constraint_t *constraint,
++					uint32_t index);
 +
-+/* O(1) snapshot taken at *_create(); not refreshed if the policydb mutates. NULL iter returns 0. */
-+extern size_t sepol_role_iter_get_count(const sepol_role_iter_t *iter);
-+extern int sepol_role_iter_next(sepol_handle_t *handle, sepol_role_iter_t *iter,
-+				sepol_role_t **item, int *has_next);
++/* Constraint expressions.
++ *
++ * sepol_constraint_expr_get_names() reports the names as *written in
++ * policy source*, not the set the kernel actually evaluates. For a
++ * type-set expression it exposes type_names->types, which expand.c
++ * deliberately preserves for sepol_compute_av_reason_buffer(3); the
++ * resolved membership lives in a separate bitmap that is not exposed.
++ * So `constrain file write (t1 == some_attr)` yields "some_attr", not
++ * the types belonging to it, and this is true for every policy_type
++ * including POLICY_KERN -- it is a declared-versus-resolved
++ * distinction, not a module-policy limitation. Callers wanting the
++ * resolved set should expand the attribute themselves via
++ * sepol_type_query().
++ *
++ * Separately, a type_set_t's negset and flags (TYPE_STAR / TYPE_COMP)
++ * have no representation on the public record. No compiler in this
++ * tree currently emits them for a constraint - checkpolicy passes
++ * starallowed=0 for constraint type lists and CIL expresses negation
++ * with a wrapping CEXPR_NOT node - but the on-disk format permits
++ * them, so a policy from another producer would lose them here.
++ *
++ * None of the setters on this header - the sepol_constraint_expr_*()
++ * ones above, sepol_class_add_perm()/add_constraint()/
++ * add_validatetrans(), sepol_constraint_add_perm()/insert_expr(), or
++ * sepol_class_set_default_*() - can write back into a policydb: there
++ * is no sepol_class_modify(). They exist so a record can be cloned,
++ * inspected and round-tripped through the public API, and are not an
++ * authoring surface for every on-disk constraint form.
++ */
++
++extern int sepol_constraint_expr_create(sepol_handle_t *handle,
++					sepol_constraint_expr_t **expr_ptr);
++extern int sepol_constraint_expr_clone(sepol_handle_t *handle,
++				       const sepol_constraint_expr_t *expr,
++				       sepol_constraint_expr_t **expr_ptr);
++extern void sepol_constraint_expr_free(sepol_constraint_expr_t *expr);
++
++/* Constraint expr type */
++#define SEPOL_CEXPR_TYPE_NOT 1 /* not expr */
++#define SEPOL_CEXPR_TYPE_AND 2 /* expr and expr */
++#define SEPOL_CEXPR_TYPE_OR 3 /* expr or expr */
++#define SEPOL_CEXPR_TYPE_ATTR 4 /* attr op attr */
++#define SEPOL_CEXPR_TYPE_NAMES 5 /* attr op names */
++extern uint32_t
++sepol_constraint_expr_get_type(const sepol_constraint_expr_t *expr);
++extern int sepol_constraint_expr_set_type(sepol_handle_t *handle,
++					  sepol_constraint_expr_t *expr,
++					  uint32_t type);
++
++/* Constraint expr attr */
++#define SEPOL_CEXPR_ATTR_USER 1 /* user */
++#define SEPOL_CEXPR_ATTR_ROLE 2 /* role */
++#define SEPOL_CEXPR_ATTR_TYPE 4 /* type */
++#define SEPOL_CEXPR_ATTR_TARGET 8 /* target if set, source otherwise */
++#define SEPOL_CEXPR_ATTR_XTARGET \
++	16 /* special 3rd target for validatetrans rule */
++#define SEPOL_CEXPR_ATTR_L1L2 32 /* low level 1 vs. low level 2 */
++#define SEPOL_CEXPR_ATTR_L1H2 64 /* low level 1 vs. high level 2 */
++#define SEPOL_CEXPR_ATTR_H1L2 128 /* high level 1 vs. low level 2 */
++#define SEPOL_CEXPR_ATTR_H1H2 256 /* high level 1 vs. high level 2 */
++#define SEPOL_CEXPR_ATTR_L1H1 512 /* low level 1 vs. high level 1 */
++#define SEPOL_CEXPR_ATTR_L2H2 1024 /* low level 2 vs. high level 2 */
++extern int sepol_constraint_expr_has_attr(const sepol_constraint_expr_t *expr,
++					  uint32_t attr);
++extern int sepol_constraint_expr_set_attr(sepol_handle_t *handle,
++					  sepol_constraint_expr_t *expr,
++					  uint32_t attr);
++extern int sepol_constraint_expr_unset_attr(sepol_handle_t *handle,
++					    sepol_constraint_expr_t *expr,
++					    uint32_t attr);
++extern int sepol_constraint_expr_clear_attr(sepol_handle_t *handle,
++					    sepol_constraint_expr_t *expr);
++
++/* Constraint expr attr or names operator */
++#define SEPOL_CEXPR_OP_EQ 1 /* == or eq */
++#define SEPOL_CEXPR_OP_NEQ 2 /* != */
++#define SEPOL_CEXPR_OP_DOM 3 /* dom */
++#define SEPOL_CEXPR_OP_DOMBY 4 /* domby  */
++#define SEPOL_CEXPR_OP_INCOMP 5 /* incomp */
++extern uint32_t
++sepol_constraint_expr_get_op(const sepol_constraint_expr_t *expr);
++extern int sepol_constraint_expr_set_op(sepol_handle_t *handle,
++					sepol_constraint_expr_t *expr,
++					uint32_t op);
++
++/* Constraint names */
++extern int sepol_constraint_expr_has_name(const sepol_constraint_expr_t *expr,
++					  const char *name);
++extern int sepol_constraint_expr_get_names(sepol_handle_t *handle,
++					   const sepol_constraint_expr_t *expr,
++					   const char ***names,
++					   uint32_t *num_names);
++extern int sepol_constraint_expr_add_name(sepol_handle_t *handle,
++					  sepol_constraint_expr_t *expr,
++					  const char *name);
++extern int sepol_constraint_expr_del_name(sepol_handle_t *handle,
++					  sepol_constraint_expr_t *expr,
++					  const char *name);
 +
 +#ifdef __cplusplus
 +}
 +#endif
 +
 +#endif
-diff --git a/libsepol/src/role_record.c b/libsepol/src/role_record.c
+diff --git a/libsepol/src/class_record.c b/libsepol/src/class_record.c
 new file mode 100644
-index 00000000..cbc8f774
+index 00000000..210ca686
 --- /dev/null
-+++ b/libsepol/src/role_record.c
-@@ -0,0 +1,316 @@
-+#include <sepol/role_record.h>
++++ b/libsepol/src/class_record.c
+@@ -0,0 +1,1007 @@
++#include <sepol/class_record.h>
 +
 +#include <stdint.h>
 +#include <stdlib.h>
@@ -312,23 +448,63 @@ index 00000000..cbc8f774
 +#include "sepol/policydb/util.h"
 +#include "debug.h"
 +
-+struct sepol_role {
-+	char *name; /* role name */
-+	char **types; /* authorized types */
-+	uint32_t num_types;
-+	char *bounds; /* bounded role */
-+	uint32_t flavor; /* role or attribute */
-+	char **subroles; /* roles within attribute */
-+	uint32_t num_subroles;
++struct sepol_class {
++	char *name;
++	char *common;
++	char **perms;
++	uint32_t num_perms;
++	sepol_constraint_t **constraints;
++	uint32_t num_constraints;
++	sepol_constraint_t **validatetrans;
++	uint32_t num_validatetrans;
++	int default_user;
++	int default_role;
++	int default_type;
++	int default_range;
 +};
 +
-+struct sepol_role_key {
++struct sepol_class_key {
 +	char *name;
 +};
 +
++struct sepol_constraint {
++	char **perms;
++	uint32_t num_perms;
++	sepol_constraint_expr_t **exprs;
++	uint32_t num_exprs;
++	/*
++	 * Set once this constraint has been handed to a class, by either
++	 * sepol_class_add_constraint() or sepol_class_add_validatetrans().
++	 * Both take ownership, and sepol_class_free() frees every element
++	 * of both arrays, so accepting the same constraint a second time -
++	 * into the other array of the same class, into the same array
++	 * twice, or into a second class - would free it more than once.
++	 * constraint_array_add() rejects that; see the comment there.
++	 */
++	int owned;
++};
++
++struct sepol_constraint_expr {
++	uint32_t expr_type;
++	uint32_t attr;
++	uint32_t op;
++	char **names;
++	uint32_t num_names;
++	/*
++	 * Set once this expression has been handed to a constraint by
++	 * sepol_constraint_insert_expr(), for the same reason as
++	 * sepol_constraint::owned above: the insert stores the pointer
++	 * rather than a copy, and both sepol_constraint_free() and
++	 * sepol_constraint_remove_expr() free whatever is in the slot, so
++	 * aliasing one expression into two constraints - or twice into one
++	 * - would free it more than once.
++	 */
++	int owned;
++};
++
 +/* Key */
-+int sepol_role_key_create(sepol_handle_t *handle, const char *name,
-+			  sepol_role_key_t **key)
++int sepol_class_key_create(sepol_handle_t *handle, const char *name,
++			   sepol_class_key_t **key)
 +{
 +	if (!key)
 +		return STATUS_ERR;
@@ -337,7 +513,7 @@ index 00000000..cbc8f774
 +		*key = NULL;
 +		return STATUS_ERR;
 +	}
-+	sepol_role_key_t *tmp_key = malloc(sizeof(sepol_role_key_t));
++	sepol_class_key_t *tmp_key = malloc(sizeof(sepol_class_key_t));
 +	if (!tmp_key)
 +		goto omem;
 +	tmp_key->name = strdup(name);
@@ -354,26 +530,26 @@ index 00000000..cbc8f774
 +	return STATUS_ERR;
 +}
 +
-+void sepol_role_key_unpack(const sepol_role_key_t *key, const char **name)
++void sepol_class_key_unpack(const sepol_class_key_t *key, const char **name)
 +{
 +	*name = key ? key->name : NULL;
 +}
 +
-+int sepol_role_key_extract(sepol_handle_t *handle, const sepol_role_t *role,
-+			   sepol_role_key_t **key)
++int sepol_class_key_extract(sepol_handle_t *handle, const sepol_class_t *cls,
++			    sepol_class_key_t **key)
 +{
-+	if (!role) {
-+		ERR(handle, "role is NULL");
++	if (!cls) {
++		ERR(handle, "class is NULL");
 +		return STATUS_ERR;
 +	}
-+	if (!role->name) {
-+		ERR(handle, "role name is NULL");
++	if (!cls->name) {
++		ERR(handle, "class name is NULL");
 +		return STATUS_ERR;
 +	}
-+	return sepol_role_key_create(handle, role->name, key);
++	return sepol_class_key_create(handle, cls->name, key);
 +}
 +
-+void sepol_role_key_free(sepol_role_key_t *key)
++void sepol_class_key_free(sepol_class_key_t *key)
 +{
 +	if (!key)
 +		return;
@@ -381,834 +557,895 @@ index 00000000..cbc8f774
 +	free(key);
 +}
 +
-+int sepol_role_compare(const sepol_role_t *role, const sepol_role_key_t *key)
++int sepol_class_compare(const sepol_class_t *cls, const sepol_class_key_t *key)
 +{
-+	if (!role || !key || !role->name || !key->name)
++	if (!cls || !key || !cls->name || !key->name)
 +		return -1;
-+	return strcmp(role->name, key->name);
++	return strcmp(cls->name, key->name);
 +}
 +
-+int sepol_role_compare2(const sepol_role_t *role, const sepol_role_t *role2)
++int sepol_class_compare2(const sepol_class_t *cls, const sepol_class_t *cls2)
 +{
-+	if (!role || !role2 || !role->name || !role2->name)
++	if (!cls || !cls2 || !cls->name || !cls2->name)
 +		return -1;
-+	return strcmp(role->name, role2->name);
++	return strcmp(cls->name, cls2->name);
 +}
 +
-+/* Role name */
-+const char *sepol_role_get_name(const sepol_role_t *role)
++/* Class name */
++const char *sepol_class_get_name(const sepol_class_t *cls)
 +{
-+	return role ? role->name : NULL;
++	return cls ? cls->name : NULL;
 +}
 +
-+int sepol_role_set_name(sepol_handle_t *handle, sepol_role_t *role,
-+			const char *name)
++int sepol_class_set_name(sepol_handle_t *handle, sepol_class_t *cls,
++			 const char *name)
 +{
-+	if (!role || !name) {
-+		ERR(handle, "role or name is NULL");
++	if (!cls || !name) {
++		ERR(handle, "class or name is NULL");
 +		return STATUS_ERR;
 +	}
 +	char *tmp_name = strdup(name);
 +	if (!tmp_name) {
-+		ERR(handle, "out of memory, could not set name");
-+		return STATUS_ERR;
-+	}
-+	free(role->name);
-+	role->name = tmp_name;
-+	return STATUS_SUCCESS;
-+}
-+
-+/* Authorized types */
-+int sepol_role_has_type(const sepol_role_t *role, const char *type)
-+{
-+	if (!role)
-+		return 0;
-+	return string_list_contains(role->types, role->num_types, type);
-+}
-+
-+int sepol_role_get_types(sepol_handle_t *handle, const sepol_role_t *role,
-+			 const char ***types, uint32_t *num_types)
-+{
-+	if (!types || !num_types)
-+		return STATUS_ERR;
-+	if (!role) {
-+		*types = NULL;
-+		*num_types = 0;
-+		return STATUS_ERR;
-+	}
-+	return string_list_scopy(handle, role->types, role->num_types, types,
-+				 num_types);
-+}
-+
-+int sepol_role_add_type(sepol_handle_t *handle, sepol_role_t *role,
-+			const char *type)
-+{
-+	if (!role) {
-+		ERR(handle, "role is NULL");
-+		return STATUS_ERR;
-+	}
-+	return string_list_add_unique(handle, &role->types, &role->num_types,
-+				      type);
-+}
-+
-+int sepol_role_del_type(sepol_handle_t *handle, sepol_role_t *role,
-+			const char *type)
-+{
-+	if (!role) {
-+		ERR(handle, "role is NULL");
-+		return STATUS_ERR;
-+	}
-+	return string_list_del(role->types, &role->num_types, type);
-+}
-+
-+/* Bounds role */
-+const char *sepol_role_get_bounds(const sepol_role_t *role)
-+{
-+	return role ? role->bounds : NULL;
-+}
-+
-+int sepol_role_set_bounds(sepol_handle_t *handle, sepol_role_t *role,
-+			  const char *bounds)
-+{
-+	if (!role) {
-+		ERR(handle, "role is NULL");
-+		return STATUS_ERR;
-+	}
-+
-+	if (!bounds) {
-+		free(role->bounds);
-+		role->bounds = NULL;
-+		return STATUS_SUCCESS;
-+	}
-+
-+	char *tmp_bounds = strdup(bounds);
-+	if (!tmp_bounds) {
 +		ERR(handle, "out of memory");
 +		return STATUS_ERR;
 +	}
-+
-+	free(role->bounds);
-+	role->bounds = tmp_bounds;
-+
++	free(cls->name);
++	cls->name = tmp_name;
 +	return STATUS_SUCCESS;
 +}
 +
-+/* Flavor */
-+uint32_t sepol_role_get_flavor(const sepol_role_t *role)
++/* Common name */
++const char *sepol_class_get_common(const sepol_class_t *cls)
 +{
-+	return role ? role->flavor : 0;
++	return cls ? cls->common : NULL;
 +}
 +
-+int sepol_role_set_flavor(sepol_handle_t *handle, sepol_role_t *role,
-+			  uint32_t flavor)
++int sepol_class_set_common(sepol_handle_t *handle, sepol_class_t *cls,
++			   const char *common)
 +{
-+	if (!role) {
-+		ERR(handle, "role is NULL");
++	if (!cls) {
++		ERR(handle, "class is NULL");
 +		return STATUS_ERR;
 +	}
-+	role->flavor = flavor;
++	if (common) {
++		char *tmp_common = strdup(common);
++		if (!tmp_common) {
++			ERR(handle, "out of memory");
++			return STATUS_ERR;
++		}
++		free(cls->common);
++		cls->common = tmp_common;
++	} else {
++		free(cls->common);
++		cls->common = NULL;
++	}
 +	return STATUS_SUCCESS;
 +}
 +
-+/* Subroles in attribute */
-+int sepol_role_get_subroles(sepol_handle_t *handle, const sepol_role_t *role,
-+			    const char ***subroles, uint32_t *num_subroles)
++/* Class-specific permissions */
++int sepol_class_has_perm(const sepol_class_t *cls, const char *perm)
 +{
-+	if (!subroles || !num_subroles)
-+		return STATUS_ERR;
-+	if (!role) {
-+		*subroles = NULL;
-+		*num_subroles = 0;
-+		return STATUS_ERR;
-+	}
-+	return string_list_scopy(handle, role->subroles, role->num_subroles,
-+				 subroles, num_subroles);
++	if (!cls)
++		return 0;
++	return string_list_contains(cls->perms, cls->num_perms, perm);
 +}
 +
-+int sepol_role_add_subrole(sepol_handle_t *handle, sepol_role_t *role,
-+			   const char *subrole)
++int sepol_class_get_perms(sepol_handle_t *handle, const sepol_class_t *cls,
++			  const char ***perms, uint32_t *num_perms)
 +{
-+	if (!role) {
-+		ERR(handle, "role is NULL");
++	if (!perms || !num_perms)
++		return STATUS_ERR;
++	if (!cls) {
++		*perms = NULL;
++		*num_perms = 0;
 +		return STATUS_ERR;
 +	}
-+	return string_list_add_unique(handle, &role->subroles,
-+				      &role->num_subroles, subrole);
++	return string_list_scopy(handle, cls->perms, cls->num_perms, perms,
++				 num_perms);
 +}
 +
-+int sepol_role_del_subrole(sepol_handle_t *handle, sepol_role_t *role,
-+			   const char *subrole)
++int sepol_class_add_perm(sepol_handle_t *handle, sepol_class_t *cls,
++			 const char *perm)
 +{
-+	if (!role) {
-+		ERR(handle, "role is NULL");
++	if (!cls) {
++		ERR(handle, "class is NULL");
 +		return STATUS_ERR;
 +	}
-+	return string_list_del(role->subroles, &role->num_subroles, subrole);
++	return string_list_add_unique(handle, &cls->perms, &cls->num_perms,
++				      perm);
 +}
 +
-+/* Create/Clone/Destroy */
-+int sepol_role_create(sepol_handle_t *handle, sepol_role_t **role_ptr)
++int sepol_class_del_perm(sepol_handle_t *handle, sepol_class_t *cls,
++			 const char *perm)
 +{
-+	sepol_role_t *tmp;
++	if (!cls) {
++		ERR(handle, "class is NULL");
++		return STATUS_ERR;
++	}
++	return string_list_del(cls->perms, &cls->num_perms, perm);
++}
 +
-+	if (!role_ptr)
++/*
++ * sepol_class_t stores two separate but identically-shaped arrays of
++ * sepol_constraint_t* (constraints and validatetrans). The following three
++ * helpers implement the shared get/add/del logic once; the public
++ * constraint/validatetrans functions below are thin wrappers that select
++ * which array/count pair to operate on.
++ */
++static int constraint_array_copy_out(sepol_handle_t *handle,
++				     sepol_constraint_t *const *arr,
++				     uint32_t count,
++				     const sepol_constraint_t ***out_arr,
++				     uint32_t *out_count)
++{
++	if (!out_arr || !out_count)
 +		return STATUS_ERR;
 +
-+	tmp = malloc(sizeof(sepol_role_t));
++	if (count == 0) {
++		*out_arr = NULL;
++		*out_count = 0;
++		return STATUS_SUCCESS;
++	}
++
++	const sepol_constraint_t **tmp =
++		calloc(count, sizeof(const sepol_constraint_t *));
 +	if (!tmp) {
 +		ERR(handle, "out of memory");
-+		*role_ptr = NULL;
 +		return STATUS_ERR;
 +	}
-+	memset(tmp, 0, sizeof(sepol_role_t));
-+	*role_ptr = tmp;
++
++	for (uint32_t i = 0; i < count; i++)
++		tmp[i] = arr[i];
++
++	*out_arr = tmp;
++	*out_count = count;
++
 +	return STATUS_SUCCESS;
 +}
 +
-+int sepol_role_clone(sepol_handle_t *handle, const sepol_role_t *role,
-+		     sepol_role_t **role_ptr)
++static int constraint_array_add(sepol_handle_t *handle,
++				sepol_constraint_t ***arr, uint32_t *count,
++				sepol_constraint_t *constraint,
++				const char *desc)
 +{
-+	if (!role_ptr)
-+		return STATUS_ERR;
-+	if (!role) {
-+		*role_ptr = NULL;
++	if (!constraint) {
++		ERR(handle, "%s is NULL", desc);
 +		return STATUS_ERR;
 +	}
-+
-+	sepol_role_t *tmp = NULL;
-+	if (sepol_role_create(handle, &tmp))
-+		goto err;
-+
-+	if (sepol_role_set_name(handle, tmp, role->name))
-+		goto err;
-+	for (size_t i = 0; i < role->num_types; i++) {
-+		if (sepol_role_add_type(handle, tmp, role->types[i]))
-+			goto err;
-+	}
-+	if (sepol_role_set_bounds(handle, tmp, role->bounds))
-+		goto err;
-+	for (size_t i = 0; i < role->num_subroles; i++) {
-+		if (sepol_role_add_subrole(handle, tmp, role->subroles[i]))
-+			goto err;
-+	}
-+
-+	if (sepol_role_set_flavor(handle, tmp, role->flavor))
-+		goto err;
-+
-+	*role_ptr = tmp;
-+	return STATUS_SUCCESS;
-+
-+err:
-+	sepol_role_free(tmp);
-+	*role_ptr = NULL;
-+	return STATUS_ERR;
-+}
-+
-+void sepol_role_free(sepol_role_t *role)
-+{
-+	if (!role)
-+		return;
-+
-+	free(role->name);
-+	for (size_t i = 0; i < role->num_types; i++)
-+		free(role->types[i]);
-+	free(role->types);
-+	free(role->bounds);
-+	for (size_t i = 0; i < role->num_subroles; i++)
-+		free(role->subroles[i]);
-+	free(role->subroles);
-+	free(role);
-+}
-diff --git a/libsepol/src/roles.c b/libsepol/src/roles.c
-new file mode 100644
-index 00000000..57e29b78
---- /dev/null
-+++ b/libsepol/src/roles.c
-@@ -0,0 +1,328 @@
-+#include <sepol/roles.h>
-+
-+#include <stddef.h>
-+
-+#include <sepol/policydb/expand.h>
-+#include <sepol/policydb/policydb.h>
-+
-+#include "debug.h"
-+#include "private.h"
-+
-+struct sepol_role_iter {
-+	const policydb_t *policydb;
-+	uint32_t idx;
 +	/*
-+	 * Upper bound on idx, snapshotted at _create(). Zero when the
-+	 * policydb's role index has not been built, which makes the
-+	 * iterator safely empty instead of walking a NULL
-+	 * role_val_to_struct. See "Unindexed policydbs" in private.h.
++	 * Adding a constraint transfers ownership to the class, and
++	 * sepol_class_free() frees each element of constraints[] and of
++	 * validatetrans[]. A constraint that is already owned must
++	 * therefore be rejected rather than aliased into a second slot,
++	 * which would be freed twice. Callers that want the same rule in
++	 * both roles should pass a sepol_constraint_clone().
 +	 */
-+	uint32_t nprim;
-+	size_t count;
-+};
-+
-+static int role_datum_to_record(sepol_handle_t *handle,
-+				const policydb_t *policydb,
-+				const role_datum_t *role_datum,
-+				sepol_role_t **record)
-+{
-+	sepol_role_t *new_role = NULL;
-+
-+	if (role_datum->s.value == 0 ||
-+	    role_datum->s.value > policydb->p_roles.nprim) {
-+		*record = NULL;
++	if (constraint->owned) {
++		ERR(handle, "%s is already owned by a class", desc);
 +		return STATUS_ERR;
 +	}
-+
-+	/*
-+	 * A role record carries its own name and its bounds role's name
-+	 * from the role reverse-lookup index. Refuse rather than
-+	 * dereference it on an unindexed policydb. See "Unindexed
-+	 * policydbs" in private.h.
-+	 *
-+	 * The type name index is checked at the point of use below rather
-+	 * than here, for the same reason as in user_to_record(): a role
-+	 * with an empty type set must stay retrievable on a policydb whose
-+	 * p_types is unindexed, or count()/exists() could report a role
-+	 * that query() then refuses to return.
-+	 */
-+	if (POLICYDB_SYM_UNINDEXED(policydb, p_roles, p_role_val_to_name)) {
-+		ERR(handle, "policy symbol indexes are not built");
-+		*record = NULL;
++	if (*count == UINT32_MAX) {
++		ERR(handle, "too many %ss", desc);
 +		return STATUS_ERR;
 +	}
-+
-+	if (sepol_role_create(handle, &new_role))
-+		goto err;
-+
-+	if (sepol_role_set_name(
-+		    handle, new_role,
-+		    policydb->p_role_val_to_name[role_datum->s.value - 1]))
-+		goto err;
-+
-+	/*
-+	 * role_datum->types is a type_set_t: its .types ebitmap alone is
-+	 * only the *positive* member list as written in policy source and
-+	 * is incomplete whenever the role's type set uses "*"/"~" wildcards
-+	 * or attribute negation (role_datum->types.flags / .negset). Expand
-+	 * it the same way the rest of libsepol does (see policydb_role_cache()
-+	 * populating role_datum->cache) to get the actual, fully resolved
-+	 * type membership rather than silently reporting a partial set.
-+	 */
-+	ebitmap_t expanded_types;
-+	if (type_set_expand((type_set_t *)&role_datum->types, &expanded_types,
-+			    (policydb_t *)policydb, 1)) {
-+		/*
-+		 * type_set_expand() always ebitmap_init()s expanded_types
-+		 * before it can fail, and may have partially populated it
-+		 * before hitting the failure (e.g. OOM partway through a
-+		 * negated/attribute type set); destroy it here rather than
-+		 * leaking those ebitmap nodes.
-+		 */
-+		ebitmap_destroy(&expanded_types);
-+		goto err;
-+	}
-+
-+	ebitmap_node_t *enode;
-+	uint32_t bit;
-+	ebitmap_for_each_positive_bit(&expanded_types, enode, bit) {
-+		if (bit >= policydb->p_types.nprim ||
-+		    !policydb->p_type_val_to_name) {
-+			ERR(handle, "policy type name index is not built");
-+			ebitmap_destroy(&expanded_types);
-+			goto err;
-+		}
-+		if (sepol_role_add_type(handle, new_role,
-+					policydb->p_type_val_to_name[bit])) {
-+			ebitmap_destroy(&expanded_types);
-+			goto err;
-+		}
-+	}
-+	ebitmap_destroy(&expanded_types);
-+
-+	if (role_datum->bounds &&
-+	    (role_datum->bounds > policydb->p_roles.nprim ||
-+	     sepol_role_set_bounds(
-+		     handle, new_role,
-+		     policydb->p_role_val_to_name[role_datum->bounds - 1])))
-+		goto err;
-+
-+	switch (role_datum->flavor) {
-+	case ROLE_ROLE:
-+		if (sepol_role_set_flavor(handle, new_role, SEPOL_ROLE_ROLE))
-+			goto err;
-+		break;
-+	case ROLE_ATTRIB:
-+		if (sepol_role_set_flavor(handle, new_role, SEPOL_ROLE_ATTRIB))
-+			goto err;
-+		break;
-+	default:
-+		/*
-+		 * role_datum->flavor is read straight from the binary
-+		 * policy (policydb_read()) without being validated against
-+		 * this enum, so a corrupt/crafted policy could carry an
-+		 * out-of-range value here. Reject it explicitly instead of
-+		 * silently reporting the zero-initialized ROLE_ROLE default
-+		 * from sepol_role_create(), which would misrepresent the
-+		 * actual on-disk data to API callers.
-+		 */
-+		goto err;
-+	}
-+
-+	ebitmap_for_each_positive_bit(&role_datum->roles, enode, bit) {
-+		if (bit >= policydb->p_roles.nprim)
-+			goto err;
-+		if (sepol_role_add_subrole(handle, new_role,
-+					   policydb->p_role_val_to_name[bit]))
-+			goto err;
-+	}
-+
-+	*record = new_role;
-+	return STATUS_SUCCESS;
-+
-+err:
-+	*record = NULL;
-+	sepol_role_free(new_role);
-+	return STATUS_ERR;
-+}
-+
-+DEFINE_VALUE_TO_NAME(sepol_role_value_to_name, "role", p_roles,
-+		     p_role_val_to_name)
-+
-+int sepol_role_query_by_value(sepol_handle_t *handle, const sepol_policydb_t *p,
-+			      uint32_t value, sepol_role_t **response)
-+{
-+	if (!response)
-+		return STATUS_ERR;
-+	if (!p) {
-+		*response = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	/* See "Unindexed policydbs" in private.h. */
-+	if (!POLICYDB_SYM_INDEXED(&p->p, p_roles, role_val_to_struct) ||
-+	    value < 1 || value > p->p.p_roles.nprim) {
-+		*response = NULL;
-+		return STATUS_SUCCESS;
-+	}
-+
-+	role_datum_t *role_datum = p->p.role_val_to_struct[value - 1];
-+	if (!role_datum) {
-+		*response = NULL;
-+		return STATUS_SUCCESS;
-+	}
-+
-+	return role_datum_to_record(handle, &p->p, role_datum, response);
-+}
-+
-+int sepol_role_count(sepol_handle_t *handle __attribute__((unused)),
-+		     const sepol_policydb_t *p, unsigned int *response)
-+{
-+	if (!p || !response)
-+		return STATUS_ERR;
-+
-+	/*
-+	 * Report an unindexed policydb as empty rather than as the raw
-+	 * hashtab population: on a freshly created policydb object_r is
-+	 * already in p_roles.table, but no record for it can be produced
-+	 * until the reverse-lookup index exists. See "Unindexed policydbs"
-+	 * in private.h.
-+	 */
-+	if (!POLICYDB_SYM_INDEXED(&p->p, p_roles, role_val_to_struct) ||
-+	    !POLICYDB_SYM_INDEXED(&p->p, p_roles, p_role_val_to_name) ||
-+	    !p->p.p_roles.table) {
-+		*response = 0;
-+		return STATUS_SUCCESS;
-+	}
-+
-+	*response = p->p.p_roles.table->nel;
-+	return STATUS_SUCCESS;
-+}
-+
-+int sepol_role_exists(sepol_handle_t *handle __attribute__((unused)),
-+		      const sepol_policydb_t *p, const sepol_role_key_t *key,
-+		      int *response)
-+{
-+	if (!p || !response)
-+		return STATUS_ERR;
-+
-+	const char *name;
-+	sepol_role_key_unpack(key, &name);
-+
-+	/* See "Unindexed policydbs" in private.h. */
-+	if (POLICYDB_SYM_UNINDEXED(&p->p, p_roles, role_val_to_struct)) {
-+		*response = 0;
-+		return STATUS_SUCCESS;
-+	}
-+
-+	*response = name && (hashtab_search(p->p.p_roles.table, name) != NULL);
-+
-+	return STATUS_SUCCESS;
-+}
-+
-+int sepol_role_query(sepol_handle_t *handle, const sepol_policydb_t *p,
-+		     const sepol_role_key_t *key, sepol_role_t **response)
-+{
-+	if (!response)
-+		return STATUS_ERR;
-+	if (!p) {
-+		*response = NULL;
-+		return STATUS_ERR;
-+	}
-+
-+	const char *name;
-+	sepol_role_key_unpack(key, &name);
-+
-+	if (!name) {
-+		*response = NULL;
-+		return STATUS_SUCCESS;
-+	}
-+
-+	/* See "Unindexed policydbs" in private.h. */
-+	if (POLICYDB_SYM_UNINDEXED(&p->p, p_roles, role_val_to_struct)) {
-+		*response = NULL;
-+		return STATUS_SUCCESS;
-+	}
-+
-+	role_datum_t *role_datum = hashtab_search(p->p.p_roles.table, name);
-+	if (!role_datum) {
-+		*response = NULL;
-+		return STATUS_SUCCESS;
-+	}
-+
-+	return role_datum_to_record(handle, &p->p, role_datum, response);
-+}
-+
-+int sepol_role_iter_create(sepol_handle_t *handle, const sepol_policydb_t *p,
-+			   sepol_role_iter_t **iter)
-+{
-+	if (!iter)
-+		return STATUS_ERR;
-+	if (!p) {
-+		ERR(handle, "invalid argument to sepol_role_iter_create");
-+		*iter = NULL;
-+		return STATUS_ERR;
-+	}
-+	sepol_role_iter_t *tmp = malloc(sizeof(sepol_role_iter_t));
++	sepol_constraint_t **tmp =
++		reallocarray(*arr, *count + 1, sizeof(sepol_constraint_t *));
 +	if (!tmp) {
 +		ERR(handle, "out of memory");
-+		*iter = NULL;
 +		return STATUS_ERR;
 +	}
-+	tmp->policydb = &p->p;
-+	tmp->idx = 0;
-+	tmp->count = 0;
-+	tmp->nprim = POLICYDB_SYM_INDEXED(&p->p, p_roles, role_val_to_struct) ?
-+			     p->p.p_roles.nprim :
-+			     0;
-+	for (uint32_t i = 0; i < tmp->nprim; i++) {
-+		if (tmp->policydb->role_val_to_struct[i])
-+			tmp->count++;
-+	}
++	*arr = tmp;
++	(*arr)[*count] = constraint;
++	(*count)++;
++	constraint->owned = 1;
 +
-+	*iter = tmp;
 +	return STATUS_SUCCESS;
 +}
 +
-+void sepol_role_iter_destroy(sepol_role_iter_t *iter)
++/*
++ * Removes exactly the constraint object identified by `constraint`'s
++ * pointer identity, not by deep value equality. sepol_class_add_constraint()/
++ * sepol_class_add_validatetrans() explicitly document that a constraint is
++ * "stored by reference (not copied)", and legitimate policies can and do
++ * have multiple structurally-identical constrain/validatetrans rules
++ * (nothing about the add path deduplicates by value) -- so matching by
++ * value here would delete every value-equal sibling object too, freeing
++ * ones the caller never asked to remove and may still hold a pointer to
++ * (a real use-after-free/double-free risk for the caller), not just the
++ * one instance actually passed in.
++ */
++static int constraint_array_del(sepol_handle_t *handle,
++				sepol_constraint_t **arr, uint32_t *count,
++				const sepol_constraint_t *constraint)
 +{
-+	free(iter);
-+}
-+
-+size_t sepol_role_iter_get_count(const sepol_role_iter_t *iter)
-+{
-+	if (!iter)
-+		return 0;
-+	return iter->count;
-+}
-+
-+int sepol_role_iter_next(sepol_handle_t *handle, sepol_role_iter_t *iter,
-+			 sepol_role_t **item, int *has_next)
-+{
-+	if (!item || !has_next)
++	if (!constraint)
 +		return STATUS_ERR;
-+	*has_next = 0;
-+	if (!iter) {
-+		*item = NULL;
-+		return STATUS_ERR;
-+	}
 +
-+	while (iter->idx < iter->nprim) {
-+		role_datum_t *datum =
-+			iter->policydb->role_val_to_struct[iter->idx];
-+		iter->idx++;
-+		if (datum) {
-+			sepol_role_t *role;
-+			int status = role_datum_to_record(
-+				handle, iter->policydb, datum, &role);
-+			*item = role;
-+			if (status)
-+				return status;
-+			*has_next = 1;
++	for (uint32_t i = *count; i > 0; i--) {
++		if (arr[i - 1] == constraint) {
++			sepol_constraint_free(arr[i - 1]);
++			(*count)--;
++			if (i - 1 < *count)
++				arr[i - 1] = arr[*count];
 +			return STATUS_SUCCESS;
 +		}
 +	}
++	ERR(handle, "constraint not found");
++	return STATUS_ERR;
++}
 +
-+	*item = NULL;
++/* Constraints */
++int sepol_class_get_constraints(sepol_handle_t *handle,
++				const sepol_class_t *cls,
++				const sepol_constraint_t ***constraints,
++				uint32_t *num_constraints)
++{
++	if (!constraints || !num_constraints)
++		return STATUS_ERR;
++	if (!cls) {
++		*constraints = NULL;
++		*num_constraints = 0;
++		return STATUS_ERR;
++	}
++
++	return constraint_array_copy_out(handle, cls->constraints,
++					 cls->num_constraints, constraints,
++					 num_constraints);
++}
++
++int sepol_class_add_constraint(sepol_handle_t *handle, sepol_class_t *cls,
++			       sepol_constraint_t *constraint)
++{
++	if (!cls) {
++		ERR(handle, "class or constraint is NULL");
++		return STATUS_ERR;
++	}
++
++	return constraint_array_add(handle, &cls->constraints,
++				    &cls->num_constraints, constraint,
++				    "constraint");
++}
++
++int sepol_class_del_constraint(sepol_handle_t *handle, sepol_class_t *cls,
++			       const sepol_constraint_t *constraint)
++{
++	if (!cls)
++		return STATUS_ERR;
++
++	return constraint_array_del(handle, cls->constraints,
++				    &cls->num_constraints, constraint);
++}
++
++/* Validate transitions */
++int sepol_class_get_validatetrans(sepol_handle_t *handle,
++				  const sepol_class_t *cls,
++				  const sepol_constraint_t ***validatetrans,
++				  uint32_t *num_validatetrans)
++{
++	if (!validatetrans || !num_validatetrans)
++		return STATUS_ERR;
++	if (!cls) {
++		*validatetrans = NULL;
++		*num_validatetrans = 0;
++		return STATUS_ERR;
++	}
++
++	return constraint_array_copy_out(handle, cls->validatetrans,
++					 cls->num_validatetrans, validatetrans,
++					 num_validatetrans);
++}
++
++int sepol_class_add_validatetrans(sepol_handle_t *handle, sepol_class_t *cls,
++				  sepol_constraint_t *validatetrans)
++{
++	if (!cls) {
++		ERR(handle, "class or validatetrans is NULL");
++		return STATUS_ERR;
++	}
++
++	return constraint_array_add(handle, &cls->validatetrans,
++				    &cls->num_validatetrans, validatetrans,
++				    "validatetrans");
++}
++
++int sepol_class_del_validatetrans(sepol_handle_t *handle, sepol_class_t *cls,
++				  const sepol_constraint_t *validatetrans)
++{
++	if (!cls)
++		return STATUS_ERR;
++
++	return constraint_array_del(handle, cls->validatetrans,
++				    &cls->num_validatetrans, validatetrans);
++}
++
++/* Defaults */
++int sepol_class_get_default_user(const sepol_class_t *cls)
++{
++	return cls ? cls->default_user : 0;
++}
++
++int sepol_class_set_default_user(sepol_handle_t *handle, sepol_class_t *cls,
++				 int default_user)
++{
++	if (!cls) {
++		ERR(handle, "class is NULL");
++		return STATUS_ERR;
++	}
++	cls->default_user = default_user;
 +	return STATUS_SUCCESS;
 +}
-diff --git a/libsepol/tests/policies/test-iter/iter.conf b/libsepol/tests/policies/test-iter/iter.conf
-index 2cc4cde7..752b9d9a 100644
---- a/libsepol/tests/policies/test-iter/iter.conf
-+++ b/libsepol/tests/policies/test-iter/iter.conf
-@@ -82,6 +82,8 @@ role ROLE1;
- role ROLE1 types { TYPE1 };
- role ROLE2;
- role ROLE2 types { TYPE2 };
-+role ROLE3;
-+role ROLE3 types { ATTR1 -TYPE3 };
- 
- attribute_role ATTR_ROLE1;
- roleattribute ROLE1 ATTR_ROLE1;
-diff --git a/libsepol/tests/test-iter-roles.c b/libsepol/tests/test-iter-roles.c
-new file mode 100644
-index 00000000..cb2a5528
---- /dev/null
-+++ b/libsepol/tests/test-iter-roles.c
-@@ -0,0 +1,200 @@
-+#include "test-iter-roles.h"
 +
-+#include <CUnit/CUnit.h>
-+#include <stdbool.h>
-+#include <stdlib.h>
-+#include <string.h>
-+
-+#include <sepol/policydb.h>
-+#include <sepol/role_record.h>
-+#include <sepol/roles.h>
-+
-+#include "helpers.h"
-+
-+extern sepol_handle_t *handle;
-+extern sepol_policydb_t *empty_policy;
-+extern sepol_policydb_t *iter_policy;
-+
-+struct expected_role {
-+	int seen;
-+
-+	const char *name;
-+	uint32_t ntypes;
-+	const char *types[32]; /* authorized types */
-+	char *bounds; /* bounded role */
-+	uint32_t flavor; /* role or attribute */
-+	uint32_t nsubroles;
-+	const char *subroles[32]; /* roles within attribute */
-+};
-+
-+struct expected_role expected_roles[] = {
-+	{ 0, "ROLE1", 1, { "TYPE1" }, NULL, SEPOL_ROLE_ROLE, 0, {} },
-+	{ 0, "ROLE2", 1, { "TYPE2" }, NULL, SEPOL_ROLE_ROLE, 0, {} },
-+	/*
-+	 * ROLE3's types are declared as "{ ATTR1 -TYPE3 }" (iter.conf), where
-+	 * ATTR1 itself has members { TYPE2, TYPE3 }. This only resolves to
-+	 * the correct authorized type set, { TYPE2 }, if the attribute
-+	 * membership is expanded and the negset subtraction is applied
-+	 * (type_set_expand()); naively reading type_set_t.types verbatim
-+	 * would instead report a single bogus "type" named "ATTR1".
-+	 */
-+	{ 0, "ROLE3", 1, { "TYPE2" }, NULL, SEPOL_ROLE_ROLE, 0, {} },
-+	{ 0,
-+	  "ATTR_ROLE1",
-+	  0,
-+	  {},
-+	  NULL,
-+	  SEPOL_ROLE_ATTRIB,
-+	  2,
-+	  { "ROLE1", "ROLE2" } },
-+	{ 0, "object_r", 0, {}, NULL, SEPOL_ROLE_ROLE, 0, {} },
-+	{ 0, NULL, 0, {}, NULL, 0, 0, {} },
-+};
-+
-+static void unseen(void)
++int sepol_class_get_default_role(const sepol_class_t *cls)
 +{
-+	for (struct expected_role *e = expected_roles; e->name; e++) {
-+		e->seen = 0;
-+	}
++	return cls ? cls->default_role : 0;
 +}
 +
-+static void seen(const sepol_role_t *item)
++int sepol_class_set_default_role(sepol_handle_t *handle, sepol_class_t *cls,
++				 int default_role)
 +{
-+	const char *actual_name = sepol_role_get_name(item);
-+	uint32_t nactual_types;
-+	const char **actual_types;
-+	/*
-+	 * Deliberately non-fatal, for the same reason as seen() in
-+	 * test-iter-types.c: this runs inside the walk loop of
-+	 * test_iter_roles_non_empty(), which still owns the live iterator
-+	 * and the current item, so a CU_ASSERT_*_FATAL here would longjmp
-+	 * past sepol_role_free(item) and sepol_role_iter_destroy().
-+	 */
-+	int rc = sepol_role_get_types(handle, item, &actual_types,
-+				      &nactual_types);
-+	CU_ASSERT_EQUAL(rc, 0);
-+	if (rc)
++	if (!cls) {
++		ERR(handle, "class is NULL");
++		return STATUS_ERR;
++	}
++	cls->default_role = default_role;
++	return STATUS_SUCCESS;
++}
++
++int sepol_class_get_default_type(const sepol_class_t *cls)
++{
++	return cls ? cls->default_type : 0;
++}
++
++int sepol_class_set_default_type(sepol_handle_t *handle, sepol_class_t *cls,
++				 int default_type)
++{
++	if (!cls) {
++		ERR(handle, "class is NULL");
++		return STATUS_ERR;
++	}
++	cls->default_type = default_type;
++	return STATUS_SUCCESS;
++}
++
++int sepol_class_get_default_range(const sepol_class_t *cls)
++{
++	return cls ? cls->default_range : 0;
++}
++
++int sepol_class_set_default_range(sepol_handle_t *handle, sepol_class_t *cls,
++				  int default_range)
++{
++	if (!cls) {
++		ERR(handle, "class is NULL");
++		return STATUS_ERR;
++	}
++	cls->default_range = default_range;
++	return STATUS_SUCCESS;
++}
++
++/* Create/Clone/Destroy */
++int sepol_class_create(sepol_handle_t *handle, sepol_class_t **class_ptr)
++{
++	sepol_class_t *tmp;
++
++	if (!class_ptr)
++		return STATUS_ERR;
++
++	tmp = malloc(sizeof(sepol_class_t));
++	if (!tmp) {
++		ERR(handle, "out of memory");
++		*class_ptr = NULL;
++		return STATUS_ERR;
++	}
++	memset(tmp, 0, sizeof(sepol_class_t));
++	*class_ptr = tmp;
++	return STATUS_SUCCESS;
++}
++
++int sepol_class_clone(sepol_handle_t *handle, const sepol_class_t *cls,
++		      sepol_class_t **class_ptr)
++{
++	sepol_class_t *tmp = NULL;
++
++	if (!class_ptr)
++		return STATUS_ERR;
++	if (!cls) {
++		*class_ptr = NULL;
++		return STATUS_ERR;
++	}
++
++	if (sepol_class_create(handle, &tmp))
++		goto err;
++
++	if (sepol_class_set_name(handle, tmp, cls->name))
++		goto err;
++	if (sepol_class_set_common(handle, tmp, cls->common))
++		goto err;
++	for (size_t i = 0; i < cls->num_perms; i++) {
++		if (sepol_class_add_perm(handle, tmp, cls->perms[i]))
++			goto err;
++	}
++	for (size_t i = 0; i < cls->num_constraints; i++) {
++		sepol_constraint_t *cloned_constraint = NULL;
++		if (sepol_constraint_clone(handle, cls->constraints[i],
++					   &cloned_constraint))
++			goto err;
++		if (sepol_class_add_constraint(handle, tmp,
++					       cloned_constraint)) {
++			sepol_constraint_free(cloned_constraint);
++			goto err;
++		}
++	}
++	for (size_t i = 0; i < cls->num_validatetrans; i++) {
++		sepol_constraint_t *cloned_vt = NULL;
++		if (sepol_constraint_clone(handle, cls->validatetrans[i],
++					   &cloned_vt))
++			goto err;
++		if (sepol_class_add_validatetrans(handle, tmp, cloned_vt)) {
++			sepol_constraint_free(cloned_vt);
++			goto err;
++		}
++	}
++	if (sepol_class_set_default_user(handle, tmp, cls->default_user))
++		goto err;
++	if (sepol_class_set_default_role(handle, tmp, cls->default_role))
++		goto err;
++	if (sepol_class_set_default_type(handle, tmp, cls->default_type))
++		goto err;
++	if (sepol_class_set_default_range(handle, tmp, cls->default_range))
++		goto err;
++
++	*class_ptr = tmp;
++	return STATUS_SUCCESS;
++
++err:
++	sepol_class_free(tmp);
++	*class_ptr = NULL;
++	return STATUS_ERR;
++}
++
++void sepol_class_free(sepol_class_t *cls)
++{
++	if (!cls)
 +		return;
-+	uint32_t actual_flavor = sepol_role_get_flavor(item);
-+	const char *actual_bounds = sepol_role_get_bounds(item);
-+	uint32_t nactual_subroles;
-+	const char **actual_subroles;
-+	rc = sepol_role_get_subroles(handle, item, &actual_subroles,
-+				     &nactual_subroles);
-+	CU_ASSERT_EQUAL(rc, 0);
-+	if (rc) {
-+		free(actual_types);
-+		return;
-+	}
 +
-+	struct expected_role *e;
-+	for (e = expected_roles; e->name; e++) {
-+		if (strcmp(actual_name, e->name) == 0)
-+			break;
-+	}
-+	CU_ASSERT_PTR_NOT_NULL(e->name);
-+	if (!e->name) {
-+		free(actual_types);
-+		free(actual_subroles);
-+		return;
-+	}
-+	e->seen = 1;
-+
-+	CU_ASSERT_EQUAL(nactual_types, e->ntypes);
-+	/* qsort()'s base is declared nonnull; skip the call entirely for
-+	 * an empty (possibly NULL) array rather than relying on nmemb==0
-+	 * making the NULL harmless. */
-+	if (nactual_types > 0)
-+		qsort(actual_types, nactual_types, sizeof(char *), qstrcmp);
-+	for (size_t i = 0; i < nactual_types && i < e->ntypes; i++) {
-+		CU_ASSERT_STRING_EQUAL(actual_types[i], e->types[i]);
-+	}
-+
-+	CU_ASSERT_EQUAL(actual_flavor, e->flavor);
-+
-+	CU_ASSERT_EQUAL(nactual_subroles, e->nsubroles);
-+	/* qsort()'s base is declared nonnull; skip the call entirely for
-+	 * an empty (possibly NULL) array rather than relying on nmemb==0
-+	 * making the NULL harmless. */
-+	if (nactual_subroles > 0)
-+		qsort(actual_subroles, nactual_subroles, sizeof(char *),
-+		      qstrcmp);
-+	for (size_t i = 0; i < nactual_subroles && i < e->nsubroles; i++) {
-+		CU_ASSERT_STRING_EQUAL(actual_subroles[i], e->subroles[i]);
-+	}
-+
-+	if (e->bounds) {
-+		CU_ASSERT_STRING_EQUAL(actual_bounds, e->bounds);
-+	} else {
-+		CU_ASSERT_PTR_NULL(actual_bounds);
-+	}
-+
-+	free(actual_types);
-+	free(actual_subroles);
++	free(cls->name);
++	free(cls->common);
++	for (size_t i = 0; i < cls->num_perms; i++)
++		free(cls->perms[i]);
++	free(cls->perms);
++	for (size_t i = 0; i < cls->num_constraints; i++)
++		sepol_constraint_free(cls->constraints[i]);
++	free(cls->constraints);
++	for (size_t i = 0; i < cls->num_validatetrans; i++)
++		sepol_constraint_free(cls->validatetrans[i]);
++	free(cls->validatetrans);
++	free(cls);
 +}
 +
-+void test_iter_roles_empty(void)
++/* Constraints */
++int sepol_constraint_create(sepol_handle_t *handle,
++			    sepol_constraint_t **constraint_ptr)
 +{
-+	sepol_role_iter_t *role_iter;
-+	CU_ASSERT_EQUAL_FATAL(
-+		sepol_role_iter_create(handle, empty_policy, &role_iter), 0);
++	sepol_constraint_t *tmp;
++
++	if (!constraint_ptr)
++		return STATUS_ERR;
++
++	tmp = malloc(sizeof(sepol_constraint_t));
++	if (!tmp) {
++		ERR(handle, "out of memory");
++		*constraint_ptr = NULL;
++		return STATUS_ERR;
++	}
++	memset(tmp, 0, sizeof(sepol_constraint_t));
++	*constraint_ptr = tmp;
++	return STATUS_SUCCESS;
++}
++
++int sepol_constraint_clone(sepol_handle_t *handle,
++			   const sepol_constraint_t *constraint,
++			   sepol_constraint_t **constraint_ptr)
++{
++	if (!constraint_ptr)
++		return STATUS_ERR;
++	if (!constraint) {
++		*constraint_ptr = NULL;
++		return STATUS_ERR;
++	}
++
++	sepol_constraint_t *tmp;
++	if (sepol_constraint_create(handle, &tmp)) {
++		*constraint_ptr = NULL;
++		return STATUS_ERR;
++	}
++
++	for (size_t i = 0; i < constraint->num_perms; i++) {
++		if (sepol_constraint_add_perm(handle, tmp,
++					      constraint->perms[i]))
++			goto err;
++	}
++
++	for (size_t i = 0; i < constraint->num_exprs; i++) {
++		sepol_constraint_expr_t *cloned_expr = NULL;
++		if (sepol_constraint_expr_clone(handle, constraint->exprs[i],
++						&cloned_expr))
++			goto err;
++		if (sepol_constraint_insert_expr(handle, tmp, i, cloned_expr)) {
++			sepol_constraint_expr_free(cloned_expr);
++			goto err;
++		}
++	}
++	*constraint_ptr = tmp;
++	return STATUS_SUCCESS;
++
++err:
++	sepol_constraint_free(tmp);
++	*constraint_ptr = NULL;
++	return STATUS_ERR;
++}
++
++void sepol_constraint_free(sepol_constraint_t *constraint)
++{
++	if (!constraint)
++		return;
++
++	for (size_t i = 0; i < constraint->num_perms; i++)
++		free(constraint->perms[i]);
++	free(constraint->perms);
++	for (size_t i = 0; i < constraint->num_exprs; i++)
++		sepol_constraint_expr_free(constraint->exprs[i]);
++	free(constraint->exprs);
++	free(constraint);
++}
++
++/* Constrained permissions */
++int sepol_constraint_has_perm(const sepol_constraint_t *constraint,
++			      const char *perm)
++{
++	if (!constraint)
++		return 0;
++	return string_list_contains(constraint->perms, constraint->num_perms,
++				    perm);
++}
++
++int sepol_constraint_get_perms(sepol_handle_t *handle,
++			       const sepol_constraint_t *constraint,
++			       const char ***perms, uint32_t *num_perms)
++{
++	if (!perms || !num_perms)
++		return STATUS_ERR;
++	if (!constraint) {
++		*perms = NULL;
++		*num_perms = 0;
++		return STATUS_ERR;
++	}
++	return string_list_scopy(handle, constraint->perms,
++				 constraint->num_perms, perms, num_perms);
++}
++
++int sepol_constraint_add_perm(sepol_handle_t *handle,
++			      sepol_constraint_t *constraint, const char *perm)
++{
++	if (!constraint) {
++		ERR(handle, "constraint is NULL");
++		return STATUS_ERR;
++	}
++	return string_list_add_unique(handle, &constraint->perms,
++				      &constraint->num_perms, perm);
++}
++
++int sepol_constraint_del_perm(sepol_handle_t *handle,
++			      sepol_constraint_t *constraint, const char *perm)
++{
++	if (!constraint) {
++		ERR(handle, "constraint is NULL");
++		return STATUS_ERR;
++	}
++	return string_list_del(constraint->perms, &constraint->num_perms, perm);
++}
++
++/* Constraint sub expresessions */
++int sepol_constraint_get_exprs(sepol_handle_t *handle,
++			       const sepol_constraint_t *constraint,
++			       const sepol_constraint_expr_t ***exprs,
++			       uint32_t *num_exprs)
++{
++	if (!exprs || !num_exprs)
++		return STATUS_ERR;
++	if (!constraint) {
++		*exprs = NULL;
++		*num_exprs = 0;
++		return STATUS_ERR;
++	}
++
++	if (constraint->num_exprs == 0) {
++		*exprs = NULL;
++		*num_exprs = 0;
++		return STATUS_SUCCESS;
++	}
++
++	const sepol_constraint_expr_t **tmp = calloc(
++		constraint->num_exprs, sizeof(const sepol_constraint_expr_t *));
++	if (!tmp) {
++		ERR(handle, "out of memory");
++		return STATUS_ERR;
++	}
++
++	for (uint32_t i = 0; i < constraint->num_exprs; i++)
++		tmp[i] = constraint->exprs[i];
++
++	*exprs = tmp;
++	*num_exprs = constraint->num_exprs;
++
++	return STATUS_SUCCESS;
++}
++
++int sepol_constraint_insert_expr(sepol_handle_t *handle,
++				 sepol_constraint_t *constraint, uint32_t index,
++				 sepol_constraint_expr_t *expr)
++{
++	if (!constraint || !expr) {
++		ERR(handle, "constraint or expr is NULL");
++		return STATUS_ERR;
++	}
++	/*
++	 * Inserting transfers ownership to the constraint; see the comment
++	 * on sepol_constraint_expr::owned. Reject an expression that is
++	 * already owned instead of aliasing it into a second slot, which
++	 * would later be freed twice. Callers that want the same expression
++	 * in two places should pass a sepol_constraint_expr_clone().
++	 */
++	if (expr->owned) {
++		ERR(handle, "expr is already owned by a constraint");
++		return STATUS_ERR;
++	}
++	if (index > constraint->num_exprs) {
++		ERR(handle, "index out of bounds");
++		return STATUS_ERR;
++	}
++	if (constraint->num_exprs == UINT32_MAX) {
++		ERR(handle, "too many expressions");
++		return STATUS_ERR;
++	}
++	sepol_constraint_expr_t **tmp_array =
++		reallocarray(constraint->exprs, constraint->num_exprs + 1,
++			     sizeof(sepol_constraint_expr_t *));
++	if (!tmp_array) {
++		ERR(handle, "out of memory");
++		return STATUS_ERR;
++	}
++	constraint->exprs = tmp_array;
++	constraint->exprs[constraint->num_exprs] = NULL;
 +
 +	/*
-+	 * The empty policydb is indexed, and object_r is always implicitly
-+	 * defined, so it is the one and only role.
++	 * Mark ownership before the shift loop below, which reuses `expr`
++	 * as its scratch variable and so no longer holds the caller's
++	 * pointer once it has run.
 +	 */
-+	sepol_role_t *item;
-+	int has_next;
-+	int count = 0;
-+	while (1) {
-+		int rc = sepol_role_iter_next(handle, role_iter, &item,
-+					      &has_next);
-+		CU_ASSERT_EQUAL(rc, 0);
-+		if (rc || !has_next)
-+			break;
-+		CU_ASSERT_PTR_NOT_NULL(item);
-+		sepol_role_free(item);
-+		count++;
-+	}
-+	CU_ASSERT_EQUAL(count, 1);
-+	CU_ASSERT_EQUAL(sepol_role_iter_get_count(role_iter), 1);
++	expr->owned = 1;
 +
-+	sepol_role_iter_destroy(role_iter);
++	constraint->num_exprs++;
++	for (uint32_t i = 0; i < constraint->num_exprs; i++) {
++		if (i >= index) {
++			sepol_constraint_expr_t *tmp = constraint->exprs[i];
++			constraint->exprs[i] = expr;
++			expr = tmp;
++		}
++	}
++	return STATUS_SUCCESS;
 +}
 +
-+void test_iter_roles_non_empty(void)
++int sepol_constraint_remove_expr(sepol_handle_t *handle,
++				 sepol_constraint_t *constraint, uint32_t index)
 +{
-+	unseen();
-+	sepol_role_t *item;
-+	sepol_role_iter_t *role_iter;
-+	CU_ASSERT_EQUAL_FATAL(
-+		sepol_role_iter_create(handle, iter_policy, &role_iter), 0);
-+	CU_ASSERT_EQUAL(sepol_role_iter_get_count(NULL), 0);
-+	size_t expected = sepol_role_iter_get_count(role_iter);
-+	CU_ASSERT(expected > 0);
-+
-+	size_t walked = 0;
-+	int has_next;
-+	while (1) {
-+		CU_ASSERT_EQUAL(sepol_role_iter_next(handle, role_iter, &item,
-+						     &has_next),
-+				0);
-+		if (!has_next)
-+			break;
-+		CU_ASSERT_PTR_NOT_NULL(item);
-+		walked++;
-+		seen(item);
-+		sepol_role_free(item);
++	if (!constraint) {
++		ERR(handle, "constraint is NULL");
++		return STATUS_ERR;
 +	}
-+	CU_ASSERT_EQUAL(walked, expected);
-+	CU_ASSERT_EQUAL(
-+		sepol_role_iter_next(handle, role_iter, &item, &has_next), 0);
-+	CU_ASSERT_PTR_NULL(item);
-+	CU_ASSERT_EQUAL(has_next, 0);
-+
-+	for (struct expected_role *e = expected_roles; e->name; e++) {
-+		CU_ASSERT_TRUE(e->seen);
++	if (index >= constraint->num_exprs) {
++		ERR(handle, "index out of bounds");
++		return STATUS_ERR;
 +	}
 +
-+	sepol_role_iter_destroy(role_iter);
++	sepol_constraint_expr_free(constraint->exprs[index]);
++
++	for (uint32_t i = index; i < constraint->num_exprs - 1; i++)
++		constraint->exprs[i] = constraint->exprs[i + 1];
++
++	constraint->num_exprs--;
++	return STATUS_SUCCESS;
 +}
-diff --git a/libsepol/tests/test-iter-roles.h b/libsepol/tests/test-iter-roles.h
-new file mode 100644
-index 00000000..dd5f2fdc
---- /dev/null
-+++ b/libsepol/tests/test-iter-roles.h
-@@ -0,0 +1,7 @@
-+#ifndef TEST_ITER_ROLES_H
-+#define TEST_ITER_ROLES_H
 +
-+void test_iter_roles_empty(void);
-+void test_iter_roles_non_empty(void);
++/* Constraint expresessions */
++/*
++ * Public constraint-expr records expose only positive names; see
++ * class_record.h. Setters support clone/round-trip of that view only.
++ */
++int sepol_constraint_expr_create(sepol_handle_t *handle,
++				 sepol_constraint_expr_t **expr_ptr)
++{
++	sepol_constraint_expr_t *tmp;
 +
-+#endif
-diff --git a/libsepol/tests/test-iter.c b/libsepol/tests/test-iter.c
-index 3c21cfd1..216c25fa 100644
---- a/libsepol/tests/test-iter.c
-+++ b/libsepol/tests/test-iter.c
-@@ -12,6 +12,7 @@
- #include "parse_util.h"
- #include "test-iter-types.h"
- #include "test-iter-users.h"
-+#include "test-iter-roles.h"
- 
- extern int mls;
- 
-@@ -111,5 +112,11 @@ int iter_add_tests(CU_pSuite suite)
- 	if (CU_add_test(suite, "iter_users_unexpanded_mls",
- 			test_iter_users_unexpanded_mls) == NULL)
- 		return CU_get_error();
-+	if (CU_add_test(suite, "iter_roles_empty", test_iter_roles_empty) ==
-+	    NULL)
-+		return CU_get_error();
-+	if (CU_add_test(suite, "iter_roles_non_empty",
-+			test_iter_roles_non_empty) == NULL)
-+		return CU_get_error();
- 	return 0;
- }
++	if (!expr_ptr)
++		return STATUS_ERR;
++
++	tmp = malloc(sizeof(sepol_constraint_expr_t));
++	if (!tmp) {
++		ERR(handle, "out of memory");
++		*expr_ptr = NULL;
++		return STATUS_ERR;
++	}
++	memset(tmp, 0, sizeof(sepol_constraint_expr_t));
++	*expr_ptr = tmp;
++	return STATUS_SUCCESS;
++}
++
++int sepol_constraint_expr_clone(sepol_handle_t *handle,
++				const sepol_constraint_expr_t *expr,
++				sepol_constraint_expr_t **expr_ptr)
++{
++	if (!expr_ptr)
++		return STATUS_ERR;
++	if (!expr) {
++		*expr_ptr = NULL;
++		return STATUS_ERR;
++	}
++
++	sepol_constraint_expr_t *tmp;
++	if (sepol_constraint_expr_create(handle, &tmp)) {
++		*expr_ptr = NULL;
++		return STATUS_ERR;
++	}
++
++	tmp->expr_type = expr->expr_type;
++	tmp->attr = expr->attr;
++	tmp->op = expr->op;
++	for (uint32_t i = 0; i < expr->num_names; i++) {
++		if (sepol_constraint_expr_add_name(handle, tmp, expr->names[i]))
++			goto err;
++	}
++	*expr_ptr = tmp;
++	return STATUS_SUCCESS;
++
++err:
++	sepol_constraint_expr_free(tmp);
++	*expr_ptr = NULL;
++	return STATUS_ERR;
++}
++
++void sepol_constraint_expr_free(sepol_constraint_expr_t *expr)
++{
++	if (!expr)
++		return;
++
++	for (uint32_t i = 0; i < expr->num_names; i++)
++		free(expr->names[i]);
++	free(expr->names);
++	free(expr);
++}
++
++/* Constraint expr type */
++uint32_t sepol_constraint_expr_get_type(const sepol_constraint_expr_t *expr)
++{
++	return expr ? expr->expr_type : 0;
++}
++
++int sepol_constraint_expr_set_type(sepol_handle_t *handle,
++				   sepol_constraint_expr_t *expr, uint32_t type)
++{
++	if (!expr) {
++		ERR(handle, "expr is NULL");
++		return STATUS_ERR;
++	}
++	expr->expr_type = type;
++	return STATUS_SUCCESS;
++}
++
++/* Constraint expr attr */
++int sepol_constraint_expr_has_attr(const sepol_constraint_expr_t *expr,
++				   uint32_t attr)
++{
++	return expr ? (expr->attr & attr) != 0 : 0;
++}
++
++int sepol_constraint_expr_set_attr(sepol_handle_t *handle,
++				   sepol_constraint_expr_t *expr, uint32_t attr)
++{
++	if (!expr) {
++		ERR(handle, "expr is NULL");
++		return STATUS_ERR;
++	}
++	expr->attr |= attr;
++	return STATUS_SUCCESS;
++}
++
++int sepol_constraint_expr_unset_attr(sepol_handle_t *handle,
++				     sepol_constraint_expr_t *expr,
++				     uint32_t attr)
++{
++	if (!expr) {
++		ERR(handle, "expr is NULL");
++		return STATUS_ERR;
++	}
++	expr->attr &= ~attr;
++	return STATUS_SUCCESS;
++}
++
++int sepol_constraint_expr_clear_attr(sepol_handle_t *handle,
++				     sepol_constraint_expr_t *expr)
++{
++	if (!expr) {
++		ERR(handle, "expr is NULL");
++		return STATUS_ERR;
++	}
++	expr->attr = 0;
++	return STATUS_SUCCESS;
++}
++
++/* Constraint expr attr or names operator */
++uint32_t sepol_constraint_expr_get_op(const sepol_constraint_expr_t *expr)
++{
++	return expr ? expr->op : 0;
++}
++
++int sepol_constraint_expr_set_op(sepol_handle_t *handle,
++				 sepol_constraint_expr_t *expr, uint32_t op)
++{
++	if (!expr) {
++		ERR(handle, "expr is NULL");
++		return STATUS_ERR;
++	}
++	expr->op = op;
++	return STATUS_SUCCESS;
++}
++
++/* Constraint names */
++int sepol_constraint_expr_has_name(const sepol_constraint_expr_t *expr,
++				   const char *name)
++{
++	if (!expr)
++		return 0;
++	return string_list_contains(expr->names, expr->num_names, name);
++}
++
++int sepol_constraint_expr_get_names(sepol_handle_t *handle,
++				    const sepol_constraint_expr_t *expr,
++				    const char ***names, uint32_t *num_names)
++{
++	if (!names || !num_names)
++		return STATUS_ERR;
++	if (!expr) {
++		*names = NULL;
++		*num_names = 0;
++		return STATUS_ERR;
++	}
++	return string_list_scopy(handle, expr->names, expr->num_names, names,
++				 num_names);
++}
++
++int sepol_constraint_expr_add_name(sepol_handle_t *handle,
++				   sepol_constraint_expr_t *expr,
++				   const char *name)
++{
++	if (!expr) {
++		ERR(handle, "expr is NULL");
++		return STATUS_ERR;
++	}
++	return string_list_add_unique(handle, &expr->names, &expr->num_names,
++				      name);
++}
++
++int sepol_constraint_expr_del_name(sepol_handle_t *handle,
++				   sepol_constraint_expr_t *expr,
++				   const char *name)
++{
++	if (!expr) {
++		ERR(handle, "expr is NULL");
++		return STATUS_ERR;
++	}
++	return string_list_del(expr->names, &expr->num_names, name);
++}
 -- 
 2.56.1
 
