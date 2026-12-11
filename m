@@ -1,16 +1,16 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.208.75
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797024463;
-	b=k6qb7oSn24Rz6hUhULt4kwQpqqDELZ60Ot6HWMiiSescGsxRvY2rNe/UksawZLxgvxcQ
-	 fXUwgPf1fzu4qjgZqF/2Ihz0gZiaF1Y8+SOmejZL4Q9PHWupB4NGy5NSY/6IgVdTYkAyx
-	 MyRCum/deAcRSnHfouNFv6O8CILPNepKoXMLpNmVJuNWfMdJ1MeR765E7Q6tIdWcz9kX9
-	 dV0cedr1tisKYglEXqZV0suZX0hdNnFS/fJF2wSu88COuxPmxAKDTI/B1kSZPxbdreU15
-	 24+9LKwUyhxcgki2t4MEuANy2Ifo/iLBuQTzFY5+ChoI/zQvNBL5HwJbM+Woc2VQrqQ==
+	t=1797024464;
+	b=mOu+VFxV/kQAV9t7wMMDOVkBEbIuDt5LHSJfr4V0pzsnrqfNcnTG5f1L4jg31hIE13+z
+	 FBkuBZb0qyMEcw7Fm1LCeQfS+hgBEBWPw1L8/ia4tjqcb8oCDo06mFw3u5+8AlqlEL6DG
+	 nZUXof44ezYc904//zRNHTdhAvDEJjhGK/94WezbKvgYok1xoZVKOGKKY13XoVlkdjYuv
+	 5ZAeKm4RNYSrBZztD4c1BmcBjDJRyLorORpGeA5P+si+zKIE9SSa0+MTt6gBfII0cEN4D
+	 HFvSLANfcqjWiiL00+irZEpTd8UrNtq/eXm1rOAik+Ke2oROvtWCHYPhBVlec7na6vA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797024463;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797024464;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:
 	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
 	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
 	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
@@ -24,34 +24,34 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-CrossTenant-Id:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=+K3pHkWgeBwpPofgwjFstn++0lagDIBdUpMJG57K13k=;
-	b=xHqkNgCT1s02Khnmb2pisQ8mErcdFju1raSPjIIgKKVE0EaOafMysh/72cK1uhFewfMC
-	 fvfpX9egeUTS5jiRPZr7nmocljO6La58gOyIoamPLIMBREn8GiFT1leoZkShbuBQxNgVx
-	 Ehmzlbp3rB52SaUVtDSoPBCTHqCJ7nWK/V6JXTBfm++7RKErLcsMk+CnnlZzm68Bu3uoX
-	 biHSeu6Ib31jEy1FLCwjyKs8qGjyygyfNXG1bApLEDL4mVEjbsyE8zvVuv+dn2BGWFTuX
-	 FGjsAy2WUQp2YkBqvD2V/7hsNkiacu6xk5OrRTZinDipPiVzunR9bly6yivlY2JkrlQ==
+	bh=vE3SZG6r3flTUSgQ+w8Phau2bUn993n5a5YTitIXV+E=;
+	b=mSwbdLjBld72oc5jhTEDmgiRIqCFg6pVF9ybOGSpX7WH8o0SQ0gocsGkrRlV/YAI9mSx
+	 I+uYdsMrtT7WtijPfaxm8zLQiALv9hoLIGI+fJwalGNexZizpfTJVyi6zrio+mk8wL7D2
+	 2kR3xaDQup5bMRh94K0ibGVkS4IpzThW9uXubH186ak3EhAJGFOBaUtlD7hzSie4XWn0A
+	 BCmn4iHEpVdSEz5ewFgs97HKjrDNqMFgnQqxqQoc894k0+cI8KLkZLIrVrj2OHMoBtNeS
+	 uwVqAlgxipvjlrEgmjh/p2wOy8FVX/RO9og3/p27m9SRuOOySQO8JdK5d/zXDwTy5XA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=owlcyberdefense.com;
 	spf=pass smtp.mailfrom=owlcyberdefense.com;
-	dkim=pass header.d=owlcyberdefense.com header.i=@owlcyberdefense.com header.a=rsa-sha256 header.s=selector2 header.b="C/zC5ocN";
+	dkim=pass header.d=owlcyberdefense.com header.i=@owlcyberdefense.com header.a=rsa-sha256 header.s=selector2 header.b=jYyZFkRq;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.208.75
 Received: from USG02-BN3-obe.outbound.protection.office365.us (mail-bn3usg02on0075.outbound.protection.office365.us [23.103.208.75])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 578CC606A31A
-	for <selinux@vger.kernel.org>; Fri, 11 Dec 2026 21:27:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 578CC606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75CD9606A327
+	for <selinux@vger.kernel.org>; Fri, 11 Dec 2026 21:27:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75CD9606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=owlcyberdefense.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=owlcyberdefense.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=owlcyberdefense.com header.i=@owlcyberdefense.com header.a=rsa-sha256 header.s=selector2 header.b=C/zC5ocN
+	dkim=pass (2048-bit key, unprotected) header.d=owlcyberdefense.com header.i=@owlcyberdefense.com header.a=rsa-sha256 header.s=selector2 header.b=jYyZFkRq
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector5401; d=microsoft.com; cv=none;
- b=KFJqMqMPWPxAf6ZNmhmlglkZ25QJY8P8drogaaBqDdl3y7ofJUOn0kpyPjC0SB30Hq/txyKK8OyfP/874kzS/GOXmqfSCJHjkaFp1feI8z+7tweyv5Dh2WTY5PUm2fdalKKw/x8jcatyFbQqJULrcDz+0nC7onHGYNnDku95GVOOf6oywR08XJWYVil5ZRQWtZ5w1IWG9FLf90QgxwUVwuMN6eMOURLbhuM5l9VIitKTQY/F9RjWdYl5ceuVkxoYJuizUxiP83BKsdRgcQM3l8Aql2WRXiGg1qmFLN2a5DrA+DKiFfjVfmVPcPCWAseKkGWEU/gYpJBFNqoJZCGbjg==
+ b=UFuzaPUXPvCY5gpEDrq8vQbHLNiikmULRfaYmoZKvxg7NjQ0o87XAuGd2Ncr56flO+p8oeF4pT2puVSaW4Ur6Ml41jx3CMkw7DKYtiQx2eMX5uNZQjrA9jcV5SGZjBuc7y4QNuChG4MQOCJqMthoYqmnBhcxVplULtxWjxhJQMoqgsQtibIBxev5AUgKMnelhwGoWCTO+jREk6XjgCt/zV4DnfFcbnKBP8Nx9KMJha42qHJJUdlL9TOKu4JVoP61DfBodLBqlQdbPFGYHzDU1PSGE/ljP5rrym+a10amoNDxjqM5tDOJiSQMCo1VyJdFFd/Qq6hSTqhbSpudKelEpA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector5401;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=+K3pHkWgeBwpPofgwjFstn++0lagDIBdUpMJG57K13k=;
- b=gnRHrjTxd6pNLtSWKfN0D5ZI6PQdw4VFmyyUHT9cwqyj2e15Ca2O7994VelRTRLdcWk0PKBr7Rzg4IU4EhlgjA3NOK+FgulcaOAfrgDxi9Dq5hVfF1V3gWCNvTyFN8/8Y6ssgWnXHNpAfcQyUx3eQFX1YjdszcK5KJxNWPvo8uty14BiK3/dzLmnDNPHCbmSlEv0fitxMUXA/LgucvKpcctowB95L8IQgFf6Yt7GsYXUJpEfz5SlT2SH184jMXqYa+9zYsCKAo1sso/vZw3XZ0oGsmdwWxeD034+TJNRqax9xXx4gRsD6zJfNNwpaKoUw27wWRgss5X26S0cThY88w==
+ bh=vE3SZG6r3flTUSgQ+w8Phau2bUn993n5a5YTitIXV+E=;
+ b=tV+rVHH45v39G5T6kyFSz7fUX4n99/y6jRRvOauM7ewRpgxnSUQQi9ZiutOwtLRDkW9WB1PGKs7ytg432Em6okUL7Wpje6eLT2UrCdayzyuk1HTQ1KlIFPqKXAgpWCFScZQLUXXYMma70Q5nbEgNlfSYpC5J1SQATh2mBs+h1JreAe24TL2UDfa+grWQmDhu/49FYHkuYBYYg2/yhULa6jrZ0gImfm18PdqtQ5u/mgoaCKGP/ARdAC8Lj7HY/Ddni6dkhAWToSUDJNhmDR66fke78zDpXJ69UU/sdSK4sQqzk2AD3IHaoXEep2/pV7fTGoc0Zq1NFY1iKUWHOJg6/g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=owlcyberdefense.com; dmarc=pass action=none
  header.from=owlcyberdefense.com; dkim=pass header.d=owlcyberdefense.com;
@@ -59,8 +59,8 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=owlcyberdefense.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=+K3pHkWgeBwpPofgwjFstn++0lagDIBdUpMJG57K13k=;
- b=C/zC5ocNj32TW2eeGurKe2GJ2CkpKG6jwW7XEFDh+SKNdZBqx5bUCBR65g8EsvaimOSd3tHyf7Vk56LWibpEH8eY+6dyLzqZkmtH+bv4OjfGmxLGCunPAcR4KfGfHIbyWzXUdmpZvbFfvPIF218XmQtdUYvzJ1154fdbF5JwneRsgaZF9buMSzdUBbGAJ8pyeG25axiv2q91XB+7qZECb4JomtEbQDa31B+HZz61CtG1MhrhlILPrC3pWqqQh/glsSiqPovKiJatGf+2Hle901i8wiCXJKiNjuNgvhiAQaZeU1B2tyB4qTekF8cQpsiGyZPIjNZYs/ZUS4RP+gTexg==
+ bh=vE3SZG6r3flTUSgQ+w8Phau2bUn993n5a5YTitIXV+E=;
+ b=jYyZFkRq6ze5PzN+tFAZgSfhZivt4pdbLObVUyU1c1nI1Tf47yRtzoZNTBOw828kulcWMhCpAW7FFpIH5RPERHYq6YD7AjzJDiL64UzvIgvP60WaAx7dHYtL4buY4i9RRg/u3YEzjFjQiSYJ9ljQPlIf2ZendWTjj+SNXr4wqqQMO9eymYdY6O1g2AMFCuivb097KxMSAhmq8RoHWTxNDVNg2Rb51n02nVev5a84IsB57YxFwZidikya0NrvOQV6DRbJN84UUoJHyo71pZ3dpGT7k+U5FjrpL088D4JWK2Ju0evs7JuSrg6R3mBVnawA4eHVYwFh19V44DpMyJEU6w==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=owlcyberdefense.com;
 Received: from PH1P110MB1773.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:175::16)
@@ -74,17 +74,15 @@ Received: from PH1P110MB1773.NAMP110.PROD.OUTLOOK.COM
  21:27:34 +0000
 From: bsloane_git@owlcyberdefense.com
 To: selinux@vger.kernel.org
-Cc: Brandon Sloane <bsloane@owlcyberdefense.com>
-Subject: [PATCH userspace 2/5] mcstrans: Allow overwriting location of conf files
-Date: Fri, 11 Dec 2026 16:27:10 -0500
-Message-ID: <20261211212714.1174-3-bsloane_git@owlcyberdefense.com>
+Cc: Sloane <bsloane@owlcyberdefense.com>
+Subject: [PATCH userspace 0/5] mcstrans configuration parsing
+Date: Fri, 11 Dec 2026 16:27:08 -0500
+Message-ID: <20261211212714.1174-1-bsloane_git@owlcyberdefense.com>
 X-Mailer: git-send-email 2.56.1.windows.2
-In-Reply-To: <20261211212714.1174-1-bsloane_git@owlcyberdefense.com>
-References: <20261211212714.1174-1-bsloane_git@owlcyberdefense.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: BN0P110CA0009.NAMP110.PROD.OUTLOOK.COM
- (2001:489a:200:161::32) To PH1P110MB1773.NAMP110.PROD.OUTLOOK.COM
+X-ClientProxiedBy: BN0P110CA0061.NAMP110.PROD.OUTLOOK.COM
+ (2001:489a:200:1b6::15) To PH1P110MB1773.NAMP110.PROD.OUTLOOK.COM
  (2001:489a:200:175::16)
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
@@ -98,283 +96,79 @@ MIME-Version: 1.0
 X-MS-Exchange-MessageSentRepresentingType: 1
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: PH1P110MB1773:EE_|PH3P110MB2101:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5e367334-ffa5-4760-9000-08df57cd9245
+X-MS-Office365-Filtering-Correlation-Id: 9852567b-454e-4d39-5fd7-08df57cd9205
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|52116014|366016|1800799024|23010399003|18002099003|55112099003|22082099003|38350700014|261021123027099003|261102130727099003|10067099003|261021121427099003|261009223027099003|261102123227099003|261028144727099003|261026140227099003|261026121527099003|261022105027099003|56012099006|3023799007;
+	BCL:0;ARA:13230040|52116014|366016|1800799024|23010399003|18002099003|55112099003|38350700014|261021123027099003|261022075727099003|10067099003|261021121427099003|261009223027099003|261102123227099003|261028144727099003|261026140227099003|261026121527099003|261022105027099003|56012099006;
 X-Microsoft-Antispam-Message-Info:
-	rrU/fHNc690+LJw3dqbVj6YfNYDQzD3vd4oDG66jdbuie3mRH9QU4ZKSx6h92kKNvlX0PNPkTLAIO9q659mIc05TbgBEfWpGm+qdFOnY5hIR0wzEcJqMtHFavPx81ftkxxAWm937vLKnohiSEnJO1H4OsifgxR+mz1iqzL1YrfqeziDdQtFqEeNzebSkc3aksFfXsruXOoW7qrsCR9r78Ql//9X0v7/DPX/YbR5YarPqKl4XkLFLCkrCGazCPFvtdtSI/M6OsJzDumU87+4l4fRj/F67PLr8GbFtm9ju0R2I6iEtUaW6y+HsMQjK/yLQ0NwvIisdU5X38UFOGL2072txVsq1/Bn4nssSWOTDOPZefqCxREZ8m5HRc/z+48suB9KkhWMvZICIu3+H8p536cQlw2mL0ZaOFLaZBbN9Sd8DaY7vxZIopPaif/h7jBczWzcmkSjHOOCOE24AUUOtof1nfiyvtWV18F1fApuPL7mCIvtPxHVSBFM11R+lcWrWe0abrye9S3WpXISJSTpC6EKgiELuO+zzBKU8+IVxsRYMpOrusCdg+VfHHHmJk881ksWIbSXgZ2lnuo1BmjLdlClbrgslG0EGq89VZsUmo1WDIRB+WrT0WCWJhr2VoTdZE4LLQduwV842rV2On9mbctbqEo15rLswl8dJMoETcyuezdG4aSctTZUtYbFHOl3XMtxyITX0Q1pUaBinacOh9EOQzdj0klbPFsbWcrZMuJQ=
+	H6vrx5mccFwSlO2JFRCFhoxeXpjd7z4lflsQ3fQQINhSxwKtgtYC09UPRFNZz9RE5G2yv5/rRc14Zj9tQLXWKpWBJfd+Iizbe2YHfa2XdO3miTQojv8BoOBnAmegVX7AMRiMYkmn2+HmhKqZqaOzLVv/dohfmnj+HMZ63Ud82oSXeK33P2GaukkvwyF8RLVAGGzxAlDy5dDVPl6OXrMTe76rM/H4QthZAjjIrf80XhhpRpI7PLaPDzTzRjAYKXjISh4aKodNivJCKRSuMhHLCtmWmxz+mpsEhSvMxncioiyCVohfhGeBYBKnCt5udSQcopFSQmjJLDKK0/Yk91HF4pDHVVdDZDFUFPYmmg8l1He5cSYdEDNpiZTrbma3k+ChGlIHi8HB5wDvETNt6zeRb3VA3YpSx5HNeBmpryFpET2txhHvSpLfWpGPb8R6FcVBxJlAhreSp7ozotPS+jbXKp1/kaKOasp0iL5/3FdzgeYk9TwlGQ5lOUrAo0WmT1tsnJv04a24WJjch7+ku6VytBT/UnnjyYouyRLRSufG3SOKmi3e9v+eujpLXpxOiOIdRbRFwndAwU50RSsWynqTtahMcRJcnOwxkLdeqKbXspNonS9wibg2ovh1MreYFtOYLEi8Xd6ZUk1nYghbIl7OfI2LSJ7mRg2ZYMx+zu5wd+9elcrWScoL5QNQOh5/F5yi3yCkTeXoyvtM4JEv0LSdY1ppI7D02n2e2ZVH4SrasrU=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH1P110MB1773.NAMP110.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(52116014)(366016)(1800799024)(23010399003)(18002099003)(55112099003)(22082099003)(38350700014)(261021123027099003)(261102130727099003)(10067099003)(261021121427099003)(261009223027099003)(261102123227099003)(261028144727099003)(261026140227099003)(261026121527099003)(261022105027099003)(56012099006)(3023799007);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH1P110MB1773.NAMP110.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(52116014)(366016)(1800799024)(23010399003)(18002099003)(55112099003)(38350700014)(261021123027099003)(261022075727099003)(10067099003)(261021121427099003)(261009223027099003)(261102123227099003)(261028144727099003)(261026140227099003)(261026121527099003)(261022105027099003)(56012099006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?ZujFKhdMta2CZi26VH2Ncx8RZxJMSjnoj/5XdOgQPd6dNuCKp5PDRUlib3Yx?=
- =?us-ascii?Q?pDxZtCOxzd3X1BnuHYLIFig/elOPIUIk1Pp7lQhGHM5RvtVSmpivl4j4aeTK?=
- =?us-ascii?Q?jL2XzfcgQnf6rfj9dW9BUAXiJKl6K9t6HV0QQLyprRqn9BiLPPbQwGN58ek4?=
- =?us-ascii?Q?cXsIpOEds3E56htkwQZQCtQh4t3X585RFTnf/0gK6NFCTVIFWP3mIipaZjfo?=
- =?us-ascii?Q?WjheeMNUM4KGsm5fiJFi2Z9KSjjLsOOIBv8cP+klUNof3iZ5C7+UJnwPA0nv?=
- =?us-ascii?Q?Gk4fKbMq4HMgp8DNeJjwBlk1Euu4vQgJ70hRkNnjGqgpkjG+Hzj67MVBQ01I?=
- =?us-ascii?Q?VibtD6Iv/kOisJx5U8EWMPym2ihE1ttwqo3axgUQBTTIj1XsiyLOO7byuLz/?=
- =?us-ascii?Q?tNZzbZvr+oZcuy1wzmjUGu+HpmXWz3ascJE0mp/qY5JaO+tM9odFWiiP13Mk?=
- =?us-ascii?Q?RBvC6juqMtRWrgwnYULo3tIjx6Bvec5p7wc5mJv2gulnBczru8W78OxaN73a?=
- =?us-ascii?Q?IaTXVAAJebM82Rva0/QKs5Jw1L6MSXxler1h8fUZmbO88nGoPxF6FKPbCf0/?=
- =?us-ascii?Q?awjdsy63nLMSPA0TpNl7RN1119RwcQLybJhGxJxaajsDojl/blcp+e4SCPwM?=
- =?us-ascii?Q?6cNIMZefJ0htaLO5zYymnaXv1fDp5zSnn4m6UjixvpWnxtxj4/swy0bG7kdI?=
- =?us-ascii?Q?qtkWHI5HXmPD9xOI+udr7WbBQDwjAo0wzOIongUtnYGtl4xmX8RduMVYWGrz?=
- =?us-ascii?Q?WWUjIlDPF/Y/0bSqQab/6wBAOTHWo6qRF719+BXjLKTsXnreHKPOY2nptWgl?=
- =?us-ascii?Q?AeP/NnI1OVuQ6m4sQ9WwK9o5/TaAVmrka8i3o+xF6S6Q5SUo4IyXp/lRreu0?=
- =?us-ascii?Q?vJgpYkLmF+agXMLP3dhFdgUmSqw5xRY0LJ+iflTUZn0wB2R476nXrQc3xZ8N?=
- =?us-ascii?Q?o6ys76QLXuGkROqcNZ9NRp4ITR8ZtVLNnIZHAt/9n9nPvR4/Yczn1JxM+l+q?=
- =?us-ascii?Q?ex+B09MUkOfR+1CzWXMBTpl1b4d5fWQslTQJIBwit2YxAyaeYdR+tYR/XB0+?=
- =?us-ascii?Q?WUFQ3WRxaVxBGSrVt5XVOVsh2KdbGHsiXjmDnbdGZQKSlH83vEixVUkuX3Yz?=
- =?us-ascii?Q?Why+S4aJSRAx01aycGIOHztKkn9GPp3uqrT+btzdT7LcQJmJ7aOF0Mez7pK7?=
- =?us-ascii?Q?e2voK55PSegQJ+uYDUVbGa4IAGETgdbZiD5sP0YhwmU+xFA+zoyZjsq9Lw1I?=
- =?us-ascii?Q?aC3TZOVtcRdQ9F+qm7vZic8V/y5+1JX8q2UOXuuHrTyjZRkoEMgnhDkdhWGA?=
- =?us-ascii?Q?BCmhfBHNXBiC050/KErvXjrFSwUskRENoIvCadAJIJkv/orrFpWo7lS2/d7a?=
- =?us-ascii?Q?K8esFsfKrxLHkJXCxbNL6IlLHzQWtNCLkoblVVFZuXSGt3dVypjcHpAfipdx?=
- =?us-ascii?Q?v58IucbZYWuxR31JXwoJrTUU/ekP41D6cnYRAUnFNgk8KRlueaF61278U7pG?=
- =?us-ascii?Q?biQk2UExcWzefUrk1ErGmMmBnkNRiU3E/3j1qFY3U+kFksadE9L+WRUwlaTY?=
- =?us-ascii?Q?GyqFm79N7H38GNVTkpEzxASfelDdn25iZDIfxScacIOQh4SZOGlrQtov/I3o?=
- =?us-ascii?Q?naEqViC8dlR9PaR0yfZTvavmLzo606l+YiPTeUtIpqCuEZGEPG8abecXHEG9?=
- =?us-ascii?Q?sew2h6kd1OUV8tsHaJE4Ok4ldTw=3D?=
+	=?us-ascii?Q?R0Nnq71zunXOwUWtovLoV1RrcJOykIix+NOgX0zpfYaYC89csER+9iRpSrvA?=
+ =?us-ascii?Q?etOKJXrtfKUcnAE4GeKciCmUbFYZ7XlyqXOPFoQpzxWE3NZ+87h/06cNDRu3?=
+ =?us-ascii?Q?K5hrqMo5xCib8J8XGF7pkigeJDyckI5hi4BFmtLztmu78RlvCULUc6FScSM6?=
+ =?us-ascii?Q?g96poDYqwroObwaO2RLzClVVpU1r4OjXCStlnsr3OJqFtGHqlStNaov0+JiS?=
+ =?us-ascii?Q?XbLXgQyHOyqx5oRQG9OoG7Xmr35FTxa6QWhGVvRin2Vam6Yyj5zEeRMzMmBI?=
+ =?us-ascii?Q?CEuXpoA27WdNv9sM2Dcor0f7o5cRTdbJ/sb3JXVehX2OwB5hI9+jPrrg6O3p?=
+ =?us-ascii?Q?rgNEGgaJ3aVtB4ZkpNOyO1EBEF/8o6ZDew9C1cMJ9ZQnJHniaPtJpRKqSxU6?=
+ =?us-ascii?Q?HgV3VIWxurPpyVZ+3gmYk+NpeI7rgMrALgr7MjNMG1R6CMNUiMWXwDwdzVWr?=
+ =?us-ascii?Q?0Tm8m2Xiy6k/db5vCjjmfABuoaLKaIq01M/kfsCKtm6BW7wm73L5wWweEUnT?=
+ =?us-ascii?Q?+TICgN8g7YUTwlsnwM7nLta0u8ciSfCaZHME+2tLVy2uONr2fqh7c/9kbFic?=
+ =?us-ascii?Q?t7za5tz7zdUH0VNB/PfE7nVFZRAyWGUsiz5E8v90Yygt7Q7ohF8PVJFA6mPV?=
+ =?us-ascii?Q?ecKvva6k+8NmWSFEo06cOucpNrhnULd422SfJ88bPeGrUKzpYxQ0qSVVWKUu?=
+ =?us-ascii?Q?LnFemd+eymQWOLg2ceshmC8VnV+Mp4A1J+q86l8R5hgptzHL8f1+rlHQ8pGc?=
+ =?us-ascii?Q?VBaE8xezX3DYp0W4K6mhF9UbAjTVjtuksi8wx9r2yUg73hbcrCi6X/q75VGu?=
+ =?us-ascii?Q?Si76AH/mhX4S1PPlnLD0LBUQv3bCoHDPVTwddnuzV2NdQwCSiNbWd+Pg/s5k?=
+ =?us-ascii?Q?DFV6z4v0Ru/jbo9C2VlauUTqqZo9fEyNHP4D+8Z6TjaMk8aeS2D/pFSwFFGZ?=
+ =?us-ascii?Q?WIMvJE/eTZwSplzIQTzsrYMl5KtZ4XEQlGvbdCa+sFgY1yqqUtu8BDFO02zs?=
+ =?us-ascii?Q?dbr1icHcY1lLnU+/IUZ/h9xHfI2/jbUKgY9B53DA/kB9JsXxR8EzOwW7UMvO?=
+ =?us-ascii?Q?vfrRrUwLe1BXiGVgRvb4KDI2xKGl0IDnvzMfaPMqg2Jx0x2woRrcSjRlrhcL?=
+ =?us-ascii?Q?+e/dfFjwMVJG9KQWfuFHQt8IVNJCQQ+TenXfy7EOxWcMNRe7lbLP0zmd7IaI?=
+ =?us-ascii?Q?CvvUX3VnovkTSuo00NNYFF1Fc6ZG4IB+vXT6JCkxeDo8DoBwNSZpWgmKK6CD?=
+ =?us-ascii?Q?W7PrwwEYNHSW7Zr7kskZhBanxRRvAX2Q4aKdMlyoEULJbIneMhPhV/WFyyGO?=
+ =?us-ascii?Q?lw5gjqssdYpUqrdZKJ0yDlIw7O4vXHtY0C7pkenZvlj9yPSzCSRE/nvJIIjn?=
+ =?us-ascii?Q?vAf5XbooiVa8cpMyBC8uqKeFQyJFwP68GpvhQtnGyy3D4xRqcgOw66D0WWqU?=
+ =?us-ascii?Q?03GJM1kqYN1D2IRCFW8unzTWS/KNk32a/1DMkFWxi68cn0RotimLupE1v4t1?=
+ =?us-ascii?Q?X/TRFkGvFK1N7eXvNQr8S8kRFuOLYxvJ/xrRyNpwRne95aTVDQHxjU8awBay?=
+ =?us-ascii?Q?5r2oOHOzmJoDQEpqEfgNCxZg2HsteTvjWWlfAVe/lE2rVwfIf/4wVkm1Y9k4?=
+ =?us-ascii?Q?574dOaU8p8UQgwpF+g0xIiaELEHh0gwo/p1hRoVfzqkOxqmFyewZ+MMKGSR3?=
+ =?us-ascii?Q?FVz0NjcZAVTgLZqo439f1HXm2tE=3D?=
 X-OriginatorOrg: owlcyberdefense.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5e367334-ffa5-4760-9000-08df57cd9245
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9852567b-454e-4d39-5fd7-08df57cd9205
 X-MS-Exchange-CrossTenant-AuthSource: PH1P110MB1773.NAMP110.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 21:27:34.5547
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 21:27:34.2235
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 0c7a5d8a-53f7-44d2-b6c9-63bab40ba995
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH3P110MB2101
 
-From: Brandon Sloane <bsloane@owlcyberdefense.com>
+From: Sloane <bsloane@owlcyberdefense.com>
 
-Adds command line parameters --setrans and --secolor which overwrites the
-location of setrans.conf and secolor.conf.
+A bit of background, I've been working on enhancements for mcstrans for the past few years, primarily focused on performance. This is the first in series of patchsets sharing that work.
 
-A secondary benefit of this is that applications that link directly
-against mcstrans.o can programatically set the paths. This is probably
-not something we want to support, but proved useful for me in profiling
-mcstransd.
+This patchset focuses on the parsing of config files. The biggest change is the removal of global variables from the parsing routines. The remaining commits provide some minor quality of life improvements.
 
-Signed-off-by: Brandon Sloane <bsloane@owlcyberdefense.com>
----
- mcstrans/src/mcscolor.c     |  8 ++++++--
- mcstrans/src/mcscolor.h     |  2 +-
- mcstrans/src/mcstrans.c     | 11 +++++++----
- mcstrans/src/mcstrans.h     |  2 +-
- mcstrans/src/mcstransd.c    | 33 +++++++++++++++++++++++++++------
- mcstrans/utils/transcon.c   |  2 +-
- mcstrans/utils/untranscon.c |  2 +-
- 7 files changed, 44 insertions(+), 16 deletions(-)
+Brandon Sloane (5):
+  mcstrans: Fix reloading of setrans.conf
+  mcstrans: Allow overwriting location of conf files
+  mcstrans: Report filename during config parse errors
+  mcstrans: Error reporting for glob failures
+  mcstrans: Support relative includes.
 
-diff --git a/mcstrans/src/mcscolor.c b/mcstrans/src/mcscolor.c
-index 0b2dfef1..7da19565 100644
---- a/mcstrans/src/mcscolor.c
-+++ b/mcstrans/src/mcscolor.c
-@@ -253,17 +253,21 @@ static int process_color(char *buffer, int line)
- 
- /* Read in color file.
-  */
--int init_colors(void)
-+int init_colors(const char *color_path)
- {
- 	FILE *cfg = NULL;
- 	size_t size = 0;
- 	char *buffer = NULL;
- 	int line = 0;
- 
-+	if (color_path == NULL) {
-+		color_path = selinux_colors_path();
-+	}
-+
- 	if (getcon(&my_context) < 0)
- 		return 1;
- 
--	int fd = selinux_policy_open(selinux_colors_path(), O_RDONLY);
-+	int fd = selinux_policy_open(color_path, O_RDONLY);
- 	if (fd < 0)
- 		return 1;
- 	cfg = fdopen(fd, "r");
-diff --git a/mcstrans/src/mcscolor.h b/mcstrans/src/mcscolor.h
-index c37fe6ed..53ade239 100644
---- a/mcstrans/src/mcscolor.h
-+++ b/mcstrans/src/mcscolor.h
-@@ -2,7 +2,7 @@
- #define __mcscolor_h__
- 
- extern void finish_context_colors(void);
--extern int init_colors(void);
-+extern int init_colors(const char *color_path);
- extern int raw_color(const char *raw, char **color_str);
- 
- #endif
-diff --git a/mcstrans/src/mcstrans.c b/mcstrans/src/mcstrans.c
-index c8ca4e91..894c5cc9 100644
---- a/mcstrans/src/mcstrans.c
-+++ b/mcstrans/src/mcstrans.c
-@@ -5,7 +5,7 @@
- /*
-  Exported Interface
- 
-- int init_translations(void);
-+ int init_translations(const char *);
-  void finish_context_translations(void);
-  int trans_context(const char *, char **);
-  int untrans_context(const char *, char **);
-@@ -984,15 +984,18 @@ int read_translations(const char *filename, process_trans_state *state)
- 	return rval;
- }
- 
--int init_translations(void)
-+int init_translations(const char *translation_file)
- {
- 	if (is_selinux_mls_enabled() <= 0)
- 		return -1;
- 
-+	if (translation_file == NULL) {
-+		translation_file = selinux_translations_path();
-+	}
-+
- 	process_trans_state state;
- 	process_trans_state_init(&state);
--
--	if (read_translations(selinux_translations_path(), &state))
-+	if (read_translations(translation_file, &state))
- 		return -1;
- 
- 	process_trans_state_destroy(&state);
-diff --git a/mcstrans/src/mcstrans.h b/mcstrans/src/mcstrans.h
-index 0addb325..eb603388 100644
---- a/mcstrans/src/mcstrans.h
-+++ b/mcstrans/src/mcstrans.h
-@@ -2,7 +2,7 @@
- 
- #include <selinux/selinux.h>
- 
--extern int init_translations(void);
-+extern int init_translations(const char *);
- extern void finish_context_translations(void);
- extern int trans_context(const char *, char **);
- extern int untrans_context(const char *, char **);
-diff --git a/mcstrans/src/mcstransd.c b/mcstrans/src/mcstransd.c
-index 3db58a17..44afdabb 100644
---- a/mcstrans/src/mcstransd.c
-+++ b/mcstrans/src/mcstransd.c
-@@ -1,5 +1,6 @@
- /* Copyright (c) 2006 Trusted Computer Solutions, Inc. */
- #include <errno.h>
-+#include <getopt.h>
- #include <poll.h>
- #include <signal.h>
- #include <stdbool.h>
-@@ -60,6 +61,17 @@ static int sockfd = -1; /* socket we are listening on */
- static volatile sig_atomic_t restart_daemon = false;
- static volatile sig_atomic_t terminate = false;
- static void cleanup_exit(int ret) __attribute__((noreturn));
-+
-+const char *SHORTOPTS = "hfT:C";
-+struct option LONGOPTS[] = { { "help", no_argument, NULL, 'h' },
-+			     { "foreground", no_argument, NULL, 'f' },
-+			     { "setrans", required_argument, NULL, 'T' },
-+			     { "secolor", required_argument, NULL, 'C' },
-+			     { 0, 0, 0, 0 } };
-+
-+const char *setrans_conf = NULL;
-+const char *secolor_conf = NULL;
-+
- static void cleanup_exit(int ret)
- {
- 	finish_context_colors();
-@@ -416,12 +428,12 @@ static void process_connections(void)
- 			syslog(LOG_NOTICE, "Reload Translations");
- 			finish_context_colors();
- 			finish_context_translations();
--			if (init_translations()) {
-+			if (init_translations(setrans_conf)) {
- 				syslog(LOG_ERR,
- 				       "Failed to initialize label translations");
- 				cleanup_exit(1);
- 			}
--			if (init_colors()) {
-+			if (init_colors(secolor_conf)) {
- 				syslog(LOG_ERR,
- 				       "Failed to initialize color translations");
- 				syslog(LOG_ERR,
-@@ -463,11 +475,11 @@ static void initialize(void)
- 	struct sockaddr_un addr;
- 	struct rlimit rl;
- 
--	if (init_translations()) {
-+	if (init_translations(setrans_conf)) {
- 		syslog(LOG_ERR, "Failed to initialize label translations");
- 		cleanup_exit(1);
- 	}
--	if (init_colors()) {
-+	if (init_colors(secolor_conf)) {
- 		syslog(LOG_ERR, "Failed to initialize color translations");
- 		syslog(LOG_ERR, "No color information will be available");
- 	}
-@@ -549,14 +561,17 @@ static void dropprivs(void)
- 
- static void usage(char *program)
- {
--	printf("%s [-f] [-h] \n", program);
-+	printf("%s [-f] [-h] [-T|--setrans=/path/to/setrans.conf] [-C|--secolor=/path/to/secolor.conf]\n",
-+	       program);
- }
- 
- int main(int argc, char *argv[])
- {
-+	setrans_conf = selinux_translations_path();
-+	secolor_conf = selinux_colors_path();
- 	int opt;
- 	bool do_fork = true;
--	while ((opt = getopt(argc, argv, "hf")) > 0) {
-+	while ((opt = getopt_long(argc, argv, SHORTOPTS, LONGOPTS, NULL)) > 0) {
- 		switch (opt) {
- 		case 'f':
- 			do_fork = false;
-@@ -565,6 +580,12 @@ int main(int argc, char *argv[])
- 			usage(argv[0]);
- 			exit(0);
- 			break;
-+		case 'T':
-+			setrans_conf = optarg;
-+			break;
-+		case 'C':
-+			secolor_conf = optarg;
-+			break;
- 		case '?':
- 			usage(argv[0]);
- 			exit(-1);
-diff --git a/mcstrans/utils/transcon.c b/mcstrans/utils/transcon.c
-index c5f9211d..0b98a95c 100644
---- a/mcstrans/utils/transcon.c
-+++ b/mcstrans/utils/transcon.c
-@@ -18,7 +18,7 @@ int main(int argc, char **argv)
- 	char *scon;
- 	if (argc != 2)
- 		usage(argv[0]);
--	if (init_translations() == 0) {
-+	if (init_translations(NULL) == 0) {
- 		if (trans_context(argv[1], &scon) == 0) {
- 			printf("%s\n", scon);
- 			freecon(scon);
-diff --git a/mcstrans/utils/untranscon.c b/mcstrans/utils/untranscon.c
-index 167a94c1..7b577999 100644
---- a/mcstrans/utils/untranscon.c
-+++ b/mcstrans/utils/untranscon.c
-@@ -17,7 +17,7 @@ int main(int argc, char **argv)
- 	char *scon;
- 	if (argc != 2)
- 		usage(argv[0]);
--	if (init_translations() == 0) {
-+	if (init_translations(NULL) == 0) {
- 		if (untrans_context(argv[1], &scon) == 0) {
- 			printf("%s\n", scon);
- 			freecon(scon);
+ mcstrans/share/examples/nato/setrans.conf |   6 +-
+ mcstrans/src/mcscolor.c                   |   8 +-
+ mcstrans/src/mcscolor.h                   |   2 +-
+ mcstrans/src/mcstrans.c                   | 195 +++++++++++++++-------
+ mcstrans/src/mcstrans.h                   |   2 +-
+ mcstrans/src/mcstransd.c                  |  33 +++-
+ mcstrans/utils/transcon.c                 |   2 +-
+ mcstrans/utils/untranscon.c               |   2 +-
+ 8 files changed, 174 insertions(+), 76 deletions(-)
+
 -- 
 2.56.1.windows.2
 
