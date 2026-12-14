@@ -1,76 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.69
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797217199;
-	b=IGpAUDc4dNlrGJfj3zjxvAhoRevup8tp6fniNg3rlYaYR5TFP7XLNQNE/nlhsrV01grZ
-	 2jY4ROPFq4tisN6h071yJMpe2a8vQbptbdJTiIY3LCUOwy9a19lO65z0L0a1R6FFywSO3
-	 dYr0gqJbghC51VPuWpEDkOngESr6xyYb3172G5vWWxfg9hIL52LG1bWSvbk9JYeDr19w4
-	 bLiVyHlC00qeXgR3ekTOW7o2d4JHfhESIBRBw+GEYhhOauZB9Y5e0rTQbRU7YiEAt5EFL
-	 y2tlEw9Xvhi+rTM0a1+4IV6Eb5jYmAvbzq24EZj/aCjnHnZSSqgvVlaGJE87AfA70Bg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797217199;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797218060;
+	b=uPHwcQJcxqiUKl9GhadK/ZeDwn+0XrkwxwtySpa2UuXBDFJxOf2UXVVqtK6oZYUtgvkG
+	 EwpkeTxK4zguzuX7xgF6Tzw37hIstOWpl/NQDufawuTcYFBi3tfamIvzA6bbimXl1dyCp
+	 mZuQ+Sx83irxe3XgyabWc5ecNiiQ+JtUbeMhImlu3FWpYo19H5dEtVgQwTh0aUlQPF9tu
+	 +vSWn+iXuGTbebHOYPkDQm4TFlrI9qFIQ5ZyrOGOa47LivEFiKORXUWYHM4/LcpwIb7om
+	 gOFlR/7VdBfIqU8Qv0H9gBnNtPhwFhKgv94d6TqpnAokYs3CTLi4PHA/tc8LYes1/tQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797218060;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=mP6kYLTzMJxlHophcpIs/PXjP9xMdWPBiTs8Crae1Nk=;
-	b=Cw4tMtPCyk0Xe+ex61Bh7R7LQg5W4jfz+2wWttk3s3VDhuPTLjpHciqD1IuUy/P9PVya
-	 JR6vJdYDrtC5oLa00U5CB/gM8pyteGEdok008unhpHbyILRDV7BUykhqtPwXBVQsLY6Cr
-	 IxIaDKLdq/Y+vH/UScLeKw5mcIg45zfcj28ODHWl5syur7abjjA0HquArQ2gV6jqzx2V8
-	 r7rvZsMempqQxB7QkK2JvBQ5FHyKjEOGDfHydGqxXtbr4iJnjr+4/HrhAiBGg7MnPwqKO
-	 avO0C4OEklcRTZFaoRJHEqE6/2iZ/QM+uCSHIbTk+wyb2F7gKt17Dv0Zh1babZYwJ/A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--tweek.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qPIkuKNE;
-	arc=none smtp.remote-ip=209.85.160.69
-Received: from mail-oa1-f69.google.com (mail-oa1-f69.google.com [209.85.160.69])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=yib3tt+vmk7F4hKyj6N+rYu4QqxUUsWlip2cbtBTVLI=;
+	b=lW2BM0jljafmXKiT5tiNPSBqDGZcfN/BD1LwgNfebQKQ78XZ05XN8KVZhFm5zo6GUI+c
+	 kJTcieaeSvkqRt8nahDAtp/rkKqi15JaKbFRDarvoAookhv2cSqPWiabPw3EGMNUg2MWa
+	 ItGza00hiXzOnvHUkylMqQp3Ps0TNB9iMvNR8RzCCvbfqVZDJGcl/bWmBggLkXv+9sAi3
+	 Of+h2Wpw1XAiqpAu/PnA9qmgDs0ShdDM/kUagkKyawpWM39kt44QemV1t7sk10bUSGRbd
+	 x+NBYaoXZfAyt9VHC0GR6YInJDJjR4YwEGlefIAjHdyI/4z2gyelGhXylvvzttye0cw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=paul-moore.com;
+	spf=pass smtp.mailfrom=paul-moore.com;
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=S9PNhCok;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.170
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43CEE606A31D
-	for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 02:59:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43CEE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tweek.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ABA5606A32C
+	for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 03:14:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ABA5606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qPIkuKNE
-Received: by mail-oa1-f69.google.com with SMTP id 586e51a60fabf-4ad5e0ddc90so2467849fac.2
-        for <selinux@vger.kernel.org>; Sun, 13 Dec 2026 18:59:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=S9PNhCok
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce1babf0ab1so371676a12.1
+        for <selinux@vger.kernel.org>; Sun, 13 Dec 2026 19:14:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797218059; cv=none;
+        d=google.com; s=arc-20260327;
+        b=DnTh8E0T+KlJIpRNxXHJvpxaXBCDiR3Zm59AmT+X5eDYd7ZJhs3LMFI8pwh3b1pXmA
+         WGFCgCPrcm4j2DEKRyJPMBDW3w0ZwiRymiF3ujTTMD5e3jcdtqbjufJKPEQMPC+Ud/J7
+         zT3a04TPxZOxXeA4QyDspRfHRMihjB9dPHe67r21pZLFu60rXJVTMJRQhJ0HoJTZRSLt
+         e3sJE7jAg0DvNLoPpPNo8AC5bfP1fKeANfJLHmGbp7UC9kJPli1Bn1GqAJD3wDvCts22
+         SXiSf8qUMZ3yD+9gTi44tF7ltQ6NBOpaN6V8UahFrXheBpV+dToPtUNPI2iIaoIe2ypM
+         ZERA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=yib3tt+vmk7F4hKyj6N+rYu4QqxUUsWlip2cbtBTVLI=;
+        fh=+f6z6dBuu1NHgkB01fkPwQ8C1Z5c/umkKQOQG3GtlRw=;
+        b=mtBc4S3i+srEirUESB3HngDrwOSRnUys+dOJKWuLgReuZyNuZffwO51RkVO6SjfExM
+         CFMPf0i6Ul3Etgf/NQ098IIPuar7Qrj4m9SfYJi5lTocKp1u6BtFkjRbii88L0NJSt57
+         +Y2zXOg3IfJoVd0ZQHNlFVY06GXIjrPr29o7NoBWILovRLpLyp5rcxN8N2eG0Z023+GU
+         1Djv1sJSmazlyMchNbpsm65bUGhql+9ReFcV4E2AYAGnYvblJAcOddKvEkUcNf1/dFs/
+         /ING9aaomgJExVrimH0PktMNgAKRlhMUl8Bv8yJgKEVZXH7J1tNDBsSb99zucKyLOhcc
+         6Htw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797217198; x=1797821998; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=mP6kYLTzMJxlHophcpIs/PXjP9xMdWPBiTs8Crae1Nk=;
-        b=qPIkuKNEeMNhvOUFy77A3Jm3ND3qM7yDCwx6WCvmD31WXHNrSfK7iYUZHQN/gpVTB/
-         lcUzpLw8YVXZGBSLLSxV+4QvZW4XfIxn+5U4+lXQROisb/P50hMotS1jPyONKCVktL7F
-         89uuM1JVpAB8mVR0QrXWooDiy1ep4+N0jHQK4Qh1GRPH6XXl63r0CSLFdZeYug+DRGcG
-         YmXbSgD0Spi4VZ4IgKsozyN2YSidIdgWXoa97nl4vgZ7WCmJfW9tne6Am/kZyOSWuNAY
-         wyKVIlQS0AGOspgJCENdF+JVEUQONj1ix+lTILfwMLcI+gFHo5FSVFfC3veh4cku9lg5
-         wmOA==
+        d=paul-moore.com; s=google; t=1797218059; x=1797822859; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=yib3tt+vmk7F4hKyj6N+rYu4QqxUUsWlip2cbtBTVLI=;
+        b=S9PNhCokfnhj6vXk6VYFOQ66uE5Z3lLkI4QhZ+tXdn/fYsCpTIMe37Z384f9b47iJr
+         ieyL6MxBSW7hgowuYmqS4CuEY1heBZzMRw5oIFenkZCI/jmuHXp6pZHUR+RMt9n7+3Dr
+         rtlz4hRtcJronSyYG/meJKaWYavwv2aI4mXr2NhWl8vAUICehkKXRGXixInGrin9c/nG
+         zX41/cM1CQ3hWZh4r4DgmqvJ9QJw1N/y3Rg7WJhrTlltbb2uHpa1H6QAWcKekHNS4Pee
+         JTkd3TMMiuLZ/1bnVwm+k54UoZp4q3+hAjCx9J8bdXwir1WhbCGafmJ4fXTqnulLg2ji
+         8jMg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797217198; x=1797821998;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
+        d=1e100.net; s=20260707; t=1797218059; x=1797822859;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=mP6kYLTzMJxlHophcpIs/PXjP9xMdWPBiTs8Crae1Nk=;
-        b=avObhrr4IHwjAk+9rRUKC/9OB6qhm3MHeKREj8zrdBo5Uf9ew7hv5hM7RGdVMGBB0r
-         PmyBGYDjg7XT0ELxvp2l/8n1Quh6bSsRx7xx2MRRAP8DmXIsnJjIu2ApICd2XB0gSrjb
-         EXiFRa6pH05my0vBtOUNfgLR2ogYULb19SWITgeYqLen68Wq8Ak2jp5naPdTOuNOPhd+
-         p8iOh1IHEG05cgMmJGhWxTpgPrVjCOwP+Lv/JxoXZY4FEFkl/yLHRiHn680sh+9c1ePW
-         04ZViaInpNibkVuz+hD56rRK5W4ODrs0ZlWrEfAU35lN7vpBT/iUvPAJYGwtwhNWfL8r
-         NNsA==
-X-Gm-Message-State: AB4q+uG3WpZsBbR7Lvy65NkTEwStyuhph+HpCh9HazFigHPEnB+lQFrE
-	0oJKTDyr8gF15QWUAnDYHMej1V5a/klEF83hrviotxASq9lFc70rseV5AD3+E8Q6Z8R95651DLu
-	pyUmm3Z9vZLzVkpj+c7nuewxehaHYVo6QqAdgyJR6u3MUXUui8VbOTE1UjBllQIGeBZRpMpZBJV
-	NDE3jUp1C7U8iyLZJNIZ84FX2sqrgzOdYL
-X-Received: from oamj19.prod.google.com ([2002:a05:6870:a0b3:b0:4fb:ea71:3e0c])
- (user=tweek job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6871:c8ea:b0:464:574:5b1
- with SMTP id 586e51a60fabf-4fe249b7b68mr5710730fac.7.1797217197883; Sun, 13
- Dec 2026 18:59:57 -0800 (PST)
-Date: Mon, 14 Dec 2026 13:59:41 +1100
-In-Reply-To: <20261214025941.767479-1-tweek@google.com>
+        bh=yib3tt+vmk7F4hKyj6N+rYu4QqxUUsWlip2cbtBTVLI=;
+        b=KYmSbNhigWbGg5MNlMkjP3DUKfU1qYFx7MDX8mPvW/1QUND7+VG3KRbTqFNUd8PEhD
+         wrN0zQ4B5kFBJ3fQry/nJR8gBtJggCjNC2XzA6Q7eGyS/yNABaZ64SPoJTSduvpfrTu0
+         cUeeefhfjm3vDVBo+vt78B7LdaP6LtQdQmT3GnYS4oIMq4YkEid31seuSDtpSWg2tts6
+         Ih/gfNf1U93yd0UaJGT4XHBYtg1WWTWBqd6u4Nbps5Ukj7CO8m8PXFa6+dlbBf2SxC55
+         N37wTjsRFJc+JZ4UDuLiaez0q2auu3LTVm8WnFeHg2BZZ0wPbWTmlVR3VwAX6wUe7VU/
+         wyGg==
+X-Forwarded-Encrypted: i=1; AL+hErGU/fEgCpJxZ7cO8xldrvVv+OIRxS/q/ZVidnYXsYIOaLpDJzGSkHVwU27z5gW06uP2toKN31I4@vger.kernel.org
+X-Gm-Message-State: AB4q+uHzem12LWHvzXCkaArW0bSiKiJUmE9UwcQB1b2okfUnfYrhrZZA
+	/RKtZdarzE7OlVYvqHax8PcblFbsyNQ9IbNsYa98+P4lftFPUJBM/XFih5C3281hpJiosXNb01J
+	4UdC7mNq1h1GuW55TG38s4r00qyUrTQnIKuzTmQex
+X-Gm-Gg: AZFdTZc31FdmTQrWJDmFkVGlBz1vZN3MN99VPEFvtYfhNET8tg5rus5n/5i9esuMQK4
+	hfwMS/xGoNgsSaHBdN8umQo5x+Qd/KjG6jWXgNS/9LjttVtHBM6jSwgdEmT/pJnpBVcRx7skAF1
+	6MrTVakICU7jpYOQh+daZ31oZq0OLlQf9HTY1i+h5Tj8BVnHn23m93nYISDabrsi/YzjyHgb17H
+	M5R1itXvuNwFTF4XOIrb+N8/5mQ0OgHIhadRkSwX0MzNWJlCThsrvFyimubvu0mhVmMJZLcYrTk
+	BBWOb99EwN2uNBlrKm2T1sAj8W5zfhkrfhrZ8qaaYXy0/zWiHB2286Mgau6eR4yojBFC+mb44O4
+	Ui1S3rxA9Q1c4cvZ+qIalZv7vyh2yXfevwrIDklQmenfdDNv+2MM1aRjwvLOOEpQWHtuEDcNugq
+	Dd4xGA7U0l3wzEz8tvVmPq2N39+X42
+X-Received: by 2002:a17:90b:3f4c:b0:3a7:b260:9ced with SMTP id
+ 98e67ed59e1d1-3b8ea012902mr3435601a91.58.1797218058683; Sun, 13 Dec 2026
+ 19:14:18 -0800 (PST)
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -79,483 +104,142 @@ List-Subscribe: <mailto:selinux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261214025941.767479-1-tweek@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214025941.767479-3-tweek@google.com>
-Subject: [PATCH userspace v3 2/2] checkpolicy: warn on negative-only type sets
-From: "=?UTF-8?q?Thi=C3=A9baud=20Weksteen?=" <tweek@google.com>
-To: selinux@vger.kernel.org
-Cc: "=?UTF-8?q?Thi=C3=A9baud=20Weksteen?=" <tweek@google.com>, Stephen Smalley <stephen.smalley.work@gmail.com>, 
-	James Carter <jwcart2@gmail.com>, Petr Lautrbach <lautrbach@redhat.com>, 
-	"=?UTF-8?q?Christian=20G=C3=B6ttsche?=" <cgzones@googlemail.com>, Inseob Kim <inseob@google.com>, 
-	Jeff Vander Stoep <jeffv@google.com>
+MIME-Version: 1.0
+References: <20261117101845.2523770-1-mic@digikod.net> <20261117101845.2523770-2-mic@digikod.net>
+ <CAHC9VhR=nDNKhGs8zJb1aR+7WUXKb+vdcwKAkUxJhRFuiUkCNA@mail.gmail.com>
+ <CAHC9VhSAZakZQjppT9ki75fgzMn5RfE+WFh+jREJU28kNa+g_g@mail.gmail.com> <axwoL9x/q2WJSkvN@hallyn.com>
+In-Reply-To: <axwoL9x/q2WJSkvN@hallyn.com>
+From: Paul Moore <paul@paul-moore.com>
+Date: Sun, 13 Dec 2026 22:14:05 -0500
+X-Gm-Features: Aa3M54rUax5GgyRil617B-7fzA9zaNXjMBE4yAhFf7WnrkFumgowA9xi0hfX-4Q
+Message-ID: <CAHC9VhTV=HD4sOb1YhAJ6Q196DLYLYRUW9mc_4uo+1OyTdPFng@mail.gmail.com>
+Subject: Re: [PATCH v2 1/6] lsm: Add a capable_lsm hook for capabilities
+ guarding an LSM's policy
+To: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
+	Casey Schaufler <casey@schaufler-ca.com>, Georgia Garcia <georgia.garcia@canonical.com>, 
+	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+	James Morris <jmorris@namei.org>, John Johansen <john.johansen@canonical.com>, 
+	=?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>, 
+	Stephen Smalley <stephen.smalley.work@gmail.com>, Christian Brauner <brauner@kernel.org>, 
+	KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, apparmor@lists.ubuntu.com, 
+	bpf@vger.kernel.org, kernel-team@cloudflare.com, linux-kernel@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, selinux@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Policy authors sometimes write "{ -foo }" expecting set complement
-("~foo"), when in fact "-" is set subtraction from the positive set in
-the same expression.  Without any positive types (and without "*"),
-"{ -foo }" evaluates to the empty set and "~{ -foo }" evaluates to all
-types, silently turning rules such as "neverallow { -foo } ..." into
-no-ops.
+On Fri, Dec 11, 2026 at 11:43=E2=80=AFAM Serge E. Hallyn <serge@hallyn.com>=
+ wrote:
+> On Fri, Dec 11, 2026 at 10:54:39AM -0500, Paul Moore wrote:
+> > On Fri, Dec 11, 2026 at 10:47=E2=80=AFAM Paul Moore <paul@paul-moore.co=
+m> wrote:
+> > > On Tue, Nov 17, 2026 at 5:18=E2=80=AFAM Micka=C3=ABl Sala=C3=BCn <mic=
+@digikod.net> wrote:
+> > > >
+> > > > AppArmor, Smack and SELinux check the capabilities that guard their=
+ own
+> > > > policy (e.g. CAP_MAC_ADMIN, CAP_MAC_OVERRIDE, or CAP_SYS_PTRACE for
+> > > > Smack's ptrace rule) with cap_capable(), usually followed by their =
+own
+> > > > internal check.  They use cap_capable() instead of capable() on pur=
+pose:
+> > > > other stacked LSMs should not have to authorize these capabilities,
+> > > > which may mean something else for their security model.  This also =
+hides
+> > > > these capability uses from LSMs that restrict capability use in gen=
+eral:
+> > > > a Landlock domain that denies CAP_MAC_ADMIN does not prevent a proc=
+ess
+> > > > from managing AppArmor policy.
+> > > >
+> > > > Add security_capable_lsm() for these checks, and a capable_lsm hook=
+ that
+> > > > it calls after cap_capable().  Only LSMs that implement this new ho=
+ok
+> > > > see these checks, so LSMs that only implement the capable hook are =
+still
+> > > > not asked about another LSM's policy, and the calling LSM's own cap=
+able
+> > > > hook is not called.  The hook gets the LSM_ID_* of the LSM whose po=
+licy
+> > > > the capability guards, so that BPF LSM programs can tell these chec=
+ks
+> > > > apart, and so that an LSM calling the helper can recognize its own
+> > > > checks.  Landlock implements this hook in the next commit.
+> > > >
+> > > > The new hook changes nothing for current users of the capable hook,=
+ and
+> > > > only adds a new BPF LSM attach point.  Calling every capable hook e=
+xcept
+> > > > the caller's would not keep this property: BPF LSM programs attache=
+d to
+> > > > the capable hook would start seeing, and could deny, these checks a=
+fter
+> > > > a kernel update, and the other MAC LSMs would be asked about anothe=
+r
+> > > > LSM's policy again.  A new CAP_OPT_* flag for these checks would ha=
+ve
+> > > > the same effect on BPF LSM programs, and would require every MAC LS=
+M to
+> > > > explicitly ignore the flagged checks.
+> > > >
+> > > > Cc: Casey Schaufler <casey@schaufler-ca.com>
+> > > > Cc: G=C3=BCnther Noack <gnoack@google.com>
+> > > > Cc: John Johansen <john.johansen@canonical.com>
+> > > > Cc: KP Singh <kpsingh@kernel.org>
+> > > > Cc: Matt Bobrowski <matt@bobrowski.net>
+> > > > Cc: Paul Moore <paul@paul-moore.com>
+> > > > Cc: Serge Hallyn <serge@hallyn.com>
+> > > > Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
+> > > > Signed-off-by: Micka=C3=ABl Sala=C3=BCn <mic@digikod.net>
+> > > > ---
+> > > >  include/linux/lsm_hook_defs.h |  2 ++
+> > > >  include/linux/security.h      |  9 +++++++
+> > > >  security/security.c           | 47 +++++++++++++++++++++++++++++++=
+++++
+> > > >  3 files changed, 58 insertions(+)
+> > >
+> > > My apologies, you had a couple of patchsets in flight with similar
+> > > names and when I was clearing out my review queue I mistakenly though=
+t
+> > > this was superseeded by the patchset below (based solely on the name)=
+.
+> > > I'll try to get to this today, this weekend, or early next week.
+> > >
+> > > https://lore.kernel.org/linux-security-module/20261118145217.2551053-=
+1-mic@digikod.net
+> >
+> > I'm quickly skimming the code and descriptions and I thought I would
+> > put this out for a quick sanity check: this patchset allows any LSM
+> > that registers a security_capable_lsm() to enforce policy on other
+> > LSMs when those LSMs call security_capable_lsm()?  Is that correct?
+>
+> Yes.
+>
+> I was wondering whether there would be objections on those grounds.  But
+> it's what landmark needs (well, wants).
 
-Emit a warning via yywarn() when a parsed type set has an empty positive
-set, a non-empty negative set, and does not have TYPE_STAR set.  Using
-yywarn() avoids breaking existing policies on upgrade while still
-failing strict builds that pass -E / --werror.
+Yeah, to be honest I'm kinda surprised this was even proposed, but I
+guess it doesn't hurt to toss an idea out to see if there is any
+interest.  However, in this particular case I'm not convinced the new
+security_capable_lsm() hook has much value as it is currently
+implemented (patch 1/6), and I don't want to change the CAP_MAC_ADMIN
+behavior in SELinux at this moment (patch 5/6).
 
-Because the check inspects the parsed type_set_t bitmaps before
-expansion and takes the rule's self/notself flags into account on target
-type sets, standard cases that are non-empty or legitimately expand to
-an empty set are unaffected:
-- Target sets containing "self" or "-self" (e.g. "{ self -foo }",
-  "{ -self -foo }", "~{ self -foo }", "{ -self }", and "~self"), where
-  self/notself is recorded in the rule flags rather than ttypes.types.
-- Empty attributes (e.g. "{ empty_attr -foo }"), where the positive set
-  contains the attribute symbol and types may be associated in other
-  files or modules.
-- Self-canceling sets (e.g. "{ foo -foo }" or "{ attr -foo }" when attr
-  only contains foo), which can occur via macro expansion and already
-  have identical empty semantics in expand.c and module_to_cil.c.
+Looking at patch 1/6 and patch 2/6, we see that security_capable_lsm()
+is being introduced as a way of enforcing a capability check on a
+specific LSM.  Unfortunately, the only LSM to register a callback in
+this patchset is Landlock, and it ignores the LSM parameter, removing
+the only thing that makes this hook unique, effectively turning this
+into another security_capable() hook.  This is not a very convincing
+argument for the new hook.
 
-Accumulated role-types declarations (define_role_types()) are excluded
-from this warning: role->types accumulates across statements within the
-same scope (and across modules' global tables when linked via
-link_modules()), so a negative-only "role r types { -foo };" may precede
-or supplement positive types elsewhere.  Additionally, "*" and "~" are
-already disallowed in role-types statements.
+Even if Landlock incorporated the specified LSM into the capability
+check, I'm not convinced this is a good idea, or even in keeping with
+the basic concept of capabilities.  If Landlock wants to enfoce
+capability restrictions on other LSMs, LSMs that have explicitly
+avoided this in the past, I think Landlock first needs to convince
+those other LSMs to use security_capable().
 
-Add a regression test script covering AV rules, extended permission
-rules, transition rules, checkmodule -m, excluded role-types
-declarations (including both statement orders), and valid
-set-subtraction/complement controls (including self/notself target sets,
-empty attributes, and self-canceling sets).
-
-Signed-off-by: Thi=C3=A9baud Weksteen <tweek@google.com>
----
- checkpolicy/Makefile                       |   1 +
- checkpolicy/policy_define.c                |  26 ++
- checkpolicy/tests/test_negative_typeset.sh | 272 +++++++++++++++++++++
- 3 files changed, 299 insertions(+)
- create mode 100644 checkpolicy/tests/test_negative_typeset.sh
-
-diff --git a/checkpolicy/Makefile b/checkpolicy/Makefile
-index 4b5b7f10..dce23de8 100644
---- a/checkpolicy/Makefile
-+++ b/checkpolicy/Makefile
-@@ -59,6 +59,7 @@ test: checkpolicy checkmodule tests/test-type-enabled
- 	sh ./tests/test_multiple_decls.sh
- 	sh ./tests/test_typealias_optional.sh
- 	sh ./tests/test_require_alias.sh
-+	sh ./tests/test_negative_typeset.sh
-=20
- tests/test-type-enabled: tests/test_type_enabled.c $(LIBSEPOLA)
- 	$(CC) $(CPPFLAGS) $(CFLAGS) -o $@ $^ $(LDFLAGS) $(LDLIBS_LIBSEPOLA)
-diff --git a/checkpolicy/policy_define.c b/checkpolicy/policy_define.c
-index b1ee5331..5a1990aa 100644
---- a/checkpolicy/policy_define.c
-+++ b/checkpolicy/policy_define.c
-@@ -1738,6 +1738,21 @@ oom:
- 	return -1;
- }
-=20
-+static void check_type_set(const type_set_t *set, uint32_t rule_flags)
-+{
-+	if (rule_flags & (RULE_SELF | RULE_NOTSELF))
-+		return;
-+
-+	if (ebitmap_is_empty(&set->types) && !ebitmap_is_empty(&set->negset) &&
-+	    !(set->flags & TYPE_STAR)) {
-+		if (set->flags & TYPE_COMP) {
-+			yywarn("complemented type set has no positive types and matches all typ=
-es");
-+		} else {
-+			yywarn("type set has no positive types and evaluates to the empty set")=
-;
-+		}
-+	}
-+}
-+
- static int define_compute_type_helper(int which, avrule_t **rule)
- {
- 	char *id;
-@@ -1770,6 +1785,7 @@ static int define_compute_type_helper(int which, avru=
-le_t **rule)
- 		if (set_types(&avrule->stypes, id, &add, 0))
- 			goto bad;
- 	}
-+	check_type_set(&avrule->stypes, 0);
- 	add =3D 1;
- 	while ((id =3D queue_remove(id_queue))) {
- 		if (strcmp(id, "self") =3D=3D 0) {
-@@ -1784,6 +1800,7 @@ static int define_compute_type_helper(int which, avru=
-le_t **rule)
- 		if (set_types(&avrule->ttypes, id, &add, 0))
- 			goto bad;
- 	}
-+	check_type_set(&avrule->ttypes, avrule->flags);
-=20
- 	if (read_classes(&tclasses))
- 		goto bad;
-@@ -2245,6 +2262,7 @@ static int define_te_avtab_xperms_helper(int which, a=
-vrule_t **rule)
- 			goto out;
- 		}
- 	}
-+	check_type_set(&avrule->stypes, 0);
- 	add =3D 1;
- 	while ((id =3D queue_remove(id_queue))) {
- 		if (strcmp(id, "self") =3D=3D 0) {
-@@ -2277,6 +2295,7 @@ static int define_te_avtab_xperms_helper(int which, a=
-vrule_t **rule)
- 			avrule->flags |=3D RULE_NOTSELF;
- 		}
- 	}
-+	check_type_set(&avrule->ttypes, avrule->flags);
-=20
- 	ebitmap_init(&tclasses);
- 	ret =3D read_classes(&tclasses);
-@@ -2876,6 +2895,7 @@ static int define_te_avtab_helper(int which, avrule_t=
- **rule)
- 			goto out;
- 		}
- 	}
-+	check_type_set(&avrule->stypes, 0);
- 	add =3D 1;
- 	while ((id =3D queue_remove(id_queue))) {
- 		if (strcmp(id, "self") =3D=3D 0) {
-@@ -2912,6 +2932,7 @@ static int define_te_avtab_helper(int which, avrule_t=
- **rule)
- 			avrule->flags |=3D RULE_NOTSELF;
- 		}
- 	}
-+	check_type_set(&avrule->ttypes, avrule->flags);
-=20
- 	ret =3D read_classes(&tclasses);
- 	if (ret)
-@@ -3339,6 +3360,7 @@ int define_role_trans(int class_specified)
- 		if (set_types(&types, id, &add, 0))
- 			goto bad;
- 	}
-+	check_type_set(&types, 0);
-=20
- 	if (class_specified) {
- 		if (read_classes(&e_classes))
-@@ -3541,6 +3563,7 @@ int define_filename_trans(void)
- 		if (set_types(&stypes, id, &add, 0))
- 			goto bad;
- 	}
-+	check_type_set(&stypes, 0);
-=20
- 	self =3D 0;
- 	add =3D 1;
-@@ -3557,6 +3580,7 @@ int define_filename_trans(void)
- 		if (set_types(&ttypes, id, &add, 0))
- 			goto bad;
- 	}
-+	check_type_set(&ttypes, self ? RULE_SELF : 0);
-=20
- 	if (read_classes(&e_tclasses))
- 		goto bad;
-@@ -6266,11 +6290,13 @@ int define_range_trans(int class_specified)
- 		if (set_types(&rule->stypes, id, &add, 0))
- 			goto out;
- 	}
-+	check_type_set(&rule->stypes, 0);
- 	add =3D 1;
- 	while ((id =3D queue_remove(id_queue))) {
- 		if (set_types(&rule->ttypes, id, &add, 0))
- 			goto out;
- 	}
-+	check_type_set(&rule->ttypes, 0);
-=20
- 	if (class_specified) {
- 		if (read_classes(&rule->tclasses))
-diff --git a/checkpolicy/tests/test_negative_typeset.sh b/checkpolicy/tests=
-/test_negative_typeset.sh
-new file mode 100644
-index 00000000..ef6839c2
---- /dev/null
-+++ b/checkpolicy/tests/test_negative_typeset.sh
-@@ -0,0 +1,272 @@
-+#!/bin/sh
-+set -eu
-+
-+BASEDIR=3D$(CDPATH=3D cd -- "$(dirname -- "$0")" && pwd)
-+CHECKPOLICY=3D${CHECKPOLICY:-"${BASEDIR}/../checkpolicy"}
-+CHECKMODULE=3D${CHECKMODULE:-"${BASEDIR}/../checkmodule"}
-+OUTDIR=3D$(mktemp -d "${TMPDIR:-/tmp}/negative-typeset.XXXXXX")
-+trap 'rm -rf "$OUTDIR"' EXIT HUP INT TERM
-+
-+WARN_EMPTY=3D"type set has no positive types and evaluates to the empty se=
-t"
-+WARN_COMP=3D"complemented type set has no positive types and matches all t=
-ypes"
-+PASS=3D0
-+
-+write_conf() {
-+	out=3D$1
-+	mls=3D$2
-+	extra=3D$3
-+
-+	{
-+		printf '%s\n' \
-+			'class CLASS1' \
-+			'sid kernel' \
-+			'class CLASS1 { PERM1 ioctl }'
-+		if [ "$mls" =3D "1" ]; then
-+			printf '%s\n' \
-+				'sensitivity s0;' \
-+				'dominance { s0 }' \
-+				'category c0;' \
-+				'level s0:c0;' \
-+				'mlsconstrain CLASS1 { PERM1 } l1 =3D=3D l2;'
-+		fi
-+		printf '%s\n' \
-+			'attribute ATTR1;' \
-+			'type TYPE1, ATTR1;' \
-+			'type TYPE2, ATTR1;' \
-+			'allow TYPE1 self:CLASS1 PERM1;' \
-+			'role ROLE1;' \
-+			'role ROLE1 types { TYPE1 TYPE2 };'
-+		printf '%s\n' "$extra"
-+		if [ "$mls" =3D "1" ]; then
-+			printf '%s\n' \
-+				'user USER1 roles ROLE1 level s0 range s0 - s0;' \
-+				'sid kernel USER1:ROLE1:TYPE1:s0 - s0'
-+		else
-+			printf '%s\n' \
-+				'user USER1 roles ROLE1;' \
-+				'sid kernel USER1:ROLE1:TYPE1'
-+		fi
-+	} > "$out"
-+}
-+
-+expect_conf_warn() {
-+	desc=3D$1
-+	mls=3D$2
-+	rule=3D$3
-+	pattern=3D$4
-+
-+	conf=3D"$OUTDIR/policy.conf"
-+	bin=3D"$OUTDIR/policy.bin"
-+	err=3D"$OUTDIR/stderr.txt"
-+	opts=3D""
-+	if [ "$mls" =3D "1" ]; then
-+		opts=3D"-M"
-+	fi
-+
-+	write_conf "$conf" "$mls" "$rule"
-+
-+	rm -f "$bin"
-+	# Without -E: succeeds with a warning on stderr.
-+	"$CHECKPOLICY" $opts -o "$bin" "$conf" 2> "$err"
-+	if ! grep -Fq "$pattern" "$err"; then
-+		echo "FAIL ($desc): expected warning '$pattern'" >&2
-+		cat "$err" >&2
-+		exit 1
-+	fi
-+
-+	rm -f "$bin"
-+	# With -E: fails and produces no output file.
-+	if "$CHECKPOLICY" $opts -E -o "$bin" "$conf" 2> "$err"; then
-+		echo "FAIL ($desc): expected failure with -E" >&2
-+		exit 1
-+	fi
-+	if [ -f "$bin" ]; then
-+		echo "FAIL ($desc): unexpected output file on -E failure" >&2
-+		exit 1
-+	fi
-+	if ! grep -Fq "$pattern" "$err"; then
-+		echo "FAIL ($desc): expected error '$pattern' with -E" >&2
-+		cat "$err" >&2
-+		exit 1
-+	fi
-+
-+	PASS=3D$((PASS + 1))
-+}
-+
-+expect_conf_clean() {
-+	desc=3D$1
-+	mls=3D$2
-+	rule=3D$3
-+
-+	conf=3D"$OUTDIR/policy.conf"
-+	bin=3D"$OUTDIR/policy.bin"
-+	err=3D"$OUTDIR/stderr.txt"
-+	opts=3D""
-+	if [ "$mls" =3D "1" ]; then
-+		opts=3D"-M"
-+	fi
-+
-+	write_conf "$conf" "$mls" "$rule"
-+	rm -f "$bin"
-+	if ! "$CHECKPOLICY" $opts -E -o "$bin" "$conf" 2> "$err"; then
-+		echo "FAIL ($desc): unexpected failure with -E" >&2
-+		cat "$err" >&2
-+		exit 1
-+	fi
-+	if [ ! -s "$bin" ]; then
-+		echo "FAIL ($desc): expected non-empty output" >&2
-+		exit 1
-+	fi
-+
-+	PASS=3D$((PASS + 1))
-+}
-+
-+expect_mod_warn() {
-+	desc=3D$1
-+	rule=3D$2
-+	pattern=3D$3
-+
-+	te=3D"$OUTDIR/testmod.te"
-+	mod=3D"$OUTDIR/testmod.mod"
-+	err=3D"$OUTDIR/stderr.txt"
-+
-+	cat > "$te" <<EOF
-+module testmod 1.0;
-+require {
-+	attribute ATTR1;
-+	type TYPE1, TYPE2;
-+	role ROLE1;
-+	class CLASS1 { PERM1 };
-+}
-+$rule
-+EOF
-+
-+	rm -f "$mod"
-+	"$CHECKMODULE" -m -o "$mod" "$te" 2> "$err"
-+	if ! grep -Fq "$pattern" "$err"; then
-+		echo "FAIL ($desc): expected warning '$pattern'" >&2
-+		cat "$err" >&2
-+		exit 1
-+	fi
-+
-+	rm -f "$mod"
-+	if "$CHECKMODULE" -m -E -o "$mod" "$te" 2> "$err"; then
-+		echo "FAIL ($desc): expected failure with -E" >&2
-+		exit 1
-+	fi
-+	if [ -f "$mod" ]; then
-+		echo "FAIL ($desc): unexpected output module on -E failure" >&2
-+		exit 1
-+	fi
-+
-+	PASS=3D$((PASS + 1))
-+}
-+
-+expect_mod_clean() {
-+	desc=3D$1
-+	rule=3D$2
-+
-+	te=3D"$OUTDIR/testmod.te"
-+	mod=3D"$OUTDIR/testmod.mod"
-+	err=3D"$OUTDIR/stderr.txt"
-+
-+	cat > "$te" <<EOF
-+module testmod 1.0;
-+require {
-+	attribute ATTR1;
-+	type TYPE1, TYPE2;
-+	role ROLE1;
-+	class CLASS1 { PERM1 };
-+}
-+$rule
-+EOF
-+
-+	rm -f "$mod"
-+	if ! "$CHECKMODULE" -m -E -o "$mod" "$te" 2> "$err"; then
-+		echo "FAIL ($desc): unexpected failure with -E" >&2
-+		cat "$err" >&2
-+		exit 1
-+	fi
-+
-+	PASS=3D$((PASS + 1))
-+}
-+
-+# Negative-only type sets must warn (and fail with -E).
-+expect_conf_warn "neverallow source" 0 \
-+	"neverallow { -TYPE1 } self:CLASS1 PERM1;" "$WARN_EMPTY"
-+expect_conf_warn "allow source" 0 \
-+	"allow { -TYPE1 } self:CLASS1 PERM1;" "$WARN_EMPTY"
-+expect_conf_warn "allow target" 0 \
-+	"allow TYPE1 { -TYPE2 }:CLASS1 PERM1;" "$WARN_EMPTY"
-+expect_conf_warn "neverallow complemented" 0 \
-+	"neverallow ~{ -TYPE1 } self:CLASS1 ioctl;" "$WARN_COMP"
-+expect_conf_warn "neverallowxperm source" 0 \
-+	"neverallowxperm { -TYPE1 } self:CLASS1 ioctl 0x1;" "$WARN_EMPTY"
-+expect_conf_warn "type_transition source" 0 \
-+	"type_transition { -TYPE1 } TYPE2:CLASS1 TYPE1;" "$WARN_EMPTY"
-+expect_conf_warn "filename type_transition source" 0 \
-+	'type_transition { -TYPE1 } TYPE2:CLASS1 TYPE1 "foo";' "$WARN_EMPTY"
-+expect_conf_warn "role_transition target" 0 \
-+	"role_transition ROLE1 { -TYPE1 }:CLASS1 ROLE1;" "$WARN_EMPTY"
-+expect_conf_warn "range_transition source" 1 \
-+	"range_transition { -TYPE1 } TYPE2:CLASS1 s0;" "$WARN_EMPTY"
-+
-+expect_mod_warn "module allow negative-only" \
-+	"allow { -TYPE1 } self:CLASS1 PERM1;" "$WARN_EMPTY"
-+expect_mod_warn "module neverallow complemented negative-only" \
-+	"neverallow ~{ -TYPE1 } self:CLASS1 PERM1;" "$WARN_COMP"
-+
-+# Valid type sets must compile cleanly with -E.
-+expect_conf_clean "set subtraction with positive attr" 0 \
-+	"allow { ATTR1 -TYPE1 } self:CLASS1 PERM1;"
-+expect_conf_clean "set subtraction with empty attr" 0 \
-+	"attribute EMPTY_ATTR; allow { EMPTY_ATTR -TYPE1 } self:CLASS1 PERM1;"
-+expect_conf_clean "self-canceling set" 0 \
-+	"allow { TYPE1 -TYPE1 } self:CLASS1 PERM1;"
-+expect_conf_clean "set complement" 0 \
-+	"neverallow ~TYPE1 self:CLASS1 ioctl;"
-+expect_conf_clean "complemented subtraction with positive attr" 0 \
-+	"neverallow ~{ ATTR1 -TYPE1 } self:CLASS1 ioctl;"
-+expect_conf_clean "star wildcard" 0 \
-+	"neverallow * self:CLASS1 ioctl;"
-+expect_conf_clean "neverallow -self" 0 \
-+	"neverallow TYPE1 { -self }:CLASS1 ioctl;"
-+expect_conf_clean "neverallow ~self" 0 \
-+	"neverallow TYPE1 ~self:CLASS1 ioctl;"
-+expect_conf_clean "allow target self with negset" 0 \
-+	"allow TYPE1 { self -TYPE2 }:CLASS1 PERM1;"
-+expect_conf_clean "allow target negset with self" 0 \
-+	"allow TYPE1 { -TYPE2 self }:CLASS1 PERM1;"
-+expect_conf_clean "allowxperm target self with negset" 0 \
-+	"allowxperm TYPE1 { self -TYPE2 }:CLASS1 ioctl 0x1;"
-+expect_conf_clean "neverallow target self with negset" 0 \
-+	"neverallow TYPE1 { self -TYPE2 }:CLASS1 ioctl;"
-+expect_conf_clean "neverallow target -self with negset" 0 \
-+	"neverallow TYPE1 { -self -TYPE2 }:CLASS1 ioctl;"
-+expect_conf_clean "neverallow target complemented self with negset" 0 \
-+	"neverallow TYPE1 ~{ self -TYPE2 }:CLASS1 ioctl;"
-+expect_conf_clean "neverallowxperm target -self with negset" 0 \
-+	"neverallowxperm TYPE1 { -self -TYPE2 }:CLASS1 ioctl 0x1;"
-+expect_conf_clean "neverallowxperm target complemented self with negset" 0=
- \
-+	"neverallowxperm TYPE1 ~{ self -TYPE2 }:CLASS1 ioctl 0x1;"
-+expect_conf_clean "type_transition target self with negset" 0 \
-+	"type_transition TYPE1 { self -TYPE2 }:CLASS1 TYPE1;"
-+expect_conf_clean "filename type_transition target self with negset" 0 \
-+	'type_transition TYPE1 { self -TYPE2 }:CLASS1 TYPE1 "foo";'
-+# Accumulated role-types declarations are excluded from the warning.
-+expect_conf_clean "role types negative-only" 0 \
-+	"role ROLE2; role ROLE2 types { -TYPE1 };"
-+expect_conf_clean "role types subtraction after positive types" 0 \
-+	"role ROLE1 types { -TYPE2 };"
-+expect_conf_clean "role types positive then negative" 0 \
-+	"role ROLE2; role ROLE2 types { TYPE1 TYPE2 }; role ROLE2 types { -TYPE2 =
-};"
-+expect_conf_clean "role types negative then positive" 0 \
-+	"role ROLE2; role ROLE2 types { -TYPE2 }; role ROLE2 types { TYPE1 TYPE2 =
-};"
-+expect_mod_clean "module set subtraction with positive attr" \
-+	"allow { ATTR1 -TYPE1 } self:CLASS1 PERM1;"
-+expect_mod_clean "module target self with negset" \
-+	"allow TYPE1 { self -TYPE2 }:CLASS1 PERM1;"
-+expect_mod_clean "module role types negative-only" \
-+	"role ROLE1 types { -TYPE1 };"
-+
-+printf 'PASS %s negative-only type set tests\n' "$PASS"
 --=20
-2.56.1.987.g2ec0ab4260-goog
-
+paul-moore.com
