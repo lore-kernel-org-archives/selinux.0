@@ -1,80 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797275865;
-	b=WriD3tBU55o9EJrtpqpV0uz87VVhwC5BRJ328/YEni2urSe5tyZ/2WsXEv3eIxs4NHLO
-	 VnD+GRWR7KQZupQc7Md5Yp21pb0IEckxQI8gf6xa0ZllSn3AkXcNXDmbyFAvZ5+2OCq4T
-	 SxMe/5msDI0SCU63mzmN7aaZq29TCoiw/9iONvvPL/YotqmqEtQzT/wZATPgRdOhilhtp
-	 DnMo6qfI5ismMGqe8RpWTpU8jKfrlC9ECGKYJuATsfCtK+RZF+OYv3VcMJJi1LPfBY7yg
-	 oowZMqH/qq1tC2DlRMbpqpzL5GUYMFv2DnlUKhbogzUoRZQ1jjJC2kpARKqAscSebcQ==
+	t=1797275866;
+	b=vq2v9KKPWmA0T+nfSXlAfRPgSVcxa8mW14M/mz26JAcu1vkfey39gm1qMW6DhrXYcZ8T
+	 8prBXdq+z211sIa3bqn6OM0n/o163qXw7+Vod35pkBGWPYbyFWy9b32WEdTRIxKhH5+Gm
+	 feUWYyZmkEyzx1ifCGewbvee2aNuTrVfXl7KxtKpg0EjOH/MBZCOdIU+VpVdmZjnCGp1a
+	 f2snCWDtpl/AomrMait6LE4AmUYvp8/2uSp8LzinlrUGZQ7/18CMNY6XBdUsAvID2r13f
+	 z1hbcll7S5KTyUozEG3tZa91eKXk9QJv2v9NS0dscwBKyEtj8awZPbus9ovtt3zaImw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275865;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275866;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=nflCjTc//RXyPssqrNE0ub/ZAHHvj+FSsGaijbmwLaw=;
-	b=x9Apm8cI33Z1McaTLDB7Puk+8gtuQIvj94iQcejmtEuiXpYwC64ACQ6fZp63xiPG4PcH
-	 gdEDKZD4nVzA7eGzAYzquIdf/Tj464gse8wOwSwXj+yt+cB2w5TztvvvPaNZfsQJlzvoF
-	 s7c6ePVDA0Qot87RUpekdHt0ajI4IGmJHAuBvksl/0yQHOQgXcnVxSL1pcVoRsEmZaVKn
-	 ZIwy1Y5FDKstAS3O1bsPylq2mSMVVFjv2Ur5Ul/ctjygQWRsJ6QamRsJx5oAbfmzZ0JYd
-	 hnc/EP+ZGFgSaSE+6/mBnRXpJxlxY+szaMMdRa4tjbFUKQE+Z71oABsdWw1PPs8j8Eg==
+	bh=YXcZAAYebKdhYnOZkJB8Q52vYGBwTroOphHhnRaezx8=;
+	b=MuKZYBOL5ZHxrRHRunFfpArBPZ8gGP8SSjSq3goFjwF/HXZdpUKnB5KBmOy1cjfRS3UM
+	 Zbpi3oXa7FeMF68s+W0oEZ/HiyVNjvkhInwqj4qZEctWiF6MnBOmvt9pxurEFIRLCHJaV
+	 L7INkEqeR4kqs2mgseKi03IwV0Wb6FwbMiNionTw4LWn6p67R0HCL6aMawzWPBOyyyOIj
+	 Jn3RTTSCSWYae5i58XzsbpXo9RomGETEb/XMCDq9WLMGNyjY7rukl82caADwgGU2Pv9Gv
+	 Kaw/mMrX2f2M6euPbPCoVGM349buGvtPnQT2exZOpiYm4Peu4FIrsWVegRDkXudcZpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gMLQTH4f;
-	arc=none smtp.remote-ip=209.85.160.172
-Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UhEMKrGs;
+	arc=none smtp.remote-ip=209.85.219.51
+Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1965606A321
-	for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 19:17:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1965606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3E44606A31D
+	for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 19:17:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3E44606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gMLQTH4f
-Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-55f5dd35dd8so16889561cf.2
-        for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 11:17:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UhEMKrGs
+Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-920fed989b2so34374976d6.2
+        for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 11:17:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797275864; x=1797880664; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797275865; x=1797880665; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nflCjTc//RXyPssqrNE0ub/ZAHHvj+FSsGaijbmwLaw=;
-        b=gMLQTH4fKeCoCDPzfUUmMBwaVPDz1h+QVXBxhuyolm/feMJLcR4u6Y+8a5jySsRrx9
-         SO53RqzHwM7TyNCwbxmAgRmVAcbz1KFXme2IybxhU0kqpaeFRbGKsddcud91Su0vlI3X
-         vu2NsyKzefL+Y0zVxOq7V2B/Qaa6JGxMKIVo1l2q925vtp6S1PtTcXkiO1xsQKG/aJ2R
-         /72Mv/rZ/r6zRJVwticvGXIecmxWPRBQFBysk4lH9mzhfLOws3JV36iJFjPxb74uqvlv
-         JrScuh737bX0AF9o1kg40G7FkZkLyrHdCV7pvWHAZ3DMJ9aZYLydBKV72hSBfQkYLXTU
-         Em0g==
+        bh=YXcZAAYebKdhYnOZkJB8Q52vYGBwTroOphHhnRaezx8=;
+        b=UhEMKrGssle/Zs/5RxbLqtTgiVF4wG6tbKbaQhdLQvHvBkHqfANgTsrWD+FrCJjRwV
+         mGF3/lfXwgqYI3Mabn4IaZQIvPj5Rvi8h+tzy6Y8YTvH7/UqL6hswDEUA3M6sqFMxiMM
+         outcgzhUpZGHwRO8TTpKX9iaXhG+NyEmL9ojgF2vN5cUbmSXmf64KBXzot5XBb4FZtk4
+         wHqZQQCBNLH+Ha2R3sDqHUUKB2KfYwXQgJ98YMmQQW/mVc2VOCuYfc5ryNVfNeEcCoqf
+         0Ja70OPg/1SnyX36tskT8/hqriNTt0uQPyxFI7Ug1/FyWrgPFrzyw/viBnHm4YIkKuQU
+         LSsQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797275864; x=1797880664;
+        d=1e100.net; s=20260707; t=1797275865; x=1797880665;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nflCjTc//RXyPssqrNE0ub/ZAHHvj+FSsGaijbmwLaw=;
-        b=zjbIqCyLjIYZOdfHOWdgA1Q6dJkqpJF8iiEQwOYJ4LJczYe7rERu/7QgYgAMtF2G50
-         he64lZ3fp3S6NNUxqCqKaOSVw+cDs9aqX9xjd3MwijD8zbyKjceKjTC1UIxX9iPxWOwW
-         rcFZxgazmSOxaL6DdDMegfiRmKsONyq8poAXC/9NL3hj1yvXM0Y5E2L2NJF8BXxPEi9A
-         QGppqXpNJnQgyUbwE1UpoFVeBBJmFnMHcn8ggpZQwDuh6rpx0n/xlzI4DDOzcgae4IOJ
-         UpoK0NG2RKBULrZg0WSHWiE/D3t2Xqt+hAVRAXfpn8comvOSb215NZ6VagNcflyqx5PW
-         bicA==
-X-Gm-Message-State: APuU4Z/Mythx8+KvC0Nbd4t1v60l/RKVadGQGhKpA0fKV9tmH48P4eRr
-	rGdResEwOcPInbESHsgW98mbTD+GLcwDpdGkhWDS6ZZOvaAGJUmaww1bXBPPmpDQ
-X-Gm-Gg: AZFdTZd1dj7nSEzYUoZLfomZc9H0ZL+HbZFi5CAkP+HIxdHufyjtsecZPG5G3h56t2+
-	B8CE+UdkbarEycipQKtgovzAEo0cEUJ08e+uXlB9myckFZqXcd31PjQaW/jxkHPjvKniNmssKY4
-	D81o8P7MNhoChC7NF4+tcAasDCf51eMTcPEto3JYzWSkEVYgl5Z/ExWfYROezxfHQjoDonSB7xu
-	y0neXVahz1jNwRh6S2M8QSz8S8ZQ+y+vPAhzQLlWa6PEEPEwMAr4xpJB7bz8/yln/RpS/0uoIM4
-	TwKC0U8bvUVCipck2YptQskFkiigt3lLS6msjt83MaD3EkmGCtEHoIKcJUcz+KOfEKAlIGtsYmK
-	SzhedJyxxtLgkKUCtuw+gkAxmi/FatwHrinpUQUHNkVQZhGdrfCUSlzTLSBVn9nR25su7jZf49r
-	cEH5pAilGOO9Bp4iJiTBZhKoQHW571Nyz9jKcQrKsUMV4NqCRedYzsecemAoouMS4Dr0jpguOyB
-	fcKYJrwuBudOi4UxNsl71f+yxxQF6n2B9tHuoaYu/zPEvs1mDlM3fGCfhMsIUUYKzOUGiLn6UPL
-	Xhxe7CS+qmyXodKOVEKDKgy4Uwv6BJyKwePjVRG8F5Mcv/XOIWR6o21PcOxfdei32dhnwHvmYoW
-	VGY7p6OGTAU1fQ39MBsCN75rTlK9LOLvAuo1+yKCXAfdvGX4jQ4pue7afDnf8KtYAyw7PYR7a2o
-	aIh+FkStQul+qpVv1VLJXsrr4szzzyxb+mvBgv2LTD8n7LGxyOGsDXH6EvqUfIrZnOpT3m
-X-Received: by 2002:a05:622a:352:b0:560:2860:3681 with SMTP id d75a77b69052e-5602fe4992emr196781cf.55.1797275863641;
-        Mon, 14 Dec 2026 11:17:43 -0800 (PST)
+        bh=YXcZAAYebKdhYnOZkJB8Q52vYGBwTroOphHhnRaezx8=;
+        b=jv86RhJBi83GuqFii3/uLr00JXTRHyn+y4b1CprwA05FXCMias1UZnGNkuznGhPyzR
+         Ykashp1Z+GCb0KdITFS0R3sN+uF2+Drj3VC1BORuMaKOEnLByeeeYJuO0Q1n/02kAqCt
+         RN63s80Ep2t8ROillmM/NQlo9fu/zsrShi/jpU39R1NFXlZZaZSAQ7Zffkw/znUiPhlB
+         gZAhqmkAoMri/kaVgv2VR6y7D8QGaZSsJ0MBG206Ait4XBvg0m5xZ2WJWSBNvYqiaq07
+         5ZuedY65U8VlyvCDOVysCvtdMKDXjmRjbmMoOJjmqpAVt4C/b+ddHsNwFOVgAkb/ZuVe
+         7XwA==
+X-Gm-Message-State: APuU4Z/+8wjYTU1P3ZNQGLxIGVfso4wlxakucGTPTMOeXUSSYke+MQiu
+	zveuXkHVk06EEVHsLz4gcvottecLFNqJXA9zd8fx0JwA4LE6riQ6GSG//Fpapj1C
+X-Gm-Gg: AZFdTZdfzdgD6bfdz6cEhkCDnOwVSBwrP+/WcvE/8tCNX19BSA2ypVAmxegVnmqSKMT
+	LmFHc3Mz4nUqIpZA2NeayG+sUnisPlMyD2Lbi1c3XebCAoWxlfjsVhZ3CxeDt6YUyKDYC8lVnMw
+	QyVXLMUx3S7YgoVhCzMq6ivVCWM302sMnekfVazOMyGCNPkh/a/MdEkFZnNTbAq+KG3386TL03C
+	qkcEXDQEdFHdjtnlfZEeS6GjUE10DOeIuIYadFmMHSoyu4EURjcL1tCEOYJ7jtelSL7+o0ocx7K
+	kIVJ9xEjo+LhIpV8OWfiW2qNM77gpb1UFMxC+oUd44DvQLMnWoEQf9R0VoNGRpqUgOmMwnEFdrG
+	raIV+pFI4jr0xQd3KAwM9dBPWSGSqLZEA5GTS1U+GmdSC0brj2f1s0DoZFOFeXxuWJ20IePNpsZ
+	ntHuWt6RpKHS3mhDaWgfmn+trlL4/vYlVavler4hU9RclDkO3sUBjZx7jqcnr6onU5KB+vMxhs9
+	/6F6YlTNibEkxgCfzMozZ7OHZLtHPQq8xXYdDhYpzGdiq62ocRJz1+TyVLtbQWIIYoRy91+fD9+
+	QaEa2e7Jmu48fCbgKRNEz/FoJX0+CEOFsxPgFlicpgWseDwicvBq512mioqiROI5QAiI9nT/+JK
+	RysinilaybryPeXz7ew0hItZMx3jdb+QC2h6fW0KHo5RopjMnCn+u+t0bWaNxgeJGoiNnQ2YMX1
+	zLU9U1AShG8oE/ceavWcR4bBovPTck7eHYqdOoQG92+w2HTF4E/CrScm0tyO9Ry/N2r7sa
+X-Received: by 2002:a05:622a:7c0a:b0:560:22ff:1cfa with SMTP id d75a77b69052e-56022ff1f36mr60089381cf.40.1797275864531;
+        Mon, 14 Dec 2026 11:17:44 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id d75a77b69052e-55f2fd49a91sm47384401cf.13.2026.12.14.11.17.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
@@ -82,9 +82,9 @@ Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [RFC PATCH 09/33] libsemanage: check substituted home directories in genhomedircon
-Date: Mon, 14 Dec 2026 14:16:37 -0500
-Message-ID: <20261214191702.217800-9-stephen.smalley.work@gmail.com>
+Subject: [RFC PATCH 10/33] libsemanage: canonicalize homes below the default home roots
+Date: Mon, 14 Dec 2026 14:16:38 -0500
+Message-ID: <20261214191702.217800-10-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261214191702.217800-1-stephen.smalley.work@gmail.com>
 References: <20261214191702.217800-1-stephen.smalley.work@gmail.com>
@@ -99,283 +99,406 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-add_user() refuses to generate home directory contexts for a mapped
-user whose passwd home is relative, "/" or listed in ignoredirs.  It
-then applies the path substitution rules and hands the result to
-push_user_entry() unchecked, although the substituted path is the one
-the HOME_DIR templates are written for.
+canonicalize_homedir_list() substitutes each default home root (the
+useradd HOME= setting, the libuser LU_HOMEDIRECTORY setting, /home and
+/export/home) as a path of its own. But a root stands for the home
+directories below it too, and a substitution rule need not treat the
+two alike: one whose source ends in a wildcard, such as "/srv/* /home",
+rewrites the paths below /srv/team but not /srv/team itself. With
+HOME=/srv/team, semodule -B then writes file_contexts.homedirs entries
+only for /srv/team/[^/]+, while libselinux looks those homes up under
+/home. Home files fall through to the catch-all label and lose their
+type, SELinux user and MLS level.
 
-With the equivalence rule "/srv/chroot /" and a mapped user whose home
-is /srv/chroot, file_contexts.homedirs labels "/" as that user's home
-directory.  With ignoredirs=/root, root's home at /data/root and the
-rule "/data/root /root", /root and everything below it get the user
-home types instead of the types the policy assigns to them.
+Also canonicalize ROOT/%{USERNAME}, the home of any user without a rule
+of their own, for each root, and add the parent of the result to the
+list, with the same relative and root-level guards that f92613ac1bae
+applies to passwd homes. The root itself stays in the list, because the
+directory is still looked up by that path. The output is unchanged when
+no rule applies, or when a literal rule rewrites the root and the homes
+alike.
 
-Apply the same checks to the substituted home, after removing trailing
-slashes as is done for the passwd entry, and skip the user when they
-fail.
+Remove the trailing slashes that a rule target may leave, before and
+after taking the parent, in a helper home_to_root(): with the target
+"/canonical/" the homes become /canonical//%{USERNAME}, whose root is
+/canonical, and with "//" the root would be "/", which is left out.
 
-get_home_dirs() does check the substituted home, but without removing
-trailing slashes first.  A rule whose target ends in a slash, such as
-"/home/alice /root/", passes the checks and the following
-semanage_rtrim() then turns it into the home root "/root" (or "/" for
-the target "//").  Remove trailing slashes there as well.
-
-Add a standalone regression test that calls add_user() with substituted
-homes that are ordinary, "/", ignored or relative, and add the two
-trailing slash cases to the get_home_dirs() test. Both fail without
-this fix.
+Add a standalone regression test that runs the default roots through
+literal, wildcard and two-stage rules and targets with trailing
+slashes. It fails without this fix. libselinux applies a target with a
+trailing slash literally, so /srv/team/alice is looked up as
+/canonical//alice and is still not labeled as a home; that is a matter
+of the lookup, not of the entries written here.
 
 Fixes: ff54a2d3cdca ("libsemanage/genhomedircon: apply path substitution rules to home directories")
-Fixes: f92613ac1bae ("libsemanage: canonicalize NSS homes before deriving their parent")
-Reference: ANT-2026-ZWOOPDLC
+Reference: ANT-2026-7L2QO5JV
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsemanage/src/genhomedircon.c               |  21 +++
+ libsemanage/src/genhomedircon.c               |  70 ++++--
  libsemanage/tests/.gitignore                  |   1 +
- libsemanage/tests/Makefile                    |   7 +-
- .../regression/test_genhomedircon_parent.c    |   2 +
- .../regression/test_genhomedircon_user_home.c | 139 ++++++++++++++++++
- 5 files changed, 169 insertions(+), 1 deletion(-)
- create mode 100644 libsemanage/tests/regression/test_genhomedircon_user_home.c
+ libsemanage/tests/Makefile                    |   8 +-
+ .../test_genhomedircon_default_root.c         | 212 ++++++++++++++++++
+ 4 files changed, 275 insertions(+), 16 deletions(-)
+ create mode 100644 libsemanage/tests/regression/test_genhomedircon_default_root.c
 
 diff --git a/libsemanage/src/genhomedircon.c b/libsemanage/src/genhomedircon.c
-index 8afffab91bf6..c53b650d4a1d 100644
+index c53b650d4a1d..c26aaa4fc95e 100644
 --- a/libsemanage/src/genhomedircon.c
 +++ b/libsemanage/src/genhomedircon.c
-@@ -636,6 +636,10 @@ static int get_home_dirs(genhomedircon_settings_t *s, semanage_list_t **out)
- 			if (canonical) {
- 				free(path);
- 				path = canonical;
-+				len = strlen(path) - 1;
-+				for (; len > 0 && path[len] == '/'; len--) {
-+					path[len] = '\0';
-+				}
- 				if (path[0] != '/' ||
- 				    semanage_str_count(path, '/') <= 1 ||
- 				    ignore(path)) {
-@@ -1363,6 +1367,23 @@ retry:
- 		goto cleanup;
+@@ -199,32 +199,70 @@ static int ignore(const char *homedir)
+ 	return 0;
+ }
+ 
+-/* Canonicalize every entry of a home directory list in place.  Since
+- * canonicalization may make entries collide (e.g. when the useradd and
+- * libuser defaults resolve to the same directory), the list is rebuilt
+- * without duplicates, preserving its order. */
++/* Turn the canonical home directory of a user, in place, into the home
++ * root that holds it, without trailing slashes, which a rule target may
++ * add.  Returns false if the home is not an absolute path or its root
++ * would be "/". */
++static bool home_to_root(char *home)
++{
++	size_t len = strlen(home);
++
++	while (len > 1 && home[len - 1] == '/')
++		home[--len] = '\0';
++	if (home[0] != '/' || semanage_str_count(home, '/') <= 1)
++		return false;
++	semanage_rtrim(home, '/');
++	len = strlen(home);
++	while (len > 1 && home[len - 1] == '/')
++		home[--len] = '\0';
++	return len > 1;
++}
++
++/* Canonicalize every entry of a home directory list.  An entry stands
++ * for the directory itself and for the home directories below it, and
++ * a substitution rule need not treat the two alike: one whose source
++ * ends in a wildcard rewrites the paths below a directory, but not the
++ * directory.  So a home directory below the entry is canonicalized as
++ * well and its parent is added to the list, as is done for the home
++ * directories of the passwd entries.  Since canonicalization may make
++ * entries collide (e.g. when the useradd and libuser defaults resolve
++ * to the same directory), the list is rebuilt without duplicates,
++ * preserving its order. */
+ static int canonicalize_homedir_list(genhomedircon_settings_t *s,
+ 				     semanage_list_t **list)
+ {
+ 	semanage_list_t *canonical = NULL, *h, *prev = NULL, *next;
++	char *newpath = NULL, *home = NULL;
+ 
++	/* semanage_list_push() skips duplicates but prepends, so the
++	 * rebuilt list has to be reversed afterwards */
+ 	for (h = *list; h; h = h->next) {
+-		char *newpath = NULL;
+-
+ 		if (semanage_path_subs_canonicalize(s->local_subs, s->dist_subs,
+ 						    h->data, &newpath) < 0)
+ 			goto err;
+-		if (newpath) {
+-			free(h->data);
+-			h->data = newpath;
++		if (semanage_list_push(&canonical, newpath ? newpath : h->data))
++			goto err;
++		free(newpath);
++		newpath = NULL;
++
++		/* The user name placeholder of the templates is a single
++		 * path component that no rule names, so this is the home
++		 * directory of any user without a rule of their own. */
++		if (asprintf(&home, "%s/%s", h->data, TEMPLATE_USERNAME) < 0) {
++			home = NULL;
++			goto err;
+ 		}
+-	}
+-
+-	/* semanage_list_push() skips duplicates but prepends, so the
+-	 * rebuilt list has to be reversed afterwards */
+-	for (h = *list; h; h = h->next) {
+-		if (semanage_list_push(&canonical, h->data))
++		if (semanage_path_subs_canonicalize(s->local_subs, s->dist_subs,
++						    home, &newpath) < 0)
+ 			goto err;
++		if (newpath && home_to_root(newpath)) {
++			if (semanage_list_push(&canonical, newpath))
++				goto err;
++		}
++		free(newpath);
++		newpath = NULL;
++		free(home);
++		home = NULL;
  	}
  
-+	if (canonical_home) {
-+		/* the substituted path is the one that gets labeled, so it
-+		 * has to pass the same checks as the passwd entry above */
-+		len = strlen(canonical_home) - 1;
-+		for (; len > 0 && canonical_home[len] == '/'; len--) {
-+			canonical_home[len] = '\0';
-+		}
-+
-+		if (canonical_home[0] != '/' ||
-+		    strcmp(canonical_home, "/") == 0 ||
-+		    ignore(canonical_home)) {
-+			free(canonical_home);
-+			retval = STATUS_SUCCESS;
-+			goto cleanup;
-+		}
-+	}
-+
- 	retval =
- 		push_user_entry(head, true, name, uid, gid, sename, prefix,
- 				canonical_home ? canonical_home : pwent->pw_dir,
+ 	h = canonical;
+@@ -241,6 +279,8 @@ static int canonicalize_homedir_list(genhomedircon_settings_t *s,
+ 	return STATUS_SUCCESS;
+ 
+ err:
++	free(newpath);
++	free(home);
+ 	semanage_list_destroy(&canonical);
+ 	return STATUS_ERR;
+ }
 diff --git a/libsemanage/tests/.gitignore b/libsemanage/tests/.gitignore
-index dd1a2c8926d5..77596f7b21ec 100644
+index 77596f7b21ec..c4a673974b14 100644
 --- a/libsemanage/tests/.gitignore
 +++ b/libsemanage/tests/.gitignore
-@@ -7,3 +7,4 @@ test-ro-store-policydb
- /test-ro-store-self
+@@ -8,3 +8,4 @@ test-ro-store-policydb
  test-read-lock-release
  /test-ro-store-clear
-+test-genhomedircon-user-home
+ test-genhomedircon-user-home
++test-genhomedircon-default-root
 diff --git a/libsemanage/tests/Makefile b/libsemanage/tests/Makefile
-index 1f3c03d6d34b..869118b34537 100644
+index 869118b34537..81231b2d0b6d 100644
 --- a/libsemanage/tests/Makefile
 +++ b/libsemanage/tests/Makefile
-@@ -27,8 +27,9 @@ clean distclean:
- 	rm -f test-read-lock-release
+@@ -28,8 +28,9 @@ clean distclean:
  	rm -f test-install-stale-disabled
  	rm -f test-ro-store-clear
-+	rm -f test-genhomedircon-user-home
+ 	rm -f test-genhomedircon-user-home
++	rm -f test-genhomedircon-default-root
  
--test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-release test-install-stale-disabled test-ro-store-clear
-+test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-release test-install-stale-disabled test-ro-store-clear test-genhomedircon-user-home
+-test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-release test-install-stale-disabled test-ro-store-clear test-genhomedircon-user-home
++test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-release test-install-stale-disabled test-ro-store-clear test-genhomedircon-user-home test-genhomedircon-default-root
  	./$(EXECUTABLE)
  	./test-config-empty
  	./test-genhomedircon-parent
-@@ -37,6 +38,7 @@ test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-releas
- 	./test-read-lock-release
+@@ -39,6 +40,7 @@ test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-releas
  	./test-install-stale-disabled
  	./test-ro-store-clear
-+	./test-genhomedircon-user-home
+ 	./test-genhomedircon-user-home
++	./test-genhomedircon-default-root
  
  test-config-empty: regression/test_config_empty.c ../src/libsemanage.a
  	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=strdup $(LDLIBS)
-@@ -61,6 +63,9 @@ test-install-stale-disabled: regression/test_install_stale_disabled.c ../src/lib
- test-ro-store-clear: regression/test_ro_store_clear.c ../src/libsemanage.a
- 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+@@ -66,6 +68,10 @@ test-ro-store-clear: regression/test_ro_store_clear.c ../src/libsemanage.a
+ test-genhomedircon-user-home: regression/test_genhomedircon_user_home.c ../src/genhomedircon.c ../src/libsemanage.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) -D_GNU_SOURCE -ffunction-sections -fdata-sections $(LDFLAGS) -Wl,--gc-sections -o $@ $< ../src/libsemanage.a -Wl,--wrap=getpwnam_r $(LDLIBS)
  
-+test-genhomedircon-user-home: regression/test_genhomedircon_user_home.c ../src/genhomedircon.c ../src/libsemanage.a
-+	$(CC) $(CPPFLAGS) $(CFLAGS) -D_GNU_SOURCE -ffunction-sections -fdata-sections $(LDFLAGS) -Wl,--gc-sections -o $@ $< ../src/libsemanage.a -Wl,--wrap=getpwnam_r $(LDLIBS)
++DEFAULT_ROOT_WRAPS = semanage_findval sepol_context_check stat asprintf
++test-genhomedircon-default-root: regression/test_genhomedircon_default_root.c ../src/genhomedircon.c ../src/path_subs.c ../src/libsemanage.a
++	$(CC) $(CPPFLAGS) $(CFLAGS) -D_GNU_SOURCE -ffunction-sections -fdata-sections $(LDFLAGS) -Wl,--gc-sections -o $@ $< ../src/path_subs.c ../src/libsemanage.a $(addprefix -Wl$(COMMA)--wrap=,$(DEFAULT_ROOT_WRAPS)) $(LDLIBS)
 +
  # Requires SWIG, Python development headers and the built shared library.
  PYTHON ?= python3
  .PHONY: test-python-module-buffer
-diff --git a/libsemanage/tests/regression/test_genhomedircon_parent.c b/libsemanage/tests/regression/test_genhomedircon_parent.c
-index 62312109ff12..ae94bde1e498 100644
---- a/libsemanage/tests/regression/test_genhomedircon_parent.c
-+++ b/libsemanage/tests/regression/test_genhomedircon_parent.c
-@@ -160,6 +160,8 @@ int main(void)
- 		{ "/srv/alice", "", "/srv/alice /\n", NULL },
- 		{ "/srv/alice", "", "/srv/alice /alice\n", NULL },
- 		{ "/srv/alice", "", "/srv/alice relative\n", NULL },
-+		{ "/srv/alice", "", "/srv/alice /alice/\n", NULL },
-+		{ "/srv/alice", "", "/srv/alice //\n", NULL },
- 		{ "/", "", "", NULL },
- 		{ "/alice", "", "", NULL },
- 	};
-diff --git a/libsemanage/tests/regression/test_genhomedircon_user_home.c b/libsemanage/tests/regression/test_genhomedircon_user_home.c
+diff --git a/libsemanage/tests/regression/test_genhomedircon_default_root.c b/libsemanage/tests/regression/test_genhomedircon_default_root.c
 new file mode 100644
-index 000000000000..48d5047ea53f
+index 000000000000..aee5deed80a6
 --- /dev/null
-+++ b/libsemanage/tests/regression/test_genhomedircon_user_home.c
-@@ -0,0 +1,139 @@
++++ b/libsemanage/tests/regression/test_genhomedircon_default_root.c
+@@ -0,0 +1,212 @@
 +/* SPDX-License-Identifier: CC0-1.0 */
++/*
++ * The default home roots (useradd, libuser) stand for the home
++ * directories below them.  A substitution rule may rewrite those without
++ * rewriting the root itself, e.g. one whose source ends in a wildcard.
++ * The generated home root list must then name the directory that
++ * libselinux looks the homes up in.
++ */
 +#ifndef _GNU_SOURCE
 +#define _GNU_SOURCE
 +#endif
 +#undef NDEBUG
 +#include <assert.h>
++#include <stdarg.h>
 +#ifndef GENERATOR_SOURCE
 +#define GENERATOR_SOURCE "../../src/genhomedircon.c"
 +#endif
 +#include GENERATOR_SOURCE
++#include <selinux/label.h>
 +
-+static const char *home;
++#define MAX_ROOTS 3
 +
-+int __wrap_getpwnam_r(const char *name, struct passwd *pwd, char *buf,
-+		      size_t buflen, struct passwd **result);
-+int __wrap_getpwnam_r(const char *name, struct passwd *pwd, char *buf,
-+		      size_t buflen, struct passwd **result)
++static const char *default_root;
++static unsigned fail_at, asprintf_calls, failures;
++
++char *__wrap_semanage_findval(const char *file, const char *key,
++			      const char *sep);
++char *__wrap_semanage_findval(const char *file, const char *key,
++			      const char *sep)
 +{
-+	static char shell[] = "/bin/bash";
-+	size_t name_len = strlen(name) + 1, home_len = strlen(home) + 1;
++	(void)file;
++	(void)sep;
++	return !strcmp(key, "HOME") ? strdup(default_root) : NULL;
++}
 +
-+	*result = NULL;
-+	if (buflen < name_len + home_len)
-+		return ERANGE;
-+	memset(pwd, 0, sizeof(*pwd));
-+	pwd->pw_name = memcpy(buf, name, name_len);
-+	pwd->pw_dir = memcpy(buf + name_len, home, home_len);
-+	pwd->pw_shell = shell;
-+	pwd->pw_uid = 1000;
-+	pwd->pw_gid = 1000;
-+	*result = pwd;
++int __wrap_stat(const char *path, struct stat *sb);
++int __real_stat(const char *path, struct stat *sb);
++int __wrap_stat(const char *path, struct stat *sb)
++{
++	if (!strcmp(path, PATH_EXPORT_HOME)) {
++		errno = ENOENT;
++		return -1;
++	}
++	return __real_stat(path, sb);
++}
++
++int __wrap_sepol_context_check(sepol_handle_t *sh, const sepol_policydb_t *p,
++			       const sepol_context_t *c);
++int __wrap_sepol_context_check(sepol_handle_t *sh, const sepol_policydb_t *p,
++			       const sepol_context_t *c)
++{
++	(void)sh;
++	(void)p;
++	(void)c;
 +	return 0;
 +}
 +
-+static void load(semanage_handle_t *sh, const char *text,
-+		 semanage_path_subs_t **rules)
++int __wrap_asprintf(char **out, const char *fmt, ...)
++	__attribute__((format(printf, 2, 3)));
++int __wrap_asprintf(char **out, const char *fmt, ...)
 +{
-+	FILE *fp = tmpfile();
-+	assert(fp && fputs(text, fp) >= 0);
-+	rewind(fp);
-+	assert(semanage_path_subs_load_file(sh, fp, "subs", rules) == 0);
++	va_list ap;
++	int rc;
++
++	if (++asprintf_calls == fail_at) {
++		failures++;
++		errno = ENOMEM;
++		return -1;
++	}
++	va_start(ap, fmt);
++	rc = vasprintf(out, fmt, ap);
++	va_end(ap);
++	return rc;
++}
++
++static void put(const char *path, const char *text)
++{
++	FILE *fp = fopen(path, "we");
++	assert(fp && fputs(text, fp) >= 0 && fclose(fp) == 0);
++}
++
++/* Write the home root entries for "homes" to "fc" and tell whether
++ * libselinux, with the substitution files next to "fc", finds the
++ * file of a user below the default root among them. */
++static bool user_file_is_labeled(genhomedircon_settings_t *s,
++				 semanage_list_t *homes, const char *fc)
++{
++	char template[] =
++		"HOME_ROOT/[^/]+/ssh_key system_u:object_r:ssh_home_t:s0";
++	semanage_list_t tpl = { .data = template };
++	struct selinux_opt opt = { SELABEL_OPT_PATH, fc };
++	struct selabel_handle *labels;
++	char key[256], *context = NULL;
++	bool labeled;
++	FILE *fp;
++
++	fp = fopen(fc, "we");
++	assert(fp);
++	for (semanage_list_t *h = homes; h; h = h->next)
++		assert(write_home_root_context(s, fp, &tpl, h->data) ==
++		       STATUS_SUCCESS);
 +	assert(fclose(fp) == 0);
++
++	labels = selabel_open(SELABEL_CTX_FILE, &opt, 1);
++	assert(labels);
++	snprintf(key, sizeof(key), "%s/alice/ssh_key", default_root);
++	labeled = selabel_lookup_raw(labels, &context, key, S_IFREG) == 0;
++	assert(!labeled || strstr(context, ":ssh_home_t:"));
++	free(context);
++	selabel_close(labels);
++	assert(unlink(fc) == 0);
++	return labeled;
 +}
 +
 +int main(void)
 +{
-+	/* "labeled" is the home the HOME_DIR templates are written for,
-+	 * NULL when the user has to be skipped */
 +	const struct {
-+		const char *home, *local, *dist, *ignoredirs, *labeled;
++		const char *root, *local, *dist, *roots[MAX_ROOTS];
++		bool labeled;
 +	} scenarios[] = {
-+		/* no substitution applies */
-+		{ "/home/alice", "", "", "", "/home/alice" },
-+		{ "/home/alice/", "", "", "", "/home/alice" },
-+		{ "/home/alice", "", "/srv /canonical\n", "", "/home/alice" },
-+		{ "/", "", "", "", NULL },
-+		{ "alice", "", "", "", NULL },
-+		{ "", "", "", "", NULL },
-+		{ "/root", "", "", "/root", NULL },
-+		{ "/root/", "", "", "/home;/root", NULL },
-+		/* the substituted home is an ordinary directory */
-+		{ "/srv/alice", "", "/srv /home\n", "", "/home/alice" },
-+		{ "/srv/alice", "/srv /home\n", "", "/root", "/home/alice" },
-+		{ "/srv/alice", "/srv /middle\n", "/middle /home\n", "",
-+		  "/home/alice" },
-+		{ "/data/root", "", "/data/root /root\n", "", "/root" },
-+		{ "/data/root", "", "/data/root /root/\n", "", "/root" },
-+		/* the home is ignored before the substitution */
-+		{ "/data/root", "", "/data/root /home/root\n", "/data/root",
-+		  NULL },
-+		/* the substituted home is the root directory */
-+		{ "/srv/chroot", "", "/srv/chroot /\n", "", NULL },
-+		{ "/srv/chroot", "/srv/chroot /\n", "", "", NULL },
-+		{ "/srv/chroot", "", "/srv/chroot //\n", "", NULL },
-+		{ "/srv/chroot", "/srv/chroot /middle\n", "/middle /\n", "",
-+		  NULL },
-+		/* the substituted home is listed in ignoredirs */
-+		{ "/data/root", "", "/data/root /root\n", "/root", NULL },
-+		{ "/data/root", "/data/root /root\n", "", "/root", NULL },
-+		{ "/data/root", "", "/data/root /root/\n", "/root", NULL },
-+		{ "/data/root", "", "/data /\n", "/home;/root", NULL },
-+		{ "/data/root", "/data /middle\n", "/middle/root /root\n",
-+		  "/root", NULL },
-+		/* the substituted home is not an absolute path */
-+		{ "/srv/alice", "", "/srv/alice relative\n", "", NULL },
++		/* no rule, and a rule for the root and all below it */
++		{ "/srv/team", "", "", { "/srv/team" }, true },
++		{ "/srv/team", "", "/srv/team /canonical\n", { "/canonical" },
++		  true },
++		/* a rule for what is below the root only */
++		{ "/srv/team", "", "/srv/* /canonical\n",
++		  { "/srv/team", "/canonical" }, true },
++		{ "/srv/team", "/srv/* /canonical\n", "",
++		  { "/srv/team", "/canonical" }, true },
++		{ "/srv/team", "/srv/* /middle\n", "/middle /canonical\n",
++		  { "/srv/team", "/canonical" }, true },
++		/* the last matching rule wins, for each of the two */
++		{ "/srv/team", "", "/srv/* /canonical\n/srv/team /special\n",
++		  { "/special" }, true },
++		{ "/srv/team", "", "/srv/team /special\n/srv/* /canonical\n",
++		  { "/special", "/canonical" }, true },
++		/* a rule for one user is not one for the homes of the root */
++		{ "/srv/team", "", "/srv/team/bob /canonical/bob\n",
++		  { "/srv/team" }, true },
++		/* homes directly below "/" and relative homes are left out */
++		{ "/srv/team", "", "/srv/* /\n", { "/srv/team" }, false },
++		{ "/srv/team", "", "/srv/* relative\n", { "/srv/team" },
++		  false },
++		/* a target with trailing slashes gives the same root as
++		 * without them, and never "/"; libselinux substitutes such
++		 * a target to /canonical//alice, which no entry matches */
++		{ "/srv/team", "", "/srv/* /canonical/\n",
++		  { "/srv/team", "/canonical" }, false },
++		{ "/srv/team", "", "/srv/* //\n", { "/srv/team" }, false },
 +	};
 +	semanage_handle_t sh = { 0 };
-+	semanage_user_t *user = NULL;
 +	unsigned cases = 0;
 +
 +	sh.sepolh = sepol_handle_create();
 +	assert(sh.sepolh);
-+	assert(semanage_user_create(&sh, &user) == 0);
-+	assert(semanage_user_set_name(&sh, user, "user_u") == 0);
-+	assert(semanage_user_set_prefix(&sh, user, OBJECT_R) == 0);
-+
 +	for (unsigned i = 0; i < sizeof(scenarios) / sizeof(scenarios[0]);
 +	     i++) {
-+		/* an explicit login mapping and a %group one */
-+		const char *logins[] = { "alice", "%staff" };
-+		genhomedircon_settings_t s = { .usepasswd = 1,
++		char tmp[] = "/tmp/genhomedircon-default-root-XXXXXX";
++		char fc[256], local[256], dist[256];
++		genhomedircon_settings_t s = { .usepasswd = 0,
 +					       .h_semanage = &sh };
-+		char ignoredirs[64];
 +
-+		assert(strlen(scenarios[i].ignoredirs) < sizeof(ignoredirs));
-+		strcpy(ignoredirs, scenarios[i].ignoredirs);
-+		assert(ignore_setup(ignoredirs) == 0);
-+		load(&sh, scenarios[i].local, &s.local_subs);
-+		load(&sh, scenarios[i].dist, &s.dist_subs);
-+		home = scenarios[i].home;
++		assert(mkdtemp(tmp));
++		snprintf(fc, sizeof(fc), "%s/fc", tmp);
++		snprintf(local, sizeof(local), "%s/fc.subs", tmp);
++		snprintf(dist, sizeof(dist), "%s/fc.subs_dist", tmp);
++		put(local, scenarios[i].local);
++		put(dist, scenarios[i].dist);
++		default_root = scenarios[i].root;
++		assert(semanage_path_subs_load(&sh, local, &s.local_subs) == 0);
++		assert(semanage_path_subs_load(&sh, dist, &s.dist_subs) == 0);
 +
-+		for (unsigned j = 0; j < sizeof(logins) / sizeof(logins[0]);
-+		     j++) {
-+			genhomedircon_user_entry_t *head = NULL;
++		/* First without an allocation failure, then with each
++		 * asprintf() call failing in turn, until none is left. */
++		for (fail_at = 0;; fail_at++) {
++			semanage_list_t *homes = NULL, *h;
++			int rc;
 +
-+			assert(add_user(&s, &head, user, "alice", "user_u",
-+					logins[j]) == STATUS_SUCCESS);
-+			if (scenarios[i].labeled) {
-+				assert(head && !head->next);
-+				assert(!strcmp(head->name, "alice"));
-+				assert(!strcmp(head->login, logins[j]));
-+				assert(!strcmp(head->home,
-+					       scenarios[i].labeled));
-+				pop_user_entry(&head);
-+			}
-+			assert(!head);
++			asprintf_calls = failures = 0;
++			rc = get_home_dirs(&s, &homes);
 +			cases++;
++			if (failures) {
++				assert(rc == STATUS_ERR && !homes);
++				continue;
++			}
++			assert(rc == STATUS_SUCCESS && homes);
++			h = homes;
++			for (unsigned n = 0;
++			     n < MAX_ROOTS && scenarios[i].roots[n]; n++) {
++				assert(h && !strcmp(h->data,
++						    scenarios[i].roots[n]));
++				h = h->next;
++			}
++			assert(!h);
++			if (fail_at == 0)
++				assert(user_file_is_labeled(&s, homes, fc) ==
++				       scenarios[i].labeled);
++			semanage_list_destroy(&homes);
++			if (fail_at)
++				break;
 +		}
++		fail_at = 0;
 +
 +		semanage_path_subs_free(&s.local_subs);
 +		semanage_path_subs_free(&s.dist_subs);
-+		ignore_free();
++		assert(unlink(local) == 0 && unlink(dist) == 0 &&
++		       rmdir(tmp) == 0);
 +	}
-+
-+	semanage_user_free(user);
 +	sepol_handle_destroy(sh.sepolh);
-+	printf("genhomedircon user home: %u cases passed\n", cases);
++	printf("genhomedircon default home root: %u cases passed\n", cases);
 +	return 0;
 +}
 -- 
