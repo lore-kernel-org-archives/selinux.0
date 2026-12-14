@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.178
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797274118;
-	b=dz+5kIvWxtvI0lKQrdaFaTwhCaA/d/f1vdUgUpU50oO3Ru5kpYZpu4J1CMJPjEsXAA34
-	 GAOjlS2s7tP2BBdvvnrl6cjVb5W6aAGbsKtH2qHrN3evabZmBDRN/rbrmYGCtEt8O1gD3
-	 07+tyP+ErPWvMB+eZHb2WJ5vrMEWR2VRqSybk0+4SUFpwBfXxpBd4lgBy1BxuEISwF8AQ
-	 j9AF49xvNDFvYltgoUAJ69MzhyfMWVkpWqWj+cyrp4tCiN3td4YTmN6+JRrDFj0YhzKpR
-	 sVXagCkF51O11TLWOZK25qd/8H3mWBVB1WendKUEx3Uqoh2wDctz7nCABDNG5wfz5kg==
+	t=1797274160;
+	b=qsszVRHIz3BizK9Nj4Rh2flrkJKZNNcSPPBdt0QIyS86OzN9/dawteSHbPWzlKDEQxPb
+	 hB3GospgoX7Tqndqxym79RmcsTUfTlfdPGezvUyMVGoXIs7mxfbUL8c7immpF+JTKS2S7
+	 cU0tCvYUoFFWERvzcoEWdzCDPST+sAW9QSq7J+RE4raR2koQ/bUFaqv01bQQvizb5H0s8
+	 PZvJ2mUZOEzEgdHnEtns18S/RRfby++m0BwBAXg7puEeGpkzME/0opsgzFVrIWDZONuXk
+	 h6UxUYLSl9YH7cMY1qA5pmQaoUbVuIWgw8g9fmewJiITEls9PYHSV+P8bP9uc6ApdSQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797274118;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797274160;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=ED8l+S2ovtT8CVqFuqs2WcsPmmtQmg5jAr7m0rKIXB8=;
-	b=nyaTZKSpp+R8UI4p19gVy5tUwu/lUaSGjPTb2GdEZGOQ6l9sWEtmJUgJHmDBA7j53Ml5
-	 uc+rLvmqc5NFt5nqwCUCFhBJ+3xJqzgmXqt113Uxd/8TX2EMvvUh5bXWD0aXV0W52ioOe
-	 XNwE7h0uW/zPjfYLf82lLBoNXOHQewjrT8lJZFuuAOfjmJ+R9eXhNy0B+RAuUGT7/NRea
-	 JARjZdPHSRcyk2wRpTO3D8474+4VNov0XMVGR6YAM+kc2Wh5Hoo2cWe0/g3JdfRUpO4uc
-	 fDEdNnL3yFqKKluQ2flKXqetwhl9EOeVPZRVX78VxcdQ/ohlnX6Ec8Zvtau/gDLAqlg==
+	bh=QCyUUyasABiuGzJFLYUuIB7cohVaZ3WOtnaryMQaiPI=;
+	b=KEgmhmpT1FnQdNE51UWn91EyhSnveao1zW6NLGIS1Y5o/SzFZDd1wgOUDe9lE+UsLX9C
+	 Qyf+hYChl7/E25IUqNLdiA4+dzsvL8RwWvuR5TEp6CnPWlUv0kSkhWXmus3O1Fz7R9GHm
+	 Jk1nS/WuxZmWJ9NRKt39VWiujhga040HNirf55//Hp2UBeGR6+Cheny2HO2jZUmkQCBAk
+	 /yNW7heVdQMB03hNtTbFgruWfFbzEhf1A08eORwVHuSEkLiFK/e0GJZeJej/znX+WGvlt
+	 mubKpb5LNzPnsQp69bX+lSS4G+FoJ8ZTDuCh/wIAgHkA3tys/0fEdKZOS07UQVVjDXA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nlRYk0C8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
-Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nkr4Zpcn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.178
+Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com [209.85.128.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06429606A32C
-	for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 18:48:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06429606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1B7D606A31D
+	for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 18:49:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1B7D606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nlRYk0C8
-Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b503e2a87bso36816587b3.3
-        for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 10:48:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797274117; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nkr4Zpcn
+Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b4e2fcc300so37079507b3.2
+        for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 10:49:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797274159; cv=none;
         d=google.com; s=arc-20260327;
-        b=lggjtNSOaofa37VBc6azycO83mpzcrTBfCZooeh038bb0FR7xztKhYR9bfCBWtNqOr
-         D0D1w5N+MJqj6ddH09vIoaw7sf2/ux91LYN6vVkUj5VTqCA4nSDY/5QyzBY5pmhB2xQF
-         acIqXm22T0odkBGEmXGzDUQVG7wh8hIunzKmApSEKTpVGc1IXJf/2E8wv5l4lQiZY0nE
-         4dvcrD0glHvCjJ6DVoQ3NFTqoLYqeZITuNLXS8BRuC53f5FFPM9s7qreHz9Olq4OcKaF
-         dnatHi63ImeZhhqGM7Vjtb8uVJzCQIFaRdqQIRAeLjsWJgAebXCJd9K/KfXyW5VAtR9o
-         SHPw==
+        b=OJxwQJpwBy+59WusA/nEgE6HMQq8k8tt9YPhm80RQ435yr/bBga7NfA/BUXomfdsaT
+         ko9POfwpuM5jW4RmyjYuTZEigBgybBJ4rrpYlkQes4dNwmygJDZ6uCsbNLwYgV9s1to3
+         F0L7fT3ChszZduG9ytPMbNN2B8FizVP5ebmw+iTMf870dHUMNzhIo5+8Aowm2wRzPpu2
+         VSckEmjDMkBKiY6Q3JmuGbp7jBJvySgnm7zUyJOY+9zmsoCYbeNrHmm3IbnYem+cL2bW
+         dV4/+9v0nAgUpdgiUAn/PPq45OnPac2YdfdOYLi801jWIAOvm4usS0a+X2qvILAxNQLb
+         qGtA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=ED8l+S2ovtT8CVqFuqs2WcsPmmtQmg5jAr7m0rKIXB8=;
-        fh=NXmhBvFjgRJB7KjRrxfl1gtLPQytpbjjRUqs3Ak0BHw=;
-        b=FaCMJEb9pZJCKQw1oviovD6cX0/5YGf5xxbP7Ww7QB7SWRRONLEhkvA/Hd11wCtPDd
-         ed60W0oVRV/GP95s3Jp5W/cKTE3ZeuTWdmx93FpzptjJfmYHXcT7g8yLMAX3yK7Kiiz7
-         1/6xEXbIcNl5LKbFGYwf+q5hEHnMzMbceToU6TNB2Nm11Zj1FuuDfmfi1cbL4ciuy3Gu
-         kQ/BiT+teiGbWSBWRtFk+DAEMGmpPjoG1gmFqWihB5xgtBQKhToMp+vqk+Tg4xnXeJhe
-         HV4BcLtZ3VNjGJk4xl3fghxFrrfk/i9QKOstb3NoAwKGbJxcdFOUDkzUjOMCLUqNhkwk
-         eOzQ==;
+        bh=QCyUUyasABiuGzJFLYUuIB7cohVaZ3WOtnaryMQaiPI=;
+        fh=zNq0YSpczCx2rwfRq0fLzCtU9+CHATNhCWpKEsc940c=;
+        b=N8FsAyFljhWCILRbV2Hu6VgJvx0LeXRwqpvDr+5DOHzyd9FQH2cpSN0YTdAfXriHM6
+         6fKA/ISTdqbsd3+RbO0OyIDr+pL0IrYtcSXON1RC5gt57sUx+w5XHTnVU5y1+8hByGrI
+         gkQh2HIvtttsxcQGQQLc7jjiiA9i8mb1JN3HKJYRNbqp3DvYQnX1VBUc4rPAsicVurbs
+         KruQ8ThjH7GYmhBgDZMXjbdJ6x1An9MJLKMGw9TxBhrxLLzGYF2UjGZIQzdMysA6dLod
+         nY4zek3hj/JlJvrMvndBrMXzVbDwsg/Yt1EFS12vbM43MWYNxLveaVPrGSSzSn6A8s/Y
+         7saw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797274117; x=1797878917; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797274159; x=1797878959; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=ED8l+S2ovtT8CVqFuqs2WcsPmmtQmg5jAr7m0rKIXB8=;
-        b=nlRYk0C88hu2axiJKKMAytMH0ZRbtfDq3Eoj2GBSG7gOweuznRXZZEB670qfHZqeyf
-         ALQKNkKRIESjEaO/ofRPl3V+62X0xomg0FzciylIVEoK+iGsU4MZIcHMKjD5t322tGT2
-         1exlP0bNV8Jde+Yf2PVpTyYChIf9s9Yg2tEi5BAl6+us+pY1Gyh8SLEg4TsJlTXbjypo
-         zvmpD2NUUH2liOkfRQPCrwlwk9MLdhvXunVtXvts5ygcSBj148zFZTtkQlyAOiE72SVs
-         8pRgRhJBFWPGkgEpyBFz0fAal2l87kCi8cKeDsiy9YoJ7IeDMn1SFfCFRXUdSMcmrYdO
-         5q/w==
+        bh=QCyUUyasABiuGzJFLYUuIB7cohVaZ3WOtnaryMQaiPI=;
+        b=nkr4ZpcnDmb9P07G/ift8pYwVDo/p156YqKtY250Bv2KDIkJFq7RFuE986s/qwTUM3
+         42EFbW2BmOedD17+OUXRvuEa3QdUw+kwnnoh25QvsCkDtzb1czHM3xVcUojhJ2htDIho
+         GulstDG7HUmwOlIhIjxl9QOMM3M7aSsOHKMQG/E7idW1LMW247zLsTGlxGUiSMaPRuWn
+         zXG8yvgRgl8Eeay7qSnA3B52yD4X5NZSM1D2vyWB+rk3x4cjYxAt0AVS5cC1/BMDZ8Bp
+         wuY5Y4JfqM44bDNXezJDqmo20IzEo4fv7GwLrKJKwMgFNlFkEQjXrN9Ae5dxQByB4uix
+         VxmQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797274117; x=1797878917;
+        d=1e100.net; s=20260707; t=1797274159; x=1797878959;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ED8l+S2ovtT8CVqFuqs2WcsPmmtQmg5jAr7m0rKIXB8=;
-        b=SjxF3tBPIKBMLbrVx9GvAvh6kUf216JsDWt8FSpzV0sIAbdm9yZ+1qlanxKFY0XGqd
-         cIaIt29nUlyCfVGIU1Zx3TayCjMqK+ckdcr0h6YlJ1PKDoj5W2DhY/t4TAQ34PZV52P3
-         oTzgEP0Nlvy34EUA3rYQvJ4Jkzr8CVFggugCpngvBVjtRPpdPyh4IahYyIYURsaOmN/z
-         IUvekFp9ax6P2gZ/CHnfbcknhYW6dA9o6O9ZOJr1nURRe8nmARr+22diea/tJuUYEn4U
-         ySZqxFZucjMLMdM0sNhz9gWHPSBGkWqQnWaxaBkmQhj0JRBUwh9FNaE0MnT7VM9mJM4g
-         py+g==
-X-Gm-Message-State: AB4q+uHWVIsl6vbC/2gUtFx5pngWAYBROV+x9MaxyjFZ/8HIGC5SCqYU
-	yDcc+NhEiurhO06lVcXVsdhdEwNRlyJo8Vv/w6g1YStCCP09MxsHF+I1eoMYxAcRvlaPtHQIgz/
-	CRksNKsqRFoHL9V7noih8UDSGmGEYft1ZuNlP
-X-Gm-Gg: AZFdTZcyo6eExa3OuJKkd0lRaJZyWRz5yqhbePcFZ+YgPNuU2Poo8rY17W0l/4v12yR
-	5hXIqh724cZqy4UYQ3N+cbBIm/MWmkgj0189kOyoJrCOCHiGcGsL5CLs3mksclL9zXZHA2IzAzF
-	x+r1Vj+UXlPmcZcPcF3GniOiD+tv0n/Y1ykn7JVKqpyoiMKs5uCQg7IDKSlMj4kF8RHslST4dyg
-	bBUZ0BErq5q0ROOWJ5KENJjLOPWuMpJspyvQYgF6CsHtSuIBxpGHgnW5Aa2plw2jMNPaJLytCep
-	mx++3HrXmNNNQMDjvgcT3k5mMDy8r1Ogcz7qOChScb3/gtJD61gmLe+vm29bScuyALj9t8sI884
-	R5utwnDTKumC9M5lQHhWTLLKi5Sk+WyGrOLNDug4Mt3lNsq/lsHwyddIrBU/zAy94CD4nLveKS6
-	S2nBp6rASeXlQI4f/awerCj58hfW/ZkVzzswEvxrR35cdDLQpMOLQYBvDYKFI9vpLQxav4Db5BY
-	m0TeknKiii4SHy4/5OKWkDfpwF6oQ==
-X-Received: by 2002:a05:690c:84:b0:8b4:c1ef:a806 with SMTP id
- 00721157ae682-8b77270d1a2mr34780827b3.38.1797274117038; Mon, 14 Dec 2026
- 10:48:37 -0800 (PST)
+        bh=QCyUUyasABiuGzJFLYUuIB7cohVaZ3WOtnaryMQaiPI=;
+        b=Xc8a8EN4VrMw/zj3jnOT89E+1KR3uoA3dzGeXmg+4oOBExjSvDlhSyApWNOSrxdfX5
+         Fv6Kn2nZV9DOrWUe8mWOL0Cp4w32+Moyxne5gSlSHMGMHQYX6SBexm8vZiFvmIZltI0p
+         RYd/QGJJMLKEDPJRCcFhNxhPGtJTdzzvnp2g/w+sEfRRNH8r04J4XoOjG0y0TzS7Q4th
+         0BbtPObf+V46RGnrrIdzM/D/YR1eDLnYV1Zt7FBTM+VgaZLna51ai/M3YruE6Y4qNExZ
+         Che0MMBtZL/j0w6x3FmtJe8eHTReGzp0SA0YwjpBipzX8b7dDoYOBWvVHlFZkizi72wr
+         A7xQ==
+X-Gm-Message-State: AB4q+uFL/5lx7TqpDjGvG3dVQbUAmeuFihIruEmzt7B1Y80qAWqcrfJy
+	9yxrK2FhzvCJz14WCIvJ+xSyPQRbTRGryU/Egi9Fo5HG7i7kSTtGNjwEYy9jC2sQ2/i+IV97U5M
+	vECY4uEk/dCodgAuwScdnvkFKvpnaCl44Hl+s
+X-Gm-Gg: AZFdTZeJxW9Vikv1qANmdO1SQ08zBZvSHMr7ZgaefsaeOSv7WL6kQfo9qUfZdvwhT5H
+	T+zdEF3WWCEYTMDm0q5IOnEIUjFeTE2Kl3kTG47r1UwksoKwmtE6z/eqElxmCfv0wF61pONpQkb
+	9HLpal68zxBMCI4Z5OhpqYTIw+C0AHCxuQ7+8sROP075kdCqato0osCmgIAl724gKXZBT2LaDIl
+	ZaRr2wYB0iiGpFz9OFucUGuuyovWn9Wm1wRwL6iQxxz0OxPbjisGfCuDdDO9o9XwG5eKiiTTfFe
+	DjS7Ufw7/fZbXnyeP3C+RRuq5Akf6MbmH9UqhRD9HBmwDNW5wh/Uu0KbIsL74uhDwZeDWKVL7Up
+	T3qtwoJisDV4Rd1GUbjUaF2iObMlIKN7NiUBNdJlBsLmLRvigDHIpANZdbTQ6ftxGwpw1Mt00Bk
+	I3+ZRNxfHP8F2T6OONmQ0v9hkgd6UVguwQDLY55+AjUgwjdTHm1jMAWtjJ8xTm90n9OaYns57ri
+	ppaf8nWLBDMW+Q6SuQmEHvjR2B+ug==
+X-Received: by 2002:a05:690c:660f:b0:8b5:3676:1bd6 with SMTP id
+ 00721157ae682-8b777487e69mr26385787b3.34.1797274158781; Mon, 14 Dec 2026
+ 10:49:18 -0800 (PST)
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -105,38 +105,40 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214175951.190153-1-stephen.smalley.work@gmail.com>
-In-Reply-To: <20261214175951.190153-1-stephen.smalley.work@gmail.com>
+References: <20261214180733.190261-1-stephen.smalley.work@gmail.com>
+In-Reply-To: <20261214180733.190261-1-stephen.smalley.work@gmail.com>
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
-Date: Mon, 14 Dec 2026 13:48:26 -0500
-X-Gm-Features: Aa3M54r_8V97iBUIGsdgwo9sRyeNxaHo_T_ak6vo65xOw6nyiYscJM9DD-lVWuU
-Message-ID: <CAEjxPJ6c0DXxZLzJv6SJqKao1oDEeUE=eKzgmw5BL0Yg2gObHA@mail.gmail.com>
-Subject: Re: [PATCH] libselinux: tests: pass CPPFLAGS to every test build
+Date: Mon, 14 Dec 2026 13:49:07 -0500
+X-Gm-Features: Aa3M54rULkdUJowGzkat7QBiDaR7nF-XTfbzH6WVyUG0KZUfBhkgDqejSht84X8
+Message-ID: <CAEjxPJ4La3jbUNONVfcigfo+qyoMHY0orZoHGwpxJzWdDT9Z=A@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] libselinux: do not reopen a running AVC in selinux_check_access()
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com, omosnacek@gmail.com, jason@perfinion.com, 
-	jwcart2@gmail.com, cathy.hu@suse.com, w.paszajew@gmail.com
+	jwcart2@gmail.com, cathy.hu@suse.com, bsloane@owlcyberdefense.com
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 14, 2026 at 1:00=E2=80=AFPM Stephen Smalley
+On Mon, Dec 14, 2026 at 1:07=E2=80=AFPM Stephen Smalley
 <stephen.smalley.work@gmail.com> wrote:
 >
-> Eleven rules in tests/Makefile compile with $(CC) $(CFLAGS) and leave
-> out $(CPPFLAGS), while src/ is built with it. A build that sets
-> -D_TIME_BITS=3D64 in CPPFLAGS, as dpkg-buildflags does for abi=3D+time64 =
-on
-> 32-bit targets, therefore builds libselinux.a with the time64 redirects
-> and these tests without them.
+> An object manager may call avc_open() with AVC_OPT_SETENFORCE before its
+> first selinux_check_access() call. avc_init_once() then calls
+> avc_open(NULL, 0), which clears avc_setenforce before
+> avc_init_internal() sees avc_running and returns. The mode the caller
+> chose is then no longer fixed: the next status change that
+> selinux_status_updated() processes replaces avc_enforcing with the
+> system mode.
 >
-> Since "libselinux: wrap glibc IEEE128 asprintf and time64 fstat
-> redirects in tests", --wrap=3D__fstat64_time64 is always passed for
-> test-restorecon-xdev and test-restorecon-errno, but the wrapper is only
-> compiled when the test itself sees the redirects. In such a build the
-> link fails with an undefined reference to __wrap___fstat64_time64.
+> Fix this by not calling avc_open() again when the AVC is already
+> running.
 >
-> Pass $(CPPFLAGS) in those rules, as the later rules in the file already
-> do, and add a comment on the time64 condition in the two tests.
+> Also accept any non-negative return value from avc_open(). It returns 1
+> rather than 0 when the application has already opened the status page
+> in netlink fallback mode with selinux_status_open(1), because
+> avc_init_internal() passes on the return value of selinux_status_open().
+> With the "=3D=3D 0" test, avc_ok stayed 0 in that case and every
+> selinux_check_access() call failed with EINVAL.
 >
 > Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 
-This patch is merged.
+This series is merged.
