@@ -1,96 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797268443;
-	b=5htAKox9hD8RU1PBEu0GNT/oJ495EpbjjE1v7ltKw2ru2xQX0XmzYh6oLJNyBQlFOu2g
-	 ffmQKH/LLyxNa8EkMEfoWoIPzGY9CMmDEEms7V894zcTG4Kh+WweRiDq9OB0UHNmhBZqH
-	 HrAty9Y/wvzZFXx9hP43kp2qgw56vfqs5njYIeIJ1dztN7rKxM5ZN2/x4jEAXsFNBXteY
-	 IQyA4RrCu/yZQVxPkaigLZfCFYH1VspRty6C6iwR2T8/Em9rK+pRbEA1LUpmTZ7y9ALAc
-	 4m/evcJLBmlenBGrye8xuZNCC/FyZ/VoSmbZYv+HgzVM5tKf4aMQ4yqR+l92eridVJQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797268443;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797268502;
+	b=Yag9q8tHlPbYU83Eb0xdwBiMRPe21MHk7tFLKn/4KE9NuLEr+afJwXTqcoHpIqp+sMMN
+	 Vpamk8jpgdMuQzA3Nflxl07Z4mJD6Af8h++dSRZ4c4bOH38eMSo++G4dFG7qpbjLTLg2+
+	 E0IO/ZRXkzHknApqrBGT5mYZLOk734Iy4S0abk2/2Ftb5M+sYieLJ9ogVZoKKT89RK6lp
+	 EfAHKMPGMWW+oruww5dIG+OMwOMoyXLMx3FynF+EeOjyopt21MtW4UeEqiznIh+LAHO+s
+	 u0CpIpllbuP65W339ubPl3T9TMpopLVDEJZpA0OfArQn4CDtPRvmU2pxzVGejba/Ijg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797268502;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=1IcHOLS5cOf8hMaddVXggnCBZedQRA22PdQO+QNNO8g=;
-	b=hZupd382iaQLPT5BIgWohOSW7ddSJSNeIOHrTcjBKlkvCIvP+bfQRqIfS2VSXcVxRyOz
-	 wG2fKQcgGJtrJ1DO4S3OgXYu/3ajIRgHTq0rbc3qoBaVWDo09TcRCcYQiyXiDvs8Op3mD
-	 ptTvyyqJSFuFMxb8iVDHR5WqRm3peifjGnmvPVrqjcc+ZPjSyy/2Wxu00mlV8bJmETTU6
-	 Enyn55RqmJPQ6FYNrag0XSB3i+l1OoPeGpqBVE95CedhfmONqI59mMe68BUPCMhE9HDXI
-	 RFam2ll9DGEWVk6nbJ9GdMQOZKPYEWzwKdAls8hoO7GmM2xaZFTJaDYFnvTY+RzurXg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=7Du9F8afMN7bQjh2wHnIudKLizCr7OPXy5x2AYSsZ1A=;
+	b=wj+O5SRpbEmhz3EnPGuAScVrUOdL/i1zfZn0QQxKJ3cBPaYWCNZ4IUtqgVM1ZYkDBnVH
+	 5EbNlazGw2+QTLECzxWG1o6PNeuw2gnGFOdmBNyM+bKQ1KmJlCyCHipllAKzjXbEA0kDO
+	 kD+sYGiB2TD2tDmV1HRJwnvM/ehHjfFh/fZmlEQQShzhnY4kIPVBL2L+5yka7RdmcpbrU
+	 vqb7aFt/l64huYdYgTV8KcO+5pomWJrOdYDYRYgDJGAjylxFggeCOy6vg0WwZv3Zp+jpJ
+	 3G+vTTihTPOEMWLC97WvhOygvMKeik5V4xmG1l8fZmuEC9TdrShKq02CeD6/on2sYzw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fZ9qJbEb;
-	arc=none smtp.remote-ip=209.85.160.170
-Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v1Gw0es5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
+Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23342606A31D
-	for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 17:14:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23342606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50A34606A329
+	for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 17:15:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50A34606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fZ9qJbEb
-Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-53634b8328eso31869021cf.0
-        for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 09:14:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v1Gw0es5
+Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b4e04eda5aso22828497b3.1
+        for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 09:15:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797268501; cv=none;
+        d=google.com; s=arc-20260327;
+        b=mYDKUOFj1n8kN19n0C+eh2qWKaRsw7guRl2XKqS1Xe5kqJKkSJWNm4L2GM0rDNNBh9
+         ugkBU/1GQ1wUwYn0906Hw7l/0QUxZq6Y9H03JCxNCFX26vLWQT1njTf1htQ0ZBIKIGTU
+         w0cl4LP4UAVzSwXPBZkZZAU2D2TW98RARdVbZ/OP+Xy+ICwgfIthny2ek+ywHOZEdsqw
+         Qpx+IimEx/cC08gEu1OQT65vw9seyCJfccoRmOE7HewvJ4WdLFUxvXekr4RwS6lMVF9z
+         GF/FwV4+EY1vW5HbZjv1l9m2UsBoY55cVReVM+VvSHTOR/eqnntxHfZeWDpEyrjxoqkI
+         rVzQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=7Du9F8afMN7bQjh2wHnIudKLizCr7OPXy5x2AYSsZ1A=;
+        fh=Azb1aeo7jiM1V6gGKo+nKDE0PN6fIpDuUIvA+O4LG4M=;
+        b=fRXIkc5DUrxfpzHjJgYbzKMRaE1pri9Pzi+QREVPc1WseXlSXMJs+k9KggfnH+n9zZ
+         PzVeiYPgO4cOEd7z73fM02kjhWXO/X2eFN9lqmlc/VrzAjcTq/QbDcupaoIEwGpXm+UN
+         ApoqKZv6+T3WBXAPrcLL/+h4w0Xf3L60KhVbXvmPurfGr0FFwPvXAYjmefFTLpjWSePI
+         gnUcs1yCOI1UESQDSOxdZ/BoemhJkoSALKuu9DfH8do/Fb7CqQ+E5wsGmsZoG6vFvn7g
+         1/94iyFpkp2Jju5DiNJLdp28E9aawlKxiJN4EOT6R/j/tEcPs+Hl14zpIVv5+jle2x51
+         4dVg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797268442; x=1797873242; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1IcHOLS5cOf8hMaddVXggnCBZedQRA22PdQO+QNNO8g=;
-        b=fZ9qJbEbQ409JmRq8iotw7BzUf1UgMXf4+MaAysNKRfjvhmHcoASiy7W65ZWKdhuwc
-         kxPJT1f/ex5pCy0VfWXPEDFKsXpmhyFv9+AN3Hs6RF7aFS8DI38nJwwKMlqPDLZFjqSq
-         5KpKgGihQdzd3s+VeTRh4opNWd6aF5z3wkcA8MuYkfziYXG99XGulNZwT/+gI+0sdi2E
-         EKECXK43gR8ZWobFLUXCMDDaG7XjP3xQENnNSwiJnRUBTfBdLjRlf8HO+h8HZ6Ut4vjO
-         OrZ3xBEsGx0BqntjrAqrJZCxs/wYuDhzg5g+ivTJ/XnhS76jmd0oFOLil10pkQPgV/TK
-         Jrcw==
+        d=gmail.com; s=20260707; t=1797268501; x=1797873301; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=7Du9F8afMN7bQjh2wHnIudKLizCr7OPXy5x2AYSsZ1A=;
+        b=v1Gw0es55ZAvIDVxfHtymUZKQoJc1I0eDVjkzlzm/rjbx4KX8ySuJMVJcaIEec5km7
+         0rz2LXbBe5rfFhxRtptcLuQXE0IHto5CWKGqjfOUnywK1jx8RQdCOKoX5iubr9XDu7gc
+         2rcOr7CMC83AtZ7kmN5/CjvfhJDANl8Orq2k9o2jO2q23NJnHlFR+tMnPYb33Ez/WvuY
+         d54feBcBNi/fY5hNuQUVZ8AmDROTpmfqUU9O1VXMGzn3rzcnc+y1mwCWUJ+n9nEalNRv
+         nsu2cNhMUo9ew0WxQba7b9p6Q3y9m0EI49hk+Lb7HObtdrtzLjCTmZjpDg9ecuACZNqk
+         tGYA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797268442; x=1797873242;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1IcHOLS5cOf8hMaddVXggnCBZedQRA22PdQO+QNNO8g=;
-        b=d15yj0hh+MOEW7BsDvkkXm1uDSd1HtgGsZTzRccqGSoWoSLiNYynHIkceOhgkINX0K
-         BVkb8ZflJUY16kihNtsBVZCO3Fd/zRJHiAsczACjblH36U3ltmXF/TSs/3x6L5+jr3G1
-         0Q6CHqYtdVChPQJbcvlLWya0iloki7HAWQS6iiixeK7ES1MvVlMpSVVR3Kf3cPqro7iz
-         0t9MnNSAE7je0naUUZ0QSWeLe4dBN9q1732W3XKVJndspkjwBiifaGwQiZJeocJodZsO
-         0HoBnHWLq6AmxIxkDAhIowVqHKi8s5XxrxtVMpgZ2Qs6MIWO7a7CGs1xdSyWzE2Ogyj3
-         ZMJw==
-X-Gm-Message-State: APuU4Z+gn9A/0aHH5PoawY/ekYQk6MO5EauXK33uALQ1yCm1pRXu0LdD
-	D1yuJr6B/fxcTWhCY8+xFPY7bJdL5JQAFhPN3tjLZ8KoYYMALYvFDjGpNtdsUPIw
-X-Gm-Gg: AZFdTZdgQBsR8IlUPUFWuQ5DYN12rzyTrimKIxX+G2mpP+/shRB2MobhAeqK9faVzjv
-	xcQsZkoaX6ibbV/sSahOFl98L5gfm4BvZh/awJtmtyVvf0opMEVhG8eHbEsRVVlXT5JDBc6Z9r+
-	ORI41km8aUWzj1fGctYlJYFFaBnaVHRnfykLIuHNd+6edas+UEb3U+YjiwhGxVCSQQrQVfphBef
-	H+9rs3lq42c1Jyl+btZKtjYIcysBdqvUdY+IpHn2rtxKpoKWbz+A7PEWjrd+sgxDB3so0ZVSL3Y
-	YKCUcHbQZpJRyCmgjEOqx3EiXlMfpr6YRsTmwxYd1PkqJpFZfafHhFOUsD6ZmViCFsR82eqS24R
-	K6MyyCfzoKvYF1da6KpfuerBTmzhGe7YDCJEv8qrTXJ5e47Sl5DzkdDbUJZDd0qDUPVBx49UnAb
-	LztcJny6lYCLyQjwwI0bkPHFN8X/vL4e6yzu515Vabk5a4QRhY3fy3va0szdEV8Zu48ys6tTYmL
-	+eTWsB60Sn6Cv0g3YpAQTdNz8SvYBF5AJY8kdwuQOFX0N9ph9YHEijFBXlft35V2YDui8O87LVd
-	dVTsnxKUfpQudxq0HdBT32b2VLwoiknxzz6L8jxdsbK3omwIKSDQRDTytKbTaX4UE215Wf1z3MR
-	qV2HqVVbWKrNbyMdPnnG1qlxjOgq6KKLRTIFDURtNJIPTBQ+P/zQyw4gBRquvO7NWWr3DHUquBH
-	IX1FUbDz/QyWzrSaa2OGX8FTElLB3CrgqyXlpI2B3btd4h7o72tYvfXLXT9YfV6mMU9L8SeKNgf
-	KZ5cUZpd3QY01vnww==
-X-Received: by 2002:a05:620a:2808:b0:94a:7ada:a2f5 with SMTP id af79cd13be357-94b003f48d0mr1425008285a.62.1797268441981;
-        Mon, 14 Dec 2026 09:14:01 -0800 (PST)
-Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94c2e4edc76sm444066285a.34.2026.12.14.09.14.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 09:14:01 -0800 (PST)
-From: Stephen Smalley <stephen.smalley.work@gmail.com>
-To: selinux@vger.kernel.org
-Cc: plautrba@redhat.com,
-	omosnacek@gmail.com,
-	jason@perfinion.com,
-	jwcart2@gmail.com,
-	cathy.hu@suse.com,
-	abjoshi@redhat.com,
-	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH] policycoreutils: fixfiles: tidy up the -N/-B exclude handling
-Date: Mon, 14 Dec 2026 12:13:47 -0500
-Message-ID: <20261214171347.186076-1-stephen.smalley.work@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1797268501; x=1797873301;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7Du9F8afMN7bQjh2wHnIudKLizCr7OPXy5x2AYSsZ1A=;
+        b=zrdNxn6wOGRoWjDDp1Zj2GJ6I3bHMcsBXq5nEdnVSp4xVBQu7zmvYe0aVDjIInzxIQ
+         t9h43KzazSbcC++H4a5OFLrJZTHIc4PcjL0A+Klhkxd8piZPIOH7GxZNMjsH1IuZC8/5
+         1a6JLlViER6cNKdHg35o7P/mnsRyepe4arNUeAdhN+YcKkJKjaEWggoiRQyQcgd0bFgq
+         H7cISm6HHixYNWrc6mDVOkxg8syaxsSFRolPV/Iam/04Zrn+9gQsevu1brwX7wGypqIT
+         79wALh9yrHycoe6DU68F9euA4Nh5f/vTvh3AyEmqnhU0uvhDohE2ieCctIu/Es22V3my
+         r+dg==
+X-Gm-Message-State: AB4q+uFXYxN9ODrZnMh8GaBFoyjTALNmeBPhmn+aoiUH7EubuGBIDB1k
+	Pd2Sz/e7yjc64Cnca8NF/MhY3+fwFIfgZ6Yv9zJt+/z2Q5aiS5u4ZpcBuK+fdxgcooI/8WI6d3V
+	UHseOulE8V8trov1U9LrawS4tK3Hp2Z8=
+X-Gm-Gg: AZFdTZeHc9L1/obtpjK6OKcEM61KG/r9cR7l+feFoAwcyOdqDxscD8Kh6/mAMFeoP+O
+	CpjD45d+GhzHtLUkEDI5K7Fvcg3AYRoTtjhUwzfZWuVbWGal+AG++PxylGVoflCXQ6+t7ByIap7
+	NdwGABOdkRMHuvOqfppTmjhfFlqXsziafI1xYcjVGbTqrQHUUizXinnljOtBPVqOED6rgjiCHsF
+	1oBe/N3HlnZIAJ5/zUNXxy3RLuMCuDEQYm4jZEqJgGXwgKpH9wiV6xAo3HK3J2rn4vprihIm26H
+	3CDwAsro9m7Bn4h39Dt51zMqqUdxuj5YUyF0gQDv/QVdykEXv9AthbDfElQKDnMM12+v+ZQHoIp
+	bGLEXg+MvUI8Sxu0wd/KbbukIoJlQQiji87m9hSd2v3dMW9OxT+6ZJObEOX8kxy2uVxzDapk/3G
+	cF/7g0nkuHppa+Sa31i6FFLMkj05RPPkO8iJ0cIVVqcTE0IA7YU0qcPIUtxvOr9qRr4WgoRuxY8
+	DnOIUO9
+X-Received: by 2002:a05:690c:6e84:b0:8b4:deb1:4aef with SMTP id
+ 00721157ae682-8b7721bc7f7mr45336067b3.0.1797268501385; Mon, 14 Dec 2026
+ 09:15:01 -0800 (PST)
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -100,107 +105,56 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261214025941.767479-1-tweek@google.com> <20261214025941.767479-2-tweek@google.com>
+In-Reply-To: <20261214025941.767479-2-tweek@google.com>
+From: Stephen Smalley <stephen.smalley.work@gmail.com>
+Date: Mon, 14 Dec 2026 12:14:49 -0500
+X-Gm-Features: Aa3M54rZdUL_DmL8I1Dv-jTM8TlBuqKaAA-rNGNw-xXgp9dN-rwe5WbdmtAAefo
+Message-ID: <CAEjxPJ5wg98rGp6zLJSGBwkiRJHPk6hHLoVdPjs74Q7qemS0JQ@mail.gmail.com>
+Subject: Re: [PATCH userspace v3 1/2] libsepol: align module_to_cil type/role
+ set handling with expand.c
+To: =?UTF-8?Q?Thi=C3=A9baud_Weksteen?= <tweek@google.com>
+Cc: selinux@vger.kernel.org, James Carter <jwcart2@gmail.com>, 
+	Petr Lautrbach <lautrbach@redhat.com>, =?UTF-8?Q?Christian_G=C3=B6ttsche?= <cgzones@googlemail.com>, 
+	Inseob Kim <inseob@google.com>, Jeff Vander Stoep <jeffv@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Follow-up to "policycoreutils: honor fixfiles_exclude_dirs for fixfiles
--N and -B":
+On Sun, Dec 13, 2026 at 9:59=E2=80=AFPM Thi=C3=A9baud Weksteen <tweek@googl=
+e.com> wrote:
+>
+> cil_print_attr_strs() converts module type_set and role_set structures
+> into CIL attributesets, but diverges from type_set_expand() and
+> role_set_expand() in libsepol/src/expand.c in several edge cases:
+>
+> 1. Negative-only type set ({ -t1 }, flags =3D=3D 0, empty positive set,
+>    non-empty negset): type_set_expand() evaluates (empty \ negset) as
+>    the empty set, whereas cil_print_attr_strs() omitted the "(and ...)"
+>    wrapper and emitted "(not (t1 ))", matching all types except t1.
+>    Notably, checkpolicy rejects "allow ~t1 ..." yet accepts
+>    "allow { -t1 } ...", causing monolithic checkpolicy to grant nothing
+>    while checkpolicy -C / semodule grants access to every type except
+>    t1.
+>
+> 2. Complemented negative-only or empty set (~{ -t1 } or flags =3D=3D
+>    TYPE_COMP / ROLE_COMP with an empty positive set): expand.c evaluates
+>    ~empty as all types/roles, whereas cil_print_attr_strs() emitted
+>    "(not (not (t1 )))" (matching only t1) or invalid "(not )".
+>
+> 3. TYPE_STAR with a non-empty negset (or extra flags/positive set):
+>    type_set_expand() selects all types not in negset and ignores the
+>    positive set and TYPE_COMP, whereas cil_print_attr_strs() emitted
+>    invalid CIL such as "(all)(not (t1 ))".
+>
+> Update cil_print_attr_strs() to match expand.c semantics for all
+> combinations of STAR, COMP, positive, and negative sets, leaving the
+> attribute empty (no attributeset statement) when the resulting set is
+> empty so rules referencing it remain valid CIL (including inside
+> booleanif blocks) while expanding to no entries.
+>
+> Add unit tests covering negative-only, complemented negative-only, and
+> star-with-negset conversion in libsepol/tests/test-module-to-cil.c.
+>
+> Signed-off-by: Thi=C3=A9baud Weksteen <tweek@google.com>
 
-- Drop the EXCLUDEDIRS assignments in exclude_dirs_from_relabelling().
-  Nothing on the -N/-B path reads EXCLUDEDIRS, and every other caller
-  sets it from the function's output.
-- Fix the comment on the pipeline status in newer(). Without pipefail
-  the status of the pipeline is restorecon's, not find's, so use $?.
-- Restore the original indentation of newer() to keep the diff small.
-
-No change in behaviour. Note that restorecon -e alone already keeps the
-excluded directories from being relabeled; the find -prune, and so the
-escaping in escape_find_path(), only avoids walking those trees.
-
-Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
----
- policycoreutils/scripts/fixfiles | 55 +++++++++++---------------------
- 1 file changed, 19 insertions(+), 36 deletions(-)
-
-diff --git a/policycoreutils/scripts/fixfiles b/policycoreutils/scripts/fixfiles
-index 99aad2343924..bc876bb9b971 100755
---- a/policycoreutils/scripts/fixfiles
-+++ b/policycoreutils/scripts/fixfiles
-@@ -81,10 +81,7 @@ exclude_dirs_from_relabelling() {
-     local f i p
-     EXCLUDE_PATHS=()
-     exclude_from_relabelling=
--    f=$(selinux_resolve fixfiles_exclude_dirs) || {
--	EXCLUDEDIRS=
--	return 0
--    }
-+    f=$(selinux_resolve fixfiles_exclude_dirs) || return 0
-     while read -r i || [ -n "$i" ]
-     do
- 	# skip blank line and comment
-@@ -106,9 +103,6 @@ exclude_dirs_from_relabelling() {
- 	done
- 	EXCLUDE_PATHS+=("$p")
-     done < "$f"
--    # Callers that use command substitution only keep stdout. The -N/-B
--    # path calls this function directly so the array survives.
--    EXCLUDEDIRS=$exclude_from_relabelling
-     echo "$exclude_from_relabelling"
- }
- 
-@@ -224,35 +218,24 @@ mount_excluded() {
- # Find files newer then the passed in date and fix the label
- #
- newer() {
--	DATE=$1
--	shift
--	LogReadOnly
--
--	local -a prune=()
--	local -a exclude_args=()
--	local e m escaped
--	local rc=0 status
--	for e in "${EXCLUDE_PATHS[@]}"; do
--		escaped=$(escape_find_path "$e")
--		prune+=(-path "$escaped" -prune -o)
--		exclude_args+=(-e "$e")
--	done
--
--	for m in ${FILESYSTEMSRW}; do
--		if mount_excluded "$m"; then
--			continue
--		fi
--		find "$m" -mount \( "${prune[@]}" -newermt "$DATE" -print0 \) 2>/dev/null | \
--			${RESTORECON} ${FORCEFLAG} ${DIGESTFLAG} ${VERBOSE} ${THREADS} \
--				"${exclude_args[@]}" "$@" -i -0 -f -
--		# The pipeline status is find's. Remember restorecon's, including
--		# when a later mount is skipped with continue.
--		status=${PIPESTATUS[1]}
--		if [ "$status" -ne 0 ]; then
--			rc=$status
--		fi
--	done
--	return "$rc"
-+    DATE=$1
-+    shift
-+    LogReadOnly
-+    local -a prune=() exclude_args=()
-+    local e m rc=0 status
-+    for e in "${EXCLUDE_PATHS[@]}"; do
-+	prune+=(-path "$(escape_find_path "$e")" -prune -o)
-+	exclude_args+=(-e "$e")
-+    done
-+    for m in ${FILESYSTEMSRW}; do
-+	mount_excluded "$m" && continue
-+	find "$m" -mount \( "${prune[@]}" -newermt "$DATE" -print0 \) 2>/dev/null | ${RESTORECON} ${FORCEFLAG} ${DIGESTFLAG} ${VERBOSE} ${THREADS} "${exclude_args[@]}" "$@" -i -0 -f -
-+	# Without pipefail this is restorecon's status. Keep the last
-+	# failure so a later mount cannot reset it.
-+	status=$?
-+	[ "$status" -ne 0 ] && rc=$status
-+    done;
-+    return "$rc"
- }
- 
- #
--- 
-2.56.1
-
+Acked-by: Stephen Smalley <stephen.smalley.work@gmail.com>
