@@ -1,80 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797276835;
-	b=OEgLnwz+wlrgU9hlVpWarOo7dycBad8/O3SAmUDyqsJaD48TcUaYfLFnC84FCT+dT7rT
-	 Iwui05jXK6gecDhOshC54Rat5pZ34aohuZ5tyazdfiI9y1mfcM7bVMvU+iaSP/cb5/NSU
-	 pfLnYinYp+9LmmkZpcJF8RemKgrp6XNJsIiKjohGNi9f32/c5Q+oI4WVZYz0EaOLjxI6D
-	 VP14hdw2Sw1ZgEbeoFj0AITM2FyjIka9vnZSHU3QS8kVqUHx9rxjUlsGbc6BU66styEVI
-	 9Vaz9oxzLNl2x8qpV36Fa4cpQdIbr3lggEAitLtj0OQ+VdLSnT9raFmDt8OYMY00rzQ==
+	b=ZMsbBI2JJcEcpf8BZ3OpCiIlZXsL0hFU0cAta37kajpKKWay7VLVg27CQA6HaHqIm6eP
+	 lHPrOL1xbjXAcqtdu/HmU4SbMrg/msgNl4lNnwF24giTW8m+IL+K1t4bHXhX8HJFe5WL3
+	 R5YkR6vcVUIVsnilS/xC0gV0A4pXfV1IRseRL+wE+UNDvR31fTu1WRz+jbtxTd/gPdPca
+	 M/u2GKWNRIHuyt9Ehfp7IS6FU38zKogXNdTO7s0xsJfWP3+jhYalrQz4iayzbgYMDTjW+
+	 NH8eMdlLRMlB7/57a9RVSE4ywZ0xzsCx8HowkAUqV2+qF9NiNL7rVWvFPQyEtc8kyfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797276835;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=LUmvtN3q/z7OZb6evYHLI31aUwiIkb9o7ZNexlt5wow=;
-	b=dTh2R251hPjDp+vc1FstlkX7gUM5P4ITFoUkozkkwoS6M1SP4eYcWFxAwtoxwhwxgsp8
-	 Ddysi/aY4432Da4DJU21lLFv8mvxt3q8RDIYmSh0MdAiLARI4NfbwkTcG7aEv5Nnprj0A
-	 1HcZteNwydIyNWcS4eDyFhY2thuDRdTPITksX3kdFjeEe6eCUrYQAHdsN9NmRsRRvlZqE
-	 WxBl9Tmf9GsWlTLjNPZpW8/85a16ku0HHyMmIfqYbX3bJwFZa2XkTa4RatSzcYS5tVCry
-	 TgOnwjOa7bDbTEiMwfdrnBGM9wIM2VBGohtfcc/08P4mYobTQ3/KA+jaPGk/hY3Aaow==
+	bh=zpr6WYgAX7pFmKQ2pxZnmcTCNdo0/L4vo3TgyEVZRr8=;
+	b=mVDSpsI/vdx7YQK5cgUdb2fF/MBqxC6Purzt4CsGv+bHWXGI0MDV87la86Yf68tRmz7Q
+	 3fjb+rbxmHdbYZ/TYew41TRr1eCItuhfgpdCiontx1xsQWYqUmppJXpRmUx1AgUXbxDEm
+	 xexWYXxDJEaDv8k9EGQDdK14BzxM+ZW61M4NZd2BEVNK7veaF41rthYhy/UGCvHNY/VQV
+	 Ixq81uVOCiZDWQkl1atgy25vM/0Fuo65iaJMZRdQHuSPBnDnt566b1uc9Vuwvk2xzleN1
+	 mZzBGTWO5ow2U9jVopK9duIyYy4zg7xrOgVbnrwU+6dZGDWejBRz9BlTmq9aO3H9miA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yo6tW322;
-	arc=none smtp.remote-ip=209.85.160.181
-Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fLcHBA08;
+	arc=none smtp.remote-ip=209.85.160.179
+Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF4F6606A327
-	for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 19:33:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF4F6606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D50E606A321
+	for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 19:33:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D50E606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yo6tW322
-Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-55e6cf94434so41595611cf.3
-        for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 11:33:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fLcHBA08
+Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-53634b8328eso33091151cf.0
+        for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 11:33:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797276834; x=1797881634; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LUmvtN3q/z7OZb6evYHLI31aUwiIkb9o7ZNexlt5wow=;
-        b=yo6tW322XhrSxXQYkZDEpX75iZmKUjrcEYyfF7wmaut20McVfEsFoQgCLhJYB3YGp/
-         sOHO/xv7UEjDok6J4xWstwIhxJjbzMJltEnJ6UNh6luBTOXcqy9ZbhqfGJXHE07MTz9j
-         4wwBfpvYDcqHOrTuP3HgbTIJaDRpQV1lvM4SKRsRZ87rlDazJGWEMLjukc7cUKJ5PWdW
-         A5Lcxlo64HK+1z8oAOmgGdF4oNB5w/19OSHxsIRZM+q1UWgrheVMCslfc3qt+jG6rCxM
-         eyAgSbo69+pY0yfLmlnbAPcrGxq46Eg9hPQIwl/sOc6AbtDBsQu+UXUGicz/sGOEbwUC
-         cbEQ==
+        bh=zpr6WYgAX7pFmKQ2pxZnmcTCNdo0/L4vo3TgyEVZRr8=;
+        b=fLcHBA08deT4pgMYoW10xOOBNJ7PBffhBx5pf4uHnM3wyyMBXU1r0rGWtKm3f09GDg
+         QfaWHlI15XCQpQ28xb2SQXLiX41F1vve+rDqG8H2IrmL5eCtbVZ7F0gpQUoQj1XCeH3U
+         6vaMyDR9tA1OpmbjvF4CjZN0x/NCZT8XtZ53fjU7lsbfUiYORYAsqr/nqKIX+tjVIh+I
+         anyR1Ys/4s3hhv/+uwejzPz34uJF2vh+QQK10bki0B+Rtm6HcldKxaHNPYFhfMIpdNym
+         75bcbnktdt8u0FgKtjnPChK/17bcKt4uAyft/fypXshi4iRwEWcgNpf1PUx8ptbZcO7v
+         XWPg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797276834; x=1797881634;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LUmvtN3q/z7OZb6evYHLI31aUwiIkb9o7ZNexlt5wow=;
-        b=OdIgTOFWeCojXJ5fSMr29DBxtA//oMs7enckN54Kvlnv71BwHzBacgMn5FjqleimeD
-         KMw5tUrLShwV1vkSbpJdXZldQF/jRRRsbktD8TtD3uc5yZYS7LPJJ5/Xiq0tW4rNlNut
-         8D4S3C/XHC/5pNxKyp1dknlqremhfZPIYT9NuoJ9Qa2gnuZqINk3xGgshGdo+RJAdzux
-         5JKUAzqI4o1y9ZRw7ttY3N4Yl7amrSkjkmaczEAiZhLLQICGH/HX0WeUtEaTGbevIZwm
-         tbwEeuUeNPaAXbhodgSnDjY1QPHr7nYKxH+FIIefh0ksO4wz64x60KraGfqwGSQ27WZ+
-         1IMQ==
-X-Gm-Message-State: APuU4Z9Dfdv/JsFQPNWvxyYyTssGJPoWhbuT1YZXR4gmA2RLY1ygyKQj
-	EtqwmEFAHY7TWIbV5XGN+580flwIsU3NwjbOCmvzgNkAWcjXG27Ovo5WuRjBVdoG
-X-Gm-Gg: AZFdTZcuD1OcBq3AH3YaWWHxkqjxiVOnbAo/dVFrTsXJiCLifoBJizXrrJpzh7kgn2F
-	CuJAaACR2W/dKQTFkKitg0hww6sgy8JG9C4hOXeVKEW/brh1aT3YsCcvCDQ7UoTicxPC1n4MYPI
-	0tAQOxouFS40QF//Znpq/SZfwCJZrgjwaEgY6l8DhZTFaabiOwLp4aCDMc/CzjfCHe/LksqcKze
-	OV3KJtGOXJI9vtree0jddB/Fu49RqGPZA62Baf4WsxvLV5zt8dNJtvXVfY2QZB35jyxRV2uNcAR
-	vV85UFe5mqyPfXm72YYpbHasNKS1MdkNMzd0hnAsdP3Nqtgul6u4hNurLf+ElRp7YUCtsQtF+v9
-	ktwFf8FacWfG01FE8QXz44+O041rJzbRPkvLdUglzZlJ4cRektt2bx2KadpeN8qIodvGjpqTW2c
-	sfOGTWDDRPCCAn0IemnXb6nbc6fkKkAeBQv+lvi0UaTkEyAJ5UFso/z3USeLDRU9bS0IOj9+tqj
-	TSwY+ci0mv00SK1kOC9fQcrjxaplfH4zb0+qObY4AkuK10Y1a2lf19S/zjZ1Z0iUZmaj5HeMM0O
-	Lgz61sCMm+bAduurGncoz1LCGfFBrr7OPEFxVcuvCdBcTLfuwmXFOkG6VSWh3NDY9XfCV3ornRO
-	lccvhERS4FF1wrTn8a0EN40qZkIlQI5ME+qIpmZX8PH+21RCHfRF0jG+5//phMhCWw82De4gyCc
-	JotFYQv2yIhaCCbRD03MbJz6r1JK+B+qaG4zr7kvQh3z4wd7wa+Esk75Wsae6rphD40iLj
-X-Received: by 2002:a05:622a:5919:b0:55d:3721:872c with SMTP id d75a77b69052e-55eab5e51dfmr144979831cf.72.1797276833686;
-        Mon, 14 Dec 2026 11:33:53 -0800 (PST)
+        bh=zpr6WYgAX7pFmKQ2pxZnmcTCNdo0/L4vo3TgyEVZRr8=;
+        b=wnfN5wXHBNbojzpc0jjiJXrhWGGdkWagaPO9cvbCesVu2s8f0iQVl3P743v0hF+xn/
+         RoJxTHxXhBfcR4nkDUWsNQCehuVIqFcbpwYkkiSZOeNQ9/5pE2SGLTGp2E1opuode6fP
+         vK1C0kYzX5B9/HH6958hfKFRHNfVGi7gVu5PjMwLkwRMHK8/8JRkEKvz2ZBSJzPtU6uG
+         IxZDDinELt3XGUgZLNXszEyxF89Fi9pOHH2xO+RwTigObcWJn9KPhk8GgeXWaSaLGorv
+         YTVB2KNgIBONl7qcieFDW53j+sMmUz8CXKKdSeFZFmT5wBlwczt9UKyUYZyutgcFAvxr
+         k+nA==
+X-Gm-Message-State: APuU4Z/Is4Svcvk4Mzb+SJy1xXcv03Sbio+COJvE8DDMRcJ4wCjbXApq
+	JR0asKuWFfU7xGgIQe+koTc3FTeglvvWyur3jHeCjRI+E8ukRVO2Dy8SVX6Ysb/I
+X-Gm-Gg: AZFdTZffJFNkFuqwf1KZQukVLwSVSrpNdW0xsgLVr6HN356KVE1ml44erZcQWqlAOH3
+	MLalKTf96vqD+1M1KO8pFlBdXO+FgAgm19zjkD830cipBruI/H0bMEPRkejX8bfwCzBXwNRyZ+w
+	D9qB/dLq8Oqug/642VEtUluywemZmIizVAYKWOGI9xFOd/w5ENsgtajY8YCJioKooYJwSlEE93Q
+	OTl/Gx8FVdJIDnhG3FNT3rbSx3owt2XfOlWTmmpX6NFcu4X6iE8ACgrUtDAjg00IhP8/dKUJCKp
+	XlnqutwZ7a+m0MciFr/deYfph57gtKGI7dhlhJ+CVLxMgi7JRmwFcfFcCDCd3HGEKssabWWnyYT
+	jnesrOEd9jibkAbVLph278fYlO/Bjzx9AhkMjHrTk4HdHGxsNbLo98drJXD1gKeW5xK6g063UAz
+	3hcxCnULPqEs+4YZjlIjaVCZfXHdu1CDgIPkTE+CzOPaUuDE24W5/xRzHsYGN0+7NsSVb6YhN0e
+	OypM2ocbExmMbQbZhYj5mG82Y6I+72oWyelsftz59kifFXm4GTmvfuXjLosrFi89isrrLZJEYmW
+	KG3yql3zdEataDF46Bv33NLhSm582+K51TCkjaYhBDb31WGQzgZxuDVHKTWmGdQsekRuhMDpnF7
+	HEfs97myJQOyjOeAx6fGx9OcZ57OHLOiEzDBV8BXKgDDaVDy2JLy3WHx9LRVXwhS1IeRXFU4uqT
+	mVkpV8sva4195cu7Fdf+F4jjjawzubbBrNizcSdHBAV3BgrGVRJ6OyqdfbwFZqj4QK8mFN
+X-Received: by 2002:ac8:5fc9:0:b0:55d:330f:e2d5 with SMTP id d75a77b69052e-55eab5a3f65mr143864651cf.35.1797276834255;
+        Mon, 14 Dec 2026 11:33:54 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id d75a77b69052e-55f2a4e198esm47996151cf.3.2026.12.14.11.33.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
@@ -82,9 +82,9 @@ Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [RFC PATCH v2 06/33] libsemanage: release the read lock when a database fails to load
-Date: Mon, 14 Dec 2026 14:32:25 -0500
-Message-ID: <20261214193253.234257-6-stephen.smalley.work@gmail.com>
+Subject: [RFC PATCH v2 07/33] libsemanage: look up the installed module before writing the new one
+Date: Mon, 14 Dec 2026 14:32:26 -0500
+Message-ID: <20261214193253.234257-7-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261214193253.234257-1-stephen.smalley.work@gmail.com>
 References: <20261214193253.234257-1-stephen.smalley.work@gmail.com>
@@ -99,259 +99,312 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Outside a transaction, enter_ro() takes the store's read lock and the
-dbase_*() query functions drop it again through exit_ro(). When loading
-the database into its cache fails in between, enter_ro() returns an
-error and its callers return without calling exit_ro(), so the lock
-stays held. A later successful query on the same handle releases it,
-but semanage_disconnect() and semanage_handle_destroy() do not: the
-descriptor is dropped with the handle without being closed, and the
-flock() lasts until the process exits.
+semanage_direct_set_module_info() gives a module that is installed
+without an explicit enabled status the status of the module of that
+name that is already installed, and enables it when there is none.
+The lookup for the installed module ran after the directory and the
+lang_ext file of the new module had been written, so it always found
+the module being installed and took its status from
+modules/disabled/<name>, whether or not a module of that name existed
+before.
 
-A long-running client that survives one failed query, for example on a
-ports.local record that does not parse, and then closes its handle
-therefore blocks every other reader of the store, every commit, and
-its own next handle, even after the file has been repaired.
+With ro-store-root that file can outlive its module: a module of a
+read-only store is disabled in the writable store and a later vendor
+update drops the module, without semanage_direct_remove_key() ever
+being called for it. semodule -i of a module of that name then
+succeeds without a message and leaves the new module disabled, so its
+rules and file contexts are missing from the policy. The "will be
+disabled after install" warning of semanage_direct_install_info() is
+not printed because its lookup runs before anything is written and
+correctly finds no module. ro-store-root, and with it this case, is
+new in 3.12-rc1 (commit a5190d4eab56).
 
-Release the read lock in enter_ro() when caching fails, under the same
-condition that acquired it. Leave the earlier failure paths unchanged:
-they hold no lock, and on a handle that was never connected the
-descriptor field is still zero rather than -1. Queries inside a
-transaction do not take the read lock and are unaffected.
+Do the lookup before the module is written. With no module of that
+name installed the new module is enabled and
+semanage_module_set_enabled() removes the stale disabled file. A
+module that replaces or overrides a disabled one is left disabled as
+before.
 
-Add a standalone regression test that probes the lock file through a
-second open file description after successful and failed queries, both
-while the handle is connected and after it has been destroyed, and
-that checks a failed query on an unconnected handle closes nothing. It
-fails without this fix.
+If the only disabled file for the name is in a read-only store, the
+installation now fails with the existing "is disabled by the read-only
+store" error instead of silently installing a module that cannot be
+enabled.
 
-Fixes: dbbc21d20129 ("libsemanage: block on store lock by default")
-Reference: ANT-2026-QJLPLEJR
+Add a standalone regression test that installs a module over a stale
+disabled file and over disabled modules in the read-only and in the
+writable store. It fails without this fix.
+
+Fixes: d4048fa52268 ("libsemanage: get/set module info and enabled status")
+Reference: ANT-2026-4PE9KW46
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsemanage/src/database.c                    |   7 +-
+ libsemanage/src/direct_api.c                  |  48 +++---
  libsemanage/tests/.gitignore                  |   1 +
  libsemanage/tests/Makefile                    |   7 +-
- .../tests/regression/test_read_lock_release.c | 151 ++++++++++++++++++
- 4 files changed, 164 insertions(+), 2 deletions(-)
- create mode 100644 libsemanage/tests/regression/test_read_lock_release.c
+ .../regression/test_install_stale_disabled.c  | 146 ++++++++++++++++++
+ 4 files changed, 180 insertions(+), 22 deletions(-)
+ create mode 100644 libsemanage/tests/regression/test_install_stale_disabled.c
 
-diff --git a/libsemanage/src/database.c b/libsemanage/src/database.c
-index e50088b37f5e..74351dfb289a 100644
---- a/libsemanage/src/database.c
-+++ b/libsemanage/src/database.c
-@@ -32,10 +32,15 @@ static int enter_ro(semanage_handle_t *handle, dbase_config_t *dconfig)
+diff --git a/libsemanage/src/direct_api.c b/libsemanage/src/direct_api.c
+index 18ff7d0afa9c..5bda2f05e56e 100644
+--- a/libsemanage/src/direct_api.c
++++ b/libsemanage/src/direct_api.c
+@@ -2650,6 +2650,33 @@ semanage_direct_set_module_info(semanage_handle_t *sh,
+ 
+ 	sh->modules_modified = 1;
+ 
++	ret = semanage_module_key_set_name(sh, &modkey, modinfo->name);
++	if (ret != 0) {
++		status = -1;
++		goto cleanup;
++	}
++
++	if (modinfo->enabled == -1) {
++		/* default to enabled */
++		enabled = 1;
++
++		/*
++		 * Check if a module is already installed. This must be done
++		 * before the module is written below: afterwards the lookup
++		 * always finds the module being installed, which would then
++		 * inherit a stale disabled file left behind by a module that
++		 * no longer exists in any store.
++		 */
++		ret = semanage_module_get_module_info(sh, &modkey,
++						      &modinfo_tmp);
++		if (ret == 0) {
++			/* set enabled status to current one */
++			enabled = modinfo_tmp->enabled;
++		}
++	} else {
++		enabled = modinfo->enabled;
++	}
++
+ 	/* check for modules path, create if missing */
+ 	path = semanage_path(SEMANAGE_TMP, SEMANAGE_MODULES);
+ 
+@@ -2712,27 +2739,6 @@ semanage_direct_set_module_info(semanage_handle_t *sh,
+ 		goto cleanup;
  	}
  
- 	if (dconfig->dtable->cache(handle, dconfig->dbase) < 0)
--		goto err;
-+		goto err_unlock;
- 
- 	return STATUS_SUCCESS;
- 
-+err_unlock:
-+	/* callers skip exit_ro() when entering the section fails */
-+	if (!handle->is_in_transaction &&
-+	    handle->conf->store_type == SEMANAGE_CON_DIRECT)
-+		semanage_release_active_lock(handle);
- err:
- 	ERR(handle, "could not enter read-only section");
- 	return STATUS_ERR;
+-	ret = semanage_module_key_set_name(sh, &modkey, modinfo->name);
+-	if (ret != 0) {
+-		status = -1;
+-		goto cleanup;
+-	}
+-
+-	if (modinfo->enabled == -1) {
+-		/* default to enabled */
+-		enabled = 1;
+-
+-		/* check if a module is already installed */
+-		ret = semanage_module_get_module_info(sh, &modkey,
+-						      &modinfo_tmp);
+-		if (ret == 0) {
+-			/* set enabled status to current one */
+-			enabled = modinfo_tmp->enabled;
+-		}
+-	} else {
+-		enabled = modinfo->enabled;
+-	}
+-
+ 	ret = semanage_module_set_enabled(sh, &modkey, enabled);
+ 	if (ret != 0) {
+ 		status = -1;
 diff --git a/libsemanage/tests/.gitignore b/libsemanage/tests/.gitignore
-index 18c12ad053d2..af2b90c2729b 100644
+index af2b90c2729b..c3b06b671ac7 100644
 --- a/libsemanage/tests/.gitignore
 +++ b/libsemanage/tests/.gitignore
-@@ -4,3 +4,4 @@ test-genhomedircon-parent
+@@ -1,6 +1,7 @@
+ libsemanage-tests
+ *.policy
+ test-genhomedircon-parent
++test-install-stale-disabled
  /test-config-empty
  test-ro-store-policydb
  /test-ro-store-self
-+test-read-lock-release
 diff --git a/libsemanage/tests/Makefile b/libsemanage/tests/Makefile
-index 12842ecbaf80..2cb3abce9b6a 100644
+index 2cb3abce9b6a..000510907d92 100644
 --- a/libsemanage/tests/Makefile
 +++ b/libsemanage/tests/Makefile
-@@ -24,13 +24,15 @@ clean distclean:
- 	rm -rf $(OBJECTS) $(POLICIES) $(EXECUTABLE) test-config-empty
+@@ -25,14 +25,16 @@ clean distclean:
  	rm -f test-genhomedircon-parent test-ro-store-policydb
  	rm -f test-ro-store-self
-+	rm -f test-read-lock-release
+ 	rm -f test-read-lock-release
++	rm -f test-install-stale-disabled
  
--test: all test-genhomedircon-parent test-ro-store-policydb
-+test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-release
+-test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-release
++test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-release test-install-stale-disabled
  	./$(EXECUTABLE)
  	./test-config-empty
  	./test-genhomedircon-parent
  	./test-ro-store-policydb
  	./test-ro-store-self
-+	./test-read-lock-release
+ 	./test-read-lock-release
++	./test-install-stale-disabled
  
  test-config-empty: regression/test_config_empty.c ../src/libsemanage.a
  	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=strdup $(LDLIBS)
-@@ -38,6 +40,9 @@ test-config-empty: regression/test_config_empty.c ../src/libsemanage.a
- test-ro-store-self: regression/test_ro_store_self.c ../src/libsemanage.a
- 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+@@ -51,6 +53,9 @@ test-genhomedircon-parent: regression/test_genhomedircon_parent.c ../src/genhome
+ test-ro-store-policydb: regression/test_ro_store_policydb.c ../src/libsemanage.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
  
-+test-read-lock-release: regression/test_read_lock_release.c ../src/libsemanage.a
++test-install-stale-disabled: regression/test_install_stale_disabled.c ../src/libsemanage.a
 +	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
 +
- PARENT_WRAPS = semanage_findval sepol_context_check getpwent setpwent endpwent fopen stat semanage_fcontext_iterate asprintf
- COMMA := ,
- test-genhomedircon-parent: regression/test_genhomedircon_parent.c ../src/genhomedircon.c ../src/path_subs.c ../src/libsemanage.a
-diff --git a/libsemanage/tests/regression/test_read_lock_release.c b/libsemanage/tests/regression/test_read_lock_release.c
+ # Requires SWIG, Python development headers and the built shared library.
+ PYTHON ?= python3
+ .PHONY: test-python-module-buffer
+diff --git a/libsemanage/tests/regression/test_install_stale_disabled.c b/libsemanage/tests/regression/test_install_stale_disabled.c
 new file mode 100644
-index 000000000000..38d1ea4fb567
+index 000000000000..c449a494b529
 --- /dev/null
-+++ b/libsemanage/tests/regression/test_read_lock_release.c
-@@ -0,0 +1,151 @@
++++ b/libsemanage/tests/regression/test_install_stale_disabled.c
+@@ -0,0 +1,146 @@
 +/* SPDX-License-Identifier: CC0-1.0 */
++#ifndef _GNU_SOURCE
 +#define _GNU_SOURCE
++#endif
 +#undef NDEBUG
 +#include <assert.h>
-+#include <errno.h>
-+#include <fcntl.h>
 +#include <ftw.h>
++#include <limits.h>
 +#include <stdio.h>
 +#include <stdlib.h>
-+#include <sys/file.h>
++#include <string.h>
++#include <sys/stat.h>
 +#include <unistd.h>
 +#include <semanage/semanage.h>
 +
-+#define STORE "lab"
-+#define STORE_DIR "/var/lib/selinux/" STORE
-+#define READ_LOCK STORE_DIR "/semanage.read.LOCK"
-+#define PORTS_LOCAL STORE_DIR "/active/ports.local"
-+#define GOOD_PORT "portcon tcp 8080 system_u:object_r:http_port_t:s0\n"
-+#define BAD_PORT "portcon tcp eighty system_u:object_r:http_port_t:s0\n"
++#define STORE "/store/targeted/active/modules"
++#define RO_STORE "/vendor/targeted/active/modules"
++#define MODULE_NAME "payroll"
 +
-+static char root[] = "/tmp/semanage-read-lock-XXXXXX";
-+static char path[128];
++static char root[] = "/tmp/semanage-stale-disabled-XXXXXX";
++static char cil[] = "(type payroll_t)\n";
 +
-+static void quiet(void *arg, semanage_handle_t *sh, const char *fmt, ...)
++static int remove_entry(const char *path, const struct stat *sb, int flag,
++			struct FTW *ftw)
++{
++	(void)sb;
++	(void)flag;
++	(void)ftw;
++	return remove(path);
++}
++
++static void remove_tree(const char *relative)
++{
++	char path[PATH_MAX];
++	struct stat sb;
++
++	snprintf(path, sizeof(path), "%s%s", root, relative);
++	if (lstat(path, &sb) == 0)
++		assert(nftw(path, remove_entry, 16, FTW_DEPTH | FTW_PHYS) == 0);
++}
++
++/* Create @relative below the test root, with every missing parent. */
++static void write_file(const char *relative, const char *text)
++{
++	char path[PATH_MAX];
++	FILE *fp;
++	char *p;
++
++	snprintf(path, sizeof(path), "%s%s", root, relative);
++	for (p = path + strlen(root) + 1; (p = strchr(p, '/')); p++) {
++		*p = '\0';
++		assert(mkdir(path, 0700) == 0 || access(path, F_OK) == 0);
++		*p = '/';
++	}
++	fp = fopen(path, "w");
++	assert(fp);
++	assert(fputs(text, fp) >= 0);
++	assert(fclose(fp) == 0);
++}
++
++static void ignore_messages(void *arg, semanage_handle_t *sh, const char *fmt,
++			    ...)
 +{
 +	(void)arg;
 +	(void)sh;
 +	(void)fmt;
 +}
 +
-+static const char *in_root(const char *name)
-+{
-+	int len = snprintf(path, sizeof(path), "%s%s", root, name);
-+	assert(len > 0 && (size_t)len < sizeof(path));
-+	return path;
-+}
-+
-+static void write_file(const char *name, const char *text)
-+{
-+	FILE *fp = fopen(in_root(name), "w");
-+	assert(fp);
-+	assert(fputs(text, fp) >= 0);
-+	assert(fclose(fp) == 0);
-+}
-+
-+static int remove_entry(const char *name, const struct stat *sb, int type,
-+			struct FTW *ftw)
-+{
-+	(void)sb;
-+	(void)type;
-+	(void)ftw;
-+	return remove(name);
-+}
-+
 +/*
-+ * flock() locks belong to the open file description, so a second open of
-+ * the lock file conflicts with a descriptor that the library left locked.
++ * Install MODULE_NAME with the default enabled status at @priority on
++ * top of the stores as they are on disk and return the status it ends
++ * up with in the transaction, which is then dropped.
 + */
-+static int read_lock_is_free(void)
++static int install_default(uint16_t priority)
 +{
-+	int fd = open(in_root(READ_LOCK), O_RDONLY | O_CLOEXEC);
-+	assert(fd >= 0);
-+	int rc = flock(fd, LOCK_EX | LOCK_NB);
-+	assert(rc == 0 || errno == EWOULDBLOCK);
-+	assert(close(fd) == 0);
-+	return rc == 0;
-+}
++	semanage_module_key_t *modkey = NULL;
++	semanage_handle_t *sh;
++	int enabled = -1;
 +
-+static semanage_handle_t *create_handle(void)
-+{
-+	semanage_handle_t *sh =
-+		semanage_handle_create_with_path(in_root("/semanage.conf"));
++	sh = semanage_handle_create();
 +	assert(sh);
-+	semanage_msg_set_callback(sh, quiet, NULL);
-+	semanage_select_store(sh, STORE, SEMANAGE_CON_DIRECT);
++	semanage_msg_set_callback(sh, ignore_messages, NULL);
 +	semanage_set_create_store(sh, 1);
-+	return sh;
-+}
++	semanage_set_reload(sh, 0);
++	semanage_set_store_root(sh, "/store");
++	semanage_select_store(sh, "targeted", SEMANAGE_CON_DIRECT);
++	assert(semanage_connect(sh) >= 0);
++	assert(semanage_begin_transaction(sh) >= 0);
 +
-+static semanage_handle_t *connect_handle(const char *ports)
-+{
-+	semanage_handle_t *sh = create_handle();
-+	assert(semanage_connect(sh) == 0);
-+	write_file(PORTS_LOCAL, ports);
-+	return sh;
-+}
++	assert(semanage_set_default_priority(sh, priority) == 0);
++	assert(semanage_module_install(sh, cil, strlen(cil), MODULE_NAME,
++				       "cil") == 0);
 +
-+static void close_handle(semanage_handle_t *sh)
-+{
-+	assert(semanage_disconnect(sh) == 0);
++	assert(semanage_module_key_create(sh, &modkey) == 0);
++	assert(semanage_module_key_set_name(sh, modkey, MODULE_NAME) == 0);
++	assert(semanage_module_get_enabled(sh, modkey, &enabled) == 0);
++	assert(semanage_module_key_destroy(sh, modkey) == 0);
++	free(modkey);
++
++	assert(semanage_disconnect(sh) >= 0);
 +	semanage_handle_destroy(sh);
-+}
 +
-+static int count_ports(semanage_handle_t *sh)
-+{
-+	semanage_port_t **ports = NULL;
-+	unsigned int count = 0;
-+	if (semanage_port_list_local(sh, &ports, &count) < 0)
-+		return -1;
-+	for (unsigned int i = 0; i < count; i++)
-+		semanage_port_free(ports[i]);
-+	free(ports);
-+	return count;
++	remove_tree("/store");
++	remove_tree("/vendor");
++	return enabled;
 +}
 +
 +int main(void)
 +{
-+	semanage_handle_t *sh;
-+	unsigned cases = 0;
-+
 +	assert(mkdtemp(root));
-+	write_file("/semanage.conf", "");
-+	semanage_set_root(root);
++	write_file("/etc/selinux/semanage.conf", "ro-store-root = /vendor\n");
++	assert(semanage_set_root(root) == 0);
 +
-+	/* A handle that was never connected has no lock to release. */
-+	int stdin_open = fcntl(STDIN_FILENO, F_GETFD) >= 0;
-+	sh = create_handle();
-+	assert(count_ports(sh) < 0);
-+	assert((fcntl(STDIN_FILENO, F_GETFD) >= 0) == stdin_open);
-+	semanage_handle_destroy(sh);
-+	cases++;
++	/* No module of that name anywhere: installed enabled. */
++	assert(install_default(400) == 1);
 +
-+	/* A query that succeeds releases the read lock. */
-+	sh = connect_handle(GOOD_PORT);
-+	assert(count_ports(sh) == 1);
-+	assert(read_lock_is_free());
-+	close_handle(sh);
-+	assert(read_lock_is_free());
-+	cases++;
++	/*
++	 * A read-only store module was disabled and the read-only store
++	 * has since dropped it. Only the disabled file is left in the
++	 * writable store, and it must not disable a newly installed module.
++	 */
++	write_file(STORE "/disabled/" MODULE_NAME, "");
++	assert(install_default(400) == 1);
 +
-+	/* So does a query that fails to load its database. */
-+	sh = connect_handle(BAD_PORT);
-+	assert(count_ports(sh) < 0);
-+	assert(read_lock_is_free());
-+	assert(count_ports(sh) < 0);
-+	assert(read_lock_is_free());
-+	close_handle(sh);
-+	assert(read_lock_is_free());
-+	cases++;
++	/* A disabled read-only store module is overridden: stays disabled. */
++	write_file(RO_STORE "/100/" MODULE_NAME "/cil", cil);
++	write_file(RO_STORE "/100/" MODULE_NAME "/lang_ext", "cil");
++	write_file(STORE "/disabled/" MODULE_NAME, "");
++	assert(install_default(400) == 0);
 +
-+	/* The closed handle does not block the next reader of the store. */
-+	sh = connect_handle(GOOD_PORT);
-+	assert(count_ports(sh) == 1);
-+	assert(read_lock_is_free());
-+	close_handle(sh);
-+	cases++;
++	/* A disabled writable store module is replaced: stays disabled. */
++	write_file(STORE "/400/" MODULE_NAME "/cil", cil);
++	write_file(STORE "/400/" MODULE_NAME "/lang_ext", "cil");
++	write_file(STORE "/disabled/" MODULE_NAME, "");
++	assert(install_default(400) == 0);
 +
-+	assert(nftw(root, remove_entry, 16, FTW_DEPTH | FTW_PHYS) == 0);
-+	printf("Read lock release: %u cases passed.\n", cases);
++	/* ... also when it is installed at another priority. */
++	write_file(STORE "/400/" MODULE_NAME "/cil", cil);
++	write_file(STORE "/400/" MODULE_NAME "/lang_ext", "cil");
++	write_file(STORE "/disabled/" MODULE_NAME, "");
++	assert(install_default(100) == 0);
++
++	remove_tree("");
++	printf("Stale disabled module files: 5 cases passed.\n");
 +	return 0;
 +}
 -- 
