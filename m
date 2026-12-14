@@ -1,101 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797270702;
-	b=bK3FGSaWjKMOxsPVKcdPz+okaO5+RuxkZymwUH5fr/SpRlGnZPyHi4NOns5rkP6mqd+6
-	 2qC9TLzI7f99b6eq5XrVuy071xYN2NcUCS1iHKyhkA60TkBnyxsEOs0/EwGWRYa+YjELE
-	 23cZG+DQc883XL7h6uyZ557XSRm8iTPnqpNCT19QzKyM5km0TtMVISl1NaVmsWlaug34t
-	 CSEdITp20K8WipLJJ5i8VHxXRA7HDhZoxiZOWwc6U3Izf3Xe6Eyp9+aCKXETxE4b4lBwz
-	 0KIJow7caDimJtAPPxP7lkU8n3mp8OdUxPlzS4W9m0hoydJ/bb8Czag3Z1wAKXoiYiA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797270702;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797271209;
+	b=GiPm72AbK8AerbigYbdlq8V27RuDyAhqRecCjQi22Yh/wLQZZJcoNhxT2puzC23NNVfV
+	 UkFUU0/7y7pYTVm2OyhGtoNx74zDymc2WPI/hbMbbSkJyPoXuU5PBkknNB7cYjlaGTwPC
+	 G4F1Jc2Wg6KTtw7W7Awb+Q3ZBE/M7S13VZPOW00xs8KLuEyhJi3Ri0CGv6x+Qvs5q2L6N
+	 wMonZ+yumNQdb3dvTViJXGe64GXncj3SWfsJ3bmIFm4/45S3os1rGiZJvNKQrt+PthIkA
+	 F3ZsC9DAKPTsp8RrnORWl1xx7Sd9ZL2mriXDLtb8U7NcoGmwDApHbnv59qxfw96HE0w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797271209;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=pv5HzQLYjIANTgqQOilTQKusgjKcWD6VfdzUxErx5iU=;
-	b=NVSCAJ+P6jv7puunokuk+sCj1ZHZzJgGkpN2FRhqTULppuNbiDZpJHT6cItYfiyoVh5y
-	 i7I+JpI1oIPoB4GWyNq4uEbm+SO7k9mNqU+QPbzLZY1+GSFrQaNI/fpgDc0+hYhp571zY
-	 PUdYR8TF6GEwP9XAag9FWUk8TSAMOf6qbY5EtuOhwkVORoU4lOBRTPX+dsNrDvME3Dfs3
-	 XEIfDsLpbfwBTn2Jx2f2IrMb1DiQWbDCnHkt3WgYNwwe1elCqeQTTRRhQuAQ9S0o/uJ5E
-	 ZxBTHm/IA3S7iijwwmzQegtonv8qbjLxCcFh95koxxLCBXqs0ofzS/NMLpeDDwgJTLw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=DZeubVKAVCA2voHDAYDLzhqk7x0+ivTiACzc3hu7A0g=;
+	b=5b48eER7DaRVwuXApW9uyjbu7jeYI39Ri9TZxgJ099ZBMioBTKhDabLXELOrfA5f6Nvo
+	 Ia1kuresG/FDlCj6rVHU+XMA5gbIdZw+aDckoJC1A+G327Y0o2RTdQsfPLBTzLeESGcbC
+	 iM61XdCatL3XaR4RgKBajpYpTdV3wpol2rWpeXMQX3ARYIHuBTLHwm8Hxt63lUir5Eo6D
+	 hiOrve4GRNa/lyH8xn51rkCxAshJOzNkt2agHLlR0Pu90DfKEvfAils+NSJKH8Mel7IJu
+	 cqf27tzuNCkGN+3dSFhHxs9StKCOYv99WvduQoSSES6/0/cBxKmPq4mzpuzropKTLMA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=itvhCgDw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OmhiNd46;
+	arc=none smtp.remote-ip=209.85.160.179
+Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BCAB606A31F
-	for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 17:51:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BCAB606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 914EE606A321
+	for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 18:00:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 914EE606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=itvhCgDw
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b7a47e4595so177237b3.0
-        for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 09:51:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797270696; cv=none;
-        d=google.com; s=arc-20260327;
-        b=XD1VCb5/913y26swn/tOtZsSgT+vZOcDD4BLy+YgNKqbKG02A9eyFKgJ0qBwZHa3VV
-         LsmXPJyzQQb+GTmE5TJNFlHr63H16Tr0Wu1SK3OuZvEjMURKg6HQY0+ZGJjIRX9I+NBi
-         Od3+zwWFlvb+fvh4qXG3ddZ11PjL2o/6BOZxn/x7aB2lnXx9iZZ4hyHdbKfhEhJiw6DQ
-         Twte4l94zXp9pNPwki2ghITr94eyDxa+0ZghmIlJR54QnqkA8MxwWw9uO4+jjJRGhLRd
-         PPEwZPRVseEHK8PF0vyMf6n+HxhEctf2/WIEMrifn/NB348L21pulNLHeN7a2fiYlryU
-         zlAA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=pv5HzQLYjIANTgqQOilTQKusgjKcWD6VfdzUxErx5iU=;
-        fh=RcyhkT9k9VItRxb93ZSRgx2TNVx4TSNFo9BUEOXiros=;
-        b=pcABlbP+ftuUMfFOWuUHv+HmWiGBJMQZgfe0XqS0nFf5CYgHxhXIERORahua1h8s5V
-         F3/iXubrul06PAGyUFuggc7Gc2F+wzDWBRik+Rm1fFbJxDztcmpDeZ9L3RqynYaLY9Qw
-         zoVDNpFoScazL9jKVohGSJyz1/ukUWItzCwKQ2R0JSe6DwmVcPpG81r+PpCP1qhgq0JH
-         y/QHCd8TsbcYGAlAgiz2UxJ+y2G/Ik6G8JYDt6Wm07UC12f6naSjDprMJ77PpetxbE5m
-         svMLARJReO7DqwoD7kpdfkfClwjeQw8da7HZwzl5Eyv6jwVLv1FaylU2ik5E37OroDB5
-         qAkw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OmhiNd46
+Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-5365f9a04c5so46262421cf.1
+        for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 10:00:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797270696; x=1797875496; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pv5HzQLYjIANTgqQOilTQKusgjKcWD6VfdzUxErx5iU=;
-        b=itvhCgDwO74A3sJozgRgJh47zaQ2s+VAjG8bWKMhWdeXVpezoJoMdAl6dQgvuq16bb
-         mKpKIuCQRGJ1mwvUt+wo3ObX94JZ2HkPfcy7/XOXHsp/Ypf5wTZIDJYmfY/m5wC600jC
-         G6UDWsV/1NahSqcjHNWQKGl3pVKCw5JxEll7BkzdZVE6Yyg6zZewJEJmV3VNKex+JN+t
-         EJ8vqQXuUuLFqo/izp2WeV0DVwh00HwQeWNepCljXKT5r4+E4AmgQ8ML/1xgmNczhDR/
-         crKb27Jr3aesBOT4xaQgO7saWjvk2OlU0WtVLDHXKkV3q+r0UpfX1me0yuMqHnCKbnzl
-         wkww==
+        d=gmail.com; s=20260707; t=1797271207; x=1797876007; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DZeubVKAVCA2voHDAYDLzhqk7x0+ivTiACzc3hu7A0g=;
+        b=OmhiNd46+OZWFKTlGZAYWUCjawVQy8WYE7nYcdBzise4evSRNpDzbEu4HGFppywJVy
+         w9Bq/OickNO2JKIwHDWUKclHjSMk9njVvOOLxYNdg69jCPzMjomiKhtKn9R4xxY+KtlT
+         kRPzVAqFCC01UpF//qlu+bOicRbUVoB0AWpGrNwuLdYWlbcWw8STYrKNVHsyNMFf869x
+         vBIh1agpdKslgugFBd/eyl02Q+v037VixjkGUBnAw/+gRgBA9uPhYX29XvQSR90DP1c8
+         h7W4E1chQ1G2rZ5lr1KXFmzf4Wk//cBb1aPy4Ol9IQZmusJffE5b6QmVnSaHKUZ3rejL
+         WR+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797270696; x=1797875496;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pv5HzQLYjIANTgqQOilTQKusgjKcWD6VfdzUxErx5iU=;
-        b=oG+0FI8IMU4LqKBTMPH0KIoDr6atqAU1d1b6ebKT3zULuehSllzp2bXHjLjCs205nL
-         Vb23eZ2VG5+sNVYXrEd20eygrReQgJbXBaJ3mDXeayLYeT8yYBAzK74AG9Pdq7N+GuEq
-         OCf8w84RC0C07pI3dCAhM4oK2NuH5A76LJzgXqnxVQIlwnpaY/AgnJVMuiVlLbRdwqf3
-         BD1e/Idehix79KrsFEI63GRf6b7qNlJO3FBfmeaHW7tjLDwHILm3+2ZXBdTZqZZ90fIV
-         8v/KpSto2Q9sfUfN29SvEn/gUIIcWMCLBCZ9G6qmEemMg3pqpDp1U8Npjw1EaIAEQ6YH
-         SNfg==
-X-Gm-Message-State: AB4q+uEHt3PANeR0NCNHB1cN5FIhzJZYnvtBQ/dzkRdrYsTx4w/+GJWX
-	k+6qX+fqzST2pXYkO0SwaFrpTSPtwysv4REBvfIQinKOVetHL266RvR4y7CBaI1qIJ4KFf/GAsp
-	0nfvY2AzdlhMjkFw9f/lEu+fwBFycnJs=
-X-Gm-Gg: AZFdTZfkB+Iqx70u5zUxdhlnlg6KTQMYu0vx+3lZGCrdOBCp4f3ImCpHHzpA4YgMEJK
-	uN0DTrprv+OmIK1nfo2NVmOrOJuG+dk9B1n+SUUzQTD3VaNlJJ6cEuTJ4eivKqnPJOQIxv99uqv
-	UIZKW/4HbPmhyg1NPAANzcat1bhqlqHDFaVpaOXenfiK7NV44QwllC5VcGx6s4IbLfMyeitFXGM
-	gQWOJAiqj7DBVbzJA+6ApxAnAqKc14ut3vbQF1/Aj6GSYo9X6mBAQcS5UwO4GV428E9Ewp+BTsi
-	cw1fqaHIOuIAWy4B51/N7hq1QNRDgMMdBQynEaYvGgARqrBQyKZ2M+4mtXN6X9LFq0FkX5XWlHr
-	Qp/EsX342evKWAeNVhz3YQPjxnlcAmn0LKaVc/yJUqhKAMjbeab1J5cs8q9daM+fpDGgJU37++o
-	3yekTTrneUyxprKhp0VLrnYcIsV85KokV/GiPvRR6+iSnN87q/Z8a37cyTY0cxbE237Wn1JuaKc
-	e34nrFMZQ==
-X-Received: by 2002:a05:690c:a202:10b0:87e:645c:182b with SMTP id
- 00721157ae682-8b7a0b0d685mr2398487b3.26.1797270696044; Mon, 14 Dec 2026
- 09:51:36 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797271207; x=1797876007;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DZeubVKAVCA2voHDAYDLzhqk7x0+ivTiACzc3hu7A0g=;
+        b=nJvvsWPwY2f61LhN/u8z90U5m6mrjP7SR+4ilivbRI1hFaaUMzZ5ofRdLGjaTkrT65
+         5pyfJGuU9lGBNZV/iUyD7tYyyQmeCI/NuVtw5NcVW790iqg3an0bVPJ9BiC57fM6OtMl
+         KTXIfEspUmXYN/0lRU3G3iX5GesLFsf18p+DkN+k5nchY28W/TKXy57bGiT/5CTYd92h
+         aQo9z5UXQ+SmUQKxsau5NLsZWOacaiWjdqR0AGY6HVc8pNSqnSEQTe7ZiJUkdFMM0qWl
+         EAy9MqXM3WJfrZcoLQAHEZcifBi7Qhy11RFoY32qkTsvElwR/dlWq+H4KPubO+RrAqpJ
+         EGtA==
+X-Gm-Message-State: APuU4Z+Umw6OJBRtYNI4FL1sBPIi80XzGujVT3kUVzgKNbljFBSac85N
+	9q5RkBXNdopMCDkSwAEuW8+PQ0xOU8yitks8dwN5Az5rJD49nwCuq+UlY3bUmON3
+X-Gm-Gg: AZFdTZeyp3UpHJPTSCf7EI8yyoWojjOAy6SB75QJjUqTOLpfSjwxGFtEsNr+MwKwfUR
+	zMaLoxLFueTW36sRLAQyDqcYcZQ+Lkm0zvtnkTTqVl52OtM/YlVrcdySvr0ffp6gLxjfshHIrn/
+	UNsPDi773C5xg+nxxnprV69VCyJxfIwhJ3y09Mc41+9OcGDL2kCi/iKviLzKzjDiyK/GgOPUknD
+	ReMy9fEFQCZLRzGWl2VJu7Q6qufjePcLxnUgkO2rbbD/Zo+nf6taiUYbVC5XML9wY/AKhXKvi7n
+	KgRsIXqfwI/i/FFh3gwP06eeJFKGHnexUJldHqA+6WpRAuHIsGAA+Uu94ZEjAQpu1QXYsElWq6D
+	LAjHmrFyRtgXj2wjcx9fuNasjddWQ6Qh2RWg0XrBTgjsLSxnbR8k3gsPkmFBoeBIYQM+i9Rlcps
+	4U1JVKEho+/i+yhvUrhSlyqKo00CovBezFMHtrW95YIQhfnxFF/owcgXPCX/VdVVzNVWWyWkLvG
+	376T2r8mEEgjYjDJOtcLbkbZUJ0x79fvL6e5a2O3DAr90GhdCFsvra+9KSvR68LGLHFphY5L1hQ
+	Zv/aM/0xME5L2D6JOhK9AZSCSboAxNPKIo/tnOKNWDnLbox4z5OJKLULakMXEpyNCro/sEtuAsL
+	Pmk/irz/youD9Demc9+ODqCWWgXTHk79+0FPv1XmrcjQ04ZhjMiw9TsnUPNJMErfTAA+ca1wgUE
+	q4sR4tZ12jre0cfujMA0UbGxpV7PwaGOfuVwXN/jLf3zHpGC1teSyjBTmApuEftgBWOKZaAtpO1
+	smdaI7TR/rgZwrqvw==
+X-Received: by 2002:ac8:5dc9:0:b0:535:a5f8:a5c7 with SMTP id d75a77b69052e-55eab5e2b19mr133056741cf.71.1797271207218;
+        Mon, 14 Dec 2026 10:00:07 -0800 (PST)
+Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55f2fd2a202sm46883401cf.7.2026.12.14.10.00.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 10:00:06 -0800 (PST)
+From: Stephen Smalley <stephen.smalley.work@gmail.com>
+To: selinux@vger.kernel.org
+Cc: plautrba@redhat.com,
+	omosnacek@gmail.com,
+	jason@perfinion.com,
+	jwcart2@gmail.com,
+	cathy.hu@suse.com,
+	w.paszajew@gmail.com,
+	Stephen Smalley <stephen.smalley.work@gmail.com>
+Subject: [PATCH] libselinux: tests: pass CPPFLAGS to every test build
+Date: Mon, 14 Dec 2026 12:59:51 -0500
+Message-ID: <20261214175951.190153-1-stephen.smalley.work@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -105,38 +100,124 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <179726285193.1837000.7501490325389337581@gmail.com>
-In-Reply-To: <179726285193.1837000.7501490325389337581@gmail.com>
-From: Stephen Smalley <stephen.smalley.work@gmail.com>
-Date: Mon, 14 Dec 2026 12:51:25 -0500
-X-Gm-Features: Aa3M54oNnOUEaTXi1ndCJGy2gIOUMxub3KfsgSYcWrggFSRCvUP-EI8SBM9fopg
-Message-ID: <CAEjxPJ4SaiiwfDZfnd-oieFTD6vnnp2ty0rUn=tELHhD7x1CZQ@mail.gmail.com>
-Subject: Re: [PATCH] libselinux: wrap glibc IEEE128 asprintf and time64 fstat
- redirects in tests
-To: Viktor Pashaiev <w.paszajew@gmail.com>
-Cc: selinux@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 10:42=E2=80=AFAM Viktor Pashaiev <w.paszajew@gmail.=
-com> wrote:
->
-> On ppc64el (-mabi=3Dieeelongdouble), glibc redirects asprintf/__asprintf_=
-chk
-> to __asprintfieee128/__asprintf_chkieee128, bypassing test-label-init-oom=
-.
-> On 32-bit targets with _TIME_BITS=3D64 (e.g. armhf), glibc redirects
-> fstat/fstat64 to __fstat64_time64, bypassing test-restorecon-errno and
-> test-restorecon-xdev.
->
-> Wrap those redirected symbols in tests/Makefile and the corresponding
-> tests, and call __real___fstat64_time64 in test_restorecon_xdev.c when
-> time64 redirects are active. Verified on amd64, arm64, armhf, ppc64el,
-> and s390x.
->
-> Signed-off-by: Viktor Pashaiev <w.paszajew@gmail.com>
+Eleven rules in tests/Makefile compile with $(CC) $(CFLAGS) and leave
+out $(CPPFLAGS), while src/ is built with it. A build that sets
+-D_TIME_BITS=64 in CPPFLAGS, as dpkg-buildflags does for abi=+time64 on
+32-bit targets, therefore builds libselinux.a with the time64 redirects
+and these tests without them.
 
-I had to run make format on top to fix up formatting issues but can
-fix it on merge.
+Since "libselinux: wrap glibc IEEE128 asprintf and time64 fstat
+redirects in tests", --wrap=__fstat64_time64 is always passed for
+test-restorecon-xdev and test-restorecon-errno, but the wrapper is only
+compiled when the test itself sees the redirects. In such a build the
+link fails with an undefined reference to __wrap___fstat64_time64.
 
-Acked-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+Pass $(CPPFLAGS) in those rules, as the later rules in the file already
+do, and add a comment on the time64 condition in the two tests.
+
+Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+---
+ libselinux/tests/Makefile                | 24 ++++++++++++------------
+ libselinux/tests/test_restorecon_errno.c |  6 ++++++
+ libselinux/tests/test_restorecon_xdev.c  |  6 ++++++
+ 3 files changed, 24 insertions(+), 12 deletions(-)
+
+diff --git a/libselinux/tests/Makefile b/libselinux/tests/Makefile
+index 467b80a673e5..73651118bc84 100644
+--- a/libselinux/tests/Makefile
++++ b/libselinux/tests/Makefile
+@@ -10,15 +10,15 @@ ERROR_WRAPS = getfilecon_raw setfilecon_raw lgetfilecon_raw lsetfilecon_raw
+ ERRNO_WRAPS = $(ERROR_WRAPS) close closedir fdopendir readdir readdir64 fstatfs fstatfs64 openat openat64 fstat fstat64 __fstat64_time64 reallocarray
+ 
+ test-restorecon-digest: test_restorecon_digest.c ../src/libselinux.a
+-	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(WRAPS)) $(PCRE_LDLIBS) -ldl -pthread
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(WRAPS)) $(PCRE_LDLIBS) -ldl -pthread
+ 
+ COMMA := ,
+ 
+ test-restorecon-errors: test_restorecon_errors.c ../src/libselinux.a
+-	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(ERROR_WRAPS)) $(PCRE_LDLIBS) -ldl -pthread
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(ERROR_WRAPS)) $(PCRE_LDLIBS) -ldl -pthread
+ 
+ test-restorecon-errno: test_restorecon_errno.c ../src/libselinux.a
+-	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(ERRNO_WRAPS)) $(PCRE_LDLIBS) -ldl -pthread
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(ERRNO_WRAPS)) $(PCRE_LDLIBS) -ldl -pthread
+ 
+ .PHONY: test clean
+ test: test-context-level
+@@ -66,27 +66,27 @@ clean:
+ 	rm -f test-avc-stale-locks
+ 
+ test-restorecon-exclude: test_restorecon_exclude.c ../src/libselinux.a
+-	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(EXCLUDE_WRAPS)) $(PCRE_LDLIBS) -ldl -pthread
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(EXCLUDE_WRAPS)) $(PCRE_LDLIBS) -ldl -pthread
+ test-restorecon-xdev: test_restorecon_xdev.c ../src/libselinux.a
+-	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(XDEV_WRAPS)) $(PCRE_LDLIBS) -ldl -pthread
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(XDEV_WRAPS)) $(PCRE_LDLIBS) -ldl -pthread
+ test-label-init-oom: test_label_init_oom.c ../src/libselinux.a
+-	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(INIT_OOM_WRAPS)) $(PCRE_LDLIBS) -ldl -pthread
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(INIT_OOM_WRAPS)) $(PCRE_LDLIBS) -ldl -pthread
+ test-label-merge: test_label_merge.c ../src/libselinux.a
+-	$(CC) $(CFLAGS) -I../src -DUSE_PCRE2 -DPCRE2_CODE_UNIT_WIDTH=8 $(LDFLAGS) -o $@ $^ -Wl,--wrap=reallocarray $(PCRE_LDLIBS) -ldl -pthread
++	$(CC) $(CPPFLAGS) $(CFLAGS) -I../src -DUSE_PCRE2 -DPCRE2_CODE_UNIT_WIDTH=8 $(LDFLAGS) -o $@ $^ -Wl,--wrap=reallocarray $(PCRE_LDLIBS) -ldl -pthread
+ 
+ test-substitution-hash: test_substitution_hash.c ../src/libselinux.a
+-	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(PCRE_LDLIBS) -pthread
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(PCRE_LDLIBS) -pthread
+ test-substitution-restorecon: test_substitution_restorecon.c ../src/libselinux.a
+-	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=getfilecon_raw,--wrap=setfilecon_raw,--wrap=getxattr,--wrap=fsetxattr,--wrap=fstatfs,--wrap=fstatfs64 $(PCRE_LDLIBS) -pthread
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=getfilecon_raw,--wrap=setfilecon_raw,--wrap=getxattr,--wrap=fsetxattr,--wrap=fstatfs,--wrap=fstatfs64 $(PCRE_LDLIBS) -pthread
+ 
+ test-readable-fallback: test_readable_fallback.c ../src/selinux_config.c ../src/libselinux.a
+-	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ test_readable_fallback.c ../src/libselinux.a $(PCRE_LDLIBS) -pthread
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ test_readable_fallback.c ../src/libselinux.a $(PCRE_LDLIBS) -pthread
+ 
+ test-digest-inputs: test_digest_inputs.c ../src/libselinux.a
+-	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=realloc,--wrap=strdup $(PCRE_LDLIBS) -pthread
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=realloc,--wrap=strdup $(PCRE_LDLIBS) -pthread
+ 
+ test-load-policy-version: test_load_policy_version.c ../src/libselinux.a ../../libsepol/src/libsepol.a
+-	$(CC) $(CFLAGS) $(CPPFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=security_policyvers,--wrap=write,--wrap=sepol_policydb_to_image,--wrap=selinux_policy_roots,--wrap=selinux_binary_policy_path $(PCRE_LDLIBS) -ldl -pthread
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(CPPFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=security_policyvers,--wrap=write,--wrap=sepol_policydb_to_image,--wrap=selinux_policy_roots,--wrap=selinux_binary_policy_path $(PCRE_LDLIBS) -ldl -pthread
+ 
+ test-auxiliary-duplicates: test_auxiliary_duplicates.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(PCRE_LDLIBS) -ldl -pthread
+diff --git a/libselinux/tests/test_restorecon_errno.c b/libselinux/tests/test_restorecon_errno.c
+index 368f853610cc..3264709eb8ac 100644
+--- a/libselinux/tests/test_restorecon_errno.c
++++ b/libselinux/tests/test_restorecon_errno.c
+@@ -117,6 +117,12 @@ WRAP_STATFS(fstatfs64, struct statfs64)
+ 	}
+ WRAP_STAT(fstat, struct stat)
+ WRAP_STAT(fstat64, struct stat64)
++/*
++ * With a 64-bit time_t on a 32-bit target, glibc redirects fstat() and
++ * fstat64() to __fstat64_time64(). The second test is for glibc versions
++ * that do not define __USE_TIME64_REDIRECTS. This must agree with how
++ * libselinux was built, so the Makefile passes CPPFLAGS to both.
++ */
+ #if defined(__USE_TIME64_REDIRECTS) || \
+     (defined(__USE_TIME_BITS64) && defined(__TIMESIZE) && __TIMESIZE == 32)
+ WRAP_STAT(__fstat64_time64, struct stat)
+diff --git a/libselinux/tests/test_restorecon_xdev.c b/libselinux/tests/test_restorecon_xdev.c
+index 62eff1870028..edfe234e148d 100644
+--- a/libselinux/tests/test_restorecon_xdev.c
++++ b/libselinux/tests/test_restorecon_xdev.c
+@@ -33,6 +33,12 @@ static unsigned int read_attempts, target_labels, other_labels;
+ 	}
+ WRAP_STAT(fstat, stat)
+ WRAP_STAT(fstat64, stat64)
++/*
++ * With a 64-bit time_t on a 32-bit target, glibc redirects fstat() and
++ * fstat64() to __fstat64_time64(). The second test is for glibc versions
++ * that do not define __USE_TIME64_REDIRECTS. This must agree with how
++ * libselinux was built, so the Makefile passes CPPFLAGS to both.
++ */
+ #if defined(__USE_TIME64_REDIRECTS) || \
+     (defined(__USE_TIME_BITS64) && defined(__TIMESIZE) && __TIMESIZE == 32)
+ WRAP_STAT(__fstat64_time64, stat)
+-- 
+2.56.1
+
