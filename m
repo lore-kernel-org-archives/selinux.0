@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797275869;
-	b=SaNEN49eUgDnkHOEkLsmLtd9Op3+7KLuyzNSIk7DqGMHmtB9W0E6VeJ8BCvsAfK2vz0B
-	 cHZBXgeFdEBpSsfkQ95xz+tpYXkWHkntRh5icKtwPjo/BDuenzf/EJh+so9iuLpSPuBRF
-	 Tv1957gsLtNaUyvh3WJ5o83YccFa2KPlHfBNZ0GFaPAvJGFlmeP8npyrhxZjaO84bdDCx
-	 TalTLVwKLJXA6AC7Ium5cev6q4yMhdLMBaU+9zHuseRlGtyqPhfqnkCCAgTfN9yw6FuM9
-	 nNIM2dv+0kLBAcaBXlzaLQTaCJlQc4GsuJDWtDnfjcmwT/ej+fxpstyCg5zkTTTRRDQ==
+	b=oXMZ+ytbPB/KKsSDieMlGGl9pEu2rmTBKL5CWnKJ20Bq2JAxwBoZthnKpAl4NrjBmeDF
+	 lH7eSoG0ZVX8xlMupxl152BNPm1TQIGxe3e50b3rVa8oUxThJ0qpxSw06u3P52aj+O1Tm
+	 0VneFRB7xvoZaAS2D4B5TPKUnKd79RT9fabDhOi9LqhZcGpoWLly7tkVMPaWEIwXt3wxH
+	 Y2r082TwOcKDSqLth7IfLRucqmxMgBOgbuetNCdAbfkNYnmqsHu4u6h5QAsHhYUIub/TI
+	 5HHCqW9T9CEkvWtHlaSl7hS6XGrr4g/MlV06U694TRXgOSjV3Qjq7+jOYYeYyJgFcMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797275869;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=V8OKyqSllBR58g1HtOjmhmwuvJLssQWeWwGqfr324/c=;
-	b=03lg9EKQkNuNEXidQRYn32hS6ZqNwL+zjjyXYGwFlGnN1A1gtzILuSXxopEvUB8NyXMk
-	 WEc/smXXdyCrPnobQWprrlJCG0NEUtMJrlRiCb5zhKMpvrCAc8qM5LqZXRsthNAW/JFDl
-	 +hU+3a9SHQUAbDMkfAYLiw5TazsuP3XbUNxeO8jXYrxPET7s7XYQy6kBvS8d/QhJXo1Xv
-	 eJfrxctpZ4/IZZrF6NgFeE00ftK2HEiQuzbvaTib6I8nXl4bGNgS+c6jVV1lIpPxbKZ0Z
-	 2o2tPjtL3IK7Optk8L+1mBIHNpY7w1/5aonECTW2ntjo1Lo1AuhL7+ka6RAmqtHh0DA==
+	bh=L/bH2jHcUX+E3IurOlLkMNyz3waEtJet5pb8+g48WTo=;
+	b=H141XBw4974rUAgPNX3co4Odj9UtmZF76+Oh96buu34LNpC5MAnASXsnkVu8xlRWYEMo
+	 R4CeoUvMfSsJzU99OmU0+1TGXr/9QO5gbhOgNRT79qkVkoM29jIk4lUSl1ALYz+0dZ/wi
+	 myIvdWHb1G1fqZMmabJX4hFV6YoGo2b67bH+yFHjnGQQIAvLc1wOP0utr3Zd/625Z9cys
+	 dZLWBNfQdQ+drE/31+RLWP6ADzoAOXmFWgSy5Ebzq2Wz+4w5nv2vFOo2dZ9lcihasYsx/
+	 ab/CpxZriLiKCYd+THi7cF89LflZJLCxBUI1q9rXy6aJL6QBnB0CNCnfhAAIikBcfOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j4vgtGM0;
-	arc=none smtp.remote-ip=209.85.160.176
-Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cT2AZP5T;
+	arc=none smtp.remote-ip=209.85.160.169
+Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F03AD606A322
-	for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 19:17:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F03AD606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88401606A31D
+	for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 19:17:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88401606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j4vgtGM0
-Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-537548b811aso24998271cf.3
-        for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 11:17:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cT2AZP5T
+Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-5602618c06aso12059971cf.0
+        for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 11:17:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797275868; x=1797880668; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=V8OKyqSllBR58g1HtOjmhmwuvJLssQWeWwGqfr324/c=;
-        b=j4vgtGM0aI2FK0c2unjEytbnLN7MW9rJyUoepRqE5HCO/TVBQhRYt6Ckj3e3qM79e4
-         EApi5yhiQYm7f0nAgwUJssdXYX3kPADPWG0Y6WKHCHnUAh/wP0+IgYUulnmteLlaU30z
-         KDsUpH+RsARx3nhAexwbIWz5ynndUaYJug8+CAK4uxQuUmpBVwv1SsHGm3riy35zodFH
-         TlLvCLFgEAhvDRG2rRYZxT+zGtfLPGg4AJjze20YzKmo2TtMXMgxjGqdq4h0GpK8SMTl
-         exDkHK+vZWOGtbLtADoryp4ZxqbDUBJBNkcwW2++gV4eGPhF7A5vv6uJlsdWALrh+i5R
-         4Gsg==
+        bh=L/bH2jHcUX+E3IurOlLkMNyz3waEtJet5pb8+g48WTo=;
+        b=cT2AZP5TOkqCFKI0pkxiXceR8vO5fou9PffN7lBNt2eUQMGCQPjpgWqGKs5qrQxObN
+         ZDAQ37xPPrgZvyiMfJWLFANcZ8Sch/wsv495kEEOgsEq/h6lwFTQ34Hti3DYCulgefIx
+         EpjlgsV7gMzB9NiPMiZHFbP7RcBbrD0wE/eWNh+bxvde/kbA5/lxSHNeWiOoxiwmGfT8
+         4M0tFM8w5BbS9b37rqRamcBtb2yeWyiH0UzJpNmoOmcDszN6XaCQMwWIb9EeEH0TB5lI
+         4gW5dQXEw1R3UkRlh98LE4jr+TKVcTiw/UEHHns0sCn4/VR54/j11KFX2uj9ncgGyPC3
+         SdRA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797275868; x=1797880668;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=V8OKyqSllBR58g1HtOjmhmwuvJLssQWeWwGqfr324/c=;
-        b=lGb5ieg/EnN2M4QgM73JyXnyrcmFmKeOQ/ifQsjheFALVBvfR54xoEbITUBdNkAEF3
-         gC7UYoDw+sW0kE5TBXzU3tbMQblDeIpV3AhChY9ubiLjeLScryg2fm/HU6W7RHz1//8H
-         ngbWc8LpXebi4vPOxdfu0CMIri/FFtEWAQ0twUvssmoicmK5OMd0e5NjbPVF5GXMPigc
-         1XEGXlUdufzFarhrXTD6ApsgzLtf6ecj+4XAMvSyUzwCrsf0z48uJ8jSv896qhdgTSlp
-         f2t9dFmbs3nLrrZ4KfUomK6HCjXqy1RvUyEjgz21iYV95Fbxd6DfcdWUIImP4yvZ2DVm
-         mv+w==
-X-Gm-Message-State: APuU4Z+63OWXxJ+P/992+cUwAg+OJShCg/LWCI8J4c4UfxUM2mk6LmTz
-	g7Qroj+OMuQXuhQlmce42TjEyd2fVhmlex64YmTWBqDfFxbNOqPYTPqLmmjF/g0h
-X-Gm-Gg: AZFdTZd+T1FCNzQuxuvPm6eM2Wote0dHbfF9Ul8BziD4trqlk0F8I9EL+bDyj8+bR80
-	/JqiFjLVOKvQd5N7plJ/9E0L32j0QPIRztYckUGSoqwbUZD8VnJgGQzYOrhNZaec3A7Z6BapIZd
-	StLfeU9zGzgKHx/p9g7lJF4G893FCA7dHpr/QKIhXBZf46QKTTTaIWR1nBWeiOQxJW6MnvwboVH
-	mrSddRzJ6QxAFd51a83LAI54nU60k9yv821mtgbvGUxXQKAcW8S2Noxe9bNVXQhthy9bIJ5mz70
-	e2jpXF+aO3669iCTGW9SEca8L3J9iDMgqwDO6lZ7VqZAcFvCgcyVFEy4X665eVO/Vxh12AIJrLJ
-	zutPDHnh0Q2Vk4w1HNixjzaitFZkw9+pQwNELl6p4b+sXfdmM+32LOIlvBsBZOf9e8IRho+OZTX
-	V8RFpzLMnDFm4QRYvqUUvv60cb78Ykgw+cFZV20lAYYw9kgUKQ/tCYU4zNsEjzqhecwvU/XJIAR
-	vucWf0FH/6+P7PBIGqfG9rDN38hG8my9o8+lkMHUnyF7WuoFiWyJz+s1NT4Z6UVVSLl6yju6Mb6
-	/jz2tPgK2YALkoQPjyXo0cApQs52UNppgVoEGX8npaZL9smy7/65ZMBNb/s34yauXUwzWDzLtDU
-	+cLF0UC6ZfrMrPNJGbAHIcxccpNsh0m6LrfZObWWu6W93JzjAXthhIs5OORzBxa9XCWWYohL3n8
-	zFhnMjPycuEc4kHB0zDGn8WIZfGo4sF/RrF07g+tO7NMbUBgvvdE+ZZDPa0kR0W0Qk4T/d
-X-Received: by 2002:ac8:5a05:0:b0:560:1f79:fcab with SMTP id d75a77b69052e-5601f7a0477mr78005331cf.14.1797275867738;
-        Mon, 14 Dec 2026 11:17:47 -0800 (PST)
+        bh=L/bH2jHcUX+E3IurOlLkMNyz3waEtJet5pb8+g48WTo=;
+        b=mhmbAILOOiQWTBpMQ5VpIRQcefCxR37WTaYN+hMCKvlkmRG3VRsxD3xttAt7RkGFQT
+         7CVL2CFl1XeB12h6wn+oRt8xHCWfGQwwE03fvqF7RORkxUkEofHRCnFrL2pFvFK3iQc4
+         rd9B4uL9Y7NNYGEbR/lTQLJwuY7Zu3dxAR9GHcV+eeQkSwYRWJce6Btzn8SF+HXQQWnu
+         JVthJTFQrWsYm8TubyUpNTpDOC6lK9uQ0XBdcwrBluXOxdT1CI8dMWfnJUKZVCwzuTLU
+         wqW6HMKt709GSnW9xnHrIjMwQ8wvw04oyjigeXH+FRBUPjN55RTXf9TklL0vxKgy8iAQ
+         mvCA==
+X-Gm-Message-State: APuU4Z+n54GVPkFj4gqZBRx3mIjqNGOHNDtFSklVkjeezC4nK4vKmo2t
+	Uwa2iEVxh6EFpwlCADtTBRIRcwOIlHvICbHR1UTZ55rmk1a+pJp1i6qNsXd9zE+k
+X-Gm-Gg: AZFdTZceg/XNkkHRKj/YeKUeTGo7ghLcOxXp5E3XOKbu6Uf3pt+ZgGz2rD9x5GbMs1y
+	EkSky1deUryVDWkcE0B2eqfVT2qiAwf3OvhJFjGB2IGAPm/VvLSF6IWeOXcXCCNyJeUb3N1QumE
+	xVbULwf+NdPj+qa8pTelH6mG6VzEDkph6FG7nI2stKO6lqXZ5GyzMxPYlnzFKqybOLvQRsFtCOk
+	v+ya/yK03j2AN4X8yV1b44L2PBeHHxTz6hCDn8tW6nFVWT62z7qHsPen8UKomFGSNUQsA7uETxn
+	Oyye0etwoykSUXfYImeWtebQQN4+CaGIbX7bCmyIDxky6Pk7i53VBLKv5sqltTv8KiCxoL7IHTo
+	iau+xfU/VAYDHyR3tFByHtWJwC3oH85uOziqH5GmCnZ4QDSWt6nUV0BciZXF23NqlOEKcLx2ntC
+	Qaj9Dn6XGkjHokPm3RSEXrTucSmrNXwP6KNdIrLkqAIITk4ycC7mUbgUnDgf+K8i3461C7z1bsp
+	DVzcnVeHxFjfZa1zNVEE2EX3vmQDeNnD7pkykS50bCG6QWyYyFLMDcnql98PhIJKnXrQZ4YNcAZ
+	Lx3IxNr1eDEpTU1OM95HXoOG4bQLHpvAYxqrrZULdzn2sRdPBybouzwGb1FgsMyZJkkXQDtAbXp
+	gd/csoHzauY+/4GBHQGKWf7a6Hlr4ETV4/Mkv5+t5FWOy23fsK/sn+KIr7Vu0uYqSt/2PPYFEXD
+	ALDHH1Gwc9Pt4IX2wOiAQp2cZfo3hNyfsXrEtcSICW3zOhiAkyctyvxtblHw4eUf4pjKAU
+X-Received: by 2002:a05:622a:1a8b:b0:535:23ee:eb7f with SMTP id d75a77b69052e-5602fbe73b7mr1244381cf.1.1797275868253;
+        Mon, 14 Dec 2026 11:17:48 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id d75a77b69052e-55f2fd49a91sm47384401cf.13.2026.12.14.11.17.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 11:17:47 -0800 (PST)
+        Mon, 14 Dec 2026 11:17:48 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [RFC PATCH 16/33] libselinux: fail getseuserbyname() when a user or group lookup fails
-Date: Mon, 14 Dec 2026 14:16:44 -0500
-Message-ID: <20261214191702.217800-16-stephen.smalley.work@gmail.com>
+Subject: [RFC PATCH 17/33] libsepol: sort the booleans of a conditional before precomputing its values
+Date: Mon, 14 Dec 2026 14:16:45 -0500
+Message-ID: <20261214191702.217800-17-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261214191702.217800-1-stephen.smalley.work@gmail.com>
 References: <20261214191702.217800-1-stephen.smalley.work@gmail.com>
@@ -99,636 +99,290 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-check_group() returns 0, its value for "not a member", when getgrnam_r()
-fails, when an allocation fails and when getgrouplist() fails.
-getseuserbyname() then skips the %group entry in seusers and succeeds
-with the __default__ mapping, so a user who is confined only through a
-group entry is mapped to the default SELinux user whenever the group
-database cannot be read in the calling process, e.g. at the descriptor
-limit or while the directory service that holds the group is
-unavailable. getseuser() falls back to getseuserbyname() and is affected
-in the same way.
+cond_normalize_expr() numbers the booleans of a conditional expression
+in the order in which they first appear and uses that number as the bit
+position in the index of the precomputed values in expr_pre_comp.
+cond_expr_equal() compares the booleans of two expressions as a set and
+then compares those values, so expressions that differ only in which
+boolean is which, e.g. "debug && !lockdown" and "lockdown && !debug",
+have the same values and compare equal. The rules of the second
+conditional are then merged into the first one, under the wrong
+condition; with tunables, a rule can become unconditional.
 
-get_default_gid() has the same flaw one step earlier: it returns
-(gid_t)-1, its value for "no such user", when getpwnam_r() or its
-allocation fails, which silently drops a match on the user's primary
-group.
+Sort the booleans before the values are computed, so that the values
+do not depend on the order in which the booleans appear and equal
+values mean equal conditions. All lookups normalize the node just
+before cond_node_find(), and neither bool_ids nor expr_pre_comp is
+written to a binary policy. As a side effect, the same condition
+written with its booleans in another order is now recognized as such
+and its rules are merged into one node.
 
-Make check_group() return -1 with errno set when membership cannot be
-determined, and keep 0 for a group that does not exist or that the user
-is not in. Make get_default_gid() report a failed lookup separately from
-an unknown user, which keeps (gid_t)-1. In getseuserbyname(), remember
-the first such error once a %group entry needs the answer and stop
-consulting groups, since a later group or the default can no longer be
-known to apply. Keep reading the file, because an entry for the user
-itself never depended on group membership: libsemanage sorts %group
-entries before user entries, so failing at once would lock out every
-explicitly mapped user, root included, while a group is unavailable. If
-no such entry is found, return -1 with the saved errno instead of the
-default or the Linux user name. A group matched before the failing one
-still wins, and a seusers file without %group entries does not need the
-primary group, as before.
+Add test_conditional_order to "make -C libsepol test".
 
-Before calling getgrouplist(), accept a user whose primary group the
-group is, or who is listed as a member of it: getgrouplist() does not
-report every error of the group database backends, and may then return
-a list without the group, which would again fall through to the
-default.
-
-A non-zero return from getgrnam_r() or getpwnam_r() is now always an
-error. With glibc that is the errno of the last configured service when
-it reports itself unavailable, which includes ENOENT for a missing
-/etc/group with "group: files".
-
-Note for maintainers: failing closed reaches further than an exhausted
-process. With a network service after "files", e.g. "passwd: files
-sss" and "group: files sss" while sssd is stopped, a lookup of a name
-that is not in the local files can return an error instead of "not
-found". Once seusers has a %group entry, getseuserbyname() then fails
-for every user without an entry of their own, local users included,
-where it used to map them to __default__, so their logins fail while
-the service is down. That is the price of not handing a user who is
-confined through a group the default mapping, but it is a change of
-availability that distributions may want to weigh.
-
-Add a regression test that replaces the passwd and group lookups by
-fakes and covers both APIs, members and non-members, failed user and
-group lookups, the ERANGE retries, allocation failures, both
-getgrouplist() failures, members found without getgrouplist(), an
-absent group, group ordering, an entry for
-the user itself and files without a default or without groups.
-
-Reference: ANT-2026-DFM2Q3H7
+Reference: ANT-2026-BDMO6N7D
 Fixes: 13cd4c896068 ("initial import from svn trunk revision 2950")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libselinux/src/seusers.c                    |  87 +++++-
- libselinux/tests/.gitignore                 |   1 +
- libselinux/tests/Makefile                   |   7 +-
- libselinux/tests/test_seuser_group_lookup.c | 325 ++++++++++++++++++++
- 4 files changed, 404 insertions(+), 16 deletions(-)
- create mode 100644 libselinux/tests/test_seuser_group_lookup.c
+ libsepol/src/conditional.c                    |  13 +-
+ libsepol/tests/.gitignore                     |   1 +
+ libsepol/tests/Makefile                       |  11 +-
+ .../tests/regression/test_conditional_order.c | 177 ++++++++++++++++++
+ 4 files changed, 199 insertions(+), 3 deletions(-)
+ create mode 100644 libsepol/tests/regression/test_conditional_order.c
 
-diff --git a/libselinux/src/seusers.c b/libselinux/src/seusers.c
-index 8b7426fb4858..5c597f85603c 100644
---- a/libselinux/src/seusers.c
-+++ b/libselinux/src/seusers.c
-@@ -96,22 +96,23 @@ int require_seusers = 0;
- #include <pwd.h>
- #include <grp.h>
+diff --git a/libsepol/src/conditional.c b/libsepol/src/conditional.c
+index 283ffe274a92..248500fe2630 100644
+--- a/libsepol/src/conditional.c
++++ b/libsepol/src/conditional.c
+@@ -345,7 +345,7 @@ int cond_normalize_expr(policydb_t *p, cond_node_t *cn)
+ 	cond_av_list_t *tmp;
+ 	unsigned int i, j, orig_value[COND_MAX_BOOLS];
+ 	int k;
+-	uint32_t test = 0x0;
++	uint32_t test = 0x0, id;
+ 	avrule_t *tmp2;
  
--static gid_t get_default_gid(const char *name)
-+/* Stores the primary group of name in *gid, or (gid_t)-1 if there is no
-+   such user. Returns -1 with errno set if the user cannot be looked up. */
-+static int get_default_gid(const char *name, gid_t *gid)
- {
- 	struct passwd pwstorage, *pwent = NULL;
--	gid_t gid = (gid_t)-1;
-+	int rc;
- 	/* Allocate space for the getpwnam_r buffer */
- 	char *rbuf = NULL;
- 	long rbuflen = sysconf(_SC_GETPW_R_SIZE_MAX);
- 	if (rbuflen <= 0)
- 		rbuflen = 1024;
+ 	cn->nbools = 0;
+@@ -403,6 +403,17 @@ int cond_normalize_expr(policydb_t *p, cond_node_t *cn)
  
-+	*gid = (gid_t)-1;
- 	for (;;) {
--		int rc;
--
- 		rbuf = malloc(rbuflen);
- 		if (rbuf == NULL)
--			break;
-+			return -1;
- 
- 		rc = getpwnam_r(name, &pwstorage, rbuf, rbuflen, &pwent);
- 		if (rc == ERANGE &&
-@@ -120,18 +121,25 @@ static gid_t get_default_gid(const char *name)
- 			continue;
- 		}
- 		if (rc == 0 && pwent)
--			gid = pwent->pw_gid;
-+			*gid = pwent->pw_gid;
- 
- 		break;
- 	}
- 
- 	free(rbuf);
--	return gid;
-+	if (rc != 0) {
-+		errno = rc;
-+		return -1;
-+	}
-+	return 0;
- }
- 
-+/* Returns 1 if name is a member of group, 0 if it is not or there is no
-+   such group, and -1 with errno set if membership cannot be determined. */
- static int check_group(const char *group, const char *name, const gid_t gid)
- {
- 	int match = 0;
-+	int saved_errno;
- 	int i, ng = 0;
- 	gid_t *groups = NULL;
- 	struct group gbuf, *grent = NULL;
-@@ -144,26 +152,43 @@ static int check_group(const char *group, const char *name, const gid_t gid)
- 	while (1) {
- 		rbuf = malloc(rbuflen);
- 		if (rbuf == NULL)
--			return 0;
-+			return -1;
- 		int retval = getgrnam_r(group, &gbuf, rbuf, rbuflen, &grent);
- 		if (retval == ERANGE && rbuflen < LONG_MAX / 2) {
- 			free(rbuf);
- 			rbuflen = rbuflen * 2;
--		} else if (retval != 0 || grent == NULL) {
-+		} else if (retval != 0) {
-+			errno = retval;
-+			goto err;
-+		} else if (grent == NULL) {
- 			goto done;
- 		} else {
- 			break;
- 		}
- 	}
- 
-+	/*
-+	 * A user whose primary group this is, or who is listed as a member,
-+	 * needs no getgrouplist(), which does not report every error of the
-+	 * group database backends.
-+	 */
-+	if (gid == grent->gr_gid)
-+		match = 1;
-+	for (i = 0; !match && grent->gr_mem && grent->gr_mem[i]; i++)
-+		match = !strcmp(grent->gr_mem[i], name);
-+	if (match)
-+		goto done;
-+
-+	errno = 0;
- 	if (getgrouplist(name, gid, NULL, &ng) < 0) {
- 		if (ng == 0)
--			goto done;
-+			goto err;
- 		groups = calloc(ng, sizeof(*groups));
- 		if (!groups)
--			goto done;
-+			goto err;
-+		errno = 0;
- 		if (getgrouplist(name, gid, groups, &ng) < 0)
--			goto done;
-+			goto err;
- 	} else {
- 		/* WTF?  ng was 0 and we didn't fail? Are we in 0 groups? */
- 		goto done;
-@@ -180,6 +205,13 @@ done:
- 	free(groups);
- 	free(rbuf);
- 	return match;
-+err:
-+	/* getgrouplist() need not set errno, e.g. when the list has grown. */
-+	saved_errno = errno ? errno : EAGAIN;
-+	free(groups);
-+	free(rbuf);
-+	errno = saved_errno;
-+	return -1;
- }
- 
- int getseuserbyname(const char *name, char **r_seuser, char **r_level)
-@@ -188,6 +220,8 @@ int getseuserbyname(const char *name, char **r_seuser, char **r_level)
- 	size_t size = 0;
- 	char *buffer = NULL;
- 	int rc;
-+	int giderr = 0;
-+	int grouperr = 0;
- 	unsigned long lineno = 0;
- 	int mls_enabled = is_selinux_mls_enabled();
- 
-@@ -199,7 +233,10 @@ int getseuserbyname(const char *name, char **r_seuser, char **r_level)
- 	char *defaultseuser = NULL;
- 	char *defaultlevel = NULL;
- 
--	gid_t gid = get_default_gid(name);
-+	gid_t gid;
-+
-+	if (get_default_gid(name, &gid) < 0)
-+		giderr = errno;
- 
- 	cfg = selinux_policy_fopen(selinux_usersconf_path(), "re");
- 	if (!cfg)
-@@ -222,11 +259,22 @@ int getseuserbyname(const char *name, char **r_seuser, char **r_level)
- 		if (!strcmp(username, name))
- 			break;
- 
--		if (username[0] == '%' && !groupseuser &&
--		    check_group(&username[1], name, gid)) {
-+		/* Once a group lookup has failed, membership of the groups
-+		   listed after it can no longer select the mapping. Without
-+		   the primary group no membership can be ruled out at all. */
-+		rc = 0;
-+		if (username[0] == '%' && !groupseuser && !grouperr) {
-+			if (giderr)
-+				grouperr = giderr;
-+			else
-+				rc = check_group(&username[1], name, gid);
+ 	/* only precompute for exprs with <= COND_AX_BOOLS */
+ 	if (cn->nbools <= COND_MAX_BOOLS) {
++		/* sort the bools: each of them is one bit of the index into
++		 * the precomputed values, so their order must not depend on
++		 * where they first appear in the expression or two equal
++		 * expressions would not get equal precomputed values */
++		for (i = 1; i < cn->nbools; i++) {
++			id = cn->bool_ids[i];
++			for (j = i; j > 0 && cn->bool_ids[j - 1] > id; j--)
++				cn->bool_ids[j] = cn->bool_ids[j - 1];
++			cn->bool_ids[j] = id;
 +		}
-+		if (rc > 0) {
- 			groupseuser = seuser;
- 			grouplevel = level;
- 		} else {
-+			if (rc < 0)
-+				grouperr = errno;
- 			if (!defaultseuser &&
- 			    !strcmp(username, "__default__")) {
- 				defaultseuser = seuser;
-@@ -255,6 +303,15 @@ int getseuserbyname(const char *name, char **r_seuser, char **r_level)
- 		return 0;
- 	}
- 
-+	/* Only an entry for the user itself overrides a group mapping, so
-+	   do not fall back to the default when group membership is unknown. */
-+	if (grouperr) {
-+		free(defaultseuser);
-+		free(defaultlevel);
-+		errno = grouperr;
-+		return -1;
-+	}
 +
- 	if (groupseuser) {
- 		free(defaultseuser);
- 		free(defaultlevel);
-diff --git a/libselinux/tests/.gitignore b/libselinux/tests/.gitignore
-index ba1cce650832..eff067d18466 100644
---- a/libselinux/tests/.gitignore
-+++ b/libselinux/tests/.gitignore
-@@ -25,3 +25,4 @@ test-restorecon-digest
- /test-avc-stale-locks
- /test-class-lookup-failure
- /test-restorecon-customizable
-+/test-seuser-group-lookup
-diff --git a/libselinux/tests/Makefile b/libselinux/tests/Makefile
-index d385274927cc..36282541dbc3 100644
---- a/libselinux/tests/Makefile
-+++ b/libselinux/tests/Makefile
-@@ -26,7 +26,7 @@ test: test-context-level
- test-context-level: test_context_level.c ../src/libselinux.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=getcon,--wrap=security_check_context,--wrap=context_new,--wrap=context_range_set,--wrap=context_to_str $(PCRE_LDLIBS) -ldl -pthread
+ 		/* save the default values for the bools so we can play with them */
+ 		for (i = 0; i < cn->nbools; i++) {
+ 			orig_value[i] =
+diff --git a/libsepol/tests/.gitignore b/libsepol/tests/.gitignore
+index e2c3eb787c49..f6a41b370746 100644
+--- a/libsepol/tests/.gitignore
++++ b/libsepol/tests/.gitignore
+@@ -1,2 +1,3 @@
+ libsepol-tests
+ /regression/test_conditional_count
++/regression/test_conditional_order
+diff --git a/libsepol/tests/Makefile b/libsepol/tests/Makefile
+index a47b452d9693..01bf982bf961 100644
+--- a/libsepol/tests/Makefile
++++ b/libsepol/tests/Makefile
+@@ -58,6 +58,7 @@ $(EXE): $(objs) $(parserobjs) $(LIBSEPOL)
  
--test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-restorecon-exclude test-restorecon-xdev test-label-init-oom test-label-merge test-substitution-hash test-substitution-restorecon test-readable-fallback test-digest-inputs test-load-policy-version test-auxiliary-duplicates test-android-specfiles test-regex-tls test-policy-root-boundary test-match-limit test-avc-lock-failure test-descendant-oom test-regex-context-lifetime test-avc-stale-locks test-regex-context-exit test-precompiled-regex-anchoring test-class-lookup-failure test-restorecon-customizable
-+test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-restorecon-exclude test-restorecon-xdev test-label-init-oom test-label-merge test-substitution-hash test-substitution-restorecon test-readable-fallback test-digest-inputs test-load-policy-version test-auxiliary-duplicates test-android-specfiles test-regex-tls test-policy-root-boundary test-match-limit test-avc-lock-failure test-descendant-oom test-regex-context-lifetime test-avc-stale-locks test-regex-context-exit test-precompiled-regex-anchoring test-class-lookup-failure test-restorecon-customizable test-seuser-group-lookup
- 	./test-restorecon-digest
- 	./test-restorecon-errors
- 	./test-restorecon-errno
-@@ -55,6 +55,7 @@ test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-r
- 	./test-avc-stale-locks
- 	./test-class-lookup-failure
- 	./test-restorecon-customizable
-+	./test-seuser-group-lookup
+ clean: 
+ 	rm -f $(objs) $(EXE) regression/test_conditional_count
++	rm -f regression/test_conditional_order
+ 	rm -f $(policies)
+ 	rm -f policies/test-downgrade/policy.hi policies/test-downgrade/policy.lo
  
- clean:
- 	rm -f test-context-level
-@@ -73,6 +74,7 @@ clean:
- 	rm -f test-precompiled-regex-anchoring
- 	rm -f test-class-lookup-failure
- 	rm -f test-restorecon-customizable
-+	rm -f test-seuser-group-lookup
+@@ -67,7 +68,7 @@ clean:
+ #   you should either link runtime to your application or manually preload it with LD_PRELOAD
+ #
+ # when the source code is built with ASan
+-test: $(EXE) $(policies) test-conditional-count
++test: $(EXE) $(policies) test-conditional-count test-conditional-order
+ 	$(ENV) -i $(MKDIR) -p policies/test-downgrade
+ 	../../checkpolicy/checkpolicy -M policies/test-cond/refpolicy-base.conf -o policies/test-downgrade/policy.hi	
+ 	./$(EXE)
+@@ -78,4 +79,10 @@ regression/test_conditional_count: regression/test_conditional_count.c $(LIBSEPO
+ test-conditional-count: regression/test_conditional_count
+ 	./regression/test_conditional_count
  
- test-restorecon-exclude: test_restorecon_exclude.c ../src/libselinux.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(EXCLUDE_WRAPS)) $(PCRE_LDLIBS) -ldl -pthread
-@@ -141,3 +143,6 @@ test-class-lookup-failure: test_class_lookup_failure.c ../src/libselinux.a
- 
- test-restorecon-customizable: test_restorecon_customizable.c ../src/libselinux.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=getfilecon_raw,--wrap=lgetfilecon_raw,--wrap=setfilecon_raw,--wrap=lsetfilecon_raw,--wrap=fopen,--wrap=fopen64 $(PCRE_LDLIBS) -ldl -pthread
+-.PHONY: all policies clean test test-conditional-count
++regression/test_conditional_order: regression/test_conditional_order.c $(LIBSEPOL)
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< $(LIBSEPOL)
 +
-+test-seuser-group-lookup: test_seuser_group_lookup.c ../src/libselinux.a
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=is_selinux_mls_enabled,--wrap=getpwnam_r,--wrap=getgrnam_r,--wrap=getgrouplist,--wrap=malloc,--wrap=calloc $(PCRE_LDLIBS) -ldl -pthread
-diff --git a/libselinux/tests/test_seuser_group_lookup.c b/libselinux/tests/test_seuser_group_lookup.c
++test-conditional-order: regression/test_conditional_order
++	./regression/test_conditional_order
++
++.PHONY: all policies clean test test-conditional-count test-conditional-order
+diff --git a/libsepol/tests/regression/test_conditional_order.c b/libsepol/tests/regression/test_conditional_order.c
 new file mode 100644
-index 000000000000..abc8c1d6cbc5
+index 000000000000..cde198557ccd
 --- /dev/null
-+++ b/libselinux/tests/test_seuser_group_lookup.c
-@@ -0,0 +1,325 @@
-+#define _GNU_SOURCE
++++ b/libsepol/tests/regression/test_conditional_order.c
+@@ -0,0 +1,177 @@
 +#include <assert.h>
-+#include <errno.h>
-+#include <grp.h>
-+#include <pwd.h>
 +#include <stdio.h>
-+#include <stdlib.h>
 +#include <string.h>
-+#include <unistd.h>
-+#include <selinux/selinux.h>
 +
-+/*
-+ * getseuserbyname() must not treat a failed user or group lookup as "not
-+ * a member": only an entry for the user itself may still decide the mapping.
-+ * The passwd and group databases are replaced by the fakes below, so the
-+ * test depends on no host account and changes no host configuration.
-+ */
++#include <sepol/cil/cil.h>
++#include <sepol/policydb/avtab.h>
++#include <sepol/policydb/conditional.h>
++#include <sepol/policydb/hashtab.h>
++#include <sepol/policydb/policydb.h>
 +
-+int __wrap_is_selinux_mls_enabled(void);
-+int __wrap_getpwnam_r(const char *name, struct passwd *pwd, char *buf,
-+		      size_t buflen, struct passwd **result);
-+int __wrap_getgrnam_r(const char *name, struct group *grp, char *buf,
-+		      size_t buflen, struct group **result);
-+int __wrap_getgrouplist(const char *user, gid_t group, gid_t *groups,
-+			int *ngroups);
-+void *__wrap_malloc(size_t size);
-+void *__real_malloc(size_t size);
-+void *__wrap_calloc(size_t nmemb, size_t size);
-+void *__real_calloc(size_t nmemb, size_t size);
++#define NBOOLS 5
 +
-+#define GID_STAFF 100
-+#define GID_CONFINED 200
-+#define GID_OTHER 300
-+
-+enum fault {
-+	FAULT_NONE,
-+	FAULT_PWNAM, /* getpwnam_r() fails with EIO */
-+	FAULT_PWNAM_RETRY, /* ... asks once for a larger buffer */
-+	FAULT_PWNAM_RETRY_OOM, /* ... and that buffer cannot be allocated */
-+	FAULT_GRNAM, /* getgrnam_r(fault_group) fails with EMFILE */
-+	FAULT_GRNAM_RETRY, /* ... asks once for a larger buffer */
-+	FAULT_GRNAM_RETRY_OOM, /* ... and that buffer cannot be allocated */
-+	FAULT_LIST_NO_COUNT, /* getgrouplist() fails without a count */
-+	FAULT_LIST_OOM, /* the group list cannot be allocated */
-+	FAULT_LIST_GROWN, /* the group list grew between the two calls */
++struct cond {
++	const char *cil;
++	int (*eval)(const int *v);
 +};
 +
-+static enum fault fault;
-+static const char *fault_group;
-+static unsigned int grnam_calls, fault_hits, cases;
-+static int fail_malloc, fail_calloc;
++static const char *const bool_names[NBOOLS] = { "a", "b", "c", "d", "e" };
 +
-+int __wrap_is_selinux_mls_enabled(void)
++static int eval_a_not_b(const int *v)
 +{
-+	return 1;
++	return v[0] && !v[1];
 +}
 +
-+int __wrap_getpwnam_r(const char *name, struct passwd *pwd, char *buf,
-+		      size_t buflen, struct passwd **result)
++static int eval_b_not_a(const int *v)
 +{
-+	static size_t first_buflen;
-+
-+	(void)buf;
-+	*result = NULL;
-+	if (fault == FAULT_PWNAM) {
-+		fault_hits++;
-+		return EIO;
-+	}
-+	if (fault == FAULT_PWNAM_RETRY || fault == FAULT_PWNAM_RETRY_OOM) {
-+		if (!fault_hits++) {
-+			first_buflen = buflen;
-+			fail_malloc = fault == FAULT_PWNAM_RETRY_OOM;
-+			return ERANGE;
-+		}
-+		assert(buflen == 2 * first_buflen);
-+	}
-+	if (strcmp(name, "alice") && strcmp(name, "bob"))
-+		return 0;
-+	memset(pwd, 0, sizeof(*pwd));
-+	pwd->pw_gid = strcmp(name, "alice") ? GID_OTHER : GID_STAFF;
-+	*result = pwd;
-+	return 0;
++	return v[1] && !v[0];
 +}
 +
-+int __wrap_getgrnam_r(const char *name, struct group *grp, char *buf,
-+		      size_t buflen, struct group **result)
++static int eval_ab_c(const int *v)
 +{
-+	static size_t first_buflen;
-+
-+	(void)buf;
-+	grnam_calls++;
-+	*result = NULL;
-+	if (fault_group && !strcmp(name, fault_group)) {
-+		if (fault == FAULT_GRNAM) {
-+			fault_hits++;
-+			return EMFILE;
-+		}
-+		if (fault == FAULT_GRNAM_RETRY ||
-+		    fault == FAULT_GRNAM_RETRY_OOM) {
-+			if (!fault_hits++) {
-+				first_buflen = buflen;
-+				fail_malloc = fault == FAULT_GRNAM_RETRY_OOM;
-+				return ERANGE;
-+			}
-+			assert(buflen == 2 * first_buflen);
-+		}
-+	}
-+	static char dave[] = "dave";
-+	static char *confined_members[] = { dave, NULL };
-+
-+	memset(grp, 0, sizeof(*grp));
-+	if (!strcmp(name, "staff")) {
-+		grp->gr_gid = GID_STAFF;
-+	} else if (!strcmp(name, "confined")) {
-+		grp->gr_gid = GID_CONFINED;
-+		grp->gr_mem = confined_members;
-+	} else {
-+		return 0;
-+	}
-+	*result = grp;
-+	return 0;
++	return (v[0] || v[1]) && v[2];
 +}
 +
-+/*
-+ * alice: primary group staff, also in confined; anyone else: primary only.
-+ * dave, who has no passwd entry, is also in confined, and is listed as a
-+ * member of it.
-+ */
-+int __wrap_getgrouplist(const char *user, gid_t group, gid_t *groups,
-+			int *ngroups)
++static int eval_ca_b(const int *v)
 +{
-+	gid_t list[2] = { group, GID_CONFINED };
-+	int n = strcmp(user, "alice") && strcmp(user, "dave") ? 1 : 2;
-+
-+	if (fault == FAULT_LIST_NO_COUNT) {
-+		fault_hits++;
-+		errno = ENOMEM;
-+		return -1;
-+	}
-+	if (fault == FAULT_LIST_OOM && !groups)
-+		fail_calloc = 1;
-+	if (fault == FAULT_LIST_GROWN && groups) {
-+		fault_hits++;
-+		n = *ngroups + 1;
-+	}
-+	if (*ngroups < n) {
-+		*ngroups = n;
-+		return -1;
-+	}
-+	memcpy(groups, list, n * sizeof(*groups));
-+	*ngroups = n;
-+	return n;
++	return (v[2] || v[0]) && v[1];
 +}
 +
-+void *__wrap_malloc(size_t size)
++static int eval_a_not_b_cde(const int *v)
 +{
-+	if (fail_malloc) {
-+		fail_malloc = 0;
-+		fault_hits++;
-+		errno = ENOMEM;
-+		return NULL;
-+	}
-+	return __real_malloc(size);
++	return v[0] && !v[1] && v[2] && v[3] && v[4];
 +}
 +
-+void *__wrap_calloc(size_t nmemb, size_t size)
++static int eval_b_not_a_cde(const int *v)
 +{
-+	if (fail_calloc) {
-+		fail_calloc = 0;
-+		fault_hits++;
-+		errno = ENOMEM;
-+		return NULL;
-+	}
-+	return __real_calloc(nmemb, size);
++	return v[1] && !v[0] && v[2] && v[3] && v[4];
 +}
 +
-+static void put_file(const char *path, const char *text)
++static int eval_a_b(const int *v)
 +{
-+	FILE *fp = fopen(path, "w");
++	return v[0] && v[1];
++}
 +
-+	assert(fp);
-+	assert(fputs(text, fp) >= 0);
-+	assert(fclose(fp) == 0);
++static int eval_a_or_bc(const int *v)
++{
++	return v[0] || (v[1] && !v[2]);
++}
++
++static const struct cond a_not_b = { "(and a (not b))", eval_a_not_b };
++static const struct cond b_not_a = { "(and b (not a))", eval_b_not_a };
++static const struct cond ab_c = { "(and (or a b) c)", eval_ab_c };
++static const struct cond ca_b = { "(and (or c a) b)", eval_ca_b };
++static const struct cond a_not_b_cde = {
++	"(and (and a (not b)) (and c (and d e)))", eval_a_not_b_cde
++};
++static const struct cond b_not_a_cde = {
++	"(and (and b (not a)) (and c (and d e)))", eval_b_not_a_cde
++};
++static const struct cond a_b = { "(and a b)", eval_a_b };
++static const struct cond b_a = { "(and b a)", eval_a_b };
++static const struct cond a_or_bc = { "(or a (and b (not c)))", eval_a_or_bc };
++static const struct cond cb_or_a = { "(or (and (not c) b) a)", eval_a_or_bc };
++
++static int rule_enabled(policydb_t *p, const char *name)
++{
++	const type_datum_t *type = hashtab_search(p->p_types.table, name);
++	const class_datum_t *cls = hashtab_search(p->p_classes.table, "file");
++	avtab_key_t key;
++	avtab_ptr_t node;
++
++	assert(type && cls);
++	key.source_type = type->s.value;
++	key.target_type = type->s.value;
++	key.target_class = cls->s.value;
++	key.specified = AVTAB_ALLOWED;
++	node = avtab_search_node(&p->te_cond_avtab, &key);
++	assert(node && !avtab_search_node_next(node, AVTAB_ALLOWED));
++	return !!(node->key.specified & AVTAB_ENABLED);
 +}
 +
 +/*
-+ * Look up name with the given fault injected for group.  A NULL seuser
-+ * means the lookup must fail with error and leave the results untouched.
++ * Compile a policy with one rule under each of the two conditions and check
++ * how many conditional nodes it has and that each rule is enabled exactly
++ * when its own condition is true.
 + */
-+static void run_case(int api, const char *name, enum fault how,
-+		     const char *group, const char *seuser, const char *level,
-+		     int error, unsigned int lookups)
++static void check_pair(const struct cond *first, const struct cond *second,
++		       unsigned int nodes)
 +{
-+	char *sentinel = (char *)&cases;
-+	char *r_seuser = sentinel, *r_level = sentinel;
-+	int rc;
++	const char *base =
++		"(handleunknown deny) (mls false) "
++		"(sid kernel) (sidorder (kernel)) "
++		"(sensitivity s0) (sensitivityorder (s0)) "
++		"(user system_u) (role test_r) (type test_t) "
++		"(userrole system_u test_r) (roletype test_r test_t) "
++		"(userlevel system_u (s0)) (userrange system_u ((s0) (s0))) "
++		"(sidcontext kernel (system_u test_r test_t ((s0) (s0)))) "
++		"(class file (read write)) (classorder (file)) "
++		"(allow test_t self (file (read))) "
++		"(type t1) (type t2) "
++		"(boolean a false) (boolean b false) (boolean c false) "
++		"(boolean d false) (boolean e false) ";
++	char text[2048];
++	cil_db_t *db;
++	sepol_policydb_t *compiled;
++	policydb_t *p;
++	cond_node_t *cond;
++	cond_bool_datum_t *bools[NBOOLS];
++	size_t used;
++	unsigned int i, state, count = 0;
++	int n, v[NBOOLS];
 +
-+	fault = how;
-+	fault_group = group;
-+	grnam_calls = fault_hits = 0;
-+	errno = 0;
-+	if (api == 0)
-+		rc = getseuserbyname(name, &r_seuser, &r_level);
-+	else
-+		rc = getseuser(name, "login", &r_seuser, &r_level);
-+	assert(!fail_malloc && !fail_calloc);
-+	assert(grnam_calls == lookups);
-+	if (seuser) {
-+		assert(rc == 0);
-+		assert(!strcmp(r_seuser, seuser));
-+		if (level)
-+			assert(r_level && !strcmp(r_level, level));
-+		else
-+			assert(!r_level);
-+		free(r_seuser);
-+		free(r_level);
-+	} else {
-+		assert(fault_hits);
-+		assert(rc == -1);
-+		assert(errno == error);
-+		assert(r_seuser == sentinel && r_level == sentinel);
++	used = strlen(base);
++	memcpy(text, base, used + 1);
++	n = snprintf(text + used, sizeof(text) - used,
++		     "(booleanif %s (true (allow t1 self (file (write)))))",
++		     first->cil);
++	assert(n > 0 && (size_t)n < sizeof(text) - used);
++	used += n;
++	n = snprintf(text + used, sizeof(text) - used,
++		     "(booleanif %s (true (allow t2 self (file (write)))))",
++		     second->cil);
++	assert(n > 0 && (size_t)n < sizeof(text) - used);
++	used += n;
++	cil_db_init(&db);
++	assert(cil_add_file(db, "conditional-order.cil", text, used) == 0);
++	assert(cil_compile(db) == 0);
++	assert(cil_build_policydb(db, &compiled) == 0);
++	p = &compiled->p;
++
++	for (cond = p->cond_list; cond; cond = cond->next)
++		count++;
++	assert(count == nodes);
++	if (nodes == 2)
++		assert(!cond_expr_equal(p->cond_list, p->cond_list->next));
++
++	for (i = 0; i < NBOOLS; i++) {
++		bools[i] = hashtab_search(p->p_bools.table, bool_names[i]);
++		assert(bools[i]);
 +	}
-+	cases++;
++	for (state = 0; state < (1U << NBOOLS); state++) {
++		for (i = 0; i < NBOOLS; i++) {
++			v[i] = !!(state & (1U << i));
++			bools[i]->state = v[i];
++		}
++		assert(evaluate_conds(p) == 0);
++		assert(rule_enabled(p, "t1") == first->eval(v));
++		assert(rule_enabled(p, "t2") == second->eval(v));
++	}
++
++	sepol_policydb_free(compiled);
++	cil_db_destroy(&db);
 +}
 +
 +int main(void)
 +{
-+	char root[] = "/tmp/selinux-seuser-group-XXXXXX";
-+	char seusers[256];
-+	/* libsemanage sorts seusers by name: groups, default, then users. */
-+	const char *group_first = "%confined:group_u:s0\n"
-+				  "__default__:default_u:s0-s0:c0.c1023\n"
-+				  "carol:carol_u:s0:c1\n";
-+
-+	assert(mkdtemp(root));
-+	assert(snprintf(seusers, sizeof(seusers), "%s/seusers", root) > 0);
-+	assert(selinux_set_policy_root(root) == 0);
-+
-+	for (int api = 0; api < 2; api++) {
-+		put_file(seusers, group_first);
-+
-+		/* Working lookups: member, non-member, buffer retry. */
-+		run_case(api, "alice", FAULT_NONE, NULL, "group_u", "s0", 0, 1);
-+		run_case(api, "bob", FAULT_NONE, NULL, "default_u",
-+			 "s0-s0:c0.c1023", 0, 1);
-+		run_case(api, "alice", FAULT_GRNAM_RETRY, "confined", "group_u",
-+			 "s0", 0, 2);
-+
-+		/* Membership unknown: fail, whoever is asked about. */
-+		run_case(api, "alice", FAULT_GRNAM, "confined", NULL, NULL,
-+			 EMFILE, 1);
-+		run_case(api, "bob", FAULT_GRNAM, "confined", NULL, NULL,
-+			 EMFILE, 1);
-+		run_case(api, "alice", FAULT_GRNAM_RETRY_OOM, "confined", NULL,
-+			 NULL, ENOMEM, 1);
-+		run_case(api, "alice", FAULT_LIST_NO_COUNT, NULL, NULL, NULL,
-+			 ENOMEM, 1);
-+		run_case(api, "alice", FAULT_LIST_OOM, NULL, NULL, NULL, ENOMEM,
-+			 1);
-+		run_case(api, "alice", FAULT_LIST_GROWN, NULL, NULL, NULL,
-+			 EAGAIN, 1);
-+
-+		/* A listed member needs no group list, which may hide errors. */
-+		run_case(api, "dave", FAULT_NONE, NULL, "group_u", "s0", 0, 1);
-+		run_case(api, "dave", FAULT_LIST_NO_COUNT, NULL, "group_u", "s0",
-+			 0, 1);
-+
-+		/* Primary group unknown: no group can be ruled out. */
-+		run_case(api, "alice", FAULT_PWNAM_RETRY, NULL, "group_u", "s0",
-+			 0, 1);
-+		run_case(api, "alice", FAULT_PWNAM, NULL, NULL, NULL, EIO, 0);
-+		run_case(api, "bob", FAULT_PWNAM, NULL, NULL, NULL, EIO, 0);
-+		run_case(api, "bob", FAULT_PWNAM_RETRY_OOM, NULL, NULL, NULL,
-+			 ENOMEM, 0);
-+
-+		/* An entry for the user itself needs no group. */
-+		run_case(api, "carol", FAULT_GRNAM, "confined", "carol_u",
-+			 "s0:c1", 0, 1);
-+		run_case(api, "carol", FAULT_PWNAM, NULL, "carol_u", "s0:c1", 0,
-+			 0);
-+
-+		/* A group that does not exist is skipped, not an error. */
-+		put_file(seusers, "%missing:missing_u:s0\n"
-+				  "%confined:group_u:s0\n"
-+				  "__default__:default_u:s0\n");
-+		run_case(api, "alice", FAULT_NONE, NULL, "group_u", "s0", 0, 2);
-+		run_case(api, "bob", FAULT_NONE, NULL, "default_u", "s0", 0, 2);
-+
-+		/* The first matching group wins; later ones are not read. */
-+		put_file(seusers, "%staff:staff_u:s0\n"
-+				  "%confined:group_u:s0\n"
-+				  "__default__:default_u:s0\n");
-+		run_case(api, "alice", FAULT_GRNAM, "confined", "staff_u", "s0",
-+			 0, 1);
-+		/* So does a user whose primary group it is. */
-+		run_case(api, "alice", FAULT_LIST_NO_COUNT, NULL, "staff_u", "s0",
-+			 0, 1);
-+		run_case(api, "bob", FAULT_GRNAM, "confined", NULL, NULL,
-+			 EMFILE, 2);
-+
-+		/* A later group must not stand in for the unknown one. */
-+		put_file(seusers, "%confined:group_u:s0\n"
-+				  "%staff:staff_u:s0\n"
-+				  "__default__:default_u:s0\n");
-+		run_case(api, "alice", FAULT_NONE, NULL, "group_u", "s0", 0, 1);
-+		run_case(api, "alice", FAULT_GRNAM, "confined", NULL, NULL,
-+			 EMFILE, 1);
-+
-+		/* Nor the Linux user name when there is no default. */
-+		put_file(seusers, "%confined:group_u:s0\n");
-+		run_case(api, "bob", FAULT_NONE, NULL, "bob", NULL, 0, 1);
-+		run_case(api, "bob", FAULT_GRNAM, "confined", NULL, NULL,
-+			 EMFILE, 1);
-+
-+		/* Without group entries the primary group is not needed. */
-+		put_file(seusers, "__default__:default_u:s0\n");
-+		run_case(api, "alice", FAULT_PWNAM, NULL, "default_u", "s0", 0,
-+			 0);
-+	}
-+
-+	assert(unlink(seusers) == 0);
-+	assert(rmdir(root) == 0);
-+	printf("PASS %u seuser group lookup cases\n", cases);
++	/* the same booleans used differently: the conditions stay apart */
++	check_pair(&a_not_b, &b_not_a, 2);
++	check_pair(&b_not_a, &a_not_b, 2);
++	check_pair(&ab_c, &ca_b, 2);
++	check_pair(&a_not_b_cde, &b_not_a_cde, 2);
++	/* the same condition written in another order: still merged */
++	check_pair(&a_b, &b_a, 1);
++	check_pair(&a_or_bc, &cb_or_a, 1);
++	puts("conditional order: 6 pairs of conditions passed");
 +	return 0;
 +}
 -- 
