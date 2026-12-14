@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797276835;
-	b=4JqfCK7wNc0MZcYzdH6JaAk37OO/j3wEJF3RBER6Wbdz63i5WOZHH2uywIKa8pDxkPep
-	 eiBZDpsaT7kLfQ+GF1u9dQP20xgtI3EQvqSupxHyyJhUWxJgwKcyAXcJHAFNeQII+MYWd
-	 +3/2rkgXyC1p8yTJP97CGCdJsz3bzU36obcM7yd7SO8zfVUpquiPKYnJT1X2mKOyZ1yOb
-	 oW6sYHS7NA8dXiEvRK13tTrKDCyGMFIQINBKuDlEivITeQSFh+dTuq7/nVpstJ6J4pUH2
-	 tTQw6ourDTpHa+1+HZyO9ZPaeZYxmF6hR6rCBIREid2ANM6noVZGZ3qWK7TogbEpGTQ==
+	b=OEgLnwz+wlrgU9hlVpWarOo7dycBad8/O3SAmUDyqsJaD48TcUaYfLFnC84FCT+dT7rT
+	 Iwui05jXK6gecDhOshC54Rat5pZ34aohuZ5tyazdfiI9y1mfcM7bVMvU+iaSP/cb5/NSU
+	 pfLnYinYp+9LmmkZpcJF8RemKgrp6XNJsIiKjohGNi9f32/c5Q+oI4WVZYz0EaOLjxI6D
+	 VP14hdw2Sw1ZgEbeoFj0AITM2FyjIka9vnZSHU3QS8kVqUHx9rxjUlsGbc6BU66styEVI
+	 9Vaz9oxzLNl2x8qpV36Fa4cpQdIbr3lggEAitLtj0OQ+VdLSnT9raFmDt8OYMY00rzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797276835;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=0fG+QAfNi/QSbmOkKIgDS6VWuCOPY09Myw7qh0TrxIs=;
-	b=SxV4wBHUAOfwJnhg2jTHlQJ9i1etEC9uEXhGYoXWSyE0pGrcLBa/NgmVApTQaFrY+Rzn
-	 0Av2+dHl5i6v+IJtbu8+TbyDLWUGZ6kj5FMwDvCt4VmG/lpEqyC5IamsHF4QF4Wcxo+it
-	 6CrAdt4bSOGpaP6LxNAP08etAikxZTmWRYyXOthF3yPaEX23MGtIIsVTDY8RMbb4ufePK
-	 gjqZrIu5POHp7ZOkBv95ZJwbTnIX6L8p4DMGsJiwPEIJYzzkwQudZodC0aWDKpVSu/UBD
-	 f5doMiLsjblKhGMz7saf9wX6pOIQVZUoqoZqJxaMcUhfjcOSy12N2EDKUsZuE+tTyBg==
+	bh=LUmvtN3q/z7OZb6evYHLI31aUwiIkb9o7ZNexlt5wow=;
+	b=dTh2R251hPjDp+vc1FstlkX7gUM5P4ITFoUkozkkwoS6M1SP4eYcWFxAwtoxwhwxgsp8
+	 Ddysi/aY4432Da4DJU21lLFv8mvxt3q8RDIYmSh0MdAiLARI4NfbwkTcG7aEv5Nnprj0A
+	 1HcZteNwydIyNWcS4eDyFhY2thuDRdTPITksX3kdFjeEe6eCUrYQAHdsN9NmRsRRvlZqE
+	 WxBl9Tmf9GsWlTLjNPZpW8/85a16ku0HHyMmIfqYbX3bJwFZa2XkTa4RatSzcYS5tVCry
+	 TgOnwjOa7bDbTEiMwfdrnBGM9wIM2VBGohtfcc/08P4mYobTQ3/KA+jaPGk/hY3Aaow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fwxhAv93;
-	arc=none smtp.remote-ip=209.85.160.173
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yo6tW322;
+	arc=none smtp.remote-ip=209.85.160.181
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D65DA606A326
-	for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 19:33:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D65DA606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF4F6606A327
+	for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 19:33:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF4F6606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fwxhAv93
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-5365d725440so30481621cf.0
-        for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 11:33:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yo6tW322
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-55e6cf94434so41595611cf.3
+        for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 11:33:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797276833; x=1797881633; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797276834; x=1797881634; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0fG+QAfNi/QSbmOkKIgDS6VWuCOPY09Myw7qh0TrxIs=;
-        b=fwxhAv93stWm6kVNDQCpqepHsmY7ckFhgtamcpd9e5/yCwZdrALj8OEEkZtj9gJZ3D
-         oIxj2OlKOGbKXi6i95IXbXa24oRTwnJXUmPAe6RChzshu82SZSpJwCm/V0fLhdbB4A1d
-         vsfC3n/QReH0poPAV5SL8xTWypgaw6/IYVfsX9P4IKNjzPPb+84bgTMF+u0uKtpf/IAI
-         OPCF3RvTg08xj+C6Lndts0sw63ee2Xqq/wYQU8U6mRyZ1q8CVtEueiWlnQol9lnWa28T
-         I9QMEx7cgU+1r7py38dzARvenPxCCHp6qa5YVBhMOLB6lsPk2TTOoKsJi7wD9UjA+7Gs
-         TKGQ==
+        bh=LUmvtN3q/z7OZb6evYHLI31aUwiIkb9o7ZNexlt5wow=;
+        b=yo6tW322XhrSxXQYkZDEpX75iZmKUjrcEYyfF7wmaut20McVfEsFoQgCLhJYB3YGp/
+         sOHO/xv7UEjDok6J4xWstwIhxJjbzMJltEnJ6UNh6luBTOXcqy9ZbhqfGJXHE07MTz9j
+         4wwBfpvYDcqHOrTuP3HgbTIJaDRpQV1lvM4SKRsRZ87rlDazJGWEMLjukc7cUKJ5PWdW
+         A5Lcxlo64HK+1z8oAOmgGdF4oNB5w/19OSHxsIRZM+q1UWgrheVMCslfc3qt+jG6rCxM
+         eyAgSbo69+pY0yfLmlnbAPcrGxq46Eg9hPQIwl/sOc6AbtDBsQu+UXUGicz/sGOEbwUC
+         cbEQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797276833; x=1797881633;
+        d=1e100.net; s=20260707; t=1797276834; x=1797881634;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0fG+QAfNi/QSbmOkKIgDS6VWuCOPY09Myw7qh0TrxIs=;
-        b=Vv/zESZkwhu4OxiQZUJ4lZgaNxL1kwODWCYUze0UW3B+LsrxyN3N9dZEVvwmqtms0R
-         tnNRmRuA/uoFSsawaHvQC5NXJ180w5Ip2JksglJx0YSn2SONyToTdHBCPxk1qH2CTXi4
-         OOgDsyZf6v5mKZ5Ik89EQLHbzhTztWBWEBrhewNcZ5AMPT4+rmuADVEuwQFaj6zBIfbd
-         SUzr0h3qopN35okakBslviAUdxGO3fh+SuTBlCEWlHKGJqc59b9Hr2o2D0xuUTs2qf8p
-         p4e5+haooU7tH/1K/UAwTex0DzrtmvPG3FcP+x8z0QqgZM8ptVSpeHbuDjnJ3IczdGt0
-         vfLA==
-X-Gm-Message-State: APuU4Z9DnqN2ypYv65jPPIN4BEt1ZyBZJPufvSJ7Ydb8MzxjCqIX/rDx
-	9/jNxJt+Mz08KqLrU9uT6+RjQRrWYY+I2O8o09OtyJ7HJgGwBXbsiLRo/jS7ty6d
-X-Gm-Gg: AZFdTZchCCa8BJ2/FdFMtvTlbg5MTLWzynx4xQDfM3pcSBS99NFLhewELhwwNDR7peD
-	FErTxBlhs25Rb1zzgXABz9TYl1cIefb0bdNJUVU1OViURFjcQ0gz+3g6lwsRJ3N3C5DYl/3kO+7
-	fhpNPovX8ROAw2r6bw4RsYIED03cYiJT0X03p2CUmJ4ikVKJkJUW/WLziAyDyzNt4VYdhNpnDGt
-	+O1ydqhdXkypMpgQ+yD8sl9SAtw0VgIHdpJID1da+I5rbc10KSUX4aMtOkKW7/cKHKle8f4FHBr
-	VLYNqSvkLlrBg25xm0RPotwPLbg6PaXl0o24FH7Cm5vmMb/LTnMvx+juyAqJYWRG/M5D0s+Iman
-	3KYxLx+DSL0RGj0idb3rqZGAYMd061cU+AzlmZxx1KSsIAMvjSuUivogUkVXJy4gOYsFGpCvhsO
-	g9tjIWTfeAyDgJvpZ5CG1wDnrK7NWOtVDIKDVZHxZQ7ecGhED2zpTeOAjY6UFpBlsJxujsAxkao
-	QgiNe9S90K7wvYjU2MqiMMY44+b8hyFArqFtdyeRwa6NKaYOM1CF+9lXMOpxF8xBAl4oM6xO0gP
-	z9T/a70MpxjqVcMffn4ZGOYhu8RgGydX0Bdb+wvU6m4I/kVxsQ/F3ZXmblbm6go6Hr6cvhSSqIX
-	/UueI642JOsRqvM7cb4KDBDxe6x9xQxXWQJu+e15GA6+OOiVg8aHpzzrfJPOVuX/8Y8BAWcpfLq
-	DZKlKq8BFtmNVooi4Bu2niLtaZBSaPj/PgdPtKAkkGX17bw6hpBuSGUns0cEqPgV6ARZr0
-X-Received: by 2002:a05:622a:14ca:b0:537:5488:a633 with SMTP id d75a77b69052e-55eab5d6097mr146855191cf.70.1797276832747;
-        Mon, 14 Dec 2026 11:33:52 -0800 (PST)
+        bh=LUmvtN3q/z7OZb6evYHLI31aUwiIkb9o7ZNexlt5wow=;
+        b=OdIgTOFWeCojXJ5fSMr29DBxtA//oMs7enckN54Kvlnv71BwHzBacgMn5FjqleimeD
+         KMw5tUrLShwV1vkSbpJdXZldQF/jRRRsbktD8TtD3uc5yZYS7LPJJ5/Xiq0tW4rNlNut
+         8D4S3C/XHC/5pNxKyp1dknlqremhfZPIYT9NuoJ9Qa2gnuZqINk3xGgshGdo+RJAdzux
+         5JKUAzqI4o1y9ZRw7ttY3N4Yl7amrSkjkmaczEAiZhLLQICGH/HX0WeUtEaTGbevIZwm
+         tbwEeuUeNPaAXbhodgSnDjY1QPHr7nYKxH+FIIefh0ksO4wz64x60KraGfqwGSQ27WZ+
+         1IMQ==
+X-Gm-Message-State: APuU4Z9Dfdv/JsFQPNWvxyYyTssGJPoWhbuT1YZXR4gmA2RLY1ygyKQj
+	EtqwmEFAHY7TWIbV5XGN+580flwIsU3NwjbOCmvzgNkAWcjXG27Ovo5WuRjBVdoG
+X-Gm-Gg: AZFdTZcuD1OcBq3AH3YaWWHxkqjxiVOnbAo/dVFrTsXJiCLifoBJizXrrJpzh7kgn2F
+	CuJAaACR2W/dKQTFkKitg0hww6sgy8JG9C4hOXeVKEW/brh1aT3YsCcvCDQ7UoTicxPC1n4MYPI
+	0tAQOxouFS40QF//Znpq/SZfwCJZrgjwaEgY6l8DhZTFaabiOwLp4aCDMc/CzjfCHe/LksqcKze
+	OV3KJtGOXJI9vtree0jddB/Fu49RqGPZA62Baf4WsxvLV5zt8dNJtvXVfY2QZB35jyxRV2uNcAR
+	vV85UFe5mqyPfXm72YYpbHasNKS1MdkNMzd0hnAsdP3Nqtgul6u4hNurLf+ElRp7YUCtsQtF+v9
+	ktwFf8FacWfG01FE8QXz44+O041rJzbRPkvLdUglzZlJ4cRektt2bx2KadpeN8qIodvGjpqTW2c
+	sfOGTWDDRPCCAn0IemnXb6nbc6fkKkAeBQv+lvi0UaTkEyAJ5UFso/z3USeLDRU9bS0IOj9+tqj
+	TSwY+ci0mv00SK1kOC9fQcrjxaplfH4zb0+qObY4AkuK10Y1a2lf19S/zjZ1Z0iUZmaj5HeMM0O
+	Lgz61sCMm+bAduurGncoz1LCGfFBrr7OPEFxVcuvCdBcTLfuwmXFOkG6VSWh3NDY9XfCV3ornRO
+	lccvhERS4FF1wrTn8a0EN40qZkIlQI5ME+qIpmZX8PH+21RCHfRF0jG+5//phMhCWw82De4gyCc
+	JotFYQv2yIhaCCbRD03MbJz6r1JK+B+qaG4zr7kvQh3z4wd7wa+Esk75Wsae6rphD40iLj
+X-Received: by 2002:a05:622a:5919:b0:55d:3721:872c with SMTP id d75a77b69052e-55eab5e51dfmr144979831cf.72.1797276833686;
+        Mon, 14 Dec 2026 11:33:53 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55f2a4e198esm47996151cf.3.2026.12.14.11.33.52
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55f2a4e198esm47996151cf.3.2026.12.14.11.33.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 11:33:52 -0800 (PST)
+        Mon, 14 Dec 2026 11:33:53 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [RFC PATCH v2 04/33] policycoreutils: fixfiles: honor fixfiles_exclude_dirs with -M
-Date: Mon, 14 Dec 2026 14:32:23 -0500
-Message-ID: <20261214193253.234257-4-stephen.smalley.work@gmail.com>
+Subject: [RFC PATCH v2 06/33] libsemanage: release the read lock when a database fails to load
+Date: Mon, 14 Dec 2026 14:32:25 -0500
+Message-ID: <20261214193253.234257-6-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261214193253.234257-1-stephen.smalley.work@gmail.com>
 References: <20261214193253.234257-1-stephen.smalley.work@gmail.com>
@@ -99,163 +99,261 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-fixfiles -M relabels each file system through a bind mount below
-/run/fixfiles.XXXXXXXXXX, but fix_labels_on_mountpoint() hands
-EXCLUDEDIRS to setfiles unchanged. setfiles compares -e with the paths
-it walks, and -r only strips the alternate root for the file_contexts
-lookup, so "-e /srv/data/payroll" never matches
-/run/fixfiles.XXXXXXXXXX/srv/data/payroll. A directory listed in
-fixfiles_exclude_dirs is therefore reset to its file_contexts default
-by "fixfiles -M relabel", right after fixfiles printed "skipping the
-directory" for it. Only excluded mount points, and mounts below an
-excluded directory, were left alone, because filesystems_to_relabel()
-drops them from the list (since commit 0231ba75e83c).
+Outside a transaction, enter_ro() takes the store's read lock and the
+dbase_*() query functions drop it again through exit_ro(). When loading
+the database into its cache fails in between, enter_ro() returns an
+error and its callers return without calling exit_ro(), so the lock
+stays held. A later successful query on the same handle releases it,
+but semanage_disconnect() and semanage_handle_destroy() do not: the
+descriptor is dropped with the handle without being closed, and the
+flock() lasts until the process exits.
 
-Pass the excluded directories to setfiles as they appear below the
-temporary root. Directories that are not on the file system being
-relabeled do not exist there and are left out, so that setfiles does
-not complain that it cannot stat them. An excluded "/" is left out as
-well: without -M it only keeps setfiles off the root mount, which
-filesystems_to_relabel() already omits, whereas below the temporary
-root it would exclude every file system.
+A long-running client that survives one failed query, for example on a
+ports.local record that does not parse, and then closes its handle
+therefore blocks every other reader of the store, every commit, and
+its own next handle, even after the file has been repaired.
 
-Add a regression test that runs fix_labels_on_mountpoint() the way
-restore() does, on a scratch directory and with the setfiles of the
-build, and checks what setfiles -n reports. It needs root and a private
-mount namespace and is skipped otherwise; it passes under
-"unshare -rm" and fails without this fix.
+Release the read lock in enter_ro() when caching fails, under the same
+condition that acquired it. Leave the earlier failure paths unchanged:
+they hold no lock, and on a handle that was never connected the
+descriptor field is still zero rather than -1. Queries inside a
+transaction do not take the read lock and are unaffected.
 
-Fixes: ba2d6c10635a ("fixfiles: correctly restore context of mountpoints")
-Reference: ANT-2026-X936GZSD
+Add a standalone regression test that probes the lock file through a
+second open file description after successful and failed queries, both
+while the handle is connected and after it has been destroyed, and
+that checks a failed query on an unconnected handle closes nothing. It
+fails without this fix.
+
+Fixes: dbbc21d20129 ("libsemanage: block on store lock by default")
+Reference: ANT-2026-QJLPLEJR
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- policycoreutils/Makefile                      |  5 +-
- policycoreutils/scripts/fixfiles              | 12 ++-
- .../tests/test_fixfiles_bind_mount_exclude.sh | 74 +++++++++++++++++++
- 3 files changed, 89 insertions(+), 2 deletions(-)
- create mode 100755 policycoreutils/tests/test_fixfiles_bind_mount_exclude.sh
+ libsemanage/src/database.c                    |   7 +-
+ libsemanage/tests/.gitignore                  |   1 +
+ libsemanage/tests/Makefile                    |   7 +-
+ .../tests/regression/test_read_lock_release.c | 151 ++++++++++++++++++
+ 4 files changed, 164 insertions(+), 2 deletions(-)
+ create mode 100644 libsemanage/tests/regression/test_read_lock_release.c
 
-diff --git a/policycoreutils/Makefile b/policycoreutils/Makefile
-index e3a06dffe487..16c22dfd9ad7 100644
---- a/policycoreutils/Makefile
-+++ b/policycoreutils/Makefile
-@@ -11,6 +11,9 @@ all install relabel clean:
- 		(cd $$subdir && $(MAKE) $@) || exit 1; \
- 	done
+diff --git a/libsemanage/src/database.c b/libsemanage/src/database.c
+index e50088b37f5e..74351dfb289a 100644
+--- a/libsemanage/src/database.c
++++ b/libsemanage/src/database.c
+@@ -32,10 +32,15 @@ static int enter_ro(semanage_handle_t *handle, dbase_config_t *dconfig)
+ 	}
  
-+TEST_LD_LIBRARY_PATH = $(CURDIR)/../libselinux/src:$(CURDIR)/../libsepol/src$${LD_LIBRARY_PATH:+:$$LD_LIBRARY_PATH}
+ 	if (dconfig->dtable->cache(handle, dconfig->dbase) < 0)
+-		goto err;
++		goto err_unlock;
+ 
+ 	return STATUS_SUCCESS;
+ 
++err_unlock:
++	/* callers skip exit_ro() when entering the section fails */
++	if (!handle->is_in_transaction &&
++	    handle->conf->store_type == SEMANAGE_CON_DIRECT)
++		semanage_release_active_lock(handle);
+ err:
+ 	ERR(handle, "could not enter read-only section");
+ 	return STATUS_ERR;
+diff --git a/libsemanage/tests/.gitignore b/libsemanage/tests/.gitignore
+index 18c12ad053d2..af2b90c2729b 100644
+--- a/libsemanage/tests/.gitignore
++++ b/libsemanage/tests/.gitignore
+@@ -4,3 +4,4 @@ test-genhomedircon-parent
+ /test-config-empty
+ test-ro-store-policydb
+ /test-ro-store-self
++test-read-lock-release
+diff --git a/libsemanage/tests/Makefile b/libsemanage/tests/Makefile
+index 12842ecbaf80..2cb3abce9b6a 100644
+--- a/libsemanage/tests/Makefile
++++ b/libsemanage/tests/Makefile
+@@ -24,13 +24,15 @@ clean distclean:
+ 	rm -rf $(OBJECTS) $(POLICIES) $(EXECUTABLE) test-config-empty
+ 	rm -f test-genhomedircon-parent test-ro-store-policydb
+ 	rm -f test-ro-store-self
++	rm -f test-read-lock-release
+ 
+-test: all test-genhomedircon-parent test-ro-store-policydb
++test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-release
+ 	./$(EXECUTABLE)
+ 	./test-config-empty
+ 	./test-genhomedircon-parent
+ 	./test-ro-store-policydb
+ 	./test-ro-store-self
++	./test-read-lock-release
+ 
+ test-config-empty: regression/test_config_empty.c ../src/libsemanage.a
+ 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=strdup $(LDLIBS)
+@@ -38,6 +40,9 @@ test-config-empty: regression/test_config_empty.c ../src/libsemanage.a
+ test-ro-store-self: regression/test_ro_store_self.c ../src/libsemanage.a
+ 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+ 
++test-read-lock-release: regression/test_read_lock_release.c ../src/libsemanage.a
++	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
 +
- test:
- 	(cd setfiles && $(MAKE) setfiles)
--	LD_LIBRARY_PATH="$(CURDIR)/../libselinux/src:$(CURDIR)/../libsepol/src$${LD_LIBRARY_PATH:+:$$LD_LIBRARY_PATH}" sh ./tests/test_setfiles_alt_root.sh
-+	LD_LIBRARY_PATH="$(TEST_LD_LIBRARY_PATH)" sh ./tests/test_setfiles_alt_root.sh
-+	LD_LIBRARY_PATH="$(TEST_LD_LIBRARY_PATH)" bash ./tests/test_fixfiles_bind_mount_exclude.sh
-diff --git a/policycoreutils/scripts/fixfiles b/policycoreutils/scripts/fixfiles
-index bc876bb9b971..fdcaa60d7838 100755
---- a/policycoreutils/scripts/fixfiles
-+++ b/policycoreutils/scripts/fixfiles
-@@ -298,10 +298,20 @@ umount_TMP_MOUNT() {
- }
- 
- fix_labels_on_mountpoint() {
-+	local e excludes=
- 	test -z ${TMP_MOUNT+x} && echo "Unable to find temporary directory!" && exit 1
- 	mkdir -p "${TMP_MOUNT}${m}" || exit 1
- 	mount --bind "${m}" "${TMP_MOUNT}${m}" || exit 1
--	${SETFILES} ${VERBOSE} ${EXCLUDEDIRS} ${FORCEFLAG} ${DIGESTFLAG} ${THREADS} $* -q ${FC} -r "${TMP_MOUNT}" "${TMP_MOUNT}${m}"
-+	# setfiles compares -e with the paths it walks, which are below
-+	# ${TMP_MOUNT} here, so exclude the directories as seen through the
-+	# bind mount.  Those on other file systems do not exist there, and an
-+	# excluded / only covers the root mount, which filesystems_to_relabel
-+	# has already dropped.
-+	for e in ${EXCLUDEDIRS//-e /}; do
-+		e="${e%/}"
-+		[ -n "$e" ] && [ -d "${TMP_MOUNT}${e}" ] && excludes="${excludes} -e ${TMP_MOUNT}${e}"
-+	done
-+	${SETFILES} ${VERBOSE} ${excludes} ${FORCEFLAG} ${DIGESTFLAG} ${THREADS} $* -q ${FC} -r "${TMP_MOUNT}" "${TMP_MOUNT}${m}"
- 	umount "${TMP_MOUNT}${m}" || exit 1
- 	rm -rf "${TMP_MOUNT}" || echo "Error cleaning up."
- }
-diff --git a/policycoreutils/tests/test_fixfiles_bind_mount_exclude.sh b/policycoreutils/tests/test_fixfiles_bind_mount_exclude.sh
-new file mode 100755
-index 000000000000..7db7bebe8070
+ PARENT_WRAPS = semanage_findval sepol_context_check getpwent setpwent endpwent fopen stat semanage_fcontext_iterate asprintf
+ COMMA := ,
+ test-genhomedircon-parent: regression/test_genhomedircon_parent.c ../src/genhomedircon.c ../src/path_subs.c ../src/libsemanage.a
+diff --git a/libsemanage/tests/regression/test_read_lock_release.c b/libsemanage/tests/regression/test_read_lock_release.c
+new file mode 100644
+index 000000000000..38d1ea4fb567
 --- /dev/null
-+++ b/policycoreutils/tests/test_fixfiles_bind_mount_exclude.sh
-@@ -0,0 +1,74 @@
-+#!/bin/bash
-+#
-+# fixfiles -M relabels every file system through a bind mount below a
-+# temporary directory.  Check that a directory from fixfiles_exclude_dirs
-+# is skipped there as it is without -M, and that its siblings are not.
-+#
-+# fixfiles has the locations of its configuration and of setfiles built in
-+# and relabels all mounted file systems, so this runs only its
-+# fix_labels_on_mountpoint(), the way restore() does, on a scratch tree and
-+# with the setfiles of this build.  setfiles is given -n and changes no
-+# label.  The bind mount needs root; the test is skipped otherwise.
-+#
++++ b/libsemanage/tests/regression/test_read_lock_release.c
+@@ -0,0 +1,151 @@
++/* SPDX-License-Identifier: CC0-1.0 */
++#define _GNU_SOURCE
++#undef NDEBUG
++#include <assert.h>
++#include <errno.h>
++#include <fcntl.h>
++#include <ftw.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <sys/file.h>
++#include <unistd.h>
++#include <semanage/semanage.h>
 +
-+set -u
++#define STORE "lab"
++#define STORE_DIR "/var/lib/selinux/" STORE
++#define READ_LOCK STORE_DIR "/semanage.read.LOCK"
++#define PORTS_LOCAL STORE_DIR "/active/ports.local"
++#define GOOD_PORT "portcon tcp 8080 system_u:object_r:http_port_t:s0\n"
++#define BAD_PORT "portcon tcp eighty system_u:object_r:http_port_t:s0\n"
 +
-+BASEDIR=$(dirname -- "$0")
-+FIXFILES=${FIXFILES:-${BASEDIR}/../scripts/fixfiles}
-+SETFILES=${SETFILES:-${BASEDIR}/../setfiles/setfiles}
++static char root[] = "/tmp/semanage-read-lock-XXXXXX";
++static char path[128];
 +
-+if [ "$(id -u)" != 0 ] || ! unshare -m true 2>/dev/null; then
-+	echo "SKIP: fixfiles -M needs root and a private mount namespace"
-+	exit 0
-+fi
-+
-+tmp=$(mktemp -d "${TMPDIR:-/tmp}/fixfiles-bind-mount-exclude.XXXXXX") || exit 1
-+trap 'rm -rf "$tmp"' EXIT
-+
-+fail() {
-+	echo "FAIL: $*" >&2
-+	exit 1
++static void quiet(void *arg, semanage_handle_t *sh, const char *fmt, ...)
++{
++	(void)arg;
++	(void)sh;
++	(void)fmt;
 +}
 +
-+# One file system to relabel, with one excluded directory in it and one
-+# excluded directory outside of it.
-+mkdir -p "$tmp/fs/excluded/sub" "$tmp/fs/included" "$tmp/elsewhere" "$tmp/root"
++static const char *in_root(const char *name)
++{
++	int len = snprintf(path, sizeof(path), "%s%s", root, name);
++	assert(len > 0 && (size_t)len < sizeof(path));
++	return path;
++}
 +
-+# With SELinux enabled setfiles validates the context against the policy:
-+# take one that is in use.  It only has to differ from the scratch tree's.
-+context=$(ls -dZ /etc 2>/dev/null | awk '{print $1}')
-+case "$context" in
-+*:*:*) ;;
-+*) context=system_u:object_r:etc_t:s0 ;;
-+esac
-+printf '/.*\t%s\n' "$context" > "$tmp/file_contexts"
++static void write_file(const char *name, const char *text)
++{
++	FILE *fp = fopen(in_root(name), "w");
++	assert(fp);
++	assert(fputs(text, fp) >= 0);
++	assert(fclose(fp) == 0);
++}
 +
-+eval "$(sed -n '/^fix_labels_on_mountpoint() {$/,/^}$/p' "$FIXFILES")"
-+type fix_labels_on_mountpoint > /dev/null 2>&1 ||
-+	fail "fix_labels_on_mountpoint not found in $FIXFILES"
-+export -f fix_labels_on_mountpoint
++static int remove_entry(const char *name, const struct stat *sb, int type,
++			struct FTW *ftw)
++{
++	(void)sb;
++	(void)type;
++	(void)ftw;
++	return remove(name);
++}
 +
-+# What restore() exports; EXCLUDEDIRS as exclude_dirs_from_relabelling
-+# builds it.
-+VERBOSE=-v
-+EXCLUDEDIRS=" -e $tmp/elsewhere -e $tmp/fs/excluded"
-+FORCEFLAG=-F
-+DIGESTFLAG=
-+THREADS=
-+FC="$tmp/file_contexts"
-+TMP_MOUNT="$tmp/root"
-+m="$tmp/fs"
-+export SETFILES VERBOSE EXCLUDEDIRS FORCEFLAG DIGESTFLAG THREADS FC TMP_MOUNT m
++/*
++ * flock() locks belong to the open file description, so a second open of
++ * the lock file conflicts with a descriptor that the library left locked.
++ */
++static int read_lock_is_free(void)
++{
++	int fd = open(in_root(READ_LOCK), O_RDONLY | O_CLOEXEC);
++	assert(fd >= 0);
++	int rc = flock(fd, LOCK_EX | LOCK_NB);
++	assert(rc == 0 || errno == EWOULDBLOCK);
++	assert(close(fd) == 0);
++	return rc == 0;
++}
 +
-+out=$(unshare -m bash -c "fix_labels_on_mountpoint -n" 2>&1) ||
-+	fail "fix_labels_on_mountpoint failed: $out"
-+echo "$out"
++static semanage_handle_t *create_handle(void)
++{
++	semanage_handle_t *sh =
++		semanage_handle_create_with_path(in_root("/semanage.conf"));
++	assert(sh);
++	semanage_msg_set_callback(sh, quiet, NULL);
++	semanage_select_store(sh, STORE, SEMANAGE_CON_DIRECT);
++	semanage_set_create_store(sh, 1);
++	return sh;
++}
 +
-+echo "$out" | grep -F "Would relabel ${TMP_MOUNT}${m}/included " > /dev/null ||
-+	fail "the file system was not examined"
-+echo "$out" | grep -F "${m}/excluded" > /dev/null &&
-+	fail "the excluded directory was examined"
-+echo "$out" | grep -F "exclude path" > /dev/null &&
-+	fail "an exclude from another file system was passed to setfiles"
++static semanage_handle_t *connect_handle(const char *ports)
++{
++	semanage_handle_t *sh = create_handle();
++	assert(semanage_connect(sh) == 0);
++	write_file(PORTS_LOCAL, ports);
++	return sh;
++}
 +
-+echo "PASS: fixfiles -M skips the excluded directory"
++static void close_handle(semanage_handle_t *sh)
++{
++	assert(semanage_disconnect(sh) == 0);
++	semanage_handle_destroy(sh);
++}
++
++static int count_ports(semanage_handle_t *sh)
++{
++	semanage_port_t **ports = NULL;
++	unsigned int count = 0;
++	if (semanage_port_list_local(sh, &ports, &count) < 0)
++		return -1;
++	for (unsigned int i = 0; i < count; i++)
++		semanage_port_free(ports[i]);
++	free(ports);
++	return count;
++}
++
++int main(void)
++{
++	semanage_handle_t *sh;
++	unsigned cases = 0;
++
++	assert(mkdtemp(root));
++	write_file("/semanage.conf", "");
++	semanage_set_root(root);
++
++	/* A handle that was never connected has no lock to release. */
++	int stdin_open = fcntl(STDIN_FILENO, F_GETFD) >= 0;
++	sh = create_handle();
++	assert(count_ports(sh) < 0);
++	assert((fcntl(STDIN_FILENO, F_GETFD) >= 0) == stdin_open);
++	semanage_handle_destroy(sh);
++	cases++;
++
++	/* A query that succeeds releases the read lock. */
++	sh = connect_handle(GOOD_PORT);
++	assert(count_ports(sh) == 1);
++	assert(read_lock_is_free());
++	close_handle(sh);
++	assert(read_lock_is_free());
++	cases++;
++
++	/* So does a query that fails to load its database. */
++	sh = connect_handle(BAD_PORT);
++	assert(count_ports(sh) < 0);
++	assert(read_lock_is_free());
++	assert(count_ports(sh) < 0);
++	assert(read_lock_is_free());
++	close_handle(sh);
++	assert(read_lock_is_free());
++	cases++;
++
++	/* The closed handle does not block the next reader of the store. */
++	sh = connect_handle(GOOD_PORT);
++	assert(count_ports(sh) == 1);
++	assert(read_lock_is_free());
++	close_handle(sh);
++	cases++;
++
++	assert(nftw(root, remove_entry, 16, FTW_DEPTH | FTW_PHYS) == 0);
++	printf("Read lock release: %u cases passed.\n", cases);
++	return 0;
++}
 -- 
 2.56.1
 
