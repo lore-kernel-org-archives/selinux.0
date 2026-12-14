@@ -1,91 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797276848;
-	b=fTq+7NvkgzPEs8GIEAXvPG6zk3iQeIDGp3FipnNG8t4qYpwAMDbeuBNBgIfC1Xsm1MgE
-	 9axiGycCUP6OTbgiCIRWKwTflkGlntRvleRBl1xqHa4P3Km3dS2wUt0ueexxR++/lC1x4
-	 zt9gHovGfdLqdbzFqGJxUnMaDLiu8grnHo5gDWq07iwGn5dt5wsRW9IVmAmzniiWosPQw
-	 zJrp046fLPDjgirMg+RDJU5dfShY7t2Fy/ykHJMD2sRbiDoZPTwv/QPAHsJ1nUMnWwWew
-	 rV8TfvuoO9OUzYJV57rt5vKQM1ptz+7km6TfeEicYXTbgrH4WVkYEWrIQFQHZ8l1W4Q==
+	t=1797276849;
+	b=zNAHwqK0TpqYVCUicswE7/jwNHjHngL7pbgk1Bd1JfQtDo8jTy7L1LrUGDRT8JSLhEk2
+	 Xb4I1Ksbvo5vFx+VpqRc3HG+ZWWdczIFqBljA8OIXtsZGb+wHfTQZW0cODoaHKw/krY1O
+	 T//bp4yTQmBwQ5RWqhzmCiJtiWeT+KvI7dKrJlFo2w+BcmlGVu0clOGYh7K/SLS4IVQhO
+	 AZpAgaDpDutcegzdutiAOEDdbYArpQdTlaSIqRyoqK7BdgfMQ8QNPCrNPTv+WcLKT6PvY
+	 F0eCMqy/+ozY0FcdKZamnPrqEhwCESlWXQHI9AfpN4/QZxEe1+L3MyyIdtxmvFprGWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797276848;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797276849;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=DcVR1r2O/GvratBzTAG/j2gaenlHlrYjSaszcYJ/f+Y=;
-	b=Ik+2noSc3hisN3/uX6+CqPJnculJ+0NbrISVCKpxyIGPLzlXH2uJZ2Y75eIA8YLMXdVU
-	 lPO8pc0jdLEmElc0Vd4YZKeXB4ix6r6p2snLLmc8xoOUA+WZXtmFizou4bPdyRXEUJqSk
-	 JIHzglech/LCbmRKS5jmp8vdg4ep5S0AoBpIRI/Mcfv0hDEJK5d7ulbIBBE1roAuqqx7i
-	 twUGR92KZiUjwHIthnhIijv7GjY1UDctE+bkIRHYR8CV0D/kSdeFA8tBpxq/TOtuuZgOZ
-	 GUgScqVrCcDbsLjy7M7Q57TNJxDbISzPUd5qpgOCw5VQIKn3U5ruUfNvYIWQutLp5YA==
+	bh=vlyjq1fRmLcVQJWGVCedgrwFLY5cGSbIJGIxY5Wu6L4=;
+	b=4WY7xUR3g9oiKcRRIJlvs8k3WIRrIpqfU3AKTeTqxySst3m41WCU48MaYLa+vXuihFpJ
+	 cPwJJ137ESfBw/NzWzIQffvGhW45TCTry2FzfaXFiK9po7SEymBkqg1txqI8FWKSwBWD8
+	 5Cxs02SRf6Q0wH+BnOGY2XjMkS2z9JCzwJtIW89FO8i90GIzzfH8viz3p2PZWLCyob8zH
+	 iCvyL4XUlOAGRPGLj7qNYNA6cXSdPUKa7dyGeYMGC99cEzhDUaT4xA4SZsn2IilHE8qDj
+	 9Vgwb9qcb4uiOyBQSohON8FrwUbBKjPxGNKBxIgHEX0gs6M2uN/jBIDVnynZPJnaQ/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L4HzXTW3;
-	arc=none smtp.remote-ip=209.85.160.171
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WRMpraEU;
+	arc=none smtp.remote-ip=209.85.160.174
+Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4765B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAC99606A32E
 	for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 19:34:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4765B606A31F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAC99606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L4HzXTW3
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-537548b811aso25123161cf.3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WRMpraEU
+Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-55eba406428so20283471cf.0
         for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 11:34:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797276847; x=1797881647; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797276848; x=1797881648; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DcVR1r2O/GvratBzTAG/j2gaenlHlrYjSaszcYJ/f+Y=;
-        b=L4HzXTW3kB8gPM5wQk1nhtKeeIHzi+kYz6QTBCMzhGg5v/iJ1lqEsO4sK7P83k3YkK
-         K/nneskzUCgYaHjBjdXz+CbnH7A/HejyVgFTUn/5BvJDaNLqgdI22BgWxyopDHIuoCsS
-         8vs5u5B405JeDV9M/7KHBujVgSlDPkTxfr0m36q6Lf+OsPy2MTF3XtjHsWHd/X33JXrI
-         Aover+Uc+MhWWGitHtvqXM5uwA2pZuMVwxHhRBv87+Ww/bwZjfdhvqc9O46XJEuPRx4/
-         lRhuPVCiD+drSsXJUPQ42POx7q0hU9u6NKQ7zCr44NQ2jj23i9y9Ytlb2KY+Bg8fLoRk
-         arHg==
+        bh=vlyjq1fRmLcVQJWGVCedgrwFLY5cGSbIJGIxY5Wu6L4=;
+        b=WRMpraEUx5zBYb1wGqin/BnCJ5bZ/D8ZYhU8sM17Hb4f1p8AKrkXcTPjilrG6MOA5j
+         w7Usn8/joJ76lxzuhlh7JdjgMnRGxuTpG04Kt1zECDXLclXfvcC0XJbYq4c6pjRcCzlr
+         BPd2L/t8DNycxxyX6pSdAVmYlROPp62hyFVkTZF5vCVsTwgI5tnHkN9l7C25Ty2sx8hF
+         wsISGTZq3WsrPpGHhU5uYWx0WLqi+Bv23Rp8XOzlMc168Y9C1TmS+XFXpwffxfDUKbbP
+         PanDWfdpNonev7QL5i08EMwUISIPNzyzs6jRVfxi8/8jYjxYSaAKkHwoSTYtJdiPO1Ft
+         Ud8g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797276847; x=1797881647;
+        d=1e100.net; s=20260707; t=1797276848; x=1797881648;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DcVR1r2O/GvratBzTAG/j2gaenlHlrYjSaszcYJ/f+Y=;
-        b=p8Kyh2kevubYMO/lG+BmLYN8jEualk+1VFselR2BwU9yQ+/NDXEd69SAdH4oV4W7hr
-         IH+Mi8Fmy3lp27lVXGF4WFRwhNpx1OnLOlu2j9D3dSidxAvus8E1cfmLAUHYWcXj8DEt
-         KvhRarPGMvxoSQBlKkPtwW8WYRt/VUhpVRK7MXnZ8m+mQ/5nCRXVdTpqndjav+l3tZlH
-         /76XJ5PdBtpOU3H/R14aL5ZgobKQtgPkc4zKxU1ca8L1Y9Bvc0kK4rpWpE6C/xzfghSc
-         Tf0SocNXcyiN1vbu5GAKaetRW6DtuZZNfj6Q8nJ3tPXBojqAzVSr1JjOPdvdSqr01apL
-         cSjw==
-X-Gm-Message-State: APuU4Z88XTMMnIfBcILHCod0FrQHvNeJnD8IrxGqrxvWdPt7QNaiEL7/
-	YwU75Gij2cs8e+GkNqodkgT4G/wf0+q9EpUVCQZXYWxdOKamGWXxUfgdcZELlTIV
-X-Gm-Gg: AZFdTZeW9kn70toniTmi8IbRuWm6zrH71SfCHCNzAiyWLxxI5EAJ1SlCAXomUKMOHJw
-	nIPq0N8ukqUnDjavOzkd/1l63JMbmuTC9cExA49+eO0qy4tkoJQnhIDO3rToRCWx0Z8ffKAOyi+
-	Dhxd+/r1J8NZnsDdfBmJsV8Pr/1uTR24awiSVEkY+Dcv/+92P9oi7IwJKezqSxjwyGOnntMAAxO
-	5bdEgq2nJalEnlLUuBoND//jPEEPpmwx3jwNJ2OCEuF2ynrB+3ipSebQy3aCqhIbCVL1xRPXOpa
-	zh2EAB/1bgnflPgT8bkmbHc2ZrdHT3XLC0CtW8q9WMDnjH+UUmDVueRxnCITfhNuSaE3obGMmyI
-	HGODn/X3QFBoxMND0T5LAZHnOejHRqgAtJfy3IeKTCAEzv6wHHRIBoOaOhVh08mIxy0LoAshkwb
-	cg/g+FoFJHaiE74S/+8Miv2kTZ9OO4YwVZFdgdjdITwxWUhqLDZUvZkOSs0lSyFKvH9A/zagkm7
-	Pu2X/eFvOq+RHaUMuZoJGJ7+KXMnZzcibuH/RtitanHyOwGUYMP6L7VvMuSLCg2z7cop3vxw/l3
-	N8Dp8w1CaxQh/4zdL2Ui55PI2xfI5dLBhWhx8bEUPHl4Bt5ymk9F18zNzCQNVWlZHAnY3kAJsZB
-	jc1d1RqnrIVTR2Ted27zcJ3/EZPHdnyC6fG/PohsnoSf7hOHFwqWkB7pds145thF3apyf/lmqf0
-	+zSHqsgwqZSvsM0p23mu/ipKUptht3mXp8qf03jWKgRZmNEFJBadcdtJTkttcOohVEuc7n1t9kH
-	E1V8kyi3Fwc81ph2A==
-X-Received: by 2002:a05:622a:a8d4:20b0:560:2aa9:f7dd with SMTP id d75a77b69052e-5602aa9fb76mr23438891cf.37.1797276847103;
+        bh=vlyjq1fRmLcVQJWGVCedgrwFLY5cGSbIJGIxY5Wu6L4=;
+        b=uviqR0D10HUwPexXvYNyvM636SSKJREUt8baeMGjhQDH6vkY6+3sN7OV8/Uj9U9C/w
+         Nk4Ufn/pPnj6CPdyDzSfNirnvspyccLane6qepfru02kcAmmY0vvOtzMmdHmpHv+EEpc
+         ayxdanTKTOEQ0xiu7ZmZzk+Yh44FQ5RNu3kCykKXNHMdDslvYb3jng2CbKxoWmV7H/lB
+         jL+KMMD+VsUAzBy5hZi41Y9AsCnGgj1cRMWkKesXcVOngzWR74B3ORkg3V/8g77aezoc
+         UlLC8/moYaEZpTCqUiJE5t1KHcYavvp1CSKzjnqFK4alW4wyr/TGWFYHF+AFMf8F88h6
+         +isA==
+X-Gm-Message-State: APuU4Z8G0rvWOJPfhIbPMEMi4YlL1ADRO54z8ubV5NUIB1zAjDTO00va
+	kDh5yfYHiUmZ8bdRODMde9EKvYXo53S/99hM+t3xB6LifPRZfF82lECL+irIRKx9
+X-Gm-Gg: AZFdTZe95h5x93et7Ld3iUM70j7/YvyQJqOssLiPGV89BOgFyz5ZNwEZ2MoJo02sOYU
+	1SU3QFEQCM4ketydTgPMhdEiE7XmlWqMpVaqBdGGpMuxhXaTR43yvXzVpu+TDHjhZ/blf+sobDg
+	o/KZoVUigy6q6SbeIdR9bRBKshgADqGErPhdm2O03MxMhHm/aXPS7ubRhJd+wM4YaW7BXrg6ifi
+	vYvk8Ok713/dIQMlUeha86PQKxjD2Pk170Xn4zefIgv7R23+X6y39xQcRD//oQAPQ3jMzMybTaB
+	T+fnY9sH6HUns1Ip/eWTj6vZuUxM/o0/VBVfp5Z30CeqZlE7izlGiv2q/LsDo+Vy1s+z3mvziLp
+	ZFJE55GMaKUrvVF+EMHBJ51wdkrT+4vbdmIrwZ3o7FokJQgcgtzmTNz2pLrCjRi/Nm1i9VQo4+r
+	cELVVtIR5pex+9cOeVP568rWU9qvFpdMq1zEiREl2ynLhOLzgO8KyKGa6a0u00J7ZpRHX6LVXLh
+	9maugMSU+qU+CK4yZopNdvDKK8yo8BylEto4j+hh6IP0PiyGTt6QAkfbr5ZHhxi1+S+UmiMHG8w
+	rr6G3pLysujK1AxQgexE+8nGeJj9EJg4KwWjdpXTrL1Cmf3E6LGtsmNU0or4tiDp/9lT/yCqREK
+	05hXkhBsJF/YaslTQ8zwwFUI626xtijGTbvdIHymLmHzNtYbD7WQsiTR8zW+IwuDr4rNbZMZjk3
+	WV+oLU3qyt1JL4oxfiGwUXFfITOkV2uyFM5rT74H9SnXY8D8TYiQ4rqQFvG/ei6V/82IuZ
+X-Received: by 2002:a05:622a:1ba5:b0:55e:2e5e:48a with SMTP id d75a77b69052e-55eab4ce729mr150551371cf.1.1797276847593;
         Mon, 14 Dec 2026 11:34:07 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55f2a4e198esm47996151cf.3.2026.12.14.11.34.06
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55f2a4e198esm47996151cf.3.2026.12.14.11.34.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 11:34:06 -0800 (PST)
+        Mon, 14 Dec 2026 11:34:07 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [RFC PATCH v2 31/33] libselinux: let a later entry override a matching <<none>> regex
-Date: Mon, 14 Dec 2026 14:32:50 -0500
-Message-ID: <20261214193253.234257-31-stephen.smalley.work@gmail.com>
+Subject: [RFC PATCH v2 32/33] libselinux: file a regex entry only below components all matches start with
+Date: Mon, 14 Dec 2026 14:32:51 -0500
+Message-ID: <20261214193253.234257-32-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261214193253.234257-1-stephen.smalley.work@gmail.com>
 References: <20261214193253.234257-1-stephen.smalley.work@gmail.com>
@@ -100,269 +99,343 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The last matching file-context entry wins, and lookup_check_node()
-keeps that rule across the spec tree: it walks from the deepest node up
-to the root, keeps a regex match from a child node, and lets a later
-(inputno, lineno) entry of a parent node replace it. A matching
-<<none>> regex entry instead fails the lookup with ENOENT at once, so
-the parent nodes are never searched. With
+insert_spec() files a regex entry in the spec node named by its leading
+literal path components, and a lookup only tries the entries of the
+node named by the key's leading directories and of its parents. An
+entry whose leading components are not needed for a match is therefore
+skipped for some paths it matches, and the lookup falls back to a more
+generic entry or fails with ENOENT. This happens with an optional
+separator,
 
-    /mnt/[^/]*/.*   <<none>>                              (file_contexts)
-    /mnt(/.*)?      system_u:object_r:samba_share_t:s0    (file_contexts.local)
+    /srv/www/?.*        filed under "srv/www", misses /srv/wwwdata
 
-the first entry is stored in the "mnt" node and the second in the root
-node, and selabel_lookup() of /mnt/share/report.txt fails with ENOENT
-instead of returning samba_share_t. restorecon and setfiles then leave
-the file alone. 3.7 and earlier return samba_share_t.
+with an alternation outside of any group,
 
-For a single lookup, keep a <<none>> regex match as the match so far
-like any other, and fail with ENOENT only if it is still the last
-matching entry after the walk. Partial lookups, the lookups that
-collect all matches, and literal entries are unchanged.
+    /srv/a/x|/opt/b/.*  filed under "srv/a", misses /opt/b/f
 
-Add test_none_precedence to "make -C libselinux test". It checks text
-and compiled file contexts, entries in one file and in .local, three
-nested nodes, and selabel_lookup() as well as
-selabel_lookup_best_match().
+and with a leading group,
 
-Reference: ANT-2026-Y6FX2W9V
+    (/system/vendor|/vendor)/firmware(/.*)?
+
+Since placement is stored in file_contexts.bin, compiled files are
+affected as well.
+
+Decide placement where it is made. Do not descend at all if the regex
+has an alternation outside of any group, or a construct that could hide
+one from that check: \Q...\E, \cX, a group other than (?:...), (*...),
+a nested '[' or ']' as the first member of a class. Stop descending at
+a component that does not start with '/', and before a component whose
+ending slash is followed by '?', '*' or '{'. An entry that stays in
+the root node is always found; it only loses the lookup shortcut.
+Precedence is unchanged because lookup_check_node() orders regex matches
+by input and line number across nodes.
+
+With the Fedora targeted file_contexts, no entry changes node, the
+labels of 406549 paths are unchanged and lookups are as fast as before.
+file_contexts.bin files compiled before this change keep the old
+placement until they are regenerated.
+
+Add test_regex_stems to "make -C libselinux test", with 98 text and
+compiled lookups.
+
+Reference: ANT-2026-GW11N65U
 Fixes: 92306daf5219 ("libselinux: rework selabel_file(5) database")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libselinux/src/label_file.c             |  17 ++-
- libselinux/tests/.gitignore             |   1 +
- libselinux/tests/Makefile               |   7 +-
- libselinux/tests/test_none_precedence.c | 142 ++++++++++++++++++++++++
- 4 files changed, 164 insertions(+), 3 deletions(-)
- create mode 100644 libselinux/tests/test_none_precedence.c
+ libselinux/src/label_file.h         |  60 ++++++++++-
+ libselinux/tests/.gitignore         |   1 +
+ libselinux/tests/Makefile           |   7 +-
+ libselinux/tests/test_regex_stems.c | 157 ++++++++++++++++++++++++++++
+ 4 files changed, 223 insertions(+), 2 deletions(-)
+ create mode 100644 libselinux/tests/test_regex_stems.c
 
-diff --git a/libselinux/src/label_file.c b/libselinux/src/label_file.c
-index 52f65dd0fc23..5c506aba77ac 100644
---- a/libselinux/src/label_file.c
-+++ b/libselinux/src/label_file.c
-@@ -2250,7 +2250,13 @@ static struct lookup_result *lookup_check_node(struct spec_node *node,
- 					if (partial)
- 						continue;
- 
--					goto fail;
-+					/*
-+					 * A single lookup keeps it as the
-+					 * match so far: a later entry in a
-+					 * parent node still overrides it.
-+					 */
-+					if (find_all)
-+						goto fail;
- 				}
- 
- 				if (child_regex_match) {
-@@ -2299,8 +2305,15 @@ parent_node:
- 		continue;
- 	}
- 
--	if (child_regex_match)
-+	if (child_regex_match) {
-+		/* <<none>> is the last matching entry */
-+		if (strcmp(child_regex_match->lr->ctx_raw, "<<none>>") == 0) {
-+			errno = ENOENT;
-+			goto fail;
-+		}
+diff --git a/libselinux/src/label_file.h b/libselinux/src/label_file.h
+index 785c22d3d2a9..d01fb8f3a7ab 100644
+--- a/libselinux/src/label_file.h
++++ b/libselinux/src/label_file.h
+@@ -537,17 +537,75 @@ static int insert_spec(const struct selabel_handle *rec,
+ 		const char *p = regex;
+ 		uint32_t id;
+ 		int depth = 0, rc;
++		unsigned int group_depth = 0;
++		bool in_class = false, descend = true;
 +
- 		return child_regex_match;
-+	}
++		/*
++		 * A lookup only tries the entries of the node named by the
++		 * leading directories of the key and those of its parents. An
++		 * entry may thus only be filed below path components that each
++		 * of its matches has to start with. There are none if the regex
++		 * has an alternation outside of any group, e.g. /a/b|/c/d, and
++		 * none are looked for if the regex uses a construct that could
++		 * hide an alternation or a quantifier from the checks here.
++		 */
++		for (const char *s = regex; *s != '\0' && descend; s++) {
++			switch (*s) {
++			case '\\':
++				/* \Q...\E quoting, \cX or final backslash */
++				if (s[1] == 'Q' || s[1] == 'E' || s[1] == 'c' ||
++				    s[1] == '\0')
++					descend = false;
++				else
++					s++;
++				break;
++			case '[':
++				/* POSIX class or ']' as first class member */
++				if (in_class || s[1] == ']' ||
++				    (s[1] == '^' && s[2] == ']'))
++					descend = false;
++				in_class = true;
++				break;
++			case ']':
++				in_class = false;
++				break;
++			case '(':
++				if (in_class)
++					break;
++				/* comment, callout, option setting or verb */
++				if (s[1] == '*' || (s[1] == '?' && s[2] != ':'))
++					descend = false;
++				group_depth++;
++				break;
++			case ')':
++				if (!in_class && group_depth > 0)
++					group_depth--;
++				break;
++			case '|':
++				if (!in_class && group_depth == 0)
++					descend = false;
++				break;
++			}
++		}
  
- 	if (!result)
- 		errno = ENOENT;
+-		while (depth < SPEC_NODE_MAX_DEPTH) {
++		while (descend && depth < SPEC_NODE_MAX_DEPTH) {
+ 			const char *q;
+ 			size_t regex_stem_len, stem_len;
+ 			char *stem = NULL;
+ 			bool child_found;
+ 
++			/* A leading group or anchor is not a path component */
++			if (*p != '/')
++				break;
++
+ 			q = strchr(p + 1, '/');
+ 			if (!q)
+ 				break;
+ 
++			/* The slash ending the component might be optional */
++			if (q[1] == '?' || q[1] == '*' || q[1] == '{')
++				break;
++
+ 			regex_stem_len = q - p - 1;
+ 			/* Double slashes */
+ 			if (regex_stem_len == 0) {
 diff --git a/libselinux/tests/.gitignore b/libselinux/tests/.gitignore
-index eff067d18466..3b56d2355c89 100644
+index 3b56d2355c89..3a458cdf020a 100644
 --- a/libselinux/tests/.gitignore
 +++ b/libselinux/tests/.gitignore
-@@ -26,3 +26,4 @@ test-restorecon-digest
- /test-class-lookup-failure
+@@ -27,3 +27,4 @@ test-restorecon-digest
  /test-restorecon-customizable
  /test-seuser-group-lookup
-+/test-none-precedence
+ /test-none-precedence
++/test-regex-stems
 diff --git a/libselinux/tests/Makefile b/libselinux/tests/Makefile
-index 36282541dbc3..1e62be68f5b3 100644
+index 1e62be68f5b3..cb0999cc4299 100644
 --- a/libselinux/tests/Makefile
 +++ b/libselinux/tests/Makefile
 @@ -26,7 +26,7 @@ test: test-context-level
  test-context-level: test_context_level.c ../src/libselinux.a
  	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=getcon,--wrap=security_check_context,--wrap=context_new,--wrap=context_range_set,--wrap=context_to_str $(PCRE_LDLIBS) -ldl -pthread
  
--test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-restorecon-exclude test-restorecon-xdev test-label-init-oom test-label-merge test-substitution-hash test-substitution-restorecon test-readable-fallback test-digest-inputs test-load-policy-version test-auxiliary-duplicates test-android-specfiles test-regex-tls test-policy-root-boundary test-match-limit test-avc-lock-failure test-descendant-oom test-regex-context-lifetime test-avc-stale-locks test-regex-context-exit test-precompiled-regex-anchoring test-class-lookup-failure test-restorecon-customizable test-seuser-group-lookup
-+test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-restorecon-exclude test-restorecon-xdev test-label-init-oom test-label-merge test-substitution-hash test-substitution-restorecon test-readable-fallback test-digest-inputs test-load-policy-version test-auxiliary-duplicates test-android-specfiles test-regex-tls test-policy-root-boundary test-match-limit test-avc-lock-failure test-descendant-oom test-regex-context-lifetime test-avc-stale-locks test-regex-context-exit test-precompiled-regex-anchoring test-class-lookup-failure test-restorecon-customizable test-seuser-group-lookup test-none-precedence
+-test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-restorecon-exclude test-restorecon-xdev test-label-init-oom test-label-merge test-substitution-hash test-substitution-restorecon test-readable-fallback test-digest-inputs test-load-policy-version test-auxiliary-duplicates test-android-specfiles test-regex-tls test-policy-root-boundary test-match-limit test-avc-lock-failure test-descendant-oom test-regex-context-lifetime test-avc-stale-locks test-regex-context-exit test-precompiled-regex-anchoring test-class-lookup-failure test-restorecon-customizable test-seuser-group-lookup test-none-precedence
++test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-restorecon-exclude test-restorecon-xdev test-label-init-oom test-label-merge test-substitution-hash test-substitution-restorecon test-readable-fallback test-digest-inputs test-load-policy-version test-auxiliary-duplicates test-android-specfiles test-regex-tls test-policy-root-boundary test-match-limit test-avc-lock-failure test-descendant-oom test-regex-context-lifetime test-avc-stale-locks test-regex-context-exit test-precompiled-regex-anchoring test-class-lookup-failure test-restorecon-customizable test-seuser-group-lookup test-none-precedence test-regex-stems
  	./test-restorecon-digest
  	./test-restorecon-errors
  	./test-restorecon-errno
-@@ -56,6 +56,7 @@ test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-r
- 	./test-class-lookup-failure
+@@ -57,6 +57,7 @@ test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-r
  	./test-restorecon-customizable
  	./test-seuser-group-lookup
-+	./test-none-precedence ../utils/sefcontext_compile
+ 	./test-none-precedence ../utils/sefcontext_compile
++	./test-regex-stems ../utils/sefcontext_compile
  
  clean:
  	rm -f test-context-level
-@@ -75,6 +76,7 @@ clean:
- 	rm -f test-class-lookup-failure
+@@ -77,6 +78,7 @@ clean:
  	rm -f test-restorecon-customizable
  	rm -f test-seuser-group-lookup
-+	rm -f test-none-precedence
+ 	rm -f test-none-precedence
++	rm -f test-regex-stems
  
  test-restorecon-exclude: test_restorecon_exclude.c ../src/libselinux.a
  	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(EXCLUDE_WRAPS)) $(PCRE_LDLIBS) -ldl -pthread
-@@ -146,3 +148,6 @@ test-restorecon-customizable: test_restorecon_customizable.c ../src/libselinux.a
+@@ -151,3 +153,6 @@ test-seuser-group-lookup: test_seuser_group_lookup.c ../src/libselinux.a
  
- test-seuser-group-lookup: test_seuser_group_lookup.c ../src/libselinux.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=is_selinux_mls_enabled,--wrap=getpwnam_r,--wrap=getgrnam_r,--wrap=getgrouplist,--wrap=malloc,--wrap=calloc $(PCRE_LDLIBS) -ldl -pthread
+ test-none-precedence: test_none_precedence.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(PCRE_LDLIBS) -ldl -pthread
 +
-+test-none-precedence: test_none_precedence.c ../src/libselinux.a
++test-regex-stems: test_regex_stems.c ../src/libselinux.a
 +	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(PCRE_LDLIBS) -ldl -pthread
-diff --git a/libselinux/tests/test_none_precedence.c b/libselinux/tests/test_none_precedence.c
+diff --git a/libselinux/tests/test_regex_stems.c b/libselinux/tests/test_regex_stems.c
 new file mode 100644
-index 000000000000..d076d2ff9010
+index 000000000000..3fe922ef4f6d
 --- /dev/null
-+++ b/libselinux/tests/test_none_precedence.c
-@@ -0,0 +1,142 @@
++++ b/libselinux/tests/test_regex_stems.c
+@@ -0,0 +1,157 @@
++/* SPDX-License-Identifier: CC0-1.0 */
 +#define _GNU_SOURCE
++#undef NDEBUG
 +#include <assert.h>
-+#include <errno.h>
 +#include <selinux/label.h>
 +#include <selinux/selinux.h>
++#include <stdbool.h>
 +#include <stdio.h>
 +#include <stdlib.h>
 +#include <string.h>
-+#include <sys/stat.h>
 +#include <sys/wait.h>
 +#include <unistd.h>
 +
-+#define KEY "/mnt/share/report"
-+
-+#define NONE "<<none>>"
-+#define DEFAULT "system_u:object_r:default_t:s0"
-+#define REMOVABLE "system_u:object_r:removable_t:s0"
-+#define PUBLIC "system_u:object_r:public_content_t:s0"
-+#define SHARE "system_u:object_r:samba_share_t:s0"
-+
-+/* Regex entries matching KEY in the nodes "mnt/share", "mnt" and the root. */
-+#define DEEP(ctx) "/mnt/share/.* " ctx "\n"
-+#define MID(ctx) "/mnt/[^/]*/.* " ctx "\n"
-+#define ROOT(ctx) "/mnt(/.*)? " ctx "\n"
-+#define ANY(ctx) "/.* " ctx "\n"
-+#define LITERAL(ctx) KEY " " ctx "\n"
++/*
++ * A regex entry must be found for every path it matches, whatever leading
++ * path components the regex happens to start with.
++ */
++static const struct {
++	const char *regex;
++	const char *path;
++	bool match;
++} tests[] = {
++	/* optional separator after the leading components */
++	{ "/srv/www/?.*", "/srv/www", true },
++	{ "/srv/www/?.*", "/srv/wwwroot", true },
++	{ "/srv/www/?.*", "/srv/www/index.html", true },
++	{ "/srv/www/?.*", "/srv/ww", false },
++	{ "/srv/www/*", "/srv/www", true },
++	{ "/srv/www/{0,1}data", "/srv/wwwdata", true },
++	{ "/srv/www/{0,1}data", "/srv/www/data", true },
++	{ "/srv/www/+.*", "/srv/www/index.html", true },
++	{ "/srv/www/+.*", "/srv/www", false },
++	{ "/srv/www/(?#comment)?.*", "/srv/www", true },
++	{ "/srv/www/\\E?.*", "/srv/www", true },
++	{ "/srv/www/\\Q\\E?.*", "/srv/wwwroot", true },
++	{ "/srv/www/\\?.*", "/srv/www/?x", true },
++	{ "/srv/www/\\?.*", "/srv/www", false },
++	/* alternation outside of any group */
++	{ "/srv/backup/daily|/opt/backup/daily", "/srv/backup/daily", true },
++	{ "/srv/backup/daily|/opt/backup/daily", "/opt/backup/daily", true },
++	{ "/srv/backup/daily|/opt/backup/daily", "/opt/backup", false },
++	{ "/srv/a/(x|y)/f|/opt/b/.*", "/srv/a/y/f", true },
++	{ "/srv/a/(x|y)/f|/opt/b/.*", "/opt/b/f", true },
++	{ "/srv/a/\\(|/opt/b/.*", "/srv/a/(", true },
++	{ "/srv/a/\\(|/opt/b/.*", "/opt/b/f", true },
++	{ "/srv/a/[(]|/opt/b/.*", "/srv/a/(", true },
++	{ "/srv/a/[(]|/opt/b/.*", "/opt/b/f", true },
++	{ "/srv/a/[](]|/opt/b/.*", "/srv/a/]", true },
++	{ "/srv/a/[](]|/opt/b/.*", "/opt/b/f", true },
++	{ "/srv/a/[^](]|/opt/b/.*", "/opt/b/f", true },
++	{ "/srv/a/[[:alpha:](]|/opt/b/.*", "/srv/a/(", true },
++	{ "/srv/a/[[:alpha:](]|/opt/b/.*", "/opt/b/f", true },
++	{ "/srv/a/\\Q(\\E|/opt/b/.*", "/srv/a/(", true },
++	{ "/srv/a/\\Q(\\E|/opt/b/.*", "/opt/b/f", true },
++	{ "/srv/a/\\c(|/opt/b/.*", "/opt/b/f", true },
++	{ "/srv/a/x(?#()|/opt/b/.*", "/srv/a/x", true },
++	{ "/srv/a/x(?#()|/opt/b/.*", "/opt/b/f", true },
++	{ "/srv/a/(?:x|y)|/opt/b/.*", "/srv/a/y", true },
++	{ "/srv/a/(?:x|y)|/opt/b/.*", "/opt/b/f", true },
++	/* alternation inside of a group, escaped or in a character class */
++	{ "/srv/a/(x|y)/.*", "/srv/a/y/f", true },
++	{ "/srv/a/(x|y)/.*", "/srv/a/z/f", false },
++	{ "/srv/a/(x|/y)/.*", "/srv/a//y/f", false },
++	{ "/srv/a/x\\|y/.*", "/srv/a/x|y/f", true },
++	{ "/srv/a/x\\|y/.*", "/y/f", false },
++	{ "/srv/a/[x|y]/.*", "/srv/a/|/f", true },
++	{ "/srv/a/[x|y]/.*", "/srv/a/z/f", false },
++	/* leading group or anchor */
++	{ "(/system/vendor|/vendor)/firmware(/.*)?", "/system/vendor/firmware",
++	  true },
++	{ "(/system/vendor|/vendor)/firmware(/.*)?",
++	  "/vendor/firmware/wifi.bin", true },
++	{ "(/system/vendor|/vendor)/firmware(/.*)?", "/system/firmware",
++	  false },
++	{ "(/srv)?/www/.*", "/srv/www/index.html", true },
++	{ "(/srv)?/www/.*", "/www/index.html", true },
++	{ "^/srv/www/.*", "/srv/www/index.html", true },
++	{ "^/srv/www/.*", "/srv/index.html", false },
++};
 +
 +static const char *compiler;
-+static char paths[2][256];
-+static unsigned cases;
++static char spec_path[128], bin_path[128];
 +
-+static void put(unsigned index, const char *text, unsigned binary)
++static struct selabel_handle *open_spec(const char *regex, bool binary)
 +{
-+	FILE *fp = fopen(paths[index], "we");
-+	assert(fp && fputs(text, fp) >= 0 && fclose(fp) == 0);
++	struct selinux_opt opts[] = { { SELABEL_OPT_PATH, spec_path } };
++	struct selabel_handle *handle;
++	FILE *fp = fopen(spec_path, "we");
++
++	assert(fp);
++	assert(fprintf(fp,
++		       "/.* system_u:object_r:default_t:s0\n"
++		       "%s system_u:object_r:match_t:s0\n",
++		       regex) > 0);
++	assert(fclose(fp) == 0);
++
 +	if (binary) {
++		int status;
 +		pid_t pid = fork();
++
 +		assert(pid >= 0);
 +		if (!pid) {
-+			execl(compiler, compiler, paths[index], NULL);
++			execl(compiler, compiler, spec_path, NULL);
 +			_exit(127);
 +		}
-+		int status;
 +		assert(waitpid(pid, &status, 0) == pid);
 +		assert(WIFEXITED(status) && WEXITSTATUS(status) == 0);
-+		/* Force compiled-only loading rather than mtime-based selection. */
-+		assert(unlink(paths[index]) == 0);
++		/* Force loading the compiled file */
++		assert(unlink(spec_path) == 0);
 +	}
-+}
 +
-+static void clear(void)
-+{
-+	for (unsigned i = 0; i < 2; i++) {
-+		char bin[sizeof(paths) + sizeof(".bin")];
-+		snprintf(bin, sizeof(bin), "%s.bin", paths[i]);
-+		assert(unlink(paths[i]) == 0 || errno == ENOENT);
-+		assert(unlink(bin) == 0 || errno == ENOENT);
-+	}
-+}
++	handle = selabel_open(SELABEL_CTX_FILE, opts, 1);
++	assert(handle);
 +
-+/* The last matching entry decides; @expected is NULL if that is <<none>>. */
-+static void check(const char *base, const char *local, const char *expected)
-+{
-+	const char *aliases[] = { "/no/such/alias", NULL };
-+
-+	for (unsigned binary = 0; binary < 2; binary++) {
-+		struct selinux_opt opts[] = { { SELABEL_OPT_PATH, paths[0] } };
-+		struct selabel_handle *h;
-+
-+		clear();
-+		put(0, base, binary);
-+		if (local)
-+			put(1, local, binary);
-+		h = selabel_open(SELABEL_CTX_FILE, opts, 1);
-+		assert(h);
-+
-+		for (unsigned best = 0; best < 2; best++) {
-+			char *context = NULL;
-+			int rc;
-+
-+			errno = 0;
-+			if (best)
-+				rc = selabel_lookup_best_match_raw(
-+					h, &context, KEY, aliases, S_IFREG);
-+			else
-+				rc = selabel_lookup_raw(h, &context, KEY,
-+							S_IFREG);
-+			if (expected) {
-+				assert(rc == 0);
-+				assert(strcmp(context, expected) == 0);
-+				freecon(context);
-+			} else {
-+				assert(rc < 0 && errno == ENOENT);
-+				assert(!context);
-+			}
-+			cases++;
-+		}
-+
-+		selabel_close(h);
-+	}
++	assert(unlink(binary ? bin_path : spec_path) == 0);
++	return handle;
 +}
 +
 +int main(int argc, char **argv)
 +{
++	char dir[] = "/tmp/selinux-regex-stems-XXXXXX";
++	unsigned int failures = 0;
++
 +	assert(argc == 2);
 +	compiler = argv[1];
-+	char dir[] = "/tmp/selinux-none-precedence-XXXXXX";
 +	assert(mkdtemp(dir));
-+	snprintf(paths[0], sizeof(paths[0]), "%s/contexts", dir);
-+	snprintf(paths[1], sizeof(paths[1]), "%s/contexts.local", dir);
++	snprintf(spec_path, sizeof(spec_path), "%s/file_contexts", dir);
++	snprintf(bin_path, sizeof(bin_path), "%s/file_contexts.bin", dir);
 +
-+	/* A later entry in a parent node overrides an earlier <<none>>. */
-+	check(ANY(DEFAULT) MID(NONE), ROOT(SHARE), SHARE);
-+	check(MID(NONE) ROOT(SHARE), NULL, SHARE);
-+	check(DEEP(NONE) MID(REMOVABLE), NULL, REMOVABLE);
-+	check(DEEP(PUBLIC) MID(NONE), ROOT(SHARE), SHARE);
-+	check(DEEP(NONE) MID(NONE) ROOT(SHARE), NULL, SHARE);
++	for (unsigned int binary = 0; binary < 2; binary++) {
++		for (size_t i = 0; i < sizeof(tests) / sizeof(tests[0]); i++) {
++			const char *expected = tests[i].match ? ":match_t:" :
++								":default_t:";
++			struct selabel_handle *handle;
++			char *context = NULL;
 +
-+	/* An earlier entry in a parent node does not. */
-+	check(ROOT(SHARE) MID(NONE), NULL, NULL);
-+	check(ROOT(SHARE), MID(NONE), NULL);
-+	check(MID(REMOVABLE) DEEP(NONE), NULL, NULL);
-+	check(ROOT(SHARE) DEEP(PUBLIC), MID(NONE), NULL);
-+	check(ROOT(NONE) MID(NONE), NULL, NULL);
++			handle = open_spec(tests[i].regex, binary);
++			assert(selabel_lookup_raw(handle, &context,
++						  tests[i].path, 0) == 0);
++			if (!strstr(context, expected)) {
++				fprintf(stderr,
++					"regex-stems: %s entry %s: %s labeled %s\n",
++					binary ? "compiled" : "text",
++					tests[i].regex, tests[i].path, context);
++				failures++;
++			}
++			freecon(context);
++			selabel_close(handle);
++		}
++	}
 +
-+	/* A later <<none>> in a parent node overrides earlier entries. */
-+	check(MID(REMOVABLE) ROOT(NONE), NULL, NULL);
-+	check(DEEP(PUBLIC) MID(NONE) ROOT(NONE), NULL, NULL);
-+
-+	/* An overridden <<none>> does not hide the entries following it. */
-+	check(ROOT(SHARE) MID(NONE) DEEP(PUBLIC), NULL, PUBLIC);
-+	check(MID(NONE) ROOT(SHARE), DEEP(PUBLIC), PUBLIC);
-+
-+	/* A literal entry still takes precedence over all regex entries. */
-+	check(LITERAL(NONE), ROOT(SHARE), NULL);
-+	check(MID(NONE) LITERAL(PUBLIC), ROOT(SHARE), PUBLIC);
-+
-+	clear();
 +	assert(rmdir(dir) == 0);
-+	printf("none-precedence: %u cases passed\n", cases);
++	assert(failures == 0);
++	printf("regex-stems: %zu cases passed\n",
++	       2 * sizeof(tests) / sizeof(tests[0]));
 +	return 0;
 +}
 -- 
