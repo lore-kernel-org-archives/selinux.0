@@ -1,80 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797275868;
-	b=2cNiG2iOr8GTZXhpn50oDryhinwIPObdcj5pkYZKzTEI5/qcgrawGIe8Gl1ST6WYcbuH
-	 MD5HA1BHW3NT7i659TpuEQPxSSKPyEPEu7JgFDH+2BlG1MDp+usb4MRZHPkGK8n8zVLce
-	 ZANs13CErG5OAIPWrdGlqDQ5iWb0SsEjWmbWa6rN8XMQ7rSDxSXNXBN11eO2bxcsoH7v3
-	 FIxwxMY2If9+z1ss3A1DC4Ss7gxw1FqgoFHrD1essvcKDymNsqvW5DwzK9b+79ZgquCHD
-	 aV1LiZYkcErTjT79pB3fVlOUhrakKt/C0oao1+gJiPv4pR7hNfDfixsktnvoAlhhSbA==
+	t=1797275869;
+	b=3kbnD89/+1AeWLpjKO0bbzVhZoBGs3/qYaE4GwNBmSfkqAIRyYgx4j6UjgSGbBQTiaTX
+	 OD/8cSPT8FiMh4nXZaTOESqaLT3F+uciW53g6hBFoEusQEB7hEGBoQkkNnJgstllaiRzm
+	 kctB5ZKTLMhNHYcosqvpSFkhW58V1ylc1VARPfeCpLB1ys1IHJ7wpJ0GvfU4lildm/M2u
+	 QgPfsxufovwOQAKxx6lyOetn2C1bydogTKoOpzGRZ2DdgPa6CtWgOIdjjQ/Nj6Pn4U2zS
+	 C2Aao8tFIPft8RpTzIlPg1UL4qYA2cKTPCZyraETzFCFRdHZ7xdfejwOGATk2bdakVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275868;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275869;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=IubnRUy+A9oUmmedl1d+PP+p7Vdg9HZcwt3iZxFJIuk=;
-	b=TU99YOIffdYFi+SYAgh+KGEr8W1Fe7X1b6T3uWUzGHwN7s1CxN6hRQiix6gAdchVrftD
-	 lKOt0eDPqXSQZvVOBfR5jfQf741jaDYEOpw4b66y2/cJ67x8zyTEj7LdsPGpdbCjYjfST
-	 iX2y8YXmMrG3w4H505U6haV4EFcikUOj7j9DxnijVz3RVEuxLcZ5zKsPGJsU1zzeJpSk0
-	 4AJ+nc9/GjuzQYdtMOvtir3hrvOS6C8SCkOr6MBdFDs2O0+4NEUgFgHJOnQXhKDu7tmiE
-	 DHOcv+LbRq/7bJpfVX/HsYlem60sz72EVXIh+zfykddjUHi/b89ygcqF/dIQ37+4rpg==
+	bh=/s5Ao+o7X/98P34G+5xLjkRtlUHw022r2/8jC0/BdZg=;
+	b=z360OFg89WWHa+S1ExxPMKjyccY8h/RXDB19hpi0hrr0iaKEczzmnpgk7qxBPG7q485f
+	 5omDqWkdDzXrqYrj7OOheEprQEv8/k+PyvzBey4xZDDjbiT/FP02EHj22XNTEon01XKgg
+	 MxenIUgNJ9mz+CaGF1vUG0Z0Iq/2DjoP2VVbSM6YH/igtWqNjYjbXjsDkKUCWEqdUQ+S2
+	 oTEnv7tqy6TGG7nX9jq81i2SBxsqhKMavv5KRWCnpfk/iSVA9TqDofNtbvkOPT7KoH9fW
+	 02SvH/jnWUKTGXDiQAffsuaZPBIX/qYGJcZRz2LesJlJlIsX2kiHI0zevmyigE+SU1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nl+VZdAy;
-	arc=none smtp.remote-ip=209.85.160.177
-Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BDNoyKT3;
+	arc=none smtp.remote-ip=209.85.160.178
+Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBB02606A324
-	for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 19:17:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBB02606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E2B2606A31D
+	for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 19:17:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E2B2606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nl+VZdAy
-Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-53634b8328eso32960871cf.0
-        for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 11:17:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BDNoyKT3
+Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-5364042eecfso49011221cf.2
+        for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 11:17:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797275867; x=1797880667; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IubnRUy+A9oUmmedl1d+PP+p7Vdg9HZcwt3iZxFJIuk=;
-        b=Nl+VZdAySF7bALWzhFyosgzcm1LQxGpq+jV57PsI+KbkSyf5OzOIaVLVnqdFSx75w2
-         Wc12LsUjR/ByNdTbK/1SSSvkdmXEwcahe2yx1isqJPnrFzEfED1ZNDq3pASwPs/u792S
-         NRNF309pT22PFW8nUXO4ILYrzfg74Lr1DZ1/srHo1J61L+ihKdQ1ihObg9LL3uz5+n3K
-         9vGQfHFXU7RmlGEHPgOPgj5saGcfajdb2wgcih0afYPjXjyLEb8VNu1fvJfLhlDmpxoe
-         XGiU+vhqtPz59xGhmE39EE9YYJehaeMxSfJsZkiBOIfufuU2gdlyBAEMZvGRw9DI1zrz
-         pc+A==
+        bh=/s5Ao+o7X/98P34G+5xLjkRtlUHw022r2/8jC0/BdZg=;
+        b=BDNoyKT35LK9lICV7U72zbfAfYGd4TjGE2zt7yRgH958ODpa66tEkZRNlDKCLPlM5L
+         i2QMijYHORLJRBw/xi24jf+rjYlCHa7EMNh4XxyQiVqS31FtGEUW9M13GQ6v16+eKGAk
+         XCtbyKa923N2U8edPY68UGxNhBAOxO5RZRLYxWZ1MkU9Yh8LzCmvfd36++Se2LI6dldp
+         M9pDEWKXfr2wj+OVAU0A0+qpBKz3KDfj9+qd2hzEueg9NRghosM9M7aFIWnPizaIpEuH
+         9nGNlr8GUZ9dPIum/5XYhumvjAMk39wxU8VGh41uPbNeb0WNCR25dxQzbYbiTwKcs0BT
+         kdWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797275867; x=1797880667;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IubnRUy+A9oUmmedl1d+PP+p7Vdg9HZcwt3iZxFJIuk=;
-        b=cBJWb1+ixC/MFU+fdHtGiHXlBonY+t/Xlmfzd7c7F8EP1zuR3DOLPQ5ILC/4ukLnTJ
-         0RhY+2lK7v97GytSBmVlnOUd7mFxCcIyyzOLYgBdslWNrmfiCCE2t97ywnxRgSBbmvKr
-         77u3xjTUjZbnP2MCHM0MLWljQnrC2Q+4o2v5rLRgadhDIbpkZ5i3dvTfRYTlGCCbYEf3
-         g7yK7XcyYxc6GXeIFxKL7llxm8kXS5DJBbuM6gGJBTYYvevtQhLeXXaW56hfe9nebfrM
-         ZemZU29QlaRiszZTzuadduJ8NnUBDhK6KB/xPXMB/uP1VpZECs6h+G4g+OzNDSnIguRd
-         h8TQ==
-X-Gm-Message-State: APuU4Z/fN2B1FTs7Wplms6WuDs3/gTXuqrWwmpc0NGsLQ1R6NHaHCdlY
-	TS97FJNF2TkqsjFf5gLik26y+HghEq17YggK3JhTYLP8MCO2vv6uHXsiHC6BM3VB
-X-Gm-Gg: AZFdTZfkPQ/BPXE+cmpZPDcDyuqV48pjnU/Ow82So+hVSSxMculDisioshneKH0ehFE
-	IKaIcYYuK5bCQRSJdpFAkcitby8pek7DxLbonyekC8VZqUULMs6MUAcR2riw6W9adngEXn4eW0r
-	dqto3ynfgiK/1idYM16pS/ZN3ykFzPfz+fVxu7bN53phlmSK2qY7P2iVwmZ5s1auJteF6aQgd6N
-	meZeV1QjIKo4fypD7UY1y+oPKy76TpM8QUlVSSdkqbYFxXGb2MOyrIrAd1zuu6MJbrqrE+8OUOZ
-	GISWY9PDbFWOS07Og6CXg+Bug0T2uSqnAI+XTFk/1f827WokpMtT7GLXE4uSZ31NH5PnlZFLbrw
-	B8HTMHX2d40DI7cgIS2QmHQkACcd5zUBef3Vv9IiZur9gSeQe5VPtlwRuNMA+k1akK0ZD2xDrbC
-	s3G7mpvwHn2culbfB+tsIUDIiBZmITxcd0Ai/uES2uUDhIVudARJpgDerNpPCZS+r14WA21IfXk
-	FTjCTTubzqdXqVmVZcMkVh9vxsd7lXPM8RklRR8tcDgxjSaW3J7RUS+zm4/0247AFvrV2AYnY35
-	K+Ja1FTgJXEBl5NA5l5OVcDoaOcRUl/1vPW5sU6HjSC0LU6y1/Yozja+9y9yA6U8wA4PneQZMKI
-	16BkDeLKgxo5pgLLqswHDYfxDANd0mYlTKcBIw8W6NVTYHkc3i647puhXWaI42VtMa38OnlmFHr
-	pLGMRz63iGdlYfrF1ul/ZXwN3CYZdrLnFx0fjCA/no99rnYvSJFq/xEQhN2USsRy/lS53n
-X-Received: by 2002:a05:622a:1a82:b0:536:97a0:cce1 with SMTP id d75a77b69052e-55eab5d22d7mr133549771cf.52.1797275866621;
-        Mon, 14 Dec 2026 11:17:46 -0800 (PST)
+        bh=/s5Ao+o7X/98P34G+5xLjkRtlUHw022r2/8jC0/BdZg=;
+        b=ocFAIeTgTno9k7EgPGjr+mmiZ7HiSueltuslVEM87jPPkVdIP11Ej8SlCaUy7C1PUx
+         fTXeZ9UgTvy2tWLM/ELTL1Wc72MTcSVN4becCaZGJjPuL0Br5NO1BO76y9wFXeIhPokV
+         O3dmFipPQ2hZI1bfXjEcUxwGh0C/Wg4nK90SkZhhlXXoC9ePpGpRsnAiCs6zj9UNrLKU
+         cCzOJFr2kd8RbS94Yk4X6EAtcvHfgufG+kFozdXy0MuthDZLX+kwR3CEpss5/S0GnZVX
+         NCVWl4iNa91nl5mUgCywaXSLshIOYFyIQHJIS2p6vyBDCYnU0bH3MAsqkn8BJawR3ptS
+         pN2A==
+X-Gm-Message-State: APuU4Z9kuqEQ/O1gR9ubeWMsG1sxmjn323ornf4+DQzr8X9kUOvGIeMy
+	tU5VBKJfOBwB6NHfBatwSxyhwce9GEmjVCvwKzRIpPdsZnd+Hi+hwF6xf60xTIf4
+X-Gm-Gg: AZFdTZdpv1sP+q9YzAueFbKWJM4Pg5tfdWeNlh828NLIG8uO5CIiXHr5QbxouB4sg5J
+	W7UPi2aug4WTuuAv4MPP5si5RDWgzrYmyKc4AGqfTErjzd+yt4f+m/F2nw5XiEsVfPs1nMg7p28
+	OXus3B1EVEevo8TOw8u04/nqZGjCu/MX6o7HMEgUKhC/aTDXwTgkUrRqukxQTpXzVyqECKb22Yh
+	QIFDj7MqXSbc/tG9WwaEH+CeD4I8V9HP7hCHMNJU7C5bBusMjxMLSt4uVdS97A3dOVftCvEFPLu
+	0IfoCbpwKMPBqvY+fAqLCw6Ke7uWgghTbi4cEhNFYQvqOsYgYH8rp88JnEAzdZT90/DhfnmAHWD
+	Tugtky42TUXQscukCnfNfDtmzUlErgR/c1RJRW4MJ7l1rJ4RMMIEDu8+eZvFDwAdZhDy8sUKj1u
+	fyE+X2vqAPupbiB/qM7W9FZiberMuDMiAOuvwR3M/FHjDbf+vi1D6vKFlUOH0qA6e5cnUac/Yo0
+	n4tJtX0/wFucwK3adPMKXnyetPaM66oOKgtheyb6NETfxeypKMnoXQ51lmaeqH6NxCoRoTfWmcU
+	msq8YWGxydIyZlohg7diTQxiB9FjHiTETVUVTt9+/ZI06GP8pVCkNIM2EZE7FH0kqXa9lP7yukZ
+	Yo9b8SQRxO6+tAmCAoFLLhsr55uAKeys/vbfY9dONzcBmeL9+jolnA1oMI9gQVKcYNwU8Q+b7pE
+	dAivvEjjIGix+jZYMq38R6h5ySqlxx919QxgDFh7u3VNk7XSymFq9lT40taJCL7MHZLmgUtBT1M
+	0stewthMhFuD/g+HA==
+X-Received: by 2002:ac8:5709:0:b0:55e:2a9b:1f3c with SMTP id d75a77b69052e-5602fdb809fmr499831cf.23.1797275867166;
+        Mon, 14 Dec 2026 11:17:47 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id d75a77b69052e-55f2fd49a91sm47384401cf.13.2026.12.14.11.17.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
@@ -82,9 +83,9 @@ Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [RFC PATCH 14/33] libselinux: do not treat a failed class lookup as an unknown class
-Date: Mon, 14 Dec 2026 14:16:42 -0500
-Message-ID: <20261214191702.217800-14-stephen.smalley.work@gmail.com>
+Subject: [RFC PATCH 15/33] libselinux: preload customizable_types for restorecon, retry failed loads
+Date: Mon, 14 Dec 2026 14:16:43 -0500
+Message-ID: <20261214191702.217800-15-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261214191702.217800-1-stephen.smalley.work@gmail.com>
 References: <20261214191702.217800-1-stephen.smalley.work@gmail.com>
@@ -99,606 +100,578 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-string_to_security_class() returns 0 with errno set to EINVAL for every
-failure of discover_class(), so its callers cannot tell a class that the
-loaded policy does not define from a lookup that failed, for example
-with EMFILE, ENFILE or ENOMEM. selinux_check_access() applies the
-handle_unknown setting of the policy to both: with handle_unknown=allow
-it returns 0 without asking the policy and without an AVC record.
+selinux_restorecon(3) leaves a file with a customizable type alone only
+if is_context_customizable() returns 1. That function reads
+customizable_types once per process, under pthread_once, when it is
+first called, which is at the first label mismatch of the walk, and
+keeps a failed read for the rest of the process. Since commit
+67bc978bfaf9 ("libselinux: restorecon: revisit pinning files to avoid
+TOCTOU issues"), the walk holds a descriptor per directory level, so
+the owner of a directory in the tree can nest it deep enough for that
+read to fail with EMFILE. The rest of the run, which may continue into
+other users' trees, then resets customizable types such as
+container_file_t to their file_contexts type, silently and with exit
+status 0.
 
-A process with a single free file descriptor fails the lookup in just
-this way. discover_class() reads class/NAME/index, spends the
-descriptor on opendir() of class/NAME/perms and gets EMFILE for the
-first permission; after closedir() security_deny_unknown() can open its
-file again and reads 0. The lookup is repeated whenever the class is not
-cached, which is on the first check of a process and after every policy
-load, and a failed lookup is not cached. A client that can hold
-connections to an object manager open until one descriptor is left is
-therefore granted a permission that the policy denies.
+Read the list before the walk starts, while few descriptors are open,
+and stop latching failures: only ENOENT, for a missing or empty file,
+means that no type is customizable and is kept; after any other error
+the next call reads the file again. is_context_customizable() now sets
+errno on failure, as is_context_customizable(3) now documents.
 
-Make discover_class() set errno on all of its failure paths, to EINVAL
-only when there is no selinuxfs, the name cannot be a class name, or
-selinuxfs has no entry for the class, and stop overwriting the value in
-string_to_security_class(). The man page already lists ENOMEM for it.
-Keep the cleanup of discover_class() from changing errno: free a
-partly built node in one place that saves and restores it, and close a
-descriptor whose read() failed only after saving errno. Also fail the
-lookup when readdir() fails, which ended the walk of the permissions
-like the end of the directory and cached the class with some of its
-permissions missing, so that they were then unknown as well.
+Unlike commit d7165a88cc81, reverted in commit 857c3e114990, a list
+that cannot be read does not stop restorecon. If the read before the
+walk fails with an error other than ENOENT, log a warning and go on: a
+file with a customizable type is then relabeled as before, unless a
+later check succeeds in reading the list.
 
-Let selinux_check_access(), which looks the class up through
-selinux_string_to_class_perm() since commit 9f9aad370987 ("libselinux:
-make selinux_check_access() name lookups atomic"), and
-selinux_check_passwd_access() apply handle_unknown only for EINVAL and
-fail for any other error, also in permissive mode, and let
-selinux_set_mapping() fail instead of recording the class as not
-defined in the policy, which has the same effect for every later check
-of that class.
+Note for maintainers: a list that keeps failing for a reason other than
+ENOENT, e.g. EACCES for a caller whose domain may not read it, is read
+again by every is_context_customizable() call, that is, for every file
+whose label differs, at the cost of one failed open each. This was
+preferred to remembering such a failure, which a transient error (the
+EMFILE above) cannot be told apart from.
 
-Add a regression test that runs the four functions with one free
-descriptor after a class cache flush, with controls for a class that
-the policy does not define.
+Add test-restorecon-customizable, which runs the walk with the read
+failing never, during the walk, only before the walk, and always, and
+checks which reads are retried.
 
-Reference: ANT-2026-X9RBKJK6
-Fixes: c7d749efe2fa ("libselinux: take security_deny_unknown into account")
+Reference: ANT-2026-NYZBT40P
+Fixes: 67bc978bfaf9 ("libselinux: restorecon: revisit pinning files to avoid TOCTOU issues")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- .../man/man3/security_class_to_string.3       |   8 +
- libselinux/src/checkAccess.c                  |  12 +-
- libselinux/src/mapping.c                      |   3 +
- libselinux/src/stringrep.c                    | 131 +++++++----
+ libselinux/man/man3/is_context_customizable.3 |  10 +-
+ libselinux/src/is_customizable_type.c         |  56 +++-
+ libselinux/src/selinux_internal.h             |   1 +
+ libselinux/src/selinux_restorecon.c           |  13 +
  libselinux/tests/.gitignore                   |   1 +
  libselinux/tests/Makefile                     |   7 +-
- libselinux/tests/test_class_lookup_failure.c  | 211 ++++++++++++++++++
- 7 files changed, 323 insertions(+), 50 deletions(-)
- create mode 100644 libselinux/tests/test_class_lookup_failure.c
+ .../tests/test_restorecon_customizable.c      | 302 ++++++++++++++++++
+ 7 files changed, 379 insertions(+), 11 deletions(-)
+ create mode 100644 libselinux/tests/test_restorecon_customizable.c
 
-diff --git a/libselinux/man/man3/security_class_to_string.3 b/libselinux/man/man3/security_class_to_string.3
-index 02afa093dbe8..05004d9ee08b 100644
---- a/libselinux/man/man3/security_class_to_string.3
-+++ b/libselinux/man/man3/security_class_to_string.3
-@@ -85,6 +85,14 @@ A class or access vector argument is not recognized by the currently loaded poli
- .TP
- .B ENOMEM
- An attempt to allocate memory failed.
-+.PP
-+.BR string_to_security_class ()
-+can also fail with the error of the selinuxfs access that failed while
-+looking up the class, for example
-+.BR EMFILE .
-+Only
-+.B EINVAL
-+means that the currently loaded policy does not define the class.
+diff --git a/libselinux/man/man3/is_context_customizable.3 b/libselinux/man/man3/is_context_customizable.3
+index 3c04f377ca2c..dff6c339d6d5 100644
+--- a/libselinux/man/man3/is_context_customizable.3
++++ b/libselinux/man/man3/is_context_customizable.3
+@@ -15,7 +15,15 @@ administrators set on files, usually to allow certain domains to share the file
  .
- .SH "THREAD SAFETY"
- These functions share a process-wide class/permission cache that is
-diff --git a/libselinux/src/checkAccess.c b/libselinux/src/checkAccess.c
-index c598966ab3d9..4cf0f8b522b4 100644
---- a/libselinux/src/checkAccess.c
-+++ b/libselinux/src/checkAccess.c
-@@ -58,6 +58,13 @@ int selinux_check_access(const char *scon, const char *tcon, const char *class,
- 	selinux_string_to_class_perm(class, perm, &sclass, &av);
- 	if (sclass == 0) {
- 		rc = errno;
-+		if (rc != EINVAL) {
-+			/* The lookup failed; the class is not unknown. */
-+			avc_log(SELINUX_ERROR, "Cannot look up class %s: %m",
-+				class);
-+			errno = rc;
-+			return -1;
-+		}
- 		avc_log(SELINUX_ERROR, "Unknown class %s", class);
+ .SH "RETURN VALUE"
+ Returns 1 if security context is customizable or 0 if it is not.
+-Returns \-1 on error.
++Returns \-1 on error and sets
++.I errno
++appropriately;
++.B ENOENT
++means that the file is missing or empty, so that no type is customizable.
++The file is read once per process.
++If reading it fails for another reason, such as
++.BR EMFILE ,
++it is read again on the next call.
+ .
+ .SH "FILE"
+ .TP
+diff --git a/libselinux/src/is_customizable_type.c b/libselinux/src/is_customizable_type.c
+index b39539bdee85..71148a711215 100644
+--- a/libselinux/src/is_customizable_type.c
++++ b/libselinux/src/is_customizable_type.c
+@@ -6,36 +6,46 @@
+ #include <ctype.h>
+ #include <pwd.h>
+ #include <limits.h>
++#include <stdbool.h>
+ #include "selinux_internal.h"
+ #include "context_internal.h"
  
- 		if (allow_unknown())
-@@ -92,8 +99,11 @@ static int selinux_check_passwd_access_internal(access_vector_t requested)
+ static char **customizable_list = NULL;
+-static pthread_once_t customizable_once = PTHREAD_ONCE_INIT;
++/* errno of the last failed load, and whether it is final */
++static int customizable_errno;
++static bool customizable_final;
++static pthread_mutex_t customizable_lock = PTHREAD_MUTEX_INITIALIZER;
  
- 		passwd_class = string_to_security_class("passwd");
- 		if (passwd_class == 0) {
-+			/* Only EINVAL means the policy lacks the class. */
-+			int unknown = (errno == EINVAL);
-+
- 			freecon(user_context);
--			if (security_deny_unknown() == 0)
-+			if (unknown && security_deny_unknown() == 0)
- 				return 0;
- 			return -1;
- 		}
-diff --git a/libselinux/src/mapping.c b/libselinux/src/mapping.c
-index 1fd1f04d9cc9..bc4d4d3fe0f3 100644
---- a/libselinux/src/mapping.c
-+++ b/libselinux/src/mapping.c
-@@ -74,6 +74,9 @@ int selinux_set_mapping(const struct security_class_mapping *map)
- 
- 		p_out->value = string_to_security_class(p_in->name);
- 		if (!p_out->value) {
-+			/* A failed lookup is not an undefined class. */
-+			if (errno != EINVAL)
-+				goto err2;
- 			selinux_log(
- 				SELINUX_INFO,
- 				"SELinux: Class %s not defined in policy.\n",
-diff --git a/libselinux/src/stringrep.c b/libselinux/src/stringrep.c
-index 558bea1dca2c..b8f7a845082b 100644
---- a/libselinux/src/stringrep.c
-+++ b/libselinux/src/stringrep.c
-@@ -54,122 +54,159 @@ get_class_cache_entry_value(security_class_t c)
- 
- static struct discover_class_node *discover_class(const char *s)
+-static void customizable_init(void)
++/* Read the list of customizable types.  Returns 0 or -1 with errno set,
++ * to ENOENT if no types are defined (no file, or an empty one). */
++static int customizable_init(void)
  {
--	int fd, ret;
-+	int fd, ret, saved_errno;
- 	char path[PATH_MAX];
- 	char buf[20];
--	DIR *dir;
-+	DIR *dir = NULL;
- 	struct dirent *dentry;
- 	size_t i;
+ 	FILE *fp;
+ 	char *buf;
+ 	unsigned int ctr = 0, i;
+ 	char **list = NULL;
++	int saved;
  
- 	struct discover_class_node *node;
+ 	fp = selinux_policy_fopen(selinux_customizable_types_path(), "re");
+ 	if (!fp)
+-		return;
++		return -1;
  
-+	/*
-+	 * On failure errno is EINVAL only if the loaded policy does not
-+	 * define the class. Any other value means that the lookup itself
-+	 * failed, and callers must not treat the class as unknown.
-+	 */
- 	if (!selinux_mnt) {
--		errno = ENOENT;
-+		errno = EINVAL;
- 		return NULL;
+ 	buf = malloc(selinux_page_size);
+ 	if (!buf) {
+ 		fclose(fp);
+-		return;
++		errno = ENOMEM;
++		return -1;
+ 	}
+ 	while (fgets_unlocked(buf, selinux_page_size, fp) && ctr < UINT_MAX) {
+ 		ctr++;
  	}
  
--	if (strchr(s, '/') != NULL)
-+	if (strchr(s, '/') != NULL) {
-+		errno = EINVAL;
- 		return NULL;
+ 	if (fseek(fp, 0L, SEEK_SET) == -1) {
++		saved = errno;
+ 		free(buf);
+ 		fclose(fp);
+-		return;
++		errno = saved;
++		return -1;
+ 	}
+ 
+ 	if (ctr) {
+@@ -61,9 +71,37 @@ static void customizable_init(void)
+ 	}
+ 	fclose(fp);
+ 	free(buf);
+-	if (!list)
+-		return;
++	if (!list) {
++		errno = ctr ? ENOMEM : ENOENT;
++		return -1;
 +	}
- 
- 	/* allocate a node */
--	node = malloc(sizeof(struct discover_class_node));
-+	node = calloc(1, sizeof(struct discover_class_node));
- 	if (node == NULL)
- 		return NULL;
- 
- 	/* allocate array for perms */
- 	node->perms = calloc(MAXVECTORS, sizeof(char *));
- 	if (node->perms == NULL)
--		goto err1;
-+		goto err;
- 
- 	/* load up the name */
- 	node->name = strdup(s);
- 	if (node->name == NULL)
--		goto err2;
-+		goto err;
- 
- 	/* load up class index */
- 	ret = snprintf(path, sizeof path, "%s/class/%s/index", selinux_mnt, s);
--	if (ret < 0 || (size_t)ret >= sizeof path)
--		goto err3;
-+	if (ret < 0 || (size_t)ret >= sizeof path) {
-+		errno = ENAMETOOLONG;
-+		goto err;
-+	}
- 
- 	fd = open(path, O_RDONLY | O_CLOEXEC);
--	if (fd < 0)
--		goto err3;
-+	if (fd < 0) {
-+		/* selinuxfs has no entry: the policy lacks the class */
-+		if (errno == ENOENT)
-+			errno = EINVAL;
-+		goto err;
-+	}
- 
- 	memset(buf, 0, sizeof(buf));
- 	ret = read(fd, buf, sizeof(buf) - 1);
--	close(fd);
- 	if (ret < 0)
--		goto err3;
-+		goto err_close;
-+	close(fd);
- 
--	if (sscanf(buf, "%hu", &node->value) != 1)
--		goto err3;
-+	if (sscanf(buf, "%hu", &node->value) != 1) {
-+		errno = EIO;
-+		goto err;
-+	}
- 
- 	/* load up permission indices */
- 	ret = snprintf(path, sizeof path, "%s/class/%s/perms", selinux_mnt, s);
--	if (ret < 0 || (size_t)ret >= sizeof path)
--		goto err3;
-+	if (ret < 0 || (size_t)ret >= sizeof path) {
-+		errno = ENAMETOOLONG;
-+		goto err;
-+	}
- 
- 	dir = opendir(path);
- 	if (dir == NULL)
--		goto err3;
-+		goto err;
- 
--	dentry = readdir(dir);
--	while (dentry != NULL) {
-+	for (;;) {
- 		unsigned int value;
- 		struct stat m;
- 
-+		/* NULL with errno unchanged is the end of the directory */
-+		errno = 0;
-+		dentry = readdir(dir);
-+		if (dentry == NULL) {
-+			/* a short list would make defined permissions unknown */
-+			if (errno)
-+				goto err;
-+			break;
-+		}
+ 	customizable_list = list;
++	return 0;
++}
 +
- 		ret = snprintf(path, sizeof path, "%s/class/%s/perms/%s",
- 			       selinux_mnt, s, dentry->d_name);
--		if (ret < 0 || (size_t)ret >= sizeof path)
--			goto err4;
-+		if (ret < 0 || (size_t)ret >= sizeof path) {
-+			errno = ENAMETOOLONG;
-+			goto err;
-+		}
- 
- 		fd = open(path, O_RDONLY | O_CLOEXEC);
- 		if (fd < 0)
--			goto err4;
-+			goto err;
- 
--		if (fstat(fd, &m) < 0) {
--			close(fd);
--			goto err4;
--		}
-+		if (fstat(fd, &m) < 0)
-+			goto err_close;
- 
- 		if (m.st_mode & S_IFDIR) {
- 			close(fd);
--			dentry = readdir(dir);
- 			continue;
- 		}
- 
- 		memset(buf, 0, sizeof(buf));
- 		ret = read(fd, buf, sizeof(buf) - 1);
--		close(fd);
- 		if (ret < 0)
--			goto err4;
-+			goto err_close;
-+		close(fd);
- 
--		if (sscanf(buf, "%u", &value) != 1)
--			goto err4;
-+		if (sscanf(buf, "%u", &value) != 1) {
-+			errno = EIO;
-+			goto err;
-+		}
- 
--		if (value == 0 || value > MAXVECTORS)
--			goto err4;
-+		if (value == 0 || value > MAXVECTORS) {
-+			errno = EIO;
-+			goto err;
-+		}
- 
- 		node->perms[value - 1] = strdup(dentry->d_name);
- 		if (node->perms[value - 1] == NULL)
--			goto err4;
--
--		dentry = readdir(dir);
-+			goto err;
- 	}
- 	closedir(dir);
- 
- 	return node;
- 
--err4:
--	closedir(dir);
--	for (i = 0; i < MAXVECTORS; i++)
--		free(node->perms[i]);
--err3:
-+err_close:
-+	saved_errno = errno;
-+	close(fd);
-+	errno = saved_errno;
-+err:
-+	/*
-+	 * Callers tell an undefined class (EINVAL) from a failed lookup by
-+	 * errno, so keep the cleanup from changing it.
-+	 */
-+	saved_errno = errno;
-+	if (dir)
-+		closedir(dir);
-+	if (node->perms) {
-+		for (i = 0; i < MAXVECTORS; i++)
-+			free(node->perms[i]);
-+		free(node->perms);
++/* Load the list of customizable types unless it is loaded or known not
++ * to exist.  A load that fails for another reason, such as EMFILE or
++ * ENOMEM, is retried on the next call.  Returns 0 or -1 with errno set,
++ * to ENOENT if no types are defined. */
++int selinux_customizable_types_load(void)
++{
++	int rc = 0, saved = 0;
++
++	__pthread_mutex_lock(&customizable_lock);
++	if (!customizable_list && !customizable_final &&
++	    customizable_init() < 0) {
++		customizable_errno = errno;
++		customizable_final = errno == ENOENT;
 +	}
- 	free(node->name);
--err2:
--	free(node->perms);
--err1:
- 	free(node);
-+	errno = saved_errno;
- 	return NULL;
++	if (!customizable_list) {
++		rc = -1;
++		saved = customizable_errno;
++	}
++	__pthread_mutex_unlock(&customizable_lock);
++
++	if (rc < 0)
++		errno = saved;
++	return rc;
  }
  
-@@ -220,10 +257,8 @@ security_class_t string_to_security_class(const char *s)
+ int is_context_customizable(const char *scontext)
+@@ -72,8 +110,7 @@ int is_context_customizable(const char *scontext)
+ 	const char *type;
+ 	context_t c;
  
- 	/* Discover outside of lock; reads selinuxfs */
- 	node = discover_class(s);
--	if (node == NULL) {
--		errno = EINVAL;
-+	if (node == NULL)
- 		return 0;
--	}
- 	value = node->value;
+-	__selinux_once(customizable_once, customizable_init);
+-	if (!customizable_list)
++	if (selinux_customizable_types_load() < 0)
+ 		return -1;
  
+ 	c = context_new(scontext);
+@@ -83,6 +120,7 @@ int is_context_customizable(const char *scontext)
+ 	type = context_type_get(c);
+ 	if (!type) {
+ 		context_free(c);
++		errno = EINVAL;
+ 		return -1;
+ 	}
+ 
+diff --git a/libselinux/src/selinux_internal.h b/libselinux/src/selinux_internal.h
+index 717a578dd0a7..da7c801385b0 100644
+--- a/libselinux/src/selinux_internal.h
++++ b/libselinux/src/selinux_internal.h
+@@ -7,6 +7,7 @@
+ #include <stdio.h>
+ 
+ extern int require_seusers;
++extern int selinux_customizable_types_load(void);
+ extern size_t selinux_page_size;
+ 
+ /* Look up a class and one of its permissions in a single class cache entry. */
+diff --git a/libselinux/src/selinux_restorecon.c b/libselinux/src/selinux_restorecon.c
+index b0745e3772f5..e552eff7e831 100644
+--- a/libselinux/src/selinux_restorecon.c
++++ b/libselinux/src/selinux_restorecon.c
+@@ -1646,6 +1646,19 @@ static int selinux_restorecon_common(const char *pathname_orig,
+ 	if (!fc_sehandle)
+ 		return -1;
+ 
++	/*
++	 * Load the customizable types before the tree walk: the walk keeps
++	 * a descriptor open per directory level, so the owner of a deep
++	 * tree could otherwise make the load fail.  If the list cannot be
++	 * read now, warn and go on: a file with a customizable type is then
++	 * relabeled unless a later check, which retries the load, succeeds.
++	 */
++	if (!state.flags.set_specctx &&
++	    selinux_customizable_types_load() < 0 && errno != ENOENT)
++		selinux_log(SELINUX_WARNING,
++			    "Could not read %s: %m; customizable types may be reset\n",
++			    selinux_customizable_types_path());
++
  	/*
+ 	 * If selabel_no_digest = true then no digest has been requested by
+ 	 * an external selabel_open(3) call.
 diff --git a/libselinux/tests/.gitignore b/libselinux/tests/.gitignore
-index 407f2d51674a..8051847e5598 100644
+index 8051847e5598..ba1cce650832 100644
 --- a/libselinux/tests/.gitignore
 +++ b/libselinux/tests/.gitignore
-@@ -23,3 +23,4 @@ test-restorecon-digest
- /test-precompiled-regex-anchoring
+@@ -24,3 +24,4 @@ test-restorecon-digest
  /test-context-level
  /test-avc-stale-locks
-+/test-class-lookup-failure
+ /test-class-lookup-failure
++/test-restorecon-customizable
 diff --git a/libselinux/tests/Makefile b/libselinux/tests/Makefile
-index ea2002143837..2b121087b9ca 100644
+index 2b121087b9ca..d385274927cc 100644
 --- a/libselinux/tests/Makefile
 +++ b/libselinux/tests/Makefile
 @@ -26,7 +26,7 @@ test: test-context-level
  test-context-level: test_context_level.c ../src/libselinux.a
  	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=getcon,--wrap=security_check_context,--wrap=context_new,--wrap=context_range_set,--wrap=context_to_str $(PCRE_LDLIBS) -ldl -pthread
  
--test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-restorecon-exclude test-restorecon-xdev test-label-init-oom test-label-merge test-substitution-hash test-substitution-restorecon test-readable-fallback test-digest-inputs test-load-policy-version test-auxiliary-duplicates test-android-specfiles test-regex-tls test-policy-root-boundary test-match-limit test-avc-lock-failure test-descendant-oom test-regex-context-lifetime test-avc-stale-locks test-regex-context-exit test-precompiled-regex-anchoring
-+test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-restorecon-exclude test-restorecon-xdev test-label-init-oom test-label-merge test-substitution-hash test-substitution-restorecon test-readable-fallback test-digest-inputs test-load-policy-version test-auxiliary-duplicates test-android-specfiles test-regex-tls test-policy-root-boundary test-match-limit test-avc-lock-failure test-descendant-oom test-regex-context-lifetime test-avc-stale-locks test-regex-context-exit test-precompiled-regex-anchoring test-class-lookup-failure
+-test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-restorecon-exclude test-restorecon-xdev test-label-init-oom test-label-merge test-substitution-hash test-substitution-restorecon test-readable-fallback test-digest-inputs test-load-policy-version test-auxiliary-duplicates test-android-specfiles test-regex-tls test-policy-root-boundary test-match-limit test-avc-lock-failure test-descendant-oom test-regex-context-lifetime test-avc-stale-locks test-regex-context-exit test-precompiled-regex-anchoring test-class-lookup-failure
++test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-restorecon-exclude test-restorecon-xdev test-label-init-oom test-label-merge test-substitution-hash test-substitution-restorecon test-readable-fallback test-digest-inputs test-load-policy-version test-auxiliary-duplicates test-android-specfiles test-regex-tls test-policy-root-boundary test-match-limit test-avc-lock-failure test-descendant-oom test-regex-context-lifetime test-avc-stale-locks test-regex-context-exit test-precompiled-regex-anchoring test-class-lookup-failure test-restorecon-customizable
  	./test-restorecon-digest
  	./test-restorecon-errors
  	./test-restorecon-errno
-@@ -53,6 +53,7 @@ test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-r
- 	./test-precompiled-regex-anchoring
+@@ -54,6 +54,7 @@ test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-r
  	./test-context-level
  	./test-avc-stale-locks
-+	./test-class-lookup-failure
+ 	./test-class-lookup-failure
++	./test-restorecon-customizable
  
  clean:
  	rm -f test-context-level
-@@ -69,6 +70,7 @@ clean:
- 	rm -f test-avc-stale-locks
+@@ -71,6 +72,7 @@ clean:
  	rm -f test-regex-context-exit
  	rm -f test-precompiled-regex-anchoring
-+	rm -f test-class-lookup-failure
+ 	rm -f test-class-lookup-failure
++	rm -f test-restorecon-customizable
  
  test-restorecon-exclude: test_restorecon_exclude.c ../src/libselinux.a
  	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(EXCLUDE_WRAPS)) $(PCRE_LDLIBS) -ldl -pthread
-@@ -131,3 +133,6 @@ test-regex-context-exit: test_regex_context_exit.c ../src/libselinux.a
+@@ -136,3 +138,6 @@ test-precompiled-regex-anchoring: test_precompiled_regex_anchoring.c ../src/libs
  
- test-precompiled-regex-anchoring: test_precompiled_regex_anchoring.c ../src/libselinux.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) -DUSE_PCRE2 -DPCRE2_CODE_UNIT_WIDTH=8 $(LDFLAGS) -o $@ $^ $(PCRE_LDLIBS) -ldl -pthread
+ test-class-lookup-failure: test_class_lookup_failure.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=is_selinux_enabled,--wrap=security_getenforce,--wrap=selinux_status_open,--wrap=selinux_status_close,--wrap=selinux_status_updated,--wrap=getprevcon_raw,--wrap=security_compute_av_flags_raw $(PCRE_LDLIBS) -ldl -pthread
 +
-+test-class-lookup-failure: test_class_lookup_failure.c ../src/libselinux.a
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=is_selinux_enabled,--wrap=security_getenforce,--wrap=selinux_status_open,--wrap=selinux_status_close,--wrap=selinux_status_updated,--wrap=getprevcon_raw,--wrap=security_compute_av_flags_raw $(PCRE_LDLIBS) -ldl -pthread
-diff --git a/libselinux/tests/test_class_lookup_failure.c b/libselinux/tests/test_class_lookup_failure.c
++test-restorecon-customizable: test_restorecon_customizable.c ../src/libselinux.a
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=getfilecon_raw,--wrap=lgetfilecon_raw,--wrap=setfilecon_raw,--wrap=lsetfilecon_raw,--wrap=fopen,--wrap=fopen64 $(PCRE_LDLIBS) -ldl -pthread
+diff --git a/libselinux/tests/test_restorecon_customizable.c b/libselinux/tests/test_restorecon_customizable.c
 new file mode 100644
-index 000000000000..2f8f04fc3e76
+index 000000000000..ee5ee866f37d
 --- /dev/null
-+++ b/libselinux/tests/test_class_lookup_failure.c
-@@ -0,0 +1,211 @@
++++ b/libselinux/tests/test_restorecon_customizable.c
+@@ -0,0 +1,302 @@
++/* SPDX-License-Identifier: CC0-1.0 */
 +#define _GNU_SOURCE
 +#undef NDEBUG
 +#include <assert.h>
 +#include <errno.h>
-+#include <fcntl.h>
-+#include <ftw.h>
++#include <stdarg.h>
++#include <stdbool.h>
 +#include <stdio.h>
 +#include <stdlib.h>
 +#include <string.h>
-+#include <sys/resource.h>
 +#include <sys/stat.h>
++#include <sys/wait.h>
 +#include <unistd.h>
-+#include <selinux/avc.h>
++#include <selinux/label.h>
++#include <selinux/restorecon.h>
 +#include <selinux/selinux.h>
 +
-+#define SCON "user_u:user_r:user_t:s0"
-+#define TCON "system_u:object_r:sshd_unit_file_t:s0"
-+#define MAX_FDS 32
++/* What file_contexts specifies, and that type with the level of the file. */
++#define DEFAULT_CONTEXT "system_u:object_r:default_t:s0"
++#define RESET_CONTEXT "system_u:object_r:default_t:s0:c1,c2"
++#define CUSTOM_CONTEXT "system_u:object_r:custom_t:s0:c1,c2"
++#define OTHER_CONTEXT "system_u:object_r:other_t:s0:c1,c2"
 +
-+int __wrap_is_selinux_enabled(void);
-+int __wrap_security_getenforce(void);
-+int __wrap_selinux_status_open(int fallback);
-+void __wrap_selinux_status_close(void);
-+int __wrap_selinux_status_updated(void);
-+int __wrap_getprevcon_raw(char **con);
-+int __wrap_security_compute_av_flags_raw(const char *scon, const char *tcon,
-+					 security_class_t tclass,
-+					 access_vector_t requested,
-+					 struct av_decision *avd);
++/* When the open of the customizable_types file fails with EMFILE. */
++enum open_fault {
++	NEVER,
++	/* Once the tree walk has read a label: descriptors ran out. */
++	IN_WALK,
++	/* Only the first open, before the walk: a transient failure. */
++	FIRST,
++	ALWAYS
++};
 +
-+static char root[] = "/tmp/class-lookup-failure-XXXXXX";
-+static int held[MAX_FDS];
-+static unsigned nheld, decisions;
++static enum open_fault open_fault;
++static const char *file_context;
++static bool walking;
++static unsigned int attempts, opens, failed_opens, warnings;
++static char last_context[128];
 +
-+int __wrap_is_selinux_enabled(void)
++int __wrap_getfilecon_raw(const char *path, char **context);
++int __wrap_lgetfilecon_raw(const char *path, char **context);
++int __wrap_setfilecon_raw(const char *path, const char *context);
++int __wrap_lsetfilecon_raw(const char *path, const char *context);
++FILE *__real_fopen(const char *path, const char *mode);
++FILE *__wrap_fopen(const char *path, const char *mode);
++FILE *__real_fopen64(const char *path, const char *mode);
++FILE *__wrap_fopen64(const char *path, const char *mode);
++
++/* The directory is labeled as specified, the file as the case asks. */
++int __wrap_getfilecon_raw(const char *path, char **context)
 +{
-+	return 1;
++	struct stat sb;
++
++	assert(stat(path, &sb) == 0);
++	*context = strdup(S_ISREG(sb.st_mode) ? file_context : DEFAULT_CONTEXT);
++	assert(*context);
++	__atomic_store_n(&walking, true, __ATOMIC_RELAXED);
++	return strlen(*context) + 1;
 +}
 +
-+int __wrap_security_getenforce(void)
++int __wrap_lgetfilecon_raw(const char *path, char **context)
 +{
-+	return 1;
++	return __wrap_getfilecon_raw(path, context);
 +}
 +
-+int __wrap_selinux_status_open(int fallback)
++int __wrap_setfilecon_raw(const char *path, const char *context)
 +{
-+	(void)fallback;
++	struct stat sb;
++
++	assert(stat(path, &sb) == 0);
++	assert(S_ISREG(sb.st_mode));
++	assert(strlen(context) < sizeof(last_context));
++	strcpy(last_context, context);
++	__atomic_add_fetch(&attempts, 1, __ATOMIC_RELAXED);
 +	return 0;
 +}
 +
-+void __wrap_selinux_status_close(void)
++int __wrap_lsetfilecon_raw(const char *path, const char *context)
 +{
++	return __wrap_setfilecon_raw(path, context);
 +}
 +
-+int __wrap_selinux_status_updated(void)
++static bool fail_open(const char *path, const char *mode)
 +{
++	const char *name = strrchr(path, '/');
++
++	/* Only the library's loads, not this test writing the file. */
++	if (!name || strcmp(name, "/customizable_types") != 0 ||
++	    mode[0] != 'r')
++		return false;
++	if (__atomic_add_fetch(&opens, 1, __ATOMIC_RELAXED) > 1 &&
++	    open_fault == FIRST)
++		return false;
++	if (open_fault == NEVER ||
++	    (open_fault == IN_WALK &&
++	     !__atomic_load_n(&walking, __ATOMIC_RELAXED)))
++		return false;
++	__atomic_add_fetch(&failed_opens, 1, __ATOMIC_RELAXED);
++	errno = EMFILE;
++	return true;
++}
++
++FILE *__wrap_fopen(const char *path, const char *mode)
++{
++	return fail_open(path, mode) ? NULL : __real_fopen(path, mode);
++}
++
++FILE *__wrap_fopen64(const char *path, const char *mode)
++{
++	return fail_open(path, mode) ? NULL : __real_fopen64(path, mode);
++}
++
++static int log_callback(int type, const char *fmt, ...)
++{
++	char msg[512];
++	va_list ap;
++
++	va_start(ap, fmt);
++	vsnprintf(msg, sizeof(msg), fmt, ap);
++	va_end(ap);
++	if (type == SELINUX_WARNING && strstr(msg, "customizable_types") &&
++	    strstr(msg, strerror(EMFILE)))
++		__atomic_add_fetch(&warnings, 1, __ATOMIC_RELAXED);
 +	return 0;
 +}
 +
-+int __wrap_getprevcon_raw(char **con)
++static const struct test_case {
++	/* Content of customizable_types, NULL for no such file. */
++	const char *types;
++	enum open_fault open_fault;
++	const char *file_context;
++	/* NULL if the file must keep its context. */
++	const char *relabeled_to;
++	/* Whether the load before the walk fails, with a warning. */
++	bool warning;
++} cases[] = {
++	/* A listed type is kept, any other type is reset. */
++	{ "shared_t\ncustom_t\n", NEVER, CUSTOM_CONTEXT, NULL, false },
++	{ "shared_t\ncustom_t\n", NEVER, OTHER_CONTEXT, RESET_CONTEXT, false },
++	/* Without customizable types every type is reset. */
++	{ NULL, NEVER, CUSTOM_CONTEXT, RESET_CONTEXT, false },
++	{ "", NEVER, CUSTOM_CONTEXT, RESET_CONTEXT, false },
++	/* The list is read before the walk can use up the descriptors. */
++	{ "custom_t\n", IN_WALK, CUSTOM_CONTEXT, NULL, false },
++	{ "custom_t\n", IN_WALK, OTHER_CONTEXT, RESET_CONTEXT, false },
++	/* A failed load is retried when a file needs the list. */
++	{ "custom_t\n", FIRST, CUSTOM_CONTEXT, NULL, true },
++	{ "custom_t\n", FIRST, OTHER_CONTEXT, RESET_CONTEXT, true },
++	/* A list that cannot be read does not stop the relabel. */
++	{ "custom_t\n", ALWAYS, CUSTOM_CONTEXT, RESET_CONTEXT, true },
++	{ "custom_t\n", ALWAYS, OTHER_CONTEXT, RESET_CONTEXT, true },
++};
++
++static void run_case(size_t threads, const struct test_case *test)
 +{
-+	*con = strdup(SCON);
-+	return *con ? 0 : -1;
++	char top[] = "/tmp/restorecon-customizable-XXXXXX";
++	char tree[256], file[256], fc[256], policy[256], contexts[256];
++	char types[256];
++	unsigned int flags = SELINUX_RESTORECON_RECURSE |
++			     SELINUX_RESTORECON_IGNORE_MOUNTS |
++			     SELINUX_RESTORECON_SKIP_DIGEST;
++	FILE *fp;
++	int rc;
++
++	alarm(15);
++	assert(mkdtemp(top));
++	assert(snprintf(tree, sizeof(tree), "%s/tree", top) > 0);
++	assert(snprintf(file, sizeof(file), "%s/child", tree) > 0);
++	assert(snprintf(fc, sizeof(fc), "%s/file_contexts", top) > 0);
++	assert(snprintf(policy, sizeof(policy), "%s/policy", top) > 0);
++	assert(snprintf(contexts, sizeof(contexts), "%s/contexts", policy) > 0);
++	assert(snprintf(types, sizeof(types), "%s/customizable_types",
++			contexts) > 0);
++	assert(mkdir(tree, 0700) == 0 && mkdir(policy, 0700) == 0 &&
++	       mkdir(contexts, 0700) == 0);
++	fp = fopen(file, "w");
++	assert(fp && fclose(fp) == 0);
++	fp = fopen(fc, "w");
++	assert(fp);
++	assert(fprintf(fp, "%s(/.*)? %s\n", tree, DEFAULT_CONTEXT) > 0);
++	assert(fclose(fp) == 0);
++	if (test->types) {
++		fp = fopen(types, "w");
++		assert(fp && fputs(test->types, fp) >= 0 && fclose(fp) == 0);
++	}
++	assert(selinux_set_policy_root(policy) == 0);
++	assert(!strcmp(selinux_customizable_types_path(), types));
++
++	struct selinux_opt option = { SELABEL_OPT_PATH, fc };
++	struct selabel_handle *handle =
++		selabel_open(SELABEL_CTX_FILE, &option, 1);
++	assert(handle);
++	selinux_restorecon_set_sehandle(handle);
++
++	open_fault = test->open_fault;
++	file_context = test->file_context;
++	selinux_set_callback(SELINUX_CB_LOG,
++			     (union selinux_callback){ .func_log = log_callback });
++	if (threads == 1)
++		rc = selinux_restorecon(tree, flags);
++	else
++		rc = selinux_restorecon_parallel(tree, flags, threads);
++	assert(rc == 0);
++	assert(warnings == (test->warning ? 1 : 0));
++	if (test->open_fault == FIRST)
++		assert(failed_opens == 1 && opens == 2);
++	if (test->open_fault == ALWAYS)
++		assert(failed_opens == opens && opens >= 2);
++	if (test->relabeled_to) {
++		assert(attempts == 1);
++		assert(!strcmp(last_context, test->relabeled_to));
++	} else {
++		assert(attempts == 0);
++	}
++
++	open_fault = NEVER;
++	if (test->types)
++		assert(unlink(types) == 0);
++	assert(unlink(file) == 0 && unlink(fc) == 0);
++	assert(rmdir(tree) == 0 && rmdir(contexts) == 0);
++	assert(rmdir(policy) == 0 && rmdir(top) == 0);
++	selinux_restorecon_set_sehandle(NULL);
 +}
 +
-+/* The policy defines the classes below but allows nothing. */
-+int __wrap_security_compute_av_flags_raw(const char *scon, const char *tcon,
-+					 security_class_t tclass,
-+					 access_vector_t requested,
-+					 struct av_decision *avd)
++/* Only a list that does not exist is not looked for again. */
++static void check_retry(const char *types, int expected_errno)
 +{
-+	(void)scon;
-+	(void)tcon;
-+	(void)tclass;
-+	(void)requested;
-+	memset(avd, 0, sizeof(*avd));
-+	avd->decided = ~0U;
-+	avd->auditdeny = ~0U;
-+	decisions++;
-+	return 0;
-+}
-+
-+static int quiet(int type, const char *fmt, ...)
-+{
-+	(void)type;
-+	(void)fmt;
-+	return 0;
-+}
-+
-+static void put(const char *name, const char *text)
-+{
-+	char path[128], *slash;
++	char policy[] = "/tmp/customizable-retry-XXXXXX";
++	char contexts[256], path[256];
 +	FILE *fp;
 +
-+	snprintf(path, sizeof(path), "%s/%s", root, name);
-+	for (slash = path + strlen(root); (slash = strchr(slash + 1, '/'));) {
-+		*slash = '\0';
-+		assert(mkdir(path, 0700) == 0 || errno == EEXIST);
-+		*slash = '/';
++	assert(mkdtemp(policy));
++	assert(snprintf(contexts, sizeof(contexts), "%s/contexts", policy) > 0);
++	assert(snprintf(path, sizeof(path), "%s/customizable_types",
++			contexts) > 0);
++	assert(mkdir(contexts, 0700) == 0);
++	if (types) {
++		fp = fopen(path, "w");
++		assert(fp && fputs(types, fp) >= 0 && fclose(fp) == 0);
 +	}
-+	fp = fopen(path, "w");
-+	assert(fp && fputs(text, fp) >= 0 && fclose(fp) == 0);
-+}
-+
-+static void put_class(const char *name, const char *index)
-+{
-+	char path[128];
-+
-+	snprintf(path, sizeof(path), "class/%s/index", name);
-+	put(path, index);
-+	snprintf(path, sizeof(path), "class/%s/perms/start", name);
-+	put(path, "1");
-+}
-+
-+static int rm(const char *path, const struct stat *sb, int flag,
-+	      struct FTW *ftw)
-+{
-+	(void)sb;
-+	(void)flag;
-+	(void)ftw;
-+	return remove(path);
-+}
-+
-+/* Use up the descriptors of the process, except for "spare" of them. */
-+static void exhaust_descriptors(unsigned spare)
-+{
-+	struct rlimit lim;
-+	int fd;
-+
-+	assert(getrlimit(RLIMIT_NOFILE, &lim) == 0);
-+	if (lim.rlim_cur > MAX_FDS)
-+		lim.rlim_cur = MAX_FDS;
-+	assert(setrlimit(RLIMIT_NOFILE, &lim) == 0);
-+
-+	while ((fd = open("/dev/null", O_RDONLY | O_CLOEXEC)) >= 0) {
-+		assert(nheld < MAX_FDS);
-+		held[nheld++] = fd;
++	assert(selinux_set_policy_root(policy) == 0);
++	open_fault = expected_errno == EMFILE ? ALWAYS : NEVER;
++	for (int i = 0; i < 3; i++) {
++		errno = 0;
++		assert(is_context_customizable(CUSTOM_CONTEXT) == -1);
++		assert(errno == expected_errno);
 +	}
-+	assert(errno == EMFILE && nheld >= spare);
-+	while (spare--)
-+		close(held[--nheld]);
-+}
-+
-+static void release_descriptors(void)
-+{
-+	while (nheld)
-+		close(held[--nheld]);
++	assert(opens == (expected_errno == EMFILE ? 3 : 1));
++	/* Once it can be read, the list is used. */
++	if (expected_errno == EMFILE) {
++		open_fault = NEVER;
++		assert(is_context_customizable(CUSTOM_CONTEXT) == 1);
++		assert(is_context_customizable(OTHER_CONTEXT) == 0);
++		assert(opens == 4);
++	}
++	if (types)
++		assert(unlink(path) == 0);
++	assert(rmdir(contexts) == 0 && rmdir(policy) == 0);
 +}
 +
 +int main(void)
 +{
-+	const struct security_class_mapping map[] = {
-+		{ "service", { "start", NULL } },
-+		{ "nosuchclass", { "start", NULL } },
-+		{ NULL, { NULL } }
-+	};
++	const size_t threads[] = { 1, 2 };
++	unsigned int passed = 0;
 +
-+	/* selinuxfs of an enforcing system with handle_unknown=allow */
-+	assert(mkdtemp(root));
-+	put("deny_unknown", "0");
-+	put("reject_unknown", "0");
-+	put_class("service", "2");
-+	set_selinuxmnt(root);
-+	selinux_set_callback(SELINUX_CB_LOG,
-+			     (union selinux_callback){ .func_log = quiet });
++	/* The list is read once per process: one process per case. */
++	for (size_t i = 0; i < sizeof(threads) / sizeof(threads[0]); i++) {
++		for (size_t j = 0; j < sizeof(cases) / sizeof(cases[0]); j++) {
++			pid_t pid = fork();
++			int status;
 +
-+	/* Controls: the policy is asked, an unknown class is allowed. */
-+	errno = 0;
-+	assert(selinux_check_access(SCON, TCON, "service", "start", NULL) ==
-+	       -1);
-+	assert(errno == EACCES && decisions == 1);
-+	assert(selinux_check_access(SCON, TCON, "nosuchclass", "start", NULL) ==
-+	       0);
-+	assert(string_to_security_class("nosuchclass") == 0);
-+	assert(errno == EINVAL);
-+	assert(string_to_security_class("no/such/class") == 0);
-+	assert(errno == EINVAL);
-+	assert(selinux_check_passwd_access(1) == 0);
-+	put_class("passwd", "3");
++			assert(pid >= 0);
++			if (!pid) {
++				run_case(threads[i], &cases[j]);
++				_exit(0);
++			}
++			assert(waitpid(pid, &status, 0) == pid);
++			assert(WIFEXITED(status) && WEXITSTATUS(status) == 0);
++			passed++;
++		}
++	}
++	/* No file, an empty file, and one that cannot be opened. */
++	const struct {
++		const char *types;
++		int expected_errno;
++	} retries[] = { { NULL, ENOENT }, { "", ENOENT }, { "custom_t\n", EMFILE } };
++	for (size_t i = 0; i < sizeof(retries) / sizeof(retries[0]); i++) {
++		pid_t pid = fork();
++		int status;
 +
-+	/*
-+	 * A policy load empties the class cache. With one descriptor left
-+	 * the next lookup reads the class index but not its permissions.
-+	 * That is a failure, not a class that the policy does not define.
-+	 */
-+	selinux_flush_class_cache();
-+	exhaust_descriptors(1);
-+	errno = 0;
-+	assert(selinux_check_access(SCON, TCON, "service", "start", NULL) ==
-+	       -1);
-+	assert(errno == EMFILE);
-+	errno = 0;
-+	assert(string_to_security_class("service") == 0);
-+	assert(errno == EMFILE);
-+	assert(selinux_check_passwd_access(1) == -1);
-+	assert(selinux_set_mapping(map) == -1);
-+
-+	/* Nothing was cached for the failed lookups. */
-+	release_descriptors();
-+	errno = 0;
-+	assert(selinux_check_access(SCON, TCON, "service", "start", NULL) ==
-+	       -1);
-+	assert(errno == EACCES);
-+	assert(selinux_set_mapping(map) == 0);
-+	assert(string_to_security_class("service") == 1);
-+	assert(string_to_security_class("nosuchclass") == 0);
-+
-+	assert(nftw(root, rm, 8, FTW_DEPTH | FTW_PHYS) == 0);
-+	puts("class lookup failure: 4 descriptor-exhaustion cases and unknown-class controls passed");
++		assert(pid >= 0);
++		if (!pid) {
++			check_retry(retries[i].types, retries[i].expected_errno);
++			_exit(0);
++		}
++		assert(waitpid(pid, &status, 0) == pid);
++		assert(WIFEXITED(status) && WEXITSTATUS(status) == 0);
++		passed++;
++	}
++	printf("Restorecon customizable types: %u cases passed.\n", passed);
 +	return 0;
 +}
 -- 
