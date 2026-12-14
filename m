@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797275870;
-	b=Gsx5lbtv5oumNVcEPS/kGRmXRuTeal2d6Hf9tk/fXZ3pte41OALu6mkEj+avIxJOpZ1p
-	 bVSwV6JAwdyLbi5/1x5HNHHOSVKv13Z74E2rvtwxVh8aqWrmMjQesoyvdF8md7HfYRCZ/
-	 1IQ5r9E/9IQujR2QzSnafIwf5kirhgKyBFs/QZsqvrji7m92BfzaBtAgLiZBzY0cV4TQS
-	 5rF/487uZGVu0tOyBTuZI0qUig2lhLIN6B9At5Dn/nvuX/2bqLGqKQZsw+KTem3JimhP+
-	 t8ql+OT43NCcWTC75oOH6MYoK+nDECXUN1kVIwSVUrwHwm0OiuKjyLFHCs9OrUzOFXg==
+	t=1797275871;
+	b=h0It0Fw+fgfbyIJxqJoOEpIDzGKynzPomckr0G7502eCMRNRI4VS1JAKLY8dHZ8XWass
+	 AHDwvIukK90crXOCwBQAm1Rjt+3RDPudmeaueV1e9S6B8RXbRCoUjNumlcTZXdOFqk1PR
+	 HvBk863eydxrW3oouE9LyTWZQ1lK/ZrQOD+dpoIq+TdMJVEGRbGe7sTDTk5It8GLDwQ4i
+	 gzWyQtPgV8u/0HpmYD9c0qpoHi5RmjQ2PrDeRaTZ+81liKrTXjTVQ+GKTJIlBXglZbfGI
+	 ID1p3P7YvhYtH8sJWqquMgIC0lFCVodg6d2yM9C27CWnOBhlkc3P+zOs9T0O2XlZslg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275870;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275871;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=F4T3+f50GqOpXwlZ0/EB33sDJJUBBAbmHyHN2Yj2xGo=;
-	b=0s2QU2kQiymmT6A2WDf3uVQUxg4vwwKw5lmcBbkYHzjzThi1g9ecG2UyrD9a6g8rP2ol
-	 ku3SpEZsCusDlLHGxjQjl/+jpz90sRZ0qx5AWXMv0Mbrs5X637RAXjydtShkaAfz+ithj
-	 8QfCswBnHrJfHX25RuyXUynj/HaZ761Li7AZGAHwK9ZGRijkX+guy7PGr8ftMzm2owJTR
-	 Gu1qEHPAQzToq05pWLhGbP444FYG+/b45bbx5HaOcALu7P4uGZRaDI2UGsnKE6n7lh3bD
-	 slicERf5FlqXuJVFPy7aR//6czs39NgWLGs0+ik2ZIM7TOiQbGrNTSzlSm1GG/XKriw==
+	bh=wM0fFfoeEXJupCnyWMlAWXWLKzNxeiYgwF0iqvpEoKU=;
+	b=uVkmkbtWnm5Rpd4Zh/Z+eKQlwc4B1uMKqlvx1JmSinbB0CQYDpRyZ7/r1OaurGBp6Nn6
+	 KpEZB8pAqbIN/jNbHaPU45ptV7NCTWp7iaytGmoVJkeNsiyiT/dJ5V9dySHACw1ocro2d
+	 XwwCDWIdzX50n1UguLByJpPZ4ye19TnsYYF9bI7Jq7mxehbksaEAVLhy98bYOP0xFGjsn
+	 0xvxk26afx/rjeET2yfVQJgXYaZSEgm0BF/UdB7cWz/5P772JDbNGrfIjWBaRo/k03lFc
+	 7niM4hTNEc+FIyy/kdyyZQ9LfkIK6tqXszi/FphaSPKk1q6D7Q1RLZ9ac7qVyrS1Pbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EdeAyoBd;
-	arc=none smtp.remote-ip=209.85.160.176
-Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Smvm9y5i;
+	arc=none smtp.remote-ip=209.85.160.172
+Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B82D606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3335606A322
 	for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 19:17:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B82D606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3335606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EdeAyoBd
-Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-5365d26ccbdso40219181cf.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Smvm9y5i
+Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-5366ae57896so32166561cf.3
         for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 11:17:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797275869; x=1797880669; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797275870; x=1797880670; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=F4T3+f50GqOpXwlZ0/EB33sDJJUBBAbmHyHN2Yj2xGo=;
-        b=EdeAyoBdU6R6qOv2kblO8pwm2KR1HXYfmvmqF7qJVR3ezkXtNXhbUqWbV5rbl56eFB
-         UZ5FnmJp0OtYxLK6n6piiYAxNWkOzY9NSnvLEqPPVWoCdvqEHxUcn4cvEVrLq3o8Wswb
-         fipLzHORgVVFaBWpLpagydwJOde0S5hBvN7Ib+/B7qOdrqV7UhM/DD9lMY3FG/gq6qFt
-         GJ3padbHO5OxB6ubbTRUw8PmS/nBn6DDUMN0yy5ABpcKe0fFD9rha6a3hHS3iK6a8QPs
-         zZmogw7/F3ZpcO2G13PgC0l9nKge27B0ZEtUHMnQdvoAdQDk8FfdP3DX9YNKQTPcbcgF
-         TpGA==
+        bh=wM0fFfoeEXJupCnyWMlAWXWLKzNxeiYgwF0iqvpEoKU=;
+        b=Smvm9y5iABiSqNKCiihuyzxkainnHghg1MUNSgdJB33Hv9uFt8s0xqN1wXyrobQXsN
+         SPg9hvJqCfXCRFKYLfnO4ClSOADhUcbsD3VUm43zxsQ0vHPCFMpzH6w+TMrKdkUElN01
+         xKvAI1NyGvZDtDRtZ4fUJN0z1JK5tejIq/J/CDKpdGnRJ8TvGv3O3LlzhBprybo8E4tl
+         DSwmwhGPj+8MO+s7uFdhDTcNWLaDCFn4BYa5Gaywx66dNIFz6EguZLKEUtTExF7aDUUP
+         dqXI+QeOLUhlaBwwXikMtRgaeWZ9F69gZsXDAcfyZafcEnsBjOJTdZVHsBuNpga/UyPU
+         JeQQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797275869; x=1797880669;
+        d=1e100.net; s=20260707; t=1797275870; x=1797880670;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=F4T3+f50GqOpXwlZ0/EB33sDJJUBBAbmHyHN2Yj2xGo=;
-        b=WT48PfHcWWGKwZAw33FseSjUMoNIFI0Q1N0HmbIUNIPjKULT8GC73wJN8SuRs94GgN
-         lqqj+HRBxYLnJdZIsZnOlZgvT0kEfXKZnB6S1etvgMf+C0mxn/VAqVBtz+xdXOd0ddWU
-         2WJcAx4vN++PdbLonjvMsZD2W9jTRmGD9ZIlT+PT3otxolRi4nehok2Vc3voT1Ao2uLT
-         ekY8MDk6qmgiwJAcG8qg/fy7YHi201Tl6CMUOSZ0Iy8JIRD5ocE5oSclaYiZQjAzOuus
-         u0fPP3M671q31XUdyT50eoztC6Kq2D39zxLiYoqAKd7wTGR94yWBXtWkAsqB+0Wwz9Nj
-         qtFg==
-X-Gm-Message-State: APuU4Z9HhydKktzm/hki/HUISov8da09jOlP83PkDRylvSqpllon/WQH
-	J+kmCewen+0CXpLRnxFFlsL6z2/pptmpo5lnvhCTslvn5eZwTOkhaKxIhZLFHE3X
-X-Gm-Gg: AZFdTZfUbn9JxksnevmwJ/kz8RYQ4Yfef5/egDizb2ZMO9CrBs2qwBq72kkgF0J9FeP
-	mqcUY8urmQR31832k/k/ipOCx29Q0Uz16t4y4Qjl+KURoVhZqIR6wmIJYjVR4HigDbRHTJla+Jd
-	HCQRgguhKl+1pQhlRx0i628KIXhJ8TFEiPc036yc/2tqLVzcugUAAB1zGv1GSxkHonwrfR3ll38
-	h0N6mQJeafIxr5Qf7f9IdqJ7zCCiXlM9t4q6LEjyJ5Cth9vWka6CYI6uQg4twayBXuB3w6/EK8j
-	4FoLVosysM5hU3hYIEyimPDAOtjhsxTOwBgGVY1E9GL0TfnK3rwa3VTvNGog2Xi0wyxQJTpSiVq
-	69ScfBIYJAo6ZV9zieBnLjJ5+bQb9ZMpa8mSiWazKHbR0PyVPJGh7I2QEW9/TpwA7f94MywxQnx
-	oc+OmcIzN8jiaCu2+P/dVxlfI2IYuJpJYNR9CHFnQ8Unl2EN8D0/zd1tYVqeADCVhVJhPUqjgWV
-	pLI5Pu08yMBEAgUsg1tQ7SGMaT8p/uecTaoF0bKJxfUFLq26BPcnyz9I3k0do3TGBBr+4A5zc1D
-	gMmGxTrRVm3FtCBeycYrT4mfd+6Fb2s9BDYCLnhtJUtlAyW9cTXzTeBAPQTZfHwL4a5iw4YQMvq
-	SZ735nSviqFgVtRlBTV3WeMXs1r8aAhZeYQ6WzRiPqxOuYiI63bnK8XYP27dmkhvidGGHtiJZnv
-	82O0ZN/LNC/pwgxtErwvJ7FFiKb3g53uPGguDAPOAqKgZSZRBp/7RYWRYv0kIwTsgMWOca
-X-Received: by 2002:a05:622a:13d2:b0:55e:b103:530c with SMTP id d75a77b69052e-5602fbe8fcfmr1053111cf.7.1797275869182;
+        bh=wM0fFfoeEXJupCnyWMlAWXWLKzNxeiYgwF0iqvpEoKU=;
+        b=pKaOoC+SCQ8nclJpgCV5cawuICv+HAoMBE5w2Dkn5kXW7T9c+p5i1Jhr4w7/wUP4/s
+         bRtmSxsS91w/Hro1RBOM67Obp/FH1NmOk8iq7F3kSba20dv4YL3S6HO2FIOvCnKw/T0h
+         aLLDS6FkEe7vhMu0G1KjTdx7q5063Z//ya+nqm2opkU+Gh6rMe9H/n9VG/nMEm56EZj6
+         G0BmAxZ5ycU3dRyAZRLBfdmP+AJtCmd6Tm3ru0WxSCmE9OIH9kWfYUrSDxdPg/YuNiJu
+         3SHuw4Dt96LoaFyEta/WxiQ/GnLV3W0bUWk5qwMN3Un4682jYYeZON14XQeDpHy381qm
+         eB3g==
+X-Gm-Message-State: APuU4Z8d1NmfI0y4eah17XeJ1gNU2jZMJ6YJ6PtuQvIx7/1t4e53cW/N
+	7ZJEZPh1li0n6FHlbI02IxMYWVAb9TPQyMW+89HizKiGjTL0oe9oKgrLsOTW1VgY
+X-Gm-Gg: AZFdTZfAGBIUWYYasbLYh9l6Acr9gu8LOEymGN4+6FhK8ecSDPkkcsw7Ak/X3Gyx0zw
+	u3WYVu9P8uhS9v6sZOEEUOCVarw1lZ8/9wJBSsWbkuPBzZ7jfHYlspkxqQbbzbge5lPTTvKqtCW
+	/DTpYs8ddRrcpQ+w1f0K0T/alGXOFFibVQNyTVTsHeqW8Swbsg1M6QkH/FtdLmPkWqfKQoGhCR3
+	iPfXtnRLcRWQy68sT4CE323Kxtw9iAXEj/orBtskpBq2PcrfwZHIpCg2vx9ftzwTc2wHnBhU7Qm
+	5iI6FtIFqMvTcAgT7NXu49yRfehZ5AGUEZooNRm4Jp8/wOSM4LpCguA+2FY4SfV0C53Hva3sV4o
+	372JC8+xkyZ5YQH311MKCv+0R0fRx7Eeup36xjlu0Zep422fTuJesMIuDBkTnqo8OucULuyZZ6l
+	mxAqRAhoCTGD/D7Z15ZKKznW/QqTAdeZHHV/YHqPZPBG3bM38W9py5RbAWW9qp2QBYnFgcyYmxt
+	Gga/7YKx+LojTfHA0zaHjhQEyj34Xnq56o9ipp9gtWujD2A8iFPjidMoWMK+BMXahrkbgh+0We7
+	Uy0aNuuLgNBKz0wfb4Q1FgKshumK+Dz6ZcEuuK//0Qih+b2Ju3RfwGR+YztbqKDr5fyVBMrO9ns
+	Ubqvu/4prt+U8DYD0TIHqljtLtAgSrEqT7enP+U+bV87xj8GhMS1nABMDeG6PpZtc1o/TOQfB66
+	bwM/RtwNE4AbThLRX2dofOXRJwOUlSVjD9XafmsncIz+JAPRLaCcDULPNeBwrhmnRYeCfQ
+X-Received: by 2002:a05:622a:1923:b0:55d:3669:e04e with SMTP id d75a77b69052e-55eab5709dfmr113853391cf.22.1797275869669;
         Mon, 14 Dec 2026 11:17:49 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55f2fd49a91sm47384401cf.13.2026.12.14.11.17.48
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55f2fd49a91sm47384401cf.13.2026.12.14.11.17.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 11:17:48 -0800 (PST)
+        Mon, 14 Dec 2026 11:17:49 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [RFC PATCH 19/33] libsepol: do not merge conditional xperm rules across drivers
-Date: Mon, 14 Dec 2026 14:16:47 -0500
-Message-ID: <20261214191702.217800-19-stephen.smalley.work@gmail.com>
+Subject: [RFC PATCH 20/33] libsepol/cil: compare the categories of context rules as sets
+Date: Mon, 14 Dec 2026 14:16:48 -0500
+Message-ID: <20261214191702.217800-20-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261214191702.217800-1-stephen.smalley.work@gmail.com>
 References: <20261214191702.217800-1-stephen.smalley.work@gmail.com>
@@ -99,385 +99,330 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-find_avtab_node() looks up the node for an extended permission rule in
-two steps. It first walks the nodes of the key until one has the
-specified and driver of the rule, and then, for a conditional rule,
-keeps walking until a node belongs to the conditional list of the rule.
-The second step does not compare specified and driver anymore. When the
-first match belongs to another conditional, or to the other branch of
-the same conditional, the node returned is the next one of the right
-list, whatever its driver is. allocate_xperms() then overwrites the
-specified and driver of that node and ORs the new permissions into it.
+cats_compare() returns 0 whenever both levels have categories,
+whichever they are, so two levels that differ only in their categories
+compare equal. __cil_post_process_context_rules() then takes
+filecon, portcon, nodecon, netifcon, genfscon, fsuse, ibpkeycon,
+ibendportcon and Xen context rules that differ only in their categories
+for duplicates and, with multiple declarations allowed, silently drops
+one of them, so the object gets fewer categories than a module asked
+for.
 
-For example, with the second and third conditional in optional blocks,
+Compare the categories as sets. A plain list of categories is left as
+written, so it may be in any order and name a category more than once;
+look each category up in the other list, and order two unequal sets by
+the lowest category that only one of them has, so that the comparison
+stays antisymmetric and transitive. Equal sets written differently (in
+another order, as a range, a categoryset, an alias, a named level,
+range or context, or a macro argument) still compare equal.
 
-    if (app_tty) { allowxperm app_t self:udp_socket ioctl 0x5414; }
-    if (app_net) { allowxperm app_t self:udp_socket ioctl 0x8912; }
-    if (app_tty) { allowxperm app_t self:udp_socket ioctl 0x8910; }
+Policies that relied on the silent merge now fail to build with a
+conflict between the two rules.
 
-expands to "ioctl { 0x8910 0x8914 }" under app_tty: 0x5414 is lost and
-0x8914, which no rule names, is allowed. With the two optional blocks
-swapped the result is 0x5414 and 0x8910 as written. auditallowxperm,
-dontauditxperm, nlmsg and whole-driver rules are affected in the same
-way, and neverallowxperm rules are checked against the merged result.
+Add test_cil_context_cats to "make -C libsepol test".
 
-Require the node to be part of the conditional list already in the
-first walk, so that a conditional extended permission rule is only
-merged into a node of its own list with the same specified and driver,
-and gets a new node otherwise. Add regression tests expanding the
-example above, a variant with the second driver in the else branch and
-a variant with a whole-driver rule.
-
-Reference: ANT-2026-E80U8I2B
-Fixes: 438b16d17799 ("libsepol: add support for xperms in conditional policies")
+Reference: ANT-2026-TBRSB09P
+Fixes: 4ba19b541d06 ("libsepol/cil: Improve processing of context rules")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsepol/src/expand.c                         |   3 +-
- libsepol/tests/libsepol-tests.c               |   2 +
- .../test-expander/xperms-cond-base.conf       |  82 ++++++++
- libsepol/tests/test-expander-xperms.c         | 192 ++++++++++++++++++
- libsepol/tests/test-expander-xperms.h         |  10 +
- 5 files changed, 288 insertions(+), 1 deletion(-)
- create mode 100644 libsepol/tests/policies/test-expander/xperms-cond-base.conf
- create mode 100644 libsepol/tests/test-expander-xperms.c
- create mode 100644 libsepol/tests/test-expander-xperms.h
+ libsepol/.gitignore                           |   1 +
+ libsepol/cil/src/cil_post.c                   |  36 +++-
+ libsepol/tests/.gitignore                     |   1 +
+ libsepol/tests/Makefile                       |  11 +-
+ .../tests/regression/test_cil_context_cats.c  | 177 ++++++++++++++++++
+ 5 files changed, 215 insertions(+), 11 deletions(-)
+ create mode 100644 libsepol/tests/regression/test_cil_context_cats.c
 
-diff --git a/libsepol/src/expand.c b/libsepol/src/expand.c
-index 1d06789313c3..93a27c926cdd 100644
---- a/libsepol/src/expand.c
-+++ b/libsepol/src/expand.c
-@@ -1885,7 +1885,8 @@ static avtab_ptr_t find_avtab_node(sepol_handle_t *handle, avtab_t *avtab,
- 				if ((node->datum.xperms->specified ==
- 				     xperms->specified) &&
- 				    (node->datum.xperms->driver ==
--				     xperms->driver)) {
-+				     xperms->driver) &&
-+				    (!cond || node->parse_context == cond)) {
- 					match = 1;
- 					break;
- 				}
-diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
-index 996b054a3e5a..376a79692b7a 100644
---- a/libsepol/tests/libsepol-tests.c
-+++ b/libsepol/tests/libsepol-tests.c
-@@ -23,6 +23,7 @@
- #include "test-ebitmap.h"
- #include "test-linker.h"
- #include "test-expander.h"
-+#include "test-expander-xperms.h"
- #include "test-deps.h"
- #include "test-downgrade.h"
- #include "test-neverallow.h"
-@@ -77,6 +78,7 @@ static bool do_tests(int interactive, int verbose)
- 	DECLARE_SUITE(cond_normalize);
- 	DECLARE_SUITE(linker);
- 	DECLARE_SUITE(expander);
-+	DECLARE_SUITE(expander_xperms);
- 	DECLARE_SUITE(deps);
- 	DECLARE_SUITE(downgrade);
- 	DECLARE_SUITE(neverallow);
-diff --git a/libsepol/tests/policies/test-expander/xperms-cond-base.conf b/libsepol/tests/policies/test-expander/xperms-cond-base.conf
-new file mode 100644
-index 000000000000..d61183b597db
---- /dev/null
-+++ b/libsepol/tests/policies/test-expander/xperms-cond-base.conf
-@@ -0,0 +1,82 @@
-+class process
-+class udp_socket
-+
-+sid kernel
-+
-+class process { transition }
-+class udp_socket { ioctl }
-+
-+ifdef(`enable_mls',`
-+sensitivity s0;
-+dominance { s0 }
-+category c0;
-+level s0:c0;
-+
-+mlsconstrain process { transition } ( h1 dom h2 );
-+')
-+
-+bool xperm_a_b true;
-+bool xperm_b_b false;
-+
-+# Test 1: a conditional has a rule for one ioctl driver, another conditional
-+# adds a rule for a second driver, and the first conditional then gets a
-+# rule for that second driver from an optional block.
-+type xperm_test1_t;
-+allow xperm_test1_t self : udp_socket ioctl;
-+if (xperm_a_b) {
-+	allowxperm xperm_test1_t self : udp_socket ioctl 0x5414;
-+}
-+optional {
-+	require { type xperm_test1_t; }
-+	if (xperm_b_b) {
-+		allowxperm xperm_test1_t self : udp_socket ioctl 0x8912;
+diff --git a/libsepol/.gitignore b/libsepol/.gitignore
+index 2e7dc4cb0356..e35fad8a7de7 100644
+--- a/libsepol/.gitignore
++++ b/libsepol/.gitignore
+@@ -6,3 +6,4 @@ utils/sepol_compute_relabel
+ utils/sepol_validate_transition
+ libsepol.map
+ tests/regression/test_conditional_count
++tests/regression/test_cil_context_cats
+diff --git a/libsepol/cil/src/cil_post.c b/libsepol/cil/src/cil_post.c
+index b9d5696f39a7..a5c6ecd55220 100644
+--- a/libsepol/cil/src/cil_post.c
++++ b/libsepol/cil/src/cil_post.c
+@@ -70,8 +70,8 @@ static int __cil_expr_list_to_bitmap(struct cil_list *expr_list, ebitmap_t *out,
+ 
+ static int cats_compare(struct cil_cats *a, struct cil_cats *b)
+ {
+-	struct cil_list_item *i, *j;
+-	int rc;
++	struct cil_list_item *i;
++	struct cil_cat *cat, *only_a = NULL, *only_b = NULL;
+ 
+ 	if (a == b)
+ 		return 0;
+@@ -80,15 +80,33 @@ static int cats_compare(struct cil_cats *a, struct cil_cats *b)
+ 	if (!b)
+ 		return 1;
+ 
+-	/* Expects cat expression to have been evaluated */
++	/*
++	 * Expects cat expression to have been evaluated. A plain list of
++	 * categories is left as written, so it can be in any order and can
++	 * name a category more than once. Find the lowest category that
++	 * only one of the two sets contains.
++	 */
+ 	cil_list_for_each(i, a->datum_expr) {
+-		cil_list_for_each(j, b->datum_expr) {
+-			rc = strcmp(DATUM(i->data)->fqn, DATUM(j->data)->fqn);
+-			if (!rc)
+-				return rc;
+-		}
++		cat = i->data;
++		if (!cil_list_contains(b->datum_expr, cat) &&
++		    (!only_a || cat->value < only_a->value))
++			only_a = cat;
+ 	}
+-	return 0;
++	cil_list_for_each(i, b->datum_expr) {
++		cat = i->data;
++		if (!cil_list_contains(a->datum_expr, cat) &&
++		    (!only_b || cat->value < only_b->value))
++			only_b = cat;
 +	}
-+}
-+optional {
-+	require { type xperm_test1_t; }
-+	if (xperm_a_b) {
-+		allowxperm xperm_test1_t self : udp_socket ioctl 0x8910;
-+	}
-+}
 +
-+# Test 2: as test 1, but the rule for the second driver is in the other
-+# branch of the same conditional.
-+type xperm_test2_t;
-+allow xperm_test2_t self : udp_socket ioctl;
-+if (xperm_a_b) {
-+	allowxperm xperm_test2_t self : udp_socket ioctl 0x5414;
-+} else {
-+	allowxperm xperm_test2_t self : udp_socket ioctl 0x8912;
-+}
-+optional {
-+	require { type xperm_test2_t; }
-+	if (xperm_a_b) {
-+		allowxperm xperm_test2_t self : udp_socket ioctl 0x8910;
-+	}
-+}
-+
-+# Test 3: as test 1, but the first rule of the conditional covers a whole
-+# driver.
-+type xperm_test3_t;
-+allow xperm_test3_t self : udp_socket ioctl;
-+if (xperm_a_b) {
-+	allowxperm xperm_test3_t self : udp_socket ioctl { 0x4500-0x45ff };
-+}
-+optional {
-+	require { type xperm_test3_t; }
-+	if (xperm_b_b) {
-+		allowxperm xperm_test3_t self : udp_socket ioctl 0x8912;
-+	}
-+}
-+optional {
-+	require { type xperm_test3_t; }
-+	if (xperm_a_b) {
-+		allowxperm xperm_test3_t self : udp_socket ioctl 0x8910;
-+	}
-+}
-+
-+type sys_isid;
-+role sys_role;
-+role sys_role types { sys_isid xperm_test1_t xperm_test2_t xperm_test3_t };
-+gen_user(sys_user,, sys_role, s0, s0 - s0:c0)
-+sid kernel gen_context(sys_user:sys_role:sys_isid, s0)
-diff --git a/libsepol/tests/test-expander-xperms.c b/libsepol/tests/test-expander-xperms.c
-new file mode 100644
-index 000000000000..edbdbac413d4
---- /dev/null
-+++ b/libsepol/tests/test-expander-xperms.c
-@@ -0,0 +1,192 @@
-+#include "test-expander-xperms.h"
-+
-+#include "helpers.h"
-+
-+#include <sepol/policydb/expand.h>
-+#include <sepol/policydb/link.h>
-+
-+extern int mls;
-+
-+static policydb_t basemod;
-+static policydb_t expanded;
-+
-+int expander_xperms_test_init(void)
-+{
-+	if (test_load_policy(&basemod, POLICY_BASE, mls, "test-expander",
-+			     "xperms-cond-base.conf"))
++	if (!only_a && !only_b)
++		return 0;
++	/* The set that contains that category sorts first */
++	if (!only_b)
 +		return -1;
++	if (!only_a)
++		return 1;
++	return spaceship_cmp(only_a->value, only_b->value);
+ }
+ 
+ static int level_compare(struct cil_level *a, struct cil_level *b)
+diff --git a/libsepol/tests/.gitignore b/libsepol/tests/.gitignore
+index f6a41b370746..5f3276c2cf14 100644
+--- a/libsepol/tests/.gitignore
++++ b/libsepol/tests/.gitignore
+@@ -1,3 +1,4 @@
+ libsepol-tests
+ /regression/test_conditional_count
+ /regression/test_conditional_order
++/regression/test_cil_context_cats
+diff --git a/libsepol/tests/Makefile b/libsepol/tests/Makefile
+index 01bf982bf961..a876bc45b63a 100644
+--- a/libsepol/tests/Makefile
++++ b/libsepol/tests/Makefile
+@@ -59,6 +59,7 @@ $(EXE): $(objs) $(parserobjs) $(LIBSEPOL)
+ clean: 
+ 	rm -f $(objs) $(EXE) regression/test_conditional_count
+ 	rm -f regression/test_conditional_order
++	rm -f regression/test_cil_context_cats
+ 	rm -f $(policies)
+ 	rm -f policies/test-downgrade/policy.hi policies/test-downgrade/policy.lo
+ 
+@@ -68,7 +69,7 @@ clean:
+ #   you should either link runtime to your application or manually preload it with LD_PRELOAD
+ #
+ # when the source code is built with ASan
+-test: $(EXE) $(policies) test-conditional-count test-conditional-order
++test: $(EXE) $(policies) test-conditional-count test-conditional-order test-cil-context-cats
+ 	$(ENV) -i $(MKDIR) -p policies/test-downgrade
+ 	../../checkpolicy/checkpolicy -M policies/test-cond/refpolicy-base.conf -o policies/test-downgrade/policy.hi	
+ 	./$(EXE)
+@@ -85,4 +86,10 @@ regression/test_conditional_order: regression/test_conditional_order.c $(LIBSEPO
+ test-conditional-order: regression/test_conditional_order
+ 	./regression/test_conditional_order
+ 
+-.PHONY: all policies clean test test-conditional-count test-conditional-order
++regression/test_cil_context_cats: regression/test_cil_context_cats.c $(LIBSEPOL)
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< $(LIBSEPOL)
 +
-+	if (link_modules(NULL, &basemod, NULL, 0, 0)) {
-+		fprintf(stderr, "link modules failed\n");
-+		goto err;
-+	}
++test-cil-context-cats: regression/test_cil_context_cats
++	./regression/test_cil_context_cats
 +
-+	if (policydb_init(&expanded)) {
-+		fprintf(stderr, "out of memory\n");
-+		goto err;
-+	}
++.PHONY: all policies clean test test-conditional-count test-conditional-order test-cil-context-cats
+diff --git a/libsepol/tests/regression/test_cil_context_cats.c b/libsepol/tests/regression/test_cil_context_cats.c
+new file mode 100644
+index 000000000000..9c34d811ce43
+--- /dev/null
++++ b/libsepol/tests/regression/test_cil_context_cats.c
+@@ -0,0 +1,177 @@
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
 +
-+	if (expand_module(NULL, &basemod, &expanded, 0, 0)) {
-+		fprintf(stderr, "expand modules failed\n");
-+		policydb_destroy(&expanded);
-+		goto err;
-+	}
++#include <sepol/cil/cil.h>
 +
-+	return 0;
++#define ARRAY_SIZE(x) (sizeof(x) / sizeof((x)[0]))
 +
-+err:
-+	policydb_destroy(&basemod);
-+	return -1;
-+}
++/*
++ * With multiple declarations allowed, two context rules for the same object
++ * are merged if their contexts are the same and are a conflict otherwise.
++ * Check that the categories of the contexts take part in that decision.
++ */
 +
-+int expander_xperms_test_cleanup(void)
-+{
-+	policydb_destroy(&basemod);
-+	policydb_destroy(&expanded);
-+	return 0;
-+}
++static const char base[] =
++	"(handleunknown deny) (mls true) "
++	"(class file (read)) (classorder (file)) "
++	"(sid kernel) (sidorder (kernel)) "
++	"(sensitivity s0) (sensitivityorder (s0)) "
++	"(category c0) (category c1) (category c2) (category c3) "
++	"(categoryorder (c0 c1 c2 c3)) "
++	"(categoryalias first) (categoryaliasactual first c0) "
++	"(categoryset c0_c1 (c0 c1)) "
++	"(sensitivitycategory s0 (range c0 c3)) "
++	"(user test_u) (role test_r) (type test_t) "
++	"(userrole test_u test_r) (roletype test_r test_t) "
++	"(userlevel test_u (s0)) "
++	"(userrange test_u ((s0) (s0 (range c0 c3)))) "
++	"(sidcontext kernel (test_u test_r test_t ((s0) (s0)))) "
++	"(allow test_t self (file (read))) ";
 +
-+struct xperm {
-+	uint8_t specified;
-+	uint8_t driver;
-+	uint8_t perm;
++/* Each kind of context rule, written around the context */
++static const char *const rules[][2] = {
++	{ "(filecon \"/srv/payroll\" file ", ") " },
++	{ "(portcon tcp 80 ", ") " },
++	{ "(nodecon (10.0.0.1) (255.255.255.255) ", ") " },
++	{ "(netifcon eth0 ", " (test_u test_r test_t ((s0) (s0)))) " },
++	{ "(netifcon eth0 (test_u test_r test_t ((s0) (s0))) ", ") " },
++	{ "(genfscon proc \"/payroll\" ", ") " },
++	{ "(fsuse xattr ext4 ", ") " },
++	{ "(ibpkeycon fe80:: 0x10 ", ") " },
++	{ "(ibendportcon mlx5_0 1 ", ") " },
 +};
 +
-+#define ARRAY_SIZE(a) (sizeof(a) / sizeof(*a))
++/* Levels in which the same categories are written in different ways */
++static const char *const same[][2] = {
++	{ "(s0 (c0 c1))", "(s0 (c1 c0))" },
++	{ "(s0 (c0 c1))", "(s0 (c0 c1 c0))" },
++	{ "(s0 (c0 c1))", "(s0 (range c0 c1))" },
++	{ "(s0 (c0 c1))", "(s0 (c0_c1))" },
++	{ "(s0 (c0 c1))", "(s0 (first c1))" },
++	{ "(s0 (c2 c1 c0))", "(s0 (c0_c1 c2))" },
++	{ "(s0 (c3 c2 c1 c0))", "(s0 (range c0 c3))" },
++};
++
++/* Levels with different categories */
++static const char *const different[][2] = {
++	{ "(s0 (c0 c1))", "(s0 (c0))" },
++	{ "(s0 (c0 c1))", "(s0 (c1))" },
++	{ "(s0 (c0))", "(s0 (c1))" },
++	{ "(s0 (c0 c2))", "(s0 (c1 c2))" },
++	{ "(s0 (c0 c1))", "(s0 (c1 c2))" },
++	{ "(s0 (c1 c0))", "(s0 (range c0 c2))" },
++	{ "(s0 (c0_c1))", "(s0 (first))" },
++	{ "(s0 (c0_c1 c3))", "(s0 (c0_c1 c2))" },
++	{ "(s0 (c0))", "(s0)" },
++};
++
++static char messages[4096];
++
++static void keep_message(__attribute__((unused)) int lvl, const char *msg)
++{
++	size_t used = strlen(messages);
++
++	snprintf(messages + used, sizeof(messages) - used, "%s", msg);
++}
 +
 +/*
-+ * Check that the extended permission rules of a type in one branch of the
-+ * conditional on a single boolean hold exactly the expected permissions.
++ * Compile the base policy with one rule for each of the two levels, which is
++ * the low level of both contexts if low is set and their high level if not.
++ * Return the result of cil_compile() and the number of filecon rules left.
 + */
-+static void check_cond_xperms(const char *boolean, int branch, const char *type,
-+			      const struct xperm *expected, unsigned int len)
++static int compile(const char *const rule[2], const char *level1,
++		   const char *level2, int low, unsigned int *filecons)
 +{
-+	const cond_bool_datum_t *booldatum;
-+	const type_datum_t *typedatum;
-+	const cond_node_t *cn;
-+	const cond_av_list_t *cur;
-+	const avtab_extended_perms_t *xp;
-+	unsigned int i, bit, found = 0;
++	const char *const levels[] = { level1, level2 };
++	char text[4096];
++	size_t used = strlen(base), i;
++	cil_db_t *db;
++	char *out = NULL;
++	size_t out_len = 0;
++	int n, rc;
 +
-+	booldatum = hashtab_search(expanded.p_bools.table, boolean);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(booldatum);
-+	typedatum = hashtab_search(expanded.p_types.table, type);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(typedatum);
-+
-+	for (cn = expanded.cond_list; cn; cn = cn->next) {
-+		if (cn->expr && !cn->expr->next &&
-+		    cn->expr->expr_type == COND_BOOL &&
-+		    cn->expr->boolean == booldatum->s.value)
-+			break;
++	memcpy(text, base, used + 1);
++	for (i = 0; i < 2; i++) {
++		n = snprintf(text + used, sizeof(text) - used,
++			     "%s(test_u test_r test_t (%s %s))%s", rule[0],
++			     low ? levels[i] : "(s0)",
++			     low ? "(s0 (range c0 c3))" : levels[i], rule[1]);
++		if (n < 0 || (size_t)n >= sizeof(text) - used)
++			abort();
++		used += n;
 +	}
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(cn);
 +
-+	cur = branch ? cn->true_list : cn->false_list;
-+	for (; cur; cur = cur->next) {
-+		if (cur->node->key.source_type != typedatum->s.value)
-+			continue;
++	messages[0] = '\0';
++	cil_db_init(&db);
++	cil_set_multiple_decls(db, 1);
++	if (cil_add_file(db, "context-cats.cil", text, used) != 0)
++		abort();
++	rc = cil_compile(db);
++	*filecons = 0;
++	if (rc == 0) {
++		if (cil_filecons_to_string(db, &out, &out_len) != 0)
++			abort();
++		for (i = 0; i < out_len; i++)
++			*filecons += out[i] == '\n';
++		free(out);
++	}
++	cil_db_destroy(&db);
++	return rc;
++}
 +
-+		CU_ASSERT(cur->node->key.specified & AVTAB_XPERMS_ALLOWED);
-+		xp = cur->node->datum.xperms;
-+		CU_ASSERT_PTR_NOT_NULL_FATAL(xp);
++static int check(const char *const rule[2], const char *level1,
++		 const char *level2, int low, int conflict)
++{
++	/* filecon is the one kind that can be listed without a policydb */
++	unsigned int filecons, expected = !strncmp(rule[0], "(filecon", 8);
++	int rc = compile(rule, level1, level2, low, &filecons);
 +
-+		for (bit = 0; bit < sizeof(xp->perms) * 8; bit++) {
-+			if (!xperm_test(bit, xp->perms))
-+				continue;
++	if (conflict && rc != 0)
++		return 0;
++	if (!conflict && rc == 0 && filecons == expected)
++		return 0;
++	fprintf(stderr,
++		"%s...%swith %s levels %s and %s: expected %s, got %d and %u filecon rule(s)\n%s",
++		rule[0], rule[1], low ? "low" : "high", level1, level2,
++		conflict ? "a conflict" : "one rule", rc, filecons, messages);
++	return 1;
++}
 +
-+			for (i = 0; i < len; i++) {
-+				if (expected[i].specified == xp->specified &&
-+				    expected[i].driver == xp->driver &&
-+				    expected[i].perm == bit)
-+					break;
++int main(void)
++{
++	unsigned int failed = 0, checked = 0;
++	const char *l1, *l2;
++	size_t r, p;
++	int low;
++
++	cil_set_log_handler(keep_message);
++	for (r = 0; r < ARRAY_SIZE(rules); r++) {
++		for (low = 0; low <= 1; low++) {
++			for (p = 0; p < ARRAY_SIZE(same); p++) {
++				l1 = same[p][0];
++				l2 = same[p][1];
++				failed += check(rules[r], l1, l2, low, 0);
++				failed += check(rules[r], l2, l1, low, 0);
++				checked += 2;
 +			}
-+			CU_ASSERT(i < len);
-+			found++;
++			for (p = 0; p < ARRAY_SIZE(different); p++) {
++				l1 = different[p][0];
++				l2 = different[p][1];
++				/* Control: each is fine when not contradicted */
++				failed += check(rules[r], l1, l1, low, 0);
++				failed += check(rules[r], l2, l2, low, 0);
++				failed += check(rules[r], l1, l2, low, 1);
++				failed += check(rules[r], l2, l1, low, 1);
++				checked += 4;
++			}
 +		}
 +	}
-+	CU_ASSERT_EQUAL(found, len);
-+}
-+
-+/*
-+ * A rule must not be merged into the node of another driver of the same
-+ * conditional when a different conditional has a node for its driver.
-+ */
-+static void test_expander_xperms_cond_other_cond(void)
-+{
-+	static const struct xperm a_true[] = {
-+		{ AVTAB_XPERMS_IOCTLFUNCTION, 0x54, 0x14 },
-+		{ AVTAB_XPERMS_IOCTLFUNCTION, 0x89, 0x10 },
-+	};
-+	static const struct xperm b_true[] = {
-+		{ AVTAB_XPERMS_IOCTLFUNCTION, 0x89, 0x12 },
-+	};
-+
-+	check_cond_xperms("xperm_a_b", 1, "xperm_test1_t", a_true,
-+			  ARRAY_SIZE(a_true));
-+	check_cond_xperms("xperm_a_b", 0, "xperm_test1_t", NULL, 0);
-+	check_cond_xperms("xperm_b_b", 1, "xperm_test1_t", b_true,
-+			  ARRAY_SIZE(b_true));
-+	check_cond_xperms("xperm_b_b", 0, "xperm_test1_t", NULL, 0);
-+}
-+
-+/*
-+ * A rule must not be merged into the node of another driver of the same
-+ * branch when the other branch has a node for its driver.
-+ */
-+static void test_expander_xperms_cond_other_branch(void)
-+{
-+	static const struct xperm a_true[] = {
-+		{ AVTAB_XPERMS_IOCTLFUNCTION, 0x54, 0x14 },
-+		{ AVTAB_XPERMS_IOCTLFUNCTION, 0x89, 0x10 },
-+	};
-+	static const struct xperm a_false[] = {
-+		{ AVTAB_XPERMS_IOCTLFUNCTION, 0x89, 0x12 },
-+	};
-+
-+	check_cond_xperms("xperm_a_b", 1, "xperm_test2_t", a_true,
-+			  ARRAY_SIZE(a_true));
-+	check_cond_xperms("xperm_a_b", 0, "xperm_test2_t", a_false,
-+			  ARRAY_SIZE(a_false));
-+}
-+
-+/*
-+ * A rule for single ioctls must not be merged into a whole-driver node of
-+ * the same conditional when a different conditional has a node for its driver.
-+ */
-+static void test_expander_xperms_cond_whole_driver(void)
-+{
-+	static const struct xperm a_true[] = {
-+		{ AVTAB_XPERMS_IOCTLDRIVER, 0x00, 0x45 },
-+		{ AVTAB_XPERMS_IOCTLFUNCTION, 0x89, 0x10 },
-+	};
-+	static const struct xperm b_true[] = {
-+		{ AVTAB_XPERMS_IOCTLFUNCTION, 0x89, 0x12 },
-+	};
-+
-+	check_cond_xperms("xperm_a_b", 1, "xperm_test3_t", a_true,
-+			  ARRAY_SIZE(a_true));
-+	check_cond_xperms("xperm_a_b", 0, "xperm_test3_t", NULL, 0);
-+	check_cond_xperms("xperm_b_b", 1, "xperm_test3_t", b_true,
-+			  ARRAY_SIZE(b_true));
-+	check_cond_xperms("xperm_b_b", 0, "xperm_test3_t", NULL, 0);
-+}
-+
-+int expander_xperms_add_tests(CU_pSuite suite)
-+{
-+	if (NULL == CU_add_test(suite, "expander_xperms_cond_other_cond",
-+				test_expander_xperms_cond_other_cond)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
++	if (failed) {
++		fprintf(stderr, "context categories: %u of %u checks failed\n",
++			failed, checked);
++		return 1;
 +	}
-+	if (NULL == CU_add_test(suite, "expander_xperms_cond_other_branch",
-+				test_expander_xperms_cond_other_branch)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	if (NULL == CU_add_test(suite, "expander_xperms_cond_whole_driver",
-+				test_expander_xperms_cond_whole_driver)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
++	printf("context categories: %u checks passed\n", checked);
 +	return 0;
 +}
-diff --git a/libsepol/tests/test-expander-xperms.h b/libsepol/tests/test-expander-xperms.h
-new file mode 100644
-index 000000000000..b3d1a8845899
---- /dev/null
-+++ b/libsepol/tests/test-expander-xperms.h
-@@ -0,0 +1,10 @@
-+#ifndef TEST_EXPANDER_XPERMS_H__
-+#define TEST_EXPANDER_XPERMS_H__
-+
-+#include <CUnit/Basic.h>
-+
-+int expander_xperms_test_init(void);
-+int expander_xperms_test_cleanup(void);
-+int expander_xperms_add_tests(CU_pSuite suite);
-+
-+#endif /* TEST_EXPANDER_XPERMS_H__ */
 -- 
 2.56.1
 
