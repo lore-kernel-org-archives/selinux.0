@@ -1,80 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797276843;
-	b=CG1LxAbFFr/fHnqaSnU80rjPsEARebKmv1iKeHxgxm+rz2ZpCWbz0l8Qgbw4Cd8mGpdl
-	 f/33usXJm3o9KVppk9s+fsQOIfjQR533u2cXquZCC7XGqF7O6teuQRPiwkLGpfK9vgiFF
-	 jlTxj5DUSbLD7vQbzrH/RxnTSAQO2TSJi9LKv9/Wikp56ZyLWzRQJirrw+sgGcIOk0jPR
-	 2kE1IpWrZel3ycnAF1XSNIy1pv+WHHgiqH6/fJZgrubEY9qyaVSVEA9W802Ro4EO3c6O4
-	 ETlXdaV2F0UQSx81cBsMxtqYQ+J4HRX8gpLAonw0o6TWrnPVQTeBdcaCrhPIxkZyPPA==
+	b=i6uxMfyy0Mm/iNrgDDcabBb7YcsJkduQzz1UrR8bJ+WJQ4rLXB+fO/yFHTUziqPnFQUh
+	 biM74cBR4/Oy9xgdQOiOkj3nzNCA6eLXMHd//JXY5GvePxLCZ+sdoXY34Db793EZnM4Io
+	 CIPC7in0U6w12ZyJV/unAKnK64YwJuFiawQsFsOKm3TRlxLrPnQNkfqaAkbgyqyHFLg/w
+	 5pGTxSnnXNHsLw1wBoyH7EghsRe45XWLXoLHZmLWQK+uC0sAO29B80CiKE6dZBIyy1Ola
+	 clwgamoLCxGvssAeJGVpOxv3rvIAV5yqEPJv5f9/wtomhosHKafSRrlryirqJwgFOiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797276843;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=yn4P8MLvugKXedqn9XW6rivtwlwVoFKHx7Uzhdq9MVM=;
-	b=TuhSiKcyb4nLYOsG53R9QSvA2fH7sQGV5jPasp+7C0+j6njvtnfLT35iogXEVE2tY3Sc
-	 D4AMUdvfp8J+YkRGKLc/Mar5CbKknvhIqm+kI1MzfYQ/OCUo4ooi7EKOgdvKzgtS90VDW
-	 TRw6yXCWJ+cWEV999GYkx2WkrsN1MTwa5vyLFwqbFUeEw9AWtxgsIz5vWOmSB+TCFeiNA
-	 qIt2R3NUD03G1J394DpjNwtMbJYnrCH8xAluBpUkr8qed5YT6e7UpwoOqfj1DtHCldvbb
-	 KRTSfzeX6EVSL10Y0gCCV3INYNeyzobY0BXmnVOEG/TiHctvszhv9mBQ84JU5JQeqdw==
+	bh=LCNN3xgpeRCectpsWGiy84dTfo7qcqmrzhju6gWwaUU=;
+	b=Kt6DDVQxj+6x1P1oLzI6VIEfIC8eJ/dTcz8STEZl1KZYPzHpBvEqKEKO5Ka4OnMdXlTS
+	 R4kGuPovXc1bEBMKIpAtgVlCx+gCGpWfeVoIIrIJLVIS3/UOZcpIz6FaJO/7rJbYWHgl/
+	 IuJ9xncw4Ii6BgQrGdyIdyNzheoJ1uuwtwZw8Vc3ioHUdzPMSi2lSkkp2adgRMkM4WE6z
+	 cM1BDNS1yZ/KafZU7JDtpRDTiuBcHLM99k3zy6VYkGNovBGgUXbqJrLuEDRgWuoES0S0g
+	 cuw3J0hzNgBAKSF1Vbd/7KM11LiuobA6iyifLTW1uktUuariQtOQ028YSu+STJNUDpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nFX7DfLt;
-	arc=none smtp.remote-ip=209.85.160.174
-Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vOg790nX;
+	arc=none smtp.remote-ip=209.85.160.179
+Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D04E9606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D27D606A322
 	for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 19:34:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D04E9606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D27D606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nFX7DfLt
-Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-56030093250so174181cf.2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vOg790nX
+Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-53664b4860bso43306661cf.1
         for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 11:34:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797276842; x=1797881642; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yn4P8MLvugKXedqn9XW6rivtwlwVoFKHx7Uzhdq9MVM=;
-        b=nFX7DfLtx2rQbiu0bb1Zn5OM3188cZm3F2fLWirBgK3Fd2qqG3soN93aGC/bU1WlaP
-         TkEk4AwtLP+uotHLqTOYBsZFQJf0O3bHuufJOB8FMMks5iinUbHcqVfFQ5XOZepGEhj2
-         /dijmllAib5vWDo6KlQJIu3G0GaDFJubEV3LHY8PnZSGmme4Iwm45+KF7j/LMxt7I/2b
-         +pYj6mdOq/XCpBb1HFcF0JccsbkI40XJavfZwfJZBmrBzAFe9Rg/epFAOx/X44g5Vw8T
-         bDdQX7K64qVGmyxiLS89NdVExt0zLaDN/APyIsNUg4x3oKWfCDpe2gzY/VkBEllsuMPT
-         Slhw==
+        bh=LCNN3xgpeRCectpsWGiy84dTfo7qcqmrzhju6gWwaUU=;
+        b=vOg790nXCAMu4fmHjpDsUOyXvu49UkRgFrZMDikUQ/pcP1Sim0Q3LIlSGIKlrxxhPo
+         WBc2l0DAOc1cxPyHSnHBGulCc0SEsNxrjbhdEUBmPwpY3+DStOSWBZu8wicF3pdOYDk9
+         TKuuR2Y1XOsbqXmwN7N9RqmWr9WP+G5KyzIFaBbiM4Ij5SxwcoPkzC+Wy2UcDoUlz1cN
+         HYAq/AnQ60NO3n3EkdCFpd+8nDqK5o2bt0eRYfNdfixlH5i8Y7qT7zC9m7FJsXQHNo5t
+         SuaIpu9MnQhbX2Jrbu1/W/r/mRVsqLv74WLKkCxDXMve4yRPLG0cK0F6Gw2wEeQhgsgH
+         zABw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797276842; x=1797881642;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yn4P8MLvugKXedqn9XW6rivtwlwVoFKHx7Uzhdq9MVM=;
-        b=ccP0di/2TZ+FjxA8KyMU0L4Kk1IzGH/wHC3HauMHUHsBiBwQY6nDSAbhY0eMig7PKc
-         bJcZdDfHBS9prwPXZgJxKV/tR78IZZa5R8nF7I/c8i6CBHTz1VG8FprHZD+qza5aXAwF
-         6Vg9PYc393ZMDnzuE0ieA/ZS4OcVkVJ72pnk7rtd46jJzxsDifHToRllRW37IIj+TyE/
-         gw2GB3nb+wM3YQvRPsVsNIUzMMQnfAuaF7EgNjTsvtFGQegjxVnIcOMCRcRPR5mVSKKj
-         HByIItlEojdHj421iu0hY5P/vWgrU7f4PDQNVUs9YbAmXbcIHzdzVXZhxoh2/pQXIC3a
-         pE9Q==
-X-Gm-Message-State: APuU4Z+sFH4iFQGm7dCeqpuEbFbBPco6LhHhLWuQ2M8PBjqRtUHmfkSW
-	F1myF1ii8FkBQ63gizZo5FKqU85U+rrMgX5XaPDhKN/ranD87rfYZIztpXRN5yP7
-X-Gm-Gg: AZFdTZfUVuWoIPk0ihxwofoou75yLwzIFll4wFjm53w53sXAY+Lk8KJ9BstsZCZr7yw
-	E1mhSFQnOtqZxf47ZKb7p/Hx3bsPswWl4oT29ILVzsgcBejTW3yQVn10VVna+I+B6QZMNoT2+Ub
-	fesX3a63z+3h1n4Wn14QBi6a4BTSCzVEe9G3d9TzP2YbuMR5LA6sOSsvOE96kYTp4wJWTzRZLl2
-	24LPBtFLKLgbnV7ZqZURSO7wTfhfrWMc2rUeuETNf3AM4LfVDDVEWsGskGQUhPi1AubArLdeaJB
-	pobN2T+qqihaXzl2PwrD38mbuHj7FMD8hDgGmjTpKoZCIf7IAz/O1xpkXLUQPjlm5YdRjptTt6L
-	wsQwAj95QlWeylErM2J9/rRaiYVyBW6I8Bjo9Kctq5Tm3dR99FdTTxG/XA4iUd5jxiBbXXmxORz
-	DdopnAE8oKtQiVHdf4n0INY65Nc79/ddTABlC7FkP9gS+bPUmuBck0DP009Yvm0BZ8K6og7nLUW
-	jXdApU1o1qRE28r6EPAw4ABxY8IA9ex4uTMw+IRV9PZu5Y0k5PTi0Hc6/w1JfWqCgLUAv92oInZ
-	NuB76LPSCBnJY7FarPqCi3Q2iwEGWVl/c3ZbN6oi7r3iPuHf6V8XSdBGiLYUPcgYwblZQNvf1/q
-	XmEFrN/+fO3ks4hjNyKRctn9w4g44kP4GtGsb6Ib5JqPHbg4kuzc/GEw2nD1138Jc4s0AKU+9U+
-	mMNCw8pGwfYnUvuKx1BtM5Y4cm5AOGVxY9EVsZ2DWPxITsJoARC7IDHQp2CradE0o182gI
-X-Received: by 2002:a05:622a:17c9:b0:537:deab:6b1a with SMTP id d75a77b69052e-5602fe02c6emr1094261cf.51.1797276841594;
-        Mon, 14 Dec 2026 11:34:01 -0800 (PST)
+        bh=LCNN3xgpeRCectpsWGiy84dTfo7qcqmrzhju6gWwaUU=;
+        b=qLjAfYp16pBk6iajYwKrnprlnpOkGtWBQQubdwXNua1KDT2Il8oiQo+QasjG7DaM8V
+         5BtSv/dR8UdmsNIjkFwVMgyk7hMVyk0zM+c7IUN9ROpNoyvv75+qkaaVEWZM44EOhukE
+         sLT1yo4UB3Pc9xExL5DLp8Z0+S5apITlLMeI2ZgOH5eVW5MNmBg6Dcqw1yCf5dg1m15R
+         3MrLd2H9Tg0lmWgq6rMJUUSWJ5zj5hPIXPMsFXFc370HAXUR9gRfN7Gd1kXNYaNBKAHl
+         4VLFyRxnOtsGB0Z5iw3b09Yuz/LDu/GDSYvtkB0Wvsi+CynvQ4l3dArFoLrtdUXVgnqo
+         6LWA==
+X-Gm-Message-State: APuU4Z9aQUL0pCyk94POY/sizm2nceDoiMjIci6UrIfRZZlnfxT18lRb
+	BM1IyWb3da6744RiJKJF8FjwfFB5V3FkxgezOihkIah1zMRQv0uxOzByHmwg6CGP
+X-Gm-Gg: AZFdTZdogBx5cHJz8byys2bOh/7wCYBcTAg4bn4r2dTZBhS+tY1YQbe8X1uEwJtFKCo
+	2m/D6j+564tAI8jb6W9IzbBGik3c69qdvyDeGRgc9UD80bWeV3bEYhoS6C3m4sjayTxlBjRg/jS
+	MluecYj1HtT9Q3pHHP2sDgcITnr+77fz3fJ4AlK9SdbKAAr7DIAtKzl5L+F4AlkvcWpRORTcKP2
+	JxFzi0kHC9+29AU15ODa1puM4BxXJNu68/4esO2RKt5OY7Cm4y9GkwPEgnnQQz8nxfZauMLsLqd
+	9fXPZC1cAWVWIoT0Mjr8PPL3RFN1S586NLu2SU9Fn9lGWhKjIVQrvJBFnbzpjSVx/Y4OfIxvmDV
+	gYmoTGiN+pHiHdPDvT4gEV9C29hMYGZg3SHnq+R7WOeUkcn+e5VWeT0+lFIaSa5ydFpzfsqvGpt
+	U5x2IabUp6VzHcnpvWKcBAw1qFPGZpiwTYZIwuv1UCy4hCUouVgq9NbA14ZoLbQREaSGVQlEOe9
+	Jcl4BhLdNT4U8foP8h/teftX2VmUlZQYUuTXuqRHN7OoHD1KGF6wOQGYdsyUZj7Nl6NcOemajTf
+	+c5e2ktahpI3jcj70AYJPKH0mgdUmoaEwAvE7HmnZbDXBxe0YWv/7xIda/WqaaGjeEuMtMdFzb+
+	wsWDo+F0dwegBvohx3b+12KVld8+KMFg4BgkMrr7V/EUifj4J/0DSKa/DKiBr85pAwstkBwLYyP
+	U3Z4hMAUKewlAqpoOpPqltEIfc/gbs78XDZXZ77DURmkk8SKxy61PNcqSIEjxCVNKm4aUpfw==
+X-Received: by 2002:ac8:570e:0:b0:560:27b3:9845 with SMTP id d75a77b69052e-56027b39a84mr43990671cf.22.1797276842003;
+        Mon, 14 Dec 2026 11:34:02 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id d75a77b69052e-55f2a4e198esm47996151cf.3.2026.12.14.11.34.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
@@ -82,9 +82,9 @@ Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [RFC PATCH v2 21/33] libsepol/cil: reject more than 65535 types and attributes
-Date: Mon, 14 Dec 2026 14:32:40 -0500
-Message-ID: <20261214193253.234257-21-stephen.smalley.work@gmail.com>
+Subject: [RFC PATCH v2 22/33] libsepol: check the other targets of a neverallow rule that uses self
+Date: Mon, 14 Dec 2026 14:32:41 -0500
+Message-ID: <20261214193253.234257-22-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261214193253.234257-1-stephen.smalley.work@gmail.com>
 References: <20261214193253.234257-1-stephen.smalley.work@gmail.com>
@@ -99,288 +99,294 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The CIL compiler takes the values of types and kept attributes from the
-32-bit symbol table counter without an upper limit, but an avtab key
-stores the source and target type in 16 bits. With more than 65535
-types and attributes, __cil_insert_avrule() and the other writers of
-avtab keys truncate the values, and allow, type and extended permission
-rules, and the neverallow check, apply to other types than written.
-checkpolicy and the expander already refuse such policies ("type space
-overflow").
+For "neverallow S { T self } ...", check_assertion_avtab_match() treats
+both T and self as targets, but report_assertion_avtab_matches() and
+check_assertion_extended_permissions(), which enumerate the matching
+pairs of source and target types, skip every pair of different types
+once the rule uses self. A rule that violates the neverallow through T
+is therefore not reported, and check_assertions() succeeds. This is the
+case that commit 9e81e611c771 ("libsepol: Fix neverallow checking to
+also check the other types when self is included in a target type
+set.") fixed in 2016, broken again by commit fb3a383f4269 when it made
+self cover identical types only for "neverallow ATTR self".
 
-Check the value where it is assigned, in cil_type_to_policydb() and
-cil_typeattribute_to_policydb(), and fail with "Too many types and
-attributes". The symbol table already owns the key and the datum at that
-point, so they are not freed on the new error path.
+Skip a pair of different types only if its target is not one of the
+rule's other targets, so that self still only covers identical types.
+The same test is used for neverallowxperm rules. CIL builds rules with
+self and other targets as separate rules, so it is not affected.
 
-Add a CUnit suite that checks both sides of the limit for types and for
-attributes.
+Policies that were wrongly accepted are now rejected.
 
-Reference: ANT-2026-BAID8D2M
-Fixes: b19eafb97feb ("Squashed 'libsepol/cil/' content from commit c13ce01")
+Add test cases with types, attributes and extended permissions, and
+cases that must not be reported, to the neverallow suite.
+
+Reference: ANT-2026-EI6A8D4H
+Fixes: fb3a383f4269 ("libsepol: The src and tgt must be the same if neverallow uses self")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsepol/cil/src/cil_binary.c   |  20 ++++
- libsepol/tests/libsepol-tests.c |   2 +
- libsepol/tests/test-cil.c       | 173 ++++++++++++++++++++++++++++++++
- libsepol/tests/test-cil.h       |  10 ++
- 4 files changed, 205 insertions(+)
- create mode 100644 libsepol/tests/test-cil.c
- create mode 100644 libsepol/tests/test-cil.h
+ libsepol/src/assertion.c                      |  12 +-
+ .../test-neverallow/policy_self_tgts.conf     | 145 ++++++++++++++++++
+ libsepol/tests/test-neverallow.c              |  58 +++++++
+ 3 files changed, 213 insertions(+), 2 deletions(-)
+ create mode 100644 libsepol/tests/policies/test-neverallow/policy_self_tgts.conf
 
-diff --git a/libsepol/cil/src/cil_binary.c b/libsepol/cil/src/cil_binary.c
-index db25d409f2f9..9ca05071d48e 100644
---- a/libsepol/cil/src/cil_binary.c
-+++ b/libsepol/cil/src/cil_binary.c
-@@ -526,6 +526,16 @@ int cil_type_to_policydb(policydb_t *pdb, struct cil_type *cil_type,
- 	if (rc != SEPOL_OK) {
- 		goto exit;
- 	}
-+	/*
-+	 * An avtab key stores a type value in 16 bits. The symtab owns key
-+	 * and sepol_type by now, so do not free them.
-+	 */
-+	if (value > UINT16_MAX) {
-+		cil_log(CIL_ERR,
-+			"Too many types and attributes, the maximum is %u\n",
-+			UINT16_MAX);
-+		return SEPOL_ERR;
-+	}
- 	sepol_type->s.value = value;
- 	sepol_type->primary = 1;
+diff --git a/libsepol/src/assertion.c b/libsepol/src/assertion.c
+index 94172e5a1e72..e5c0ba21ddc6 100644
+--- a/libsepol/src/assertion.c
++++ b/libsepol/src/assertion.c
+@@ -476,7 +476,11 @@ static int report_assertion_avtab_matches(avtab_key_t *k, avtab_datum_t *d,
  
-@@ -662,6 +672,16 @@ int cil_typeattribute_to_policydb(policydb_t *pdb,
- 	if (rc != SEPOL_OK) {
- 		goto exit;
- 	}
-+	/*
-+	 * An avtab key stores a type value in 16 bits. The symtab owns key
-+	 * and sepol_attr by now, so do not free them.
-+	 */
-+	if (value > UINT16_MAX) {
-+		cil_log(CIL_ERR,
-+			"Too many types and attributes, the maximum is %u\n",
-+			UINT16_MAX);
-+		return SEPOL_ERR;
-+	}
- 	sepol_attr->s.value = value;
- 	sepol_attr->primary = 1;
+ 		ebitmap_for_each_positive_bit(&src_matches, snode, i) {
+ 			ebitmap_for_each_positive_bit(&tgt_matches, tnode, j) {
+-				if (is_narule_self && i != j)
++				/* self only covers identical types, any other
++				 * pair must be matched by the rule's tgts
++				 */
++				if (is_narule_self && i != j &&
++				    !ebitmap_get_bit(&narule->ttypes.types, j))
+ 					continue;
+ 				if (is_narule_notself && i == j)
+ 					continue;
+@@ -751,7 +755,11 @@ static int check_assertion_extended_permissions(const avrule_t *narule,
  
-diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
-index 376a79692b7a..6a794236b5c1 100644
---- a/libsepol/tests/libsepol-tests.c
-+++ b/libsepol/tests/libsepol-tests.c
-@@ -31,6 +31,7 @@
- #include "test-module-to-cil.h"
- #include "test-ocontext.h"
- #include "test-cil-blockabstract.h"
-+#include "test-cil.h"
- 
- #include <CUnit/Basic.h>
- #include <CUnit/Console.h>
-@@ -86,6 +87,7 @@ static bool do_tests(int interactive, int verbose)
- 	DECLARE_SUITE(module_to_cil);
- 	DECLARE_SUITE(ocontext);
- 	DECLARE_SUITE(cil_blockabstract);
-+	DECLARE_SUITE(cil);
- 
- 	if (verbose)
- 		CU_basic_set_mode(CU_BRM_VERBOSE);
-diff --git a/libsepol/tests/test-cil.c b/libsepol/tests/test-cil.c
+ 	ebitmap_for_each_positive_bit(&src_matches, snode, i) {
+ 		ebitmap_for_each_positive_bit(&tgt_matches, tnode, j) {
+-			if (is_narule_self && i != j)
++			/* self only covers identical types, any other
++			 * pair must be matched by the rule's tgts
++			 */
++			if (is_narule_self && i != j &&
++			    !ebitmap_get_bit(&narule->ttypes.types, j))
+ 				continue;
+ 			if (is_narule_notself && i == j)
+ 				continue;
+diff --git a/libsepol/tests/policies/test-neverallow/policy_self_tgts.conf b/libsepol/tests/policies/test-neverallow/policy_self_tgts.conf
 new file mode 100644
-index 000000000000..aa50c915fd41
+index 000000000000..671814eff324
 --- /dev/null
-+++ b/libsepol/tests/test-cil.c
-@@ -0,0 +1,173 @@
-+#include "test-cil.h"
++++ b/libsepol/tests/policies/test-neverallow/policy_self_tgts.conf
+@@ -0,0 +1,145 @@
++class process
++class blk_file
++class chr_file
++class dir
++class fifo_file
++class file
++class lnk_file
++class sock_file
 +
-+#include <sepol/cil/cil.h>
-+#include <sepol/policydb.h>
-+#include <sepol/policydb/avtab.h>
-+#include <sepol/policydb/policydb.h>
++sid kernel
++sid security
++sid unlabeled
++sid file
++sid port
++sid netif
++sid netmsg
++sid node
++sid devnull
 +
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <stdlib.h>
++class process { dyntransition transition }
++class file { getattr ioctl open read write }
 +
-+extern int mls;
++ifdef(`enable_mls',`
++sensitivity s0;
++dominance { s0 }
++category c0; category c1; category c2; category c3;
++category c4; category c5; category c6; category c7;
++category c8; category c9; category c10; category c11;
++category c12; category c13; category c14; category c15;
++category c16; category c17; category c18; category c19;
++category c20; category c21; category c22; category c23;
 +
-+static const char base_policy[] =
-+	"(class CLASS (PERM))\n"
-+	"(classorder (CLASS))\n"
-+	"(sid SID)\n"
-+	"(sidorder (SID))\n"
-+	"(user USER)\n"
-+	"(role ROLE)\n"
-+	"(category CAT)\n"
-+	"(categoryorder (CAT))\n"
-+	"(sensitivity SENS)\n"
-+	"(sensitivityorder (SENS))\n"
-+	"(sensitivitycategory SENS (CAT))\n"
-+	"(roletype ROLE t1)\n"
-+	"(userrole USER ROLE)\n"
-+	"(userlevel USER (SENS))\n"
-+	"(userrange USER ((SENS)(SENS (CAT))))\n"
-+	"(sidcontext SID (USER ROLE t1 ((SENS)(SENS))))\n";
++level s0:c0.c23;
 +
-+/* A type attribute that is kept in the binary policy. */
-+static const char kept_attribute[] = "(typeattribute ATTR)\n"
-+				     "(typeattributeset ATTR (t1 t2))\n"
-+				     "(expandtypeattribute (ATTR) false)\n";
++mlsconstrain file { write } ( h1 dom h2 );
++')
 +
-+/* Set while a test compiles a policy that is expected to be rejected. */
-+static int expect_error;
 +
-+static void log_handler(int lvl __attribute__((unused)), const char *msg)
++########################################
++#
++# Test start
++#
++########################################
++
++
++## Test 1 (self and type)
++
++type test1_1_t;
++type test1_2_t;
++allow      test1_1_t test1_2_t          : file read;
++neverallow test1_1_t { self test1_2_t } : file read;
++
++
++## Test 2 (self and type, only self granted)
++
++type test2_1_t;
++type test2_2_t;
++allow      test2_1_t self               : file read;
++neverallow test2_1_t { self test2_2_t } : file read;
++
++
++## Test 3 (self and type, neither granted)
++
++type test3_1_t;
++type test3_2_t;
++type test3_3_t;
++allow      test3_1_t test3_3_t          : file read;
++allow      test3_2_t test3_1_t          : file read;
++neverallow test3_1_t { self test3_2_t } : file read;  # nofail
++
++
++## Test 4 (self and type, source attribute)
++
++attribute test4_a;
++type test4_1_t, test4_a;
++type test4_2_t, test4_a;
++type test4_3_t;
++allow      test4_a { test4_a test4_3_t } : file read;
++neverallow test4_a { self test4_3_t }    : file read;
++
++
++## Test 5 (self and attribute)
++
++attribute test5_a;
++type test5_1_t;
++type test5_2_t, test5_a;
++type test5_3_t, test5_a;
++type test5_4_t;
++allow      test5_1_t { test5_1_t test5_2_t test5_3_t test5_4_t } : file read;
++neverallow test5_1_t { self test5_a }                            : file read;
++
++
++## Test 6 (extended permissions - self and type)
++
++type test6_1_t;
++type test6_2_t;
++allow           test6_1_t test6_2_t          : file ioctl;
++allowxperm      test6_1_t test6_2_t          : file ioctl 0x1111;
++neverallowxperm test6_1_t { self test6_2_t } : file ioctl 0x1111;
++
++
++## Test 7 (extended permissions - self and type, other xperm granted)
++
++type test7_1_t;
++type test7_2_t;
++type test7_3_t;
++allow           test7_1_t { test7_2_t test7_3_t } : file ioctl;
++allowxperm      test7_1_t test7_2_t               : file ioctl 0x2222;
++allowxperm      test7_1_t test7_3_t               : file ioctl 0x1111;
++neverallowxperm test7_1_t { self test7_2_t }      : file ioctl 0x1111;  # nofail
++
++
++## Test 8 (extended permissions - self and type, source attribute)
++
++attribute test8_a;
++type test8_1_t, test8_a;
++type test8_2_t, test8_a;
++type test8_3_t;
++allow           test8_a { test8_a test8_3_t } : file ioctl;
++allowxperm      test8_a { test8_a test8_3_t } : file ioctl 0x1111;
++neverallowxperm test8_a { self test8_3_t }    : file ioctl 0x1111;
++
++
++########################################
++#
++# Test End
++#
++########################################
++
++
++type sys_isid;
++role sys_role;
++role sys_role types sys_isid;
++gen_user(sys_user,, sys_role, s0, s0 - s0:c0.c23)
++sid kernel gen_context(sys_user:sys_role:sys_isid, s0)
++sid security gen_context(sys_user:sys_role:sys_isid, s0)
++sid unlabeled gen_context(sys_user:sys_role:sys_isid, s0)
++sid file gen_context(sys_user:sys_role:sys_isid, s0)
++sid port gen_context(sys_user:sys_role:sys_isid, s0)
++sid netif gen_context(sys_user:sys_role:sys_isid, s0)
++sid netmsg gen_context(sys_user:sys_role:sys_isid, s0)
++sid node gen_context(sys_user:sys_role:sys_isid, s0)
++sid devnull gen_context(sys_user:sys_role:sys_isid, s0)
++fs_use_trans devpts gen_context(sys_user:sys_role:sys_isid, s0);
++fs_use_trans devtmpfs gen_context(sys_user:sys_role:sys_isid, s0);
+diff --git a/libsepol/tests/test-neverallow.c b/libsepol/tests/test-neverallow.c
+index 24a9dc238f9c..38fb4d2bcbbb 100644
+--- a/libsepol/tests/test-neverallow.c
++++ b/libsepol/tests/test-neverallow.c
+@@ -159,6 +159,58 @@ static void test_neverallow_basic(void)
+ 	policydb_destroy(&base_expanded);
+ }
+ 
++static void test_neverallow_self_tgts(void)
 +{
-+	if (!expect_error)
-+		fprintf(stderr, "%s", msg);
++	policydb_t basemod, base_expanded;
++	sepol_handle_t *handle;
++	static const char *const expected_messages[] = {
++		"14 neverallow failures occurred",
++		"neverallow on line 54 of policies/test-neverallow/policy_self_tgts.conf.std (or line 54 of policies/test-neverallow/policy_self_tgts.conf.std) violated by allow test1_1_t test1_2_t:file { read };",
++		"neverallow on line 62 of policies/test-neverallow/policy_self_tgts.conf.std (or line 62 of policies/test-neverallow/policy_self_tgts.conf.std) violated by allow test2_1_t test2_1_t:file { read };",
++		"neverallow on line 82 of policies/test-neverallow/policy_self_tgts.conf.std (or line 82 of policies/test-neverallow/policy_self_tgts.conf.std) violated by allow test4_1_t test4_1_t:file { read };",
++		"neverallow on line 82 of policies/test-neverallow/policy_self_tgts.conf.std (or line 82 of policies/test-neverallow/policy_self_tgts.conf.std) violated by allow test4_2_t test4_2_t:file { read };",
++		"neverallow on line 82 of policies/test-neverallow/policy_self_tgts.conf.std (or line 82 of policies/test-neverallow/policy_self_tgts.conf.std) violated by allow test4_1_t test4_3_t:file { read };",
++		"neverallow on line 82 of policies/test-neverallow/policy_self_tgts.conf.std (or line 82 of policies/test-neverallow/policy_self_tgts.conf.std) violated by allow test4_2_t test4_3_t:file { read };",
++		"neverallow on line 93 of policies/test-neverallow/policy_self_tgts.conf.std (or line 93 of policies/test-neverallow/policy_self_tgts.conf.std) violated by allow test5_1_t test5_2_t:file { read };",
++		"neverallow on line 93 of policies/test-neverallow/policy_self_tgts.conf.std (or line 93 of policies/test-neverallow/policy_self_tgts.conf.std) violated by allow test5_1_t test5_3_t:file { read };",
++		"neverallow on line 93 of policies/test-neverallow/policy_self_tgts.conf.std (or line 93 of policies/test-neverallow/policy_self_tgts.conf.std) violated by allow test5_1_t test5_1_t:file { read };",
++		"neverallowxperm on line 102 of policies/test-neverallow/policy_self_tgts.conf.std (or line 102 of policies/test-neverallow/policy_self_tgts.conf.std) violated by\n  allowxperm test6_1_t test6_2_t:file ioctl { 0x1111 };",
++		"neverallowxperm on line 124 of policies/test-neverallow/policy_self_tgts.conf.std (or line 124 of policies/test-neverallow/policy_self_tgts.conf.std) violated by\n  allowxperm test8_a test8_3_t:file ioctl { 0x1111 };",
++		"neverallowxperm on line 124 of policies/test-neverallow/policy_self_tgts.conf.std (or line 124 of policies/test-neverallow/policy_self_tgts.conf.std) violated by\n  allowxperm test8_a test8_3_t:file ioctl { 0x1111 };",
++		"neverallowxperm on line 124 of policies/test-neverallow/policy_self_tgts.conf.std (or line 124 of policies/test-neverallow/policy_self_tgts.conf.std) violated by\n  allowxperm test8_a test8_a:file ioctl { 0x1111 };",
++		"neverallowxperm on line 124 of policies/test-neverallow/policy_self_tgts.conf.std (or line 124 of policies/test-neverallow/policy_self_tgts.conf.std) violated by\n  allowxperm test8_a test8_a:file ioctl { 0x1111 };",
++	};
++
++	if (policydb_init(&base_expanded))
++		CU_FAIL_FATAL("Failed to initialize policy");
++
++	if (test_load_policy(&basemod, POLICY_BASE, mls, "test-neverallow",
++			     "policy_self_tgts.conf"))
++		CU_FAIL_FATAL("Failed to load policy");
++
++	if (link_modules(NULL, &basemod, NULL, 0, 0))
++		CU_FAIL_FATAL("Failed to link base module");
++
++	if (expand_module(NULL, &basemod, &base_expanded, 0, 0))
++		CU_FAIL_FATAL("Failed to expand policy");
++
++	if ((handle = sepol_handle_create()) == NULL)
++		CU_FAIL_FATAL("Failed to initialize handle");
++
++	sepol_msg_set_callback(handle, msg_handler, NULL);
++
++	if (check_assertions(handle, &base_expanded,
++			     base_expanded.global->branch_list->avrules) != -1)
++		CU_FAIL("Assertions did not trigger");
++
++	messages_check(ARRAY_SIZE(expected_messages), expected_messages);
++
++	sepol_handle_destroy(handle);
++	messages_clean();
++	policydb_destroy(&basemod);
++	policydb_destroy(&base_expanded);
 +}
 +
-+int cil_test_init(void)
-+{
-+	cil_set_log_handler(log_handler);
-+	return 0;
-+}
-+
-+int cil_test_cleanup(void)
-+{
-+	return 0;
-+}
-+
-+/*
-+ * Compile a CIL policy that declares the types t1 to t<ntypes>, which get the
-+ * type values 1 to ntypes, optionally followed by a kept type attribute, which
-+ * gets the next value. Its only rule is (allow t<ntypes> t2 (CLASS (PERM))).
-+ */
-+static int compile_policy(unsigned int ntypes, int with_attribute,
-+			  sepol_policydb_t **pdb)
-+{
-+	cil_db_t *db = NULL;
-+	char *text = NULL;
-+	size_t len = 0;
-+	unsigned int i;
-+	FILE *f;
-+	int rc;
-+
-+	f = open_memstream(&text, &len);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(f);
-+	fputs(base_policy, f);
-+	for (i = 1; i <= ntypes; i++)
-+		fprintf(f, "(type t%u)\n", i);
-+	if (with_attribute)
-+		fputs(kept_attribute, f);
-+	fprintf(f, "(allow t%u t2 (CLASS (PERM)))\n", ntypes);
-+	CU_ASSERT_FATAL(fclose(f) == 0);
-+
-+	cil_db_init(&db);
-+	cil_set_mls(db, mls);
-+	CU_ASSERT_FATAL(cil_add_file(db, "test-cil", text, len) == SEPOL_OK);
-+	CU_ASSERT_FATAL(cil_compile(db) == SEPOL_OK);
-+
-+	*pdb = NULL;
-+	rc = cil_build_policydb(db, pdb);
-+
-+	cil_db_destroy(&db);
-+	free(text);
-+	return rc;
-+}
-+
-+static void check_accepted(unsigned int ntypes, int with_attribute)
-+{
-+	sepol_policydb_t *pdb;
-+	const type_datum_t *type;
-+	avtab_key_t key;
-+	char name[16];
-+
-+	CU_ASSERT_FATAL(compile_policy(ntypes, with_attribute, &pdb) ==
-+			SEPOL_OK);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(pdb);
-+
-+	/* The one rule must be stored for the type the source names. */
-+	snprintf(name, sizeof(name), "t%u", ntypes);
-+	type = hashtab_search(pdb->p.p_types.table, name);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(type);
-+	CU_ASSERT_EQUAL(type->s.value, ntypes);
-+
-+	key.source_type = ntypes;
-+	key.target_type = 2;
-+	key.target_class = 1;
-+	key.specified = AVTAB_ALLOWED;
-+	CU_ASSERT_EQUAL(pdb->p.te_avtab.nel, 1);
-+	CU_ASSERT_PTR_NOT_NULL(avtab_search(&pdb->p.te_avtab, &key));
-+
-+	if (with_attribute) {
-+		type = hashtab_search(pdb->p.p_types.table, "ATTR");
-+		CU_ASSERT_PTR_NOT_NULL_FATAL(type);
-+		CU_ASSERT_EQUAL(type->flavor, TYPE_ATTRIB);
-+		CU_ASSERT_EQUAL(type->s.value, ntypes + 1);
-+	}
-+
-+	sepol_policydb_free(pdb);
-+}
-+
-+static void check_rejected(unsigned int ntypes, int with_attribute)
-+{
-+	sepol_policydb_t *pdb;
-+	int rc;
-+
-+	expect_error = 1;
-+	rc = compile_policy(ntypes, with_attribute, &pdb);
-+	expect_error = 0;
-+
-+	CU_ASSERT_NOT_EQUAL(rc, SEPOL_OK);
-+	if (rc == SEPOL_OK)
-+		sepol_policydb_free(pdb);
-+}
-+
-+/*
-+ * The source and target type of an avtab key are 16 bits wide. A policy with
-+ * more types and kept attributes than that must be rejected: their values
-+ * would be truncated and the rules stored for other types.
-+ */
-+static void test_cil_type_limit(void)
-+{
-+	check_accepted(UINT16_MAX, 0);
-+	check_rejected(UINT16_MAX + 1, 0);
-+	check_rejected(UINT16_MAX + 2, 0);
-+}
-+
-+static void test_cil_typeattribute_limit(void)
-+{
-+	check_accepted(UINT16_MAX - 1, 1);
-+	check_rejected(UINT16_MAX, 1);
-+}
-+
-+int cil_add_tests(CU_pSuite suite)
-+{
-+	if (NULL == CU_add_test(suite, "cil_type_limit", test_cil_type_limit)) {
+ static void test_neverallow_minus_self(void)
+ {
+ 	policydb_t basemod, base_expanded;
+@@ -371,6 +423,12 @@ int neverallow_add_tests(CU_pSuite suite)
+ 		return CU_get_error();
+ 	}
+ 
++	if (NULL == CU_add_test(suite, "neverallow_self_tgts",
++				test_neverallow_self_tgts)) {
 +		CU_cleanup_registry();
 +		return CU_get_error();
 +	}
-+	if (NULL == CU_add_test(suite, "cil_typeattribute_limit",
-+				test_cil_typeattribute_limit)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	return 0;
-+}
-diff --git a/libsepol/tests/test-cil.h b/libsepol/tests/test-cil.h
-new file mode 100644
-index 000000000000..481d9d3925dc
---- /dev/null
-+++ b/libsepol/tests/test-cil.h
-@@ -0,0 +1,10 @@
-+#ifndef TEST_CIL_H__
-+#define TEST_CIL_H__
 +
-+#include <CUnit/Basic.h>
-+
-+int cil_test_init(void);
-+int cil_test_cleanup(void);
-+int cil_add_tests(CU_pSuite suite);
-+
-+#endif /* TEST_CIL_H__ */
+ 	if (NULL == CU_add_test(suite, "neverallow_not_self",
+ 				test_neverallow_not_self)) {
+ 		CU_cleanup_registry();
 -- 
 2.56.1
 
