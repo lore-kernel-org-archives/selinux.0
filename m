@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797274086;
-	b=IrgLGNaxhGxWwYrIkSUntlHbkvd862vRSnfXBn54UoLzGwacxClABaRG37MdBO5v5y+B
-	 nYwxIvjg5pndWQlfqLgy450QXB2l6ef6FcE/IyAzgj/wmyF1umO1YuCs73YiyAOJVak+c
-	 pHevfKzvC+rpBEzPdEp9twep57dWL7PCvtfBkCnnWkVobFVlUNntnIdOV6l71olMA75vJ
-	 Eo+qSR1ZRRLkhebGsY0CZPrQqPrLWC/sV8le+l7GTpDtqVgJBZLUedb21yiy16igmtskY
-	 vDgClurF3xJvBLJTVqR43XE8L20d7/ExwThgVh5l6+1ZuAor1PmQ7kuCjhec/+KrfXg==
+	t=1797274118;
+	b=dz+5kIvWxtvI0lKQrdaFaTwhCaA/d/f1vdUgUpU50oO3Ru5kpYZpu4J1CMJPjEsXAA34
+	 GAOjlS2s7tP2BBdvvnrl6cjVb5W6aAGbsKtH2qHrN3evabZmBDRN/rbrmYGCtEt8O1gD3
+	 07+tyP+ErPWvMB+eZHb2WJ5vrMEWR2VRqSybk0+4SUFpwBfXxpBd4lgBy1BxuEISwF8AQ
+	 j9AF49xvNDFvYltgoUAJ69MzhyfMWVkpWqWj+cyrp4tCiN3td4YTmN6+JRrDFj0YhzKpR
+	 sVXagCkF51O11TLWOZK25qd/8H3mWBVB1WendKUEx3Uqoh2wDctz7nCABDNG5wfz5kg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797274086;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797274118;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=Xz/xyaDqOrTSso/hfiKnflhAVo//Li46TxuDilvpus8=;
-	b=XZZNxvlza96WUBGz7DEIGgWXnG9tkgEYtZKmSgdYh5BOBCZuNyVazD59jtFpIQdl7MoX
-	 5JYUiNcNwNwtIfLd4ByDuifjO25LnYwxVK2xzFk/JcpHi0dtpadtCTYCm/etUeALYKH/+
-	 l/MUaKg0LkU31L6Dc3LVUs1iGyIpzLAk/wvf/JM46HogfkY3sy3EZJ6BoEthlVTQprXD8
-	 3Hx9G4tQP8+iqu8BhYUK4gAzwKsV/wt3+fjxXmLkVg+BO5t66iRD1aZMi3ZbxZlpfp3ch
-	 icrBInNiq2OMFTDrNCwtwkVfGDxcpSpFk/iE64gHesEma6IO8oDeOiPRBcpPo6EcT3g==
+	bh=ED8l+S2ovtT8CVqFuqs2WcsPmmtQmg5jAr7m0rKIXB8=;
+	b=nyaTZKSpp+R8UI4p19gVy5tUwu/lUaSGjPTb2GdEZGOQ6l9sWEtmJUgJHmDBA7j53Ml5
+	 uc+rLvmqc5NFt5nqwCUCFhBJ+3xJqzgmXqt113Uxd/8TX2EMvvUh5bXWD0aXV0W52ioOe
+	 XNwE7h0uW/zPjfYLf82lLBoNXOHQewjrT8lJZFuuAOfjmJ+R9eXhNy0B+RAuUGT7/NRea
+	 JARjZdPHSRcyk2wRpTO3D8474+4VNov0XMVGR6YAM+kc2Wh5Hoo2cWe0/g3JdfRUpO4uc
+	 fDEdNnL3yFqKKluQ2flKXqetwhl9EOeVPZRVX78VxcdQ/ohlnX6Ec8Zvtau/gDLAqlg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O27pofbL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
-Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nlRYk0C8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
+Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E4B0606A327
-	for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 18:48:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E4B0606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06429606A32C
+	for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 18:48:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06429606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O27pofbL
-Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b0d126f631so33236957b3.2
-        for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 10:48:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797274085; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nlRYk0C8
+Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b503e2a87bso36816587b3.3
+        for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 10:48:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797274117; cv=none;
         d=google.com; s=arc-20260327;
-        b=o6Vm+uusN0LnLepNRqEsAuprAJirde4AJCGO7cj2LDj8+ufZNS6gqw19y0CbnbR5V3
-         Roe8YFYgUxcGEACpq7o1lJCV3fwPqdefZVLee0RM5jJpa2Fa9eYscbBmxwKl2sU6fxw7
-         aG5ldF1MzWHQLjr7BrPVCbZqwHZAVk8IhGMxOLqKQLa1ZfV50SzcNZBuFHTus5pg0kOf
-         qheGX1z3byh89EubXulogaAixqSzhA47hNdAjb/18TXhYlCNg6rwi7y5YEZY0VglF+O4
-         3GvP95XxleCGbKINNJuaRyRAZ4apmpPSWmuwye+12UunSJ3x1ACMt++Msqv25FWQ41BW
-         h2Rg==
+        b=lggjtNSOaofa37VBc6azycO83mpzcrTBfCZooeh038bb0FR7xztKhYR9bfCBWtNqOr
+         D0D1w5N+MJqj6ddH09vIoaw7sf2/ux91LYN6vVkUj5VTqCA4nSDY/5QyzBY5pmhB2xQF
+         acIqXm22T0odkBGEmXGzDUQVG7wh8hIunzKmApSEKTpVGc1IXJf/2E8wv5l4lQiZY0nE
+         4dvcrD0glHvCjJ6DVoQ3NFTqoLYqeZITuNLXS8BRuC53f5FFPM9s7qreHz9Olq4OcKaF
+         dnatHi63ImeZhhqGM7Vjtb8uVJzCQIFaRdqQIRAeLjsWJgAebXCJd9K/KfXyW5VAtR9o
+         SHPw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=Xz/xyaDqOrTSso/hfiKnflhAVo//Li46TxuDilvpus8=;
-        fh=ZqF7f5xDKJfaHDFZ4WpQzSZnxqLTmCxNsDq7Iy2TC/A=;
-        b=qgm/I5/Utyq+cZF91TEOD0w1cToByTnWmsXgNQ1G7l3L5+9CWoHUQOoTUnIcU/d6st
-         F391zuD08Z2QbmJrdcvLE16umF8rdRV56hkYpSSndq3IQC+RPJw0e4XTAUm0fpm5JyX/
-         pRGbo8sYW3l46A7/MoL3D0qjuZSWD/Rq//fW+3MC8dvO4p2MWi4bjOJyiFJjOM3VhN4E
-         fFCk6bIgmybouFKmH1OoMtGBNpa6TDGSV+JpAFpSWtK4kx3bw4eSs+FtN4BmiBnePzDf
-         IUfKabAxLnLyCaTKVJMElP/L3u5NuhBs130IIiGJSeCVFbmNEsM/ddSvHO0O8kJwLzEL
-         0EZw==;
+        bh=ED8l+S2ovtT8CVqFuqs2WcsPmmtQmg5jAr7m0rKIXB8=;
+        fh=NXmhBvFjgRJB7KjRrxfl1gtLPQytpbjjRUqs3Ak0BHw=;
+        b=FaCMJEb9pZJCKQw1oviovD6cX0/5YGf5xxbP7Ww7QB7SWRRONLEhkvA/Hd11wCtPDd
+         ed60W0oVRV/GP95s3Jp5W/cKTE3ZeuTWdmx93FpzptjJfmYHXcT7g8yLMAX3yK7Kiiz7
+         1/6xEXbIcNl5LKbFGYwf+q5hEHnMzMbceToU6TNB2Nm11Zj1FuuDfmfi1cbL4ciuy3Gu
+         kQ/BiT+teiGbWSBWRtFk+DAEMGmpPjoG1gmFqWihB5xgtBQKhToMp+vqk+Tg4xnXeJhe
+         HV4BcLtZ3VNjGJk4xl3fghxFrrfk/i9QKOstb3NoAwKGbJxcdFOUDkzUjOMCLUqNhkwk
+         eOzQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797274085; x=1797878885; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797274117; x=1797878917; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Xz/xyaDqOrTSso/hfiKnflhAVo//Li46TxuDilvpus8=;
-        b=O27pofbLRq5/2EHe8JdvdTiiGNF4sh5h92hJoM0W96l+8KOJJEpScoshZCcpDDjxiL
-         3q4N2L6Uee7uLrVfIRMU244Zgt9bxhy8QpgJ0FA9RyrVvXp0cM1L9LaaAGFTY+qZkwbN
-         zSzTN/a4rBL0n+T1WPmqldjFweWJyNlW5RSZr5k6b6dgbQGyFTeARt19dG1Iliy67ifR
-         1kVHbxgrbRtDzKI3OVX4GTlDgvqMTFGpOzlIaWWa3PzzIhet6C6MnSCp+Y0JIFZ5p00g
-         Qkpy+1NKIPvIxTQhSGKQvK/s/D/g3blNPyKRfqcVqnjk9OWqR/mN5LUxaNP490jxd3k7
-         86Kg==
+        bh=ED8l+S2ovtT8CVqFuqs2WcsPmmtQmg5jAr7m0rKIXB8=;
+        b=nlRYk0C88hu2axiJKKMAytMH0ZRbtfDq3Eoj2GBSG7gOweuznRXZZEB670qfHZqeyf
+         ALQKNkKRIESjEaO/ofRPl3V+62X0xomg0FzciylIVEoK+iGsU4MZIcHMKjD5t322tGT2
+         1exlP0bNV8Jde+Yf2PVpTyYChIf9s9Yg2tEi5BAl6+us+pY1Gyh8SLEg4TsJlTXbjypo
+         zvmpD2NUUH2liOkfRQPCrwlwk9MLdhvXunVtXvts5ygcSBj148zFZTtkQlyAOiE72SVs
+         8pRgRhJBFWPGkgEpyBFz0fAal2l87kCi8cKeDsiy9YoJ7IeDMn1SFfCFRXUdSMcmrYdO
+         5q/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797274085; x=1797878885;
+        d=1e100.net; s=20260707; t=1797274117; x=1797878917;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Xz/xyaDqOrTSso/hfiKnflhAVo//Li46TxuDilvpus8=;
-        b=TfQ6WZl/rFWsJbBmYa9fN0m3H0vynneZZXN4gx2MPXlJdJ+sZ5S/jUoomwDw2poLkR
-         DUuoftp97XHbMOJXbU67QmSoLYEhyCGxox8YVEoUckMeunMlcPIB3z0OD7dcE66geDpN
-         lGrlt5+ZmdUngOrxlE5N7ULJhhdXgX5VRxgVm6fJ94SQbiRwOwcg+ovV8ULgddt2JVfF
-         xlLg7D4bxAxGZ5P0K/5/g8gyG900ph1fa6daSV9zyiZ1uaIkQsGzAzYAnn3ciBO4Mnuw
-         U3ETpnhjdXjSuYZvshNWR1UrHHIig09Jlyqbvzb2ab+nQe0F15+yU11FtIH6lXuobpDi
-         4Dlg==
-X-Gm-Message-State: AB4q+uGMnqJsTJbGkPqkpwgHv5BBt+lsu72v9HCnEE2YFoibmdQ+x4MC
-	UjyhOnh9rgaf4C6AOa5q6CUe1k3jCTVqKqj+YW5XrWZKLv8n/ZLbxhkP+S8AsywtnXRqmWN+sU2
-	xCarup4gw3VBz4xhl+OI5p9JGKJbjsw3m+tVk
-X-Gm-Gg: AZFdTZeaCrKowKd7mwzR9r7oCnQ2EDg1ldqTqSdygXktC2XuVaObyxz2SMAZ5VpxPCn
-	5L6hry0lB32+slQP/ekmOMKzrdy4zJ4vQi/E05p5oESo0pwsApPKYbbyZZQXKj3tcfr4HhGSdwc
-	YT+6JRPU7OqNXENIS4onrBuh75mu+BjHFYOeVWAUmTAvt/EOaSL0JL4JDxW/YeS+bst+4UutP28
-	S0lY8uYloFaZq5i/hI/RtWtmQn4EmqkkrKow0ComGFmdhg6/Q3aQigDuNbUS8AMLw1poL3dcqQ8
-	5yLk1HbywAeyFt5SwyWKOs7t0yIb8tsfemMTkT1Nh+ZnCH8h+nGzLNhBkbkj/VDxNcrEqIK14PO
-	bXTmviuHh0cGX6gRRag6facshFeVz3deYjtFvY3QUzxhsU+o+epI2MW1r1W/NaenA/IW4snE2jr
-	VpyHpfSUHZzTfZRkWaAnmCki19fIP/ftlrxnAqTWneuEvj89FCUS3KIghQ2elsJenOSFt+w9nCB
-	tAhxfdl
-X-Received: by 2002:a05:690c:6:b0:8b4:a76a:f628 with SMTP id
- 00721157ae682-8b77779bcf6mr27989457b3.20.1797274085490; Mon, 14 Dec 2026
- 10:48:05 -0800 (PST)
+        bh=ED8l+S2ovtT8CVqFuqs2WcsPmmtQmg5jAr7m0rKIXB8=;
+        b=SjxF3tBPIKBMLbrVx9GvAvh6kUf216JsDWt8FSpzV0sIAbdm9yZ+1qlanxKFY0XGqd
+         cIaIt29nUlyCfVGIU1Zx3TayCjMqK+ckdcr0h6YlJ1PKDoj5W2DhY/t4TAQ34PZV52P3
+         oTzgEP0Nlvy34EUA3rYQvJ4Jkzr8CVFggugCpngvBVjtRPpdPyh4IahYyIYURsaOmN/z
+         IUvekFp9ax6P2gZ/CHnfbcknhYW6dA9o6O9ZOJr1nURRe8nmARr+22diea/tJuUYEn4U
+         ySZqxFZucjMLMdM0sNhz9gWHPSBGkWqQnWaxaBkmQhj0JRBUwh9FNaE0MnT7VM9mJM4g
+         py+g==
+X-Gm-Message-State: AB4q+uHWVIsl6vbC/2gUtFx5pngWAYBROV+x9MaxyjFZ/8HIGC5SCqYU
+	yDcc+NhEiurhO06lVcXVsdhdEwNRlyJo8Vv/w6g1YStCCP09MxsHF+I1eoMYxAcRvlaPtHQIgz/
+	CRksNKsqRFoHL9V7noih8UDSGmGEYft1ZuNlP
+X-Gm-Gg: AZFdTZcyo6eExa3OuJKkd0lRaJZyWRz5yqhbePcFZ+YgPNuU2Poo8rY17W0l/4v12yR
+	5hXIqh724cZqy4UYQ3N+cbBIm/MWmkgj0189kOyoJrCOCHiGcGsL5CLs3mksclL9zXZHA2IzAzF
+	x+r1Vj+UXlPmcZcPcF3GniOiD+tv0n/Y1ykn7JVKqpyoiMKs5uCQg7IDKSlMj4kF8RHslST4dyg
+	bBUZ0BErq5q0ROOWJ5KENJjLOPWuMpJspyvQYgF6CsHtSuIBxpGHgnW5Aa2plw2jMNPaJLytCep
+	mx++3HrXmNNNQMDjvgcT3k5mMDy8r1Ogcz7qOChScb3/gtJD61gmLe+vm29bScuyALj9t8sI884
+	R5utwnDTKumC9M5lQHhWTLLKi5Sk+WyGrOLNDug4Mt3lNsq/lsHwyddIrBU/zAy94CD4nLveKS6
+	S2nBp6rASeXlQI4f/awerCj58hfW/ZkVzzswEvxrR35cdDLQpMOLQYBvDYKFI9vpLQxav4Db5BY
+	m0TeknKiii4SHy4/5OKWkDfpwF6oQ==
+X-Received: by 2002:a05:690c:84:b0:8b4:c1ef:a806 with SMTP id
+ 00721157ae682-8b77270d1a2mr34780827b3.38.1797274117038; Mon, 14 Dec 2026
+ 10:48:37 -0800 (PST)
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -105,35 +105,37 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214171347.186076-1-stephen.smalley.work@gmail.com>
-In-Reply-To: <20261214171347.186076-1-stephen.smalley.work@gmail.com>
+References: <20261214175951.190153-1-stephen.smalley.work@gmail.com>
+In-Reply-To: <20261214175951.190153-1-stephen.smalley.work@gmail.com>
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
-Date: Mon, 14 Dec 2026 13:47:54 -0500
-X-Gm-Features: Aa3M54rxgqyLQgy4v4ecVRoYn4P7uLidVt7vkMVqqAKJpzJ2DiQrRAMyoumxe78
-Message-ID: <CAEjxPJ6=dLiCy8MyaSV0JGMc_bFjVWLF_CJvcA1-2J6WR1Y-dA@mail.gmail.com>
-Subject: Re: [PATCH] policycoreutils: fixfiles: tidy up the -N/-B exclude handling
+Date: Mon, 14 Dec 2026 13:48:26 -0500
+X-Gm-Features: Aa3M54r_8V97iBUIGsdgwo9sRyeNxaHo_T_ak6vo65xOw6nyiYscJM9DD-lVWuU
+Message-ID: <CAEjxPJ6c0DXxZLzJv6SJqKao1oDEeUE=eKzgmw5BL0Yg2gObHA@mail.gmail.com>
+Subject: Re: [PATCH] libselinux: tests: pass CPPFLAGS to every test build
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com, omosnacek@gmail.com, jason@perfinion.com, 
-	jwcart2@gmail.com, cathy.hu@suse.com, abjoshi@redhat.com
+	jwcart2@gmail.com, cathy.hu@suse.com, w.paszajew@gmail.com
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 14, 2026 at 12:14=E2=80=AFPM Stephen Smalley
+On Mon, Dec 14, 2026 at 1:00=E2=80=AFPM Stephen Smalley
 <stephen.smalley.work@gmail.com> wrote:
 >
-> Follow-up to "policycoreutils: honor fixfiles_exclude_dirs for fixfiles
-> -N and -B":
+> Eleven rules in tests/Makefile compile with $(CC) $(CFLAGS) and leave
+> out $(CPPFLAGS), while src/ is built with it. A build that sets
+> -D_TIME_BITS=3D64 in CPPFLAGS, as dpkg-buildflags does for abi=3D+time64 =
+on
+> 32-bit targets, therefore builds libselinux.a with the time64 redirects
+> and these tests without them.
 >
-> - Drop the EXCLUDEDIRS assignments in exclude_dirs_from_relabelling().
->   Nothing on the -N/-B path reads EXCLUDEDIRS, and every other caller
->   sets it from the function's output.
-> - Fix the comment on the pipeline status in newer(). Without pipefail
->   the status of the pipeline is restorecon's, not find's, so use $?.
-> - Restore the original indentation of newer() to keep the diff small.
+> Since "libselinux: wrap glibc IEEE128 asprintf and time64 fstat
+> redirects in tests", --wrap=3D__fstat64_time64 is always passed for
+> test-restorecon-xdev and test-restorecon-errno, but the wrapper is only
+> compiled when the test itself sees the redirects. In such a build the
+> link fails with an undefined reference to __wrap___fstat64_time64.
 >
-> No change in behaviour. Note that restorecon -e alone already keeps the
-> excluded directories from being relabeled; the find -prune, and so the
-> escaping in escape_find_path(), only avoids walking those trees.
+> Pass $(CPPFLAGS) in those rules, as the later rules in the file already
+> do, and add a comment on the time64 condition in the two tests.
 >
 > Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 
