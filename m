@@ -1,91 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797276847;
-	b=usAqMkVtelNWA1XNmMTN/VTH2x9yhiYehyPY8QxWy7OhX8KQpBSq4QKFAtX/ZbYW3yIS
-	 ZFablTQX+T1vT9lTqQkFIqlOe6Q9DpgRq4qpN6V8n12SDw7fCZ45j8wP7qUYgQJyKbSuW
-	 BJfW6fYs7ecMGGM7/xbL3MPOOHdsk2P5yoI5c8QB6q8Jk086BTLesig0ug0LLXuG+wMdy
-	 ASaz2fbKgmqpak3OfMCzm0rmZ43EKOlmOnVjMIWgoFuHuyh6NoZTlAsZWya7K3xe8eru6
-	 vcHEw+tiCDQ+GELU2ht4Gsfg9tep6IvUIzaln5LRheaBRVJVXHtopdpTmzEQao/SqGA==
+	b=z8Hl9WhizpjFrFMXkjc+RXcyNlkarbR38znv/6zHMwuby4OS0Uj/tCyQrPyIGNcyiVfH
+	 gxPQIx+0CHPSBKu7ccClJgq5kLLtONld4PfUC1XVh3dFPWLEEijN9tN2vDdqbaQRUYFlm
+	 xaoI+cAwHA3dLQPcXiIKo6nHc7gOWvCoozdccv2hCvnOcsvCn5oOT/emR50FQU2/9Dz90
+	 rrWCWc+siCAPadWngqfDz1a8T4JNTZ+y42t7VYdYpKSTkIBdzY0Lj3s2og637FFLclLqD
+	 N8QVCaFNSayD2XML5IQ/5nEGT5PffGEDVh/EdKucQ4EIqs+dF9SqHIlbvd3w6CKxetA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797276847;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=s5gqs4LyOAKwSyLjcd2EzY48CQTWJT8wYhnQ4eohyp8=;
-	b=awJr8QaEdQzHKgAYGwv9fZnKf1pThaSMsn501UXn54LHil8o57pFnpohUaEHKdiU+0ar
-	 mEnQw6ZKxzT53zIdJja//7kURagI0Esfl4w4jRq/h6zkT+JO7u9rRGp0T1s1VMepn8IxY
-	 uHbHdonguP3AWOdrX3bppyiwnx1IBq2ecbKUja4Wx/gegHFEwq/EuH4m5MaXsnelUFA6X
-	 GfZusnECX9rpNvUjp24jk/rZJWvnLC50RyKNVMNedR4/DaYfIPiHWNlcGPSksueflLRm+
-	 hfCIYW6BbsrxrXl9nG20leng/ZHWBBISl8kbiaKQHg9EL2t4FRV16TNMJj7p8LjrjLA==
+	bh=W9wHnvo6yAu086gvNRU707MfIilurpdekYKqZ2KLBcw=;
+	b=p3cIYAhEITKY+KV+mS/MjTQYOdDaTOkzT+3qqGQhfPqfyC21Cvco+GZIycqZsQppan6E
+	 aenfGB1ZZu5T3c8KXMpcvb11ug3/Z8Pj/uuInQe0p1GMgLJ4L9tI/y9NRIpB8vnVz9nlH
+	 C3DUDPbhI9x5pgjI1YNxnU1LSnF4ss439M7Qu3XprnT+B8xN7reeQqRumwtfGn2HueGD5
+	 2sPu7w6NL94zrAkZv6M2MVsfrW8+0vwwG8O2eTDvo+9ZXQtGSvZitHg7kEvRBE9K5bzas
+	 DJ7LpI2mZadoLVPrBaJJnCXLlgbGZgYSvgmiSEWsEG0z3FnLQs4asTafImuLxLgDBtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xb9v87vf;
-	arc=none smtp.remote-ip=209.85.160.182
-Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OZTaI6pe;
+	arc=none smtp.remote-ip=209.85.160.176
+Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 146A1606A31D
-	for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 19:34:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 146A1606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2790D606A31F
+	for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 19:34:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2790D606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xb9v87vf
-Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-55ece5e9717so5094521cf.1
-        for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 11:34:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OZTaI6pe
+Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-560203069c7so15532941cf.1
+        for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 11:34:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797276846; x=1797881646; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=s5gqs4LyOAKwSyLjcd2EzY48CQTWJT8wYhnQ4eohyp8=;
-        b=xb9v87vfRwImO/u3T9QI/wrPYWETro48UxCUVVaF2g0zZh1+YT7xN+D5HoTloUJsVR
-         p1dcymUUCA6J8I4o+iOFIEUYG2eGGc1Ftqk+V+0GDG2PLGKm8EkBUcte+ax7QGIOiNKL
-         Ao0LsR1/Vs8xoUeD7xFdk8WU5ClsaiSN3BvyLNkqdtcQ9UoOtz/E9z4weAztFYOUTkyK
-         kO9pUH7ndI1uTvHfwfZVL6zNC5xIWjQryxa/dptoNmTwTOKHlNm7STbc9FTbh14+6iV9
-         kI03T7r5es89GmZ4zsxH3ZY2MeTg2dHSPgeCX0oOPzlhX8lwnnVUXzzqaONM3A99L02m
-         G28Q==
+        bh=W9wHnvo6yAu086gvNRU707MfIilurpdekYKqZ2KLBcw=;
+        b=OZTaI6pernvWFxvRSgzcGQiwb1Qa3TEItTCLO46vYs2DCf7PSsVd4JGLrXCCv74Tum
+         YzodGVQ6OhMt6IcxGa7CXghr8wpKEhhnmZWqk0TLHi/O3quLmwoFrdjD7vaRp0nItY27
+         47pX+cyCgA/cv9B2JAG6Ts9Phu2r4JB1GzlqObGq2ElnBp+AGbytbxKAg8R1auxQB/T3
+         9lf5ofevO1Jbjk6+CISIyi/hksXRC+cj2l+/QbFweuRF+HeD6fxHDe9mL5HuTv7wO1eB
+         5zco+tiQ/O1zga3fQRVBM7eozthXR6XiMSz6DAk5MipAJFpxw5Fx25lGnmstWvA6/WLg
+         fgOA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797276846; x=1797881646;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=s5gqs4LyOAKwSyLjcd2EzY48CQTWJT8wYhnQ4eohyp8=;
-        b=0pI3ucH/xx/aEQB6xoP7tqhV4G3z2sgrxDBxzf93W/bzufq1PkrHtkEtq/11fR7Et5
-         RGk3AeoCWJNFsgSsubooLCNlp+oYUAqmiYoYOhUDgNL/iX8Z8OJDfcxVJG7EhEn2XJiH
-         UtqO8Gz6FsA3Z6tQzOCPIoc/gR1ubVMndA9JaL++S3ja5vzjeV7VKGU/eL93hohMo3HP
-         HA+hG11SUPt+pzbj4fxPadhAhikmnxIyzQ1ZIil+fbE1LulTnun6uGwICh0hWuppnkRp
-         i7vldQCvYiezhPZHnB4bmViGMX92FqQNAP0Pvqbov8ZyRUnWD1/rgVv6ehrJdwUODol9
-         RR4Q==
-X-Gm-Message-State: APuU4Z9vHDJPWbeKkuUvU1SOEyfghG6uz4IHmcBm1hFD4y8+J/LHwBZf
-	0BTSVeHWr6Ul25jjPu4u13rJLyfHGE9CbHSpGoeZzDzHPzVL5gG0ShZ+FhCallYT
-X-Gm-Gg: AZFdTZf0xFHUZDf7t/du/dAfz0KtU7TZHxRJdMV29Yjf0124JvgtRwa1wKIU7JU8nk6
-	pvA/sSTWxMgLFzDdP6wwcVFrj8u4SaLNwstOOpPibE65B5RNYkXfzxBwuX1mcAKnKyc3CRiKZ6c
-	59eHXwg9lH+gwcW+U1w/PsT6FcHZsF7Fjvxo9e9nQH4z3JzkycIujYaZ3KbXrC5daodDCwaKQdl
-	fV+YbK4Poc7ihslsdV0F+/ZrnTOrVVTENDkHBvIvS6jpPcqy3glr/LMQHz6lgQEKsZDlfdPIOXc
-	O2aJiVoKZSBjYk8B1oAr8BAqX8APr+Um+H/U0bkIbo33L+pgpqd4KMylvMBcXPuVonxkeSsfgBq
-	D4YqR98in+S7nDgZJEqb43mo+8bRzlsA3ua3tnhsUywEyC+HOBh+X8rWW+T+0+36fI6rGeDQiMY
-	6MhD1RX13K8pQBRrff+QqZueY4hV00wegr8eeVN/WBtzA0zYu/uNEw2/pR/tsMuNm0rpEMvPdtL
-	pLLrTeLTisW1mtoqriHLy2LsZQMhw12wDoo4KsBmJIBqL5VT95Co0zJN9L24E0sgq4GpTCHTzLb
-	QCRZd30eenHZWM1Bigz2Q31Jc0ZRdQjZ2wN4QNz4tcUtaX4wYUSBQq5g+848fis+rRZx4T5Kb7k
-	7dyroPuNnKAkf8a8uQlXR7SSwA2NQlYd5NJp4XbdvFBM3KNoVHu/LOsjFc7sw40hxIW85x55kcw
-	izEiYT/AdF+RUGJxk/Hjvx4rRffRMwzBqocJrj9vhIcLMJIriW6IXMnULdvgwR/B9gPJjpqIcne
-	yoaZa1PG/jg3iqJZg==
-X-Received: by 2002:a05:622a:a882:b0:55c:840:1305 with SMTP id d75a77b69052e-5602ff8231bmr812021cf.31.1797276845730;
-        Mon, 14 Dec 2026 11:34:05 -0800 (PST)
+        bh=W9wHnvo6yAu086gvNRU707MfIilurpdekYKqZ2KLBcw=;
+        b=cK9dL47/1aIvUYOoD5g0+0cdEzl3KMQu+JAxHacj4Esjj2yK7iy22Bsi8qQ6FxIoJO
+         QjQqbhnX/auHKeDMVs0I80J99Q4WwoD9O+yTpnBO3p1gt4iVcorbsw8N3wMVnkCm4klK
+         Wmjm4cPoEsvECPJLR3bpR/QeMrYbn591BShdVLG4NIWXa0P6k2Wbb1Gm+iwAEoeDF+QX
+         joGvwoonpNuSnUKAb1/XbZmVq+kuwyiiZeowGQE2Z0wQOTfQ26jinQvYNsOGrDlPuNqG
+         5/FIPqgiUAibJ4s+7YB2guh+9w7+vHvnY0+j5U4fPcSEcfBtCsDLmojxvf5xOKxZRTzv
+         rXwQ==
+X-Gm-Message-State: APuU4Z8iy/6/ScIkzJbxr0LJb7B8958vdHnOhDY04M0RQiU3h35JfhU9
+	Pr5lAsPKngCLwrwE1qW2gpIkMTNW/eKaFVMYWF8C+M/Pc+iFtRlsL6a9L8wUIBql
+X-Gm-Gg: AZFdTZfX+nkC1R0h93ghJ/lBFjKDy3UvCwc0p71ThawfbUJAb+RCm8VEImwRB1eco1N
+	IPeJ8sTB758hoxewYJxSYKRywycFPBNkBk5XUwoMvuCuJKBJw7G/9ao9FAzDdq0LrSJkgCeIu3b
+	4El3psOQyyyGb86wmxj52iZ8OaAhfB41l/H0p6+y2bIEAZs98klN2S25c+AStNlS9DVq/BpbPpe
+	Mg+VFLoBedep1NYNecXKJkVI4vMZSJkyFRIVWaTH/7zhFvJ4WyBJ6BdtxPAraGgMGM/P4CSFh19
+	FDmb86czlbjrMdok8NH7dnD/8t1X++4L8SLvCxfk+zBkcHn07w79EZmwYKVRCVdAXb6lc4v7Mk0
+	2Q4JiA0OCcPVQ/k8Fv9LuTs+E7hYzB4abNKPQWIGvI47RlFewwqARAG27gSskAa+VYKf/wpOKED
+	IwGKn6nraglvgBn9MCqNjHSLNrUptFBeeX5FbPmRyBZ6EYkcnuw4BAUXlhVGKELmLi+i4wa0j+z
+	byACTkI5CwCWglI65s3dwwC21Xg5TJZ2oHW5+MiHAi9cfbLQOw4H/6kmQvLdSfhlwFVj4FfeW/F
+	K7uOkriQpAwZ9oz2hTn1Ugaa01HYo8AIBYDKgwyCe2F5wHFrk8HZJkJPOkbUwvyUTAMpDwRwhAO
+	zK7GaAeX7vDMZk296m3VzRQwKeUaETL8c+xZipWTVuW82/i4FNsjVwXLm7iZMM7i5CUp33VZv1X
+	/aaU5Pp2EMJGsCY/3DN4KYPTFIYNsmgHvaMHDaXaPUiPgUeshfS7aOj3xDrYaoCZ7aLOz2
+X-Received: by 2002:ac8:5a4e:0:b0:560:21d5:72b8 with SMTP id d75a77b69052e-56021d57c20mr79399451cf.3.1797276846158;
+        Mon, 14 Dec 2026 11:34:06 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55f2a4e198esm47996151cf.3.2026.12.14.11.34.04
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55f2a4e198esm47996151cf.3.2026.12.14.11.34.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Mon, 14 Dec 2026 11:34:05 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [RFC PATCH v2 28/33] libsepol/cil: reject an allowx rule with no extended permissions
-Date: Mon, 14 Dec 2026 14:32:47 -0500
-Message-ID: <20261214193253.234257-28-stephen.smalley.work@gmail.com>
+Subject: [RFC PATCH v2 29/33] checkpolicy: reject an allowxperm rule with no extended permissions
+Date: Mon, 14 Dec 2026 14:32:48 -0500
+Message-ID: <20261214193253.234257-29-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261214193253.234257-1-stephen.smalley.work@gmail.com>
 References: <20261214193253.234257-1-stephen.smalley.work@gmail.com>
@@ -100,236 +99,164 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Extended permissions are only filtered for a source, target and class
-that have an allowx rule; without one, the base permission alone
-decides. __cil_verify_avrulex() accepts an allowx rule whose set of
-extended permissions evaluates to nothing, e.g.
+checkpolicy and checkmodule drop an allowxperm rule whose set of
+extended permissions is empty, e.g.
 
-    (allowx app_t dev_t (ioctl chr_file (not (range 0x0 0xffff))))
+    allowxperm app_t dev_t:chr_file ioctl ~{ 0x0-0xffff };
 
-and such a rule is then left out of the policy like any other empty
-rule. The result is a policy without the rule, in which every ioctl is
-allowed, which is the opposite of what an empty allowlist means.
+because avrule_xperm_ranges() finds no range to add a rule for. The
+result is a policy without the rule, in which every ioctl is allowed,
+the opposite of what an empty allowlist means. CIL had the same
+problem.
 
-Reject an allowx rule whose evaluated set is empty. This covers ioctl
-and nlmsg rules, conditional rules and rules in macros. Empty
-auditallowx, dontauditx and neverallowx rules stay valid, and an empty
-allowx rule is rejected even when another rule allows some extended
-permissions for the same types and class.
+Fail in avrule_xperm_ranges(), which computes the complement and is
+shared by ioctl and nlmsg rules, conditional or not, if no range is
+left for an allowxperm rule. It gets the rule template as a parameter
+for that. Empty auditallowxperm, dontauditxperm and neverallowxperm
+rules stay valid.
 
-Add test_cil_empty_allowx to "make -C libsepol test".
+Add test_empty_allowxperm.sh to "make -C checkpolicy test".
 
 Reference: ANT-2026-Q1ORRWHW
-Fixes: ef93dfe0393c ("libsepol/cil: add ioctl whitelist support")
+Fixes: 54fc5a5328a5 ("checkpolicy: fix xperm complement at range boundaries")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsepol/.gitignore                           |   1 +
- libsepol/cil/src/cil_verify.c                 |  16 ++-
- libsepol/tests/.gitignore                     |   1 +
- libsepol/tests/Makefile                       |  11 +-
- .../tests/regression/test_cil_empty_allowx.c  | 115 ++++++++++++++++++
- 5 files changed, 141 insertions(+), 3 deletions(-)
- create mode 100644 libsepol/tests/regression/test_cil_empty_allowx.c
+ checkpolicy/Makefile                       |  1 +
+ checkpolicy/policy_define.c                | 17 ++++--
+ checkpolicy/tests/test_empty_allowxperm.sh | 63 ++++++++++++++++++++++
+ 3 files changed, 78 insertions(+), 3 deletions(-)
+ create mode 100644 checkpolicy/tests/test_empty_allowxperm.sh
 
-diff --git a/libsepol/.gitignore b/libsepol/.gitignore
-index e35fad8a7de7..b962c73ba4d3 100644
---- a/libsepol/.gitignore
-+++ b/libsepol/.gitignore
-@@ -7,3 +7,4 @@ utils/sepol_validate_transition
- libsepol.map
- tests/regression/test_conditional_count
- tests/regression/test_cil_context_cats
-+tests/regression/test_cil_empty_allowx
-diff --git a/libsepol/cil/src/cil_verify.c b/libsepol/cil/src/cil_verify.c
-index 0578428ac209..c14d6e2ae21a 100644
---- a/libsepol/cil/src/cil_verify.c
-+++ b/libsepol/cil/src/cil_verify.c
-@@ -1755,7 +1755,21 @@ exit:
- static int __cil_verify_avrulex(struct cil_tree_node *node)
- {
- 	struct cil_avrule *avrulex = node->data;
--	return __cil_verify_permissionx(avrulex->perms.x.permx, node);
-+	struct cil_permissionx *permx = avrulex->perms.x.permx;
-+
-+	/*
-+	 * Extended permissions are only filtered where an allowx rule exists.
-+	 * An empty rule cannot be left out of the policy like other empty
-+	 * rules, because that would allow all of them instead of none.
-+	 */
-+	if (avrulex->rule_kind == CIL_AVRULE_ALLOWED &&
-+	    ebitmap_is_empty(permx->perms)) {
-+		cil_tree_log(node, CIL_ERR,
-+			     "No extended permissions in allowx rule");
-+		return SEPOL_ERR;
-+	}
-+
-+	return __cil_verify_permissionx(permx, node);
+diff --git a/checkpolicy/Makefile b/checkpolicy/Makefile
+index c26081ded1df..bf31faeae92b 100644
+--- a/checkpolicy/Makefile
++++ b/checkpolicy/Makefile
+@@ -63,6 +63,7 @@ test: checkpolicy checkmodule tests/test-type-enabled
+ 	sh ./tests/test_neverallow_notself.sh
+ 	sh ./tests/test_empty_complement.sh
+ 	sh ./tests/test_permissive_optional.sh
++	sh ./tests/test_empty_allowxperm.sh
+ 
+ tests/test-type-enabled: tests/test_type_enabled.c $(LIBSEPOLA)
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) -o $@ $^ $(LDFLAGS) $(LDLIBS_LIBSEPOLA)
+diff --git a/checkpolicy/policy_define.c b/checkpolicy/policy_define.c
+index 023e51bfdae6..5d97c37d95bd 100644
+--- a/checkpolicy/policy_define.c
++++ b/checkpolicy/policy_define.c
+@@ -2237,7 +2237,8 @@ error:
+ 	return -1;
  }
  
- static int __cil_verify_class(struct cil_tree_node *node)
-diff --git a/libsepol/tests/.gitignore b/libsepol/tests/.gitignore
-index 5f3276c2cf14..c2db32eaeda0 100644
---- a/libsepol/tests/.gitignore
-+++ b/libsepol/tests/.gitignore
-@@ -2,3 +2,4 @@ libsepol-tests
- /regression/test_conditional_count
- /regression/test_conditional_order
- /regression/test_cil_context_cats
-+/regression/test_cil_empty_allowx
-diff --git a/libsepol/tests/Makefile b/libsepol/tests/Makefile
-index a876bc45b63a..f74838b994e4 100644
---- a/libsepol/tests/Makefile
-+++ b/libsepol/tests/Makefile
-@@ -60,6 +60,7 @@ clean:
- 	rm -f $(objs) $(EXE) regression/test_conditional_count
- 	rm -f regression/test_conditional_order
- 	rm -f regression/test_cil_context_cats
-+	rm -f regression/test_cil_empty_allowx
- 	rm -f $(policies)
- 	rm -f policies/test-downgrade/policy.hi policies/test-downgrade/policy.lo
+-static int avrule_xperm_ranges(struct av_xperm_range_list **rangelist)
++static int avrule_xperm_ranges(const avrule_t *avrule_template,
++			       struct av_xperm_range_list **rangelist)
+ {
+ 	struct av_xperm_range_list *rangehead;
+ 	uint8_t omit;
+@@ -2259,6 +2260,16 @@ static int avrule_xperm_ranges(struct av_xperm_range_list **rangelist)
+ 		if (avrule_omit_xperms(&rangehead))
+ 			return -1;
+ 	}
++	/*
++	 * Extended permissions are only filtered where an allowxperm rule
++	 * exists. Without any left no rule would be generated, which allows
++	 * all of them instead of none.
++	 */
++	if (rangehead == NULL &&
++	    avrule_template->specified == AVRULE_XPERMS_ALLOWED) {
++		yyerror("no extended permissions in allowxperm rule");
++		return -1;
++	}
  
-@@ -69,7 +70,7 @@ clean:
- #   you should either link runtime to your application or manually preload it with LD_PRELOAD
- #
- # when the source code is built with ASan
--test: $(EXE) $(policies) test-conditional-count test-conditional-order test-cil-context-cats
-+test: $(EXE) $(policies) test-conditional-count test-conditional-order test-cil-context-cats test-cil-empty-allowx
- 	$(ENV) -i $(MKDIR) -p policies/test-downgrade
- 	../../checkpolicy/checkpolicy -M policies/test-cond/refpolicy-base.conf -o policies/test-downgrade/policy.hi	
- 	./$(EXE)
-@@ -92,4 +93,10 @@ regression/test_cil_context_cats: regression/test_cil_context_cats.c $(LIBSEPOL)
- test-cil-context-cats: regression/test_cil_context_cats
- 	./regression/test_cil_context_cats
+ 	*rangelist = rangehead;
+ 	return 0;
+@@ -2649,7 +2660,7 @@ static int define_te_avtab_ioctl(const avrule_t *avrule_template,
+ 	unsigned int i;
  
--.PHONY: all policies clean test test-conditional-count test-conditional-order test-cil-context-cats
-+regression/test_cil_empty_allowx: regression/test_cil_empty_allowx.c $(LIBSEPOL)
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< $(LIBSEPOL)
-+
-+test-cil-empty-allowx: regression/test_cil_empty_allowx
-+	./regression/test_cil_empty_allowx
-+
-+.PHONY: all policies clean test test-conditional-count test-conditional-order test-cil-context-cats test-cil-empty-allowx
-diff --git a/libsepol/tests/regression/test_cil_empty_allowx.c b/libsepol/tests/regression/test_cil_empty_allowx.c
+ 	/* organize ioctl ranges */
+-	if (avrule_xperm_ranges(&rangelist))
++	if (avrule_xperm_ranges(avrule_template, &rangelist))
+ 		return -1;
+ 
+ 	/* create rule for ioctl driver types that are entirely enabled */
+@@ -2736,7 +2747,7 @@ static int define_te_avtab_netlink(const avrule_t *avrule_template,
+ 	unsigned int i;
+ 
+ 	/* organize ranges */
+-	if (avrule_xperm_ranges(&rangelist))
++	if (avrule_xperm_ranges(avrule_template, &rangelist))
+ 		return -1;
+ 
+ 	/* flag driver codes that are partially enabled */
+diff --git a/checkpolicy/tests/test_empty_allowxperm.sh b/checkpolicy/tests/test_empty_allowxperm.sh
 new file mode 100644
-index 000000000000..97c109451cb1
+index 000000000000..267732f026d5
 --- /dev/null
-+++ b/libsepol/tests/regression/test_cil_empty_allowx.c
-@@ -0,0 +1,115 @@
-+#include <assert.h>
-+#include <stdio.h>
-+#include <string.h>
++++ b/checkpolicy/tests/test_empty_allowxperm.sh
+@@ -0,0 +1,63 @@
++#!/bin/sh
++set -eu
 +
-+#include <sepol/cil/cil.h>
-+#include <sepol/policydb/avtab.h>
-+#include <sepol/policydb/policydb.h>
++BASEDIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
++CHECKPOLICY=${CHECKPOLICY:-"${BASEDIR}/../checkpolicy"}
++OUTDIR=$(mktemp -d "${TMPDIR:-/tmp}/empty-allowxperm.XXXXXX")
++trap 'rm -rf "$OUTDIR"' EXIT HUP INT TERM
 +
-+#define REJECTED (-1)
-+
-+static int empty_allowx_reported;
-+
-+static void log_handler(__attribute__((unused)) int lvl, const char *msg)
-+{
-+	if (strstr(msg, "No extended permissions in allowx rule"))
-+		empty_allowx_reported = 1;
++# A policy that allows test_t every ioctl and every nlmsg on itself, plus
++# the given rule.
++write_policy() {
++    printf '%s\n' 'class file' 'class netlink_socket' 'sid kernel' \
++        'class file { read ioctl }' 'class netlink_socket { nlmsg }' \
++        'bool b true;' 'type test_t;' 'allow test_t self:file { read ioctl };' \
++        'allow test_t self:netlink_socket nlmsg;' "$1" 'role test_r;' \
++        'role test_r types test_t;' 'user system_u roles test_r;' \
++        'sid kernel system_u:test_r:test_t' > "$OUTDIR/policy.conf"
 +}
 +
-+static int count_allowx(const avtab_t *avtab)
-+{
-+	avtab_ptr_t node;
-+	uint32_t i;
-+	int count = 0;
-+
-+	for (i = 0; i < avtab->nslot; i++) {
-+		for (node = avtab->htable[i]; node; node = node->next) {
-+			if (node->key.specified & AVTAB_XPERMS_ALLOWED)
-+				count++;
-+		}
-+	}
-+	return count;
++# The rule compiles and the policy has the given number of allowxperm rules.
++accepted() {
++    write_policy "$2"
++    "$CHECKPOLICY" -o "$OUTDIR/policy.bin" "$OUTDIR/policy.conf"
++    "$CHECKPOLICY" -b -F -o "$OUTDIR/roundtrip.conf" "$OUTDIR/policy.bin"
++    count=$(grep -c '^ *allowxperm ' "$OUTDIR/roundtrip.conf" || :)
++    if [ "$count" -ne "$1" ]; then
++        printf 'FAIL: %s allowxperm rules instead of %s from: %s\n' \
++            "$count" "$1" "$2" >&2
++        exit 1
++    fi
 +}
 +
-+/*
-+ * Compile a policy that allows app_t every ioctl on dev_t and every nlmsg on
-+ * itself, plus the given rules. Check the number of allowx rules in the
-+ * binary policy, or that an allowx rule was rejected for being empty.
-+ *
-+ * The permissionx "one" is 0x6400-0x6420 without 0x6400-0x641f, which leaves
-+ * 0x6420. "none" is narrowed by one more ioctl, which leaves nothing.
-+ */
-+static void check(const char *rules, int expected)
-+{
-+	const char *base =
-+		"(handleunknown deny) (mls false) "
-+		"(sid kernel) (sidorder (kernel)) "
-+		"(sensitivity s0) (sensitivityorder (s0)) "
-+		"(user system_u) (role test_r) (type app_t) (type dev_t) "
-+		"(userrole system_u test_r) "
-+		"(roletype test_r app_t) (roletype test_r dev_t) "
-+		"(userlevel system_u (s0)) (userrange system_u ((s0) (s0))) "
-+		"(sidcontext kernel (system_u test_r app_t ((s0) (s0)))) "
-+		"(class chr_file (read ioctl)) (class netlink_socket (nlmsg)) "
-+		"(classorder (chr_file netlink_socket)) "
-+		"(allow app_t dev_t (chr_file (read ioctl))) "
-+		"(allow app_t self (netlink_socket (nlmsg))) "
-+		"(boolean b true) "
-+		"(permissionx one (ioctl chr_file "
-+		"(and (range 0x6400 0x6420) (not (range 0x6400 0x641f))))) "
-+		"(permissionx none (ioctl chr_file "
-+		"(and (range 0x6400 0x6420) (not (range 0x6400 0x6420))))) "
-+		"(permissionx nl_none (nlmsg netlink_socket (not (all)))) ";
-+	char text[2048];
-+	cil_db_t *db;
-+	sepol_policydb_t *policy;
-+	int n, count = REJECTED;
-+
-+	n = snprintf(text, sizeof(text), "%s%s", base, rules);
-+	assert(n > 0 && (size_t)n < sizeof(text));
-+	empty_allowx_reported = 0;
-+	cil_db_init(&db);
-+	assert(cil_add_file(db, "empty-allowx.cil", text, (size_t)n) == 0);
-+	if (cil_compile(db) == 0) {
-+		assert(!empty_allowx_reported);
-+		assert(cil_build_policydb(db, &policy) == 0);
-+		count = count_allowx(&policy->p.te_avtab) +
-+			count_allowx(&policy->p.te_cond_avtab);
-+		sepol_policydb_free(policy);
-+	} else {
-+		assert(empty_allowx_reported);
-+	}
-+	cil_db_destroy(&db);
-+	if (count != expected)
-+		fprintf(stderr, "%s: expected %d, got %d\n", rules, expected,
-+			count);
-+	assert(count == expected);
++# The rule is an error, because leaving it out would allow everything.
++rejected() {
++    write_policy "$1"
++    if "$CHECKPOLICY" -o "$OUTDIR/policy.bin" "$OUTDIR/policy.conf" \
++        > "$OUTDIR/output" 2>&1; then
++        printf 'FAIL: compiled without error: %s\n' "$1" >&2
++        exit 1
++    fi
++    if ! grep -q 'no extended permissions in allowxperm rule' \
++        "$OUTDIR/output"; then
++        printf 'FAIL: rejected for another reason: %s\n' "$1" >&2
++        cat "$OUTDIR/output" >&2
++        exit 1
++    fi
 +}
 +
-+int main(void)
-+{
-+	cil_set_log_handler(log_handler);
++accepted 0 ''
++accepted 1 'allowxperm test_t self:file ioctl ~{ 0x0-0x641f 0x6421-0xffff };'
++accepted 1 'allowxperm test_t self:netlink_socket nlmsg ~{ 0x1-0xffff };'
++accepted 1 'if (b) { allowxperm test_t self:file ioctl ~{ 0x1-0xffff }; }'
 +
-+	/* Without an allowx rule in the policy, every ioctl is allowed. */
-+	check("", 0);
-+	check("(allowx app_t dev_t one)", 1);
-+	check("(allowx app_t dev_t (ioctl chr_file (0x6420)))", 1);
-+	check("(booleanif b (true (allowx app_t dev_t one)))", 1);
++rejected 'allowxperm test_t self:file ioctl ~{ 0x0-0xffff };'
++rejected 'allowxperm test_t self:file ioctl ~{ 0x0-0x6420 0x6421-0xffff };'
++rejected 'allowxperm test_t self:netlink_socket nlmsg ~{ 0x0-0xffff };'
++rejected 'if (b) { allowxperm test_t self:file ioctl ~{ 0x0-0xffff }; }'
 +
-+	/* An empty allowx rule must not be left out like the one above. */
-+	check("(allowx app_t dev_t none)", REJECTED);
-+	check("(allowx app_t dev_t (ioctl chr_file (not (all))))", REJECTED);
-+	check("(allowx app_t dev_t (ioctl chr_file (and (1) (2))))", REJECTED);
-+	check("(allowx app_t self nl_none)", REJECTED);
-+	check("(booleanif b (true (allowx app_t dev_t none)))", REJECTED);
-+	check("(macro m () (allowx app_t dev_t none)) (call m)", REJECTED);
++accepted 0 'auditallowxperm test_t self:file ioctl ~{ 0x0-0xffff };'
++accepted 0 'dontauditxperm test_t self:file ioctl ~{ 0x0-0xffff };'
++accepted 0 'neverallowxperm test_t self:file ioctl ~{ 0x0-0xffff };'
 +
-+	/* Leaving these out of the policy does not allow anything. */
-+	check("(auditallowx app_t dev_t none)", 0);
-+	check("(dontauditx app_t dev_t none)", 0);
-+	check("(neverallowx app_t dev_t none)", 0);
-+	check("(macro m () (allowx app_t dev_t none))", 0);
-+
-+	puts("cil empty allowx: 6 rejections and 8 controls passed");
-+	return 0;
-+}
++printf '%s\n' 'empty allowxperm: 4 rejections and 7 controls passed'
 -- 
 2.56.1
 
