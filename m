@@ -1,73 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797107095;
-	b=yJ6kHQNTpr98AVMoHK/oZk7ewg1hKWAEny4G8olbJFeGz72lMtuYvZEeXvk940fSnmz0
-	 NMuk6ZTgSxCED5MP45/sYHtIlmNCoVF58miX6weJNCVuMoiPxzKOBE6aod2euslwICe1q
-	 vUl7lmUVVdmnh+zgmvgsVhhInyvFckO1hkdYnOFfXfMNP/A542dxj8PuCtcXEDWR2Ii5e
-	 sJJKhPFuC+SGfhi24qhXk72XJuJ/jCzlMmr9nnJW/wOAWT2VoW1xIk1FSz1Mq98yETXZv
-	 2coqM6B0yELNAesfzdjRc0MQyqYvOND1RLg75ttvKJ0lwOaNJ7H7FIrM8u0oVDVxgHw==
+	t=1797217191;
+	b=oK5xUQJTtB02HQOKPGPl2iyQYMCtlciPYfkCnsYNOqZY8QX3n7q7oz4FspFgMWgWT/l2
+	 MJcuYrFHAPLrGbwmMLvinXY+L4BZOOLHZa2bKuZuOqejsXMxUUEWDjfqQqW2HpMT1d2fP
+	 HcZJbE1shKd4t0/5AdRtYDeQiMZlgfQS86AbK8czBKB+JTki/7HBiOASSrXBJTibN9Cfh
+	 yCop7pt/miN4XtLWsU01qS7uRdFY/UYB2+FhZrHcI4bEKc8KZ5izjvb3GgsJJQbg/vA9p
+	 K71/lLJudCZ4oXZHluREmfeN1Q151/GX8rHZ5hpPpGSuImcBz6/8JzST5UmTMDQD+Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797107095;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=P+d8pdZfRTvT2gijb0c6s8XS6mVX+q2ojC0OzPfDOS4=;
-	b=UTctBZtNhTVe+gr5FnwTTARy9zXxrEJvnPLlkV2MNBDh+aJxgm3luI3oZp0zvyvk/Cxr
-	 8FZ6tjvm0LcukChuW4YdshpeJzl7vFX7EojO/8MyOKMCCqCqdudczoUqt5hAn0QHz69b1
-	 M+KbRho7uYmSbQmldF4ukabG8Le9W6Rvvd7+ageCZsbsl6s9esiyBgbmWJFJ2M+1GO+wv
-	 bjeByuzj8aPZSWZW72+HfHYoCP6HfjFUuTP0Xue1MhPyZ/FGJ1+Lsce4E8jsmQ60Dkgdg
-	 A7ToR8TzrjuxZRpxu1crxeLhvmRcdaqVK+C4J9Qo6UWzKCtLW1rWvAmu55WfIf87WiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797217191;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Ggd6dAw+v5/hSzq+xyXoWysgQAs3ecN6+lJsS3BXd00=;
+	b=4M1QOYjtWy7+ZrBbkjoRR4nMWhn5tnxIXQDVFNtuCBalXJffIVlwARfaZq7CTFgFmKa8
+	 4HrXEHGOBGLbL/b4SYvmcWGLnMlyp277U+zOHQK4uDWZiiLJtiij7C2C/rOdLq7k1pI0y
+	 rqHDXwMQMIUYoF46vrl4IccyeE2jSeTYdgYolUduXfE3n8CJBOmzWU5kaH9sQSgjdIxEF
+	 jSRBhCEhobxG75nsbaUQAgaEhzzhHgiAOWvzJP1Cvtj86KDNiE0nqgt0pac5eQ/Wbt09M
+	 gEMMB/3DVEzOZKUFdLmwuCu1HmVW9bPpNYxNlm73sry3FoC7IN2CZ28hsBm8xTRevAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Re88Ynm4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--tweek.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UUlEe0JQ;
+	arc=none smtp.remote-ip=209.85.161.71
+Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52477606A31A;
-	Sat, 12 Dec 2026 20:24:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3597D606A327
+	for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 02:59:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3597D606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tweek.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Re88Ynm4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 163101F00936;
-	Sat, 12 Dec 2026 20:24:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797107094;
-	bh=P+d8pdZfRTvT2gijb0c6s8XS6mVX+q2ojC0OzPfDOS4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Re88Ynm41e9bPbceiOxhKT/nixDs5nzMhkSKyPThiVvwnlUZZ/D7AsI3pnsyMdJZB
-	 +xHjnmkI0b0KEcJlHHrrys8RQiT9arcYLDkCgetZVW+eC/DvLS0q9k7YYCE+4Z/gD6
-	 57vecSOyIjuMoTdsW9GRKePK/PAVhHnwFhN/b8lgNF1jZxA5gaRgT4ko9htoHvhPOM
-	 MMjxFU7LJs5sCE0fk+DgwDK4KMK8tdpdc2YV1iGlnIu6Dnd3V+0udZTaNRWPAwzYma
-	 sX35sXXjXVSfH1B/ePX1jBJ+5oykHJ7baKDujs5g1RpZIDHzFIe1CzwxeapTs1IuVP
-	 36b15GSyoTofQ==
-Date: Sat, 12 Dec 2026 12:24:51 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Roberto Sassu <roberto.sassu@huaweicloud.com>
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
-	viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
-	mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
-	samitolvanen@google.com, atomlin@atomlin.com,
-	akpm@linux-foundation.org, wufan@kernel.org, paul@paul-moore.com,
-	jmorris@namei.org, serge@hallyn.com, stephen.smalley.work@gmail.com,
-	omosnacek@gmail.com, mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-api@vger.kernel.org, linux-modules@vger.kernel.org,
-	linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, bpf@vger.kernel.org,
-	zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
-	eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
-	pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de,
-	mjg59@srcf.ucam.org, pmatilai@redhat.com, jannh@google.com,
-	dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com,
-	petr.vorel@gmail.com, lennart@poettering.net, kgold@linux.ibm.com,
-	linux@weissschuh.net, Roberto Sassu <roberto.sassu@huawei.com>
-Subject: Re: [PATCH v7 00/20] fs: Introduce the Integrity Digest Cache
-Message-ID: <20261212202451.GA8422@quark>
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
- <20261209030904.GC2380@sol>
- <56ae1089-c682-4ff8-be56-8296e85d0ae3@huaweicloud.com>
- <20261210214330.GA1983@quark>
- <716e2678-377b-4dd9-a196-04877b8fddfa@huaweicloud.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UUlEe0JQ
+Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-716e232332aso3288142eaf.0
+        for <selinux@vger.kernel.org>; Sun, 13 Dec 2026 18:59:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797217190; x=1797821990; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Ggd6dAw+v5/hSzq+xyXoWysgQAs3ecN6+lJsS3BXd00=;
+        b=UUlEe0JQ17kvvFc5AJ3SvcuXlQFU8I4TzA8OnWnd7xbPy4QPoTNoJF3cEPqxkd11o7
+         bx/dT6OxcTidmn8T6V2SIRFVuOBnw21P2+oqvo6w4fUtvJJK2JlQcy7Pe2MDSqmg3yf5
+         TCupHijMZHl8HNWRA0pZ+hSYeSD6RZfrZJiaInKaDPvPyi9CZ3WkFPqHu5bladI6Ycvb
+         Z6iKlH6QdS9VDmO9pG5BFNEx9NisbLI+vsmNdT+1QnpljAd/V6aBFXWml2l5z6qwjvOB
+         DqT8qr84DbXqcLCctReFK2YhevxfQ6oc5b/iRI9ehlm0pvO3wlfOvaEP0Q++mljIMKSD
+         gdZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797217190; x=1797821990;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Ggd6dAw+v5/hSzq+xyXoWysgQAs3ecN6+lJsS3BXd00=;
+        b=DYU9g/ZJPYHntJ4GkKPcQJlIMHUCA3SE448eJ22r6cuo07ac0D1ihkosJ1C+d8+qVA
+         5pdZHR+xwcldK7sf8vsrcEp8/otCRFWWzMo5a237suUrAr3VGqbcrYus+pgRj9YGo9wt
+         LogZnKyP8S1JGQNa52y0ZFyRf52bLguxYeYf1H9lPTrvosG1PUeHE8Wz13De7Y56jeYo
+         PYoq+6open/9h98OforJKmMh9EdRjGb5nEttQUKVDhEfQ384Fgvmh/US+6eCPxbZvYyE
+         cDUEDKiea7Go2al3j7K7q6gBOe9hJ/wcKgslgnqMYQPnITuweCpIaXDHSr21Plsz65By
+         b7MA==
+X-Gm-Message-State: APuU4Z/xWBRKRFx5qBZqugwEKHeekT6toy9ONwO97+ZFdjrCUh3HwXQv
+	bUX4PBlzrIeMi1gmH0pulJ3aMYRdLeuSPIHhx7qFDFohy914p0aikUjBKLI8SmLCXNlNrQ4nqhZ
+	XiQiBT5KXrhCTC/fBHnntQ9OBHrXSjEuIEoc0wv9N706eAOgLTcQ+xjvGQq4Cpypi/6iOUHsIkP
+	vMt1YyY+4JZKdS4mlLy9P9Jv0Y6CeS4Ecb
+X-Received: from iobbk17.prod.google.com ([2002:a05:6602:4011:b0:9c4:b80b:7605])
+ (user=tweek job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:1620:b0:71b:d0b0:4d54
+ with SMTP id 006d021491bc7-71c623dcc34mr5352638eaf.69.1797217189741; Sun, 13
+ Dec 2026 18:59:49 -0800 (PST)
+Date: Mon, 14 Dec 2026 13:59:39 +1100
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -76,121 +76,185 @@ List-Subscribe: <mailto:selinux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <716e2678-377b-4dd9-a196-04877b8fddfa@huaweicloud.com>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214025941.767479-1-tweek@google.com>
+Subject: [PATCH userspace v3 0/2] Fix and warn on negative-only type sets
+From: "=?UTF-8?q?Thi=C3=A9baud=20Weksteen?=" <tweek@google.com>
+To: selinux@vger.kernel.org
+Cc: "=?UTF-8?q?Thi=C3=A9baud=20Weksteen?=" <tweek@google.com>, Stephen Smalley <stephen.smalley.work@gmail.com>, 
+	James Carter <jwcart2@gmail.com>, Petr Lautrbach <lautrbach@redhat.com>, 
+	"=?UTF-8?q?Christian=20G=C3=B6ttsche?=" <cgzones@googlemail.com>, Inseob Kim <inseob@google.com>, 
+	Jeff Vander Stoep <jeffv@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 11, 2026 at 12:10:42AM +0100, Roberto Sassu wrote:
-> > Opening files from the kernel is almost never a good idea.
-> 
-> Yet, we do a kernel read in the following cases:
-> 
-> 	id(FIRMWARE, firmware)		\
-> 	id(MODULE, kernel-module)		\
-> 	id(KEXEC_IMAGE, kexec-image)		\
-> 	id(KEXEC_INITRAMFS, kexec-initramfs)	\
-> 	id(POLICY, security-policy)		\
-> 	id(X509_CERTIFICATE, x509-certificate)	\
-> 	id(MODULE_COMPRESSED, kernel-module-compressed) \
-> 
-> FIRMWARE, POLICY and X509_CERTIFICATE are opened by the kernel itself.
+This series addresses two related issues with negative-only type sets
+such as "{ -TYPE1 }" (and "~{ -TYPE1 }"): a semantic divergence between
+libsepol's expansion and CIL conversion paths, and a silent pitfall for
+policy authors.
 
-Those are loaded at well-defined points (driver init, boot, or an
-explicit administrative request), and some are legacy use cases that
-should have done something else.
+Changes since v2
+----------------
 
-This series opens files, iterates directories, loads kernel modules,
-etc. inside arbitrary VFS/LSM hooks (file_post_open, bprm_check,
-mmap_file) triggered by file operations by arbitrary tasks.
+- Rebased onto main (b0e245aa).
+- Patch 1: unchanged.
+- Patch 2: remove the check_type_set() call from define_role_types() to
+  leave accumulated role-types declarations out of the warning.  Because
+  role->types merges across statements in the same scope (and across
+  modules' global tables when linked via link_modules()), checking after
+  each statement produced order-dependent false positives (and failed
+  under -E) when a negative-only statement preceded positive types, and
+  "*" and "~" are already disallowed in role-types statements.  Updated
+  checkpolicy/tests/test_negative_typeset.sh to expect clean builds for
+  role-types declarations and added both positive-first and
+  negative-first orders alongside the existing positive-first test.
 
-That naturally causes a lot of reentrancy and locking problems, along
-with hacks to try to work around those problems.
+Changes since v1
+----------------
 
-> > > > If this feature is really needed it should work via a "push" model
-> > > > instead, where userspace explicitly loads this data ahead of time via a
-> > > > UAPI for that purpose.  That's how everything else works.
-> > > 
-> > > That is how the old IMA Digest Lists/DIGLIM worked. Unfortunately, it is not
-> > > the most efficient design, because it forces you to load all the digest
-> > > lists in memory, since you don't know which ones will be used.
-> > > 
-> > > The Integrity Digest Cache solves this problem by loading the digest lists
-> > > on demand, and by making them evictable at any time together with the
-> > > inodes.
-> > 
-> > Mutable files on a live filesystem should not be treated as an in-kernel
-> > security database.
-> 
-> Sure, digest lists can be protected by fsverity, and this is actually how
-> IPE verifies them. For IMA, fsnotify takes care of invalidating the
-> integrity evaluations done with the modified digest lists.
+- Rebased onto v3.12 (c8a3d306).
+- Patch 1: unchanged.
+- Patch 2: pass the rule's self/notself flags into check_type_set() at
+  all target-set call sites (AV rules, xperms, compute_type, and
+  filename_trans) so rules such as "allow a_t { self -b_t }:file write;"
+  and "neverallow a_t ~{ self -b_t }:file write;" do not emit false
+  warnings or fail under -E; added test cases covering these scenarios.
 
-I was not suggesting using fsverity for this.  It protects only the
-file's contents, not what file exists at the path -- resulting in this
-series using fsnotify marks, xattr generation counters, etc.
+1. Divergence between expand.c and module_to_cil.c
+--------------------------------------------------
 
-And even if immutable, it's still a file on a live filesystem that the
-kernel should not be pulling security policy from.
+In SELinux policy language, "-" performs set subtraction from the
+positive types listed in the same set, rather than set complement ("~").
+Currently, libsepol's monolithic expansion path (expand.c) and CIL
+conversion path (module_to_cil.c) disagree on how negative-only type
+sets are evaluated:
 
-> > Your Documentation/filesystems/digest_cache/performance.rst cites
-> > ~124000 files across 1883 packages on a Fedora VM.  A flat array of
-> > SHA-256 digests would be under 4 MiB, which is not prohibitive.
-> 
-> It is not the memory that worries me, even if we should always care, it is
-> more the overhead at boot, while all digest lists are sequentially parsed. I
-> already tried that route [1], and from my experience the system gets stuck
-> for a few seconds at boot before it moves forward.
+- libsepol/src/expand.c:type_set_expand() computes (empty \ {TYPE1}) =3D
+  empty, so the rule is a no-op.
+- libsepol/src/module_to_cil.c:cil_print_attr_strs() omits the
+  "(and ...)" wrapper when the positive set is empty and emits
+  "(typeattributeset base_typeattr_1 (not (TYPE1 )))", treating
+  "{ -TYPE1 }" as "~TYPE1" (all types except TYPE1).
 
-That isn't inherent to a push model.  That 2019 prototype processed
-~1900 separate lists, and it did a kmalloc(), lookup, and insert in a
-hash table for each of ~124000 digests.  That hash table was
-substantially undersized, and the chosen hash function considered only
-the first byte of each digest, so there were at most 256 hash buckets,
-degenerating into linked lists of length ~500.  When measuring, it also
-did a TPM extend per list.  (practical_examples.rst likewise notes that
-measuring all the digest lists causes a noticeable boot delay.)
+Beyond causing monolithic checkpolicy and checkpolicy -C / semodule to
+disagree on the same policy, this also undermines checkpolicy's ban on
+complemented allow rules: checkpolicy rejects "allow ~TYPE1 ...", yet
+accepts "allow { -TYPE1 } ...", which grants nothing under expand.c but
+grants access to every type except TYPE1 when converted to CIL.
 
-As a flat array, loading and sorting 124000 SHA-256 digests would take
-milliseconds, and lookups are just a binary search.
+Two related edge cases in cil_print_attr_strs() also diverge from
+expand.c: "~{ -TYPE1 }" emits "(not (not (TYPE1 )))" instead of "(all)",
+and TYPE_STAR with a non-empty negset emits invalid "(all)(not (...))"
+instead of "(not (...))".
 
-The per-list costs (signature verification, TPM extend) come from
-splitting the digests across ~1900 separate lists rather than from using
-a push model.
+2. Silent pitfall for policy authors
+------------------------------------
 
-On-demand loading doesn't save much memory either.  Per performance.rst,
-each cached digest costs 64 bytes (vs. 32 in a flat array) plus a
-128-byte mark per accessed inode.
+Because "{ attr -foo }" is a common idiom in SELinux policy, authors
+occasionally omit the positive set and write "{ -foo }" when they intend
+the set complement "~foo" (all types other than foo).  This mistake is
+easy to miss in code review and has surprising, silent consequences:
 
-> > As Christoph noted, adding in-tree hooks (let alone a custom in-kernel
-> > module loader) to support an out-of-tree module is a non-starter.
-> > 
-> > More fundamentally, package-manager formats like RPM headers do not
-> > belong in the kernel at all, whether in-tree or out-of-tree.  If this
-> > feature is added, the kernel should accept a single, simple, flat binary
-> > digest-list format whose parser is tiny and always built in.
-> > 
-> > Converting distribution metadata into that format belongs in userspace /
-> > build tooling, not in the kernel.
-> 
-> That means that a system administrator is always involved in doing the
-> conversion in user space, signing the converted digest list with their own
-> key and loading that key in the MOK keyring. Would you trust this process in
-> the same way you trust software vendors signing their packages with their
-> HSM? Would RPM maintainers/Linux distribution vendors be willing to generate
-> a custom digest list for every package and inject it into the RPM?
+- Checkpolicy accepts "{ -foo }" without any warning or error.
+- Under expand.c (and under CIL once patch 1 aligns the two paths),
+  "{ -foo }" evaluates to the empty set.  In a neverallow rule (e.g.
+  "neverallow { -domain } ..."), the assertion silently becomes a no-op
+  and provides no protection, while still looking like a valid invariant
+  to readers.
+- Previously, the bug in module_to_cil.c masked the mistake whenever
+  policies were checked through CIL, while monolithic checkpolicy (and
+  tools built on expand.c) silently ignored the rule.
+- Similarly, "~{ -foo }" silently expands to all types rather than foo.
 
-As your use_cases.rst notes, verifying the vendor's signature on an RPM
-header requires in-kernel PGP key and signature support, which isn't
-upstream.  So practical_examples.rst already does exactly what you
-describe: it generates a TLV digest list locally and relies on a local
-key.
+Warning when a parsed type set has a non-empty negative set without any
+positive types (and without "*") catches this mistake at compile time,
+while leaving standard cases that are non-empty or legitimately expand
+to an empty set (such as "{ self -foo }", "{ -self }",
+"{ empty_attr -foo }", or "{ foo -foo }"), as well as accumulated
+role-types declarations, unaffected.
 
-Reusing vendor RPM signatures would require in-kernel PGP, plus either
-an in-kernel RPM parser or in-tree hooks for an out-of-tree one.  The
-latter two have already been rejected.
+Series overview
+---------------
 
-Vendors who want to vouch for files can sign a simple digest list, or
-ship per-file signatures, which Fedora/RHEL already do.
+1. libsepol: align module_to_cil type/role set handling with expand.c
+   Updates cil_print_attr_strs() to match type_set_expand() and
+   role_set_expand() for empty/negative-only, complemented empty, and
+   star-with-negset sets, and adds CUnit regression tests.
 
-- Eric
+2. checkpolicy: warn on negative-only type sets
+   Emits a warning via yywarn() when a type set has no positive types
+   (and no "*") alongside a non-empty negative set (taking target
+   RULE_SELF / RULE_NOTSELF flags into account, and excluding
+   accumulated role-types declarations), with regression tests.
+   yywarn() is used rather than yyerror() to avoid breaking
+   existing/frozen policies on upgrade while still failing builds that
+   pass -E / --werror (happy to switch to yyerror() if preferred).
+
+Tested with `make test` across checkpolicy, libsepol, and secilc under
+gcc, clang, and gcc with ASan/UBSan.
+
+Minimal reproducer (expand.c vs module_to_cil.c divergence)
+-----------------------------------------------------------
+
+Given the following 11-line policy (poc.conf):
+
+    class CLASS1
+    sid kernel
+    class CLASS1 { PERM1 }
+    type TYPE1;
+    type TYPE2;
+    allow TYPE2 self:CLASS1 PERM1;
+    neverallow { -TYPE1 } self:CLASS1 PERM1;
+    role ROLE1;
+    role ROLE1 types { TYPE1 TYPE2 };
+    user USER1 roles ROLE1;
+    sid kernel USER1:ROLE1:TYPE1
+
+Before this series, compiling directly with checkpolicy (expand.c)
+succeeds silently because the neverallow expands to the empty set:
+
+    $ checkpolicy -o policy_mono.bin poc.conf
+    $ echo $?
+    0
+
+Converting to CIL and compiling with secilc (module_to_cil.c) fails the
+neverallow assertion because module_to_cil emitted "(not (TYPE1 ))":
+
+    $ checkpolicy -C -o poc.cil poc.conf && \
+      secilc -M false -f /dev/null -o policy_cil.bin poc.cil
+    neverallow check failed at poc.cil:30 from poc.conf:7
+      (neverallow base_typeattr_1 self (CLASS1 (PERM1)))
+        <root>
+        allow at poc.cil:27
+          (allow TYPE2 self (CLASS1 (PERM1)))
+
+    Failed to generate binary
+    Failed to build policydb
+    $ echo $?
+    255
+
+Thi=C3=A9baud Weksteen (2):
+  libsepol: align module_to_cil type/role set handling with expand.c
+  checkpolicy: warn on negative-only type sets
+
+ checkpolicy/Makefile                          |   1 +
+ checkpolicy/policy_define.c                   |  26 ++
+ checkpolicy/tests/test_negative_typeset.sh    | 272 ++++++++++++++++++
+ libsepol/src/module_to_cil.c                  |  69 +++--
+ libsepol/tests/libsepol-tests.c               |   2 +
+ .../test-module-to-cil/typeset-comp.conf      |  24 ++
+ .../policies/test-module-to-cil/typeset.conf  |  34 +++
+ libsepol/tests/test-module-to-cil.c           | 268 +++++++++++++++++
+ libsepol/tests/test-module-to-cil.h           |  10 +
+ 9 files changed, 682 insertions(+), 24 deletions(-)
+ create mode 100644 checkpolicy/tests/test_negative_typeset.sh
+ create mode 100644 libsepol/tests/policies/test-module-to-cil/typeset-comp=
+.conf
+ create mode 100644 libsepol/tests/policies/test-module-to-cil/typeset.conf
+ create mode 100644 libsepol/tests/test-module-to-cil.c
+ create mode 100644 libsepol/tests/test-module-to-cil.h
+
+--=20
+2.56.1.987.g2ec0ab4260-goog
+
