@@ -1,91 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797275866;
-	b=PGMctr4tedTR5UZWIGLIwtBKb/lfluPMh2jMI5qLrJ3d4SWZuHVW22WxFqdCCSDvNWHI
-	 tdUxqwB3dF0xpgYvTaQy22xaTP0THO7eFtUmQfiWqXG+q09TPyEsc15ZWqCBqp0xuksi1
-	 OhV+j9ss01EHryAkiQ1+WxaZOy8HM/1N8wi/t5xLxr0Oy2X8eyXmME7qQAzH+ixHv9b8h
-	 yyONcuSzuZzRsJpZn1tATqx/2lBctarMuTyOOzUC424cDPEs85JFYijFbxA69w49SaqEt
-	 WQk67kQ0un3FXwVbASs2AOQS4d4PKyUU0ioIAzoD7TzdAVPddf/jJwLqF2h/l4Za53g==
+	t=1797275867;
+	b=rQZ3SiPK6HbrZgbL3Yk9ZdlNXiEZyRH+/+Gtw7Y+vuNogpjvUHpy7oEW56utSs3ktXve
+	 fIHMU4cE4xiARIAK3PcH/aG5Q/AFjjgwnDi0duDzh2xy0gss+0tHB9CpC5eAWVDBKanTs
+	 j7dgVsXe9t81W+pDKGt+uX3IfPnKMC4Vnafp/uLfhqgDVX8GQB0+O+CJRNYaQaM7MMmbD
+	 7v2iB/s4lgBuQV5CbOVy4twTRUCNJ3tlzA5RJxnW4JKRpaqQbqvvWX0ikl9WV3FsCYeOb
+	 /PhS7wp/2tDocWMT4BvXDlFrLskmoWKcXQ1bRYrJvtJ/Zx6IM8F5cYpvozCxRZ+gxMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275866;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275867;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=3x8DrUIOfgOCoBr02bH3ervqmq7lSW9Vqm5FH7y7dr4=;
-	b=zPcRUOcqZ0yIcoXdzwwtEGS8oe1ZBnyTnkB8hmcb48Lmwvw9gUwvYMPX4LHNRJ3w4BGO
-	 rTpE0RYDFACzwoKcfPgLDkmZQ1w8Hb/e2Rt7RLEJaPIUwrvivHyGWszyu7YttbVxAFntZ
-	 nYctEl6HDgWC1QQKswR6Ev4Vha4OLXPV5EkVkmT6AF+0FcKpjjFtruXXCWKW9+RfGS5xa
-	 Ea9Z7ehqCOBp1gc7ddGl1CJjzFMcwJjQvEfIWJAOrZHEUpoIJA4OTHVp5Pj9be0nZnx/b
-	 xBTqbbdMzkr277mTRSgAxtYBBiIHWFKX66/8SOHIbulLgqj0GxoPR7KxMpmS45P3xTw==
+	bh=kLJDA17xG94ApFtcolj+ksc4FJGDlwKTMH9ghd2W/e4=;
+	b=DP7bST8AIavZ79IX7tm6RH/UFXI7Dwt6arhzPc3Y3BJ7QpgZ3FY0HOCgW2GxXAbF1xFV
+	 +vPk1hyky5RtXEzCl4W2FSwzsTqqFNWLOAZeSPkqNsfju26aa2IY43b5tfPRfH/s3gv6t
+	 7WGzm6dbVMirEkxel+yhgnw0C4bnCRf75vrcygvLR65/HjUl80KDDyGRRXUOZb5CZllOb
+	 fNO2+a45Ks8Wp73kgk3uODW/QWStJj42WdpfX1RsZP+V3aqk9FBaGXteON9ms2tQbK5iW
+	 rN5Enel+zBx3E7vwgkNOOyQxz3fVnvn0CMk5xKElE5+0BWQ1EjxIkZ+7qimqZPp7oiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="M/pNehvI";
-	arc=none smtp.remote-ip=209.85.160.179
-Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eMD7tVIs;
+	arc=none smtp.remote-ip=209.85.160.181
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DDBF606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0D4B606A327
 	for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 19:17:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DDBF606A31F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0D4B606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M/pNehvI
-Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-55eafee7931so29159681cf.3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eMD7tVIs
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-5602618c06aso12059381cf.0
         for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 11:17:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797275865; x=1797880665; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797275866; x=1797880666; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3x8DrUIOfgOCoBr02bH3ervqmq7lSW9Vqm5FH7y7dr4=;
-        b=M/pNehvI58+KvxCpzEpou04K46+4x86jgDhduHkVHIROw2g0HWBz+RTGMEip2D3pF8
-         4ZTgQTJZ1RuifchGm0YfZqpV2xa9/kem9QM2Koj7Um/Ty/7n1m41Rc48Sxoe6FxWSBT4
-         YQfCa1ypqIgpp2DtJIIxRQgmEjlHvssF3vYkBRStAFnN7FRKCUOB1NQ15o0hOmnvT2Xq
-         ZltyJEqj+dg7KBOH4U2egnjrhAzP/9eXW6ieGe/nfTatEkDjR9bFp1Cgb4oDhx5nGqY7
-         MEzEKJKmKTKhLAByfJ3cBIvG4BsuLe8yq+k5zAsYs1fluMot3RrOrEhtbUkSiJicxHKt
-         HZMA==
+        bh=kLJDA17xG94ApFtcolj+ksc4FJGDlwKTMH9ghd2W/e4=;
+        b=eMD7tVIstFZEDmJLl2tw9dIZnlBAfOc2Ox6/AwQsCLSKQNm/S3GnfI1azknih9jHMk
+         Xa5VmWppIaoi+RVMM36vfNexJGWu1CrlGHo1JJwinae12DyaKbu9bsJmcifzUfC5GBRj
+         U3YIajEx1NrVzL73dsKQQgujDavtqOpSErDNrOjrYRzFuCRhuNJ+WD6e1sMn9tGctSou
+         mrwsXXkhOQzrHnPqjYLiaLoxkf/mi2hKb4rxt06EK/Oz3AH2wcgQOsLPpK/YaDIemQY5
+         2EIfKKSDhDvbD+nbuERskqmvmtJnFIIxzqWA52BUEnplmCHL4UOOyf3gRVynr+sNnZfx
+         a9Ag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797275865; x=1797880665;
+        d=1e100.net; s=20260707; t=1797275866; x=1797880666;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3x8DrUIOfgOCoBr02bH3ervqmq7lSW9Vqm5FH7y7dr4=;
-        b=tWJ1sPaVrrKF0jBSIo2KxkxG0v7/zE6XBs17G/GNi9E30yAkjbmRWOqqnDC9bfuW7S
-         JMxtj4qhDN/Nvv30Snf6rYYgFJKLS7KNgpmaKtlAa/BmOd/N3lwnloEeDJT88e2FFMKr
-         k8B2drYlhh7kEGf6+ti2Fjn9SEkohs4vrYaKvNRR4QrY7rmOYiILDsq/X/aDIHFfBmc9
-         kGMfzB/fB2GcrlVrQi3x9wm/tWSH7kDt3AG+4lGes3VA54ZVZzxwIXbqXWOV2rz3sfP+
-         Dvqq0DtFGcPhwMuOtlF6H4FwQ3qheXUZibluRIC8nk8fU7MKMtCpBcOAVBk/lkyCDmz7
-         za3Q==
-X-Gm-Message-State: APuU4Z9iS0pSGyloFCqVYq+siWfKYbPKZHnHgHYwlUFd4SLvodBXkVzC
-	Cf2DqdJI4mzfIHI8qwnqErs+M7mN+4Umer1XCN5Wmn1RZgU/Lazk7rMHdB3PewuM
-X-Gm-Gg: AZFdTZddWSLsV6cDijcp5rYXPDhO2YkADWliVt3v/4fMJ1gteOwHjsJrsRl1TiPZABu
-	sU+YvwfepVJVfJF31eiHScyFpUXSzmwM3oNXRQSDeQ4nYQoRZo7v9P8Wh7drzTlCS6F6QLu8izg
-	lAg+mONAPIN8KYhSNhR+ggTlXPLRjM3A8R3/QWqN+2L1wE080+qu6kNSNEsZklrs8HDGm+BDCyF
-	OLQU7ESf+XG8fchJFFnGFRXbgou/Woqj8lrKKi3A8c39n3UxMv9W1hZj2rW1HHaS4XRSWlFDMJj
-	PNOU9hvlZoTzz4WlmTcdj65Mcb4H/NGV5epjqLcyJjSql2Me0SPERxmlA+FHiMcvC1BjjH1U4m/
-	T3swulmus8FMk5Jah99BohjaS5zzHL0L492/XrxGComeJ0127llNzlbAbg3f0aUUOP1lmBXk6lI
-	yuwXCYa01Jnqzn/kLzLS0T8HyoOsoegRFpcAXz8DQ/4y+ooD7M55dr/yozjRT9iI9u0gsihYmgk
-	MqyhR9Xh91fjrm1OxTfF5s+QgQrPD6Lco1k0w7gMwAwKy/IMferyZT7wmorGFGaH7pguGWrHiwR
-	2uQ9cZC44Eoqz7YYZeRM2ybuLF9gko3xdNMZ2tNiBrdG5XXY6ntgteGnUBuGY6EvBCgxRVd2dkR
-	5szww1AGq168D21RjUzgLbR8rT6Q02HvXm/Jmeo2M9fXIQkflS6FPGt+JoImwlwRwEEeKaYztfm
-	z4G5y+5KfN94C3YBKbHT/g7SL895F4o1QHqeepuMepj11szJ7UupSj8OJFX/63CIF7eQPm7RVDT
-	C8917etHKb5JJ21qA==
-X-Received: by 2002:ac8:6549:0:b0:536:e29:e774 with SMTP id d75a77b69052e-55eab5fcb1fmr133952181cf.77.1797275865109;
+        bh=kLJDA17xG94ApFtcolj+ksc4FJGDlwKTMH9ghd2W/e4=;
+        b=1QoLv8a1O0kgIKDl1mmTS20oQpuIN3gii+DKf4gJS9DVer+1n1ApIqGycut5+I9o3S
+         ifFV8uCzNwcTL16wQkST9wKaUzZiuWZXgZhdMs+8eH6/Ala6xoVr/utyuoAS1iTTcZ5J
+         a5UPAUiQyA971NSMViSr2cKiCBwQM1toRhIJWmZ5WCZ4wzVq2JVLMrhTFHymlPPV7XPG
+         zRBVKU7Cr/OVsGzRvr3ybcfAVgbbGJiBrfnN+hJczrZnMiJqAYbFVNY7vYWen2rVfr47
+         xrQeyaYK6J7ia2B4SjjzilfDLc47/OQDU1KYRtbT42PIriVcCzGtm3waHSjjFtvyr7cS
+         44IA==
+X-Gm-Message-State: APuU4Z9c5/djDCabYeqPDqi14eieYEKgxO8IwkSQOgcjsWeox23sdNX1
+	OEJ6H26VrNwvj7NhWM8zsiyNuWwn+l5O0a0p9gTt5+93MUS6kp8OK9TIIA+y6o6j
+X-Gm-Gg: AZFdTZc3/5lvVDkZJXNV/AaNbhsr150kwONOhfJijS+rVupbUmDcaB+5/lPjRYks4+I
+	Z/ghEvVN00kxTNzoAtvJTqkZzLIIkMHm11VJIET4xvrsR5dTNof6xSJsAwrAPndSSUVZm0APN8A
+	3wRb43tTOebI7/DBKW1I46Lqtc+UNIjU5HgraGD71mB6dw5yhy5l2Khp8tciFn6f13IZoswHa33
+	bdvSb/TULoAA8fzV8YNheBTb5aTLZ3b/Li6O0rjlpgvO2eoc8G3E2E8jON9IJp+N+M1LEzp+B8F
+	vsVj1Ca/oAOObHEV/z7R9risqrOd0nqxSKHbHgqx5TXrHgtgR0dvqlN43TabOc+86dVdclnDPVi
+	iTR4uLiOb3uhZKY/xlXz23D9rcSMcRSQ2UFs0OCmtgGRo2E/1LC/RfoNvtlkS+tevqzDl5V/P/i
+	rUfcMMxb9ytwc0897FXkvRMXketyrg5HU7/V+Nj0ER0yVlzk5KJSGP+bp/7Rl42MERryE+Whrfb
+	4zCq/OcOvUGb6kDvYQ82oRLowPZvl9LjODr03eDlDJ+UwIw+dia9WzpggFIuTqMczfSU4ZMg8bt
+	g4Ub5+JUetzYOjXsbCGdiGtHqPu9w19yT8A7ijhKBfMv55fOXkYKOwMWQNRxOnBAMax3AqQZvjN
+	QqkoQVb1rLAUc8Tt6k7GiCrdCsHpGFO62i25CqGtT/eT61xqVF2195FCJ4mErWe5EJVJDUkRD5H
+	7HMNYDEVV60esI4fv2SqoyByAYQ5R4fnNZkE26OduoK/E9FgHIo2n/ocu9Gu1fNBidjZov
+X-Received: by 2002:ac8:6a15:0:b0:55d:c011:7a7f with SMTP id d75a77b69052e-5602fda3cc2mr550811cf.22.1797275865662;
         Mon, 14 Dec 2026 11:17:45 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55f2fd49a91sm47384401cf.13.2026.12.14.11.17.44
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55f2fd49a91sm47384401cf.13.2026.12.14.11.17.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 11:17:44 -0800 (PST)
+        Mon, 14 Dec 2026 11:17:45 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [RFC PATCH 11/33] mcstrans: fail color lookups when a range rule cannot be evaluated
-Date: Mon, 14 Dec 2026 14:16:39 -0500
-Message-ID: <20261214191702.217800-11-stephen.smalley.work@gmail.com>
+Subject: [RFC PATCH 12/33] libsemanage: only use a rewritten home's parent when its tree was rewritten
+Date: Mon, 14 Dec 2026 14:16:40 -0500
+Message-ID: <20261214191702.217800-12-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261214191702.217800-1-stephen.smalley.work@gmail.com>
 References: <20261214191702.217800-1-stephen.smalley.work@gmail.com>
@@ -100,401 +99,276 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-check_dominance() returns 0 when the range of a secolor.conf rule
-dominates the range of the label, 1 when it does not, and -1 when the
-question could not be answered. find_color() only tests for 0, so a
-rule whose check failed is skipped like one that does not match, and
-raw_color() returns the color of a later range rule, or no range color
-at all, as a success.
+Since commit f92613ac1bae ("libsemanage: canonicalize NSS homes before
+deriving their parent"), get_home_dirs() substitutes the whole passwd
+home and makes its parent a home root. When a rule rewrites just that
+one home, e.g. after
 
-A valid label is enough to get there. security_compute_av_raw() formats
-two contexts, one with the rule's range and one with the label's range,
-into one page and fails with EOVERFLOW when they do not fit, and range
-patterns may be 4095 bytes long since commit f25462b31a5d
-("mcstrans: increase context length limit in secolor.conf"). With
+    semanage fcontext -a -e /opt/acme/www /home/webdev
 
-    range s5-s5:c0,c2,[...],c1022 = white red
-    range s5-s5:c0.c1023 = white blue
+the parent of the target, /opt/acme, becomes a home root, and every
+other entry of it, such as /opt/acme/db, is labeled user_home_t in
+file_contexts.homedirs, overriding the policy without a warning. The
+file context check on the parent cannot catch this: nothing labels
+/opt/acme itself, and a target labeled only in file_contexts.local or
+deeper in a labeled tree is not seen either.
 
-a label with a few hundred of the first rule's categories is shown in
-red, and one with some more of them in blue, because the query for the
-first rule no longer fits. A user who may put such a label on a file or
-process of their own can thus shed the color configured for it.
+Take the parent of the substituted home as the root only if it is the
+root that the rules give the whole tree holding the home, found the way
+canonicalize_homedir_list() does by substituting the home of a user
+without a rule of their own (<parent>/%{USERNAME}), or if it is the
+directory the passwd entry puts the home in, which is a home root
+without any rules. Otherwise use the tree root, as for any other user
+of the tree. A rewritten tree (/srv -> /canonical, /srv/* ->
+/canonical), an exception within it, and an exception that keeps a home
+in its passwd directory (/srv -> /canonical with /srv/alice ->
+/srv/special) still work as before; a home moved elsewhere no longer
+makes a home root of its target's parent, and is labeled as its target
+is.
 
-Make find_color() report a rule that could not be evaluated and make
-raw_color() fail the request, so that the client gets an error instead
-of a color that the configuration does not give to the label. EINVAL
-is still taken as "does not dominate": that is the answer for a range
-that is not valid in the loaded policy, and rules with such ranges have
-always been skipped. Any other failure of the query now fails the
-color request, where it used to drop the range color only.
+A home that its rule keeps in the passwd directory keeps that directory
+as its root even when the rules leave the tree without a usable root,
+e.g. /srv -> / with /srv/alice -> /srv/special, so the tree root is
+only looked up for other homes. tree_home_root() trims the result with
+home_to_root(), like canonicalize_homedir_list().
 
-Add a regression test that builds mcscolor.c with a stand-in for the
-access query, and run it from "make test". It fails without this fix.
+Update test-genhomedircon-parent to the new roots, check that another
+user of the tree is still labeled as a home and that a moved home is
+not, and add the equivalence to a labeled directory, to one deeper in a
+labeled tree, and the exception to a tree whose homes have no root.
 
-Fixes: f25462b31a5d ("mcstrans: increase context length limit in secolor.conf")
-Reference: ANT-2026-4DYLK3GM
+Reference: ANT-2026-OOOJSY2Y
+Fixes: f92613ac1bae ("libsemanage: canonicalize NSS homes before deriving their parent")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- mcstrans/Makefile                       |   2 +
- mcstrans/src/mcscolor.c                 |  46 ++++--
- mcstrans/tests/.gitignore               |   1 +
- mcstrans/tests/Makefile                 |  16 ++
- mcstrans/tests/test_color_range_error.c | 198 ++++++++++++++++++++++++
- 5 files changed, 252 insertions(+), 11 deletions(-)
- create mode 100644 mcstrans/tests/.gitignore
- create mode 100644 mcstrans/tests/Makefile
- create mode 100644 mcstrans/tests/test_color_range_error.c
+ libsemanage/src/genhomedircon.c               |  76 +++++++++++++
+ .../regression/test_genhomedircon_parent.c    | 101 +++++++++++++-----
+ 2 files changed, 153 insertions(+), 24 deletions(-)
 
-diff --git a/mcstrans/Makefile b/mcstrans/Makefile
-index b20279ab984a..d0dc9426310d 100644
---- a/mcstrans/Makefile
-+++ b/mcstrans/Makefile
-@@ -18,7 +18,9 @@ clean:
- 	$(MAKE) -C src clean
- 	$(MAKE) -C utils clean
- 	$(MAKE) -C man clean
-+	$(MAKE) -C tests clean
- 
- relabel:
- 
- test:
-+	$(MAKE) -C tests test
-diff --git a/mcstrans/src/mcscolor.c b/mcstrans/src/mcscolor.c
-index 0b2dfef1cda8..00fcafe22c25 100644
---- a/mcstrans/src/mcscolor.c
-+++ b/mcstrans/src/mcscolor.c
-@@ -6,6 +6,7 @@
- #include <stdio.h>
- #include <stdio_ext.h>
- #include <ctype.h>
-+#include <errno.h>
- #include <alloca.h>
- #include <fnmatch.h>
- #include <syslog.h>
-@@ -78,6 +79,10 @@ void finish_context_colors(void)
- 	my_context = NULL;
+diff --git a/libsemanage/src/genhomedircon.c b/libsemanage/src/genhomedircon.c
+index c26aaa4fc95e..e330152096ab 100644
+--- a/libsemanage/src/genhomedircon.c
++++ b/libsemanage/src/genhomedircon.c
+@@ -547,6 +547,44 @@ static bool parse_uid_config(const char *file, const char *key, const char *sep,
+ 	return false;
  }
  
-+/*
-+ * Returns 0 if the range of pattern dominates the range of raw, 1 if it
-+ * does not, and -1 if that could not be determined.
-+ */
- static int check_dominance(const char *pattern, const char *raw)
- {
- 	char *ctx;
-@@ -119,8 +124,12 @@ static int check_dominance(const char *pattern, const char *raw)
- 
- 	rc = security_compute_av_raw(ctx, raw, context_class,
- 				     context_contains_perm, &avd);
--	if (rc)
-+	if (rc) {
-+		/* A range that is not valid in the policy matches nothing. */
-+		if (errno == EINVAL)
-+			rc = 1;
- 		goto out;
-+	}
- 
- 	rc = (context_contains_perm & avd.allowed) != context_contains_perm;
- out:
-@@ -130,31 +139,43 @@ out:
- 	return rc;
- }
- 
--static const secolor_t *find_color(int idx, const char *component,
--				   const char *raw)
-+/*
-+ * Sets *color to the first matching entry, or to NULL if there is none.
-+ * Returns -1 if a range entry could not be evaluated: skipping it would
-+ * hand out the color of a later entry that was not meant for this range.
-+ */
-+static int find_color(int idx, const char *component, const char *raw,
-+		      const secolor_t **color)
- {
- 	setab_t *ptr = clist[idx];
-+	int rc;
++/* Find the home root that a substitution rule gives the tree holding
++ * the home directory home: canonicalize the home of a user without a
++ * rule of their own in the same parent directory, as
++ * canonicalize_homedir_list() does, and strip the user name.  Sets
++ * *root to NULL if home_to_root() rejects the result.  Returns 0 on
++ * success, -1 on error. */
++static int tree_home_root(genhomedircon_settings_t *s, const char *home,
++			  char **root)
++{
++	char *parent = NULL, *other = NULL, *canonical = NULL;
 +
-+	*color = NULL;
- 
- 	if (idx == COLOR_RANGE) {
- 		if (!raw) {
--			return NULL;
-+			return 0;
- 		}
- 	} else if (!component) {
--		return NULL;
++	*root = NULL;
++	parent = strdup(home);
++	if (!parent)
++		return -1;
++	semanage_rtrim(parent, '/');
++	if (asprintf(&other, "%s/%s", parent, TEMPLATE_USERNAME) < 0) {
++		free(parent);
++		return -1;
++	}
++	free(parent);
++	if (semanage_path_subs_canonicalize(s->local_subs, s->dist_subs, other,
++					    &canonical) < 0) {
++		free(other);
++		return -1;
++	}
++	if (canonical) {
++		free(other);
++		other = canonical;
++	}
++	if (!home_to_root(other)) {
++		free(other);
 +		return 0;
- 	}
- 
- 	while (ptr) {
- 		if (idx == COLOR_RANGE) {
--			if (check_dominance(ptr->pattern, raw) == 0)
--				return &ptr->color;
-+			rc = check_dominance(ptr->pattern, raw);
-+			if (rc < 0)
-+				return -1;
- 		} else {
--			if (fnmatch(ptr->pattern, component, 0) == 0)
--				return &ptr->color;
-+			rc = fnmatch(ptr->pattern, component, 0);
-+		}
-+		if (rc == 0) {
-+			*color = &ptr->color;
-+			return 0;
- 		}
- 		ptr = ptr->next;
- 	}
- 
--	return NULL;
++	}
++	*root = other;
 +	return 0;
++}
++
+ static int get_home_dirs(genhomedircon_settings_t *s, semanage_list_t **out)
+ {
+ 	semanage_list_t *homedir_list = NULL;
+@@ -693,6 +731,44 @@ static int get_home_dirs(genhomedircon_settings_t *s, semanage_list_t **out)
+ 		/* Substitutions can match the username component of the home. */
+ 		semanage_rtrim(path, '/');
+ 
++		/*
++		 * A rule may rewrite this one home rather than the tree
++		 * holding it, e.g. to make it equivalent to a directory
++		 * the policy labels.  The parent of such a target is no
++		 * home root: making it one would label all of its other
++		 * entries as user homes.  Use the root of the tree that
++		 * the home is in instead, as for its other users, unless
++		 * the rule keeps the home in the directory that the
++		 * passwd entry puts it in (an exception to a rule for the
++		 * whole tree, e.g. /srv -> /canonical with /srv/alice ->
++		 * /srv/special): that directory is a home root anyway
++		 * without the rules.
++		 */
++		{
++			char *root = NULL;
++			size_t plen = strrchr(pwbuf->pw_dir, '/') -
++				      pwbuf->pw_dir;
++			bool own_parent = strlen(path) == plen &&
++					  !strncmp(path, pwbuf->pw_dir, plen);
++
++			/* the passwd directory needs no root from the rules */
++			if (!own_parent) {
++				if (tree_home_root(s, pwbuf->pw_dir, &root) < 0)
++					goto fail;
++				if (!root) {
++					free(path);
++					path = NULL;
++					continue;
++				}
++				if (strcmp(path, root)) {
++					free(path);
++					path = root;
++				} else {
++					free(root);
++				}
++			}
++		}
++
+ 		if (!semanage_list_find(homedir_list, path)) {
+ 			/*
+ 			 * Now check for an existing file context that matches
+diff --git a/libsemanage/tests/regression/test_genhomedircon_parent.c b/libsemanage/tests/regression/test_genhomedircon_parent.c
+index ae94bde1e498..bd365ad3a66c 100644
+--- a/libsemanage/tests/regression/test_genhomedircon_parent.c
++++ b/libsemanage/tests/regression/test_genhomedircon_parent.c
+@@ -135,35 +135,89 @@ static void put(const char *path, const char *text)
+ 	assert(fp && fputs(text, fp) >= 0 && fclose(fp) == 0);
  }
  
- static int add_secolor(int idx, char *pattern, uint32_t fg, uint32_t bg)
-@@ -333,7 +354,10 @@ int raw_color(const char *raw, char **color_str)
- 
- 	/* find colors for which we have a match */
- 	for (i = 0; i < N_COLOR; i++) {
--		items[i] = find_color(i, components[i], raw);
-+		if (find_color(i, components[i], raw, &items[i]) < 0) {
-+			free(result);
-+			goto out;
-+		}
- 		if (items[i])
- 			mask |= (1 << i);
- 	}
-diff --git a/mcstrans/tests/.gitignore b/mcstrans/tests/.gitignore
-new file mode 100644
-index 000000000000..be64e4a972ff
---- /dev/null
-+++ b/mcstrans/tests/.gitignore
-@@ -0,0 +1 @@
-+/test-color-range-error
-diff --git a/mcstrans/tests/Makefile b/mcstrans/tests/Makefile
-new file mode 100644
-index 000000000000..d88daf8cdeaa
---- /dev/null
-+++ b/mcstrans/tests/Makefile
-@@ -0,0 +1,16 @@
-+CFLAGS ?= -Wall -W -Wundef -Wmissing-noreturn -Wmissing-format-attribute
-+override CFLAGS += -I../src -I../../libselinux/include
-+override LDFLAGS += -L../../libselinux/src
-+
-+COMMA := ,
-+COLOR_WRAPS = getcon selinux_colors_path selinux_policy_open string_to_security_class string_to_av_perm security_compute_av_raw
-+
-+.PHONY: test clean
-+test: test-color-range-error
-+	./test-color-range-error
-+
-+test-color-range-error: test_color_range_error.c ../src/mcscolor.c
-+	$(CC) $(CPPFLAGS) $(CFLAGS) -D_GNU_SOURCE $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(COLOR_WRAPS)) -lselinux
-+
-+clean:
-+	rm -f test-color-range-error
-diff --git a/mcstrans/tests/test_color_range_error.c b/mcstrans/tests/test_color_range_error.c
-new file mode 100644
-index 000000000000..9362e46f6264
---- /dev/null
-+++ b/mcstrans/tests/test_color_range_error.c
-@@ -0,0 +1,198 @@
-+#include <assert.h>
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <unistd.h>
-+#include <selinux/selinux.h>
-+
-+#include "mcscolor.h"
-+
-+#define DAEMON_PREFIX "system_u:system_r:setrans_t:"
-+#define CONTEXT_CLASS 1
-+#define CONTAINS_PERM 1
-+/* libselinux formats the query for the kernel into one page */
-+#define QUERY_LIMIT 4096
-+
-+/* raw_color() results: the red rule for all components, and no rule at all */
-+#define RED "#ffffff #ff0000 #ffffff #ff0000 #ffffff #ff0000 #ffffff #ff0000 "
-+#define NONE "#000000 #ffffff #000000 #ffffff #000000 #ffffff #000000 #ffffff "
-+
-+int __wrap_getcon(char **con);
-+const char *__wrap_selinux_colors_path(void);
-+int __wrap_selinux_policy_open(const char *path, int flags);
-+security_class_t __wrap_string_to_security_class(const char *name);
-+access_vector_t __wrap_string_to_av_perm(security_class_t tclass,
-+					 const char *name);
-+int __wrap_security_compute_av_raw(const char *scon, const char *tcon,
-+				   security_class_t tclass,
-+				   access_vector_t requested,
-+				   struct av_decision *avd);
-+
-+static char colors_path[] = "/tmp/mcstrans-secolor-XXXXXX";
-+static unsigned int queries, overflows, invalid;
-+
-+int __wrap_getcon(char **con)
++static bool is_home_file(struct selabel_handle *labels, const char *path)
 +{
-+	*con = strdup(DAEMON_PREFIX "s0-s15:c0.c1023");
-+	return *con ? 0 : -1;
-+}
++	char *context = NULL;
++	bool home_file;
 +
-+const char *__wrap_selinux_colors_path(void)
-+{
-+	return colors_path;
-+}
-+
-+int __wrap_selinux_policy_open(const char *path, int flags)
-+{
-+	return open(path, flags | O_CLOEXEC);
-+}
-+
-+security_class_t __wrap_string_to_security_class(const char *name)
-+{
-+	assert(!strcmp(name, "context"));
-+	return CONTEXT_CLASS;
-+}
-+
-+access_vector_t __wrap_string_to_av_perm(security_class_t tclass,
-+					 const char *name)
-+{
-+	assert(tclass == CONTEXT_CLASS);
-+	assert(!strcmp(name, "contains"));
-+	return CONTAINS_PERM;
-+}
-+
-+/*
-+ * Stands in for the kernel: s99 is not part of the policy, and any other
-+ * range contains every label of its own sensitivity.
-+ */
-+int __wrap_security_compute_av_raw(const char *scon, const char *tcon,
-+				   security_class_t tclass,
-+				   access_vector_t requested,
-+				   struct av_decision *avd)
-+{
-+	size_t prefix = strlen(DAEMON_PREFIX);
-+	int len;
-+
-+	assert(!strncmp(scon, DAEMON_PREFIX, prefix));
-+	assert(!strncmp(tcon, DAEMON_PREFIX, prefix));
-+	assert(tclass == CONTEXT_CLASS);
-+	assert(requested == CONTAINS_PERM);
-+	queries++;
-+
-+	len = snprintf(NULL, 0, "%s %s %hu %x", scon, tcon, tclass, requested);
-+	if (len >= QUERY_LIMIT) {
-+		overflows++;
-+		errno = EOVERFLOW;
-+		return -1;
++	if (selabel_lookup_raw(labels, &context, path, S_IFREG) < 0) {
++		assert(errno == ENOENT);
++		return false;
 +	}
-+	scon += prefix;
-+	tcon += prefix;
-+	if (!strncmp(scon, "s99", 3) || !strncmp(tcon, "s99", 3)) {
-+		invalid++;
-+		errno = EINVAL;
-+		return -1;
-+	}
-+
-+	memset(avd, 0, sizeof(*avd));
-+	if (!strncmp(scon, tcon, strcspn(tcon, ":-")))
-+		avd->allowed = requested;
-+	return 0;
++	home_file = strstr(context, ":ssh_home_t:") != NULL;
++	free(context);
++	return home_file;
 +}
 +
-+/* Returns "<prefix>c0,c2,...,c<last>". */
-+static char *even_categories(const char *prefix, unsigned int last)
++/* Is a file in the home of another user next to home labeled as one? */
++static bool other_user_is_home(struct selabel_handle *labels,
++			       const char *home)
 +{
-+	size_t len, size = strlen(prefix) + (last / 2 + 1) * 6 + 1;
-+	char *str = malloc(size);
-+	const char *sep;
-+	unsigned int i;
++	char key[512];
++	size_t len;
 +
-+	assert(str);
-+	len = snprintf(str, size, "%s", prefix);
-+	for (i = 0; i <= last; i += 2) {
-+		sep = i ? "," : "";
-+		len += snprintf(str + len, size - len, "%sc%u", sep, i);
-+	}
-+	assert(len < size);
-+	return str;
++	snprintf(key, sizeof(key), "%s", home);
++	len = strlen(key);
++	while (len > 1 && key[len - 1] == '/')
++		key[--len] = '\0';
++	*strrchr(key, '/') = '\0';
++	strcat(key, "/bob/ssh_key");
++	return is_home_file(labels, key);
 +}
 +
-+static void write_colors(const char *long_range)
-+{
-+	int fd = mkstemp(colors_path);
-+	FILE *fp;
-+
-+	assert(fd >= 0);
-+	fp = fdopen(fd, "w");
-+	assert(fp);
-+	fprintf(fp, "color white = #ffffff\n");
-+	fprintf(fp, "color green = #00ff00\n");
-+	fprintf(fp, "color red = #ff0000\n");
-+	fprintf(fp, "color blue = #0000ff\n");
-+	fprintf(fp, "range s99 = white green\n");
-+	fprintf(fp, "range %s = white red\n", long_range);
-+	fprintf(fp, "range s5-s5:c0.c1023 = white blue\n");
-+	assert(fclose(fp) == 0);
-+}
-+
-+static void check_color(const char *range, const char *expected)
-+{
-+	char *raw, *color = NULL;
-+	int rc;
-+
-+	rc = asprintf(&raw, "user_u:object_r:user_tmp_t:%s", range);
-+	assert(rc > 0);
-+
-+	queries = overflows = invalid = 0;
-+	rc = raw_color(raw, &color);
-+	if (expected) {
-+		assert(rc == 0);
-+		assert(color);
-+		assert(!strcmp(color, expected));
-+	} else {
-+		assert(rc == -1);
-+		assert(!color);
-+	}
-+	free(color);
-+	free(raw);
-+}
-+
-+int main(void)
-+{
-+	char *long_range = even_categories("s5-s5:", 1022);
-+	char *fits = even_categories("s5:", 398);
-+	char *too_long = even_categories("s5:", 1022);
-+
-+	write_colors(long_range);
-+	assert(init_colors() == 0);
-+
-+	/* The s99 rule is skipped and the first rule that matches is used. */
-+	check_color(fits, RED);
-+	assert(queries == 2 && invalid == 1 && overflows == 0);
-+
-+	/* No rule matches: there is no range color. */
-+	check_color("s3", NONE);
-+	assert(queries == 3 && invalid == 1 && overflows == 0);
-+	check_color("s99", NONE);
-+	assert(queries == 3 && invalid == 3 && overflows == 0);
-+
-+	/*
-+	 * The label is valid, but cannot be checked against the rule with
-+	 * the long range. The color of the next rule must not be returned.
-+	 */
-+	check_color(too_long, NULL);
-+	assert(queries == 2 && invalid == 1 && overflows == 1);
-+
-+	/* The failure is not sticky. */
-+	check_color(fits, RED);
-+
-+	finish_context_colors();
-+	assert(unlink(colors_path) == 0);
-+	free(too_long);
-+	free(fits);
-+	free(long_range);
-+	printf("PASS color range error cases\n");
-+	return 0;
-+}
+ int main(void)
+ {
++	/* per_user: a rule moves this home out of the tree that holds
++	 * it, so the root is that of the tree (as for any other user in
++	 * it) and the home itself gets no home labels.
++	 * own_parent: a rule keeps this home in its passwd directory
++	 * while moving the rest of the tree, so that directory is the
++	 * root, and other users of the tree are not covered by it. */
+ 	const struct {
+ 		const char *home, *local, *dist, *parent;
++		bool per_user, own_parent;
+ 	} scenarios[] = {
+ 		{ "/srv/alice", "",
+-		  "/srv /canonical\n/srv/alice /srv/special\n", "/srv" },
+-		{ "/srv/alice", "", "", "/srv" },
+-		{ "/srv/alice/", "", "/srv /canonical\n", "/canonical" },
+-		{ "/srv/alice", "", "/srv/alice /canonical/alice\n",
+-		  "/canonical" },
+-		{ "/srv/team/alice", "", "/srv/* /canonical\n", "/canonical" },
++		  "/srv /canonical\n/srv/alice /srv/special\n", "/srv", false,
++		  true },
++		/* the same with a tree rule whose homes have no root */
++		{ "/srv/alice", "", "/srv /\n/srv/alice /srv/special\n",
++		  "/srv", false, true },
++		{ "/srv/alice", "", "", "/srv", false, false },
++		{ "/srv/alice/", "", "/srv /canonical\n", "/canonical", false,
++		  false },
++		{ "/srv/alice", "", "/srv/alice /canonical/alice\n", "/srv",
++		  true, false },
++		{ "/srv/team/alice", "", "/srv/* /canonical\n", "/canonical",
++		  false, false },
+ 		{ "/srv/team/alice", "", "/srv/*/alice /canonical/alice\n",
+-		  "/canonical" },
++		  "/srv/team", true, false },
+ 		{ "/srv/alice", "/srv /middle\n", "/middle /canonical\n",
+-		  "/canonical" },
++		  "/canonical", false, false },
+ 		{ "/srv/alice", "/srv /middle\n",
+-		  "/middle/alice /canonical/alice\n", "/canonical" },
++		  "/middle/alice /canonical/alice\n", "/middle", true, false },
++		{ "/srv/alice", "",
++		  "/srv /canonical\n/srv/alice /special/alice\n", "/canonical",
++		  true, false },
+ 		{ "/srv/alice", "",
+-		  "/srv /canonical\n/srv/alice /special/alice\n", "/special" },
++		  "/srv/alice /srv/special\n/srv /canonical\n", "/canonical",
++		  false, false },
+ 		{ "/srv/alice", "",
+-		  "/srv/alice /srv/special\n/srv /canonical\n", "/canonical" },
+-		{ "/srv/alice", "", "/srv/alice /\n", NULL },
+-		{ "/srv/alice", "", "/srv/alice /alice\n", NULL },
+-		{ "/srv/alice", "", "/srv/alice relative\n", NULL },
+-		{ "/srv/alice", "", "/srv/alice /alice/\n", NULL },
+-		{ "/srv/alice", "", "/srv/alice //\n", NULL },
+-		{ "/", "", "", NULL },
+-		{ "/alice", "", "", NULL },
++		  "/srv /canonical\n/srv/alice /canonical/other\n",
++		  "/canonical", false, false },
++		/* a home made equivalent to a directory the policy labels,
++		 * or to one deeper in a labeled tree */
++		{ "/srv/alice", "", "/srv/alice /opt/acme/www\n", "/srv", true,
++		  false },
++		{ "/srv/alice", "", "/srv/alice /opt/acme/www/sites/a\n", "/srv",
++		  true, false },
++		{ "/srv/alice", "", "/srv/alice /\n", NULL, false, false },
++		{ "/srv/alice", "", "/srv/alice /alice\n", NULL, false, false },
++		{ "/srv/alice", "", "/srv/alice relative\n", NULL, false, false },
++		{ "/srv/alice", "", "/srv/alice /alice/\n", NULL, false, false },
++		{ "/srv/alice", "", "/srv/alice //\n", NULL, false, false },
++		{ "/", "", "", NULL, false, false },
++		{ "/alice", "", "", NULL, false, false },
+ 	};
+ 	semanage_handle_t sh = { 0 };
+ 	sh.sepolh = sepol_handle_create();
+@@ -255,12 +309,11 @@ int main(void)
+ 					assert(labels);
+ 					snprintf(key, sizeof(key), "%s/ssh_key",
+ 						 home);
+-					char *context = NULL;
+-					assert(selabel_lookup_raw(
+-						       labels, &context, key,
+-						       S_IFREG) == 0);
+-					assert(strstr(context, ":ssh_home_t:"));
+-					free(context);
++					assert(is_home_file(labels, key) ==
++					       !scenarios[i].per_user);
++					if (!scenarios[i].own_parent)
++						assert(other_user_is_home(
++							labels, home));
+ 					selabel_close(labels);
+ 					assert(unlink(fc) == 0);
+ 				}
 -- 
 2.56.1
 
