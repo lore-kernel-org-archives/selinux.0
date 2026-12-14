@@ -1,80 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797275872;
-	b=Era1N1FsSMyt6Xls1HQ0DrNA5fIrPDv9O+otyD2arDhRnLbbLrKR2klGgnP8QJtUDOZz
-	 hdO51BBYiDN5Qp6pxI2v46g0QA48uDilPs6BSvi4GXK77qLQ+DKUfoxVmd/DrRRhGcomN
-	 QHptnQFLtjlE2pQZoHDQcil1KqPkmSgpOChs4rPk3vTsb9zLNmMkqy3HeuT+Azle3SWAN
-	 w2+/KldgWESq+/qG6IfChqNWdfaeDNo98dbhCAYLo+DVo4KnyrdHRVeh0fXmBhsSPBzM5
-	 0EpGARxP8+IeP9fRkEr7qFvArfDSHFv7QLXeTdK5z51wc/ffnw0LXzPohTEVnMuqasw==
+	b=lYhBAIXX8qRTt8doEjnBSoumkwNKzAZwlK227Ks9H3Wq28KsiRFW3JOOce8ZfLJRxaI7
+	 A30DSV7P9TGjQpD4p4LDgA/tne6AaJJMhSlQZ8YlBWu+JY3rR5A/o9SXAJjMuzM/VaK+f
+	 UmQrBcKBOr/buaJaZwVwf3IVMVCwEEi9zLga5Z/imHaHxzqfCNpSLICOdh4/+Z6CMeCSD
+	 hX4HDT1NnvAzrd6Cx36qeMEFP8JNPXTZcy1bMol7nkQTPdScYIe9X7HQrLHKxyT7msUOy
+	 4fRHsBu4oSannL3rZMeSx8hw2HH1cvK9g+/i+iU/kgKu4GqjBxqQHiCbtT4xn8i3z6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797275872;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=LCNN3xgpeRCectpsWGiy84dTfo7qcqmrzhju6gWwaUU=;
-	b=lf2Nt/kgLB6cYr9EUeQZobs0RLrQ9vPSprYP/Le+keDa59HvA3byCgAXHfWZ9TgzXWoQ
-	 WVcx6fERmKDMYuJ2lHcR99xsSSom8SOOjhqqdmYIZyijo4lEFSWYwvzMm/Ccru9nAzDdX
-	 h5zpFhYtZYqQ67Ksz9/cXqqb3zo+sJjibS9AOzQoOVc+zXj5L8ORxyrGiCiw3JdacUOay
-	 +/iBmwsrohYOxq5A6yerIVVKzlBCBcvuXpsIBa+Hq4HfK2UVhmdbUEKCyoKNUwhvIbhuM
-	 GKr+gud39eT0CzpNwfoCCYrPpMM2rXTZngweJRd24WRyXSsD/SVFXxscRgif/aIL3og==
+	bh=3/kYLfG6q6lmTYdHjtJFiPNaR9DFHRwmSPOymsNBj88=;
+	b=Uztei/FBUnl/1toOKLAVeZOoHvPsj2rTEEmdTVXGA9wiDJJ2Jrf9t7TGgzBsH7zb27tI
+	 vyUiO9Ts4Ft2ILwqDwcI1+xriTmNMc6Cqm7evgA9QyuLu5VnfOcgFRearTlvmThxBnHGE
+	 rECIDiW7a53MJL1t+WbEAUJiaT2J6MVXpUSFR58denxsa5R7uje/5d8Hs1iDeTE2RbnGj
+	 2KhTe1rv3btUMv5owY7H7mdX1jFs6nw/48H9qcbG4ajP93yyzBq2PjI2Of1bQfNHlRjHR
+	 cAfOQjqxDQQvR5UMfvlb5mRsBPMzCQn/Riy9tOgGGvlxKV+sK82cYVfwbP8UijapEWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R5MDA8wH;
-	arc=none smtp.remote-ip=209.85.160.176
-Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rjw1Hdf7;
+	arc=none smtp.remote-ip=209.85.160.174
+Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22133606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51CA4606A31F
 	for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 19:17:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22133606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51CA4606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R5MDA8wH
-Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-5602618c178so11053581cf.1
-        for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 11:17:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rjw1Hdf7
+Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-53664b4860bso43142141cf.1
+        for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 11:17:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797275871; x=1797880671; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LCNN3xgpeRCectpsWGiy84dTfo7qcqmrzhju6gWwaUU=;
-        b=R5MDA8wHX0+Ow9UPAvhL8C0f5MRQ8Eyt9yi8eRzbFtA8oXWPeZpTu0ZIn2H4THlL+r
-         6wJD7+R1XtzMxbBJc3fRQYBwI3dO/BeF9QYFiNuBJEiUUbn/DcLMqrUK0OLChUjWPavM
-         aNR6WEjQV4soJze1fQqhYyffsRLnWEBiDmNKuJZiDjaQw4Dla7lySPj7wmXJO6jlJ7GE
-         qGIrgx2S8xJMdAjRv+xeFUjzPiSp1ZQ0KQugOT6x5/C7eMOth6l+rJfEzaUUl0EZp2GL
-         mjXJHcIqFgazLg+5IaR3A3vk2Pb67cVUUwgoNG0Q+P1yqSlZH5Pr2uLATZqym48eWk7R
-         qQNw==
+        bh=3/kYLfG6q6lmTYdHjtJFiPNaR9DFHRwmSPOymsNBj88=;
+        b=rjw1Hdf7SWFNAODMNBhQJY63hAig/c6B2vUyd/0xvp67p0rSw1QlB46eM8ohf9JqX2
+         DFs6a8cqikdBDOC0OzWjeJusf1EmefLWfiGT5Aj+4bwAu0gZZwBLhp0bIC7nQiPZKxDE
+         SN/tnMCauwfOBbDcAaF85emqIPK1NocHdsQQRwqXOkI7oTU9gVFF3I2TVSa2juptoLeT
+         oyZLv+DPCTPik4/Iwzj+PvBKPrj0n1us7CqOgmBBuJQxnxfMsVS6JlDgIIpvcs51fiML
+         Lo4FMOfGpPbB9toKyo0YEq7Nl04M7Qitn+HPN5uIwbhjXeWsXQiyHICi6+8rfLdO07ky
+         4+Dw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797275871; x=1797880671;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LCNN3xgpeRCectpsWGiy84dTfo7qcqmrzhju6gWwaUU=;
-        b=qVW2xYLIqCRjbpSDFhqOVaBTvqhTO7Tbj3mSYtXt7PYW1caTkYzmeTqOWtOUun8EiP
-         5DE11shb07QnfLFWsUX4rKx0X7qsuCVafw9XKMxj5ugg8kNC6bESTeThyF420Hv3Smw7
-         0AQkpdAtDjOhKFB7YrbYqUHbdsdak6GTqB3R1Jgri9IOf+ETmTmj0djf4h6tlA9bHqdS
-         WgScNgFO45XcYzxAQEnvxmVPDIS/v17g+YbZKBNg52GzMwoMdZTFCYSp5NW1XqlhnPUd
-         AkCEfpF59iYzh4verryyiCPKkhRiF2hgtiMS7VWWQYYC/rFtqzACdwXV0uIhbJapI5NO
-         CHBg==
-X-Gm-Message-State: APuU4Z83sxMeDgZGQ/e1kzDQRTpNYy7Xgg2OKWyBCkJvwpZQUp847Msv
-	t+jO71WvoPwd8PWwnpXroFeemvQfRLKSwNrCdQyaltAl8ggQvXl7xvmSloO7GdBT
-X-Gm-Gg: AZFdTZflWmCib+81KYAFTSM0j9JjmfIQYkhPkY0/2HMx3kwRAoiGJGYWAKSP4Oy8wKI
-	nSrsQHpj7QRJxS1PNi+5Ldc0eQK6SJO0AkPd2AO46PRQjroCQsFcE6iEwiTpB2ugttYUgK5CRJ8
-	LUq2ZLLVC4VAJj6qiGTjXarbLmnMfG77fkMaqC6gxvJ4ljlWseIJqtVtrRUz5G8rbP4gFbR6N9V
-	G36IbFVfCHfvD2OdFo4AphdtFsdqmUyocW3GQovBvfOPNihPts9lDatLAxs254tzC2iIBDVueD+
-	WG+kqMFAmO+7Nd22zQZHaGx7gxSdA0nRmo7pyrlW/2fwZREVZzAttTUrwSpATff9Ks8wUCOPBpV
-	asBZDFpEIc9ffFSLEg5IdkfP9IfNhq3u1gy7QWtjE2QIMxThoOKYhHHBCJJy2vXCv/auXlHO0nK
-	1yvJbKr6B9/4R+kNRpupKrzHu3dxpvlkOGo96QllqRLAADSbw3GH/hk/AYoqg9/S1MQkxhfsEtV
-	1o4BYdWrjVDlIxPQMHo/ZNgPSoFqUkzJcwVrvZ+6jvRkeVSd0lGlHcOsWRVkMiP19jwiSz4UVN6
-	a+zWKMu2bJ/HlMdBdLVZbSbcp4D6mp7agYO//yefOen1tY3pA4Vt8S4sTFJEKdvWdrMHWChfKD/
-	sc6h1QO2M8RiScTBKedKEulEY7OUccaVMr3euc/AMHR0EpWviwCEIvlFrLcwLsyHmYFAQmSAlja
-	85HRvfOei++T1ctrNO1PmHXebKVaAlZwM55b9IZIC9ZdB1Rjo0Rvx5GtQyCFeDGkeT6HUP
-X-Received: by 2002:a05:622a:a20d:b0:560:2a64:ee87 with SMTP id d75a77b69052e-5602a64f045mr23706271cf.52.1797275870611;
-        Mon, 14 Dec 2026 11:17:50 -0800 (PST)
+        bh=3/kYLfG6q6lmTYdHjtJFiPNaR9DFHRwmSPOymsNBj88=;
+        b=aiVw5F+99YHrbj5tW+XGviv93FhOUwSbJnbYue/S1IjFW4qsmOR6mdDwu2/G57AfFe
+         oiHlrdYFD8o9sp/Toc9ALiRS6AsSmUylzJuMQB9+kZRIb5wDzwAJpSLe7k7maLzoG8kv
+         U7EbQxkYMucFYG/weao3IaZGjAnY0onqVvMBNiU/pub9rG9YifnIKQOJ1bddFUSRZ0AY
+         cGA5zAHNNOiA6fFIDb8969sTH0KgBtnXAgt5d/fSf0HAtDdMtO3dro4Hv6g5MbnZj3mc
+         T822XzBbL9Pd+0ZGJGrmO1Yw9WXOCgIJViyWyRlMAhCBhA9uDtXeUolzw7NVyweDetZH
+         8Vpg==
+X-Gm-Message-State: APuU4Z+hPjxiDi5XB1uXnHfwl4/lj0jiQecN4iqLr5K3/6dMj64SMRWe
+	WPusJh/0c+kT0Bl8EI5HTp9XR3d9hoynwD5LZIbkPoII8DgC3PrFJnlHNl8leGjH
+X-Gm-Gg: AZFdTZde6vUqcA0Np30dj+8BeVT4XbhbZ9QHtq8X6h+u1350PXTJRPogxQuOt1nnxZd
+	Oc1CAgmvjKmiu2t9M07EviTIR/IDACbc0XziB5PtqGJVq8RyJfWtNj2U11AHq76KnTp44F41Mzu
+	ZkqBRT7Yu4s3wIjiPG5FCZDNdRTQF6HG/hT0stDhS9uZCCMIfHM3st87//4Cx1x8hC98Ze/yauf
+	UvyDkA6Jro1gknWRRDXczLEVyu3rcX1aL7/3DOgRow20qQ0pDTuh6gzQV7XEmcgEHmQpj2evFmL
+	5nfmqm8CbI9I46S0TZIII7Xc0ecmmNKke3VsppZF1EaAzlXnw6vZEqc8qWeRhsHz7EuH3JlLOeD
+	PkTU/LUVBWihox9JPq8CxX556txgr25rZuddzxmj3huinhnL2Pln2BdopXp565TVS+oxCIjgc6d
+	nynDYALgdaWMJRJV3IkLHYN3Ltt+Cli+VIUiU3zbz/ZdMCTOwY68RuEAl47ZJLc2+8stQ+CERoq
+	vR7X2TLsEQe+qo0hnpn2iHya/0SVtn/zZJzIYTBRPSMzFiv09odhCH2O1NlEGw5Y3WFPjYf+yaD
+	7R39jyAl8fZ/gFab5D5dqL5ptou3B+GEREsCxtfj+9saq8jKWftbtgzai6SmOua3tMONXivv/9V
+	OVQK9vcQElPWoXwBsvp9KfNXd4FvdEt3tktfUKjO918rAtWZCya/b1I6QmyyNyt6kWxd8uBTrHk
+	IhwFvKcKEMk2TezkwyEcCSX1tUtNlQ/4BEf9cd4usAAU9Geda5p7Vcow0Mzfy9UVfHiE6i
+X-Received: by 2002:a05:622a:4fc9:b0:536:35e1:b5 with SMTP id d75a77b69052e-55eab4d1f44mr115515411cf.1.1797275871236;
+        Mon, 14 Dec 2026 11:17:51 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id d75a77b69052e-55f2fd49a91sm47384401cf.13.2026.12.14.11.17.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
@@ -82,9 +82,9 @@ Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [RFC PATCH 22/33] libsepol: check the other targets of a neverallow rule that uses self
-Date: Mon, 14 Dec 2026 14:16:50 -0500
-Message-ID: <20261214191702.217800-22-stephen.smalley.work@gmail.com>
+Subject: [RFC PATCH 23/33] checkpolicy: add the type after -self to a neverallow target set
+Date: Mon, 14 Dec 2026 14:16:51 -0500
+Message-ID: <20261214191702.217800-23-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261214191702.217800-1-stephen.smalley.work@gmail.com>
 References: <20261214191702.217800-1-stephen.smalley.work@gmail.com>
@@ -99,294 +99,143 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-For "neverallow S { T self } ...", check_assertion_avtab_match() treats
-both T and self as targets, but report_assertion_avtab_matches() and
-check_assertion_extended_permissions(), which enumerate the matching
-pairs of source and target types, skip every pair of different types
-once the rule uses self. A rule that violates the neverallow through T
-is therefore not reported, and check_assertions() succeeds. This is the
-case that commit 9e81e611c771 ("libsepol: Fix neverallow checking to
-also check the other types when self is included in a target type
-set.") fixed in 2016, broken again by commit fb3a383f4269 when it made
-self cover identical types only for "neverallow ATTR self".
+set_types() clears its add flag on "-" and sets it again after the type
+that follows, so a minus applies to one member of a set. But
+define_te_avtab_helper() and define_te_avtab_xperms_helper() consume
+"self" themselves and leave the flag cleared, so the type written after
+-self is subtracted as well: "{ lib_t -self key_t }" becomes
+"{ lib_t -key_t -self }", the neverallow rule does not cover key_t,
+and "{ -self T }" covers every type except T.
 
-Skip a pair of different types only if its target is not one of the
-rule's other targets, so that self still only covers identical types.
-The same test is used for neverallowxperm rules. CIL builds rules with
-self and other targets as separate rules, so it is not affected.
+Set the flag again where the two loops consume self. The other loops
+that handle self reject -self.
 
-Policies that were wrongly accepted are now rejected.
+Policies that write a type after -self now get the neverallow rule they
+wrote, so violations that were accepted are reported.
 
-Add test cases with types, attributes and extended permissions, and
-cases that must not be reported, to the neverallow suite.
+Add test_neverallow_notself.sh, which compiles neverallow and
+neverallowxperm rules with -self in every position, to "make -C
+checkpolicy test".
 
-Reference: ANT-2026-EI6A8D4H
-Fixes: fb3a383f4269 ("libsepol: The src and tgt must be the same if neverallow uses self")
+Reference: ANT-2026-VYIPN3C4
+Fixes: 6f7b0ee6c4ab ("checkpolicy: add not-self neverallow support")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsepol/src/assertion.c                      |  12 +-
- .../test-neverallow/policy_self_tgts.conf     | 145 ++++++++++++++++++
- libsepol/tests/test-neverallow.c              |  58 +++++++
- 3 files changed, 213 insertions(+), 2 deletions(-)
- create mode 100644 libsepol/tests/policies/test-neverallow/policy_self_tgts.conf
+ checkpolicy/Makefile                         |  1 +
+ checkpolicy/policy_define.c                  |  2 +
+ checkpolicy/tests/test_neverallow_notself.sh | 71 ++++++++++++++++++++
+ 3 files changed, 74 insertions(+)
+ create mode 100644 checkpolicy/tests/test_neverallow_notself.sh
 
-diff --git a/libsepol/src/assertion.c b/libsepol/src/assertion.c
-index 94172e5a1e72..e5c0ba21ddc6 100644
---- a/libsepol/src/assertion.c
-+++ b/libsepol/src/assertion.c
-@@ -476,7 +476,11 @@ static int report_assertion_avtab_matches(avtab_key_t *k, avtab_datum_t *d,
+diff --git a/checkpolicy/Makefile b/checkpolicy/Makefile
+index dce23de8f6e3..5d8a34b41aac 100644
+--- a/checkpolicy/Makefile
++++ b/checkpolicy/Makefile
+@@ -60,6 +60,7 @@ test: checkpolicy checkmodule tests/test-type-enabled
+ 	sh ./tests/test_typealias_optional.sh
+ 	sh ./tests/test_require_alias.sh
+ 	sh ./tests/test_negative_typeset.sh
++	sh ./tests/test_neverallow_notself.sh
  
- 		ebitmap_for_each_positive_bit(&src_matches, snode, i) {
- 			ebitmap_for_each_positive_bit(&tgt_matches, tnode, j) {
--				if (is_narule_self && i != j)
-+				/* self only covers identical types, any other
-+				 * pair must be matched by the rule's tgts
-+				 */
-+				if (is_narule_self && i != j &&
-+				    !ebitmap_get_bit(&narule->ttypes.types, j))
- 					continue;
- 				if (is_narule_notself && i == j)
- 					continue;
-@@ -751,7 +755,11 @@ static int check_assertion_extended_permissions(const avrule_t *narule,
- 
- 	ebitmap_for_each_positive_bit(&src_matches, snode, i) {
- 		ebitmap_for_each_positive_bit(&tgt_matches, tnode, j) {
--			if (is_narule_self && i != j)
-+			/* self only covers identical types, any other
-+			 * pair must be matched by the rule's tgts
-+			 */
-+			if (is_narule_self && i != j &&
-+			    !ebitmap_get_bit(&narule->ttypes.types, j))
- 				continue;
- 			if (is_narule_notself && i == j)
- 				continue;
-diff --git a/libsepol/tests/policies/test-neverallow/policy_self_tgts.conf b/libsepol/tests/policies/test-neverallow/policy_self_tgts.conf
+ tests/test-type-enabled: tests/test_type_enabled.c $(LIBSEPOLA)
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) -o $@ $^ $(LDFLAGS) $(LDLIBS_LIBSEPOLA)
+diff --git a/checkpolicy/policy_define.c b/checkpolicy/policy_define.c
+index 5a1990aaadf1..4084eeeed8ba 100644
+--- a/checkpolicy/policy_define.c
++++ b/checkpolicy/policy_define.c
+@@ -2277,6 +2277,7 @@ static int define_te_avtab_xperms_helper(int which, avrule_t **rule)
+ 				yyerror("self and -self are mutual exclusive");
+ 				goto out;
+ 			}
++			add = 1;
+ 			continue;
+ 		}
+ 		if (set_types(&avrule->ttypes, id, &add,
+@@ -2912,6 +2913,7 @@ static int define_te_avtab_helper(int which, avrule_t **rule)
+ 				ret = -1;
+ 				goto out;
+ 			}
++			add = 1;
+ 			continue;
+ 		}
+ 		if (set_types(&avrule->ttypes, id, &add,
+diff --git a/checkpolicy/tests/test_neverallow_notself.sh b/checkpolicy/tests/test_neverallow_notself.sh
 new file mode 100644
-index 000000000000..671814eff324
+index 000000000000..44df5aae1ea0
 --- /dev/null
-+++ b/libsepol/tests/policies/test-neverallow/policy_self_tgts.conf
-@@ -0,0 +1,145 @@
-+class process
-+class blk_file
-+class chr_file
-+class dir
-+class fifo_file
-+class file
-+class lnk_file
-+class sock_file
++++ b/checkpolicy/tests/test_neverallow_notself.sh
+@@ -0,0 +1,71 @@
++#!/bin/sh
++set -eu
 +
-+sid kernel
-+sid security
-+sid unlabeled
-+sid file
-+sid port
-+sid netif
-+sid netmsg
-+sid node
-+sid devnull
++BASEDIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
++CHECKPOLICY=${CHECKPOLICY:-"${BASEDIR}/../checkpolicy"}
++OUTDIR=$(mktemp -d "${TMPDIR:-/tmp}/neverallow-notself.XXXXXX")
++trap 'rm -rf "$OUTDIR"' EXIT HUP INT TERM
 +
-+class process { dyntransition transition }
-+class file { getattr ioctl open read write }
++count=0
 +
-+ifdef(`enable_mls',`
-+sensitivity s0;
-+dominance { s0 }
-+category c0; category c1; category c2; category c3;
-+category c4; category c5; category c6; category c7;
-+category c8; category c9; category c10; category c11;
-+category c12; category c13; category c14; category c15;
-+category c16; category c17; category c18; category c19;
-+category c20; category c21; category c22; category c23;
-+
-+level s0:c0.c23;
-+
-+mlsconstrain file { write } ( h1 dom h2 );
-+')
-+
-+
-+########################################
-+#
-+# Test start
-+#
-+########################################
-+
-+
-+## Test 1 (self and type)
-+
-+type test1_1_t;
-+type test1_2_t;
-+allow      test1_1_t test1_2_t          : file read;
-+neverallow test1_1_t { self test1_2_t } : file read;
-+
-+
-+## Test 2 (self and type, only self granted)
-+
-+type test2_1_t;
-+type test2_2_t;
-+allow      test2_1_t self               : file read;
-+neverallow test2_1_t { self test2_2_t } : file read;
-+
-+
-+## Test 3 (self and type, neither granted)
-+
-+type test3_1_t;
-+type test3_2_t;
-+type test3_3_t;
-+allow      test3_1_t test3_3_t          : file read;
-+allow      test3_2_t test3_1_t          : file read;
-+neverallow test3_1_t { self test3_2_t } : file read;  # nofail
-+
-+
-+## Test 4 (self and type, source attribute)
-+
-+attribute test4_a;
-+type test4_1_t, test4_a;
-+type test4_2_t, test4_a;
-+type test4_3_t;
-+allow      test4_a { test4_a test4_3_t } : file read;
-+neverallow test4_a { self test4_3_t }    : file read;
-+
-+
-+## Test 5 (self and attribute)
-+
-+attribute test5_a;
-+type test5_1_t;
-+type test5_2_t, test5_a;
-+type test5_3_t, test5_a;
-+type test5_4_t;
-+allow      test5_1_t { test5_1_t test5_2_t test5_3_t test5_4_t } : file read;
-+neverallow test5_1_t { self test5_a }                            : file read;
-+
-+
-+## Test 6 (extended permissions - self and type)
-+
-+type test6_1_t;
-+type test6_2_t;
-+allow           test6_1_t test6_2_t          : file ioctl;
-+allowxperm      test6_1_t test6_2_t          : file ioctl 0x1111;
-+neverallowxperm test6_1_t { self test6_2_t } : file ioctl 0x1111;
-+
-+
-+## Test 7 (extended permissions - self and type, other xperm granted)
-+
-+type test7_1_t;
-+type test7_2_t;
-+type test7_3_t;
-+allow           test7_1_t { test7_2_t test7_3_t } : file ioctl;
-+allowxperm      test7_1_t test7_2_t               : file ioctl 0x2222;
-+allowxperm      test7_1_t test7_3_t               : file ioctl 0x1111;
-+neverallowxperm test7_1_t { self test7_2_t }      : file ioctl 0x1111;  # nofail
-+
-+
-+## Test 8 (extended permissions - self and type, source attribute)
-+
-+attribute test8_a;
-+type test8_1_t, test8_a;
-+type test8_2_t, test8_a;
-+type test8_3_t;
-+allow           test8_a { test8_a test8_3_t } : file ioctl;
-+allowxperm      test8_a { test8_a test8_3_t } : file ioctl 0x1111;
-+neverallowxperm test8_a { self test8_3_t }    : file ioctl 0x1111;
-+
-+
-+########################################
-+#
-+# Test End
-+#
-+########################################
-+
-+
-+type sys_isid;
-+role sys_role;
-+role sys_role types sys_isid;
-+gen_user(sys_user,, sys_role, s0, s0 - s0:c0.c23)
-+sid kernel gen_context(sys_user:sys_role:sys_isid, s0)
-+sid security gen_context(sys_user:sys_role:sys_isid, s0)
-+sid unlabeled gen_context(sys_user:sys_role:sys_isid, s0)
-+sid file gen_context(sys_user:sys_role:sys_isid, s0)
-+sid port gen_context(sys_user:sys_role:sys_isid, s0)
-+sid netif gen_context(sys_user:sys_role:sys_isid, s0)
-+sid netmsg gen_context(sys_user:sys_role:sys_isid, s0)
-+sid node gen_context(sys_user:sys_role:sys_isid, s0)
-+sid devnull gen_context(sys_user:sys_role:sys_isid, s0)
-+fs_use_trans devpts gen_context(sys_user:sys_role:sys_isid, s0);
-+fs_use_trans devtmpfs gen_context(sys_user:sys_role:sys_isid, s0);
-diff --git a/libsepol/tests/test-neverallow.c b/libsepol/tests/test-neverallow.c
-index 24a9dc238f9c..38fb4d2bcbbb 100644
---- a/libsepol/tests/test-neverallow.c
-+++ b/libsepol/tests/test-neverallow.c
-@@ -159,6 +159,58 @@ static void test_neverallow_basic(void)
- 	policydb_destroy(&base_expanded);
- }
- 
-+static void test_neverallow_self_tgts(void)
-+{
-+	policydb_t basemod, base_expanded;
-+	sepol_handle_t *handle;
-+	static const char *const expected_messages[] = {
-+		"14 neverallow failures occurred",
-+		"neverallow on line 54 of policies/test-neverallow/policy_self_tgts.conf.std (or line 54 of policies/test-neverallow/policy_self_tgts.conf.std) violated by allow test1_1_t test1_2_t:file { read };",
-+		"neverallow on line 62 of policies/test-neverallow/policy_self_tgts.conf.std (or line 62 of policies/test-neverallow/policy_self_tgts.conf.std) violated by allow test2_1_t test2_1_t:file { read };",
-+		"neverallow on line 82 of policies/test-neverallow/policy_self_tgts.conf.std (or line 82 of policies/test-neverallow/policy_self_tgts.conf.std) violated by allow test4_1_t test4_1_t:file { read };",
-+		"neverallow on line 82 of policies/test-neverallow/policy_self_tgts.conf.std (or line 82 of policies/test-neverallow/policy_self_tgts.conf.std) violated by allow test4_2_t test4_2_t:file { read };",
-+		"neverallow on line 82 of policies/test-neverallow/policy_self_tgts.conf.std (or line 82 of policies/test-neverallow/policy_self_tgts.conf.std) violated by allow test4_1_t test4_3_t:file { read };",
-+		"neverallow on line 82 of policies/test-neverallow/policy_self_tgts.conf.std (or line 82 of policies/test-neverallow/policy_self_tgts.conf.std) violated by allow test4_2_t test4_3_t:file { read };",
-+		"neverallow on line 93 of policies/test-neverallow/policy_self_tgts.conf.std (or line 93 of policies/test-neverallow/policy_self_tgts.conf.std) violated by allow test5_1_t test5_2_t:file { read };",
-+		"neverallow on line 93 of policies/test-neverallow/policy_self_tgts.conf.std (or line 93 of policies/test-neverallow/policy_self_tgts.conf.std) violated by allow test5_1_t test5_3_t:file { read };",
-+		"neverallow on line 93 of policies/test-neverallow/policy_self_tgts.conf.std (or line 93 of policies/test-neverallow/policy_self_tgts.conf.std) violated by allow test5_1_t test5_1_t:file { read };",
-+		"neverallowxperm on line 102 of policies/test-neverallow/policy_self_tgts.conf.std (or line 102 of policies/test-neverallow/policy_self_tgts.conf.std) violated by\n  allowxperm test6_1_t test6_2_t:file ioctl { 0x1111 };",
-+		"neverallowxperm on line 124 of policies/test-neverallow/policy_self_tgts.conf.std (or line 124 of policies/test-neverallow/policy_self_tgts.conf.std) violated by\n  allowxperm test8_a test8_3_t:file ioctl { 0x1111 };",
-+		"neverallowxperm on line 124 of policies/test-neverallow/policy_self_tgts.conf.std (or line 124 of policies/test-neverallow/policy_self_tgts.conf.std) violated by\n  allowxperm test8_a test8_3_t:file ioctl { 0x1111 };",
-+		"neverallowxperm on line 124 of policies/test-neverallow/policy_self_tgts.conf.std (or line 124 of policies/test-neverallow/policy_self_tgts.conf.std) violated by\n  allowxperm test8_a test8_a:file ioctl { 0x1111 };",
-+		"neverallowxperm on line 124 of policies/test-neverallow/policy_self_tgts.conf.std (or line 124 of policies/test-neverallow/policy_self_tgts.conf.std) violated by\n  allowxperm test8_a test8_a:file ioctl { 0x1111 };",
-+	};
-+
-+	if (policydb_init(&base_expanded))
-+		CU_FAIL_FATAL("Failed to initialize policy");
-+
-+	if (test_load_policy(&basemod, POLICY_BASE, mls, "test-neverallow",
-+			     "policy_self_tgts.conf"))
-+		CU_FAIL_FATAL("Failed to load policy");
-+
-+	if (link_modules(NULL, &basemod, NULL, 0, 0))
-+		CU_FAIL_FATAL("Failed to link base module");
-+
-+	if (expand_module(NULL, &basemod, &base_expanded, 0, 0))
-+		CU_FAIL_FATAL("Failed to expand policy");
-+
-+	if ((handle = sepol_handle_create()) == NULL)
-+		CU_FAIL_FATAL("Failed to initialize handle");
-+
-+	sepol_msg_set_callback(handle, msg_handler, NULL);
-+
-+	if (check_assertions(handle, &base_expanded,
-+			     base_expanded.global->branch_list->avrules) != -1)
-+		CU_FAIL("Assertions did not trigger");
-+
-+	messages_check(ARRAY_SIZE(expected_messages), expected_messages);
-+
-+	sepol_handle_destroy(handle);
-+	messages_clean();
-+	policydb_destroy(&basemod);
-+	policydb_destroy(&base_expanded);
++# compile KEYWORD ALLOWED_TARGET NEVERALLOW_TARGETS
++# Compile a policy that allows app_t ioctl on ALLOWED_TARGET files and
++# forbids it on NEVERALLOW_TARGETS; return the exit status of checkpolicy.
++compile() {
++    case $1 in
++        neverallow) xperms='' ;;
++        neverallowxperm) xperms=' 0x1234' ;;
++    esac
++    printf '%s\n' 'class file' 'sid kernel' 'class file { ioctl }' \
++        'type app_t;' 'type lib_t;' 'type key_t;' \
++        "allow app_t $2:file ioctl;" \
++        "allowxperm app_t $2:file ioctl 0x1234;" \
++        "$1 app_t $3:file ioctl$xperms;" \
++        'role test_r;' 'role test_r types { app_t lib_t key_t };' \
++        'user system_u roles test_r;' 'sid kernel system_u:test_r:app_t' \
++        > "$OUTDIR/policy.conf"
++    rc=0
++    "$CHECKPOLICY" -o "$OUTDIR/policy.bin" "$OUTDIR/policy.conf" \
++        2> "$OUTDIR/stderr" || rc=$?
++    count=$((count + 1))
++    return "$rc"
 +}
 +
- static void test_neverallow_minus_self(void)
- {
- 	policydb_t basemod, base_expanded;
-@@ -371,6 +423,12 @@ int neverallow_add_tests(CU_pSuite suite)
- 		return CU_get_error();
- 	}
- 
-+	if (NULL == CU_add_test(suite, "neverallow_self_tgts",
-+				test_neverallow_self_tgts)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
++for keyword in neverallow neverallowxperm; do
++    # A type of the target set is covered wherever -self is written.
++    for targets in \
++        '{ lib_t key_t -self }' \
++        '{ lib_t -self key_t }' \
++        '{ -self lib_t key_t }' \
++        '{ { lib_t -self } key_t }' \
++        '{ -self key_t }'; do
++        if compile "$keyword" key_t "$targets"; then
++            echo "FAIL: $keyword app_t $targets accepts access to key_t" >&2
++            exit 1
++        fi
++        if ! grep -q 'violated by' "$OUTDIR/stderr" ||
++           ! grep -q 'app_t key_t:file' "$OUTDIR/stderr"; then
++            echo "FAIL: $keyword app_t $targets: unexpected error" >&2
++            cat "$OUTDIR/stderr" >&2
++            exit 1
++        fi
++    done
 +
- 	if (NULL == CU_add_test(suite, "neverallow_not_self",
- 				test_neverallow_not_self)) {
- 		CU_cleanup_registry();
++    # Types that are absent from or subtracted from the target set are not
++    # covered, and -self does not add them.
++    for case in \
++        'lib_t:{ key_t -self }' \
++        'lib_t:{ -self key_t }' \
++        'key_t:{ lib_t -self -key_t }' \
++        'key_t:{ lib_t -key_t -self }' \
++        'self:{ lib_t -self key_t }'; do
++        allowed=${case%%:*}
++        targets=${case#*:}
++        if ! compile "$keyword" "$allowed" "$targets"; then
++            echo "FAIL: $keyword app_t $targets rejects access to $allowed" >&2
++            cat "$OUTDIR/stderr" >&2
++            exit 1
++        fi
++    done
++done
++printf 'neverallow -self: %s target set cases passed\n' "$count"
 -- 
 2.56.1
 
