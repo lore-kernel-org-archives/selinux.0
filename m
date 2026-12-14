@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797275874;
-	b=T7H3tgeyVdrpQBezmTEMdciqmVch2yAfxjFWRhQ62oOlDFEmIaahljLg4TPHAQi8+QUZ
-	 DVicWa0yScqyf204xw1bWMkzvzCe9tiCAIBp3Xc0uosHWPFonuXkWDbF1HygJkq9Zwf9L
-	 N20+wvxnQajplMSz0r4nXvxIqIuEzqe2AylsX8/huQMPCLyPLdzOQg+h2YGHQlAr9VikV
-	 OZ2EJmYkE2br+YsPoJaR6AFDe7RWsLTYHaWdoCDOB8iJA5+R1MnajMv7eSjdJLKOKjfQg
-	 t5Ug40x5KhJ+1StFNEYJwOLT9OLsXA5cb51XUiZaVFaJSJErEnFBym4GrqYVgAYJxiw==
+	t=1797275875;
+	b=t8PsLaMRrlHYpyc2c/VEBBjtkFm8DYJmHqTBpAC1A3CYNARjjXhwT+ppcbCPcIl4efMO
+	 kwMtdRMdFCC10kwPHwfzm/9rJ3VKxMJJhivhs0r8yvi6USKhLynvBlI5f3+mCRUI4K8n+
+	 e6Q3k8FNa4g72eJVgHveMwhWIpfW1kn40ENQz0PIG1F54ABK+kG21YqIJQawcqq2CcRmR
+	 XsEte637dPVM79vcsQXtXg5waQIOPO2WlKG+YNoXfgnZEBWWhX4KaA05+ABU7oZHAodWM
+	 hNQ2o9TGCr2ukiEyp5NEkQ4I4XUilrsrCoQjCEHmsojQVmm4YjT9IFqIeYc4i7iU/6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275874;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275875;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=jkRDvHmIcpago4OtHeC4RdPSnE9wDN4sLBN/2DDA+Lg=;
-	b=AzMW3ky5TRAyN9jW49exeAWI/rXPzwE+B++uqKlAwrdpk1g/swUP0tvs8Yw6n1SPZ6dG
-	 xivo4ru2E23Z0W2gpDu8bRT+YR/uZgigQZqft78vxNCXV3lmxQ8vGb6HnAMvKrtzRQXlU
-	 7Lt0dR1Xcz7JgEppp52y3anXYGUhvOgtPJbyixhSs1RrAIXS8wmnanMrPnN/l4QWqVDKa
-	 PizlrYUITPN7aZKkiE7iZEwfwNtVQOEc70Zyet4MTPwhonsVzAPRLKfjg9RPjD0JsoVOq
-	 LxJqETMft11EDvvw5ZsaseqruWNX47SHWMnrfr73+35tR8dJIFLvhdetJViARbO1uxg==
+	bh=s5gqs4LyOAKwSyLjcd2EzY48CQTWJT8wYhnQ4eohyp8=;
+	b=35KFebqDZ/hjMU+bjYWkeXazjm8diY6FkCDTANbaoy1Xos2uJ1CCw/QJVJltF2UyRU36
+	 IKHGtaCyIxJ2PBjpxjIiNC98dAtQit052Ucge5iykz+y73pBLxOyKNbAt+b9pDqBLKMLq
+	 ZT+xPGXd2qNr8/wnEnGj4U2ZwgbpAW/BNfoDCY17DJKDSdK750/3NsDOA/uWlTmIec2CS
+	 yjqB6NqcU/JcSuKf9nUPXIxCrRVkqsoOZuK+pujWLuYynjcCqmNLG5XGYCLNu2Ya1l/3y
+	 pEEz4YXYTkhyyIlScKLEHg5tpwG8CIZF5SekDV26RzK2tyHtqmYCJjq8NbYPhgNcqJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="k2wnA/Jc";
-	arc=none smtp.remote-ip=209.85.160.177
-Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lQ8tPQZK;
+	arc=none smtp.remote-ip=209.85.160.182
+Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ADC7606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D18C1606A322
 	for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 19:17:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ADC7606A31F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D18C1606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k2wnA/Jc
-Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-55eb0cae896so20115111cf.3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lQ8tPQZK
+Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-5364042eecfso49012841cf.2
         for <selinux@vger.kernel.org>; Mon, 14 Dec 2026 11:17:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797275873; x=1797880673; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797275874; x=1797880674; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jkRDvHmIcpago4OtHeC4RdPSnE9wDN4sLBN/2DDA+Lg=;
-        b=k2wnA/JcU0/hHX4HDLChP+iJpm5AS7P7ROaPaeWEqcETJUB5Zu1i8qrV+urKi6gocM
-         +UFF24I9vIfNI3A95yOYqYgtG1Aa1wR2xy1Aqb4a2LILen3nW/SRzvAARpYeZ1kRYNfw
-         SKLSj5auee6rx241cP8KShaXfhe4uH0kSRhfxW50OQfV3/V5i8OUDrvYF5Kvfcrh5iDE
-         U6umGcfKQFrfHld1FdQNcnt5BM/pRHcENsp+stepedreJg27OJPDByIyLVprJP+z2K1G
-         Ma4hrqsOIQ+KU5/+9Zu5FT9tzsDwP7ZPQgVUGjfYK0LXpxzVg+PmrOG7RVQNHIWhlxS8
-         0FEg==
+        bh=s5gqs4LyOAKwSyLjcd2EzY48CQTWJT8wYhnQ4eohyp8=;
+        b=lQ8tPQZK0VnjF0SeN94Wr+JUqSeKauiHJnxu0XSkogO/6+prRcUv3PHS/u4FrUL1ZH
+         RzQW54R75UZ0nqS+2rmYDcyuXqqcvTuBKz2PAVZWprFFTy4XhwwUBG4SqPSfl409Bzd+
+         kBOhGWbps76pEEnViuEiMYRYIR2mzZOA8RSYGsZs/4c/y3RV/2l+5PEOsIaDLghkWpDn
+         WlZxeG6heFM5lwQGat8u70zTOLYHPqSsUJsoaVpOws1S1LDYH8giNxHPxsR6CSSgLzMa
+         yPs2vPC92ZifTN8gZmNw2SYdBV0F1fzW8rVR9Np2lVi0wKLz5xCj9iHIldLRBg5+YajR
+         0DhA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797275873; x=1797880673;
+        d=1e100.net; s=20260707; t=1797275874; x=1797880674;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jkRDvHmIcpago4OtHeC4RdPSnE9wDN4sLBN/2DDA+Lg=;
-        b=RI0ILZ0bH4tqoJbjkI18t4ayoOQM8jXYJaGLO7FmJQKzxSp5bKHrFB4/c5a9/ZmYDj
-         FFETIlspNUbEaQDZhKi/0qr7RoGCn16fQzZa99FmzOnwKSLuV4VkWw8/akfFGF8OjZG6
-         ttK0lpv1ZkGDgJbzTbsp1JaK2WZlIpJ1j7zSy4CgI5mio0KSLYIa8DIObSu1mil0d4W7
-         qlojRe3T3/kR8tCTSi+nClW27anL8k4QX6d5HFx6lTnv1EunynERq+/d13YBnAxz5lEs
-         a7m9BIsmvFP5QOgwCufcqLrexkza9Sv7hLTp2lvixijJHywHIhogYfhyBmaIAEt8gZ5m
-         Vt5w==
-X-Gm-Message-State: APuU4Z90KGz9R/ObthBQrPD7bZoI1H3oU67UcGZ+JBkFNKG8SGzwQJsK
-	2KOEP1breoZ2f+RHX4JSsaXAq6QpJ+bCwSNTsJHYHjsP+K7qKJCclpWMTOh7VPgs
-X-Gm-Gg: AZFdTZfnPC7PrLy2wOwr3RlFyvPa7b65v1bu9YOXrOgZ3VkrJa+M1E2k6fDz2HQYJGo
-	szZX9LHl+NBL1LzhfRGHasrPsGmeS7269G3YAL7gNW9RTPAqP9NzxL1BCPG+XHnnHHM7cPiq/bd
-	MrTUye7bvycpoDUXLUGjX0o8+FBTeBtLrRz1Y+Oex3piCUkP0czlC3AUhh10L/Th0PpZpn6VmGB
-	0ED6ydTGPjZKv2wtA7b1opAS3jrqvbDyde4Pvu92fxIhHF62Er5cfgsmF7sBB+9b1+ranxcpZo1
-	N7PcpmEy8cS7pSIqG/NGBgDEQ2IBum1gufcShz/viPXHxbrBWkEglKe9o64w34C83EckzCENPO4
-	wyCetlOvJQqp809J4KUbo/YKgT4t+WRshLN0fgwhxlBDOLdJHjSL/dt88hyy2FsCfLyEehWovvw
-	P1XubMLcZOiHigQkvTOz7CWFO3+JgTMvVdW5JPHmBodAw3becyK4j93RSSwQgpUfxZZpIx/ZonW
-	7MajNd0KTv8y3pIcOSlDtzoq3vEdqljKNVrIo7sRfrbohp6B/FSK7UdSvCEZO52UzKMHDK3mT0o
-	rbo4DIYe5GzGydE2uIOfPX1Ys+VAGw1LzzGgeyky0E+qxM5LPT9ZWSklYgz5NL4o5soPjuEujCM
-	zMpaBXtJOsBiRX6FrqzoCKr44w3Sj9BllCJSCqVEL8Eh8q83vj8I2jfofI8z/0MQ4UwroMFpbIK
-	lpPFg87hwIdIVGoZ7Ba3VeiMnu1tVH9vDuL/J4f/vOXO4UdEdHNL6UtS57aunc7wBCrWJI
-X-Received: by 2002:ac8:5fc9:0:b0:535:855e:6d15 with SMTP id d75a77b69052e-55eab5a4294mr138804361cf.30.1797275873140;
+        bh=s5gqs4LyOAKwSyLjcd2EzY48CQTWJT8wYhnQ4eohyp8=;
+        b=fszuonptCVyuUXB+SADw6h1am9/+4NM2ZO0u/E0xuI0gaFrOLZ5A4GAQDlnAReuK3Y
+         mG8n5E/dNryaU0/vIoZk3SgEsB6/8vEVw+8r7UJCBV/o/YZYQd05rZoNtTF+gNPiJk8X
+         uCFaiRK0QVlqD33hrUjYHhnhBm9G5ssrNklUdBEbzKi23RZGzhYNehaUS8oPN4BBjHhy
+         o8MGVy/ap5oBQ1o45hjkaMnOwJjoQ7FhTOHAmfoU9z0oim2yF7shs/tIuGfolxU8YEOi
+         oT0qKt/ZWE1o/NrZnoN3Swm8w4Hd3L2l62k1wGoR+1Bd8VZaShGkrQUESym4cbnUMnT0
+         FSlg==
+X-Gm-Message-State: APuU4Z/a8s3wPP8EURiEKisv7H4/0jj7dkzxmj5PH99WT9zEOjU6aUmA
+	riCmGlxnq9m9Wimfi8sjjxa23sgPklkdWbc91F+JznhU0BU8BiOkZW67PlMy1ikf
+X-Gm-Gg: AZFdTZekWamE2H0+IkLHuC4/PFJ/AyYoIa8l+xH9WaANlABVRxhND46Y97g/gZZFfnZ
+	nkfO0WyAkUNuXck4ejWGTtIvn/Z6QbTFHauQxOiR4HzluTirwDGMm+FvEPB/xrz8s+iSirLlNPk
+	nVCc35r6LUHW33FyX4EJ3oLL7sUkFgybxIs3VeAfU5q3ylFbJqzCdxsVhlIZT2F0f+3yFX2axo9
+	7LrO2IPopdODBkkBoawj/misxM2NkPSkkelqv27NXz+tcKS1NW2xlAyZpnvD5sMVVrk6ya12Hqp
+	kA+9Vh7/F7kLWglPW3hOTSImKyrGxYFhQZiQm89nAfqpi90RgK4SA56yPP/qMsiG39vE0SxQhTK
+	qny2MA7Woh3p3M8AaX4+QPwmnjUqip5PclzPrdcl2ioYzmVEVv09tEKIvO21ENF8e/kGrp+C3QX
+	kR3Vn6vkvMa8MivZocJHGei6X4L46bpfDHCU7FXg2OrqJR9xDjHSKVyx16AoxYIP/s3HAj/d9xU
+	KTZSqzoLwMRgU8K8S1Aka7Rf1ECG5hP4B6Gx4+rEEogFFuYUuc8NY4VCW+PfiJAayStp15L7zZk
+	Or4P/PRSxEAaDKWmuy3pJipzrZIvYpTpuYWFEYAAcT8PHLQ9f7CARRKrAb9WJSvDldt5Gg54n9H
+	CF8eamXOwqRHXlVaxuXQaGDpVkHuEg31KSGYptl1avnw8ExV363WM8D512CCuYAXrviR0Y0E68j
+	do6OJqrPRe5v1nEUfXcPnYYFDuLwTTFdEgQG5x8nFMi/ngFvRKY4ocmTRI7txT9lDOMgKZRQ==
+X-Received: by 2002:a05:622a:5817:b0:536:9464:6a0a with SMTP id d75a77b69052e-5602fe01c74mr386961cf.52.1797275873613;
         Mon, 14 Dec 2026 11:17:53 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55f2fd49a91sm47384401cf.13.2026.12.14.11.17.52
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55f2fd49a91sm47384401cf.13.2026.12.14.11.17.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 11:17:52 -0800 (PST)
+        Mon, 14 Dec 2026 11:17:53 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [RFC PATCH 27/33] libsepol: test what converted type sets without positive types allow
-Date: Mon, 14 Dec 2026 14:16:55 -0500
-Message-ID: <20261214191702.217800-27-stephen.smalley.work@gmail.com>
+Subject: [RFC PATCH 28/33] libsepol/cil: reject an allowx rule with no extended permissions
+Date: Mon, 14 Dec 2026 14:16:56 -0500
+Message-ID: <20261214191702.217800-28-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261214191702.217800-1-stephen.smalley.work@gmail.com>
 References: <20261214191702.217800-1-stephen.smalley.work@gmail.com>
@@ -99,300 +99,236 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit a475eacfe1e6 ("libsepol: align module_to_cil type/role set
-handling with expand.c") stopped cil_print_attr_strs() from writing a
-type set with only excluded types as (not (N)), which CIL evaluates as
-every type except N. Its tests check the CIL text that is written.
+Extended permissions are only filtered for a source, target and class
+that have an allowx rule; without one, the base permission alone
+decides. __cil_verify_avrulex() accepts an allowx rule whose set of
+extended permissions evaluates to nothing, e.g.
 
-Add tests that compile the converted policy and check what it allows:
-{ -x } grants nothing, { self -x } grants self only, and
-{ attr -x } grants the difference. A further test checks that a
-neverallow on the complemented set ~{ -x }, which is every type, still
-catches a violation after the conversion; it used to become
-(not (not (x))), x only.
+    (allowx app_t dev_t (ioctl chr_file (not (range 0x0 0xffff))))
 
-Reference: ANT-2026-3ZF2SDOC
+and such a rule is then left out of the policy like any other empty
+rule. The result is a policy without the rule, in which every ioctl is
+allowed, which is the opposite of what an empty allowlist means.
+
+Reject an allowx rule whose evaluated set is empty. This covers ioctl
+and nlmsg rules, conditional rules and rules in macros. Empty
+auditallowx, dontauditx and neverallowx rules stay valid, and an empty
+allowx rule is rejected even when another rule allows some extended
+permissions for the same types and class.
+
+Add test_cil_empty_allowx to "make -C libsepol test".
+
+Reference: ANT-2026-Q1ORRWHW
+Fixes: ef93dfe0393c ("libsepol/cil: add ioctl whitelist support")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- .../typeset-negset-comp.conf                  |  34 ++++
- .../test-module-to-cil/typeset-negset.conf    |  50 ++++++
- libsepol/tests/test-module-to-cil.c           | 152 ++++++++++++++++++
- 3 files changed, 236 insertions(+)
- create mode 100644 libsepol/tests/policies/test-module-to-cil/typeset-negset-comp.conf
- create mode 100644 libsepol/tests/policies/test-module-to-cil/typeset-negset.conf
+ libsepol/.gitignore                           |   1 +
+ libsepol/cil/src/cil_verify.c                 |  16 ++-
+ libsepol/tests/.gitignore                     |   1 +
+ libsepol/tests/Makefile                       |  11 +-
+ .../tests/regression/test_cil_empty_allowx.c  | 115 ++++++++++++++++++
+ 5 files changed, 141 insertions(+), 3 deletions(-)
+ create mode 100644 libsepol/tests/regression/test_cil_empty_allowx.c
 
-diff --git a/libsepol/tests/policies/test-module-to-cil/typeset-negset-comp.conf b/libsepol/tests/policies/test-module-to-cil/typeset-negset-comp.conf
-new file mode 100644
-index 000000000000..0d47de17b11b
---- /dev/null
-+++ b/libsepol/tests/policies/test-module-to-cil/typeset-negset-comp.conf
-@@ -0,0 +1,34 @@
-+class process
-+class file
+diff --git a/libsepol/.gitignore b/libsepol/.gitignore
+index e35fad8a7de7..b962c73ba4d3 100644
+--- a/libsepol/.gitignore
++++ b/libsepol/.gitignore
+@@ -7,3 +7,4 @@ utils/sepol_validate_transition
+ libsepol.map
+ tests/regression/test_conditional_count
+ tests/regression/test_cil_context_cats
++tests/regression/test_cil_empty_allowx
+diff --git a/libsepol/cil/src/cil_verify.c b/libsepol/cil/src/cil_verify.c
+index 0578428ac209..c14d6e2ae21a 100644
+--- a/libsepol/cil/src/cil_verify.c
++++ b/libsepol/cil/src/cil_verify.c
+@@ -1755,7 +1755,21 @@ exit:
+ static int __cil_verify_avrulex(struct cil_tree_node *node)
+ {
+ 	struct cil_avrule *avrulex = node->data;
+-	return __cil_verify_permissionx(avrulex->perms.x.permx, node);
++	struct cil_permissionx *permx = avrulex->perms.x.permx;
 +
-+sid kernel
++	/*
++	 * Extended permissions are only filtered where an allowx rule exists.
++	 * An empty rule cannot be left out of the policy like other empty
++	 * rules, because that would allow all of them instead of none.
++	 */
++	if (avrulex->rule_kind == CIL_AVRULE_ALLOWED &&
++	    ebitmap_is_empty(permx->perms)) {
++		cil_tree_log(node, CIL_ERR,
++			     "No extended permissions in allowx rule");
++		return SEPOL_ERR;
++	}
 +
-+class process { transition }
-+class file { read write }
-+
-+ifdef(`enable_mls',`
-+sensitivity s0;
-+dominance { s0 }
-+category c0;
-+level s0:c0;
-+
-+mlsconstrain file { write } ( h1 dom h2 );
-+')
-+
-+type sys_isid;
-+type other_t;
-+
-+type test1_src_t;
-+type test1_neg_t;
-+
-+allow sys_isid self : process transition;
-+
-+## Test 1 (complement of only excluded types: the complement of the empty
-+## set is every type, so the rule below violates the neverallow)
-+neverallow test1_src_t ~{ -test1_neg_t } : file write;
-+allow test1_src_t other_t : file write;
-+
-+role sys_role;
-+role sys_role types { sys_isid other_t test1_src_t test1_neg_t };
-+gen_user(sys_user,, sys_role, s0, s0 - s0:c0)
-+sid kernel gen_context(sys_user:sys_role:sys_isid, s0)
-diff --git a/libsepol/tests/policies/test-module-to-cil/typeset-negset.conf b/libsepol/tests/policies/test-module-to-cil/typeset-negset.conf
-new file mode 100644
-index 000000000000..d2f3951d658e
---- /dev/null
-+++ b/libsepol/tests/policies/test-module-to-cil/typeset-negset.conf
-@@ -0,0 +1,50 @@
-+class process
-+class file
-+
-+sid kernel
-+
-+class process { transition }
-+class file { read write }
-+
-+ifdef(`enable_mls',`
-+sensitivity s0;
-+dominance { s0 }
-+category c0;
-+level s0:c0;
-+
-+mlsconstrain file { write } ( h1 dom h2 );
-+')
-+
-+attribute test3_a;
-+
-+type sys_isid;
-+type other_t;
-+
-+type test1_src_t;
-+type test1_neg_t;
-+
-+type test2_src_t;
-+type test2_neg_t;
-+
-+type test3_src_t;
-+type test3_pos_t, test3_a;
-+type test3_neg_t, test3_a;
-+
-+allow sys_isid self : process transition;
-+
-+## Test 1 (only excluded types: nothing to exclude from, the set is empty)
-+allow test1_src_t { -test1_neg_t } : file write;
-+
-+## Test 2 (self and only excluded types: self only)
-+allow test2_src_t { self -test2_neg_t } : file write;
-+
-+## Test 3 (types and excluded types: the difference)
-+allow test3_src_t { test3_a -test3_neg_t } : file write;
-+
-+role sys_role;
-+role sys_role types { sys_isid other_t };
-+role sys_role types { test1_src_t test1_neg_t };
-+role sys_role types { test2_src_t test2_neg_t };
-+role sys_role types { test3_src_t test3_pos_t test3_neg_t };
-+gen_user(sys_user,, sys_role, s0, s0 - s0:c0)
-+sid kernel gen_context(sys_user:sys_role:sys_isid, s0)
-diff --git a/libsepol/tests/test-module-to-cil.c b/libsepol/tests/test-module-to-cil.c
-index 6dcca373f8dd..709cd1918f7f 100644
---- a/libsepol/tests/test-module-to-cil.c
-+++ b/libsepol/tests/test-module-to-cil.c
-@@ -3,6 +3,7 @@
- #include "helpers.h"
- 
- #include <sepol/cil/cil.h>
-+#include <sepol/errcodes.h>
- #include <sepol/module_to_cil.h>
- #include <sepol/policydb.h>
- #include <sepol/policydb/expand.h>
-@@ -348,6 +349,147 @@ static void test_module_to_cil_used_requires(void)
- 	free(mod_cil);
++	return __cil_verify_permissionx(permx, node);
  }
  
-+/* Convert a source policy to CIL the way hll/pp converts a policy module. */
-+static void source_policy_to_cil(const char *policy_name, char **buf,
-+				 size_t *len)
+ static int __cil_verify_class(struct cil_tree_node *node)
+diff --git a/libsepol/tests/.gitignore b/libsepol/tests/.gitignore
+index 5f3276c2cf14..c2db32eaeda0 100644
+--- a/libsepol/tests/.gitignore
++++ b/libsepol/tests/.gitignore
+@@ -2,3 +2,4 @@ libsepol-tests
+ /regression/test_conditional_count
+ /regression/test_conditional_order
+ /regression/test_cil_context_cats
++/regression/test_cil_empty_allowx
+diff --git a/libsepol/tests/Makefile b/libsepol/tests/Makefile
+index a876bc45b63a..f74838b994e4 100644
+--- a/libsepol/tests/Makefile
++++ b/libsepol/tests/Makefile
+@@ -60,6 +60,7 @@ clean:
+ 	rm -f $(objs) $(EXE) regression/test_conditional_count
+ 	rm -f regression/test_conditional_order
+ 	rm -f regression/test_cil_context_cats
++	rm -f regression/test_cil_empty_allowx
+ 	rm -f $(policies)
+ 	rm -f policies/test-downgrade/policy.hi policies/test-downgrade/policy.lo
+ 
+@@ -69,7 +70,7 @@ clean:
+ #   you should either link runtime to your application or manually preload it with LD_PRELOAD
+ #
+ # when the source code is built with ASan
+-test: $(EXE) $(policies) test-conditional-count test-conditional-order test-cil-context-cats
++test: $(EXE) $(policies) test-conditional-count test-conditional-order test-cil-context-cats test-cil-empty-allowx
+ 	$(ENV) -i $(MKDIR) -p policies/test-downgrade
+ 	../../checkpolicy/checkpolicy -M policies/test-cond/refpolicy-base.conf -o policies/test-downgrade/policy.hi	
+ 	./$(EXE)
+@@ -92,4 +93,10 @@ regression/test_cil_context_cats: regression/test_cil_context_cats.c $(LIBSEPOL)
+ test-cil-context-cats: regression/test_cil_context_cats
+ 	./regression/test_cil_context_cats
+ 
+-.PHONY: all policies clean test test-conditional-count test-conditional-order test-cil-context-cats
++regression/test_cil_empty_allowx: regression/test_cil_empty_allowx.c $(LIBSEPOL)
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< $(LIBSEPOL)
++
++test-cil-empty-allowx: regression/test_cil_empty_allowx
++	./regression/test_cil_empty_allowx
++
++.PHONY: all policies clean test test-conditional-count test-conditional-order test-cil-context-cats test-cil-empty-allowx
+diff --git a/libsepol/tests/regression/test_cil_empty_allowx.c b/libsepol/tests/regression/test_cil_empty_allowx.c
+new file mode 100644
+index 000000000000..97c109451cb1
+--- /dev/null
++++ b/libsepol/tests/regression/test_cil_empty_allowx.c
+@@ -0,0 +1,115 @@
++#include <assert.h>
++#include <stdio.h>
++#include <string.h>
++
++#include <sepol/cil/cil.h>
++#include <sepol/policydb/avtab.h>
++#include <sepol/policydb/policydb.h>
++
++#define REJECTED (-1)
++
++static int empty_allowx_reported;
++
++static void log_handler(__attribute__((unused)) int lvl, const char *msg)
 +{
-+	policydb_t basemod;
-+	FILE *out;
-+
-+	if (load_policy_quiet(&basemod, policy_name))
-+		CU_FAIL_FATAL("Failed to load policy");
-+
-+	/* a base module has no name, the converter gives it one */
-+	free(basemod.name);
-+	basemod.name = NULL;
-+
-+	out = open_memstream(buf, len);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(out);
-+	CU_ASSERT(sepol_module_policydb_to_cil(out, &basemod, 0) == 0);
-+	CU_ASSERT_FATAL(fclose(out) == 0);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(*buf);
-+
-+	policydb_destroy(&basemod);
++	if (strstr(msg, "No extended permissions in allowx rule"))
++		empty_allowx_reported = 1;
 +}
 +
-+/* Compile CIL to a kernel policy; *pdb is only set on success. */
-+static int cil_to_policy(const char *buf, size_t len, int disable_neverallow,
-+			 sepol_policydb_t **pdb)
++static int count_allowx(const avtab_t *avtab)
 +{
-+	cil_db_t *db = NULL;
-+	int rc;
++	avtab_ptr_t node;
++	uint32_t i;
++	int count = 0;
 +
-+	cil_db_init(&db);
-+	cil_set_disable_neverallow(db, disable_neverallow);
-+
-+	rc = cil_add_file(db, "policy.cil", buf, len);
-+	CU_ASSERT_FATAL(rc == SEPOL_OK);
-+	rc = cil_compile(db);
-+	CU_ASSERT_FATAL(rc == SEPOL_OK);
-+	rc = cil_build_policydb(db, pdb);
-+
-+	cil_db_destroy(&db);
-+	return rc;
-+}
-+
-+/* Is src allowed, directly or through attributes, to write tgt files? */
-+static int file_write_allowed(policydb_t *p, const char *src, const char *tgt)
-+{
-+	type_datum_t *stype, *ttype;
-+	class_datum_t *cls;
-+	perm_datum_t *perm;
-+	avtab_datum_t *avd;
-+	ebitmap_t *sattrs, *tattrs;
-+	ebitmap_node_t *snode, *tnode;
-+	avtab_key_t key;
-+	unsigned int i, j;
-+
-+	stype = hashtab_search(p->p_types.table, src);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(stype);
-+	ttype = hashtab_search(p->p_types.table, tgt);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(ttype);
-+	cls = hashtab_search(p->p_classes.table, "file");
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(cls);
-+	perm = hashtab_search(cls->permissions.table, "write");
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(perm);
-+
-+	sattrs = &p->type_attr_map[stype->s.value - 1];
-+	tattrs = &p->type_attr_map[ttype->s.value - 1];
-+	key.target_class = cls->s.value;
-+	key.specified = AVTAB_ALLOWED;
-+
-+	ebitmap_for_each_positive_bit(sattrs, snode, i) {
-+		ebitmap_for_each_positive_bit(tattrs, tnode, j) {
-+			key.source_type = i + 1;
-+			key.target_type = j + 1;
-+			avd = avtab_search(&p->te_avtab, &key);
-+			if (avd && (avd->data & (1U << (perm->s.value - 1))))
-+				return 1;
++	for (i = 0; i < avtab->nslot; i++) {
++		for (node = avtab->htable[i]; node; node = node->next) {
++			if (node->key.specified & AVTAB_XPERMS_ALLOWED)
++				count++;
 +		}
 +	}
++	return count;
++}
 +
++/*
++ * Compile a policy that allows app_t every ioctl on dev_t and every nlmsg on
++ * itself, plus the given rules. Check the number of allowx rules in the
++ * binary policy, or that an allowx rule was rejected for being empty.
++ *
++ * The permissionx "one" is 0x6400-0x6420 without 0x6400-0x641f, which leaves
++ * 0x6420. "none" is narrowed by one more ioctl, which leaves nothing.
++ */
++static void check(const char *rules, int expected)
++{
++	const char *base =
++		"(handleunknown deny) (mls false) "
++		"(sid kernel) (sidorder (kernel)) "
++		"(sensitivity s0) (sensitivityorder (s0)) "
++		"(user system_u) (role test_r) (type app_t) (type dev_t) "
++		"(userrole system_u test_r) "
++		"(roletype test_r app_t) (roletype test_r dev_t) "
++		"(userlevel system_u (s0)) (userrange system_u ((s0) (s0))) "
++		"(sidcontext kernel (system_u test_r app_t ((s0) (s0)))) "
++		"(class chr_file (read ioctl)) (class netlink_socket (nlmsg)) "
++		"(classorder (chr_file netlink_socket)) "
++		"(allow app_t dev_t (chr_file (read ioctl))) "
++		"(allow app_t self (netlink_socket (nlmsg))) "
++		"(boolean b true) "
++		"(permissionx one (ioctl chr_file "
++		"(and (range 0x6400 0x6420) (not (range 0x6400 0x641f))))) "
++		"(permissionx none (ioctl chr_file "
++		"(and (range 0x6400 0x6420) (not (range 0x6400 0x6420))))) "
++		"(permissionx nl_none (nlmsg netlink_socket (not (all)))) ";
++	char text[2048];
++	cil_db_t *db;
++	sepol_policydb_t *policy;
++	int n, count = REJECTED;
++
++	n = snprintf(text, sizeof(text), "%s%s", base, rules);
++	assert(n > 0 && (size_t)n < sizeof(text));
++	empty_allowx_reported = 0;
++	cil_db_init(&db);
++	assert(cil_add_file(db, "empty-allowx.cil", text, (size_t)n) == 0);
++	if (cil_compile(db) == 0) {
++		assert(!empty_allowx_reported);
++		assert(cil_build_policydb(db, &policy) == 0);
++		count = count_allowx(&policy->p.te_avtab) +
++			count_allowx(&policy->p.te_cond_avtab);
++		sepol_policydb_free(policy);
++	} else {
++		assert(empty_allowx_reported);
++	}
++	cil_db_destroy(&db);
++	if (count != expected)
++		fprintf(stderr, "%s: expected %d, got %d\n", rules, expected,
++			count);
++	assert(count == expected);
++}
++
++int main(void)
++{
++	cil_set_log_handler(log_handler);
++
++	/* Without an allowx rule in the policy, every ioctl is allowed. */
++	check("", 0);
++	check("(allowx app_t dev_t one)", 1);
++	check("(allowx app_t dev_t (ioctl chr_file (0x6420)))", 1);
++	check("(booleanif b (true (allowx app_t dev_t one)))", 1);
++
++	/* An empty allowx rule must not be left out like the one above. */
++	check("(allowx app_t dev_t none)", REJECTED);
++	check("(allowx app_t dev_t (ioctl chr_file (not (all))))", REJECTED);
++	check("(allowx app_t dev_t (ioctl chr_file (and (1) (2))))", REJECTED);
++	check("(allowx app_t self nl_none)", REJECTED);
++	check("(booleanif b (true (allowx app_t dev_t none)))", REJECTED);
++	check("(macro m () (allowx app_t dev_t none)) (call m)", REJECTED);
++
++	/* Leaving these out of the policy does not allow anything. */
++	check("(auditallowx app_t dev_t none)", 0);
++	check("(dontauditx app_t dev_t none)", 0);
++	check("(neverallowx app_t dev_t none)", 0);
++	check("(macro m () (allowx app_t dev_t none))", 0);
++
++	puts("cil empty allowx: 6 rejections and 8 controls passed");
 +	return 0;
 +}
-+
-+/*
-+ * A type set with excluded types but nothing to exclude them from is empty.
-+ * The CIL writer must not turn it into "every type but the excluded ones".
-+ */
-+static void test_module_to_cil_typeset_negset(void)
-+{
-+	sepol_policydb_t *pdb = NULL;
-+	policydb_t *p;
-+	char *buf = NULL;
-+	size_t len = 0;
-+
-+	source_policy_to_cil("typeset-negset.conf", &buf, &len);
-+
-+	CU_ASSERT_FATAL(cil_to_policy(buf, len, 0, &pdb) == SEPOL_OK);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(pdb);
-+	p = &pdb->p;
-+
-+	/* { -test1_neg_t } */
-+	CU_ASSERT(!file_write_allowed(p, "test1_src_t", "test1_neg_t"));
-+	CU_ASSERT(!file_write_allowed(p, "test1_src_t", "test1_src_t"));
-+	CU_ASSERT(!file_write_allowed(p, "test1_src_t", "other_t"));
-+
-+	/* { self -test2_neg_t } */
-+	CU_ASSERT(file_write_allowed(p, "test2_src_t", "test2_src_t"));
-+	CU_ASSERT(!file_write_allowed(p, "test2_src_t", "test2_neg_t"));
-+	CU_ASSERT(!file_write_allowed(p, "test2_src_t", "other_t"));
-+
-+	/* { test3_a -test3_neg_t } */
-+	CU_ASSERT(file_write_allowed(p, "test3_src_t", "test3_pos_t"));
-+	CU_ASSERT(!file_write_allowed(p, "test3_src_t", "test3_neg_t"));
-+	CU_ASSERT(!file_write_allowed(p, "test3_src_t", "other_t"));
-+
-+	sepol_policydb_free(pdb);
-+	free(buf);
-+}
-+
-+/*
-+ * The complement of such an empty type set is every type, so a neverallow
-+ * rule using it must still catch a violation after the conversion to CIL.
-+ */
-+static void test_module_to_cil_typeset_negset_comp(void)
-+{
-+	sepol_policydb_t *pdb = NULL;
-+	char *buf = NULL;
-+	size_t len = 0;
-+
-+	source_policy_to_cil("typeset-negset-comp.conf", &buf, &len);
-+
-+	/* the policy is valid apart from the neverallow violation */
-+	CU_ASSERT(cil_to_policy(buf, len, 1, &pdb) == SEPOL_OK);
-+	sepol_policydb_free(pdb);
-+	pdb = NULL;
-+
-+	CU_ASSERT(cil_to_policy(buf, len, 0, &pdb) != SEPOL_OK);
-+	sepol_policydb_free(pdb);
-+
-+	free(buf);
-+}
-+
- int module_to_cil_add_tests(CU_pSuite suite)
- {
- 	if (NULL == CU_add_test(suite, "module_to_cil_negset_without_positive",
-@@ -376,5 +518,15 @@ int module_to_cil_add_tests(CU_pSuite suite)
- 		CU_cleanup_registry();
- 		return CU_get_error();
- 	}
-+	if (NULL == CU_add_test(suite, "module_to_cil_typeset_negset",
-+				test_module_to_cil_typeset_negset)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	if (NULL == CU_add_test(suite, "module_to_cil_typeset_negset_comp",
-+				test_module_to_cil_typeset_negset_comp)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
- 	return 0;
- }
 -- 
 2.56.1
 
