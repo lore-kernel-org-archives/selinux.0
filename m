@@ -1,91 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.208.79
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797368022;
-	b=jOaF7kcnKCZ4YsStiN7LAEElC6lwaRTVgOTekBri6+9d4ZjtCBKMPHVBe/6uoiCr/zLL
-	 AloTLRpsngSM3tnML6qq4bApUVw+whxLH3X50ql5xnlQNgtnNaGH8DKPGtsdOHvj0HqnT
-	 c48O4wKSNk5EFMwnIh+IN0dWqFBNi9knj7cem+y00x77MeqffKRSNZkGbHSFjU2FemTlQ
-	 A0v3KMBEZIzYokeVlOjQdJMp/oErW+1UEvhgx4qU790Vt7SlBQ4/cCSjX9UHJ6EatQP+4
-	 Ss6xzHO7de3ikibznDJhOkrLfiNs91rNZVcaXJAXLZz4LrEKqyyEWNo4IdrUW62r5QA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797368022;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=xA16XGbBgUtTVi4H25OlUlBvw0QL0NZhE39BNtJvaCs=;
-	b=HzrhLQ+hM0IT+FdhL8IGS9FQMgZYv8LvJC1Ujn0iCwYlFAwkH7Zv3095yZkOtnT8ExHv
-	 DOO4cX6NiCY6mrf7ka54iBleE5PFgg7FIBcyp8U/gNMm+QIFEz+r5LPDlDa6zk6+UygSa
-	 TeoBDmGr1nql8YPCdi9qsJ1XjCZ3JC23xUoCJjOJ/ZBMmmZ10cr+4LDXwtZ8ejh0C1x1z
-	 MjamnPvl79Yrnqe2sYnbgASwe1nN0rptGMUtII3+cfTJU2DNkC+iu2MioeUb4POyQjI4A
-	 ksV4CfZzMIdwazQoeRzZm6NIXHGrLq4LfuxyLiZ3oY+mAb6b9Ae++5svx2P36uxMXUw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=owlcyberdefense.com;
-	spf=pass smtp.mailfrom=owlcyberdefense.com;
-	dkim=pass header.d=owlcyberdefense.com header.i=@owlcyberdefense.com header.a=rsa-sha256 header.s=selector2 header.b=FDr21aQf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.208.79
-Received: from USG02-BN3-obe.outbound.protection.office365.us (mail-bn3usg02on0079.outbound.protection.office365.us [23.103.208.79])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797374989;
+	b=d/AYcs1pKdqP8JR00kTuySxY0J53fKCqWd2bW6HB2smLRw4o6goA8biLHIxSYk6Mamim
+	 N0q0cdpCVAFExn6LhrdYajSzPcMb9BoegXWhYdz7eWxO7fTVO+kVlB3o5Kq8hKo78Opm1
+	 z+6KB4bDk7d0uzDDJDnTf3/VfCk5QUQa0HNq2WEWb1El335hU9sxbKjTBabnuGVqQjguB
+	 OWZeYBp24FJl56TapVtrFen9VuuaEqQTcYj1iYKFgdcD0fcC3rR7ytqowLN1Fyk9APAK0
+	 riYOz/aM5g4HEm9xRIcGmucIE86IQXOxoZSCWU/HTxIcfVJER51vCfjpidTgIM4HYdg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797374989;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=v0yxJDC56TkosvMMquCCYDmha+d/K+737LP/0LUglCw=;
+	b=pxS/KP8dul7bGoiDQqKCfbcwu8AkGS0AMQv5St7W8uBpsgRHaPgARbnJ5c+KXx4PSOe7
+	 8rU5j5vpmZJijcv1aaCMgggAVcj/uAFNXWIuuJ3F2PxSxav6V0x9lxydAXoBsu0URIN8M
+	 L1p5S4Q/z7t+3b9mC7LNyxIoXhQ4KSlr1JFSJM3zzRShLEgLciIhSqZI9lrrKgGT96Z0b
+	 zYr6ciYv16q+LMDqOcLqhBlsaNITK2c9vkEJSJBSywf1H7Ls8bRDLS3WR5e/PqnH/nmYN
+	 uRFclBRAS1fmGAxuTEzNTOWSSRb3jXGv771vtAlNkDtinkp1kX4y9BUe+n3zkNW2iPg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PsbrlG9q;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F3DB606A33E
-	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 20:53:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F3DB606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=owlcyberdefense.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=owlcyberdefense.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84593606A31D
+	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 22:49:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84593606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=owlcyberdefense.com header.i=@owlcyberdefense.com header.a=rsa-sha256 header.s=selector2 header.b=FDr21aQf
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector5401; d=microsoft.com; cv=none;
- b=zZWOsD/Vss5KjnYUykIgQSXVLXR6ScykOD/cdDMuEiOrnOuj5noWB5clNWAFdcB3GxrsO9asihOKP4eaxOqEunQ0RRn1rVV7DUGlWBKvbTqcsWjsnhJf0IR2m5+FU9fIDg74Uq9KafMEgqop/VbmW04RysTxKfKwa7+cufR3QZ7/FcDGP5f5QSNhRYfAmW8MN6FD4tbR4NsZox3CthZ6NLCPWJrrRRIMoLI/u3YVOVNWv/MFODwzbNE8BPaF7g33FEkd3x7XDoNfuEpDbmiNoQPjm29B0pqV7EXaOgtBOB2gniG1FfA9AJ8wdaa3RbTJyh6ZcYTvQ2bbUConi6ojkQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector5401;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=xA16XGbBgUtTVi4H25OlUlBvw0QL0NZhE39BNtJvaCs=;
- b=JAuVmOliP7nOBVEu7fYTSVdZTlpzTwZ5oQehv2jRLIKbrXGxhvJM18EvYN2qJu/dZ+eN0IpEtMWpN2TBT1H3cLvzZ+R8FRBN1tkbqW8lVJUlt8zTL9vgc2eVxeonPDPoC+Fecy0apyI3PmUVsBeVBWyslbsA8BdH+FO6jtd1LFpijdYIOSDDTV36VgSCaRqZ3nidvvUtqnkbSddjh/B8W6k3Oc4GrTAkm+GPJWe3+Tz/hFYbV+A0otjcOuctSoUxooRME8maqXO1Yaw/A6JFNGEz6Vm4typ5sRHGdApOyubsXwHUSHPfDNG61YZCjFsdGu23xapFOhasBiAIy5jDXw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=owlcyberdefense.com; dmarc=pass action=none
- header.from=owlcyberdefense.com; dkim=pass header.d=owlcyberdefense.com;
- arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=owlcyberdefense.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=xA16XGbBgUtTVi4H25OlUlBvw0QL0NZhE39BNtJvaCs=;
- b=FDr21aQf39/ww/XLmirJn0sUcezDRXhkzHQ6nIojSk39LKIfNoB1Vyyw3pF9y4HXcGplYydjVMak0GnX5w11BjGjHn2LN1723Za9zZs9ZBgNr9WTaFQEGxLHV32SftRoAzq7aaVJF/PhTfwVycboRP84rgM6bhBBYgH/ndgSaFJJrdfnyNY0cNBcKKDsZb4TWv7BIe5u/CKoGS2fxVOodStipHa2d2AfE7Wc5Xto7NqZNo/3SUmAOxssr//EM8arm9EGEm7JJF+P616aQNQ21JhDrlbqRs+dnJMZySUeo3mfvhtHvWN6T3+CcOBWmZrtY4mGcvljVDPTXcSCMqlr4Q==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=owlcyberdefense.com;
-Received: from PH1P110MB1773.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:175::16)
- by BNYP110MB3075.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:1f7::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 20:53:25 +0000
-Received: from PH1P110MB1773.NAMP110.PROD.OUTLOOK.COM
- ([fe80::fcb6:58c5:2fc7:239]) by PH1P110MB1773.NAMP110.PROD.OUTLOOK.COM
- ([fe80::fcb6:58c5:2fc7:239%6]) with mapi id 15.21.0662.017; Tue, 15 Dec 2026
- 20:53:25 +0000
-From: bsloane_git@owlcyberdefense.com
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PsbrlG9q
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797374987;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=v0yxJDC56TkosvMMquCCYDmha+d/K+737LP/0LUglCw=;
+	b=PsbrlG9qJWeSHz/6LHUK/BOv8NsmAM6GsltTTCyZlOVfCPuAWEbzEZJ5Onv90Td2a8Wgw2
+	Aad2udgOM+P3IZDCgyzry1SuKPIyCqcO48bZGlGJFQlAP20qcULRpOrnZgHo3abuxkuuvs
+	ZgVm+71aAOI25xn7zDcUwHDgG1jrU7M=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-645-OBiH9dIuM4K7m6EkWxN5Sg-1; Tue,
+ 15 Dec 2026 22:49:45 +0000
+X-MC-Unique: OBiH9dIuM4K7m6EkWxN5Sg-1
+X-Mimecast-MFC-AGG-ID: OBiH9dIuM4K7m6EkWxN5Sg_1797374984
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id DD2831956088
+	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 22:49:43 +0000 (UTC)
+Received: from jjanasek-thinkpadt14gen5.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 3C9BA1956086
+	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 22:49:43 +0000 (UTC)
+From: Jan Janasek <jjanasek@redhat.com>
 To: selinux@vger.kernel.org
-Cc: Brandon Sloane <bsloane@owlcyberdefense.com>
-Subject: [PATCH v2 userspace 2/5] mcstrans: Allow overwriting location of conf files
-Date: Tue, 15 Dec 2026 15:53:14 -0500
-Message-ID: <20261215205317.462-2-bsloane_git@owlcyberdefense.com>
-X-Mailer: git-send-email 2.56.1.windows.2
-In-Reply-To: <20261215205317.462-1-bsloane_git@owlcyberdefense.com>
-References: <20261215205317.462-1-bsloane_git@owlcyberdefense.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SA1P110CA0024.NAMP110.PROD.OUTLOOK.COM
- (2001:489a:200:14f::31) To PH1P110MB1773.NAMP110.PROD.OUTLOOK.COM
- (2001:489a:200:175::16)
+Subject: [PATCH userspace v3 1/5] libsepol: do not merge separate category ranges in mls_level_to_semantic()
+Date: Tue, 15 Dec 2026 23:49:36 +0100
+Message-ID: <20261215224940.306300-2-jjanasek@redhat.com>
+In-Reply-To: <20261215224940.306300-1-jjanasek@redhat.com>
+References: <20261215224940.306300-1-jjanasek@redhat.com>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -95,413 +76,362 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH1P110MB1773:EE_|BNYP110MB3075:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8de0dd90-e772-4565-24a8-08df5aed7644
-X-MS-Exchange-AtpMessageProperties: SA
-X-MS-Exchange-SenderADCheck: 1
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|52116014|366016|1800799024|56012099006|261009223027099003|6133799003|3023799007|55112099003|18002099003|22082099003|261026140227099003|261102123227099003|261022105027099003|261026121527099003|261028144727099003|261102130727099003|261021121427099003|261021123027099003|261022075727099003|38350700014|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	C9F8fJPeJleFIRg/Q35OGilpez7r+xIu/KaSUNy9hkXijKebqX5YpGCc8/UxRq/DbVL1OUlkkTa3sFeUfwhJ3k11ichFvDyCYc9yBlCJI1jN2dxBy7gJe0Ms9Gz/2R7CwuNuetZ5RyZedECVUs9zufCLRmy/9bovc3Hr3VK8jNMTraRdn+0J4dqDs131mjs446TgR2qjmDah2eLgY/Yj4anjg1GgLSvUyjMIRHn2Un5WlCr8Bf04gccg58JFKt63bGRyBYejeDDnPxWcM/HNl/n3bJbGcnAv0hZ4rrOpQlHVVIu2v/Nb11wXcUwuUU6LI56zDPN4mEtSoJjnEVA+RSL1dl3uKSactpufwRLnzb9PUZfYzKRUgxdQu64I9A1uvKDJbie0JoIiqXXoPsnqv/tfq+Z7Wum6ODBe1W7BQigGSAfpCDbaEVG3Vj0YQlPGrEUQhL9Up+XyH3MQz3fi/Y1a0/gaVLFZEiBh0vdB2NZ5fdXh6U5Y4dekmPmgkRJJosNiNBVxydGCd5JULIdKZM7AaN106rrMK+5B7nMc69OmX86dIDBJ9Q0i9eC9IiQyJvxqJmc75tqq7g7lIzTiL1/ZCK3BTarr1M1UkCQUHxuUSqeIDsRRfbTfy9X2V5l/kYszTeGEKarohEHRjw7Qd762WdmFv9rcliWtxTm3Lx9/z4ixKBJj2/vj0LbEz/CKe580PwaaSZO1Zh5TFN1YzBlJljRdLhtEbgFPSJ/4pxg=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH1P110MB1773.NAMP110.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(52116014)(366016)(1800799024)(56012099006)(261009223027099003)(6133799003)(3023799007)(55112099003)(18002099003)(22082099003)(261026140227099003)(261102123227099003)(261022105027099003)(261026121527099003)(261028144727099003)(261102130727099003)(261021121427099003)(261021123027099003)(261022075727099003)(38350700014)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?7qaOfrI+vi/Sd6ZtRxHghdsX2UoH3vyBtFU800I6ssl8yJGrVI9xHZnDS+Qz?=
- =?us-ascii?Q?kRAogA6LHN+xIp2ufMaLS0UwQokC1GP3mXjpvra/yR05r594Cg7kRqGy/mE7?=
- =?us-ascii?Q?g7yrlLUG8MNamD6YoSxbVQiT0qxl8L/boMwBEfcl/LTyTmIN7WbFGNd/PJHd?=
- =?us-ascii?Q?IQgT3JTma7GQENsTo4IRbhs+fgdkI5jX9xiNqSY7L6DxmI1ss8T0hwuZfp2v?=
- =?us-ascii?Q?lNjtSdbRzUxiyF3SFlw90eX8UA+1ThmO+EBCGnP4aJtn2PTC3uRzopeMqFfg?=
- =?us-ascii?Q?3R38Xl21sB5JCaQOWLTfcwpFRAbEx1Fv5a5lB0O6vSfTul/GMHZRSLTgsJ2K?=
- =?us-ascii?Q?rPklUEIMLpzfaz4F6iMe+d8hJLfpsUxsTXIyTkHEGhSX3+Iui4MD2yweM6xy?=
- =?us-ascii?Q?kqxdWCuF03xfIN5IdSpMm8Jp2s7efgkgoutdjoa43i0PW3mYCXDUu55Yynld?=
- =?us-ascii?Q?kI7gejn2xtZRFLKaKQNUXlvb0wbCsRn76zIWgO3wMX1u+gqitV3qObNsnr/y?=
- =?us-ascii?Q?8i9zJ0iOW2drhLB9yMeQSbJem65THiiBsGCWprYa/GlztSmeUzH6S6csHdxx?=
- =?us-ascii?Q?iEstmXKF//OnBWvQV1ukZNICuGZfnaBCzBU7wvPgXF+dBWznnWPSOnyrB9xZ?=
- =?us-ascii?Q?hLRFF5EhBh31C8ThXGJtolpukqA4QQyVCGUyaUBi4ahdgkXMdl26mEJV0wdI?=
- =?us-ascii?Q?CFWK+rvc5SlYo1RoU7M/cEOsYlpTp7HAV5iL2ZAcZcbpWbRUTWgCcAtzdSJA?=
- =?us-ascii?Q?xP8gS+6B0YA+XmkbZVWviC4xL3WIW3LWSb6J9tSqvJt/sXFlAvHsJf02IL7+?=
- =?us-ascii?Q?gg429IRN1d0G34oNZvqmKbZ9Z8K7WO/dvUdOx01piOIEWdrhY6+Xs2Eq3OHE?=
- =?us-ascii?Q?BQzNne+rMhN/3088LzaVBvYf5F7wHI6E8r8lKk/hZpUNueavKrzjy8rfx032?=
- =?us-ascii?Q?MK/RLiseGo2DFi5uHTIatIGEkfZKRd4RFnVVgb2zfxM6MBRMZutAf1iMeGRW?=
- =?us-ascii?Q?7Z6ezLmGpNW5mJzoS2Q5eptffWYolDn85V0Gsggv42AN3vQmS3/mPc+TcSxp?=
- =?us-ascii?Q?Zw5C9E/UXrKtSzaQ9uytswpuCC/mQFQJNvDV/sPIAFI9J8SSF6ZDhJI9K0dD?=
- =?us-ascii?Q?Fl+ai3Jn9pGUkcs2heC3vVZ5khD5DWSXXk+1vb3vA//NSD8UDEqA7vTx/GR5?=
- =?us-ascii?Q?c586s7noyb1NCFwgkY7f+4Bll0zk/9W0PCGsQYIAlmRoHpsCZvxpx5BPEC3B?=
- =?us-ascii?Q?0b/rwNhobgcztymzzxGfGBcLTIqFzA9RuWD9pzio0d+CCaKJCPMAusACilyZ?=
- =?us-ascii?Q?iQAjkFNKdeKmkOXdcayqPnC+TDXSDh/XmN8fEZ240Z3ObHPPCDoTUA4cFT6t?=
- =?us-ascii?Q?NYxqkI/b/XGPAaWsNU822aO0/aTtCB15jK9VeHC9hrZL3gCgw9uKEmRnBLhW?=
- =?us-ascii?Q?W6E8APJaMAd4yiMa5pvMSvtp/szsf+tTk3cV5U1cSpCUe24X7IeCHrtzv/a8?=
- =?us-ascii?Q?JDt0xnDfWSIa6ftHHXaTjW89lyLuqfOilaVHjk20D+shX6abyuRuP3yvgEni?=
- =?us-ascii?Q?qyNBXC3Yz0Gye6RLzJhDQCjKj7Nlv3qh4IqrGyyciqGXl2mv7AoNicoUOIMV?=
- =?us-ascii?Q?E0YaBww3d5PoIcCOIdhINOI564UmxHJu4KZMSelg5uQROZwH8259FXXZ7A/d?=
- =?us-ascii?Q?u9ND/cjn6Y9nr4vrdeIBDYZbRpo=3D?=
-X-OriginatorOrg: owlcyberdefense.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8de0dd90-e772-4565-24a8-08df5aed7644
-X-MS-Exchange-CrossTenant-AuthSource: PH1P110MB1773.NAMP110.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 20:53:24.9054
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0c7a5d8a-53f7-44d2-b6c9-63bab40ba995
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BNYP110MB3075
+Content-Transfer-Encoding: quoted-printable
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-From: Brandon Sloane <bsloane@owlcyberdefense.com>
+From: jan janasek <jjanasek@redhat.com>
 
-Adds command line parameters --setrans and --secolor which overwrites the
-location of setrans.conf and secolor.conf.
+mls_level_to_semantic() turns a category bitmap into semantic category
+ranges. It walked every bit of the bitmap's nodes and closed a range
+only when it saw a clear bit. ebitmap nodes cover 64 categories each
+and a node with no category set does not exist, so when a set skips a
+whole node there is no clear bit between its parts: c63 and c128,
+with nothing in c64..c127, became the single range c63..c128.
 
-We convert the paths to absolute paths to avoid issues handling SIGHUP
-after our call to daemon() changes our working directory. Currently,
-this function is used only in mcstransd.c. However, it is implemented in
-a new file_utils module as it will be reused in later commits.
+Walk only the set bits and extend the open range only when a category
+directly follows it.
 
-Signed-off-by: Brandon Sloane <bsloane@owlcyberdefense.com>
+The function has no caller that runs today (both are on paths that
+skip kernel-format policies), so make it, and mls_range_to_semantic(),
+internal non-static functions declared in policydb_internal.h; this
+lets a test check it directly and lets a following change use it. Add
+a test with categories up to c130 that converts several category sets
+to semantic form and back and checks that the bitmap is unchanged.
+
+Reported-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+Suggested-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+Signed-off-by: Jan Janasek <jjanasek@redhat.com>
 ---
- mcstrans/man/man8/mcstransd.8 |  6 ++++
- mcstrans/src/Makefile         |  2 +-
- mcstrans/src/file_utils.c     | 54 +++++++++++++++++++++++++++++++++++
- mcstrans/src/file_utils.h     | 13 +++++++++
- mcstrans/src/mcscolor.c       |  8 ++++--
- mcstrans/src/mcscolor.h       |  2 +-
- mcstrans/src/mcstrans.c       | 11 ++++---
- mcstrans/src/mcstrans.h       |  2 +-
- mcstrans/src/mcstransd.c      | 39 +++++++++++++++++++++----
- mcstrans/utils/transcon.c     |  2 +-
- mcstrans/utils/untranscon.c   |  2 +-
- 11 files changed, 124 insertions(+), 17 deletions(-)
- create mode 100644 mcstrans/src/file_utils.c
- create mode 100644 mcstrans/src/file_utils.h
+ libsepol/src/policydb.c                       |  43 +++---
+ libsepol/src/policydb_internal.h              |   5 +
+ libsepol/tests/libsepol-tests.c               |   2 +
+ .../tests/policies/test-mls-cats/cats.conf    |  29 +++++
+ libsepol/tests/test-mls-cats.c                | 123 ++++++++++++++++++
+ libsepol/tests/test-mls-cats.h                |  10 ++
+ 6 files changed, 190 insertions(+), 22 deletions(-)
+ create mode 100644 libsepol/tests/policies/test-mls-cats/cats.conf
+ create mode 100644 libsepol/tests/test-mls-cats.c
+ create mode 100644 libsepol/tests/test-mls-cats.h
 
-diff --git a/mcstrans/man/man8/mcstransd.8 b/mcstrans/man/man8/mcstransd.8
-index 8d255a6e..06656b48 100644
---- a/mcstrans/man/man8/mcstransd.8
-+++ b/mcstrans/man/man8/mcstransd.8
-@@ -22,6 +22,12 @@ Run mcstransd in the foreground.  Do not run as a daemon.
- .TP
- \-h
- Output a short summary of available command line options\&.
-+.TP
-+\-T|\--setrans=/path/to/setrans.conf
-+Load the specified file as the setrans configuration file.
-+.TP
-+\-C|\--secolor=/path/to/secolor.conf
-+Load the specified file as the secolor configuration file.
- 
- .SH "AUTHOR"
- This man page was written by Dan Walsh <dwalsh@redhat.com>.
-diff --git a/mcstrans/src/Makefile b/mcstrans/src/Makefile
-index 609b2d45..003bcdf6 100644
---- a/mcstrans/src/Makefile
-+++ b/mcstrans/src/Makefile
-@@ -11,7 +11,7 @@ ifeq ($(LIBSEPOLA),)
-         LDLIBS_LIBSEPOLA := -l:libsepol.a
- endif
- 
--PROG_SRC=mcstrans.c  mcscolor.c  mcstransd.c  mls_level.c
-+PROG_SRC=mcstrans.c  mcscolor.c  mcstransd.c  mls_level.c  file_utils.c
- PROG_OBJS= $(patsubst %.c,%.o,$(PROG_SRC))
- PROG=mcstransd
- INITSCRIPT=mcstrans
-diff --git a/mcstrans/src/file_utils.c b/mcstrans/src/file_utils.c
+diff --git a/libsepol/src/policydb.c b/libsepol/src/policydb.c
+index 5d6f3283..ed7b27ea 100644
+--- a/libsepol/src/policydb.c
++++ b/libsepol/src/policydb.c
+@@ -55,6 +55,7 @@
+ #include "debug.h"
+ #include "mls.h"
+ #include "policydb_validate.h"
++#include "policydb_internal.h"
+=20
+ #define POLICYDB_TARGET_SZ ARRAY_SIZE(policydb_target_strings)
+ const char *const policydb_target_strings[] =3D { POLICYDB_STRING,
+@@ -1748,7 +1749,7 @@ static int mls_read_semantic_range_helper(mls_semanti=
+c_range_t *r,
+ 	return rc;
+ }
+=20
+-static int mls_level_to_semantic(mls_level_t *l, mls_semantic_level_t *sl)
++int mls_level_to_semantic(mls_level_t *l, mls_semantic_level_t *sl)
+ {
+ 	unsigned int i;
+ 	ebitmap_node_t *cnode;
+@@ -1756,33 +1757,31 @@ static int mls_level_to_semantic(mls_level_t *l, ml=
+s_semantic_level_t *sl)
+=20
+ 	mls_semantic_level_init(sl);
+ 	sl->sens =3D l->sens;
+-	ebitmap_for_each_bit(&l->cat, cnode, i) {
+-		if (ebitmap_node_get_bit(cnode, i)) {
+-			if (open_cat)
+-				continue;
+-			open_cat =3D (mls_semantic_cat_t *)malloc(
+-				sizeof(mls_semantic_cat_t));
+-			if (!open_cat)
+-				return -1;
+-
+-			mls_semantic_cat_init(open_cat);
+-			open_cat->low =3D i + 1;
+-			open_cat->next =3D sl->cat;
+-			sl->cat =3D open_cat;
+-		} else {
+-			if (!open_cat)
+-				continue;
+-			open_cat->high =3D i;
+-			open_cat =3D NULL;
++	ebitmap_for_each_positive_bit(&l->cat, cnode, i) {
++		/*
++		 * Extend the open range only if this category is adjacent;
++		 * a gap of a whole ebitmap node has no clear bit to visit.
++		 */
++		if (open_cat && open_cat->high =3D=3D i) {
++			open_cat->high =3D i + 1;
++			continue;
+ 		}
++		open_cat =3D (mls_semantic_cat_t *)malloc(
++			sizeof(mls_semantic_cat_t));
++		if (!open_cat)
++			return -1;
++
++		mls_semantic_cat_init(open_cat);
++		open_cat->low =3D i + 1;
++		open_cat->high =3D i + 1;
++		open_cat->next =3D sl->cat;
++		sl->cat =3D open_cat;
+ 	}
+-	if (open_cat)
+-		open_cat->high =3D i;
+=20
+ 	return 0;
+ }
+=20
+-static int mls_range_to_semantic(mls_range_t *r, mls_semantic_range_t *sr)
++int mls_range_to_semantic(mls_range_t *r, mls_semantic_range_t *sr)
+ {
+ 	if (mls_level_to_semantic(&r->level[0], &sr->level[0]))
+ 		return -1;
+diff --git a/libsepol/src/policydb_internal.h b/libsepol/src/policydb_inter=
+nal.h
+index f572477a..f664f801 100644
+--- a/libsepol/src/policydb_internal.h
++++ b/libsepol/src/policydb_internal.h
+@@ -2,6 +2,11 @@
+ #define _SEPOL_POLICYDB_INTERNAL_H_
+=20
+ #include <sepol/policydb.h>
++#include <sepol/policydb/policydb.h>
+=20
+ extern const char *const policydb_target_strings[];
++
++/* Convert an expanded MLS level or range to its semantic form. */
++extern int mls_level_to_semantic(mls_level_t *l, mls_semantic_level_t *sl);
++extern int mls_range_to_semantic(mls_range_t *r, mls_semantic_range_t *sr);
+ #endif
+diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-test=
+s.c
+index 1b70be01..a7a1b99d 100644
+--- a/libsepol/tests/libsepol-tests.c
++++ b/libsepol/tests/libsepol-tests.c
+@@ -27,6 +27,7 @@
+ #include "test-neverallow.h"
+ #include "test-kernel-to-cil.h"
+ #include "test-ocontext.h"
++#include "test-mls-cats.h"
+=20
+ #include <CUnit/Basic.h>
+ #include <CUnit/Console.h>
+@@ -78,6 +79,7 @@ static bool do_tests(int interactive, int verbose)
+ 	DECLARE_SUITE(neverallow);
+ 	DECLARE_SUITE(kernel_to_cil);
+ 	DECLARE_SUITE(ocontext);
++	DECLARE_SUITE(mls_cats);
+=20
+ 	if (verbose)
+ 		CU_basic_set_mode(CU_BRM_VERBOSE);
+diff --git a/libsepol/tests/policies/test-mls-cats/cats.conf b/libsepol/tes=
+ts/policies/test-mls-cats/cats.conf
 new file mode 100644
-index 00000000..89c54011
+index 00000000..638d8b0a
 --- /dev/null
-+++ b/mcstrans/src/file_utils.c
-@@ -0,0 +1,54 @@
-+#include <errno.h>
++++ b/libsepol/tests/policies/test-mls-cats/cats.conf
+@@ -0,0 +1,29 @@
++#
++# An MLS policy with categories c0 to c130, so that a category set can
++# span bitmap nodes (64 categories each) and skip one entirely.
++#
++class CLASS1
++
++sid kernel
++
++class CLASS1 { PERM1 }
++
++ifdef(`enable_mls',`
++sensitivity s0;
++dominance { s0 }
++category c0; category c1; category c2; category c3; category c4; category =
+c5; category c6; category c7; category c8; category c9; category c10; categ=
+ory c11; category c12; category c13; category c14; category c15; category c=
+16; category c17; category c18; category c19; category c20; category c21; c=
+ategory c22; category c23; category c24; category c25; category c26; catego=
+ry c27; category c28; category c29; category c30; category c31; category c3=
+2; category c33; category c34; category c35; category c36; category c37; ca=
+tegory c38; category c39; category c40; category c41; category c42; categor=
+y c43; category c44; category c45; category c46; category c47; category c48=
+; category c49; category c50; category c51; category c52; category c53; cat=
+egory c54; category c55; category c56; category c57; category c58; category=
+ c59; category c60; category c61; category c62; category c63; category c64;=
+ category c65; category c66; category c67; category c68; category c69; cate=
+gory c70; category c71; category c72; category c73; category c74; category =
+c75; category c76; category c77; category c78; category c79; category c80; =
+category c81; category c82; category c83; category c84; category c85; categ=
+ory c86; category c87; category c88; category c89; category c90; category c=
+91; category c92; category c93; category c94; category c95; category c96; c=
+ategory c97; category c98; category c99; category c100; category c101; cate=
+gory c102; category c103; category c104; category c105; category c106; cate=
+gory c107; category c108; category c109; category c110; category c111; cate=
+gory c112; category c113; category c114; category c115; category c116; cate=
+gory c117; category c118; category c119; category c120; category c121; cate=
+gory c122; category c123; category c124; category c125; category c126; cate=
+gory c127; category c128; category c129; category c130;
++level s0:c0.c130;
++
++mlsconstrain CLASS1 { PERM1 } ( h1 dom h2 );
++')
++
++type TYPE1;
++
++allow TYPE1 self : CLASS1 { PERM1 };
++
++role ROLE1;
++role ROLE1 types { TYPE1 };
++
++gen_user(USER1,, ROLE1, s0, s0 - s0:c0.c130)
++
++sid kernel	gen_context(USER1:ROLE1:TYPE1, s0)
+diff --git a/libsepol/tests/test-mls-cats.c b/libsepol/tests/test-mls-cats.c
+new file mode 100644
+index 00000000..519a5d0c
+--- /dev/null
++++ b/libsepol/tests/test-mls-cats.c
+@@ -0,0 +1,123 @@
++/*
++ * Category sets that span ebitmap nodes (64 categories each), including
++ * sets that skip a node entirely: c63 and c128 are in nodes 0 and 2, and
++ * there is no node 1 when nothing in c64..c127 is set. Code that walks
++ * every bit of the existing nodes never sees a clear bit between c63 and
++ * c128, so it must not treat them as one run.
++ */
++
++#include "test-mls-cats.h"
++#include "helpers.h"
++
++#include <CUnit/Basic.h>
 +#include <stdio.h>
 +#include <stdlib.h>
 +#include <string.h>
-+#include <unistd.h>
 +
-+#include "file_utils.h"
++#include <sepol/policydb/expand.h>
++#include <sepol/policydb/mls_types.h>
++#include <sepol/policydb/policydb.h>
 +
-+char *anchor_path(const char *base_dir, const char *path)
++#include "../src/policydb_internal.h"
++
++extern int mls;
++
++static policydb_t cats_policy;
++static int cats_policy_loaded;
++
++struct cat_case {
++	const unsigned int cats[8];
++	unsigned int ncats;
++	const char *str; /* how the category set must be written */
++};
++
++static const struct cat_case cases[] =3D {
++	{ { 62, 63, 128 }, 3, "c62,c63,c128" },
++	{ { 62, 128 }, 2, "c62,c128" },
++	{ { 63, 128 }, 2, "c63,c128" },
++	{ { 63, 64, 65, 128, 129, 130 }, 6, "c63.c65,c128.c130" },
++	{ { 63, 64 }, 2, "c63,c64" },
++	{ { 0, 1, 2, 64 }, 4, "c0.c2,c64" },
++	{ { 62, 63, 64 }, 3, "c62.c64" },
++	{ { 130 }, 1, "c130" },
++};
++
++static int set_cats(mls_level_t *l, const struct cat_case *c)
 +{
-+	char *result = NULL;
-+	char *base;
-+	size_t len;
++	unsigned int i;
 +
-+	if (!path) {
-+		errno = EINVAL;
-+		return NULL;
++	mls_level_init(l);
++	l->sens =3D 1;
++	for (i =3D 0; i < c->ncats; i++) {
++		if (ebitmap_set_bit(&l->cat, c->cats[i], 1))
++			return -1;
 +	}
-+
-+	if (path[0] == '/') {
-+		result = strdup(path);
-+		if (!result)
-+			errno = ENOMEM;
-+		return result;
-+	}
-+
-+	if (base_dir) {
-+		base = strdup(base_dir);
-+	} else {
-+		base = getcwd(NULL, 0);
-+	}
-+
-+	if (!base) {
-+		errno = ENOMEM;
-+		return NULL;
-+	}
-+
-+	len = strlen(base) + strlen(path) + 2;
-+	result = malloc(len);
-+	if (!result) {
-+		free(base);
-+		errno = ENOMEM;
-+		return NULL;
-+	}
-+
-+	if (snprintf(result, len, "%s/%s", base, path) < 0) {
-+		free(result);
-+		free(base);
-+		return NULL;
-+	}
-+
-+	free(base);
-+	return result;
++	return 0;
 +}
-diff --git a/mcstrans/src/file_utils.h b/mcstrans/src/file_utils.h
-new file mode 100644
-index 00000000..81520d4e
---- /dev/null
-+++ b/mcstrans/src/file_utils.h
-@@ -0,0 +1,13 @@
-+#ifndef _FILE_UTILS_H_
-+#define _FILE_UTILS_H_
++
++int mls_cats_test_init(void)
++{
++	if (!mls)
++		return 0;
++	if (test_load_policy(&cats_policy, POLICY_BASE, mls, "test-mls-cats",
++			     "cats.conf"))
++		return -1;
++	cats_policy_loaded =3D 1;
++	return 0;
++}
++
++int mls_cats_test_cleanup(void)
++{
++	if (cats_policy_loaded)
++		policydb_destroy(&cats_policy);
++	cats_policy_loaded =3D 0;
++	return 0;
++}
 +
 +/*
-+ * Return a newly allocated absolute version of path, or NULL with errno set
-+ * on failure. A relative path is anchored to base_dir, or to the current
-+ * working directory if base_dir is NULL.
-+ * Symlinks and ".." components are deliberately not resolved or normalized.
-+ * The caller must free() the result.
++ * Converting a level to its semantic form and expanding it again gives
++ * back exactly the same categories: no category between two separate
++ * runs is added.
 + */
-+char *anchor_path(const char *base_dir, const char *path);
++static void test_mls_cats_semantic_round_trip(void)
++{
++	unsigned int i;
 +
-+#endif /* _FILE_UTILS_H_ */
-diff --git a/mcstrans/src/mcscolor.c b/mcstrans/src/mcscolor.c
-index 0b2dfef1..7da19565 100644
---- a/mcstrans/src/mcscolor.c
-+++ b/mcstrans/src/mcscolor.c
-@@ -253,17 +253,21 @@ static int process_color(char *buffer, int line)
- 
- /* Read in color file.
-  */
--int init_colors(void)
-+int init_colors(const char *color_path)
- {
- 	FILE *cfg = NULL;
- 	size_t size = 0;
- 	char *buffer = NULL;
- 	int line = 0;
- 
-+	if (color_path == NULL) {
-+		color_path = selinux_colors_path();
++	if (!mls)
++		return;
++
++	for (i =3D 0; i < sizeof(cases) / sizeof(cases[0]); i++) {
++		mls_level_t level, back;
++		mls_semantic_level_t sl;
++
++		mls_level_init(&back);
++		mls_semantic_level_init(&sl);
++		if (set_cats(&level, &cases[i])) {
++			CU_FAIL("out of memory");
++			mls_level_destroy(&level);
++			continue;
++		}
++
++		CU_ASSERT_EQUAL(mls_level_to_semantic(&level, &sl), 0);
++		CU_ASSERT_EQUAL(mls_semantic_level_expand(&sl, &back,
++							  &cats_policy, NULL),
++				0);
++		CU_ASSERT_EQUAL(back.sens, level.sens);
++		CU_ASSERT(ebitmap_cmp(&back.cat, &level.cat));
++		if (!ebitmap_cmp(&back.cat, &level.cat))
++			printf("\n  semantic round trip changed %s\n",
++			       cases[i].str);
++
++		mls_semantic_level_destroy(&sl);
++		mls_level_destroy(&back);
++		mls_level_destroy(&level);
 +	}
++}
 +
- 	if (getcon(&my_context) < 0)
- 		return 1;
- 
--	int fd = selinux_policy_open(selinux_colors_path(), O_RDONLY);
-+	int fd = selinux_policy_open(color_path, O_RDONLY);
- 	if (fd < 0)
- 		return 1;
- 	cfg = fdopen(fd, "r");
-diff --git a/mcstrans/src/mcscolor.h b/mcstrans/src/mcscolor.h
-index c37fe6ed..53ade239 100644
---- a/mcstrans/src/mcscolor.h
-+++ b/mcstrans/src/mcscolor.h
-@@ -2,7 +2,7 @@
- #define __mcscolor_h__
- 
- extern void finish_context_colors(void);
--extern int init_colors(void);
-+extern int init_colors(const char *color_path);
- extern int raw_color(const char *raw, char **color_str);
- 
- #endif
-diff --git a/mcstrans/src/mcstrans.c b/mcstrans/src/mcstrans.c
-index e88e5cbe..002240c0 100644
---- a/mcstrans/src/mcstrans.c
-+++ b/mcstrans/src/mcstrans.c
-@@ -5,7 +5,7 @@
- /*
-  Exported Interface
- 
-- int init_translations(void);
-+ int init_translations(const char *);
-  void finish_context_translations(void);
-  int trans_context(const char *, char **);
-  int untrans_context(const char *, char **);
-@@ -971,14 +971,17 @@ end:
- 	return rval;
- }
- 
--int init_translations(void)
-+int init_translations(const char *translation_file)
- {
- 	if (is_selinux_mls_enabled() <= 0)
- 		return -1;
- 
--	process_trans_state state = { 0 };
-+	if (translation_file == NULL) {
-+		translation_file = selinux_translations_path();
-+	}
- 
--	if (read_translations(selinux_translations_path(), &state))
-+	process_trans_state state = { 0 };
-+	if (read_translations(translation_file, &state))
- 		return -1;
- 
- 	return 0;
-diff --git a/mcstrans/src/mcstrans.h b/mcstrans/src/mcstrans.h
-index 0addb325..eb603388 100644
---- a/mcstrans/src/mcstrans.h
-+++ b/mcstrans/src/mcstrans.h
-@@ -2,7 +2,7 @@
- 
- #include <selinux/selinux.h>
- 
--extern int init_translations(void);
-+extern int init_translations(const char *);
- extern void finish_context_translations(void);
- extern int trans_context(const char *, char **);
- extern int untrans_context(const char *, char **);
-diff --git a/mcstrans/src/mcstransd.c b/mcstrans/src/mcstransd.c
-index 3db58a17..65f38718 100644
---- a/mcstrans/src/mcstransd.c
-+++ b/mcstrans/src/mcstransd.c
-@@ -1,5 +1,6 @@
- /* Copyright (c) 2006 Trusted Computer Solutions, Inc. */
- #include <errno.h>
-+#include <getopt.h>
- #include <poll.h>
- #include <signal.h>
- #include <stdbool.h>
-@@ -19,6 +20,7 @@
- #include <sys/uio.h>
- #include <sys/un.h>
- 
-+#include "file_utils.h"
- #include "mcscolor.h"
- #include "mcstrans.h"
- 
-@@ -60,6 +62,17 @@ static int sockfd = -1; /* socket we are listening on */
- static volatile sig_atomic_t restart_daemon = false;
- static volatile sig_atomic_t terminate = false;
- static void cleanup_exit(int ret) __attribute__((noreturn));
++int mls_cats_add_tests(CU_pSuite suite)
++{
++	if (CU_add_test(suite, "mls_cats_semantic_round_trip",
++			test_mls_cats_semantic_round_trip) =3D=3D NULL)
++		return CU_get_error();
++	return 0;
++}
+diff --git a/libsepol/tests/test-mls-cats.h b/libsepol/tests/test-mls-cats.h
+new file mode 100644
+index 00000000..f31485ae
+--- /dev/null
++++ b/libsepol/tests/test-mls-cats.h
+@@ -0,0 +1,10 @@
++#ifndef __TEST_MLS_CATS_H__
++#define __TEST_MLS_CATS_H__
 +
-+static const char *SHORTOPTS = "hfT:C:";
-+static struct option LONGOPTS[] = { { "help", no_argument, NULL, 'h' },
-+				    { "foreground", no_argument, NULL, 'f' },
-+				    { "setrans", required_argument, NULL, 'T' },
-+				    { "secolor", required_argument, NULL, 'C' },
-+				    { 0, 0, 0, 0 } };
++#include <CUnit/Basic.h>
 +
-+static const char *setrans_conf = NULL;
-+static const char *secolor_conf = NULL;
++int mls_cats_test_init(void);
++int mls_cats_test_cleanup(void);
++int mls_cats_add_tests(CU_pSuite suite);
 +
- static void cleanup_exit(int ret)
- {
- 	finish_context_colors();
-@@ -416,12 +429,12 @@ static void process_connections(void)
- 			syslog(LOG_NOTICE, "Reload Translations");
- 			finish_context_colors();
- 			finish_context_translations();
--			if (init_translations()) {
-+			if (init_translations(setrans_conf)) {
- 				syslog(LOG_ERR,
- 				       "Failed to initialize label translations");
- 				cleanup_exit(1);
- 			}
--			if (init_colors()) {
-+			if (init_colors(secolor_conf)) {
- 				syslog(LOG_ERR,
- 				       "Failed to initialize color translations");
- 				syslog(LOG_ERR,
-@@ -463,11 +476,11 @@ static void initialize(void)
- 	struct sockaddr_un addr;
- 	struct rlimit rl;
- 
--	if (init_translations()) {
-+	if (init_translations(setrans_conf)) {
- 		syslog(LOG_ERR, "Failed to initialize label translations");
- 		cleanup_exit(1);
- 	}
--	if (init_colors()) {
-+	if (init_colors(secolor_conf)) {
- 		syslog(LOG_ERR, "Failed to initialize color translations");
- 		syslog(LOG_ERR, "No color information will be available");
- 	}
-@@ -549,14 +562,17 @@ static void dropprivs(void)
- 
- static void usage(char *program)
- {
--	printf("%s [-f] [-h] \n", program);
-+	printf("%s [-f] [-h] [-T|--setrans=/path/to/setrans.conf] [-C|--secolor=/path/to/secolor.conf]\n",
-+	       program);
- }
- 
- int main(int argc, char *argv[])
- {
-+	setrans_conf = selinux_translations_path();
-+	secolor_conf = selinux_colors_path();
- 	int opt;
- 	bool do_fork = true;
--	while ((opt = getopt(argc, argv, "hf")) > 0) {
-+	while ((opt = getopt_long(argc, argv, SHORTOPTS, LONGOPTS, NULL)) > 0) {
- 		switch (opt) {
- 		case 'f':
- 			do_fork = false;
-@@ -565,6 +581,17 @@ int main(int argc, char *argv[])
- 			usage(argv[0]);
- 			exit(0);
- 			break;
-+		case 'T':
-+			setrans_conf = anchor_path(NULL, optarg);
-+			if (!setrans_conf) {
-+				exit(-1);
-+			}
-+			break;
-+		case 'C':
-+			secolor_conf = anchor_path(NULL, optarg);
-+			if (!secolor_conf)
-+				exit(-1);
-+			break;
- 		case '?':
- 			usage(argv[0]);
- 			exit(-1);
-diff --git a/mcstrans/utils/transcon.c b/mcstrans/utils/transcon.c
-index c5f9211d..0b98a95c 100644
---- a/mcstrans/utils/transcon.c
-+++ b/mcstrans/utils/transcon.c
-@@ -18,7 +18,7 @@ int main(int argc, char **argv)
- 	char *scon;
- 	if (argc != 2)
- 		usage(argv[0]);
--	if (init_translations() == 0) {
-+	if (init_translations(NULL) == 0) {
- 		if (trans_context(argv[1], &scon) == 0) {
- 			printf("%s\n", scon);
- 			freecon(scon);
-diff --git a/mcstrans/utils/untranscon.c b/mcstrans/utils/untranscon.c
-index 167a94c1..7b577999 100644
---- a/mcstrans/utils/untranscon.c
-+++ b/mcstrans/utils/untranscon.c
-@@ -17,7 +17,7 @@ int main(int argc, char **argv)
- 	char *scon;
- 	if (argc != 2)
- 		usage(argv[0]);
--	if (init_translations() == 0) {
-+	if (init_translations(NULL) == 0) {
- 		if (untrans_context(argv[1], &scon) == 0) {
- 			printf("%s\n", scon);
- 			freecon(scon);
--- 
-2.56.1.windows.2
++#endif
+--=20
+2.56.1
 
