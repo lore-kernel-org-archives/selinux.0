@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797365419;
-	b=oi10TXPROvzdyO8NEi4CqdykxEMqFhOoeTa3RVhJzyCt8Zmh08NSJMtbx9IXmi/LTU+9
-	 aSFwKg3S43ASm46eOWKV8jxSm/49RvJosDYq/HE4BlJEkxEqRRQ0aERCdqWbU+m7oqubg
-	 cGReUdlr4avusvoUBB/6e2DKTtJZKBo04T4K11sc9ZBQWj7Xu3m+uOcjRaLJn60N2sEw6
-	 FmJrV7RuylDzJaLRwTKIUn+na0MPROCCxR20MGvQIdy/wYGoFJTKtLKyQiaFA10skB62A
-	 iilaMZA4TjBu4CQeUVsKxZbjyGXv7qqXi89MqRhfO8FmecL5liTX3LODhJHbWvDD9hg==
+	t=1797365420;
+	b=GfN6CIRwBzxYcWl4SD0a6mST+jzYzkWgIKw9dkdpSKo9WpG7Dfd8ykL83ZK/XG5EfVyK
+	 P2DCuVnuMk3HiBNUCMATKWeYTPiFDxHffR4qqTkjTBB90+p+VgDarH7oC2wOUPZ/bjCl+
+	 5xsusvm6fJV/pfUewHG0lVBw9lNnCD+oLNe3e8JEJ1+8KRChsg/lXhmhjg7s3dwqL+rBN
+	 grXNewS/57Nq+71N7Pa86fQZ7YP3c0mhHG1rics1obSqxcQaR++YXxI1Jb8mRl3IwoUM5
+	 cASIRb5UJLAWQV2Evxwb7GSA/TxR2Fwp7Di3e2vhIdsVFmgqwsNYXyaAthaAMFZqg8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797365419;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797365420;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=4vdFSqnePPBkZGaDoLpCdm9RazWMTDGtdFpfpVfUQdo=;
-	b=S7tb13G1pixdAVXlaK/zrr77D4vv8Ow7M5X+DskYBR0Q121Nk2VD/wrk/7G77Anmx8W1
-	 PMxJ3kzutZtXzBcAHqZz3dOX5Frv5PnHqKCEEhlnIrAu5+f6kZ1hu20z+sYgOPOulATJe
-	 CKxZexO9sVm68oRyjhVHUEef0MPfPkvIqLzUrhKq8K8ieLUWKuYOs5GU5jctsEW/TuPy7
-	 UOLjP+buNSXLQce1IGJpAtCIAEIPHJdFXCfMk1OANtdwAZZ7zkenvBgvdai99IborqtjV
-	 lCx+RvCPvFoTazpv6Rput1zlPKy0pxM4rz9atEFN90UEYkXsXvYgI2iwEtM3ysa22UQ==
+	bh=azS8yB/uoir5tXtOiy7B3x5y+bmGUCOez/ZNh90j/0c=;
+	b=n1UIdgrPvS2+QJlIz8wRi6ITRC+sHzorza6T5JYbneq/os2MIFffD+hT7ic98BldqhW7
+	 HCPSybhaNbwTsiLCoGU3j3JwGbBY0aVNuLHfm+vcm22HbEKLj8b1Gg/L3qQN+0BvetGac
+	 1tABImLac7nGXKCpqprMiNHwZ8dR9ADGIqm/FS9KnUNhKDOjAgszEDllgps2xYIz4C0G+
+	 E8rYhjbrXfxRitfQqGgO1spBNwHJ+D3bJi76De7EiTs9haim3pVUv2QUn2CR7M4dd3kKm
+	 vohbTz1ijWMKWcFk6FVIkpoR0XXABqRZxcqSQwpBUS+kJOrzg6S3Vnw3NvbKD8AFGeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Se5LMtY+;
-	arc=none smtp.remote-ip=209.85.222.171
-Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YVesdOzD;
+	arc=none smtp.remote-ip=209.85.219.42
+Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D979606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 264ED606A31D
 	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 20:10:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D979606A31F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 264ED606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Se5LMtY+
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-94a7badcc59so103508485a.2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YVesdOzD
+Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-91e7fc8265aso11377916d6.0
         for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 12:10:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797365418; x=1797970218; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797365419; x=1797970219; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4vdFSqnePPBkZGaDoLpCdm9RazWMTDGtdFpfpVfUQdo=;
-        b=Se5LMtY+6Y6mCf8Re0oNRH4fIcqALjFazth4WTmtRirZiv+mCVZ6qPp+kxECb4dm5V
-         +bpP03XkCXJkwee8C2Y7JY2qMMNi3uPsuIreXjzu+NFsD8TLCt7kSZIDQmtKsu2xWCR7
-         3JwHxw6P5/rkUbJkwk40NmMAgh9JBYzWf314nL4D6bwelBn8+Vq5ZbdKTOrvAtZIOYZo
-         OK6PnboWlHcJZ/3yR4Ea12Ixg0GX7Fw3LBRn3UBF4qR64Kw7i4/4tYXKWwkNUerkiSmx
-         aoBbgoEEOKNKP3wGxS4zU1fLzLMrg7tZyatmcA7whNcSHqLEb80gfctAy3Xr1HXJuURw
-         KCcg==
+        bh=azS8yB/uoir5tXtOiy7B3x5y+bmGUCOez/ZNh90j/0c=;
+        b=YVesdOzDeqXATZ2kCpPzbx1uQvzM8uGf6w3rcR6Q5ToMmi+NdPHPUmr6RwOcbWzwll
+         IWt1RN8hJeioJySxntPJzc9xrDPSNSMsS4RHDhQw6ozlQcdrQIHU2sGdxClTgOW+q6CZ
+         Z8JIjoFIAqYhvCJ9eTSHaznjjCpPOemuYZRwSmukojAT0SrvgV5GlYI44LIgdpm6TLVN
+         YiGTaHwbNxaBFXcq2Zue9pvHlzx25n8nN3jjlejjlZri6PLc8+rW3QikLlyqzZPW7c5G
+         Rn+rvRlRqueNFZih6pNu5r4bE+PLuYCnXe2NhT0CzZKcrPg6WLGmw3xqk+LGPAtm+z8g
+         VhvA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797365418; x=1797970218;
+        d=1e100.net; s=20260707; t=1797365419; x=1797970219;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4vdFSqnePPBkZGaDoLpCdm9RazWMTDGtdFpfpVfUQdo=;
-        b=YEkJ7e57aslCtsKaz2LI5js/qInb21HyZirwwkcWF91e8wyvpSdmDufDkVFyAaA7i2
-         sjQjiqjBfRfzgAlgw9I8FWRfm3RdTpprA2Eyu8Om7ZdrV2kvFDTuAY1W7RK7nRCIUvXQ
-         ghylakPHCi9SXoqNUGCqWcX4F1Lit+DzU8pK9I5jU65BN/baXWKZmVrVMNefOap9xCVx
-         T9dpuGQyS4SZi2YgUK/EEUBxdBiLOsBVRCYl6m7uYEtU2orh0X8krw3ZNSVPMszGbcz+
-         fghmz33nf+YcBl10mOebVi3S1kGEZHu8rJ1c3+j+8/KvdzmlySF+gEpceTMVXg+T0yr/
-         c2WQ==
-X-Gm-Message-State: AB4q+uFdeuQgyl1MbrUFU5PD1hAab3bj3i6MoH87q46kRfNqmZuYYaiw
-	KCH+KArXY6DvgWInbvYb8htTXGPggm8HJumrtMMyCK79ks4gx8X1JbtrFToZlp8u
-X-Gm-Gg: AZFdTZd/fxu5WcGI1Bq4r9YuVIRH9MoAy2gbHBI8n+xnIRy3chdgfJmf8vIeWm+g1Vq
-	wAaZV4h9jSCqHOwLgE5b2/iI6PVP4fAxPIjwBa6wKiaRuxSDEd2vhhcdRjPR0C2oyNNy0GyZO/f
-	9VTlYruqFXZYJABU10Lq28S/rvm6DziJjyUVDwvt60tT6wjgiIlWhd8+IPeTx/rmfjVfMQ22FDm
-	vHySG6jZjB21Bc1vwqZ+DxbX+FkyaO9DYYo+arfhOhegERLo6ZvZBLD5vhi2rCONTWrHj+31B2z
-	kABfzV2aqdj6MjiWcfuLNo8Tmt5egNo+3pEG7HZCwDTw+vMI1ygJqO3RJdg9h/X+Uz1g43t+uP0
-	V1+tcl31ULH7EDTivaDC2fIuRI7B2IVO2nI2/3ioJqazQZBMprrL/C5zk8vGPiWzkNvVRw8RY5Y
-	OWPB4pP6JPl3lZUgXmtc+XfeYvCYsfMHbJeLd9Tr5Qbe7kRZdQMd30k+xscQmYyjayht5crjyyO
-	99cGlf9BlzjeCe5mXMuOHACqHY/YjGtPo9IiHSgb042eiHtO7kFlPkJkSJRj2sHa0Uusv3oPKpn
-	tPNX1z675jZw0xxCv+IWccR95dXW9FuGr5cllr18JbWMS2veS6QgdI+0Fn8dWjg80sNICuW9ViQ
-	HFAfIn0j/KPkp8xDJFNHAR2LDlqrM3SBuAIHRNre3G7EnTVUR36THtkzA2CKIeoeFGCdBaDzp3R
-	1ab39uTHOO889jmpL2wZ2LHHcLjPhdoUoYMzf3kDi73eWqx/a7nvtnzXLI09Nv1AK856gr
-X-Received: by 2002:a05:620a:2a0c:b0:93f:633b:ee1f with SMTP id af79cd13be357-94d487a025fmr49602285a.28.1797365418085;
-        Tue, 15 Dec 2026 12:10:18 -0800 (PST)
+        bh=azS8yB/uoir5tXtOiy7B3x5y+bmGUCOez/ZNh90j/0c=;
+        b=B+2ndVAV+bpjwS780n3BWxdf/UK3zUccl3cK/dvmwVfMSbavUCfYbbmLdWLFHQsLdj
+         qnh9Qhmv7IedE2lQ1BXQ3wq+Hr6zK/qvlIwooFRagAQ/0efm3Bq8V4inY5WXh6qI5JdK
+         7r4qvuxJRvS9voN9uOVeVsAlAATwWzKMoVe2mahBv/C0z7haGqK7D6BrBzTrYs2RI4A4
+         LWO2JiiiSAuUfWXJacJJsoskwNu1lDdBABXpB1ikF0JrCNvwF3L6nlseMCTAC1nCrCgF
+         yPxvtrV5H51ac7pTDtR22Xbzl3TYiJlpt8nt1rzs6kEcL5P8oqYP3Imc3vHaa/rEqErE
+         KlKw==
+X-Gm-Message-State: AB4q+uHCJ5Q3Un1Ww2ObgLLLgnVDKbPtrKxeWWTWwCUx5EiwftyEJYAh
+	o3ErbAw7w63VknMVWct1mwMfha6vcX1FPuGZx8nFqx+XQ5Q9Ou7iZLyQxiVN8E7s
+X-Gm-Gg: AZFdTZey5f3lxztEAg6V9SdqV00I1PBCr6kiHrRrFMiqP2VSlgHbqqcxRNXghawE4jf
+	DJpIrDUwXFbN3N4uKt0p0eeynI5B9ez6wU7eMA4kb4M5l9tyzBFGfP+/n2b20ZBBsUkyCcWj9g5
+	BwKDa+Dm1nss21Kg1pyMThdgbLPPFoEexft/+ilm/GelvjnCYJ03JSGYbQir+coSqFKbvurLwbr
+	OXk7iiTA+abh0eZW733jRxJlr3EWCRdwFbuPotKZn+YfwWpvv6RD6wG0S/jdbM/N3VHvh6VJnTz
+	y+kKX72Ric32EaX7TrqreOvgce00lWixUquxE7l7sR15zNumBCWqg+z8DUgWQYO4nAGKI/9Xob9
+	o7k4+bzKN8wx/xuzrUHPtspwXQ1F61MEk0SJXQnkpCAu05omsw+Nl5ndB8np/RyQaweQnYc8SBL
+	rwpOD9+4U6vkCYjBkvVWiDvGCJEP3f3vrpCeb51pY/tdFefPab0PUCwXItOtY0HGRE5wz2tH1Dx
+	TX7ja6eHWRN0qG9wWqU6CMiL03jhaBZKVk5Nf+XtBMBZ+56hpfTu9cKrOmjtvmZNNMIntYjDuMF
+	JMWUX47w/GkFX1f2aBakxY7ayD7PvMWJxEtRCOpGxlFTXJ+MR3FtpN/cC/MiD5/OHGwqRTW9n3R
+	fne1P9yMtcEQKpEcYK0q0Pg1ftvq+zIsCCZ+iZH6ZfJsemklTARJst76T5srltwL4MiZG3EjaP5
+	qI6qH5pCwDSI9qCQ3m7SYbjm5y2ahEQbr1br1mXeHcOrHO9OA7+NJXH9rg5pd2JobUIXgL
+X-Received: by 2002:a05:620a:a803:b0:949:7acd:3c37 with SMTP id af79cd13be357-94d47443b94mr43681185a.66.1797365419018;
+        Tue, 15 Dec 2026 12:10:19 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3f26c51csm23112685a.36.2026.12.15.12.10.17
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3f26c51csm23112685a.36.2026.12.15.12.10.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 12:10:17 -0800 (PST)
+        Tue, 15 Dec 2026 12:10:18 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH v3 38/42] checkpolicy: reject an allowxperm rule with no extended permissions
-Date: Tue, 15 Dec 2026 15:09:33 -0500
-Message-ID: <20261215200938.397364-38-stephen.smalley.work@gmail.com>
+Subject: [PATCH v3 39/42] libsepol: do not sort portcon and ibpkeycon when writing policy.conf
+Date: Tue, 15 Dec 2026 15:09:34 -0500
+Message-ID: <20261215200938.397364-39-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215200938.397364-1-stephen.smalley.work@gmail.com>
 References: <20261215200938.397364-1-stephen.smalley.work@gmail.com>
@@ -104,164 +104,529 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-checkpolicy and checkmodule drop an allowxperm rule whose set of
-extended permissions is empty, e.g.
+The port and ibpkey contexts of a policy are searched in order and the
+first entry covering the port or pkey is used, by the kernel as well as
+by sepol_port_sid() and sepol_ibpkey_sid(). checkpolicy therefore keeps
+portcon and ibpkeycon statements in the order they are written, and it
+accepts overlapping ranges unless an entry is covered completely by a
+single earlier one.
 
-    allowxperm app_t dev_t:chr_file ioctl ~{ 0x0-0xffff };
+sepol_kernel_policydb_to_conf() passes the policy to sort_ocontexts()
+before it writes these statements, which orders both lists by the size
+of the range. For a policy built from
 
-because avrule_xperm_ranges() finds no range to add a rule for. The
-result is a policy without the rule, in which every ioctl is allowed,
-the opposite of what an empty allowlist means. CIL had the same
-problem.
+    portcon tcp 8000-8999 u:r:wide_port_t
+    portcon tcp 8990-9010 u:r:narrow_port_t
 
-Fail in avrule_xperm_ranges(), which computes the complement and is
-shared by ioctl and nlmsg rules, conditional or not, if no range is
-left for an allowxperm rule. It gets the rule template as a parameter
-for that. Empty auditallowxperm, dontauditxperm and neverallowxperm
-rules stay valid.
+"checkpolicy -b -F" writes the 8990-9010 statement first, and compiling
+its output gives, without any diagnostic, a policy in which the ports
+8990-8999 are narrow_port_t instead of wide_port_t. The lists are sorted
+in place, so the policydb handed to the function changes the same way.
 
-Add test_empty_allowxperm.sh to "make -C checkpolicy test".
+Give sort_ocontexts() a parameter to leave these two lists in the order
+of the policy and set it when writing a policy.conf. The other users
+keep sorting them: secilc orders the statements written by the CIL
+writer itself, and "checkpolicy -S" asks for the order of secilc.
 
-Reference: ANT-2026-Q1ORRWHW
-Fixes: 54fc5a5328a5 ("checkpolicy: fix xperm complement at range boundaries")
+This does not help "checkpolicy -b -C": CIL has no way to express the
+order of these statements, and secilc sorts them by the size of the
+range. Compiling its output for the policy above still makes the ports
+8990-8999 narrow_port_t, without a diagnostic.
+
+In the order of the policy an entry may be covered completely by an
+earlier one: sepol_port_modify() and sepol_ibpkey_modify() put the local
+entries of libsemanage in front of the ones of the policy. Such an entry
+never matches and checkpolicy rejects it as duplicate or hidden, so do
+not write it. Until now a narrower one was written in front of the local
+entry covering it and took over its ports, and an exact duplicate made
+the output fail to compile ("duplicate portcon entry").
+
+Add a regression test that compiles the written policy.conf again and
+compares the first matching entries, for overlapping ranges and for
+local entries added with sepol_port_modify() and sepol_ibpkey_modify().
+
+Reference: ANT-2026-QS23Q1EN
+Fixes: 0a08fd1e6979 ("libsepol: Add ability to convert binary policy to policy.conf file")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- checkpolicy/Makefile                       |  1 +
- checkpolicy/policy_define.c                | 17 ++++--
- checkpolicy/tests/test_empty_allowxperm.sh | 63 ++++++++++++++++++++++
- 3 files changed, 78 insertions(+), 3 deletions(-)
- create mode 100644 checkpolicy/tests/test_empty_allowxperm.sh
+ libsepol/src/kernel_to_cil.c                  |   2 +-
+ libsepol/src/kernel_to_common.c               |  26 ++-
+ libsepol/src/kernel_to_common.h               |   2 +-
+ libsepol/src/kernel_to_conf.c                 |  44 +++-
+ libsepol/src/policydb.c                       |   2 +-
+ libsepol/tests/libsepol-tests.c               |   2 +
+ .../test-kernel-to-conf/ocontext-order.conf   |  32 +++
+ libsepol/tests/test-kernel-to-conf.c          | 214 ++++++++++++++++++
+ libsepol/tests/test-kernel-to-conf.h          |  10 +
+ 9 files changed, 322 insertions(+), 12 deletions(-)
+ create mode 100644 libsepol/tests/policies/test-kernel-to-conf/ocontext-order.conf
+ create mode 100644 libsepol/tests/test-kernel-to-conf.c
+ create mode 100644 libsepol/tests/test-kernel-to-conf.h
 
-diff --git a/checkpolicy/Makefile b/checkpolicy/Makefile
-index c26081ded1df..bf31faeae92b 100644
---- a/checkpolicy/Makefile
-+++ b/checkpolicy/Makefile
-@@ -63,6 +63,7 @@ test: checkpolicy checkmodule tests/test-type-enabled
- 	sh ./tests/test_neverallow_notself.sh
- 	sh ./tests/test_empty_complement.sh
- 	sh ./tests/test_permissive_optional.sh
-+	sh ./tests/test_empty_allowxperm.sh
+diff --git a/libsepol/src/kernel_to_cil.c b/libsepol/src/kernel_to_cil.c
+index 81e266f5c5a3..0e4db64c6b8e 100644
+--- a/libsepol/src/kernel_to_cil.c
++++ b/libsepol/src/kernel_to_cil.c
+@@ -3667,7 +3667,7 @@ int sepol_kernel_policydb_to_cil(FILE *out, struct policydb *pdb)
+ 	strs_write_each(non_mls_constraints, out);
+ 	strs_write_each(non_mls_validatetrans, out);
  
- tests/test-type-enabled: tests/test_type_enabled.c $(LIBSEPOLA)
- 	$(CC) $(CPPFLAGS) $(CFLAGS) -o $@ $^ $(LDFLAGS) $(LDLIBS_LIBSEPOLA)
-diff --git a/checkpolicy/policy_define.c b/checkpolicy/policy_define.c
-index d2e0bd81c339..f447853d7059 100644
---- a/checkpolicy/policy_define.c
-+++ b/checkpolicy/policy_define.c
-@@ -2239,7 +2239,8 @@ error:
- 	return -1;
+-	rc = sort_ocontexts(pdb);
++	rc = sort_ocontexts(pdb, 0);
+ 	if (rc != 0) {
+ 		goto exit;
+ 	}
+diff --git a/libsepol/src/kernel_to_common.c b/libsepol/src/kernel_to_common.c
+index 3edcabcfa802..f666b488e63c 100644
+--- a/libsepol/src/kernel_to_common.c
++++ b/libsepol/src/kernel_to_common.c
+@@ -702,7 +702,12 @@ static int sort_ocontext_data(struct ocontext **ocons,
+ 	return 0;
  }
  
--static int avrule_xperm_ranges(struct av_xperm_range_list **rangelist)
-+static int avrule_xperm_ranges(const avrule_t *avrule_template,
-+			       struct av_xperm_range_list **rangelist)
+-int sort_ocontexts(struct policydb *pdb)
++/*
++ * Port and ibpkey contexts are searched for the first entry covering a value,
++ * so sorting them changes the meaning of overlapping ranges. They are left in
++ * the order of the policy if keep_range_order is set.
++ */
++int sort_ocontexts(struct policydb *pdb, int keep_range_order)
  {
- 	struct av_xperm_range_list *rangehead;
- 	uint8_t omit;
-@@ -2261,6 +2262,16 @@ static int avrule_xperm_ranges(struct av_xperm_range_list **rangelist)
- 		if (avrule_omit_xperms(&rangehead))
- 			return -1;
- 	}
+ 	int rc = 0;
+ 
+@@ -712,9 +717,12 @@ int sort_ocontexts(struct policydb *pdb)
+ 			goto exit;
+ 		}
+ 
+-		rc = sort_ocontext_data(&pdb->ocontexts[2], portcon_data_cmp);
+-		if (rc != 0) {
+-			goto exit;
++		if (!keep_range_order) {
++			rc = sort_ocontext_data(&pdb->ocontexts[2],
++						portcon_data_cmp);
++			if (rc != 0) {
++				goto exit;
++			}
+ 		}
+ 
+ 		rc = sort_ocontext_data(&pdb->ocontexts[3], netif_data_cmp);
+@@ -732,10 +740,12 @@ int sort_ocontexts(struct policydb *pdb)
+ 			goto exit;
+ 		}
+ 
+-		rc = sort_ocontext_data(&pdb->ocontexts[OCON_IBPKEY],
+-					ibpkey_data_cmp);
+-		if (rc != 0) {
+-			goto exit;
++		if (!keep_range_order) {
++			rc = sort_ocontext_data(&pdb->ocontexts[OCON_IBPKEY],
++						ibpkey_data_cmp);
++			if (rc != 0) {
++				goto exit;
++			}
+ 		}
+ 
+ 		rc = sort_ocontext_data(&pdb->ocontexts[OCON_IBENDPORT],
+diff --git a/libsepol/src/kernel_to_common.h b/libsepol/src/kernel_to_common.h
+index f319ea505de5..6c17ca234225 100644
+--- a/libsepol/src/kernel_to_common.h
++++ b/libsepol/src/kernel_to_common.h
+@@ -90,6 +90,6 @@ int strs_stack_empty(const struct strs *stack);
+ 
+ struct strs *isids_to_strs(const char *const *sid_to_str, unsigned num_sids,
+ 			   struct ocontext *isids);
+-int sort_ocontexts(struct policydb *pdb);
++int sort_ocontexts(struct policydb *pdb, int keep_range_order);
+ 
+ int check_for_supported_policy(struct policydb *pdb);
+diff --git a/libsepol/src/kernel_to_conf.c b/libsepol/src/kernel_to_conf.c
+index 6c6e56036577..9a0d06368f15 100644
+--- a/libsepol/src/kernel_to_conf.c
++++ b/libsepol/src/kernel_to_conf.c
+@@ -2860,6 +2860,7 @@ exit:
+ static int write_selinux_port_rules_to_conf(FILE *out, struct policydb *pdb)
+ {
+ 	struct ocontext *portcon;
++	struct ocontext *prev;
+ 	const char *protocol;
+ 	uint16_t low;
+ 	uint16_t high;
+@@ -2891,6 +2892,23 @@ static int write_selinux_port_rules_to_conf(FILE *out, struct policydb *pdb)
+ 
+ 		low = portcon->u.port.low_port;
+ 		high = portcon->u.port.high_port;
++
++		/*
++		 * An entry covered by an earlier one can never match and
++		 * would be rejected by checkpolicy.
++		 */
++		for (prev = pdb->ocontexts[2]; prev != portcon;
++		     prev = prev->next) {
++			if (prev->u.port.protocol == portcon->u.port.protocol &&
++			    prev->u.port.low_port <= low &&
++			    prev->u.port.high_port >= high) {
++				break;
++			}
++		}
++		if (prev != portcon) {
++			continue;
++		}
++
+ 		if (low == high) {
+ 			rc = snprintf(low_high_str, 44, "%u", low);
+ 		} else {
+@@ -3044,6 +3062,7 @@ exit:
+ static int write_selinux_ibpkey_rules_to_conf(FILE *out, struct policydb *pdb)
+ {
+ 	struct ocontext *ibpkeycon;
++	struct ocontext *prev;
+ 	char subnet_prefix_str[INET6_ADDRSTRLEN];
+ 	struct in6_addr subnet_prefix = IN6ADDR_ANY_INIT;
+ 	uint16_t low;
+@@ -3067,6 +3086,24 @@ static int write_selinux_ibpkey_rules_to_conf(FILE *out, struct policydb *pdb)
+ 
+ 		low = ibpkeycon->u.ibpkey.low_pkey;
+ 		high = ibpkeycon->u.ibpkey.high_pkey;
++
++		/*
++		 * An entry covered by an earlier one can never match and
++		 * would be rejected by checkpolicy.
++		 */
++		for (prev = pdb->ocontexts[OCON_IBPKEY]; prev != ibpkeycon;
++		     prev = prev->next) {
++			if (prev->u.ibpkey.subnet_prefix ==
++				    ibpkeycon->u.ibpkey.subnet_prefix &&
++			    prev->u.ibpkey.low_pkey <= low &&
++			    prev->u.ibpkey.high_pkey >= high) {
++				break;
++			}
++		}
++		if (prev != ibpkeycon) {
++			continue;
++		}
++
+ 		if (low == high) {
+ 			rc = snprintf(low_high_str, 44, "%u", low);
+ 		} else {
+@@ -3499,7 +3536,12 @@ int sepol_kernel_policydb_to_conf(FILE *out, struct policydb *pdb)
+ 	strs_write_each(non_mls_constraints, out);
+ 	strs_write_each(non_mls_validatetrans, out);
+ 
+-	rc = sort_ocontexts(pdb);
 +	/*
-+	 * Extended permissions are only filtered where an allowxperm rule
-+	 * exists. Without any left no rule would be generated, which allows
-+	 * all of them instead of none.
++	 * The first matching portcon or ibpkeycon statement is used and
++	 * checkpolicy keeps them in the order they are written, so unlike the
++	 * other ocontexts these must not be sorted.
 +	 */
-+	if (rangehead == NULL &&
-+	    avrule_template->specified == AVRULE_XPERMS_ALLOWED) {
-+		yyerror("no extended permissions in allowxperm rule");
-+		return -1;
-+	}
++	rc = sort_ocontexts(pdb, 1);
+ 	if (rc != 0) {
+ 		goto exit;
+ 	}
+diff --git a/libsepol/src/policydb.c b/libsepol/src/policydb.c
+index 5d6f3283f950..46328ae06dff 100644
+--- a/libsepol/src/policydb.c
++++ b/libsepol/src/policydb.c
+@@ -4221,5 +4221,5 @@ int policydb_set_target_platform(policydb_t *p, int platform)
  
- 	*rangelist = rangehead;
- 	return 0;
-@@ -2651,7 +2662,7 @@ static int define_te_avtab_ioctl(const avrule_t *avrule_template,
- 	unsigned int i;
- 
- 	/* organize ioctl ranges */
--	if (avrule_xperm_ranges(&rangelist))
-+	if (avrule_xperm_ranges(avrule_template, &rangelist))
- 		return -1;
- 
- 	/* create rule for ioctl driver types that are entirely enabled */
-@@ -2738,7 +2749,7 @@ static int define_te_avtab_netlink(const avrule_t *avrule_template,
- 	unsigned int i;
- 
- 	/* organize ranges */
--	if (avrule_xperm_ranges(&rangelist))
-+	if (avrule_xperm_ranges(avrule_template, &rangelist))
- 		return -1;
- 
- 	/* flag driver codes that are partially enabled */
-diff --git a/checkpolicy/tests/test_empty_allowxperm.sh b/checkpolicy/tests/test_empty_allowxperm.sh
+ int policydb_sort_ocontexts(policydb_t *p)
+ {
+-	return sort_ocontexts(p);
++	return sort_ocontexts(p, 0);
+ }
+diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
+index 6a8c2904ac90..eaaa00ad2a53 100644
+--- a/libsepol/tests/libsepol-tests.c
++++ b/libsepol/tests/libsepol-tests.c
+@@ -29,6 +29,7 @@
+ #include "test-neverallow.h"
+ #include "test-kernel-to-cil.h"
+ #include "test-module-to-cil.h"
++#include "test-kernel-to-conf.h"
+ #include "test-ocontext.h"
+ #include "test-cil-blockabstract.h"
+ #include "test-cil.h"
+@@ -86,6 +87,7 @@ static bool do_tests(int interactive, int verbose)
+ 	DECLARE_SUITE(neverallow);
+ 	DECLARE_SUITE(kernel_to_cil);
+ 	DECLARE_SUITE(module_to_cil);
++	DECLARE_SUITE(kernel_to_conf);
+ 	DECLARE_SUITE(ocontext);
+ 	DECLARE_SUITE(cil_blockabstract);
+ 	DECLARE_SUITE(cil);
+diff --git a/libsepol/tests/policies/test-kernel-to-conf/ocontext-order.conf b/libsepol/tests/policies/test-kernel-to-conf/ocontext-order.conf
 new file mode 100644
-index 000000000000..267732f026d5
+index 000000000000..18a4eeaaa3fe
 --- /dev/null
-+++ b/checkpolicy/tests/test_empty_allowxperm.sh
-@@ -0,0 +1,63 @@
-+#!/bin/sh
-+set -eu
++++ b/libsepol/tests/policies/test-kernel-to-conf/ocontext-order.conf
+@@ -0,0 +1,32 @@
++class process
 +
-+BASEDIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-+CHECKPOLICY=${CHECKPOLICY:-"${BASEDIR}/../checkpolicy"}
-+OUTDIR=$(mktemp -d "${TMPDIR:-/tmp}/empty-allowxperm.XXXXXX")
-+trap 'rm -rf "$OUTDIR"' EXIT HUP INT TERM
++sid kernel
 +
-+# A policy that allows test_t every ioctl and every nlmsg on itself, plus
-+# the given rule.
-+write_policy() {
-+    printf '%s\n' 'class file' 'class netlink_socket' 'sid kernel' \
-+        'class file { read ioctl }' 'class netlink_socket { nlmsg }' \
-+        'bool b true;' 'type test_t;' 'allow test_t self:file { read ioctl };' \
-+        'allow test_t self:netlink_socket nlmsg;' "$1" 'role test_r;' \
-+        'role test_r types test_t;' 'user system_u roles test_r;' \
-+        'sid kernel system_u:test_r:test_t' > "$OUTDIR/policy.conf"
++class process { transition }
++
++ifdef(`enable_mls',`
++sensitivity s0;
++dominance { s0 }
++category c0;
++level s0:c0;
++
++mlsconstrain process { transition } ( h1 dom h2 );
++')
++
++type sys_isid;
++type wide_t;
++type narrow_t;
++type local_t;
++allow sys_isid self : process transition;
++role sys_role;
++role sys_role types { sys_isid wide_t narrow_t local_t };
++gen_user(sys_user,, sys_role, s0, s0 - s0:c0)
++sid kernel gen_context(sys_user:sys_role:sys_isid, s0)
++
++# The first matching entry is used: the overlapping ports 8990-8999 and the
++# overlapping pkeys 0x8ff0-0x8fff belong to wide_t.
++portcon tcp 8000-8999 gen_context(sys_user:sys_role:wide_t, s0)
++portcon tcp 8990-9010 gen_context(sys_user:sys_role:narrow_t, s0)
++
++ibpkeycon fe80:: 0x8000-0x8fff gen_context(sys_user:sys_role:wide_t, s0)
++ibpkeycon fe80:: 0x8ff0-0x9010 gen_context(sys_user:sys_role:narrow_t, s0)
+diff --git a/libsepol/tests/test-kernel-to-conf.c b/libsepol/tests/test-kernel-to-conf.c
+new file mode 100644
+index 000000000000..6081f5296faf
+--- /dev/null
++++ b/libsepol/tests/test-kernel-to-conf.c
+@@ -0,0 +1,214 @@
++#include "test-kernel-to-conf.h"
++
++#include "helpers.h"
++#include "parse_util.h"
++
++#include <sepol/context_record.h>
++#include <sepol/ibpkey_record.h>
++#include <sepol/ibpkeys.h>
++#include <sepol/kernel_to_conf.h>
++#include <sepol/policydb/expand.h>
++#include <sepol/policydb/link.h>
++#include <sepol/port_record.h>
++#include <sepol/ports.h>
++
++#include <netinet/in.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <unistd.h>
++
++#define TEST_NAME "test-kernel-to-conf"
++
++extern int mls;
++
++int kernel_to_conf_test_init(void)
++{
++	return 0;
 +}
 +
-+# The rule compiles and the policy has the given number of allowxperm rules.
-+accepted() {
-+    write_policy "$2"
-+    "$CHECKPOLICY" -o "$OUTDIR/policy.bin" "$OUTDIR/policy.conf"
-+    "$CHECKPOLICY" -b -F -o "$OUTDIR/roundtrip.conf" "$OUTDIR/policy.bin"
-+    count=$(grep -c '^ *allowxperm ' "$OUTDIR/roundtrip.conf" || :)
-+    if [ "$count" -ne "$1" ]; then
-+        printf 'FAIL: %s allowxperm rules instead of %s from: %s\n' \
-+            "$count" "$1" "$2" >&2
-+        exit 1
-+    fi
++int kernel_to_conf_test_cleanup(void)
++{
++	return 0;
 +}
 +
-+# The rule is an error, because leaving it out would allow everything.
-+rejected() {
-+    write_policy "$1"
-+    if "$CHECKPOLICY" -o "$OUTDIR/policy.bin" "$OUTDIR/policy.conf" \
-+        > "$OUTDIR/output" 2>&1; then
-+        printf 'FAIL: compiled without error: %s\n' "$1" >&2
-+        exit 1
-+    fi
-+    if ! grep -q 'no extended permissions in allowxperm rule' \
-+        "$OUTDIR/output"; then
-+        printf 'FAIL: rejected for another reason: %s\n' "$1" >&2
-+        cat "$OUTDIR/output" >&2
-+        exit 1
-+    fi
++/* Turn a parsed base policy into a kernel policy and release the former. */
++static void expand_policy(policydb_t *base, policydb_t *kern)
++{
++	if (link_modules(NULL, base, NULL, 0, 0))
++		CU_FAIL_FATAL("Failed to link base module");
++
++	if (policydb_init(kern))
++		CU_FAIL_FATAL("Failed to initialize policy");
++
++	if (expand_module(NULL, base, kern, 0, 0))
++		CU_FAIL_FATAL("Failed to expand policy");
++
++	policydb_destroy(base);
 +}
 +
-+accepted 0 ''
-+accepted 1 'allowxperm test_t self:file ioctl ~{ 0x0-0x641f 0x6421-0xffff };'
-+accepted 1 'allowxperm test_t self:netlink_socket nlmsg ~{ 0x1-0xffff };'
-+accepted 1 'if (b) { allowxperm test_t self:file ioctl ~{ 0x1-0xffff }; }'
++/* Write a kernel policy as policy.conf and compile that one again. */
++static void roundtrip_policy(policydb_t *kern, policydb_t *again)
++{
++	char path[] = "/tmp/libsepol-tests-XXXXXX";
++	policydb_t base;
++	FILE *out;
++	int fd, rc;
 +
-+rejected 'allowxperm test_t self:file ioctl ~{ 0x0-0xffff };'
-+rejected 'allowxperm test_t self:file ioctl ~{ 0x0-0x6420 0x6421-0xffff };'
-+rejected 'allowxperm test_t self:netlink_socket nlmsg ~{ 0x0-0xffff };'
-+rejected 'if (b) { allowxperm test_t self:file ioctl ~{ 0x0-0xffff }; }'
++	fd = mkstemp(path);
++	CU_ASSERT_FATAL(fd >= 0);
++	out = fdopen(fd, "w");
++	CU_ASSERT_PTR_NOT_NULL_FATAL(out);
++	CU_ASSERT(sepol_kernel_policydb_to_conf(out, kern) == 0);
++	CU_ASSERT_FATAL(fclose(out) == 0);
 +
-+accepted 0 'auditallowxperm test_t self:file ioctl ~{ 0x0-0xffff };'
-+accepted 0 'dontauditxperm test_t self:file ioctl ~{ 0x0-0xffff };'
-+accepted 0 'neverallowxperm test_t self:file ioctl ~{ 0x0-0xffff };'
++	if (policydb_init(&base))
++		CU_FAIL_FATAL("Failed to initialize policy");
++	base.policy_type = POLICY_BASE;
++	base.mls = mls;
++	rc = read_source_policy(&base, path, TEST_NAME);
++	unlink(path);
++	if (rc)
++		CU_FAIL_FATAL("Failed to read the written policy.conf");
 +
-+printf '%s\n' 'empty allowxperm: 4 rejections and 7 controls passed'
++	expand_policy(&base, again);
++}
++
++/* The type of the first port context matching, as the kernel looks it up. */
++static const char *tcp_port_type(const policydb_t *p, uint16_t port)
++{
++	const ocontext_t *c;
++
++	for (c = p->ocontexts[OCON_PORT]; c; c = c->next) {
++		if (c->u.port.protocol == IPPROTO_TCP &&
++		    c->u.port.low_port <= port && c->u.port.high_port >= port)
++			return p->p_type_val_to_name[c->context[0].type - 1];
++	}
++
++	return "";
++}
++
++/* Likewise for pkeys; the test policy uses a single subnet prefix. */
++static const char *ibpkey_type(const policydb_t *p, uint16_t pkey)
++{
++	const ocontext_t *c;
++
++	for (c = p->ocontexts[OCON_IBPKEY]; c; c = c->next) {
++		if (c->u.ibpkey.low_pkey <= pkey &&
++		    c->u.ibpkey.high_pkey >= pkey)
++			return p->p_type_val_to_name[c->context[0].type - 1];
++	}
++
++	return "";
++}
++
++/*
++ * checkpolicy keeps portcon and ibpkeycon statements in the order they are
++ * written and the first matching entry is used, so the policy.conf writer
++ * must not reorder overlapping ranges, neither in its output nor in the
++ * policy it is given.
++ */
++static void test_kernel_to_conf_ocontext_order(void)
++{
++	policydb_t base, kern, again;
++
++	if (test_load_policy(&base, POLICY_BASE, mls, TEST_NAME,
++			     "ocontext-order.conf"))
++		CU_FAIL_FATAL("Failed to load policy");
++	expand_policy(&base, &kern);
++
++	CU_ASSERT_STRING_EQUAL(tcp_port_type(&kern, 8995), "wide_t");
++	CU_ASSERT_STRING_EQUAL(ibpkey_type(&kern, 0x8ff8), "wide_t");
++
++	roundtrip_policy(&kern, &again);
++
++	CU_ASSERT_STRING_EQUAL(tcp_port_type(&kern, 8995), "wide_t");
++	CU_ASSERT_STRING_EQUAL(ibpkey_type(&kern, 0x8ff8), "wide_t");
++
++	CU_ASSERT_STRING_EQUAL(tcp_port_type(&again, 8000), "wide_t");
++	CU_ASSERT_STRING_EQUAL(tcp_port_type(&again, 8995), "wide_t");
++	CU_ASSERT_STRING_EQUAL(tcp_port_type(&again, 9005), "narrow_t");
++	CU_ASSERT_STRING_EQUAL(ibpkey_type(&again, 0x8000), "wide_t");
++	CU_ASSERT_STRING_EQUAL(ibpkey_type(&again, 0x8ff8), "wide_t");
++	CU_ASSERT_STRING_EQUAL(ibpkey_type(&again, 0x9005), "narrow_t");
++
++	policydb_destroy(&kern);
++	policydb_destroy(&again);
++}
++
++/*
++ * sepol_port_modify() and sepol_ibpkey_modify() put the local entries of
++ * libsemanage in front of the ones of the policy, which they may cover
++ * completely. checkpolicy rejects entries hidden that way, so they must be
++ * left out instead of being moved in front of the local entry.
++ */
++static void test_kernel_to_conf_hidden_ocontext(void)
++{
++	const char *context = mls ? "sys_user:sys_role:local_t:s0" :
++				    "sys_user:sys_role:local_t";
++	policydb_t base, again;
++	sepol_policydb_t kern;
++	sepol_context_t *con;
++	sepol_port_key_t *port_key;
++	sepol_port_t *port;
++	sepol_ibpkey_key_t *ibpkey_key;
++	sepol_ibpkey_t *ibpkey;
++
++	if (test_load_policy(&base, POLICY_BASE, mls, TEST_NAME,
++			     "ocontext-order.conf"))
++		CU_FAIL_FATAL("Failed to load policy");
++	expand_policy(&base, &kern.p);
++
++	CU_ASSERT_FATAL(sepol_context_from_string(NULL, context, &con) == 0);
++
++	CU_ASSERT_FATAL(sepol_port_key_create(NULL, 8990, 9010, SEPOL_PROTO_TCP,
++					      &port_key) == 0);
++	CU_ASSERT_FATAL(sepol_port_create(NULL, &port) == 0);
++	sepol_port_set_proto(port, SEPOL_PROTO_TCP);
++	sepol_port_set_range(port, 8990, 9010);
++	CU_ASSERT_FATAL(sepol_port_set_con(NULL, port, con) == 0);
++	CU_ASSERT_FATAL(sepol_port_modify(NULL, &kern, port_key, port) == 0);
++	sepol_port_free(port);
++	sepol_port_key_free(port_key);
++
++	CU_ASSERT_FATAL(sepol_ibpkey_key_create(NULL, "fe80::", 0x8000, 0x9010,
++						&ibpkey_key) == 0);
++	CU_ASSERT_FATAL(sepol_ibpkey_create(NULL, &ibpkey) == 0);
++	CU_ASSERT_FATAL(
++		sepol_ibpkey_set_subnet_prefix(NULL, ibpkey, "fe80::") == 0);
++	sepol_ibpkey_set_range(ibpkey, 0x8000, 0x9010);
++	CU_ASSERT_FATAL(sepol_ibpkey_set_con(NULL, ibpkey, con) == 0);
++	CU_ASSERT_FATAL(sepol_ibpkey_modify(NULL, &kern, ibpkey_key, ibpkey) ==
++			0);
++	sepol_ibpkey_free(ibpkey);
++	sepol_ibpkey_key_free(ibpkey_key);
++
++	sepol_context_free(con);
++
++	roundtrip_policy(&kern.p, &again);
++
++	CU_ASSERT_STRING_EQUAL(tcp_port_type(&again, 8000), "wide_t");
++	CU_ASSERT_STRING_EQUAL(tcp_port_type(&again, 8995), "local_t");
++	CU_ASSERT_STRING_EQUAL(tcp_port_type(&again, 9005), "local_t");
++	CU_ASSERT_STRING_EQUAL(ibpkey_type(&again, 0x8000), "local_t");
++	CU_ASSERT_STRING_EQUAL(ibpkey_type(&again, 0x8ff8), "local_t");
++	CU_ASSERT_STRING_EQUAL(ibpkey_type(&again, 0x9005), "local_t");
++
++	policydb_destroy(&kern.p);
++	policydb_destroy(&again);
++}
++
++int kernel_to_conf_add_tests(CU_pSuite suite)
++{
++	if (NULL == CU_add_test(suite, "kernel_to_conf_ocontext_order",
++				test_kernel_to_conf_ocontext_order)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	if (NULL == CU_add_test(suite, "kernel_to_conf_hidden_ocontext",
++				test_kernel_to_conf_hidden_ocontext)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	return 0;
++}
+diff --git a/libsepol/tests/test-kernel-to-conf.h b/libsepol/tests/test-kernel-to-conf.h
+new file mode 100644
+index 000000000000..4aba6dddbd6c
+--- /dev/null
++++ b/libsepol/tests/test-kernel-to-conf.h
+@@ -0,0 +1,10 @@
++#ifndef TEST_KERNEL_TO_CONF_H__
++#define TEST_KERNEL_TO_CONF_H__
++
++#include <CUnit/Basic.h>
++
++int kernel_to_conf_test_init(void);
++int kernel_to_conf_test_cleanup(void);
++int kernel_to_conf_add_tests(CU_pSuite suite);
++
++#endif
 -- 
 2.56.1
 
