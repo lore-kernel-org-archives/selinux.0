@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797374993;
-	b=vHtwEHfYkiZBhwANfU2j75csz9t2Pi+PqLuRAk1e0elzOizyloOpirmVdY46SXDSHkBh
-	 EmaLFePqT+Re7st3WnekKSKglD3HKGdVzFEqE0fkR9MCYvfPoXgJlDQb7uBmyMjVlbJFD
-	 GOby2rn6mXuCWpynZrzIQEHsGa5ROAlPkNdSTxJUuy1fvcCH84cYpq6GneGFgtxDPeH96
-	 ylJQYlFOEhI5y/oqmfDTuVHu9B8eUcrqfxbPOrEd4KbrxcpXsveBXvIhlkbx1mrdLnhKk
-	 OX0WBTEdXmGUotcYS109lrEkVWXejr/9dLIVZu4Lus00LVsgFg5SOwa8uLgkySqtIeA==
+	t=1797374997;
+	b=CmzF6ZI4KlNIf7QJJH58Oe0ZvdS46xvVKQtLYWriF3qDM8uvnrKAHeYLPvyCuQ4pZyyI
+	 ZyTwagEpYnReutGb5Npm+TtJmWnOUNeB5/4qlfMwiaXxTIV8igjc/4kyRVrOM7fKlYocJ
+	 OkadASCXIYFhU6lyKKK8AmzRekGsEU+64DBVUks2GFrYJ8g13KmBgrp/xmclGah6epxbt
+	 X7ueN/ygWVohqfh+Wjd8hCVO2faLWoaDx8/CwuIJZ/0wr1RxqFdZRVAgMSmyajumi/QwM
+	 YN0eiR/kT//MXzcz1wyWZhuOSIgsv9lByobhm/0DftBH1fxqj+DlHmRm4opE9rKWNNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797374993;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797374997;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=u/zVfod6uBLA3eXTHha6O1p4HufMrAfoZU1MzykTVZ0=;
-	b=lSJB/LSF6xwfY0FBYI7/0R1hQ0Cqb2UYg1ihbltBmPFsS8uveHkKazlJWn4MKtuKXSSf
-	 VcYTHgHSfkd0/LPKP+LnRybb8WfwU7JQVpz3AuJMV0O3ebYU27pP64Tn+NmKTBz7Qp6NB
-	 se7eidM9u3iCzLKuoBEU5ZkPvstb/KD0WR5/C154xPA/8lzn711ZdQ692GnOAOF4bU2DB
-	 X3tuDIemPw9RvXwGsuSBLFuxs+eK7hjS0wmRQku5tikGhiUHcve4kZ0rNikpEIcuw7P5p
-	 ovd4/yuVM3a+tlyTMKyzXTaHlo1ReZW1lb0aHUfvHWzdk5q+D2K+A0mzLF+WWHPedPA==
+	bh=JOpkkvSp7euR7iaKamR4tKS30MtEkcuYuqKyQCXkVrA=;
+	b=C9LNMnUEv08PHN31wyXB8K9ddEQjlpIaD6YoIFYBWMwOogiPHvB71XlYIkogPEoIYoj2
+	 SSoPQhogjRtgHlGsjQTYt3785usE1QZZYo6vqyef55G6GO+Kg0XoBpJ/Fk1wlcfBhBu1f
+	 +J3N3UuGYvycq/VoACpk7JTg17EbpMknoTtbRPLJe6uVJLLJMYE2/YE6aoW/aavyoChfp
+	 WEdOmRiTQ2CRmYAYTo5Rslj4Ba3hYfxxxpDqfv0ADfziXcZFXISqbSxHMvrIrLVum/6FA
+	 /njxCqeDi/bPeUotX6JHLPMMXBxBLOUopfkxrTSGw6BIPt3aYOBIP25XzrwON0B3kwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VFR23yYE;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KI18xH+a;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6A5A606A321
-	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 22:49:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6A5A606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70AE5606A31D
+	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 22:49:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70AE5606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VFR23yYE
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KI18xH+a
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797374991;
+	s=mimecast20190719; t=1797374995;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=u/zVfod6uBLA3eXTHha6O1p4HufMrAfoZU1MzykTVZ0=;
-	b=VFR23yYEVoTXByhY9376OX4b6QFxGin24qDLTvEO7FhXa06V782Lbouc+1fH/HkeUF1wKe
-	AnkRnpDEuSBwqKBjWpw90FaqxJZzTuhONJo4+ttGEuyBvIYEV8NQy/TKQOiwlqxdZfg6z0
-	6QzScu40lIDM6Gq2PKl8aCFGLxg3bhU=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+	bh=JOpkkvSp7euR7iaKamR4tKS30MtEkcuYuqKyQCXkVrA=;
+	b=KI18xH+aA2N5COJmn3+a8DOhculmxdP/5/HPvuL6cuqB3Ov3q7cGQtocjj8AzKtTlvr6tw
+	F/ifRr1LdIqjdRriigQLK78Wfj6RIhKgwmpVuUGp+sMrPrsBGcJlK+yvg99czEX/DSmalb
+	svVarPXZbeSJErBxwRDVuffsZbjk1jQ=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-178-m6L_18LJMHCE7gArmFbBrg-1; Tue,
- 15 Dec 2026 22:49:49 +0000
-X-MC-Unique: m6L_18LJMHCE7gArmFbBrg-1
-X-Mimecast-MFC-AGG-ID: m6L_18LJMHCE7gArmFbBrg_1797374988
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-267-SziwfBWwNj--1QLEV2bIGw-1; Tue,
+ 15 Dec 2026 22:49:53 +0000
+X-MC-Unique: SziwfBWwNj--1QLEV2bIGw-1
+X-Mimecast-MFC-AGG-ID: SziwfBWwNj--1QLEV2bIGw_1797374992
 Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 7739D195608B
-	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 22:49:48 +0000 (UTC)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 6BEAA19560AA
+	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 22:49:52 +0000 (UTC)
 Received: from jjanasek-thinkpadt14gen5.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id B29271956086
-	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 22:49:47 +0000 (UTC)
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id BE3511956086
+	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 22:49:51 +0000 (UTC)
 From: Jan Janasek <jjanasek@redhat.com>
 To: selinux@vger.kernel.org
-Subject: [PATCH userspace v3 5/5] libsepol: return users without an MLS level instead of crashing
-Date: Tue, 15 Dec 2026 23:49:40 +0100
-Message-ID: <20261215224940.306300-6-jjanasek@redhat.com>
-In-Reply-To: <20261215224940.306300-1-jjanasek@redhat.com>
-References: <20261215224940.306300-1-jjanasek@redhat.com>
+Subject: [RFC PATCH userspace v5 01/17] libsepol: add internal hashtab iterator and string list helpers
+Date: Tue, 15 Dec 2026 23:49:32 +0100
+Message-ID: <20261215224949.306324-2-jjanasek@redhat.com>
+In-Reply-To: <20261215224949.306324-1-jjanasek@redhat.com>
+References: <20261215224949.306324-1-jjanasek@redhat.com>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -76,381 +76,427 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-From: jan janasek <jjanasek@redhat.com>
+The public introspection API added in the commits that follow needs a
+few pieces of shared plumbing. Add them up front, in one place, so the
+later commits contain API surface and little else:
 
-user_to_record(), which sepol_user_query(), sepol_user_iterate() and
-sepol_user_query_by_value() use, formats a user's expanded default
-level and range. In a module every user, and in a base a user that the
-policy only requires without declaring it, has no expanded level: its
-sensitivity is 0. mls_to_string() then indexed the sensitivity name
-array with -1, so for example sepol_user_iterate() crashed on an MLS
-base policy with
-    optional { require { user wanted_u; ... } ... }
-and also after writing that policy and reading it back.
+  - hashtab_iter_init() / hashtab_iter_next(), a generic cursor over any
+    policydb symbol table. This is the backend for the hashtab-backed
+    public iterators (classes, types, commons, categories, sensitivities,
+    filename and range transitions).
 
-Return such a user without MLS fields, as there is nothing to report.
-In a kernel policy every user has a level, so the check applies only to
-other policy types.
+  - string_list_contains() / _add() / _add_unique() / _del() / _scopy(),
+    used to accumulate and hand back the name lists that several of the
+    record getters produce. _scopy() is a shallow copy whose borrowed
+    lifetime is documented on the declaration, since public getters are
+    built on it later in the series.
 
-Also make mls_to_string() check that a level names a sensitivity and
-categories that the policy defines, and return an error rather than
-index the name arrays out of bounds.
+  - ebitmap_find_next_set_bit(), shared by the ebitmap-backed iterators.
 
-Add tests: a required-only user in an MLS base policy is returned
-without MLS fields, both as parsed and after writing and reading back,
-while a declared user keeps its level; and mls_to_string() refuses a
-sensitivity or category that the policy does not define.
+  These three are declared in a new, uninstalled src/iter_helpers.h;
+  none of them is public API and no installed header changes.
 
-Reported-by: Stephen Smalley <stephen.smalley.work@gmail.com>
-Suggested-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+  - policydb_sym_unindexed() and DEFINE_VALUE_TO_NAME() in private.h.
+    The first is the one test for "this symbol kind has no
+    reverse-lookup index yet", so that count, exists, query and iterate
+    for a kind always agree on such a policydb.
+
+One existing function is also changed, rather than only added to:
+sepol_av_to_string() dereferenced policydbp->class_val_to_struct[tclass
+- 1] before validating anything. It now rejects a NULL policydb, an
+out-of-range class and a policydb whose class index has not been built,
+and tolerates a NULL class_datum. Every in-tree
+caller already passes an in-range class from an indexed policydb, so
+this is not a fix for an observed bug; it is a precondition for the
+public sepol_policydb_av_to_string() wrapper added later in the series,
+which lets a caller supply the class value directly.
+
+Nothing else here has a caller until the commits that follow.
+
+Co-developed-by: Juraj Marcin <juraj@jurajmarcin.com>
+Signed-off-by: Juraj Marcin <juraj@jurajmarcin.com>
 Signed-off-by: Jan Janasek <jjanasek@redhat.com>
 ---
- libsepol/src/mls.c                            | 39 +++++++++++-
- libsepol/src/mls.h                            |  9 +++
- libsepol/src/users.c                          | 10 +++-
- .../policies/test-expander/user-required.conf | 34 +++++++++++
- libsepol/tests/test-expander-users.c          | 59 +++++++++++++++++++
- libsepol/tests/test-expander-users.h          |  1 +
- libsepol/tests/test-expander.c                |  5 ++
- libsepol/tests/test-mls-cats.c                | 50 ++++++++++++++++
- 8 files changed, 204 insertions(+), 3 deletions(-)
- create mode 100644 libsepol/tests/policies/test-expander/user-required.conf
+ libsepol/src/hashtab.c      |  46 ++++++++++++++
+ libsepol/src/iter_helpers.h |  81 +++++++++++++++++++++++++
+ libsepol/src/private.h      |  64 +++++++++++++++++++
+ libsepol/src/util.c         | 118 +++++++++++++++++++++++++++++++++++-
+ 4 files changed, 307 insertions(+), 2 deletions(-)
+ create mode 100644 libsepol/src/iter_helpers.h
 
-diff --git a/libsepol/src/mls.c b/libsepol/src/mls.c
-index 3163c14d..44900049 100644
---- a/libsepol/src/mls.c
-+++ b/libsepol/src/mls.c
-@@ -39,13 +39,50 @@
+diff --git a/libsepol/src/hashtab.c b/libsepol/src/hashtab.c
+index 663706fd..ad8b63fe 100644
+--- a/libsepol/src/hashtab.c
++++ b/libsepol/src/hashtab.c
+@@ -32,6 +32,7 @@
+ #include <sepol/policydb/hashtab.h>
+ 
  #include "private.h"
- #include "mls.h"
-=20
-+/*
-+ * True if the level names a sensitivity and categories that the policydb
-+ * defines and has a name index for. mls_compute_context_len() and
-+ * mls_sid_to_context() index the name arrays with these values unchecked.
-+ */
-+static int mls_level_in_policy(const policydb_t *policydb,
-+			       const mls_level_t *level)
-+{
-+	ebitmap_node_t *node;
-+	unsigned int bit;
-+
-+	if (!policydb->p_sens_val_to_name || level->sens < 1 ||
-+	    level->sens > policydb->p_levels.nprim)
-+		return 0;
-+
-+	ebitmap_for_each_positive_bit(&level->cat, node, bit) {
-+		if (!policydb->p_cat_val_to_name ||
-+		    bit >=3D policydb->p_cats.nprim)
-+			return 0;
-+	}
-+	return 1;
-+}
-+
-+int mls_context_in_policy(const policydb_t *policydb,
-+			  const context_struct_t *context)
-+{
-+	return mls_level_in_policy(policydb, &context->range.level[0]) &&
-+	       mls_level_in_policy(policydb, &context->range.level[1]);
-+}
-+
- int mls_to_string(sepol_handle_t *handle, const policydb_t *policydb,
- 		  const context_struct_t *mls, char **str)
- {
- 	char *ptr =3D NULL, *ptr2 =3D NULL;
-+	int len;
-+
-+	if (policydb->mls && !mls_context_in_policy(policydb, mls)) {
-+		ERR(handle,
-+		    "MLS level or categories are not defined in this policy");
-+		return STATUS_ERR;
-+	}
-=20
- 	/* Temporary buffer - length + NULL terminator */
--	int len =3D mls_compute_context_len(policydb, mls) + 1;
-+	len =3D mls_compute_context_len(policydb, mls) + 1;
-=20
- 	ptr =3D (char *)malloc(len);
- 	if (ptr =3D=3D NULL)
-diff --git a/libsepol/src/mls.h b/libsepol/src/mls.h
-index f529701b..d5c13f86 100644
---- a/libsepol/src/mls.h
-+++ b/libsepol/src/mls.h
-@@ -31,6 +31,15 @@
- extern int mls_from_string(sepol_handle_t *handle, const policydb_t *polic=
-ydb,
- 			   const char *str, context_struct_t *mls);
-=20
-+/*
-+ * True if both levels of the context name a sensitivity and categories th=
-at
-+ * the policydb defines and has a name index for. Callers that format a
-+ * context with mls_compute_context_len()/mls_sid_to_context() must check =
-this
-+ * first on an MLS policydb: those index the name arrays unchecked.
-+ */
-+extern int mls_context_in_policy(const policydb_t *policydb,
-+				 const context_struct_t *context);
-+
- extern int mls_to_string(sepol_handle_t *handle, const policydb_t *policyd=
-b,
- 			 const context_struct_t *mls, char **str);
-=20
-diff --git a/libsepol/src/users.c b/libsepol/src/users.c
-index 544353f0..9b055f51 100644
---- a/libsepol/src/users.c
-+++ b/libsepol/src/users.c
-@@ -43,8 +43,14 @@ static int user_to_record(sepol_handle_t *handle, const =
-policydb_t *policydb,
- 			goto err;
- 	}
-=20
--	/* Extract MLS info */
--	if (policydb->mls) {
-+	/*
-+	 * Extract MLS info. A base or module policy can hold a user without
-+	 * an expanded level: in a module every user, and in a base a user
-+	 * that the policy only requires, not declares. Such a user is
-+	 * returned without MLS fields.
-+	 */
-+	if (policydb->mls && !(policydb->policy_type !=3D POLICY_KERN &&
-+			       usrdatum->exp_dfltlevel.sens =3D=3D 0)) {
- 		context_struct_t context;
- 		char *str;
-=20
-diff --git a/libsepol/tests/policies/test-expander/user-required.conf b/lib=
-sepol/tests/policies/test-expander/user-required.conf
-new file mode 100644
-index 00000000..fa4e4618
---- /dev/null
-+++ b/libsepol/tests/policies/test-expander/user-required.conf
-@@ -0,0 +1,34 @@
-+#
-+# A base policy with a user that an optional block only requires and
-+# nothing declares, so it has no MLS level or range.
-+#
-+class CLASS1
-+
-+sid kernel
-+
-+class CLASS1 { PERM1 }
-+
-+ifdef(`enable_mls',`
-+sensitivity s0;
-+dominance { s0 }
-+category c0; category c1; category c2; category c3; category c4; category =
-c5; category c6; category c7; category c8; category c9; category c10; categ=
-ory c11; category c12; category c13; category c14; category c15; category c=
-16; category c17; category c18; category c19; category c20; category c21; c=
-ategory c22; category c23; category c24; category c25; category c26; catego=
-ry c27; category c28; category c29; category c30; category c31; category c3=
-2; category c33; category c34; category c35; category c36; category c37; ca=
-tegory c38; category c39; category c40; category c41; category c42; categor=
-y c43; category c44; category c45; category c46; category c47; category c48=
-; category c49; category c50; category c51; category c52; category c53; cat=
-egory c54; category c55; category c56; category c57; category c58; category=
- c59; category c60; category c61; category c62; category c63; category c64;=
- category c65; category c66; category c67; category c68; category c69; cate=
-gory c70; category c71; category c72; category c73; category c74; category =
-c75; category c76; category c77; category c78; category c79; category c80; =
-category c81; category c82; category c83; category c84; category c85; categ=
-ory c86; category c87; category c88; category c89; category c90; category c=
-91; category c92; category c93; category c94; category c95; category c96; c=
-ategory c97; category c98; category c99; category c100; category c101; cate=
-gory c102; category c103; category c104; category c105; category c106; cate=
-gory c107; category c108; category c109; category c110; category c111; cate=
-gory c112; category c113; category c114; category c115; category c116; cate=
-gory c117; category c118; category c119; category c120; category c121; cate=
-gory c122; category c123; category c124; category c125; category c126; cate=
-gory c127; category c128; category c129; category c130;
-+level s0:c0.c130;
-+
-+mlsconstrain CLASS1 { PERM1 } ( h1 dom h2 );
-+')
-+
-+type TYPE1;
-+
-+allow TYPE1 self : CLASS1 { PERM1 };
-+
-+optional {
-+	require { user wanted_u; type wanted_t; class CLASS1 PERM1; }
-+	allow wanted_t self : CLASS1 PERM1;
-+}
-+
-+role ROLE1;
-+role ROLE1 types { TYPE1 };
-+
-+gen_user(USER1,, ROLE1, s0, s0 - s0:c0.c130)
-+
-+sid kernel	gen_context(USER1:ROLE1:TYPE1, s0)
-diff --git a/libsepol/tests/test-expander-users.c b/libsepol/tests/test-exp=
-ander-users.c
-index fbcd778f..2d34d460 100644
---- a/libsepol/tests/test-expander-users.c
-+++ b/libsepol/tests/test-expander-users.c
-@@ -488,3 +488,62 @@ void test_user_modify_declares_user(void)
- 	policydb_destroy(&expanded);
- 	policydb_destroy(&spdb.p);
++#include "iter_helpers.h"
+ 
+ hashtab_t hashtab_create(unsigned int (*hash_value)(hashtab_t h,
+ 						    const_hashtab_key_t key),
+@@ -280,3 +281,48 @@ void hashtab_hash_eval(hashtab_t h, const char *tag)
+ 	       tag, h->nel, slots_used, h->size, max_chain_len, chain2_len_sum,
+ 	       chain2_len_sum ? (float)chain2_len_sum / slots_used : 0);
  }
 +
-+struct users_seen {
-+	int total, required_ok, declared_ok;
-+};
-+
-+static int count_user(const sepol_user_t *user, void *arg)
++static void hashtab_iter_advance(hashtab_iter_t *iter)
 +{
-+	struct users_seen *seen =3D arg;
-+	const char *name =3D sepol_user_get_name(user);
++	if (!iter->table || iter->bucket >= iter->table->size)
++		return;
++	if (iter->curr && iter->curr->next) {
++		iter->curr = iter->curr->next;
++		return;
++	}
++	iter->curr = NULL;
++	do {
++		iter->bucket++;
++	} while (iter->bucket < iter->table->size &&
++		 (iter->curr = iter->table->htable[iter->bucket]) == NULL);
++}
 +
-+	seen->total++;
-+	if (!strcmp(name, "wanted_u") && !sepol_user_get_mlslevel(user) &&
-+	    !sepol_user_get_mlsrange(user))
-+		seen->required_ok =3D 1;
-+	if (!strcmp(name, "USER1") &&
-+	    (!mls || (sepol_user_get_mlslevel(user) &&
-+		      !strcmp(sepol_user_get_mlslevel(user), "s0"))))
-+		seen->declared_ok =3D 1;
++void hashtab_iter_init(hashtab_t table, hashtab_iter_t *iter)
++{
++	if (!iter)
++		return;
++	memset(iter, 0, sizeof(hashtab_iter_t));
++	if (!table)
++		return;
++	iter->table = table;
++	iter->curr = table->size > 0 ? table->htable[0] : NULL;
++	if (!iter->curr)
++		hashtab_iter_advance(iter);
++}
++
++void hashtab_iter_next(hashtab_iter_t *iter, hashtab_key_t *key,
++		       hashtab_datum_t *datum)
++{
++	if (!iter || !key || !datum)
++		return;
++
++	hashtab_node_t *node = iter->curr;
++	hashtab_iter_advance(iter);
++	if (node) {
++		*key = node->key;
++		*datum = node->datum;
++	} else {
++		*key = NULL;
++		*datum = NULL;
++	}
++}
+diff --git a/libsepol/src/iter_helpers.h b/libsepol/src/iter_helpers.h
+new file mode 100644
+index 00000000..76078511
+--- /dev/null
++++ b/libsepol/src/iter_helpers.h
+@@ -0,0 +1,81 @@
++#ifndef _SEPOL_ITER_HELPERS_H_
++#define _SEPOL_ITER_HELPERS_H_
++
++/*
++ * Internal helpers shared by the public iterator and record code. Not
++ * installed: none of these are part of the libsepol API.
++ */
++
++#include <stdint.h>
++
++#include <sepol/handle.h>
++#include <sepol/policydb/ebitmap.h>
++#include <sepol/policydb/hashtab.h>
++
++struct hashtab_iter {
++	hashtab_t table;
++	hashtab_node_t *curr;
++	unsigned int bucket;
++};
++typedef struct hashtab_iter hashtab_iter_t;
++
++/*
++ * The iterator caches a bucket index and a node pointer, so the table
++ * must not be mutated while it is live: hashtab_remove() frees the node
++ * it may be pointing at, and a resize inside hashtab_insert() relinks
++ * every chain under it. Passing a NULL table is allowed and yields an
++ * iterator that is immediately exhausted.
++ */
++extern void hashtab_iter_init(hashtab_t table, hashtab_iter_t *iter);
++/*
++   Advances to the next item in hashtab, sets both pointers to NULL if no items
++   are left
++ */
++extern void hashtab_iter_next(hashtab_iter_t *iter, hashtab_key_t *key,
++			      hashtab_datum_t *datum);
++
++extern int string_list_contains(char **const list, uint32_t num,
++				const char *string);
++extern int string_list_add(sepol_handle_t *handle, char ***list, uint32_t *num,
++			   const char *string);
++/*
++ * Like string_list_add(), but a no-op success (STATUS_SUCCESS without
++ * modifying the list) if string already appears in the list.
++ */
++extern int string_list_add_unique(sepol_handle_t *handle, char ***list,
++				  uint32_t *num, const char *string);
++extern int string_list_del(char **list, uint32_t *num, const char *string);
++/*
++ * Shallow copy: allocates a new array of `num` pointers, but the
++ * pointers themselves alias the source list's strings rather than being
++ * duplicated. The caller frees the returned array with free(); it must
++ * not free the individual elements.
++ *
++ * The copy is therefore only valid for as long as the source list owns
++ * those strings. Anything that frees an element of the source -
++ * string_list_del(), or destroying the record that holds it -
++ * invalidates the corresponding entry here. Callers handing this array
++ * to a public getter must document the same borrowed lifetime.
++ */
++extern int string_list_scopy(sepol_handle_t *handle, char **list, uint32_t num,
++			     const char ***copy, uint32_t *num_copy);
++
++/*
++ * Resumable version of ebitmap_for_each_positive_bit(): advances the node
++ * and bit position to the next set bit at or after the current bit
++ * (exclusive of highbit), returning 1 if one was found or 0 if the walk
++ * is exhausted. Used by stateful iterators that need to pause/resume the
++ * walk across calls rather than consuming the whole bitmap in one loop.
++ */
++static inline int ebitmap_find_next_set_bit(ebitmap_node_t **n, uint32_t *bit,
++					    uint32_t highbit)
++{
++	while (*bit < highbit) {
++		if (ebitmap_node_get_bit(*n, *bit))
++			return 1;
++		*bit = ebitmap_next(n, *bit);
++	}
 +	return 0;
 +}
 +
-+static void check_required_user(sepol_policydb_t *p)
-+{
-+	struct users_seen seen =3D { 0, 0, 0 };
-+	sepol_user_t *wanted =3D NULL;
-+
-+	CU_ASSERT_EQUAL(sepol_user_iterate(NULL, p, count_user, &seen), 0);
-+	CU_ASSERT_EQUAL(seen.total, 2);
-+	CU_ASSERT_TRUE(seen.required_ok);
-+	CU_ASSERT_TRUE(seen.declared_ok);
-+
-+	wanted =3D query_user(p, "wanted_u");
-+	CU_ASSERT_PTR_NOT_NULL(wanted);
-+	if (wanted)
-+		CU_ASSERT_PTR_NULL(sepol_user_get_mlslevel(wanted));
-+	sepol_user_free(wanted);
-+}
-+
++#endif
+diff --git a/libsepol/src/private.h b/libsepol/src/private.h
+index 111be23a..8596c2dc 100644
+--- a/libsepol/src/private.h
++++ b/libsepol/src/private.h
+@@ -112,6 +112,70 @@ extern size_t put_entry(const void *ptr, size_t size, size_t n,
+ 			struct policy_file *fp);
+ extern int str_read(char **strp, struct policy_file *fp, size_t len);
+ 
 +/*
-+ * A user that a base policy only requires has no MLS level or range. It
-+ * is returned without them, both from the base as parsed and after the
-+ * base has been written and read back.
++ * Unindexed policydbs
++ * ===================
++ * The reverse-lookup arrays (sym_val_to_name[] and the *_val_to_struct
++ * arrays) are built by policydb_index_classes() and
++ * policydb_index_others(), from policydb_read() and expand_module(). A
++ * policydb from sepol_policydb_create() has none of them although
++ * policydb_init() already declared object_r, sepol_user_modify() builds
++ * only the user ones, and a failed read can leave some missing. Checking
++ * a value against nprim is not enough to make indexing them safe.
++ *
++ * The public API reports a symbol kind whose arrays are missing as
++ * empty: *_count() 0, *_exists() "not present", *_iter_create() an empty
++ * iterator, *_query() and *_query_by_value() NULL with success, and
++ * *_value_to_name() an error. policydb_sym_unindexed() is the one test
++ * for this; it checks every array of the kind, so all functions for one
++ * kind agree. Code that needs another kind's names (a user's roles, a
++ * role's types) checks that kind where it uses it.
 + */
-+void test_user_required_only(void)
++static inline int policydb_sym_unindexed(const policydb_t *p, unsigned int sym)
 +{
-+	sepol_policydb_t spdb, *back =3D NULL;
-+
-+	memset(&spdb, 0, sizeof(spdb));
-+	CU_ASSERT_EQUAL_FATAL(test_load_policy(&spdb.p, POLICY_BASE, mls,
-+					       "test-expander",
-+					       "user-required.conf"),
-+			      0);
-+	check_required_user(&spdb);
-+	CU_ASSERT_EQUAL(image_round_trip(&spdb, &back), 0);
-+	if (back)
-+		check_required_user(back);
-+	sepol_policydb_free(back);
-+	policydb_destroy(&spdb.p);
-+}
-diff --git a/libsepol/tests/test-expander-users.h b/libsepol/tests/test-exp=
-ander-users.h
-index cba71beb..088a369c 100644
---- a/libsepol/tests/test-expander-users.h
-+++ b/libsepol/tests/test-expander-users.h
-@@ -29,5 +29,6 @@ void test_user_modify_kernel_not_declared(void);
- void test_user_modify_add_is_all_or_nothing(void);
- void test_user_modify_category_gap(void);
- void test_user_modify_declares_user(void);
-+void test_user_required_only(void);
-=20
- #endif
-diff --git a/libsepol/tests/test-expander.c b/libsepol/tests/test-expander.c
-index b072d0b2..5e07bbd8 100644
---- a/libsepol/tests/test-expander.c
-+++ b/libsepol/tests/test-expander.c
-@@ -372,6 +372,11 @@ int expander_add_tests(CU_pSuite suite)
- 		CU_cleanup_registry();
- 		return CU_get_error();
- 	}
-+	if (NULL =3D=3D
-+	    CU_add_test(suite, "user_required_only", test_user_required_only)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
++	if (!p->symtab[sym].nprim)
++		return 0;
++	if (!p->sym_val_to_name[sym])
++		return 1;
++	switch (sym) {
++	case SYM_CLASSES:
++		return !p->class_val_to_struct;
++	case SYM_ROLES:
++		return !p->role_val_to_struct;
++	case SYM_TYPES:
++		return !p->type_val_to_struct;
++	case SYM_USERS:
++		return !p->user_val_to_struct;
++	case SYM_BOOLS:
++		return !p->bool_val_to_struct;
++	default:
++		return 0;
 +	}
- 	if (NULL =3D=3D CU_add_test(suite, "expander_alias", test_expander_alias)=
-) {
- 		CU_cleanup_registry();
- 		return CU_get_error();
-diff --git a/libsepol/tests/test-mls-cats.c b/libsepol/tests/test-mls-cats.c
-index 43e21365..6cba32f8 100644
---- a/libsepol/tests/test-mls-cats.c
-+++ b/libsepol/tests/test-mls-cats.c
-@@ -283,6 +283,53 @@ next:
- 	}
- }
-=20
-+/*
-+ * mls_to_string() refuses a level the policy does not define, rather than
-+ * indexing the name arrays out of bounds.
-+ */
-+static void test_mls_cats_undefined_level(void)
-+{
-+	context_struct_t ctx;
-+	char *str =3D NULL;
-+
-+	if (!mls)
-+		return;
-+
-+	/* A sensitivity past the last one. */
-+	context_init(&ctx);
-+	ctx.range.level[0].sens =3D cats_policy.p_levels.nprim + 1;
-+	ctx.range.level[1].sens =3D 1;
-+	CU_ASSERT_NOT_EQUAL(mls_to_string(NULL, &cats_policy, &ctx, &str), 0);
-+	CU_ASSERT_PTR_NULL(str);
-+	context_destroy(&ctx);
-+
-+	/* No sensitivity at all, as for a user without a level. */
-+	context_init(&ctx);
-+	CU_ASSERT_NOT_EQUAL(mls_to_string(NULL, &cats_policy, &ctx, &str), 0);
-+	context_destroy(&ctx);
-+
-+	/* A category past the last one. */
-+	context_init(&ctx);
-+	ctx.range.level[0].sens =3D 1;
-+	ctx.range.level[1].sens =3D 1;
-+	CU_ASSERT_EQUAL(ebitmap_set_bit(&ctx.range.level[1].cat,
-+					cats_policy.p_cats.nprim, 1),
-+			0);
-+	CU_ASSERT_NOT_EQUAL(mls_to_string(NULL, &cats_policy, &ctx, &str), 0);
-+	context_destroy(&ctx);
-+
-+	/* A defined one still works. */
-+	context_init(&ctx);
-+	ctx.range.level[0].sens =3D 1;
-+	ctx.range.level[1].sens =3D 1;
-+	CU_ASSERT_EQUAL(ebitmap_set_bit(&ctx.range.level[1].cat, 130, 1), 0);
-+	CU_ASSERT_EQUAL(mls_to_string(NULL, &cats_policy, &ctx, &str), 0);
-+	if (str)
-+		CU_ASSERT_STRING_EQUAL(str, "s0-s0:c130");
-+	free(str);
-+	context_destroy(&ctx);
 +}
 +
- int mls_cats_add_tests(CU_pSuite suite)
++/* Generate a sepol_*_value_to_name() for symbol kind `sym`. */
++#define DEFINE_VALUE_TO_NAME(fn, desc, sym)                              \
++	int fn(sepol_handle_t *handle, const sepol_policydb_t *p,        \
++	       uint32_t value, const char **name)                        \
++	{                                                                \
++		if (!name)                                               \
++			return STATUS_ERR;                               \
++		*name = NULL;                                            \
++		if (!p)                                                  \
++			return STATUS_ERR;                               \
++		if (value < 1 || value > p->p.symtab[sym].nprim) {       \
++			ERR(handle, "invalid " desc " value %u", value); \
++			return STATUS_ERR;                               \
++		}                                                        \
++		if (policydb_sym_unindexed(&p->p, sym)) {                \
++			ERR(handle,                                      \
++			    "policy " desc " name index is not built");  \
++			return STATUS_ERR;                               \
++		}                                                        \
++		*name = p->p.sym_val_to_name[sym][value - 1];            \
++		return STATUS_SUCCESS;                                   \
++	}
++
+ #ifndef HAVE_REALLOCARRAY
+ static inline void *reallocarray(void *ptr, size_t nmemb, size_t size)
  {
- 	if (CU_add_test(suite, "mls_cats_to_string", test_mls_cats_to_string) =3D=
-=3D
-@@ -294,5 +341,8 @@ int mls_cats_add_tests(CU_pSuite suite)
- 	if (CU_add_test(suite, "mls_cats_random_round_trip",
- 			test_mls_cats_random_round_trip) =3D=3D NULL)
- 		return CU_get_error();
-+	if (CU_add_test(suite, "mls_cats_undefined_level",
-+			test_mls_cats_undefined_level) =3D=3D NULL)
-+		return CU_get_error();
- 	return 0;
+diff --git a/libsepol/src/util.c b/libsepol/src/util.c
+index 52faeaa6..a80f96ad 100644
+--- a/libsepol/src/util.c
++++ b/libsepol/src/util.c
+@@ -27,7 +27,10 @@
+ #include <sepol/policydb/flask_types.h>
+ #include <sepol/policydb/policydb.h>
+ #include <sepol/policydb/util.h>
++#include <string.h>
+ 
++#include "debug.h"
++#include "iter_helpers.h"
+ #include "private.h"
+ 
+ struct val_to_name {
+@@ -87,14 +90,28 @@ char *sepol_av_to_string(const policydb_t *policydbp,
+ 			 sepol_access_vector_t av)
+ {
+ 	struct val_to_name v;
+-	const class_datum_t *cladatum =
+-		policydbp->class_val_to_struct[tclass - 1];
++	const class_datum_t *cladatum;
+ 	uint32_t i;
+ 	int rc;
+ 	char *buffer = NULL, *p;
+ 	int len;
+ 	size_t remaining, size = 64;
+ 
++	if (!policydbp || tclass < 1 || tclass > policydbp->p_classes.nprim)
++		return NULL;
++	/*
++	 * nprim is set as soon as the classes block has been read, but
++	 * class_val_to_struct is not built until policydb_index_classes()
++	 * runs much later in policydb_read() - and a read that fails in
++	 * between returns without clearing nprim. Passing the bounds check
++	 * above therefore does not imply the reverse-lookup array exists.
++	 */
++	if (policydb_sym_unindexed(policydbp, SYM_CLASSES))
++		return NULL;
++	cladatum = policydbp->class_val_to_struct[tclass - 1];
++	if (!cladatum)
++		return NULL;
++
+ retry:
+ 	if (__builtin_mul_overflow(size, 2, &size))
+ 		goto err;
+@@ -332,3 +349,100 @@ exit:
+ 	va_end(ap);
+ 	return items;
  }
---=20
++
++int string_list_contains(char **const list, uint32_t num, const char *string)
++{
++	if (!list || !string)
++		return 0;
++	for (uint32_t i = 0; i < num; i++) {
++		if (!strcmp(list[i], string))
++			return 1;
++	}
++	return 0;
++}
++
++int string_list_add(sepol_handle_t *handle, char ***list, uint32_t *num,
++		    const char *string)
++{
++	if (!list || !num || !string)
++		return STATUS_ERR;
++	if (*num == UINT32_MAX)
++		goto omem;
++	char **tmp = reallocarray(*list, *num + 1, sizeof(char *));
++	if (!tmp)
++		goto omem;
++	*list = tmp;
++
++	(*list)[*num] = strdup(string);
++	if (!(*list)[*num])
++		goto omem;
++	(*num)++;
++
++	return STATUS_SUCCESS;
++
++omem:
++	ERR(handle, "out of memory");
++	/* tmp is assigned to list, no separate free needed */
++	return STATUS_ERR;
++}
++
++int string_list_add_unique(sepol_handle_t *handle, char ***list, uint32_t *num,
++			   const char *string)
++{
++	if (!list || !num || !string)
++		return STATUS_ERR;
++	if (string_list_contains(*list, *num, string))
++		return STATUS_SUCCESS;
++	return string_list_add(handle, list, num, string);
++}
++
++int string_list_del(char **list, uint32_t *num, const char *string)
++{
++	if (!num || !string)
++		return STATUS_ERR;
++	if (!list)
++		return (*num == 0) ? STATUS_SUCCESS : STATUS_ERR;
++
++	for (uint32_t i = 0; i < *num;) {
++		if (!strcmp(list[i], string)) {
++			free(list[i]);
++			(*num)--;
++			if (i < *num)
++				list[i] = list[*num];
++		} else {
++			i++;
++		}
++	}
++	return STATUS_SUCCESS;
++}
++
++/* shallow copy, does not copy strings in the list */
++int string_list_scopy(sepol_handle_t *handle, char **list, uint32_t num,
++		      const char ***copy, uint32_t *num_copy)
++{
++	if (!copy || !num_copy)
++		return STATUS_ERR;
++
++	*copy = NULL;
++	*num_copy = 0;
++
++	if (num == 0)
++		return STATUS_SUCCESS;
++
++	if (!list)
++		return STATUS_ERR;
++
++	const char **tmp = calloc(num, sizeof(char *));
++	if (!tmp) {
++		ERR(handle, "out of memory");
++		return STATUS_ERR;
++	}
++
++	for (uint32_t i = 0; i < num; i++)
++		tmp[i] = list[i];
++
++	*copy = tmp;
++	*num_copy = num;
++
++	return STATUS_SUCCESS;
++}
+-- 
 2.56.1
 
