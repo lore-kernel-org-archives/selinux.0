@@ -1,70 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797375009;
-	b=0bZMa5oeL0gH+M88AK9z+d/Kkzu9aih+NZQ0HqONM5LV7YOQWUSvWRHjgEaPXc0aDkFC
-	 wJNctt0hI6dJ51i87VJsOyTdZinJoG2latdN4+BUgh9j0Sjo1DZfbjTl7Y6e/WPjCYOMA
-	 Uz+uLTeYadDAKU9BTJ3w2YCec2k+qu7m438PpDJbWSJk0LhstASR6s6BwNe/ZMu04pVtv
-	 85BOHhYugZklCxn4DTEda/C54qPdMj3q8ExXJAfihiKZ71Aw8v6w5PspmgcbYaSbI1hhi
-	 xU2icT6NzYSWFUkxFPt/yUXwAh6GJaOn/o0u5xASwYemBBhEQWfb+Ou6HyEpsiAMcvw==
+	t=1797375011;
+	b=xnITZGAruEz+HHyBon6F30QbhJEITvMz0OV7l+CFzPoZZeTCRAFx4P/KUzcEtg60omBo
+	 Tv2fmqihgHt4mvrOidiGps4mKrunsryIKTSaGlg0QGLozwSNJ6eBdwFLAO0smm7Mno0fZ
+	 OjYXZNjyG6IuqIONOJu4C2q9jTK2JnGcINnxE+tw82lBOiKc+4NZIsNgM4ytZ24XSjKHo
+	 IHGuMjZevaZNm6RGlRvBd2fjW0RRxZ5vdJRbsKs18HHVZNaZn2+RoImAfFXPnokJwFi0W
+	 5Udk7YssOon3TFpsIgosy6kfsHN62j8R8PEJGlPstNVj/Vg0dYRH6FDPV4HIuLERhzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797375009;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797375011;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=X3sS8OYmdo0cMc8NyHkD1WZF3tTH7LxrKthGivhVluo=;
-	b=RdSAxZMw65WeQAoe4J8Fw5Yz3MOZb6Qf1i6Q8PQLWsZXjQrnWpiZ4XT+x63nDLdwP49e
-	 xwQMzTpH+BJr5wMGS1zDV2aKdunHKA/XjUdgRQgOmmAMvZRdQN6ICZBgsIVh6Q7wcOUrB
-	 2Er32PvJEGMcQPXg+7E19lbtNye7iU+HC2XxI9fXSJD6c+J/u9I+MIwNOfXoBIMcSKE2s
-	 KWxU/E4rj0xEdke0Odrn1ZXsvZydlWd8jgu8ks8eUcWTopSaZ3PBX4yT/NeHfYs1n4lZ2
-	 yGGseezWk3tzT5XXGcFHT9vIfjjpSDmHuQ2zdGhn5+QpCQw9osvxXShRbyAr06dmtoA==
+	bh=aaSaYCCVR2brJxrR7SEYh6Q5n4Zau1m/MFdX5e6G7UE=;
+	b=jU3ZPMKuKJGbagoSIVMXVR0f7aNGBVm2nF56/GtgAB8XpvHfR4Iqlpkpsv+b38snjdCE
+	 x3LHlJ+f95oj+7Zcqy0Cqgx7YcuCXm9rutS3+RCxDY218VVdpsZc/lzp3lXMzpvNX7UkM
+	 Mqepgoei1Az9m32e/F+6wdnueH4nPI4Uefn9NV/wK8NxOs+/IEhn3YWBr5BKTw1NhSLxb
+	 WPBW8LTbr1NjR5oeRJsWIeQ6+N11ySG8g4lUJ2QHiczEcqYo6J7gxSVdYXLb7t08GgWXN
+	 /fV19f6MQETkiIaN1v8X+8Ne9KrOnEkxr+P9/4S+qmBrOmlYc4QtQHKQAcPWwLlHCYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=R8ad9LuU;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MpBsKxzB;
 	arc=none smtp.remote-ip=170.10.129.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E95A7606A324
-	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 22:50:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E95A7606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1731F606A31D
+	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 22:50:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1731F606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=R8ad9LuU
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MpBsKxzB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797375007;
+	s=mimecast20190719; t=1797375009;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=X3sS8OYmdo0cMc8NyHkD1WZF3tTH7LxrKthGivhVluo=;
-	b=R8ad9LuU/v5adTycX4yE25j8Ta1VWvBqRgB8Iozik66/goR6s0ylEzv8W2DSbHROxxgsaP
-	QxNs0N1DxM8Q3U0eSF9VBwn8PwowHi82g8pwZ/Rtj/3rNzZoPfpJ/RSkN2/bHZGT24A3oI
-	ryzmxM40smBd6NPLJyig7wtlneFW0Do=
+	bh=aaSaYCCVR2brJxrR7SEYh6Q5n4Zau1m/MFdX5e6G7UE=;
+	b=MpBsKxzBVoQAnNg+ows/9973hutJ8ciH0HQ8hW2sX7VYMsHePYF82hl6ldHoyWpaJuWpWZ
+	96/qd0+9i9JvSacwEjSr0MYqjuY+IgGRHc1nVu5dGu9CV6MRfUYryn51GsDFpZAzmOLmEG
+	BBD3cIFGWLRotxRIyUB0dx4EoAlyCwo=
 Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-131-xlMdGYxgN0mXAu1eId6Oag-1; Tue,
- 15 Dec 2026 22:50:05 +0000
-X-MC-Unique: xlMdGYxgN0mXAu1eId6Oag-1
-X-Mimecast-MFC-AGG-ID: xlMdGYxgN0mXAu1eId6Oag_1797375004
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-367-CSx0tOCEM4CWzZz7sVRQuA-1; Tue,
+ 15 Dec 2026 22:50:07 +0000
+X-MC-Unique: CSx0tOCEM4CWzZz7sVRQuA-1
+X-Mimecast-MFC-AGG-ID: CSx0tOCEM4CWzZz7sVRQuA_1797375006
 Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 49AC6180047A
-	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 22:50:04 +0000 (UTC)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 990761800471
+	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 22:50:06 +0000 (UTC)
 Received: from jjanasek-thinkpadt14gen5.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 9C4161956086
-	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 22:50:03 +0000 (UTC)
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id ED3CE195608B
+	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 22:50:05 +0000 (UTC)
 From: Jan Janasek <jjanasek@redhat.com>
 To: selinux@vger.kernel.org
-Subject: [RFC PATCH userspace v5 12/17] libsepol: add AV rule and conditional iterator tests
-Date: Tue, 15 Dec 2026 23:49:43 +0100
-Message-ID: <20261215224949.306324-13-jjanasek@redhat.com>
+Subject: [RFC PATCH userspace v5 14/17] libsepol: add filename transition, permissive, polcap, range transition, and role rule iterators
+Date: Tue, 15 Dec 2026 23:49:45 +0100
+Message-ID: <20261215224949.306324-15-jjanasek@redhat.com>
 In-Reply-To: <20261215224949.306324-1-jjanasek@redhat.com>
 References: <20261215224949.306324-1-jjanasek@redhat.com>
 X-Mailing-List: selinux@vger.kernel.org
@@ -79,984 +79,1075 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-Cover sepol_avtab_iter, sepol_perm_iter, sepol_xperm_iter, and
-sepol_cond_iter/cond_expr_iter/cond_rule_iter against the test-iter
-fixture, including NULL-argument and out-of-range value_to_name
-regression tests. Each iterator's _get_count() snapshot is checked
-against the number of items its _next() loop actually yields, and the
-conditional count is pinned to the single conditional the fixture
-declares rather than merely asserted non-zero, so a _next() that
-yielded the same node twice would be caught.
+Add sepol_filename_trans_iter for filename_trans rules,
+sepol_permissive_iter for permissive types, sepol_polcap_iter for
+policy capabilities, and sepol_range_trans_iter for MLS range
+transition rules, with sepol_range_trans_iter_get_low_sens()/
+_high_sens() and _get_low_cat()/_get_high_cat() to reach the level
+endpoints; the category accessors hand back a sepol_cat_set_iter.
 
-sepol_bool_value_to_name() is covered here directly, against the
-BOOL1/BOOL2 declarations the test-iter fixture already carries,
-including the zero and out-of-range cases. sepol_bool_iter itself is
-covered by the tier-2 suite later in this series rather than here,
-to keep this patch to the av_rule.h and conditional.h surface.
+sepol_polcap_getname() and sepol_polcap_getnum() are not new here.
+They have been exported since LIBSEPOL_1.1 and are unchanged; a caller
+that needs them includes <sepol/policydb/polcaps.h>. The new
+<sepol/polcap.h> does not include it, so that <sepol/sepol.h> does not
+pull the internal POLICYDB_CAP_* names into the public namespace.
+
+Add two separate role-rule iterators: sepol_role_allow_iter for
+role-allow rules and sepol_role_trans_iter for role-transition rules.
+They are kept apart because the two rule kinds carry different
+operands - a role-transition additionally has a target type and a
+target class - so a single iterator would have to leave fields
+unset for half its items.
+
+sepol_filename_trans_iter_get_count() walks the table rather than
+reading policydb_t::filename_trans_count, so the snapshot is
+guaranteed to match what the iterator yields: the iterator emits one
+item per set bit of each datum's stypes ebitmap, which is the same
+walk. The policydb field is maintained separately by the insert and
+read paths.
 
 Signed-off-by: Jan Janasek <jjanasek@redhat.com>
 ---
- libsepol/tests/libsepol-tests.c |   2 +
- libsepol/tests/test-av-rule.c   | 912 ++++++++++++++++++++++++++++++++
- libsepol/tests/test-av-rule.h   |  10 +
- 3 files changed, 924 insertions(+)
- create mode 100644 libsepol/tests/test-av-rule.c
- create mode 100644 libsepol/tests/test-av-rule.h
+ libsepol/include/sepol/filename_trans.h |  67 +++++++++
+ libsepol/include/sepol/permissive.h     |  47 +++++++
+ libsepol/include/sepol/polcap.h         |  67 +++++++++
+ libsepol/include/sepol/range_trans.h    |  76 +++++++++++
+ libsepol/include/sepol/role_rule.h      |  81 +++++++++++
+ libsepol/src/filename_trans.c           | 172 ++++++++++++++++++++++++
+ libsepol/src/permissive_iter.c          |  85 ++++++++++++
+ libsepol/src/polcap_iter.c              |  87 ++++++++++++
+ libsepol/src/range_trans.c              | 132 ++++++++++++++++++
+ libsepol/src/role_rule.c                | 144 ++++++++++++++++++++
+ 10 files changed, 958 insertions(+)
+ create mode 100644 libsepol/include/sepol/filename_trans.h
+ create mode 100644 libsepol/include/sepol/permissive.h
+ create mode 100644 libsepol/include/sepol/polcap.h
+ create mode 100644 libsepol/include/sepol/range_trans.h
+ create mode 100644 libsepol/include/sepol/role_rule.h
+ create mode 100644 libsepol/src/filename_trans.c
+ create mode 100644 libsepol/src/permissive_iter.c
+ create mode 100644 libsepol/src/polcap_iter.c
+ create mode 100644 libsepol/src/range_trans.c
+ create mode 100644 libsepol/src/role_rule.c
 
-diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
-index 6b92bd9d..2b3f71df 100644
---- a/libsepol/tests/libsepol-tests.c
-+++ b/libsepol/tests/libsepol-tests.c
-@@ -30,6 +30,7 @@
- #include "test-mls-cats.h"
- #include "test-iter.h"
- #include "test-context-api.h"
-+#include "test-av-rule.h"
- 
- #include <CUnit/Basic.h>
- #include <CUnit/Console.h>
-@@ -84,6 +85,7 @@ static bool do_tests(int interactive, int verbose)
- 	DECLARE_SUITE(mls_cats);
- 	DECLARE_SUITE(iter);
- 	DECLARE_SUITE(context_api);
-+	DECLARE_SUITE(av_rule);
- 
- 	if (verbose)
- 		CU_basic_set_mode(CU_BRM_VERBOSE);
-diff --git a/libsepol/tests/test-av-rule.c b/libsepol/tests/test-av-rule.c
+diff --git a/libsepol/include/sepol/filename_trans.h b/libsepol/include/sepol/filename_trans.h
 new file mode 100644
-index 00000000..86939968
+index 00000000..db4ca0eb
 --- /dev/null
-+++ b/libsepol/tests/test-av-rule.c
-@@ -0,0 +1,912 @@
-+#include "test-av-rule.h"
++++ b/libsepol/include/sepol/filename_trans.h
+@@ -0,0 +1,67 @@
++#ifndef _SEPOL_FILENAME_TRANS_H_
++#define _SEPOL_FILENAME_TRANS_H_
 +
-+#include <limits.h>
-+#include <stdlib.h>
-+#include <string.h>
-+
-+#include <CUnit/CUnit.h>
-+
-+#include <sepol/av_rule.h>
-+#include <sepol/booleans.h>
-+#include <sepol/classes.h>
-+#include <sepol/conditional.h>
-+#include <sepol/constants.h>
 +#include <sepol/handle.h>
 +#include <sepol/policydb.h>
-+#include <sepol/policydb/expand.h>
-+#include <sepol/policydb/hashtab.h>
-+#include <sepol/policydb/link.h>
-+#include <sepol/policydb/policydb.h>
++#include <stdint.h>
++#include <stddef.h>
 +
-+#include "parse_util.h"
++#ifdef __cplusplus
++extern "C" {
++#endif
 +
-+extern int mls;
++struct sepol_filename_trans_iter;
++typedef struct sepol_filename_trans_iter sepol_filename_trans_iter_t;
 +
-+static sepol_handle_t *handle;
-+static sepol_policydb_t *policy;
-+static policydb_t basemod;
++/*
++ * Effectively kernel-format only, with one caveat. filename_trans is
++ * serialized only for POLICY_KERN, so a POLICY_BASE/POLICY_MOD policydb
++ * read back from a compiled module has an empty table -- filename
++ * transitions live on per-decl lists instead -- and this iterator
++ * yields nothing. Expand/link to a kernel policydb before using it for
++ * analysis.
++ *
++ * The caveat is a policydb taken straight from the policy parser rather
++ * than from policydb_read(): checkpolicy's define_filename_trans()
++ * calls policydb_filetrans_insert() during parsing whatever the policy
++ * type, so such a policydb can already have entries here. Do not treat
++ * "POLICY_BASE/POLICY_MOD" as a guarantee of emptiness.
++ *
++ * Iteration order is unspecified (currently hash-bucket order of the
++ * internal symbol table) and may change between library versions or
++ * policydb loads; callers must not rely on it matching declaration order
++ * or being stable across calls.
++ *
++ * get_count is an O(1) snapshot taken at *_create(); it is not refreshed
++ * if the policydb mutates. A NULL iter returns 0.
++ */
++extern int sepol_filename_trans_iter_create(sepol_handle_t *handle,
++					    const sepol_policydb_t *p,
++					    sepol_filename_trans_iter_t **iter);
 +
-+int av_rule_test_init(void)
-+{
-+	char filename[PATH_MAX];
-+	int basemod_inited = 0;
++extern void
++sepol_filename_trans_iter_destroy(sepol_filename_trans_iter_t *iter);
 +
-+	handle = sepol_handle_create();
-+	if (!handle)
-+		return -1;
++/*
++ * Exhaustion: on success, *_next() returns 0. *has_next is set to 1 when
++ * a filename transition was produced (type/class values are 1-based), or
++ * 0 when the iterator is exhausted (value outs may be zeroed). Returns
++ * non-zero on error.
++ *
++ * *filename points at the policydb's own copy of the name; it is
++ * borrowed, must not be freed by the caller, and is only valid for as
++ * long as the policydb is.
++ */
++extern int sepol_filename_trans_iter_next(
++	sepol_handle_t *handle, sepol_filename_trans_iter_t *iter,
++	uint32_t *source_type, uint32_t *target_type, uint32_t *target_class,
++	const char **filename, uint32_t *default_type, int *has_next);
 +
-+	if (sepol_policydb_create(&policy)) {
-+		sepol_handle_destroy(handle);
-+		handle = NULL;
-+		return -1;
-+	}
++extern size_t
++sepol_filename_trans_iter_get_count(const sepol_filename_trans_iter_t *iter);
 +
-+	if (policydb_init(&basemod))
-+		goto err;
-+	basemod_inited = 1;
-+
-+	basemod.policy_type = POLICY_BASE;
-+	basemod.policyvers = MOD_POLICYDB_VERSION_MAX;
-+	basemod.mls = mls;
-+
-+	if (snprintf(filename, PATH_MAX, "policies/test-iter/%s%s", "iter.conf",
-+		     mls ? ".mls" : ".std") < 0)
-+		goto err;
-+
-+	if (read_source_policy(&basemod, filename, "test-av-rule"))
-+		goto err;
-+
-+	if (link_modules(NULL, &basemod, NULL, 0, 0))
-+		goto err;
-+
-+	if (expand_module(NULL, &basemod, &policy->p, 0, 0))
-+		goto err;
-+
-+	return 0;
-+
-+err:
-+	if (basemod_inited)
-+		policydb_destroy(&basemod);
-+	sepol_policydb_free(policy);
-+	policy = NULL;
-+	sepol_handle_destroy(handle);
-+	handle = NULL;
-+	return -1;
++#ifdef __cplusplus
 +}
-+
-+int av_rule_test_cleanup(void)
-+{
-+	sepol_policydb_free(policy);
-+	policydb_destroy(&basemod);
-+	sepol_handle_destroy(handle);
-+	return 0;
-+}
-+
-+static uint32_t type_value(const char *name)
-+{
-+	type_datum_t *d = hashtab_search(policy->p.p_types.table, name);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(d);
-+	return d->s.value;
-+}
-+
-+static uint32_t class_value(const char *name)
-+{
-+	class_datum_t *d = hashtab_search(policy->p.p_classes.table, name);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(d);
-+	return d->s.value;
-+}
-+
-+static void test_avtab_iter_all(void)
-+{
-+	sepol_avtab_iter_t *iter;
-+	int has_next;
-+	CU_ASSERT_EQUAL_FATAL(sepol_avtab_iter_create(handle, policy, 0, &iter),
-+			      0);
-+	CU_ASSERT_EQUAL(sepol_avtab_iter_get_count(NULL), 0);
-+	size_t expected = sepol_avtab_iter_get_count(iter);
-+	CU_ASSERT(expected > 0);
-+
-+	size_t count = 0;
-+	uint32_t ruletype, src, tgt, cls;
-+	while (1) {
-+		int rc = sepol_avtab_iter_next(handle, iter, &ruletype, &src,
-+					       &tgt, &cls, &has_next);
-+		CU_ASSERT_EQUAL(rc, 0);
-+		if (rc)
-+			break;
-+		if (!has_next)
-+			break;
-+		CU_ASSERT(src > 0);
-+		CU_ASSERT(tgt > 0);
-+		CU_ASSERT(cls > 0);
-+		count++;
-+	}
-+	CU_ASSERT_EQUAL(count, expected);
-+	CU_ASSERT(count >= 5);
-+
-+	sepol_avtab_iter_destroy(iter);
-+}
-+
-+static void test_avtab_iter_filtered(void)
-+{
-+	sepol_avtab_iter_t *iter;
-+	uint32_t ruletype, src, tgt, cls;
-+	int allow_count = 0, trans_count = 0;
-+
-+	int has_next;
-+	CU_ASSERT_EQUAL_FATAL(sepol_avtab_iter_create(handle, policy,
-+						      AVTAB_ALLOWED, &iter),
-+			      0);
-+	while (1) {
-+		int rc = sepol_avtab_iter_next(handle, iter, &ruletype, &src,
-+					       &tgt, &cls, &has_next);
-+		CU_ASSERT_EQUAL(rc, 0);
-+		if (rc)
-+			break;
-+		if (!has_next)
-+			break;
-+		CU_ASSERT_EQUAL(ruletype, AVTAB_ALLOWED);
-+		allow_count++;
-+	}
-+	sepol_avtab_iter_destroy(iter);
-+	CU_ASSERT(allow_count >= 4);
-+
-+	CU_ASSERT_EQUAL_FATAL(sepol_avtab_iter_create(handle, policy,
-+						      AVTAB_TRANSITION, &iter),
-+			      0);
-+	while (1) {
-+		int rc = sepol_avtab_iter_next(handle, iter, &ruletype, &src,
-+					       &tgt, &cls, &has_next);
-+		CU_ASSERT_EQUAL(rc, 0);
-+		if (rc)
-+			break;
-+		if (!has_next)
-+			break;
-+		CU_ASSERT_EQUAL(ruletype, AVTAB_TRANSITION);
-+		trans_count++;
-+	}
-+	sepol_avtab_iter_destroy(iter);
-+	CU_ASSERT(trans_count >= 1);
-+}
-+
-+static void test_avtab_iter_av_data(void)
-+{
-+	sepol_avtab_iter_t *iter;
-+	uint32_t ruletype, src, tgt, cls;
-+
-+	int has_next;
-+	CU_ASSERT_EQUAL_FATAL(sepol_avtab_iter_create(handle, policy,
-+						      AVTAB_ALLOWED, &iter),
-+			      0);
-+
-+	int found_perm = 0;
-+	/*
-+	 * Asserts inside this loop are intentionally non-fatal once `iter`
-+	 * (and, further in, `piter`) is allocated: a CU_ASSERT_*_FATAL()
-+	 * here would longjmp out of the function and skip
-+	 * sepol_perm_iter_destroy()/sepol_avtab_iter_destroy(), leaking the
-+	 * iterator(s).
-+	 */
-+	while (1) {
-+		int rc = sepol_avtab_iter_next(handle, iter, &ruletype, &src,
-+					       &tgt, &cls, &has_next);
-+		CU_ASSERT_EQUAL(rc, 0);
-+		if (rc != 0 || !has_next)
-+			break;
-+
-+		uint32_t av_data = sepol_avtab_iter_get_av_data(iter);
-+		CU_ASSERT(av_data != 0);
-+
-+		sepol_perm_iter_t *piter = NULL;
-+		CU_ASSERT_EQUAL(sepol_perm_iter_create(handle, policy, cls,
-+						       av_data, &piter),
-+				0);
-+		if (piter) {
-+			const char *perm_name = NULL;
-+			uint32_t perm_val = 0;
-+			int perm_has_next = 0;
-+			CU_ASSERT_EQUAL(
-+				sepol_perm_iter_next(handle, piter, &perm_name,
-+						     &perm_val, &perm_has_next),
-+				0);
-+			CU_ASSERT_EQUAL(perm_has_next, 1);
-+			CU_ASSERT_PTR_NOT_NULL(perm_name);
-+			/* The reported value must name this same permission. */
-+			CU_ASSERT(perm_val >= 1);
-+			if (perm_name && perm_val >= 1) {
-+				const char *by_value = NULL;
-+				CU_ASSERT_EQUAL(sepol_class_perm_value_to_name(
-+							handle, policy, cls,
-+							perm_val, &by_value),
-+						0);
-+				CU_ASSERT_PTR_NOT_NULL(by_value);
-+				if (by_value)
-+					CU_ASSERT_STRING_EQUAL(by_value,
-+							       perm_name);
-+				found_perm = 1;
-+			}
-+			sepol_perm_iter_destroy(piter);
-+		}
-+	}
-+	sepol_avtab_iter_destroy(iter);
-+	CU_ASSERT(found_perm);
-+}
-+
-+static void test_avtab_iter_type_data(void)
-+{
-+	sepol_avtab_iter_t *iter;
-+	uint32_t ruletype, src, tgt, cls;
-+	uint32_t type3_val = type_value("TYPE3");
-+
-+	int has_next;
-+	CU_ASSERT_EQUAL_FATAL(sepol_avtab_iter_create(handle, policy,
-+						      AVTAB_TRANSITION, &iter),
-+			      0);
-+
-+	int found = 0;
-+	while (1) {
-+		int rc = sepol_avtab_iter_next(handle, iter, &ruletype, &src,
-+					       &tgt, &cls, &has_next);
-+		CU_ASSERT_EQUAL(rc, 0);
-+		if (rc)
-+			break;
-+		if (!has_next)
-+			break;
-+
-+		uint32_t default_type = sepol_avtab_iter_get_type_data(iter);
-+		CU_ASSERT(default_type > 0);
-+		if (default_type == type3_val)
-+			found = 1;
-+	}
-+	sepol_avtab_iter_destroy(iter);
-+	CU_ASSERT(found);
-+}
-+
-+static void test_perm_iter_class1(void)
-+{
-+	uint32_t cls1 = class_value("CLASS1");
-+	uint32_t all_perms = 0xFFFFFFFF;
-+
-+	sepol_perm_iter_t *iter;
-+	CU_ASSERT_EQUAL_FATAL(sepol_perm_iter_create(handle, policy, cls1,
-+						     all_perms, &iter),
-+			      0);
-+
-+	CU_ASSERT_EQUAL(sepol_perm_iter_get_count(NULL), 0);
-+	size_t expected_perms = sepol_perm_iter_get_count(iter);
-+	size_t seen_perms = 0;
-+
-+	int found_perm1 = 0, found_commonperm1 = 0;
-+	const char *name;
-+	uint32_t perm_val;
-+	int has_next;
-+	while (1) {
-+		int rc = sepol_perm_iter_next(handle, iter, &name, &perm_val,
-+					      &has_next);
-+		CU_ASSERT_EQUAL(rc, 0);
-+		if (rc)
-+			break;
-+		if (!has_next)
-+			break;
-+		seen_perms++;
-+		CU_ASSERT_PTR_NOT_NULL(name);
-+		if (!name)
-+			continue;
-+		if (strcmp(name, "PERM1") == 0)
-+			found_perm1 = 1;
-+		if (strcmp(name, "COMMONPERM1") == 0)
-+			found_commonperm1 = 1;
-+	}
-+	sepol_perm_iter_destroy(iter);
-+	CU_ASSERT_EQUAL(seen_perms, expected_perms);
-+	CU_ASSERT(found_perm1);
-+	CU_ASSERT(found_commonperm1);
-+}
-+
-+static void test_bool_value_to_name(void)
-+{
-+	policydb_t *p = &policy->p;
-+	cond_bool_datum_t *b1 = hashtab_search(p->p_bools.table, "BOOL1");
-+	cond_bool_datum_t *b2 = hashtab_search(p->p_bools.table, "BOOL2");
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(b1);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(b2);
-+
-+	const char *name;
-+	CU_ASSERT_EQUAL(sepol_bool_value_to_name(handle, policy, b1->s.value,
-+						 &name),
-+			0);
-+	CU_ASSERT_STRING_EQUAL(name, "BOOL1");
-+
-+	CU_ASSERT_EQUAL(sepol_bool_value_to_name(handle, policy, b2->s.value,
-+						 &name),
-+			0);
-+	CU_ASSERT_STRING_EQUAL(name, "BOOL2");
-+
-+	CU_ASSERT_NOT_EQUAL(sepol_bool_value_to_name(handle, policy, 0, &name),
-+			    0);
-+	CU_ASSERT_PTR_NULL(name);
-+
-+	CU_ASSERT_NOT_EQUAL(sepol_bool_value_to_name(handle, policy,
-+						     p->p_bools.nprim + 1,
-+						     &name),
-+			    0);
-+	CU_ASSERT_PTR_NULL(name);
-+}
-+
-+static void test_cond_iter(void)
-+{
-+	sepol_cond_iter_t *iter;
-+	CU_ASSERT_EQUAL_FATAL(sepol_cond_iter_create(handle, policy, &iter), 0);
-+
-+	CU_ASSERT_EQUAL(sepol_cond_iter_get_count(NULL), 0);
-+	size_t expected = sepol_cond_iter_get_count(iter);
-+
-+	int has_next;
-+	int count = 0;
-+	while (1) {
-+		int rc = sepol_cond_iter_next(handle, iter, &has_next);
-+		CU_ASSERT_EQUAL(rc, 0);
-+		if (rc)
-+			break;
-+		if (!has_next)
-+			break;
-+		count++;
-+	}
-+	/*
-+	 * iter.conf declares exactly one conditional, so pin the count
-+	 * rather than just asserting it is non-zero: a *_next() that
-+	 * yielded the same node twice would otherwise go unnoticed.
-+	 */
-+	CU_ASSERT_EQUAL(count, 1);
-+	CU_ASSERT_EQUAL((size_t)count, expected);
-+
-+	sepol_cond_iter_destroy(iter);
-+}
-+
-+static void test_cond_expr_iter(void)
-+{
-+	sepol_cond_iter_t *citer;
-+	CU_ASSERT_EQUAL_FATAL(sepol_cond_iter_create(handle, policy, &citer),
-+			      0);
-+
-+	int has_next;
-+	int rc = sepol_cond_iter_next(handle, citer, &has_next);
-+	CU_ASSERT_EQUAL(rc, 0);
-+	CU_ASSERT(has_next);
-+	if (rc || !has_next) {
-+		sepol_cond_iter_destroy(citer);
-+		return;
-+	}
-+
-+	sepol_cond_expr_iter_t *eiter;
-+	rc = sepol_cond_expr_iter_create(handle, citer, &eiter);
-+	CU_ASSERT_EQUAL(rc, 0);
-+	if (rc) {
-+		sepol_cond_iter_destroy(citer);
-+		return;
-+	}
-+
-+	CU_ASSERT_EQUAL(sepol_cond_expr_iter_get_count(NULL), 0);
-+	size_t expected_exprs = sepol_cond_expr_iter_get_count(eiter);
-+	size_t seen_exprs = 0;
-+
-+	int bool_count = 0, and_count = 0;
-+	uint32_t expr_type, bool_value;
-+	while (1) {
-+		rc = sepol_cond_expr_iter_next(handle, eiter, &expr_type,
-+					       &bool_value, &has_next);
-+		CU_ASSERT_EQUAL(rc, 0);
-+		if (rc)
-+			break;
-+		if (!has_next)
-+			break;
-+		seen_exprs++;
-+		if (expr_type == SEPOL_COND_BOOL) {
-+			CU_ASSERT(bool_value > 0);
-+			bool_count++;
-+		}
-+		if (expr_type == SEPOL_COND_AND)
-+			and_count++;
-+	}
-+	CU_ASSERT_EQUAL(bool_count, 2);
-+	CU_ASSERT_EQUAL(and_count, 1);
-+	CU_ASSERT_EQUAL(seen_exprs, expected_exprs);
-+
-+	sepol_cond_expr_iter_destroy(eiter);
-+	sepol_cond_iter_destroy(citer);
-+}
-+
-+static void test_cond_rule_iter(void)
-+{
-+	sepol_cond_iter_t *citer;
-+	CU_ASSERT_EQUAL_FATAL(sepol_cond_iter_create(handle, policy, &citer),
-+			      0);
-+
-+	int has_next;
-+	int rc = sepol_cond_iter_next(handle, citer, &has_next);
-+	CU_ASSERT_EQUAL(rc, 0);
-+	CU_ASSERT(has_next);
-+	if (rc || !has_next) {
-+		sepol_cond_iter_destroy(citer);
-+		return;
-+	}
-+
-+	/* True list */
-+	sepol_cond_rule_iter_t *riter;
-+	rc = sepol_cond_rule_iter_create(handle, citer, 1, &riter);
-+	CU_ASSERT_EQUAL(rc, 0);
-+	if (rc) {
-+		sepol_cond_iter_destroy(citer);
-+		return;
-+	}
-+
-+	CU_ASSERT_EQUAL(sepol_cond_rule_iter_get_count(NULL), 0);
-+	size_t expected_true = sepol_cond_rule_iter_get_count(riter);
-+
-+	uint32_t ruletype, src, tgt, cls;
-+	int true_count = 0;
-+	while (1) {
-+		rc = sepol_cond_rule_iter_next(handle, riter, &ruletype, &src,
-+					       &tgt, &cls, &has_next);
-+		CU_ASSERT_EQUAL(rc, 0);
-+		if (rc)
-+			break;
-+		if (!has_next)
-+			break;
-+		CU_ASSERT(src > 0);
-+		CU_ASSERT(tgt > 0);
-+		CU_ASSERT(cls > 0);
-+
-+		/* xperm rules don't populate the plain av_data field (their
-+		 * permission set lives in the xperms sub-structure instead),
-+		 * so only check av_data for non-xperm rule types. */
-+		if (!(ruletype & AVTAB_XPERMS)) {
-+			uint32_t av = sepol_cond_rule_iter_get_av_data(riter);
-+			CU_ASSERT(av != 0);
-+		}
-+		true_count++;
-+	}
-+	CU_ASSERT(true_count >= 1);
-+	CU_ASSERT_EQUAL((size_t)true_count, expected_true);
-+	sepol_cond_rule_iter_destroy(riter);
-+
-+	/* False list */
-+	rc = sepol_cond_rule_iter_create(handle, citer, 0, &riter);
-+	CU_ASSERT_EQUAL(rc, 0);
-+	if (rc) {
-+		sepol_cond_iter_destroy(citer);
-+		return;
-+	}
-+
-+	int false_count = 0;
-+	while (1) {
-+		rc = sepol_cond_rule_iter_next(handle, riter, &ruletype, &src,
-+					       &tgt, &cls, &has_next);
-+		CU_ASSERT_EQUAL(rc, 0);
-+		if (rc)
-+			break;
-+		if (!has_next)
-+			break;
-+		CU_ASSERT(src > 0);
-+		CU_ASSERT(tgt > 0);
-+		CU_ASSERT(cls > 0);
-+		uint32_t av = sepol_cond_rule_iter_get_av_data(riter);
-+		CU_ASSERT(av != 0);
-+		false_count++;
-+	}
-+	CU_ASSERT(false_count >= 1);
-+	sepol_cond_rule_iter_destroy(riter);
-+
-+	sepol_cond_iter_destroy(citer);
-+}
-+
-+static void test_xperm_iter(void)
-+{
-+	sepol_avtab_iter_t *iter;
-+	int has_next;
-+	CU_ASSERT_EQUAL_FATAL(sepol_avtab_iter_create(handle, policy,
-+						      AVTAB_XPERMS_ALLOWED,
-+						      &iter),
-+			      0);
-+
-+	uint32_t ruletype, src, tgt, cls;
-+	int xperm_count = 0;
-+	unsigned int seen_xperm_words = 0;
-+	/*
-+	 * Asserts inside this loop are intentionally non-fatal once `iter`
-+	 * (and, further in, `xiter`) is allocated: a CU_ASSERT_*_FATAL()
-+	 * here would longjmp out of the function and skip
-+	 * sepol_xperm_iter_destroy()/sepol_avtab_iter_destroy(), leaking
-+	 * the iterator(s).
-+	 */
-+	while (1) {
-+		int rc = sepol_avtab_iter_next(handle, iter, &ruletype, &src,
-+					       &tgt, &cls, &has_next);
-+		CU_ASSERT_EQUAL(rc, 0);
-+		if (rc != 0 || !has_next)
-+			break;
-+		CU_ASSERT_EQUAL(ruletype, AVTAB_XPERMS_ALLOWED);
-+
-+		uint8_t xtype = sepol_avtab_iter_get_xperm_type(iter);
-+		CU_ASSERT(xtype == AVTAB_XPERMS_IOCTLFUNCTION ||
-+			  xtype == AVTAB_XPERMS_IOCTLDRIVER);
-+		CU_ASSERT(sepol_avtab_iter_get_xperm_driver(iter) > 0);
-+
-+		sepol_xperm_iter_t *xiter = NULL;
-+		CU_ASSERT_EQUAL(sepol_xperm_iter_create(handle, iter, &xiter),
-+				0);
-+		if (!xiter)
-+			continue;
-+
-+		CU_ASSERT_EQUAL(sepol_xperm_iter_get_count(NULL), 0);
-+		size_t expected_vals = sepol_xperm_iter_get_count(xiter);
-+
-+		uint16_t value;
-+		int xhas_next;
-+		int val_count = 0;
-+		while (1) {
-+			int xrc = sepol_xperm_iter_next(handle, xiter, &value,
-+							&xhas_next);
-+			CU_ASSERT_EQUAL(xrc, 0);
-+			if (xrc != 0 || !xhas_next)
-+				break;
-+			/*
-+			 * The TYPE1/TYPE2 rule in iter.conf is
-+			 *   allowxperm ... ioctl
-+			 *       { 0x5401 0x5402 0x5420 0x5480 0x54ff };
-+			 * *value is the function byte alone (the 0x54 driver
-+			 * comes from sepol_avtab_iter_get_xperm_driver()), so
-+			 * the expected values are 0x01, 0x02, 0x20, 0x80 and
-+			 * 0xff. Those land in words 0, 0, 1, 4 and 7 of the
-+			 * 8-word/256-bit perms[] array, so draining this rule
-+			 * walks past word 0 - which a fixture using only low
-+			 * function numbers never does.
-+			 */
-+			if (xtype == AVTAB_XPERMS_IOCTLFUNCTION &&
-+			    sepol_avtab_iter_get_xperm_driver(iter) == 0x54 &&
-+			    src == type_value("TYPE1") &&
-+			    tgt == type_value("TYPE2")) {
-+				switch (value) {
-+				case 0x01:
-+				case 0x02:
-+				case 0x20:
-+				case 0x80:
-+				case 0xff:
-+					seen_xperm_words |= 1u << (value >> 5);
-+					break;
-+				default:
-+					CU_FAIL("unexpected ioctl xperm value");
-+					break;
-+				}
-+			}
-+			val_count++;
-+		}
-+		CU_ASSERT(val_count > 0);
-+		CU_ASSERT_EQUAL((size_t)val_count, expected_vals);
-+		sepol_xperm_iter_destroy(xiter);
-+		xperm_count++;
-+	}
-+	CU_ASSERT(xperm_count >= 1);
-+	/* words 0, 1, 4 and 7 must all have been reached */
-+	CU_ASSERT_EQUAL(seen_xperm_words,
-+			(1u << 0) | (1u << 1) | (1u << 4) | (1u << 7));
-+
-+	sepol_avtab_iter_destroy(iter);
-+}
-+
-+static void test_cond_rule_xperm(void)
-+{
-+	sepol_cond_iter_t *citer;
-+	CU_ASSERT_EQUAL_FATAL(sepol_cond_iter_create(handle, policy, &citer),
-+			      0);
-+
-+	int has_next;
-+	int found_xperm = 0;
-+
-+	/*
-+	 * Asserts inside these nested loops are intentionally non-fatal
-+	 * once the corresponding iterator (citer/riter/xiter) is allocated:
-+	 * a CU_ASSERT_*_FATAL() here would longjmp out of the function and
-+	 * skip sepol_xperm_iter_destroy()/sepol_cond_rule_iter_destroy()/
-+	 * sepol_cond_iter_destroy(), leaking the iterator(s).
-+	 */
-+	while (1) {
-+		int rc = sepol_cond_iter_next(handle, citer, &has_next);
-+		CU_ASSERT_EQUAL(rc, 0);
-+		if (rc != 0 || !has_next)
-+			break;
-+
-+		/* iter.conf's `allowxperm` is in the true list. */
-+		sepol_cond_rule_iter_t *riter = NULL;
-+		CU_ASSERT_EQUAL(sepol_cond_rule_iter_create(handle, citer, 1,
-+							    &riter),
-+				0);
-+		if (!riter)
-+			continue;
-+
-+		uint32_t ruletype, src, tgt, cls;
-+		while (1) {
-+			int rrc = sepol_cond_rule_iter_next(handle, riter,
-+							    &ruletype, &src,
-+							    &tgt, &cls,
-+							    &has_next);
-+			CU_ASSERT_EQUAL(rrc, 0);
-+			if (rrc != 0 || !has_next)
-+				break;
-+			if (!(ruletype & AVTAB_XPERMS))
-+				continue;
-+
-+			found_xperm = 1;
-+			CU_ASSERT(src > 0);
-+			CU_ASSERT(tgt > 0);
-+			CU_ASSERT(cls > 0);
-+
-+			uint8_t xtype =
-+				sepol_cond_rule_iter_get_xperm_type(riter);
-+			CU_ASSERT(xtype == AVTAB_XPERMS_IOCTLFUNCTION ||
-+				  xtype == AVTAB_XPERMS_IOCTLDRIVER);
-+			CU_ASSERT(sepol_cond_rule_iter_get_xperm_driver(riter) >
-+				  0);
-+
-+			sepol_xperm_iter_t *xiter = NULL;
-+			CU_ASSERT_EQUAL(sepol_cond_rule_xperm_iter_create(
-+						handle, riter, &xiter),
-+					0);
-+			if (!xiter)
-+				continue;
-+
-+			uint16_t value;
-+			int xhas_next;
-+			int val_count = 0;
-+			while (1) {
-+				int xrc = sepol_xperm_iter_next(
-+					handle, xiter, &value, &xhas_next);
-+				CU_ASSERT_EQUAL(xrc, 0);
-+				if (xrc != 0 || !xhas_next)
-+					break;
-+				val_count++;
-+			}
-+			CU_ASSERT(val_count > 0);
-+			sepol_xperm_iter_destroy(xiter);
-+		}
-+		sepol_cond_rule_iter_destroy(riter);
-+	}
-+	CU_ASSERT(found_xperm);
-+
-+	sepol_cond_iter_destroy(citer);
-+}
-+
-+static void test_cond_rule_type_data(void)
-+{
-+	sepol_cond_iter_t *citer;
-+	CU_ASSERT_EQUAL_FATAL(sepol_cond_iter_create(handle, policy, &citer),
-+			      0);
-+
-+	int has_next;
-+	int found_type_trans = 0;
-+
-+	while (1) {
-+		int rc = sepol_cond_iter_next(handle, citer, &has_next);
-+		CU_ASSERT_EQUAL(rc, 0);
-+		if (rc)
-+			break;
-+		if (!has_next)
-+			break;
-+
-+		/* Check both true and false lists */
-+		for (int branch = 0; branch <= 1; branch++) {
-+			sepol_cond_rule_iter_t *riter;
-+
-+			/* citer is live; must not longjmp past its destroy. */
-+			rc = sepol_cond_rule_iter_create(handle, citer, branch,
-+							 &riter);
-+			CU_ASSERT_EQUAL(rc, 0);
-+			if (rc)
-+				break;
-+
-+			uint32_t ruletype, src, tgt, cls;
-+			while (1) {
-+				rc = sepol_cond_rule_iter_next(handle, riter,
-+							       &ruletype, &src,
-+							       &tgt, &cls,
-+							       &has_next);
-+				CU_ASSERT_EQUAL(rc, 0);
-+				if (rc)
-+					break;
-+				if (!has_next)
-+					break;
-+				if (ruletype == AVTAB_TRANSITION) {
-+					uint32_t def_type =
-+						sepol_cond_rule_iter_get_type_data(
-+							riter);
-+					CU_ASSERT(def_type > 0);
-+					found_type_trans = 1;
-+				}
-+			}
-+			sepol_cond_rule_iter_destroy(riter);
-+		}
-+	}
-+	CU_ASSERT(found_type_trans);
-+
-+	sepol_cond_iter_destroy(citer);
-+}
-+
-+static void test_iter_null_output_args(void)
-+{
-+	/* _iter_create: NULL policydb must fail and clear *iter. */
-+	int has_next;
-+	sepol_avtab_iter_t *aiter = (void *)0xdeadbeef;
-+	CU_ASSERT(sepol_avtab_iter_create(handle, NULL, 0, &aiter) != 0);
-+	CU_ASSERT_PTR_NULL(aiter);
-+
-+	sepol_cond_iter_t *citer = (void *)0xdeadbeef;
-+	CU_ASSERT(sepol_cond_iter_create(handle, NULL, &citer) != 0);
-+	CU_ASSERT_PTR_NULL(citer);
-+
-+	/* _iter_next: any NULL output parameter must be rejected rather
-+	 * than dereferenced. */
-+	CU_ASSERT_EQUAL_FATAL(
-+		sepol_avtab_iter_create(handle, policy, 0, &aiter), 0);
-+	uint32_t ruletype, src, tgt, cls;
-+	CU_ASSERT(sepol_avtab_iter_next(handle, aiter, NULL, &src, &tgt, &cls,
-+					&has_next) != 0);
-+	CU_ASSERT(sepol_avtab_iter_next(handle, aiter, &ruletype, NULL, &tgt,
-+					&cls, &has_next) != 0);
-+	CU_ASSERT(sepol_avtab_iter_next(handle, aiter, &ruletype, &src, NULL,
-+					&cls, &has_next) != 0);
-+	CU_ASSERT(sepol_avtab_iter_next(handle, aiter, &ruletype, &src, &tgt,
-+					NULL, &has_next) != 0);
-+	CU_ASSERT(sepol_avtab_iter_next(handle, aiter, &ruletype, &src, &tgt,
-+					&cls, NULL) != 0);
-+	CU_ASSERT_EQUAL(sepol_avtab_iter_next(handle, aiter, &ruletype, &src,
-+					      &tgt, &cls, &has_next),
-+			0);
-+	sepol_avtab_iter_destroy(aiter);
-+
-+	/* _iter_create: an out-of-range class value must fail and clear
-+	 * *iter, matching sepol_common_perm_iter_create()'s equivalent
-+	 * validation. */
-+	sepol_perm_iter_t *piter = (void *)0xdeadbeef;
-+	CU_ASSERT(sepol_perm_iter_create(handle, policy, 0, ~0u, &piter) != 0);
-+	CU_ASSERT_PTR_NULL(piter);
-+	piter = (void *)0xdeadbeef;
-+	CU_ASSERT(sepol_perm_iter_create(handle, policy, 9999, ~0u, &piter) !=
-+		  0);
-+	CU_ASSERT_PTR_NULL(piter);
-+
-+	CU_ASSERT_EQUAL_FATAL(sepol_perm_iter_create(handle, policy,
-+						     class_value("CLASS1"), ~0u,
-+						     &piter),
-+			      0);
-+	int dummy_has_next;
-+	uint32_t dummy_val;
-+	CU_ASSERT(sepol_perm_iter_next(handle, piter, NULL, &dummy_val,
-+				       &dummy_has_next) != 0);
-+	const char *dummy_name;
-+	CU_ASSERT(sepol_perm_iter_next(handle, piter, &dummy_name, NULL,
-+				       &dummy_has_next) != 0);
-+	CU_ASSERT(sepol_perm_iter_next(handle, piter, &dummy_name, &dummy_val,
-+				       NULL) != 0);
-+	sepol_perm_iter_destroy(piter);
-+
-+	CU_ASSERT_EQUAL_FATAL(sepol_avtab_iter_create(handle, policy,
-+						      AVTAB_XPERMS_ALLOWED,
-+						      &aiter),
-+			      0);
-+	int rc = sepol_avtab_iter_next(handle, aiter, &ruletype, &src, &tgt,
-+				       &cls, &has_next);
-+	CU_ASSERT_EQUAL(rc, 0);
-+	CU_ASSERT(has_next);
-+	/*
-+	 * aiter is live, so nothing here may longjmp. If the fixture ever
-+	 * stops providing an xperm rule, stop rather than probing an
-+	 * iterator that is not positioned on one.
-+	 */
-+	if (rc == 0 && has_next) {
-+		sepol_xperm_iter_t *xiter;
-+
-+		rc = sepol_xperm_iter_create(handle, aiter, &xiter);
-+		CU_ASSERT_EQUAL(rc, 0);
-+		if (rc == 0) {
-+			uint16_t value;
-+
-+			CU_ASSERT(sepol_xperm_iter_next(handle, xiter, NULL,
-+							&has_next) != 0);
-+			CU_ASSERT(sepol_xperm_iter_next(handle, xiter, &value,
-+							NULL) != 0);
-+			sepol_xperm_iter_destroy(xiter);
-+		}
-+	}
-+	sepol_avtab_iter_destroy(aiter);
-+
-+	CU_ASSERT_EQUAL_FATAL(sepol_cond_iter_create(handle, policy, &citer),
-+			      0);
-+	CU_ASSERT(sepol_cond_iter_next(handle, citer, NULL) != 0);
-+
-+	rc = sepol_cond_iter_next(handle, citer, &has_next);
-+	CU_ASSERT_EQUAL(rc, 0);
-+	CU_ASSERT_TRUE(has_next);
-+	/* citer is live; see the comment above. */
-+	if (rc || !has_next) {
-+		sepol_cond_iter_destroy(citer);
-+		return;
-+	}
-+
-+	sepol_cond_expr_iter_t *eiter;
-+
-+	rc = sepol_cond_expr_iter_create(handle, citer, &eiter);
-+	CU_ASSERT_EQUAL(rc, 0);
-+	if (rc) {
-+		sepol_cond_iter_destroy(citer);
-+		return;
-+	}
-+	uint32_t expr_type, bool_value;
-+	CU_ASSERT(sepol_cond_expr_iter_next(handle, eiter, NULL, &bool_value,
-+					    &has_next) != 0);
-+	CU_ASSERT(sepol_cond_expr_iter_next(handle, eiter, &expr_type, NULL,
-+					    &has_next) != 0);
-+	CU_ASSERT(sepol_cond_expr_iter_next(handle, eiter, &expr_type,
-+					    &bool_value, NULL) != 0);
-+	sepol_cond_expr_iter_destroy(eiter);
-+
-+	sepol_cond_rule_iter_t *riter;
-+
-+	/* citer is still live; see above. */
-+	rc = sepol_cond_rule_iter_create(handle, citer, 1, &riter);
-+	CU_ASSERT_EQUAL(rc, 0);
-+	if (rc) {
-+		sepol_cond_iter_destroy(citer);
-+		return;
-+	}
-+	CU_ASSERT(sepol_cond_rule_iter_next(handle, riter, NULL, &src, &tgt,
-+					    &cls, &has_next) != 0);
-+	CU_ASSERT(sepol_cond_rule_iter_next(handle, riter, &ruletype, NULL,
-+					    &tgt, &cls, &has_next) != 0);
-+	CU_ASSERT(sepol_cond_rule_iter_next(handle, riter, &ruletype, &src,
-+					    NULL, &cls, &has_next) != 0);
-+	CU_ASSERT(sepol_cond_rule_iter_next(handle, riter, &ruletype, &src,
-+					    &tgt, NULL, &has_next) != 0);
-+	CU_ASSERT(sepol_cond_rule_iter_next(handle, riter, &ruletype, &src,
-+					    &tgt, &cls, NULL) != 0);
-+	sepol_cond_rule_iter_destroy(riter);
-+
-+	sepol_cond_iter_destroy(citer);
-+}
-+
-+int av_rule_add_tests(CU_pSuite suite)
-+{
-+	if (CU_add_test(suite, "avtab_iter_all", test_avtab_iter_all) == NULL)
-+		return CU_get_error();
-+	if (CU_add_test(suite, "avtab_iter_filtered",
-+			test_avtab_iter_filtered) == NULL)
-+		return CU_get_error();
-+	if (CU_add_test(suite, "avtab_iter_av_data", test_avtab_iter_av_data) ==
-+	    NULL)
-+		return CU_get_error();
-+	if (CU_add_test(suite, "avtab_iter_type_data",
-+			test_avtab_iter_type_data) == NULL)
-+		return CU_get_error();
-+	if (CU_add_test(suite, "perm_iter_class1", test_perm_iter_class1) ==
-+	    NULL)
-+		return CU_get_error();
-+	if (CU_add_test(suite, "bool_value_to_name", test_bool_value_to_name) ==
-+	    NULL)
-+		return CU_get_error();
-+	if (CU_add_test(suite, "cond_iter", test_cond_iter) == NULL)
-+		return CU_get_error();
-+	if (CU_add_test(suite, "cond_expr_iter", test_cond_expr_iter) == NULL)
-+		return CU_get_error();
-+	if (CU_add_test(suite, "cond_rule_iter", test_cond_rule_iter) == NULL)
-+		return CU_get_error();
-+	if (CU_add_test(suite, "cond_rule_xperm", test_cond_rule_xperm) == NULL)
-+		return CU_get_error();
-+	if (CU_add_test(suite, "xperm_iter", test_xperm_iter) == NULL)
-+		return CU_get_error();
-+	if (CU_add_test(suite, "cond_rule_type_data",
-+			test_cond_rule_type_data) == NULL)
-+		return CU_get_error();
-+	if (CU_add_test(suite, "iter_null_output_args",
-+			test_iter_null_output_args) == NULL)
-+		return CU_get_error();
-+	return 0;
-+}
-diff --git a/libsepol/tests/test-av-rule.h b/libsepol/tests/test-av-rule.h
-new file mode 100644
-index 00000000..7c0b9e47
---- /dev/null
-+++ b/libsepol/tests/test-av-rule.h
-@@ -0,0 +1,10 @@
-+#ifndef TEST_AV_RULE_H
-+#define TEST_AV_RULE_H
-+
-+#include <CUnit/Basic.h>
-+
-+int av_rule_test_init(void);
-+int av_rule_test_cleanup(void);
-+int av_rule_add_tests(CU_pSuite suite);
++#endif
 +
 +#endif
+diff --git a/libsepol/include/sepol/permissive.h b/libsepol/include/sepol/permissive.h
+new file mode 100644
+index 00000000..1ece0c43
+--- /dev/null
++++ b/libsepol/include/sepol/permissive.h
+@@ -0,0 +1,47 @@
++#ifndef _SEPOL_PERMISSIVE_H_
++#define _SEPOL_PERMISSIVE_H_
++
++#include <sepol/handle.h>
++#include <sepol/policydb.h>
++#include <stdint.h>
++#include <stddef.h>
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++typedef struct sepol_permissive_iter sepol_permissive_iter_t;
++
++/*
++ * Kernel-format only: permissive_map is populated by policydb_read() and
++ * by expand_module(). A POLICY_BASE/POLICY_MOD policydb that has only
++ * been parsed carries its permissive declarations on the type flags and
++ * leaves this bitmap empty, so this iterator silently yields nothing.
++ * Expand/link to a kernel policydb before using it for analysis.
++ */
++extern int sepol_permissive_iter_create(sepol_handle_t *handle,
++					const sepol_policydb_t *p,
++					sepol_permissive_iter_t **iter);
++
++extern void sepol_permissive_iter_destroy(sepol_permissive_iter_t *iter);
++
++/* O(1) snapshot taken at *_create(); not refreshed if the policydb mutates. NULL iter returns 0. */
++extern size_t
++sepol_permissive_iter_get_count(const sepol_permissive_iter_t *iter);
++
++/*
++ * Exhaustion: on success, *_next() returns 0. *has_next is set to 1 when
++ * a permissive type was produced (*type_value is the 1-based type value,
++ * matching sepol_type_query()/type_datum_t.s.value), or 0 when the
++ * iterator is exhausted (*type_value is left unspecified). Returns
++ * non-zero on error.
++ */
++extern int sepol_permissive_iter_next(sepol_handle_t *handle,
++				      sepol_permissive_iter_t *iter,
++				      uint32_t *type_value, int *has_next);
++
++#ifdef __cplusplus
++}
++#endif
++
++#endif
+diff --git a/libsepol/include/sepol/polcap.h b/libsepol/include/sepol/polcap.h
+new file mode 100644
+index 00000000..b379a949
+--- /dev/null
++++ b/libsepol/include/sepol/polcap.h
+@@ -0,0 +1,67 @@
++#ifndef _SEPOL_POLCAP_H_
++#define _SEPOL_POLCAP_H_
++
++#include <sepol/handle.h>
++#include <sepol/policydb.h>
++#include <stdint.h>
++#include <stddef.h>
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++typedef struct sepol_polcap_iter sepol_polcap_iter_t;
++
++/*
++ * Unlike permissive types, policy capabilities are not kernel-format
++ * only: policydb_write() and policydb_read() both handle policycaps
++ * unconditionally, for every policy_type, and checkpolicy's
++ * define_polcap() sets the bits at parse time regardless of whether it
++ * is building a base, a module or a kernel policy. So this iterator can
++ * legitimately yield capabilities from a POLICY_BASE/POLICY_MOD
++ * policydb, including one read back from a compiled .pp.
++ *
++ * It is still empty on a policydb that has only been through
++ * sepol_policydb_create(), like every other iterator here; see
++ * "Introspecting a policydb that has not been populated" in
++ * sepol/policydb.h.
++ */
++extern int sepol_polcap_iter_create(sepol_handle_t *handle,
++				    const sepol_policydb_t *p,
++				    sepol_polcap_iter_t **iter);
++
++extern void sepol_polcap_iter_destroy(sepol_polcap_iter_t *iter);
++
++/* O(1) snapshot taken at *_create(); not refreshed if the policydb mutates. NULL iter returns 0. */
++extern size_t sepol_polcap_iter_get_count(const sepol_polcap_iter_t *iter);
++
++/*
++ * Exhaustion: on success, *_next() returns 0. *has_next is set to 1 when
++ * a capability was produced (*cap_num is a 0-based POLICYDB_CAP_*
++ * number), or 0 when the iterator is exhausted, in which case *cap_num
++ * is set to 0 and *cap_name to NULL. Returns non-zero on error. Note
++ * that 0 is a valid capability number, so exhaustion must be detected
++ * via *has_next, not via *cap_num.
++ *
++ * *cap_name may be NULL even when *has_next is 1: a policy built against
++ * a newer libsepol can set a capability bit this build has no name for
++ * (sepol_polcap_getname() returns NULL above POLICYDB_CAP_MAX). The
++ * capability is still reported, because *cap_num is meaningful and
++ * dropping it would silently hide it. Always check *cap_name before
++ * dereferencing it.
++ */
++extern int sepol_polcap_iter_next(sepol_handle_t *handle,
++				  sepol_polcap_iter_t *iter, uint32_t *cap_num,
++				  const char **cap_name, int *has_next);
++
++/*
++ * sepol_polcap_getnum()/sepol_polcap_getname(), which convert between a
++ * capability number and its name, are declared in
++ * <sepol/policydb/polcaps.h>.
++ */
++
++#ifdef __cplusplus
++}
++#endif
++
++#endif
+diff --git a/libsepol/include/sepol/range_trans.h b/libsepol/include/sepol/range_trans.h
+new file mode 100644
+index 00000000..d28598cb
+--- /dev/null
++++ b/libsepol/include/sepol/range_trans.h
+@@ -0,0 +1,76 @@
++#ifndef _SEPOL_RANGE_TRANS_H_
++#define _SEPOL_RANGE_TRANS_H_
++
++#include <sepol/cat_set.h>
++#include <sepol/handle.h>
++#include <sepol/policydb.h>
++#include <stdint.h>
++#include <stddef.h>
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++/*
++ * NOTE on sepol_cat_set_iter_t **cat_iter parameters below: see the
++ * ownership contract documented in cat_set.h. On success the callee sets
++ * *cat_iter to a new, caller-owned iterator that must be freed with
++ * sepol_cat_set_iter_destroy(), except that it sets it to NULL when there is
++ * no category set to walk, such as before the first _next() call or once the
++ * iterator is exhausted.
++ */
++
++typedef struct sepol_range_trans_iter sepol_range_trans_iter_t;
++
++/*
++ * Kernel-format only: range_tr is populated for POLICY_KERN policydbs.
++ * On a POLICY_BASE/POLICY_MOD (source/module) policydb the table is
++ * empty -- range transitions live on per-decl lists instead -- so this
++ * iterator silently yields nothing. Expand/link to a kernel policydb
++ * before using these iterators for analysis.
++ *
++ * Iteration order is unspecified (currently hash-bucket order of the
++ * internal symbol table) and may change between library versions or
++ * policydb loads; callers must not rely on it matching declaration order
++ * or being stable across calls.
++ *
++ * get_count is an O(1) snapshot taken at *_create(); it is not refreshed
++ * if the policydb mutates. A NULL iter returns 0.
++ */
++extern int sepol_range_trans_iter_create(sepol_handle_t *handle,
++					 const sepol_policydb_t *p,
++					 sepol_range_trans_iter_t **iter);
++
++extern void sepol_range_trans_iter_destroy(sepol_range_trans_iter_t *iter);
++
++extern size_t
++sepol_range_trans_iter_get_count(const sepol_range_trans_iter_t *iter);
++
++/*
++ * Exhaustion: on success, *_next() returns 0. *has_next is set to 1 when
++ * a range transition was produced (type/class values are 1-based), or 0
++ * when the iterator is exhausted (value outs may be zeroed). Returns
++ * non-zero on error.
++ */
++extern int sepol_range_trans_iter_next(sepol_handle_t *handle,
++				       sepol_range_trans_iter_t *iter,
++				       uint32_t *source_type,
++				       uint32_t *target_type,
++				       uint32_t *target_class, int *has_next);
++
++extern uint32_t
++sepol_range_trans_iter_get_low_sens(const sepol_range_trans_iter_t *iter);
++extern uint32_t
++sepol_range_trans_iter_get_high_sens(const sepol_range_trans_iter_t *iter);
++extern int
++sepol_range_trans_iter_get_low_cat(const sepol_range_trans_iter_t *iter,
++				   sepol_cat_set_iter_t **cat_iter);
++extern int
++sepol_range_trans_iter_get_high_cat(const sepol_range_trans_iter_t *iter,
++				    sepol_cat_set_iter_t **cat_iter);
++
++#ifdef __cplusplus
++}
++#endif
++
++#endif
+diff --git a/libsepol/include/sepol/role_rule.h b/libsepol/include/sepol/role_rule.h
+new file mode 100644
+index 00000000..034dca90
+--- /dev/null
++++ b/libsepol/include/sepol/role_rule.h
+@@ -0,0 +1,81 @@
++#ifndef _SEPOL_ROLE_RULE_H_
++#define _SEPOL_ROLE_RULE_H_
++
++#include <sepol/handle.h>
++#include <sepol/policydb.h>
++#include <stdint.h>
++#include <stddef.h>
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++/*
++ * Effectively kernel-format only, with one caveat. role_allow and
++ * role_tr are serialized only for POLICY_KERN, so a
++ * POLICY_BASE/POLICY_MOD policydb read back from a compiled module has
++ * empty lists -- role allow/transition rules live on per-decl lists
++ * instead -- and these iterators yield nothing. Expand/link to a kernel
++ * policydb before using them for analysis.
++ *
++ * The caveat is a policydb taken straight from the policy parser rather
++ * than from policydb_read(): checkpolicy's define_role_trans() appends
++ * to policydb->role_tr during parsing whatever the policy type, so such
++ * a policydb can already have role_transition entries here. (role_allow
++ * has no such path; define_role_allow() only builds decl rule lists.)
++ * Do not treat "POLICY_BASE/POLICY_MOD" as a guarantee of emptiness.
++ *
++ * get_count is an O(1) snapshot taken at *_create(); it is not refreshed
++ * if the policydb mutates. A NULL iter returns 0.
++ */
++
++typedef struct sepol_role_allow_iter sepol_role_allow_iter_t;
++
++extern int sepol_role_allow_iter_create(sepol_handle_t *handle,
++					const sepol_policydb_t *p,
++					sepol_role_allow_iter_t **iter);
++
++extern void sepol_role_allow_iter_destroy(sepol_role_allow_iter_t *iter);
++
++extern size_t
++sepol_role_allow_iter_get_count(const sepol_role_allow_iter_t *iter);
++
++/*
++ * Exhaustion: on success, *_next() returns 0. *has_next is set to 1 when
++ * a role-allow rule was produced (role values are 1-based), or 0 when
++ * the iterator is exhausted (value outs may be zeroed). Returns
++ * non-zero on error.
++ */
++extern int sepol_role_allow_iter_next(sepol_handle_t *handle,
++				      sepol_role_allow_iter_t *iter,
++				      uint32_t *role, uint32_t *new_role,
++				      int *has_next);
++
++typedef struct sepol_role_trans_iter sepol_role_trans_iter_t;
++
++extern int sepol_role_trans_iter_create(sepol_handle_t *handle,
++					const sepol_policydb_t *p,
++					sepol_role_trans_iter_t **iter);
++
++extern void sepol_role_trans_iter_destroy(sepol_role_trans_iter_t *iter);
++
++extern size_t
++sepol_role_trans_iter_get_count(const sepol_role_trans_iter_t *iter);
++
++/*
++ * Exhaustion: on success, *_next() returns 0. *has_next is set to 1 when
++ * a role-transition rule was produced (role/type/class values are
++ * 1-based), or 0 when the iterator is exhausted (value outs may be
++ * zeroed). Returns non-zero on error.
++ */
++extern int sepol_role_trans_iter_next(sepol_handle_t *handle,
++				      sepol_role_trans_iter_t *iter,
++				      uint32_t *role, uint32_t *type,
++				      uint32_t *tclass, uint32_t *new_role,
++				      int *has_next);
++
++#ifdef __cplusplus
++}
++#endif
++
++#endif
+diff --git a/libsepol/src/filename_trans.c b/libsepol/src/filename_trans.c
+new file mode 100644
+index 00000000..35ab63d2
+--- /dev/null
++++ b/libsepol/src/filename_trans.c
+@@ -0,0 +1,172 @@
++#include <sepol/filename_trans.h>
++
++#include <sepol/policydb/ebitmap.h>
++#include <sepol/policydb/hashtab.h>
++#include <sepol/policydb/policydb.h>
++#include <stddef.h>
++#include <stdlib.h>
++
++#include "debug.h"
++#include "iter_helpers.h"
++
++struct sepol_filename_trans_iter {
++	hashtab_iter_t ht_iter;
++	const filename_trans_key_t *cur_key;
++	const filename_trans_datum_t *cur_datum;
++	ebitmap_node_t *stype_node;
++	uint32_t stype_bit;
++	uint32_t stype_highbit;
++	size_t count;
++};
++
++/*
++ * Counted here rather than read from policydb_t::filename_trans_count so
++ * the snapshot is guaranteed to match what this iterator will actually
++ * yield: the iterator enumerates one item per set bit of each datum's
++ * stypes ebitmap, which is the same walk performed below. The policydb
++ * field is maintained separately, by the insert and read paths.
++ */
++static size_t filename_trans_count(hashtab_t table)
++{
++	size_t n = 0;
++	hashtab_iter_t ht;
++	hashtab_key_t hkey;
++	hashtab_datum_t hdatum;
++
++	if (!table)
++		return 0;
++
++	hashtab_iter_init(table, &ht);
++	for (;;) {
++		hashtab_iter_next(&ht, &hkey, &hdatum);
++		if (!hkey)
++			break;
++		for (const filename_trans_datum_t *d =
++			     (const filename_trans_datum_t *)hdatum;
++		     d; d = d->next) {
++			ebitmap_node_t *node;
++			uint32_t bit;
++			ebitmap_for_each_positive_bit(&d->stypes, node, bit)
++				n++;
++		}
++	}
++	return n;
++}
++
++static void init_ebitmap_walk(sepol_filename_trans_iter_t *iter,
++			      const ebitmap_t *e)
++{
++	iter->stype_bit = ebitmap_start(e, &iter->stype_node);
++	iter->stype_highbit = ebitmap_length(e);
++}
++
++static void advance(sepol_filename_trans_iter_t *iter)
++{
++	for (;;) {
++		if (iter->cur_datum &&
++		    ebitmap_find_next_set_bit(&iter->stype_node,
++					      &iter->stype_bit,
++					      iter->stype_highbit))
++			return;
++
++		if (iter->cur_datum && iter->cur_datum->next) {
++			iter->cur_datum = iter->cur_datum->next;
++			init_ebitmap_walk(iter, &iter->cur_datum->stypes);
++			continue;
++		}
++
++		hashtab_key_t hkey;
++		hashtab_datum_t hdatum;
++		hashtab_iter_next(&iter->ht_iter, &hkey, &hdatum);
++		if (!hkey) {
++			iter->cur_key = NULL;
++			iter->cur_datum = NULL;
++			return;
++		}
++
++		iter->cur_key = (const filename_trans_key_t *)hkey;
++		iter->cur_datum = (const filename_trans_datum_t *)hdatum;
++		init_ebitmap_walk(iter, &iter->cur_datum->stypes);
++	}
++}
++
++int sepol_filename_trans_iter_create(sepol_handle_t *handle,
++				     const sepol_policydb_t *p,
++				     sepol_filename_trans_iter_t **iter)
++{
++	if (!iter)
++		return STATUS_ERR;
++	if (!p) {
++		*iter = NULL;
++		return STATUS_ERR;
++	}
++
++	sepol_filename_trans_iter_t *tmp = malloc(sizeof(*tmp));
++	if (!tmp) {
++		ERR(handle, "out of memory");
++		*iter = NULL;
++		return STATUS_ERR;
++	}
++
++	hashtab_iter_init(p->p.filename_trans, &tmp->ht_iter);
++	tmp->cur_key = NULL;
++	tmp->cur_datum = NULL;
++	tmp->stype_node = NULL;
++	tmp->stype_bit = 0;
++	tmp->stype_highbit = 0;
++
++	tmp->count = filename_trans_count(p->p.filename_trans);
++
++	advance(tmp);
++
++	*iter = tmp;
++	return STATUS_SUCCESS;
++}
++
++void sepol_filename_trans_iter_destroy(sepol_filename_trans_iter_t *iter)
++{
++	free(iter);
++}
++
++size_t
++sepol_filename_trans_iter_get_count(const sepol_filename_trans_iter_t *iter)
++{
++	if (!iter)
++		return 0;
++	return iter->count;
++}
++
++int sepol_filename_trans_iter_next(sepol_handle_t *handle
++				   __attribute__((unused)),
++				   sepol_filename_trans_iter_t *iter,
++				   uint32_t *source_type, uint32_t *target_type,
++				   uint32_t *target_class,
++				   const char **filename,
++				   uint32_t *default_type, int *has_next)
++{
++	if (!iter || !source_type || !target_type || !target_class ||
++	    !filename || !default_type || !has_next)
++		return STATUS_ERR;
++
++	if (!iter->cur_key) {
++		*source_type = 0;
++		*target_type = 0;
++		*target_class = 0;
++		*filename = NULL;
++		*default_type = 0;
++		*has_next = 0;
++		return STATUS_SUCCESS;
++	}
++
++	*source_type = iter->stype_bit + 1;
++	*target_type = iter->cur_key->ttype;
++	*target_class = iter->cur_key->tclass;
++	*filename = iter->cur_key->name;
++	*default_type = iter->cur_datum->otype;
++	*has_next = 1;
++
++	iter->stype_bit = ebitmap_next(&iter->stype_node, iter->stype_bit);
++	advance(iter);
++
++	return STATUS_SUCCESS;
++}
+diff --git a/libsepol/src/permissive_iter.c b/libsepol/src/permissive_iter.c
+new file mode 100644
+index 00000000..0d3b0efe
+--- /dev/null
++++ b/libsepol/src/permissive_iter.c
+@@ -0,0 +1,85 @@
++#include <sepol/permissive.h>
++
++#include <sepol/policydb/ebitmap.h>
++#include <sepol/policydb/policydb.h>
++#include <stddef.h>
++#include <stdlib.h>
++
++#include "debug.h"
++#include "iter_helpers.h"
++
++struct sepol_permissive_iter {
++	const ebitmap_t *map;
++	ebitmap_node_t *node;
++	uint32_t bit;
++	uint32_t highbit;
++	size_t count;
++};
++
++int sepol_permissive_iter_create(sepol_handle_t *handle,
++				 const sepol_policydb_t *p,
++				 sepol_permissive_iter_t **iter)
++{
++	if (!iter)
++		return STATUS_ERR;
++	if (!p) {
++		*iter = NULL;
++		return STATUS_ERR;
++	}
++
++	sepol_permissive_iter_t *tmp = malloc(sizeof(*tmp));
++	if (!tmp) {
++		ERR(handle, "out of memory");
++		*iter = NULL;
++		return STATUS_ERR;
++	}
++
++	tmp->map = &p->p.permissive_map;
++	tmp->bit = ebitmap_start(tmp->map, &tmp->node);
++	tmp->highbit = ebitmap_length(tmp->map);
++
++	tmp->count = 0;
++	{
++		ebitmap_node_t *n;
++		uint32_t bit;
++		ebitmap_for_each_positive_bit(tmp->map, n, bit)
++			tmp->count++;
++	}
++
++	*iter = tmp;
++	return STATUS_SUCCESS;
++}
++
++void sepol_permissive_iter_destroy(sepol_permissive_iter_t *iter)
++{
++	free(iter);
++}
++
++size_t sepol_permissive_iter_get_count(const sepol_permissive_iter_t *iter)
++{
++	if (!iter)
++		return 0;
++	return iter->count;
++}
++
++int sepol_permissive_iter_next(sepol_handle_t *handle __attribute__((unused)),
++			       sepol_permissive_iter_t *iter,
++			       uint32_t *type_value, int *has_next)
++{
++	if (!iter || !type_value || !has_next)
++		return STATUS_ERR;
++
++	if (!ebitmap_find_next_set_bit(&iter->node, &iter->bit,
++				       iter->highbit)) {
++		*type_value = 0;
++		*has_next = 0;
++		return STATUS_SUCCESS;
++	}
++
++	*type_value = iter->bit;
++	*has_next = 1;
++
++	iter->bit = ebitmap_next(&iter->node, iter->bit);
++
++	return STATUS_SUCCESS;
++}
+diff --git a/libsepol/src/polcap_iter.c b/libsepol/src/polcap_iter.c
+new file mode 100644
+index 00000000..d880aa2c
+--- /dev/null
++++ b/libsepol/src/polcap_iter.c
+@@ -0,0 +1,87 @@
++#include <sepol/polcap.h>
++
++#include <sepol/policydb/ebitmap.h>
++#include <sepol/policydb/polcaps.h>
++#include <sepol/policydb/policydb.h>
++#include <stddef.h>
++#include <stdlib.h>
++
++#include "debug.h"
++#include "iter_helpers.h"
++
++struct sepol_polcap_iter {
++	const ebitmap_t *caps;
++	ebitmap_node_t *node;
++	uint32_t bit;
++	uint32_t highbit;
++	size_t count;
++};
++
++int sepol_polcap_iter_create(sepol_handle_t *handle, const sepol_policydb_t *p,
++			     sepol_polcap_iter_t **iter)
++{
++	if (!iter)
++		return STATUS_ERR;
++	if (!p) {
++		*iter = NULL;
++		return STATUS_ERR;
++	}
++
++	sepol_polcap_iter_t *tmp = malloc(sizeof(*tmp));
++	if (!tmp) {
++		ERR(handle, "out of memory");
++		*iter = NULL;
++		return STATUS_ERR;
++	}
++
++	tmp->caps = &p->p.policycaps;
++	tmp->bit = ebitmap_start(tmp->caps, &tmp->node);
++	tmp->highbit = ebitmap_length(tmp->caps);
++
++	tmp->count = 0;
++	{
++		ebitmap_node_t *n;
++		uint32_t bit;
++		ebitmap_for_each_positive_bit(tmp->caps, n, bit)
++			tmp->count++;
++	}
++
++	*iter = tmp;
++	return STATUS_SUCCESS;
++}
++
++void sepol_polcap_iter_destroy(sepol_polcap_iter_t *iter)
++{
++	free(iter);
++}
++
++size_t sepol_polcap_iter_get_count(const sepol_polcap_iter_t *iter)
++{
++	if (!iter)
++		return 0;
++	return iter->count;
++}
++
++int sepol_polcap_iter_next(sepol_handle_t *handle __attribute__((unused)),
++			   sepol_polcap_iter_t *iter, uint32_t *cap_num,
++			   const char **cap_name, int *has_next)
++{
++	if (!iter || !cap_num || !cap_name || !has_next)
++		return STATUS_ERR;
++
++	if (!ebitmap_find_next_set_bit(&iter->node, &iter->bit,
++				       iter->highbit)) {
++		*cap_num = 0;
++		*cap_name = NULL;
++		*has_next = 0;
++		return STATUS_SUCCESS;
++	}
++
++	*cap_num = iter->bit;
++	*cap_name = sepol_polcap_getname(iter->bit);
++	*has_next = 1;
++
++	iter->bit = ebitmap_next(&iter->node, iter->bit);
++
++	return STATUS_SUCCESS;
++}
+diff --git a/libsepol/src/range_trans.c b/libsepol/src/range_trans.c
+new file mode 100644
+index 00000000..4930df82
+--- /dev/null
++++ b/libsepol/src/range_trans.c
+@@ -0,0 +1,132 @@
++#include <sepol/range_trans.h>
++
++#include <sepol/policydb/hashtab.h>
++#include <sepol/policydb/mls_types.h>
++#include <sepol/policydb/policydb.h>
++#include <stddef.h>
++#include <stdlib.h>
++
++#include "cat_set_internal.h"
++#include "iter_helpers.h"
++#include "debug.h"
++
++struct sepol_range_trans_iter {
++	hashtab_iter_t ht_iter;
++	const range_trans_t *last_key;
++	const mls_range_t *last_range;
++	size_t count;
++};
++
++int sepol_range_trans_iter_create(sepol_handle_t *handle,
++				  const sepol_policydb_t *p,
++				  sepol_range_trans_iter_t **iter)
++{
++	if (!iter)
++		return STATUS_ERR;
++	if (!p) {
++		*iter = NULL;
++		return STATUS_ERR;
++	}
++
++	sepol_range_trans_iter_t *tmp = malloc(sizeof(*tmp));
++	if (!tmp) {
++		ERR(handle, "out of memory");
++		*iter = NULL;
++		return STATUS_ERR;
++	}
++
++	hashtab_iter_init(p->p.range_tr, &tmp->ht_iter);
++	tmp->last_key = NULL;
++	tmp->last_range = NULL;
++	tmp->count = p->p.range_tr ? p->p.range_tr->nel : 0;
++
++	*iter = tmp;
++	return STATUS_SUCCESS;
++}
++
++void sepol_range_trans_iter_destroy(sepol_range_trans_iter_t *iter)
++{
++	free(iter);
++}
++
++size_t sepol_range_trans_iter_get_count(const sepol_range_trans_iter_t *iter)
++{
++	if (!iter)
++		return 0;
++	return iter->count;
++}
++
++int sepol_range_trans_iter_next(sepol_handle_t *handle __attribute__((unused)),
++				sepol_range_trans_iter_t *iter,
++				uint32_t *source_type, uint32_t *target_type,
++				uint32_t *target_class, int *has_next)
++{
++	if (!iter || !source_type || !target_type || !target_class || !has_next)
++		return STATUS_ERR;
++
++	hashtab_key_t hkey;
++	hashtab_datum_t hdatum;
++
++	hashtab_iter_next(&iter->ht_iter, &hkey, &hdatum);
++	if (!hkey) {
++		*source_type = 0;
++		*target_type = 0;
++		*target_class = 0;
++		*has_next = 0;
++		iter->last_key = NULL;
++		iter->last_range = NULL;
++		return STATUS_SUCCESS;
++	}
++
++	iter->last_key = (const range_trans_t *)hkey;
++	iter->last_range = (const mls_range_t *)hdatum;
++
++	*source_type = iter->last_key->source_type;
++	*target_type = iter->last_key->target_type;
++	*target_class = iter->last_key->target_class;
++	*has_next = 1;
++
++	return STATUS_SUCCESS;
++}
++
++uint32_t
++sepol_range_trans_iter_get_low_sens(const sepol_range_trans_iter_t *iter)
++{
++	if (!iter || !iter->last_range)
++		return 0;
++	return iter->last_range->level[0].sens;
++}
++
++uint32_t
++sepol_range_trans_iter_get_high_sens(const sepol_range_trans_iter_t *iter)
++{
++	if (!iter || !iter->last_range)
++		return 0;
++	return iter->last_range->level[1].sens;
++}
++
++int sepol_range_trans_iter_get_low_cat(const sepol_range_trans_iter_t *iter,
++				       sepol_cat_set_iter_t **cat_iter)
++{
++	if (!cat_iter)
++		return STATUS_ERR;
++	if (!iter || !iter->last_range) {
++		*cat_iter = NULL;
++		return STATUS_SUCCESS;
++	}
++	return cat_set_iter_create_from_ebitmap(&iter->last_range->level[0].cat,
++						cat_iter);
++}
++
++int sepol_range_trans_iter_get_high_cat(const sepol_range_trans_iter_t *iter,
++					sepol_cat_set_iter_t **cat_iter)
++{
++	if (!cat_iter)
++		return STATUS_ERR;
++	if (!iter || !iter->last_range) {
++		*cat_iter = NULL;
++		return STATUS_SUCCESS;
++	}
++	return cat_set_iter_create_from_ebitmap(&iter->last_range->level[1].cat,
++						cat_iter);
++}
+diff --git a/libsepol/src/role_rule.c b/libsepol/src/role_rule.c
+new file mode 100644
+index 00000000..28d7db56
+--- /dev/null
++++ b/libsepol/src/role_rule.c
+@@ -0,0 +1,144 @@
++#include <sepol/role_rule.h>
++
++#include <sepol/policydb/policydb.h>
++#include <stddef.h>
++#include <stdlib.h>
++
++#include "debug.h"
++
++struct sepol_role_allow_iter {
++	const role_allow_t *cur;
++	size_t count;
++};
++
++int sepol_role_allow_iter_create(sepol_handle_t *handle,
++				 const sepol_policydb_t *p,
++				 sepol_role_allow_iter_t **iter)
++{
++	if (!iter)
++		return STATUS_ERR;
++	if (!p) {
++		*iter = NULL;
++		return STATUS_ERR;
++	}
++
++	sepol_role_allow_iter_t *tmp = malloc(sizeof(*tmp));
++	if (!tmp) {
++		ERR(handle, "out of memory");
++		*iter = NULL;
++		return STATUS_ERR;
++	}
++
++	tmp->cur = p->p.role_allow;
++	tmp->count = 0;
++	for (const role_allow_t *r = tmp->cur; r; r = r->next)
++		tmp->count++;
++
++	*iter = tmp;
++	return STATUS_SUCCESS;
++}
++
++void sepol_role_allow_iter_destroy(sepol_role_allow_iter_t *iter)
++{
++	free(iter);
++}
++
++size_t sepol_role_allow_iter_get_count(const sepol_role_allow_iter_t *iter)
++{
++	if (!iter)
++		return 0;
++	return iter->count;
++}
++
++int sepol_role_allow_iter_next(sepol_handle_t *handle __attribute__((unused)),
++			       sepol_role_allow_iter_t *iter, uint32_t *role,
++			       uint32_t *new_role, int *has_next)
++{
++	if (!iter || !role || !new_role || !has_next)
++		return STATUS_ERR;
++
++	if (!iter->cur) {
++		*role = 0;
++		*new_role = 0;
++		*has_next = 0;
++		return STATUS_SUCCESS;
++	}
++
++	*role = iter->cur->role;
++	*new_role = iter->cur->new_role;
++	*has_next = 1;
++	iter->cur = iter->cur->next;
++
++	return STATUS_SUCCESS;
++}
++
++struct sepol_role_trans_iter {
++	const role_trans_t *cur;
++	size_t count;
++};
++
++int sepol_role_trans_iter_create(sepol_handle_t *handle,
++				 const sepol_policydb_t *p,
++				 sepol_role_trans_iter_t **iter)
++{
++	if (!iter)
++		return STATUS_ERR;
++	if (!p) {
++		*iter = NULL;
++		return STATUS_ERR;
++	}
++
++	sepol_role_trans_iter_t *tmp = malloc(sizeof(*tmp));
++	if (!tmp) {
++		ERR(handle, "out of memory");
++		*iter = NULL;
++		return STATUS_ERR;
++	}
++
++	tmp->cur = p->p.role_tr;
++	tmp->count = 0;
++	for (const role_trans_t *r = tmp->cur; r; r = r->next)
++		tmp->count++;
++
++	*iter = tmp;
++	return STATUS_SUCCESS;
++}
++
++void sepol_role_trans_iter_destroy(sepol_role_trans_iter_t *iter)
++{
++	free(iter);
++}
++
++size_t sepol_role_trans_iter_get_count(const sepol_role_trans_iter_t *iter)
++{
++	if (!iter)
++		return 0;
++	return iter->count;
++}
++
++int sepol_role_trans_iter_next(sepol_handle_t *handle __attribute__((unused)),
++			       sepol_role_trans_iter_t *iter, uint32_t *role,
++			       uint32_t *type, uint32_t *tclass,
++			       uint32_t *new_role, int *has_next)
++{
++	if (!iter || !role || !type || !tclass || !new_role || !has_next)
++		return STATUS_ERR;
++
++	if (!iter->cur) {
++		*role = 0;
++		*type = 0;
++		*tclass = 0;
++		*new_role = 0;
++		*has_next = 0;
++		return STATUS_SUCCESS;
++	}
++
++	*role = iter->cur->role;
++	*type = iter->cur->type;
++	*tclass = iter->cur->tclass;
++	*new_role = iter->cur->new_role;
++	*has_next = 1;
++	iter->cur = iter->cur->next;
++
++	return STATUS_SUCCESS;
++}
 -- 
 2.56.1
 
