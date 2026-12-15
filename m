@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797365420;
-	b=GfN6CIRwBzxYcWl4SD0a6mST+jzYzkWgIKw9dkdpSKo9WpG7Dfd8ykL83ZK/XG5EfVyK
-	 P2DCuVnuMk3HiBNUCMATKWeYTPiFDxHffR4qqTkjTBB90+p+VgDarH7oC2wOUPZ/bjCl+
-	 5xsusvm6fJV/pfUewHG0lVBw9lNnCD+oLNe3e8JEJ1+8KRChsg/lXhmhjg7s3dwqL+rBN
-	 grXNewS/57Nq+71N7Pa86fQZ7YP3c0mhHG1rics1obSqxcQaR++YXxI1Jb8mRl3IwoUM5
-	 cASIRb5UJLAWQV2Evxwb7GSA/TxR2Fwp7Di3e2vhIdsVFmgqwsNYXyaAthaAMFZqg8g==
+	t=1797365421;
+	b=qvkaQmE8NhLtH8zvV/52lUJtDVsL1wQOWdgpEjeYBj+2y1DO+b5Gv/yF4Q12TbfLVlQ6
+	 5FNwaBoZE8AXxHZVulwNf6+sdJjL48b1PaxGZZCWFT4pcI1puJsoLdzlSLV0XxjTsfLfy
+	 QPOE8/CleLS234Prl/phlHTxf4JobA9M+vhfk1Hd6hhXUlBEnsNHZ69NtMVekBR23/9fs
+	 BnE0v13fBGZhKtdbgjQSNgmW7gvEX8ErLsdOSsFNclRRgXgejlQeFNCxgXUBErqz644F0
+	 //LCZejEkK/tc6vsknjsq6LyZ+1+zlsr/3c8hSN2pefqoOW71sF2/Dt8CwfKuwIopBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797365420;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797365421;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=azS8yB/uoir5tXtOiy7B3x5y+bmGUCOez/ZNh90j/0c=;
-	b=n1UIdgrPvS2+QJlIz8wRi6ITRC+sHzorza6T5JYbneq/os2MIFffD+hT7ic98BldqhW7
-	 HCPSybhaNbwTsiLCoGU3j3JwGbBY0aVNuLHfm+vcm22HbEKLj8b1Gg/L3qQN+0BvetGac
-	 1tABImLac7nGXKCpqprMiNHwZ8dR9ADGIqm/FS9KnUNhKDOjAgszEDllgps2xYIz4C0G+
-	 E8rYhjbrXfxRitfQqGgO1spBNwHJ+D3bJi76De7EiTs9haim3pVUv2QUn2CR7M4dd3kKm
-	 vohbTz1ijWMKWcFk6FVIkpoR0XXABqRZxcqSQwpBUS+kJOrzg6S3Vnw3NvbKD8AFGeA==
+	bh=5zrPdSTdNpCdw51m/XkE1oEdw/m0B5HKa1qSj2MVJvo=;
+	b=CXPrFV0Bsu7ISAH3IeppkHYsBngeT8Dj4VviEdboFiDvPiae0rB5YMSd8ic5qPtmxByh
+	 SQnXapGK9+eDSjsQYsPrSS9JDZtHbRRg7Q45a5vN7EerlFAN8KvMP9APNDH29u+Ch21SA
+	 4pEXLZR9jYhIWxn4SdcMK9ib/BEm2VI1z4nEt4koLqCOcFAyszOSP2JmVpD2KHRpcgFLd
+	 3jBltynp6yjFSarNBi+Djw458+FdlYsj6LwClgejKE9ddnxEZKyp7P61oPeuINV55C6pQ
+	 oIoXfzoKZzIfwhqKS4CGSI0Raag+qpwZxLbsgGh6pc21re/SgY/AsnhtcxcCAk6haLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YVesdOzD;
-	arc=none smtp.remote-ip=209.85.219.42
-Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yh61U7po;
+	arc=none smtp.remote-ip=209.85.160.169
+Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 264ED606A31D
-	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 20:10:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 264ED606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B367B606A31F
+	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 20:10:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B367B606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YVesdOzD
-Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-91e7fc8265aso11377916d6.0
-        for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 12:10:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yh61U7po
+Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-5361e313e63so10853331cf.3
+        for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 12:10:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797365419; x=1797970219; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797365420; x=1797970220; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=azS8yB/uoir5tXtOiy7B3x5y+bmGUCOez/ZNh90j/0c=;
-        b=YVesdOzDeqXATZ2kCpPzbx1uQvzM8uGf6w3rcR6Q5ToMmi+NdPHPUmr6RwOcbWzwll
-         IWt1RN8hJeioJySxntPJzc9xrDPSNSMsS4RHDhQw6ozlQcdrQIHU2sGdxClTgOW+q6CZ
-         Z8JIjoFIAqYhvCJ9eTSHaznjjCpPOemuYZRwSmukojAT0SrvgV5GlYI44LIgdpm6TLVN
-         YiGTaHwbNxaBFXcq2Zue9pvHlzx25n8nN3jjlejjlZri6PLc8+rW3QikLlyqzZPW7c5G
-         Rn+rvRlRqueNFZih6pNu5r4bE+PLuYCnXe2NhT0CzZKcrPg6WLGmw3xqk+LGPAtm+z8g
-         VhvA==
+        bh=5zrPdSTdNpCdw51m/XkE1oEdw/m0B5HKa1qSj2MVJvo=;
+        b=yh61U7po5M9VRM100RK7WwnrfDPMKbdNBh5BVSrwgA8oJc7BL8XwT6QATirMlrhyao
+         Z5npf6muou9gPFDpBH144yOhUixPkjCkIHMaAP0AwC7b1tVdjDMUQ8XB7t9RMU8ytOBw
+         sujfTflyeLV4ikd56UI8sllx2Bw2ZrL5D3ms3/Lfed/DzKun2KJ90Og2HukpwSWQrpGi
+         2GkN+qeG83t/IX+VSoWcgLlSaN5mlAPBBQlAIJJg0BeHPqU9jP987od6MOCtYNjvSKWd
+         waLDrdc/hatoWudvQYlOQ7U6J6gJ5FtGtfoTRkLYJdzGsjGu9le7FM6uvbztB5qgSDCo
+         T61g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797365419; x=1797970219;
+        d=1e100.net; s=20260707; t=1797365420; x=1797970220;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=azS8yB/uoir5tXtOiy7B3x5y+bmGUCOez/ZNh90j/0c=;
-        b=B+2ndVAV+bpjwS780n3BWxdf/UK3zUccl3cK/dvmwVfMSbavUCfYbbmLdWLFHQsLdj
-         qnh9Qhmv7IedE2lQ1BXQ3wq+Hr6zK/qvlIwooFRagAQ/0efm3Bq8V4inY5WXh6qI5JdK
-         7r4qvuxJRvS9voN9uOVeVsAlAATwWzKMoVe2mahBv/C0z7haGqK7D6BrBzTrYs2RI4A4
-         LWO2JiiiSAuUfWXJacJJsoskwNu1lDdBABXpB1ikF0JrCNvwF3L6nlseMCTAC1nCrCgF
-         yPxvtrV5H51ac7pTDtR22Xbzl3TYiJlpt8nt1rzs6kEcL5P8oqYP3Imc3vHaa/rEqErE
-         KlKw==
-X-Gm-Message-State: AB4q+uHCJ5Q3Un1Ww2ObgLLLgnVDKbPtrKxeWWTWwCUx5EiwftyEJYAh
-	o3ErbAw7w63VknMVWct1mwMfha6vcX1FPuGZx8nFqx+XQ5Q9Ou7iZLyQxiVN8E7s
-X-Gm-Gg: AZFdTZey5f3lxztEAg6V9SdqV00I1PBCr6kiHrRrFMiqP2VSlgHbqqcxRNXghawE4jf
-	DJpIrDUwXFbN3N4uKt0p0eeynI5B9ez6wU7eMA4kb4M5l9tyzBFGfP+/n2b20ZBBsUkyCcWj9g5
-	BwKDa+Dm1nss21Kg1pyMThdgbLPPFoEexft/+ilm/GelvjnCYJ03JSGYbQir+coSqFKbvurLwbr
-	OXk7iiTA+abh0eZW733jRxJlr3EWCRdwFbuPotKZn+YfwWpvv6RD6wG0S/jdbM/N3VHvh6VJnTz
-	y+kKX72Ric32EaX7TrqreOvgce00lWixUquxE7l7sR15zNumBCWqg+z8DUgWQYO4nAGKI/9Xob9
-	o7k4+bzKN8wx/xuzrUHPtspwXQ1F61MEk0SJXQnkpCAu05omsw+Nl5ndB8np/RyQaweQnYc8SBL
-	rwpOD9+4U6vkCYjBkvVWiDvGCJEP3f3vrpCeb51pY/tdFefPab0PUCwXItOtY0HGRE5wz2tH1Dx
-	TX7ja6eHWRN0qG9wWqU6CMiL03jhaBZKVk5Nf+XtBMBZ+56hpfTu9cKrOmjtvmZNNMIntYjDuMF
-	JMWUX47w/GkFX1f2aBakxY7ayD7PvMWJxEtRCOpGxlFTXJ+MR3FtpN/cC/MiD5/OHGwqRTW9n3R
-	fne1P9yMtcEQKpEcYK0q0Pg1ftvq+zIsCCZ+iZH6ZfJsemklTARJst76T5srltwL4MiZG3EjaP5
-	qI6qH5pCwDSI9qCQ3m7SYbjm5y2ahEQbr1br1mXeHcOrHO9OA7+NJXH9rg5pd2JobUIXgL
-X-Received: by 2002:a05:620a:a803:b0:949:7acd:3c37 with SMTP id af79cd13be357-94d47443b94mr43681185a.66.1797365419018;
+        bh=5zrPdSTdNpCdw51m/XkE1oEdw/m0B5HKa1qSj2MVJvo=;
+        b=HFjjkXeK7VPpNV3GlS4uO1wtqUPvqi4WiTBTUwvThrftuVNvo7v6903Qp3XIR3j7Km
+         ZxroWR0x7/NqgoYJpVNkjUoj6mENmWuI1hz3nzmgMa7J9BvAZR1lEUf7TFAuhZSKS0tm
+         oURQXzPkcGc1BjzkLbe9i+u9BoxdP/BbBxT/+uAhNXkbvog9B0GuXn9d4ckJeS+eLfjK
+         wqlGw4mJ8oigwg6bniUsbOfvVZkij/I1ec3+0sTzSEVytiz8He8JKLS1zpVyDUC3IBx9
+         HTbJC2XUJeQOSFib8wiy8AyjcFap/p+TEV19hxsxGVcKH7mIe84b8oOEpa4UM4DTa24r
+         0B+Q==
+X-Gm-Message-State: AB4q+uGoOm58wtEyH4QwsbQPZYHYvvDZXn4r6IeNm6r2e981ehzDHhFm
+	5RA3FqIMTLHX4HkW0X9CzZuNo8fW4OMt5ODFU/U6gklsV348ITSDEYW+Pl25Pygu
+X-Gm-Gg: AZFdTZem50i2NhVMn25FxVREoF1nce+CtcST54f+APKCcaAZPv2dkSLfo461Mb0js26
+	TRUfV9VJ0N3dcjZwbkyzocROPJnlxQ4VQQUIRzt+gy7mUcQ/oK6vwsmGNZFzldYzbBJIcDhgqta
+	xxxNvtHqwylwK3GQNx/G1Z9fw8fh3bQisJT+0LGs7+UBV194neq/NsUK43N9Dbe2OAqvZ3kwsfP
+	sqyxHpzaVblLIw/dk5cOeIXtRcUBhSdMrVfiOn60PLmwY7GBj54/dXqqtyfey4vn2HrdscUfIvO
+	ISs0+uAKvGqQWbnWcBUpcQ5U2GDouz+ocDgtxltDXcrtK64O6MuxmYBO0Dbm7Cgkp5hYfnVbaSr
+	BQlFjcELApnkjXStrAJf/fyc1AIEfHrSvSemGoRyBQ5Hs8TDvyf2kulQsxSDFLVLd/PUG0lf1H3
+	ik6TSVp6kgez3smHIQcLpHDLneCq3pB7w+G53ieg+S0O9QM8rVFV53UEfnhAC+Pqv3Pyc6Ma/Fv
+	tsceIjDIjFZNMS2hAIyWy5iFZwj7XiIlLe7Nmx49BkkmEb3jM2+YR/a6Q1BzylP0WjOstu83Vi1
+	ZYT1LOP8VOnq3ZxkSiQddMI95097GesawpaA9/FntRPiSJsbq3zY1bC5nUvMBEvL5pQAHR9FhiO
+	1VYB9wY/DzVzmTtHEJ8YXdRXTa3cnGeNOYnufNP3lnHGPJMtdhHM1Ro2iECIDgaRCpB8Lua//gl
+	UfUTOz1tRyPr9PAS76BbaXRTA8CvpNZ+XT389xftMUV5XAQbZGZzXMQ0k3JW1X0U3Cl7of
+X-Received: by 2002:a05:620a:1713:b0:94c:8fef:6d5b with SMTP id af79cd13be357-94d48a87f22mr48756685a.36.1797365419624;
         Tue, 15 Dec 2026 12:10:19 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3f26c51csm23112685a.36.2026.12.15.12.10.18
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3f26c51csm23112685a.36.2026.12.15.12.10.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 12:10:18 -0800 (PST)
+        Tue, 15 Dec 2026 12:10:19 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH v3 39/42] libsepol: do not sort portcon and ibpkeycon when writing policy.conf
-Date: Tue, 15 Dec 2026 15:09:34 -0500
-Message-ID: <20261215200938.397364-39-stephen.smalley.work@gmail.com>
+Subject: [PATCH v3 40/42] libselinux: let a later entry override a matching <<none>> regex
+Date: Tue, 15 Dec 2026 15:09:35 -0500
+Message-ID: <20261215200938.397364-40-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215200938.397364-1-stephen.smalley.work@gmail.com>
 References: <20261215200938.397364-1-stephen.smalley.work@gmail.com>
@@ -104,529 +104,271 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The port and ibpkey contexts of a policy are searched in order and the
-first entry covering the port or pkey is used, by the kernel as well as
-by sepol_port_sid() and sepol_ibpkey_sid(). checkpolicy therefore keeps
-portcon and ibpkeycon statements in the order they are written, and it
-accepts overlapping ranges unless an entry is covered completely by a
-single earlier one.
+The last matching file-context entry wins, and lookup_check_node()
+keeps that rule across the spec tree: it walks from the deepest node up
+to the root, keeps a regex match from a child node, and lets a later
+(inputno, lineno) entry of a parent node replace it. A matching
+<<none>> regex entry instead fails the lookup with ENOENT at once, so
+the parent nodes are never searched. With
 
-sepol_kernel_policydb_to_conf() passes the policy to sort_ocontexts()
-before it writes these statements, which orders both lists by the size
-of the range. For a policy built from
+    /mnt/[^/]*/.*   <<none>>                              (file_contexts)
+    /mnt(/.*)?      system_u:object_r:samba_share_t:s0    (file_contexts.local)
 
-    portcon tcp 8000-8999 u:r:wide_port_t
-    portcon tcp 8990-9010 u:r:narrow_port_t
+the first entry is stored in the "mnt" node and the second in the root
+node, and selabel_lookup() of /mnt/share/report.txt fails with ENOENT
+instead of returning samba_share_t. restorecon and setfiles then leave
+the file alone. 3.7 and earlier return samba_share_t.
 
-"checkpolicy -b -F" writes the 8990-9010 statement first, and compiling
-its output gives, without any diagnostic, a policy in which the ports
-8990-8999 are narrow_port_t instead of wide_port_t. The lists are sorted
-in place, so the policydb handed to the function changes the same way.
+For a single lookup, keep a <<none>> regex match as the match so far
+like any other, and fail with ENOENT only if it is still the last
+matching entry after the walk. Partial lookups, the lookups that
+collect all matches, and literal entries are unchanged.
 
-Give sort_ocontexts() a parameter to leave these two lists in the order
-of the policy and set it when writing a policy.conf. The other users
-keep sorting them: secilc orders the statements written by the CIL
-writer itself, and "checkpolicy -S" asks for the order of secilc.
+Add test_none_precedence to "make -C libselinux test". It checks text
+and compiled file contexts, entries in one file and in .local, three
+nested nodes, and selabel_lookup() as well as
+selabel_lookup_best_match().
 
-This does not help "checkpolicy -b -C": CIL has no way to express the
-order of these statements, and secilc sorts them by the size of the
-range. Compiling its output for the policy above still makes the ports
-8990-8999 narrow_port_t, without a diagnostic.
-
-In the order of the policy an entry may be covered completely by an
-earlier one: sepol_port_modify() and sepol_ibpkey_modify() put the local
-entries of libsemanage in front of the ones of the policy. Such an entry
-never matches and checkpolicy rejects it as duplicate or hidden, so do
-not write it. Until now a narrower one was written in front of the local
-entry covering it and took over its ports, and an exact duplicate made
-the output fail to compile ("duplicate portcon entry").
-
-Add a regression test that compiles the written policy.conf again and
-compares the first matching entries, for overlapping ranges and for
-local entries added with sepol_port_modify() and sepol_ibpkey_modify().
-
-Reference: ANT-2026-QS23Q1EN
-Fixes: 0a08fd1e6979 ("libsepol: Add ability to convert binary policy to policy.conf file")
+Reference: ANT-2026-Y6FX2W9V
+Fixes: 92306daf5219 ("libselinux: rework selabel_file(5) database")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsepol/src/kernel_to_cil.c                  |   2 +-
- libsepol/src/kernel_to_common.c               |  26 ++-
- libsepol/src/kernel_to_common.h               |   2 +-
- libsepol/src/kernel_to_conf.c                 |  44 +++-
- libsepol/src/policydb.c                       |   2 +-
- libsepol/tests/libsepol-tests.c               |   2 +
- .../test-kernel-to-conf/ocontext-order.conf   |  32 +++
- libsepol/tests/test-kernel-to-conf.c          | 214 ++++++++++++++++++
- libsepol/tests/test-kernel-to-conf.h          |  10 +
- 9 files changed, 322 insertions(+), 12 deletions(-)
- create mode 100644 libsepol/tests/policies/test-kernel-to-conf/ocontext-order.conf
- create mode 100644 libsepol/tests/test-kernel-to-conf.c
- create mode 100644 libsepol/tests/test-kernel-to-conf.h
+ libselinux/src/label_file.c             |  17 ++-
+ libselinux/tests/.gitignore             |   1 +
+ libselinux/tests/Makefile               |   7 +-
+ libselinux/tests/test_none_precedence.c | 142 ++++++++++++++++++++++++
+ 4 files changed, 164 insertions(+), 3 deletions(-)
+ create mode 100644 libselinux/tests/test_none_precedence.c
 
-diff --git a/libsepol/src/kernel_to_cil.c b/libsepol/src/kernel_to_cil.c
-index 81e266f5c5a3..0e4db64c6b8e 100644
---- a/libsepol/src/kernel_to_cil.c
-+++ b/libsepol/src/kernel_to_cil.c
-@@ -3667,7 +3667,7 @@ int sepol_kernel_policydb_to_cil(FILE *out, struct policydb *pdb)
- 	strs_write_each(non_mls_constraints, out);
- 	strs_write_each(non_mls_validatetrans, out);
+diff --git a/libselinux/src/label_file.c b/libselinux/src/label_file.c
+index ab4926891f37..066e04c3b244 100644
+--- a/libselinux/src/label_file.c
++++ b/libselinux/src/label_file.c
+@@ -2395,7 +2395,13 @@ static struct lookup_result *lookup_check_node(struct spec_node *node,
+ 					if (partial)
+ 						continue;
  
--	rc = sort_ocontexts(pdb);
-+	rc = sort_ocontexts(pdb, 0);
- 	if (rc != 0) {
- 		goto exit;
+-					goto fail;
++					/*
++					 * A single lookup keeps it as the
++					 * match so far: a later entry in a
++					 * parent node still overrides it.
++					 */
++					if (find_all)
++						goto fail;
+ 				}
+ 
+ 				if (child_regex_match) {
+@@ -2444,8 +2450,15 @@ parent_node:
+ 		continue;
  	}
-diff --git a/libsepol/src/kernel_to_common.c b/libsepol/src/kernel_to_common.c
-index 3edcabcfa802..f666b488e63c 100644
---- a/libsepol/src/kernel_to_common.c
-+++ b/libsepol/src/kernel_to_common.c
-@@ -702,7 +702,12 @@ static int sort_ocontext_data(struct ocontext **ocons,
- 	return 0;
- }
  
--int sort_ocontexts(struct policydb *pdb)
-+/*
-+ * Port and ibpkey contexts are searched for the first entry covering a value,
-+ * so sorting them changes the meaning of overlapping ranges. They are left in
-+ * the order of the policy if keep_range_order is set.
-+ */
-+int sort_ocontexts(struct policydb *pdb, int keep_range_order)
- {
- 	int rc = 0;
- 
-@@ -712,9 +717,12 @@ int sort_ocontexts(struct policydb *pdb)
- 			goto exit;
- 		}
- 
--		rc = sort_ocontext_data(&pdb->ocontexts[2], portcon_data_cmp);
--		if (rc != 0) {
--			goto exit;
-+		if (!keep_range_order) {
-+			rc = sort_ocontext_data(&pdb->ocontexts[2],
-+						portcon_data_cmp);
-+			if (rc != 0) {
-+				goto exit;
-+			}
- 		}
- 
- 		rc = sort_ocontext_data(&pdb->ocontexts[3], netif_data_cmp);
-@@ -732,10 +740,12 @@ int sort_ocontexts(struct policydb *pdb)
- 			goto exit;
- 		}
- 
--		rc = sort_ocontext_data(&pdb->ocontexts[OCON_IBPKEY],
--					ibpkey_data_cmp);
--		if (rc != 0) {
--			goto exit;
-+		if (!keep_range_order) {
-+			rc = sort_ocontext_data(&pdb->ocontexts[OCON_IBPKEY],
-+						ibpkey_data_cmp);
-+			if (rc != 0) {
-+				goto exit;
-+			}
- 		}
- 
- 		rc = sort_ocontext_data(&pdb->ocontexts[OCON_IBENDPORT],
-diff --git a/libsepol/src/kernel_to_common.h b/libsepol/src/kernel_to_common.h
-index f319ea505de5..6c17ca234225 100644
---- a/libsepol/src/kernel_to_common.h
-+++ b/libsepol/src/kernel_to_common.h
-@@ -90,6 +90,6 @@ int strs_stack_empty(const struct strs *stack);
- 
- struct strs *isids_to_strs(const char *const *sid_to_str, unsigned num_sids,
- 			   struct ocontext *isids);
--int sort_ocontexts(struct policydb *pdb);
-+int sort_ocontexts(struct policydb *pdb, int keep_range_order);
- 
- int check_for_supported_policy(struct policydb *pdb);
-diff --git a/libsepol/src/kernel_to_conf.c b/libsepol/src/kernel_to_conf.c
-index 6c6e56036577..9a0d06368f15 100644
---- a/libsepol/src/kernel_to_conf.c
-+++ b/libsepol/src/kernel_to_conf.c
-@@ -2860,6 +2860,7 @@ exit:
- static int write_selinux_port_rules_to_conf(FILE *out, struct policydb *pdb)
- {
- 	struct ocontext *portcon;
-+	struct ocontext *prev;
- 	const char *protocol;
- 	uint16_t low;
- 	uint16_t high;
-@@ -2891,6 +2892,23 @@ static int write_selinux_port_rules_to_conf(FILE *out, struct policydb *pdb)
- 
- 		low = portcon->u.port.low_port;
- 		high = portcon->u.port.high_port;
-+
-+		/*
-+		 * An entry covered by an earlier one can never match and
-+		 * would be rejected by checkpolicy.
-+		 */
-+		for (prev = pdb->ocontexts[2]; prev != portcon;
-+		     prev = prev->next) {
-+			if (prev->u.port.protocol == portcon->u.port.protocol &&
-+			    prev->u.port.low_port <= low &&
-+			    prev->u.port.high_port >= high) {
-+				break;
-+			}
-+		}
-+		if (prev != portcon) {
-+			continue;
+-	if (child_regex_match)
++	if (child_regex_match) {
++		/* <<none>> is the last matching entry */
++		if (strcmp(child_regex_match->lr->ctx_raw, "<<none>>") == 0) {
++			errno = ENOENT;
++			goto fail;
 +		}
 +
- 		if (low == high) {
- 			rc = snprintf(low_high_str, 44, "%u", low);
- 		} else {
-@@ -3044,6 +3062,7 @@ exit:
- static int write_selinux_ibpkey_rules_to_conf(FILE *out, struct policydb *pdb)
- {
- 	struct ocontext *ibpkeycon;
-+	struct ocontext *prev;
- 	char subnet_prefix_str[INET6_ADDRSTRLEN];
- 	struct in6_addr subnet_prefix = IN6ADDR_ANY_INIT;
- 	uint16_t low;
-@@ -3067,6 +3086,24 @@ static int write_selinux_ibpkey_rules_to_conf(FILE *out, struct policydb *pdb)
+ 		return child_regex_match;
++	}
  
- 		low = ibpkeycon->u.ibpkey.low_pkey;
- 		high = ibpkeycon->u.ibpkey.high_pkey;
+ 	if (!result)
+ 		errno = ENOENT;
+diff --git a/libselinux/tests/.gitignore b/libselinux/tests/.gitignore
+index 459d9564f2bc..043ba9ad2476 100644
+--- a/libselinux/tests/.gitignore
++++ b/libselinux/tests/.gitignore
+@@ -30,3 +30,4 @@ test-restorecon-digest
+ /test-restorecon-customizable
+ /test-customizable-load
+ /test-seuser-group-lookup
++/test-none-precedence
+diff --git a/libselinux/tests/Makefile b/libselinux/tests/Makefile
+index 52b91c4df14d..3428e3e6b9bd 100644
+--- a/libselinux/tests/Makefile
++++ b/libselinux/tests/Makefile
+@@ -26,7 +26,7 @@ test: test-context-level
+ test-context-level: test_context_level.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=getcon,--wrap=security_check_context,--wrap=context_new,--wrap=context_range_set,--wrap=context_to_str $(PCRE_LDLIBS) -ldl -pthread
+ 
+-test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-restorecon-exclude test-restorecon-xdev test-label-init-oom test-label-merge test-substitution-hash test-substitution-restorecon test-readable-fallback test-digest-inputs test-load-policy-version test-auxiliary-duplicates test-android-specfiles test-regex-tls test-policy-root-boundary test-match-limit test-avc-lock-failure test-descendant-oom test-regex-context-lifetime test-avc-stale-locks test-check-access-unknown test-regex-context-exit test-precompiled-regex-anchoring test-class-lookup-failure test-restorecon-customizable test-seuser-group-lookup
++test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-restorecon-exclude test-restorecon-xdev test-label-init-oom test-label-merge test-substitution-hash test-substitution-restorecon test-readable-fallback test-digest-inputs test-load-policy-version test-auxiliary-duplicates test-android-specfiles test-regex-tls test-policy-root-boundary test-match-limit test-avc-lock-failure test-descendant-oom test-regex-context-lifetime test-avc-stale-locks test-check-access-unknown test-regex-context-exit test-precompiled-regex-anchoring test-class-lookup-failure test-restorecon-customizable test-seuser-group-lookup test-none-precedence
+ 	./test-restorecon-digest
+ 	./test-restorecon-errors
+ 	./test-restorecon-errno
+@@ -60,6 +60,7 @@ test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-r
+ 	./test-restorecon-customizable
+ 	./test-customizable-load
+ 	./test-seuser-group-lookup
++	./test-none-precedence ../utils/sefcontext_compile
+ 
+ clean:
+ 	rm -f test-context-level
+@@ -83,6 +84,7 @@ clean:
+ 	rm -f test-restorecon-customizable
+ 	rm -f test-customizable-load
+ 	rm -f test-seuser-group-lookup
++	rm -f test-none-precedence
+ 
+ test-restorecon-exclude: test_restorecon_exclude.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(EXCLUDE_WRAPS)) $(PCRE_LDLIBS) -ldl -pthread
+@@ -169,3 +171,6 @@ test-customizable-load: test_customizable_load.c ../src/libselinux.a
+ 
+ test-seuser-group-lookup: test_seuser_group_lookup.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=is_selinux_mls_enabled,--wrap=getpwnam_r,--wrap=getgrnam_r,--wrap=getgrouplist,--wrap=malloc,--wrap=calloc $(PCRE_LDLIBS) -ldl -pthread
 +
-+		/*
-+		 * An entry covered by an earlier one can never match and
-+		 * would be rejected by checkpolicy.
-+		 */
-+		for (prev = pdb->ocontexts[OCON_IBPKEY]; prev != ibpkeycon;
-+		     prev = prev->next) {
-+			if (prev->u.ibpkey.subnet_prefix ==
-+				    ibpkeycon->u.ibpkey.subnet_prefix &&
-+			    prev->u.ibpkey.low_pkey <= low &&
-+			    prev->u.ibpkey.high_pkey >= high) {
-+				break;
-+			}
-+		}
-+		if (prev != ibpkeycon) {
-+			continue;
-+		}
-+
- 		if (low == high) {
- 			rc = snprintf(low_high_str, 44, "%u", low);
- 		} else {
-@@ -3499,7 +3536,12 @@ int sepol_kernel_policydb_to_conf(FILE *out, struct policydb *pdb)
- 	strs_write_each(non_mls_constraints, out);
- 	strs_write_each(non_mls_validatetrans, out);
- 
--	rc = sort_ocontexts(pdb);
-+	/*
-+	 * The first matching portcon or ibpkeycon statement is used and
-+	 * checkpolicy keeps them in the order they are written, so unlike the
-+	 * other ocontexts these must not be sorted.
-+	 */
-+	rc = sort_ocontexts(pdb, 1);
- 	if (rc != 0) {
- 		goto exit;
- 	}
-diff --git a/libsepol/src/policydb.c b/libsepol/src/policydb.c
-index 5d6f3283f950..46328ae06dff 100644
---- a/libsepol/src/policydb.c
-+++ b/libsepol/src/policydb.c
-@@ -4221,5 +4221,5 @@ int policydb_set_target_platform(policydb_t *p, int platform)
- 
- int policydb_sort_ocontexts(policydb_t *p)
- {
--	return sort_ocontexts(p);
-+	return sort_ocontexts(p, 0);
- }
-diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
-index 6a8c2904ac90..eaaa00ad2a53 100644
---- a/libsepol/tests/libsepol-tests.c
-+++ b/libsepol/tests/libsepol-tests.c
-@@ -29,6 +29,7 @@
- #include "test-neverallow.h"
- #include "test-kernel-to-cil.h"
- #include "test-module-to-cil.h"
-+#include "test-kernel-to-conf.h"
- #include "test-ocontext.h"
- #include "test-cil-blockabstract.h"
- #include "test-cil.h"
-@@ -86,6 +87,7 @@ static bool do_tests(int interactive, int verbose)
- 	DECLARE_SUITE(neverallow);
- 	DECLARE_SUITE(kernel_to_cil);
- 	DECLARE_SUITE(module_to_cil);
-+	DECLARE_SUITE(kernel_to_conf);
- 	DECLARE_SUITE(ocontext);
- 	DECLARE_SUITE(cil_blockabstract);
- 	DECLARE_SUITE(cil);
-diff --git a/libsepol/tests/policies/test-kernel-to-conf/ocontext-order.conf b/libsepol/tests/policies/test-kernel-to-conf/ocontext-order.conf
++test-none-precedence: test_none_precedence.c ../src/libselinux.a
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(PCRE_LDLIBS) -ldl -pthread
+diff --git a/libselinux/tests/test_none_precedence.c b/libselinux/tests/test_none_precedence.c
 new file mode 100644
-index 000000000000..18a4eeaaa3fe
+index 000000000000..d076d2ff9010
 --- /dev/null
-+++ b/libsepol/tests/policies/test-kernel-to-conf/ocontext-order.conf
-@@ -0,0 +1,32 @@
-+class process
-+
-+sid kernel
-+
-+class process { transition }
-+
-+ifdef(`enable_mls',`
-+sensitivity s0;
-+dominance { s0 }
-+category c0;
-+level s0:c0;
-+
-+mlsconstrain process { transition } ( h1 dom h2 );
-+')
-+
-+type sys_isid;
-+type wide_t;
-+type narrow_t;
-+type local_t;
-+allow sys_isid self : process transition;
-+role sys_role;
-+role sys_role types { sys_isid wide_t narrow_t local_t };
-+gen_user(sys_user,, sys_role, s0, s0 - s0:c0)
-+sid kernel gen_context(sys_user:sys_role:sys_isid, s0)
-+
-+# The first matching entry is used: the overlapping ports 8990-8999 and the
-+# overlapping pkeys 0x8ff0-0x8fff belong to wide_t.
-+portcon tcp 8000-8999 gen_context(sys_user:sys_role:wide_t, s0)
-+portcon tcp 8990-9010 gen_context(sys_user:sys_role:narrow_t, s0)
-+
-+ibpkeycon fe80:: 0x8000-0x8fff gen_context(sys_user:sys_role:wide_t, s0)
-+ibpkeycon fe80:: 0x8ff0-0x9010 gen_context(sys_user:sys_role:narrow_t, s0)
-diff --git a/libsepol/tests/test-kernel-to-conf.c b/libsepol/tests/test-kernel-to-conf.c
-new file mode 100644
-index 000000000000..6081f5296faf
---- /dev/null
-+++ b/libsepol/tests/test-kernel-to-conf.c
-@@ -0,0 +1,214 @@
-+#include "test-kernel-to-conf.h"
-+
-+#include "helpers.h"
-+#include "parse_util.h"
-+
-+#include <sepol/context_record.h>
-+#include <sepol/ibpkey_record.h>
-+#include <sepol/ibpkeys.h>
-+#include <sepol/kernel_to_conf.h>
-+#include <sepol/policydb/expand.h>
-+#include <sepol/policydb/link.h>
-+#include <sepol/port_record.h>
-+#include <sepol/ports.h>
-+
-+#include <netinet/in.h>
++++ b/libselinux/tests/test_none_precedence.c
+@@ -0,0 +1,142 @@
++#define _GNU_SOURCE
++#include <assert.h>
++#include <errno.h>
++#include <selinux/label.h>
++#include <selinux/selinux.h>
 +#include <stdio.h>
 +#include <stdlib.h>
 +#include <string.h>
++#include <sys/stat.h>
++#include <sys/wait.h>
 +#include <unistd.h>
 +
-+#define TEST_NAME "test-kernel-to-conf"
++#define KEY "/mnt/share/report"
 +
-+extern int mls;
++#define NONE "<<none>>"
++#define DEFAULT "system_u:object_r:default_t:s0"
++#define REMOVABLE "system_u:object_r:removable_t:s0"
++#define PUBLIC "system_u:object_r:public_content_t:s0"
++#define SHARE "system_u:object_r:samba_share_t:s0"
 +
-+int kernel_to_conf_test_init(void)
++/* Regex entries matching KEY in the nodes "mnt/share", "mnt" and the root. */
++#define DEEP(ctx) "/mnt/share/.* " ctx "\n"
++#define MID(ctx) "/mnt/[^/]*/.* " ctx "\n"
++#define ROOT(ctx) "/mnt(/.*)? " ctx "\n"
++#define ANY(ctx) "/.* " ctx "\n"
++#define LITERAL(ctx) KEY " " ctx "\n"
++
++static const char *compiler;
++static char paths[2][256];
++static unsigned cases;
++
++static void put(unsigned index, const char *text, unsigned binary)
 +{
++	FILE *fp = fopen(paths[index], "we");
++	assert(fp && fputs(text, fp) >= 0 && fclose(fp) == 0);
++	if (binary) {
++		pid_t pid = fork();
++		assert(pid >= 0);
++		if (!pid) {
++			execl(compiler, compiler, paths[index], NULL);
++			_exit(127);
++		}
++		int status;
++		assert(waitpid(pid, &status, 0) == pid);
++		assert(WIFEXITED(status) && WEXITSTATUS(status) == 0);
++		/* Force compiled-only loading rather than mtime-based selection. */
++		assert(unlink(paths[index]) == 0);
++	}
++}
++
++static void clear(void)
++{
++	for (unsigned i = 0; i < 2; i++) {
++		char bin[sizeof(paths) + sizeof(".bin")];
++		snprintf(bin, sizeof(bin), "%s.bin", paths[i]);
++		assert(unlink(paths[i]) == 0 || errno == ENOENT);
++		assert(unlink(bin) == 0 || errno == ENOENT);
++	}
++}
++
++/* The last matching entry decides; @expected is NULL if that is <<none>>. */
++static void check(const char *base, const char *local, const char *expected)
++{
++	const char *aliases[] = { "/no/such/alias", NULL };
++
++	for (unsigned binary = 0; binary < 2; binary++) {
++		struct selinux_opt opts[] = { { SELABEL_OPT_PATH, paths[0] } };
++		struct selabel_handle *h;
++
++		clear();
++		put(0, base, binary);
++		if (local)
++			put(1, local, binary);
++		h = selabel_open(SELABEL_CTX_FILE, opts, 1);
++		assert(h);
++
++		for (unsigned best = 0; best < 2; best++) {
++			char *context = NULL;
++			int rc;
++
++			errno = 0;
++			if (best)
++				rc = selabel_lookup_best_match_raw(
++					h, &context, KEY, aliases, S_IFREG);
++			else
++				rc = selabel_lookup_raw(h, &context, KEY,
++							S_IFREG);
++			if (expected) {
++				assert(rc == 0);
++				assert(strcmp(context, expected) == 0);
++				freecon(context);
++			} else {
++				assert(rc < 0 && errno == ENOENT);
++				assert(!context);
++			}
++			cases++;
++		}
++
++		selabel_close(h);
++	}
++}
++
++int main(int argc, char **argv)
++{
++	assert(argc == 2);
++	compiler = argv[1];
++	char dir[] = "/tmp/selinux-none-precedence-XXXXXX";
++	assert(mkdtemp(dir));
++	snprintf(paths[0], sizeof(paths[0]), "%s/contexts", dir);
++	snprintf(paths[1], sizeof(paths[1]), "%s/contexts.local", dir);
++
++	/* A later entry in a parent node overrides an earlier <<none>>. */
++	check(ANY(DEFAULT) MID(NONE), ROOT(SHARE), SHARE);
++	check(MID(NONE) ROOT(SHARE), NULL, SHARE);
++	check(DEEP(NONE) MID(REMOVABLE), NULL, REMOVABLE);
++	check(DEEP(PUBLIC) MID(NONE), ROOT(SHARE), SHARE);
++	check(DEEP(NONE) MID(NONE) ROOT(SHARE), NULL, SHARE);
++
++	/* An earlier entry in a parent node does not. */
++	check(ROOT(SHARE) MID(NONE), NULL, NULL);
++	check(ROOT(SHARE), MID(NONE), NULL);
++	check(MID(REMOVABLE) DEEP(NONE), NULL, NULL);
++	check(ROOT(SHARE) DEEP(PUBLIC), MID(NONE), NULL);
++	check(ROOT(NONE) MID(NONE), NULL, NULL);
++
++	/* A later <<none>> in a parent node overrides earlier entries. */
++	check(MID(REMOVABLE) ROOT(NONE), NULL, NULL);
++	check(DEEP(PUBLIC) MID(NONE) ROOT(NONE), NULL, NULL);
++
++	/* An overridden <<none>> does not hide the entries following it. */
++	check(ROOT(SHARE) MID(NONE) DEEP(PUBLIC), NULL, PUBLIC);
++	check(MID(NONE) ROOT(SHARE), DEEP(PUBLIC), PUBLIC);
++
++	/* A literal entry still takes precedence over all regex entries. */
++	check(LITERAL(NONE), ROOT(SHARE), NULL);
++	check(MID(NONE) LITERAL(PUBLIC), ROOT(SHARE), PUBLIC);
++
++	clear();
++	assert(rmdir(dir) == 0);
++	printf("none-precedence: %u cases passed\n", cases);
 +	return 0;
 +}
-+
-+int kernel_to_conf_test_cleanup(void)
-+{
-+	return 0;
-+}
-+
-+/* Turn a parsed base policy into a kernel policy and release the former. */
-+static void expand_policy(policydb_t *base, policydb_t *kern)
-+{
-+	if (link_modules(NULL, base, NULL, 0, 0))
-+		CU_FAIL_FATAL("Failed to link base module");
-+
-+	if (policydb_init(kern))
-+		CU_FAIL_FATAL("Failed to initialize policy");
-+
-+	if (expand_module(NULL, base, kern, 0, 0))
-+		CU_FAIL_FATAL("Failed to expand policy");
-+
-+	policydb_destroy(base);
-+}
-+
-+/* Write a kernel policy as policy.conf and compile that one again. */
-+static void roundtrip_policy(policydb_t *kern, policydb_t *again)
-+{
-+	char path[] = "/tmp/libsepol-tests-XXXXXX";
-+	policydb_t base;
-+	FILE *out;
-+	int fd, rc;
-+
-+	fd = mkstemp(path);
-+	CU_ASSERT_FATAL(fd >= 0);
-+	out = fdopen(fd, "w");
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(out);
-+	CU_ASSERT(sepol_kernel_policydb_to_conf(out, kern) == 0);
-+	CU_ASSERT_FATAL(fclose(out) == 0);
-+
-+	if (policydb_init(&base))
-+		CU_FAIL_FATAL("Failed to initialize policy");
-+	base.policy_type = POLICY_BASE;
-+	base.mls = mls;
-+	rc = read_source_policy(&base, path, TEST_NAME);
-+	unlink(path);
-+	if (rc)
-+		CU_FAIL_FATAL("Failed to read the written policy.conf");
-+
-+	expand_policy(&base, again);
-+}
-+
-+/* The type of the first port context matching, as the kernel looks it up. */
-+static const char *tcp_port_type(const policydb_t *p, uint16_t port)
-+{
-+	const ocontext_t *c;
-+
-+	for (c = p->ocontexts[OCON_PORT]; c; c = c->next) {
-+		if (c->u.port.protocol == IPPROTO_TCP &&
-+		    c->u.port.low_port <= port && c->u.port.high_port >= port)
-+			return p->p_type_val_to_name[c->context[0].type - 1];
-+	}
-+
-+	return "";
-+}
-+
-+/* Likewise for pkeys; the test policy uses a single subnet prefix. */
-+static const char *ibpkey_type(const policydb_t *p, uint16_t pkey)
-+{
-+	const ocontext_t *c;
-+
-+	for (c = p->ocontexts[OCON_IBPKEY]; c; c = c->next) {
-+		if (c->u.ibpkey.low_pkey <= pkey &&
-+		    c->u.ibpkey.high_pkey >= pkey)
-+			return p->p_type_val_to_name[c->context[0].type - 1];
-+	}
-+
-+	return "";
-+}
-+
-+/*
-+ * checkpolicy keeps portcon and ibpkeycon statements in the order they are
-+ * written and the first matching entry is used, so the policy.conf writer
-+ * must not reorder overlapping ranges, neither in its output nor in the
-+ * policy it is given.
-+ */
-+static void test_kernel_to_conf_ocontext_order(void)
-+{
-+	policydb_t base, kern, again;
-+
-+	if (test_load_policy(&base, POLICY_BASE, mls, TEST_NAME,
-+			     "ocontext-order.conf"))
-+		CU_FAIL_FATAL("Failed to load policy");
-+	expand_policy(&base, &kern);
-+
-+	CU_ASSERT_STRING_EQUAL(tcp_port_type(&kern, 8995), "wide_t");
-+	CU_ASSERT_STRING_EQUAL(ibpkey_type(&kern, 0x8ff8), "wide_t");
-+
-+	roundtrip_policy(&kern, &again);
-+
-+	CU_ASSERT_STRING_EQUAL(tcp_port_type(&kern, 8995), "wide_t");
-+	CU_ASSERT_STRING_EQUAL(ibpkey_type(&kern, 0x8ff8), "wide_t");
-+
-+	CU_ASSERT_STRING_EQUAL(tcp_port_type(&again, 8000), "wide_t");
-+	CU_ASSERT_STRING_EQUAL(tcp_port_type(&again, 8995), "wide_t");
-+	CU_ASSERT_STRING_EQUAL(tcp_port_type(&again, 9005), "narrow_t");
-+	CU_ASSERT_STRING_EQUAL(ibpkey_type(&again, 0x8000), "wide_t");
-+	CU_ASSERT_STRING_EQUAL(ibpkey_type(&again, 0x8ff8), "wide_t");
-+	CU_ASSERT_STRING_EQUAL(ibpkey_type(&again, 0x9005), "narrow_t");
-+
-+	policydb_destroy(&kern);
-+	policydb_destroy(&again);
-+}
-+
-+/*
-+ * sepol_port_modify() and sepol_ibpkey_modify() put the local entries of
-+ * libsemanage in front of the ones of the policy, which they may cover
-+ * completely. checkpolicy rejects entries hidden that way, so they must be
-+ * left out instead of being moved in front of the local entry.
-+ */
-+static void test_kernel_to_conf_hidden_ocontext(void)
-+{
-+	const char *context = mls ? "sys_user:sys_role:local_t:s0" :
-+				    "sys_user:sys_role:local_t";
-+	policydb_t base, again;
-+	sepol_policydb_t kern;
-+	sepol_context_t *con;
-+	sepol_port_key_t *port_key;
-+	sepol_port_t *port;
-+	sepol_ibpkey_key_t *ibpkey_key;
-+	sepol_ibpkey_t *ibpkey;
-+
-+	if (test_load_policy(&base, POLICY_BASE, mls, TEST_NAME,
-+			     "ocontext-order.conf"))
-+		CU_FAIL_FATAL("Failed to load policy");
-+	expand_policy(&base, &kern.p);
-+
-+	CU_ASSERT_FATAL(sepol_context_from_string(NULL, context, &con) == 0);
-+
-+	CU_ASSERT_FATAL(sepol_port_key_create(NULL, 8990, 9010, SEPOL_PROTO_TCP,
-+					      &port_key) == 0);
-+	CU_ASSERT_FATAL(sepol_port_create(NULL, &port) == 0);
-+	sepol_port_set_proto(port, SEPOL_PROTO_TCP);
-+	sepol_port_set_range(port, 8990, 9010);
-+	CU_ASSERT_FATAL(sepol_port_set_con(NULL, port, con) == 0);
-+	CU_ASSERT_FATAL(sepol_port_modify(NULL, &kern, port_key, port) == 0);
-+	sepol_port_free(port);
-+	sepol_port_key_free(port_key);
-+
-+	CU_ASSERT_FATAL(sepol_ibpkey_key_create(NULL, "fe80::", 0x8000, 0x9010,
-+						&ibpkey_key) == 0);
-+	CU_ASSERT_FATAL(sepol_ibpkey_create(NULL, &ibpkey) == 0);
-+	CU_ASSERT_FATAL(
-+		sepol_ibpkey_set_subnet_prefix(NULL, ibpkey, "fe80::") == 0);
-+	sepol_ibpkey_set_range(ibpkey, 0x8000, 0x9010);
-+	CU_ASSERT_FATAL(sepol_ibpkey_set_con(NULL, ibpkey, con) == 0);
-+	CU_ASSERT_FATAL(sepol_ibpkey_modify(NULL, &kern, ibpkey_key, ibpkey) ==
-+			0);
-+	sepol_ibpkey_free(ibpkey);
-+	sepol_ibpkey_key_free(ibpkey_key);
-+
-+	sepol_context_free(con);
-+
-+	roundtrip_policy(&kern.p, &again);
-+
-+	CU_ASSERT_STRING_EQUAL(tcp_port_type(&again, 8000), "wide_t");
-+	CU_ASSERT_STRING_EQUAL(tcp_port_type(&again, 8995), "local_t");
-+	CU_ASSERT_STRING_EQUAL(tcp_port_type(&again, 9005), "local_t");
-+	CU_ASSERT_STRING_EQUAL(ibpkey_type(&again, 0x8000), "local_t");
-+	CU_ASSERT_STRING_EQUAL(ibpkey_type(&again, 0x8ff8), "local_t");
-+	CU_ASSERT_STRING_EQUAL(ibpkey_type(&again, 0x9005), "local_t");
-+
-+	policydb_destroy(&kern.p);
-+	policydb_destroy(&again);
-+}
-+
-+int kernel_to_conf_add_tests(CU_pSuite suite)
-+{
-+	if (NULL == CU_add_test(suite, "kernel_to_conf_ocontext_order",
-+				test_kernel_to_conf_ocontext_order)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	if (NULL == CU_add_test(suite, "kernel_to_conf_hidden_ocontext",
-+				test_kernel_to_conf_hidden_ocontext)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	return 0;
-+}
-diff --git a/libsepol/tests/test-kernel-to-conf.h b/libsepol/tests/test-kernel-to-conf.h
-new file mode 100644
-index 000000000000..4aba6dddbd6c
---- /dev/null
-+++ b/libsepol/tests/test-kernel-to-conf.h
-@@ -0,0 +1,10 @@
-+#ifndef TEST_KERNEL_TO_CONF_H__
-+#define TEST_KERNEL_TO_CONF_H__
-+
-+#include <CUnit/Basic.h>
-+
-+int kernel_to_conf_test_init(void);
-+int kernel_to_conf_test_cleanup(void);
-+int kernel_to_conf_add_tests(CU_pSuite suite);
-+
-+#endif
 -- 
 2.56.1
 
