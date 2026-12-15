@@ -1,70 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797325549;
-	b=MSitp5XPBoiuixMzm9mazpD32nf5NuZ8NCnPkwvwvcQrppV2O/CT7SWwhnXh7McwEFpf
-	 TFTn9G4eBhdd2aQ3iw9p58n/+9tFYsbHMcfDdXxlDOYbS8/l1SPx61bJhT1K1INEdrwSw
-	 mv7mM4PvVFi+/LbEetOV7pd0gV1UKTKT/NZpZ2dRcBBBkRBLZM3eD6RcMUNmkBvBmawkP
-	 9PLJGh0GOGb2nhcrHIt0AtGMxSMHCOVraQ7sh4vnmvCx8H+5SAMR7AdovWybEnEzbSMER
-	 fUFeDbGpNcvt1Ib6cLPEOA9+Tmnbwb2liJWcJlZug9IDdHP/GiipxY+xz+JtaE1l9oA==
+	t=1797325552;
+	b=cFbNaFxUhW9zKaxi3oZyGQ/gSlALyO3Yd36dq9mplcxqrDx984pOI8XBpTYlh42s6K0Q
+	 IQHpje9uuVbqAMIFGzo/SmZ6r+8XQ1viRlODfe4M8TKpsn2xggy5R1TL+DXX3kBFdNEC8
+	 szyHXwdQGd04x687Z1KkY7wOHCKrapcj9e0+CHHyeMOx9/NVaYey5Tk9df7LpzO61WS5P
+	 0ekb83IIPgdyFrz5SpQAXeZ9G42iBpkUZAXZquDAeWj9Z4nEcGR2amzbeCb1u9SQ8dMPq
+	 qpqSdysGtwKRAtSnraomviiYJUuL0JXHReiggzVBoMicqo2NfxnwfZ4Yc4uF9qif3UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797325549;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797325552;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
-	bh=U33lkJdiv4Uuece5vq/L1BCaLrKx1jalHGoSqurEzcA=;
-	b=BGakNWZ4GBO6A/hNmpLUmMeddD2RyuNa6LrS+cCsvj05/SZEJqcrtSjMr7JjewuOCsf+
-	 yigEzigSookmekR8icRTeGS8nJkDo/xwPF1LhWyIVY2gzQeUFUpvx9lQJZJjvVlNAinwI
-	 Hx7T4qzIhElOu5ThWjGI0u/HkjANdoFg+W954fK5QgqxkNzDLfG61agPyvclbCzhUuQ9/
-	 yrg2QG07R0VfIwid7/qxDjjzkrTT2DQ79Ix0Wxv1nLC4mfEIDS3fP9KqJO34c3x9xF5TP
-	 9zAAXazY/w109F2OwU1LDKbwCN0z2u2t5Z+c6FCmW/FOora4HVqXN5MC+MPsLkWNVeA==
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=7czNhiNvpCj6eo30XNBZJWlmwlD1ujwUDTTNjaFF9U4=;
+	b=pOrx94skWikEHe4iK2pykaUCHYldgz40TPIDQziE5GwgVanFsMG7EWS79lHqN2I/JXB7
+	 T+CyfYcd+9w2Ybw3vixEGAruTmF4NrpuX/HEUM+RRCUtjJfHH3YzhenbwLgb/ycnwdlr9
+	 3oVMbsIBZe9+n/giVTXDbMXXPDmtKisysLtnj9ozvU445WTig0t3jg6atbnFbGd2QEJiz
+	 cDGrIkvtGj+yXMFJDCOnUZ7mwLM3lVp+n2Spia3XpOGwe7Np9b1MMfP0g4SMTcs+CfnS6
+	 DJesy+DsgFtvbBXW3F1R9v2neCXS4UGXkgHQueps3uVAkKUrjblkYSm/sx2lDpSME2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KPJvEjAh;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PabRrgP1;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6F97606A31D
-	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 09:05:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6F97606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2544606A31D
+	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 09:05:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2544606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KPJvEjAh
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PabRrgP1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797325547;
+	s=mimecast20190719; t=1797325551;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=U33lkJdiv4Uuece5vq/L1BCaLrKx1jalHGoSqurEzcA=;
-	b=KPJvEjAhb7zwNU+rJ1fZF7SADwPeoOUgBhWZAtMSKcdzXZNs9gcIUVrWweFHZHZOCmyolg
-	yd07lOIklTczY+2YnjVaw6FSmlkEvTI+1eCwvdXzaSDwdLvKT0jm36o/lfN0JkVuDQ49jZ
-	WuWss0eXWrQvwMHpGzO/vfDmNFVxedg=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+	 to:to:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=7czNhiNvpCj6eo30XNBZJWlmwlD1ujwUDTTNjaFF9U4=;
+	b=PabRrgP1n1KcGsDsIQOTeT91WFcEHJg/4YpTT+TnRProUk6dMozFSTwo9Aviij1vMDGqwD
+	xyt8fkv8kmEx0Ij4QDOl/rpwwjEUvEQSDbUS6aTQ0n+7j5lPAccWEOsxqT3NRTFj3cOfXY
+	gif4M5XR0UTFbRMZEAX34C8t4x7MoOg=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-133-BDoDeOEuPb6dGuUtS0R7dg-1; Tue,
- 15 Dec 2026 09:05:45 +0000
-X-MC-Unique: BDoDeOEuPb6dGuUtS0R7dg-1
-X-Mimecast-MFC-AGG-ID: BDoDeOEuPb6dGuUtS0R7dg_1797325544
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-216-fzKVQTUWO_CbLI01z7Xk-A-1; Tue,
+ 15 Dec 2026 09:05:49 +0000
+X-MC-Unique: fzKVQTUWO_CbLI01z7Xk-A-1
+X-Mimecast-MFC-AGG-ID: fzKVQTUWO_CbLI01z7Xk-A_1797325548
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 257B419560AA;
-	Tue, 15 Dec 2026 09:05:44 +0000 (UTC)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 5544119560AA
+	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 09:05:48 +0000 (UTC)
 Received: from jjanasek-thinkpadt14gen5.tpbc.com (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 023ED1956086;
-	Tue, 15 Dec 2026 09:05:42 +0000 (UTC)
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 9FDC51956086
+	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 09:05:47 +0000 (UTC)
 From: Jan Janasek <jjanasek@redhat.com>
 To: selinux@vger.kernel.org
-Cc: Stephen Smalley <stephen.smalley.work@gmail.com>,
-	"Christopher J . PeBenito" <pebenito@ieee.org>
-Subject: [PATCH userspace v2] libsepol: declare users added by sepol_user_modify() in module scope
-Date: Tue, 15 Dec 2026 10:05:41 +0100
-Message-ID: <20261215090541.173854-1-jjanasek@redhat.com>
+Subject: [RFC PATCH userspace v4 01/17] libsepol: add internal hashtab iterator and string list helpers
+Date: Tue, 15 Dec 2026 10:05:28 +0100
+Message-ID: <20261215090544.173864-2-jjanasek@redhat.com>
+In-Reply-To: <20261215090544.173864-1-jjanasek@redhat.com>
+References: <20261215090544.173864-1-jjanasek@redhat.com>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -75,427 +77,436 @@ List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
-On a base or module policydb, sepol_user_modify() inserted a new user
-into p_users but did not declare it. A user from a user statement has
-a SCOPE_DECL entry in scope[SYM_USERS] for its declaring block, and its
-bit set in that block's declared.scope[SYM_USERS]. Without the scope
-entry, is_id_enabled() treats the user as undeclared, so
-link_modules()/expand_module() silently drop it. Without the declared
-bit, sepol_module_policydb_to_cil() leaves it out of the module's CIL.
+The public introspection API added in the commits that follow needs a
+few pieces of shared plumbing. Add them up front, in one place, so the
+later commits contain API surface and little else:
 
-Declare a new user in the global block, which policydb_init() creates
-as global->branch_list: prepare the scope entry before committing the
-user, insert it and set the declared bit right after. An existing user
-is not touched, so updating a user never changes where it is declared.
+  - hashtab_iter_init() / hashtab_iter_next(), a generic cursor over any
+    policydb symbol table. This is the backend for the hashtab-backed
+    public iterators (classes, types, commons, categories, sensitivities,
+    filename and range transitions).
 
-On an MLS policy, a declared user also needs its level and range in
-semantic form, which is what a base or module policy stores and what
-validation, expand and the CIL writer read. sepol_user_modify() only
-filled the expanded form, so for a base or module policy it now also
-fills the semantic form, for new and updated users alike. Without
-that, a written MLS module with the user failed validation, and expand
-and the CIL output lost its level and range. mls_level_to_semantic()
-and mls_range_to_semantic() in policydb.c, which do the same conversion
-when reading a kernel-format user, are made internal non-static
-functions for this.
+  - string_list_contains() / _add() / _add_unique() / _del() / _scopy(),
+    used to accumulate and hand back the name lists that several of the
+    record getters produce. _scopy() is a shallow copy whose borrowed
+    lifetime is documented on the declaration, since public getters are
+    built on it later in the series.
 
-Also free a new user with user_datum_destroy() on the error path, so
-its MLS data is not leaked; log cname rather than the already-consumed
-name pointer; and document on sepol_user_modify() that a failure while
-adding a user can leave it partly added.
+  - ebitmap_find_next_set_bit(), shared by the ebitmap-backed iterators.
 
-Add a regression test that adds a user to a base policy, updates it,
-checks the scope entry and declared bit, writes and re-reads the
-policy, converts it to CIL, links and expands it, and checks that the
-user and, on MLS, its level and range are present each time.
+  These three are declared in a new, uninstalled src/iter_helpers.h;
+  none of them is public API and no installed header changes.
 
+  - policydb_sym_unindexed() and DEFINE_VALUE_TO_NAME() in private.h.
+    The first is the one test for "this symbol kind has no
+    reverse-lookup index yet", so that count, exists, query and iterate
+    for a kind always agree on such a policydb.
+
+One existing function is also changed, rather than only added to:
+sepol_av_to_string() dereferenced policydbp->class_val_to_struct[tclass
+- 1] before validating anything. It now rejects a NULL policydb, an
+out-of-range class and a policydb whose class index has not been built,
+and tolerates a NULL class_datum. Every in-tree
+caller already passes an in-range class from an indexed policydb, so
+this is not a fix for an observed bug; it is a precondition for the
+public sepol_policydb_av_to_string() wrapper added later in the series,
+which lets a caller supply the class value directly.
+
+Nothing else here has a caller until the commits that follow.
+
+Co-developed-by: Juraj Marcin <juraj@jurajmarcin.com>
+Signed-off-by: Juraj Marcin <juraj@jurajmarcin.com>
 Signed-off-by: Jan Janasek <jjanasek@redhat.com>
 ---
-Changes since v1:
- - Also set the new user's bit in the global block's
-   declared.scope[SYM_USERS], as checkpolicy does for a user statement.
-   With only the scope entry, link and expand kept the user but
-   sepol_module_policydb_to_cil() still left it out of the module's CIL.
- - On an MLS base or module policy, also fill the user's semantic level
-   and range. v1 made the user a declared one, which validation requires
-   to have them, so a written MLS module with the user could no longer
-   be read; expand and the CIL output also lost its level and range.
- - Free a new user with user_datum_destroy() on the error path.
- - Rebased onto current main. v1 was written before
-   test-expander-users.c was reformatted upstream and undid that
-   formatting in check_user_roles(); v2 only adds to the file.
- - The test now also updates the user, checks the declared bit, writes
-   and re-reads the policy, checks the CIL output and, on MLS, the level
-   and range after expand. It is renamed to
-   test_user_modify_declares_user and runs clean under ASan/UBSan with
-   LeakSanitizer.
- - Subject and commit message reworded. v1 was "libsepol: register
-   users created via public API in module scope".
+ libsepol/src/hashtab.c      |  49 +++++++++++++++
+ libsepol/src/iter_helpers.h |  81 +++++++++++++++++++++++++
+ libsepol/src/private.h      |  64 +++++++++++++++++++
+ libsepol/src/util.c         | 118 +++++++++++++++++++++++++++++++++++-
+ 4 files changed, 310 insertions(+), 2 deletions(-)
+ create mode 100644 libsepol/src/iter_helpers.h
 
- libsepol/include/sepol/users.h       |  11 ++-
- libsepol/src/policydb.c              |   5 +-
- libsepol/src/policydb_internal.h     |   5 ++
- libsepol/src/users.c                 |  70 +++++++++++++++-
- libsepol/tests/test-expander-users.c | 118 +++++++++++++++++++++++++++
- libsepol/tests/test-expander-users.h |   1 +
- libsepol/tests/test-expander.c       |   5 ++
- 7 files changed, 210 insertions(+), 5 deletions(-)
-
-diff --git a/libsepol/include/sepol/users.h b/libsepol/include/sepol/users.h
-index d1c7c5ff..3e491917 100644
---- a/libsepol/include/sepol/users.h
-+++ b/libsepol/include/sepol/users.h
-@@ -10,7 +10,16 @@
- extern "C" {
- #endif
- 
--/* Modify the user, or add it, if the key is not found */
-+/*
-+ * Modify the user, or add it, if the key is not found.
-+ * On failure when adding a new user, the user may still have been
-+ * inserted into the policydb in a partially-populated state. Examples:
-+ * present in p_users without a matching scope[SYM_USERS] entry or
-+ * declared bit if declaring it OOMs after commit, or present with scope but
-+ * without an expanded role cache if role_set_expand() fails. The
-+ * policydb remains memory-safe to use and destroy, but should not be
-+ * relied upon to be fully consistent for that user.
-+ */
- extern int sepol_user_modify(sepol_handle_t *handle, sepol_policydb_t *policydb,
- 			     const sepol_user_key_t *key,
- 			     const sepol_user_t *data);
-diff --git a/libsepol/src/policydb.c b/libsepol/src/policydb.c
-index 5d6f3283..6197fecc 100644
---- a/libsepol/src/policydb.c
-+++ b/libsepol/src/policydb.c
-@@ -55,6 +55,7 @@
- #include "debug.h"
- #include "mls.h"
- #include "policydb_validate.h"
-+#include "policydb_internal.h"
- 
- #define POLICYDB_TARGET_SZ ARRAY_SIZE(policydb_target_strings)
- const char *const policydb_target_strings[] = { POLICYDB_STRING,
-@@ -1748,7 +1749,7 @@ static int mls_read_semantic_range_helper(mls_semantic_range_t *r,
- 	return rc;
- }
- 
--static int mls_level_to_semantic(mls_level_t *l, mls_semantic_level_t *sl)
-+int mls_level_to_semantic(mls_level_t *l, mls_semantic_level_t *sl)
- {
- 	unsigned int i;
- 	ebitmap_node_t *cnode;
-@@ -1782,7 +1783,7 @@ static int mls_level_to_semantic(mls_level_t *l, mls_semantic_level_t *sl)
- 	return 0;
- }
- 
--static int mls_range_to_semantic(mls_range_t *r, mls_semantic_range_t *sr)
-+int mls_range_to_semantic(mls_range_t *r, mls_semantic_range_t *sr)
- {
- 	if (mls_level_to_semantic(&r->level[0], &sr->level[0]))
- 		return -1;
-diff --git a/libsepol/src/policydb_internal.h b/libsepol/src/policydb_internal.h
-index f572477a..f664f801 100644
---- a/libsepol/src/policydb_internal.h
-+++ b/libsepol/src/policydb_internal.h
-@@ -2,6 +2,11 @@
- #define _SEPOL_POLICYDB_INTERNAL_H_
- 
- #include <sepol/policydb.h>
-+#include <sepol/policydb/policydb.h>
- 
- extern const char *const policydb_target_strings[];
-+
-+/* Convert an expanded MLS level or range to its semantic form. */
-+extern int mls_level_to_semantic(mls_level_t *l, mls_semantic_level_t *sl);
-+extern int mls_range_to_semantic(mls_range_t *r, mls_semantic_range_t *sr);
- #endif
-diff --git a/libsepol/src/users.c b/libsepol/src/users.c
-index bd257dcd..e4d646be 100644
---- a/libsepol/src/users.c
-+++ b/libsepol/src/users.c
-@@ -9,6 +9,8 @@
- #include <sepol/policydb/policydb.h>
+diff --git a/libsepol/src/hashtab.c b/libsepol/src/hashtab.c
+index 663706fd..3dc7afd9 100644
+--- a/libsepol/src/hashtab.c
++++ b/libsepol/src/hashtab.c
+@@ -32,6 +32,7 @@
  #include <sepol/policydb/hashtab.h>
- #include <sepol/policydb/expand.h>
-+#include <sepol/policydb/util.h>
-+#include "policydb_internal.h"
- #include "user_internal.h"
- #include "mls.h"
  
-@@ -120,6 +122,9 @@ int sepol_user_modify(sepol_handle_t *handle, sepol_policydb_t *p,
- 	unsigned bit;
- 	int new = 0;
+ #include "private.h"
++#include "iter_helpers.h"
  
-+	hashtab_key_t scope_key = NULL;
-+	scope_datum_t *scope_datum = NULL;
+ hashtab_t hashtab_create(unsigned int (*hash_value)(hashtab_t h,
+ 						    const_hashtab_key_t key),
+@@ -257,6 +258,9 @@ void hashtab_hash_eval(hashtab_t h, const char *tag)
+ 	size_t chain_len, slots_used, max_chain_len, chain2_len_sum;
+ 	hashtab_ptr_t cur;
+ 
++	if (!h)
++		return;
 +
- 	ebitmap_node_t *rnode;
- 
- 	/* First, extract all the data */
-@@ -215,6 +220,18 @@ int sepol_user_modify(sepol_handle_t *handle, sepol_policydb_t *p,
- 			goto err;
- 		}
- 		context_destroy(&context);
+ 	slots_used = 0;
+ 	max_chain_len = 0;
+ 	chain2_len_sum = 0;
+@@ -280,3 +284,48 @@ void hashtab_hash_eval(hashtab_t h, const char *tag)
+ 	       tag, h->nel, slots_used, h->size, max_chain_len, chain2_len_sum,
+ 	       chain2_len_sum ? (float)chain2_len_sum / slots_used : 0);
+ }
 +
-+		/*
-+		 * A base or module policy keeps the user's level and range in
-+		 * semantic form; expand, the CIL writer and validation of a
-+		 * declared user read that, not the expanded form.
-+		 */
-+		if (policydb->policy_type != POLICY_KERN &&
-+		    (mls_level_to_semantic(&usrdatum->exp_dfltlevel,
-+					   &usrdatum->dfltlevel) ||
-+		     mls_range_to_semantic(&usrdatum->exp_range,
-+					   &usrdatum->range)))
-+			goto omem;
- 	} else if (cmls_level != NULL || cmls_range != NULL) {
- 		ERR(handle,
- 		    "MLS is disabled, but MLS level/range "
-@@ -226,6 +243,34 @@ int sepol_user_modify(sepol_handle_t *handle, sepol_policydb_t *p,
- 	/* If there are no errors, and this is a new user, add the user to policy */
- 	if (new) {
- 		void *tmp_ptr;
-+		avrule_decl_t *decl = NULL;
-+		uint32_t decl_id = 1;
-+
-+		/*
-+		 * Declare the user in the global block, as checkpolicy does
-+		 * for a user statement: a SCOPE_DECL scope entry, without
-+		 * which is_id_enabled() treats the user as undeclared and
-+		 * link_modules()/expand_module() drop it, and the block's
-+		 * declared bit, which module_to_cil.c reads. policydb_init()
-+		 * creates the global block's decl as global->branch_list.
-+		 */
-+		if (policydb->global && policydb->global->branch_list) {
-+			decl = policydb->global->branch_list;
-+			decl_id = decl->decl_id;
-+		}
-+
-+		scope_key = strdup(cname);
-+		if (!scope_key)
-+			goto omem;
-+		scope_datum = malloc(sizeof(*scope_datum));
-+		if (!scope_datum)
-+			goto omem;
-+		scope_datum->scope = SCOPE_DECL;
-+		scope_datum->decl_ids = NULL;
-+		scope_datum->decl_ids_len = 0;
-+		if (add_i_to_a(decl_id, &scope_datum->decl_ids_len,
-+			       &scope_datum->decl_ids) == -1)
-+			goto omem;
- 
- 		/* Ensure reverse lookup array has enough space */
- 		tmp_ptr = reallocarray(policydb->user_val_to_struct,
-@@ -259,6 +304,22 @@ int sepol_user_modify(sepol_handle_t *handle, sepol_policydb_t *p,
- 		policydb->p_user_val_to_name[usrdatum->s.value - 1] = name;
- 		policydb->user_val_to_struct[usrdatum->s.value - 1] = usrdatum;
- 		name = NULL;
-+		/* policydb now owns usrdatum; prevent error path from freeing */
-+		new = 0;
-+
-+		/*
-+		 * The user is committed; declare it. OOM here leaves the user
-+		 * in p_users without its scope entry or declared bit
-+		 * (memory-safe but inconsistent); see users.h.
-+		 */
-+		if (hashtab_insert(policydb->scope[SYM_USERS].table, scope_key,
-+				   scope_datum) < 0)
-+			goto omem;
-+		scope_key = NULL;
-+		scope_datum = NULL;
-+		if (decl && ebitmap_set_bit(&decl->declared.scope[SYM_USERS],
-+					    usrdatum->s.value - 1, 1))
-+			goto omem;
- 
- 		/* Expand roles */
- 		if (role_set_expand(&usrdatum->roles, &usrdatum->cache,
-@@ -275,12 +336,17 @@ omem:
- 	ERR(handle, "out of memory");
- 
- err:
--	ERR(handle, "could not load %s into policy", name);
-+	ERR(handle, "could not load %s into policy", cname);
- 
- 	free(name);
- 	free(roles);
-+	free(scope_key);
-+	if (scope_datum) {
-+		free(scope_datum->decl_ids);
-+		free(scope_datum);
++static void hashtab_iter_advance(hashtab_iter_t *iter)
++{
++	if (!iter->table || iter->bucket >= iter->table->size)
++		return;
++	if (iter->curr && iter->curr->next) {
++		iter->curr = iter->curr->next;
++		return;
 +	}
- 	if (new && usrdatum) {
--		role_set_destroy(&usrdatum->roles);
-+		user_datum_destroy(usrdatum);
- 		free(usrdatum);
- 	}
- 	return STATUS_ERR;
-diff --git a/libsepol/tests/test-expander-users.c b/libsepol/tests/test-expander-users.c
-index f273db47..87ef6e6a 100644
---- a/libsepol/tests/test-expander-users.c
-+++ b/libsepol/tests/test-expander-users.c
-@@ -23,11 +23,19 @@
- #include "test-expander-users.h"
- #include "helpers.h"
++	iter->curr = NULL;
++	do {
++		iter->bucket++;
++	} while (iter->bucket < iter->table->size &&
++		 (iter->curr = iter->table->htable[iter->bucket]) == NULL);
++}
++
++void hashtab_iter_init(hashtab_t table, hashtab_iter_t *iter)
++{
++	if (!iter)
++		return;
++	memset(iter, 0, sizeof(hashtab_iter_t));
++	if (!table)
++		return;
++	iter->table = table;
++	iter->curr = table->size > 0 ? table->htable[0] : NULL;
++	if (!iter->curr)
++		hashtab_iter_advance(iter);
++}
++
++void hashtab_iter_next(hashtab_iter_t *iter, hashtab_key_t *key,
++		       hashtab_datum_t *datum)
++{
++	if (!iter || !key || !datum)
++		return;
++
++	hashtab_node_t *node = iter->curr;
++	hashtab_iter_advance(iter);
++	if (node) {
++		*key = node->key;
++		*datum = node->datum;
++	} else {
++		*key = NULL;
++		*datum = NULL;
++	}
++}
+diff --git a/libsepol/src/iter_helpers.h b/libsepol/src/iter_helpers.h
+new file mode 100644
+index 00000000..76078511
+--- /dev/null
++++ b/libsepol/src/iter_helpers.h
+@@ -0,0 +1,81 @@
++#ifndef _SEPOL_ITER_HELPERS_H_
++#define _SEPOL_ITER_HELPERS_H_
++
++/*
++ * Internal helpers shared by the public iterator and record code. Not
++ * installed: none of these are part of the libsepol API.
++ */
++
++#include <stdint.h>
++
++#include <sepol/handle.h>
++#include <sepol/policydb/ebitmap.h>
++#include <sepol/policydb/hashtab.h>
++
++struct hashtab_iter {
++	hashtab_t table;
++	hashtab_node_t *curr;
++	unsigned int bucket;
++};
++typedef struct hashtab_iter hashtab_iter_t;
++
++/*
++ * The iterator caches a bucket index and a node pointer, so the table
++ * must not be mutated while it is live: hashtab_remove() frees the node
++ * it may be pointing at, and a resize inside hashtab_insert() relinks
++ * every chain under it. Passing a NULL table is allowed and yields an
++ * iterator that is immediately exhausted.
++ */
++extern void hashtab_iter_init(hashtab_t table, hashtab_iter_t *iter);
++/*
++   Advances to the next item in hashtab, sets both pointers to NULL if no items
++   are left
++ */
++extern void hashtab_iter_next(hashtab_iter_t *iter, hashtab_key_t *key,
++			      hashtab_datum_t *datum);
++
++extern int string_list_contains(char **const list, uint32_t num,
++				const char *string);
++extern int string_list_add(sepol_handle_t *handle, char ***list, uint32_t *num,
++			   const char *string);
++/*
++ * Like string_list_add(), but a no-op success (STATUS_SUCCESS without
++ * modifying the list) if string already appears in the list.
++ */
++extern int string_list_add_unique(sepol_handle_t *handle, char ***list,
++				  uint32_t *num, const char *string);
++extern int string_list_del(char **list, uint32_t *num, const char *string);
++/*
++ * Shallow copy: allocates a new array of `num` pointers, but the
++ * pointers themselves alias the source list's strings rather than being
++ * duplicated. The caller frees the returned array with free(); it must
++ * not free the individual elements.
++ *
++ * The copy is therefore only valid for as long as the source list owns
++ * those strings. Anything that frees an element of the source -
++ * string_list_del(), or destroying the record that holds it -
++ * invalidates the corresponding entry here. Callers handing this array
++ * to a public getter must document the same borrowed lifetime.
++ */
++extern int string_list_scopy(sepol_handle_t *handle, char **list, uint32_t num,
++			     const char ***copy, uint32_t *num_copy);
++
++/*
++ * Resumable version of ebitmap_for_each_positive_bit(): advances the node
++ * and bit position to the next set bit at or after the current bit
++ * (exclusive of highbit), returning 1 if one was found or 0 if the walk
++ * is exhausted. Used by stateful iterators that need to pause/resume the
++ * walk across calls rather than consuming the whole bitmap in one loop.
++ */
++static inline int ebitmap_find_next_set_bit(ebitmap_node_t **n, uint32_t *bit,
++					    uint32_t highbit)
++{
++	while (*bit < highbit) {
++		if (ebitmap_node_get_bit(*n, *bit))
++			return 1;
++		*bit = ebitmap_next(n, *bit);
++	}
++	return 0;
++}
++
++#endif
+diff --git a/libsepol/src/private.h b/libsepol/src/private.h
+index 111be23a..8596c2dc 100644
+--- a/libsepol/src/private.h
++++ b/libsepol/src/private.h
+@@ -112,6 +112,70 @@ extern size_t put_entry(const void *ptr, size_t size, size_t n,
+ 			struct policy_file *fp);
+ extern int str_read(char **strp, struct policy_file *fp, size_t len);
  
-+#include <sepol/module_to_cil.h>
-+#include <sepol/policydb/expand.h>
-+#include <sepol/policydb/link.h>
++/*
++ * Unindexed policydbs
++ * ===================
++ * The reverse-lookup arrays (sym_val_to_name[] and the *_val_to_struct
++ * arrays) are built by policydb_index_classes() and
++ * policydb_index_others(), from policydb_read() and expand_module(). A
++ * policydb from sepol_policydb_create() has none of them although
++ * policydb_init() already declared object_r, sepol_user_modify() builds
++ * only the user ones, and a failed read can leave some missing. Checking
++ * a value against nprim is not enough to make indexing them safe.
++ *
++ * The public API reports a symbol kind whose arrays are missing as
++ * empty: *_count() 0, *_exists() "not present", *_iter_create() an empty
++ * iterator, *_query() and *_query_by_value() NULL with success, and
++ * *_value_to_name() an error. policydb_sym_unindexed() is the one test
++ * for this; it checks every array of the kind, so all functions for one
++ * kind agree. Code that needs another kind's names (a user's roles, a
++ * role's types) checks that kind where it uses it.
++ */
++static inline int policydb_sym_unindexed(const policydb_t *p, unsigned int sym)
++{
++	if (!p->symtab[sym].nprim)
++		return 0;
++	if (!p->sym_val_to_name[sym])
++		return 1;
++	switch (sym) {
++	case SYM_CLASSES:
++		return !p->class_val_to_struct;
++	case SYM_ROLES:
++		return !p->role_val_to_struct;
++	case SYM_TYPES:
++		return !p->type_val_to_struct;
++	case SYM_USERS:
++		return !p->user_val_to_struct;
++	case SYM_BOOLS:
++		return !p->bool_val_to_struct;
++	default:
++		return 0;
++	}
++}
++
++/* Generate a sepol_*_value_to_name() for symbol kind `sym`. */
++#define DEFINE_VALUE_TO_NAME(fn, desc, sym)                              \
++	int fn(sepol_handle_t *handle, const sepol_policydb_t *p,        \
++	       uint32_t value, const char **name)                        \
++	{                                                                \
++		if (!name)                                               \
++			return STATUS_ERR;                               \
++		*name = NULL;                                            \
++		if (!p)                                                  \
++			return STATUS_ERR;                               \
++		if (value < 1 || value > p->p.symtab[sym].nprim) {       \
++			ERR(handle, "invalid " desc " value %u", value); \
++			return STATUS_ERR;                               \
++		}                                                        \
++		if (policydb_sym_unindexed(&p->p, sym)) {                \
++			ERR(handle,                                      \
++			    "policy " desc " name index is not built");  \
++			return STATUS_ERR;                               \
++		}                                                        \
++		*name = p->p.sym_val_to_name[sym][value - 1];            \
++		return STATUS_SUCCESS;                                   \
++	}
++
+ #ifndef HAVE_REALLOCARRAY
+ static inline void *reallocarray(void *ptr, size_t nmemb, size_t size)
+ {
+diff --git a/libsepol/src/util.c b/libsepol/src/util.c
+index 52faeaa6..a80f96ad 100644
+--- a/libsepol/src/util.c
++++ b/libsepol/src/util.c
+@@ -27,7 +27,10 @@
+ #include <sepol/policydb/flask_types.h>
  #include <sepol/policydb/policydb.h>
-+#include <sepol/user_record.h>
-+#include <sepol/users.h>
- #include <CUnit/Basic.h>
-+#include <stdio.h>
- #include <stdlib.h>
+ #include <sepol/policydb/util.h>
 +#include <string.h>
  
- extern policydb_t user_expanded;
-+extern int mls;
++#include "debug.h"
++#include "iter_helpers.h"
+ #include "private.h"
  
- static void check_user_roles(policydb_t *p, const char *user_name,
- 			     const char **role_names, int num_roles)
-@@ -75,3 +83,113 @@ void test_expander_user_mapping(void)
+ struct val_to_name {
+@@ -87,14 +90,28 @@ char *sepol_av_to_string(const policydb_t *policydbp,
+ 			 sepol_access_vector_t av)
+ {
+ 	struct val_to_name v;
+-	const class_datum_t *cladatum =
+-		policydbp->class_val_to_struct[tclass - 1];
++	const class_datum_t *cladatum;
+ 	uint32_t i;
+ 	int rc;
+ 	char *buffer = NULL, *p;
+ 	int len;
+ 	size_t remaining, size = 64;
  
- 	check_user_roles(&user_expanded, "user_check_1", roles1, 2);
++	if (!policydbp || tclass < 1 || tclass > policydbp->p_classes.nprim)
++		return NULL;
++	/*
++	 * nprim is set as soon as the classes block has been read, but
++	 * class_val_to_struct is not built until policydb_index_classes()
++	 * runs much later in policydb_read() - and a read that fails in
++	 * between returns without clearing nprim. Passing the bounds check
++	 * above therefore does not imply the reverse-lookup array exists.
++	 */
++	if (policydb_sym_unindexed(policydbp, SYM_CLASSES))
++		return NULL;
++	cladatum = policydbp->class_val_to_struct[tclass - 1];
++	if (!cladatum)
++		return NULL;
++
+ retry:
+ 	if (__builtin_mul_overflow(size, 2, &size))
+ 		goto err;
+@@ -332,3 +349,100 @@ exit:
+ 	va_end(ap);
+ 	return items;
  }
 +
-+/*
-+ * A user added to a base policy with sepol_user_modify() must be declared
-+ * like one from a user statement: a SCOPE_DECL scope entry in the global
-+ * block, so that link_modules()/expand_module() keep it, and the global
-+ * block's declared bit, so that the module's CIL output includes it. On
-+ * an MLS policy its semantic level and range must be set too, or the
-+ * written module fails validation and expand and CIL lose them.
-+ */
-+void test_user_modify_declares_user(void)
++int string_list_contains(char **const list, uint32_t num, const char *string)
 +{
-+	sepol_policydb_t spdb;
-+	policydb_t expanded;
-+	sepol_user_t *user = NULL;
-+	sepol_user_key_t *key = NULL;
-+	user_datum_t *datum, *expanded_user;
-+	sepol_policydb_t *reread = NULL;
-+	void *image = NULL;
-+	size_t image_len = 0;
-+	scope_datum_t *scope;
-+	avrule_decl_t *decl;
-+	const char *roles[] = { "user_r" };
-+	const char *uname = "api_added_u";
-+	char *cil = NULL;
-+	size_t cil_len = 0;
-+	FILE *fp;
-+
-+	memset(&spdb, 0, sizeof(spdb));
-+	CU_ASSERT_EQUAL_FATAL(test_load_policy(&spdb.p, POLICY_BASE, mls,
-+					       "test-expander",
-+					       "user-base.conf"),
-+			      0);
-+	decl = spdb.p.global->branch_list;
-+
-+	CU_ASSERT_EQUAL_FATAL(sepol_user_create(NULL, &user), 0);
-+	CU_ASSERT_EQUAL(sepol_user_set_name(NULL, user, uname), 0);
-+	CU_ASSERT_EQUAL(sepol_user_set_roles(NULL, user, roles, 1), 0);
-+	if (mls) {
-+		CU_ASSERT_EQUAL(sepol_user_set_mlslevel(NULL, user, "s0"), 0);
-+		CU_ASSERT_EQUAL(
-+			sepol_user_set_mlsrange(NULL, user, "s0-s0:c0.c23"), 0);
++	if (!list || !string)
++		return 0;
++	for (uint32_t i = 0; i < num; i++) {
++		if (!strcmp(list[i], string))
++			return 1;
 +	}
-+	CU_ASSERT_EQUAL(sepol_user_key_create(NULL, uname, &key), 0);
-+	CU_ASSERT_EQUAL(sepol_user_modify(NULL, &spdb, key, user), 0);
-+	/* Updating an existing user must leave it declared the same way. */
-+	CU_ASSERT_EQUAL(sepol_user_modify(NULL, &spdb, key, user), 0);
-+	sepol_user_key_free(key);
-+	sepol_user_free(user);
-+
-+	datum = hashtab_search(spdb.p.p_users.table, uname);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(datum);
-+	scope = hashtab_search(spdb.p.scope[SYM_USERS].table, uname);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(scope);
-+	CU_ASSERT_EQUAL(scope->scope, SCOPE_DECL);
-+	CU_ASSERT_EQUAL(scope->decl_ids_len, 1);
-+	CU_ASSERT_EQUAL(scope->decl_ids[0], decl->decl_id);
-+	CU_ASSERT(ebitmap_get_bit(&decl->declared.scope[SYM_USERS],
-+				  datum->s.value - 1));
-+
-+	/*
-+	 * A base module read from a .pp file has no name, and
-+	 * sepol_module_policydb_to_cil() names it "base" without freeing a
-+	 * previous name; drop the source file name the parser set.
-+	 */
-+	free(spdb.p.name);
-+	spdb.p.name = NULL;
-+	/* The written module must read back and validate. */
-+	CU_ASSERT_EQUAL(
-+		sepol_policydb_to_image(NULL, &spdb, &image, &image_len), 0);
-+	CU_ASSERT_EQUAL_FATAL(sepol_policydb_create(&reread), 0);
-+	if (sepol_policydb_from_image(NULL, image, image_len, reread)) {
-+		/* A failed read has already destroyed the policydb. */
-+		CU_FAIL("written module does not read back");
-+		free(reread);
-+	} else {
-+		sepol_policydb_free(reread);
-+	}
-+	free(image);
-+
-+	fp = open_memstream(&cil, &cil_len);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(fp);
-+	CU_ASSERT_EQUAL(sepol_module_policydb_to_cil(fp, &spdb.p, 0), 0);
-+	fclose(fp);
-+	CU_ASSERT_PTR_NOT_NULL(cil ? strstr(cil, "(user api_added_u)") : NULL);
-+	if (mls) {
-+		CU_ASSERT_PTR_NOT_NULL(
-+			cil ? strstr(cil, "(userlevel api_added_u (s0 ))") :
-+			      NULL);
-+		CU_ASSERT_PTR_NOT_NULL(
-+			cil ? strstr(cil,
-+				     "(userrange api_added_u ((s0 ) (s0 (range c0 c23))))") :
-+			      NULL);
-+	}
-+	free(cil);
-+
-+	CU_ASSERT_EQUAL_FATAL(policydb_init(&expanded), 0);
-+	CU_ASSERT_EQUAL(link_modules(NULL, &spdb.p, NULL, 0, 0), 0);
-+	CU_ASSERT_EQUAL(expand_module(NULL, &spdb.p, &expanded, 0, 0), 0);
-+	expanded_user = hashtab_search(expanded.p_users.table, uname);
-+	CU_ASSERT_PTR_NOT_NULL(expanded_user);
-+	if (mls && expanded_user) {
-+		CU_ASSERT_NOT_EQUAL(expanded_user->exp_dfltlevel.sens, 0);
-+		CU_ASSERT_NOT_EQUAL(expanded_user->exp_range.level[1].sens, 0);
-+		CU_ASSERT(ebitmap_get_bit(
-+			&expanded_user->exp_range.level[1].cat, 23));
-+	}
-+
-+	policydb_destroy(&expanded);
-+	policydb_destroy(&spdb.p);
++	return 0;
 +}
-diff --git a/libsepol/tests/test-expander-users.h b/libsepol/tests/test-expander-users.h
-index cb12143c..fdfa1c7d 100644
---- a/libsepol/tests/test-expander-users.h
-+++ b/libsepol/tests/test-expander-users.h
-@@ -23,5 +23,6 @@
- #define __TEST_EXPANDER_USER_H__
- 
- void test_expander_user_mapping(void);
-+void test_user_modify_declares_user(void);
- 
- #endif
-diff --git a/libsepol/tests/test-expander.c b/libsepol/tests/test-expander.c
-index 21463acb..546dd148 100644
---- a/libsepol/tests/test-expander.c
-+++ b/libsepol/tests/test-expander.c
-@@ -342,6 +342,11 @@ int expander_add_tests(CU_pSuite suite)
- 		CU_cleanup_registry();
- 		return CU_get_error();
- 	}
-+	if (NULL == CU_add_test(suite, "user_modify_declares_user",
-+				test_user_modify_declares_user)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
++
++int string_list_add(sepol_handle_t *handle, char ***list, uint32_t *num,
++		    const char *string)
++{
++	if (!list || !num || !string)
++		return STATUS_ERR;
++	if (*num == UINT32_MAX)
++		goto omem;
++	char **tmp = reallocarray(*list, *num + 1, sizeof(char *));
++	if (!tmp)
++		goto omem;
++	*list = tmp;
++
++	(*list)[*num] = strdup(string);
++	if (!(*list)[*num])
++		goto omem;
++	(*num)++;
++
++	return STATUS_SUCCESS;
++
++omem:
++	ERR(handle, "out of memory");
++	/* tmp is assigned to list, no separate free needed */
++	return STATUS_ERR;
++}
++
++int string_list_add_unique(sepol_handle_t *handle, char ***list, uint32_t *num,
++			   const char *string)
++{
++	if (!list || !num || !string)
++		return STATUS_ERR;
++	if (string_list_contains(*list, *num, string))
++		return STATUS_SUCCESS;
++	return string_list_add(handle, list, num, string);
++}
++
++int string_list_del(char **list, uint32_t *num, const char *string)
++{
++	if (!num || !string)
++		return STATUS_ERR;
++	if (!list)
++		return (*num == 0) ? STATUS_SUCCESS : STATUS_ERR;
++
++	for (uint32_t i = 0; i < *num;) {
++		if (!strcmp(list[i], string)) {
++			free(list[i]);
++			(*num)--;
++			if (i < *num)
++				list[i] = list[*num];
++		} else {
++			i++;
++		}
 +	}
- 	if (NULL == CU_add_test(suite, "expander_alias", test_expander_alias)) {
- 		CU_cleanup_registry();
- 		return CU_get_error();
++	return STATUS_SUCCESS;
++}
++
++/* shallow copy, does not copy strings in the list */
++int string_list_scopy(sepol_handle_t *handle, char **list, uint32_t num,
++		      const char ***copy, uint32_t *num_copy)
++{
++	if (!copy || !num_copy)
++		return STATUS_ERR;
++
++	*copy = NULL;
++	*num_copy = 0;
++
++	if (num == 0)
++		return STATUS_SUCCESS;
++
++	if (!list)
++		return STATUS_ERR;
++
++	const char **tmp = calloc(num, sizeof(char *));
++	if (!tmp) {
++		ERR(handle, "out of memory");
++		return STATUS_ERR;
++	}
++
++	for (uint32_t i = 0; i < num; i++)
++		tmp[i] = list[i];
++
++	*copy = tmp;
++	*num_copy = num;
++
++	return STATUS_SUCCESS;
++}
 -- 
 2.56.1
 
