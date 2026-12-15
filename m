@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797365416;
-	b=Hg6Zr2jdh9gyKPSyQ1rY4YrU4PdOy2wfFgetCOP4nr0eiN6p1rZnHazi+B0gJzAKw3I7
-	 ErX85PGLUQwWQr+KqMSLBc7/mrp2breN4oUvvOmtliAfmxBjA2GpdT7D+aRSZrEy56hns
-	 qEnYO/zogxYiuAuNtc8iol2TdG49AZAxCGzwEahtEAKVNI3HUpiAry9wWYA/qy7vVzgkU
-	 FptuAMVmR14mD326mmRNZbJ/GE9yX2FE1JJ3oD4qHGLPub9ZVXlD6+1OwgFQT0Gz7HWjq
-	 XWSMpkS4505sB2oMCWtSkcfCeSt6GvWG51t0ZKfc6gqjS0V4sc+eMdJcvhDUbiJvLoA==
+	t=1797365417;
+	b=X6U4jPYWlzZFataWOko44CeqtLr5IOMj7nZtiIYWiZATPsVCYuLcEWEIMBNvw7e2uAA7
+	 7Jk5xW5DZE1nYO5pwkolF9TTTvmudEGXzWCkkKxsVq4tGWhmg1cLeSRrxpdx9T8GldMRS
+	 jAgu5PGtQk50RCLxmoyKJ2lgO3LUyPq/H0yBfKcMwQgKUacVEWoYP8h/WC91BX38K/xxb
+	 RK7rQHQ4pNEGM6FytT+3hffjhAgZLc2wsLuzpCIRzCVPlJ4eIFKZ8NhuK1geQakNc7b9H
+	 0+cvW3E7Bc3hnFPU5I6j3sBlXrds3pGnbppI88411S4rZj7zbsPBRKUDmQfUlPAHVoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797365416;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797365417;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=xLSBL5Q8LmxCr0deCYkQQApsh2Fh6Jr69VTEoDazaKk=;
-	b=KRbzOaGXjTKVe4vy/w9ilpnZgLvt0cf2QaFGvnLDGaEnKnPC5xF7bR/khdWB+c6b5huy
-	 IB12uaHzzXFDNDUiOtzqKOjXSYNmi2d7pCScrPzMX3N+v71ZNcufIjiGBnOosPW3hUSjk
-	 rzQlyrfs+6V6nH06PBZ29BLYvksvpVmBgNfiEsDT8FR3TJ6clDyZYz1Zn4zEinwd4elR4
-	 XcfwRnwu4APc5sLqrbzw+VEbD2JKTS/JWqevbLFwVwjj0pGIWX/OKzO0XSrac/HUmqt2e
-	 j1SBL7CYTtkiB9gMgD/WZOzVJCEvH+mPL0hPh7hsHMLv+eTrNPohWd+6bTXMl9J+O4Q==
+	bh=nlpIupxCtEKb4q7FmUic3S06d8FXJu7LFW5SWC6C6DI=;
+	b=ji9P+Ju/v3pPU3vSXfj0jcR2I3H7zb3n0TuMdrNs1Uc6fsA2OvAsuNkXJBZ6GVJrwsDS
+	 nN+1qy32+2yiZghrdy8geGNvivWbHutHjC58Va0SD550Y3NvptsNmaDNP4v1Z+ihHpwZl
+	 eLT/9rMfzBfikHfsfV25CKyNDjb0WPK4TGs3c6nYd14o7w2aZEn1djlu2FFmiIaHhGtd5
+	 7KnJ3dJ3+/aBhj7US9VtJhyYbTOuJOhPZd6CTHKChaiOEbsf3rKWCyfXIWz8fav7H0KQg
+	 d1oX4iBL/euafm4HEOcQvMJuS12WMrRol3HYhej6Aj79C6tuYCVP7uLgPIY2gBZOPqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NyB+uKwg;
-	arc=none smtp.remote-ip=209.85.222.182
-Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aSg0PbAs;
+	arc=none smtp.remote-ip=209.85.160.182
+Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEED2606A329
-	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 20:10:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEED2606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0807606A31D
+	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 20:10:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0807606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NyB+uKwg
-Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-94cb337e59fso106896385a.1
-        for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 12:10:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aSg0PbAs
+Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-56031b4d70eso9444621cf.1
+        for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 12:10:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797365415; x=1797970215; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797365416; x=1797970216; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xLSBL5Q8LmxCr0deCYkQQApsh2Fh6Jr69VTEoDazaKk=;
-        b=NyB+uKwgEzBoyiWjZD79Un+qbetFaMySiL/rDQNCuoaCwlouVk5aiRlJIwMzzl0sz5
-         kGxCitsXqp8S3jkaTdZhHfGsxuSRulGoBTYW56K2VizkMPMXgjt+LXoNO+BTlADW/pI4
-         QGXTCaB/KWURxqI5UMRVxD9WvBd/g8AwH/vWzicdROmd9XG3uOb2Abvq7sSDb5haT9fT
-         iBKyBaycteuBUFGdTmkSmbFeMyujFPy9Z7jFYBM9sI8FC9AME7eclbCND66lI22K8qbF
-         vQO25SGaHg/W2f+sYpy9dQ29AVXcdURtzfmUTKdd3NQlLj05DNIClRV5jPuNb6Z9YRfj
-         dcxA==
+        bh=nlpIupxCtEKb4q7FmUic3S06d8FXJu7LFW5SWC6C6DI=;
+        b=aSg0PbAsrnpizQpxHhsN5DYU/yQ9y1q9VBfqIGaO4JBll8M3U1J5PvSknkMWUjDeUX
+         ProwgU4Rs4mgW5y95q4BK9UwASG514ddoQeWWpIo/BmODXarIkaSl44/XKUXB/89T2Wp
+         v8WibA/EaiW1VIqJYLFmU+1kq5/8pGnhHYBDKfEhQ16EzHV7UCZxmTHqh6bHuxqhkmzQ
+         yp4O905Aerav3y7anYuhr1sOjyeWQkwtUDdppXXNOqMjGAJ65kYjPM1a9vrx+qG8CSA3
+         ipHtC5fP+fd7deXhekF+DLrbe3mXl1qK0NZUK5HT7x/fWRUpZAWAqKK0s2+Q62Gg4I60
+         kGZw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797365415; x=1797970215;
+        d=1e100.net; s=20260707; t=1797365416; x=1797970216;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xLSBL5Q8LmxCr0deCYkQQApsh2Fh6Jr69VTEoDazaKk=;
-        b=wGnHbO72JyX6059uJl9t/2QOZMusZuf8CVK8gJ9uoRT443YBA+2F0xHmt3fCmjn6zs
-         /pXHf2L9qpyo5zrFE3i5adVNm8oNzQ+u+K8sGt1LZPZLaxqyDYALlmYdP+OTZ5fXN3vU
-         5gf47rX1jIsiWi6c3IFEwtkAvHrqZzzx+8VXtweHePplNMhmKOtYx9CNwJClFlscIl1B
-         zdcXiRpr5A2FYzYa2mAPqbcS3qBk3qd4hv4IYbDc5Rmb1UhMRokxbOVdZkrbjma3gRHO
-         7MzdlOXGXgf7sn/Tj4Ywy7N3tP4brYlPkXVnz6wiQ3gLR1XFSJEFInxrQmo4baXqZtGI
-         ci3A==
-X-Gm-Message-State: AB4q+uHWT/HrERO+IKlZf/eZKEs/ff5CK8M6rddX2XeZ1o9RFZSlGnlf
-	7S3gKYHgiiJHwiH67X4hxyaBJGEwlgdzYWtNizjoILzmPyQn94WobiEQa47N1B3J
-X-Gm-Gg: AZFdTZeloVTRjqBK/wkGMUtUoWHEL/Wn/5l2rYi7K49g1kWg61mHWVEXm011jMgUbLQ
-	xhlp7ZDXyszG/+tOWMlifL7NOm9qO8PURCfHCh5IneCd+sCgy5PA3hGAt+67KIgNJxrpMlPimi0
-	4+ylK6TgufU5DIXxp/e8a56JkByf8VkAyO2o26ziRF1vajH7zhkP3+PGeaB3HOg9VqQixni++Ls
-	afvswrZHEnGQuCg/U72BtEwkXJ4UXvTsIN90ntk71qZaLKO+ogjuvmSHYCbcm9WydnA4LENgeFP
-	5h6eO1LfraU1VI/HOTQu0sAtdhyD2aT9dHj2dYSsG/ZFxGm7PhfUmIMGIspfMRiHLz9oO1RmdLK
-	6FMoB3KnnufpRtNwN5ezqGtL4Zb9l/5QrCqnLbGiau9p7+cyhCpLCfHck9Au6kvXDXCuq3jKVKe
-	WRjSEfXJgM95g4/ZUC0dUt2Tj0T9LMDCSQIgN8n/B2b702Sj9v8gpGBXcWIOxkXqFfY/JsjDhrj
-	StWekDQ207LaH8/T7h1qTiRXb6m1Tg3iWIL2DWY6tH8jkM6NJ3nBTGA8ri6hYo/XsMmyT8CPz+4
-	zYP8ZPMoqdjdl/zVz8C5eni5quOHJyS9s8M6kPnOdXcObvuzNacVA0yOw45fsGGgYbGzS1/N3IX
-	x5RcxXEA4roKWZeQF9582tVRzRXIV6vAdSq7WuC7LLV9J9anJk1+sUysxXKjfDvKrZsHBPJCUhA
-	z+RGi7fI1u+Jf8nqiC6F473A5fMLUHf3MGJB04bNAa1VD1ftC+Wfvh3TvFiEtLoiiKycE/
-X-Received: by 2002:a05:620a:458a:b0:945:e177:895b with SMTP id af79cd13be357-94d45e067c5mr54798885a.7.1797365414780;
-        Tue, 15 Dec 2026 12:10:14 -0800 (PST)
+        bh=nlpIupxCtEKb4q7FmUic3S06d8FXJu7LFW5SWC6C6DI=;
+        b=h6yTsrpqKNNKz65GGX5RHWVM6M3Y2frCd5oX+Y7Kp9gcWGiqNu+BO1bnpYNm3OjeOb
+         RUPoT4j5QsX0HVCpWFGbWPBXgihsi0Q0zpMVMt1+m/frJ0ejs/DvARjMvPLhNND/xDY7
+         /05IcsyZLAjfMWeFQFESIk4fsaMgfTkO0xRBRvcdRlOgkHrRm2fa2+dyTaTf81eoZgKH
+         Q2iyq85Lv5WdDL1cT6Navy5WcCs/eFtYTRypM3oKLzsl5bJbmpIuadr61Hz9+WVJf6SA
+         4l4bkXW7LiYEHg9cSxo2sUYP8dHw4sMk1IVniBnSTxiQp1mnlIEaYZ3HmVJJZTQli6HK
+         QnGg==
+X-Gm-Message-State: AB4q+uEltyaUjN8otsqmoW8EfE8cowPiDvddb8YWkpeRnxx26Eyqdeub
+	2t2QVy4uLCprQTC3wh+pzrdvoGRcsB1AgwY2AnQ5UtoSOVXA0vl8PjTjmMp4bxTo
+X-Gm-Gg: AZFdTZfwpU1+UKi6zKhsQ7ERqzBHPmyssVin4s9It5XGpetoRhpCFszRkodF15BFGJv
+	HKFvSSpIgQ4YRSvR7hfmSk5HZv561Z5NHFhC1RRJXMe1/H3eAcbhKGumpSxpO9AM1FmRzlArGjo
+	ZOrC+76LabaOmh2hXsRNJu2b5Kwz5P150pXIsY7BkIRolmWxKZxByGZFAgzxyd5zJDakNF+Csuz
+	+q4si7u/5YrPxkusqrvBAlwA+6owsQlw9AmhAHDtxUNiOJ7HTfU9jXT7NpHT+C5fZcIh2ni4Q9r
+	68wVaBYoeqi/yaLwDO1bIMuM4oIL+vG5dZZbaNNpdSmIDVuERlWZGx+KxJqHecPUHTAc8bxo/My
+	bQiMhZy82fZqa37A1nKCn113TugFPGMQ8Uv47pU7SSDoJAbqgQFpuW3tX63krOrlGwFwz61oCCf
+	+E21dyI/YyODC1oOMe04fxknFxVbDJ6r/8FV4v/h8k1Ud/6vK15ZS2OaqMVoiP34zuSsokMhaVN
+	q/OviYtxo+XMJ64JtlA7VC1eOFO/YcriNdXTMucptq+q4aJq5fTy4+h2L3YkD4o1JUY2Rh5Rk20
+	N6oYh15VElWXvgp8Zbcdm1SZQfsvdxEeAVptezaFZwRcEVNlRIv0CLdjpM+wBHMtHczO7ba365v
+	CV+KQjvb6fC91FyZS6aFux+jQ3dMos4u307lDZO0MDSrJBQsaDeZET4sgO6Cq63+cRYq/rh/WsJ
+	6m8ti2RKFjSlG3mFi85t3IBOtvLhyGhYGgYtFSiYlZNgrf6qE88pFwEd3hc7vYhVtaYNRznQ==
+X-Received: by 2002:a05:620a:45a8:b0:949:6a51:5643 with SMTP id af79cd13be357-94d43cc8a8cmr65667585a.6.1797365415665;
+        Tue, 15 Dec 2026 12:10:15 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3f26c51csm23112685a.36.2026.12.15.12.10.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 12:10:14 -0800 (PST)
+        Tue, 15 Dec 2026 12:10:15 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH v3 33/42] checkpolicy: unlink any class that a ~ complement leaves empty
-Date: Tue, 15 Dec 2026 15:09:28 -0500
-Message-ID: <20261215200938.397364-33-stephen.smalley.work@gmail.com>
+Subject: [PATCH v3 34/42] libsepol,checkpolicy: honor optional blocks for permissive and neveraudit
+Date: Tue, 15 Dec 2026 15:09:29 -0500
+Message-ID: <20261215200938.397364-34-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215200938.397364-1-stephen.smalley.work@gmail.com>
 References: <20261215200938.397364-1-stephen.smalley.work@gmail.com>
@@ -104,229 +104,531 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-define_te_avtab_helper() builds one class_perm_node per class of an
-access vector rule. When a "~" permission set selects no permission of
-a class, the node of that class is freed, but it is only unlinked when
-it is the head of the list. In any other position the preceding node
-keeps pointing at the freed node, which is read again when the rule is
-expanded or written to a module, and freed again by avrule_destroy():
+A permissive or neveraudit statement in an optional block takes effect
+even if the block is disabled:
 
-    class file { read write getattr }
-    class lnk_file { read }
-    class dir { read search }
-    allow app_t self:{ file lnk_file dir } ~read;
+    type app_t;
+    optional {
+        require { type debug_tools_t; }   # declared nowhere
+        permissive app_t;
+        allow app_t conf_t:file write;
+    }
 
-checkpolicy and checkmodule crash on such a rule, or fail the
-new_perm->tclass assertion of copy_neverallow() if it is a neverallow
-rule.
+The allow rule is dropped, but app_t is permissive in the kernel policy.
+define_permissive() and define_neveraudit() set the flag on the type
+datum of the policy-wide symbol table, so nothing ties it to the block.
+Expansion copies the flags of every enabled type, linking ORs the flags
+of a module's types into the base, and pp writes typepermissive outside
+of the optional. The same policy written in CIL is not affected.
 
-Remember the last node that was kept and unlink through it, so that
-the rule is left with the classes that still have permissions.
+Handle these flags like bounds, see commit e6def3e7486f ("Fix problem
+with bounds statements in optional blocks"): set them on the type datum
+of the current avrule_decl, which is the policy-wide one only at the
+global level, and when expanding copy them to the kernel policy for the
+enabled decls. When linking, leave the flags of a decl's type datum on
+the copied decl instead of merging them into the base type. module_to_cil
+needs no change, it already writes the types of a decl inside of its
+optional.
 
-Add a regression test that compiles allow, auditallow, dontaudit,
-neverallow and conditional allow rules with the emptied classes at the
-head, in the middle and at the tail of the class list, and compares
-the result with the same rules spelled out.
+Both statements accept a type alias, which get_local_type() does not
+return, so resolve it to its primary type first. As a side effect pp no
+longer loses a permissive or neveraudit statement that names an alias
+declared in the same module.
 
-Reference: ANT-2026-FMXXRKX0
-Fixes: 00728e12d4a7 ("checkpolicy: only set declared permission bits for wildcards")
+module_to_cil now writes a type named by such a statement in an
+optional block twice as a requirement of the block, because the type
+also has a datum in the decl's own symbol table now. typebounds in an
+optional block has always done the same; CIL takes the union, so the
+output is unchanged in effect.
+
+Statements outside of optional blocks behave as before. So do modules
+compiled by an older checkmodule, which carry the flag in the policy-wide
+symbol table: they have to be recompiled to get the fix.
+
+Add a checkpolicy test for statements at the global level and in
+enabled, disabled, nested and else blocks, and a libsepol test that
+links a module into a base and expands the result.
+
+Reference: ANT-2026-7EQUYONA
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- checkpolicy/Makefile                       |   1 +
- checkpolicy/policy_define.c                |   8 +-
- checkpolicy/tests/test_empty_complement.sh | 131 +++++++++++++++++++++
- 3 files changed, 138 insertions(+), 2 deletions(-)
- create mode 100644 checkpolicy/tests/test_empty_complement.sh
+ checkpolicy/Makefile                          |  1 +
+ checkpolicy/policy_define.c                   | 40 +++++++++-
+ checkpolicy/tests/test_permissive_optional.sh | 68 +++++++++++++++++
+ libsepol/src/expand.c                         | 47 ++++++++++++
+ libsepol/src/link.c                           |  9 ++-
+ libsepol/tests/libsepol-tests.c               |  2 +
+ .../tests/policies/test-permissive/base.conf  | 51 +++++++++++++
+ .../policies/test-permissive/module.conf      | 30 ++++++++
+ libsepol/tests/test-permissive.c              | 75 +++++++++++++++++++
+ libsepol/tests/test-permissive.h              | 10 +++
+ 10 files changed, 328 insertions(+), 5 deletions(-)
+ create mode 100644 checkpolicy/tests/test_permissive_optional.sh
+ create mode 100644 libsepol/tests/policies/test-permissive/base.conf
+ create mode 100644 libsepol/tests/policies/test-permissive/module.conf
+ create mode 100644 libsepol/tests/test-permissive.c
+ create mode 100644 libsepol/tests/test-permissive.h
 
 diff --git a/checkpolicy/Makefile b/checkpolicy/Makefile
-index 5d8a34b41aac..8583b354a59c 100644
+index 8583b354a59c..c26081ded1df 100644
 --- a/checkpolicy/Makefile
 +++ b/checkpolicy/Makefile
-@@ -61,6 +61,7 @@ test: checkpolicy checkmodule tests/test-type-enabled
- 	sh ./tests/test_require_alias.sh
+@@ -62,6 +62,7 @@ test: checkpolicy checkmodule tests/test-type-enabled
  	sh ./tests/test_negative_typeset.sh
  	sh ./tests/test_neverallow_notself.sh
-+	sh ./tests/test_empty_complement.sh
+ 	sh ./tests/test_empty_complement.sh
++	sh ./tests/test_permissive_optional.sh
  
  tests/test-type-enabled: tests/test_type_enabled.c $(LIBSEPOLA)
  	$(CC) $(CPPFLAGS) $(CFLAGS) -o $@ $^ $(LDFLAGS) $(LDLIBS_LIBSEPOLA)
 diff --git a/checkpolicy/policy_define.c b/checkpolicy/policy_define.c
-index 0f2e471e3405..b2a9cc50448c 100644
+index b2a9cc50448c..d2e0bd81c339 100644
 --- a/checkpolicy/policy_define.c
 +++ b/checkpolicy/policy_define.c
-@@ -2864,7 +2864,7 @@ static int define_te_avtab_helper(int which, avrule_t **rule)
- 	char *id;
- 	class_datum_t *cladatum;
- 	perm_datum_t *perdatum = NULL;
--	class_perm_node_t *perms, *tail = NULL, *cur_perms = NULL;
-+	class_perm_node_t *perms, *tail = NULL, *cur_perms = NULL, *prev;
- 	ebitmap_t tclasses;
- 	ebitmap_node_t *node;
- 	avrule_t *avrule;
-@@ -2961,6 +2961,7 @@ static int define_te_avtab_helper(int which, avrule_t **rule)
+@@ -213,6 +213,40 @@ cleanup:
+ 	return ret == 1 ? 0 : -1;
+ }
  
- 	while ((id = queue_remove(id_queue))) {
- 		cur_perms = perms;
-+		prev = NULL;
- 		ebitmap_for_each_positive_bit(&tclasses, node, i) {
- 			cladatum = policydbp->class_val_to_struct[i];
++/*
++ * Set flags of a type on its datum of the current avrule_decl, as
++ * define_typebounds_helper() does for bounds, so that they only take
++ * effect if the enclosing optional block is enabled.
++ */
++static int set_local_type_flags(type_datum_t *t, uint32_t flags)
++{
++	char *id;
++	uint32_t value, i;
++
++	/* resolve an alias, which may be one of another alias, to its type */
++	for (i = 0; i < policydbp->p_types.nprim; i++) {
++		if (t->flavor != TYPE_ALIAS && t->primary)
++			break;
++		value = (t->flavor == TYPE_ALIAS) ? t->primary : t->s.value;
++		t = policydbp->type_val_to_struct[value - 1];
++	}
++
++	value = t->s.value;
++	id = strdup(policydbp->p_type_val_to_name[value - 1]);
++	if (!id) {
++		yyerror("Out of memory!");
++		return -1;
++	}
++	t = get_local_type(id, value, 0);
++	if (!t) {
++		yyerror("Out of memory!");
++		return -1;
++	}
++	t->flags |= flags;
++
++	return 0;
++}
++
+ int define_permissive(void)
+ {
+ 	char *type = NULL;
+@@ -249,7 +283,8 @@ int define_permissive(void)
+ 		goto out;
+ 	}
  
-@@ -2982,7 +2983,9 @@ static int define_te_avtab_helper(int which, avrule_t **rule)
- 				if (cur_perms->data == 0) {
- 					class_perm_node_t *tmp = cur_perms;
- 					yywarn("omitting avrule with no permission set");
--					if (perms == cur_perms)
-+					if (prev)
-+						prev->next = cur_perms->next;
-+					else
- 						perms = cur_perms->next;
- 					cur_perms = cur_perms->next;
- 					free(tmp);
-@@ -3025,6 +3028,7 @@ static int define_te_avtab_helper(int which, avrule_t **rule)
- 						   << (perdatum->s.value - 1);
- 			}
- next:
-+			prev = cur_perms;
- 			cur_perms = cur_perms->next;
- 		}
+-	t->flags |= TYPE_FLAGS_PERMISSIVE;
++	if (set_local_type_flags(t, TYPE_FLAGS_PERMISSIVE))
++		rc = -1;
  
-diff --git a/checkpolicy/tests/test_empty_complement.sh b/checkpolicy/tests/test_empty_complement.sh
+ out:
+ 	free(type);
+@@ -292,7 +327,8 @@ int define_neveraudit(void)
+ 		goto out;
+ 	}
+ 
+-	t->flags |= TYPE_FLAGS_NEVERAUDIT;
++	if (set_local_type_flags(t, TYPE_FLAGS_NEVERAUDIT))
++		rc = -1;
+ 
+ out:
+ 	free(type);
+diff --git a/checkpolicy/tests/test_permissive_optional.sh b/checkpolicy/tests/test_permissive_optional.sh
 new file mode 100644
-index 000000000000..08f979158b83
+index 000000000000..adf78aa97812
 --- /dev/null
-+++ b/checkpolicy/tests/test_empty_complement.sh
-@@ -0,0 +1,131 @@
++++ b/checkpolicy/tests/test_permissive_optional.sh
+@@ -0,0 +1,68 @@
 +#!/bin/sh
-+#
-+# A "~" permission set that selects no permission of a class drops that
-+# class from an access vector rule.  Check that the remaining classes of
-+# the rule are kept, whatever the position of the dropped classes.
-+#
 +set -eu
 +
 +BASEDIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 +CHECKPOLICY=${CHECKPOLICY:-"${BASEDIR}/../checkpolicy"}
-+CHECKMODULE=${CHECKMODULE:-"${BASEDIR}/../checkmodule"}
-+OUTDIR=$(mktemp -d "${TMPDIR:-/tmp}/empty-complement.XXXXXX")
++OUTDIR=$(mktemp -d "${TMPDIR:-/tmp}/permissive-optional.XXXXXX")
 +trap 'rm -rf "$OUTDIR"' EXIT HUP INT TERM
 +
-+# "~read" is empty for one_a, one_b, one_c and one_d, "write" for two and
-+# "search" for three.  Rules list their classes in declaration order.
-+cat > "$OUTDIR/prefix" <<'EOF'
-+class one_a
-+class two
-+class one_b
-+class one_c
-+class three
-+class one_d
-+sid kernel
-+class one_a { read }
-+class two { read write }
-+class one_b { read }
-+class one_c { read }
-+class three { read search }
-+class one_d { read }
-+type test_t;
-+bool test_b false;
-+allow test_t self:two read;
-+EOF
-+cat > "$OUTDIR/suffix" <<'EOF'
-+role test_r;
-+role test_r types test_t;
-+user test_u roles test_r;
-+sid kernel test_u:test_r:test_t
-+EOF
++enabled='require { type other_t; }'
++disabled='require { type missing_t; }'
++count=0
 +
-+# write_policy FILE STATEMENT...
-+write_policy() {
-+    file=$1
++# check EXPECTED STATEMENT...: compile a policy with the statements and
++# compare the permissive and neveraudit statements of the kernel policy.
++check() {
++    expected=$1
 +    shift
 +    {
-+        cat "$OUTDIR/prefix"
++        printf '%s\n' 'class file' 'sid kernel' 'class file { read write }' \
++            'type test_t;' 'typealias test_t alias test_alias_t;' \
++            'type other_t;' 'allow test_t self:file read;'
 +        printf '%s\n' "$@"
-+        cat "$OUTDIR/suffix"
-+    } > "$file"
-+}
-+
-+# run COMMAND...: fail with the command's messages unless it succeeds
-+run() {
-+    if ! "$@" > "$OUTDIR/log" 2>&1; then
-+        cat "$OUTDIR/log" >&2
-+        printf 'FAIL: %s\n' "$*" >&2
++        printf '%s\n' 'role test_r;' 'role test_r types test_t;' \
++            'user system_u roles test_r;' 'sid kernel system_u:test_r:test_t'
++    } > "$OUTDIR/policy.conf"
++    "$CHECKPOLICY" -o "$OUTDIR/policy.bin" "$OUTDIR/policy.conf"
++    "$CHECKPOLICY" -b -F -o "$OUTDIR/kernel.conf" "$OUTDIR/policy.bin"
++    actual=$(sed -n -e '/^permissive /p' -e '/^neveraudit /p' \
++        "$OUTDIR/kernel.conf" | tr '\n' ' ')
++    if [ "$actual" != "$expected" ]; then
++        printf 'FAIL: %s\n  expected: %s\n  actual:   %s\n' "$*" \
++            "$expected" "$actual" >&2
 +        exit 1
 +    fi
++    count=$((count + 1))
 +}
 +
-+count=0
-+for position in head middle tail adjacent several all; do
-+    kept='two three'
-+    case $position in
-+        head) classes='one_a two three' ;;
-+        middle) classes='two one_b three' ;;
-+        tail) classes='two three one_d' ;;
-+        adjacent) classes='two one_b one_c three' ;;
-+        several) classes='one_a two one_b one_c three one_d' ;;
-+        all) classes='one_a one_b one_c one_d'; kept='' ;;
-+    esac
-+    for kind in allow auditallow dontaudit neverallow conditional; do
-+        # A conditional whose only rule is dropped is kept, empty: skip it.
-+        if [ "$kind" = conditional ] && [ -z "$kept" ]; then
-+            continue
-+        fi
-+        case $kind in
-+            conditional) keyword=allow ;;
-+            *) keyword=$kind ;;
-+        esac
-+        rule="$keyword test_t self:{ $classes } ~read;"
-+        expected=
-+        for class in $kept; do
-+            case $class in
-+                two) perm=write ;;
-+                three) perm=search ;;
-+            esac
-+            expected="$expected $keyword test_t self:$class $perm;"
-+        done
-+        if [ "$kind" = conditional ]; then
-+            rule="if (test_b) { $rule }"
-+            expected="if (test_b) { $expected }"
-+        fi
-+        write_policy "$OUTDIR/input.conf" "$rule"
-+        write_policy "$OUTDIR/expected.conf" "$expected"
++for kind in permissive neveraudit; do
++    set=$kind' test_t; '
 +
-+        # Kernel policy: the same rules as when they are spelled out.
-+        for policy in input expected; do
-+            run "$CHECKPOLICY" -o "$OUTDIR/$policy.bin" "$OUTDIR/$policy.conf"
-+            run "$CHECKPOLICY" -b -F -o "$OUTDIR/$policy.out" \
-+                "$OUTDIR/$policy.bin"
-+        done
-+        diff -u "$OUTDIR/expected.out" "$OUTDIR/input.out"
++    # outside of an optional block and in an enabled one the type is flagged
++    check "$set" "$kind test_t;"
++    check "$set" "$kind test_alias_t;"
++    check "$set" "optional { $enabled $kind test_t; }"
++    check "$set" "optional { $enabled $kind test_alias_t; }"
++    check "$set" "optional { $enabled optional { $enabled $kind test_t; } }"
++    check "$set" "optional { $disabled } else { $kind test_t; }"
++    check "$set" "optional { $disabled $kind test_t; }" \
++        "optional { $enabled $kind test_t; }"
++    check "$kind new_t; " "optional { $enabled type new_t; $kind new_t; }"
 +
-+        # Base module: likewise, in no particular order.
-+        for policy in input expected; do
-+            run "$CHECKMODULE" -o "$OUTDIR/$policy.mod" "$OUTDIR/$policy.conf"
-+            run "$CHECKMODULE" -b -C -o "$OUTDIR/$policy.cil" \
-+                "$OUTDIR/$policy.mod"
-+            sort "$OUTDIR/$policy.cil" > "$OUTDIR/$policy.sorted"
-+        done
-+        diff -u "$OUTDIR/expected.sorted" "$OUTDIR/input.sorted"
-+
-+        # A neverallow rule still covers the classes that are left.
-+        if [ "$kind" = neverallow ] && [ -n "$kept" ]; then
-+            write_policy "$OUTDIR/violation.conf" "$rule" \
-+                'allow test_t self:three search;'
-+            if "$CHECKPOLICY" -o "$OUTDIR/violation.bin" \
-+                "$OUTDIR/violation.conf" > "$OUTDIR/log" 2>&1 ||
-+                ! grep -q 'neverallow .* violated by allow test_t test_t:three' \
-+                    "$OUTDIR/log"; then
-+                cat "$OUTDIR/log" >&2
-+                printf 'FAIL: neverallow not enforced: %s\n' "$rule" >&2
-+                exit 1
-+            fi
-+        fi
-+        count=$((count + 1))
-+    done
++    # a disabled optional block must not flag the type
++    check '' "optional { $disabled $kind test_t; }"
++    check '' "optional { $disabled $kind test_alias_t; }"
++    check '' "optional { $enabled optional { $disabled $kind test_t; } }"
++    check '' "optional { $enabled } else { $kind test_t; }"
++    check '' "optional { $disabled $kind test_t; }" \
++        "optional { $enabled allow test_t other_t:file read; }"
++    check '' "optional { $disabled type new_t; $kind new_t; }"
 +done
-+printf 'PASS %s empty-complement compiler cases\n' "$count"
++
++# both statements, of which one is in a disabled optional block
++check 'permissive test_t; ' 'permissive test_t;' \
++    "optional { $disabled neveraudit test_t; }"
++check 'neveraudit test_t; ' 'neveraudit test_t;' \
++    "optional { $disabled permissive test_t; }"
++
++printf 'PASS %s permissive and neveraudit optional cases\n' "$count"
+diff --git a/libsepol/src/expand.c b/libsepol/src/expand.c
+index 93a27c926cdd..644604f04019 100644
+--- a/libsepol/src/expand.c
++++ b/libsepol/src/expand.c
+@@ -666,6 +666,50 @@ static int type_bounds_copy_callback(hashtab_key_t key, hashtab_datum_t datum,
+ 	return 0;
+ }
+ 
++/*
++ * A permissive or neveraudit statement within an optional block is kept
++ * on the type datum of its avrule_decl, so like the boundaries these
++ * flags are copied for the enabled declarations only.
++ */
++static int type_flags_copy_callback(hashtab_key_t key, hashtab_datum_t datum,
++				    void *data)
++{
++	expand_state_t *state = (expand_state_t *)data;
++	type_datum_t *type = (type_datum_t *)datum;
++	type_datum_t *dest;
++	uint32_t flags;
++
++	flags = type->flags & (TYPE_FLAGS_PERMISSIVE | TYPE_FLAGS_NEVERAUDIT);
++	if (!flags)
++		return 0;
++
++	if (!is_id_enabled((char *)key, state->base, SYM_TYPES))
++		return 0;
++
++	dest = hashtab_search(state->out->p_types.table, (char *)key);
++	if (!dest) {
++		ERR(state->handle, "Type lookup failed for %s", (char *)key);
++		return -1;
++	}
++	dest->flags |= flags;
++
++	if (flags & TYPE_FLAGS_PERMISSIVE)
++		if (ebitmap_set_bit(&state->out->permissive_map, dest->s.value,
++				    1)) {
++			ERR(state->handle, "Out of memory!");
++			return -1;
++		}
++
++	if (flags & TYPE_FLAGS_NEVERAUDIT)
++		if (ebitmap_set_bit(&state->out->neveraudit_map, dest->s.value,
++				    1)) {
++			ERR(state->handle, "Out of memory!");
++			return -1;
++		}
++
++	return 0;
++}
++
+ static int role_bounds_copy_callback(hashtab_key_t key, hashtab_datum_t datum,
+ 				     void *data)
+ {
+@@ -3372,6 +3416,9 @@ int expand_module(sepol_handle_t *handle, policydb_t *base, policydb_t *out,
+ 		if (hashtab_map(decl->p_types.table, type_bounds_copy_callback,
+ 				&state))
+ 			goto cleanup;
++		if (hashtab_map(decl->p_types.table, type_flags_copy_callback,
++				&state))
++			goto cleanup;
+ 	}
+ 	/* Expand any attributes in each attributes' types ebitmap */
+ 	if (expand_attributes_in_attributes(state.handle, state.out)) {
+diff --git a/libsepol/src/link.c b/libsepol/src/link.c
+index 6124a51bab34..eb776a7fdc85 100644
+--- a/libsepol/src/link.c
++++ b/libsepol/src/link.c
+@@ -476,8 +476,6 @@ static int type_copy_callback(hashtab_key_t key, hashtab_datum_t datum,
+ 			    state->cur_mod_name, id);
+ 			return -1;
+ 		}
+-
+-		base_type->flags |= type->flags;
+ 	} else {
+ 		if (state->verbose)
+ 			INFO(state->handle, "copying type %s", id);
+@@ -491,7 +489,6 @@ static int type_copy_callback(hashtab_key_t key, hashtab_datum_t datum,
+ 			goto cleanup;
+ 		}
+ 		new_type->primary = type->primary;
+-		new_type->flags = type->flags;
+ 		new_type->flavor = type->flavor;
+ 		/* for attributes, the writing of new_type->types is
+ 		   done in type_fix_callback() */
+@@ -508,6 +505,12 @@ static int type_copy_callback(hashtab_key_t key, hashtab_datum_t datum,
+ 		base_type = new_type;
+ 	}
+ 
++	/* The flags of a type datum of an avrule_decl stay with that decl,
++	 * so that they only take effect if it is enabled, see
++	 * type_flags_copy_callback() in expand.c. */
++	if (state->dest_decl == NULL)
++		base_type->flags |= type->flags;
++
+ 	if (state->dest_decl) {
+ 		new_id = NULL;
+ 		if ((new_type = calloc(1, sizeof(*new_type))) == NULL) {
+diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
+index 6a794236b5c1..6a8c2904ac90 100644
+--- a/libsepol/tests/libsepol-tests.c
++++ b/libsepol/tests/libsepol-tests.c
+@@ -32,6 +32,7 @@
+ #include "test-ocontext.h"
+ #include "test-cil-blockabstract.h"
+ #include "test-cil.h"
++#include "test-permissive.h"
+ 
+ #include <CUnit/Basic.h>
+ #include <CUnit/Console.h>
+@@ -88,6 +89,7 @@ static bool do_tests(int interactive, int verbose)
+ 	DECLARE_SUITE(ocontext);
+ 	DECLARE_SUITE(cil_blockabstract);
+ 	DECLARE_SUITE(cil);
++	DECLARE_SUITE(permissive);
+ 
+ 	if (verbose)
+ 		CU_basic_set_mode(CU_BRM_VERBOSE);
+diff --git a/libsepol/tests/policies/test-permissive/base.conf b/libsepol/tests/policies/test-permissive/base.conf
+new file mode 100644
+index 000000000000..0cb4a40b0f21
+--- /dev/null
++++ b/libsepol/tests/policies/test-permissive/base.conf
+@@ -0,0 +1,51 @@
++class process
++class file
++
++sid kernel
++
++class process { fork }
++class file { read }
++
++ifdef(`enable_mls',`
++sensitivity s0;
++dominance { s0 }
++category c0;
++level s0:c0;
++
++mlsconstrain file { read } ( h1 dom h2 );
++')
++
++type sys_isid;
++allow sys_isid self : process fork;
++
++type base_global_t;
++type base_enabled_t;
++type base_disabled_t;
++type mod_global_t;
++type mod_enabled_t;
++type mod_disabled_t;
++
++permissive base_global_t;
++neveraudit base_global_t;
++
++optional {
++	require {
++		type sys_isid;
++	}
++	permissive base_enabled_t;
++	neveraudit base_enabled_t;
++}
++
++# missing_t is declared nowhere, so this block is disabled.
++optional {
++	require {
++		type missing_t;
++	}
++	permissive base_disabled_t;
++	neveraudit base_disabled_t;
++}
++
++role sys_role;
++role sys_role types sys_isid;
++gen_user(sys_user,, sys_role, s0, s0 - s0:c0)
++sid kernel gen_context(sys_user:sys_role:sys_isid, s0)
+diff --git a/libsepol/tests/policies/test-permissive/module.conf b/libsepol/tests/policies/test-permissive/module.conf
+new file mode 100644
+index 000000000000..2d56cce6a200
+--- /dev/null
++++ b/libsepol/tests/policies/test-permissive/module.conf
+@@ -0,0 +1,30 @@
++module permissive_module 1.0;
++
++require {
++	type mod_global_t;
++}
++
++type mod_decl_t;
++typealias mod_decl_t alias mod_alias_t;
++
++permissive mod_global_t;
++neveraudit mod_global_t;
++permissive mod_alias_t;
++neveraudit mod_alias_t;
++
++optional {
++	require {
++		type mod_enabled_t;
++	}
++	permissive mod_enabled_t;
++	neveraudit mod_enabled_t;
++}
++
++# missing_t is declared nowhere, so this block is disabled.
++optional {
++	require {
++		type mod_disabled_t, missing_t;
++	}
++	permissive mod_disabled_t;
++	neveraudit mod_disabled_t;
++}
+diff --git a/libsepol/tests/test-permissive.c b/libsepol/tests/test-permissive.c
+new file mode 100644
+index 000000000000..25c9503d5046
+--- /dev/null
++++ b/libsepol/tests/test-permissive.c
+@@ -0,0 +1,75 @@
++#include "test-permissive.h"
++
++#include "helpers.h"
++
++#include <sepol/policydb/expand.h>
++#include <sepol/policydb/link.h>
++
++extern int mls;
++
++int permissive_test_init(void)
++{
++	return 0;
++}
++
++int permissive_test_cleanup(void)
++{
++	return 0;
++}
++
++static void check_flags(const policydb_t *p, const char *name, int expected)
++{
++	const type_datum_t *type = hashtab_search(p->p_types.table, name);
++
++	CU_ASSERT_PTR_NOT_NULL_FATAL(type);
++	CU_ASSERT_EQUAL(ebitmap_get_bit(&p->permissive_map, type->s.value),
++			expected);
++	CU_ASSERT_EQUAL(ebitmap_get_bit(&p->neveraudit_map, type->s.value),
++			expected);
++}
++
++/*
++ * A permissive or neveraudit statement takes effect outside of an optional
++ * block and in an enabled one, but not in a disabled one, whether it is in
++ * the base or in a module that is linked into it.
++ */
++static void test_permissive_optional(void)
++{
++	policydb_t base, mod, expanded;
++	policydb_t *mods[] = { &mod };
++
++	if (test_load_policy(&base, POLICY_BASE, mls, "test-permissive",
++			     "base.conf"))
++		CU_FAIL_FATAL("Failed to load base policy");
++	if (test_load_policy(&mod, POLICY_MOD, mls, "test-permissive",
++			     "module.conf"))
++		CU_FAIL_FATAL("Failed to load module");
++	if (policydb_init(&expanded))
++		CU_FAIL_FATAL("Failed to initialize policy");
++
++	CU_ASSERT_FATAL(link_modules(NULL, &base, mods, 1, 0) == 0);
++	CU_ASSERT_FATAL(expand_module(NULL, &base, &expanded, 0, 0) == 0);
++
++	check_flags(&expanded, "sys_isid", 0);
++	check_flags(&expanded, "base_global_t", 1);
++	check_flags(&expanded, "base_enabled_t", 1);
++	check_flags(&expanded, "base_disabled_t", 0);
++	check_flags(&expanded, "mod_global_t", 1);
++	check_flags(&expanded, "mod_decl_t", 1);
++	check_flags(&expanded, "mod_enabled_t", 1);
++	check_flags(&expanded, "mod_disabled_t", 0);
++
++	policydb_destroy(&expanded);
++	policydb_destroy(&mod);
++	policydb_destroy(&base);
++}
++
++int permissive_add_tests(CU_pSuite suite)
++{
++	if (NULL == CU_add_test(suite, "permissive_optional",
++				test_permissive_optional)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	return 0;
++}
+diff --git a/libsepol/tests/test-permissive.h b/libsepol/tests/test-permissive.h
+new file mode 100644
+index 000000000000..f25582ce6936
+--- /dev/null
++++ b/libsepol/tests/test-permissive.h
+@@ -0,0 +1,10 @@
++#ifndef TEST_PERMISSIVE_H__
++#define TEST_PERMISSIVE_H__
++
++#include <CUnit/Basic.h>
++
++int permissive_test_init(void);
++int permissive_test_cleanup(void);
++int permissive_add_tests(CU_pSuite suite);
++
++#endif
 -- 
 2.56.1
 
