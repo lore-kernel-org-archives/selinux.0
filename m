@@ -1,153 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.73
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797297704;
-	b=M2q4MN4FhBOy9bSNyCTGttJSc5O1z+uxwBqIncipr4lShYHCyBH2qa+iffE4xSA4/gdb
-	 aXTMM2Ji+jpXRwqpq14Snnk/Ks7JMv5NGRwCptCFwVeXBz8a1xf9BSEgU1X5bW/4LlHxl
-	 WHrnzadZsqfDJwHIID72FXYMtWedpmgITL+XyJ2Klb554kRBB+vFX/SSxpozdk3olAR5B
-	 HWsNWhqNKdnym1omexHskZS6SMIy7VPH/ZKxQ3V7SNc3MmCqMVbHxYxXjuTtgGrUBZwWZ
-	 A/7KuI0aN+rkuWlC/CufrWExuH1wbAfVNymyqJQofK2oiWQSYEFXGnkwTbkNwNyKQoA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797297704;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=fIX6CisNHgGhsmh716qdXznV8/bNF5PGN8T63PXreLI=;
-	b=wGWYV/rn3PV5ptGFo3EaJ6XZJYLCM87tf7Pc9ojvnNpLVrG5b5Vnb7r5qLdfOPSI5DXR
-	 ZmDDvKIXFDgS8fFDGha1zA5Gt+IHpukbXray/tguN4TnIBStIe3LJZzYhpkseoUig7gol
-	 n/I4OSDKQU/DO/hysK/M/fc53TAM1K8iNext109L/ZBrH4gMINTaOgzj3i3HgwCT9ZmMk
-	 jzMT6pGZFVr/hbbSJiwZmqIfYsN+FsDT6EtqdMtgCATCo6EFUoqOc5Ve+MW9jLT49IFAk
-	 ud1dg71TtvlvrN4Ri09TCZ9jNOainYv0X0duUvOjp+ZFSXMKR/jN8++Yx60P1KTd3xg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=link.cuhk.edu.hk;
-	spf=pass smtp.mailfrom=link.cuhk.edu.hk;
-	dkim=pass header.d=link.cuhk.edu.hk header.i=@link.cuhk.edu.hk header.a=rsa-sha256 header.s=selector1 header.b=Zc0EPVCH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.73
-Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazon11020073.outbound.protection.outlook.com [52.101.228.73])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797325549;
+	b=MSitp5XPBoiuixMzm9mazpD32nf5NuZ8NCnPkwvwvcQrppV2O/CT7SWwhnXh7McwEFpf
+	 TFTn9G4eBhdd2aQ3iw9p58n/+9tFYsbHMcfDdXxlDOYbS8/l1SPx61bJhT1K1INEdrwSw
+	 mv7mM4PvVFi+/LbEetOV7pd0gV1UKTKT/NZpZ2dRcBBBkRBLZM3eD6RcMUNmkBvBmawkP
+	 9PLJGh0GOGb2nhcrHIt0AtGMxSMHCOVraQ7sh4vnmvCx8H+5SAMR7AdovWybEnEzbSMER
+	 fUFeDbGpNcvt1Ib6cLPEOA9+Tmnbwb2liJWcJlZug9IDdHP/GiipxY+xz+JtaE1l9oA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797325549;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=U33lkJdiv4Uuece5vq/L1BCaLrKx1jalHGoSqurEzcA=;
+	b=BGakNWZ4GBO6A/hNmpLUmMeddD2RyuNa6LrS+cCsvj05/SZEJqcrtSjMr7JjewuOCsf+
+	 yigEzigSookmekR8icRTeGS8nJkDo/xwPF1LhWyIVY2gzQeUFUpvx9lQJZJjvVlNAinwI
+	 Hx7T4qzIhElOu5ThWjGI0u/HkjANdoFg+W954fK5QgqxkNzDLfG61agPyvclbCzhUuQ9/
+	 yrg2QG07R0VfIwid7/qxDjjzkrTT2DQ79Ix0Wxv1nLC4mfEIDS3fP9KqJO34c3x9xF5TP
+	 9zAAXazY/w109F2OwU1LDKbwCN0z2u2t5Z+c6FCmW/FOora4HVqXN5MC+MPsLkWNVeA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KPJvEjAh;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9222E606A31F
-	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 01:21:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9222E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=link.cuhk.edu.hk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=link.cuhk.edu.hk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6F97606A31D
+	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 09:05:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6F97606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=link.cuhk.edu.hk header.i=@link.cuhk.edu.hk header.a=rsa-sha256 header.s=selector1 header.b=Zc0EPVCH
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=szperrfcYuUcaEcR6Z0Er1m45D4rOX2NUOq1y83f7oqDoVWxK0vc2eHkIGqDxAOwpaDRBn8BIGROXDaI6ndlbRjKuA9b23JaYneEFOGPRNRajaOa2euAmkcZWvhwZFi3/pTvsSkSGCk+GpSMb3xNeWIyaVZQt2bGMQaw/80kBIjUMKzeXmwaVqZ7IhZPhnnmo11xjwqoOqM12OKs3ZLaTPW+fD0f0NSi+AOrQNNZvVbmmIjhL0yYVL1lQ1ujhCvUGAQWoWltTOi5FV5V1v2JfsphiLt3UUtUdLTvWSMmyw5LYIf9wLJHwA8wwFBKsTUuw1t0xRV+aboX+1Xf04qKqA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=fIX6CisNHgGhsmh716qdXznV8/bNF5PGN8T63PXreLI=;
- b=yMiGxBBHm03h30vpM7z+KCkDBJTBUS3gc1NYUNwYHxPOjj+o81pXoM2wKPUFzkUD9Z3aIYo4wQ9sDlAf+xjJGF/XEeBglbpChDRPycYkNb+NR95XJIYieypK0hJYx2t8GvLJQ2Ne+LlRIQIIaHsrhoYE7TMdyh+eHpRIK1atbktMdpoxzRMngKbO+4e2WaMM3UpZOVHEhdZ0mQYMDPfkwL8yJ1DLlS87S+U0S5ltUI1wCFAGxMtKjnlnmLyfQmNE2kQL+bEITPkwAEJFF4nrZAMatwxrcjiiGh6aa/9yL1B/QBfrzgWuWtj//LJQtCBrrszZ65wZJlWE0hm0fg7xJA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=link.cuhk.edu.hk; dmarc=pass action=none
- header.from=link.cuhk.edu.hk; dkim=pass header.d=link.cuhk.edu.hk; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=link.cuhk.edu.hk;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=fIX6CisNHgGhsmh716qdXznV8/bNF5PGN8T63PXreLI=;
- b=Zc0EPVCHQO5/3WSS8ML9T1olF81zYqdOXDDuXM4dBqlYL68FyiYqUHE7Z+jDusG18nHAeHA4y268MrOONfTLSON4EEun/tDDyWQMoe2u7ECaI4KbT2/ZXe9B6DgGzLvGe0/uePeQkvV5/anGXQlOxop3z3CkRA62qt3IaBuSuUc=
-Received: from TY3P286MB2951.JPNP286.PROD.OUTLOOK.COM (2603:1096:400:316::13)
- by OSCP286MB5658.JPNP286.PROD.OUTLOOK.COM (2603:1096:604:3ca::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 01:21:41 +0000
-Received: from TY3P286MB2951.JPNP286.PROD.OUTLOOK.COM
- ([fe80::90ff:1730:3891:297f]) by TY3P286MB2951.JPNP286.PROD.OUTLOOK.COM
- ([fe80::90ff:1730:3891:297f%2]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
- 01:21:41 +0000
-From: "ZHUANG, Zeyang" <zyzhuang@link.cuhk.edu.hk>
-To: Stephen Smalley <stephen.smalley.work@gmail.com>
-CC: "selinux@vger.kernel.org" <selinux@vger.kernel.org>, "jwcart2@gmail.com"
-	<jwcart2@gmail.com>, "plautrba@redhat.com" <plautrba@redhat.com>
-Subject: Re: [BUG] libsepol: heap-buffer-overflow read in sepol_node_modify()
- error path
-Thread-Topic: [BUG] libsepol: heap-buffer-overflow read in sepol_node_modify()
- error path
-Thread-Index: AQHdi8sgo8JVMbnZ40OHPzqLvaEtwbdc480AgABp1gA=
-Date: Tue, 15 Dec 2026 01:21:41 +0000
-Message-ID: <DF5165FD-EF7C-46E6-8DED-AACF0A577CAC@link.cuhk.edu.hk>
-References: <4C6B6272-E001-4699-A03D-012AFCB43603@link.cuhk.edu.hk>
- <CAEjxPJ4+n0EpcvJxjP67M_xrn2_4YZsu3QaB9Yc3B2yYE6AjPg@mail.gmail.com>
-In-Reply-To:
- <CAEjxPJ4+n0EpcvJxjP67M_xrn2_4YZsu3QaB9Yc3B2yYE6AjPg@mail.gmail.com>
-Accept-Language: en-US, zh-CN, zh-Hans-HK
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=link.cuhk.edu.hk;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: TY3P286MB2951:EE_|OSCP286MB5658:EE_
-x-ms-office365-filtering-correlation-id: a4029d62-99e5-45a9-22b6-08df5a49c604
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|41320700013|1800799024|366016|376014|786006|18002099003|22082099003|38070700021|10067099003|261022075727099003|261022105027099003|261026121527099003|261021121427099003|261026140227099003|261028144727099003|261102123227099003|261009223027099003|4143699003|6133799003|56012099006|3023799007;
-x-microsoft-antispam-message-info:
- 3TVaiL6/yf4wk5KwNtgMc7nzMRjLz0NmcxhzIRB4fEh/AFaMVW/aJ8yWE29KbzwoUNvQMq1iXDetSZetS+R3ElAq0mTlDOPRAYVxC+rDIfb+A9XTsGOjrlkJf9yL3MH8Z/Ukel8LnKhc929kJYIu6kADDY6HMVCHC80V6n2BToBhl9yxC57biHTHOSj0AVxYYYfIE1uSMKz11M9p4vGbduXocghf+A+qWL09OzEZVA0NH79qHz5+u2fLJBeA7oBifg63JkgZfYptN4WTdXrhqMYbRbLPnI1beB99mF29nHDfGmTgXMZmZagKIrYnmjiH/w5M2h2oEOtwMQHKGBzuYZK/UNKlVUOOKGEARjTdjrsPcWcaER7hPtXWWg1nAu4XgbKZCT23mC2WumoIsC+s0ai2naldA/VUVu/dHwcuI59nhq0Nn8Ng8HrwYca5mwJVwjBVeC9BizvJFFe8iF2+zioZdYAoNMv6vegrCrPcmW5YMCacmqYM1I1u5FMFISK6vhl0htTp2rLTN4Rqs6RCjkKk3AytudSL2Jp3cakeyDauFrWVvwAS9h9mCIm0nIlREja1q0tqh7bsm7jfBPG/lP3ybO2xG+UYq/tls0r/IpTyrNHVXAHl3SDPuvBrxsvwn5Yy7AfKGf1xJJHsKg7pvVqsVMg12UqKFEPQCPxljvD2yzyAe5vY/RXLgQxlsqXeXQ9s7guPjyFD/FpcgkrQRsvR+r0FXEX2cIsn1zIDwQI=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TY3P286MB2951.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(41320700013)(1800799024)(366016)(376014)(786006)(18002099003)(22082099003)(38070700021)(10067099003)(261022075727099003)(261022105027099003)(261026121527099003)(261021121427099003)(261026140227099003)(261028144727099003)(261102123227099003)(261009223027099003)(4143699003)(6133799003)(56012099006)(3023799007);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?VFVJNjQ0emlORTgvSENobUdIcHduQ1pSMExSSXIvZ3NYRzIvQU1wbzhYUzRq?=
- =?utf-8?B?ODRFb2RFSG14MmhZdjhyUERzYW5PcWgreHpZbTJRQ3RLbWpibTE5NUtHZUp0?=
- =?utf-8?B?T2ZscnA3djA2UFdWSTVUbEx4TkhpK1F3WDdBMG5nZ2p5MjZIcyt5WjZneW1R?=
- =?utf-8?B?b1g1S1JxSlp5REgxNlAzZVJKSmFtNmx5YkJza3dwN0tuS3Nnd1ZZdjdJZkdF?=
- =?utf-8?B?NEpRU05oZlk4ZmNHVU9wWGExSmo4Z3Q5a0tOUHVBWFlVUk5xUzZ2UkMyTGo1?=
- =?utf-8?B?ZFljMDYxL2NlelNHWkxqU1lOZWFFMXQwZFZMN0szb1c3K01YRW1FQnNwc01t?=
- =?utf-8?B?UWI0dkFDUXgxd1FqMnNHVXBnelFrZ0FnbUUrZnBIdFVxa2hOWnFkSG5RcEFv?=
- =?utf-8?B?aFBCZ0NMdVBLUWtjbmdSNVRLSTQ4dEhUeWtrNVlNTGp6dE1XSnFYUWR0bGxL?=
- =?utf-8?B?THo2SmVIVzZXbndOcTc5WEp3Wk9zUHh5S0NTVzNoTWo2ZnhvbEZsRGVudmtp?=
- =?utf-8?B?a294d3lyRFo1OFVybUN0eDBaem9TT1VaQnN0b2o4SVJteHk5Z0ZXVlY0M05G?=
- =?utf-8?B?THFBd2VWRk5nYXBDZSs1Z08wT1hLd2U0RDVLT1pXdnMzWml2QWNFQ21iZ2cx?=
- =?utf-8?B?bTFrR3Y4NWp5cU1hUkxpNFU2ZmxrbHN6R2ZpQXcvV0hDa3J4Zk50a3RUd1pY?=
- =?utf-8?B?WkRQS2l3amhDRS9CUk16SmFKeTVyS2g5Q2M0TENPYnkyNEJ5OVpUaXR0UUUw?=
- =?utf-8?B?TmU3eUJEcUFxQjJwSVZLSXRORGYvOFhCaEU1WGZmMysvQlJ2Tk1qQ3dMOXNn?=
- =?utf-8?B?d1FKMlpnTW82R3pVZ1NTTnFoZnRJcm1iZlVhcTh3aEhqbTZkUXM0ejI0eFE5?=
- =?utf-8?B?QXcxTGRJYnNTa2hMUTd4YlplL3N6MEdrS3p4bjZGWG9Ha0J5WDYzUGorMnUy?=
- =?utf-8?B?S2RsT1pNUGZlRUo1a1RQNUZUOWxCY2d1dzgvbm15d2VCa0NsNThoOWtnaU9w?=
- =?utf-8?B?Ty9WSnhYRTNDcjc5RzFIT292WUhxdmNjU252ZkJxSEJuMkNOZDgwU0dwbERL?=
- =?utf-8?B?L0dka0ZTMUtWUDF1b1ZGZEtJWGtsODdoSCtkZmFybHV2cWtuOEY4RytGRGk3?=
- =?utf-8?B?Tnd3aTJ6OGtZNXA1QzVZN09PVHdwd2loY2wzS1FhVjRUV1hsQ0RmNUx5bEVY?=
- =?utf-8?B?QVBRRGdCSXVGVkdoU1dnV3Y0R3N6Yk80SWNEVUFLcm9sTFlWYnV3YXNSUzVV?=
- =?utf-8?B?TGtCeUtieTM4Q0o5TkJBclNXTVhzaFdqRlhGUThkVEVnNkQvNUp6bXBPMXVZ?=
- =?utf-8?B?SFpGb1ZYRGIwTWx3U0twcGtLbytjaFRwM1p4Ny9WRzFMb09HSlVrZDVSd2Rq?=
- =?utf-8?B?NXFJNTZNNlBWYUw3RDBHVUdiT2VVLzhCMWtYZTF1bUF6QXY2RzBrcmhwZjNi?=
- =?utf-8?B?UWwwN2dMVW9HaFFNM0xhSnFXeVNjeENSa1dhd01OV0pPOG1sV3kwREZqTENN?=
- =?utf-8?B?VXpkMFA2ajJjMFNIQW9QNHZtanpIaDE3S0pnd0x2bnhoQmd0cEpHd0tsejBh?=
- =?utf-8?B?Y21LeVRNT2hnVjIwcTUzZ3NyWTdQenpBWGxFb0dWcXVTWmdpZEV3aVFZa2FX?=
- =?utf-8?B?N2pOdXd1SkpSektVSGlMbVdKSzlhbG04U0RhZlpIUkk0VmY2S1EyMmd1ekF0?=
- =?utf-8?B?QXA4NWwwTWNFaTZtbmFqeVVZdlZUaGV6SG5VTjB1S21pZUVVS0FqZkptcHN5?=
- =?utf-8?B?RGRzcURLVWlBRjBUT3E3QTdlakNUbGxUWmJRRGFnQkRJN0I3VXVoVlNvZFFX?=
- =?utf-8?B?QjZOUllrYnJwajJuZTJMOVlnblNSaENVSURiM3V4K1N2M1M2bVNBbUlVVVk2?=
- =?utf-8?B?aG1WeVZ5bVBuekkySVhVS0l4RlBuWWE4Q08wOG14SU5EUHZsTVBwQUdmQ2E1?=
- =?utf-8?B?cUpNWkpOaGxUYUZCSlJFaDlxdEFzWXNFUU1zcklhUjFmVDFWd3NCQnA3QjJM?=
- =?utf-8?B?TEZVaCtCWVByejZQT0ZhZXp4ZStGYWZFNFhiNmxNcjlyTGdSeXFtQ1owbThH?=
- =?utf-8?B?MUk2ZGhxclVaVi9iaUxmcFgzaDRPZDBUMkZ0a0kxVXVyYmtwMTRLQXV0NXBW?=
- =?utf-8?B?enFBbFQrY05WdXZ0RVlrWGlvK1pLSXhwNVZZeEV6UVlpVUxMWlVqb1B3T1or?=
- =?utf-8?B?aXdDaDJPN05uSlBWRHFxQXk5VVMwTjlLSEU3aml4a1E0UURzYVVnRkUzaGNG?=
- =?utf-8?B?dG52UURnVVlvc0dBYmxiTEpPNkZKS0lSTDNXcmpnR2xYeFJyN20rWUs3elFh?=
- =?utf-8?B?cVlhZWVYaVBHSlpvYmxKQ3lsNWhVSnVabFFEb0hTeXAweUh2Y2NOR1BJODUr?=
- =?utf-8?Q?G8PL85tw6ln3NEek=3D?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <9F5EE4BE726E6149BE756BECD46A9977@JPNP286.PROD.OUTLOOK.COM>
-Content-Transfer-Encoding: base64
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KPJvEjAh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797325547;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=U33lkJdiv4Uuece5vq/L1BCaLrKx1jalHGoSqurEzcA=;
+	b=KPJvEjAhb7zwNU+rJ1fZF7SADwPeoOUgBhWZAtMSKcdzXZNs9gcIUVrWweFHZHZOCmyolg
+	yd07lOIklTczY+2YnjVaw6FSmlkEvTI+1eCwvdXzaSDwdLvKT0jm36o/lfN0JkVuDQ49jZ
+	WuWss0eXWrQvwMHpGzO/vfDmNFVxedg=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-133-BDoDeOEuPb6dGuUtS0R7dg-1; Tue,
+ 15 Dec 2026 09:05:45 +0000
+X-MC-Unique: BDoDeOEuPb6dGuUtS0R7dg-1
+X-Mimecast-MFC-AGG-ID: BDoDeOEuPb6dGuUtS0R7dg_1797325544
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 257B419560AA;
+	Tue, 15 Dec 2026 09:05:44 +0000 (UTC)
+Received: from jjanasek-thinkpadt14gen5.tpbc.com (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 023ED1956086;
+	Tue, 15 Dec 2026 09:05:42 +0000 (UTC)
+From: Jan Janasek <jjanasek@redhat.com>
+To: selinux@vger.kernel.org
+Cc: Stephen Smalley <stephen.smalley.work@gmail.com>,
+	"Christopher J . PeBenito" <pebenito@ieee.org>
+Subject: [PATCH userspace v2] libsepol: declare users added by sepol_user_modify() in module scope
+Date: Tue, 15 Dec 2026 10:05:41 +0100
+Message-ID: <20261215090541.173854-1-jjanasek@redhat.com>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -157,109 +74,428 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: link.cuhk.edu.hk
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TY3P286MB2951.JPNP286.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: a4029d62-99e5-45a9-22b6-08df5a49c604
-X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 01:21:41.0577
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 528f4467-9372-4a5a-8c94-fa270285215d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 6AMjFbsWEsbGZBF4bVhffz0QZk6lQcqigk61v67eriYDu06i1zK7GVr/H+n49bdIETqaibsfrXYZy8Bn54X881oz6K7bu6iK1ysUwrXlARg=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSCP286MB5658
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-SGksIFRoYW5rcyBmb3IgeW91ciB0aW1lbHkgYW5kIGtpbmQgcmVwbHkhDQpBcyBJIGFtIG5vdCB2
-ZXJ5IGZhbWlsaWFyIHdpdGggdGhpcyByZXBvc2l0b3J5LCBkbyB5b3UgbWluZCBmaXhpbmcgdGhp
-cyBpc3N1ZT8gSSBhbSBhbHNvIG9rYXkgdG8gc3VibWl0IGEgcGF0Y2guIFdoaWNoIG9uZSBpcyBi
-ZXR0ZXI/DQpCZXN0IHJlZ2FyZHMNCg0KPiBPbiAxNSBEZWMgMjAyNiwgYXQgMDM6MDIsIFN0ZXBo
-ZW4gU21hbGxleSA8c3RlcGhlbi5zbWFsbGV5LndvcmtAZ21haWwuY29tPiB3cm90ZToNCj4gDQo+
-IE9uIE1vbiwgRGVjIDE0LCAyMDI2IGF0IDg6MDDigK9BTSBaSFVBTkcsIFpleWFuZw0KPiA8enl6
-aHVhbmdAbGluay5jdWhrLmVkdS5oaz4gd3JvdGU6DQo+PiANCj4+IERlYXIgU0VMaW51eCBNYWlu
-dGFpbmVycywNCj4+IA0KPj4gSSBhbSBhIFBoRCBzdHVkZW50IGF0IFRoZSBDaGluZXNlIFVuaXZl
-cnNpdHkgb2YgSG9uZyBLb25nIChDVUhLKS4gRHVyaW5nIG91ciByZWNlbnQgcmVzZWFyY2gsIHdl
-IGlkZW50aWZpZWQgYSBoZWFwIG91dC1vZi1ib3VuZHMgcmVhZCBpbiBsaWJzZXBvbCdzIHNlcG9s
-X25vZGVfbW9kaWZ5KCkgKGFzIHdlbGwgYXMgdHdvIHNpbWlsYXIgc2l0ZXMgaW4gbGlic2Vwb2wv
-c3JjL25vZGVzLmMpLCB3aGVyZSByYXcgNC1ieXRlIG9yIDE2LWJ5dGUgYmluYXJ5IElQIGFkZHJl
-c3MgYnVmZmVycyBhcmUgZm9ybWF0dGVkIHdpdGggJXMgb24gZXJyb3IgcGF0aHMuDQo+PiANCj4+
-IFBsZWFzZSBmaW5kIHRoZSBkZXRhaWxlZCByZXBvcnQsIG1pbmltYWwgcmVwcm9kdWN0aW9uIHBy
-b2dyYW0sIGFuZCBzdWdnZXN0ZWQgZml4IGJlbG93Lg0KPj4gDQo+PiAxLiBBZmZlY3RlZCB2ZXJz
-aW9ucyBhbmQgdXBzdHJlYW0gc3RhdHVzDQo+PiAtIFJlcHJvZHVjZWQgb24gbGlic2Vwb2wgMy40
-IChtYWxmb3JtZWQgZXJyb3IgbWVzc2FnZSB2aXNpYmxlIGluIG91dHB1dCkgYW5kIG9uIGxhdGVz
-dCB1cHN0cmVhbSBtYXN0ZXIgY29tbWl0IGIwZTI0NWFhZTI1MSAoQWRkcmVzc1Nhbml0aXplciBy
-ZXBvcnRzIGEgaGVhcC1idWZmZXItb3ZlcmZsb3cgcmVhZCkuDQo+PiAtIEZhdWx0IHNpdGVzIG9u
-IG1hc3RlcjogbGlic2Vwb2wvc3JjL25vZGVzLmM6MzI3LTMyOCAoYW5kIHRoZSBzYW1lIHBhdHRl
-cm4gYXQgbm9kZXMuYzoyMjcgYW5kIG5vZGVzLmM6Mjg2KSwgbGlic2Vwb2wvc3JjL25vZGVfcmVj
-b3JkLmM6OTcvMTA0IChhbGxvY2F0aW9uIG9mIHJhdyBhZGRyZXNzIGJ1ZmZlcnMpLCBhbmQgbGli
-c2Vwb2wvc3JjL2RlYnVnLmM6NjUgKHZmcHJpbnRmKS4NCj4+IA0KPj4gMi4gU3VtbWFyeSAmIFJv
-b3QgQ2F1c2UNCj4+IHNlcG9sX25vZGVfa2V5X2NyZWF0ZSgpIGFsbG9jYXRlcyA0IGJ5dGVzIChJ
-UHY0KSBvciAxNiBieXRlcyAoSVB2NikgdmlhIG1hbGxvYygpIGFuZCBmaWxscyB0aGVtIHdpdGgg
-aW5ldF9wdG9uLXN0eWxlIGJpbmFyeSBkYXRhIChub2RlX3JlY29yZC5jOjk3LCAxMDQpLiBUaGVz
-ZSBidWZmZXJzIGFyZSByYXcgYmluYXJ5IGJ5dGVzLCBub3QgTlVMLXRlcm1pbmF0ZWQgc3RyaW5n
-cy4NCj4+IA0KPj4gSW4gbGlic2Vwb2wvc3JjL25vZGVzLmMgKGxpbmVzIDMwMS0zMjgpLCBzZXBv
-bF9ub2RlX21vZGlmeSgpIHVucGFja3MgdGhlIGtleSBpbnRvIGFkZHIgYW5kIG1hc2sgYW5kIGZv
-cm1hdHMgdGhlbSBkaXJlY3RseSB3aXRoICVzIG9uIHRoZSBlcnI6IHBhdGg6DQo+PiANCj4+ICAg
-IHNlcG9sX25vZGVfa2V5X3VucGFjayhrZXksICZhZGRyLCAmbWFzaywgJnByb3RvKTsgLyogcmF3
-IDQvMTYtYnl0ZSBidWZmZXJzICovDQo+PiAgICBpZiAobm9kZV9mcm9tX3JlY29yZChoYW5kbGUs
-IHBvbGljeWRiLCAmbm9kZSwgZGF0YSkgPCAwKQ0KPj4gICAgICAgIGdvdG8gZXJyOw0KPj4gICAg
-Li4uDQo+PiBlcnI6DQo+PiAgICBFUlIoaGFuZGxlLCAiY291bGQgbm90IGxvYWQgbm9kZSAlcy8l
-cyAoJXMpIiwgYWRkciwgbWFzaywNCj4+ICAgICAgICBzZXBvbF9ub2RlX2dldF9wcm90b19zdHIo
-cHJvdG8pKTsNCj4+IA0KPj4gV2hlbiBub25lIG9mIHRoZSA0IChvciAxNikgYmluYXJ5IGFkZHJl
-c3MgYnl0ZXMgaGFwcGVucyB0byBiZSB6ZXJvLCBFUlIoKSAtPiBzZXBvbF9tc2dfZGVmYXVsdF9o
-YW5kbGVyKCkgLT4gdmZwcmludGYoKSByZWFkcyBwYXN0IHRoZSBoZWFwIGFsbG9jYXRpb24gdW50
-aWwgaXQgZW5jb3VudGVycyBhIHplcm8gYnl0ZSBpbiBhZGphY2VudCBoZWFwIG1lbW9yeS4gVGhl
-IGV4YWN0IHNhbWUgcGF0dGVybiBpcyBwcmVzZW50IGF0IG5vZGVzLmM6MjI3IGFuZCBub2Rlcy5j
-OjI4Ni4NCj4+IA0KPj4gMy4gTWluaW1hbCBSZXByb2R1Y3Rpb24gKFB1YmxpYyBBUEkpDQo+PiAN
-Cj4+ICNpbmNsdWRlIDxzZXBvbC9zZXBvbC5oPg0KPj4gI2luY2x1ZGUgPHNlcG9sL3BvbGljeWRi
-Lmg+DQo+PiAjaW5jbHVkZSA8c2Vwb2wvbm9kZV9yZWNvcmQuaD4NCj4+ICNpbmNsdWRlIDxzZXBv
-bC9jb250ZXh0X3JlY29yZC5oPg0KPj4gI2luY2x1ZGUgPHN0ZGlvLmg+DQo+PiANCj4+IGludCBt
-YWluKHZvaWQpDQo+PiB7DQo+PiAgICBzZXBvbF9oYW5kbGVfdCAqaCA9IHNlcG9sX2hhbmRsZV9j
-cmVhdGUoKTsNCj4+ICAgIHNlcG9sX3BvbGljeWRiX3QgKnAgPSBOVUxMOw0KPj4gICAgaWYgKHNl
-cG9sX3BvbGljeWRiX2NyZWF0ZSgmcCkgIT0gMCkgcmV0dXJuIDI7DQo+PiANCj4+ICAgIGNvbnN0
-IGNoYXIgKmJ1ZiA9ICIyMS4yMi4zMy40NCI7DQo+PiAgICBzZXBvbF9ub2RlX2tleV90ICprZXkg
-PSBOVUxMOw0KPj4gICAgaWYgKHNlcG9sX25vZGVfa2V5X2NyZWF0ZShoLCBidWYsIGJ1ZiwgMCAv
-KiBJUDQgKi8sICZrZXkpICE9IDAgfHwgIWtleSkNCj4+ICAgICAgICByZXR1cm4gMjsNCj4+IA0K
-Pj4gICAgc2Vwb2xfbm9kZV90ICpub2RlID0gTlVMTDsNCj4+ICAgIGlmIChzZXBvbF9ub2RlX2Ny
-ZWF0ZShoLCAmbm9kZSkgIT0gMCB8fCAhbm9kZSkgcmV0dXJuIDI7DQo+PiAgICBzZXBvbF9ub2Rl
-X3NldF9hZGRyKGgsIG5vZGUsIDAsIGJ1Zik7DQo+PiAgICBzZXBvbF9ub2RlX3NldF9tYXNrKGgs
-IG5vZGUsIDAsIGJ1Zik7DQo+PiANCj4+ICAgIHNlcG9sX2NvbnRleHRfdCAqY29uID0gTlVMTDsN
-Cj4+ICAgIGlmIChzZXBvbF9jb250ZXh0X2NyZWF0ZShoLCAmY29uKSA9PSAwICYmIGNvbikgew0K
-Pj4gICAgICAgIHNlcG9sX2NvbnRleHRfc2V0X3VzZXIoaCwgY29uLCBidWYpOyAgIC8qIHVuZGVm
-aW5lZCB1c2VyIHRyaWdnZXJzIGVyciAqLw0KPj4gICAgICAgIHNlcG9sX2NvbnRleHRfc2V0X3Jv
-bGUoaCwgY29uLCBidWYpOw0KPj4gICAgICAgIHNlcG9sX2NvbnRleHRfc2V0X3R5cGUoaCwgY29u
-LCBidWYpOw0KPj4gICAgICAgIHNlcG9sX2NvbnRleHRfc2V0X21scyhoLCBjb24sIGJ1Zik7DQo+
-PiAgICAgICAgc2Vwb2xfbm9kZV9zZXRfY29uKGgsIG5vZGUsIGNvbik7DQo+PiAgICB9DQo+PiAN
-Cj4+ICAgIGludCByID0gc2Vwb2xfbm9kZV9tb2RpZnkoaCwgcCwga2V5LCBub2RlKTsNCj4+ICAg
-IHByaW50Zigic2Vwb2xfbm9kZV9tb2RpZnkgcmV0dXJuZWQgJWRcbiIsIHIpOw0KPj4gICAgcmV0
-dXJuIDA7DQo+PiB9DQo+PiANCj4+IEJ1aWxkIGFuZCBydW46DQo+PiAgICBjYyAtZyAtTzAgLWZz
-YW5pdGl6ZT1hZGRyZXNzIHBvYy5jIC1sc2Vwb2wgLW8gcG9jDQo+PiAgICAuL3BvYw0KPj4gDQo+
-PiBPYnNlcnZlZCBvdXRwdXQgd2l0aG91dCBBU2FuIChnYXJiYWdlIGJ5dGVzIHByaW50ZWQgZnJv
-bSBoZWFwIG92ZXItcmVhZCk6DQo+PiAgICBsaWJzZXBvbC5jb250ZXh0X2Zyb21fcmVjb3JkOiB1
-c2VyIDIxLjIyLjMzLjQ0IGlzIG5vdCBkZWZpbmVkDQo+PiAgICBsaWJzZXBvbC5jb250ZXh0X2Zy
-b21fcmVjb3JkOiBjb3VsZCBub3QgY3JlYXRlIGNvbnRleHQgc3RydWN0dXJlDQo+PiAgICBsaWJz
-ZXBvbC5ub2RlX2Zyb21fcmVjb3JkOiBjb3VsZCBub3QgY3JlYXRlIG5vZGUgc3RydWN0dXJlDQo+
-PiAgICBsaWJzZXBvbC5zZXBvbF9ub2RlX21vZGlmeTogY291bGQgbm90IGxvYWQgbm9kZSAhLC8h
-LCAoaXB2NCkNCj4+ICAgIHNlcG9sX25vZGVfbW9kaWZ5IHJldHVybmVkIC0xDQo+PiANCj4+IEV4
-cGVjdGVkIGVycm9yIGxpbmU6DQo+PiAgICBsaWJzZXBvbC5zZXBvbF9ub2RlX21vZGlmeTogY291
-bGQgbm90IGxvYWQgbm9kZSAyMS4yMi4zMy40NC8yMS4yMi4zMy40NCAoaXB2NCkNCj4+IA0KPj4g
-NC4gQWRkcmVzc1Nhbml0aXplciBSZXBvcnQNCj4+IA0KPj4gPT05PT1FUlJPUjogQWRkcmVzc1Nh
-bml0aXplcjogaGVhcC1idWZmZXItb3ZlcmZsb3cgb24gYWRkcmVzcyAweDUwMjAwMDAwMDEzNA0K
-Pj4gUkVBRCBvZiBzaXplIDUgYXQgMHg1MDIwMDAwMDAxMzQgdGhyZWFkIFQwDQo+PiAgICAjMCBw
-cmludGZfY29tbW9uKHZvaWQqLCBjaGFyIGNvbnN0KiwgX192YV9saXN0X3RhZyopDQo+PiAgICAj
-MSB2ZnByaW50Zg0KPj4gICAgIzIgc2Vwb2xfbXNnX2RlZmF1bHRfaGFuZGxlciBsaWJzZXBvbC9z
-cmMvZGVidWcuYzo2NToyDQo+PiAgICAjMyBzZXBvbF9ub2RlX21vZGlmeSBsaWJzZXBvbC9zcmMv
-bm9kZXMuYzozMzY6Mg0KPj4gDQo+PiAweDUwMjAwMDAwMDEzNCBpcyBsb2NhdGVkIDAgYnl0ZXMg
-YWZ0ZXIgNC1ieXRlIHJlZ2lvbiBbMHg1MDIwMDAwMDAxMzAsMHg1MDIwMDAwMDAxMzQpDQo+PiBh
-bGxvY2F0ZWQgYnkgdGhyZWFkIFQwIGhlcmU6DQo+PiAgICAjMCBtYWxsb2MNCj4+ICAgICMxIG5v
-ZGVfYWxsb2NfYWRkciBsaWJzZXBvbC9zcmMvbm9kZV9yZWNvcmQuYzo5OToxNA0KPj4gICAgIzIg
-c2Vwb2xfbm9kZV9rZXlfY3JlYXRlIGxpYnNlcG9sL3NyYy9ub2RlX3JlY29yZC5jOjIzMzo2DQo+
-PiANCj4+IDUuIFN1Z2dlc3RlZCBGaXgNCj4+IENvbnZlcnQgdGhlIHJhdyBiaW5hcnkgYWRkcmVz
-cyBhbmQgbWFzayBidWZmZXJzIGJhY2sgdG8gdGV4dHVhbCBmb3JtIChlLmcuLCB2aWEgaW5ldF9u
-dG9wKCkgb3IgZXhpc3RpbmcgaGVscGVyIGZ1bmN0aW9ucyBpbiBub2RlX3JlY29yZC5jIGFjY29y
-ZGluZyB0byBwcm90bykgYmVmb3JlIHBhc3NpbmcgdGhlbSB0byBFUlIoKSwgYWNyb3NzIGFsbCB0
-aHJlZSBFUlIoLi4uICIlcy8lcyIgLi4uKSBzaXRlcyBpbiBsaWJzZXBvbC9zcmMvbm9kZXMuYyAo
-bGluZXMgMjI3LCAyODYsIGFuZCAzMjctMzI4KS4NCj4+IA0KPj4gVGhhbmsgeW91IHZlcnkgbXVj
-aCBmb3IgeW91ciB0aW1lIGFuZCByZXZpZXcuDQo+IA0KPiBUaGFua3MgZm9yIHRoZSByZXBvcnQu
-IElzIHRoaXMgc29tZXRoaW5nIGZvciB3aGljaCB5b3Ugd291bGQgbGlrZSB0bw0KPiBzdWJtaXQg
-YSBwYXRjaCAodmlhIGdpdCBzZW5kLWVtYWlsIHRvIHRoZSBsaXN0KSwgb3IgYXJlIHlvdSBqdXN0
-DQo+IGFza2luZyB1cyB0byBmaXggaXQ/DQoNCg==
+On a base or module policydb, sepol_user_modify() inserted a new user
+into p_users but did not declare it. A user from a user statement has
+a SCOPE_DECL entry in scope[SYM_USERS] for its declaring block, and its
+bit set in that block's declared.scope[SYM_USERS]. Without the scope
+entry, is_id_enabled() treats the user as undeclared, so
+link_modules()/expand_module() silently drop it. Without the declared
+bit, sepol_module_policydb_to_cil() leaves it out of the module's CIL.
+
+Declare a new user in the global block, which policydb_init() creates
+as global->branch_list: prepare the scope entry before committing the
+user, insert it and set the declared bit right after. An existing user
+is not touched, so updating a user never changes where it is declared.
+
+On an MLS policy, a declared user also needs its level and range in
+semantic form, which is what a base or module policy stores and what
+validation, expand and the CIL writer read. sepol_user_modify() only
+filled the expanded form, so for a base or module policy it now also
+fills the semantic form, for new and updated users alike. Without
+that, a written MLS module with the user failed validation, and expand
+and the CIL output lost its level and range. mls_level_to_semantic()
+and mls_range_to_semantic() in policydb.c, which do the same conversion
+when reading a kernel-format user, are made internal non-static
+functions for this.
+
+Also free a new user with user_datum_destroy() on the error path, so
+its MLS data is not leaked; log cname rather than the already-consumed
+name pointer; and document on sepol_user_modify() that a failure while
+adding a user can leave it partly added.
+
+Add a regression test that adds a user to a base policy, updates it,
+checks the scope entry and declared bit, writes and re-reads the
+policy, converts it to CIL, links and expands it, and checks that the
+user and, on MLS, its level and range are present each time.
+
+Signed-off-by: Jan Janasek <jjanasek@redhat.com>
+---
+Changes since v1:
+ - Also set the new user's bit in the global block's
+   declared.scope[SYM_USERS], as checkpolicy does for a user statement.
+   With only the scope entry, link and expand kept the user but
+   sepol_module_policydb_to_cil() still left it out of the module's CIL.
+ - On an MLS base or module policy, also fill the user's semantic level
+   and range. v1 made the user a declared one, which validation requires
+   to have them, so a written MLS module with the user could no longer
+   be read; expand and the CIL output also lost its level and range.
+ - Free a new user with user_datum_destroy() on the error path.
+ - Rebased onto current main. v1 was written before
+   test-expander-users.c was reformatted upstream and undid that
+   formatting in check_user_roles(); v2 only adds to the file.
+ - The test now also updates the user, checks the declared bit, writes
+   and re-reads the policy, checks the CIL output and, on MLS, the level
+   and range after expand. It is renamed to
+   test_user_modify_declares_user and runs clean under ASan/UBSan with
+   LeakSanitizer.
+ - Subject and commit message reworded. v1 was "libsepol: register
+   users created via public API in module scope".
+
+ libsepol/include/sepol/users.h       |  11 ++-
+ libsepol/src/policydb.c              |   5 +-
+ libsepol/src/policydb_internal.h     |   5 ++
+ libsepol/src/users.c                 |  70 +++++++++++++++-
+ libsepol/tests/test-expander-users.c | 118 +++++++++++++++++++++++++++
+ libsepol/tests/test-expander-users.h |   1 +
+ libsepol/tests/test-expander.c       |   5 ++
+ 7 files changed, 210 insertions(+), 5 deletions(-)
+
+diff --git a/libsepol/include/sepol/users.h b/libsepol/include/sepol/users.h
+index d1c7c5ff..3e491917 100644
+--- a/libsepol/include/sepol/users.h
++++ b/libsepol/include/sepol/users.h
+@@ -10,7 +10,16 @@
+ extern "C" {
+ #endif
+ 
+-/* Modify the user, or add it, if the key is not found */
++/*
++ * Modify the user, or add it, if the key is not found.
++ * On failure when adding a new user, the user may still have been
++ * inserted into the policydb in a partially-populated state. Examples:
++ * present in p_users without a matching scope[SYM_USERS] entry or
++ * declared bit if declaring it OOMs after commit, or present with scope but
++ * without an expanded role cache if role_set_expand() fails. The
++ * policydb remains memory-safe to use and destroy, but should not be
++ * relied upon to be fully consistent for that user.
++ */
+ extern int sepol_user_modify(sepol_handle_t *handle, sepol_policydb_t *policydb,
+ 			     const sepol_user_key_t *key,
+ 			     const sepol_user_t *data);
+diff --git a/libsepol/src/policydb.c b/libsepol/src/policydb.c
+index 5d6f3283..6197fecc 100644
+--- a/libsepol/src/policydb.c
++++ b/libsepol/src/policydb.c
+@@ -55,6 +55,7 @@
+ #include "debug.h"
+ #include "mls.h"
+ #include "policydb_validate.h"
++#include "policydb_internal.h"
+ 
+ #define POLICYDB_TARGET_SZ ARRAY_SIZE(policydb_target_strings)
+ const char *const policydb_target_strings[] = { POLICYDB_STRING,
+@@ -1748,7 +1749,7 @@ static int mls_read_semantic_range_helper(mls_semantic_range_t *r,
+ 	return rc;
+ }
+ 
+-static int mls_level_to_semantic(mls_level_t *l, mls_semantic_level_t *sl)
++int mls_level_to_semantic(mls_level_t *l, mls_semantic_level_t *sl)
+ {
+ 	unsigned int i;
+ 	ebitmap_node_t *cnode;
+@@ -1782,7 +1783,7 @@ static int mls_level_to_semantic(mls_level_t *l, mls_semantic_level_t *sl)
+ 	return 0;
+ }
+ 
+-static int mls_range_to_semantic(mls_range_t *r, mls_semantic_range_t *sr)
++int mls_range_to_semantic(mls_range_t *r, mls_semantic_range_t *sr)
+ {
+ 	if (mls_level_to_semantic(&r->level[0], &sr->level[0]))
+ 		return -1;
+diff --git a/libsepol/src/policydb_internal.h b/libsepol/src/policydb_internal.h
+index f572477a..f664f801 100644
+--- a/libsepol/src/policydb_internal.h
++++ b/libsepol/src/policydb_internal.h
+@@ -2,6 +2,11 @@
+ #define _SEPOL_POLICYDB_INTERNAL_H_
+ 
+ #include <sepol/policydb.h>
++#include <sepol/policydb/policydb.h>
+ 
+ extern const char *const policydb_target_strings[];
++
++/* Convert an expanded MLS level or range to its semantic form. */
++extern int mls_level_to_semantic(mls_level_t *l, mls_semantic_level_t *sl);
++extern int mls_range_to_semantic(mls_range_t *r, mls_semantic_range_t *sr);
+ #endif
+diff --git a/libsepol/src/users.c b/libsepol/src/users.c
+index bd257dcd..e4d646be 100644
+--- a/libsepol/src/users.c
++++ b/libsepol/src/users.c
+@@ -9,6 +9,8 @@
+ #include <sepol/policydb/policydb.h>
+ #include <sepol/policydb/hashtab.h>
+ #include <sepol/policydb/expand.h>
++#include <sepol/policydb/util.h>
++#include "policydb_internal.h"
+ #include "user_internal.h"
+ #include "mls.h"
+ 
+@@ -120,6 +122,9 @@ int sepol_user_modify(sepol_handle_t *handle, sepol_policydb_t *p,
+ 	unsigned bit;
+ 	int new = 0;
+ 
++	hashtab_key_t scope_key = NULL;
++	scope_datum_t *scope_datum = NULL;
++
+ 	ebitmap_node_t *rnode;
+ 
+ 	/* First, extract all the data */
+@@ -215,6 +220,18 @@ int sepol_user_modify(sepol_handle_t *handle, sepol_policydb_t *p,
+ 			goto err;
+ 		}
+ 		context_destroy(&context);
++
++		/*
++		 * A base or module policy keeps the user's level and range in
++		 * semantic form; expand, the CIL writer and validation of a
++		 * declared user read that, not the expanded form.
++		 */
++		if (policydb->policy_type != POLICY_KERN &&
++		    (mls_level_to_semantic(&usrdatum->exp_dfltlevel,
++					   &usrdatum->dfltlevel) ||
++		     mls_range_to_semantic(&usrdatum->exp_range,
++					   &usrdatum->range)))
++			goto omem;
+ 	} else if (cmls_level != NULL || cmls_range != NULL) {
+ 		ERR(handle,
+ 		    "MLS is disabled, but MLS level/range "
+@@ -226,6 +243,34 @@ int sepol_user_modify(sepol_handle_t *handle, sepol_policydb_t *p,
+ 	/* If there are no errors, and this is a new user, add the user to policy */
+ 	if (new) {
+ 		void *tmp_ptr;
++		avrule_decl_t *decl = NULL;
++		uint32_t decl_id = 1;
++
++		/*
++		 * Declare the user in the global block, as checkpolicy does
++		 * for a user statement: a SCOPE_DECL scope entry, without
++		 * which is_id_enabled() treats the user as undeclared and
++		 * link_modules()/expand_module() drop it, and the block's
++		 * declared bit, which module_to_cil.c reads. policydb_init()
++		 * creates the global block's decl as global->branch_list.
++		 */
++		if (policydb->global && policydb->global->branch_list) {
++			decl = policydb->global->branch_list;
++			decl_id = decl->decl_id;
++		}
++
++		scope_key = strdup(cname);
++		if (!scope_key)
++			goto omem;
++		scope_datum = malloc(sizeof(*scope_datum));
++		if (!scope_datum)
++			goto omem;
++		scope_datum->scope = SCOPE_DECL;
++		scope_datum->decl_ids = NULL;
++		scope_datum->decl_ids_len = 0;
++		if (add_i_to_a(decl_id, &scope_datum->decl_ids_len,
++			       &scope_datum->decl_ids) == -1)
++			goto omem;
+ 
+ 		/* Ensure reverse lookup array has enough space */
+ 		tmp_ptr = reallocarray(policydb->user_val_to_struct,
+@@ -259,6 +304,22 @@ int sepol_user_modify(sepol_handle_t *handle, sepol_policydb_t *p,
+ 		policydb->p_user_val_to_name[usrdatum->s.value - 1] = name;
+ 		policydb->user_val_to_struct[usrdatum->s.value - 1] = usrdatum;
+ 		name = NULL;
++		/* policydb now owns usrdatum; prevent error path from freeing */
++		new = 0;
++
++		/*
++		 * The user is committed; declare it. OOM here leaves the user
++		 * in p_users without its scope entry or declared bit
++		 * (memory-safe but inconsistent); see users.h.
++		 */
++		if (hashtab_insert(policydb->scope[SYM_USERS].table, scope_key,
++				   scope_datum) < 0)
++			goto omem;
++		scope_key = NULL;
++		scope_datum = NULL;
++		if (decl && ebitmap_set_bit(&decl->declared.scope[SYM_USERS],
++					    usrdatum->s.value - 1, 1))
++			goto omem;
+ 
+ 		/* Expand roles */
+ 		if (role_set_expand(&usrdatum->roles, &usrdatum->cache,
+@@ -275,12 +336,17 @@ omem:
+ 	ERR(handle, "out of memory");
+ 
+ err:
+-	ERR(handle, "could not load %s into policy", name);
++	ERR(handle, "could not load %s into policy", cname);
+ 
+ 	free(name);
+ 	free(roles);
++	free(scope_key);
++	if (scope_datum) {
++		free(scope_datum->decl_ids);
++		free(scope_datum);
++	}
+ 	if (new && usrdatum) {
+-		role_set_destroy(&usrdatum->roles);
++		user_datum_destroy(usrdatum);
+ 		free(usrdatum);
+ 	}
+ 	return STATUS_ERR;
+diff --git a/libsepol/tests/test-expander-users.c b/libsepol/tests/test-expander-users.c
+index f273db47..87ef6e6a 100644
+--- a/libsepol/tests/test-expander-users.c
++++ b/libsepol/tests/test-expander-users.c
+@@ -23,11 +23,19 @@
+ #include "test-expander-users.h"
+ #include "helpers.h"
+ 
++#include <sepol/module_to_cil.h>
++#include <sepol/policydb/expand.h>
++#include <sepol/policydb/link.h>
+ #include <sepol/policydb/policydb.h>
++#include <sepol/user_record.h>
++#include <sepol/users.h>
+ #include <CUnit/Basic.h>
++#include <stdio.h>
+ #include <stdlib.h>
++#include <string.h>
+ 
+ extern policydb_t user_expanded;
++extern int mls;
+ 
+ static void check_user_roles(policydb_t *p, const char *user_name,
+ 			     const char **role_names, int num_roles)
+@@ -75,3 +83,113 @@ void test_expander_user_mapping(void)
+ 
+ 	check_user_roles(&user_expanded, "user_check_1", roles1, 2);
+ }
++
++/*
++ * A user added to a base policy with sepol_user_modify() must be declared
++ * like one from a user statement: a SCOPE_DECL scope entry in the global
++ * block, so that link_modules()/expand_module() keep it, and the global
++ * block's declared bit, so that the module's CIL output includes it. On
++ * an MLS policy its semantic level and range must be set too, or the
++ * written module fails validation and expand and CIL lose them.
++ */
++void test_user_modify_declares_user(void)
++{
++	sepol_policydb_t spdb;
++	policydb_t expanded;
++	sepol_user_t *user = NULL;
++	sepol_user_key_t *key = NULL;
++	user_datum_t *datum, *expanded_user;
++	sepol_policydb_t *reread = NULL;
++	void *image = NULL;
++	size_t image_len = 0;
++	scope_datum_t *scope;
++	avrule_decl_t *decl;
++	const char *roles[] = { "user_r" };
++	const char *uname = "api_added_u";
++	char *cil = NULL;
++	size_t cil_len = 0;
++	FILE *fp;
++
++	memset(&spdb, 0, sizeof(spdb));
++	CU_ASSERT_EQUAL_FATAL(test_load_policy(&spdb.p, POLICY_BASE, mls,
++					       "test-expander",
++					       "user-base.conf"),
++			      0);
++	decl = spdb.p.global->branch_list;
++
++	CU_ASSERT_EQUAL_FATAL(sepol_user_create(NULL, &user), 0);
++	CU_ASSERT_EQUAL(sepol_user_set_name(NULL, user, uname), 0);
++	CU_ASSERT_EQUAL(sepol_user_set_roles(NULL, user, roles, 1), 0);
++	if (mls) {
++		CU_ASSERT_EQUAL(sepol_user_set_mlslevel(NULL, user, "s0"), 0);
++		CU_ASSERT_EQUAL(
++			sepol_user_set_mlsrange(NULL, user, "s0-s0:c0.c23"), 0);
++	}
++	CU_ASSERT_EQUAL(sepol_user_key_create(NULL, uname, &key), 0);
++	CU_ASSERT_EQUAL(sepol_user_modify(NULL, &spdb, key, user), 0);
++	/* Updating an existing user must leave it declared the same way. */
++	CU_ASSERT_EQUAL(sepol_user_modify(NULL, &spdb, key, user), 0);
++	sepol_user_key_free(key);
++	sepol_user_free(user);
++
++	datum = hashtab_search(spdb.p.p_users.table, uname);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(datum);
++	scope = hashtab_search(spdb.p.scope[SYM_USERS].table, uname);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(scope);
++	CU_ASSERT_EQUAL(scope->scope, SCOPE_DECL);
++	CU_ASSERT_EQUAL(scope->decl_ids_len, 1);
++	CU_ASSERT_EQUAL(scope->decl_ids[0], decl->decl_id);
++	CU_ASSERT(ebitmap_get_bit(&decl->declared.scope[SYM_USERS],
++				  datum->s.value - 1));
++
++	/*
++	 * A base module read from a .pp file has no name, and
++	 * sepol_module_policydb_to_cil() names it "base" without freeing a
++	 * previous name; drop the source file name the parser set.
++	 */
++	free(spdb.p.name);
++	spdb.p.name = NULL;
++	/* The written module must read back and validate. */
++	CU_ASSERT_EQUAL(
++		sepol_policydb_to_image(NULL, &spdb, &image, &image_len), 0);
++	CU_ASSERT_EQUAL_FATAL(sepol_policydb_create(&reread), 0);
++	if (sepol_policydb_from_image(NULL, image, image_len, reread)) {
++		/* A failed read has already destroyed the policydb. */
++		CU_FAIL("written module does not read back");
++		free(reread);
++	} else {
++		sepol_policydb_free(reread);
++	}
++	free(image);
++
++	fp = open_memstream(&cil, &cil_len);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(fp);
++	CU_ASSERT_EQUAL(sepol_module_policydb_to_cil(fp, &spdb.p, 0), 0);
++	fclose(fp);
++	CU_ASSERT_PTR_NOT_NULL(cil ? strstr(cil, "(user api_added_u)") : NULL);
++	if (mls) {
++		CU_ASSERT_PTR_NOT_NULL(
++			cil ? strstr(cil, "(userlevel api_added_u (s0 ))") :
++			      NULL);
++		CU_ASSERT_PTR_NOT_NULL(
++			cil ? strstr(cil,
++				     "(userrange api_added_u ((s0 ) (s0 (range c0 c23))))") :
++			      NULL);
++	}
++	free(cil);
++
++	CU_ASSERT_EQUAL_FATAL(policydb_init(&expanded), 0);
++	CU_ASSERT_EQUAL(link_modules(NULL, &spdb.p, NULL, 0, 0), 0);
++	CU_ASSERT_EQUAL(expand_module(NULL, &spdb.p, &expanded, 0, 0), 0);
++	expanded_user = hashtab_search(expanded.p_users.table, uname);
++	CU_ASSERT_PTR_NOT_NULL(expanded_user);
++	if (mls && expanded_user) {
++		CU_ASSERT_NOT_EQUAL(expanded_user->exp_dfltlevel.sens, 0);
++		CU_ASSERT_NOT_EQUAL(expanded_user->exp_range.level[1].sens, 0);
++		CU_ASSERT(ebitmap_get_bit(
++			&expanded_user->exp_range.level[1].cat, 23));
++	}
++
++	policydb_destroy(&expanded);
++	policydb_destroy(&spdb.p);
++}
+diff --git a/libsepol/tests/test-expander-users.h b/libsepol/tests/test-expander-users.h
+index cb12143c..fdfa1c7d 100644
+--- a/libsepol/tests/test-expander-users.h
++++ b/libsepol/tests/test-expander-users.h
+@@ -23,5 +23,6 @@
+ #define __TEST_EXPANDER_USER_H__
+ 
+ void test_expander_user_mapping(void);
++void test_user_modify_declares_user(void);
+ 
+ #endif
+diff --git a/libsepol/tests/test-expander.c b/libsepol/tests/test-expander.c
+index 21463acb..546dd148 100644
+--- a/libsepol/tests/test-expander.c
++++ b/libsepol/tests/test-expander.c
+@@ -342,6 +342,11 @@ int expander_add_tests(CU_pSuite suite)
+ 		CU_cleanup_registry();
+ 		return CU_get_error();
+ 	}
++	if (NULL == CU_add_test(suite, "user_modify_declares_user",
++				test_user_modify_declares_user)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
+ 	if (NULL == CU_add_test(suite, "expander_alias", test_expander_alias)) {
+ 		CU_cleanup_registry();
+ 		return CU_get_error();
+-- 
+2.56.1
+
