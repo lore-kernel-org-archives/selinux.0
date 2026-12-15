@@ -1,95 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797342099;
-	b=OnGJGtGLSRi57lVicEoYPysy+K6+F7svKMHX8xHC+uNZkU5BMGG7ycZ9OssOfZfITHe5
-	 oIuRJjf4kjKgPfYZ5q6qhMwONG7Bl2XXHRZqPm6BzB5R2EQEy/JI8cDSB1jlsu3OQGv15
-	 pL+Sem5xVAuR28bItnqUiPA6qp6Z37xOVxI3e603sM4hvPpKgQV2q8/mKk7AFRBLPg/zR
-	 tgYIbfv/W3HtnxiO1uIHVOMpyihjtKhYikowGa2WffiGvjb8W91yY4VADz1C7f5k4fjoI
-	 tbDGkDJinQNc0Hj1tVqESM7VOIbhREy0aaNDmew/JoshnCe/spoUYisx2LdGMzzKBng==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797342099;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797358671;
+	b=p/1A+0n65LZQIhDm3Z2IXZD4S8Ig6jPO/xDAloL2wkhSOlIFO0eKN53k1o35eDi/THEN
+	 hYLNUEHjdX2L9B5Y/W0oBhjguFhTOWpTGiuuAsLyUmmwC3iVElvqNc7cWQI92jiMPDfAj
+	 u5lBgUKJtS9BE5/qbK0jvsEcJ279NPMUi4QIg2X/g6QBu502FNT1TSvfAzgnWhJialFaJ
+	 qV/s6+c3Qrd6W0Va+zGCCTiykZea8x/VsouQN57qG6sGkxNjEUI5tDtsSJgjdA5aM4znH
+	 T8Q8uf9h5BXL153bhEIz1onh2syZ+ddIEcXCYwUisHcW4tdGmxq6YPyiOsTR4OEYJQA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797358671;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=TVbnL1o7irqe+/aS7oLdFTnsEzQtlm8+kC0axs67vvs=;
-	b=lJNTiq30t6Nkv1tCJ+Xa6hMA1YaBk63wcE3rBSadfsc30BwZ2O/Vnu4gIIqb2I1Km1BC
-	 YNlkFHbJyGKhxVOCGH3s7wCO7mqMTiJWexpZ/iWbBoOk4pls82UGrDdel0yIcy8ItwubQ
-	 fwJ+5GeIsPAoAIV/0uQ2sS87axNg0no6NI+VYYerEXH9sPmPidcTfHUDVWSTfHlWvuwzC
-	 SJ+DCbUDfFKMlqKotxLJ60KlmBXuF4jr7OaryHwqOm7vgDWRCHnzeAfVEtdGrv5Nx5kFA
-	 hHkNOvs4QUIFjzph2K9lZbiSp5vLYvStuB1XVb/rKz8Mbc7FZzL8nydC+fEKpd6YCBA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=dF6wohfNktJIsP5bO8WM3a6SiNSQmgpI4Bbh2pZwRgU=;
+	b=apK1YHr8X0JktvhV+wUdyccJNK3tOpyh+3At5X9bBXU6sNupUoFnrILYYPALW28UwVbv
+	 DEgkNTUAJEE2PfrEsnMtTCnYggob4EoQwfm1t7IPewuoTc4lMuul7mUd6tJmhZ5uOaaVB
+	 9tSAd9SHsAaU85uxOhI228vF8d0zbpTu94xv+q+nr/IR06gNQFXh3TYyMZJLPa7TmTfza
+	 Dyo9gCo/hcRiCQhUJBrjceuB654SLwk0I0S6JYHVsUsaEnotU4HtWHhcO3BOtPYIEoT5s
+	 lCZuiYupiGtkGwNV8jaEkzoQW71+a4G5faNVckfQ3s869h9521sQ1RfvkTGAlSAkGag==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Fzq6ej/u";
-	arc=none smtp.remote-ip=209.85.222.172
-Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d34k3NEt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
+Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95BFD606A32D
-	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 13:41:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95BFD606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 791FB606A31D
+	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 18:17:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 791FB606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fzq6ej/u
-Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-94965745d92so68904285a.2
-        for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 05:41:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d34k3NEt
+Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b503e2a87bso13381737b3.3
+        for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 10:17:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797358670; cv=none;
+        d=google.com; s=arc-20260327;
+        b=nCw0k3/82rMRN7Mw1wbHwtTBe9JmD6CyY80rgzSc1bJkhsGMMFdQ8gcgextX5+KHJ2
+         l8s+61O87VMK7uVfYevwFTdYgrvAgrjxCMDt7jpWEjZ/L/BiJq5madtPhKNvKMYcDjzz
+         ArNgUWx4hEv9z3EEn6s4mUOX56YLT+f7rSJXZ+p7bC4+E3N1RL4RU0O8syhGGZuoZI4n
+         Wp/kI21FWO7kRi81fUpTeG4kX/PGm5WUufyqXkzO4Drv6n3a+4dbChUksUfMQW5SltmU
+         RLdzDd10glbyTA7Tlq4Ck6lwLvV/OaIFOE6gLwTQA8SdA7VZ9MzLwOl06P8y2Prx7g8P
+         ZEPw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=dF6wohfNktJIsP5bO8WM3a6SiNSQmgpI4Bbh2pZwRgU=;
+        fh=9TX/2lb/JaRxmHjXV2NLj47IM5V1gooFbjmurRAvFLg=;
+        b=K9uJQ7n5Z0Bzes6eISqjaSA/gnX21rp0c+Fm1pI5eBlDhpwNxXoVNe/X5bet6FKQqK
+         at2As/FCkeNfviLc/EUoFZHd1aYcN77lmR/dwm6TWl1BJUUNcdF1Z80wXVAS6alzeV1t
+         M+4TpxCyG1ZU1X/Z+DlK2Voe4QELqMuX49eVHK6+nTiXYwbAaXEFTvINVytq1+T930lp
+         zmTGe7V42RgMlGTHnZu+5d/LzFQm22D/s9hf85UJBbRZND38BsbbcDYejc24/B3qpjlG
+         Uss7DO3fkNvUZtNPK7gBauiy/OgjtiRUvNm/9ZQDU5UXVJXqrFNFsSY5lBRzxCNqUH6f
+         K8fA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797342097; x=1797946897; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TVbnL1o7irqe+/aS7oLdFTnsEzQtlm8+kC0axs67vvs=;
-        b=Fzq6ej/uYK3F9/WM7vtsulUZmgiLyrsIbXQnUGIYsgf3AhSx96a/7E1pPhKVwBdYeq
-         RlxqT0ZA7114Kzxid6gl+nFJwaa8KFq56p2NYYH+WbOsttahTr58bWXsfm4SsAs0CB1W
-         dMFVmmebORXmpb9JCya/FgpnZR3id6EOtdZ1R9fFMJu+8wh5M9ZpI69kgDtEKutV9fK9
-         qoCF/+R0azPS3EbVWWbbvmp+oD8v7p4vNVov8UehdKahXw9MkZ1u9EZGWX+iXt6yyQYz
-         UsFFjTDAyf8DecKQxSvR4MI3to7ROyDUT9mFeJgfY09u83mMjSNGBhQZ/L8U6+iozJzI
-         pk5A==
+        d=gmail.com; s=20260707; t=1797358670; x=1797963470; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dF6wohfNktJIsP5bO8WM3a6SiNSQmgpI4Bbh2pZwRgU=;
+        b=d34k3NEtNbHnjBZVppmCiAwn+iEH68RSVVgtnpFh+glLdCGYwDqWwgwOypUGE/smCr
+         njam/WbTp+KHgpjsNquBuZXK+/BHoLCth1LdaMYhyBVUe26aLeluPp/jNFNykEM7+pT3
+         EMEQ/BHeoSLOAt1KPl2NMH+WjKzDgV3NXskeaIg3035Npxof2CB1DfjAx3hRYNq7oVYY
+         +cqnMs3T+GQFCFWQH34GhmKN0P0Ft4Wt4SLyA+pEpi4ZxkYvXqq4/8jFxhfrHiSqW+x1
+         TStfDBn0UzAeXi4Sv0njQj4ODAHedCOUjqMVw/qkqFj6iif/+Mad3xLSGmUJswyZim+g
+         FvzQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797342097; x=1797946897;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TVbnL1o7irqe+/aS7oLdFTnsEzQtlm8+kC0axs67vvs=;
-        b=Mn9dD0r38lABgsGLT/7l17HylYLd6xPTwppQlphhGXyxMkjObfpPYM/DAMSEIL+9Eq
-         gBLKYtyFffxnVSHxiNqLbBedb/2Wv6yAGgnQIIs16fvN5Tfo1EU59mAoa/cGs+q81dWk
-         cgbi0etXXaXOOQoKp6Kkpk8qPyVXcfynWQ5Szl1jLPXoK0ToaGWiSN++saROv0Zrv9Mb
-         GMWqR+9QeCEiSPZSr9+xLU1gY51JUkmUjLOQojk3He+TyWduCN4dBr9T+/XoF8axxlJa
-         xIxPPvxGpg8YDpWNz11yofj3HdNxDqHJXNEdLGt4pZuw4CC8Vici6sYtg2EReAQLTSKa
-         au9Q==
-X-Gm-Message-State: AB4q+uG2rly2jUQh4BLqMtcZ2LPVvrKY3dx9SV7OBAyDSl24Rx0M056Y
-	T89GxHw+ncbF8KFpRRe8/9Bg3jqCM1ekdE2dGLbRrROodtoFtNKsXtFIp64udqQJ
-X-Gm-Gg: AZFdTZfWKUqi7xznUK/Inj4EdscMYk1RF0ir5MBQ0J/8PeC7wLYAF1MeE+N1TDSMtz7
-	08K9o0OtnKLnm9oqcz/m5WCoE5nPzTnn+Dua8V6jwVtgI4MtDfw0aWCGirSPTJKJdu6oUz8utcS
-	tiOR6ASk1U06LjLchwNnwYwP/l3IWE1i8GfcCf0z4Ps9K6IjBGg15jAnh4kxhlh0bBP0EYFbfSQ
-	pDP4jZ3uMF3OApjVWFGpRtyVXvwFpBFqyp3egQFHh5cODwneTf5YhdkcECU1iJzbz66Yp90ogck
-	7GaFF0EznsUwfPkGDhqFiqPv5BejQbc9V3oSaTyJcf5EPINULujca17Nk+2fTRVkMxyBOTUZNtB
-	3JK1SC3eQk1nWkIiGsEK2wf5/36HlS0aOjcx36rv1/VvRrNBgNyJbV+OeHsenTUL9zC9IPa39td
-	MS8aIZ9Y2VfVR4nJ6d7YHRXsxFPIHTb2y1VbkbzAmNUN0u+NXPcMDZRJFB2DrP7rKwhG4fArrWx
-	nU5/g1gfM7WN9FQ4Z284iKT4Ic6f7eRAzH0p/16zPAUMr/VwDp0LOQXrXMIxbet6hBH+PFVY081
-	FL/47SfyzbmAMysvRRmWf3l1iFtvFphv91m4a/9jPwcPZjvO4WudkhTREU5SWWUynX8clYcqz54
-	mXBx592/6cecCLqJIVppCpHQhITbxvPIfqHvkTtiaf3WLbWVir01aDhdDrmL6q1xclZRCoYVDc2
-	BwvCWK9Is8gWkcC2550uWjRItf7rK5UAsehJL+pjIh1/ZXF1Ld69/B0tN1CBC+46OMI4Mz
-X-Received: by 2002:a05:620a:a8cb:10b0:949:6ece:8af9 with SMTP id af79cd13be357-94caea37cbfmr278758585a.34.1797342097481;
-        Tue, 15 Dec 2026 05:41:37 -0800 (PST)
-Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94cb2f22707sm118736485a.30.2026.12.15.05.41.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 05:41:37 -0800 (PST)
-From: Stephen Smalley <stephen.smalley.work@gmail.com>
-To: selinux@vger.kernel.org
-Cc: plautrba@redhat.com,
-	omosnacek@gmail.com,
-	jason@perfinion.com,
-	jwcart2@gmail.com,
-	cathy.hu@suse.com,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Zeyang Zhuang <zyzhuang@link.cuhk.edu.hk>
-Subject: [PATCH] libsepol: print node addresses as text in error messages
-Date: Tue, 15 Dec 2026 08:41:08 -0500
-Message-ID: <20261215134108.247977-1-stephen.smalley.work@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1797358670; x=1797963470;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dF6wohfNktJIsP5bO8WM3a6SiNSQmgpI4Bbh2pZwRgU=;
+        b=eFArVNd+zKjqef9dT5WDc0PndlBeAhndRydwe/E4N7MhkiMpyP7xjFe+Tb5izL36vO
+         DHhfNFQngEz3gGbVDubG4BIxQASA326D+4iqp5S/enSFi1PJa3nSmatCFMzwppuCnGIi
+         YnTWcuY57eYKgZOnCAQQRUdAM9JOi3LNQUMni0mwBXKnA++E10pOHYT7RGcO3GiIupFn
+         ixlJvCLJlhWUwpvawD9V5RMOYr6BQxyr5U5drNCJdv+bE1OY2Jd17dDQ1UQbLko8+wSp
+         SpOUvCvP7jWf3k9vDFOrRnfQixnrnZdvUW/KtdteX8692JMQKEuudS/VTuQdYuPbUNsy
+         UhVQ==
+X-Gm-Message-State: AB4q+uH9P1QGrMqJU6KJTy8xWyp4i2GpjsyD97maeY2zgtjXQKtK/D9e
+	FkLgbsfukMtBZapanYLJvdI7tDQa1ygntpeKAFFK/xcox7zwzqWv23fTqZ7Pah+F73hYb4qwwb9
+	4IiyD/CvSSbQ4dU6LoLX5KBnSlBQnsqY=
+X-Gm-Gg: AZFdTZfSkM/7CBAFM07V49eeRwEnv3cCvvHCluxObveklvK+/nLSjspfm3nP/sG483a
+	+E3no2hN7OYElx47zUZ3+lAw4HsAeGCbOXn9KmLruiK53pnX9ebkPNSCqakRfjNQyp5XJDpMPs/
+	OqVp1hyq5jv7oXOmBArpNLdwZ12GvmG3UzvA0ZXmJjRbPZYk5GMPkxCgC+LxwHDxSnJmngPeaEV
+	mljLZvq5KZYem1qIZUZh+YS3Ni8lUlgY1Tf1Apyn9d3ZXoGabjuQuXuX5BPQwsXvdC65ktI8UIr
+	eRviTFtx2OfrdmgiK/7JCuEjKX39ATUeDqGSg1mE1FXJIOEaH8pWAUiY0CteJbScb+xHAA2FCeu
+	vRI48TJVBwK+HgEQtc2DAniGjUALzSvGnzGz8H7/04LCeRj+OH4T+mFB0u4SSzzrsIh9GZlVoDx
+	Ym5c+iIMxrZcttAQrZ3Vy3PNyCL3DEjy+GKpZ3rmlXj8/CP6IzBOy+Fx7kE7f1fX0/5GPJcG3Dh
+	x099GN0
+X-Received: by 2002:a05:690c:a4c2:b0:8b0:9f2c:cfa0 with SMTP id
+ 00721157ae682-8b7a5a54cd4mr12819727b3.44.1797358670505; Tue, 15 Dec 2026
+ 10:17:50 -0800 (PST)
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -99,270 +105,95 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261215090541.173854-1-jjanasek@redhat.com>
+In-Reply-To: <20261215090541.173854-1-jjanasek@redhat.com>
+From: Stephen Smalley <stephen.smalley.work@gmail.com>
+Date: Tue, 15 Dec 2026 13:17:39 -0500
+X-Gm-Features: Aa3M54rWTOvAUak_tNH0npDyTDKz2vPCecamv7BTgnPxZmxOYDL0hG8AuNGTW7I
+Message-ID: <CAEjxPJ69=Np+fM4y9pih+xPfmFKZS1K1S6kRe-8Dq6wL0ox05w@mail.gmail.com>
+Subject: Re: [PATCH userspace v2] libsepol: declare users added by
+ sepol_user_modify() in module scope
+To: Jan Janasek <jjanasek@redhat.com>
+Cc: selinux@vger.kernel.org, "Christopher J . PeBenito" <pebenito@ieee.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-sepol_node_key_create() stores the address and mask of a node key as raw
-4-byte (IPv4) or 16-byte (IPv6) buffers, with no terminating NUL.  The
-error paths of sepol_node_exists(), sepol_node_query() and
-sepol_node_modify() print those buffers with "%s", so the message shows
-garbage and the formatting reads past the end of the heap buffer unless
-one of the address bytes happens to be zero.  For example, a node whose
-context names an undefined user gives:
+On Tue, Dec 15, 2026 at 4:05=E2=80=AFAM Jan Janasek <jjanasek@redhat.com> w=
+rote:
+>
+> On a base or module policydb, sepol_user_modify() inserted a new user
+> into p_users but did not declare it. A user from a user statement has
+> a SCOPE_DECL entry in scope[SYM_USERS] for its declaring block, and its
+> bit set in that block's declared.scope[SYM_USERS]. Without the scope
+> entry, is_id_enabled() treats the user as undeclared, so
+> link_modules()/expand_module() silently drop it. Without the declared
+> bit, sepol_module_policydb_to_cil() leaves it out of the module's CIL.
+>
+> Declare a new user in the global block, which policydb_init() creates
+> as global->branch_list: prepare the scope entry before committing the
+> user, insert it and set the declared bit right after. An existing user
+> is not touched, so updating a user never changes where it is declared.
+>
+> On an MLS policy, a declared user also needs its level and range in
+> semantic form, which is what a base or module policy stores and what
+> validation, expand and the CIL writer read. sepol_user_modify() only
+> filled the expanded form, so for a base or module policy it now also
+> fills the semantic form, for new and updated users alike. Without
+> that, a written MLS module with the user failed validation, and expand
+> and the CIL output lost its level and range. mls_level_to_semantic()
+> and mls_range_to_semantic() in policydb.c, which do the same conversion
+> when reading a kernel-format user, are made internal non-static
+> functions for this.
+>
+> Also free a new user with user_datum_destroy() on the error path, so
+> its MLS data is not leaked; log cname rather than the already-consumed
+> name pointer; and document on sepol_user_modify() that a failure while
+> adding a user can leave it partly added.
+>
+> Add a regression test that adds a user to a base policy, updates it,
+> checks the scope entry and declared bit, writes and re-reads the
+> policy, converts it to CIL, links and expands it, and checks that the
+> user and, on MLS, its level and range are present each time.
+>
+> Signed-off-by: Jan Janasek <jjanasek@redhat.com>
+> ---
 
-  libsepol.sepol_node_modify: could not load node !,/!, (ipv4)
+> diff --git a/libsepol/src/users.c b/libsepol/src/users.c
+> index bd257dcd..e4d646be 100644
+> --- a/libsepol/src/users.c
+> +++ b/libsepol/src/users.c
+> @@ -215,6 +220,18 @@ int sepol_user_modify(sepol_handle_t *handle, sepol_=
+policydb_t *p,
+>                         goto err;
+>                 }
+>                 context_destroy(&context);
+> +
+> +               /*
+> +                * A base or module policy keeps the user's level and ran=
+ge in
+> +                * semantic form; expand, the CIL writer and validation o=
+f a
+> +                * declared user read that, not the expanded form.
+> +                */
+> +               if (policydb->policy_type !=3D POLICY_KERN &&
+> +                   (mls_level_to_semantic(&usrdatum->exp_dfltlevel,
+> +                                          &usrdatum->dfltlevel) ||
+> +                    mls_range_to_semantic(&usrdatum->exp_range,
+> +                                          &usrdatum->range)))
+> +                       goto omem;
 
-and AddressSanitizer reports a heap-buffer-overflow read in vfprintf().
+I found a case where the new conversion grants the user categories
+that were not in the supplied record. I extended the user-base MLS
+fixture through c130, added a user with default s0 and range
+s0-s0:c63,c128, then wrote and reread the base. The upper bitmap had
+exactly the requested bits before conversion. The reread base emitted
+(range c63 c128) in CIL, and link/expand gave the user 66 categories,
+including c64. With c62,c128 the same sequence gave exactly two
+categories.
 
-Add node_key_to_str(), which converts the key's address and mask back to
-text with inet_ntop(), and use it in the three error paths.  It cannot
-fail: an address it cannot convert is written as "<unknown>", so an
-error path never adds an error of its own.
-
-Add a test that loads a node with an undefined user into an empty policy
-and checks the message, for IPv4 and IPv6.
-
-Reported-by: Zeyang Zhuang <zyzhuang@link.cuhk.edu.hk>
-Link: https://lore.kernel.org/selinux/4C6B6272-E001-4699-A03D-012AFCB43603@link.cuhk.edu.hk/
-Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
----
- libsepol/src/node_internal.h   |  8 +++
- libsepol/src/node_record.c     | 29 +++++++++++
- libsepol/src/nodes.c           | 14 ++++--
- libsepol/tests/test-ocontext.c | 89 ++++++++++++++++++++++++++++++++++
- 4 files changed, 136 insertions(+), 4 deletions(-)
-
-diff --git a/libsepol/src/node_internal.h b/libsepol/src/node_internal.h
-index 6d3c250543ae..f5ddeafbe135 100644
---- a/libsepol/src/node_internal.h
-+++ b/libsepol/src/node_internal.h
-@@ -3,5 +3,13 @@
- 
- #include <sepol/node_record.h>
- #include <sepol/nodes.h>
-+#include <arpa/inet.h>
-+
-+/* Writes the address and mask of key as text into addr_str and mask_str,
-+ * each INET6_ADDRSTRLEN bytes long, for use in messages.  Never fails:
-+ * an address that cannot be converted is written as "<unknown>". */
-+void node_key_to_str(const sepol_node_key_t *key,
-+		     char addr_str[INET6_ADDRSTRLEN],
-+		     char mask_str[INET6_ADDRSTRLEN]);
- 
- #endif
-diff --git a/libsepol/src/node_record.c b/libsepol/src/node_record.c
-index e487759ec16a..83e9ce40bdb0 100644
---- a/libsepol/src/node_record.c
-+++ b/libsepol/src/node_record.c
-@@ -249,6 +249,35 @@ err:
- 	return STATUS_ERR;
- }
- 
-+static void node_bytes_to_str(const char *bytes, int proto, char *str)
-+{
-+	int af;
-+
-+	switch (proto) {
-+	case SEPOL_PROTO_IP4:
-+		af = AF_INET;
-+		break;
-+	case SEPOL_PROTO_IP6:
-+		af = AF_INET6;
-+		break;
-+	default:
-+		af = AF_UNSPEC;
-+		break;
-+	}
-+
-+	if (af == AF_UNSPEC || !bytes ||
-+	    !inet_ntop(af, bytes, str, INET6_ADDRSTRLEN))
-+		strcpy(str, "<unknown>");
-+}
-+
-+void node_key_to_str(const sepol_node_key_t *key,
-+		     char addr_str[INET6_ADDRSTRLEN],
-+		     char mask_str[INET6_ADDRSTRLEN])
-+{
-+	node_bytes_to_str(key->addr, key->proto, addr_str);
-+	node_bytes_to_str(key->mask, key->proto, mask_str);
-+}
-+
- void sepol_node_key_unpack(const sepol_node_key_t *key, const char **addr,
- 			   const char **mask, int *proto)
- {
-diff --git a/libsepol/src/nodes.c b/libsepol/src/nodes.c
-index 5471d7014321..b48f8e2f2fb3 100644
---- a/libsepol/src/nodes.c
-+++ b/libsepol/src/nodes.c
-@@ -184,6 +184,7 @@ int sepol_node_exists(sepol_handle_t *handle, const sepol_policydb_t *p,
- 
- 	int proto;
- 	const char *addr, *mask;
-+	char addr_str[INET6_ADDRSTRLEN], mask_str[INET6_ADDRSTRLEN];
- 	sepol_node_key_unpack(key, &addr, &mask, &proto);
- 
- 	switch (proto) {
-@@ -224,8 +225,9 @@ int sepol_node_exists(sepol_handle_t *handle, const sepol_policydb_t *p,
- 	return STATUS_SUCCESS;
- 
- err:
--	ERR(handle, "could not check if node %s/%s (%s) exists", addr, mask,
--	    sepol_node_get_proto_str(proto));
-+	node_key_to_str(key, addr_str, mask_str);
-+	ERR(handle, "could not check if node %s/%s (%s) exists", addr_str,
-+	    mask_str, sepol_node_get_proto_str(proto));
- 	return STATUS_ERR;
- }
- 
-@@ -238,6 +240,7 @@ int sepol_node_query(sepol_handle_t *handle, const sepol_policydb_t *p,
- 
- 	int proto;
- 	const char *addr, *mask;
-+	char addr_str[INET6_ADDRSTRLEN], mask_str[INET6_ADDRSTRLEN];
- 	sepol_node_key_unpack(key, &addr, &mask, &proto);
- 
- 	switch (proto) {
-@@ -283,7 +286,8 @@ int sepol_node_query(sepol_handle_t *handle, const sepol_policydb_t *p,
- 	return STATUS_SUCCESS;
- 
- err:
--	ERR(handle, "could not query node %s/%s (%s)", addr, mask,
-+	node_key_to_str(key, addr_str, mask_str);
-+	ERR(handle, "could not query node %s/%s (%s)", addr_str, mask_str,
- 	    sepol_node_get_proto_str(proto));
- 	return STATUS_ERR;
- }
-@@ -297,6 +301,7 @@ int sepol_node_modify(sepol_handle_t *handle, sepol_policydb_t *p,
- 
- 	int proto;
- 	const char *addr, *mask;
-+	char addr_str[INET6_ADDRSTRLEN], mask_str[INET6_ADDRSTRLEN];
- 
- 	sepol_node_key_unpack(key, &addr, &mask, &proto);
- 
-@@ -324,7 +329,8 @@ int sepol_node_modify(sepol_handle_t *handle, sepol_policydb_t *p,
- 	return STATUS_SUCCESS;
- 
- err:
--	ERR(handle, "could not load node %s/%s (%s)", addr, mask,
-+	node_key_to_str(key, addr_str, mask_str);
-+	ERR(handle, "could not load node %s/%s (%s)", addr_str, mask_str,
- 	    sepol_node_get_proto_str(proto));
- 	if (node != NULL) {
- 		context_destroy(&node->context[0]);
-diff --git a/libsepol/tests/test-ocontext.c b/libsepol/tests/test-ocontext.c
-index e9c58ed60721..e6ec6d7ee169 100644
---- a/libsepol/tests/test-ocontext.c
-+++ b/libsepol/tests/test-ocontext.c
-@@ -2,7 +2,17 @@
- 
- #include "helpers.h"
- 
-+#include <sepol/context_record.h>
-+#include <sepol/debug.h>
-+#include <sepol/node_record.h>
-+#include <sepol/nodes.h>
-+#include <sepol/policydb.h>
-+
- #include <arpa/inet.h>
-+#include <stdarg.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
- 
- extern int mls;
- 
-@@ -43,6 +53,80 @@ static void test_ocontext_nodecon_order(void)
- 	policydb_destroy(&p);
- }
- 
-+static char *node_msg;
-+
-+__attribute__((format(printf, 3, 4))) static void
-+node_msg_handler(void *varg __attribute__((unused)),
-+		 sepol_handle_t *handle __attribute__((unused)),
-+		 const char *fmt, ...)
-+{
-+	va_list ap;
-+
-+	/* Keep only the last message: the one naming the node. */
-+	free(node_msg);
-+	node_msg = NULL;
-+	va_start(ap, fmt);
-+	if (vasprintf(&node_msg, fmt, ap) < 0)
-+		node_msg = NULL;
-+	va_end(ap);
-+}
-+
-+static void node_modify_bad_context(int proto, const char *addr,
-+				    const char *mask, const char *expected)
-+{
-+	sepol_handle_t *handle;
-+	sepol_policydb_t *p = NULL;
-+	sepol_node_key_t *key = NULL;
-+	sepol_node_t *node = NULL;
-+	sepol_context_t *con = NULL;
-+
-+	handle = sepol_handle_create();
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(handle);
-+	sepol_msg_set_callback(handle, node_msg_handler, NULL);
-+
-+	CU_ASSERT_FATAL(sepol_policydb_create(&p) == 0);
-+	CU_ASSERT_FATAL(
-+		sepol_node_key_create(handle, addr, mask, proto, &key) == 0);
-+	CU_ASSERT_FATAL(sepol_node_create(handle, &node) == 0);
-+	CU_ASSERT_FATAL(sepol_node_set_addr(handle, node, proto, addr) == 0);
-+	CU_ASSERT_FATAL(sepol_node_set_mask(handle, node, proto, mask) == 0);
-+	sepol_node_set_proto(node, proto);
-+
-+	/* An empty policy defines no user, so loading the node fails. */
-+	CU_ASSERT_FATAL(sepol_context_create(handle, &con) == 0);
-+	CU_ASSERT_FATAL(sepol_context_set_user(handle, con, "nouser_u") == 0);
-+	CU_ASSERT_FATAL(sepol_context_set_role(handle, con, "object_r") == 0);
-+	CU_ASSERT_FATAL(sepol_context_set_type(handle, con, "node_t") == 0);
-+	CU_ASSERT_FATAL(sepol_node_set_con(handle, node, con) == 0);
-+
-+	CU_ASSERT(sepol_node_modify(handle, p, key, node) < 0);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(node_msg);
-+	CU_ASSERT_STRING_EQUAL(node_msg, expected);
-+
-+	free(node_msg);
-+	node_msg = NULL;
-+	sepol_context_free(con);
-+	sepol_node_free(node);
-+	sepol_node_key_free(key);
-+	sepol_policydb_free(p);
-+	sepol_handle_destroy(handle);
-+}
-+
-+/*
-+ * The node key holds the address and mask as raw bytes, without a
-+ * terminating NUL.  The error message must print them as text, not
-+ * read the raw bytes as a string (and past the end of the buffer).
-+ */
-+static void test_ocontext_node_modify_error_msg(void)
-+{
-+	node_modify_bad_context(
-+		SEPOL_PROTO_IP4, "10.20.30.40", "255.255.255.255",
-+		"could not load node 10.20.30.40/255.255.255.255 (ipv4)");
-+	node_modify_bad_context(
-+		SEPOL_PROTO_IP6, "2001:db8::1", "ffff:ffff:ffff:ffff::",
-+		"could not load node 2001:db8::1/ffff:ffff:ffff:ffff:: (ipv6)");
-+}
-+
- int ocontext_add_tests(CU_pSuite suite)
- {
- 	if (NULL == CU_add_test(suite, "ocontext_nodecon_order",
-@@ -50,5 +134,10 @@ int ocontext_add_tests(CU_pSuite suite)
- 		CU_cleanup_registry();
- 		return CU_get_error();
- 	}
-+	if (NULL == CU_add_test(suite, "ocontext_node_modify_error_msg",
-+				test_ocontext_node_modify_error_msg)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
- 	return 0;
- }
--- 
-2.56.1
-
+mls_level_to_semantic() closes a run when it visits a zero bit.
+ebitmap_next() jumps directly from bit 63 to the next allocated node
+at 128, so the converter never visits any zero between the two. Please
+close a run on a non-consecutive index as well, using the last set
+index as its end. A round-trip test should assert the absence of the
+intervening categories as well as the presence of the endpoints.
