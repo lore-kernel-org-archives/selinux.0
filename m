@@ -1,70 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797374989;
-	b=exmswpCUdWKmRtQ8FXyYxNYV7bbeJyGiELf+MwSV73PBxaT0iiD1qPYB8QIMt50/pZLD
-	 zm7kqXRahBb7vu58uHJEFPydFzPxU3TjMZa61qE8jPhAYWqS34hwMwiZDPEo41He16yK1
-	 JLZB7V16tJx3xKoDP6gcPwFC/xnmOuSE7B3Ng4WZVBAUw0u/EfXu4SLYJO3FDy96Pf9Jl
-	 9OZW3+92ESmbR5PfbPF+XZRmZDa7MWAgPfqwGGS5DGZShDSXpTFjjXH49MviLjQEPGmGN
-	 3u66PlxjrlF0skwaRQ1ujRCkSpsXezng2ikbJdrZGAukhlwKp0dUlj+4R10vMnPhZJw==
+	t=1797374990;
+	b=n39da0+nyHOKzyoloWiXA1r/FeZZFSk4pEMhGleSbVcAcvjYJFt+2PSkSj8kN24Pr4xq
+	 1cHUwqRFsmxxwz3POSgu1Tr3hMVe6yrr05lIEz97ytM+Rp41AsiZtFfRdkutR8aMjbPYq
+	 a7Cw41IOS+OMWGDB1zN82OMj/reGK+IUsxWuKLGzLc4L2/ovIWARDCEZRkHXegtP71Ago
+	 Rf9SE9Tg/GiqySxNQrclF7+fLcl+DAb3bNbqUuZD/cAd3h5abmYXNTbih0wH0pGZfyAQB
+	 UK2F8qsHBaa2TMaH3OC8MAmj6KaiQ/7al8ldDdZWuZlLEDyoRxpNQRhoEcg8K/1qZpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797374989;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797374990;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=EUo4MYBwCx4GN382M2qjmtRgszYM5mm6Hp4NzNxYQUE=;
-	b=OlHxaL7uq7FBv87ofijbYWKg2zPcNnOUV5/1VEw1bhDWmuZzaOakHCtFIPxJHvXfyd9j
-	 i1SlwkaXKyIQvi+y5ZwZOv3XJuDZWSHCBfbWLqSRCzc08STggKsTvZxd6Yli/HL2Z3Csl
-	 QfRmP5Ol8HeAljwqq2zwJVeqVTt3n05vx6gScaYE71yz5eYoK4vlO1ZW0hWD0dCGVb66Y
-	 Y1XnxeMExMZrBdoU/TsMa5F40sOX71Lfee/rBqDFfhCC8sn2flHLCokcM4imEU8wIy6w2
-	 6W31ivMQEwvxxyAoqDP9Mp4jVKFGV4yHGg1eSMOIcU27glaOqCumG6bFBdHVYD/ntlw==
+	bh=KKGsCSj4AlFeRH5N7jWiGO/PcQXv8Ddtpii9Z5kLdLM=;
+	b=k3DWk8mlXfUHCoHi8oDuQ131faRGXM4WY0LASybFhXot5+pxF4YiK7Fb3HIPTfGrVy5a
+	 3CbgRAwaRl4AjoSXHRM+SnOO++OXP06li8Ve/3+MALJOY1CbEBl/yaB2SA+wS526yn3Uw
+	 z33BlNt2d0AKqvDJjP42lnqUKytd/tlcHXpipD6a+OYPm3UUkBa8+YcH+qLcoGq/NQccn
+	 jM5K1Hp0n26Vxfn6KqscxmfdBEiafgb2iEYFW/YJH3Ji/wI+W4MGLEfhzYb/Rel9pprHl
+	 bFzYv7i6eDY5FBZUEYLD+DrKUjwNmhg2e1wWyrgoJtyqH+nsZtmddViRIhF2X7mv7HQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=CtSFhPVW;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="i0N4F+/N";
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40FB5606A321
-	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 22:49:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40FB5606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33F52606A329
+	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 22:49:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33F52606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=CtSFhPVW
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=i0N4F+/N
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797374988;
+	s=mimecast20190719; t=1797374989;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=EUo4MYBwCx4GN382M2qjmtRgszYM5mm6Hp4NzNxYQUE=;
-	b=CtSFhPVWeMmFUPDvcuSflXaDkU+B/qn9jVFj3rgtiSKmEBmpJdyYjByPxrwBGFChJJcuUg
-	a6edV6EEiIzG+vIbzA8glQm11dXniWvI5uJpG6oo604TNuNdL6/UQrLQ7Pad2aJQYoG+qt
-	NU5PATTujGVLJ7U48q8w0szhjR7MCHc=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+	bh=KKGsCSj4AlFeRH5N7jWiGO/PcQXv8Ddtpii9Z5kLdLM=;
+	b=i0N4F+/N/01CgMA7xsazAdLPsEQyEAJJe2R16Br55YX+Yftiy1UraddOKNoA8hLMY9gDLl
+	jOR/4fuxnzD8jf5GsNIPo0FYpjLMkheBPIyVVZ0EiVD+n8UmebUwCAxPgFkAZS91iYpkwY
+	WZjKNHUpiMyOcFy3j1OC2oP3xARAOTU=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-322-hD7tnPGJN_ir6tuxt1YXEQ-1; Tue,
- 15 Dec 2026 22:49:45 +0000
-X-MC-Unique: hD7tnPGJN_ir6tuxt1YXEQ-1
-X-Mimecast-MFC-AGG-ID: hD7tnPGJN_ir6tuxt1YXEQ_1797374985
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-137-FORqveXTN1-H7MSNblDF3g-1; Tue,
+ 15 Dec 2026 22:49:46 +0000
+X-MC-Unique: FORqveXTN1-H7MSNblDF3g-1
+X-Mimecast-MFC-AGG-ID: FORqveXTN1-H7MSNblDF3g_1797374986
 Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id F086D1800473
-	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 22:49:44 +0000 (UTC)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 0D1B4195609E
+	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 22:49:46 +0000 (UTC)
 Received: from jjanasek-thinkpadt14gen5.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 4FAEE1956086
-	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 22:49:44 +0000 (UTC)
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 5DBFF1956086
+	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 22:49:45 +0000 (UTC)
 From: Jan Janasek <jjanasek@redhat.com>
 To: selinux@vger.kernel.org
-Subject: [PATCH userspace v3 2/5] libsepol: do not merge separate category ranges in context strings
-Date: Tue, 15 Dec 2026 23:49:37 +0100
-Message-ID: <20261215224940.306300-3-jjanasek@redhat.com>
+Subject: [PATCH userspace v3 3/5] libsepol: validate a user before changing it in sepol_user_modify()
+Date: Tue, 15 Dec 2026 23:49:38 +0100
+Message-ID: <20261215224940.306300-4-jjanasek@redhat.com>
 In-Reply-To: <20261215224940.306300-1-jjanasek@redhat.com>
 References: <20261215224940.306300-1-jjanasek@redhat.com>
 X-Mailing-List: selinux@vger.kernel.org
@@ -81,383 +81,462 @@ X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
 From: jan janasek <jjanasek@redhat.com>
 
-mls_sid_to_context() writes the categories of a context and
-mls_compute_context_len() computes the length it needs. Like
-mls_level_to_semantic(), both walked every bit of the bitmap's nodes
-and ended a run only at a clear bit, so a set that skips a whole
-64-category node was written as one run: s0:c62,c63,c128 became
-s0:c62.c128, 67 categories instead of 3. This affects every context
-string libsepol produces, for example from sepol_sid_to_context().
+sepol_user_modify() destroyed an existing user's data before looking at
+the new data. A modification that then failed, for example on an
+undefined role or a malformed MLS level, returned an error but left the
+user with no roles and an empty role cache, so contexts using the user
+were no longer valid.
 
-Walk only the set bits and continue a run only with the next
-category, in both functions, so that the length still matches what is
-written.
+It also built the user's expanded role cache, which context_is_valid()
+uses, only when adding a user. Modifying an existing user left the
+cache empty, so after a successful modification no context using that
+user was valid until something else rebuilt the cache.
 
-Extend the test with the expected strings for several category sets,
-including runs across a node boundary, and with a round trip over 2000
-generated sets: the string's length is checked, the string is parsed
-back and its categories compared, and the same is done for the
-semantic form.
+Resolve and validate the roles and the MLS level and range, and build
+the role cache, before touching the user; then replace the user's data
+in one step. Also reject a NULL policydb, key or record, and the
+addition of a user when the user count is already at its maximum.
 
-Reported-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+Add tests on a kernel policy: a failed modification leaves the user's
+roles and contexts as they were, and after changing a user's roles the
+contexts with the new role are valid and those with the old one are not.
+
 Signed-off-by: Jan Janasek <jjanasek@redhat.com>
 ---
- libsepol/src/mls.c             | 106 +++++++++-----------
- libsepol/tests/test-mls-cats.c | 175 +++++++++++++++++++++++++++++++++
- 2 files changed, 224 insertions(+), 57 deletions(-)
+ libsepol/src/users.c                 | 138 ++++++++++++++++++++-------
+ libsepol/tests/test-expander-users.c | 136 ++++++++++++++++++++++++++
+ libsepol/tests/test-expander-users.h |   2 +
+ libsepol/tests/test-expander.c       |  10 ++
+ 4 files changed, 252 insertions(+), 34 deletions(-)
 
-diff --git a/libsepol/src/mls.c b/libsepol/src/mls.c
-index ab382e96..3163c14d 100644
---- a/libsepol/src/mls.c
-+++ b/libsepol/src/mls.c
-@@ -105,7 +105,7 @@ err:
- int mls_compute_context_len(const policydb_t *policydb,
- 			    const context_struct_t *context)
+diff --git a/libsepol/src/users.c b/libsepol/src/users.c
+index bd257dcd..cfad5b09 100644
+--- a/libsepol/src/users.c
++++ b/libsepol/src/users.c
+@@ -102,7 +102,7 @@ err:
+ int sepol_user_modify(sepol_handle_t *handle, sepol_policydb_t *p,
+ 		      const sepol_user_key_t *key, const sepol_user_t *user)
  {
--	unsigned int i, l, len, range;
-+	unsigned int i, l, len, range, prev = 0;
- 	ebitmap_node_t *cnode;
+-	policydb_t *policydb = &p->p;
++	policydb_t *policydb;
  
- 	if (!policydb->mls)
-@@ -117,27 +117,29 @@ int mls_compute_context_len(const policydb_t *policydb,
- 		len += strlen(policydb->p_sens_val_to_name
- 				      [context->range.level[l].sens - 1]);
+ 	/* For user data */
+ 	const char *cname, *cmls_level, *cmls_range;
+@@ -119,11 +119,39 @@ int sepol_user_modify(sepol_handle_t *handle, sepol_policydb_t *p,
+ 	context_struct_t context;
+ 	unsigned bit;
+ 	int new = 0;
++	int have_mls = 0;
  
--		ebitmap_for_each_bit(&context->range.level[l].cat, cnode, i) {
--			if (ebitmap_node_get_bit(cnode, i)) {
--				if (range) {
--					range++;
--					continue;
--				}
--
--				len += strlen(policydb->p_cat_val_to_name[i]) +
--				       1;
-+		/*
-+		 * Must count what mls_sid_to_context() writes: a run
-+		 * continues only with the next category, as a gap of a
-+		 * whole ebitmap node has no clear bit to visit.
-+		 */
-+		ebitmap_for_each_positive_bit(&context->range.level[l].cat,
-+					      cnode, i) {
-+			if (range && i == prev + 1) {
- 				range++;
--			} else {
--				if (range > 1)
--					len += strlen(policydb->p_cat_val_to_name
--							      [i - 1]) +
--					       1;
--				range = 0;
-+				prev = i;
-+				continue;
- 			}
-+			/* End of the previous run */
-+			if (range > 1)
-+				len += strlen(policydb->p_cat_val_to_name[prev]) +
-+				       1;
-+			len += strlen(policydb->p_cat_val_to_name[i]) + 1;
-+			range = 1;
-+			prev = i;
- 		}
- 		/* Handle case where last category is the end of range */
- 		if (range > 1)
--			len += strlen(policydb->p_cat_val_to_name[i - 1]) + 1;
-+			len += strlen(policydb->p_cat_val_to_name[prev]) + 1;
+ 	ebitmap_node_t *rnode;
  
- 		if (l == 0) {
- 			if (mls_level_eq(&context->range.level[0],
-@@ -160,7 +162,7 @@ void mls_sid_to_context(const policydb_t *policydb,
- 			const context_struct_t *context, char **scontext)
- {
- 	char *scontextp;
--	unsigned int i, l, range, wrote_sep;
-+	unsigned int i, l, range, wrote_sep, prev = 0;
- 	ebitmap_node_t *cnode;
- 
- 	if (!policydb->mls)
-@@ -179,50 +181,40 @@ void mls_sid_to_context(const policydb_t *policydb,
- 						    1]);
- 		scontextp += strlen(policydb->p_sens_val_to_name
- 					    [context->range.level[l].sens - 1]);
--		/* categories */
--		ebitmap_for_each_bit(&context->range.level[l].cat, cnode, i) {
--			if (ebitmap_node_get_bit(cnode, i)) {
--				if (range) {
--					range++;
--					continue;
--				}
--
--				if (!wrote_sep) {
--					*scontextp++ = ':';
--					wrote_sep = 1;
--				} else
--					*scontextp++ = ',';
--				strcpy(scontextp,
--				       policydb->p_cat_val_to_name[i]);
--				scontextp +=
--					strlen(policydb->p_cat_val_to_name[i]);
-+		/*
-+		 * categories: a run continues only with the next category,
-+		 * as a gap of a whole ebitmap node has no clear bit to visit.
-+		 */
-+		ebitmap_for_each_positive_bit(&context->range.level[l].cat,
-+					      cnode, i) {
-+			if (range && i == prev + 1) {
- 				range++;
--			} else {
--				if (range > 1) {
--					if (range > 2)
--						*scontextp++ = '.';
--					else
--						*scontextp++ = ',';
--
--					strcpy(scontextp,
--					       policydb->p_cat_val_to_name[i -
--									   1]);
--					scontextp += strlen(
--						policydb->p_cat_val_to_name[i -
--									    1]);
--				}
--				range = 0;
-+				prev = i;
-+				continue;
-+			}
-+			/* End of the previous run */
-+			if (range > 1) {
-+				*scontextp++ = (range > 2) ? '.' : ',';
-+				strcpy(scontextp,
-+				       policydb->p_cat_val_to_name[prev]);
-+				scontextp += strlen(
-+					policydb->p_cat_val_to_name[prev]);
- 			}
-+			if (!wrote_sep) {
-+				*scontextp++ = ':';
-+				wrote_sep = 1;
-+			} else
-+				*scontextp++ = ',';
-+			strcpy(scontextp, policydb->p_cat_val_to_name[i]);
-+			scontextp += strlen(policydb->p_cat_val_to_name[i]);
-+			range = 1;
-+			prev = i;
- 		}
- 		/* Handle case where last category is the end of range */
- 		if (range > 1) {
--			if (range > 2)
--				*scontextp++ = '.';
--			else
--				*scontextp++ = ',';
--
--			strcpy(scontextp, policydb->p_cat_val_to_name[i - 1]);
--			scontextp += strlen(policydb->p_cat_val_to_name[i - 1]);
-+			*scontextp++ = (range > 2) ? '.' : ',';
-+			strcpy(scontextp, policydb->p_cat_val_to_name[prev]);
-+			scontextp += strlen(policydb->p_cat_val_to_name[prev]);
- 		}
- 
- 		if (l == 0) {
-diff --git a/libsepol/tests/test-mls-cats.c b/libsepol/tests/test-mls-cats.c
-index 519a5d0c..43e21365 100644
---- a/libsepol/tests/test-mls-cats.c
-+++ b/libsepol/tests/test-mls-cats.c
-@@ -18,6 +18,8 @@
- #include <sepol/policydb/mls_types.h>
- #include <sepol/policydb/policydb.h>
- 
-+#include "../src/context.h"
-+#include "../src/mls.h"
- #include "../src/policydb_internal.h"
- 
- extern int mls;
-@@ -74,6 +76,52 @@ int mls_cats_test_cleanup(void)
- 	return 0;
- }
- 
-+/* The context string lists exactly the categories that are set. */
-+static void test_mls_cats_to_string(void)
-+{
-+	unsigned int i;
++	/*
++	 * Resolved/validated new state, built up before touching any
++	 * existing user_datum. This way a validation failure (e.g. an
++	 * undefined role name, or a malformed MLS level/range -- both
++	 * trivially caused by a bad caller argument, not just OOM) never
++	 * leaves a previously-valid user blanked out or partially updated
++	 * in the live policydb.
++	 */
++	ebitmap_t new_roles;
++	ebitmap_t new_cache;
++	mls_level_t new_dfltlevel;
++	mls_range_t new_range;
 +
-+	if (!mls)
-+		return;
++	ebitmap_init(&new_roles);
++	ebitmap_init(&new_cache);
++	mls_level_init(&new_dfltlevel);
++	mls_range_init(&new_range);
 +
-+	for (i = 0; i < sizeof(cases) / sizeof(cases[0]); i++) {
-+		context_struct_t ctx;
-+		char *str = NULL, want[256];
-+		size_t len = 0;
++	if (!p || !key || !user)
++		return STATUS_ERR;
 +
-+		context_init(&ctx);
-+		ctx.user = ((user_datum_t *)hashtab_search(
-+				    cats_policy.p_users.table, "USER1"))
-+				   ->s.value;
-+		ctx.role = ((role_datum_t *)hashtab_search(
-+				    cats_policy.p_roles.table, "ROLE1"))
-+				   ->s.value;
-+		ctx.type = ((type_datum_t *)hashtab_search(
-+				    cats_policy.p_types.table, "TYPE1"))
-+				   ->s.value;
-+		ctx.range.level[0].sens = 1;
-+		if (set_cats(&ctx.range.level[1], &cases[i])) {
-+			CU_FAIL("out of memory");
-+			context_destroy(&ctx);
-+			continue;
-+		}
++	policydb = &p->p;
 +
-+		CU_ASSERT_EQUAL(context_to_string(NULL, &cats_policy, &ctx,
-+						  &str, &len),
-+				0);
-+		snprintf(want, sizeof(want), "USER1:ROLE1:TYPE1:s0-s0:%s",
-+			 cases[i].str);
-+		CU_ASSERT_PTR_NOT_NULL(str);
-+		if (str) {
-+			CU_ASSERT_STRING_EQUAL(str, want);
-+			/* len counts the terminating NUL. */
-+			CU_ASSERT_EQUAL(len, strlen(str) + 1);
-+		}
-+		free(str);
-+		context_destroy(&ctx);
+ 	/* First, extract all the data */
+ 	sepol_user_key_unpack(key, &cname);
++	if (!cname) {
++		ERR(handle, "user key name is NULL");
++		return STATUS_ERR;
 +	}
-+}
-+
- /*
-  * Converting a level to its semantic form and expanding it again gives
-  * back exactly the same categories: no category between two separate
-@@ -114,10 +162,137 @@ static void test_mls_cats_semantic_round_trip(void)
+ 
+ 	cmls_level = sepol_user_get_mlslevel(user);
+ 	cmls_range = sepol_user_get_mlsrange(user);
+@@ -132,25 +160,6 @@ int sepol_user_modify(sepol_handle_t *handle, sepol_policydb_t *p,
+ 	if (sepol_user_get_roles(handle, user, &roles, &num_roles) < 0)
+ 		goto err;
+ 
+-	/* Now, see if a user exists */
+-	usrdatum = hashtab_search(policydb->p_users.table, cname);
+-
+-	/* If it does, we will modify it */
+-	if (usrdatum) {
+-		int value_cp = usrdatum->s.value;
+-		user_datum_destroy(usrdatum);
+-		user_datum_init(usrdatum);
+-		usrdatum->s.value = value_cp;
+-
+-		/* Otherwise, create a new one */
+-	} else {
+-		usrdatum = (user_datum_t *)malloc(sizeof(user_datum_t));
+-		if (!usrdatum)
+-			goto omem;
+-		user_datum_init(usrdatum);
+-		new = 1;
+-	}
+-
+ 	/* For every role */
+ 	for (i = 0; i < num_roles; i++) {
+ 		/* Search for the role */
+@@ -164,7 +173,7 @@ int sepol_user_modify(sepol_handle_t *handle, sepol_policydb_t *p,
+ 		/* Set the role and every role it dominates */
+ 		ebitmap_for_each_positive_bit(&roldatum->dominates, rnode,
+ 					      bit) {
+-			if (ebitmap_set_bit(&(usrdatum->roles.roles), bit, 1))
++			if (ebitmap_set_bit(&new_roles, bit, 1))
+ 				goto omem;
+ 		}
  	}
- }
+@@ -186,8 +195,8 @@ int sepol_user_modify(sepol_handle_t *handle, sepol_policydb_t *p,
+ 			context_destroy(&context);
+ 			goto err;
+ 		}
+-		if (mls_level_cpy(&usrdatum->exp_dfltlevel,
+-				  &context.range.level[0]) < 0) {
++		if (mls_level_cpy(&new_dfltlevel, &context.range.level[0]) <
++		    0) {
+ 			ERR(handle, "could not copy MLS level %s", cmls_level);
+ 			context_destroy(&context);
+ 			goto err;
+@@ -197,7 +206,7 @@ int sepol_user_modify(sepol_handle_t *handle, sepol_policydb_t *p,
+ 		/* MLS range */
+ 		if (cmls_range == NULL) {
+ 			ERR(handle,
+-			    "MLS is enabled, but no MLS"
++			    "MLS is enabled, but no MLS "
+ 			    "range was defined for user %s",
+ 			    cname);
+ 			goto err;
+@@ -209,12 +218,14 @@ int sepol_user_modify(sepol_handle_t *handle, sepol_policydb_t *p,
+ 			context_destroy(&context);
+ 			goto err;
+ 		}
+-		if (mls_range_cpy(&usrdatum->exp_range, &context.range) < 0) {
++		if (mls_range_cpy(&new_range, &context.range) < 0) {
+ 			ERR(handle, "could not copy MLS range %s", cmls_range);
+ 			context_destroy(&context);
+ 			goto err;
+ 		}
+ 		context_destroy(&context);
++
++		have_mls = 1;
+ 	} else if (cmls_level != NULL || cmls_range != NULL) {
+ 		ERR(handle,
+ 		    "MLS is disabled, but MLS level/range "
+@@ -223,10 +234,68 @@ int sepol_user_modify(sepol_handle_t *handle, sepol_policydb_t *p,
+ 		goto err;
+ 	}
  
-+/* Deterministic pseudo-random sets, so a failure can be reproduced. */
-+static unsigned int lcg(unsigned int *state)
-+{
-+	*state = *state * 1103515245u + 12345u;
-+	return (*state >> 16) & 0x7fff;
-+}
-+
-+/*
-+ * Fill l->cat with a pseudo-random subset of c0..c130. The sets mix
-+ * dense runs, sparse picks, clusters around the node boundaries at
-+ * 63/64 and 127/128, and sets with no category in c64..c127.
-+ */
-+static int random_cats(mls_level_t *l, unsigned int *state)
-+{
-+	unsigned int c, density = lcg(state) % 5;
-+
-+	mls_level_init(l);
-+	l->sens = 1;
-+	for (c = 0; c <= 130; c++) {
-+		unsigned int r = lcg(state) % 16;
-+		int set;
-+
-+		switch (density) {
-+		case 0: /* sparse */
-+			set = (r == 0);
-+			break;
-+		case 1: /* dense */
-+			set = (r < 12);
-+			break;
-+		case 2: /* only near the node boundaries */
-+			set = ((c >= 60 && c <= 67) || c >= 124) && r < 8;
-+			break;
-+		case 3: /* nothing in c64..c127, so that node is absent */
-+			set = (c < 64 || c >= 128) && r < 10;
-+			break;
-+		default: /* runs: keep the previous bit's state most of the time */
-+			set = c > 0 && ebitmap_get_bit(&l->cat, c - 1) ?
-+				      r < 13 :
-+				      r < 3;
-+			break;
++	/*
++	 * Pre-compute the expanded role cache from the validated,
++	 * already-fully-expanded new_roles bitmap (flags=0, so this is
++	 * just an OOM-checked deep copy -- see role_set_expand()). Doing
++	 * this before touching the live user_datum means a failure here
++	 * (the only way role_set_expand can fail with flags=0 and no
++	 * rolemap) never leaves an existing, previously-valid user with
++	 * its roles/MLS replaced but its cache blanked.
++	 */
++	{
++		role_set_t tmp_role_set = { .roles = new_roles, .flags = 0 };
++		if (role_set_expand(&tmp_role_set, &new_cache, policydb, NULL,
++				    NULL)) {
++			ERR(handle, "unable to expand role set for user %s",
++			    cname);
++			goto omem;
 +		}
-+		if (set && ebitmap_set_bit(&l->cat, c, 1))
-+			return -1;
 +	}
-+	return 0;
-+}
 +
-+/*
-+ * For many category sets, the written context parses back to exactly
-+ * the same categories, its length is what mls_compute_context_len()
-+ * predicted, and the semantic form expands back to the same set.
-+ */
-+static void test_mls_cats_random_round_trip(void)
-+{
-+	unsigned int n, state = 20261215;
++	/*
++	 * All names and MLS strings are validated; only now do we look up
++	 * (and possibly destroy/reinitialize) the target user_datum.
++	 */
++	usrdatum = hashtab_search(policydb->p_users.table, cname);
 +
-+	if (!mls)
-+		return;
++	/* If it does, we will modify it */
++	if (usrdatum) {
++		uint32_t value_cp = usrdatum->s.value;
++		user_datum_destroy(usrdatum);
++		user_datum_init(usrdatum);
++		usrdatum->s.value = value_cp;
 +
-+	for (n = 0; n < 2000; n++) {
-+		context_struct_t ctx, parsed;
-+		mls_semantic_level_t sl;
-+		mls_level_t back;
-+		char *str = NULL;
-+		size_t len = 0;
-+
-+		context_init(&ctx);
-+		context_init(&parsed);
-+		mls_semantic_level_init(&sl);
-+		mls_level_init(&back);
-+		ctx.user = 1;
-+		ctx.role = 1;
-+		ctx.type = 1;
-+		ctx.range.level[0].sens = 1;
-+		if (random_cats(&ctx.range.level[1], &state)) {
-+			CU_FAIL("out of memory");
-+			goto next;
-+		}
-+
-+		/* Context string: only the MLS part, after "u:r:t:". */
-+		if (context_to_string(NULL, &cats_policy, &ctx, &str, &len)) {
-+			CU_FAIL("context_to_string failed");
-+			goto next;
-+		}
-+		CU_ASSERT_EQUAL(len, strlen(str) + 1);
-+		{
-+			const char *mls_part = str;
-+			int colons = 0;
-+
-+			while (*mls_part && colons < 3)
-+				if (*mls_part++ == ':')
-+					colons++;
-+			CU_ASSERT_EQUAL(colons, 3);
-+			CU_ASSERT_EQUAL(mls_from_string(NULL, &cats_policy,
-+							mls_part, &parsed),
-+					0);
-+		}
-+		CU_ASSERT(ebitmap_cmp(&parsed.range.level[1].cat,
-+				      &ctx.range.level[1].cat));
-+		if (!ebitmap_cmp(&parsed.range.level[1].cat,
-+				 &ctx.range.level[1].cat))
-+			printf("\n  string round trip changed: %s\n", str);
-+
-+		/* Semantic form. */
-+		CU_ASSERT_EQUAL(mls_level_to_semantic(&ctx.range.level[1], &sl),
-+				0);
-+		CU_ASSERT_EQUAL(mls_semantic_level_expand(&sl, &back,
-+							  &cats_policy, NULL),
-+				0);
-+		CU_ASSERT(ebitmap_cmp(&back.cat, &ctx.range.level[1].cat));
-+		if (!ebitmap_cmp(&back.cat, &ctx.range.level[1].cat))
-+			printf("\n  semantic round trip changed: %s\n", str);
-+next:
-+		free(str);
-+		mls_level_destroy(&back);
-+		mls_semantic_level_destroy(&sl);
-+		context_destroy(&parsed);
-+		context_destroy(&ctx);
++		/* Otherwise, create a new one */
++	} else {
++		usrdatum = (user_datum_t *)malloc(sizeof(user_datum_t));
++		if (!usrdatum)
++			goto omem;
++		user_datum_init(usrdatum);
++		new = 1;
 +	}
-+}
 +
- int mls_cats_add_tests(CU_pSuite suite)
- {
-+	if (CU_add_test(suite, "mls_cats_to_string", test_mls_cats_to_string) ==
-+	    NULL)
-+		return CU_get_error();
- 	if (CU_add_test(suite, "mls_cats_semantic_round_trip",
- 			test_mls_cats_semantic_round_trip) == NULL)
- 		return CU_get_error();
-+	if (CU_add_test(suite, "mls_cats_random_round_trip",
-+			test_mls_cats_random_round_trip) == NULL)
-+		return CU_get_error();
- 	return 0;
++	/* Transfer ownership of the validated roles/MLS/cache data to usrdatum */
++	usrdatum->roles.roles = new_roles;
++	ebitmap_init(&new_roles);
++	usrdatum->cache = new_cache;
++	ebitmap_init(&new_cache);
++	if (have_mls) {
++		usrdatum->exp_dfltlevel = new_dfltlevel;
++		usrdatum->exp_range = new_range;
++		mls_level_init(&new_dfltlevel);
++		mls_range_init(&new_range);
++	}
++
+ 	/* If there are no errors, and this is a new user, add the user to policy */
+ 	if (new) {
+ 		void *tmp_ptr;
+ 
++		if (policydb->p_users.nprim == UINT32_MAX) {
++			ERR(handle, "too many users");
++			goto err;
++		}
++
+ 		/* Ensure reverse lookup array has enough space */
+ 		tmp_ptr = reallocarray(policydb->user_val_to_struct,
+ 				       policydb->p_users.nprim + 1,
+@@ -250,22 +319,19 @@ int sepol_user_modify(sepol_handle_t *handle, sepol_policydb_t *p,
+ 			goto omem;
+ 
+ 		/* Store user */
+-		usrdatum->s.value = ++policydb->p_users.nprim;
++		usrdatum->s.value = policydb->p_users.nprim + 1;
+ 		if (hashtab_insert(policydb->p_users.table, name,
+ 				   (hashtab_datum_t)usrdatum) < 0)
+ 			goto omem;
++		policydb->p_users.nprim++;
+ 
+ 		/* Set up reverse entry */
+ 		policydb->p_user_val_to_name[usrdatum->s.value - 1] = name;
+ 		policydb->user_val_to_struct[usrdatum->s.value - 1] = usrdatum;
+ 		name = NULL;
+ 
+-		/* Expand roles */
+-		if (role_set_expand(&usrdatum->roles, &usrdatum->cache,
+-				    policydb, NULL, NULL)) {
+-			ERR(handle, "unable to expand role set");
+-			goto err;
+-		}
++		/* policydb now owns usrdatum; prevent error path from freeing */
++		new = 0;
+ 	}
+ 
+ 	free(roles);
+@@ -275,12 +341,16 @@ omem:
+ 	ERR(handle, "out of memory");
+ 
+ err:
+-	ERR(handle, "could not load %s into policy", name);
++	ERR(handle, "could not load %s into policy", cname);
+ 
+ 	free(name);
+ 	free(roles);
++	ebitmap_destroy(&new_roles);
++	ebitmap_destroy(&new_cache);
++	mls_level_destroy(&new_dfltlevel);
++	mls_range_destroy(&new_range);
+ 	if (new && usrdatum) {
+-		role_set_destroy(&usrdatum->roles);
++		user_datum_destroy(usrdatum);
+ 		free(usrdatum);
+ 	}
+ 	return STATUS_ERR;
+diff --git a/libsepol/tests/test-expander-users.c b/libsepol/tests/test-expander-users.c
+index f273db47..64eedcfe 100644
+--- a/libsepol/tests/test-expander-users.c
++++ b/libsepol/tests/test-expander-users.c
+@@ -23,11 +23,20 @@
+ #include "test-expander-users.h"
+ #include "helpers.h"
+ 
++#include <sepol/context.h>
++#include <sepol/context_record.h>
++#include <sepol/policydb/expand.h>
++#include <sepol/policydb/link.h>
+ #include <sepol/policydb/policydb.h>
++#include <sepol/user_record.h>
++#include <sepol/users.h>
+ #include <CUnit/Basic.h>
++#include <stdio.h>
+ #include <stdlib.h>
++#include <string.h>
+ 
+ extern policydb_t user_expanded;
++extern int mls;
+ 
+ static void check_user_roles(policydb_t *p, const char *user_name,
+ 			     const char **role_names, int num_roles)
+@@ -75,3 +84,130 @@ void test_expander_user_mapping(void)
+ 
+ 	check_user_roles(&user_expanded, "user_check_1", roles1, 2);
  }
++
++/*
++ * Expand user-base.conf into a kernel-format policydb, the kind of policy
++ * that libsemanage passes to sepol_user_modify().
++ */
++static sepol_policydb_t *load_kernel_user_policy(void)
++{
++	sepol_policydb_t *kern = NULL;
++	policydb_t base;
++
++	if (test_load_policy(&base, POLICY_BASE, mls, "test-expander",
++			     "user-base.conf"))
++		return NULL;
++	if (sepol_policydb_create(&kern) ||
++	    link_modules(NULL, &base, NULL, 0, 0) ||
++	    expand_module(NULL, &base, &kern->p, 0, 0)) {
++		sepol_policydb_free(kern);
++		kern = NULL;
++	}
++	policydb_destroy(&base);
++	return kern;
++}
++
++/* 1 if the context is valid in the policy, 0 if not, -1 on error. */
++static int context_valid(sepol_policydb_t *p, const char *ctx)
++{
++	sepol_context_t *con = NULL;
++	char str[128];
++	int rc;
++
++	snprintf(str, sizeof(str), "%s%s", ctx, mls ? ":s0" : "");
++	if (sepol_context_from_string(NULL, str, &con))
++		return -1;
++	rc = sepol_context_check(NULL, p, con) == 0;
++	sepol_context_free(con);
++	return rc;
++}
++
++static sepol_user_t *query_user(sepol_policydb_t *p, const char *name)
++{
++	sepol_user_key_t *key = NULL;
++	sepol_user_t *user = NULL;
++
++	if (sepol_user_key_create(NULL, name, &key))
++		return NULL;
++	if (sepol_user_query(NULL, p, key, &user))
++		user = NULL;
++	sepol_user_key_free(key);
++	return user;
++}
++
++static int modify_user(sepol_policydb_t *p, const sepol_user_t *user)
++{
++	sepol_user_key_t *key = NULL;
++	int rc;
++
++	if (sepol_user_key_create(NULL, sepol_user_get_name(user), &key))
++		return -1;
++	rc = sepol_user_modify(NULL, p, key, user);
++	sepol_user_key_free(key);
++	return rc;
++}
++
++/*
++ * A modification that fails validation (here an undefined role) must
++ * leave the existing user as it was.
++ */
++void test_user_modify_failure_keeps_user(void)
++{
++	sepol_policydb_t *kern = load_kernel_user_policy();
++	sepol_user_t *joe = NULL, *after = NULL;
++	const char **roles = NULL;
++	unsigned int nroles = 0;
++
++	CU_ASSERT_PTR_NOT_NULL_FATAL(kern);
++	joe = query_user(kern, "joe");
++	CU_ASSERT_PTR_NOT_NULL(joe);
++	if (!joe)
++		goto out;
++	CU_ASSERT_EQUAL(context_valid(kern, "joe:user_r:user_t"), 1);
++
++	CU_ASSERT_EQUAL(sepol_user_add_role(NULL, joe, "no_such_r"), 0);
++	CU_ASSERT_NOT_EQUAL(modify_user(kern, joe), 0);
++
++	after = query_user(kern, "joe");
++	CU_ASSERT_PTR_NOT_NULL(after);
++	if (after) {
++		CU_ASSERT_EQUAL(
++			sepol_user_get_roles(NULL, after, &roles, &nroles), 0);
++		CU_ASSERT_EQUAL(nroles, 1);
++		if (nroles == 1)
++			CU_ASSERT_STRING_EQUAL(roles[0], "user_r");
++		free(roles);
++	}
++	CU_ASSERT_EQUAL(context_valid(kern, "joe:user_r:user_t"), 1);
++out:
++	sepol_user_free(after);
++	sepol_user_free(joe);
++	sepol_policydb_free(kern);
++}
++
++/*
++ * After an existing user's roles change, contexts are validated against
++ * the new roles, not the old ones or none.
++ */
++void test_user_modify_updates_role_cache(void)
++{
++	sepol_policydb_t *kern = load_kernel_user_policy();
++	sepol_user_t *joe = NULL;
++	const char *sysadm[] = { "sysadm_r" };
++
++	CU_ASSERT_PTR_NOT_NULL_FATAL(kern);
++	joe = query_user(kern, "joe");
++	CU_ASSERT_PTR_NOT_NULL(joe);
++	if (!joe)
++		goto out;
++	CU_ASSERT_EQUAL(context_valid(kern, "joe:sysadm_r:system_t"), 0);
++
++	CU_ASSERT_EQUAL(sepol_user_set_roles(NULL, joe, sysadm, 1), 0);
++	CU_ASSERT_EQUAL(modify_user(kern, joe), 0);
++
++	CU_ASSERT_EQUAL(context_valid(kern, "joe:sysadm_r:system_t"), 1);
++	CU_ASSERT_EQUAL(context_valid(kern, "joe:user_r:user_t"), 0);
++out:
++	sepol_user_free(joe);
++	sepol_policydb_free(kern);
++}
+diff --git a/libsepol/tests/test-expander-users.h b/libsepol/tests/test-expander-users.h
+index cb12143c..b8ca31b8 100644
+--- a/libsepol/tests/test-expander-users.h
++++ b/libsepol/tests/test-expander-users.h
+@@ -23,5 +23,7 @@
+ #define __TEST_EXPANDER_USER_H__
+ 
+ void test_expander_user_mapping(void);
++void test_user_modify_failure_keeps_user(void);
++void test_user_modify_updates_role_cache(void);
+ 
+ #endif
+diff --git a/libsepol/tests/test-expander.c b/libsepol/tests/test-expander.c
+index 21463acb..da12a3a4 100644
+--- a/libsepol/tests/test-expander.c
++++ b/libsepol/tests/test-expander.c
+@@ -342,6 +342,16 @@ int expander_add_tests(CU_pSuite suite)
+ 		CU_cleanup_registry();
+ 		return CU_get_error();
+ 	}
++	if (NULL == CU_add_test(suite, "user_modify_failure_keeps_user",
++				test_user_modify_failure_keeps_user)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	if (NULL == CU_add_test(suite, "user_modify_updates_role_cache",
++				test_user_modify_updates_role_cache)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
+ 	if (NULL == CU_add_test(suite, "expander_alias", test_expander_alias)) {
+ 		CU_cleanup_registry();
+ 		return CU_get_error();
 -- 
 2.56.1
 
