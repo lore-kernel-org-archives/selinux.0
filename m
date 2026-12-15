@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.208.79
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797368019;
-	b=HqrNQVomjv61UkZrrzFRG9NzS7p4M2DgGSTJMNqUyswUCODYyKtjGgeCwPqmHo9FSPff
-	 hHKLtbrphlS+JnzKNoWoCG1ArSMaZBIvWHJg6oIK99mjhWsG+dImu6rs7AlpzBSmiZFqd
-	 NIsWkoj2wbV2b7Nt58hLsZwu+WAy4G3G5GwkIjN5OgbPA4iMzOp5OxMCUmUj+aM8aL1k0
-	 hfI5OhJs4ZvX66UdsBfJ/e6vSzOAN2a71Zhzhyrc3uZIdiAFfNV17sh4NgNPRfVKC5F7P
-	 nk1IouSAA/f0bhwc1EygqaglzwwUbh41oyhmWwmyqATmsJXiikVlTbb/JCdH0KNZ+bg==
+	t=1797368020;
+	b=ckk+12CndDGJpCIM3r067jr6mJVConmkBGkUlsO/on4qQNrbeNJye+oEMEL/7rSuA0Ew
+	 0N5zyjv6qveLjiMmJMD6hlCvk5U5NzJw6HizVtXB/5I/6vubVAO6bKO030xDpo25qZuzj
+	 HHpZ7fQbZwba1+a9hR4/PsyB1jysGTPadgzWqY0NZUXVTnQ+DObxwVFCuX3IFlrmnV83p
+	 7G1jFJIUA1bare0jYXxvx8X2svV6yhVbKTjYv8Jkp1rNehZbiOTrpMl8/wp3m039iQsGa
+	 /dn02+Fk8HqjeCUV1IH6lvMpZwxGL2TG7blrZrV3/GbloXqxnydB3b93NAxwvlQ/5pg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797368019;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797368020;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
@@ -24,34 +24,34 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-CrossTenant-Id:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=m0acNOcx8h6s/hZopdPeOXvsqhycoBifb6s0uNC+AIU=;
-	b=ThegNkZ03OlJNi76m62mjJLN7PAHRkJ1EKRyQ25ucesJ3lTHO5xqKv4UVFsbkHzkashP
-	 ura8nzIdf+sexdsNXFZwubWdMPvWKAz++9lm86XVq/deLOesC+YdRfEzLnGsebShNDHZ1
-	 R3vNy+W9dr4W1B7/9MBSeLRF88kSRL7w5u+kWL9TvVULaOWFVYiOrVDvXc1eWGnYXrvSG
-	 sTlxi9V05KVxzhGgyESK7XORBYoxOmQOKl51rJYVumBn2WSCJArR7l4A3gaHQd5ZBqE6c
-	 DCvt7iM+eFN1oSRzgsYo7XwOy5EOQG2FdSpT6A9sc77YPXXArhoCS84uS36B1H0GDqg==
+	bh=s9TmwTOG1hld1aW7VIHyaKGJdxqdvSRYfyijRSRsCkQ=;
+	b=l/sI0mewR3/PGfjmKzEwRE3RGZ9JYlrSetqBMu3frQH++6qcdct5TenBu+EYt+OPSH/F
+	 +fUIe97NhglTK8DnNov2nonvXpewHIwKszSa0b1s36P3nbdISXVhbQ6eS12LQyBrh4pT/
+	 Iftdxh6Dk9c/KTaAwkFZfq0PZZbpyAVlGHG7bJzPMSljNQAG0w+fC3wHF0wbxSWjdhmOG
+	 Hn/+KJYxH2pMboNgYMdIzOrmVNIm2bkLVkv9sGiiojjvlTBjuMsA6CezLuJ5WGVBHaQeG
+	 +tqQhI6xbEwIQw1dnx048YoClRVeX8ZfWiKPi0+BAXQh2Fky4pW4G8BKsvOOMP8lOnQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=owlcyberdefense.com;
 	spf=pass smtp.mailfrom=owlcyberdefense.com;
-	dkim=pass header.d=owlcyberdefense.com header.i=@owlcyberdefense.com header.a=rsa-sha256 header.s=selector2 header.b=gvqVQzwV;
+	dkim=pass header.d=owlcyberdefense.com header.i=@owlcyberdefense.com header.a=rsa-sha256 header.s=selector2 header.b=QOuK4f5E;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.208.79
 Received: from USG02-BN3-obe.outbound.protection.office365.us (mail-bn3usg02on0079.outbound.protection.office365.us [23.103.208.79])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DAAB606A33F
-	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 20:53:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DAAB606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58AAB606A685
+	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 20:53:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58AAB606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=owlcyberdefense.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=owlcyberdefense.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=owlcyberdefense.com header.i=@owlcyberdefense.com header.a=rsa-sha256 header.s=selector2 header.b=gvqVQzwV
+	dkim=pass (2048-bit key, unprotected) header.d=owlcyberdefense.com header.i=@owlcyberdefense.com header.a=rsa-sha256 header.s=selector2 header.b=QOuK4f5E
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector5401; d=microsoft.com; cv=none;
- b=ZZ0jiqqr8qxkvJi4pRvWifGKNOAw1tyReUqfFePJFtOHqybqc7V0pvH28EmpVJLJVAOZ+TKH6YcfbI/g1UeoudBnR6vtbt8+XQ6cKW4b9elrbSWDZ/dHePpK+erVSExAk7mYTSa3vIKNu9itHEoEv6JfcRP8IPT0jd1GafnDSVp9lgCBchUL/vkk7xHwIvy3NH2Dq3sU0kHrpQK07Vzg2OkW4/qXV7vZplbNQlsXdqlBUrd2rhLwkiOpJ2vL2ukMdRkrxKjwXgmWNoleluGRVcAoHgbFlMl6QJT6WAizDF5z3JTCh0DPccP2O/ieDzam6FnkN8QEjvpFsupD5XPHOA==
+ b=FjNHePhxA0Io37O27nIb6f/XAPCHhpbkNXXh0meCtS9O7Z2mwXlcZsUWwGpGWEl9/Uxx+JUp/kOV/ye/W04oEcJsH5hBJbx/eJl+RLY+MuOSuFsQbEHG57GjCwtOSu02LI/R6iPKDVs+3fMLRMhX6v4/3CusiyX2mTY5TplHXlcB5AOpMwcACTiNPDIlSUMXwCsCUlBYwlMO/N8byssWepvF5wsu5/bImz0T+eUsNyQ6l4BHSRXpJfnS5HQh1O8myYbhBsgwzMoFpumscWjnsPcoP+LSRh4NAegiivawWZMZBs+jv2AG+VYo7fV9HIgPFoodhjeH7r/vQtella2bGQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector5401;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=m0acNOcx8h6s/hZopdPeOXvsqhycoBifb6s0uNC+AIU=;
- b=iWXiEqUsF69JRbXvFZIwYS1HYxUqhRxXianhVAR+p06rjb20nrOZzwcCKBo3bc7yUBvefZWEYGGWhxLWkfxsOZM1g4oEDNEnIDFefQbS1u+qLDUM7oQQgZPbjWBAxvXHGoNFPjzWdNk9muKVQAXFHgTRr9FyyhIh+bKtPClqY41Omdrdri6aFHgD93YrJg8DiXKuK6d8lu7zzcblJT2qVmKJGGIW/ZJLsQlhQynBAL/rOjEWGcwajcdaTkgOswyHAexmMwCpG7GcPpMpGpUxXf7d5aW/kSDR8/YWz3AKUZBiLjds3HyRjVy8X1krvTKq2OKRL+g0wR47ZymI6nwqqw==
+ bh=s9TmwTOG1hld1aW7VIHyaKGJdxqdvSRYfyijRSRsCkQ=;
+ b=iOI6Pl+TYMACWgClykaph12R5A9v29GMfFpl19MK0cKCbc7EeZrdjObUc6aS0MaRgaPFf4bshXyNWYIJMjBPyUl64ANhJoCOGvOdH4uMj4yDlhUmdKcZ3g8VAR6a7bkvYfJlGP+pDik5bHS2OOPEIAvYNumjpU0TN4fJqn1ksVJtZZmY8Kvx23i4ZfWfzBZSu6b+1PdetofxJESeQ2zrNvKi0nbV0TVp8k//xqrA44vkbSEpxCGfW2leCH6EbORGuwxX8UL3cExRq9y6Zp3veRFEw2WrEWq0PHYoj/S60PUzZbMiiEkBj6//+1eczH+ns+TOU2tyYdEcall857QkkQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=owlcyberdefense.com; dmarc=pass action=none
  header.from=owlcyberdefense.com; dkim=pass header.d=owlcyberdefense.com;
@@ -59,8 +59,8 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=owlcyberdefense.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=m0acNOcx8h6s/hZopdPeOXvsqhycoBifb6s0uNC+AIU=;
- b=gvqVQzwVgZXTSdPBVSVzP3N3zgEhuooBWqFid4KJyJe2R9V0DMh6WBPD9gv9ATFXrRvjPQabegb1NhIc1aTS+e+KjubHBdOZZ4Zm6d92y+Q8L+7Gg1R+u5h7z4yQYC/tPOAezl+O5mcyncf+lZIE8ZNsF3SwYwm5WC81O43dw7x6rkop1iIC9JOAnrqRCpzS99tl6j2jacAGrD6RgeTDFQhTGXECKl7fSlQE5rEEQulRR/JnAzKmatPVKnKUOVdpYgtBQJR19lTJXtUpqEUS5pmXZWrBUp/00sWN5EU6NvL4KW/wg+2ur/1wFLIRZxBD2fFOy4IVnfAXioxgBcsAnA==
+ bh=s9TmwTOG1hld1aW7VIHyaKGJdxqdvSRYfyijRSRsCkQ=;
+ b=QOuK4f5EFNkzXSSWdz662RJNWG2HhF2iHRs5MJQNF73N3Dxd35FjntbS1txvAh03/gyKpo0KN9KbKWfXN73aNnUnKs42cBaFibffbXu3+ER64HWUQnSu1XFh5flIEZtPr8VUMg+RuD3l+f2PajnsqUD0wSsjDdfRyyGGFw0how1ZahCbsKmRyF7Hl9OBaKJyERchYY0/mSdQXusz5zi28VZPo0I1cH/Dg3opkwUPYLqp+Zk7UHGgtYsyZxjXhkyOq25UNYolAMQpPoAlGBh8mkd4BglFAqXdjzGk7cmn5jzukC3vrJ1CSNGEvP54y/1HHrcamqPdJNVGPM73Mx9goA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=owlcyberdefense.com;
 Received: from PH1P110MB1773.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:175::16)
@@ -75,16 +75,16 @@ Received: from PH1P110MB1773.NAMP110.PROD.OUTLOOK.COM
 From: bsloane_git@owlcyberdefense.com
 To: selinux@vger.kernel.org
 Cc: Brandon Sloane <bsloane@owlcyberdefense.com>
-Subject: [PATCH v2 userspace 5/5] mcstrans: Support relative includes.
-Date: Tue, 15 Dec 2026 15:53:17 -0500
-Message-ID: <20261215205317.462-5-bsloane_git@owlcyberdefense.com>
+Subject: [PATCH v2 userspace 4/5] mcstrans: Error reporting for glob failures
+Date: Tue, 15 Dec 2026 15:53:16 -0500
+Message-ID: <20261215205317.462-4-bsloane_git@owlcyberdefense.com>
 X-Mailer: git-send-email 2.56.1.windows.2
 In-Reply-To: <20261215205317.462-1-bsloane_git@owlcyberdefense.com>
 References: <20261215205317.462-1-bsloane_git@owlcyberdefense.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: SA1P110CA0033.NAMP110.PROD.OUTLOOK.COM
- (2001:489a:200:1bd::10) To PH1P110MB1773.NAMP110.PROD.OUTLOOK.COM
+X-ClientProxiedBy: BN0P110CA0137.NAMP110.PROD.OUTLOOK.COM
+ (2001:489a:200:1cc::8) To PH1P110MB1773.NAMP110.PROD.OUTLOOK.COM
  (2001:489a:200:175::16)
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
@@ -98,51 +98,51 @@ MIME-Version: 1.0
 X-MS-Exchange-MessageSentRepresentingType: 1
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: PH1P110MB1773:EE_|BNYP110MB3075:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6ae5c5fa-dd3b-4db7-46d8-08df5aed7650
+X-MS-Office365-Filtering-Correlation-Id: 3cfc010d-a59d-409b-10c4-08df5aed7678
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|52116014|366016|1800799024|56012099006|261009223027099003|6133799003|3023799007|55112099003|18002099003|22082099003|261026140227099003|261102123227099003|261022105027099003|261026121527099003|261028144727099003|261021121427099003|261021123027099003|261022075727099003|38350700014|10067099003;
+	BCL:0;ARA:13230040|23010399003|52116014|366016|1800799024|56012099006|261009223027099003|6133799003|55112099003|18002099003|22082099003|261026140227099003|261102123227099003|261022105027099003|261026121527099003|261028144727099003|261021121427099003|261021123027099003|38350700014|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	kUGkLGYlM6UB9tejW0vdxdf+wCZtliHaAg0b8pBf73cJ7zPmieMJ4LaX+o6H9HQ+Sgws8/ufyjqaRl6MQi7xHYdlx8GCAxPhqjehcKxORp72fP4F4zKyrDZCAf1rPzovJwbDN4wnvrP+RvRSYsY2offq8fKGNx+Ed6jZlv1D+KLDDBqc3meIilDMmnhLMiRlns5sEBM0IVAVRkSWMNfIrTY3IHVhJ+uqgH3ymQpv0HJPvSS5TWyxsfRdbiSvWAwbj5/Jzb1XV+pnERZaXIxrl9O2j1kwfDrmmjVFWahgE9wo7L85vc4QhxftuYbvnwPvjEzE9n/J/LnJKBq0y3H0NyNrfbYDvEbG1XgSyLVhn/N4yY0xX8anZENfmGQDcLlIMhLeI/Rv+d0i/QbcHa0uGl+XB1B2mf2cPAaQIVOpwaU+V1LUu1mkrFIR20w9lt4FrlLLtOTt2s5weqG0YbxlKYwF4BuLJ5+6WGv9mYDUtRLmdDgWQrK4eQxW+s9XqkHDjC3zwBjM1H2Lqdfcg/cRrGETs533Q7k5AiTFOZzRb14TARXT5C+li5ftxkZnWkoZ9PQ+15Q0X6FLuDK1eT6fzLGld+W6BV5e9flnCG9eVFee3L9OL1SjfUJttbPAQ0hwOZIixfTKQ5qIMJofrMSWpNbQmdCgCHc7ZpUHOW78/jU5B/WSD8IJ1a5T+dfwdagABVXeImSEJAty6mr7sXjWnQtFE0DjLwISqqdK0E22eMc=
+	hxB/Z8+Wa4vHkW3MbprcVgTD7IOmbOSkUw7Sv2NeQeHTQVHbBksfsgYNHQrLJ+33SPQwtfNuy1GtEzuz25r68JYJxRwVuijGhbF7Q4AHcercuSfTzPD5nJTNtieAsQoLEp+FH+9G28B4NRIxxuQAD1gGchWa18Hto0R2XBgfkIr+ITi4Dc3okLXaiL6FdmuKrBD6XWWOlbZzS2Sm0q6AhvKkNPv9/moE/lgFeKKEmeJ2NjJvcWngzUSxSFznb8Jrs+o7yl0aGAUbd6NFCmXTd2T8nbleTyO2VzZT15iRCsaUtqvGtVWuKMkEYf++xSzOGCd+kDTwyXpPPhoD/7UUJIKOE6olKz4ZWhSYCneW0GC6z7vopMb0fmdxKEX8AwdbTugVzP5X7kNqUqlX22Lxy+tFmShmuPC1XvmZ6pfu2PVtgt8pZZKfNzUCw7GROAwzsQipUVBrAyrorr0bIL4iuAtC+5JBMO8SDZ1RH4uAgH5vYfONroZUSAqHqFRPuEhL7ANmACAE/ecvgDXz3qupzcT0IET5+xVAlRx8oMTWZrWbAEfeITUxWllGFP1smca5Ohxeufp7IpA51fadTCIRf7Y2+CLjHKAVbvn9eCQbDTsHUxs4bzZ70LD7a77+vi3fE7XOlgsGSKGK9/qDunWB5izyE9jNxG2usaeMEk1AhelxSk4jBskYbRWtpLxpYTwQUAJme4GZ4KeG1a/iIvv7ICAZN+DnTTGcYfNszcvJLsA=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH1P110MB1773.NAMP110.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(52116014)(366016)(1800799024)(56012099006)(261009223027099003)(6133799003)(3023799007)(55112099003)(18002099003)(22082099003)(261026140227099003)(261102123227099003)(261022105027099003)(261026121527099003)(261028144727099003)(261021121427099003)(261021123027099003)(261022075727099003)(38350700014)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH1P110MB1773.NAMP110.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(52116014)(366016)(1800799024)(56012099006)(261009223027099003)(6133799003)(55112099003)(18002099003)(22082099003)(261026140227099003)(261102123227099003)(261022105027099003)(261026121527099003)(261028144727099003)(261021121427099003)(261021123027099003)(38350700014)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?BPLS7SaTV8oCEph66vecmMKsiY96m8tFhVJs9wag6udNVQ+1ZSZJ1KkhSBQc?=
- =?us-ascii?Q?nKmgjyG9au3Ua6hjpQdNvqODn7rlIa7tixTipAE3n2J0vOBV1tCw1rvyCekR?=
- =?us-ascii?Q?RR8t4sE/WETi8pRQx0f+blI9VpEURa3gFioSoBCjmfzFKVbujJmbIN4lek8B?=
- =?us-ascii?Q?Ph+sPmNa7J0aTHpuc3g8qF5n6qToXXxoaS6nz6K34jzjU9WiVqTa58t7O3BO?=
- =?us-ascii?Q?tZZWb2ixnKnCSCwzMFah1KiBRauVy/WmimJ9v4WVP1EbyuPelj/XAX89beGc?=
- =?us-ascii?Q?YqfgycxNl4GjiKuwe3T2JUfAVibPmhVNpZvh5qOnszVbZkqLjxKZfAyBq6GX?=
- =?us-ascii?Q?C2mU4cV0yQTIfUZxYhq6YsdEVx+poHZa3XEVbc823b5UGNcS+3n1jQYSChZr?=
- =?us-ascii?Q?uGWZ+UdYLNDzJvW189/cWiSEc2HPX5qdR0DOezVrvHNNpEysmBJeuzj+0uym?=
- =?us-ascii?Q?1W0pquT8Q7zglz8a5Y+M8foVFpyWLNgCStJGodZRTp0fxExlQdv6UnxgBgeP?=
- =?us-ascii?Q?SFOZ/FAObFB+XETJ5aPZ69PKNGhzzHDDKCAiCpVJfBgwNsAs1lo/ndhC5n3t?=
- =?us-ascii?Q?t0ROJCGWff++47LLdcq6feS8VZFcT+HrWEfir6XngStg5l9ODjmE6OP2b8wl?=
- =?us-ascii?Q?6i3pHnxDWeaILiNk4Jb4nlkaAVVLk+Zv5aIa3sUg1LtMewnJM+o+s4x2LJhG?=
- =?us-ascii?Q?vN6n5o10buVEUwIA4ZvXuQbbbpt+/jJGOrhpHZzgpQK46sXzgLtTuQLSkd9m?=
- =?us-ascii?Q?+oCYlBtns5JImlTn35c4febrfv34D1JvFqgvj6E3c/yk7zI5Mjp22bhuHTOu?=
- =?us-ascii?Q?E8CydAT94wxKGox1CrvIKFJsg05RVFpsp5gqqt7GOMZ3KxMejbCMnM9gYrIG?=
- =?us-ascii?Q?o5X18Si7PhYn9dG+W52/TpEcVDwAppavMhbPVCEDcek6C/ULPNfHJ3pWovBJ?=
- =?us-ascii?Q?LtC+sAeIGfIM/WmGYpE9PMCoMFSbkPPP8XZTHo9c3uzK0PLQRIEXgYQaBnBj?=
- =?us-ascii?Q?VJSwoYn09E85Ev5rq/WnImLQVLLyjafYe5w0qqqpPnHEBt8SHrHUsMVxTTxO?=
- =?us-ascii?Q?jtwyDM2sMVzt1awo/cbhJFWCAK0obFqoY7gAnZb9JvSX51hPGHDkaA/exQBK?=
- =?us-ascii?Q?NCz4xlxd+9L5tJv3xrAtkbKJm2dYtDpyDLX/U6PHsO+1oed7eL+uPvSNPiJv?=
- =?us-ascii?Q?Jmupk9cG4jr3HpP61hs91NQ4pzW4bDujnq5srA+zRvyo8Z3Xa9vG6YZ72aew?=
- =?us-ascii?Q?4VFX5Jia1Pbjj46DlKIsQv6togSH/ms7DzEiwbJwxyeMKsBNcmMFhWFgOTij?=
- =?us-ascii?Q?nuZdS5i9GWzO7iRjO8CBNf26kXMT/3a718k7AsyDrclFAmpjq4kcfQZRP4KL?=
- =?us-ascii?Q?EKTFcGid0j1oU/BnNjKV+CCm56UgJecafTGmbb3HBIVM0JToX3wg+34/I5Yy?=
- =?us-ascii?Q?01RYi2uFNrnEUN1DyNI4pGGc0zFZTj31MumfRbXvmAy9pPUDtInxKk6eaYjl?=
- =?us-ascii?Q?WOw6kTKU7W1EPTO8miNImDQiBwHOaQ70ThtdZrIK0MJIyGiVO2cSzBdhocYc?=
- =?us-ascii?Q?TvCMtDQXzBIY+yVb0MCQ69vdGCefAqzk6Xi0Agb5PEYJZTCkfPpVwC7FRajL?=
- =?us-ascii?Q?vYUduALJ9G3iCz7Wa6pf1uf3j6OSSZaGk6wM/oJ6Wh4Br3ex1zpj4/Xggwr/?=
- =?us-ascii?Q?gusEnqg+P6f+i42MF62t7oDD0es=3D?=
+	=?us-ascii?Q?pc7bbCe5wpedEY0jG6+rKHklmwS9y4wXF65uHyTFOu7pQlryCOzizfLJYnZM?=
+ =?us-ascii?Q?YJXZAt0ULHWcuam/nGNT2Na+dhn6KQLbjncGEoGgSi4u358slt9RRlHUQkrq?=
+ =?us-ascii?Q?ou5+S2ZE8+AX7rXHN5rtsmOBHLn57Lqa5nov0IEGFIsHtwboPw8iQhlAgVoT?=
+ =?us-ascii?Q?1W1KL6fjPwlhZ7Csyvr79Pu3/KMzM1PJAJZahu+CHoC10q3JEUvX+B+oGrnL?=
+ =?us-ascii?Q?9TMan3cvFjERlLmVCmwJK4N6SMvkHUcRVM4jlbyy42uYI9FkaRp3Ufnm2lfy?=
+ =?us-ascii?Q?K9vYj4Jd6PtIkFgH/zlSxwLthJH99L7IQGYI8vT5APe4+wTZ+e8I7//6xyrh?=
+ =?us-ascii?Q?CGF1YN7RW5mRhcnApF3xorBO8MipuqVZIZ/puEPMkhVo+XjRDbNyr3zNvA8W?=
+ =?us-ascii?Q?exA/K0g1BdioCyLwvhIkllKSX7vQ9yv5fzSkVZd4wh0/OwgT6cY5mBJkM9Rq?=
+ =?us-ascii?Q?FTRjjbwycHx1S6SrcGg1gQcP+K4xaK+i+xJ3DjA3NNrrtY8rScIyDZQFU8YK?=
+ =?us-ascii?Q?X2OuaVOfTERc6BavXRrMefZx+Tvnrk8vEtjO80xM8GcsjxuwHFEmuXpXC4dK?=
+ =?us-ascii?Q?e9vBXG4YnRQ4q28+AEJ13i2GYw71P5DmpNZlT2h6D4+mnYktJo5Ebjnq1vPm?=
+ =?us-ascii?Q?62oUaoZ3bA4c4Mksca19LUfqBwUDImbUqpRpHhoMBNfP2bpIkoy81WJ8l4Qi?=
+ =?us-ascii?Q?sJy5CA1izYuv8GDBBWouvHKGvQ8EYStMy2ET8alOHUy0nCUkXys931rLjinW?=
+ =?us-ascii?Q?DiclvVyWCv9cLQXtcJG6P71/8KK1+TUTrEGcSRWhzR25i+2MIsfbs2mwSKBK?=
+ =?us-ascii?Q?7L8k2926NQr8C1nLzgcho/d+PizOptnzFUnx4HjLy/5w4cQqAi9PhOdTl2/v?=
+ =?us-ascii?Q?UvL7ZTXmN4vq0Sd3CNZcdtDONMdCvRmqU8fS20YOib01pFM5mfaSdM5wum/W?=
+ =?us-ascii?Q?q83XK82lPukOfsoLcAc1x2SdrRaecDGdUDkHg/E8goFVehdVqPS9Vdb0csZD?=
+ =?us-ascii?Q?I2W23s/E39kImDnZ5lnMFjOUit43zZfG02UuBfGNSHovApjHFwasbyJS72cB?=
+ =?us-ascii?Q?uKWUDKNSRzFqq3TUJ0z652yoXlLk443quIxh3PR56MBjuJ8UWU96lprDYQCP?=
+ =?us-ascii?Q?gnDLFst3zhhOOQBo7uWY45d/XGBQEHqPS7qrfeSc8mja8phcKsgYzS/q1pf8?=
+ =?us-ascii?Q?PxRkkq7vVQFFiRGpvVM94J9b6IWE2KYob5e5sMGDJUIjqxQGe2bQ9PcKKntO?=
+ =?us-ascii?Q?k9KhnZ5OPEVt5Sc5J8pXhx+Udrd7kz69k2bp2L1BHdAfTxXk7sUCgn3KHBOS?=
+ =?us-ascii?Q?S3VPooZDb9EfRAyy0GPY/zu3GxmAPJaFyYf/73PnH6rSd5S69wPK54HjBMp0?=
+ =?us-ascii?Q?MiTHymsZm+XNhW1rxHFge+zbmpvRF1iXdM6PkrGFB7fN1JOwYTcUwV4OyGBj?=
+ =?us-ascii?Q?waor859ry0G2AplrX75IKnzlc9dzfkvtDZRl9yNC6DHp8Hygnm1CLHbx7PMs?=
+ =?us-ascii?Q?0rvQNdojnlB1Cg17xyxMa5jt7rRDE+AJwB5caKc/CM/FfUXBZUQJ9B0xtlHP?=
+ =?us-ascii?Q?C3j7iHDqJcgnrVT7LbCl69pcXDtWejLFVy673OoA2aHIJht1ylogdf4qHbwb?=
+ =?us-ascii?Q?c6VoB+jcsoyvy5funiRZdmd/i+kJPeiVgQ/7rEw+l4DQx4Tbf7bP/8lZ8REw?=
+ =?us-ascii?Q?qlCGLS3gjTfe++1aNr+rrJ2tnHw=3D?=
 X-OriginatorOrg: owlcyberdefense.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6ae5c5fa-dd3b-4db7-46d8-08df5aed7650
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3cfc010d-a59d-409b-10c4-08df5aed7678
 X-MS-Exchange-CrossTenant-AuthSource: PH1P110MB1773.NAMP110.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 20:53:25.0943
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 20:53:25.2407
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 0c7a5d8a-53f7-44d2-b6c9-63bab40ba995
@@ -150,153 +150,57 @@ X-MS-Exchange-Transport-CrossTenantHeadersStamped: BNYP110MB3075
 
 From: Brandon Sloane <bsloane@owlcyberdefense.com>
 
-When parsing an setrans config file, we now update our working directory
-to match the location of the config file. As a result, we are able to
-handle relative includes as being relative to the location of the file
-specifying them.
+The setrans config files supports Include statements, which might
+contain globs. If the glob fails, we now emit a diagnostic message
+prior to exiting.
 
 Signed-off-by: Brandon Sloane <bsloane@owlcyberdefense.com>
 ---
- mcstrans/man/man5/setrans.conf.5          |  2 +-
- mcstrans/share/examples/nato/setrans.conf |  6 +++---
- mcstrans/src/mcstrans.c                   | 24 ++++++++++++++++++++++-
- mcstrans/utils/Makefile                   |  4 ++--
- 4 files changed, 29 insertions(+), 7 deletions(-)
+ mcstrans/src/mcstrans.c | 24 +++++++++++++++++++++---
+ 1 file changed, 21 insertions(+), 3 deletions(-)
 
-diff --git a/mcstrans/man/man5/setrans.conf.5 b/mcstrans/man/man5/setrans.conf.5
-index f63ffd0c..9edc498d 100644
---- a/mcstrans/man/man5/setrans.conf.5
-+++ b/mcstrans/man/man5/setrans.conf.5
-@@ -25,7 +25,7 @@ creates a new domain with the supplied name.
- 
- .TP
- Include\fR
--read and process the contents of the specified configuration file.
-+read and process the contents of the specified configuration file. Relative paths are resolved relative to the file containing the include statement.
- 
- .TP
- Join\fR
-diff --git a/mcstrans/share/examples/nato/setrans.conf b/mcstrans/share/examples/nato/setrans.conf
-index 63251849..c0e56d93 100644
---- a/mcstrans/share/examples/nato/setrans.conf
-+++ b/mcstrans/share/examples/nato/setrans.conf
-@@ -16,8 +16,8 @@ s3:c1,c200.c511=NATO RESTRICTED
- s4:c1,c200.c511=NATO CONFIDENTIAL
- s5:c1,c200.c511=NATO SECRET
- 
--Include=/etc/selinux/mls/setrans.d/rel.conf
--Include=/etc/selinux/mls/setrans.d/eyes-only.conf
--Include=/etc/selinux/mls/setrans.d/constraints.conf
-+Include=./setrans.d/rel.conf
-+Include=./setrans.d/eyes-only.conf
-+Include=./setrans.d/constraints.conf
- 
- # UNCLASSIFIED
 diff --git a/mcstrans/src/mcstrans.c b/mcstrans/src/mcstrans.c
-index f4e5a175..2593afb3 100644
+index d9da04ba..f4e5a175 100644
 --- a/mcstrans/src/mcstrans.c
 +++ b/mcstrans/src/mcstrans.c
-@@ -31,10 +31,12 @@
- #include <pcre2.h>
- #include <ctype.h>
- #include <time.h>
-+#include <libgen.h>
- #include <sys/time.h>
+@@ -764,6 +764,13 @@ err:
+ 	return -1;
+ }
  
- #include "mls_level.h"
- #include "mcstrans.h"
-+#include "file_utils.h"
++static int glob_errfunc(const char *epath, int eerrno)
++{
++	syslog(LOG_ERR, "Glob errror on path '%s': %s", epath,
++	       strerror(eerrno));
++	return 0;
++}
++
+ static int read_translations(const char *filename, process_trans_state *state);
  
- #define N_BUCKETS 1453
- #define CACHE_MAX_ENTRIES 65536
-@@ -158,6 +160,7 @@ typedef struct {
- 	int base_classification;
- 	int lineno;
- 	const char *filename;
-+	const char *dirname;
- 	unsigned int depth;
- } process_trans_state;
+ /* Process line from translation file.
+@@ -853,9 +860,20 @@ static int process_trans(char *buffer, process_trans_state *state)
  
-@@ -861,7 +864,12 @@ static int process_trans(char *buffer, process_trans_state *state)
  	if (!strcmp(raw, "Include")) {
  		unsigned int n;
- 		glob_t g = { 0 };
--		int rc = glob(tok, GLOB_ERR, &glob_errfunc, &g);
-+		const char *glob_pattern = anchor_path(state->dirname, tok);
-+		if (!glob_pattern) {
-+			syslog(LOG_ERR, "%s:%d error processing include: %s",
-+			       state->filename, state->lineno, strerror(errno));
-+		}
-+		int rc = glob(glob_pattern, GLOB_ERR, &glob_errfunc, &g);
- 		if (rc != 0) {
- 			if (rc == GLOB_NOMATCH) {
- 				syslog(LOG_ERR,
-@@ -938,11 +946,15 @@ int read_translations(const char *filename, process_trans_state *state)
- {
- 	size_t size = 0;
- 	char *buffer = NULL;
-+
-+	/* This may or may not contain the memory pointed to by state->dirname, depending on the behaviour of dirname. */
-+	char *dirname_backing = NULL;
- 	FILE *cfg = NULL;
- 	int rval = -1;
- 
- 	int orig_lineno = state->lineno;
- 	const char *orig_filename = state->filename;
-+	const char *orig_dirname = state->dirname;
- 	unsigned int orig_depth = state->depth;
- 
- 	if (state->depth >= 32) {
-@@ -950,8 +962,16 @@ int read_translations(const char *filename, process_trans_state *state)
- 		goto end;
- 	}
- 
-+	dirname_backing = strdup(filename);
-+	if (!dirname_backing) {
-+		log_error("read_translations: allocation error %s",
-+			  strerror(errno));
-+		goto end;
-+	}
-+
- 	state->lineno = 0;
- 	state->filename = filename;
-+	state->dirname = dirname(dirname_backing);
- 
- 	int fd = selinux_policy_open(filename, O_RDONLY);
- 	if (fd < 0) {
-@@ -979,6 +999,7 @@ int read_translations(const char *filename, process_trans_state *state)
- 
- end:
- 	free(buffer);
-+	free(dirname_backing);
- 
- 	if (cfg)
- 		fclose(cfg);
-@@ -986,6 +1007,7 @@ end:
- 	state->depth = orig_depth;
- 	state->lineno = orig_lineno;
- 	state->filename = orig_filename;
-+	state->dirname = orig_dirname;
- 
- 	return rval;
- }
-diff --git a/mcstrans/utils/Makefile b/mcstrans/utils/Makefile
-index 1d70b4ed..a3bd77d9 100644
---- a/mcstrans/utils/Makefile
-+++ b/mcstrans/utils/Makefile
-@@ -16,10 +16,10 @@ endif
- 
- all: $(TARGETS)
- 
--transcon: transcon.o ../src/mcstrans.o ../src/mls_level.o $(LIBSEPOLA)
-+transcon: transcon.o ../src/mcstrans.o ../src/mls_level.o ../src/file_utils.o $(LIBSEPOLA)
- 	$(CC) $(LDFLAGS) -o $@ $^ $(PCRE_LDLIBS) -lselinux $(LDLIBS_LIBSEPOLA)
- 
--untranscon: untranscon.o ../src/mcstrans.o ../src/mls_level.o $(LIBSEPOLA)
-+untranscon: untranscon.o ../src/mcstrans.o ../src/mls_level.o ../src/file_utils.o $(LIBSEPOLA)
- 	$(CC) $(LDFLAGS) -o $@ $^ $(PCRE_LDLIBS) -lselinux $(LDLIBS_LIBSEPOLA)
- 
- %.o:  %.c 
+-		glob_t g;
+-		g.gl_offs = 0;
+-		if (glob(tok, GLOB_ERR, NULL, &g) != 0) {
++		glob_t g = { 0 };
++		int rc = glob(tok, GLOB_ERR, &glob_errfunc, &g);
++		if (rc != 0) {
++			if (rc == GLOB_NOMATCH) {
++				syslog(LOG_ERR,
++				       "%s:%d Could not find included file %s",
++				       state->filename, state->lineno, tok);
++			} else if (rc == GLOB_NOSPACE) {
++				syslog(LOG_ERR,
++				       "process_trans: allocation error");
++			} else {
++				syslog(LOG_ERR, "%s:%d Error searching for %s",
++				       state->filename, state->lineno, tok);
++			}
+ 			globfree(&g);
+ 			return -1;
+ 		}
 -- 
 2.56.1.windows.2
 
