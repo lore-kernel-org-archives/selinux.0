@@ -1,70 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797375007;
-	b=onFc3v8S9xeeycpNmWegcSIq9Uw9frMhRDVbHaMVGxuqhkulNOygw9bt1qcgprBYiEY0
-	 CwJLPZlJRph0+CQkzmKdwoZibyIsLDl88dnweLVjyqE03/vrIEAvZ3Z3NndQzEB6wl8vK
-	 Q1Nn0tl1MmcY6Wnr8kk0tUqgZ4T3CByGwT/Av6ZG0tKPvxc7cSeNo9us8eAZQPdJq2Y2Q
-	 E1tND6r6Cey8BOTaUMMV55aKWXE8nAGTIdWE7CrYkepD7dHEIb+894lZsvH1ssjw6/h26
-	 UMlWXmgXrHMX5kJHWYydNtb2eYTNFRMoOshsWgkyiXkzpkKB8ZhR3yf5xzF83CWj5cw==
+	t=1797375008;
+	b=4ZlRe2mAhIhyTO91oMkOLPKB6SBEZyty2ydoUuCK07igZ33jephlX2i0axuSmKn6AqGy
+	 hgcepTFPH09J3Dc7DOybXQt9a8tedUAR59tNizFHDtf7CAzk0TfUMAiqqxx4ljf/DNGsi
+	 eU9hXH/dCeuLBVkknNw75fNJ89xmgxTCHFDeczxIxtIi8TiBqblULrnrhIjc4TOCfjXE9
+	 NIl+6WNYagnZ2tQEfd2ko8AR0zKbnOsoPjOGgUHasPrtwzWCjFEpOlgByLeCCZf/PDYz4
+	 SlPVXbzueZhz68xtTT8c0MiQiaRlcvjjq5NioP+O6c1AhCweZtmP0+5Msz0ovd28/AQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797375007;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797375008;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=lH9VSzJBQeOAq0RPMsH4+rljuq9Ul98bBpGENjnN59o=;
-	b=AxYyEow3T/01oSv5+yoCpoUJWGg/f3hnaDUyrmi4l51ZNJEJf1dS7OZ92Ivu+H0bvmdJ
-	 uyIQM10V6UPA0Aurv4oVidMfHmtE4OdK3wKSR9grGWG8pEJMZqYdFv5ecQ8l4aAfnZntT
-	 b2pYU61pwbSaZ9gSkAvHIWF65052J25jvH2Gl+dUFyfsUUQCQHdeNdqpx/zI0o4601Myi
-	 YgOejH+YgFsGdLe/xgvB1AxGZTRH/51JcP2j88Kev9Cil4cfwEXJ7xeeN2pUlw84GypTE
-	 eEDgkmUExbdb2HgxFdzfm/P34Nt6jMsnhNxhPfc2oMxvpWqBBaUGtwFHA2Q3Myd60qA==
+	bh=O4yeBhYPZd0N4EHQjTT7CWpvFHWjnJwiRzEujI5GOoc=;
+	b=3GUP88rbUO1y1+gYTqdG6ogzcNnuCzApL5dUvRW/YY7juBMvkKVa3Z8cemk7LMA4o8zj
+	 CfgbF8uOX/fJrPhwLGF8TBBnghvB7nsnR7MR+mX+oVZmBRT2d5ifqsTRBfTkQn2kcd65n
+	 Xe0yXbMiAdu5shXTJRYBenjer3vHNaN89DIl8kFrGNUhIW6aR2+4v7CBEAOP3SYt7nyZy
+	 AJmM4Q9e5sfCP0ODwNsFJL5jzBEoxLuF1FuNxFGmlzoPT4RQ/cSsK0bl3r5bwFQ3MUkyP
+	 R0aRJLNw/gDayM2N7BQxvWEX2ujxwXoTLOun1RRipvnBx1dORr8UtD4o5T1TxHn/Ykw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Uz5wIIvM;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bOTC5UgR;
 	arc=none smtp.remote-ip=170.10.133.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84367606A31D
-	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 22:50:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84367606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BCD2606A31F
+	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 22:50:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BCD2606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Uz5wIIvM
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bOTC5UgR
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797375005;
+	s=mimecast20190719; t=1797375006;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=lH9VSzJBQeOAq0RPMsH4+rljuq9Ul98bBpGENjnN59o=;
-	b=Uz5wIIvMIaXDp727W/wi6VqYF3FTad9p//fDyy4reJLLeTKYDOQX/WMUmpuShI/YZCbo5D
-	ubO8QYrkjFkyigzSWjHCkVtT0HeXdIftTGYptDe7W7uliD6cw7zCP5g2XRnN9ZYDj17jFY
-	AJZ83jsGbcHRcr64IJq69DJtrnIzdMc=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+	bh=O4yeBhYPZd0N4EHQjTT7CWpvFHWjnJwiRzEujI5GOoc=;
+	b=bOTC5UgRGqUlCmoVbTKkEFNpIDAf9cTwFqL1kkAcFRPFd/zWY0JUwGSspA/W0vW2WkxBE3
+	wUBTJnR15A0gzgSlxEYLTCve7DroQPe2505QZe2kw1EpYb4Gh+mBmBlljd+xiIjUcsxjNq
+	MUDR4VKY18580HwvmdTGVVNTgG1exzI=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-572-nRd_898yN-qkJN8zvtC2cw-1; Tue,
- 15 Dec 2026 22:50:03 +0000
-X-MC-Unique: nRd_898yN-qkJN8zvtC2cw-1
-X-Mimecast-MFC-AGG-ID: nRd_898yN-qkJN8zvtC2cw_1797375002
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-220-UXytoiYePVqvpW_7jayxOA-1; Tue,
+ 15 Dec 2026 22:50:04 +0000
+X-MC-Unique: UXytoiYePVqvpW_7jayxOA-1
+X-Mimecast-MFC-AGG-ID: UXytoiYePVqvpW_7jayxOA_1797375003
 Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 43019180044D
-	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 22:50:02 +0000 (UTC)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 3A1D1195608A
+	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 22:50:03 +0000 (UTC)
 Received: from jjanasek-thinkpadt14gen5.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 7F2AD1956086
-	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 22:50:01 +0000 (UTC)
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 8D6F01956086
+	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 22:50:02 +0000 (UTC)
 From: Jan Janasek <jjanasek@redhat.com>
 To: selinux@vger.kernel.org
-Subject: [RFC PATCH userspace v5 10/17] libsepol: add context resolution from policy values and SIDs
-Date: Tue, 15 Dec 2026 23:49:41 +0100
-Message-ID: <20261215224949.306324-11-jjanasek@redhat.com>
+Subject: [RFC PATCH userspace v5 11/17] libsepol: add AV rule, conditional, and boolean iterators
+Date: Tue, 15 Dec 2026 23:49:42 +0100
+Message-ID: <20261215224949.306324-12-jjanasek@redhat.com>
 In-Reply-To: <20261215224949.306324-1-jjanasek@redhat.com>
 References: <20261215224949.306324-1-jjanasek@redhat.com>
 X-Mailing-List: selinux@vger.kernel.org
@@ -79,874 +79,1443 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-Add sepol_values_to_context_string()/sepol_values_to_context_record()
-to build a security context string or sepol_context_t from raw
-user/role/type values plus an optional MLS range string, without the
-caller ever touching context_struct_t.
+Add sepol_avtab_iter for iterating AV/type/xperm rules with
+source/target type, class, and permission accessors, plus
+sepol_perm_iter and sepol_xperm_iter sub-iterators for decoding a
+permission bitmask or xperm bitmap into names/values.
 
-Add sepol_policydb_sid_to_context_string()/_record() to resolve an
-initial SID to its context in a given sepol_policydb_t, by walking the
-policy's initial-SID list. They use no process-global state and,
-unlike the kernel and sepol_sid_to_context(), fail for a SID the
-policy does not define instead of reporting the unlabeled context.
+Add sepol_cond_iter, sepol_cond_expr_iter, and sepol_cond_rule_iter
+for inspecting conditional expressions and their true/false rule
+lists, sharing accessor helpers with sepol_avtab_iter via
+av_rule_internal.h.
 
-Add index and bounds checks to context_to_record() and range checks
-to context_to_string(): both indexed p_user_val_to_name[]
-unconditionally, so resolving against a policydb whose reverse-lookup
-arrays were never built segfaulted rather than failing.
-context_to_string() now also sets *result to NULL first, because
-several callers in services.c print and free it without checking the
-return value.
+Add sepol_bool_iter, sepol_bool_value_to_name(), and
+sepol_bool_query_by_value() for boolean definitions. bool_to_record()
+checks the value and the boolean indexes, since
+sepol_bool_query_by_value() passes a value from the caller.
 
-Move the basic Flask types and constants from
-<sepol/policydb/flask_types.h> into a new <sepol/flask.h>, which
-flask_types.h now re-exports so existing includes keep working. This
-lets the public context API be used without including anything from
-the policydb/ subdirectory.
+This changes three existing functions, exported since LIBSEPOL_1.0, so
+that they agree with the new iterator on a policydb whose boolean index
+is not built: sepol_bool_count() returns 0 there, and otherwise the
+number of booleans in the table (p_bools.table->nel instead of nprim,
+the same on any policy that was read or expanded); sepol_bool_exists()
+reports 0; and sepol_bool_query() returns NULL with success. On a
+policy that was read or expanded, nothing changes.
+
+Add sepol_policydb_av_to_string() and
+sepol_policydb_extended_perms_to_string(), public wrappers around the
+existing internal av-to-string helpers that take a sepol_policydb_t
+instead of an internal policydb_t.
 
 Signed-off-by: Jan Janasek <jjanasek@redhat.com>
 ---
- libsepol/include/sepol/context.h              |  41 +++
- libsepol/include/sepol/flask.h                |  41 +++
- libsepol/include/sepol/policydb/flask_types.h |  55 +--
- libsepol/src/context.c                        | 225 ++++++++++++
- libsepol/tests/libsepol-tests.c               |   2 +
- libsepol/tests/policies/test-iter/iter.conf   |  10 +
- libsepol/tests/test-context-api.c             | 329 ++++++++++++++++++
- libsepol/tests/test-context-api.h             |  10 +
- 8 files changed, 662 insertions(+), 51 deletions(-)
- create mode 100644 libsepol/include/sepol/flask.h
- create mode 100644 libsepol/tests/test-context-api.c
- create mode 100644 libsepol/tests/test-context-api.h
+ libsepol/include/sepol/av_rule.h     | 157 ++++++++++
+ libsepol/include/sepol/booleans.h    |  39 +++
+ libsepol/include/sepol/conditional.h | 156 ++++++++++
+ libsepol/src/av_rule.c               | 418 +++++++++++++++++++++++++++
+ libsepol/src/av_rule_internal.h      |  62 ++++
+ libsepol/src/booleans.c              | 153 +++++++++-
+ libsepol/src/conditional_public.c    | 309 ++++++++++++++++++++
+ 7 files changed, 1288 insertions(+), 6 deletions(-)
+ create mode 100644 libsepol/include/sepol/av_rule.h
+ create mode 100644 libsepol/include/sepol/conditional.h
+ create mode 100644 libsepol/src/av_rule.c
+ create mode 100644 libsepol/src/av_rule_internal.h
+ create mode 100644 libsepol/src/conditional_public.c
 
-diff --git a/libsepol/include/sepol/context.h b/libsepol/include/sepol/context.h
-index b0e8701b..c11e2eb3 100644
---- a/libsepol/include/sepol/context.h
-+++ b/libsepol/include/sepol/context.h
-@@ -2,8 +2,10 @@
- #define _SEPOL_CONTEXT_H_
- 
- #include <sepol/context_record.h>
-+#include <sepol/flask.h>
- #include <sepol/policydb.h>
- #include <sepol/handle.h>
-+#include <stdint.h>
- 
- #ifdef __cplusplus
- extern "C" {
-@@ -27,6 +29,45 @@ extern int sepol_mls_contains(sepol_handle_t *handle,
- extern int sepol_mls_check(sepol_handle_t *handle,
- 			   const sepol_policydb_t *policydb, const char *mls);
- 
-+/*
-+ * Build a security context string from policy-internal symbol values (1-based)
-+ * and optional MLS range string (same MLS syntax as in full context strings).
-+ * When MLS is disabled for the policy, mls_range must be NULL or empty.
-+ * *out_len counts the terminating NUL, so it is strlen(*out) + 1.
-+ */
-+extern int sepol_values_to_context_string(sepol_handle_t *handle,
-+					  const sepol_policydb_t *policydb,
-+					  uint32_t user_val, uint32_t role_val,
-+					  uint32_t type_val,
-+					  const char *mls_range, char **out,
-+					  size_t *out_len);
-+
-+extern int sepol_values_to_context_record(sepol_handle_t *handle,
-+					  const sepol_policydb_t *policydb,
-+					  uint32_t user_val, uint32_t role_val,
-+					  uint32_t type_val,
-+					  const char *mls_range,
-+					  sepol_context_t **record);
-+
-+/*
-+ * Resolve an initial SID to its context in the given policydb.
-+ *
-+ * *out_len counts the terminating NUL, so it is strlen(*out) + 1.
-+ *
-+ * Fails if the policy does not define the SID. This differs from the
-+ * process-global sepol_sid_to_context(), which follows the kernel and
-+ * reports the unlabeled context for an unknown SID.
-+ */
-+extern int
-+sepol_policydb_sid_to_context_string(sepol_handle_t *handle,
-+				     const sepol_policydb_t *policydb,
-+				     uint32_t sid, char **out, size_t *out_len);
-+
-+extern int
-+sepol_policydb_sid_to_context_record(sepol_handle_t *handle,
-+				     const sepol_policydb_t *policydb,
-+				     uint32_t sid, sepol_context_t **record);
-+
- #ifdef __cplusplus
- }
- #endif
-diff --git a/libsepol/include/sepol/flask.h b/libsepol/include/sepol/flask.h
+diff --git a/libsepol/include/sepol/av_rule.h b/libsepol/include/sepol/av_rule.h
 new file mode 100644
-index 00000000..8ab4d0d3
+index 00000000..c108a244
 --- /dev/null
-+++ b/libsepol/include/sepol/flask.h
-@@ -0,0 +1,41 @@
-+#ifndef _SEPOL_FLASK_H_
-+#define _SEPOL_FLASK_H_
++++ b/libsepol/include/sepol/av_rule.h
+@@ -0,0 +1,157 @@
++#ifndef _SEPOL_AV_RULE_H_
++#define _SEPOL_AV_RULE_H_
 +
-+/*
-+ * <sys/types.h> is not needed by anything declared below, but
-+ * sepol/policydb/flask_types.h has always included it and now gets it
-+ * from here. Keep it so out-of-tree users that relied on that
-+ * transitive include keep building.
-+ */
-+#include <sys/types.h>
++#include <sepol/handle.h>
++#include <sepol/policydb.h>
 +#include <stdint.h>
++#include <stddef.h>
 +
 +#ifdef __cplusplus
 +extern "C" {
 +#endif
 +
-+typedef char *sepol_security_context_t;
-+typedef const char *sepol_const_security_context_t;
-+typedef uint32_t sepol_access_vector_t;
-+typedef uint16_t sepol_security_class_t;
-+#define SEPOL_SECCLASS_NULL 0x0000
++/* --- Avtab entry iterator --- */
 +
-+#define SELINUX_MAGIC 0xf97cff8c
-+#define SELINUX_MOD_MAGIC 0xf97cff8d
++struct sepol_avtab_iter;
++typedef struct sepol_avtab_iter sepol_avtab_iter_t;
 +
-+typedef uint32_t sepol_security_id_t;
-+#define SEPOL_SECSID_NULL 0
++/*
++ * Create an iterator over unconditional TE rules (te_avtab).
++ * If 'specified' is 0, all rule types are returned. Otherwise it is a
++ * bitmask of SEPOL_AVTAB_* flags (from constants.h) to filter by.
++ * A dontaudit rule is reported as SEPOL_AVTAB_AUDITDENY with its
++ * permission bitmask inverted.
++ *
++ * Kernel-format only: te_avtab is populated for POLICY_KERN policydbs.
++ * On a POLICY_BASE/POLICY_MOD (source/module) policydb the table is
++ * empty -- TE rules live on per-decl avrule_block lists instead -- so
++ * this iterator silently yields nothing. Expand/link to a kernel
++ * policydb before using these iterators for analysis.
++ *
++ * Iteration order is unspecified (currently hash-bucket order of the
++ * internal avtab) and may change between library versions or policydb
++ * loads; callers must not rely on it matching rule declaration order.
++ */
++extern int sepol_avtab_iter_create(sepol_handle_t *handle,
++				   const sepol_policydb_t *p,
++				   uint32_t specified,
++				   sepol_avtab_iter_t **iter);
 +
-+struct sepol_av_decision {
-+	sepol_access_vector_t allowed;
-+	sepol_access_vector_t decided;
-+	sepol_access_vector_t auditallow;
-+	sepol_access_vector_t auditdeny;
-+	uint32_t seqno;
-+};
++extern void sepol_avtab_iter_destroy(sepol_avtab_iter_t *iter);
++
++/* O(1) snapshot taken at *_create(); not refreshed if the policydb mutates. NULL iter returns 0. */
++extern size_t sepol_avtab_iter_get_count(const sepol_avtab_iter_t *iter);
++
++/*
++ * Exhaustion: on success, *_next() returns 0. *has_next is set to 1 when
++ * an entry was produced (values are 1-based; resolve with
++ * sepol_*_value_to_name()), or 0 when the iterator is exhausted (other
++ * out-parameters are left unspecified). Returns non-zero on error.
++ */
++extern int sepol_avtab_iter_next(sepol_handle_t *handle,
++				 sepol_avtab_iter_t *iter, uint32_t *ruletype,
++				 uint32_t *source_type, uint32_t *target_type,
++				 uint32_t *target_class, int *has_next);
++
++/* For AV rules: permission bitmask (inverted for AVTAB_AUDITDENY). */
++extern uint32_t sepol_avtab_iter_get_av_data(const sepol_avtab_iter_t *iter);
++
++/* For type rules: 1-based default type value. */
++extern uint32_t sepol_avtab_iter_get_type_data(const sepol_avtab_iter_t *iter);
++
++/* For xperm rules: kind (AVTAB_XPERMS_IOCTLFUNCTION etc.). */
++extern uint8_t sepol_avtab_iter_get_xperm_type(const sepol_avtab_iter_t *iter);
++
++/* For xperm rules: driver/command group. */
++extern uint8_t
++sepol_avtab_iter_get_xperm_driver(const sepol_avtab_iter_t *iter);
++
++/* --- Permission name sub-iterator --- */
++
++struct sepol_perm_iter;
++typedef struct sepol_perm_iter sepol_perm_iter_t;
++
++/*
++ * Decode a permission bitmask into individual permission names for
++ * the given class. 'target_class' is 1-based.
++ */
++extern int sepol_perm_iter_create(sepol_handle_t *handle,
++				  const sepol_policydb_t *p,
++				  uint32_t target_class, uint32_t perm_data,
++				  sepol_perm_iter_t **iter);
++
++extern void sepol_perm_iter_destroy(sepol_perm_iter_t *iter);
++
++/* O(1) snapshot taken at *_create(); not refreshed if the policydb mutates. NULL iter returns 0. */
++extern size_t sepol_perm_iter_get_count(const sepol_perm_iter_t *iter);
++
++/*
++ * Exhaustion: on success *_next() returns 0 and sets *has_next to 1 when
++ * a permission name was produced, or 0 when the iterator is exhausted.
++ * *perm_name is additionally set to NULL and *value to 0 on exhaustion,
++ * so either signal may be tested. Returns non-zero on error.
++ *
++ * *value is the permission's 1-based value, i.e. the access vector bit
++ * this name came from is (1 << (*value - 1)), so a caller can line
++ * results up against bit positions without a second lookup.
++ *
++ * The name pointer is borrowed from the policydb and must not be freed.
++ * It remains valid only while the sepol_policydb_t is alive.
++ */
++extern int sepol_perm_iter_next(sepol_handle_t *handle, sepol_perm_iter_t *iter,
++				const char **perm_name, uint32_t *value,
++				int *has_next);
++
++/* --- Extended permission value sub-iterator --- */
++
++struct sepol_xperm_iter;
++typedef struct sepol_xperm_iter sepol_xperm_iter_t;
++
++/*
++ * Create an iterator over xperm values (0-255) from the current
++ * avtab entry's xperms bitmap.
++ */
++extern int sepol_xperm_iter_create(sepol_handle_t *handle,
++				   const sepol_avtab_iter_t *iter,
++				   sepol_xperm_iter_t **xperm_iter);
++
++extern void sepol_xperm_iter_destroy(sepol_xperm_iter_t *xperm_iter);
++
++/* O(1) snapshot taken at *_create(); not refreshed if the policydb mutates. NULL iter returns 0. */
++extern size_t sepol_xperm_iter_get_count(const sepol_xperm_iter_t *iter);
++
++/* Get the next xperm value. Sets *has_next to 0 when done.
++ *
++ * For a rule whose xperm kind is AVTAB_XPERMS_IOCTLDRIVER the values are
++ * the driver numbers (0-255) and sepol_avtab_iter_get_xperm_driver() is 0;
++ * for the other kinds they are function or message numbers within that
++ * driver. */
++extern int sepol_xperm_iter_next(sepol_handle_t *handle,
++				 sepol_xperm_iter_t *xperm_iter,
++				 uint16_t *value, int *has_next);
++
++/*
++ * Format an access-vector permission bitmask as a space-separated list of
++ * permission names for the given class (1-based). Returns a newly allocated
++ * string (caller must free), or NULL on error.
++ */
++extern char *sepol_policydb_av_to_string(const sepol_policydb_t *policydb,
++					 uint32_t class_val, uint32_t av);
++
++/*
++ * Format extended permissions (ioctl driver/function or netlink message) as a
++ * human-readable string. 'specified' is an AVTAB_XPERMS_* kind,
++ * 'driver' is the driver/group byte, and 'perms' is the bitmap: 8
++ * uint32_t, i.e. 32 bytes / 256 bits, matching
++ * avtab_extended_perms_t.perms.
++ * Returns a newly allocated string (caller must free), or NULL on error.
++ */
++extern char *sepol_policydb_extended_perms_to_string(uint8_t specified,
++						     uint8_t driver,
++						     const uint32_t perms[8]);
 +
 +#ifdef __cplusplus
 +}
 +#endif
 +
 +#endif
-diff --git a/libsepol/include/sepol/policydb/flask_types.h b/libsepol/include/sepol/policydb/flask_types.h
-index 4675f36f..f948db61 100644
---- a/libsepol/include/sepol/policydb/flask_types.h
-+++ b/libsepol/include/sepol/policydb/flask_types.h
-@@ -9,58 +9,11 @@
- 
- /*
-  * The basic Flask types and constants.
-+ *
-+ * This header re-exports the public definitions from <sepol/flask.h>
-+ * for backward compatibility.
-  */
- 
--#include <sys/types.h>
--#include <stdint.h>
--
--#ifdef __cplusplus
--extern "C" {
--#endif
--
--/*
-- * A security context is a set of security attributes 
-- * associated with each subject and object controlled
-- * by the security policy.  The security context type
-- * is defined as a variable-length string that can be
-- * interpreted by any application or user with an 
-- * understanding of the security policy.
-- */
--typedef char *sepol_security_context_t;
--typedef const char *sepol_const_security_context_t;
--
--/*
-- * An access vector (AV) is a collection of related permissions
-- * for a pair of SIDs.  The bits within an access vector
-- * are interpreted differently depending on the class of
-- * the object.  The access vector interpretations are specified
-- * in policy.
-- */
--typedef uint32_t sepol_access_vector_t;
--
--/*
-- * Each object class is identified by a fixed-size value.
-- * The set of security classes is specified in policy.
-- */
--typedef uint16_t sepol_security_class_t;
--#define SEPOL_SECCLASS_NULL 0x0000 /* no class */
--
--#define SELINUX_MAGIC 0xf97cff8c
--#define SELINUX_MOD_MAGIC 0xf97cff8d
--
--typedef uint32_t sepol_security_id_t;
--#define SEPOL_SECSID_NULL 0
--
--struct sepol_av_decision {
--	sepol_access_vector_t allowed;
--	sepol_access_vector_t decided;
--	sepol_access_vector_t auditallow;
--	sepol_access_vector_t auditdeny;
--	uint32_t seqno;
--};
--
--#ifdef __cplusplus
--}
--#endif
-+#include <sepol/flask.h>
- 
- #endif
-diff --git a/libsepol/src/context.c b/libsepol/src/context.c
-index 23be7139..413e1f75 100644
---- a/libsepol/src/context.c
-+++ b/libsepol/src/context.c
+diff --git a/libsepol/include/sepol/booleans.h b/libsepol/include/sepol/booleans.h
+index 55029901..460cce63 100644
+--- a/libsepol/include/sepol/booleans.h
++++ b/libsepol/include/sepol/booleans.h
 @@ -2,6 +2,7 @@
- #include <string.h>
- #include <errno.h>
+ #define _SEPOL_BOOLEANS_H_
  
-+#include <sepol/context.h>
- #include <sepol/policydb/policydb.h>
- #include <sepol/policydb/services.h>
- #include "context_internal.h"
-@@ -88,6 +89,23 @@ int context_to_string(sepol_handle_t *handle, const policydb_t *policydb,
- 	size_t scontext_len = 0;
- 	char *ptr;
+ #include <stddef.h>
++#include <stdint.h>
+ #include <sepol/policydb.h>
+ #include <sepol/boolean_record.h>
+ #include <sepol/handle.h>
+@@ -40,6 +41,44 @@ sepol_bool_iterate(sepol_handle_t *handle, const sepol_policydb_t *policydb,
+ 		   int (*fn)(const sepol_bool_t *boolean, void *fn_arg),
+ 		   void *arg);
  
-+	/* Some callers in services.c print and free *result on failure. */
-+	*result = NULL;
++/* Look up the name of a boolean by its 1-based value.
++ * Returns non-zero on invalid value.
++ * The returned pointer is borrowed from the policydb; do not free. */
++extern int sepol_bool_value_to_name(sepol_handle_t *handle,
++				    const sepol_policydb_t *p, uint32_t value,
++				    const char **name);
 +
-+	if (!context->user || context->user > policydb->p_users.nprim ||
-+	    !context->role || context->role > policydb->p_roles.nprim ||
-+	    !context->type || context->type > policydb->p_types.nprim) {
-+		ERR(handle, "invalid context values u:%u r:%u t:%u",
-+		    context->user, context->role, context->type);
-+		return STATUS_ERR;
-+	}
++extern int sepol_bool_query_by_value(sepol_handle_t *handle,
++				     const sepol_policydb_t *p, uint32_t value,
++				     sepol_bool_t **response);
 +
-+	if (policydb->mls && !mls_context_in_policy(policydb, context)) {
-+		ERR(handle,
-+		    "MLS level or categories are not defined in this policy");
-+		return STATUS_ERR;
-+	}
-+
- 	/* Compute the size of the context. */
- 	scontext_len +=
- 		strlen(policydb->p_user_val_to_name[context->user - 1]) + 1;
-@@ -234,6 +252,21 @@ int context_to_record(sepol_handle_t *handle, const policydb_t *policydb,
- 	sepol_context_t *tmp_record = NULL;
- 	char *mls = NULL;
- 
-+	if (policydb_sym_unindexed(policydb, SYM_USERS) ||
-+	    policydb_sym_unindexed(policydb, SYM_ROLES) ||
-+	    policydb_sym_unindexed(policydb, SYM_TYPES)) {
-+		ERR(handle, "policy symbol name indexes are not built");
-+		goto err;
-+	}
-+
-+	if (context->user < 1 || context->user > policydb->p_users.nprim ||
-+	    context->role < 1 || context->role > policydb->p_roles.nprim ||
-+	    context->type < 1 || context->type > policydb->p_types.nprim) {
-+		ERR(handle, "invalid context values u:%u r:%u t:%u",
-+		    context->user, context->role, context->type);
-+		goto err;
-+	}
-+
- 	if (sepol_context_create(handle, &tmp_record) < 0)
- 		goto err;
- 
-@@ -324,3 +357,195 @@ int sepol_context_check(sepol_handle_t *handle,
- 	free(con);
- 	return ret;
- }
++typedef struct sepol_bool_iter sepol_bool_iter_t;
 +
 +/*
-+ * Populate ctx from policy-internal values (1-based) and optional MLS range text.
++ * Iteration order follows ascending internal value assignment, which
++ * typically -- but is not guaranteed to -- match declaration order;
++ * callers should not treat it as a stable guarantee across policydb
++ * versions.
++ *
++ * Ownership: each successful sepol_bool_iter_next() that produces an
++ * item heap-allocates a fresh caller-owned sepol_bool_t (free with
++ * sepol_bool_free()). Exhaustion: on success *_next() returns 0 and sets *has_next to
++ * 1 when an item was produced, or 0 when the iterator is exhausted.
++ * *item is additionally set to NULL on exhaustion, so either signal
++ * may be tested. Returns non-zero on error.
 + */
-+static int values_prepare_context(sepol_handle_t *handle, const policydb_t *p,
-+				  uint32_t user_val, uint32_t role_val,
-+				  uint32_t type_val, const char *mls_range,
-+				  context_struct_t *ctx)
++extern int sepol_bool_iter_create(sepol_handle_t *handle,
++				  const sepol_policydb_t *p,
++				  sepol_bool_iter_t **iter);
++
++extern void sepol_bool_iter_destroy(sepol_bool_iter_t *iter);
++
++/* O(1) snapshot taken at *_create(); not refreshed if the policydb mutates. NULL iter returns 0. */
++extern size_t sepol_bool_iter_get_count(const sepol_bool_iter_t *iter);
++
++extern int sepol_bool_iter_next(sepol_handle_t *handle, sepol_bool_iter_t *iter,
++				sepol_bool_t **item, int *has_next);
++
+ #ifdef __cplusplus
+ }
+ #endif
+diff --git a/libsepol/include/sepol/conditional.h b/libsepol/include/sepol/conditional.h
+new file mode 100644
+index 00000000..127372de
+--- /dev/null
++++ b/libsepol/include/sepol/conditional.h
+@@ -0,0 +1,156 @@
++#ifndef _SEPOL_CONDITIONAL_H_
++#define _SEPOL_CONDITIONAL_H_
++
++#include <sepol/av_rule.h>
++#include <sepol/handle.h>
++#include <sepol/policydb.h>
++#include <stdint.h>
++#include <stddef.h>
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++#define SEPOL_COND_BOOL 1
++#define SEPOL_COND_NOT 2
++#define SEPOL_COND_OR 3
++#define SEPOL_COND_AND 4
++#define SEPOL_COND_XOR 5
++#define SEPOL_COND_EQ 6
++#define SEPOL_COND_NEQ 7
++
++/* --- Conditional block iterator --- */
++
++/*
++ * Kernel-format only: cond_list is populated for POLICY_KERN policydbs.
++ * On a POLICY_BASE/POLICY_MOD policydb the list is empty -- conditional
++ * rules live on per-decl avrule_block lists instead -- so these
++ * iterators silently yield nothing until the policy is expanded/linked
++ * to kernel form.
++ */
++struct sepol_cond_iter;
++typedef struct sepol_cond_iter sepol_cond_iter_t;
++
++extern int sepol_cond_iter_create(sepol_handle_t *handle,
++				  const sepol_policydb_t *p,
++				  sepol_cond_iter_t **iter);
++
++extern void sepol_cond_iter_destroy(sepol_cond_iter_t *iter);
++
++/* O(1) snapshot taken at *_create(); not refreshed if the policydb mutates. NULL iter returns 0. */
++extern size_t sepol_cond_iter_get_count(const sepol_cond_iter_t *iter);
++
++/*
++ * Advance to the next conditional block.
++ * Sets *has_next to 0 when done.
++ */
++extern int sepol_cond_iter_next(sepol_handle_t *handle, sepol_cond_iter_t *iter,
++				int *has_next);
++
++/* --- Conditional expression sub-iterator --- */
++
++struct sepol_cond_expr_iter;
++typedef struct sepol_cond_expr_iter sepol_cond_expr_iter_t;
++
++/*
++ * Create an iterator over the boolean expression of the conditional
++ * block the parent iterator last produced.
++ *
++ * The returned iterator borrows from the policydb, not from
++ * `cond_iter`: it remains valid after `cond_iter` is advanced or
++ * destroyed, and stays valid only while the sepol_policydb_t is
++ * alive. The caller owns it and must release it with
++ * sepol_cond_expr_iter_destroy().
++ */
++extern int sepol_cond_expr_iter_create(sepol_handle_t *handle,
++				       const sepol_cond_iter_t *cond_iter,
++				       sepol_cond_expr_iter_t **iter);
++
++extern void sepol_cond_expr_iter_destroy(sepol_cond_expr_iter_t *iter);
++
++/* O(1) snapshot taken at *_create(); not refreshed if the policydb mutates. NULL iter returns 0. */
++extern size_t
++sepol_cond_expr_iter_get_count(const sepol_cond_expr_iter_t *iter);
++
++/*
++ * Get the next expression node (reverse polish notation).
++ * Exhaustion: on success, *_next() returns 0. *has_next is set to 1 when
++ * a node was produced (for SEPOL_COND_BOOL, *bool_value is the 1-based
++ * boolean value; for operators it is unused), or 0 when the iterator is
++ * exhausted (other out-parameters are left unspecified). Returns
++ * non-zero on error.
++ */
++extern int sepol_cond_expr_iter_next(sepol_handle_t *handle,
++				     sepol_cond_expr_iter_t *iter,
++				     uint32_t *expr_type, uint32_t *bool_value,
++				     int *has_next);
++
++/* --- Conditional rule list sub-iterator --- */
++
++struct sepol_cond_rule_iter;
++typedef struct sepol_cond_rule_iter sepol_cond_rule_iter_t;
++
++/*
++ * Create an iterator over the true (is_true_list=1) or false
++ * (is_true_list=0) rule list of the current conditional block.
++ *
++ * As with sepol_cond_expr_iter_create(), the returned iterator borrows
++ * from the policydb rather than from `cond_iter`, so it outlives both
++ * advancing and destroying the parent.
++ */
++extern int sepol_cond_rule_iter_create(sepol_handle_t *handle,
++				       const sepol_cond_iter_t *cond_iter,
++				       int is_true_list,
++				       sepol_cond_rule_iter_t **iter);
++
++extern void sepol_cond_rule_iter_destroy(sepol_cond_rule_iter_t *iter);
++
++/* O(1) snapshot taken at *_create(); not refreshed if the policydb mutates. NULL iter returns 0. */
++extern size_t
++sepol_cond_rule_iter_get_count(const sepol_cond_rule_iter_t *iter);
++
++/*
++ * Exhaustion: on success, *_next() returns 0. *has_next is set to 1 when
++ * a rule was produced, or 0 when the iterator is exhausted (other
++ * out-parameters are left unspecified). Returns non-zero on error.
++ *
++ * Limitation: *ruletype has the AVTAB_ENABLED bit masked off, and no
++ * accessor currently exposes it. For a conditional rule that bit is the
++ * live "in effect given the current boolean values" flag maintained by
++ * evaluate_cond_node(), so the true and false lists of a condition are
++ * reported identically regardless of which branch is active. Callers
++ * reproducing sesearch-style "currently enabled" output must evaluate
++ * the condition themselves from the boolean states. Exposing the bit is
++ * left for a follow-up; feedback on the right shape for it is welcome.
++ */
++extern int sepol_cond_rule_iter_next(sepol_handle_t *handle,
++				     sepol_cond_rule_iter_t *iter,
++				     uint32_t *ruletype, uint32_t *source_type,
++				     uint32_t *target_type,
++				     uint32_t *target_class, int *has_next);
++
++extern uint32_t
++sepol_cond_rule_iter_get_av_data(const sepol_cond_rule_iter_t *iter);
++
++extern uint32_t
++sepol_cond_rule_iter_get_type_data(const sepol_cond_rule_iter_t *iter);
++
++extern uint8_t
++sepol_cond_rule_iter_get_xperm_type(const sepol_cond_rule_iter_t *iter);
++
++extern uint8_t
++sepol_cond_rule_iter_get_xperm_driver(const sepol_cond_rule_iter_t *iter);
++
++/*
++ * Create an xperm sub-iterator from the current conditional rule entry.
++ * Reuses sepol_xperm_iter_t from av_rule.h.
++ */
++extern int sepol_cond_rule_xperm_iter_create(sepol_handle_t *handle,
++					     const sepol_cond_rule_iter_t *iter,
++					     sepol_xperm_iter_t **xperm_iter);
++
++#ifdef __cplusplus
++}
++#endif
++
++#endif
+diff --git a/libsepol/src/av_rule.c b/libsepol/src/av_rule.c
+new file mode 100644
+index 00000000..5e87df06
+--- /dev/null
++++ b/libsepol/src/av_rule.c
+@@ -0,0 +1,418 @@
++#include <sepol/av_rule.h>
++#include <sepol/constants.h>
++
++#include <sepol/policydb/avtab.h>
++#include <sepol/policydb/policydb.h>
++#include <sepol/policydb/util.h>
++#include <stddef.h>
++#include <stdlib.h>
++#include <string.h>
++
++#include "av_rule_internal.h"
++#include "debug.h"
++#include "private.h"
++
++/* --- Avtab iterator --- */
++
++struct sepol_avtab_iter {
++	const avtab_t *avtab;
++	uint32_t bucket;
++	avtab_ptr_t node;
++	uint32_t specified_filter;
++	const avtab_datum_t *last_datum;
++	uint16_t last_specified;
++	size_t count;
++};
++
++static void avtab_iter_advance(sepol_avtab_iter_t *iter)
 +{
-+	type_datum_t *typdatum;
-+
-+	if (policydb_sym_unindexed(p, SYM_USERS) ||
-+	    policydb_sym_unindexed(p, SYM_ROLES) ||
-+	    policydb_sym_unindexed(p, SYM_TYPES)) {
-+		ERR(handle, "policy symbol indexes are not built");
-+		errno = EINVAL;
-+		return STATUS_ERR;
-+	}
-+
-+	if (user_val < 1 || user_val > p->p_users.nprim ||
-+	    !p->p_user_val_to_name[user_val - 1]) {
-+		ERR(handle, "invalid user value %u", user_val);
-+		errno = EINVAL;
-+		return STATUS_ERR;
-+	}
-+
-+	if (role_val < 1 || role_val > p->p_roles.nprim ||
-+	    !p->p_role_val_to_name[role_val - 1]) {
-+		ERR(handle, "invalid role value %u", role_val);
-+		errno = EINVAL;
-+		return STATUS_ERR;
-+	}
-+
-+	if (type_val < 1 || type_val > p->p_types.nprim ||
-+	    !p->p_type_val_to_name[type_val - 1]) {
-+		ERR(handle, "invalid type value %u", type_val);
-+		errno = EINVAL;
-+		return STATUS_ERR;
-+	}
-+
-+	typdatum = p->type_val_to_struct[type_val - 1];
-+	if (!typdatum || typdatum->flavor == TYPE_ATTRIB) {
-+		ERR(handle, "invalid type value %u", type_val);
-+		errno = EINVAL;
-+		return STATUS_ERR;
-+	}
-+
-+	ctx->user = user_val;
-+	ctx->role = role_val;
-+	ctx->type = type_val;
-+
-+	if (p->mls) {
-+		if (!mls_range || !*mls_range) {
-+			ERR(handle, "MLS is enabled but MLS range is missing");
-+			errno = EINVAL;
-+			return STATUS_ERR;
++	while (iter->bucket < iter->avtab->nslot) {
++		while (iter->node) {
++			uint16_t spec = iter->node->key.specified;
++			if (!iter->specified_filter ||
++			    (spec & iter->specified_filter))
++				return;
++			iter->node = iter->node->next;
 +		}
-+		if (mls_from_string(handle, p, mls_range, ctx) < 0)
-+			return STATUS_ERR;
++		iter->bucket++;
++		if (iter->bucket < iter->avtab->nslot)
++			iter->node = iter->avtab->htable[iter->bucket];
++	}
++}
++
++int sepol_avtab_iter_create(sepol_handle_t *handle, const sepol_policydb_t *p,
++			    uint32_t specified, sepol_avtab_iter_t **iter)
++{
++	if (!iter)
++		return STATUS_ERR;
++	if (!p) {
++		*iter = NULL;
++		return STATUS_ERR;
++	}
++
++	sepol_avtab_iter_t *tmp = malloc(sizeof(*tmp));
++	if (!tmp) {
++		ERR(handle, "out of memory");
++		*iter = NULL;
++		return STATUS_ERR;
++	}
++	tmp->avtab = &p->p.te_avtab;
++	tmp->specified_filter = specified;
++	tmp->bucket = 0;
++	tmp->node = tmp->avtab->nslot > 0 ? tmp->avtab->htable[0] : NULL;
++	tmp->last_datum = NULL;
++	tmp->last_specified = 0;
++
++	if (!tmp->specified_filter) {
++		tmp->count = tmp->avtab->nel;
 +	} else {
-+		if (mls_range && *mls_range) {
-+			ERR(handle,
-+			    "MLS is disabled, but MLS range \"%s\" was supplied",
-+			    mls_range);
-+			errno = EINVAL;
-+			return STATUS_ERR;
++		tmp->count = 0;
++		for (uint32_t b = 0; b < tmp->avtab->nslot; b++) {
++			for (avtab_ptr_t n = tmp->avtab->htable[b]; n;
++			     n = n->next) {
++				if (n->key.specified & tmp->specified_filter)
++					tmp->count++;
++			}
 +		}
 +	}
 +
-+	if (!context_is_valid(p, ctx)) {
-+		ERR(handle, "invalid security context from values");
-+		errno = EINVAL;
++	avtab_iter_advance(tmp);
++
++	*iter = tmp;
++	return STATUS_SUCCESS;
++}
++
++void sepol_avtab_iter_destroy(sepol_avtab_iter_t *iter)
++{
++	free(iter);
++}
++
++size_t sepol_avtab_iter_get_count(const sepol_avtab_iter_t *iter)
++{
++	if (!iter)
++		return 0;
++	return iter->count;
++}
++
++int sepol_avtab_iter_next(sepol_handle_t *handle __attribute__((unused)),
++			  sepol_avtab_iter_t *iter, uint32_t *ruletype,
++			  uint32_t *source_type, uint32_t *target_type,
++			  uint32_t *target_class, int *has_next)
++{
++	if (!iter || !ruletype || !source_type || !target_type ||
++	    !target_class || !has_next)
 +		return STATUS_ERR;
++
++	if (iter->bucket >= iter->avtab->nslot || !iter->node) {
++		iter->last_datum = NULL;
++		iter->last_specified = 0;
++		*has_next = 0;
++		return STATUS_SUCCESS;
 +	}
++
++	avtab_key_t *key = &iter->node->key;
++	iter->last_datum = &iter->node->datum;
++	iter->last_specified = key->specified;
++
++	*ruletype = key->specified & ~AVTAB_ENABLED;
++	*source_type = key->source_type;
++	*target_type = key->target_type;
++	*target_class = key->target_class;
++	*has_next = 1;
++
++	iter->node = iter->node->next;
++	avtab_iter_advance(iter);
 +
 +	return STATUS_SUCCESS;
 +}
 +
-+int sepol_values_to_context_string(sepol_handle_t *handle,
-+				   const sepol_policydb_t *policydb,
-+				   uint32_t user_val, uint32_t role_val,
-+				   uint32_t type_val, const char *mls_range,
-+				   char **out, size_t *out_len)
++uint32_t sepol_avtab_iter_get_av_data(const sepol_avtab_iter_t *iter)
 +{
++	if (!iter)
++		return 0;
++	return avtab_datum_get_av_data(iter->last_datum, iter->last_specified);
++}
++
++uint32_t sepol_avtab_iter_get_type_data(const sepol_avtab_iter_t *iter)
++{
++	if (!iter)
++		return 0;
++	return avtab_datum_get_type_data(iter->last_datum);
++}
++
++uint8_t sepol_avtab_iter_get_xperm_type(const sepol_avtab_iter_t *iter)
++{
++	if (!iter)
++		return 0;
++	return avtab_datum_get_xperm_type(iter->last_datum);
++}
++
++uint8_t sepol_avtab_iter_get_xperm_driver(const sepol_avtab_iter_t *iter)
++{
++	if (!iter)
++		return 0;
++	return avtab_datum_get_xperm_driver(iter->last_datum);
++}
++
++/* --- Permission name sub-iterator --- */
++
++struct sepol_perm_iter {
 +	const policydb_t *p;
-+	context_struct_t ctx;
-+	int rc;
++	uint32_t target_class;
++	uint32_t perm_data;
++	uint32_t current_bit;
++	size_t count;
++};
 +
-+	if (!policydb || !out || !out_len)
-+		return STATUS_ERR;
++struct perm_search_data {
++	uint32_t val;
++	const char *name;
++};
 +
-+	*out = NULL;
-+	*out_len = 0;
-+
-+	p = &policydb->p;
-+	context_init(&ctx);
-+
-+	rc = values_prepare_context(handle, p, user_val, role_val, type_val,
-+				    mls_range, &ctx);
-+	if (rc < 0)
-+		goto out;
-+
-+	rc = context_to_string(handle, p, &ctx, out, out_len);
-+out:
-+	context_destroy(&ctx);
-+	return rc;
-+}
-+
-+int sepol_values_to_context_record(sepol_handle_t *handle,
-+				   const sepol_policydb_t *policydb,
-+				   uint32_t user_val, uint32_t role_val,
-+				   uint32_t type_val, const char *mls_range,
-+				   sepol_context_t **record)
++static int find_perm_name(hashtab_key_t key, hashtab_datum_t datum, void *data)
 +{
-+	const policydb_t *p;
-+	context_struct_t ctx;
-+	int rc;
-+
-+	if (!policydb || !record)
-+		return STATUS_ERR;
-+
-+	*record = NULL;
-+
-+	p = &policydb->p;
-+	context_init(&ctx);
-+
-+	rc = values_prepare_context(handle, p, user_val, role_val, type_val,
-+				    mls_range, &ctx);
-+	if (rc < 0)
-+		goto out;
-+
-+	rc = context_to_record(handle, p, &ctx, record);
-+out:
-+	context_destroy(&ctx);
-+	return rc;
-+}
-+
-+/*
-+ * Find the context of initial SID `sid` in the policy. Unlike a sidtab
-+ * lookup, an unknown SID is not mapped to the unlabeled SID. The context
-+ * is borrowed from the policydb.
-+ */
-+static const context_struct_t *
-+policydb_isid_context(sepol_handle_t *handle, const policydb_t *p, uint32_t sid)
-+{
-+	const ocontext_t *c;
-+
-+	for (c = p->ocontexts[OCON_ISID]; c; c = c->next) {
-+		if (c->sid[0] == sid)
-+			return &c->context[0];
++	struct perm_search_data *d = data;
++	perm_datum_t *perm = datum;
++	if (perm->s.value == d->val) {
++		d->name = key;
++		return 1;
 +	}
-+	ERR(handle, "SID %u not found in policy", sid);
-+	return NULL;
-+}
-+
-+int sepol_policydb_sid_to_context_string(sepol_handle_t *handle,
-+					 const sepol_policydb_t *policydb,
-+					 uint32_t sid, char **out,
-+					 size_t *out_len)
-+{
-+	const context_struct_t *ctx;
-+
-+	if (!policydb || !out || !out_len)
-+		return STATUS_ERR;
-+
-+	*out = NULL;
-+	*out_len = 0;
-+
-+	ctx = policydb_isid_context(handle, &policydb->p, sid);
-+	if (!ctx)
-+		return STATUS_ERR;
-+
-+	return context_to_string(handle, &policydb->p, ctx, out, out_len);
-+}
-+
-+int sepol_policydb_sid_to_context_record(sepol_handle_t *handle,
-+					 const sepol_policydb_t *policydb,
-+					 uint32_t sid, sepol_context_t **record)
-+{
-+	const context_struct_t *ctx;
-+
-+	if (!policydb || !record)
-+		return STATUS_ERR;
-+
-+	*record = NULL;
-+
-+	ctx = policydb_isid_context(handle, &policydb->p, sid);
-+	if (!ctx)
-+		return STATUS_ERR;
-+
-+	return context_to_record(handle, &policydb->p, ctx, record);
-+}
-diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
-index 4198c76e..6b92bd9d 100644
---- a/libsepol/tests/libsepol-tests.c
-+++ b/libsepol/tests/libsepol-tests.c
-@@ -29,6 +29,7 @@
- #include "test-ocontext.h"
- #include "test-mls-cats.h"
- #include "test-iter.h"
-+#include "test-context-api.h"
- 
- #include <CUnit/Basic.h>
- #include <CUnit/Console.h>
-@@ -82,6 +83,7 @@ static bool do_tests(int interactive, int verbose)
- 	DECLARE_SUITE(ocontext);
- 	DECLARE_SUITE(mls_cats);
- 	DECLARE_SUITE(iter);
-+	DECLARE_SUITE(context_api);
- 
- 	if (verbose)
- 		CU_basic_set_mode(CU_BRM_VERBOSE);
-diff --git a/libsepol/tests/policies/test-iter/iter.conf b/libsepol/tests/policies/test-iter/iter.conf
-index 752b9d9a..de32f8d7 100644
---- a/libsepol/tests/policies/test-iter/iter.conf
-+++ b/libsepol/tests/policies/test-iter/iter.conf
-@@ -7,6 +7,15 @@ class CLASS05
- class CLASS06
- 
- sid kernel
-+#
-+# A second initial SID whose context carries an actual (non-empty)
-+# category set under MLS, so tests can verify MLS category handling
-+# (e.g. the ebitmap deep-copy in policydb_sid_lookup_context()) without
-+# having to fabricate an ad hoc SID at runtime. Under non-MLS builds
-+# gen_context() below drops the category argument entirely, so this
-+# just gets the same context as "kernel".
-+#
-+sid isid_mls_cat
- 
- common COMMON1 { COMMONPERM1 }
- 
-@@ -108,6 +117,7 @@ constrain CLASS1 { PERM1 } (
- );
- 
- sid kernel	gen_context(USER1:ROLE1:TYPE1, s0)
-+sid isid_mls_cat	gen_context(USER1:ROLE1:TYPE1, `s0:c0,c1')
- 
- fs_use_xattr ext3 gen_context(USER1:ROLE1:TYPE1, s0);
- fs_use_trans devpts gen_context(USER1:ROLE1:TYPE1, s0);
-diff --git a/libsepol/tests/test-context-api.c b/libsepol/tests/test-context-api.c
-new file mode 100644
-index 00000000..e01729b1
---- /dev/null
-+++ b/libsepol/tests/test-context-api.c
-@@ -0,0 +1,329 @@
-+#include "test-context-api.h"
-+
-+#include <limits.h>
-+#include <stdint.h>
-+#include <stdlib.h>
-+#include <string.h>
-+
-+#include <CUnit/CUnit.h>
-+
-+#include <sepol/context.h>
-+#include <sepol/handle.h>
-+#include <sepol/policydb.h>
-+#include <sepol/policydb/hashtab.h>
-+#include <sepol/policydb/policydb.h>
-+#include <sepol/policydb/services.h>
-+
-+#include "parse_util.h"
-+
-+extern int mls;
-+
-+static sepol_handle_t *handle;
-+static sepol_policydb_t *policy;
-+
-+int context_api_test_init(void)
-+{
-+	char filename[PATH_MAX];
-+
-+	handle = sepol_handle_create();
-+	if (!handle)
-+		return -1;
-+
-+	if (sepol_policydb_create(&policy)) {
-+		sepol_handle_destroy(handle);
-+		handle = NULL;
-+		return -1;
-+	}
-+
-+	policydb_t *p = &policy->p;
-+	p->policy_type = POLICY_BASE;
-+	p->policyvers = MOD_POLICYDB_VERSION_MAX;
-+	p->mls = mls;
-+
-+	if (snprintf(filename, PATH_MAX, "policies/test-iter/%s%s", "iter.conf",
-+		     mls ? ".mls" : ".std") < 0)
-+		goto err;
-+
-+	if (read_source_policy(p, filename, "test-context-api"))
-+		goto err;
-+
-+	return 0;
-+
-+err:
-+	sepol_policydb_free(policy);
-+	policy = NULL;
-+	sepol_handle_destroy(handle);
-+	handle = NULL;
-+	return -1;
-+}
-+
-+int context_api_test_cleanup(void)
-+{
-+	/*
-+	 * Tests in this suite install `policy` as the process-global active
-+	 * policydb via sepol_set_policydb(). Reset it before freeing the
-+	 * policydb so no dangling global pointer is left behind for other
-+	 * test suites (or later runs) to dereference.
-+	 */
-+	sepol_set_policydb(NULL);
-+	sepol_policydb_free(policy);
-+	sepol_handle_destroy(handle);
 +	return 0;
 +}
 +
-+static void test_values_to_context_string(void)
++int sepol_perm_iter_create(sepol_handle_t *handle, const sepol_policydb_t *p,
++			   uint32_t target_class, uint32_t perm_data,
++			   sepol_perm_iter_t **iter)
 +{
-+	policydb_t *p = &policy->p;
-+	user_datum_t *u =
-+		hashtab_search(p->p_users.table, (hashtab_key_t) "USER1");
-+	role_datum_t *r =
-+		hashtab_search(p->p_roles.table, (hashtab_key_t) "ROLE1");
-+	type_datum_t *t =
-+		hashtab_search(p->p_types.table, (hashtab_key_t) "TYPE1");
-+
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(u);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(r);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(t);
-+
-+	char *str = NULL;
-+	size_t len = 0;
-+	const char *mls_part = mls ? "s0" : NULL;
-+
-+	CU_ASSERT_EQUAL(sepol_values_to_context_string(
-+				handle, policy, u->s.value, r->s.value,
-+				t->s.value, mls_part, &str, &len),
-+			0);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(str);
-+
-+	if (!mls) {
-+		CU_ASSERT_STRING_EQUAL(str, "USER1:ROLE1:TYPE1");
-+	} else {
-+		CU_ASSERT(strncmp(str, "USER1:ROLE1:TYPE1:", 18) == 0);
-+		CU_ASSERT(strlen(str) > 18);
++	if (!iter)
++		return STATUS_ERR;
++	if (!p) {
++		*iter = NULL;
++		return STATUS_ERR;
 +	}
 +
-+	free(str);
-+}
-+
-+static void test_values_to_context_record(void)
-+{
-+	policydb_t *p = &policy->p;
-+	user_datum_t *u =
-+		hashtab_search(p->p_users.table, (hashtab_key_t) "USER1");
-+	role_datum_t *r =
-+		hashtab_search(p->p_roles.table, (hashtab_key_t) "ROLE1");
-+	type_datum_t *t =
-+		hashtab_search(p->p_types.table, (hashtab_key_t) "TYPE1");
-+
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(u);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(r);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(t);
-+
-+	sepol_context_t *rec = NULL;
-+	const char *mls_part = mls ? "s0" : NULL;
-+
-+	CU_ASSERT_EQUAL(sepol_values_to_context_record(
-+				handle, policy, u->s.value, r->s.value,
-+				t->s.value, mls_part, &rec),
-+			0);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(rec);
-+
-+	CU_ASSERT_STRING_EQUAL(sepol_context_get_user(rec), "USER1");
-+	CU_ASSERT_STRING_EQUAL(sepol_context_get_role(rec), "ROLE1");
-+	CU_ASSERT_STRING_EQUAL(sepol_context_get_type(rec), "TYPE1");
-+	if (mls) {
-+		CU_ASSERT_PTR_NOT_NULL(sepol_context_get_mls(rec));
-+		CU_ASSERT(strlen(sepol_context_get_mls(rec)) > 0);
++	if (target_class < 1 || target_class > p->p.p_classes.nprim) {
++		ERR(handle, "invalid class value %u", target_class);
++		*iter = NULL;
++		return STATUS_ERR;
 +	}
 +
-+	sepol_context_free(rec);
-+}
-+
-+/*
-+ * Read the SID of a declared initial SID from the policy itself;
-+ * sepol_context_to_sid() would mint a new dynamic SID instead.
-+ */
-+static sepol_security_id_t find_isid(const char *name)
-+{
-+	const ocontext_t *c;
-+
-+	for (c = policy->p.ocontexts[OCON_ISID]; c; c = c->next) {
-+		if (!strcmp(c->u.name, name))
-+			return c->sid[0];
++	if (policydb_sym_unindexed(&p->p, SYM_CLASSES)) {
++		ERR(handle, "policy class index is not built");
++		*iter = NULL;
++		return STATUS_ERR;
 +	}
-+	CU_FAIL_FATAL("initial SID not found in test policy");
-+	return 0;
-+}
 +
-+static void test_policydb_sid_to_context_without_globals(void)
-+{
-+	/*
-+	 * Under MLS, resolve "isid_mls_cat", whose context has a non-empty
-+	 * category set, so the MLS part of the conversion is exercised.
-+	 */
-+	const char *ctxstr = mls ? "USER1:ROLE1:TYPE1:s0:c0,c1" :
-+				   "USER1:ROLE1:TYPE1";
-+	sepol_security_id_t sid = find_isid(mls ? "isid_mls_cat" : "kernel");
-+	char *str = NULL;
-+	size_t len = 0;
-+	sepol_context_t *rec = NULL;
-+
-+	CU_ASSERT_EQUAL(sepol_policydb_sid_to_context_string(handle, policy,
-+							     sid, &str, &len),
-+			0);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(str);
-+	CU_ASSERT_STRING_EQUAL(str, ctxstr);
-+	free(str);
-+
-+	CU_ASSERT_EQUAL(sepol_policydb_sid_to_context_record(handle, policy,
-+							     sid, &rec),
-+			0);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(rec);
-+	CU_ASSERT_STRING_EQUAL(sepol_context_get_user(rec), "USER1");
-+	if (mls) {
-+		CU_ASSERT_PTR_NOT_NULL(sepol_context_get_mls(rec));
-+		CU_ASSERT_STRING_EQUAL(sepol_context_get_mls(rec), "s0:c0,c1");
++	sepol_perm_iter_t *tmp = malloc(sizeof(*tmp));
++	if (!tmp) {
++		ERR(handle, "out of memory");
++		*iter = NULL;
++		return STATUS_ERR;
 +	}
-+	sepol_context_free(rec);
-+}
++	tmp->p = &p->p;
++	tmp->target_class = target_class;
++	tmp->perm_data = perm_data;
++	tmp->current_bit = 0;
++	tmp->count = 0;
 +
-+/*
-+ * The policydb-only resolvers must fail for a SID the policy does not
-+ * define, even when the policy defines the "unlabeled" initial SID, which the
-+ * kernel (and sepol_sidtab_search()) substitutes for an unknown SID. The
-+ * shared fixture defines no such initial SID, so one is added to the loaded
-+ * policy for the duration of this test.
-+ */
-+/* Kernel-fixed value of the unlabeled initial SID (src/flask.h is private). */
-+#define TEST_SECINITSID_UNLABELED 3
-+
-+static void test_policydb_sid_to_context_unknown_sid(void)
-+{
-+	const sepol_security_id_t unknown[] = { 0, 100, 0xffffffffU };
-+	ocontext_t *unl;
-+	ocontext_t *first = policy->p.ocontexts[OCON_ISID];
-+	size_t i;
-+
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(first);
-+	unl = calloc(1, sizeof(*unl));
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(unl);
-+	unl->u.name = strdup("unlabeled");
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(unl->u.name);
-+	unl->sid[0] = TEST_SECINITSID_UNLABELED;
-+	CU_ASSERT_EQUAL_FATAL(context_cpy(&unl->context[0], &first->context[0]),
-+			      0);
-+	unl->next = first;
-+	policy->p.ocontexts[OCON_ISID] = unl;
-+
-+	/* The defined unlabeled SID itself still resolves. */
 +	{
-+		char *str = NULL;
-+		size_t len = 0;
-+
-+		CU_ASSERT_EQUAL(sepol_policydb_sid_to_context_string(
-+					NULL, policy, TEST_SECINITSID_UNLABELED,
-+					&str, &len),
-+				0);
-+		free(str);
-+	}
-+
-+	for (i = 0; i < sizeof(unknown) / sizeof(unknown[0]); i++) {
-+		char *str = NULL;
-+		size_t len = 0;
-+		sepol_context_t *rec = NULL;
-+
-+		CU_ASSERT_NOT_EQUAL(sepol_policydb_sid_to_context_string(
-+					    NULL, policy, unknown[i], &str,
-+					    &len),
-+				    0);
-+		CU_ASSERT_PTR_NULL(str);
-+		CU_ASSERT_NOT_EQUAL(sepol_policydb_sid_to_context_record(
-+					    NULL, policy, unknown[i], &rec),
-+				    0);
-+		CU_ASSERT_PTR_NULL(rec);
-+	}
-+
-+	policy->p.ocontexts[OCON_ISID] = first;
-+	context_destroy(&unl->context[0]);
-+	free(unl->u.name);
-+	free(unl);
-+}
-+
-+/*
-+ * A context whose MLS level names a sensitivity the policy does not define
-+ * must be refused, not formatted: the name lookup indexes
-+ * p_sens_val_to_name[sens - 1] unchecked, so sensitivity 0 (a SID table
-+ * loaded from a non-MLS policy, resolved against an MLS one) read before the
-+ * array and any value past the end read out of bounds.
-+ */
-+static void test_policydb_sid_to_context_bad_mls_level(void)
-+{
-+	const sepol_security_id_t sid = find_isid("isid_mls_cat");
-+	ocontext_t *c;
-+	const uint32_t bad[] = { 0, 1000000 };
-+	size_t i;
-+	int l;
-+
-+	if (!mls)
-+		return;
-+
-+	for (c = policy->p.ocontexts[OCON_ISID]; c; c = c->next) {
-+		if (c->sid[0] == sid)
-+			break;
-+	}
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(c);
-+
-+	for (l = 0; l < 2; l++) {
-+		for (i = 0; i < sizeof(bad) / sizeof(bad[0]); i++) {
-+			const uint32_t saved =
-+				c->context[0].range.level[l].sens;
-+			char *str = NULL;
-+			size_t len = 0;
-+			sepol_context_t *rec = NULL;
-+
-+			c->context[0].range.level[l].sens = bad[i];
-+			CU_ASSERT_NOT_EQUAL(
-+				sepol_policydb_sid_to_context_string(
-+					NULL, policy, sid, &str, &len),
-+				0);
-+			CU_ASSERT_PTR_NULL(str);
-+			CU_ASSERT_NOT_EQUAL(
-+				sepol_policydb_sid_to_context_record(
-+					NULL, policy, sid, &rec),
-+				0);
-+			CU_ASSERT_PTR_NULL(rec);
-+			c->context[0].range.level[l].sens = saved;
++		const class_datum_t *cladatum =
++			p->p.class_val_to_struct[target_class - 1];
++		if (cladatum) {
++			uint32_t bit;
++			uint32_t max = cladatum->permissions.nprim;
++			if (max > sizeof(perm_data) * 8)
++				max = sizeof(perm_data) * 8;
++			for (bit = 0; bit < max; bit++) {
++				if (!(perm_data & (UINT32_C(1) << bit)))
++					continue;
++				struct perm_search_data d = { .val = bit + 1,
++							      .name = NULL };
++				int rc =
++					hashtab_map(cladatum->permissions.table,
++						    find_perm_name, &d);
++				if (!rc && cladatum->comdatum) {
++					rc = hashtab_map(
++						cladatum->comdatum->permissions
++							.table,
++						find_perm_name, &d);
++				}
++				if (rc == 1 && d.name)
++					tmp->count++;
++			}
 +		}
 +	}
 +
-+	/* Restored: the context resolves again. */
-+	{
-+		char *str = NULL;
-+		size_t len = 0;
-+
-+		CU_ASSERT_EQUAL(sepol_policydb_sid_to_context_string(
-+					NULL, policy, sid, &str, &len),
-+				0);
-+		free(str);
-+	}
++	*iter = tmp;
++	return STATUS_SUCCESS;
 +}
 +
-+int context_api_add_tests(CU_pSuite suite)
++void sepol_perm_iter_destroy(sepol_perm_iter_t *iter)
 +{
-+	if (CU_add_test(suite, "values_to_context_string",
-+			test_values_to_context_string) == NULL)
-+		return CU_get_error();
-+	if (CU_add_test(suite, "values_to_context_record",
-+			test_values_to_context_record) == NULL)
-+		return CU_get_error();
-+	if (CU_add_test(suite, "policydb_sid_to_context_without_globals",
-+			test_policydb_sid_to_context_without_globals) == NULL)
-+		return CU_get_error();
-+	if (CU_add_test(suite, "policydb_sid_to_context_unknown_sid",
-+			test_policydb_sid_to_context_unknown_sid) == NULL)
-+		return CU_get_error();
-+	if (CU_add_test(suite, "policydb_sid_to_context_bad_mls_level",
-+			test_policydb_sid_to_context_bad_mls_level) == NULL)
-+		return CU_get_error();
-+	return 0;
++	free(iter);
 +}
-diff --git a/libsepol/tests/test-context-api.h b/libsepol/tests/test-context-api.h
++
++size_t sepol_perm_iter_get_count(const sepol_perm_iter_t *iter)
++{
++	if (!iter)
++		return 0;
++	return iter->count;
++}
++
++int sepol_perm_iter_next(sepol_handle_t *handle __attribute__((unused)),
++			 sepol_perm_iter_t *iter, const char **perm_name,
++			 uint32_t *value, int *has_next)
++{
++	if (!iter || !perm_name || !value || !has_next)
++		return STATUS_ERR;
++
++	*has_next = 0;
++
++	const class_datum_t *cladatum =
++		iter->p->class_val_to_struct[iter->target_class - 1];
++	if (!cladatum) {
++		*perm_name = NULL;
++		*value = 0;
++		return STATUS_SUCCESS;
++	}
++
++	while (iter->current_bit < cladatum->permissions.nprim &&
++	       iter->current_bit < sizeof(iter->perm_data) * 8) {
++		uint32_t bit = iter->current_bit++;
++		if (!(iter->perm_data & (UINT32_C(1) << bit)))
++			continue;
++
++		struct perm_search_data d = { .val = bit + 1, .name = NULL };
++		int rc = hashtab_map(cladatum->permissions.table,
++				     find_perm_name, &d);
++		if (!rc && cladatum->comdatum) {
++			rc = hashtab_map(cladatum->comdatum->permissions.table,
++					 find_perm_name, &d);
++		}
++		if (rc == 1 && d.name) {
++			*perm_name = d.name;
++			*value = d.val;
++			*has_next = 1;
++			return STATUS_SUCCESS;
++		}
++	}
++
++	*perm_name = NULL;
++	*value = 0;
++	return STATUS_SUCCESS;
++}
++
++/* --- Xperm value sub-iterator (struct in av_rule_internal.h) --- */
++
++int sepol_xperm_iter_create_from_datum(sepol_handle_t *handle,
++				       const avtab_extended_perms_t *xperms,
++				       sepol_xperm_iter_t **xperm_iter)
++{
++	if (!xperm_iter)
++		return STATUS_ERR;
++	if (!xperms) {
++		*xperm_iter = NULL;
++		return STATUS_ERR;
++	}
++
++	sepol_xperm_iter_t *tmp = malloc(sizeof(*tmp));
++	if (!tmp) {
++		ERR(handle, "out of memory");
++		*xperm_iter = NULL;
++		return STATUS_ERR;
++	}
++	memcpy(tmp->perms, xperms->perms, sizeof(tmp->perms));
++	tmp->current_bit = 0;
++	tmp->count = 0;
++	for (uint16_t bit = 0; bit < 256; bit++) {
++		if (xperm_test(bit, tmp->perms))
++			tmp->count++;
++	}
++
++	*xperm_iter = tmp;
++	return STATUS_SUCCESS;
++}
++
++int sepol_xperm_iter_create(sepol_handle_t *handle,
++			    const sepol_avtab_iter_t *iter,
++			    sepol_xperm_iter_t **xperm_iter)
++{
++	if (!xperm_iter)
++		return STATUS_ERR;
++	if (!iter) {
++		*xperm_iter = NULL;
++		return STATUS_ERR;
++	}
++
++	if (!iter->last_datum || !iter->last_datum->xperms) {
++		ERR(handle, "no xperms data on current avtab entry");
++		*xperm_iter = NULL;
++		return STATUS_ERR;
++	}
++
++	return sepol_xperm_iter_create_from_datum(
++		handle, iter->last_datum->xperms, xperm_iter);
++}
++
++void sepol_xperm_iter_destroy(sepol_xperm_iter_t *xperm_iter)
++{
++	free(xperm_iter);
++}
++
++size_t sepol_xperm_iter_get_count(const sepol_xperm_iter_t *iter)
++{
++	if (!iter)
++		return 0;
++	return iter->count;
++}
++
++int sepol_xperm_iter_next(sepol_handle_t *handle __attribute__((unused)),
++			  sepol_xperm_iter_t *xperm_iter, uint16_t *value,
++			  int *has_next)
++{
++	if (!xperm_iter || !value || !has_next)
++		return STATUS_ERR;
++
++	while (xperm_iter->current_bit < 256) {
++		uint16_t bit = xperm_iter->current_bit++;
++		if (xperm_test(bit, xperm_iter->perms)) {
++			*value = bit;
++			*has_next = 1;
++			return STATUS_SUCCESS;
++		}
++	}
++	*value = 0;
++	*has_next = 0;
++	return STATUS_SUCCESS;
++}
++
++char *sepol_policydb_av_to_string(const sepol_policydb_t *policydb,
++				  uint32_t class_val, uint32_t av)
++{
++	if (!policydb)
++		return NULL;
++	/*
++	 * sepol_av_to_string() takes a uint16_t sepol_security_class_t, so
++	 * without this an out-of-range class_val would be truncated and
++	 * silently decoded against a different, existing class instead of
++	 * being reported as an error.
++	 */
++	if (class_val > UINT16_MAX)
++		return NULL;
++	return sepol_av_to_string(&policydb->p, class_val, av);
++}
++
++char *sepol_policydb_extended_perms_to_string(uint8_t specified, uint8_t driver,
++					      const uint32_t perms[8])
++{
++	avtab_extended_perms_t xperms;
++
++	if (!perms)
++		return NULL;
++
++	memset(&xperms, 0, sizeof(xperms));
++	xperms.specified = specified;
++	xperms.driver = driver;
++	memcpy(xperms.perms, perms, sizeof(xperms.perms));
++	return sepol_extended_perms_to_string(&xperms);
++}
+diff --git a/libsepol/src/av_rule_internal.h b/libsepol/src/av_rule_internal.h
 new file mode 100644
-index 00000000..fb5ec841
+index 00000000..d0c31220
 --- /dev/null
-+++ b/libsepol/tests/test-context-api.h
-@@ -0,0 +1,10 @@
-+#ifndef TEST_CONTEXT_API_H
-+#define TEST_CONTEXT_API_H
++++ b/libsepol/src/av_rule_internal.h
+@@ -0,0 +1,62 @@
++#ifndef _SEPOL_AV_RULE_INTERNAL_H_
++#define _SEPOL_AV_RULE_INTERNAL_H_
 +
-+#include <CUnit/Basic.h>
++#include <sepol/av_rule.h>
++#include <sepol/constants.h>
++#include <sepol/policydb/avtab.h>
++#include <stddef.h>
++#include <stdint.h>
 +
-+int context_api_test_init(void);
-+int context_api_test_cleanup(void);
-+int context_api_add_tests(CU_pSuite suite);
++struct sepol_xperm_iter {
++	uint32_t perms[8];
++	uint16_t current_bit;
++	size_t count;
++};
++
++/* Internal helper - not part of the public ABI. */
++extern int
++sepol_xperm_iter_create_from_datum(sepol_handle_t *handle,
++				   const avtab_extended_perms_t *xperms,
++				   sepol_xperm_iter_t **xperm_iter);
++
++/*
++ * sepol_avtab_iter and sepol_cond_rule_iter both cache the last-visited
++ * avtab_datum_t + its "specified" bits so their get_{av,type}_data() and
++ * get_xperm_{type,driver}() accessors can be implemented identically here,
++ * rather than duplicated verbatim in av_rule.c and conditional_public.c.
++ */
++static inline uint32_t avtab_datum_get_av_data(const avtab_datum_t *last_datum,
++					       uint16_t last_specified)
++{
++	if (!last_datum)
++		return 0;
++	if (last_specified & AVTAB_AUDITDENY)
++		return ~last_datum->data;
++	return last_datum->data;
++}
++
++static inline uint32_t
++avtab_datum_get_type_data(const avtab_datum_t *last_datum)
++{
++	if (!last_datum)
++		return 0;
++	return last_datum->data;
++}
++
++static inline uint8_t
++avtab_datum_get_xperm_type(const avtab_datum_t *last_datum)
++{
++	if (!last_datum || !last_datum->xperms)
++		return 0;
++	return last_datum->xperms->specified;
++}
++
++static inline uint8_t
++avtab_datum_get_xperm_driver(const avtab_datum_t *last_datum)
++{
++	if (!last_datum || !last_datum->xperms)
++		return 0;
++	return last_datum->xperms->driver;
++}
 +
 +#endif
+diff --git a/libsepol/src/booleans.c b/libsepol/src/booleans.c
+index 51a4ad6c..1b7ea53b 100644
+--- a/libsepol/src/booleans.c
++++ b/libsepol/src/booleans.c
+@@ -1,4 +1,5 @@
+ #include <string.h>
++#include <stddef.h>
+ #include <stdlib.h>
+ 
+ #include "handle.h"
+@@ -52,12 +53,25 @@ err:
+ static int bool_to_record(sepol_handle_t *handle, const policydb_t *policydb,
+ 			  int bool_idx, sepol_bool_t **record)
+ {
+-	const char *name = policydb->p_bool_val_to_name[bool_idx];
+-	cond_bool_datum_t *booldatum = policydb->bool_val_to_struct[bool_idx];
+-	int value = booldatum->state;
+-
++	const char *name = NULL;
++	cond_bool_datum_t *booldatum;
++	int value;
+ 	sepol_bool_t *tmp_record = NULL;
+ 
++	if ((unsigned)bool_idx >= policydb->p_bools.nprim)
++		goto err;
++
++	if (policydb_sym_unindexed(policydb, SYM_BOOLS)) {
++		ERR(handle, "policy boolean indexes are not built");
++		goto err;
++	}
++
++	name = policydb->p_bool_val_to_name[bool_idx];
++	booldatum = policydb->bool_val_to_struct[bool_idx];
++	if (!name || !booldatum)
++		goto err;
++	value = booldatum->state;
++
+ 	if (sepol_bool_create(handle, &tmp_record) < 0)
+ 		goto err;
+ 
+@@ -70,8 +84,10 @@ static int bool_to_record(sepol_handle_t *handle, const policydb_t *policydb,
+ 	return STATUS_SUCCESS;
+ 
+ err:
+-	ERR(handle, "could not convert boolean %s to record", name);
++	ERR(handle, "could not convert boolean %s to record",
++	    name ? name : "(unknown)");
+ 	sepol_bool_free(tmp_record);
++	*record = NULL;
+ 	return STATUS_ERR;
+ }
+ 
+@@ -101,7 +117,11 @@ int sepol_bool_count(sepol_handle_t *handle __attribute__((unused)),
+ 		     const sepol_policydb_t *p, unsigned int *response)
+ {
+ 	const policydb_t *policydb = &p->p;
+-	*response = policydb->p_bools.nprim;
++	if (policydb_sym_unindexed(policydb, SYM_BOOLS)) {
++		*response = 0;
++		return STATUS_SUCCESS;
++	}
++	*response = policydb->p_bools.table->nel;
+ 
+ 	return STATUS_SUCCESS;
+ }
+@@ -114,6 +134,12 @@ int sepol_bool_exists(sepol_handle_t *handle, const sepol_policydb_t *p,
+ 	const char *cname;
+ 	char *name = NULL;
+ 	sepol_bool_key_unpack(key, &cname);
++
++	if (policydb_sym_unindexed(policydb, SYM_BOOLS)) {
++		*response = 0;
++		return STATUS_SUCCESS;
++	}
++
+ 	name = strdup(cname);
+ 
+ 	if (!name) {
+@@ -138,6 +164,12 @@ int sepol_bool_query(sepol_handle_t *handle, const sepol_policydb_t *p,
+ 	const char *cname;
+ 	char *name = NULL;
+ 	sepol_bool_key_unpack(key, &cname);
++
++	if (policydb_sym_unindexed(policydb, SYM_BOOLS)) {
++		*response = NULL;
++		return STATUS_SUCCESS;
++	}
++
+ 	name = strdup(cname);
+ 
+ 	if (!name)
+@@ -202,3 +234,112 @@ err:
+ 	sepol_bool_free(boolean);
+ 	return STATUS_ERR;
+ }
++
++DEFINE_VALUE_TO_NAME(sepol_bool_value_to_name, "boolean", SYM_BOOLS)
++
++int sepol_bool_query_by_value(sepol_handle_t *handle, const sepol_policydb_t *p,
++			      uint32_t value, sepol_bool_t **response)
++{
++	if (!response)
++		return STATUS_ERR;
++	if (!p) {
++		*response = NULL;
++		return STATUS_ERR;
++	}
++
++	if (policydb_sym_unindexed(&p->p, SYM_BOOLS) || value < 1 ||
++	    value > p->p.p_bools.nprim) {
++		*response = NULL;
++		return STATUS_SUCCESS;
++	}
++
++	if (!p->p.bool_val_to_struct[value - 1]) {
++		*response = NULL;
++		return STATUS_SUCCESS;
++	}
++
++	return bool_to_record(handle, &p->p, value - 1, response);
++}
++
++/* ---- Boolean iterator ---- */
++
++struct sepol_bool_iter {
++	const policydb_t *policydb;
++	uint32_t idx;
++	/* Upper bound on idx; 0 when the index is not built. */
++	uint32_t nprim;
++	size_t count;
++};
++
++int sepol_bool_iter_create(sepol_handle_t *handle, const sepol_policydb_t *p,
++			   sepol_bool_iter_t **iter)
++{
++	if (!iter)
++		return STATUS_ERR;
++	if (!p) {
++		*iter = NULL;
++		return STATUS_ERR;
++	}
++
++	sepol_bool_iter_t *new_iter = malloc(sizeof(sepol_bool_iter_t));
++	if (!new_iter) {
++		ERR(handle, "out of memory");
++		*iter = NULL;
++		return STATUS_ERR;
++	}
++	new_iter->policydb = &p->p;
++	new_iter->idx = 0;
++	new_iter->count = 0;
++	new_iter->nprim = !policydb_sym_unindexed(&p->p, SYM_BOOLS) ?
++				  p->p.p_bools.nprim :
++				  0;
++	for (uint32_t i = 0; i < new_iter->nprim; i++) {
++		if (new_iter->policydb->bool_val_to_struct[i])
++			new_iter->count++;
++	}
++
++	*iter = new_iter;
++	return STATUS_SUCCESS;
++}
++
++void sepol_bool_iter_destroy(sepol_bool_iter_t *iter)
++{
++	free(iter);
++}
++
++size_t sepol_bool_iter_get_count(const sepol_bool_iter_t *iter)
++{
++	if (!iter)
++		return 0;
++	return iter->count;
++}
++
++int sepol_bool_iter_next(sepol_handle_t *handle, sepol_bool_iter_t *iter,
++			 sepol_bool_t **item, int *has_next)
++{
++	if (!item || !has_next)
++		return STATUS_ERR;
++	*has_next = 0;
++	if (!iter) {
++		*item = NULL;
++		return STATUS_ERR;
++	}
++
++	while (iter->idx < iter->nprim) {
++		unsigned int idx = iter->idx;
++		cond_bool_datum_t *datum =
++			iter->policydb->bool_val_to_struct[idx];
++		iter->idx++;
++		if (datum) {
++			int status = bool_to_record(handle, iter->policydb, idx,
++						    item);
++			if (status)
++				return status;
++			*has_next = 1;
++			return STATUS_SUCCESS;
++		}
++	}
++
++	*item = NULL;
++	return STATUS_SUCCESS;
++}
+diff --git a/libsepol/src/conditional_public.c b/libsepol/src/conditional_public.c
+new file mode 100644
+index 00000000..edf2df3f
+--- /dev/null
++++ b/libsepol/src/conditional_public.c
+@@ -0,0 +1,309 @@
++#include <assert.h>
++#include <sepol/conditional.h>
++#include <sepol/constants.h>
++
++#include <sepol/policydb/avtab.h>
++#include <sepol/policydb/conditional.h>
++#include <sepol/policydb/policydb.h>
++#include <stddef.h>
++#include <stdlib.h>
++
++#include "av_rule_internal.h"
++#include "debug.h"
++
++/*
++ * sepol_cond_expr_iter_next() returns the internal expr_type unchanged,
++ * so the public SEPOL_COND_* values must stay equal to COND_*.
++ */
++#define SEPOL_COND_SAME_AS(name) \
++	static_assert(SEPOL_##name == (name), "SEPOL_" #name " != " #name)
++SEPOL_COND_SAME_AS(COND_BOOL);
++SEPOL_COND_SAME_AS(COND_NOT);
++SEPOL_COND_SAME_AS(COND_OR);
++SEPOL_COND_SAME_AS(COND_AND);
++SEPOL_COND_SAME_AS(COND_XOR);
++SEPOL_COND_SAME_AS(COND_EQ);
++SEPOL_COND_SAME_AS(COND_NEQ);
++#undef SEPOL_COND_SAME_AS
++
++/* --- Conditional block iterator --- */
++
++struct sepol_cond_iter {
++	const cond_node_t *cur;
++	const cond_node_t *next;
++	size_t count;
++};
++
++int sepol_cond_iter_create(sepol_handle_t *handle, const sepol_policydb_t *p,
++			   sepol_cond_iter_t **iter)
++{
++	if (!iter)
++		return STATUS_ERR;
++	if (!p) {
++		*iter = NULL;
++		return STATUS_ERR;
++	}
++
++	sepol_cond_iter_t *tmp = malloc(sizeof(*tmp));
++	if (!tmp) {
++		ERR(handle, "out of memory");
++		*iter = NULL;
++		return STATUS_ERR;
++	}
++	tmp->cur = NULL;
++	tmp->next = p->p.cond_list;
++	tmp->count = 0;
++	for (const cond_node_t *n = p->p.cond_list; n; n = n->next)
++		tmp->count++;
++	*iter = tmp;
++	return STATUS_SUCCESS;
++}
++
++void sepol_cond_iter_destroy(sepol_cond_iter_t *iter)
++{
++	free(iter);
++}
++
++size_t sepol_cond_iter_get_count(const sepol_cond_iter_t *iter)
++{
++	if (!iter)
++		return 0;
++	return iter->count;
++}
++
++int sepol_cond_iter_next(sepol_handle_t *handle __attribute__((unused)),
++			 sepol_cond_iter_t *iter, int *has_next)
++{
++	if (!iter || !has_next)
++		return STATUS_ERR;
++
++	iter->cur = iter->next;
++	if (!iter->cur) {
++		*has_next = 0;
++		return STATUS_SUCCESS;
++	}
++
++	iter->next = iter->cur->next;
++	*has_next = 1;
++	return STATUS_SUCCESS;
++}
++
++/* --- Conditional expression sub-iterator --- */
++
++struct sepol_cond_expr_iter {
++	const cond_expr_t *expr;
++	size_t count;
++};
++
++int sepol_cond_expr_iter_create(sepol_handle_t *handle,
++				const sepol_cond_iter_t *cond_iter,
++				sepol_cond_expr_iter_t **iter)
++{
++	if (!iter)
++		return STATUS_ERR;
++	if (!cond_iter) {
++		*iter = NULL;
++		return STATUS_ERR;
++	}
++
++	if (!cond_iter->cur) {
++		ERR(handle, "no current conditional block");
++		*iter = NULL;
++		return STATUS_ERR;
++	}
++
++	sepol_cond_expr_iter_t *tmp = malloc(sizeof(*tmp));
++	if (!tmp) {
++		ERR(handle, "out of memory");
++		*iter = NULL;
++		return STATUS_ERR;
++	}
++	tmp->expr = cond_iter->cur->expr;
++	tmp->count = 0;
++	for (const cond_expr_t *e = tmp->expr; e; e = e->next)
++		tmp->count++;
++	*iter = tmp;
++	return STATUS_SUCCESS;
++}
++
++void sepol_cond_expr_iter_destroy(sepol_cond_expr_iter_t *iter)
++{
++	free(iter);
++}
++
++size_t sepol_cond_expr_iter_get_count(const sepol_cond_expr_iter_t *iter)
++{
++	if (!iter)
++		return 0;
++	return iter->count;
++}
++
++int sepol_cond_expr_iter_next(sepol_handle_t *handle __attribute__((unused)),
++			      sepol_cond_expr_iter_t *iter, uint32_t *expr_type,
++			      uint32_t *bool_value, int *has_next)
++{
++	if (!iter || !expr_type || !bool_value || !has_next)
++		return STATUS_ERR;
++
++	if (!iter->expr) {
++		*has_next = 0;
++		return STATUS_SUCCESS;
++	}
++
++	*expr_type = iter->expr->expr_type;
++	*bool_value = iter->expr->boolean;
++	*has_next = 1;
++
++	iter->expr = iter->expr->next;
++	return STATUS_SUCCESS;
++}
++
++/* --- Conditional rule list sub-iterator --- */
++
++struct sepol_cond_rule_iter {
++	const cond_av_list_t *cur;
++	const avtab_datum_t *last_datum;
++	uint16_t last_specified;
++	size_t count;
++};
++
++int sepol_cond_rule_iter_create(sepol_handle_t *handle,
++				const sepol_cond_iter_t *cond_iter,
++				int is_true_list, sepol_cond_rule_iter_t **iter)
++{
++	if (!iter)
++		return STATUS_ERR;
++	if (!cond_iter) {
++		*iter = NULL;
++		return STATUS_ERR;
++	}
++
++	if (!cond_iter->cur) {
++		ERR(handle, "no current conditional block");
++		*iter = NULL;
++		return STATUS_ERR;
++	}
++
++	sepol_cond_rule_iter_t *tmp = malloc(sizeof(*tmp));
++	if (!tmp) {
++		ERR(handle, "out of memory");
++		*iter = NULL;
++		return STATUS_ERR;
++	}
++	tmp->cur = is_true_list ? cond_iter->cur->true_list :
++				  cond_iter->cur->false_list;
++	tmp->last_datum = NULL;
++	tmp->last_specified = 0;
++	tmp->count = 0;
++	for (const cond_av_list_t *c = tmp->cur; c; c = c->next) {
++		if (c->node)
++			tmp->count++;
++	}
++	*iter = tmp;
++	return STATUS_SUCCESS;
++}
++
++void sepol_cond_rule_iter_destroy(sepol_cond_rule_iter_t *iter)
++{
++	free(iter);
++}
++
++size_t sepol_cond_rule_iter_get_count(const sepol_cond_rule_iter_t *iter)
++{
++	if (!iter)
++		return 0;
++	return iter->count;
++}
++
++int sepol_cond_rule_iter_next(sepol_handle_t *handle __attribute__((unused)),
++			      sepol_cond_rule_iter_t *iter, uint32_t *ruletype,
++			      uint32_t *source_type, uint32_t *target_type,
++			      uint32_t *target_class, int *has_next)
++{
++	if (!iter || !ruletype || !source_type || !target_type ||
++	    !target_class || !has_next)
++		return STATUS_ERR;
++
++	if (!iter->cur) {
++		iter->last_datum = NULL;
++		iter->last_specified = 0;
++		*has_next = 0;
++		return STATUS_SUCCESS;
++	}
++
++	/* Skip entries with NULL node (pruned/disabled rules) */
++	while (iter->cur && !iter->cur->node)
++		iter->cur = iter->cur->next;
++
++	if (!iter->cur) {
++		iter->last_datum = NULL;
++		iter->last_specified = 0;
++		*has_next = 0;
++		return STATUS_SUCCESS;
++	}
++
++	avtab_ptr_t node = iter->cur->node;
++	avtab_key_t *key = &node->key;
++
++	iter->last_datum = &node->datum;
++	iter->last_specified = key->specified;
++
++	*ruletype = key->specified & ~AVTAB_ENABLED;
++	*source_type = key->source_type;
++	*target_type = key->target_type;
++	*target_class = key->target_class;
++	*has_next = 1;
++
++	iter->cur = iter->cur->next;
++	return STATUS_SUCCESS;
++}
++
++uint32_t sepol_cond_rule_iter_get_av_data(const sepol_cond_rule_iter_t *iter)
++{
++	if (!iter)
++		return 0;
++	return avtab_datum_get_av_data(iter->last_datum, iter->last_specified);
++}
++
++uint32_t sepol_cond_rule_iter_get_type_data(const sepol_cond_rule_iter_t *iter)
++{
++	if (!iter)
++		return 0;
++	return avtab_datum_get_type_data(iter->last_datum);
++}
++
++uint8_t sepol_cond_rule_iter_get_xperm_type(const sepol_cond_rule_iter_t *iter)
++{
++	if (!iter)
++		return 0;
++	return avtab_datum_get_xperm_type(iter->last_datum);
++}
++
++uint8_t
++sepol_cond_rule_iter_get_xperm_driver(const sepol_cond_rule_iter_t *iter)
++{
++	if (!iter)
++		return 0;
++	return avtab_datum_get_xperm_driver(iter->last_datum);
++}
++
++int sepol_cond_rule_xperm_iter_create(sepol_handle_t *handle,
++				      const sepol_cond_rule_iter_t *iter,
++				      sepol_xperm_iter_t **xperm_iter)
++{
++	if (!xperm_iter)
++		return STATUS_ERR;
++	if (!iter) {
++		*xperm_iter = NULL;
++		return STATUS_ERR;
++	}
++
++	if (!iter->last_datum || !iter->last_datum->xperms) {
++		ERR(handle, "no xperms data on current conditional rule entry");
++		*xperm_iter = NULL;
++		return STATUS_ERR;
++	}
++
++	return sepol_xperm_iter_create_from_datum(
++		handle, iter->last_datum->xperms, xperm_iter);
++}
 -- 
 2.56.1
 
