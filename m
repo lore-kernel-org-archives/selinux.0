@@ -1,83 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797365403;
-	b=NUZkWnjErjKm/jWAnzQF0BNsP3snedQ42fYKhHbKt4QWzLqJ9aGkq0tFXL0vHhaSH6NB
-	 kseKL5yMJeyen8extWCCgAjzJHOXJvqKGLJJV6i8M5FWLNWq6pmUwVXRCD9mxw6owXBsv
-	 gXvTLrC3qfBbvVM8F+JB1yCw81+Iqx72mW6ZjLghz5EszFnCgxBeFYqRLx6OCFpc+2FWd
-	 2F40vE0OptKt3eqEWftpdXGCTx29+tiRvmAayRi++WfouC21sVcRQZDBTX97O7zUXpqkx
-	 XDBbaERr7ONakQ623zvUGsuNwewR5woumDs63h3YYjg34WtXp+ddZbUKrgneZmyZHOg==
+	b=Qe1OVK2PpBEa6qyOJ4i1cEjotgvm86vWTIrtiXUY49uPRgQiJMqUc+kO1eh66mMa741a
+	 EPjHggoC4Xo3tAll+PN1n5NEzB6g5dHbQGcMiFHML4gbT3qhG2F3hb3pFjE82qU8No+YK
+	 B7o6bdRyZpwTbR5oOnmbwcCoLsLS6ghaEsqapCPQEs6e1Y8HbnEZ3HU8osgrJp3Vb0zC9
+	 +FurGmzU4ZglZWGk9yNwfqTOyD1l1Zk6d3tZesjlQwv1QqR8aG5XmlJqZpAM8++src5FD
+	 auLAwOVptGRxl4V1bkN3blcstK6hvsDITS0BxFEyAULOMBRKrSHc0BVKQO4+8cS98oA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797365403;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=3lkorxV3iTMrtA34vMBQr1n0Ue/rf5R9t94+R7F/D2c=;
-	b=2FDfidFEeqrj2hIacKwAPCPeakmYlYe2fcLjeYhfFly07Gxj61EksmHSgyDhJD9sVyxF
-	 iL63/KV7LySnX96N/a7/A5oxwO3if+ys8ypbgGupn3F99j1m38ZfDL53yxUZ8t/DPrjP+
-	 yEuXp4/LL9G5wkt1nKuFxWQ1NOuyvHy0hGGMxqTKTRF+sTGTYthrTjOW9QQ/ggoaBG2ze
-	 Ye7kKZVNlGEaPDXSt3HjhhhA25hyDD6IJ50gjRFr7ifo6T43aWFg724fjC2LeRzU5U40v
-	 btm87qQ1zM20DwSPWy4EfFPvKHaeXx1yFLX5deoPnJ5l0Rzdh7XrdUZvHZMlNgc4ivg==
+	bh=lcnKVYJYjLSoOTeC0VkiD60UwKdoyHgaIixVDJ/+I90=;
+	b=w86W6lXTyO2mmspv2taaDQa8UNvjHQNMT8LJCaeDMqBA/Du2YQr+8/0D1ZB/victxbzq
+	 FL4mwst1+iUj/9fXXMos8Hgoo86viD41cF2BzjTYn+5saXYLhDZbCHY1vjUeuThiDzAF/
+	 rFVe4I/4IlMvn9WnriaLbKF1SyEpKDQMm4mOoCSmLVP/KB740MBPb/iqjhuClndMMmkxF
+	 ndCHs38zk/JVCCYkoUF18QCkOozcm+nZjtFwAnJZPlajyY796TkJkF0QynB9WcY0su+cM
+	 LuKTAg43+UpqvX6e1rfLdDO/CNvVjqG7QmjmntXh7c/itB6m8BeJRV9kOb8ZL9FIwPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rKhR56e6;
-	arc=none smtp.remote-ip=209.85.219.48
-Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com [209.85.219.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BDjCIFIa;
+	arc=none smtp.remote-ip=209.85.160.171
+Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91521606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED6CD606A31F
 	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 20:10:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91521606A321
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED6CD606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rKhR56e6
-Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-921365696d9so9368166d6.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BDjCIFIa
+Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-5364d86f7f0so12719011cf.1
         for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 12:10:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797365401; x=1797970201; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797365402; x=1797970202; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3lkorxV3iTMrtA34vMBQr1n0Ue/rf5R9t94+R7F/D2c=;
-        b=rKhR56e6YXKtSVjLcPkB1DuP+09fl547cd+Ou7Ds4ssPfyNXXDHEu3kHi25r4kkLQQ
-         eWtJ6Tu68DunTeG0az1zXgJ9ppmSpQk5IOEq0MMcYHyPYK9vv20V9d5vSIxaLZE5/7sb
-         Yghu6LVLTadNVTEaLugO9NZzQBcDm9LZwHbkMmWO7eEFCoo/Gpiq2lcI2p9U/z6D9oAD
-         PscxMFgRh8CISZqHFYNFndTHnCgJs0a3ZUxiC1mLbzc5zRHI7NbGffMnAJkX3gfqvc97
-         afJnktKxaG0igavxwPQcjq8PIJVqVXFdpb3zd7lwThFgirnayqQIGcmVA/4wPO2U3hX+
-         HXIw==
+        bh=lcnKVYJYjLSoOTeC0VkiD60UwKdoyHgaIixVDJ/+I90=;
+        b=BDjCIFIaDKtBNBhB9Qz3HAiH36//ZgnmxNMIEH/8jqtxQdKfp4yTVgkRfwLUH1t+UH
+         ysQQzWonzwL9T8nvOe6p3eGJZV6gRkV8517N2BoHw+qgraUTjxxsKuwm6IqR8ML60vXu
+         OcB7/gjDPLTA0NWgvYhuaAMSrPff9Uld72gsyph1/LQnmI99Pyv+KrZga+or3LaGQEAB
+         +1gYvvVT8zwjvc6Ac651Ojwf72wBd1KE+vg0zpa1pNcnL7bj8haxHIFdv/IlV04rezPT
+         A0sjOPp/x6ey7hZ5AC4xCSf6U2+0N1vwCGQmY9ifbMp9euZrpZT+HZwPQYVUrWiY7sIQ
+         9VAA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797365401; x=1797970201;
+        d=1e100.net; s=20260707; t=1797365402; x=1797970202;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3lkorxV3iTMrtA34vMBQr1n0Ue/rf5R9t94+R7F/D2c=;
-        b=Rn9QBu5FqIQAbw+j0U3IMAqxY7AE0UCxY4xQgehMoWZ8U3KtJyCCzYlixmZbE3A5dp
-         PBgdgmLeIagZPwni+Sl7KXfP/CEsYaKYx3JrSw7ek7d95QI7PY64BEd0siKyDcjnefXY
-         jK44YSm1qnsSTJWM4yvDCEx7GnkUIJIOch+5Ihts65hK0pHUjcpMt8ul8guUo8WG6hxW
-         dFoqkdU1TBE4/zRJ9xGmIsjPkLy5CusemGkld8PSPZ5of41U7oPFTXnk9RRXcdqU7YxQ
-         uFprjcLqxz1DSON1iV28c3/tE788LgaZCSlg5DC8bZ5FNFOPSxMmr/zHUvSXc11YxaK3
-         lmGw==
-X-Gm-Message-State: AB4q+uGxxXT18B7p6cV+w6bL3F0x2UbDqMVoRWXxwft8yHzgbniXkG2o
-	nUxq7p72+aEqfekd3m+YeDSDGuiArqr8K12aAQLeOoPEA3Txgwv7gednkMkdKfVK
-X-Gm-Gg: AZFdTZfNo24M493znsaLmB34TsDkOJ0W5ZJ+RNY06MdmbnIPQ4evrGuQoNKB+z3CubU
-	E9W0xg7ESUL2VDLGZQf0byLFlCo4H7aLkMGZWq8IYD4SWOKQ9yfEEUnALrjakRglHQTneEp+zQ0
-	j0IbxwXUx/wm4kvNS95cAff4woXOznJeV1QgcIgWPdQ6E85bxtrsTlM+xgzMhxAHmRHe9kQdMGH
-	jWmFjaY4xdiTCeX0nWVpGvoCiDyoc+J1nWcr6sZIlbL8fsnNlG3t9kxndBe60+aVwlTD7bKPfB4
-	83jyZ9s28M8mAMY+5ZrYRsfcrA1Y3eFDw9+e6u8+bzrNbyBQcOgfc481YKWy+RTyyXE/UbFGYrd
-	BjwUlY8BKnxtTMm7SEvE2fFWYMzWCxFokpC+9XXDEzJDjISjN6HN9RFN2LuVnUU+UawT0rflKwe
-	BJBQ+RTJcaVgUra0BmmdQLZpBk7up4YXuZHIEbV32qrXIphTsaiCZtxgJSqq9l05Dn/6wm9oZ5K
-	vBo2U+xZQ+cTcRNQHiOKhk4rK97qJftwPOhz+4dn+I3qqW7PwZ/CZBQsrGgrmhQBy3dbt+0NKVl
-	g6O+r28NaBzNwxEmixoFwRAtKb2WGx2SorwqdH8lBbCJHbFAD6FiCKSTgSBOABw1GZmiSZm6XqH
-	Y2lq7ZThPbvOVtdAjAh3T9l0ZhVPcJZlpHWvqL8t0+AfdZKdcuUrHbAq7qkqI323X0k/4K9o9d4
-	hMz4ZYavZuWdXJPXWsYrSLkNg+dKqJbVDl4T84DMci0MTNtf31PisBTYZhzP9FCd9Ze2T76GzJ1
-	PRcGa5ys85Fg7+O0g==
-X-Received: by 2002:a05:620a:3c8d:b0:94c:b1d0:3be9 with SMTP id af79cd13be357-94d461e3698mr39850185a.32.1797365401289;
+        bh=lcnKVYJYjLSoOTeC0VkiD60UwKdoyHgaIixVDJ/+I90=;
+        b=I8tJIH09ocA0Jlzh9BmnkG/g0s6xzH9F9r5a5riLIw9P7QXa6bspIZTMHoPn8QQOpe
+         LGXJhPwVmCykt+YGAYIFxt1w93MOnOZ52SQmICJ80Mhu45z1UhlHT1gut+CtvTiZgrmg
+         p4HhiLyQtx5uR9g+uk5KgfLHZv8ZEfgI24vdlSKOt/V5HEJLCPGdNdZ7ezPJvxdkvH0A
+         hEo0XDsXKKGLRF7K16JhyeJr0Qu+zOYmel0M7fXR0C8wOr5mlEZRGyIJKUfycBQsAz0n
+         zybYyuRqiahHOH7Rbc9G8pw+0ORx3Dyt32HQLtvjgjk5xMcqJz1BajZV6jOCOaoCWv46
+         vFjA==
+X-Gm-Message-State: AB4q+uE8RzwqcJ6+HR0dKsP1gkxHTTSt9PyKmPPN3LQ8e2vz1P2GCoVX
+	iOr1kB36dpqKI0E1Vfxds8AjLRiLSZW9hU2v4QHCs5YjYY+1pXYx/ON2xZEGuHgM
+X-Gm-Gg: AZFdTZcNLaDj3d5kYke7cHY4cGXLWnmzM/x8u+TP+5bQntObqqa6qIHJQc3/MGyLKeX
+	wP4gREjBGOx4ibEL8zNjOzMlCrz0K1ZP7e5FtxTJeFAmfZTqJ8zbNNd4NjTN4V5VEmkKq4u4YFP
+	XCAp0700h12lbV3plCYUFHh+C0TIGc9RFOdFR5q1dim2AjrVklyCqoIph0HQ6oyajITUS6ZCpri
+	xl9YF8Ga9UXbI0r56OnLz89CEyElcQVOJeNeYj5MUhnQuRCUOwVHTLwXz7qzW045ZwpkEMhCSwa
+	v42pC1KDwd2SSriIrdWgvT2aQardNRsMq6WHR0Rlo7Mh83rFHzmr/MGi/lwpTAwDiCAsSr9og9Z
+	Cnq2NiDUBY9aAkZbOMU0eoVSNNVNmg8pq1nPFOZEmOPyUguy8Fmz381CXCL0/R1cq+EWQtZpE9A
+	d6Tn62l2qHjL5Wm2zZsUZbEDxXhz7LFdVuV01F2IQHHmTPWFTQ8kov2KAQpnxKwjYfX+ioAEfSl
+	A83ZCHwLjrrdQDJw/Pi5eQ00laeNfu8zRL58QvwCz3ZA7GACTsgzofvP2NrSkIyBmiF4yBsnx1G
+	frmB6HkS3bsSpflaFZ/TrF2Aooogg/NEWlVtNlG84Ofa4AVzmxViq+OpC56ypyuNZo0vBS8mMHm
+	ABJ1KrjyHgZ2FAvaixvoGCF3JKUxXKfTdNgdzGZx1/MMAuWzLUKH6Uupo1f95TLJroqFbMlzKiu
+	lKaAJX1HbKJi/y4hGkai1HBW0GfPYIKBzpugv4uz9ms1lECvkuUCBkPc46UTgYychQbZ/A
+X-Received: by 2002:a05:620a:2908:b0:93e:c12c:f148 with SMTP id af79cd13be357-94d47cfbaf9mr51850185a.82.1797365401882;
         Tue, 15 Dec 2026 12:10:01 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3f26c51csm23112685a.36.2026.12.15.12.10.00
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3f26c51csm23112685a.36.2026.12.15.12.10.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Tue, 15 Dec 2026 12:10:01 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
@@ -88,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH v3 12/42] policycoreutils: fixfiles: honor fixfiles_exclude_dirs with -M
-Date: Tue, 15 Dec 2026 15:09:07 -0500
-Message-ID: <20261215200938.397364-12-stephen.smalley.work@gmail.com>
+Subject: [PATCH v3 13/42] policycoreutils: fixfiles: keep onboot options when SELinux is disabled
+Date: Tue, 15 Dec 2026 15:09:08 -0500
+Message-ID: <20261215200938.397364-13-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215200938.397364-1-stephen.smalley.work@gmail.com>
 References: <20261215200938.397364-1-stephen.smalley.work@gmail.com>
@@ -105,264 +104,130 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-fixfiles -M relabels each file system through a bind mount below
-/run/fixfiles.XXXXXXXXXX, but fix_labels_on_mountpoint() hands the
-excluded directories to setfiles unchanged. setfiles compares -e with the
-paths it walks, and -r only strips the alternate root for the
-file_contexts lookup, so "-e /srv/data/payroll" never matches
-/run/fixfiles.XXXXXXXXXX/srv/data/payroll. A directory listed in
-fixfiles_exclude_dirs is therefore reset to its file_contexts default
-by "fixfiles -M relabel", right after fixfiles printed "skipping the
-directory" for it. Only excluded mount points, and mounts below an
-excluded directory, were left alone, because filesystems_to_relabel()
-drops them from the list (since commit 0231ba75e83c).
+"fixfiles onboot" writes the requested options to /.autorelabel. Then,
+when SELinux is disabled, it overwrites the file with just "-F" to
+force a full relabel. That was correct while -F and -N were the only
+options recorded, but -M, -T and -I/-D have been recorded since they
+were added, and all of them are lost. -I/-D were added in 3.12-rc1. The
+command still prints "System will relabel on next boot" and exits 0.
 
-Pass the excluded directories to setfiles as they appear below the
-temporary root. Directories that are not on the file system being
-relabeled do not exist there and are left out, so that setfiles does
-not complain that it cannot stat them. An excluded "/" is left out as
-well: without -M it only keeps setfiles off the root mount, which
-filesystems_to_relabel() already omits, whereas below the temporary
-root it would exclude every file system.
+Decide the forced options before the file is written instead: set
+FORCEFLAG to -F and clear BOOTTIME, as the overwrite did, and let the
+unchanged lines record everything else. Turn -D into -I. setfiles -D
+skips directories whose security.sehash digest still matches, which
+would leave files created while SELinux was off unlabeled; -I still
+refreshes the digests. With SELinux enabled the output is unchanged.
 
-Hand the names to the helper, which runs in a shell of its own, as
-separate arguments and build the -e options as an array, so that names
-with blanks or globbing characters stay as they are.
+Add policycoreutils/tests/test_fixfiles_onboot.sh (8 cases, run from the
+policycoreutils test target). It runs a copy of fixfiles with stubbed
+commands and fails without this fix.
 
-Add a regression test that runs fix_labels_on_mountpoint() the way
-restore() does, on a scratch directory and with the setfiles of the
-build, and checks what setfiles -n reports. It needs root and a private
-mount namespace and is skipped otherwise; it passes under
-"unshare -rm" and fails without this fix. Extend test_fixfiles_exclude.sh
-to check, without root, what restore() passes on with -M.
-
-Fixes: ba2d6c10635a ("fixfiles: correctly restore context of mountpoints")
-Reference: ANT-2026-X936GZSD
+Fixes: 8871fd603a9b ("policycoreutils/fixfiles: Use parallel relabeling")
+Fixes: 4b02a738f4b8 ("policycoreutils/scripts/fixfiles: pass -I/-D through to setfiles/restorecon")
+Reference: ANT-2026-WG567Q7P
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- policycoreutils/Makefile                      |  5 +-
- policycoreutils/scripts/fixfiles              | 23 ++++-
- .../tests/test_fixfiles_bind_mount_exclude.sh | 91 +++++++++++++++++++
- .../tests/test_fixfiles_exclude.sh            | 23 ++++-
- 4 files changed, 135 insertions(+), 7 deletions(-)
- create mode 100755 policycoreutils/tests/test_fixfiles_bind_mount_exclude.sh
+ policycoreutils/Makefile                      |  1 +
+ policycoreutils/scripts/fixfiles              |  9 +++-
+ policycoreutils/tests/test_fixfiles_onboot.sh | 54 +++++++++++++++++++
+ 3 files changed, 62 insertions(+), 2 deletions(-)
+ create mode 100644 policycoreutils/tests/test_fixfiles_onboot.sh
 
 diff --git a/policycoreutils/Makefile b/policycoreutils/Makefile
-index 1618c50de386..d86bd34707f5 100644
+index d86bd34707f5..5d8a83ac6c30 100644
 --- a/policycoreutils/Makefile
 +++ b/policycoreutils/Makefile
-@@ -11,7 +11,10 @@ all install relabel clean:
- 		(cd $$subdir && $(MAKE) $@) || exit 1; \
- 	done
- 
-+TEST_LD_LIBRARY_PATH = $(CURDIR)/../libselinux/src:$(CURDIR)/../libsepol/src$${LD_LIBRARY_PATH:+:$$LD_LIBRARY_PATH}
-+
- test:
- 	bash ./tests/test_fixfiles_exclude.sh
+@@ -18,3 +18,4 @@ test:
  	(cd setfiles && $(MAKE) setfiles)
--	LD_LIBRARY_PATH="$(CURDIR)/../libselinux/src:$(CURDIR)/../libsepol/src$${LD_LIBRARY_PATH:+:$$LD_LIBRARY_PATH}" sh ./tests/test_setfiles_alt_root.sh
-+	LD_LIBRARY_PATH="$(TEST_LD_LIBRARY_PATH)" sh ./tests/test_setfiles_alt_root.sh
-+	LD_LIBRARY_PATH="$(TEST_LD_LIBRARY_PATH)" bash ./tests/test_fixfiles_bind_mount_exclude.sh
+ 	LD_LIBRARY_PATH="$(TEST_LD_LIBRARY_PATH)" sh ./tests/test_setfiles_alt_root.sh
+ 	LD_LIBRARY_PATH="$(TEST_LD_LIBRARY_PATH)" bash ./tests/test_fixfiles_bind_mount_exclude.sh
++	sh ./tests/test_fixfiles_onboot.sh
 diff --git a/policycoreutils/scripts/fixfiles b/policycoreutils/scripts/fixfiles
-index a8a9bfba2652..aa39f48a2cb4 100755
+index aa39f48a2cb4..3fb6e39c0876 100755
 --- a/policycoreutils/scripts/fixfiles
 +++ b/policycoreutils/scripts/fixfiles
-@@ -306,12 +306,27 @@ umount_TMP_MOUNT() {
- 	exit 130
- }
- 
--# The arguments are passed on to setfiles.
-+#
-+# Usage: fix_labels_on_mountpoint [excluded directory...] -- [setfiles option...]
-+#
- fix_labels_on_mountpoint() {
-+	local -a excludes=()
- 	test -z ${TMP_MOUNT+x} && echo "Unable to find temporary directory!" && exit 1
- 	mkdir -p "${TMP_MOUNT}${m}" || exit 1
- 	mount --bind "${m}" "${TMP_MOUNT}${m}" || exit 1
--	${SETFILES} ${VERBOSE} ${FORCEFLAG} ${DIGESTFLAG} ${THREADS} "$@" -q ${FC} -r "${TMP_MOUNT}" "${TMP_MOUNT}${m}"
-+	# setfiles compares -e with the paths it walks, which are below
-+	# ${TMP_MOUNT} here, so exclude the directories as seen through the
-+	# bind mount.  Those on other file systems do not exist there, and an
-+	# excluded / only covers the root mount, which filesystems_to_relabel
-+	# has already dropped.
-+	while [ "$1" != -- ]; do
-+		if [ "$1" != / ] && [ -d "${TMP_MOUNT}$1" ]; then
-+			excludes+=(-e "${TMP_MOUNT}$1")
-+		fi
-+		shift
-+	done
-+	shift
-+	${SETFILES} ${VERBOSE} "${excludes[@]}" ${FORCEFLAG} ${DIGESTFLAG} ${THREADS} "$@" -q ${FC} -r "${TMP_MOUNT}" "${TMP_MOUNT}${m}"
- 	umount "${TMP_MOUNT}${m}" || exit 1
- 	rm -rf "${TMP_MOUNT}" || echo "Error cleaning up."
- }
-@@ -372,10 +387,10 @@ case "$RESTORE_MODE" in
- 	            TMP_MOUNT="$(mktemp -p /run -d fixfiles.XXXXXXXXXX)"
- 	            export SETFILES VERBOSE FORCEFLAG DIGESTFLAG THREADS FC TMP_MOUNT m
- 	            if type unshare &> /dev/null; then
--	                unshare -m bash -c 'fix_labels_on_mountpoint "$@"' bash "${EXCLUDE_ARGS[@]}" "$@" || exit $?
-+	                unshare -m bash -c 'fix_labels_on_mountpoint "$@"' bash "${EXCLUDE_PATHS[@]}" -- "$@" || exit $?
- 	            else
- 	                trap umount_TMP_MOUNT EXIT
--	                fix_labels_on_mountpoint "${EXCLUDE_ARGS[@]}" "$@"
-+	                fix_labels_on_mountpoint "${EXCLUDE_PATHS[@]}" -- "$@"
- 	                trap EXIT
- 	            fi
- 	        done;
-diff --git a/policycoreutils/tests/test_fixfiles_bind_mount_exclude.sh b/policycoreutils/tests/test_fixfiles_bind_mount_exclude.sh
-new file mode 100755
-index 000000000000..69d242b23ee5
+@@ -452,14 +452,19 @@ case "$1" in
+ 	    usage
+ 	    exit 1
+ 	fi
++	# Force full relabel if SELinux is not enabled: no time limit, and
++	# no skipping of directories whose digest still matches
++	if ! selinuxenabled; then
++	    FORCEFLAG="-F"
++	    BOOTTIME=""
++	    [ -z "$DIGESTFLAG" ] || DIGESTFLAG="-I"
++	fi
+ 	> /.autorelabel || exit $?
+ 	[ -z "$FORCEFLAG" ] || echo -n "$FORCEFLAG " >> /.autorelabel
+ 	[ -z "$DIGESTFLAG" ] || echo -n "$DIGESTFLAG " >> /.autorelabel
+ 	[ -z "$BOOTTIME" ] || echo -n "-N $BOOTTIME " >> /.autorelabel
+ 	[ -z "$BIND_MOUNT_FILESYSTEMS" ] || echo -n "-M " >> /.autorelabel
+ 	[ -z "$THREADS" ] || echo -n "$THREADS " >> /.autorelabel
+-	# Force full relabel if SELinux is not enabled
+-	selinuxenabled || echo -F > /.autorelabel
+ 	echo "System will relabel on next boot"
+ 	;;
+     *)
+diff --git a/policycoreutils/tests/test_fixfiles_onboot.sh b/policycoreutils/tests/test_fixfiles_onboot.sh
+new file mode 100644
+index 000000000000..059d35ef2d18
 --- /dev/null
-+++ b/policycoreutils/tests/test_fixfiles_bind_mount_exclude.sh
-@@ -0,0 +1,91 @@
-+#!/bin/bash
-+#
-+# fixfiles -M relabels every file system through a bind mount below a
-+# temporary directory.  Check that a directory from fixfiles_exclude_dirs
-+# is skipped there as it is without -M, and that its siblings are not.
-+#
-+# fixfiles has the locations of its configuration and of setfiles built in
-+# and relabels all mounted file systems, so this runs only its
-+# fix_labels_on_mountpoint(), the way restore() does, on a scratch tree and
-+# with the setfiles of this build.  setfiles is given -n and changes no
-+# label.  The bind mount needs root; the test is skipped otherwise.
-+#
++++ b/policycoreutils/tests/test_fixfiles_onboot.sh
+@@ -0,0 +1,54 @@
++#!/bin/sh
++# "fixfiles onboot" forces a full relabel when SELinux is disabled. Check
++# that the other options recorded for the boot-time relabel survive that.
++set -eu
 +
-+set -u
++FIXFILES=${FIXFILES:-./scripts/fixfiles}
++tmp=$(mktemp -d)
++trap 'rm -rf "$tmp"' EXIT HUP INT TERM
 +
-+BASEDIR=$(dirname -- "$0")
-+FIXFILES=${FIXFILES:-${BASEDIR}/../scripts/fixfiles}
-+SETFILES=${SETFILES:-${BASEDIR}/../setfiles/setfiles}
-+
-+if [ "$(id -u)" != 0 ] || ! unshare -m true 2>/dev/null; then
-+	echo "SKIP: fixfiles -M needs root and a private mount namespace"
-+	exit 0
++# Run a copy that writes to a scratch file instead of /.autorelabel, with a
++# selinuxenabled that reports the state under test.
++AUTORELABEL="$tmp/autorelabel"
++export AUTORELABEL
++sed 's|/\.autorelabel|"$AUTORELABEL"|g' "$FIXFILES" > "$tmp/fixfiles"
++if grep -F -q '/.autorelabel' "$tmp/fixfiles" ||
++   ! grep -F -q '"$AUTORELABEL"' "$tmp/fixfiles"; then
++    echo 'cannot redirect /.autorelabel' >&2
++    exit 1
 +fi
++mkdir "$tmp/enabled" "$tmp/disabled"
++printf '#!/bin/sh\nexit 0\n' > "$tmp/enabled/selinuxenabled"
++printf '#!/bin/sh\nexit 1\n' > "$tmp/disabled/selinuxenabled"
++chmod +x "$tmp/enabled/selinuxenabled" "$tmp/disabled/selinuxenabled"
 +
-+tmp=$(mktemp -d "${TMPDIR:-/tmp}/fixfiles-bind-mount-exclude.XXXXXX") || exit 1
-+trap 'rm -rf "$tmp"' EXIT
-+
-+fail() {
-+	echo "FAIL: $*" >&2
-+	exit 1
++count=0
++# check STATE EXPECTED [OPTION...]
++check() {
++    state=$1
++    expected=$2
++    shift 2
++    rm -f "$AUTORELABEL"
++    PATH="$tmp/$state:$PATH" bash "$tmp/fixfiles" "$@" onboot > /dev/null
++    # The file is word-split when it is passed back to fixfiles at boot.
++    recorded=$(tr -s ' \n' '  ' < "$AUTORELABEL" | sed 's/ $//')
++    if [ "$recorded" != "$expected" ]; then
++        echo "SELinux $state: fixfiles $* onboot recorded '$recorded'," \
++            "expected '$expected'" >&2
++        exit 1
++    fi
++    count=$((count + 1))
 +}
 +
-+# One file system to relabel, with one excluded directory in it and one
-+# excluded directory outside of it.
-+mkdir -p "$tmp/fs/excluded/sub" "$tmp/fs/included" "$tmp/elsewhere" "$tmp/root"
-+# Names that a shell would split, or replace by the name of a sibling.
-+mkdir -p "$tmp/fs/private[1]/keep" "$tmp/fs/private1/peer" \
-+	"$tmp/fs/with space/keep" "$tmp/fs/with/peer"
++check enabled ''
++check enabled '-I' -I
++check enabled '-F -D -M -T 4' -F -D -M -T 4
 +
-+# With SELinux enabled setfiles validates the context against the policy:
-+# take one that is in use.  It only has to differ from the scratch tree's.
-+context=$(ls -dZ /etc 2>/dev/null | awk '{print $1}')
-+case "$context" in
-+*:*:*) ;;
-+*) context=system_u:object_r:etc_t:s0 ;;
-+esac
-+printf '/.*\t%s\n' "$context" > "$tmp/file_contexts"
++check disabled '-F'
++check disabled '-F -M' -F -M
++check disabled '-F -I -M -T 4' -I -M -T 4
++# A time limit or a matching directory digest must not cut the relabel short.
++check disabled '-F' -B
++check disabled '-F -I -M' -D -M
 +
-+# A file system without labels gives setfiles nothing to report.
-+probe=$("$SETFILES" -n -F -v "$tmp/file_contexts" "$tmp/fs" 2>&1)
-+if ! echo "$probe" | grep -F "Would relabel $tmp/fs/included " > /dev/null; then
-+	echo "$probe"
-+	echo "SKIP: setfiles -n does not report the test label on this host"
-+	exit 0
-+fi
-+
-+eval "$(sed -n '/^fix_labels_on_mountpoint() {$/,/^}$/p' "$FIXFILES")"
-+type fix_labels_on_mountpoint > /dev/null 2>&1 ||
-+	fail "fix_labels_on_mountpoint not found in $FIXFILES"
-+export -f fix_labels_on_mountpoint
-+
-+# What restore() exports.
-+VERBOSE=-v
-+FORCEFLAG=-F
-+DIGESTFLAG=
-+THREADS=
-+FC="$tmp/file_contexts"
-+TMP_MOUNT="$tmp/root"
-+m="$tmp/fs"
-+export SETFILES VERBOSE FORCEFLAG DIGESTFLAG THREADS FC TMP_MOUNT m
-+
-+out=$(unshare -m bash -c 'fix_labels_on_mountpoint "$@"' bash \
-+	/ "$tmp/elsewhere" "$tmp/fs/excluded" "$tmp/fs/private[1]" \
-+	"$tmp/fs/with space" -- -n 2>&1) ||
-+	fail "fix_labels_on_mountpoint failed: $out"
-+echo "$out"
-+
-+echo "$out" | grep -F "Would relabel ${TMP_MOUNT}${m}/included " > /dev/null ||
-+	fail "the file system was not examined"
-+echo "$out" | grep -F "${m}/excluded" > /dev/null &&
-+	fail "the excluded directory was examined"
-+for name in private1/peer with/peer; do
-+	echo "$out" | grep -F "Would relabel ${TMP_MOUNT}${m}/$name " > /dev/null ||
-+		fail "$name, which is not excluded, was not examined"
-+done
-+echo "$out" | grep -F "/keep" > /dev/null &&
-+	fail "an excluded directory was examined: its name was not taken literally"
-+echo "$out" | grep -F "exclude path" > /dev/null &&
-+	fail "an exclude from another file system was passed to setfiles"
-+
-+echo "PASS: fixfiles -M skips the excluded directories"
-diff --git a/policycoreutils/tests/test_fixfiles_exclude.sh b/policycoreutils/tests/test_fixfiles_exclude.sh
-index e12f1d3e9be3..e3950a7af958 100755
---- a/policycoreutils/tests/test_fixfiles_exclude.sh
-+++ b/policycoreutils/tests/test_fixfiles_exclude.sh
-@@ -18,7 +18,7 @@ fail() {
- 	exit 1
- }
- 
--mkdir -p "$tmp/conf/targeted/contexts/files" "$tmp/bin" "$tmp/fs" \
-+mkdir -p "$tmp/conf/targeted/contexts/files" "$tmp/bin" "$tmp/run" "$tmp/fs" \
- 	"$tmp/fs/private[1]" "$tmp/fs/private1" "$tmp/fs/with space" \
- 	"$tmp/fs/my-e dir" "$tmp/fs/dots/sub" "$tmp/fs/slashes"
- echo '/.* system_u:object_r:default_t:s0' > \
-@@ -43,8 +43,9 @@ sed -e "s|^SELINUX_CONFDIRS=.*|SELINUX_CONFDIRS='$tmp/conf'|" \
- 	-e 's|^FILESYSTEMSRW=.*|FILESYSTEMSRW=$MOUNTS|' \
- 	-e 's|^FILESYSTEMSRO=.*|FILESYSTEMSRO=|' \
- 	-e 's|/usr/sbin/genhomedircon|/nonexistent|g' \
-+	-e "s|mktemp -p /run|mktemp -p '$tmp/run'|" \
- 	"$FIXFILES" > "$tmp/fixfiles"
--[ "$(grep -c -F "$tmp" "$tmp/fixfiles")" = 3 ] &&
-+[ "$(grep -c -F "$tmp" "$tmp/fixfiles")" = 4 ] &&
- 	grep -q -F 'FILESYSTEMSRW=$MOUNTS' "$tmp/fixfiles" &&
- 	! grep -q genhomedircon "$tmp/fixfiles" ||
- 	fail "cannot redirect $FIXFILES"
-@@ -95,6 +96,21 @@ for name in "private[1]" "with space" "my-e dir" dots/sub slashes; do
- 		fail "$name is not reported: $out"
- done
- 
-+# With -M setfiles walks a bind mount of the file system below a temporary
-+# directory.  The stand-in for mount copies the directories there.
-+printf '#!/bin/bash\n[ "$1" = -m ] && shift && exec "$@"\n' > "$tmp/bin/unshare"
-+printf '#!/bin/bash\ncp -r "$2/." "$3"\n' > "$tmp/bin/mount"
-+printf '#!/bin/bash\n' > "$tmp/bin/umount"
-+chmod +x "$tmp/bin/"*
-+# An excluded directory on another file system is not there.
-+mkdir "$tmp/other"
-+echo "$tmp/other" >> "$tmp/conf/fixfiles_exclude_dirs"
-+run -M check
-+args=$(sed "s|$tmp/run/fixfiles\.[^]/]*||g" <<< "$args")
-+[[ $args == "[-v]$excludes[-n][-q]["*"/file_contexts][-r][][$tmp/fs]" ]] ||
-+	fail "fixfiles -M check: expected $excludes, got $args"
-+count=$((count + 1))
-+
- # Only the mounts that are excluded, or below an excluded directory, go.
- MOUNTS="$tmp/fs/private1 $tmp/fs/slashes $tmp/fs/dots $tmp/fs/dots/sub/mount"
- run check
-@@ -108,6 +124,9 @@ for name in / // /. /./; do
- 	run check
- 	[[ $args == *"[-e][/]"*"file_contexts][$tmp/fs]" ]] ||
- 		fail "wrong mounts are relabeled with $name excluded: $args"
-+	run -M check
-+	[[ $args != *"[-e]"* ]] ||
-+		fail "-M with $name excluded skips a file system: $args"
- done
- 
- echo "PASS: fixfiles excludes directories literally in $count modes"
++printf 'PASS %s fixfiles onboot cases\n' "$count"
 -- 
 2.56.1
 
