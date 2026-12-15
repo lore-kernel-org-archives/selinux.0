@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797365415;
-	b=LVNwnMaJpmPubDVCS+lLUhUG9p2ts21vhsKqCf5U1IcYkK212Q1DYav1XgL+Pgf9sctM
-	 8SlBCQxQnhxYLvQcQKA3U2dt9rE4uBQd1euCpoEOXupXtvFHUFNbU0+MF3Y5f16Xi4UqZ
-	 oneI5p7BthytLPazym6xmtehzetApwnPDts3Z3jsZUXqrzQLliiqMUahVk7v3fgZhXnP1
-	 BYSn+Td2HTc/jXoLw8uwRyzLEjRejlAFq7qTorAsHRGfrLTGrJwnhJpb5oIVu53VyKluU
-	 Pj1Y5Ga0PPaenM7waxwKWPO+ViTxzNSJ9WoqXaVuA6sNAAlU71XK/3nC0qI7/GgkaAg==
+	t=1797365416;
+	b=Hg6Zr2jdh9gyKPSyQ1rY4YrU4PdOy2wfFgetCOP4nr0eiN6p1rZnHazi+B0gJzAKw3I7
+	 ErX85PGLUQwWQr+KqMSLBc7/mrp2breN4oUvvOmtliAfmxBjA2GpdT7D+aRSZrEy56hns
+	 qEnYO/zogxYiuAuNtc8iol2TdG49AZAxCGzwEahtEAKVNI3HUpiAry9wWYA/qy7vVzgkU
+	 FptuAMVmR14mD326mmRNZbJ/GE9yX2FE1JJ3oD4qHGLPub9ZVXlD6+1OwgFQT0Gz7HWjq
+	 XWSMpkS4505sB2oMCWtSkcfCeSt6GvWG51t0ZKfc6gqjS0V4sc+eMdJcvhDUbiJvLoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797365415;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797365416;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=NCBBvHrcHwuMBbdy/XX3cYc7puDtUwBw0FZ3eA/DNVE=;
-	b=egyhFTzmK94vJoBJo/vMQsedogtqdhWMvjxrIZqx7v7A6tpF+3egcf5ANEuKqvixJp5D
-	 0ULu1cMLQoPGafN8mlQnB341eP7AV10VXqhtE9xNRp0fKTf3w6P8n1THu/nqCZZiC/R7n
-	 JoBwL2/cDFDWxl9IwUn8s9W81tSyjAlSlgxZZneNqZJBQCBi64+00ishaXQETCjI1uXTD
-	 B6TAGs/BkaspsiIHc1zrAwUcnHaFBQdGnE8tSxpGM+ERX1v2AdwWL3v2u5TGTuexeZtiO
-	 sE5dGTU7QjPmGJCIqoyCGzhf2XoQ5CghgHFS20gzvRJACmEWAJEIAZcAi6apI3A8+tg==
+	bh=xLSBL5Q8LmxCr0deCYkQQApsh2Fh6Jr69VTEoDazaKk=;
+	b=KRbzOaGXjTKVe4vy/w9ilpnZgLvt0cf2QaFGvnLDGaEnKnPC5xF7bR/khdWB+c6b5huy
+	 IB12uaHzzXFDNDUiOtzqKOjXSYNmi2d7pCScrPzMX3N+v71ZNcufIjiGBnOosPW3hUSjk
+	 rzQlyrfs+6V6nH06PBZ29BLYvksvpVmBgNfiEsDT8FR3TJ6clDyZYz1Zn4zEinwd4elR4
+	 XcfwRnwu4APc5sLqrbzw+VEbD2JKTS/JWqevbLFwVwjj0pGIWX/OKzO0XSrac/HUmqt2e
+	 j1SBL7CYTtkiB9gMgD/WZOzVJCEvH+mPL0hPh7hsHMLv+eTrNPohWd+6bTXMl9J+O4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=prBNju4K;
-	arc=none smtp.remote-ip=209.85.219.43
-Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NyB+uKwg;
+	arc=none smtp.remote-ip=209.85.222.182
+Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1736F606A322
-	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 20:10:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1736F606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEED2606A329
+	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 20:10:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEED2606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=prBNju4K
-Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-91f0274f88cso13019706d6.0
-        for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 12:10:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NyB+uKwg
+Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-94cb337e59fso106896385a.1
+        for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 12:10:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797365414; x=1797970214; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797365415; x=1797970215; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NCBBvHrcHwuMBbdy/XX3cYc7puDtUwBw0FZ3eA/DNVE=;
-        b=prBNju4KJiVbKwkj/a8aBQetWp1SsmshriLasRYFmrY/UspfWaesdh29LzP0w/Nkf5
-         JyMT11b/XMnDA9+N60RdHw+PdPJVZsnbGxzRNVeKRnYdmT+xcKJA/lZP5SIXd7edNuCd
-         1CZvwbg7QjuhuKlFTDbJKq0cWO7+5U73SC3JRs+NHRiPW0GHUpovj5PsFTBDTQ5ta5Cc
-         oq8q+/4QZKP8g2481ZDhHOyAqvY7JLgQ4/3bT2SpXDcNNKXQn0g9TlwbOAK960z2uRKp
-         +ng1FMNXfnm84/365yhwkIjnwcnYzbw7VXu1QgrtJVLqBQz3pG/ut53fRQcYwYtTeT7I
-         an4A==
+        bh=xLSBL5Q8LmxCr0deCYkQQApsh2Fh6Jr69VTEoDazaKk=;
+        b=NyB+uKwgEzBoyiWjZD79Un+qbetFaMySiL/rDQNCuoaCwlouVk5aiRlJIwMzzl0sz5
+         kGxCitsXqp8S3jkaTdZhHfGsxuSRulGoBTYW56K2VizkMPMXgjt+LXoNO+BTlADW/pI4
+         QGXTCaB/KWURxqI5UMRVxD9WvBd/g8AwH/vWzicdROmd9XG3uOb2Abvq7sSDb5haT9fT
+         iBKyBaycteuBUFGdTmkSmbFeMyujFPy9Z7jFYBM9sI8FC9AME7eclbCND66lI22K8qbF
+         vQO25SGaHg/W2f+sYpy9dQ29AVXcdURtzfmUTKdd3NQlLj05DNIClRV5jPuNb6Z9YRfj
+         dcxA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797365414; x=1797970214;
+        d=1e100.net; s=20260707; t=1797365415; x=1797970215;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NCBBvHrcHwuMBbdy/XX3cYc7puDtUwBw0FZ3eA/DNVE=;
-        b=DOiNEf1m1c2QjqUzLyrOKRt0WgGXJ2p39lqCm2xC6DH06/7s0PFvVBbs+tZdjZhr43
-         zBTRU5GCYeLlGY//EtVBUp5RewZBufH5iVdr5gSnWV6nJwWYvqlcddbwxdwb4CZsHxZ4
-         Zvlgkl6/8bD5wjwylmETwjpucGTxIYiZ8uxfN3htrXLVt/W9iUjoxFAQsdIL3yRB+ezM
-         LKJWxt4mgROxw6roYQX55tOqVbFHkvBp9XJRM/T3Fz6Mm+esLvi9UXBWxvBJS3Pa7pNV
-         FLGWUZv9lrw1Kc75tLWuc6pTUzraqSDuIecmjg4mrL5rwcOjI6Y/RbHg51QCeZezU79x
-         xBeA==
-X-Gm-Message-State: AB4q+uF6Piwur8H3JoL86/0/Bubrjrmh2V8k3YNn0tLz3MfNISe24tcd
-	qIV7kWtUrFHgkPA44smG5l4Zdmdg9aCzPboLnO9zd46DV0T6j7kiIMQpbyp7Sj8H
-X-Gm-Gg: AZFdTZcohCS8Hl1udMXzKjwxz4CK0QL0FTzeKc2TMWyml+ZdrgikMUQnuSWi6cRaeYQ
-	VF5ahx75ZwMoYMIw8oDy0qp04wkPUe0sQIB7SIED02d6vK3a0CAz/EuweDe1Qulc3IinSuLch7f
-	TxFaaEHTCXkryG0m7jRJuFX91XWz1j1zl2GFZOvwv1BGXmkJVgYlUwv8iyiNbh4YXfd80pPn42T
-	8VyvNFr7L6kBXAx5ki2Obfl1AKnsM+otbNm8LPprwIrd4c9l+d0t/x3th1YVxwCbUu61QxVAKAv
-	LHO0BOHMHMuiZOsx7CT9UVgJodWKLeJA7jWxw9AI7dzX6dG7VtL+DaFJmK1n5y0iqQj4uyblJDt
-	h5Ok8XM27rIx7OwZuS4b0Xhc6k6f0V+NnF77z0sv4HnTcWiHn8hcQJoH4tYYq5mUiqcPDa7obOC
-	1FtIZV1uuC3g2oQs552j6ZeFmv791KpULVRyrcNsbJ9UJ5r0oJN00nK2surKkIHA+d7/3g055f5
-	vPVPTNKntNA6xY+88ZwFraNWKECk04hYo68zvRxqRSPfxgfY7HbQbEZmyvkzX0RS2qiC1uYxm2e
-	WdDlUnckud86l8SJI72Iq0PPa9Ws9C1XEXX1UD1iQ8xfKCElxNSO5dKEBmT5VQAHROJAUL0aXc/
-	caLW8qPAItZDUdqYBllkEHCukVYfZTguyBIf5NviHOYl66vrwfgohBExagC+0Mm7b3HY/IDbZ6Z
-	XRwningAeqNDt8WW2hrHuGZMUNG0K43Vp9B/S5o32503Xi7xwwcKHcQiVf7is0XvDEPrmGew==
-X-Received: by 2002:a05:620a:a913:b0:949:ba09:c68 with SMTP id af79cd13be357-94d486a9de3mr37600785a.76.1797365414112;
+        bh=xLSBL5Q8LmxCr0deCYkQQApsh2Fh6Jr69VTEoDazaKk=;
+        b=wGnHbO72JyX6059uJl9t/2QOZMusZuf8CVK8gJ9uoRT443YBA+2F0xHmt3fCmjn6zs
+         /pXHf2L9qpyo5zrFE3i5adVNm8oNzQ+u+K8sGt1LZPZLaxqyDYALlmYdP+OTZ5fXN3vU
+         5gf47rX1jIsiWi6c3IFEwtkAvHrqZzzx+8VXtweHePplNMhmKOtYx9CNwJClFlscIl1B
+         zdcXiRpr5A2FYzYa2mAPqbcS3qBk3qd4hv4IYbDc5Rmb1UhMRokxbOVdZkrbjma3gRHO
+         7MzdlOXGXgf7sn/Tj4Ywy7N3tP4brYlPkXVnz6wiQ3gLR1XFSJEFInxrQmo4baXqZtGI
+         ci3A==
+X-Gm-Message-State: AB4q+uHWT/HrERO+IKlZf/eZKEs/ff5CK8M6rddX2XeZ1o9RFZSlGnlf
+	7S3gKYHgiiJHwiH67X4hxyaBJGEwlgdzYWtNizjoILzmPyQn94WobiEQa47N1B3J
+X-Gm-Gg: AZFdTZeloVTRjqBK/wkGMUtUoWHEL/Wn/5l2rYi7K49g1kWg61mHWVEXm011jMgUbLQ
+	xhlp7ZDXyszG/+tOWMlifL7NOm9qO8PURCfHCh5IneCd+sCgy5PA3hGAt+67KIgNJxrpMlPimi0
+	4+ylK6TgufU5DIXxp/e8a56JkByf8VkAyO2o26ziRF1vajH7zhkP3+PGeaB3HOg9VqQixni++Ls
+	afvswrZHEnGQuCg/U72BtEwkXJ4UXvTsIN90ntk71qZaLKO+ogjuvmSHYCbcm9WydnA4LENgeFP
+	5h6eO1LfraU1VI/HOTQu0sAtdhyD2aT9dHj2dYSsG/ZFxGm7PhfUmIMGIspfMRiHLz9oO1RmdLK
+	6FMoB3KnnufpRtNwN5ezqGtL4Zb9l/5QrCqnLbGiau9p7+cyhCpLCfHck9Au6kvXDXCuq3jKVKe
+	WRjSEfXJgM95g4/ZUC0dUt2Tj0T9LMDCSQIgN8n/B2b702Sj9v8gpGBXcWIOxkXqFfY/JsjDhrj
+	StWekDQ207LaH8/T7h1qTiRXb6m1Tg3iWIL2DWY6tH8jkM6NJ3nBTGA8ri6hYo/XsMmyT8CPz+4
+	zYP8ZPMoqdjdl/zVz8C5eni5quOHJyS9s8M6kPnOdXcObvuzNacVA0yOw45fsGGgYbGzS1/N3IX
+	x5RcxXEA4roKWZeQF9582tVRzRXIV6vAdSq7WuC7LLV9J9anJk1+sUysxXKjfDvKrZsHBPJCUhA
+	z+RGi7fI1u+Jf8nqiC6F473A5fMLUHf3MGJB04bNAa1VD1ftC+Wfvh3TvFiEtLoiiKycE/
+X-Received: by 2002:a05:620a:458a:b0:945:e177:895b with SMTP id af79cd13be357-94d45e067c5mr54798885a.7.1797365414780;
         Tue, 15 Dec 2026 12:10:14 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3f26c51csm23112685a.36.2026.12.15.12.10.13
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3f26c51csm23112685a.36.2026.12.15.12.10.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 12:10:13 -0800 (PST)
+        Tue, 15 Dec 2026 12:10:14 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH v3 32/42] checkpolicy: add the type after -self to a neverallow target set
-Date: Tue, 15 Dec 2026 15:09:27 -0500
-Message-ID: <20261215200938.397364-32-stephen.smalley.work@gmail.com>
+Subject: [PATCH v3 33/42] checkpolicy: unlink any class that a ~ complement leaves empty
+Date: Tue, 15 Dec 2026 15:09:28 -0500
+Message-ID: <20261215200938.397364-33-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215200938.397364-1-stephen.smalley.work@gmail.com>
 References: <20261215200938.397364-1-stephen.smalley.work@gmail.com>
@@ -104,143 +104,229 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-set_types() clears its add flag on "-" and sets it again after the type
-that follows, so a minus applies to one member of a set. But
-define_te_avtab_helper() and define_te_avtab_xperms_helper() consume
-"self" themselves and leave the flag cleared, so the type written after
--self is subtracted as well: "{ lib_t -self key_t }" becomes
-"{ lib_t -key_t -self }", the neverallow rule does not cover key_t,
-and "{ -self T }" covers every type except T.
+define_te_avtab_helper() builds one class_perm_node per class of an
+access vector rule. When a "~" permission set selects no permission of
+a class, the node of that class is freed, but it is only unlinked when
+it is the head of the list. In any other position the preceding node
+keeps pointing at the freed node, which is read again when the rule is
+expanded or written to a module, and freed again by avrule_destroy():
 
-Set the flag again where the two loops consume self. The other loops
-that handle self reject -self.
+    class file { read write getattr }
+    class lnk_file { read }
+    class dir { read search }
+    allow app_t self:{ file lnk_file dir } ~read;
 
-Policies that write a type after -self now get the neverallow rule they
-wrote, so violations that were accepted are reported.
+checkpolicy and checkmodule crash on such a rule, or fail the
+new_perm->tclass assertion of copy_neverallow() if it is a neverallow
+rule.
 
-Add test_neverallow_notself.sh, which compiles neverallow and
-neverallowxperm rules with -self in every position, to "make -C
-checkpolicy test".
+Remember the last node that was kept and unlink through it, so that
+the rule is left with the classes that still have permissions.
 
-Reference: ANT-2026-VYIPN3C4
-Fixes: 6f7b0ee6c4ab ("checkpolicy: add not-self neverallow support")
+Add a regression test that compiles allow, auditallow, dontaudit,
+neverallow and conditional allow rules with the emptied classes at the
+head, in the middle and at the tail of the class list, and compares
+the result with the same rules spelled out.
+
+Reference: ANT-2026-FMXXRKX0
+Fixes: 00728e12d4a7 ("checkpolicy: only set declared permission bits for wildcards")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- checkpolicy/Makefile                         |  1 +
- checkpolicy/policy_define.c                  |  2 +
- checkpolicy/tests/test_neverallow_notself.sh | 71 ++++++++++++++++++++
- 3 files changed, 74 insertions(+)
- create mode 100644 checkpolicy/tests/test_neverallow_notself.sh
+ checkpolicy/Makefile                       |   1 +
+ checkpolicy/policy_define.c                |   8 +-
+ checkpolicy/tests/test_empty_complement.sh | 131 +++++++++++++++++++++
+ 3 files changed, 138 insertions(+), 2 deletions(-)
+ create mode 100644 checkpolicy/tests/test_empty_complement.sh
 
 diff --git a/checkpolicy/Makefile b/checkpolicy/Makefile
-index dce23de8f6e3..5d8a34b41aac 100644
+index 5d8a34b41aac..8583b354a59c 100644
 --- a/checkpolicy/Makefile
 +++ b/checkpolicy/Makefile
-@@ -60,6 +60,7 @@ test: checkpolicy checkmodule tests/test-type-enabled
- 	sh ./tests/test_typealias_optional.sh
+@@ -61,6 +61,7 @@ test: checkpolicy checkmodule tests/test-type-enabled
  	sh ./tests/test_require_alias.sh
  	sh ./tests/test_negative_typeset.sh
-+	sh ./tests/test_neverallow_notself.sh
+ 	sh ./tests/test_neverallow_notself.sh
++	sh ./tests/test_empty_complement.sh
  
  tests/test-type-enabled: tests/test_type_enabled.c $(LIBSEPOLA)
  	$(CC) $(CPPFLAGS) $(CFLAGS) -o $@ $^ $(LDFLAGS) $(LDLIBS_LIBSEPOLA)
 diff --git a/checkpolicy/policy_define.c b/checkpolicy/policy_define.c
-index 768debba75f7..0f2e471e3405 100644
+index 0f2e471e3405..b2a9cc50448c 100644
 --- a/checkpolicy/policy_define.c
 +++ b/checkpolicy/policy_define.c
-@@ -2279,6 +2279,7 @@ static int define_te_avtab_xperms_helper(int which, avrule_t **rule)
- 				yyerror("self and -self are mutual exclusive");
- 				goto out;
+@@ -2864,7 +2864,7 @@ static int define_te_avtab_helper(int which, avrule_t **rule)
+ 	char *id;
+ 	class_datum_t *cladatum;
+ 	perm_datum_t *perdatum = NULL;
+-	class_perm_node_t *perms, *tail = NULL, *cur_perms = NULL;
++	class_perm_node_t *perms, *tail = NULL, *cur_perms = NULL, *prev;
+ 	ebitmap_t tclasses;
+ 	ebitmap_node_t *node;
+ 	avrule_t *avrule;
+@@ -2961,6 +2961,7 @@ static int define_te_avtab_helper(int which, avrule_t **rule)
+ 
+ 	while ((id = queue_remove(id_queue))) {
+ 		cur_perms = perms;
++		prev = NULL;
+ 		ebitmap_for_each_positive_bit(&tclasses, node, i) {
+ 			cladatum = policydbp->class_val_to_struct[i];
+ 
+@@ -2982,7 +2983,9 @@ static int define_te_avtab_helper(int which, avrule_t **rule)
+ 				if (cur_perms->data == 0) {
+ 					class_perm_node_t *tmp = cur_perms;
+ 					yywarn("omitting avrule with no permission set");
+-					if (perms == cur_perms)
++					if (prev)
++						prev->next = cur_perms->next;
++					else
+ 						perms = cur_perms->next;
+ 					cur_perms = cur_perms->next;
+ 					free(tmp);
+@@ -3025,6 +3028,7 @@ static int define_te_avtab_helper(int which, avrule_t **rule)
+ 						   << (perdatum->s.value - 1);
  			}
-+			add = 1;
- 			continue;
+ next:
++			prev = cur_perms;
+ 			cur_perms = cur_perms->next;
  		}
- 		if (set_types(&avrule->ttypes, id, &add,
-@@ -2914,6 +2915,7 @@ static int define_te_avtab_helper(int which, avrule_t **rule)
- 				ret = -1;
- 				goto out;
- 			}
-+			add = 1;
- 			continue;
- 		}
- 		if (set_types(&avrule->ttypes, id, &add,
-diff --git a/checkpolicy/tests/test_neverallow_notself.sh b/checkpolicy/tests/test_neverallow_notself.sh
+ 
+diff --git a/checkpolicy/tests/test_empty_complement.sh b/checkpolicy/tests/test_empty_complement.sh
 new file mode 100644
-index 000000000000..44df5aae1ea0
+index 000000000000..08f979158b83
 --- /dev/null
-+++ b/checkpolicy/tests/test_neverallow_notself.sh
-@@ -0,0 +1,71 @@
++++ b/checkpolicy/tests/test_empty_complement.sh
+@@ -0,0 +1,131 @@
 +#!/bin/sh
++#
++# A "~" permission set that selects no permission of a class drops that
++# class from an access vector rule.  Check that the remaining classes of
++# the rule are kept, whatever the position of the dropped classes.
++#
 +set -eu
 +
 +BASEDIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 +CHECKPOLICY=${CHECKPOLICY:-"${BASEDIR}/../checkpolicy"}
-+OUTDIR=$(mktemp -d "${TMPDIR:-/tmp}/neverallow-notself.XXXXXX")
++CHECKMODULE=${CHECKMODULE:-"${BASEDIR}/../checkmodule"}
++OUTDIR=$(mktemp -d "${TMPDIR:-/tmp}/empty-complement.XXXXXX")
 +trap 'rm -rf "$OUTDIR"' EXIT HUP INT TERM
 +
-+count=0
++# "~read" is empty for one_a, one_b, one_c and one_d, "write" for two and
++# "search" for three.  Rules list their classes in declaration order.
++cat > "$OUTDIR/prefix" <<'EOF'
++class one_a
++class two
++class one_b
++class one_c
++class three
++class one_d
++sid kernel
++class one_a { read }
++class two { read write }
++class one_b { read }
++class one_c { read }
++class three { read search }
++class one_d { read }
++type test_t;
++bool test_b false;
++allow test_t self:two read;
++EOF
++cat > "$OUTDIR/suffix" <<'EOF'
++role test_r;
++role test_r types test_t;
++user test_u roles test_r;
++sid kernel test_u:test_r:test_t
++EOF
 +
-+# compile KEYWORD ALLOWED_TARGET NEVERALLOW_TARGETS
-+# Compile a policy that allows app_t ioctl on ALLOWED_TARGET files and
-+# forbids it on NEVERALLOW_TARGETS; return the exit status of checkpolicy.
-+compile() {
-+    case $1 in
-+        neverallow) xperms='' ;;
-+        neverallowxperm) xperms=' 0x1234' ;;
-+    esac
-+    printf '%s\n' 'class file' 'sid kernel' 'class file { ioctl }' \
-+        'type app_t;' 'type lib_t;' 'type key_t;' \
-+        "allow app_t $2:file ioctl;" \
-+        "allowxperm app_t $2:file ioctl 0x1234;" \
-+        "$1 app_t $3:file ioctl$xperms;" \
-+        'role test_r;' 'role test_r types { app_t lib_t key_t };' \
-+        'user system_u roles test_r;' 'sid kernel system_u:test_r:app_t' \
-+        > "$OUTDIR/policy.conf"
-+    rc=0
-+    "$CHECKPOLICY" -o "$OUTDIR/policy.bin" "$OUTDIR/policy.conf" \
-+        2> "$OUTDIR/stderr" || rc=$?
-+    count=$((count + 1))
-+    return "$rc"
++# write_policy FILE STATEMENT...
++write_policy() {
++    file=$1
++    shift
++    {
++        cat "$OUTDIR/prefix"
++        printf '%s\n' "$@"
++        cat "$OUTDIR/suffix"
++    } > "$file"
 +}
 +
-+for keyword in neverallow neverallowxperm; do
-+    # A type of the target set is covered wherever -self is written.
-+    for targets in \
-+        '{ lib_t key_t -self }' \
-+        '{ lib_t -self key_t }' \
-+        '{ -self lib_t key_t }' \
-+        '{ { lib_t -self } key_t }' \
-+        '{ -self key_t }'; do
-+        if compile "$keyword" key_t "$targets"; then
-+            echo "FAIL: $keyword app_t $targets accepts access to key_t" >&2
-+            exit 1
-+        fi
-+        if ! grep -q 'violated by' "$OUTDIR/stderr" ||
-+           ! grep -q 'app_t key_t:file' "$OUTDIR/stderr"; then
-+            echo "FAIL: $keyword app_t $targets: unexpected error" >&2
-+            cat "$OUTDIR/stderr" >&2
-+            exit 1
-+        fi
-+    done
++# run COMMAND...: fail with the command's messages unless it succeeds
++run() {
++    if ! "$@" > "$OUTDIR/log" 2>&1; then
++        cat "$OUTDIR/log" >&2
++        printf 'FAIL: %s\n' "$*" >&2
++        exit 1
++    fi
++}
 +
-+    # Types that are absent from or subtracted from the target set are not
-+    # covered, and -self does not add them.
-+    for case in \
-+        'lib_t:{ key_t -self }' \
-+        'lib_t:{ -self key_t }' \
-+        'key_t:{ lib_t -self -key_t }' \
-+        'key_t:{ lib_t -key_t -self }' \
-+        'self:{ lib_t -self key_t }'; do
-+        allowed=${case%%:*}
-+        targets=${case#*:}
-+        if ! compile "$keyword" "$allowed" "$targets"; then
-+            echo "FAIL: $keyword app_t $targets rejects access to $allowed" >&2
-+            cat "$OUTDIR/stderr" >&2
-+            exit 1
++count=0
++for position in head middle tail adjacent several all; do
++    kept='two three'
++    case $position in
++        head) classes='one_a two three' ;;
++        middle) classes='two one_b three' ;;
++        tail) classes='two three one_d' ;;
++        adjacent) classes='two one_b one_c three' ;;
++        several) classes='one_a two one_b one_c three one_d' ;;
++        all) classes='one_a one_b one_c one_d'; kept='' ;;
++    esac
++    for kind in allow auditallow dontaudit neverallow conditional; do
++        # A conditional whose only rule is dropped is kept, empty: skip it.
++        if [ "$kind" = conditional ] && [ -z "$kept" ]; then
++            continue
 +        fi
++        case $kind in
++            conditional) keyword=allow ;;
++            *) keyword=$kind ;;
++        esac
++        rule="$keyword test_t self:{ $classes } ~read;"
++        expected=
++        for class in $kept; do
++            case $class in
++                two) perm=write ;;
++                three) perm=search ;;
++            esac
++            expected="$expected $keyword test_t self:$class $perm;"
++        done
++        if [ "$kind" = conditional ]; then
++            rule="if (test_b) { $rule }"
++            expected="if (test_b) { $expected }"
++        fi
++        write_policy "$OUTDIR/input.conf" "$rule"
++        write_policy "$OUTDIR/expected.conf" "$expected"
++
++        # Kernel policy: the same rules as when they are spelled out.
++        for policy in input expected; do
++            run "$CHECKPOLICY" -o "$OUTDIR/$policy.bin" "$OUTDIR/$policy.conf"
++            run "$CHECKPOLICY" -b -F -o "$OUTDIR/$policy.out" \
++                "$OUTDIR/$policy.bin"
++        done
++        diff -u "$OUTDIR/expected.out" "$OUTDIR/input.out"
++
++        # Base module: likewise, in no particular order.
++        for policy in input expected; do
++            run "$CHECKMODULE" -o "$OUTDIR/$policy.mod" "$OUTDIR/$policy.conf"
++            run "$CHECKMODULE" -b -C -o "$OUTDIR/$policy.cil" \
++                "$OUTDIR/$policy.mod"
++            sort "$OUTDIR/$policy.cil" > "$OUTDIR/$policy.sorted"
++        done
++        diff -u "$OUTDIR/expected.sorted" "$OUTDIR/input.sorted"
++
++        # A neverallow rule still covers the classes that are left.
++        if [ "$kind" = neverallow ] && [ -n "$kept" ]; then
++            write_policy "$OUTDIR/violation.conf" "$rule" \
++                'allow test_t self:three search;'
++            if "$CHECKPOLICY" -o "$OUTDIR/violation.bin" \
++                "$OUTDIR/violation.conf" > "$OUTDIR/log" 2>&1 ||
++                ! grep -q 'neverallow .* violated by allow test_t test_t:three' \
++                    "$OUTDIR/log"; then
++                cat "$OUTDIR/log" >&2
++                printf 'FAIL: neverallow not enforced: %s\n' "$rule" >&2
++                exit 1
++            fi
++        fi
++        count=$((count + 1))
 +    done
 +done
-+printf 'neverallow -self: %s target set cases passed\n' "$count"
++printf 'PASS %s empty-complement compiler cases\n' "$count"
 -- 
 2.56.1
 
