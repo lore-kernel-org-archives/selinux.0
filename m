@@ -1,80 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797365409;
-	b=r0d0wAwi0ZEkJ/FZaB1KyOMI/6VR/tKt4XLQj4YLE+HqTHrTOorTXqsrdKH/Fk40sNCx
-	 gOM5aoHgkdkTiW3JP57wAqNC3/4BNXliP7wg0bYA52B+qV8/Hc4TmLbidd2yQS0fcSyhN
-	 4wOGronJcT5tLNpkBuUysrcZf7+wHXvYLDNS+PulxT2RMKAn09G5GfKswSgDtcevrtYME
-	 AZTm1mHF4mIC5MKoga8c4aRU1I+V904N9V3ziI4ny+dfHg1LUTkJXt4b3mDDJOWAsrDmr
-	 iGtBp7mNe3CPDkVKBqy/Wdvn9OBet0HnCGj+9Pm7NZi9SvHtCpcNNHR0OTegLV9lYEA==
+	t=1797365410;
+	b=ZOKV24ONpuVdXLhkvQji6uTlGmWVE8daa4CoBabMDuTkrhWayVeebzy9qABqRhgu8+8c
+	 pAnlV/UKVPjpsc2a3N15XDKT1/J+6ZEQfwJr+VOyX/nr3k5PbVO2Rkw+olzxLijJLWvdb
+	 yFVSOlzdQBX7P/L3qXAwj+b2CSjYL1tbcO56R6ZLNTTkvQNejjGOXOAsJZBVS91NbKPP8
+	 uJS8SJzsHBF0cz393jc7lBTM+QBG3IOcljywGFKxw28FasrW2bKGbDhYH7gFYjuLbr/TE
+	 TqB2N49rFPIpQGemxggGYl6zZ0EmwYo0RSMype0INVgMcZBBZ3t1n8ED1JNHJsEuXNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797365409;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797365410;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=sqsLtOIMf+WVcO2rq0Aqc/TAiLHo/sJdwBhIssgkQ2Q=;
-	b=OfI07u2Ggu1x8O4vmL6DYCE33Mn0zany3JGaDM8mj2FpcjO446MeyQGcYQPXDQFx0rBC
-	 dRYMX3EzEbPqTL3a7BG0ePbnKcs/E7+OdKOtZvrB9wtCip8vbV9FvqBnfTrARPw1ITAHq
-	 0Hq1HtFruW55E6eZN95A8L4Q/73KnDWkKP59gsXbt8Kw+YuAziZ1jzio6LtMI+KWoJpG4
-	 2hHhojda14BabE1che9Uyd2BKreC4n1/Lz7OIl4XHCwcT14phWgj8MPQYm6B5+Oc3JPKQ
-	 62b0Je+y969bnx8PSPSd14Rb0MpAuSKtriDqY7HIhghLRcnC2SyVKqwvLW/1Y+RL+kQ==
+	bh=fHaXjOp8UlMrkhHwHte5BwwUnnarJ2CdoqLxyJWyBWc=;
+	b=VkpM8UF16N3eOqRxouhO1EC30v/cTUn3MXsB4lnymCtB7LuwIjw6qHfwl/Gq6pbSFYv5
+	 yTnM9TNrjgEz13hDZOCFk1RC0f3pVZKhrEYynqUnW2YkYFSv7x2luyNlz/qqRP8mzIdI/
+	 Tm69TXRxUTURZaL8QEwUgL/8aVL8YOXAudHESLuf8GhnU/gau0Fo9s8AsUDjDuN06UT23
+	 QuiI40p/a+dabIiX1ynhfC3pzBtNnrAmzx5Bf6sAbjOaYHsxKW7OnCx9DmM4QJObcUSfu
+	 N1fqhSfSAX1alb2+mzHJ+1abd9a3WcZNc1wpIAXwIn6+LkQxIeWPPpbQPL3l9o/piyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zxsPmts4;
-	arc=none smtp.remote-ip=209.85.219.43
-Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GZ8M2uDo;
+	arc=none smtp.remote-ip=209.85.160.180
+Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4007606A31F
-	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 20:10:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4007606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1E36606A31F
+	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 20:10:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1E36606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zxsPmts4
-Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-923e49b8d97so8297436d6.3
-        for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 12:10:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GZ8M2uDo
+Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-5365f9a04c5so11924631cf.1
+        for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 12:10:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797365408; x=1797970208; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797365409; x=1797970209; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sqsLtOIMf+WVcO2rq0Aqc/TAiLHo/sJdwBhIssgkQ2Q=;
-        b=zxsPmts48w+05d0r86iO6Tsj8Gsf40c3KCje16iG/AVgazYThmZBzAaHgpfuhIpRZM
-         Rv6UfEDzd58js3kb3hySLZZLYo3sZr76u2ApeRTDtZn81LpGTsQpBD2z6m/hD35f+OnQ
-         vIefx+93m9BW32TBJ5H1m/TX93xT3ub08E1et1RC3JRcm8Qd40Q4RMRnLjSWWE/w/CRH
-         JB4GvAwxejyt2sJNb/ofmR9CGrhFnsBn5qxuNwn3aVtr2ILVZVn2dyL7NQT3nYSLNO0u
-         j4CJr2Edkfgd9ZbNkEdmQRize6Cquq9WfabnXWO9EvJ2Guu+z1Clpx7xXAP4yIstAagL
-         cxqg==
+        bh=fHaXjOp8UlMrkhHwHte5BwwUnnarJ2CdoqLxyJWyBWc=;
+        b=GZ8M2uDoSzj/9cMOVenRUqkzmfHJCNxMM+B839vKBdXAdFjbyRrPGjBxvl1OP0PuiV
+         ivyYmStYM97joy0GkTSXgG4cARwabwWfy/0ysKQuOpa07YtMq+ZC3bDI3GmXoCbNmbHc
+         rL9c+IlN9E47FUDloLjK76CQKCC5j390Aff0W9vgLQ3FQFjUAcTof3z918e+HhmDrfW4
+         xzt9DyD3kgDpz88+i0vmlDzMOqjY+PR7ShFonY9hXWZoiKNfGxczq0RCzigEugRYFxa8
+         baeHMV0deq6LrPtBuAmflDYUESJ92HtEmVc5TmpY5NrBwbregPGmeyRSAYJIbwwbr3aP
+         9w6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797365408; x=1797970208;
+        d=1e100.net; s=20260707; t=1797365409; x=1797970209;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sqsLtOIMf+WVcO2rq0Aqc/TAiLHo/sJdwBhIssgkQ2Q=;
-        b=EAoONwV2CqppWe7qyX5Bb20fTh53SxJkz9Iiq8AH6LKKaAfABazjSbgEFKfvccn9aZ
-         MMMyu+SmaLyP/JsIeN0KOLPfYsjA3AuYsoBihmnTRsmYotdxf4FOGRjeUH4adM3agnmf
-         HHFIqJ9gV09K8NLcPzN6wgxJEof2Nl9Wktnk8lAhYCHi1xTEYb8aqoVxynvdHGxMTgF6
-         OrxPJsSo/KNDyeGc7WzI2BHPHeelgoI8oKT8z9IRwsXOHZaSuqzMcUKoEZAC8RvxyGq+
-         tF+BhN9c7mJyzLnvSNwMDxQe/TZ4vZiUny2vviOOw8HoMBYQAd1OUQS6w4v65DINCD6k
-         UbHQ==
-X-Gm-Message-State: AB4q+uHVoa+Y93jKwQwXVm2kwyepF3PPULlPQIh5tv5H2stGYQAniU2z
-	VktmvE6Rh9eIpTHZI2pQLTlCx/pOgmVLRyjbZME19jVAc5UXNwOUHLBHAXqzu0Gw
-X-Gm-Gg: AZFdTZfymewFwqL+7+PPTwe/v1i500GOVKSFwaFPax7tB5BfCH2EJ7A0OZ99AxdcDW7
-	ZxUjznVsoHsIKN6UM+zLyEEoJfUjF1mA9nhCiEvHBLsS3e8+x5hx33XUzdEjSUSdfJtS0wiZqMi
-	yWecLExSCTpy0TwdQw/nPaBOp4EMUMZyhNM+O8x3do4AFz+B6yqizS08zV1z35Y+Ez/jcdEawNG
-	31liyZC6WIHragnyhjgpgkEi0Es0uxJzodYnArkGAL29WWCkgf5X1fSJdia+1oFfTXasW6wVLU6
-	CNta/k33r6MspkXKuJWdWCyJvu7AataKaRxg0MQIc+WPBJ59Sbq9E9rEPEWWxmGSECHXh0G9/fy
-	K1rJ3D9zqJLS2qxz+Yx0gtuX8q20gy9ZX8PlK4dmu2xblgDa43NoE8NYYJHTlQWRno5wh1GdBi4
-	haBXPlQSff2NaH1cKqk4m6blclVHKuLAVSI/hzlCktNRKn/acPlKdwEu0EkXf0r9p+daAJHO002
-	ZZip4vRT/PaDmk1xKO2Cj40mEv4TvXQythFtsAkIpxsCRj37pRV9houvFyYtWDlESTqBirO77r9
-	csGpenoIM6I9IeFAfzFel6NwlQyBQRvGopd+cxmkHboOf6sS3RaFwPSTLObYg6oV3XU9Uy1rIEI
-	v/P0uA0R7myEr8G5YeEcFlyU+93nBt5han5Ip3QP2rAihw0HUr9Wk3Qg3mIR8nB37H9vBY3oQ2H
-	ayi6RpSWyL9LJQGbv0vzj/Dnpse0IhMK9OMEHuyqCFCyeJYDRNdAxSimCxjGoqimHfdXSF
-X-Received: by 2002:a05:620a:630a:20b0:93e:8614:bbe7 with SMTP id af79cd13be357-94d45a27c6dmr39955185a.12.1797365407556;
-        Tue, 15 Dec 2026 12:10:07 -0800 (PST)
+        bh=fHaXjOp8UlMrkhHwHte5BwwUnnarJ2CdoqLxyJWyBWc=;
+        b=1kg9OW9bXV6T5N8yIi/mxIpCfSWdmkHf5KFk1rULbI1f98UyJ+53R2S0esCIwNXZcl
+         COG3Bj7ZFU7Co1jvfx6bCQgmPubFNGBXk/+Ykn316/4YG4OdUcfricLTTuBLrsTavN6P
+         hJsW66R1VxMNLfeRsjwg7N29aG6CF815qeIvDNlxhmiQty9K8iP9r/bo0c64LbtMpUq+
+         EqJ0H3hyQeHE2JP1LOwTiVVe3eI+rJxvseSOordMmAGiTsiH4UIIS1buU4+eZHRbMyrW
+         B5HQa756X7aiHlh6r3OhunlW61nM/H8ZpsBOFZzoWR/FyECr7z9M6KaP/XO1VgBD+S7n
+         Cd6A==
+X-Gm-Message-State: AB4q+uF4vVgXi60nVhItqaD7lOiVekJZlIQBcMhQm2U+c06ZihvPpiBz
+	Vb8cd7BuO0cOq+HGJ9E/O2eWSea0iV4vdVs81tN8ZBuY/peqEzR1pvWO5CIO/GrM
+X-Gm-Gg: AZFdTZdBRC7LtwxhCuoQFUgg1D5EHmi+kc+TPtolhm6vgHesH3K3I+X9usqictew63y
+	Fd2AuWFr96yWe2U+TuUArYdPl1r8/GsoID+ERbIm0H1xZgAWRTglggCSVRUzBH/dgrpZ9ut3bRC
+	l8X77TWMJzimxps64k7XvKpvcZ+B0uEFLh3awso0S2cJ5hWLusicwuZ/00uvtcl3v7m+eESiZZM
+	eXajI738uSv+KlCo8wexbv4XZ5N5erklX2ozcpTyGSaWOjcagmTxghitZx8nX1H/NEEf4xkOBro
+	TiXDruzEn3FCmtTLVUvssxMQm27E0MrZrY4yObkPxtVIKVDFU8fjV4his6x2aUfBmZZD2QChnpT
+	4/sWY3KP+llnPDPXgkW8fGDdJzphwH4BTwUPNXXN052Im2uZiEm00Mhmieg+zMQ/A9zZuOB4V9e
+	QHr6Zn2VoX9SiTd8DcGIb2L1HK6kVquDv034qeN5A2gJvah8IwqcWbS11wCYLJeHG5bSqF+HCGB
+	DCggFogDeUsP6pHc6FHHtT6sprMUnmHokgd52kR5ivW2/LlNrThywvynv0CqwQ7ujRwnA6fQKnD
+	r/gnqDmwmZyUH/Z0FBDykBO1bVBgZQ+hdR6lMxmbP/nij2fgKrajcPYOJYzfmyizn84OYuBXgYJ
+	hfiQkgEF62pTG0DvkgVTcmspBJydHsTkFibzoSViSqe2iB1W5P46hSsFW9vm5VwB0fiylc2+rkP
+	aqgofnMpN74zwy79IwQy/F7UwmK3PnO7iwOVzGqleN+fo3mlu2QmAIX8yfCcb+WOC3gTCUOerDa
+	8qkcuMX1OaaOcFGOg==
+X-Received: by 2002:a05:620a:44ca:b0:94a:57df:83bb with SMTP id af79cd13be357-94d436035d3mr56337785a.12.1797365408487;
+        Tue, 15 Dec 2026 12:10:08 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3f26c51csm23112685a.36.2026.12.15.12.10.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
@@ -87,9 +88,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH v3 22/42] libselinux: keep Python chcon(recursive=True) inside the tree it is given
-Date: Tue, 15 Dec 2026 15:09:17 -0500
-Message-ID: <20261215200938.397364-22-stephen.smalley.work@gmail.com>
+Subject: [PATCH v3 23/42] libselinux: do not treat a failed class lookup as an unknown class
+Date: Tue, 15 Dec 2026 15:09:18 -0500
+Message-ID: <20261215200938.397364-23-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215200938.397364-1-stephen.smalley.work@gmail.com>
 References: <20261215200938.397364-1-stephen.smalley.work@gmail.com>
@@ -104,357 +105,614 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-selinux.chcon(path, context, recursive=True) walks the tree with
-os.walk() and calls lsetfilecon() on the joined pathnames. os.walk()
-checks that a subdirectory is not a symbolic link when it has listed the
-parent, but opens it by name later, and lsetfilecon() only refrains from
-following the last component of a pathname. A process that can write to
-the tree can therefore replace a subdirectory that has been checked but
-not yet visited by a symbolic link, and chcon() then sets the context on
-everything in the directory that the link points to.
+string_to_security_class() returns 0 with errno set to EINVAL for every
+failure of discover_class(), so its callers cannot tell a class that the
+loaded policy does not define from a lookup that failed, for example
+with EMFILE, ENFILE or ENOMEM. selinux_check_access() applies the
+handle_unknown setting of the policy to both: with handle_unknown=allow
+it returns 0 without asking the policy and without an AVC record.
 
-sandbox calls chcon() this way on the -H, -T and -R directories at the
-start of every session with mounts. A program of another session that
-runs at the same time with the same home or runtime directory and level
-can write to it at that time, and so can make the launcher give files of
-the user outside of the sandbox the sandbox file context. (Since commit
-717463e8d514 ("sandbox/seunshare: run the sandbox in its own PID
-namespace"), nothing of a session outlives it, so the sessions must
-overlap.) The helper has walked
-by pathname since it was added in commit 537721089af4.
+A process with a single free file descriptor fails the lookup in just
+this way. discover_class() reads class/NAME/index, spends the
+descriptor on opendir() of class/NAME/perms and gets EMFILE for the
+first permission; after closedir() security_deny_unknown() can open its
+file again and reads 0. The lookup is repeated whenever the class is not
+cached, which is on the first check of a process and after every policy
+load, and a failed lookup is not cached. A client that can hold
+connections to an object manager open until one descriptor is left is
+therefore granted a permission that the policy denies.
 
-Walk with os.fwalk() instead. It opens each directory relative to the
-descriptor of its parent and verifies with lstat() and fstat() that it
-opened the directory it listed. Name each entry relative to that
-descriptor, as /proc/self/fd/<fd>/<name>, so that no directory which the
-other process controls is looked up a second time. Like
-selinux_restorecon(3) since commit 67bc978bfaf9 ("libselinux:
-restorecon: revisit pinning files to avoid TOCTOU issues"), keep using
-pathnames when /proc is not mounted, so that callers in such a chroot or
-mount namespace continue to work as before.
+Make discover_class() set errno on all of its failure paths, to EINVAL
+only when there is no selinuxfs, the name cannot be a class name, or
+selinuxfs has no entry for the class, and stop overwriting the value in
+string_to_security_class(). The man page already lists ENOMEM for it.
+Keep the cleanup of discover_class() from changing errno: free a
+partly built node in one place that saves and restores it, and close a
+descriptor whose read() failed only after saving errno. Also fail the
+lookup when readdir() fails, which ended the walk of the permissions
+like the end of the directory and cached the class with some of its
+permissions missing, so that they were then unknown as well.
 
-The directory given is looked up by name several times as well. Open it
-before anything is labeled, label it and start the walk through that
-descriptor, so that replacing it has no effect. Do not follow a symbolic
-link that takes the place of the directory before it is opened, but keep
-following one that is given as path: the link is labeled itself, and the
-directory that it led to when it was opened is walked. A link that is
-already there when chcon() is called cannot be told from one that is
-meant. Any other file is still only labeled itself. One difference
-remains: a directory that cannot be opened now raises OSError, before
-anything is labeled, instead of being skipped silently.
+Let selinux_check_access(), which looks the class up through
+selinux_string_to_class_perm() since commit 9f9aad370987 ("libselinux:
+make selinux_check_access() name lookups atomic"), and
+selinux_check_passwd_access() apply handle_unknown only for EINVAL and
+fail for any other error, also in permissive mode, and let
+selinux_set_mapping() fail instead of recording the class as not
+defined in the policy, which has the same effect for every later check
+of that class.
 
-Keep the names in the type of path, str or bytes, as os.walk() does.
+Add a regression test that runs the four functions with one free
+descriptor after a class cache flush, with controls for a class that
+the policy does not define.
 
-Add tests that replace the directory given, the target of a symbolic
-link given, or a directory in the middle of the walk by a symbolic link
-and check that nothing outside of the tree is labeled, along with tests
-of the entries labeled in an ordinary tree, with a symbolic link or a
-non-directory as argument, with bytes, and without /proc.
-
-Reference: ANT-2026-NYJ0TZTP
-Fixes: 537721089af4 ("Add chcon method to libselinux python bindings")
+Reference: ANT-2026-X9RBKJK6
+Fixes: c7d749efe2fa ("libselinux: take security_deny_unknown into account")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libselinux/src/selinuxswig_python.i      |  43 ++++-
- libselinux/tests/Makefile                |   1 +
- libselinux/tests/test_chcon_recursive.py | 219 +++++++++++++++++++++++
- 3 files changed, 259 insertions(+), 4 deletions(-)
- create mode 100644 libselinux/tests/test_chcon_recursive.py
+ .../man/man3/security_class_to_string.3       |   8 +
+ libselinux/src/checkAccess.c                  |  12 +
+ libselinux/src/mapping.c                      |   3 +
+ libselinux/src/stringrep.c                    | 134 +++++++----
+ libselinux/tests/.gitignore                   |   1 +
+ libselinux/tests/Makefile                     |   7 +-
+ libselinux/tests/test_class_lookup_failure.c  | 215 ++++++++++++++++++
+ 7 files changed, 331 insertions(+), 49 deletions(-)
+ create mode 100644 libselinux/tests/test_class_lookup_failure.c
 
-diff --git a/libselinux/src/selinuxswig_python.i b/libselinux/src/selinuxswig_python.i
-index e3f98a49ef0a..92daa846ad3c 100644
---- a/libselinux/src/selinuxswig_python.i
-+++ b/libselinux/src/selinuxswig_python.i
-@@ -46,12 +46,47 @@ def restorecon(path, recursive=False, verbose=False, force=False, nthreads=1):
-     selinux_restorecon_parallel(os.path.expanduser(path), restorecon_flags, nthreads)
+diff --git a/libselinux/man/man3/security_class_to_string.3 b/libselinux/man/man3/security_class_to_string.3
+index 02afa093dbe8..05004d9ee08b 100644
+--- a/libselinux/man/man3/security_class_to_string.3
++++ b/libselinux/man/man3/security_class_to_string.3
+@@ -85,6 +85,14 @@ A class or access vector argument is not recognized by the currently loaded poli
+ .TP
+ .B ENOMEM
+ An attempt to allocate memory failed.
++.PP
++.BR string_to_security_class ()
++can also fail with the error of the selinuxfs access that failed while
++looking up the class, for example
++.BR EMFILE .
++Only
++.B EINVAL
++means that the currently loaded policy does not define the class.
+ .
+ .SH "THREAD SAFETY"
+ These functions share a process-wide class/permission cache that is
+diff --git a/libselinux/src/checkAccess.c b/libselinux/src/checkAccess.c
+index b0e2579b10ed..e281b3107576 100644
+--- a/libselinux/src/checkAccess.c
++++ b/libselinux/src/checkAccess.c
+@@ -58,6 +58,13 @@ int selinux_check_access(const char *scon, const char *tcon, const char *class,
+ 	selinux_string_to_class_perm(class, perm, &sclass, &av);
+ 	if (sclass == 0) {
+ 		rc = errno;
++		if (rc != EINVAL) {
++			/* The lookup failed; the class is not unknown. */
++			avc_log(SELINUX_ERROR, "Cannot look up class %s: %m",
++				class);
++			errno = rc;
++			return -1;
++		}
+ 		avc_log(SELINUX_ERROR, "Unknown class %s", class);
  
- def chcon(path, context, recursive=False):
--    """ Set the SELinux context on a given path """
--    lsetfilecon(path, context)
--    if recursive:
--        for root, dirs, files in os.walk(path):
-+    """ Set the SELinux context on a given path
-+
-+    Keyword arguments:
-+    recursive -- Also set the context on everything below path, without
-+    following symbolic links, except for path itself (default False). The
-+    directory is opened before anything is labeled, and each entry is named
-+    relative to the open descriptor of its directory in /proc/self/fd, so that
-+    a directory replaced by a symbolic link in the meantime does not lead
-+    outside of path. Without /proc, pathnames are used for the entries as in
-+    selinux_restorecon(3).
-+    """
-+    is_link = os.path.islink(path)
-+    if not recursive or not os.path.isdir(path):
-+        lsetfilecon(path, context)
-+        return
-+
-+    # A symbolic link given as path is followed, but only here.
-+    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC
-+    top = os.open(path, flags if is_link else flags | os.O_NOFOLLOW)
-+    try:
-+        realpath = os.path.realpath(path)
-+        if is_link:
-+            lsetfilecon(path, context)
-+        else:
-+            fsetfilecon(top, context)
-+
-+        # Names must be of the type of path, str or bytes.
-+        is_bytes = isinstance(path, bytes)
-+        have_proc = os.path.isdir("/proc/self/fd")
-+        for root, dirs, files, dirfd in os.fwalk(b"." if is_bytes else ".",
-+                                                 dir_fd=top):
-+            if have_proc:
-+                root = "/proc/self/fd/%d" % dirfd
-+                if is_bytes:
-+                    root = os.fsencode(root)
-+            else:
-+                root = os.path.normpath(os.path.join(realpath, root))
-             for name in files + dirs:
-                 lsetfilecon(os.path.join(root, name), context)
-+    finally:
-+        os.close(top)
+ 		if (allow_unknown())
+@@ -92,6 +99,11 @@ static int selinux_check_passwd_access_internal(access_vector_t requested)
  
- def copytree(src, dest):
-     """ An SELinux-friendly shutil.copytree method """
+ 		passwd_class = string_to_security_class("passwd");
+ 		if (passwd_class == 0) {
++			/* Only EINVAL means the policy lacks the class. */
++			if (errno != EINVAL) {
++				freecon(user_context);
++				return -1;
++			}
+ 			if (security_deny_unknown() == 0)
+ 				status = 0;
+ 		} else {
+diff --git a/libselinux/src/mapping.c b/libselinux/src/mapping.c
+index 1fd1f04d9cc9..bc4d4d3fe0f3 100644
+--- a/libselinux/src/mapping.c
++++ b/libselinux/src/mapping.c
+@@ -74,6 +74,9 @@ int selinux_set_mapping(const struct security_class_mapping *map)
+ 
+ 		p_out->value = string_to_security_class(p_in->name);
+ 		if (!p_out->value) {
++			/* A failed lookup is not an undefined class. */
++			if (errno != EINVAL)
++				goto err2;
+ 			selinux_log(
+ 				SELINUX_INFO,
+ 				"SELinux: Class %s not defined in policy.\n",
+diff --git a/libselinux/src/stringrep.c b/libselinux/src/stringrep.c
+index 558bea1dca2c..a06284b4e18b 100644
+--- a/libselinux/src/stringrep.c
++++ b/libselinux/src/stringrep.c
+@@ -54,122 +54,162 @@ get_class_cache_entry_value(security_class_t c)
+ 
+ static struct discover_class_node *discover_class(const char *s)
+ {
+-	int fd, ret;
++	int fd, ret, saved_errno;
++	const int entry_errno = errno;
+ 	char path[PATH_MAX];
+ 	char buf[20];
+-	DIR *dir;
++	DIR *dir = NULL;
+ 	struct dirent *dentry;
+ 	size_t i;
+ 
+ 	struct discover_class_node *node;
+ 
++	/*
++	 * On failure errno is EINVAL only if the loaded policy does not
++	 * define the class. Any other value means that the lookup itself
++	 * failed, and callers must not treat the class as unknown.
++	 */
+ 	if (!selinux_mnt) {
+-		errno = ENOENT;
++		errno = EINVAL;
+ 		return NULL;
+ 	}
+ 
+-	if (strchr(s, '/') != NULL)
++	if (strchr(s, '/') != NULL) {
++		errno = EINVAL;
+ 		return NULL;
++	}
+ 
+ 	/* allocate a node */
+-	node = malloc(sizeof(struct discover_class_node));
++	node = calloc(1, sizeof(struct discover_class_node));
+ 	if (node == NULL)
+ 		return NULL;
+ 
+ 	/* allocate array for perms */
+ 	node->perms = calloc(MAXVECTORS, sizeof(char *));
+ 	if (node->perms == NULL)
+-		goto err1;
++		goto err;
+ 
+ 	/* load up the name */
+ 	node->name = strdup(s);
+ 	if (node->name == NULL)
+-		goto err2;
++		goto err;
+ 
+ 	/* load up class index */
+ 	ret = snprintf(path, sizeof path, "%s/class/%s/index", selinux_mnt, s);
+-	if (ret < 0 || (size_t)ret >= sizeof path)
+-		goto err3;
++	if (ret < 0 || (size_t)ret >= sizeof path) {
++		errno = ENAMETOOLONG;
++		goto err;
++	}
+ 
+ 	fd = open(path, O_RDONLY | O_CLOEXEC);
+-	if (fd < 0)
+-		goto err3;
++	if (fd < 0) {
++		/* selinuxfs has no entry: the policy lacks the class */
++		if (errno == ENOENT)
++			errno = EINVAL;
++		goto err;
++	}
+ 
+ 	memset(buf, 0, sizeof(buf));
+ 	ret = read(fd, buf, sizeof(buf) - 1);
+-	close(fd);
+ 	if (ret < 0)
+-		goto err3;
++		goto err_close;
++	close(fd);
+ 
+-	if (sscanf(buf, "%hu", &node->value) != 1)
+-		goto err3;
++	if (sscanf(buf, "%hu", &node->value) != 1) {
++		errno = EIO;
++		goto err;
++	}
+ 
+ 	/* load up permission indices */
+ 	ret = snprintf(path, sizeof path, "%s/class/%s/perms", selinux_mnt, s);
+-	if (ret < 0 || (size_t)ret >= sizeof path)
+-		goto err3;
++	if (ret < 0 || (size_t)ret >= sizeof path) {
++		errno = ENAMETOOLONG;
++		goto err;
++	}
+ 
+ 	dir = opendir(path);
+ 	if (dir == NULL)
+-		goto err3;
++		goto err;
+ 
+-	dentry = readdir(dir);
+-	while (dentry != NULL) {
++	for (;;) {
+ 		unsigned int value;
+ 		struct stat m;
+ 
++		/* NULL with errno unchanged is the end of the directory */
++		errno = 0;
++		dentry = readdir(dir);
++		if (dentry == NULL) {
++			/* a short list would make defined permissions unknown */
++			if (errno)
++				goto err;
++			break;
++		}
++
+ 		ret = snprintf(path, sizeof path, "%s/class/%s/perms/%s",
+ 			       selinux_mnt, s, dentry->d_name);
+-		if (ret < 0 || (size_t)ret >= sizeof path)
+-			goto err4;
++		if (ret < 0 || (size_t)ret >= sizeof path) {
++			errno = ENAMETOOLONG;
++			goto err;
++		}
+ 
+ 		fd = open(path, O_RDONLY | O_CLOEXEC);
+ 		if (fd < 0)
+-			goto err4;
++			goto err;
+ 
+-		if (fstat(fd, &m) < 0) {
+-			close(fd);
+-			goto err4;
+-		}
++		if (fstat(fd, &m) < 0)
++			goto err_close;
+ 
+ 		if (m.st_mode & S_IFDIR) {
+ 			close(fd);
+-			dentry = readdir(dir);
+ 			continue;
+ 		}
+ 
+ 		memset(buf, 0, sizeof(buf));
+ 		ret = read(fd, buf, sizeof(buf) - 1);
+-		close(fd);
+ 		if (ret < 0)
+-			goto err4;
++			goto err_close;
++		close(fd);
+ 
+-		if (sscanf(buf, "%u", &value) != 1)
+-			goto err4;
++		if (sscanf(buf, "%u", &value) != 1) {
++			errno = EIO;
++			goto err;
++		}
+ 
+-		if (value == 0 || value > MAXVECTORS)
+-			goto err4;
++		if (value == 0 || value > MAXVECTORS) {
++			errno = EIO;
++			goto err;
++		}
+ 
+ 		node->perms[value - 1] = strdup(dentry->d_name);
+ 		if (node->perms[value - 1] == NULL)
+-			goto err4;
+-
+-		dentry = readdir(dir);
++			goto err;
+ 	}
+ 	closedir(dir);
+ 
++	/* the loop above clears errno, which a success must not do */
++	errno = entry_errno;
+ 	return node;
+ 
+-err4:
+-	closedir(dir);
+-	for (i = 0; i < MAXVECTORS; i++)
+-		free(node->perms[i]);
+-err3:
++err_close:
++	saved_errno = errno;
++	close(fd);
++	errno = saved_errno;
++err:
++	/*
++	 * Callers tell an undefined class (EINVAL) from a failed lookup by
++	 * errno, so keep the cleanup from changing it.
++	 */
++	saved_errno = errno;
++	if (dir)
++		closedir(dir);
++	if (node->perms) {
++		for (i = 0; i < MAXVECTORS; i++)
++			free(node->perms[i]);
++		free(node->perms);
++	}
+ 	free(node->name);
+-err2:
+-	free(node->perms);
+-err1:
+ 	free(node);
++	errno = saved_errno;
+ 	return NULL;
+ }
+ 
+@@ -220,10 +260,8 @@ security_class_t string_to_security_class(const char *s)
+ 
+ 	/* Discover outside of lock; reads selinuxfs */
+ 	node = discover_class(s);
+-	if (node == NULL) {
+-		errno = EINVAL;
++	if (node == NULL)
+ 		return 0;
+-	}
+ 	value = node->value;
+ 
+ 	/*
+diff --git a/libselinux/tests/.gitignore b/libselinux/tests/.gitignore
+index 8051b2087402..7a51ee1d1593 100644
+--- a/libselinux/tests/.gitignore
++++ b/libselinux/tests/.gitignore
+@@ -26,3 +26,4 @@ test-restorecon-digest
+ /test-optional-files
+ /test-avc-stale-locks
+ /test-check-access-unknown
++/test-class-lookup-failure
 diff --git a/libselinux/tests/Makefile b/libselinux/tests/Makefile
-index 1d69853ef601..e350cca699bd 100644
+index e350cca699bd..b0be63282255 100644
 --- a/libselinux/tests/Makefile
 +++ b/libselinux/tests/Makefile
-@@ -44,6 +44,7 @@ test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-r
- 	./test-auxiliary-duplicates ../utils/sefcontext_compile
- 	./test-android-specfiles
- 	$(PYTHON) test_policy_open.py
-+	$(PYTHON) test_chcon_recursive.py
- 	./test-regex-tls
- 	./test-policy-root-boundary
- 	./test-match-limit
-diff --git a/libselinux/tests/test_chcon_recursive.py b/libselinux/tests/test_chcon_recursive.py
+@@ -26,7 +26,7 @@ test: test-context-level
+ test-context-level: test_context_level.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=getcon,--wrap=security_check_context,--wrap=context_new,--wrap=context_range_set,--wrap=context_to_str $(PCRE_LDLIBS) -ldl -pthread
+ 
+-test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-restorecon-exclude test-restorecon-xdev test-label-init-oom test-label-merge test-substitution-hash test-substitution-restorecon test-readable-fallback test-digest-inputs test-load-policy-version test-auxiliary-duplicates test-android-specfiles test-regex-tls test-policy-root-boundary test-match-limit test-avc-lock-failure test-descendant-oom test-regex-context-lifetime test-avc-stale-locks test-check-access-unknown test-regex-context-exit test-precompiled-regex-anchoring
++test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-restorecon-exclude test-restorecon-xdev test-label-init-oom test-label-merge test-substitution-hash test-substitution-restorecon test-readable-fallback test-digest-inputs test-load-policy-version test-auxiliary-duplicates test-android-specfiles test-regex-tls test-policy-root-boundary test-match-limit test-avc-lock-failure test-descendant-oom test-regex-context-lifetime test-avc-stale-locks test-check-access-unknown test-regex-context-exit test-precompiled-regex-anchoring test-class-lookup-failure
+ 	./test-restorecon-digest
+ 	./test-restorecon-errors
+ 	./test-restorecon-errno
+@@ -56,6 +56,7 @@ test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-r
+ 	./test-context-level
+ 	./test-avc-stale-locks
+ 	./test-check-access-unknown
++	./test-class-lookup-failure
+ 
+ clean:
+ 	rm -f test-context-level
+@@ -75,6 +76,7 @@ clean:
+ 	rm -f test-check-access-unknown
+ 	rm -f test-regex-context-exit
+ 	rm -f test-precompiled-regex-anchoring
++	rm -f test-class-lookup-failure
+ 
+ test-restorecon-exclude: test_restorecon_exclude.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(EXCLUDE_WRAPS)) $(PCRE_LDLIBS) -ldl -pthread
+@@ -148,3 +150,6 @@ test-regex-context-exit: test_regex_context_exit.c ../src/libselinux.a
+ 
+ test-precompiled-regex-anchoring: test_precompiled_regex_anchoring.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) -DUSE_PCRE2 -DPCRE2_CODE_UNIT_WIDTH=8 $(LDFLAGS) -o $@ $^ $(PCRE_LDLIBS) -ldl -pthread
++
++test-class-lookup-failure: test_class_lookup_failure.c ../src/libselinux.a
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=is_selinux_enabled,--wrap=security_getenforce,--wrap=selinux_status_open,--wrap=selinux_status_close,--wrap=selinux_status_updated,--wrap=getprevcon_raw,--wrap=security_compute_av_flags_raw $(PCRE_LDLIBS) -ldl -pthread
+diff --git a/libselinux/tests/test_class_lookup_failure.c b/libselinux/tests/test_class_lookup_failure.c
 new file mode 100644
-index 000000000000..6231aad60a59
+index 000000000000..d89d9b134908
 --- /dev/null
-+++ b/libselinux/tests/test_chcon_recursive.py
-@@ -0,0 +1,219 @@
-+import ast
-+import os
-+from pathlib import Path
-+import tempfile
-+import unittest
-+from unittest import mock
++++ b/libselinux/tests/test_class_lookup_failure.c
+@@ -0,0 +1,215 @@
++#define _GNU_SOURCE
++#undef NDEBUG
++#include <assert.h>
++#include <errno.h>
++#include <fcntl.h>
++#include <ftw.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/resource.h>
++#include <sys/stat.h>
++#include <unistd.h>
++#include <selinux/avc.h>
++#include <selinux/selinux.h>
 +
++#define SCON "user_u:user_r:user_t:s0"
++#define TCON "system_u:object_r:sshd_unit_file_t:s0"
++#define MAX_FDS 32
 +
-+if os.environ.get("SELINUX_TEST_BINDING"):
-+    import selinux
-+    chcon = selinux.chcon
-+else:
-+    # Exercise the exact helper without requiring a built Python extension.
-+    source = (Path(__file__).resolve().parents[1] / "src" /
-+              "selinuxswig_python.i").read_text()
-+    code = source.split("%pythoncode %{", 1)[1].split("%}", 1)[0]
-+    function = next(node for node in ast.parse(code).body
-+                    if isinstance(node, ast.FunctionDef) and
-+                    node.name == "chcon")
-+    namespace = {"os": os}
-+    exec(compile(ast.Module(body=[function], type_ignores=[]),
-+                 "selinuxswig_python.i", "exec"), namespace)
-+    chcon = namespace["chcon"]
++int __wrap_is_selinux_enabled(void);
++int __wrap_security_getenforce(void);
++int __wrap_selinux_status_open(int fallback);
++void __wrap_selinux_status_close(void);
++int __wrap_selinux_status_updated(void);
++int __wrap_getprevcon_raw(char **con);
++int __wrap_security_compute_av_flags_raw(const char *scon, const char *tcon,
++					 security_class_t tclass,
++					 access_vector_t requested,
++					 struct av_decision *avd);
 +
-+CONTEXT = "system_u:object_r:test_t:s0"
++static char root[] = "/tmp/class-lookup-failure-XXXXXX";
++static int held[MAX_FDS];
++static unsigned nheld, decisions;
 +
++int __wrap_is_selinux_enabled(void)
++{
++	return 1;
++}
 +
-+class ChconRecursiveTests(unittest.TestCase):
-+    def setUp(self):
-+        directory = tempfile.TemporaryDirectory()
-+        self.addCleanup(directory.cleanup)
-+        self.base = os.path.realpath(directory.name)
-+        self.tree = os.path.join(self.base, "tree")
-+        self.outside = os.path.join(self.base, "outside")
-+        for name in ["tree/a/sub", "tree/b", "outside/dir"]:
-+            os.makedirs(os.path.join(self.base, name))
-+        for name in ["tree/file", "tree/a/file", "tree/a/sub/file",
-+                     "tree/b/file", "outside/file", "outside/dir/file"]:
-+            Path(self.base, name).touch()
++int __wrap_security_getenforce(void)
++{
++	return 1;
++}
 +
-+        # Stand in for lsetfilecon(): record the file each call would label.
-+        # Like lsetfilecon(), resolve every component except the last one.
-+        self.labelled = []
-+        self.requested = []
-+        self.on_label = None
-+        patcher = mock.patch.dict(chcon.__globals__,
-+                                  {"lsetfilecon": self.lsetfilecon,
-+                                   "fsetfilecon": self.fsetfilecon})
-+        patcher.start()
-+        self.addCleanup(patcher.stop)
++int __wrap_selinux_status_open(int fallback)
++{
++	(void)fallback;
++	return 0;
++}
 +
-+    def lsetfilecon(self, path, context):
-+        self.assertEqual(context, CONTEXT)
-+        parent, name = os.path.split(path)
-+        target = os.path.join(os.path.realpath(parent), name)
-+        os.lstat(target)
-+        self.requested.append(path)
-+        self.record(target)
++void __wrap_selinux_status_close(void)
++{
++}
 +
-+    def fsetfilecon(self, fd, context):
-+        self.assertEqual(context, CONTEXT)
-+        target = os.readlink("/proc/self/fd/%d" % fd)
-+        self.requested.append(target)
-+        self.record(target)
++int __wrap_selinux_status_updated(void)
++{
++	return 0;
++}
 +
-+    def record(self, target):
-+        self.labelled.append(target)
-+        if self.on_label:
-+            self.on_label(target)
++int __wrap_getprevcon_raw(char **con)
++{
++	*con = strdup(SCON);
++	return *con ? 0 : -1;
++}
 +
-+    def assert_inside(self, *trees):
-+        escaped = [path for path in self.labelled
-+                   if not any((path + os.sep).startswith(tree + os.sep)
-+                              for tree in trees)]
-+        self.assertEqual(escaped, [])
++/* The policy defines the classes below but allows nothing. */
++int __wrap_security_compute_av_flags_raw(const char *scon, const char *tcon,
++					 security_class_t tclass,
++					 access_vector_t requested,
++					 struct av_decision *avd)
++{
++	(void)scon;
++	(void)tcon;
++	(void)tclass;
++	(void)requested;
++	memset(avd, 0, sizeof(*avd));
++	avd->decided = ~0U;
++	avd->auditdeny = ~0U;
++	decisions++;
++	return 0;
++}
 +
-+    def paths(self, *names):
-+        return sorted(os.path.join(self.base, name) for name in names)
++static int quiet(int type, const char *fmt, ...)
++{
++	(void)type;
++	(void)fmt;
++	return 0;
++}
 +
-+    def test_not_recursive(self):
-+        chcon(self.tree, CONTEXT)
-+        self.assertEqual(self.labelled, [self.tree])
++static void put(const char *name, const char *text)
++{
++	char path[128], *slash;
++	FILE *fp;
 +
-+    def test_recursive(self):
-+        os.symlink(self.outside, os.path.join(self.tree, "dirlink"))
-+        os.symlink("missing", os.path.join(self.tree, "a", "dangling"))
-+        chcon(self.tree, CONTEXT, recursive=True)
-+        self.assertEqual(self.labelled[0], self.tree)
-+        self.assertEqual(sorted(self.labelled),
-+                         self.paths("tree", "tree/a", "tree/a/dangling",
-+                                    "tree/a/file", "tree/a/sub",
-+                                    "tree/a/sub/file", "tree/b",
-+                                    "tree/b/file", "tree/dirlink",
-+                                    "tree/file"))
++	snprintf(path, sizeof(path), "%s/%s", root, name);
++	for (slash = path + strlen(root); (slash = strchr(slash + 1, '/'));) {
++		*slash = '\0';
++		assert(mkdir(path, 0700) == 0 || errno == EEXIST);
++		*slash = '/';
++	}
++	fp = fopen(path, "w");
++	assert(fp && fputs(text, fp) >= 0 && fclose(fp) == 0);
++}
 +
-+    def test_recursive_without_proc(self):
-+        isdir = os.path.isdir
++static void put_class(const char *name, const char *index)
++{
++	char path[128];
 +
-+        def isdir_without_proc(path):
-+            return not path.startswith("/proc/") and isdir(path)
++	snprintf(path, sizeof(path), "class/%s/index", name);
++	put(path, index);
++	snprintf(path, sizeof(path), "class/%s/perms/start", name);
++	put(path, "1");
++}
 +
-+        with mock.patch("os.path.isdir", isdir_without_proc):
-+            chcon(self.tree, CONTEXT, recursive=True)
-+        self.assertEqual(sorted(self.requested),
-+                         self.paths("tree", "tree/a", "tree/a/file",
-+                                    "tree/a/sub", "tree/a/sub/file",
-+                                    "tree/b", "tree/b/file", "tree/file"))
++static int rm(const char *path, const struct stat *sb, int flag,
++	      struct FTW *ftw)
++{
++	(void)sb;
++	(void)flag;
++	(void)ftw;
++	return remove(path);
++}
 +
-+    def test_recursive_symlink_argument(self):
-+        link = os.path.join(self.base, "link")
-+        os.symlink("tree", link)
-+        chcon(link, CONTEXT, recursive=True)
-+        self.assertEqual(self.labelled[0], link)
-+        self.assertEqual(sorted(self.labelled),
-+                         self.paths("link", "tree/a", "tree/a/file",
-+                                    "tree/a/sub", "tree/a/sub/file",
-+                                    "tree/b", "tree/b/file", "tree/file"))
++/* Use up the descriptors of the process, except for "spare" of them. */
++static void exhaust_descriptors(unsigned spare)
++{
++	struct rlimit lim;
++	int fd;
 +
-+    def test_recursive_not_a_directory(self):
-+        for name in ["file", "dangling"]:
-+            with self.subTest(name=name):
-+                path = os.path.join(self.tree, name)
-+                if name == "dangling":
-+                    os.symlink("missing", path)
-+                self.labelled.clear()
-+                chcon(path, CONTEXT, recursive=True)
-+                self.assertEqual(self.labelled, [path])
++	assert(getrlimit(RLIMIT_NOFILE, &lim) == 0);
++	if (lim.rlim_cur > MAX_FDS)
++		lim.rlim_cur = MAX_FDS;
++	assert(setrlimit(RLIMIT_NOFILE, &lim) == 0);
 +
-+    def test_recursive_directory_replaced_by_symlink(self):
-+        subdirs = self.paths("tree/a", "tree/b")
-+        replaced = []
++	while ((fd = open("/dev/null", O_RDONLY | O_CLOEXEC)) >= 0) {
++		assert(nheld < MAX_FDS);
++		held[nheld++] = fd;
++	}
++	assert(errno == EMFILE && nheld >= spare);
++	while (spare--)
++		close(held[--nheld]);
++}
 +
-+        def replace_unvisited_directory(target):
-+            # The walk has entered the first subdirectory and has already
-+            # seen that the other one is a directory: swap that one now.
-+            parent = os.path.dirname(target)
-+            if replaced or parent not in subdirs:
-+                return
-+            victim = subdirs[1 - subdirs.index(parent)]
-+            os.rename(victim, os.path.join(self.base, "moved"))
-+            os.symlink(self.outside, victim)
-+            replaced.append(victim)
++static void release_descriptors(void)
++{
++	while (nheld)
++		close(held[--nheld]);
++}
 +
-+        self.on_label = replace_unvisited_directory
-+        chcon(self.tree, CONTEXT, recursive=True)
-+        self.assertEqual(len(replaced), 1)
-+        self.assert_inside(self.tree)
++int main(void)
++{
++	const struct security_class_mapping map[] = {
++		{ "service", { "start", NULL } },
++		{ "nosuchclass", { "start", NULL } },
++		{ NULL, { NULL } }
++	};
 +
-+    def replace_once(self, victim, moved):
-+        """ Replace victim by a link to outside after the first label """
-+        def replace(target):
-+            self.on_label = None
-+            os.rename(victim, moved)
-+            os.symlink(self.outside, victim)
-+        self.on_label = replace
++	/* selinuxfs of an enforcing system with handle_unknown=allow */
++	assert(mkdtemp(root));
++	put("deny_unknown", "0");
++	put("reject_unknown", "0");
++	put_class("service", "2");
++	set_selinuxmnt(root);
++	selinux_set_callback(SELINUX_CB_LOG,
++			     (union selinux_callback){ .func_log = quiet });
 +
-+    def test_recursive_root_replaced_by_symlink(self):
-+        moved = os.path.join(self.base, "moved")
-+        self.replace_once(self.tree, moved)
-+        chcon(self.tree, CONTEXT, recursive=True)
-+        self.assertEqual(self.labelled[0], self.tree)
-+        self.assert_inside(self.tree, moved)
-+        self.assertIn(os.path.join(moved, "a/sub/file"), self.labelled)
++	/* Controls: the policy is asked, an unknown class is allowed. */
++	errno = 0;
++	assert(selinux_check_access(SCON, TCON, "service", "start", NULL) ==
++	       -1);
++	assert(errno == EACCES && decisions == 1);
++	assert(selinux_check_access(SCON, TCON, "nosuchclass", "start", NULL) ==
++	       0);
++	assert(string_to_security_class("nosuchclass") == 0);
++	assert(errno == EINVAL);
++	assert(string_to_security_class("no/such/class") == 0);
++	assert(errno == EINVAL);
++	assert(selinux_check_passwd_access(1) == 0);
++	put_class("passwd", "3");
 +
-+    def test_recursive_root_replaced_before_open(self):
-+        real_open = os.open
++	/*
++	 * A policy load empties the class cache. With one descriptor left
++	 * the next lookup reads the class index but not its permissions.
++	 * That is a failure, not a class that the policy does not define.
++	 */
++	selinux_flush_class_cache();
++	exhaust_descriptors(1);
++	errno = 0;
++	assert(selinux_check_access(SCON, TCON, "service", "start", NULL) ==
++	       -1);
++	assert(errno == EMFILE);
++	errno = 0;
++	assert(string_to_security_class("service") == 0);
++	assert(errno == EMFILE);
++	assert(selinux_check_passwd_access(1) == -1);
++	assert(selinux_set_mapping(map) == -1);
 +
-+        def replace_and_open(path, *args, **kwargs):
-+            if path == self.tree:
-+                os.rename(self.tree, os.path.join(self.base, "moved"))
-+                os.symlink(self.outside, self.tree)
-+            return real_open(path, *args, **kwargs)
++	/* Nothing was cached for the failed lookups. */
++	release_descriptors();
++	errno = 0;
++	assert(selinux_check_access(SCON, TCON, "service", "start", NULL) ==
++	       -1);
++	assert(errno == EACCES);
++	assert(selinux_set_mapping(map) == 0);
++	/* A lookup that succeeds leaves errno alone. */
++	selinux_flush_class_cache();
++	errno = ERANGE;
++	assert(string_to_security_class("service") == 1);
++	assert(errno == ERANGE);
++	assert(string_to_security_class("nosuchclass") == 0);
 +
-+        with mock.patch("os.open", replace_and_open):
-+            with self.assertRaises(OSError):
-+                chcon(self.tree, CONTEXT, recursive=True)
-+        self.assertEqual(self.labelled, [])
-+
-+    def test_recursive_symlink_target_replaced(self):
-+        link = os.path.join(self.base, "link")
-+        os.symlink("tree", link)
-+        moved = os.path.join(self.base, "moved")
-+        self.replace_once(self.tree, moved)
-+        chcon(link, CONTEXT, recursive=True)
-+        self.assertEqual(self.labelled[0], link)
-+        self.assert_inside(link, moved)
-+        self.assertIn(os.path.join(moved, "a/sub/file"), self.labelled)
-+
-+    def test_recursive_symlink_replaced(self):
-+        link = os.path.join(self.base, "link")
-+        os.symlink("tree", link)
-+        self.replace_once(link, os.path.join(self.base, "moved"))
-+        chcon(link, CONTEXT, recursive=True)
-+        self.assert_inside(link, self.tree)
-+        self.assertIn(os.path.join(self.tree, "a/sub/file"), self.labelled)
-+
-+    def test_recursive_bytes(self):
-+        isdir = os.path.isdir
-+        for proc in [True, False]:
-+            with self.subTest(proc=proc):
-+                self.labelled.clear()
-+                with mock.patch("os.path.isdir", lambda path:
-+                                (proc or path != "/proc/self/fd") and
-+                                isdir(path)):
-+                    chcon(os.fsencode(self.tree), CONTEXT, recursive=True)
-+                self.assertEqual(sorted(map(os.fsdecode, self.labelled)),
-+                                 self.paths("tree", "tree/a", "tree/a/file",
-+                                            "tree/a/sub", "tree/a/sub/file",
-+                                            "tree/b", "tree/b/file",
-+                                            "tree/file"))
-+
-+    def test_recursive_descriptors(self):
-+        before = len(os.listdir("/proc/self/fd"))
-+        chcon(self.tree, CONTEXT, recursive=True)
-+        self.assertEqual(len(os.listdir("/proc/self/fd")), before)
-+
-+
-+if __name__ == "__main__":
-+    unittest.main()
++	assert(nftw(root, rm, 8, FTW_DEPTH | FTW_PHYS) == 0);
++	puts("class lookup failure: 4 descriptor-exhaustion cases and unknown-class controls passed");
++	return 0;
++}
 -- 
 2.56.1
 
