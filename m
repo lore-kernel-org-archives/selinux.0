@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797365414;
-	b=aO+vVWhr+JCi+cHKmKTVJC3AA30zz9K6S50oydStNzNmgQ+DdxHiHNRr0jAXFL0YEPWC
-	 fReFuLD0pumz5qFtZNInjCGFcG5ppBW4EWraMnVamZu+rnqQNxkW8wgph7mpBFTbjzNi8
-	 TDwuoZHzpCzFboH4gu5xUpZgekKoDHFa0cfUH/eIYszWlDNiKuW5FogtD6fKkAzGciCh6
-	 jaaFybT6BMK7LFO/S8oTg5iQI6U/i56kfuHd39OlfH6019GqDeTnlaTQW0pNgPKujU92w
-	 n0KvzwdzRb9J8IhJ6//5sU/e5JsBAopUUCwxK0M8jyJ5UsvCG47jTjGw2UZi22CxibA==
+	b=bPE1rAgHyNPHRzsddodOyaxibsLRXHiRopU9wiath5r8xhlSAyymcD7QULuoiziZoirx
+	 hqbY6WmTW3VS84QjCpm1S1+AOvwnsF2UkL5lIveW/Yd6QlkeyqKx25XQGTlF1QLS1cPbk
+	 6ah1FAQtBZAEJzyewhKOkzG/nghZEHMAI9hRROqjXUPI8tU7h2hamKRIz7xuszX/1OCFq
+	 WvYJc6anCm0iPtMnKIddH+A+bX283fffhgLi9R9sIvfVq9D+Yl4KKFFIr9sN7/qq4jztH
+	 LYvwjwubNLivce0ainguuavJY2GivCDgg38jtOdOwoe559FAT6Iu3C7sHapgknnkQhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797365414;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=wM0fFfoeEXJupCnyWMlAWXWLKzNxeiYgwF0iqvpEoKU=;
-	b=1XTBv7XI9kBT9fpumWE1ZChB+DbgsC1J9xz220zvndXW4SPEm3338SIE0+6H4t50HPxB
-	 pgcXuREySDPoMnue/yFxztw0ZmMU3aEx9TDcl31XUijpPU5fW5z8XrSuw/DexUvqF0S9b
-	 ruhLtSSbgWquytDUcGR+lW9Xm9dafJJC50/iW4XWHISeG1QBvX8PvV1ft2tecCdQBM/De
-	 4ppukq6G/+YgH5ptx9hSei1MY/aNTA8FxNr4HxR6Eg84JYNmKW7N+7Rtu8gaLhZ0imrta
-	 vpTcR+jTaXToWMolEdZSf+gbSeEoqmyt81C1b8tga2Qhxxmt8DAc+zwif8t0IEgaOcw==
+	bh=yn4P8MLvugKXedqn9XW6rivtwlwVoFKHx7Uzhdq9MVM=;
+	b=NngjcTEIS0XUU7lekVy5BSm6rbXuOL8SrcrL486nF9PStjvIbGJqgms9NpSzXpgEiP3T
+	 9Ng7OTKRYVwBI6udnhWemCfeV5UIawl28hWorcDV9OKIueY4zJ3j2vKttAhJCUxMcBdOt
+	 8POPOk4KsG0ssg4DhHTgv8aiaPph38qFBNsXmKcOrHp8xn3tMZ7322lOS5Uue4SJPqJnq
+	 oJZhpybCPkLq04Phe5dnj4d6b4tb63Y/qBoWsLCDM3JkPV+xZbdPwpvPah4K1Q5hMW1AW
+	 SSEGDHDU5UbQHjPkm3HpDs+jx9fezfXgPFaAXpxAr0ksga/EttXzwIKgxY+2TmBBNOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VyLTQIyV;
-	arc=none smtp.remote-ip=209.85.222.182
-Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W8+0XKQ2;
+	arc=none smtp.remote-ip=209.85.222.174
+Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A8D3606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA55E606A31D
 	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 20:10:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A8D3606A321
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA55E606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VyLTQIyV
-Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-9497a167a6aso173448685a.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W8+0XKQ2
+Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-94a7abed56aso117080285a.2
         for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 12:10:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797365412; x=1797970212; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797365413; x=1797970213; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wM0fFfoeEXJupCnyWMlAWXWLKzNxeiYgwF0iqvpEoKU=;
-        b=VyLTQIyV3LxsO2cn4R/5942fGAIDL/fiZewCO3RKEvlXtfj3UJvG/iJWPhS3SY+vLJ
-         m+PAOA+oyRYeiiucCvLE3pAJc2xjlziyB87bdDZuU8Y+oIgCvu9rCcY33fny2H8uI3/I
-         +LNRStB25hAk75HeSwurcaeTLfWA4wl9Ij8A59LiyGQusrUDtk+mrQC4kZILgucClKU/
-         +11SE/P8PiNdC0eaZKPwxGSA79CQhfI2bdefXKP0zcYyJpligvlHlDbyLyuEcrZ0TQ0Y
-         KzWRm97F/f5kQf8HhsHD6CdBT4mu5GONz9lFP90shLCbM9KUtj5OLmejoULXgdOVDljS
-         qmrw==
+        bh=yn4P8MLvugKXedqn9XW6rivtwlwVoFKHx7Uzhdq9MVM=;
+        b=W8+0XKQ2/eWFNA4TCelxKUPuEvCuQ6xs4RQ+QtnitcO09iIIMEhGku+ABYF+HwnYLK
+         w0ShuO4DMnb3LaaZb8/LpDaL+wnebkOWpFuPMqVYdEahqQh/Y5NgeqYYQuN8D02HVj48
+         gr32qBn5hveQQ1Dmv3GH0xAWQgipiHgFd6dWozFMY7djLb4ZRFnZV29PLPNlT9FZ7KHK
+         p4hzuGNkbvfLAGbsMB2+wHU0K1Nu6VU+5Re9Mv0BVb2O2X8rTLoM2cC2sEK/9m2QO6d0
+         BazLMr/q5b2IEehHbIuzFp9tY6u+Sa0q8jrwYPQk13HAwjvkcKgPRzXHHDR7GNGQdw5w
+         hBTg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797365412; x=1797970212;
+        d=1e100.net; s=20260707; t=1797365413; x=1797970213;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wM0fFfoeEXJupCnyWMlAWXWLKzNxeiYgwF0iqvpEoKU=;
-        b=mw+H2W4jsRSeUli08qvynJ1n0WcbyiabP30+mdSGOslGyaFglvMqASKbJBrsn2t3Bg
-         FQgTo5MVSU3/wRJlqoq6iWfLZrujJxpt5rLgDp2RZuLd2VtnwWRW9Ol0FwwPZ982H7Ca
-         PKQy6x93tqI99VCuJQmglbpnYMKn2nnaWpqTkJpXlSHlWmq26QhZMeiN6ALKHSB6+D/U
-         0BHQguaJUjYnRyu0KPztZGImo+mOTrYmkDQ5iYj/VP+167EN50eC7yNDBZ07m4ZVvTrQ
-         7YegjBuWhFKvjcMRl27oQCf3OUXpCkfmGOUfEuKup1XSWT2wh9oQSAFKwEnbaehTIPF3
-         X9Og==
-X-Gm-Message-State: AB4q+uGpQUiIdwoh8IEBFWXs2HVnaMwa5mzpZDfyPS7X9ZP+X1m0eGkb
-	2ZBC/+Ce4fZvgusztmjsR09ULtXxkjf7CpaCBhQ0ATxpWuP1yc5W8nL5ijm4p9xp
-X-Gm-Gg: AZFdTZdKiaWz7l1y/cLm8gpAQfaMOksbDrphvjCLBUHphMjPq4nQKEAe/JyKnlH9O4e
-	+97a1YSv3PbszMjUalmetljAQYqg2AvHkFjDo42e+11+m7hGa+zTK7t3v/4KuAwdkyfxfA4lHVs
-	7kBgOUBh2QX4hMzD/u09IdtUTaU2G2bXZN0smcp2tg93S27gpRT5QWIM0GQxVJBVBhdzlJvbfGF
-	/23fbfAHKgIwkiZc6w7znzLsNwkfZuOWY/i1d5bhljLGSbGS0XbWS37TBtFV8hqPj0DhLOVbFus
-	rl46QORR2GRhJCXhJiXhVyN+Avx2BYlcpg8lLLrXwZufhJZzWL6m067PAmLRUohAm0OlKA1mYHK
-	Y3rG5TnSHV/WYkNmDbmnC5oov0QBl/GdPSUjIueulD/0Wkf/TfkCB3i/myetpb3jVluskWukyii
-	b/nLuiowMrzlea29wxHtn9GoqDOZQWSDd4dC0cZbyEbGHR4FJ/FufMsIYhzQSgboaeMm/B9vzBq
-	xWp3Wr1srQXlzo7/iSKtYpm8U/FyXTWvQXA5zZwRhIIMZonFzmNfdW10rP5TDDY/V5wBECvTlC3
-	Up0g+wK8PDTHFQAEy7/JKuDdfgR4g75GNPBtH39bJwHqnjAcunaNWTMwFLw3uGXvHX1l7N7Y6Vd
-	OT37szrm2vVnCOlQLpUfxdezkoqSrRbvw09Kvkq7pa6Uch2B3HRh6F2V+htmbji0mGpcyUmMkRE
-	IjpxF26DVFQixy0gx6dimAbxI4ynYTenjeeViSU5ZGhwjn4tm7O+d0h16HuPVyaf8Hj4cV
-X-Received: by 2002:a05:620a:1788:b0:949:82b5:402d with SMTP id af79cd13be357-94d45e06831mr48927985a.12.1797365412272;
+        bh=yn4P8MLvugKXedqn9XW6rivtwlwVoFKHx7Uzhdq9MVM=;
+        b=MxBRWNlVNqV10tH3sdGTn+jpd/Pckf/Vg0KtOhqdMKiitcZt06lDY04flHLGRq75LD
+         1ntLiLjvJfy78ELUUTdnQZlGz2Fk+aaF0ugN89rlAyOOzoRRoQmszhBVYKwc/4Fvn/X4
+         02nOxgJa2K78JBc86Z1dtBR7OrjrJVY4/d0BVgWHw4qG34/z32N3m7/3qgPmgHg68dNS
+         +ECDt+6w8icGRYfhE3pCLohZCU2BXOOatnF+HfJAtEe2WBCzDxddH1mQIHNktmR6HjFg
+         al8O2tJ32gyA7P7aK/SNB5A8RxO3Ke3wv99IfqVmTcvuDmq4zNtwC4ykzCQcd0Zmj9T0
+         g4yQ==
+X-Gm-Message-State: AB4q+uFCxoRxH5SNdfSf6mq65H2ycr58TAiBWt6K+gAwHIn1GPp2knwc
+	HF4lh08gmr67NzNnPvs35Utn1e4Wiq1Y+RK+vb8tDF0hATe5hWdRZB/qBrS+oGKx
+X-Gm-Gg: AZFdTZeDyNNKuZPkXeBlDQJfD5eavDri7XyPb8HNsWD3oNPO3Ypt4EHRf/+Ou9jmuCi
+	5lG2sRv4KkRWoBehqRvz+f2mF2+yMm/z35P6+rdD8tQyT+cOp1UOhpPb+PCO1Dec1OpSEXbcBUj
+	fWBnUbeLBjD4J03KekUvnX/5PfHi7jyNfhJimVKrSzQGSFi1iBKcDsNVU9g3uES5PAMQKDJur2z
+	sFV0PS71gjPRMRnH4cZvV9uLQG1WhEQy57v9iBirORxA6aJ/ZSMYHZ9KVCN3+etPo1EmRo9oJPI
+	1LfqOoqpJRwLTNE1Mhp0DJR26rSsiceGqp2y65px56xXm16jWqnVy6Y8t08Mw9T1Nboy4i1fC4y
+	FfTtnstBYV3O0zdx58Za+RljWOn/hDLyZ1llhqIM7SN6R5nnT4njhCTXEELtLdjh7/u54hYb8mj
+	hehh06Z8qljsZSdXlNwtX2MLcsoS1AcwVI691tRvbEE5p/hSrO6Am5UW0vq8tcduIrs7hVpIkaL
+	ve6zZ9aParXhPEQkZCKxHJgkWugjoD2lfWFztAvz/bGSGiGTLRFnpYJ4TwWRoE4aDd+u9N+zbVs
+	lC+DUHNqc1b2Pr/vlfFibqiJqCDhG0R4MQJ3vt0gdES12LS7DQRAgieLVVfwbcwS2AtWiSBBBol
+	yaQIQLdzu/eVljScFY7gFPTJZ/iL2I2Q7GsUERdJ8NaAIgFwoHZ/QGUPVJiprodJydrffwKKP1+
+	CI8sXurN4I9OZc80zDF1lvgIZYwbdVG42m7RN9Hk0KuABK54jLlhFI7Dl5NfYTU9WUplzB
+X-Received: by 2002:a05:620a:2682:b0:94a:8bf:19b2 with SMTP id af79cd13be357-94d4744380bmr54699085a.31.1797365412864;
         Tue, 15 Dec 2026 12:10:12 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3f26c51csm23112685a.36.2026.12.15.12.10.11
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3f26c51csm23112685a.36.2026.12.15.12.10.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 12:10:11 -0800 (PST)
+        Tue, 15 Dec 2026 12:10:12 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH v3 29/42] libsepol/cil: compare the categories of context rules as sets
-Date: Tue, 15 Dec 2026 15:09:24 -0500
-Message-ID: <20261215200938.397364-29-stephen.smalley.work@gmail.com>
+Subject: [PATCH v3 30/42] libsepol/cil: reject more than 65535 types and attributes
+Date: Tue, 15 Dec 2026 15:09:25 -0500
+Message-ID: <20261215200938.397364-30-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215200938.397364-1-stephen.smalley.work@gmail.com>
 References: <20261215200938.397364-1-stephen.smalley.work@gmail.com>
@@ -104,330 +104,288 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-cats_compare() returns 0 whenever both levels have categories,
-whichever they are, so two levels that differ only in their categories
-compare equal. __cil_post_process_context_rules() then takes
-filecon, portcon, nodecon, netifcon, genfscon, fsuse, ibpkeycon,
-ibendportcon and Xen context rules that differ only in their categories
-for duplicates and, with multiple declarations allowed, silently drops
-one of them, so the object gets fewer categories than a module asked
-for.
+The CIL compiler takes the values of types and kept attributes from the
+32-bit symbol table counter without an upper limit, but an avtab key
+stores the source and target type in 16 bits. With more than 65535
+types and attributes, __cil_insert_avrule() and the other writers of
+avtab keys truncate the values, and allow, type and extended permission
+rules, and the neverallow check, apply to other types than written.
+checkpolicy and the expander already refuse such policies ("type space
+overflow").
 
-Compare the categories as sets. A plain list of categories is left as
-written, so it may be in any order and name a category more than once;
-look each category up in the other list, and order two unequal sets by
-the lowest category that only one of them has, so that the comparison
-stays antisymmetric and transitive. Equal sets written differently (in
-another order, as a range, a categoryset, an alias, a named level,
-range or context, or a macro argument) still compare equal.
+Check the value where it is assigned, in cil_type_to_policydb() and
+cil_typeattribute_to_policydb(), and fail with "Too many types and
+attributes". The symbol table already owns the key and the datum at that
+point, so they are not freed on the new error path.
 
-Policies that relied on the silent merge now fail to build with a
-conflict between the two rules.
+Add a CUnit suite that checks both sides of the limit for types and for
+attributes.
 
-Add test_cil_context_cats to "make -C libsepol test".
-
-Reference: ANT-2026-TBRSB09P
-Fixes: 4ba19b541d06 ("libsepol/cil: Improve processing of context rules")
+Reference: ANT-2026-BAID8D2M
+Fixes: b19eafb97feb ("Squashed 'libsepol/cil/' content from commit c13ce01")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsepol/.gitignore                           |   1 +
- libsepol/cil/src/cil_post.c                   |  36 +++-
- libsepol/tests/.gitignore                     |   1 +
- libsepol/tests/Makefile                       |  11 +-
- .../tests/regression/test_cil_context_cats.c  | 177 ++++++++++++++++++
- 5 files changed, 215 insertions(+), 11 deletions(-)
- create mode 100644 libsepol/tests/regression/test_cil_context_cats.c
+ libsepol/cil/src/cil_binary.c   |  20 ++++
+ libsepol/tests/libsepol-tests.c |   2 +
+ libsepol/tests/test-cil.c       | 173 ++++++++++++++++++++++++++++++++
+ libsepol/tests/test-cil.h       |  10 ++
+ 4 files changed, 205 insertions(+)
+ create mode 100644 libsepol/tests/test-cil.c
+ create mode 100644 libsepol/tests/test-cil.h
 
-diff --git a/libsepol/.gitignore b/libsepol/.gitignore
-index 2e7dc4cb0356..e35fad8a7de7 100644
---- a/libsepol/.gitignore
-+++ b/libsepol/.gitignore
-@@ -6,3 +6,4 @@ utils/sepol_compute_relabel
- utils/sepol_validate_transition
- libsepol.map
- tests/regression/test_conditional_count
-+tests/regression/test_cil_context_cats
-diff --git a/libsepol/cil/src/cil_post.c b/libsepol/cil/src/cil_post.c
-index b9d5696f39a7..a5c6ecd55220 100644
---- a/libsepol/cil/src/cil_post.c
-+++ b/libsepol/cil/src/cil_post.c
-@@ -70,8 +70,8 @@ static int __cil_expr_list_to_bitmap(struct cil_list *expr_list, ebitmap_t *out,
- 
- static int cats_compare(struct cil_cats *a, struct cil_cats *b)
- {
--	struct cil_list_item *i, *j;
--	int rc;
-+	struct cil_list_item *i;
-+	struct cil_cat *cat, *only_a = NULL, *only_b = NULL;
- 
- 	if (a == b)
- 		return 0;
-@@ -80,15 +80,33 @@ static int cats_compare(struct cil_cats *a, struct cil_cats *b)
- 	if (!b)
- 		return 1;
- 
--	/* Expects cat expression to have been evaluated */
-+	/*
-+	 * Expects cat expression to have been evaluated. A plain list of
-+	 * categories is left as written, so it can be in any order and can
-+	 * name a category more than once. Find the lowest category that
-+	 * only one of the two sets contains.
-+	 */
- 	cil_list_for_each(i, a->datum_expr) {
--		cil_list_for_each(j, b->datum_expr) {
--			rc = strcmp(DATUM(i->data)->fqn, DATUM(j->data)->fqn);
--			if (!rc)
--				return rc;
--		}
-+		cat = i->data;
-+		if (!cil_list_contains(b->datum_expr, cat) &&
-+		    (!only_a || cat->value < only_a->value))
-+			only_a = cat;
+diff --git a/libsepol/cil/src/cil_binary.c b/libsepol/cil/src/cil_binary.c
+index db25d409f2f9..9ca05071d48e 100644
+--- a/libsepol/cil/src/cil_binary.c
++++ b/libsepol/cil/src/cil_binary.c
+@@ -526,6 +526,16 @@ int cil_type_to_policydb(policydb_t *pdb, struct cil_type *cil_type,
+ 	if (rc != SEPOL_OK) {
+ 		goto exit;
  	}
--	return 0;
-+	cil_list_for_each(i, b->datum_expr) {
-+		cat = i->data;
-+		if (!cil_list_contains(a->datum_expr, cat) &&
-+		    (!only_b || cat->value < only_b->value))
-+			only_b = cat;
++	/*
++	 * An avtab key stores a type value in 16 bits. The symtab owns key
++	 * and sepol_type by now, so do not free them.
++	 */
++	if (value > UINT16_MAX) {
++		cil_log(CIL_ERR,
++			"Too many types and attributes, the maximum is %u\n",
++			UINT16_MAX);
++		return SEPOL_ERR;
 +	}
-+
-+	if (!only_a && !only_b)
-+		return 0;
-+	/* The set that contains that category sorts first */
-+	if (!only_b)
-+		return -1;
-+	if (!only_a)
-+		return 1;
-+	return spaceship_cmp(only_a->value, only_b->value);
- }
+ 	sepol_type->s.value = value;
+ 	sepol_type->primary = 1;
  
- static int level_compare(struct cil_level *a, struct cil_level *b)
-diff --git a/libsepol/tests/.gitignore b/libsepol/tests/.gitignore
-index f6a41b370746..5f3276c2cf14 100644
---- a/libsepol/tests/.gitignore
-+++ b/libsepol/tests/.gitignore
-@@ -1,3 +1,4 @@
- libsepol-tests
- /regression/test_conditional_count
- /regression/test_conditional_order
-+/regression/test_cil_context_cats
-diff --git a/libsepol/tests/Makefile b/libsepol/tests/Makefile
-index 01bf982bf961..a876bc45b63a 100644
---- a/libsepol/tests/Makefile
-+++ b/libsepol/tests/Makefile
-@@ -59,6 +59,7 @@ $(EXE): $(objs) $(parserobjs) $(LIBSEPOL)
- clean: 
- 	rm -f $(objs) $(EXE) regression/test_conditional_count
- 	rm -f regression/test_conditional_order
-+	rm -f regression/test_cil_context_cats
- 	rm -f $(policies)
- 	rm -f policies/test-downgrade/policy.hi policies/test-downgrade/policy.lo
+@@ -662,6 +672,16 @@ int cil_typeattribute_to_policydb(policydb_t *pdb,
+ 	if (rc != SEPOL_OK) {
+ 		goto exit;
+ 	}
++	/*
++	 * An avtab key stores a type value in 16 bits. The symtab owns key
++	 * and sepol_attr by now, so do not free them.
++	 */
++	if (value > UINT16_MAX) {
++		cil_log(CIL_ERR,
++			"Too many types and attributes, the maximum is %u\n",
++			UINT16_MAX);
++		return SEPOL_ERR;
++	}
+ 	sepol_attr->s.value = value;
+ 	sepol_attr->primary = 1;
  
-@@ -68,7 +69,7 @@ clean:
- #   you should either link runtime to your application or manually preload it with LD_PRELOAD
- #
- # when the source code is built with ASan
--test: $(EXE) $(policies) test-conditional-count test-conditional-order
-+test: $(EXE) $(policies) test-conditional-count test-conditional-order test-cil-context-cats
- 	$(ENV) -i $(MKDIR) -p policies/test-downgrade
- 	../../checkpolicy/checkpolicy -M policies/test-cond/refpolicy-base.conf -o policies/test-downgrade/policy.hi	
- 	./$(EXE)
-@@ -85,4 +86,10 @@ regression/test_conditional_order: regression/test_conditional_order.c $(LIBSEPO
- test-conditional-order: regression/test_conditional_order
- 	./regression/test_conditional_order
+diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
+index 376a79692b7a..6a794236b5c1 100644
+--- a/libsepol/tests/libsepol-tests.c
++++ b/libsepol/tests/libsepol-tests.c
+@@ -31,6 +31,7 @@
+ #include "test-module-to-cil.h"
+ #include "test-ocontext.h"
+ #include "test-cil-blockabstract.h"
++#include "test-cil.h"
  
--.PHONY: all policies clean test test-conditional-count test-conditional-order
-+regression/test_cil_context_cats: regression/test_cil_context_cats.c $(LIBSEPOL)
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< $(LIBSEPOL)
-+
-+test-cil-context-cats: regression/test_cil_context_cats
-+	./regression/test_cil_context_cats
-+
-+.PHONY: all policies clean test test-conditional-count test-conditional-order test-cil-context-cats
-diff --git a/libsepol/tests/regression/test_cil_context_cats.c b/libsepol/tests/regression/test_cil_context_cats.c
+ #include <CUnit/Basic.h>
+ #include <CUnit/Console.h>
+@@ -86,6 +87,7 @@ static bool do_tests(int interactive, int verbose)
+ 	DECLARE_SUITE(module_to_cil);
+ 	DECLARE_SUITE(ocontext);
+ 	DECLARE_SUITE(cil_blockabstract);
++	DECLARE_SUITE(cil);
+ 
+ 	if (verbose)
+ 		CU_basic_set_mode(CU_BRM_VERBOSE);
+diff --git a/libsepol/tests/test-cil.c b/libsepol/tests/test-cil.c
 new file mode 100644
-index 000000000000..9c34d811ce43
+index 000000000000..aa50c915fd41
 --- /dev/null
-+++ b/libsepol/tests/regression/test_cil_context_cats.c
-@@ -0,0 +1,177 @@
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
++++ b/libsepol/tests/test-cil.c
+@@ -0,0 +1,173 @@
++#include "test-cil.h"
 +
 +#include <sepol/cil/cil.h>
++#include <sepol/policydb.h>
++#include <sepol/policydb/avtab.h>
++#include <sepol/policydb/policydb.h>
 +
-+#define ARRAY_SIZE(x) (sizeof(x) / sizeof((x)[0]))
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
 +
-+/*
-+ * With multiple declarations allowed, two context rules for the same object
-+ * are merged if their contexts are the same and are a conflict otherwise.
-+ * Check that the categories of the contexts take part in that decision.
-+ */
++extern int mls;
 +
-+static const char base[] =
-+	"(handleunknown deny) (mls true) "
-+	"(class file (read)) (classorder (file)) "
-+	"(sid kernel) (sidorder (kernel)) "
-+	"(sensitivity s0) (sensitivityorder (s0)) "
-+	"(category c0) (category c1) (category c2) (category c3) "
-+	"(categoryorder (c0 c1 c2 c3)) "
-+	"(categoryalias first) (categoryaliasactual first c0) "
-+	"(categoryset c0_c1 (c0 c1)) "
-+	"(sensitivitycategory s0 (range c0 c3)) "
-+	"(user test_u) (role test_r) (type test_t) "
-+	"(userrole test_u test_r) (roletype test_r test_t) "
-+	"(userlevel test_u (s0)) "
-+	"(userrange test_u ((s0) (s0 (range c0 c3)))) "
-+	"(sidcontext kernel (test_u test_r test_t ((s0) (s0)))) "
-+	"(allow test_t self (file (read))) ";
++static const char base_policy[] =
++	"(class CLASS (PERM))\n"
++	"(classorder (CLASS))\n"
++	"(sid SID)\n"
++	"(sidorder (SID))\n"
++	"(user USER)\n"
++	"(role ROLE)\n"
++	"(category CAT)\n"
++	"(categoryorder (CAT))\n"
++	"(sensitivity SENS)\n"
++	"(sensitivityorder (SENS))\n"
++	"(sensitivitycategory SENS (CAT))\n"
++	"(roletype ROLE t1)\n"
++	"(userrole USER ROLE)\n"
++	"(userlevel USER (SENS))\n"
++	"(userrange USER ((SENS)(SENS (CAT))))\n"
++	"(sidcontext SID (USER ROLE t1 ((SENS)(SENS))))\n";
 +
-+/* Each kind of context rule, written around the context */
-+static const char *const rules[][2] = {
-+	{ "(filecon \"/srv/payroll\" file ", ") " },
-+	{ "(portcon tcp 80 ", ") " },
-+	{ "(nodecon (10.0.0.1) (255.255.255.255) ", ") " },
-+	{ "(netifcon eth0 ", " (test_u test_r test_t ((s0) (s0)))) " },
-+	{ "(netifcon eth0 (test_u test_r test_t ((s0) (s0))) ", ") " },
-+	{ "(genfscon proc \"/payroll\" ", ") " },
-+	{ "(fsuse xattr ext4 ", ") " },
-+	{ "(ibpkeycon fe80:: 0x10 ", ") " },
-+	{ "(ibendportcon mlx5_0 1 ", ") " },
-+};
++/* A type attribute that is kept in the binary policy. */
++static const char kept_attribute[] = "(typeattribute ATTR)\n"
++				     "(typeattributeset ATTR (t1 t2))\n"
++				     "(expandtypeattribute (ATTR) false)\n";
 +
-+/* Levels in which the same categories are written in different ways */
-+static const char *const same[][2] = {
-+	{ "(s0 (c0 c1))", "(s0 (c1 c0))" },
-+	{ "(s0 (c0 c1))", "(s0 (c0 c1 c0))" },
-+	{ "(s0 (c0 c1))", "(s0 (range c0 c1))" },
-+	{ "(s0 (c0 c1))", "(s0 (c0_c1))" },
-+	{ "(s0 (c0 c1))", "(s0 (first c1))" },
-+	{ "(s0 (c2 c1 c0))", "(s0 (c0_c1 c2))" },
-+	{ "(s0 (c3 c2 c1 c0))", "(s0 (range c0 c3))" },
-+};
++/* Set while a test compiles a policy that is expected to be rejected. */
++static int expect_error;
 +
-+/* Levels with different categories */
-+static const char *const different[][2] = {
-+	{ "(s0 (c0 c1))", "(s0 (c0))" },
-+	{ "(s0 (c0 c1))", "(s0 (c1))" },
-+	{ "(s0 (c0))", "(s0 (c1))" },
-+	{ "(s0 (c0 c2))", "(s0 (c1 c2))" },
-+	{ "(s0 (c0 c1))", "(s0 (c1 c2))" },
-+	{ "(s0 (c1 c0))", "(s0 (range c0 c2))" },
-+	{ "(s0 (c0_c1))", "(s0 (first))" },
-+	{ "(s0 (c0_c1 c3))", "(s0 (c0_c1 c2))" },
-+	{ "(s0 (c0))", "(s0)" },
-+};
-+
-+static char messages[4096];
-+
-+static void keep_message(__attribute__((unused)) int lvl, const char *msg)
++static void log_handler(int lvl __attribute__((unused)), const char *msg)
 +{
-+	size_t used = strlen(messages);
++	if (!expect_error)
++		fprintf(stderr, "%s", msg);
++}
 +
-+	snprintf(messages + used, sizeof(messages) - used, "%s", msg);
++int cil_test_init(void)
++{
++	cil_set_log_handler(log_handler);
++	return 0;
++}
++
++int cil_test_cleanup(void)
++{
++	return 0;
 +}
 +
 +/*
-+ * Compile the base policy with one rule for each of the two levels, which is
-+ * the low level of both contexts if low is set and their high level if not.
-+ * Return the result of cil_compile() and the number of filecon rules left.
++ * Compile a CIL policy that declares the types t1 to t<ntypes>, which get the
++ * type values 1 to ntypes, optionally followed by a kept type attribute, which
++ * gets the next value. Its only rule is (allow t<ntypes> t2 (CLASS (PERM))).
 + */
-+static int compile(const char *const rule[2], const char *level1,
-+		   const char *level2, int low, unsigned int *filecons)
++static int compile_policy(unsigned int ntypes, int with_attribute,
++			  sepol_policydb_t **pdb)
 +{
-+	const char *const levels[] = { level1, level2 };
-+	char text[4096];
-+	size_t used = strlen(base), i;
-+	cil_db_t *db;
-+	char *out = NULL;
-+	size_t out_len = 0;
-+	int n, rc;
++	cil_db_t *db = NULL;
++	char *text = NULL;
++	size_t len = 0;
++	unsigned int i;
++	FILE *f;
++	int rc;
 +
-+	memcpy(text, base, used + 1);
-+	for (i = 0; i < 2; i++) {
-+		n = snprintf(text + used, sizeof(text) - used,
-+			     "%s(test_u test_r test_t (%s %s))%s", rule[0],
-+			     low ? levels[i] : "(s0)",
-+			     low ? "(s0 (range c0 c3))" : levels[i], rule[1]);
-+		if (n < 0 || (size_t)n >= sizeof(text) - used)
-+			abort();
-+		used += n;
-+	}
++	f = open_memstream(&text, &len);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(f);
++	fputs(base_policy, f);
++	for (i = 1; i <= ntypes; i++)
++		fprintf(f, "(type t%u)\n", i);
++	if (with_attribute)
++		fputs(kept_attribute, f);
++	fprintf(f, "(allow t%u t2 (CLASS (PERM)))\n", ntypes);
++	CU_ASSERT_FATAL(fclose(f) == 0);
 +
-+	messages[0] = '\0';
 +	cil_db_init(&db);
-+	cil_set_multiple_decls(db, 1);
-+	if (cil_add_file(db, "context-cats.cil", text, used) != 0)
-+		abort();
-+	rc = cil_compile(db);
-+	*filecons = 0;
-+	if (rc == 0) {
-+		if (cil_filecons_to_string(db, &out, &out_len) != 0)
-+			abort();
-+		for (i = 0; i < out_len; i++)
-+			*filecons += out[i] == '\n';
-+		free(out);
-+	}
++	cil_set_mls(db, mls);
++	CU_ASSERT_FATAL(cil_add_file(db, "test-cil", text, len) == SEPOL_OK);
++	CU_ASSERT_FATAL(cil_compile(db) == SEPOL_OK);
++
++	*pdb = NULL;
++	rc = cil_build_policydb(db, pdb);
++
 +	cil_db_destroy(&db);
++	free(text);
 +	return rc;
 +}
 +
-+static int check(const char *const rule[2], const char *level1,
-+		 const char *level2, int low, int conflict)
++static void check_accepted(unsigned int ntypes, int with_attribute)
 +{
-+	/* filecon is the one kind that can be listed without a policydb */
-+	unsigned int filecons, expected = !strncmp(rule[0], "(filecon", 8);
-+	int rc = compile(rule, level1, level2, low, &filecons);
++	sepol_policydb_t *pdb;
++	const type_datum_t *type;
++	avtab_key_t key;
++	char name[16];
 +
-+	if (conflict && rc != 0)
-+		return 0;
-+	if (!conflict && rc == 0 && filecons == expected)
-+		return 0;
-+	fprintf(stderr,
-+		"%s...%swith %s levels %s and %s: expected %s, got %d and %u filecon rule(s)\n%s",
-+		rule[0], rule[1], low ? "low" : "high", level1, level2,
-+		conflict ? "a conflict" : "one rule", rc, filecons, messages);
-+	return 1;
++	CU_ASSERT_FATAL(compile_policy(ntypes, with_attribute, &pdb) ==
++			SEPOL_OK);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(pdb);
++
++	/* The one rule must be stored for the type the source names. */
++	snprintf(name, sizeof(name), "t%u", ntypes);
++	type = hashtab_search(pdb->p.p_types.table, name);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(type);
++	CU_ASSERT_EQUAL(type->s.value, ntypes);
++
++	key.source_type = ntypes;
++	key.target_type = 2;
++	key.target_class = 1;
++	key.specified = AVTAB_ALLOWED;
++	CU_ASSERT_EQUAL(pdb->p.te_avtab.nel, 1);
++	CU_ASSERT_PTR_NOT_NULL(avtab_search(&pdb->p.te_avtab, &key));
++
++	if (with_attribute) {
++		type = hashtab_search(pdb->p.p_types.table, "ATTR");
++		CU_ASSERT_PTR_NOT_NULL_FATAL(type);
++		CU_ASSERT_EQUAL(type->flavor, TYPE_ATTRIB);
++		CU_ASSERT_EQUAL(type->s.value, ntypes + 1);
++	}
++
++	sepol_policydb_free(pdb);
 +}
 +
-+int main(void)
++static void check_rejected(unsigned int ntypes, int with_attribute)
 +{
-+	unsigned int failed = 0, checked = 0;
-+	const char *l1, *l2;
-+	size_t r, p;
-+	int low;
++	sepol_policydb_t *pdb;
++	int rc;
 +
-+	cil_set_log_handler(keep_message);
-+	for (r = 0; r < ARRAY_SIZE(rules); r++) {
-+		for (low = 0; low <= 1; low++) {
-+			for (p = 0; p < ARRAY_SIZE(same); p++) {
-+				l1 = same[p][0];
-+				l2 = same[p][1];
-+				failed += check(rules[r], l1, l2, low, 0);
-+				failed += check(rules[r], l2, l1, low, 0);
-+				checked += 2;
-+			}
-+			for (p = 0; p < ARRAY_SIZE(different); p++) {
-+				l1 = different[p][0];
-+				l2 = different[p][1];
-+				/* Control: each is fine when not contradicted */
-+				failed += check(rules[r], l1, l1, low, 0);
-+				failed += check(rules[r], l2, l2, low, 0);
-+				failed += check(rules[r], l1, l2, low, 1);
-+				failed += check(rules[r], l2, l1, low, 1);
-+				checked += 4;
-+			}
-+		}
++	expect_error = 1;
++	rc = compile_policy(ntypes, with_attribute, &pdb);
++	expect_error = 0;
++
++	CU_ASSERT_NOT_EQUAL(rc, SEPOL_OK);
++	if (rc == SEPOL_OK)
++		sepol_policydb_free(pdb);
++}
++
++/*
++ * The source and target type of an avtab key are 16 bits wide. A policy with
++ * more types and kept attributes than that must be rejected: their values
++ * would be truncated and the rules stored for other types.
++ */
++static void test_cil_type_limit(void)
++{
++	check_accepted(UINT16_MAX, 0);
++	check_rejected(UINT16_MAX + 1, 0);
++	check_rejected(UINT16_MAX + 2, 0);
++}
++
++static void test_cil_typeattribute_limit(void)
++{
++	check_accepted(UINT16_MAX - 1, 1);
++	check_rejected(UINT16_MAX, 1);
++}
++
++int cil_add_tests(CU_pSuite suite)
++{
++	if (NULL == CU_add_test(suite, "cil_type_limit", test_cil_type_limit)) {
++		CU_cleanup_registry();
++		return CU_get_error();
 +	}
-+	if (failed) {
-+		fprintf(stderr, "context categories: %u of %u checks failed\n",
-+			failed, checked);
-+		return 1;
++	if (NULL == CU_add_test(suite, "cil_typeattribute_limit",
++				test_cil_typeattribute_limit)) {
++		CU_cleanup_registry();
++		return CU_get_error();
 +	}
-+	printf("context categories: %u checks passed\n", checked);
 +	return 0;
 +}
+diff --git a/libsepol/tests/test-cil.h b/libsepol/tests/test-cil.h
+new file mode 100644
+index 000000000000..481d9d3925dc
+--- /dev/null
++++ b/libsepol/tests/test-cil.h
+@@ -0,0 +1,10 @@
++#ifndef TEST_CIL_H__
++#define TEST_CIL_H__
++
++#include <CUnit/Basic.h>
++
++int cil_test_init(void);
++int cil_test_cleanup(void);
++int cil_add_tests(CU_pSuite suite);
++
++#endif /* TEST_CIL_H__ */
 -- 
 2.56.1
 
