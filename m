@@ -1,70 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797374992;
-	b=QcdKgzl0UKaLiQrPwkuc+6HTuq98/shknAQSibCiTSV8aQfmGeNuHpm4g+YtVOQvjgNT
-	 zTiFa1sT3RX7P62RClW+Ct9kOI+/uFcsb55bJr9S3xrJAGAujfn1W5oT+q+POLYaW5urv
-	 KWModpJaF/FX2SXYA1Tuo2+0PDbzWN2eUIasQnSivLBujipGd7HDU5GhflqMmfewTuOR+
-	 PUnZS+6lZjtQ63VdRjwQSp3vE/l6jEMC74x5sORHrCoZXe/HZUwVqPLhNmoGrtRr+lnFj
-	 N/ZnVWl7hM+1OZGN0vWzSj4Wru/eUCAH9rK8b1BBhrcjDuHNlWuVlSaBctOqa+5nITg==
+	t=1797374993;
+	b=vHtwEHfYkiZBhwANfU2j75csz9t2Pi+PqLuRAk1e0elzOizyloOpirmVdY46SXDSHkBh
+	 EmaLFePqT+Re7st3WnekKSKglD3HKGdVzFEqE0fkR9MCYvfPoXgJlDQb7uBmyMjVlbJFD
+	 GOby2rn6mXuCWpynZrzIQEHsGa5ROAlPkNdSTxJUuy1fvcCH84cYpq6GneGFgtxDPeH96
+	 ylJQYlFOEhI5y/oqmfDTuVHu9B8eUcrqfxbPOrEd4KbrxcpXsveBXvIhlkbx1mrdLnhKk
+	 OX0WBTEdXmGUotcYS109lrEkVWXejr/9dLIVZu4Lus00LVsgFg5SOwa8uLgkySqtIeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797374992;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797374993;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=InsMye3UC7y8H7INW+UteP3SFeikA8UsO/Tv9CzmWT0=;
-	b=Fc+zX8nuKPhic6RbECcIDyXmPMMwHc7E7Vu5MGQyIWhUgU6sc5mp7wfHskz1W9pOoIfR
-	 xQX4TwpbdRnTo1+jNsQxg945ZAW+L8PN8NnhQIr1RjvnegwJcGI/PIsEi0rZP7vazXul2
-	 /itWea2hzjJC5uDhozfpfw7KcVojEOIHrZbnu1QkmZNklIg3WvWxmxn09HeUN+fzFISmY
-	 BoOAmO+SqLaLmRPEV8j9oRHjLiVhT+Yg8nivjm0yybk00pi8/dc2BVGtcGUFAWdWb8S8I
-	 ZKGhO77QJVbwTeMxq4QPo6lxyxnYmBLO/WMmRAmrYTpAhge8bqzG7C/nMynXmvKXxzQ==
+	bh=u/zVfod6uBLA3eXTHha6O1p4HufMrAfoZU1MzykTVZ0=;
+	b=lSJB/LSF6xwfY0FBYI7/0R1hQ0Cqb2UYg1ihbltBmPFsS8uveHkKazlJWn4MKtuKXSSf
+	 VcYTHgHSfkd0/LPKP+LnRybb8WfwU7JQVpz3AuJMV0O3ebYU27pP64Tn+NmKTBz7Qp6NB
+	 se7eidM9u3iCzLKuoBEU5ZkPvstb/KD0WR5/C154xPA/8lzn711ZdQ692GnOAOF4bU2DB
+	 X3tuDIemPw9RvXwGsuSBLFuxs+eK7hjS0wmRQku5tikGhiUHcve4kZ0rNikpEIcuw7P5p
+	 ovd4/yuVM3a+tlyTMKyzXTaHlo1ReZW1lb0aHUfvHWzdk5q+D2K+A0mzLF+WWHPedPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=io9pI3WS;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VFR23yYE;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51870606A321
-	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 22:49:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51870606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6A5A606A321
+	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 22:49:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6A5A606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=io9pI3WS
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VFR23yYE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797374990;
+	s=mimecast20190719; t=1797374991;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=InsMye3UC7y8H7INW+UteP3SFeikA8UsO/Tv9CzmWT0=;
-	b=io9pI3WSmmXJX4MPhl15+VD/DebZuA3TbmPoT/jCf1v4c8B6AnsIMy4zT2vSQP06mLPm8N
-	cyWvvIUy4TSPKpL+cCTbDY3m8FPivhHV4a47RYx/QmBMxh2/LOJH79OZEuWLug/Z2AesX8
-	bSYaZJgZvxDjF+uXU1AgzVuj2dZ4rLw=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+	bh=u/zVfod6uBLA3eXTHha6O1p4HufMrAfoZU1MzykTVZ0=;
+	b=VFR23yYEVoTXByhY9376OX4b6QFxGin24qDLTvEO7FhXa06V782Lbouc+1fH/HkeUF1wKe
+	AnkRnpDEuSBwqKBjWpw90FaqxJZzTuhONJo4+ttGEuyBvIYEV8NQy/TKQOiwlqxdZfg6z0
+	6QzScu40lIDM6Gq2PKl8aCFGLxg3bhU=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-681-BrAieKdLNCGofj5MsWAW3g-1; Tue,
- 15 Dec 2026 22:49:48 +0000
-X-MC-Unique: BrAieKdLNCGofj5MsWAW3g-1
-X-Mimecast-MFC-AGG-ID: BrAieKdLNCGofj5MsWAW3g_1797374987
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-178-m6L_18LJMHCE7gArmFbBrg-1; Tue,
+ 15 Dec 2026 22:49:49 +0000
+X-MC-Unique: m6L_18LJMHCE7gArmFbBrg-1
+X-Mimecast-MFC-AGG-ID: m6L_18LJMHCE7gArmFbBrg_1797374988
 Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 504BC180047A
-	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 22:49:47 +0000 (UTC)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 7739D195608B
+	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 22:49:48 +0000 (UTC)
 Received: from jjanasek-thinkpadt14gen5.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 70FD91956086
-	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 22:49:46 +0000 (UTC)
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id B29271956086
+	for <selinux@vger.kernel.org>; Tue, 15 Dec 2026 22:49:47 +0000 (UTC)
 From: Jan Janasek <jjanasek@redhat.com>
 To: selinux@vger.kernel.org
-Subject: [PATCH userspace v3 4/5] libsepol: declare users added by sepol_user_modify() in module scope
-Date: Tue, 15 Dec 2026 23:49:39 +0100
-Message-ID: <20261215224940.306300-5-jjanasek@redhat.com>
+Subject: [PATCH userspace v3 5/5] libsepol: return users without an MLS level instead of crashing
+Date: Tue, 15 Dec 2026 23:49:40 +0100
+Message-ID: <20261215224940.306300-6-jjanasek@redhat.com>
 In-Reply-To: <20261215224940.306300-1-jjanasek@redhat.com>
 References: <20261215224940.306300-1-jjanasek@redhat.com>
 X-Mailing-List: selinux@vger.kernel.org
@@ -76,586 +76,381 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
 From: jan janasek <jjanasek@redhat.com>
 
-On a base or module policydb, sepol_user_modify() inserted a new user
-into p_users but did not declare it. A user from a user statement has
-a SCOPE_DECL entry in scope[SYM_USERS] for its declaring block, and its
-bit set in that block's declared.scope[SYM_USERS]. Without the scope
-entry, is_id_enabled() treats the user as undeclared, so
-link_modules()/expand_module() silently drop it. Without the declared
-bit, sepol_module_policydb_to_cil() leaves it out of the module's CIL.
+user_to_record(), which sepol_user_query(), sepol_user_iterate() and
+sepol_user_query_by_value() use, formats a user's expanded default
+level and range. In a module every user, and in a base a user that the
+policy only requires without declaring it, has no expanded level: its
+sensitivity is 0. mls_to_string() then indexed the sensitivity name
+array with -1, so for example sepol_user_iterate() crashed on an MLS
+base policy with
+    optional { require { user wanted_u; ... } ... }
+and also after writing that policy and reading it back.
 
-Declare a new user in the global block, which policydb_init() creates
-as global->branch_list. Set the declared bit and insert the scope entry
-before storing the user, and undo both if a later step fails, so that a
-failed call leaves no trace of the user. A kernel policydb, which is
-what libsemanage passes in, has no use for either and is not changed.
+Return such a user without MLS fields, as there is nothing to report.
+In a kernel policy every user has a level, so the check applies only to
+other policy types.
 
-On an MLS base or module policydb, a declared user also needs its level
-and range in semantic form, which validation, expand and the CIL writer
-read. Fill it in, for new and updated users, alongside the expanded
-form that was already set.
+Also make mls_to_string() check that a level names a sensitivity and
+categories that the policy defines, and return an error rather than
+index the name arrays out of bounds.
 
-An existing user is not redeclared. A user that the policy only
-requires, without declaring it, is therefore updated but stays
-undeclared, so link and expand still leave it out; users.h says so.
-
-Add tests: a user added to a base policy is declared, survives writing
-and reading the policy, appears in its CIL and survives link and
-expand, with its MLS level and range; a user added to a kernel policy
-gets no scope entry and the policy still validates; a failure to
-declare leaves the user out entirely, and a retry then works; and a
-range of c63 and c128 keeps exactly those two categories.
+Add tests: a required-only user in an MLS base policy is returned
+without MLS fields, both as parsed and after writing and reading back,
+while a declared user keeps its level; and mls_to_string() refuses a
+sensitivity or category that the policy does not define.
 
 Reported-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+Suggested-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 Signed-off-by: Jan Janasek <jjanasek@redhat.com>
 ---
- libsepol/include/sepol/users.h       |  11 +-
- libsepol/src/users.c                 | 100 +++++++++-
- libsepol/tests/test-expander-users.c | 277 +++++++++++++++++++++++++++
- libsepol/tests/test-expander-users.h |   4 +
- libsepol/tests/test-expander.c       |  20 ++
- 5 files changed, 410 insertions(+), 2 deletions(-)
+ libsepol/src/mls.c                            | 39 +++++++++++-
+ libsepol/src/mls.h                            |  9 +++
+ libsepol/src/users.c                          | 10 +++-
+ .../policies/test-expander/user-required.conf | 34 +++++++++++
+ libsepol/tests/test-expander-users.c          | 59 +++++++++++++++++++
+ libsepol/tests/test-expander-users.h          |  1 +
+ libsepol/tests/test-expander.c                |  5 ++
+ libsepol/tests/test-mls-cats.c                | 50 ++++++++++++++++
+ 8 files changed, 204 insertions(+), 3 deletions(-)
+ create mode 100644 libsepol/tests/policies/test-expander/user-required.conf
 
-diff --git a/libsepol/include/sepol/users.h b/libsepol/include/sepol/users.h
-index d1c7c5ff..1582f104 100644
---- a/libsepol/include/sepol/users.h
-+++ b/libsepol/include/sepol/users.h
-@@ -10,7 +10,16 @@
- extern "C" {
- #endif
- 
--/* Modify the user, or add it, if the key is not found */
+diff --git a/libsepol/src/mls.c b/libsepol/src/mls.c
+index 3163c14d..44900049 100644
+--- a/libsepol/src/mls.c
++++ b/libsepol/src/mls.c
+@@ -39,13 +39,50 @@
+ #include "private.h"
+ #include "mls.h"
+=20
 +/*
-+ * Modify the user, or add it, if the key is not found. On failure the
-+ * policydb is left as it was.
-+ *
-+ * On a base or module policydb, a user that is added is declared in the
-+ * global block, so that link_modules() and expand_module() keep it. A
-+ * user that the policy only requires, without declaring it, is updated
-+ * but not declared, so link_modules() and expand_module() still leave it
-+ * out.
++ * True if the level names a sensitivity and categories that the policydb
++ * defines and has a name index for. mls_compute_context_len() and
++ * mls_sid_to_context() index the name arrays with these values unchecked.
 + */
- extern int sepol_user_modify(sepol_handle_t *handle, sepol_policydb_t *policydb,
- 			     const sepol_user_key_t *key,
- 			     const sepol_user_t *data);
++static int mls_level_in_policy(const policydb_t *policydb,
++			       const mls_level_t *level)
++{
++	ebitmap_node_t *node;
++	unsigned int bit;
++
++	if (!policydb->p_sens_val_to_name || level->sens < 1 ||
++	    level->sens > policydb->p_levels.nprim)
++		return 0;
++
++	ebitmap_for_each_positive_bit(&level->cat, node, bit) {
++		if (!policydb->p_cat_val_to_name ||
++		    bit >=3D policydb->p_cats.nprim)
++			return 0;
++	}
++	return 1;
++}
++
++int mls_context_in_policy(const policydb_t *policydb,
++			  const context_struct_t *context)
++{
++	return mls_level_in_policy(policydb, &context->range.level[0]) &&
++	       mls_level_in_policy(policydb, &context->range.level[1]);
++}
++
+ int mls_to_string(sepol_handle_t *handle, const policydb_t *policydb,
+ 		  const context_struct_t *mls, char **str)
+ {
+ 	char *ptr =3D NULL, *ptr2 =3D NULL;
++	int len;
++
++	if (policydb->mls && !mls_context_in_policy(policydb, mls)) {
++		ERR(handle,
++		    "MLS level or categories are not defined in this policy");
++		return STATUS_ERR;
++	}
+=20
+ 	/* Temporary buffer - length + NULL terminator */
+-	int len =3D mls_compute_context_len(policydb, mls) + 1;
++	len =3D mls_compute_context_len(policydb, mls) + 1;
+=20
+ 	ptr =3D (char *)malloc(len);
+ 	if (ptr =3D=3D NULL)
+diff --git a/libsepol/src/mls.h b/libsepol/src/mls.h
+index f529701b..d5c13f86 100644
+--- a/libsepol/src/mls.h
++++ b/libsepol/src/mls.h
+@@ -31,6 +31,15 @@
+ extern int mls_from_string(sepol_handle_t *handle, const policydb_t *polic=
+ydb,
+ 			   const char *str, context_struct_t *mls);
+=20
++/*
++ * True if both levels of the context name a sensitivity and categories th=
+at
++ * the policydb defines and has a name index for. Callers that format a
++ * context with mls_compute_context_len()/mls_sid_to_context() must check =
+this
++ * first on an MLS policydb: those index the name arrays unchecked.
++ */
++extern int mls_context_in_policy(const policydb_t *policydb,
++				 const context_struct_t *context);
++
+ extern int mls_to_string(sepol_handle_t *handle, const policydb_t *policyd=
+b,
+ 			 const context_struct_t *mls, char **str);
+=20
 diff --git a/libsepol/src/users.c b/libsepol/src/users.c
-index cfad5b09..544353f0 100644
+index 544353f0..9b055f51 100644
 --- a/libsepol/src/users.c
 +++ b/libsepol/src/users.c
-@@ -9,6 +9,8 @@
- #include <sepol/policydb/policydb.h>
- #include <sepol/policydb/hashtab.h>
- #include <sepol/policydb/expand.h>
-+#include <sepol/policydb/util.h>
-+#include "policydb_internal.h"
- #include "user_internal.h"
- #include "mls.h"
- 
-@@ -99,6 +101,18 @@ err:
- 	return STATUS_ERR;
- }
- 
-+static void user_scope_destroy(hashtab_key_t key, hashtab_datum_t datum,
-+			       void *arg __attribute__((unused)))
-+{
-+	scope_datum_t *scope = datum;
+@@ -43,8 +43,14 @@ static int user_to_record(sepol_handle_t *handle, const =
+policydb_t *policydb,
+ 			goto err;
+ 	}
+=20
+-	/* Extract MLS info */
+-	if (policydb->mls) {
++	/*
++	 * Extract MLS info. A base or module policy can hold a user without
++	 * an expanded level: in a module every user, and in a base a user
++	 * that the policy only requires, not declares. Such a user is
++	 * returned without MLS fields.
++	 */
++	if (policydb->mls && !(policydb->policy_type !=3D POLICY_KERN &&
++			       usrdatum->exp_dfltlevel.sens =3D=3D 0)) {
+ 		context_struct_t context;
+ 		char *str;
+=20
+diff --git a/libsepol/tests/policies/test-expander/user-required.conf b/lib=
+sepol/tests/policies/test-expander/user-required.conf
+new file mode 100644
+index 00000000..fa4e4618
+--- /dev/null
++++ b/libsepol/tests/policies/test-expander/user-required.conf
+@@ -0,0 +1,34 @@
++#
++# A base policy with a user that an optional block only requires and
++# nothing declares, so it has no MLS level or range.
++#
++class CLASS1
 +
-+	free(key);
-+	if (scope) {
-+		free(scope->decl_ids);
-+		free(scope);
-+	}
++sid kernel
++
++class CLASS1 { PERM1 }
++
++ifdef(`enable_mls',`
++sensitivity s0;
++dominance { s0 }
++category c0; category c1; category c2; category c3; category c4; category =
+c5; category c6; category c7; category c8; category c9; category c10; categ=
+ory c11; category c12; category c13; category c14; category c15; category c=
+16; category c17; category c18; category c19; category c20; category c21; c=
+ategory c22; category c23; category c24; category c25; category c26; catego=
+ry c27; category c28; category c29; category c30; category c31; category c3=
+2; category c33; category c34; category c35; category c36; category c37; ca=
+tegory c38; category c39; category c40; category c41; category c42; categor=
+y c43; category c44; category c45; category c46; category c47; category c48=
+; category c49; category c50; category c51; category c52; category c53; cat=
+egory c54; category c55; category c56; category c57; category c58; category=
+ c59; category c60; category c61; category c62; category c63; category c64;=
+ category c65; category c66; category c67; category c68; category c69; cate=
+gory c70; category c71; category c72; category c73; category c74; category =
+c75; category c76; category c77; category c78; category c79; category c80; =
+category c81; category c82; category c83; category c84; category c85; categ=
+ory c86; category c87; category c88; category c89; category c90; category c=
+91; category c92; category c93; category c94; category c95; category c96; c=
+ategory c97; category c98; category c99; category c100; category c101; cate=
+gory c102; category c103; category c104; category c105; category c106; cate=
+gory c107; category c108; category c109; category c110; category c111; cate=
+gory c112; category c113; category c114; category c115; category c116; cate=
+gory c117; category c118; category c119; category c120; category c121; cate=
+gory c122; category c123; category c124; category c125; category c126; cate=
+gory c127; category c128; category c129; category c130;
++level s0:c0.c130;
++
++mlsconstrain CLASS1 { PERM1 } ( h1 dom h2 );
++')
++
++type TYPE1;
++
++allow TYPE1 self : CLASS1 { PERM1 };
++
++optional {
++	require { user wanted_u; type wanted_t; class CLASS1 PERM1; }
++	allow wanted_t self : CLASS1 PERM1;
 +}
 +
- int sepol_user_modify(sepol_handle_t *handle, sepol_policydb_t *p,
- 		      const sepol_user_key_t *key, const sepol_user_t *user)
- {
-@@ -135,11 +149,25 @@ int sepol_user_modify(sepol_handle_t *handle, sepol_policydb_t *p,
- 	ebitmap_t new_cache;
- 	mls_level_t new_dfltlevel;
- 	mls_range_t new_range;
-+	/* Semantic form of the level and range, for a base or module policy */
-+	mls_semantic_level_t new_sem_dfltlevel;
-+	mls_semantic_range_t new_sem_range;
-+	/*
-+	 * A new user in a base or module policy is declared in the global
-+	 * block, as checkpolicy does for a user statement.
-+	 */
-+	avrule_decl_t *decl = NULL;
-+	hashtab_key_t scope_key = NULL;
-+	scope_datum_t *scope_datum = NULL;
-+	int declared_bit = 0, scope_inserted = 0;
-+	uint32_t value = 0;
- 
- 	ebitmap_init(&new_roles);
- 	ebitmap_init(&new_cache);
- 	mls_level_init(&new_dfltlevel);
- 	mls_range_init(&new_range);
-+	mls_semantic_level_init(&new_sem_dfltlevel);
-+	mls_semantic_range_init(&new_sem_range);
- 
- 	if (!p || !key || !user)
- 		return STATUS_ERR;
-@@ -253,6 +281,15 @@ int sepol_user_modify(sepol_handle_t *handle, sepol_policydb_t *p,
- 		}
- 	}
- 
-+	/*
-+	 * A base or module policy keeps a user's level and range in semantic
-+	 * form, which is what validation, expand and the CIL writer read.
-+	 */
-+	if (have_mls && policydb->policy_type != POLICY_KERN &&
-+	    (mls_level_to_semantic(&new_dfltlevel, &new_sem_dfltlevel) ||
-+	     mls_range_to_semantic(&new_range, &new_sem_range)))
-+		goto omem;
++role ROLE1;
++role ROLE1 types { TYPE1 };
 +
- 	/*
- 	 * All names and MLS strings are validated; only now do we look up
- 	 * (and possibly destroy/reinitialize) the target user_datum.
-@@ -285,6 +322,10 @@ int sepol_user_modify(sepol_handle_t *handle, sepol_policydb_t *p,
- 		usrdatum->exp_range = new_range;
- 		mls_level_init(&new_dfltlevel);
- 		mls_range_init(&new_range);
-+		usrdatum->dfltlevel = new_sem_dfltlevel;
-+		usrdatum->range = new_sem_range;
-+		mls_semantic_level_init(&new_sem_dfltlevel);
-+		mls_semantic_range_init(&new_sem_range);
- 	}
- 
- 	/* If there are no errors, and this is a new user, add the user to policy */
-@@ -295,6 +336,28 @@ int sepol_user_modify(sepol_handle_t *handle, sepol_policydb_t *p,
- 			ERR(handle, "too many users");
- 			goto err;
- 		}
-+		value = policydb->p_users.nprim + 1;
++gen_user(USER1,, ROLE1, s0, s0 - s0:c0.c130)
 +
-+		if (policydb->policy_type != POLICY_KERN) {
-+			if (!policydb->global ||
-+			    !policydb->global->branch_list) {
-+				ERR(handle, "policy has no global block");
-+				goto err;
-+			}
-+			decl = policydb->global->branch_list;
-+
-+			scope_key = strdup(cname);
-+			if (!scope_key)
-+				goto omem;
-+			scope_datum = calloc(1, sizeof(*scope_datum));
-+			if (!scope_datum)
-+				goto omem;
-+			scope_datum->scope = SCOPE_DECL;
-+			if (add_i_to_a(decl->decl_id,
-+				       &scope_datum->decl_ids_len,
-+				       &scope_datum->decl_ids) == -1)
-+				goto omem;
-+		}
- 
- 		/* Ensure reverse lookup array has enough space */
- 		tmp_ptr = reallocarray(policydb->user_val_to_struct,
-@@ -318,12 +381,35 @@ int sepol_user_modify(sepol_handle_t *handle, sepol_policydb_t *p,
- 		if (!name)
- 			goto omem;
- 
-+		/*
-+		 * Declare the user, then store it. If a step fails, the
-+		 * steps before it are undone below, so that a failed call
-+		 * leaves no trace of the user.
-+		 */
-+		if (decl) {
-+			if (ebitmap_set_bit(&decl->declared.scope[SYM_USERS],
-+					    value - 1, 1))
-+				goto omem;
-+			declared_bit = 1;
-+			if (hashtab_insert(policydb->scope[SYM_USERS].table,
-+					   scope_key, scope_datum) < 0) {
-+				ERR(handle, "could not declare user %s", cname);
-+				goto err;
-+			}
-+			scope_inserted = 1;
-+		}
-+
- 		/* Store user */
--		usrdatum->s.value = policydb->p_users.nprim + 1;
-+		usrdatum->s.value = value;
- 		if (hashtab_insert(policydb->p_users.table, name,
- 				   (hashtab_datum_t)usrdatum) < 0)
- 			goto omem;
- 		policydb->p_users.nprim++;
-+		/* The user is in the policy; nothing below undoes that. */
-+		scope_key = NULL;
-+		scope_datum = NULL;
-+		scope_inserted = 0;
-+		declared_bit = 0;
- 
- 		/* Set up reverse entry */
- 		policydb->p_user_val_to_name[usrdatum->s.value - 1] = name;
-@@ -343,12 +429,24 @@ omem:
- err:
- 	ERR(handle, "could not load %s into policy", cname);
- 
-+	if (scope_inserted) {
-+		/* Also frees scope_key and scope_datum. */
-+		hashtab_remove(policydb->scope[SYM_USERS].table, scope_key,
-+			       user_scope_destroy, NULL);
-+		scope_key = NULL;
-+		scope_datum = NULL;
-+	}
-+	if (declared_bit)
-+		ebitmap_set_bit(&decl->declared.scope[SYM_USERS], value - 1, 0);
-+	user_scope_destroy(scope_key, scope_datum, NULL);
- 	free(name);
- 	free(roles);
- 	ebitmap_destroy(&new_roles);
- 	ebitmap_destroy(&new_cache);
- 	mls_level_destroy(&new_dfltlevel);
- 	mls_range_destroy(&new_range);
-+	mls_semantic_level_destroy(&new_sem_dfltlevel);
-+	mls_semantic_range_destroy(&new_sem_range);
- 	if (new && usrdatum) {
- 		user_datum_destroy(usrdatum);
- 		free(usrdatum);
-diff --git a/libsepol/tests/test-expander-users.c b/libsepol/tests/test-expander-users.c
-index 64eedcfe..fbcd778f 100644
++sid kernel	gen_context(USER1:ROLE1:TYPE1, s0)
+diff --git a/libsepol/tests/test-expander-users.c b/libsepol/tests/test-exp=
+ander-users.c
+index fbcd778f..2d34d460 100644
 --- a/libsepol/tests/test-expander-users.c
 +++ b/libsepol/tests/test-expander-users.c
-@@ -24,6 +24,7 @@
- #include "helpers.h"
- 
- #include <sepol/context.h>
-+#include <sepol/module_to_cil.h>
- #include <sepol/context_record.h>
- #include <sepol/policydb/expand.h>
- #include <sepol/policydb/link.h>
-@@ -211,3 +212,279 @@ out:
- 	sepol_user_free(joe);
- 	sepol_policydb_free(kern);
+@@ -488,3 +488,62 @@ void test_user_modify_declares_user(void)
+ 	policydb_destroy(&expanded);
+ 	policydb_destroy(&spdb.p);
  }
 +
-+/*
-+ * Write the policy and read it back; *out is the reread policy. A failed
-+ * read already destroys the policydb it was reading into.
-+ */
-+static int image_round_trip(sepol_policydb_t *p, sepol_policydb_t **out)
-+{
-+	void *image = NULL;
-+	size_t len = 0;
-+	sepol_policydb_t *back = NULL;
-+	int rc = -1;
++struct users_seen {
++	int total, required_ok, declared_ok;
++};
 +
-+	*out = NULL;
-+	if (sepol_policydb_to_image(NULL, p, &image, &len))
-+		return -1;
-+	if (sepol_policydb_create(&back))
-+		goto out;
-+	if (sepol_policydb_from_image(NULL, image, len, back)) {
-+		free(back);
-+		goto out;
-+	}
-+	*out = back;
-+	rc = 0;
-+out:
-+	free(image);
-+	return rc;
++static int count_user(const sepol_user_t *user, void *arg)
++{
++	struct users_seen *seen =3D arg;
++	const char *name =3D sepol_user_get_name(user);
++
++	seen->total++;
++	if (!strcmp(name, "wanted_u") && !sepol_user_get_mlslevel(user) &&
++	    !sepol_user_get_mlsrange(user))
++		seen->required_ok =3D 1;
++	if (!strcmp(name, "USER1") &&
++	    (!mls || (sepol_user_get_mlslevel(user) &&
++		      !strcmp(sepol_user_get_mlslevel(user), "s0"))))
++		seen->declared_ok =3D 1;
++	return 0;
 +}
 +
-+static int add_user(sepol_policydb_t *p, const char *name, const char *role,
-+		    const char *range)
++static void check_required_user(sepol_policydb_t *p)
 +{
-+	sepol_user_t *user = NULL;
-+	const char *roles[] = { role };
-+	int rc = -1;
++	struct users_seen seen =3D { 0, 0, 0 };
++	sepol_user_t *wanted =3D NULL;
 +
-+	if (sepol_user_create(NULL, &user))
-+		return -1;
-+	if (sepol_user_set_name(NULL, user, name) ||
-+	    sepol_user_set_roles(NULL, user, roles, 1))
-+		goto out;
-+	if (mls && (sepol_user_set_mlslevel(NULL, user, "s0") ||
-+		    sepol_user_set_mlsrange(NULL, user, range)))
-+		goto out;
-+	rc = modify_user(p, user);
-+out:
-+	sepol_user_free(user);
-+	return rc;
-+}
++	CU_ASSERT_EQUAL(sepol_user_iterate(NULL, p, count_user, &seen), 0);
++	CU_ASSERT_EQUAL(seen.total, 2);
++	CU_ASSERT_TRUE(seen.required_ok);
++	CU_ASSERT_TRUE(seen.declared_ok);
 +
-+static int user_exists(sepol_policydb_t *p, const char *name)
-+{
-+	sepol_user_key_t *key = NULL;
-+	int exists = -1;
-+
-+	if (sepol_user_key_create(NULL, name, &key))
-+		return -1;
-+	if (sepol_user_exists(NULL, p, key, &exists))
-+		exists = -1;
-+	sepol_user_key_free(key);
-+	return exists;
-+}
-+
-+static void user_scope_free(hashtab_key_t key, hashtab_datum_t datum,
-+			    void *arg __attribute__((unused)))
-+{
-+	scope_datum_t *scope = datum;
-+
-+	free(key);
-+	if (scope) {
-+		free(scope->decl_ids);
-+		free(scope);
-+	}
++	wanted =3D query_user(p, "wanted_u");
++	CU_ASSERT_PTR_NOT_NULL(wanted);
++	if (wanted)
++		CU_ASSERT_PTR_NULL(sepol_user_get_mlslevel(wanted));
++	sepol_user_free(wanted);
 +}
 +
 +/*
-+ * On a kernel policy, which is what libsemanage passes in, an added user
-+ * gets no scope entry, and the policy still validates.
++ * A user that a base policy only requires has no MLS level or range. It
++ * is returned without them, both from the base as parsed and after the
++ * base has been written and read back.
 + */
-+void test_user_modify_kernel_not_declared(void)
++void test_user_required_only(void)
 +{
-+	sepol_policydb_t *kern = load_kernel_user_policy();
-+	sepol_policydb_t *back = NULL;
-+
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(kern);
-+	CU_ASSERT_EQUAL(
-+		add_user(kern, "kern_added_u", "user_r", "s0-s0:c0.c23"), 0);
-+	CU_ASSERT_EQUAL(user_exists(kern, "kern_added_u"), 1);
-+	CU_ASSERT_PTR_NULL(
-+		hashtab_search(kern->p.scope[SYM_USERS].table, "kern_added_u"));
-+	CU_ASSERT_EQUAL(image_round_trip(kern, &back), 0);
-+	if (back)
-+		CU_ASSERT_EQUAL(user_exists(back, "kern_added_u"), 1);
-+	sepol_policydb_free(back);
-+	sepol_policydb_free(kern);
-+}
-+
-+/*
-+ * If declaring a new user fails (here because the scope table already
-+ * holds an entry for the name), the call fails and leaves no trace of
-+ * the user; adding it again then works and the policy validates.
-+ */
-+void test_user_modify_add_is_all_or_nothing(void)
-+{
-+	sepol_policydb_t spdb, *back = NULL;
-+	scope_datum_t *stray;
-+	char *stray_key;
-+	uint32_t nprim;
-+	avrule_decl_t *decl;
++	sepol_policydb_t spdb, *back =3D NULL;
 +
 +	memset(&spdb, 0, sizeof(spdb));
 +	CU_ASSERT_EQUAL_FATAL(test_load_policy(&spdb.p, POLICY_BASE, mls,
 +					       "test-expander",
-+					       "user-base.conf"),
++					       "user-required.conf"),
 +			      0);
-+	decl = spdb.p.global->branch_list;
-+	nprim = spdb.p.p_users.nprim;
-+
-+	stray_key = strdup("blocked_u");
-+	stray = calloc(1, sizeof(*stray));
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(stray_key);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(stray);
-+	stray->scope = SCOPE_REQ;
-+	CU_ASSERT_EQUAL_FATAL(hashtab_insert(spdb.p.scope[SYM_USERS].table,
-+					     stray_key, stray),
-+			      0);
-+
-+	CU_ASSERT_NOT_EQUAL(
-+		add_user(&spdb, "blocked_u", "user_r", "s0-s0:c0.c23"), 0);
-+	CU_ASSERT_EQUAL(user_exists(&spdb, "blocked_u"), 0);
-+	CU_ASSERT_EQUAL(spdb.p.p_users.nprim, nprim);
-+	CU_ASSERT_FALSE(
-+		ebitmap_get_bit(&decl->declared.scope[SYM_USERS], nprim));
-+	CU_ASSERT_PTR_EQUAL(hashtab_search(spdb.p.scope[SYM_USERS].table,
-+					   "blocked_u"),
-+			    stray);
-+
-+	/* Remove the stray entry; now adding the user works. */
-+	{
-+		char blocked[] = "blocked_u";
-+
-+		CU_ASSERT_EQUAL(hashtab_remove(spdb.p.scope[SYM_USERS].table,
-+					       blocked, user_scope_free, NULL),
-+				0);
-+	}
-+	CU_ASSERT_EQUAL(add_user(&spdb, "blocked_u", "user_r", "s0-s0:c0.c23"),
-+			0);
-+	CU_ASSERT_EQUAL(user_exists(&spdb, "blocked_u"), 1);
++	check_required_user(&spdb);
 +	CU_ASSERT_EQUAL(image_round_trip(&spdb, &back), 0);
 +	if (back)
-+		CU_ASSERT_EQUAL(user_exists(back, "blocked_u"), 1);
++		check_required_user(back);
 +	sepol_policydb_free(back);
 +	policydb_destroy(&spdb.p);
 +}
-+
+diff --git a/libsepol/tests/test-expander-users.h b/libsepol/tests/test-exp=
+ander-users.h
+index cba71beb..088a369c 100644
+--- a/libsepol/tests/test-expander-users.h
++++ b/libsepol/tests/test-expander-users.h
+@@ -29,5 +29,6 @@ void test_user_modify_kernel_not_declared(void);
+ void test_user_modify_add_is_all_or_nothing(void);
+ void test_user_modify_category_gap(void);
+ void test_user_modify_declares_user(void);
++void test_user_required_only(void);
+=20
+ #endif
+diff --git a/libsepol/tests/test-expander.c b/libsepol/tests/test-expander.c
+index b072d0b2..5e07bbd8 100644
+--- a/libsepol/tests/test-expander.c
++++ b/libsepol/tests/test-expander.c
+@@ -372,6 +372,11 @@ int expander_add_tests(CU_pSuite suite)
+ 		CU_cleanup_registry();
+ 		return CU_get_error();
+ 	}
++	if (NULL =3D=3D
++	    CU_add_test(suite, "user_required_only", test_user_required_only)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
+ 	if (NULL =3D=3D CU_add_test(suite, "expander_alias", test_expander_alias)=
+) {
+ 		CU_cleanup_registry();
+ 		return CU_get_error();
+diff --git a/libsepol/tests/test-mls-cats.c b/libsepol/tests/test-mls-cats.c
+index 43e21365..6cba32f8 100644
+--- a/libsepol/tests/test-mls-cats.c
++++ b/libsepol/tests/test-mls-cats.c
+@@ -283,6 +283,53 @@ next:
+ 	}
+ }
+=20
 +/*
-+ * The categories of an added user survive writing, reading back, linking
-+ * and expanding exactly, including a range that skips a whole ebitmap
-+ * node (c63 and c128 with nothing in between).
++ * mls_to_string() refuses a level the policy does not define, rather than
++ * indexing the name arrays out of bounds.
 + */
-+void test_user_modify_category_gap(void)
++static void test_mls_cats_undefined_level(void)
 +{
-+	sepol_policydb_t spdb, *back = NULL;
-+	policydb_t expanded;
-+	user_datum_t *user;
-+	unsigned int bit, count = 0;
-+	ebitmap_node_t *node;
++	context_struct_t ctx;
++	char *str =3D NULL;
 +
 +	if (!mls)
 +		return;
 +
-+	memset(&spdb, 0, sizeof(spdb));
-+	CU_ASSERT_EQUAL_FATAL(test_load_policy(&spdb.p, POLICY_BASE, mls,
-+					       "test-mls-cats", "cats.conf"),
-+			      0);
-+	CU_ASSERT_EQUAL(add_user(&spdb, "gap_u", "ROLE1", "s0-s0:c63,c128"), 0);
-+	CU_ASSERT_EQUAL(image_round_trip(&spdb, &back), 0);
-+	policydb_destroy(&spdb.p);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(back);
++	/* A sensitivity past the last one. */
++	context_init(&ctx);
++	ctx.range.level[0].sens =3D cats_policy.p_levels.nprim + 1;
++	ctx.range.level[1].sens =3D 1;
++	CU_ASSERT_NOT_EQUAL(mls_to_string(NULL, &cats_policy, &ctx, &str), 0);
++	CU_ASSERT_PTR_NULL(str);
++	context_destroy(&ctx);
 +
-+	CU_ASSERT_EQUAL_FATAL(policydb_init(&expanded), 0);
-+	CU_ASSERT_EQUAL(link_modules(NULL, &back->p, NULL, 0, 0), 0);
-+	CU_ASSERT_EQUAL(expand_module(NULL, &back->p, &expanded, 0, 0), 0);
-+	user = hashtab_search(expanded.p_users.table, "gap_u");
-+	CU_ASSERT_PTR_NOT_NULL(user);
-+	if (user) {
-+		ebitmap_for_each_positive_bit(&user->exp_range.level[1].cat,
-+					      node, bit) {
-+			CU_ASSERT(bit == 63 || bit == 128);
-+			count++;
-+		}
-+		CU_ASSERT_EQUAL(count, 2);
-+	}
-+	policydb_destroy(&expanded);
-+	sepol_policydb_free(back);
++	/* No sensitivity at all, as for a user without a level. */
++	context_init(&ctx);
++	CU_ASSERT_NOT_EQUAL(mls_to_string(NULL, &cats_policy, &ctx, &str), 0);
++	context_destroy(&ctx);
++
++	/* A category past the last one. */
++	context_init(&ctx);
++	ctx.range.level[0].sens =3D 1;
++	ctx.range.level[1].sens =3D 1;
++	CU_ASSERT_EQUAL(ebitmap_set_bit(&ctx.range.level[1].cat,
++					cats_policy.p_cats.nprim, 1),
++			0);
++	CU_ASSERT_NOT_EQUAL(mls_to_string(NULL, &cats_policy, &ctx, &str), 0);
++	context_destroy(&ctx);
++
++	/* A defined one still works. */
++	context_init(&ctx);
++	ctx.range.level[0].sens =3D 1;
++	ctx.range.level[1].sens =3D 1;
++	CU_ASSERT_EQUAL(ebitmap_set_bit(&ctx.range.level[1].cat, 130, 1), 0);
++	CU_ASSERT_EQUAL(mls_to_string(NULL, &cats_policy, &ctx, &str), 0);
++	if (str)
++		CU_ASSERT_STRING_EQUAL(str, "s0-s0:c130");
++	free(str);
++	context_destroy(&ctx);
 +}
 +
-+/*
-+ * A user added to a base policy is declared like one from a user
-+ * statement: a SCOPE_DECL entry for the global block, so that link and
-+ * expand keep it, and the global block's declared bit, so that the
-+ * module's CIL includes it. On MLS its semantic level and range are set,
-+ * so the written policy validates and expand and CIL keep them.
-+ */
-+void test_user_modify_declares_user(void)
-+{
-+	sepol_policydb_t spdb, *back = NULL;
-+	policydb_t expanded;
-+	user_datum_t *datum, *expanded_user;
-+	scope_datum_t *scope;
-+	avrule_decl_t *decl;
-+	char *cil = NULL;
-+	size_t cil_len = 0;
-+	FILE *fp;
-+
-+	memset(&spdb, 0, sizeof(spdb));
-+	CU_ASSERT_EQUAL_FATAL(test_load_policy(&spdb.p, POLICY_BASE, mls,
-+					       "test-expander",
-+					       "user-base.conf"),
-+			      0);
-+	decl = spdb.p.global->branch_list;
-+
-+	CU_ASSERT_EQUAL(
-+		add_user(&spdb, "api_added_u", "user_r", "s0-s0:c0.c23"), 0);
-+	/* Updating it must leave it declared the same way. */
-+	CU_ASSERT_EQUAL(
-+		add_user(&spdb, "api_added_u", "user_r", "s0-s0:c0.c23"), 0);
-+
-+	datum = hashtab_search(spdb.p.p_users.table, "api_added_u");
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(datum);
-+	scope = hashtab_search(spdb.p.scope[SYM_USERS].table, "api_added_u");
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(scope);
-+	CU_ASSERT_EQUAL(scope->scope, SCOPE_DECL);
-+	CU_ASSERT_EQUAL(scope->decl_ids_len, 1);
-+	CU_ASSERT_EQUAL(scope->decl_ids[0], decl->decl_id);
-+	CU_ASSERT(ebitmap_get_bit(&decl->declared.scope[SYM_USERS],
-+				  datum->s.value - 1));
-+
-+	CU_ASSERT_EQUAL(image_round_trip(&spdb, &back), 0);
-+	sepol_policydb_free(back);
-+
-+	/*
-+	 * A base module read from a .pp file has no name, and
-+	 * sepol_module_policydb_to_cil() names it "base" without freeing a
-+	 * previous name; drop the source file name the parser set.
-+	 */
-+	free(spdb.p.name);
-+	spdb.p.name = NULL;
-+	fp = open_memstream(&cil, &cil_len);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(fp);
-+	CU_ASSERT_EQUAL(sepol_module_policydb_to_cil(fp, &spdb.p, 0), 0);
-+	fclose(fp);
-+	CU_ASSERT_PTR_NOT_NULL(cil ? strstr(cil, "(user api_added_u)") : NULL);
-+	if (mls) {
-+		CU_ASSERT_PTR_NOT_NULL(
-+			cil ? strstr(cil, "(userlevel api_added_u (s0 ))") :
-+			      NULL);
-+		CU_ASSERT_PTR_NOT_NULL(
-+			cil ? strstr(cil,
-+				     "(userrange api_added_u ((s0 ) (s0 (range c0 c23))))") :
-+			      NULL);
-+	}
-+	free(cil);
-+
-+	CU_ASSERT_EQUAL_FATAL(policydb_init(&expanded), 0);
-+	CU_ASSERT_EQUAL(link_modules(NULL, &spdb.p, NULL, 0, 0), 0);
-+	CU_ASSERT_EQUAL(expand_module(NULL, &spdb.p, &expanded, 0, 0), 0);
-+	expanded_user = hashtab_search(expanded.p_users.table, "api_added_u");
-+	CU_ASSERT_PTR_NOT_NULL(expanded_user);
-+	if (mls && expanded_user) {
-+		CU_ASSERT_NOT_EQUAL(expanded_user->exp_dfltlevel.sens, 0);
-+		CU_ASSERT(ebitmap_get_bit(
-+			&expanded_user->exp_range.level[1].cat, 23));
-+	}
-+	policydb_destroy(&expanded);
-+	policydb_destroy(&spdb.p);
-+}
-diff --git a/libsepol/tests/test-expander-users.h b/libsepol/tests/test-expander-users.h
-index b8ca31b8..cba71beb 100644
---- a/libsepol/tests/test-expander-users.h
-+++ b/libsepol/tests/test-expander-users.h
-@@ -25,5 +25,9 @@
- void test_expander_user_mapping(void);
- void test_user_modify_failure_keeps_user(void);
- void test_user_modify_updates_role_cache(void);
-+void test_user_modify_kernel_not_declared(void);
-+void test_user_modify_add_is_all_or_nothing(void);
-+void test_user_modify_category_gap(void);
-+void test_user_modify_declares_user(void);
- 
- #endif
-diff --git a/libsepol/tests/test-expander.c b/libsepol/tests/test-expander.c
-index da12a3a4..b072d0b2 100644
---- a/libsepol/tests/test-expander.c
-+++ b/libsepol/tests/test-expander.c
-@@ -352,6 +352,26 @@ int expander_add_tests(CU_pSuite suite)
- 		CU_cleanup_registry();
+ int mls_cats_add_tests(CU_pSuite suite)
+ {
+ 	if (CU_add_test(suite, "mls_cats_to_string", test_mls_cats_to_string) =3D=
+=3D
+@@ -294,5 +341,8 @@ int mls_cats_add_tests(CU_pSuite suite)
+ 	if (CU_add_test(suite, "mls_cats_random_round_trip",
+ 			test_mls_cats_random_round_trip) =3D=3D NULL)
  		return CU_get_error();
- 	}
-+	if (NULL == CU_add_test(suite, "user_modify_kernel_not_declared",
-+				test_user_modify_kernel_not_declared)) {
-+		CU_cleanup_registry();
++	if (CU_add_test(suite, "mls_cats_undefined_level",
++			test_mls_cats_undefined_level) =3D=3D NULL)
 +		return CU_get_error();
-+	}
-+	if (NULL == CU_add_test(suite, "user_modify_add_is_all_or_nothing",
-+				test_user_modify_add_is_all_or_nothing)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	if (NULL == CU_add_test(suite, "user_modify_category_gap",
-+				test_user_modify_category_gap)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	if (NULL == CU_add_test(suite, "user_modify_declares_user",
-+				test_user_modify_declares_user)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
- 	if (NULL == CU_add_test(suite, "expander_alias", test_expander_alias)) {
- 		CU_cleanup_registry();
- 		return CU_get_error();
--- 
+ 	return 0;
+ }
+--=20
 2.56.1
 
