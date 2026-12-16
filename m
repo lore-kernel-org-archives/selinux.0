@@ -1,72 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797446525;
-	b=4XHCXKnUVEfg64wNC4aBoQ0wJt9FsrY1R78CNaWUHSQdt1sTSnSAJEqjUBH5IFSJX7K/
-	 auIjSsRqnWzbAr2uGSoSkf+SfHNlkB4MQVKbpZcRGwM0N4HS2i6vKd7GDrgTv8dyLgr51
-	 YF7YZOxAW2gQicSTwl/dUQ7G93XhfdlEADrWrS3mM3TEsYG5wFW1MVxN0yqBwMxBYWi4D
-	 ruLfwFkeKvftG7QilI020D77bRPVgSn0uZBGmlO/D7zoeuBe6IPlyyXSu05wvjR1Opcje
-	 ffv1jdt2vvFmnH7UIoqeyBzdPN3/PYWSHvM3h3hMoWeOGDjUokb6TE6bBeLllsSDTnA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797446525;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=G2hDUg65PEByniV8QxxIxWtwJE98kprXaI13SUg8GcQ=;
-	b=QuOc93C62h66bcuNZH0W+BMZxS3f0UFl0gT25KPbSYJiK+HEF1EvpH3s/0HdtnG9Cgzb
-	 z5U9tHbDfncmt+4Weo1Bleh6M5nOfPuXgvjcnRDNgEx+t3hSFDIheOT+Id2HKMkYINZV+
-	 Va5kz9v4HsQqrMY6R5EldfaiRXrnkA88ZmOEnSugz85c6pg7wrTlL0gZsT59g2juC4O1P
-	 5OntQQZFeFNP6DDJIbqrBNec7g9nJdrUE6j4Eu4jRxUwqJOdlkbgZ1ihJQiCVCTu95MXv
-	 amGxUdZ3YrfbAcj54hmBII3kY1HvYfFGn+SxYeIF5x8BPDP/3MOn64wKF7f6Hz5xrmA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IIzxGCl3;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797446747;
+	b=OhJPOZH//TsFaubOlm3gGyCJ8Z2ihAl0bfjaCHejK0t8TC7JLFSCJX/DF15Un94xn+lU
+	 7giENh1hY/sz/It/dgRN4UIQPtcBIHk0NwwR7Y8u5/AaBiV1smSasGyJk7tlD5unp1xCq
+	 2ivhWHaPn/YYATn1oIVD81tM2sq7m8QD/zvGlc7WesI9VxHtWmW+HUYwhqCVQ9/tRc4vj
+	 26MFyaES7+B7ZJYpLN6v8bfxGiUiqyrZz197QQfVYNkQYHPJlvWvGAkfGFi9VkR1INgIz
+	 rHETrvAj6xJ7lJPHzbB8XVEmIEfumws5roO4lUkEIMKFT7ZMIBWj0MutwUYvOUI5L9A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797446747;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=es/cr1Is6lnksJ8K2BJndEZQMo7/3fp5BkcOC2/f82o=;
+	b=NHGuH/6lNgLFH4Ob8aV1YS+tAVJFdVO4gyA2NtGxFV066iKLGu4ICh4ud84gWriHlp99
+	 DUpTvgCSvbZkANaIBcqU0gTs7pC70IMW2tqcV723bosENqalg2eYq7H3m87WCTqrS4x1b
+	 JG0mDJk2gSYd6NrKt05+ykvOBpw1j/V8GiJxIBcVoo46EggDIVhH61UCMixLjB2+YbGfI
+	 e7MowcxGa0WO9DbSMKdTZvElSQjBgmKORcBYJ95tSvKOWqovremzb/Z3uH6LceLVaMBTf
+	 fl413W6AxaumdE95Wk/h6+0kdkb5gf1F9M1dT1Tkh6IvslQ6OCTYqzogkcu1lPMb7+w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q0uKmoLc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
+Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DE07606A680
-	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 18:42:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DE07606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E618606A320
+	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 18:45:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E618606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IIzxGCl3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797446523;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=G2hDUg65PEByniV8QxxIxWtwJE98kprXaI13SUg8GcQ=;
-	b=IIzxGCl3ok0Ph2oLfKabKiTlYz+tPQjKyKdiJupT9nbv5uiiQGXwv751eW91tNCTGuxGzS
-	CQXumYQ6Bj++RusPYNjjmPnksUXNEoznp0dc9FpoJ+24xSvdLNHk3imHsWhkbcDz/KFhAh
-	puM357cic84RY5igrwGc0zBWdxipVik=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-516-sY9rMd3oOCO-gPLLEtAOcA-1; Wed,
- 16 Dec 2026 18:42:00 +0000
-X-MC-Unique: sY9rMd3oOCO-gPLLEtAOcA-1
-X-Mimecast-MFC-AGG-ID: sY9rMd3oOCO-gPLLEtAOcA_1797446520
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 06C8D19560AB
-	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 18:42:00 +0000 (UTC)
-Received: from jjanasek-thinkpadt14gen5.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 5819A3000F09
-	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 18:41:59 +0000 (UTC)
-From: Jan Janasek <jjanasek@redhat.com>
-To: selinux@vger.kernel.org
-Subject: [PATCH userspace v4 3/3] libsepol: return users without an MLS level instead of crashing
-Date: Wed, 16 Dec 2026 19:41:53 +0100
-Message-ID: <20261216184153.403089-4-jjanasek@redhat.com>
-In-Reply-To: <20261216184153.403089-1-jjanasek@redhat.com>
-References: <20261216184153.403089-1-jjanasek@redhat.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q0uKmoLc
+Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b4dd5cb4f6so20700727b3.2
+        for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 10:45:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797446746; cv=none;
+        d=google.com; s=arc-20260327;
+        b=EikGHFjCB5mcv3JGl8c/Su9HBshWKKtLEy02Ta61Malc4JxqZ6pVDUlplklTKCcQRu
+         iMgM7DOYXF5zSDnmPLxJrJWeO70vjyPMF+27pUziJoZ/roV6x5ub/XjHKOCvqK4B4rDj
+         AnZ20ICQ06oMUDSV/5vkMdAYGsoRCPSYGS2ne6Jf3yBz6RhgDp40eTz5a28aUYfSSuEM
+         Dbd+5ZA+wRgad4sbE4Y7iWNHSVuM7QUW+Hwx3gPmF0QjAqn3IEXtjAcvVbI4OQjZYS7j
+         IW7m1vPUQI5E+ZF9msCF8h63c4QXJeP2fJEa+L6ZbcI9AQfufiWeB0aA6R+iuujblFXk
+         VjVw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=es/cr1Is6lnksJ8K2BJndEZQMo7/3fp5BkcOC2/f82o=;
+        fh=5+QJzvROxDCOLyqLZu15Mecc6E6RMVWMDE7QEnHFDSI=;
+        b=afHGsGVojWXdFc15oZzclEbG+S58LFKIr5ZT/0nO1EHgolTMU4NLsdjlxTRxAcrnn2
+         ruf7fCnk22VN/i99j7fh9wY+JbUKmu9Ja0Xop4gQUjQUu4Fv7cXttxy8CEGHqSlzS9SY
+         s7SX7+xwj9adAnMnYfeDwoR8Dz52ebLxTQ7Ny0jENU1+6xkeFFtSyKUCY8HffvjAMt9p
+         sd4+VJqatvF9O5VFus0YQM1e6YTaOKASDoogMwSr6VG6ad4+gLLekMXdPtmDHNeqO7Fs
+         CheNc4236jq6r4H8FT27htwsrfvGv9EExqldVn7o716KwdZURe0CGUM4kEpKojnOckL7
+         SCbw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797446746; x=1798051546; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=es/cr1Is6lnksJ8K2BJndEZQMo7/3fp5BkcOC2/f82o=;
+        b=Q0uKmoLcJYkZzBMNSRHp+B+HhAk8lfAqLFdvAEKtkFYpY5PFz6BgCTKIR4pEMF4lZe
+         Io8bQAtZdMGNKLFMvSDC6Ul5SWaGgEZlIHrgJ33p27t2W8pWxQACLa8oxhXL8RcfA+Wd
+         yQIv3KavpExxVXdZrKGF/BTazqrE+tq296HV+fV+dDijxAZ4/A+MiDMH90fBMsKuiy3e
+         6f0yIrNymG1TGlpTug9H13Ia7jvsWtzTMo6Znjtp4RQlkIZcFAQM26ENsOmL87Usdc1m
+         YIMHXhjHSukkxOenvYHxR6Dgnc7MTXKv52jt5q/1X4ge1qfnDgOoG3jq53V8p+zAbFRG
+         YwYQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797446746; x=1798051546;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=es/cr1Is6lnksJ8K2BJndEZQMo7/3fp5BkcOC2/f82o=;
+        b=oFT+99925ABa1zIDonvuAy2CrIcZyxWfRZiQdSIZm5HSn5/B0dsZKB+GUN8fkUdWjq
+         ucUKKePjVJTzppBcIwZhRfH0oS/VVEtNejFPUuqBVkrEFWlY0l0iE06bWtMupQyl0dof
+         mNEyoUFAQnU2JIznhQpqEp3t+ES7OMhImlg+uWlJx1HHeV5sfDrPppZThTMVScqcvl+o
+         j5WFa6VBQdeAEWIl8X1wHO981VWFH1sZRSmaYpPtE2vzq9Dmf/+nyEZuYAwuWECO+csS
+         ehd+kGCSBPmC8rkQChjjya9QOT2WaVfUTeZ0pqwJtfahZnGsxs6RER18UZlo/mOvjqB9
+         f9Fw==
+X-Gm-Message-State: AB4q+uFbHuk34fAagSNGablaCaL/7f+kFZn/Yi490Z6EpOkIoOmHYJwc
+	E2qy4/JyIEQk3Zp9eE/ve1bfKuAqwLX2zByECwppkTxtWQtzOqYRsK/2J3cYaQSgMzsfdSfzKca
+	DYBnxQQpCuU21Fhi9Xtjyd93RVj+OB30=
+X-Gm-Gg: AZFdTZdG/zHD0JIdkaRorlpmUMIJ15ef+7kkTb1Flcw2aqyNsvv0mGCmwsI/CwKyFPs
+	M8I742PcMDJuoWmzzmFHq5E5B46R1E4bZCtIVa/qFsubZ6VaX2N4CHTZgU2IijcBmGTM0TRML2T
+	fJhw4Xzo+31qqDVvlb9uuz4WT5JWoKJGrFdBdROfsCHfGtnGuxZTmYRILsFnbQcAaOm6NkRMhUG
+	zbCdyKcHfgKBipnYN1BwxZWjs5Rhi07jQm3lJmOQPjiH1RZPr3UGnlhKwabf5XOSGJTcwV88KDr
+	SAegEgMDf3hGUEaPmv1WLW7+yP6TJ5LHA92xtd71EoqL9I4I6gymxRDz0GG2OztdwnQoP2MM/uO
+	QWl8U8DxIlCD57r1nHKVwcwiyGQ66nxvfmLkP0C4ZpRiSJeJDIU9kLX+JyntqjxPzExJ0EOrcel
+	SV/pN/uC3n+FEtypCNswkI/umk9wgzWujjAVpI1DzLBVNR8DD1yaM2afGC9CINUIRgoTzXHAw7a
+	1wytHsQzQ==
+X-Received: by 2002:a05:690c:e1dc:20b0:8b4:d6de:975a with SMTP id
+ 00721157ae682-8b7bb22c7famr11706787b3.17.1797446746362; Wed, 16 Dec 2026
+ 10:45:46 -0800 (PST)
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -76,389 +105,75 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261215224949.306324-1-jjanasek@redhat.com> <20261215224949.306324-6-jjanasek@redhat.com>
+In-Reply-To: <20261215224949.306324-6-jjanasek@redhat.com>
+From: Stephen Smalley <stephen.smalley.work@gmail.com>
+Date: Wed, 16 Dec 2026 13:45:34 -0500
+X-Gm-Features: Aa3M54pJejcD4jIcPLsSSLGczpPXfdC1PuOtaslXFL_I9TDfnfl1AzUk5en1pzk
+Message-ID: <CAEjxPJ5b3iQ=dg48ERdGCdR3zunM27PDJ3Wt1bCtuUcV_mo06g@mail.gmail.com>
+Subject: Re: [RFC PATCH userspace v5 05/17] libsepol: add public user iterator
+ and accessors
+To: Jan Janasek <jjanasek@redhat.com>
+Cc: selinux@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-From: jan janasek <jjanasek@redhat.com>
+On Tue, Dec 15, 2026 at 5:50=E2=80=AFPM Jan Janasek <jjanasek@redhat.com> w=
+rote:
+>
+> Add sepol_user_iter for iterating users, sepol_user_count(), and
+> sepol_user_value_to_name()/sepol_user_query_by_value() for resolving a
+> 1-based user value.
+>
+> Add six accessors for a user's MLS level and range, keyed by user
+> value because the sensitivity and category data lives on the policydb
+> rather than on the user record:
+>
+>   sepol_user_get_dflt_level_sens()   sepol_user_get_dflt_level_cat()
+>   sepol_user_get_range_low_sens()    sepol_user_get_range_low_cat()
+>   sepol_user_get_range_high_sens()   sepol_user_get_range_high_cat()
+>
+> The _cat() ones hand back a sepol_cat_set_iter. A sensitivity getter
+> returns 0 both for an invalid user value and for a real user in a
+> non-MLS policydb; the two are not distinguishable from the return
+> value alone, which the header now says.
 
-user_to_record(), which sepol_user_query() and sepol_user_iterate()
-use, formats a user's expanded default level and range. Some users have
-none: a user that a base policy only requires without declaring it has
-no level at all, and a user declared in a module has its level and
-range only in semantic form, which is not expanded. For both, the
-expanded sensitivity is 0. mls_to_string() then indexed the
-sensitivity name array with -1, so for example sepol_user_iterate()
-crashed on an MLS base policy with
-    optional { require { user wanted_u; ... } ... }
-and also after writing that policy and reading it back.
+The header does not say it; see below.
 
-Return such a user without MLS fields, as its level is not available
-here. users.h now says that the MLS fields can be missing on a base or
-module policy, and that such a record needs a level and range before it
-can be passed back to sepol_user_modify(). In a kernel policy every user
-has an expanded level, so the check applies only to other policy types.
+> diff --git a/libsepol/include/sepol/users.h b/libsepol/include/sepol/user=
+s.h
+> index 1582f104..a51b086a 100644
+> --- a/libsepol/include/sepol/users.h
+> +++ b/libsepol/include/sepol/users.h
+> @@ -33,11 +38,29 @@ extern int sepol_user_exists(sepol_handle_t *handle,
+>                              const sepol_policydb_t *policydb,
+>                              const sepol_user_key_t *key, int *response);
+>
+> -/* Query a user - returns the user or NULL if not found */
+> +/* Query a user - returns the user or NULL if not found.
 
-Also make mls_to_string() check that a level names a sensitivity and
-categories that the policy defines, and return an error rather than
-index the name arrays out of bounds.
+On a base or module policy, roles that an optional block gives to an
+existing user are missing from the record: with "user USER1 roles
+{ ROLE2 };" in an optional block, the base policy reports only ROLE1, the
+kernel policy ROLE1 and ROLE2. sepol_user_query() already did this before
+the series, so I am only asking for it to be documented, together with
+the same limitation for types and roles (see my replies to patches 03
+and 09).
 
-Add tests: a required-only user in an MLS base policy is returned
-without MLS fields, both as parsed and after writing and reading back,
-while a declared user keeps its level; and mls_to_string() refuses a
-sensitivity or category that the policy does not define.
+> +extern uint32_t sepol_user_get_dflt_level_sens(const sepol_policydb_t *p=
+,
+> +                                              uint32_t user_value);
+> +
+<snip>
+> +extern uint32_t sepol_user_get_range_low_sens(const sepol_policydb_t *p,
+> +                                             uint32_t user_value);
+> +
+> +extern uint32_t sepol_user_get_range_high_sens(const sepol_policydb_t *p=
+,
+> +                                              uint32_t user_value);
+> +
 
-Reported-by: Stephen Smalley <stephen.smalley.work@gmail.com>
-Suggested-by: Stephen Smalley <stephen.smalley.work@gmail.com>
-Signed-off-by: Jan Janasek <jjanasek@redhat.com>
----
- libsepol/include/sepol/users.h                | 11 +++-
- libsepol/src/mls.c                            | 43 +++++++++++++-
- libsepol/src/users.c                          | 11 +++-
- .../policies/test-expander/user-required.conf | 34 +++++++++++
- libsepol/tests/test-expander-users.c          | 59 +++++++++++++++++++
- libsepol/tests/test-expander-users.h          |  1 +
- libsepol/tests/test-expander.c                |  5 ++
- libsepol/tests/test-mls-cats.c                | 50 ++++++++++++++++
- 8 files changed, 210 insertions(+), 4 deletions(-)
- create mode 100644 libsepol/tests/policies/test-expander/user-required.conf
-
-diff --git a/libsepol/include/sepol/users.h b/libsepol/include/sepol/users.h
-index 8085a5bb..7d5922eb 100644
---- a/libsepol/include/sepol/users.h
-+++ b/libsepol/include/sepol/users.h
-@@ -36,7 +36,16 @@ extern int sepol_user_exists(sepol_handle_t *handle,
- 			     const sepol_policydb_t *policydb,
- 			     const sepol_user_key_t *key, int *response);
-=20
--/* Query a user - returns the user or NULL if not found */
-+/*
-+ * Query a user - returns the user or NULL if not found.
-+ *
-+ * On an MLS base or module policydb the MLS level and range of the
-+ * returned record can be missing (NULL): a user that a base policy only
-+ * requires has none, and for a user declared in a module they are only
-+ * available in semantic form. The same applies to sepol_user_iterate().
-+ * Such a record cannot be passed back to sepol_user_modify() unless the
-+ * level and range are set first.
-+ */
- extern int sepol_user_query(sepol_handle_t *handle, const sepol_policydb_t=
- *p,
- 			    const sepol_user_key_t *key,
- 			    sepol_user_t **response);
-diff --git a/libsepol/src/mls.c b/libsepol/src/mls.c
-index 3163c14d..da61d7af 100644
---- a/libsepol/src/mls.c
-+++ b/libsepol/src/mls.c
-@@ -39,13 +39,54 @@
- #include "private.h"
- #include "mls.h"
-=20
-+/*
-+ * True if the level names a sensitivity and categories that the policydb
-+ * defines and has a name index for. mls_compute_context_len() and
-+ * mls_sid_to_context() index the name arrays with these values unchecked.
-+ */
-+static int mls_level_in_policy(const policydb_t *policydb,
-+			       const mls_level_t *level)
-+{
-+	ebitmap_node_t *node;
-+	unsigned int bit;
-+
-+	if (!policydb->p_sens_val_to_name || level->sens < 1 ||
-+	    level->sens > policydb->p_levels.nprim)
-+		return 0;
-+
-+	ebitmap_for_each_positive_bit(&level->cat, node, bit) {
-+		if (!policydb->p_cat_val_to_name ||
-+		    bit >=3D policydb->p_cats.nprim)
-+			return 0;
-+	}
-+	return 1;
-+}
-+
-+/*
-+ * True if both levels of the context name a sensitivity and categories th=
-at
-+ * the policydb defines. mls_to_string() checks this before formatting.
-+ */
-+static int mls_context_in_policy(const policydb_t *policydb,
-+				 const context_struct_t *context)
-+{
-+	return mls_level_in_policy(policydb, &context->range.level[0]) &&
-+	       mls_level_in_policy(policydb, &context->range.level[1]);
-+}
-+
- int mls_to_string(sepol_handle_t *handle, const policydb_t *policydb,
- 		  const context_struct_t *mls, char **str)
- {
- 	char *ptr =3D NULL, *ptr2 =3D NULL;
-+	int len;
-+
-+	if (policydb->mls && !mls_context_in_policy(policydb, mls)) {
-+		ERR(handle,
-+		    "MLS level or categories are not defined in this policy");
-+		return STATUS_ERR;
-+	}
-=20
- 	/* Temporary buffer - length + NULL terminator */
--	int len =3D mls_compute_context_len(policydb, mls) + 1;
-+	len =3D mls_compute_context_len(policydb, mls) + 1;
-=20
- 	ptr =3D (char *)malloc(len);
- 	if (ptr =3D=3D NULL)
-diff --git a/libsepol/src/users.c b/libsepol/src/users.c
-index 5f8e6848..6f91a0b5 100644
---- a/libsepol/src/users.c
-+++ b/libsepol/src/users.c
-@@ -43,8 +43,15 @@ static int user_to_record(sepol_handle_t *handle, const =
-policydb_t *policydb,
- 			goto err;
- 	}
-=20
--	/* Extract MLS info */
--	if (policydb->mls) {
-+	/*
-+	 * Extract MLS info. Only the expanded level and range are reported.
-+	 * A user that a base policy only requires, without declaring it,
-+	 * has none, and the level and range of a user declared in a module
-+	 * are only available in semantic form. Such a user is returned
-+	 * without MLS fields.
-+	 */
-+	if (policydb->mls && !(policydb->policy_type !=3D POLICY_KERN &&
-+			       usrdatum->exp_dfltlevel.sens =3D=3D 0)) {
- 		context_struct_t context;
- 		char *str;
-=20
-diff --git a/libsepol/tests/policies/test-expander/user-required.conf b/lib=
-sepol/tests/policies/test-expander/user-required.conf
-new file mode 100644
-index 00000000..fa4e4618
---- /dev/null
-+++ b/libsepol/tests/policies/test-expander/user-required.conf
-@@ -0,0 +1,34 @@
-+#
-+# A base policy with a user that an optional block only requires and
-+# nothing declares, so it has no MLS level or range.
-+#
-+class CLASS1
-+
-+sid kernel
-+
-+class CLASS1 { PERM1 }
-+
-+ifdef(`enable_mls',`
-+sensitivity s0;
-+dominance { s0 }
-+category c0; category c1; category c2; category c3; category c4; category =
-c5; category c6; category c7; category c8; category c9; category c10; categ=
-ory c11; category c12; category c13; category c14; category c15; category c=
-16; category c17; category c18; category c19; category c20; category c21; c=
-ategory c22; category c23; category c24; category c25; category c26; catego=
-ry c27; category c28; category c29; category c30; category c31; category c3=
-2; category c33; category c34; category c35; category c36; category c37; ca=
-tegory c38; category c39; category c40; category c41; category c42; categor=
-y c43; category c44; category c45; category c46; category c47; category c48=
-; category c49; category c50; category c51; category c52; category c53; cat=
-egory c54; category c55; category c56; category c57; category c58; category=
- c59; category c60; category c61; category c62; category c63; category c64;=
- category c65; category c66; category c67; category c68; category c69; cate=
-gory c70; category c71; category c72; category c73; category c74; category =
-c75; category c76; category c77; category c78; category c79; category c80; =
-category c81; category c82; category c83; category c84; category c85; categ=
-ory c86; category c87; category c88; category c89; category c90; category c=
-91; category c92; category c93; category c94; category c95; category c96; c=
-ategory c97; category c98; category c99; category c100; category c101; cate=
-gory c102; category c103; category c104; category c105; category c106; cate=
-gory c107; category c108; category c109; category c110; category c111; cate=
-gory c112; category c113; category c114; category c115; category c116; cate=
-gory c117; category c118; category c119; category c120; category c121; cate=
-gory c122; category c123; category c124; category c125; category c126; cate=
-gory c127; category c128; category c129; category c130;
-+level s0:c0.c130;
-+
-+mlsconstrain CLASS1 { PERM1 } ( h1 dom h2 );
-+')
-+
-+type TYPE1;
-+
-+allow TYPE1 self : CLASS1 { PERM1 };
-+
-+optional {
-+	require { user wanted_u; type wanted_t; class CLASS1 PERM1; }
-+	allow wanted_t self : CLASS1 PERM1;
-+}
-+
-+role ROLE1;
-+role ROLE1 types { TYPE1 };
-+
-+gen_user(USER1,, ROLE1, s0, s0 - s0:c0.c130)
-+
-+sid kernel	gen_context(USER1:ROLE1:TYPE1, s0)
-diff --git a/libsepol/tests/test-expander-users.c b/libsepol/tests/test-exp=
-ander-users.c
-index cb65bd6e..fbf58a1b 100644
---- a/libsepol/tests/test-expander-users.c
-+++ b/libsepol/tests/test-expander-users.c
-@@ -679,3 +679,62 @@ void test_user_modify_module(void)
- 	}
- 	policydb_destroy(&mod.p);
- }
-+
-+struct users_seen {
-+	int total, required_ok, declared_ok;
-+};
-+
-+static int count_user(const sepol_user_t *user, void *arg)
-+{
-+	struct users_seen *seen =3D arg;
-+	const char *name =3D sepol_user_get_name(user);
-+
-+	seen->total++;
-+	if (!strcmp(name, "wanted_u") && !sepol_user_get_mlslevel(user) &&
-+	    !sepol_user_get_mlsrange(user))
-+		seen->required_ok =3D 1;
-+	if (!strcmp(name, "USER1") &&
-+	    (!mls || (sepol_user_get_mlslevel(user) &&
-+		      !strcmp(sepol_user_get_mlslevel(user), "s0"))))
-+		seen->declared_ok =3D 1;
-+	return 0;
-+}
-+
-+static void check_required_user(sepol_policydb_t *p)
-+{
-+	struct users_seen seen =3D { 0, 0, 0 };
-+	sepol_user_t *wanted =3D NULL;
-+
-+	CU_ASSERT_EQUAL(sepol_user_iterate(NULL, p, count_user, &seen), 0);
-+	CU_ASSERT_EQUAL(seen.total, 2);
-+	CU_ASSERT_TRUE(seen.required_ok);
-+	CU_ASSERT_TRUE(seen.declared_ok);
-+
-+	wanted =3D query_user(p, "wanted_u");
-+	CU_ASSERT_PTR_NOT_NULL(wanted);
-+	if (wanted)
-+		CU_ASSERT_PTR_NULL(sepol_user_get_mlslevel(wanted));
-+	sepol_user_free(wanted);
-+}
-+
-+/*
-+ * A user that a base policy only requires has no MLS level or range. It
-+ * is returned without them, both from the base as parsed and after the
-+ * base has been written and read back.
-+ */
-+void test_user_required_only(void)
-+{
-+	sepol_policydb_t spdb, *back =3D NULL;
-+
-+	memset(&spdb, 0, sizeof(spdb));
-+	CU_ASSERT_EQUAL_FATAL(test_load_policy(&spdb.p, POLICY_BASE, mls,
-+					       "test-expander",
-+					       "user-required.conf"),
-+			      0);
-+	check_required_user(&spdb);
-+	CU_ASSERT_EQUAL(image_round_trip(&spdb, &back), 0);
-+	if (back)
-+		check_required_user(back);
-+	sepol_policydb_free(back);
-+	policydb_destroy(&spdb.p);
-+}
-diff --git a/libsepol/tests/test-expander-users.h b/libsepol/tests/test-exp=
-ander-users.h
-index b4add8bf..64bc89fc 100644
---- a/libsepol/tests/test-expander-users.h
-+++ b/libsepol/tests/test-expander-users.h
-@@ -33,5 +33,6 @@ void test_user_modify_add_is_all_or_nothing(void);
- void test_user_modify_category_gap(void);
- void test_user_modify_declares_user(void);
- void test_user_modify_module(void);
-+void test_user_required_only(void);
-=20
- #endif
-diff --git a/libsepol/tests/test-expander.c b/libsepol/tests/test-expander.c
-index 7cd3d900..11d475c8 100644
---- a/libsepol/tests/test-expander.c
-+++ b/libsepol/tests/test-expander.c
-@@ -393,6 +393,11 @@ int expander_add_tests(CU_pSuite suite)
- 		CU_cleanup_registry();
- 		return CU_get_error();
- 	}
-+	if (NULL =3D=3D
-+	    CU_add_test(suite, "user_required_only", test_user_required_only)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
- 	if (NULL =3D=3D CU_add_test(suite, "expander_alias", test_expander_alias)=
-) {
- 		CU_cleanup_registry();
- 		return CU_get_error();
-diff --git a/libsepol/tests/test-mls-cats.c b/libsepol/tests/test-mls-cats.c
-index 43e21365..6cba32f8 100644
---- a/libsepol/tests/test-mls-cats.c
-+++ b/libsepol/tests/test-mls-cats.c
-@@ -283,6 +283,53 @@ next:
- 	}
- }
-=20
-+/*
-+ * mls_to_string() refuses a level the policy does not define, rather than
-+ * indexing the name arrays out of bounds.
-+ */
-+static void test_mls_cats_undefined_level(void)
-+{
-+	context_struct_t ctx;
-+	char *str =3D NULL;
-+
-+	if (!mls)
-+		return;
-+
-+	/* A sensitivity past the last one. */
-+	context_init(&ctx);
-+	ctx.range.level[0].sens =3D cats_policy.p_levels.nprim + 1;
-+	ctx.range.level[1].sens =3D 1;
-+	CU_ASSERT_NOT_EQUAL(mls_to_string(NULL, &cats_policy, &ctx, &str), 0);
-+	CU_ASSERT_PTR_NULL(str);
-+	context_destroy(&ctx);
-+
-+	/* No sensitivity at all, as for a user without a level. */
-+	context_init(&ctx);
-+	CU_ASSERT_NOT_EQUAL(mls_to_string(NULL, &cats_policy, &ctx, &str), 0);
-+	context_destroy(&ctx);
-+
-+	/* A category past the last one. */
-+	context_init(&ctx);
-+	ctx.range.level[0].sens =3D 1;
-+	ctx.range.level[1].sens =3D 1;
-+	CU_ASSERT_EQUAL(ebitmap_set_bit(&ctx.range.level[1].cat,
-+					cats_policy.p_cats.nprim, 1),
-+			0);
-+	CU_ASSERT_NOT_EQUAL(mls_to_string(NULL, &cats_policy, &ctx, &str), 0);
-+	context_destroy(&ctx);
-+
-+	/* A defined one still works. */
-+	context_init(&ctx);
-+	ctx.range.level[0].sens =3D 1;
-+	ctx.range.level[1].sens =3D 1;
-+	CU_ASSERT_EQUAL(ebitmap_set_bit(&ctx.range.level[1].cat, 130, 1), 0);
-+	CU_ASSERT_EQUAL(mls_to_string(NULL, &cats_policy, &ctx, &str), 0);
-+	if (str)
-+		CU_ASSERT_STRING_EQUAL(str, "s0-s0:c130");
-+	free(str);
-+	context_destroy(&ctx);
-+}
-+
- int mls_cats_add_tests(CU_pSuite suite)
- {
- 	if (CU_add_test(suite, "mls_cats_to_string", test_mls_cats_to_string) =3D=
-=3D
-@@ -294,5 +341,8 @@ int mls_cats_add_tests(CU_pSuite suite)
- 	if (CU_add_test(suite, "mls_cats_random_round_trip",
- 			test_mls_cats_random_round_trip) =3D=3D NULL)
- 		return CU_get_error();
-+	if (CU_add_test(suite, "mls_cats_undefined_level",
-+			test_mls_cats_undefined_level) =3D=3D NULL)
-+		return CU_get_error();
- 	return 0;
- }
---=20
-2.56.1
-
+These three have no comment. Please add the note that the description
+mentions. It should also cover users in a module: they have no expanded
+level, so the getters return 0 for them too, even for a user declared
+with a level and range in an MLS module.
