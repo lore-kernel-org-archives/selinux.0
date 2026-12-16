@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438215;
-	b=hOmWts4Ei/DyL6aru/QXnc2jPwCSxorOzb3GBl/NE4aYZpBP3U3/7PecqUwca+BCIRwV
-	 5wI02WVgeuUWqu7cSQg01Me15142l9wTrgoDTvDwi7gnXdesNMWoRHUmp/ZIVHZT9nEAZ
-	 Q8tUAxORWP0k46EdGZ8CrUra2AjDnBb7EiN4f12D4DmbJSPDsKv+6X2i5aCbZzZauJ+iV
-	 +P75XWlcvg+BLjntxy+8kDHIkUW7cKZty24JKm51CABYRep0FN5L8W3Um+Z+6h0szEQda
-	 LXmLiHPy1VISdKv43bkJiBvcfv7rQlum1GrRwRwCMvyiHCRPXkI/0aNKyW4PbkjjFXQ==
+	t=1797438216;
+	b=qskobHd4eHgpR+F6onUh284rbw4sJNRamS1FKusE7H/DlrsbqXs3pLQy4EA6biKAccz5
+	 xDt70nYb68lQoMOiJclSX++VAdCAAGv6q37Fx+0FALF6LB3pp7v0oo6rgZhC8RRMYIvGK
+	 rWORcsenMBVmffaeSnXX5quny3mFnC6aF+DgWeYSi9oHX+oZVD1qkleVEXB9k0oGG9PpZ
+	 XrIBFj/U/FWSp77Jt4hvPHHKsKEf8lMzWd5VXcqi6jcedByClmkbzKiJortm0su+/JSDo
+	 oLf51ZJRN0gDV+afZXNVhf2ajZZTKvSeUXnlWGVnovwTAhkIRlI4n9ydQElsEqivCoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438215;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438216;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=MmTw4JJCapoaa+Ho4+vOFbzUz39Kn2u8IISg0CbJZI8=;
-	b=Z0DLe0Mop0Y8hnM1Rn8tOYeEsmFBlEQT6qU/6hWPi53kXLjUjPZbMU23jtM9ZRHGYw63
-	 eYG+ct+mfOZtpUuHl2MyvjzAOG5qgvd76qEme8NBjHLgfBc99zvMCPALzB8mJyGxxqbQG
-	 nl2S4TvChajAaFeFVqXkSFWvn87x7jFKHPuqQzc4I+C8aIIVfwCEmVxruXVeCiWjNFNYS
-	 d14eBkX5aGJqczaeASNx/BvU9tbHffAqiBh9bYjYVLVpGwVCuj0pg6IkfQctfO5d94jE1
-	 27uGsOUj93nVm6gMwRKTJ4T0Snh/IvWnbbQtza9Zj+BsWlPVuQnLCzOCwNzGOCObsDg==
+	bh=ry1cI91dTsy0UlLra/m18HJ1pjBdZXN+iFbHHL8yx9o=;
+	b=EB56TnUk03e1/lRurb55hPD9fApleEZWLZ4cmlONmNyz7KLbiKT6oHGBOAStVZ87VQxJ
+	 3OPAqBtdCGX/QjNckDspJtRueQbnqe/uyrDg7zhXzYKC0JnQTEeGwpRBC8J/B+HRXye4B
+	 I1qKuu6X/ZSRS6qYKrMWfylnKiW6qO/NDdp83IzcFLZ/XTN1+XgfMDGhNb7klt/Bb3FXa
+	 1gsFAiaR3k3WGPwxWeR/XW4VO3id+QPGIPTWMPmzFXqn+8CZD4+zCx8hADwuZ1u0mCLZ+
+	 QqZ3yAJNPhd/cKU4m4BY/tzUIFg3R02Oq/Qv9HpO2YWHoEtI9pe6+lAldYodxg4PAng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wAZLrerq;
-	arc=none smtp.remote-ip=209.85.160.171
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uithDbi5;
+	arc=none smtp.remote-ip=209.85.160.180
+Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 736DB606A320
-	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 16:23:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 736DB606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7749B606A320
+	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 16:23:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7749B606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wAZLrerq
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-5604077255bso8585091cf.0
-        for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 08:23:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uithDbi5
+Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-56031b4d70eso17428511cf.1
+        for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 08:23:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797438213; x=1798043013; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797438214; x=1798043014; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MmTw4JJCapoaa+Ho4+vOFbzUz39Kn2u8IISg0CbJZI8=;
-        b=wAZLrerqrwyj6acUK9A9HdXgg+ek/U8+9r+a374vc3V+PxMdJDmwNDIWOHVSWRAXHD
-         ujc+zH53kffFVS3ZlQmUAY0xNNsHpyvoOpxuccMa50fBuSs4md+V3dU6T2CM5g+qjTPg
-         VFrHTADqfHxdSZECKxqeNwhZX91BpBOIiKLsBHpOyjI+L4Ohd7BCP39x8TPG2KL0XxMW
-         aj+luJVpx7YnP8YQ4ULpuqY7RptFKtMCeW7D7JTYbhaTDPYo8mRin3r+EkQSx7PFncsP
-         PeMUNgGd7GKon2zM2+wNQmRDZkZ9tslpxPWN1vOEshv5vBp/YK6z7dkQHRgjoW+5jOsY
-         3BQQ==
+        bh=ry1cI91dTsy0UlLra/m18HJ1pjBdZXN+iFbHHL8yx9o=;
+        b=uithDbi581bcg3zwVBJL1sCr4aVssCvQ8Pph3AI2qtS0zoE6JoV5mQN/A2PpGkEN5B
+         tRGBdM2WX8N915ytW3jXdfxvoIGDH4+AgVFl1SE58Lwkqqv1Tf85jYt+CGMFDVYu5s1e
+         0KC1zPITsvpM7xXvXZ35gXPukHP/c4Nh0jhgS+AWufKLOwLEu122yIbCs0QbAytsjZtc
+         7wvtiFWASLeThaNzn7GdFx2p0GxqcxDYmwVEUF0pvxLdp2CR4wXraCLZCzlINciGDi3I
+         RncUcGmlhJTWv1JksBPOtzJZZ0BTXUaK05W/h1QRMEfzpXf+j8SMAYBz1hKWy6IXVbtO
+         74iw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797438213; x=1798043013;
+        d=1e100.net; s=20260707; t=1797438214; x=1798043014;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MmTw4JJCapoaa+Ho4+vOFbzUz39Kn2u8IISg0CbJZI8=;
-        b=F0QlohC9YCbvBv/xKuuIRcXLEmZj5Rvb8PtphRX7c6I71XzANauYsf+M7NTAUAmTue
-         2/Iz4DDpNvYUZUDOh/0BW9ZqWol0v8D2gtsDR4I/xuNGOTQFO2OaZiOelo7jMs9cWBwy
-         LOz3WL1LrsDh7Z95s2U8eXrFe1grHRFCdCvov2oFnQ723HSre/qlHuR3JiUhNhPj0N8U
-         MtMhQ15x4VrhyJ+Uljy0K9y1LOQvHLwmRLH5qFISCXU4MwMBl36xCGlzKbYxW872JH1W
-         gDITDnDGItRMSGycQRsoRPJYuhhyhKh2R6S5wO/Y8d2x4YBfcmQTrJpu5BD02tT8ZPTX
-         DDIw==
-X-Gm-Message-State: AB4q+uHuu7QNNopyDg2d5hMeToutaKueKPEoJeDM7Tl9Vnf9ttfXTIpK
-	Izyo0z9XSTt48x5O8B7e+WigHBQd0x4GpFP70v4+84NO5vrEZi7QEaqGMZv/p6fc
-X-Gm-Gg: AZFdTZdsZVUnB2nmcVdTBZxTtP4UibYGMR5fYdYzND/wCa03jVAYd0UYETjYh+iWrKq
-	xrkKjS2qmL12MbuZQvRF+aHAJl+C+UnoEZzZF21+ew8QZNzuUPXqp1eqA6A0F8dp4SzxINSvr7v
-	M9QFdkH4u7OaaeCc5XZID3Q8l4GByOapNvDVh0FYKBY2kMjaPL2EP97NaasClX9X/IaSo8PO42S
-	CJvEeMESiZv5MHG0Gcez25Gjw5LLK8ojHjwfhfyopeKwHtuGq1Ru61DHuEXCiFfhrhHkqkofQ6t
-	hoFoLsMRL/8DFH5D6Kb55Zdk4NqRl2UNgK3Pq3V61ph6vw+hwg/i0QiJoPZGlUiW7ik9nyiC+Dh
-	PKlvZr3t2PgakYdyDRmhkyqfOCmFsdt9i+X8DlhmD1P5ZG70ycL4ZiPodz7w4VmQcnZVdrMRA4f
-	HtfKN9Un9lz9pT745S22MpC2pOLrUTfRAEnjuInq8nL2Sb8xFYZ/rhGK4cQ2n/Up1sv2rh26zZY
-	WDYEQ9CWaK2+jC/dFbivro2QI4NNp2GXuReNY69aDGgn1jq2f0SP73tSkLFWAhhGogJXzn3HNDh
-	OoI7S3lbMagIPjiz3j/32xSKlQyrKPcPwS6cQ71wLrfyfV/2y2ufygeohUY1iMIhTNkTzkJAImg
-	c2aBPW2TGwBR0ifyTFNRHds/maalQYlLVA5zmlHmYIEzEbMK4QBxWxQpWbPSkSNCksMK9KgMhFU
-	uX/TTbwSOHD8/L3u/T0aXa28jPCMTacV2yJOIHkhxETSMxi7xvGapuD9XMr1kMwhgJr70M
-X-Received: by 2002:a05:622a:4f0e:b0:536:97a0:cce1 with SMTP id d75a77b69052e-56040008248mr36432661cf.52.1797438213121;
+        bh=ry1cI91dTsy0UlLra/m18HJ1pjBdZXN+iFbHHL8yx9o=;
+        b=1Cpt647uluwCClHF1InifZR5h821K2MBoZE/qaVm88Rs0S9eNhYz3qasOohzTxP+5J
+         w2ahRmyT6VaZUyMYhjXkhukAaJ9CAcjMMr3E/mntMmt4TrKMZrBOvMoe0ZQWXl4Dt1HE
+         EjFi4puB37CtC+NJQqBefivCSbCNxXufyYi4j0jFnwOZaz2oEsbH8GkBpF8jFJWaAByZ
+         xFlV2CcKsKEig3F8uVDetz3SiFRHLLc6MQ53DIozlM56m6M/lesA1kPJdO12M71xXjOe
+         AemS/8W4vthu+Pep3HyrRX83bxH3OUPJxyKMZZgtz0bcipgdnJNtM8LyPUfCySTQd9YG
+         bsvg==
+X-Gm-Message-State: AB4q+uHBEtjyTm3X/CbS3iLXjtKZC45aFLKOVmZE2OQlpcPJ4fB6UJt0
+	/C6/HNC6EiSdB/kO8B/mzuyFNbailpUaQXPnr/ezUEoHyW6R9NmTDplPtn8IlK+a
+X-Gm-Gg: AZFdTZdpTO45rtp2ci/n97p7wgl9eClAP12GQBBYK+hdhwPh0WENfiwzZ4VPnRzafk7
+	1azrIKxj63ljpQzMawDdMEubA65fhvT+v5zYk4uXc7Q/uEoWtNpxzmtcKJuTB0C4fndfH/TIVOT
+	OVMBN4ith0Lcq2uiIAul9T5QKN9TBTSAmgm5KhFH4ywPkhTa6Oo+Ij+AN8rsGNc5PqCzkamm1pb
+	ipj9NgSR+0pFUNemXVJ47VTPtznDE4+y6ua1LKdNHJwvJjkeCq3sULUhAEEuvPzS488rHcMxovd
+	UmoVi8Hf6/T5eP+DMhPB0hZIcBNPukUL2o+M2FCuod+qbqKjfKYqzY5QhcGmX8mpEkBKkdhSqJq
+	0rOibS1PXZ08SSh/sWP4wzmG3nblBqTiaQqqqRUxFRDEZR0XC/ebXYD/qjmoUFyUiH4BZugrCM5
+	hauM7TtGcnft5IU4AEuNLVJDJ0AOxW3TpoOG2ngvSj4ORmM/uSujOwKUnhjq8G9/HQgsKXt74zT
+	vi3lhT7X8JwUY3mJYQnc1qNJqBWeOTHIUhFtF6x0rqDStuelttQ8WqOALalrdIq+8sXiMhA6hI2
+	/Jh0k+IIS9/AHUTZrFwpaBGE379fPlRS+wmvdqVqpC8J+KYJ7YutvFfASv9fyDDt67yiYlrnLpX
+	It+mjGliHypjMHzNcLl+8fVV0SvDJP9HSDrrwLmf0pGiO5vs4LBLWqfRxBlv6P9ujMojNrmPkN2
+	mPCUr0iwXkcFeNgN26REU2NvTtdbUJWcmxS535IFwrQQx++IhFndVWnLdLDxVbj8a5fGa2
+X-Received: by 2002:a05:622b:205:20b0:560:2009:6b1f with SMTP id d75a77b69052e-5603ffb7826mr34629991cf.72.1797438213727;
         Wed, 16 Dec 2026 08:23:33 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e086ad4sm22638641cf.8.2026.12.16.08.23.32
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e086ad4sm22638641cf.8.2026.12.16.08.23.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 08:23:32 -0800 (PST)
+        Wed, 16 Dec 2026 08:23:33 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH v4 2/9] libselinux: ignore optional file_contexts files that cannot be read
-Date: Wed, 16 Dec 2026 11:23:09 -0500
-Message-ID: <20261216162317.923345-2-stephen.smalley.work@gmail.com>
+Subject: [PATCH v4 3/9] policycoreutils: fixfiles: take fixfiles_exclude_dirs literally
+Date: Wed, 16 Dec 2026 11:23:10 -0500
+Message-ID: <20261216162317.923345-3-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216162317.923345-1-stephen.smalley.work@gmail.com>
 References: <20261216162317.923345-1-stephen.smalley.work@gmail.com>
@@ -104,616 +104,411 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-selabel_open() looks by itself for the .homedirs, .local, .subs and
-.subs_dist files that belong to a file_contexts file. They are optional,
-but only a file that does not exist is ignored: if one of them cannot be
-opened, e.g. because the caller may not read it, selabel_open() fails,
-and the caller is left without any label, although the file_contexts file
-itself is fine.
+Except with -N and -B, fixfiles collects the directories listed in
+fixfiles_exclude_dirs in a string of -e options and expands it unquoted.
+A name with a blank is split, and one with globbing characters is
+replaced by the names that match it: with private[1] excluded and a
+directory private1 next to it, setfiles and restorecon relabel the former
+and skip the latter. filesystems_to_relabel() drops the wrong mount in
+the same way, and also breaks names that contain "-e ".
 
-Log a warning and go on without the file if it cannot be opened, read or
-mapped. Keep failing if memory runs out, and if the file can be read but
-has a malformed entry or, for a handle that validates its entries, an
-invalid one: that is an error to be fixed in the file, and tools like
-setfiles should not relabel without the entries after it. Any error of
-the default file_contexts file or of a file given with SELABEL_OPT_PATH
-is still fatal.
+Use the array that -N and -B already use in all modes, always quoted.
+Nothing can depend on the globbing: an entry that does not name a
+directory literally has always been skipped.
 
-Memory can run out in the middle of reading a file as well. Tell that by
-errno, not by ferror(): glibc 2.43 and later set the error indicator of
-the stream also when getline() cannot allocate memory, so that a file
-with a long line would be ignored.
+Read the names with IFS= as well. Otherwise the blanks around a name are
+lost, and "/srv/peer " excludes its sibling /srv/peer instead. A line with
+a blank before the slash is therefore no longer accepted, and one with a
+blank after the name no longer excludes the directory without it. Say so
+in fixfiles(8).
 
-process_file() now returns whether the file is missing, unreadable or
-bad, instead of leaving that to errno, which could be a stale ENOENT when
-the content of the file was bad.
+setfiles and restorecon compare the excluded directories with the paths
+they walk, where redundant slashes and "." components do not occur. Drop
+these from the entries, so that e.g. /srv//data and /srv/./data work.
+".." and symbolic links are still not resolved.
 
-Add test_optional_files, adjust test_readable_fallback, which expected
-the failure, and document the behavior in selabel_file(5).
+Add a test that runs fixfiles with stand-ins for setfiles and restorecon
+and checks their arguments.
 
+Fixes: 275560b2a380 ("policycoreutils: fixfiles: introduce /etc/selinux/fixfiles_exclude_dirs")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libselinux/man/man5/selabel_file.5        |   2 +
- libselinux/src/label_file.c               | 125 ++++++++++---
- libselinux/tests/.gitignore               |   1 +
- libselinux/tests/Makefile                 |   6 +
- libselinux/tests/test_optional_files.c    | 213 ++++++++++++++++++++++
- libselinux/tests/test_readable_fallback.c |  20 +-
- 6 files changed, 342 insertions(+), 25 deletions(-)
- create mode 100644 libselinux/tests/test_optional_files.c
+ policycoreutils/Makefile                      |   1 +
+ policycoreutils/scripts/fixfiles              | 102 ++++++++-------
+ policycoreutils/scripts/fixfiles.8            |   4 +-
+ .../tests/test_fixfiles_exclude.sh            | 119 ++++++++++++++++++
+ 4 files changed, 180 insertions(+), 46 deletions(-)
+ create mode 100755 policycoreutils/tests/test_fixfiles_exclude.sh
 
-diff --git a/libselinux/man/man5/selabel_file.5 b/libselinux/man/man5/selabel_file.5
-index 976cb930092b..636a939b1b9b 100644
---- a/libselinux/man/man5/selabel_file.5
-+++ b/libselinux/man/man5/selabel_file.5
-@@ -107,6 +107,8 @@ The default file context series of files are:
- Where \fI{SELINUXTYPE}\fR is the entry from the selinux configuration file \fIconfig\fR (see \fBselinux_config\fR(5)).
- .sp
- Only the \fIfile_contexts\fR file is mandatory, the remainder are optional.
-+An optional file that exists but cannot be opened or read is reported through the \fBSELINUX_CB_LOG\fR callback (see \fBselinux_set_callback\fR(3)) and ignored.
-+An optional file that can be read but has a malformed or invalid entry still makes \fBselabel_open\fR(3) fail, as does any error with a file given with \fBSELABEL_OPT_PATH\fR.
- .sp
- The entries within the file contexts series of files are shown in the \fBFILE FORMAT\fR section.
- .
-diff --git a/libselinux/src/label_file.c b/libselinux/src/label_file.c
-index 76b925191090..ebd5d12f7028 100644
---- a/libselinux/src/label_file.c
-+++ b/libselinux/src/label_file.c
-@@ -212,6 +212,26 @@ static int nodups_spec_node(const struct selabel_handle *rec,
- 	return rc;
+diff --git a/policycoreutils/Makefile b/policycoreutils/Makefile
+index 37fdd4cee30f..897065a4f680 100644
+--- a/policycoreutils/Makefile
++++ b/policycoreutils/Makefile
+@@ -12,4 +12,5 @@ all install relabel clean:
+ 	done
+ 
+ test:
++	bash ./tests/test_fixfiles_exclude.sh
+ 	sh ./tests/test_fixfiles_onboot.sh
+diff --git a/policycoreutils/scripts/fixfiles b/policycoreutils/scripts/fixfiles
+index 02df2e5aca30..1bc89e65dea5 100755
+--- a/policycoreutils/scripts/fixfiles
++++ b/policycoreutils/scripts/fixfiles
+@@ -77,12 +77,31 @@ selinux_resolve() {
+     return 1
  }
  
-+/* Results of processing a file_contexts file, see process_file() */
-+enum file_result {
-+	/* The file could not be opened or read. */
-+	FILE_UNREADABLE = -2,
-+	/* The file is malformed or invalid, or memory ran out. */
-+	FILE_ERROR = -1,
-+	FILE_OK = 0,
-+	FILE_MISSING = 1,
-+};
-+
-+/*
-+ * The result for a file that cannot be opened or read, from errno. It does not
-+ * depend on ferror(3): glibc 2.43 and later set the error indicator as well if
-+ * getline(3) runs out of memory.
-+ */
-+static int read_failure(void)
-+{
-+	return errno == ENOMEM ? FILE_ERROR : FILE_UNREADABLE;
++#
++# Drop redundant slashes and "." components, so that a name can be compared
++# with the ones setfiles, restorecon and find walk.
++#
++normalize_path() {
++    local p=$1/
++    while [[ $p == *//* || $p == */./* ]]; do
++	p=${p//\/.\//\/}
++	p=${p//\/\//\/}
++    done
++    [ "$p" = / ] || p=${p%/}
++    printf '%s' "$p"
 +}
 +
- FUZZ_EXTERN int process_text_file(FILE *fp, const char *prefix,
- 				  struct selabel_handle *rec, const char *path,
- 				  uint8_t inputno)
-@@ -913,7 +933,7 @@ FUZZ_EXTERN int load_mmap(FILE *fp, const size_t len,
- 	struct saved_data *data = rec->data;
- 	struct spec_node *root = NULL;
- 	struct context_array ctx_array = {};
--	int rc;
-+	int rc, status = FILE_ERROR;
- 	char *addr = NULL, *str_buf = NULL;
- 	struct mmap_area *mmap_area = NULL;
- 	uint64_t data_u64, num_specs;
-@@ -926,8 +946,10 @@ FUZZ_EXTERN int load_mmap(FILE *fp, const size_t len,
- 		goto err;
- 
- 	addr = mmap(NULL, len, PROT_READ, MAP_PRIVATE, fileno(fp), 0);
--	if (addr == MAP_FAILED)
-+	if (addr == MAP_FAILED) {
-+		status = read_failure();
- 		goto err;
-+	}
- 
- 	rc = madvise(addr, len, MADV_WILLNEED);
- 	if (rc == -1)
-@@ -1121,7 +1143,7 @@ err:
- 		munmap(addr, len);
- 	if (errno == 0)
- 		errno = EINVAL;
--	return -1;
-+	return status;
++#
++# Set the array EXCLUDE_PATHS to the directories listed in
++# fixfiles_exclude_dirs.  Always expand it quoted: the names may contain
++# blanks and globbing characters.
++#
+ exclude_dirs_from_relabelling() {
+-    local f i p
++    local f i
+     EXCLUDE_PATHS=()
+-    exclude_from_relabelling=
+     f=$(selinux_resolve fixfiles_exclude_dirs) || return 0
+-    while read -r i || [ -n "$i" ]
++    # Without IFS= the blanks around a name would be lost.
++    while IFS= read -r i || [ -n "$i" ]
+     do
+ 	# skip blank line and comment
+ 	# skip not absolute path
+@@ -91,19 +110,19 @@ exclude_dirs_from_relabelling() {
+ 	[[ "${i}" =~ ^[[:blank:]]*# ]] && continue
+ 	[[ ! "${i}" =~ ^/.* ]] && continue
+ 	[[ ! -d "${i}" ]] && continue
+-	# Legacy callers expand this string unquoted. Keep the file's
+-	# spelling, including a trailing slash, so private[1]/ does not
+-	# match the sibling file private1.
+-	exclude_from_relabelling="$exclude_from_relabelling -e $i"
+-	# The array is quoted. Drop every trailing slash, but leave "/"
+-	# alone. One slash would turn /// into // and private// into private/.
+-	p=$i
+-	while [[ $p != / && $p == */ ]]; do
+-		p=${p%/}
+-	done
+-	EXCLUDE_PATHS+=("$p")
++	EXCLUDE_PATHS+=("$(normalize_path "$i")")
+     done < "$f"
+-    echo "$exclude_from_relabelling"
++}
++
++#
++# Set the array EXCLUDE_ARGS to the options that exclude EXCLUDE_PATHS.
++#
++set_exclude_args() {
++    local e
++    EXCLUDE_ARGS=()
++    for e in "${EXCLUDE_PATHS[@]}"; do
++	EXCLUDE_ARGS+=(-e "$e")
++    done
  }
  
- struct file_details {
-@@ -1346,6 +1368,11 @@ static int publish_staged(struct saved_data *data, struct saved_data *staged)
- 	return rc;
+ #
+@@ -143,15 +162,6 @@ if [ ! -z "$FILESYSTEMSRO" ]; then
+ fi
  }
  
-+/*
-+ * Load path.suffix or its .bin. Returns a file_result, with errno set unless
-+ * it is FILE_OK. An error in the content of either file takes precedence over
-+ * the other one being missing or unreadable.
-+ */
- static int process_file(const char *path, const char *suffix,
- 			struct selabel_handle *rec, const char *prefix,
- 			struct selabel_digest *digest, uint8_t inputno)
-@@ -1356,33 +1383,41 @@ static int process_file(const char *path, const char *suffix,
- 	FILE *fp = NULL;
- 	char found_path[PATH_MAX];
- 	struct saved_data *data = rec->data;
-+	int result = FILE_OK, error = 0;
- 
- 	/*
- 	 * On the first pass open the newest modified file. If it fails to
- 	 * process, then the second pass shall open the oldest file. If both
--	 * passes fail, then it's a fatal error. Each pass loads into an empty
-+	 * passes fail, then so does the file. Each pass loads into an empty
- 	 * tree of its own, so that a file that fails to process leaves no
- 	 * entries behind.
- 	 */
- 	for (i = 0; i < 2; i++) {
- 		struct saved_data staged = {};
- 
-+		errno = 0;
- 		fp = open_file(path, suffix, found_path, sizeof(found_path),
- 			       &sb, i > 0);
--		if (fp == NULL)
--			return -1;
+-#
+-# Log directories excluded from relabelling by configuration file
+-#
+-LogExcluded() {
+-for i in ${EXCLUDEDIRS//-e / }; do
+-    echo "skipping the directory $i"
+-done
+-}
 -
--		rc = fcontext_is_binary(fp);
--		if (rc < 0) {
--			fclose_errno_safe(fp);
--			return -1;
-+		if (fp == NULL) {
-+			if (errno == ENOENT)
-+				rc = FILE_MISSING;
-+			else
-+				rc = read_failure();
-+			goto failed;
- 		}
+ #
+ # Log exclude paths without word-splitting or globbing the names.
+ #
+@@ -172,9 +182,8 @@ filesystems_to_relabel() {
+     result=
+     for m in ${FILESYSTEMSRW}; do
+         skip=
+-        for e in ${EXCLUDEDIRS//-e /}; do
+-            e="${e%/}"
+-            [ -z "$e" ] && e=/
++        for e in "${EXCLUDE_PATHS[@]}"; do
++            # An excluded / only covers the root mount
+             case "$m" in
+             "$e"|"$e"/*)
+                 skip=1
+@@ -221,15 +230,15 @@ newer() {
+     DATE=$1
+     shift
+     LogReadOnly
+-    local -a prune=() exclude_args=()
++    local -a prune=()
+     local e m rc=0 status
+     for e in "${EXCLUDE_PATHS[@]}"; do
+ 	prune+=(-path "$(escape_find_path "$e")" -prune -o)
+-	exclude_args+=(-e "$e")
+     done
++    set_exclude_args
+     for m in ${FILESYSTEMSRW}; do
+ 	mount_excluded "$m" && continue
+-	find "$m" -mount \( "${prune[@]}" -newermt "$DATE" -print0 \) 2>/dev/null | ${RESTORECON} ${FORCEFLAG} ${DIGESTFLAG} ${VERBOSE} ${THREADS} "${exclude_args[@]}" "$@" -i -0 -f -
++	find "$m" -mount \( "${prune[@]}" -newermt "$DATE" -print0 \) 2>/dev/null | ${RESTORECON} ${FORCEFLAG} ${DIGESTFLAG} ${VERBOSE} ${THREADS} "${EXCLUDE_ARGS[@]}" "$@" -i -0 -f -
+ 	# Without pipefail this is restorecon's status. Keep the last
+ 	# failure so a later mount cannot reset it.
+ 	status=$?
+@@ -243,11 +252,12 @@ newer() {
+ # run restorecon on all files affected by the differences.
+ #
+ diff_filecontext() {
+-EXCLUDEDIRS="`exclude_dirs_from_relabelling`"
++exclude_dirs_from_relabelling
+ for i in /sys /proc /mnt /var/tmp /var/lib/BackupPC /home /root /tmp; do
+-    [ -e $i ]  && EXCLUDEDIRS="${EXCLUDEDIRS} -e $i";
++    [ -e $i ]  && EXCLUDE_PATHS+=("$i")
+ done
+-LogExcluded
++LogExcludedPaths
++set_exclude_args
  
- 		staged.root = calloc(1, sizeof(*staged.root));
- 		if (!staged.root) {
--			fclose_errno_safe(fp);
--			return -1;
-+			rc = FILE_ERROR;
-+			goto failed;
-+		}
-+
-+		rc = fcontext_is_binary(fp);
-+		if (rc < 0) {
-+			rc = read_failure();
-+			goto failed;
- 		}
-+
- 		rec->data = &staged;
- 
- 		if (rc == 2) {
-@@ -1391,6 +1426,7 @@ static int process_file(const char *path, const char *suffix,
- 				"%s:  Old compiled fcontext format, skipping\n",
- 				found_path);
- 			errno = EINVAL;
-+			rc = FILE_ERROR;
- 		} else if (rc == 1) {
- 			rc = load_mmap(fp, sb.st_size, rec, found_path,
- 				       inputno);
-@@ -1405,14 +1441,27 @@ static int process_file(const char *path, const char *suffix,
- 			rc = digest_add_specfile(digest, fp, NULL, sb.st_size,
- 						 found_path);
- 
--		fclose_errno_safe(fp);
-+		if (!rc) {
-+			fclose_errno_safe(fp);
-+			return publish_staged(data, &staged) ? FILE_ERROR :
-+							       FILE_OK;
-+		}
- 
--		if (!rc)
--			return publish_staged(data, &staged);
-+		if (ferror(fp))
-+			rc = read_failure();
- 
-+failed:
-+		if (result == FILE_OK || rc == FILE_ERROR) {
-+			result = rc;
-+			error = errno;
-+		}
-+		if (fp)
-+			fclose_errno_safe(fp);
- 		discard_staged(&staged);
- 	}
--	return -1;
-+
-+	errno = error ? error : EINVAL;
-+	return result;
+ if [ -f ${PREFC} -a -x /usr/bin/diff ]; then
+ 	TEMPFILE=`mktemp`
+@@ -278,7 +288,7 @@ if [ -f ${PREFC} -a -x /usr/bin/diff ]; then
+ 		  esac;
+ 	       fi;
+ 	    done |
+-	${RESTORECON} ${VERBOSE} ${EXCLUDEDIRS} ${FORCEFLAG} ${DIGESTFLAG} ${THREADS} $* -i -R -f -;
++	${RESTORECON} ${VERBOSE} "${EXCLUDE_ARGS[@]}" ${FORCEFLAG} ${DIGESTFLAG} ${THREADS} "$@" -i -R -f -;
+ 	rm -f ${TEMPFILE} ${PREFCTEMPFILE}
+ fi
+ }
+@@ -297,11 +307,12 @@ umount_TMP_MOUNT() {
+ 	exit 130
  }
  
- static void selabel_subs_fini(struct selabel_sub *subs, uint32_t num)
-@@ -1515,8 +1564,17 @@ static int selabel_subs_init(const char *path, struct selabel_digest *digest,
- 
- 	cfg = fopen(path, "re");
- 	if (!cfg) {
--		/* If the file does not exist, it is not fatal */
--		return (errno == ENOENT) ? 0 : -1;
-+		/*
-+		 * The file is optional: it is not fatal if it does not exist
-+		 * or cannot be opened.
-+		 */
-+		if (errno == ENOMEM)
-+			return -1;
-+		if (errno != ENOENT)
-+			selinux_log(SELINUX_WARNING,
-+				    "%s:  cannot be read, ignoring it:  %m\n",
-+				    path);
-+		return 0;
- 	}
- 
- 	while (fgets_unlocked(buf, sizeof(buf), cfg)) {
-@@ -1611,6 +1669,16 @@ static int selabel_subs_init(const char *path, struct selabel_digest *digest,
- 		dst_cpy = NULL;
- 	}
- 
-+	/* Do not use a part of the substitutions. */
-+	if (ferror(cfg)) {
-+		if (errno == ENOMEM)
-+			goto err;
-+		selinux_log(SELINUX_WARNING,
-+			    "%s:  cannot be read, ignoring it:  %m\n", path);
-+		rc = 0;
-+		goto out;
-+	}
-+
- 	rc = fstat(fileno(cfg), &sb);
- 	if (rc < 0)
- 		goto err;
-@@ -1636,6 +1704,8 @@ static int selabel_subs_init(const char *path, struct selabel_digest *digest,
- 	return 0;
- 
- err:
-+	rc = -1;
-+out:
- 	free(dst_cpy);
- 	free(src_cpy);
- 	for (uint32_t i = 0; i < tmp_num; i++) {
-@@ -1644,7 +1714,7 @@ err:
- 	}
- 	free(tmp);
- 	fclose_errno_safe(cfg);
--	return -1;
-+	return rc;
++# The arguments are passed on to setfiles.
+ fix_labels_on_mountpoint() {
+ 	test -z ${TMP_MOUNT+x} && echo "Unable to find temporary directory!" && exit 1
+ 	mkdir -p "${TMP_MOUNT}${m}" || exit 1
+ 	mount --bind "${m}" "${TMP_MOUNT}${m}" || exit 1
+-	${SETFILES} ${VERBOSE} ${EXCLUDEDIRS} ${FORCEFLAG} ${DIGESTFLAG} ${THREADS} $* -q ${FC} -r "${TMP_MOUNT}" "${TMP_MOUNT}${m}"
++	${SETFILES} ${VERBOSE} ${FORCEFLAG} ${DIGESTFLAG} ${THREADS} "$@" -q ${FC} -r "${TMP_MOUNT}" "${TMP_MOUNT}${m}"
+ 	umount "${TMP_MOUNT}${m}" || exit 1
+ 	rm -rf "${TMP_MOUNT}" || echo "Error cleaning up."
  }
- #endif
+@@ -317,7 +328,7 @@ shift
  
-@@ -1924,8 +1994,10 @@ static int init(struct selabel_handle *rec, const struct selinux_opt *opts,
- 	for (i = 0; i < num_required_paths; i++) {
- 		status = process_file(rec->spec_files[i], NULL, rec, prefix,
- 				      rec->digest, i);
--		if (status)
-+		if (status) {
-+			status = -1;
- 			goto finish;
-+		}
- 	}
+ # [-B | -N time ]
+ if [ -n "$BOOTTIME" ]; then
+-	exclude_dirs_from_relabelling >/dev/null
++	exclude_dirs_from_relabelling
+ 	LogExcludedPaths
+ 	newer "$BOOTTIME" "$@"
+ 	return
+@@ -325,23 +336,24 @@ fi
  
- 	/*
-@@ -1943,10 +2015,15 @@ static int init(struct selabel_handle *rec, const struct selinux_opt *opts,
- 	 * Process each optional input file.
- 	 */
- 	for (i = 0; i < num_optional_paths; i++) {
--		status = process_file(rec->spec_files[num_required_paths + i],
--				      NULL, rec, prefix, rec->digest,
-+		const char *path = rec->spec_files[num_required_paths + i];
-+
-+		status = process_file(path, NULL, rec, prefix, rec->digest,
- 				      num_required_paths + i);
--		if (status && errno != ENOENT)
-+		if (status == FILE_UNREADABLE)
-+			COMPAT_LOG(SELINUX_WARNING,
-+				   "%s:  cannot be read, ignoring it:  %m\n",
-+				   path);
-+		else if (status == FILE_ERROR)
- 			goto finish;
- 	}
+ # -C PREVIOUS_FILECONTEXT
+ if [ "$RESTORE_MODE" == PREFC ]; then
+-	diff_filecontext $*
++	diff_filecontext "$@"
+ 	return
+ fi
  
-diff --git a/libselinux/tests/.gitignore b/libselinux/tests/.gitignore
-index d76bb30a901c..1cecf66df764 100644
---- a/libselinux/tests/.gitignore
-+++ b/libselinux/tests/.gitignore
-@@ -23,6 +23,7 @@ test-restorecon-digest
- /test-precompiled-regex-anchoring
- /test-context-level
- /test-label-fallback
-+/test-optional-files
- /test-avc-stale-locks
- /test-check-access-unknown
- /test-class-lookup-failure
-diff --git a/libselinux/tests/Makefile b/libselinux/tests/Makefile
-index 03f3bb23efce..d743bfa200ba 100644
---- a/libselinux/tests/Makefile
-+++ b/libselinux/tests/Makefile
-@@ -35,6 +35,7 @@ test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-r
- 	./test-label-init-oom
- 	./test-label-merge ../utils/sefcontext_compile
- 	./test-label-fallback ../utils/sefcontext_compile
-+	LD_LIBRARY_PATH=../src ./test-optional-files ../utils/sefcontext_compile
- 	./test-substitution-hash
- 	./test-substitution-restorecon
- 	LD_LIBRARY_PATH=../src ./test-readable-fallback ../utils/sefcontext_compile
-@@ -64,6 +65,7 @@ clean:
- 	rm -f test-context-level
- 	rm -f test-restorecon-digest test-restorecon-errors test-restorecon-errno test-restorecon-exclude test-restorecon-xdev test-label-init-oom test-label-merge test-substitution-hash test-substitution-restorecon test-readable-fallback test-digest-inputs
- 	rm -f test-label-fallback
-+	rm -f test-optional-files
- 	rm -f test-load-policy-version
- 	rm -f test-auxiliary-duplicates
- 	rm -f test-android-specfiles android-label.o android-backend.o
-@@ -96,6 +98,10 @@ test: test-label-fallback
- test-label-fallback: test_label_fallback.c ../src/libselinux.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(PCRE_LDLIBS) -ldl -pthread
+ [ -x /usr/sbin/genhomedircon ] && /usr/sbin/genhomedircon
  
-+test: test-optional-files
-+test-optional-files: test_optional_files.c ../src/libselinux.a
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=mmap,--wrap=mmap64 $(PCRE_LDLIBS) -ldl -pthread
-+
- test-substitution-hash: test_substitution_hash.c ../src/libselinux.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(PCRE_LDLIBS) -pthread
- test-substitution-restorecon: test_substitution_restorecon.c ../src/libselinux.a
-diff --git a/libselinux/tests/test_optional_files.c b/libselinux/tests/test_optional_files.c
-new file mode 100644
-index 000000000000..f82430d946f9
+-EXCLUDEDIRS="`exclude_dirs_from_relabelling`"
+-LogExcluded
++exclude_dirs_from_relabelling
++LogExcludedPaths
++set_exclude_args
+ 
+ case "$RESTORE_MODE" in
+     RPMFILES)
+ 	for i in `echo "$RPMFILES" | sed 's/,/ /g'`; do
+-	    rpmlist $i | ${RESTORECON} ${VERBOSE} ${EXCLUDEDIRS} ${FORCEFLAG} ${DIGESTFLAG} ${THREADS} $* -i -R -f -
++	    rpmlist $i | ${RESTORECON} ${VERBOSE} "${EXCLUDE_ARGS[@]}" ${FORCEFLAG} ${DIGESTFLAG} ${THREADS} "$@" -i -R -f -
+ 	done
+     ;;
+     FILEPATH)
+-	${RESTORECON} ${VERBOSE} ${EXCLUDEDIRS} ${FORCEFLAG} ${DIGESTFLAG} ${THREADS} $* -R -- "$FILEPATH"
++	${RESTORECON} ${VERBOSE} "${EXCLUDE_ARGS[@]}" ${FORCEFLAG} ${DIGESTFLAG} ${THREADS} "$@" -R -- "$FILEPATH"
+     ;;
+     *)
+ 	if [ -n "${FILESYSTEMSRW}" ]; then
+@@ -353,18 +365,18 @@ case "$RESTORE_MODE" in
+             echo "${OPTION}ing `echo ${FILESYSTEMS_TO_RELABEL}`"
+ 
+ 	    if [ -z "$BIND_MOUNT_FILESYSTEMS" ]; then
+-	        ${SETFILES} ${VERBOSE} ${EXCLUDEDIRS} ${FORCEFLAG} ${DIGESTFLAG} $* -q ${THREADS} ${FC} ${FILESYSTEMS_TO_RELABEL}
++	        ${SETFILES} ${VERBOSE} "${EXCLUDE_ARGS[@]}" ${FORCEFLAG} ${DIGESTFLAG} "$@" -q ${THREADS} ${FC} ${FILESYSTEMS_TO_RELABEL}
+ 	    else
+ 	        # we bind mount so we can fix the labels of files that have already been
+ 	        # mounted over
+ 	        for m in `echo $FILESYSTEMS_TO_RELABEL`; do
+ 	            TMP_MOUNT="$(mktemp -p /run -d fixfiles.XXXXXXXXXX)"
+-	            export SETFILES VERBOSE EXCLUDEDIRS FORCEFLAG DIGESTFLAG THREADS FC TMP_MOUNT m
++	            export SETFILES VERBOSE FORCEFLAG DIGESTFLAG THREADS FC TMP_MOUNT m
+ 	            if type unshare &> /dev/null; then
+-	                unshare -m bash -c "fix_labels_on_mountpoint $*" || exit $?
++	                unshare -m bash -c 'fix_labels_on_mountpoint "$@"' bash "${EXCLUDE_ARGS[@]}" "$@" || exit $?
+ 	            else
+ 	                trap umount_TMP_MOUNT EXIT
+-	                fix_labels_on_mountpoint $*
++	                fix_labels_on_mountpoint "${EXCLUDE_ARGS[@]}" "$@"
+ 	                trap EXIT
+ 	            fi
+ 	        done;
+diff --git a/policycoreutils/scripts/fixfiles.8 b/policycoreutils/scripts/fixfiles.8
+index 00cfd3e74440..0d61ba1898b4 100644
+--- a/policycoreutils/scripts/fixfiles.8
++++ b/policycoreutils/scripts/fixfiles.8
+@@ -40,7 +40,9 @@ jfs and btrfs file systems as long as they do not have a security context mount
+ option.  You can use the \-R flag to use rpmpackages as an alternative.
+ The file /etc/selinux/fixfiles_exclude_dirs (or
+ /usr/lib/selinux/fixfiles_exclude_dirs if that does not exist) can
+-contain a list of directories excluded from relabeling.
++contain a list of directories excluded from relabeling, one absolute
++pathname per line.  The names are taken literally, including any blanks
++at the end of the line.
+ .P
+ .B fixfiles onboot
+ will setup the machine to relabel on the next reboot.
+diff --git a/policycoreutils/tests/test_fixfiles_exclude.sh b/policycoreutils/tests/test_fixfiles_exclude.sh
+new file mode 100755
+index 000000000000..47ea286b7eeb
 --- /dev/null
-+++ b/libselinux/tests/test_optional_files.c
-@@ -0,0 +1,213 @@
-+/* SPDX-License-Identifier: CC0-1.0 */
-+#define _GNU_SOURCE
-+#undef NDEBUG
-+#include <assert.h>
-+#include <errno.h>
-+#include <stdbool.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/mman.h>
-+#include <sys/stat.h>
-+#include <sys/wait.h>
-+#include <unistd.h>
-+#include <selinux/label.h>
-+#include <selinux/selinux.h>
++++ b/policycoreutils/tests/test_fixfiles_exclude.sh
+@@ -0,0 +1,119 @@
++#!/bin/bash
++#
++# Check that fixfiles passes the directories in fixfiles_exclude_dirs to
++# setfiles and restorecon literally, whatever characters they contain, and
++# in the form that these compare with the paths they walk.
++#
++# Run a copy of fixfiles that reads a scratch configuration, finds scratch
++# mount points and runs stand-ins that record their arguments.
++#
++set -u
 +
-+/*
-+ * The .homedirs, .local, .subs and .subs_dist files that selabel_open()
-+ * looks for by itself are optional: one that cannot be opened or read is
-+ * reported and ignored.  A malformed or invalid entry in one of them is an
-+ * error, and so is any failure of a file given with SELABEL_OPT_PATH.
-+ */
++FIXFILES=${FIXFILES:-./scripts/fixfiles}
++tmp=$(mktemp -d "${TMPDIR:-/tmp}/fixfiles-exclude.XXXXXX") || exit 1
++trap 'rm -rf "$tmp"' EXIT
 +
-+#define BASE "system_u:object_r:base_t:s0"
-+#define LOCAL "system_u:object_r:local_t:s0"
-+#define INVALID "system_u:object_r:invalid_t:s0"
-+
-+static int mmap_error;
-+static unsigned int faults, warnings;
-+static const char *compiler;
-+
-+void *__real_mmap(void *addr, size_t len, int prot, int flags, int fd,
-+		  off_t offset);
-+void *__wrap_mmap(void *addr, size_t len, int prot, int flags, int fd,
-+		  off_t offset);
-+void *__wrap_mmap64(void *addr, size_t len, int prot, int flags, int fd,
-+		    off_t offset);
-+
-+void *__wrap_mmap(void *addr, size_t len, int prot, int flags, int fd,
-+		  off_t offset)
-+{
-+	if (mmap_error) {
-+		faults++;
-+		errno = mmap_error;
-+		return MAP_FAILED;
-+	}
-+	return __real_mmap(addr, len, prot, flags, fd, offset);
++fail() {
++	echo "FAIL: $*" >&2
++	exit 1
 +}
 +
-+void *__wrap_mmap64(void *addr, size_t len, int prot, int flags, int fd,
-+		    off_t offset)
-+{
-+	return __wrap_mmap(addr, len, prot, flags, fd, offset);
++mkdir -p "$tmp/conf/targeted/contexts/files" "$tmp/bin" "$tmp/fs" \
++	"$tmp/fs/private[1]" "$tmp/fs/private1" "$tmp/fs/with space" \
++	"$tmp/fs/my-e dir" "$tmp/fs/dots/sub" "$tmp/fs/slashes" \
++	"$tmp/fs/peer " "$tmp/fs/peer"
++echo '/.* system_u:object_r:default_t:s0' > \
++	"$tmp/conf/targeted/contexts/files/file_contexts"
++echo '/old system_u:object_r:default_t:s0' > "$tmp/previous"
++
++# Record each argument in brackets, so that split names show.
++for name in setfiles restorecon; do
++	cat > "$tmp/bin/$name" <<-EOF
++	#!/bin/bash
++	printf '[%s]' "\$@" >> "$tmp/args"
++	echo >> "$tmp/args"
++	EOF
++done
++printf '#!/bin/bash\necho "0 /some/file"\n' > "$tmp/bin/rpm"
++chmod +x "$tmp/bin/"*
++export PATH="$tmp/bin:$PATH"
++
++sed -e "s|^SELINUX_CONFDIRS=.*|SELINUX_CONFDIRS='$tmp/conf'|" \
++	-e "s|^SETFILES=.*|SETFILES='$tmp/bin/setfiles'|" \
++	-e "s|^RESTORECON=.*|RESTORECON='$tmp/bin/restorecon'|" \
++	-e 's|^FILESYSTEMSRW=.*|FILESYSTEMSRW=$MOUNTS|' \
++	-e 's|^FILESYSTEMSRO=.*|FILESYSTEMSRO=|' \
++	-e 's|/usr/sbin/genhomedircon|/nonexistent|g' \
++	"$FIXFILES" > "$tmp/fixfiles"
++[ "$(grep -c -F "$tmp" "$tmp/fixfiles")" = 3 ] &&
++	grep -q -F 'FILESYSTEMSRW=$MOUNTS' "$tmp/fixfiles" &&
++	! grep -q genhomedircon "$tmp/fixfiles" ||
++	fail "cannot redirect $FIXFILES"
++
++# run OPTION... - run fixfiles with stdout in $out and the recorded
++# arguments in $args
++run() {
++	rm -f "$tmp/args"
++	out=$(bash "$tmp/fixfiles" "$@" < /dev/null 2>&1) ||
++		fail "fixfiles $*: $out"
++	args=$(cat "$tmp/args" 2>/dev/null) || fail "fixfiles $* ran nothing"
 +}
 +
-+static int validate(char **context)
-+{
-+	if (strcmp(*context, INVALID) != 0)
-+		return 0;
-+	errno = EINVAL;
-+	return -1;
++cat > "$tmp/conf/fixfiles_exclude_dirs" <<EOF
++# a comment
++relative
++$tmp/fs/missing
++$tmp/fs/private[1]
++$tmp/fs/with space
++$tmp/fs/my-e dir/
++$tmp/.//fs/././dots//sub/.
++$tmp///fs/slashes///
++EOF
++# The blank at the end is part of the name: there is a sibling without it.
++echo "$tmp/fs/peer " >> "$tmp/conf/fixfiles_exclude_dirs"
++excludes="[-e][$tmp/fs/private[1]][-e][$tmp/fs/with space]"
++excludes+="[-e][$tmp/fs/my-e dir][-e][$tmp/fs/dots/sub][-e][$tmp/fs/slashes]"
++excludes+="[-e][$tmp/fs/peer ]"
++export MOUNTS="$tmp/fs"
++
++count=0
++check() {
++	run "$@"
++	[[ $args == *"$excludes"* ]] ||
++		fail "fixfiles $*: expected $excludes, got $args"
++	[[ $args != *private1* ]] || fail "fixfiles $*: excluded private1: $args"
++	[[ $args != *"[$tmp/fs/peer]"* ]] ||
++		fail "fixfiles $*: excluded the sibling without a blank: $args"
++	count=$((count + 1))
 +}
 +
-+static int __attribute__((format(printf, 2, 3)))
-+log_callback(int type, const char *fmt, ...)
-+{
-+	(void)fmt;
-+	if (type == SELINUX_WARNING)
-+		warnings++;
-+	return 0;
-+}
++check check
++check check "$tmp/fs"
++check -R some-package check
++check -N 2000-01-01 check
++if [ -x /usr/bin/diff ]; then
++	check -C "$tmp/previous" check
++fi
 +
-+static void put(const char *path, const char *text)
-+{
-+	FILE *fp = fopen(path, "we");
++run check
++for name in "private[1]" "with space" "my-e dir" dots/sub slashes "peer "; do
++	grep -q -x -F "skipping the directory $tmp/fs/$name" <<< "$out" ||
++		fail "$name is not reported: $out"
++done
 +
-+	assert(fp && fputs(text, fp) >= 0 && fclose(fp) == 0);
-+}
++# Only the mounts that are excluded, or below an excluded directory, go.
++MOUNTS="$tmp/fs/private1 $tmp/fs/slashes $tmp/fs/dots $tmp/fs/dots/sub/mount"
++run check
++[[ $args == *"file_contexts][$tmp/fs/private1][$tmp/fs/dots]" ]] ||
++	fail "wrong mounts are relabeled: $args"
 +
-+/* Replace path by path.bin. */
-+static void compile(const char *path)
-+{
-+	pid_t pid = fork();
-+	int status;
++# An excluded / is only the root mount, however it is spelled.
++for name in / // /. /./; do
++	echo "$name" > "$tmp/conf/fixfiles_exclude_dirs"
++	MOUNTS="/ $tmp/fs"
++	run check
++	[[ $args == *"[-e][/]"*"file_contexts][$tmp/fs]" ]] ||
++		fail "wrong mounts are relabeled with $name excluded: $args"
++done
 +
-+	assert(pid >= 0);
-+	if (!pid) {
-+		execl(compiler, compiler, path, (char *)NULL);
-+		_exit(127);
-+	}
-+	assert(waitpid(pid, &status, 0) == pid);
-+	assert(WIFEXITED(status) && WEXITSTATUS(status) == 0);
-+	assert(unlink(path) == 0);
-+}
-+
-+enum problem {
-+	NONE,
-+	MODE, /* no permission to open the file */
-+	MAP, /* a .bin that cannot be mapped */
-+	MAP_OOM, /* ... because memory ran out */
-+	MALFORMED,
-+	BAD_CONTEXT,
-+};
-+
-+/*
-+ * Open fc, with a problem in the file fc.suffix. That file is given with
-+ * SELABEL_OPT_PATH as well if explicit..
-+ */
-+static void run_case(const char *suffix, enum problem problem, bool explicit,
-+		     bool validating, int expected_errno)
-+{
-+	char dir[] = "/tmp/optional-files-XXXXXX";
-+	char fc[64], file[96], bin[112];
-+	const bool subs = !strncmp(suffix, "subs", 4);
-+	struct selinux_opt opts[] = {
-+		{ SELABEL_OPT_PATH, fc },
-+		{ SELABEL_OPT_PATH, explicit ? file : NULL },
-+		{ SELABEL_OPT_VALIDATE, validating ? "1" : NULL },
-+	};
-+	struct selabel_handle *handle;
-+	char *context = NULL;
-+	const char *text;
-+
-+	assert(mkdtemp(dir));
-+	assert(snprintf(fc, sizeof(fc), "%s/fc", dir) > 0);
-+	assert(snprintf(file, sizeof(file), "%s.%s", fc, suffix) > 0);
-+	assert(snprintf(bin, sizeof(bin), "%s.bin", file) > 0);
-+	put(fc, "/probe\t" BASE "\n/other\t" LOCAL "\n");
-+
-+	if (subs)
-+		text = problem == MALFORMED ? "/probe /other\n/a*b /c\n" :
-+					      "/probe /other\n";
-+	else if (problem == MALFORMED)
-+		text = "/probe\t" LOCAL "\n/malformed\n";
-+	else if (problem == BAD_CONTEXT)
-+		text = "/probe\t" LOCAL "\n/x\t" INVALID "\n";
-+	else
-+		text = "/probe\t" LOCAL "\n";
-+	put(file, text);
-+	if (problem == MODE)
-+		assert(chmod(file, 0) == 0);
-+	if (problem == MAP || problem == MAP_OOM) {
-+		compile(file);
-+		mmap_error = problem == MAP ? EACCES : ENOMEM;
-+	}
-+
-+	faults = warnings = 0;
-+	errno = 0;
-+	handle = selabel_open(SELABEL_CTX_FILE, opts, 3);
-+	assert(!mmap_error || faults > 0);
-+	mmap_error = 0;
-+	if (expected_errno) {
-+		assert(!handle && errno == expected_errno);
-+	} else {
-+		assert(handle);
-+		assert(warnings == (problem == MODE || problem == MAP ? 1 : 0));
-+		assert(selabel_lookup_raw(handle, &context, "/probe",
-+					  S_IFREG) == 0);
-+		assert(!strcmp(context, problem == MODE || problem == MAP ?
-+						BASE :
-+						LOCAL));
-+		freecon(context);
-+		selabel_close(handle);
-+	}
-+
-+	assert(unlink(file) == 0 || errno == ENOENT);
-+	assert(unlink(bin) == 0 || errno == ENOENT);
-+	assert(unlink(fc) == 0 && rmdir(dir) == 0);
-+}
-+
-+int main(int argc, char **argv)
-+{
-+	static const char *const suffixes[] = { "homedirs", "local", "subs",
-+						"subs_dist" };
-+	unsigned int cases = 0;
-+
-+	assert(argc == 2);
-+	compiler = argv[1];
-+	/* The permission cases need a caller that permissions apply to. */
-+	if (geteuid() == 0)
-+		assert(setuid(65534) == 0);
-+	selinux_set_callback(SELINUX_CB_LOG, (union selinux_callback){
-+						     .func_log = log_callback,
-+					     });
-+	selinux_set_callback(SELINUX_CB_VALIDATE,
-+			     (union selinux_callback){
-+				     .func_validate = validate,
-+			     });
-+
-+	for (unsigned int v = 0; v < 2; v++) {
-+		for (unsigned int i = 0; i < 4; i++) {
-+			run_case(suffixes[i], NONE, false, v, 0);
-+			run_case(suffixes[i], MODE, false, v, 0);
-+			run_case(suffixes[i], MALFORMED, false, v, EINVAL);
-+			cases += 3;
-+			if (i >= 2)
-+				continue;
-+			run_case(suffixes[i], MAP, false, v, 0);
-+			run_case(suffixes[i], MAP_OOM, false, v, ENOMEM);
-+			run_case(suffixes[i], MODE, true, v, EACCES);
-+			run_case(suffixes[i], MAP, true, v, EACCES);
-+			cases += 4;
-+		}
-+	}
-+	/* Only a handle that validates its entries looks at the contexts. */
-+	run_case("homedirs", BAD_CONTEXT, false, true, EINVAL);
-+	run_case("local", BAD_CONTEXT, false, true, EINVAL);
-+	run_case("local", BAD_CONTEXT, false, false, 0);
-+	cases += 3;
-+
-+	printf("Optional label files: %u cases passed.\n", cases);
-+	return 0;
-+}
-diff --git a/libselinux/tests/test_readable_fallback.c b/libselinux/tests/test_readable_fallback.c
-index 753806fb21e1..4a0e2c21fd86 100644
---- a/libselinux/tests/test_readable_fallback.c
-+++ b/libselinux/tests/test_readable_fallback.c
-@@ -11,6 +11,16 @@
- static const char *suffixes[] = { "",	   ".local",	 ".homedirs",
- 				  ".subs", ".subs_dist", ".bin" };
- static const char *compiler;
-+static unsigned int warnings;
-+
-+static int __attribute__((format(printf, 2, 3)))
-+log_callback(int type, const char *fmt, ...)
-+{
-+	(void)fmt;
-+	if (type == SELINUX_WARNING)
-+		warnings++;
-+	return 0;
-+}
- 
- static void put(const char *path, const char *text, bool readable)
- {
-@@ -109,8 +119,13 @@ static void run(unsigned input, unsigned mode)
- 		assert(utimensat(AT_FDCWD, path, times, 0) == 0);
- 	}
- 	errno = 0;
-+	warnings = 0;
- 	struct selabel_handle *h = selabel_open(SELABEL_CTX_FILE, NULL, 0);
--	if (mode == 3 || mode == 4) {
-+	bool denied = mode == 3 || mode == 4;
-+	bool optional = input != 0 && input != 5;
-+	/* An optional file that cannot be read is reported and ignored. */
-+	assert(warnings == (denied && optional ? 1 : 0));
-+	if (denied && !optional) {
- 		assert(h == NULL && errno == EACCES);
- 	} else {
- 		char *context = NULL;
-@@ -134,6 +149,9 @@ int main(int argc, char **argv)
- 	if (geteuid() == 0)
- 		assert(setuid(65534) == 0);
- 	(void)selinux_policy_root();
-+	selinux_set_callback(SELINUX_CB_LOG, (union selinux_callback){
-+						     .func_log = log_callback,
-+					     });
- 	unsigned cases = 0;
- 	for (unsigned input = 0; input < 6; input++) {
- 		for (unsigned mode = 0; mode < (input == 5 ? 7U : 5U); mode++) {
++echo "PASS: fixfiles excludes directories literally in $count modes"
 -- 
 2.56.1
 
