@@ -1,101 +1,101 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797442619;
-	b=Hft18dqN5Oj9Rilw7IjYtr9owRTqw7xoKR8gw61tqk60OX9joxiAGn/P3nb1P0j46vXD
-	 SkiPqSMFFi9zuIFkAvCbkbUZSkUqxAKVENxpZOfTgTTvsDe9vRbOJSFKfQVpOOKHpFp9W
-	 dZ2EICsg3KM9jUsgYhKhe9i+/N0OcqirdsStY64huVIXfgM1mbytH7pJmYxBAP6n9h3d0
-	 N4bclU6qJ0+tX0o26jv0o1r/MyYE0GKTe9DquS2HClaKjAYzO/fJLniZeriQT3jidsG2d
-	 EVKyfj1j4jbdDIGd7Zyrm+mytS9CUND53jiSpceXBmQA6OYMcqifWhvNB3X+EGJ07ZA==
+	t=1797443108;
+	b=Qcy/y1y37TfxuZ4YyYN1le7dabB99+3BrKi7iRYdsFzU/gPJHLhp6OmVQn0Gm1YibDzk
+	 92OwKSrEcpT7PhdYAa95c8Tp1uM+AThgbbLI9tcqyxQ+BxjdVYrGq7JA/XQsTCVtAoi4H
+	 kJtjg3Bv8DJjaGTsTEZWK0zcja7SURlKkXWoekhwbX+QrwsrNZxPvMSEbf3DY+iJQcjih
+	 ejBgwaa8hAFxZfS473tq5L1ZOY1osZYdj87by/ZZPATCQ4utocD5xdPjjNPHIXTWzIDHN
+	 gBcEOF0DQLiH6FKSGa4E5xGNX2SpdaQ8ZW9/+7Vom5pNfx7hQ83rYzFXZNcYTAtf+gw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442619;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443108;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=GFdiaiy2VI7LSqvirT3LhluKs5EPQLFvu66t1nDb8tA=;
-	b=1zdcsnhBqq1pSz0DN6a6iHiyhxhKr/O/oRe14CqS2Gs0fU0UfWFeYMBZAOB5sGL3Cr4X
-	 DEuCKuntHKjBg8ikpaXP7w4CpNlfM5uyxjnJCA/A1q1K6YdG0fL0DZQMhBOeG1BLyU525
-	 X+Cs2p+kpVxYIu/dCKyW//JoEnjc0y+HWiFbCvnARuS8Gwn+aCG0Tv1NNLbVHaOPzvwCX
-	 FtHKJVyFNJr4gPLxo22MnDYT4BpeQ2fsiya90NK/ZlUoMALn29V1tmTLHeFbuQODbmmG1
-	 zPYgeztNHufN7jqRQswXdJoUE1N2Mz3Ri7LJ2tB4tbyvl/QH/Cwo/TcHF9GMxHabJ4g==
+	bh=UihE1o8N3/62Ox+F795kxkxnfcRutclmNLr+V1n7+AE=;
+	b=VQb43u5R9ZmXyL0GyrXu870YEGC+9XBCu2Xys8htytvO1O3RY0Bh3mRKTLQ+1omyZGB0
+	 MJ85WmD7GV/p1kUoQ15Jf7rUn4zgYzE7UJqWv4YFrBZRqbc/wqhe68dauG6xVamoUyz3z
+	 FnQQfRpkLHSYIbRXRIezXvux1TEdQXMB+pioMgC3u8l85mTAHQzlyhoKhQAmAkpM3zxCq
+	 3k/apBh++3dCdNNNf2sVqGilwhjNfU1ZXBsI8P2punThrLQ/hKCXNOHxfIqzwdeu3KEU3
+	 YQ16vZ1x/na/5uTKmKk6NYMNBoeA4SosQ6AX6KqMwk4QTasxrdxD9tfSWfdq/AB7NSA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y2bvfOm5;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ARbtHdgP;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
 Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45F91606A324
-	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 17:36:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45F91606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58990606A324
+	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 17:45:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58990606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y2bvfOm5
-Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b5f67966adso23310737b3.3
-        for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 09:36:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797442618; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ARbtHdgP
+Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b7c4178744so9234267b3.1
+        for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 09:45:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797443107; cv=none;
         d=google.com; s=arc-20260327;
-        b=Yr5nhRqnun1kqhjMvptSghBBR6MrmoQtFXR6JqCQsrjdqKYyPUeDM6zoA0YlyzEfCh
-         tSMvOFJhwMJzEc1Q+M7q9kKChOD5vulYRhJdiTRW41yeR2fcW7C9IlQZpS6U07mZgYFz
-         9Ok4+Slo42kVEFecZdm8JB7p9GUaAT4unrEM+ebiw1aHDO1IhEUe/YAQsS1vxBoyH+8E
-         HhdsKmHMyKzVVwbPVEZZf3TtWd3xwv5Dcm3ro0kbPoLasx6keLRXb87l6nBFjVlCgYK9
-         9RAI+di52CWUKbY2kG3TvbXFbFVvpQCo7tDw0LC/VLHs9pMsRj5DxP8eJxBz809l8dpq
-         Opwg==
+        b=PG4Bt8DTku4r348TQfXdzbqia8DxoyBLhPGRTOAOrhxqjhNOElM8vsCDXmLlfZaPDy
+         V7epWsjYCfq4CCGuU/m5ZXm2viB1n5qbIQTu4xMRWso4t+XjVr5ZloM09xNX1kPtC08N
+         SbN1Xg6qENlrIkfwRUYDFUcYMFnY8Mf+h6Zp5FqOTT66Cmp2cbvmmWX9Yrdb5H/KpSy8
+         pS0D6azNZNLbVhUybLhd0AfpxLNc7EzAicqsjokx2FJmkqvBHUeap4PjydDS14qQz1kq
+         /LCpa37xdfpBqkEvlsQoYXrPkmJ7h0/ZoEsoA9L2hRQxi5HAb2sDU3UvM3bO/GvC/vEC
+         mdCw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=GFdiaiy2VI7LSqvirT3LhluKs5EPQLFvu66t1nDb8tA=;
+        bh=UihE1o8N3/62Ox+F795kxkxnfcRutclmNLr+V1n7+AE=;
         fh=BszdgkZjMgwmyY4h0WGUR/y/DgLsg4KSM8NxxdpgErE=;
-        b=iccq2lvRHGKa9dCFutXjZVFgWs2T1z/a/gQHqxQAIYjaUwusE7gMrJTI4jk/m2C1RE
-         9bNAwGTlagPJpy+WcDiDrNfo0lf55sdM9WTkYwVaJwwG4XLcywWD0kO5ohBzywr8LwZR
-         kkxMeUCC4IEdKZgVKHbLRELJ8kwRnX4kHaTVDkFErxzmnN6wRiXJb4J24aqyle9yifrC
-         Rg1SGDzWggrnoQthKAtoypFk/kgzQaFwKY2tgIXjB0evI/saYp+4/x8VbUt2eL6FMru0
-         AbZIWDyr4khij4mvVY872HeXvwCgsdFVmIb6Wb5KX/gGmzzdaytPkZD74GWdzjxA8BL+
-         QcJg==;
+        b=XkeBpl28poZyRJWIV/oOcXKfDyq+YY+eBXDVmpW9AD4hxtPSHgDo04TUB57sT6liVU
+         Fq6AqrzyVER5WbCbD+DOJOACAdPNkQENXN7I1ZJhGqS2hxLcSaq5YZ5J+70dFd2lWAaU
+         N4nQS1I8vL/Cc1GQs+/TozYt+Ula15lNGPJoOERKQAZtrUCQZdcFQ/jNsigUGWeYEGnZ
+         haQ2iRnNurBI8yjtLydS727iJ38WszFQUzug6fK7FfHfkAepfS0TlHSFMLM4WN0RooDF
+         oQ7B/pRiOrjudw3ua+txNRR174f9lz7tccp9dTd0byvOE1VZRkc2YNpik/kGQvLwrZL1
+         QC4Q==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797442618; x=1798047418; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797443107; x=1798047907; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=GFdiaiy2VI7LSqvirT3LhluKs5EPQLFvu66t1nDb8tA=;
-        b=y2bvfOm54Os0nKUEmfEmVHpRFwlBwNKU64Ib+PzUwvpZEAiBCqqoLE9mvAaPpCJ2d+
-         vxk6/jXALuIbDtVHA5EIZaFPhBxGMgeLECWS1BMOXXWknjxkWZXYxND62FNxB1qM7ivs
-         Z7jmQq1wsNROAOHoAxUn6h4au54PjtdNNEiUJE35XcCjGh06WPBZU+jql2PbF4soPEvF
-         /wLGdB0C+PwjvYDLTRstZ3DIr8JmlQjUhTwofvH1Y2i4gvnXL7sU+741Vmtmdv9efqIm
-         G5SlnXzB41QxQ9UONh6c1oAeA1K8m+cXz+DVDDe5hpnC+VXHINtUPaSQUIOIGNOGmwAu
-         9z1A==
+        bh=UihE1o8N3/62Ox+F795kxkxnfcRutclmNLr+V1n7+AE=;
+        b=ARbtHdgPXwuJBaelWEAHChMZdBK7y4FsO72IrbEyhwcjd314d3JR3n3SvkInNIAVKU
+         fDUQnQmiNYhavJjtM/C2D7PG0YPK5Vg4j7DTz4BH46gVoHjKSMDlZDwxAJ6DBumha+CD
+         57/VJ0di19NE020LDLxntcZOy6Zf8ymFYLBC6FNbU4bgej5uTi7oXn8XsHZfHPK+bh7l
+         NNd981nbk7GoKXd0HL+M71n3RAw9lja04uaVRjlMz2hdZf23bYBBDjl5ZyRT78TJkPJv
+         dcwvh0fRV89Y2JkNcBs/awKF7FR5t+Yqt43lqafGRM5uZQ8RCP5TI2eDCvVWLflb3Juy
+         yYmg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797442618; x=1798047418;
+        d=1e100.net; s=20260707; t=1797443107; x=1798047907;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GFdiaiy2VI7LSqvirT3LhluKs5EPQLFvu66t1nDb8tA=;
-        b=suRPa4SCh3K2hKqkoH+CuYO+Y/rYlph1InanuCARy6J7pN+e9eo6veUYTBLCkbs3Dj
-         fvx3gKHjWWeRSmrZ++lE3VbJawVKU8bdBOn8SVMscF3raGb/o0jDb6lNT8SnhhqMAV6X
-         BbzMQmpzibEQQ3UHrM8pBrTYLlKZ5is1xaL7HlYoSihDMz5pELF7GloINLSLuhxMR+uR
-         AI7o7aFWrteUVrHn0R0fpYy6+EtQ/uvvfckbvZqK/PNMlsnquRYgB6s9rfArdPE6TemC
-         i2fXpYw0kj3PaVw0EXIf7x40PlEPjaAxJGH2sdaszNXRWSZ9WkfB1X3V9wItASN9YeQ4
-         E74g==
-X-Gm-Message-State: AB4q+uGrp5HodYEZY7FYbGurtYOv0rKMpOqFrE/hP0hKrHg5Hf+S7NUP
-	1j8VB5L7L0FZFk7ZdgBG1j5j/2bB1WMbiLZnarb0ZcdTAZISD0ku1uRrcGBbugDvDwOyNwzHYz3
-	OAzF0mdx4QCEk3vx5tgC/rjnaAZFPGbA=
-X-Gm-Gg: AZFdTZeBqzzDJt+sXwnLQ07p3cQMbX3BtALKFTuYSe6i5SJzW7sF4vdqjH/zH+irUK4
-	VO5i8tgRl1/Yd0LpmKJAvo9SZQKSr0F5Aib6TLGEAWFfpK+4kb6y3Xr9WY/f+xXMHrII+FBvHXW
-	fyHMYJmSuFuomycyeCs+rR4ZFCmgc+oTb57IzmllL/nQkOuwTCs5IGYGxae5oIgM0UrUkfn/esI
-	z3mnUUiuGxQx4OfRu06VeTdrT0DlXq3a0Y4FjmN0TGE57ogJveUEvLsYNWdtzYRs5cs6POmUg4+
-	fC75QEvtmg+R0N833hHC68cKnDuc8pOln4XLfmn2n2knlqY8bIsz9K6tQbQ6cK3Ri/sOkF2qnpw
-	w2bCNvawh9cj9mLfJWH4jgP0E/qGLg9SK16Z/ht6nubBtQ8v0Zk+IzFvpvgyMnV21hqnpUjYb+I
-	JSPTivlrZ1Y1Bgbeudu0U2Vc/dOhrI4R9jrnRnWhBxsKpGyMMmFgR5c7n9WaKFE/rhYjeTse487
-	CwEnqV2
-X-Received: by 2002:a05:690c:6601:b0:8b4:e36f:4d55 with SMTP id
- 00721157ae682-8b7bedc2b69mr14095687b3.4.1797442618125; Wed, 16 Dec 2026
- 09:36:58 -0800 (PST)
+        bh=UihE1o8N3/62Ox+F795kxkxnfcRutclmNLr+V1n7+AE=;
+        b=BkZkqhjTh/ZuNH75xNmIuUo0Uhc0fcfSiDZ6PZYBrBFw+KMuN55TCXIuD+PS9r5EfN
+         jSXmIlBUxslKflLszyWgF8tm7xHBPSpeH3ffPT7/ezaWnzLc4hQ8sGpgQeOnVI+jtUQI
+         N2zVkMl+BBtYPV27+LBbuydpXhl8eK98JiOFWQW5kQYaJAFRwERtVKb7YWxtOYKWQ1oC
+         N9gg5/WeB82ez3n1Qj4Cw6ajBh0KNdF+W1NPigxQnl4YF0U7Qwx8H67+0CjeTYQRcWZ8
+         qG6cpo1fKm1bAsll/J4yV0/mYRWqxv68puLRb57iudOeFeYfGt1jE2QuxjBvgVAc0Qz8
+         0VCw==
+X-Gm-Message-State: AB4q+uEur1zBEAnJw3v7HXi/n8B3awQh9XRdAmbjg4yR18/2ktc9PSzs
+	FAFs2eD52UklOyuILpNDOY+nOs5BsHGC8DyF03+Xif0Gy1/VbQzFBlb/J4XDkNumJoKQSIHHIe4
+	OOfSzfwddPhbN4L8l9UScXveWCcs2JLI=
+X-Gm-Gg: AZFdTZeAsvMN7vgrOtQjYroUYynsIzJ+AXWNtaBgFPmhenaZg0XiYhkp9yiiXLbm+q4
+	OrlylRRX+ISRHeVZSErYO6/U7x4Sr2kEgjsCLZAZPu8EEpRSd2HAivbClihhuYUhqjuhm1H0Hbj
+	PJrNTOWqPvDPPkebDp7IJvqpxSs9KqBLhJSu5QRlJsRIr/unlRFNAwsKW3/YtZqWWXE0Q8b6D1+
+	t7xYkx0xh6Mh6cyTEUfcK4aSbafnIJbr5lk/ROsYqztXWi69brKZq1uuOnCxpUuM4RKLgm9DYLn
+	QfeuO5gcBcijpZVdzIl/78Jw76Xqu2VsL0lxPXlQIZzYDSFUhZGi9CC+ZxWtEs5dSSaGJdZ+9al
+	F8qhf46kSLg6+9BdaYMGMTX9KIGwA3u4kN8+DDr5oyWhTO9pInqOMb+Vt0vTs/78BslOAZJ90+s
+	aAw9ns9y5CmIdp4BmbRBGtfR40b6I46PuibS4IifPMK98XPJ+CKdh8el9M8r2Ys9Rv2G4McPEJX
+	zHn5jAB
+X-Received: by 2002:a05:690c:c386:b0:8b3:2445:889b with SMTP id
+ 00721157ae682-8b7bf25380dmr8669347b3.91.1797443107176; Wed, 16 Dec 2026
+ 09:45:07 -0800 (PST)
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -105,13 +105,14 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215205317.462-1-bsloane_git@owlcyberdefense.com>
-In-Reply-To: <20261215205317.462-1-bsloane_git@owlcyberdefense.com>
+References: <20261215205317.462-1-bsloane_git@owlcyberdefense.com> <20261215205317.462-2-bsloane_git@owlcyberdefense.com>
+In-Reply-To: <20261215205317.462-2-bsloane_git@owlcyberdefense.com>
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
-Date: Wed, 16 Dec 2026 12:36:47 -0500
-X-Gm-Features: Aa3M54rxg0Pcd82VzG9AG6450gupmHRzvaoCeltQPiPmn70dWE49_XzA7hmDYgI
-Message-ID: <CAEjxPJ6g-NQ6xkrQgwPBECid_cEeWQ08g5e2wtky_fhQ3sraFw@mail.gmail.com>
-Subject: Re: [PATCH v2 userspace 1/5] mcstrans: Fix reloading of setrans.conf
+Date: Wed, 16 Dec 2026 12:44:56 -0500
+X-Gm-Features: Aa3M54pseC6Ecrhp7JJiRgIquMyKkX-xibfY9zDFnDZiWLm-L5apFAcEUkWGwmc
+Message-ID: <CAEjxPJ6VTft0hKMOkYAszyfy=CA7P0FKoRTp2voqA8oqgSqEFQ@mail.gmail.com>
+Subject: Re: [PATCH v2 userspace 2/5] mcstrans: Allow overwriting location of
+ conf files
 To: bsloane_git@owlcyberdefense.com
 Cc: selinux@vger.kernel.org, Brandon Sloane <bsloane@owlcyberdefense.com>
 Content-Type: text/plain; charset="UTF-8"
@@ -122,101 +123,99 @@ rote:
 >
 > From: Brandon Sloane <bsloane@owlcyberdefense.com>
 >
-> Parsing the setrans.conf configuration was, and continues to be, a
-> stateful process. Previously, this state was managed through the use of
-> static variables in process_trans, which would need to be explicitly
-> reset during finish_context_translations.
+> Adds command line parameters --setrans and --secolor which overwrites the
+> location of setrans.conf and secolor.conf.
 >
-> This commit moves the parser state from static variables to an explicit
-> stack allocated state parameter that is passed as an argument to process_=
-trans.
-> This allows us to explicitly reinitialize the state whenever
-> init_translations is called. This also allows us to address a more minor
-> bug where the line number was persisting through Include directives,
-> resulting in poor diagnostics.
+> We convert the paths to absolute paths to avoid issues handling SIGHUP
+> after our call to daemon() changes our working directory. Currently,
+> this function is used only in mcstransd.c. However, it is implemented in
+> a new file_utils module as it will be reused in later commits.
 >
-> In addition to the above, the parse also sets some global state with the
-> details of the configuration being loaded. This state is cleared by
-> mcstransd explicitly calling finish_context_translations() prior to
-> init_translations(). The only change needed for this portion was
-> including maxbit in the globals that get reset.
+> Signed-off-by: Brandon Sloane <bsloane@owlcyberdefense.com>
+> ---
 
-The subject and description still suggest that reloading is broken.
-Commit d10d88433a81 ("mcstrans: fix UAF on SIGHUP") already
-resets the parser state, and reloading works for me without this patch.
-
-Resetting maxbit is good hygiene, but I could not find any case where a
-stale value changes a translation.
-
-What the patch does fix is the line number after an Include. With a
-one-line file included on line 1, an error on line 2 was reported as
-line 3 and is now reported as line 2.
-Please describe the patch as that fix plus the refactoring, and adjust
-the subject to match.
-
-> diff --git a/mcstrans/src/mcstrans.c b/mcstrans/src/mcstrans.c
-> index 723aadca..e88e5cbe 100644
-> --- a/mcstrans/src/mcstrans.c
-> +++ b/mcstrans/src/mcstrans.c
-> @@ -850,98 +859,115 @@ static int process_trans(char *buffer)
-<snip>
-> -int read_translations(const char *filename)
-> +int read_translations(const char *filename, process_trans_state *state)
->  {
-> -       static unsigned int depth;
->         size_t size =3D 0;
->         char *buffer =3D NULL;
-> -       int rval =3D 0;
-> +       FILE *cfg =3D NULL;
-> +       int rval =3D -1;
+> diff --git a/mcstrans/src/file_utils.c b/mcstrans/src/file_utils.c
+> new file mode 100644
+> index 00000000..89c54011
+> --- /dev/null
+> +++ b/mcstrans/src/file_utils.c
+> @@ -0,0 +1,54 @@
+> +#include <errno.h>
+> +#include <stdio.h>
+> +#include <stdlib.h>
+> +#include <string.h>
+> +#include <unistd.h>
 > +
-> +       int orig_lineno =3D state->lineno;
-> +       const char *orig_filename =3D state->filename;
-> +       unsigned int orig_depth =3D state->depth;
->
-> -       if (depth >=3D 32) {
-> +       if (state->depth >=3D 32) {
->                 syslog(LOG_ERR, "%s: Include nesting too deep", filename)=
-;
-> -               return -1;
-> +               goto end;
->         }
->
-> +       state->lineno =3D 0;
-> +       state->filename =3D filename;
+> +#include "file_utils.h"
 > +
->         int fd =3D selinux_policy_open(filename, O_RDONLY);
->         if (fd < 0) {
->                 syslog(LOG_ERR, "%s file open failed", filename);
-> -               return -1;
-> +               goto end;
->         }
->
-> -       FILE *cfg =3D fdopen(fd, "r");
-> +       cfg =3D fdopen(fd, "r");
->         if (!cfg) {
->                 syslog(LOG_ERR, "%s file open failed", filename);
->                 close(fd);
-> -               return -1;
-> +               goto end;
->         }
->
-> -       depth++;
-> +       state->depth++;
->         __fsetlocking(cfg, FSETLOCKING_BYCALLER);
->         while (getline(&buffer, &size, cfg) > 0) {
-> -               if (process_trans(buffer) < 0) {
-> +               if (process_trans(buffer, state) < 0) {
->                         syslog(LOG_ERR, "%s file read failed", filename);
-> -                       rval =3D -1;
-> -                       break;
-> +                       goto end;
->                 }
->         }
+> +char *anchor_path(const char *base_dir, const char *path)
+> +{
+> +       char *result =3D NULL;
+> +       char *base;
+> +       size_t len;
 > +
-> +       rval =3D 0;
+> +       if (!path) {
+> +               errno =3D EINVAL;
+> +               return NULL;
 
-A read error still takes the success path. A directory supplied as the
-translation file opened successfully and init_translations returned 0
-twice with no translation rules. Please distinguish clean EOF from
-read/allocation failure before reporting the reload as successful.
+This replaces the errno from getcwd() with ENOMEM. If the working
+directory has been deleted, getcwd() fails with ENOENT, but the caller
+sees "Cannot allocate memory". Both strdup() and getcwd() set errno, so
+the assignment can simply be dropped.
+
+> +       }
+> +
+> +       if (path[0] =3D=3D '/') {
+> +               result =3D strdup(path);
+> +               if (!result)
+> +                       errno =3D ENOMEM;
+
+ditto
+
+> +               return result;
+> +       }
+> +
+> +       if (base_dir) {
+> +               base =3D strdup(base_dir);
+> +       } else {
+> +               base =3D getcwd(NULL, 0);
+> +       }
+> +
+> +       if (!base) {
+> +               errno =3D ENOMEM;
+
+ditto
+
+> +               return NULL;
+> +       }
+> +
+> +       len =3D strlen(base) + strlen(path) + 2;
+> +       result =3D malloc(len);
+> +       if (!result) {
+> +               free(base);
+> +               errno =3D ENOMEM;
+
+ditto
+
+> diff --git a/mcstrans/src/mcstransd.c b/mcstrans/src/mcstransd.c
+> index 3db58a17..65f38718 100644
+> --- a/mcstrans/src/mcstransd.c
+> +++ b/mcstrans/src/mcstransd.c
+> @@ -565,6 +581,17 @@ int main(int argc, char *argv[])
+>                         usage(argv[0]);
+>                         exit(0);
+>                         break;
+> +               case 'T':
+> +                       setrans_conf =3D anchor_path(NULL, optarg);
+> +                       if (!setrans_conf) {
+> +                               exit(-1);
+> +                       }
+> +                       break;
+> +               case 'C':
+> +                       secolor_conf =3D anchor_path(NULL, optarg);
+> +                       if (!secolor_conf)
+> +                               exit(-1);
+> +                       break;
+
+If anchor_path() fails, mcstransd exits without any message. Please
+print one in both cases, e.g. with perror().
