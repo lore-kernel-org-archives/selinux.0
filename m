@@ -1,70 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797461716;
-	b=LZRoP89MnzIQH8ZYDSj0eJaAr54PsjszIPGL04U3uQfIZsZ2YXm2Orjg2Dd+V9eD6Pk5
-	 8joAcnHJ2usEk08JxglmTSyAYXiRFJeFFYP4aMkRMa5gTOpIvB3xuvStwiyRwX9OYs2er
-	 kM/ehFdg9HPZ4LPHBHRoz4eH3WXVUpgR+SpOq0wUzp7WgWl3yZVkECaFJ/uMkchDpWG1A
-	 xzn1/U3YzJTxBeHnGdkhwBOEYQhuU1NhkR+uVkLREnjXXbUsQA0n6RbJv0BCwpeN6+HIe
-	 O4wXUfumeStsORQP21VH63TFd+zViBVUClMTSSu06zvMP+4CG7HjASy0kmyfusRLJSw==
+	t=1797461718;
+	b=MVro+ksf72VqsfP9yXzMTjYycH9C0zAqUwRpkEH61l/Srt8KTnvixupKjfiDWcziMhMe
+	 +QGggooiXieiQL/T9V5QsOJYYxWuehuUJqYyhMkZZ7F4FeEN/Po9QlJuAqXvckKtkiXe5
+	 Y4gtQiPnXzyZPB9wKbja4jnUxmFU2T/BRA9lND0tIiyHYsRmOlNFFmZe8XWKJAe7WlbG0
+	 gkmxrPDuuuBhEOfR/MxFfPqYdDkdYvJtF3Y+/tAI2d5pEzp/SrFrgw3syrZSwMSLPKlCE
+	 X1SZfkwKvxGohkHlUvSXsXegGLvdvURfVCXOikF2tpXLW4RWR/NozvDZrhQ9KuWMwnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797461716;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797461718;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
-	bh=OG57T+81PLYPStYGcdLf1yRyii/P2cBGajvO8XWOXxQ=;
-	b=0Iluz9wI7DTwQ4Uxb2vqcHuKoLOVzbsna0teDI6AyCvIDR+54AlElrRBYnGb+bmgk+of
-	 XX0mHxGhW+eM8JaYg6zunlU9HDcZvRnDEBcj1EXfUmpArVnISAjIlFQxU+5iAYvuRtvO2
-	 S7jINCKNQM93MDCw60yx/lvhxe0oGLCJDOaSNQ432G5FnNuq6fEs8xggwcyTUOXkUSsxP
-	 5f0+75CBE0px313Kv3MYNehgbYGfyXXjWF5MvaMTbCLJzijzcNHb+ZRZBsk3Sc69G958w
-	 FK5bXuJTg5fAQeufmiF/Inm8seGKSEjr3VaZVGByrX//7KOmH+uLPY1ed5826+/BHIQ==
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=OfTIlogXoGqOYihsI9alGtMwm24wfvKknLy6LWa/lyI=;
+	b=y3Hx09S52h/MZ01qU8lHBwkRWPfshFQRjlXC2UBjWQZb6YWvjooisD43XFr6iKHbEg2c
+	 b17jZl6mah8vTaowfPU3Fepd+qzAYYuWAn4R1ilPIS6+IB2EM311rfoixYB0cwhJCLR+u
+	 CijnFF4+Fjh4BmzeF2MFikENPEQXsCxliJfgYUBvMT6TyubcRblwRHr3hi5n/G4hxm6ck
+	 wCeoxEomwhRnoIuJhBh5BvBRXK/GgZJm7r8Eg3Sj+aVHTwU2rfNENjQN1FN1ZrmHaye7p
+	 ZdpExO/HcdVS08PUE4u3mflSs8iZn5iANmegFnX6ZYDLs7cUPaZwuVtma0t+eL0dp3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=CWxFHdDn;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hEElUopU;
 	arc=none smtp.remote-ip=170.10.129.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE5A9606A31D
-	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 22:55:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE5A9606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34810606A31D
+	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 22:55:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34810606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=CWxFHdDn
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hEElUopU
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797461714;
+	s=mimecast20190719; t=1797461716;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=OG57T+81PLYPStYGcdLf1yRyii/P2cBGajvO8XWOXxQ=;
-	b=CWxFHdDna0j3cB5WAunozp7r2i0JmcxNx19tLVbBJ132qiBHHucRz3C3dSPkFsyHL/Vohf
-	rWVy63FHSnM2/7IDlVsSLnADl3AHbnwvAo8rpJtH5UUbpXs7dS4eFvsBtwFhpks78L44NN
-	zwMkG5FiZToz9O3lBiIZGaqgBMZ9Ck4=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+	 to:to:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OfTIlogXoGqOYihsI9alGtMwm24wfvKknLy6LWa/lyI=;
+	b=hEElUopUEzzsmuVl82y+KpzulFMdix6q+iTjgiEoanGNfI/8ZpmWl6e73n7fCqN8G++H+1
+	4QSUaAjtJXGR7bakOSr7qQLJiG+KBF1jJjkOcnW50lyWTOciuO08xtHKUIOT688dKn7Hjv
+	MOP+l3bufdgi1AOtsWLf/0f1zBRnvKc=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-647-cEk5alXYOmuDOfagJjnNjg-1; Wed,
- 16 Dec 2026 22:55:10 +0000
-X-MC-Unique: cEk5alXYOmuDOfagJjnNjg-1
-X-Mimecast-MFC-AGG-ID: cEk5alXYOmuDOfagJjnNjg_1797461709
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-637-hM9RjJMFPWq4gslDDF1ZrQ-1; Wed,
+ 16 Dec 2026 22:55:12 +0000
+X-MC-Unique: hM9RjJMFPWq4gslDDF1ZrQ-1
+X-Mimecast-MFC-AGG-ID: hM9RjJMFPWq4gslDDF1ZrQ_1797461711
 Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A14B619560AF;
-	Wed, 16 Dec 2026 22:55:09 +0000 (UTC)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id CEDD2180047B
+	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 22:55:11 +0000 (UTC)
 Received: from jjanasek-thinkpadt14gen5.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 8F2221800447;
-	Wed, 16 Dec 2026 22:55:08 +0000 (UTC)
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 2ABF218001FD
+	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 22:55:10 +0000 (UTC)
 From: Jan Janasek <jjanasek@redhat.com>
 To: selinux@vger.kernel.org
-Cc: Stephen Smalley <stephen.smalley.work@gmail.com>,
-	"Christopher J . PeBenito" <pebenito@ieee.org>
-Subject: [PATCH userspace 0/5] libsepol: fail instead of crashing on missing names
-Date: Wed, 16 Dec 2026 23:55:02 +0100
-Message-ID: <20261216225507.837605-1-jjanasek@redhat.com>
+Subject: [PATCH userspace 2/5] libsepol: fail instead of crashing on a missing user, role or boolean name
+Date: Wed, 16 Dec 2026 23:55:04 +0100
+Message-ID: <20261216225507.837605-3-jjanasek@redhat.com>
+In-Reply-To: <20261216225507.837605-1-jjanasek@redhat.com>
+References: <20261216225507.837605-1-jjanasek@redhat.com>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -77,64 +79,218 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-Hi all,
+user_to_record() and bool_to_record(), which sepol_user_iterate(),
+sepol_user_query(), sepol_bool_iterate() and sepol_bool_query() use,
+passed the user's or boolean's name, and the names of the user's roles,
+to the record setters without checking them, so a missing name crashed.
+bool_to_record() also used the boolean's datum unchecked, so a boolean
+value that no boolean uses, which policydb_validate() accepts, crashed
+sepol_bool_iterate() on a policy read from a file. They did not check
+that the arrays are built or that the index is within the number of
+symbols either.
 
-Fixes to existing libsepol functions that came up in review of the
-introspection RFC, sent separately as asked for changes to existing
-code. They apply on top of "[PATCH userspace v4 0/3] libsepol:
-sepol_user_modify() fixes", and RFC v6 applies on top of them.
+Check all of this, fail, and leave *record NULL. user_to_record()
+checks the role names where it uses them: a user without roles, which
+sepol_user_modify() can add to a fresh policydb, has to stay
+retrievable.
 
-1: context_to_string() and context_to_record() check the name indexes
-   and the user, role, type, sensitivity and category names before
-   formatting a context. A policy read from a file always has those
-   names, but on a policydb changed or partly built in memory
-   sepol_port_iterate() and the other record functions for labeling
-   statements crashed.
-2: user_to_record() and bool_to_record() check theirs too.
-   sepol_bool_iterate() crashed on a boolean value that no boolean
-   uses, which a policy file can have.
-3: sepol_user_iterate() and sepol_bool_iterate() skip such unused
-   values instead of failing, and sepol_user_count() and
-   sepol_bool_count() count only the users and booleans there are.
-4: sepol_av_to_string() checks the class value.
-5: sepol_compute_av() and its variants,
-   sepol_validate_transition_reason_buffer() and
-   sepol_string_to_av_perm() crashed on a class value that no class
-   uses, and sepol_kernel_policydb_to_conf() wrote "class (null)".
+Add a test: clearing a user's name, the name of a role it has, or a
+boolean's name makes sepol_user_iterate() or sepol_bool_iterate() fail
+instead of crashing.
 
-Each patch has a test that fails without it (for 1, 2, 4 and 5 it
-crashes). Every patch builds and passes the libsepol tests and make
-check-format, and the series is clean under ASan/UBSan.
+Reported-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+Signed-off-by: Jan Janasek <jjanasek@redhat.com>
+---
+ libsepol/src/booleans.c     | 25 ++++++++++++++----
+ libsepol/src/users.c        | 33 ++++++++++++++++++-----
+ libsepol/tests/test-names.c | 52 +++++++++++++++++++++++++++++++++++++
+ 3 files changed, 99 insertions(+), 11 deletions(-)
 
-Thanks,
-Jan
-
-Jan Janasek (5):
-  libsepol: fail instead of crashing on a missing name in a context
-  libsepol: fail instead of crashing on a missing user, role or boolean
-    name
-  libsepol: skip unused values when iterating users and booleans
-  libsepol: check the class in sepol_av_to_string()
-  libsepol: check for a class value that no class uses
-
- libsepol/src/booleans.c                       |  37 +-
- libsepol/src/context.c                        |  45 +++
- libsepol/src/kernel_to_conf.c                 |   3 +
- libsepol/src/mls.c                            |  14 +-
- libsepol/src/mls.h                            |   9 +
- libsepol/src/private.h                        |  37 ++
- libsepol/src/services.c                       |  12 +
- libsepol/src/users.c                          |  45 ++-
- libsepol/src/util.c                           |  18 +-
- libsepol/tests/libsepol-tests.c               |   2 +
- libsepol/tests/policies/test-names/names.conf |  42 +++
- libsepol/tests/test-names.c                   | 354 ++++++++++++++++++
- libsepol/tests/test-names.h                   |  10 +
- 13 files changed, 605 insertions(+), 23 deletions(-)
- create mode 100644 libsepol/tests/policies/test-names/names.conf
- create mode 100644 libsepol/tests/test-names.c
- create mode 100644 libsepol/tests/test-names.h
-
+diff --git a/libsepol/src/booleans.c b/libsepol/src/booleans.c
+index 51a4ad6c..9b592c40 100644
+--- a/libsepol/src/booleans.c
++++ b/libsepol/src/booleans.c
+@@ -52,12 +52,25 @@ err:
+ static int bool_to_record(sepol_handle_t *handle, const policydb_t *policydb,
+ 			  int bool_idx, sepol_bool_t **record)
+ {
+-	const char *name = policydb->p_bool_val_to_name[bool_idx];
+-	cond_bool_datum_t *booldatum = policydb->bool_val_to_struct[bool_idx];
+-	int value = booldatum->state;
+-
++	const char *name = NULL;
++	cond_bool_datum_t *booldatum;
++	int value;
+ 	sepol_bool_t *tmp_record = NULL;
+ 
++	if ((unsigned)bool_idx >= policydb->p_bools.nprim)
++		goto err;
++
++	if (policydb_sym_unindexed(policydb, SYM_BOOLS)) {
++		ERR(handle, "policy boolean indexes are not built");
++		goto err;
++	}
++
++	name = policydb->p_bool_val_to_name[bool_idx];
++	booldatum = policydb->bool_val_to_struct[bool_idx];
++	if (!name || !booldatum)
++		goto err;
++	value = booldatum->state;
++
+ 	if (sepol_bool_create(handle, &tmp_record) < 0)
+ 		goto err;
+ 
+@@ -70,8 +83,10 @@ static int bool_to_record(sepol_handle_t *handle, const policydb_t *policydb,
+ 	return STATUS_SUCCESS;
+ 
+ err:
+-	ERR(handle, "could not convert boolean %s to record", name);
++	ERR(handle, "could not convert boolean %s to record",
++	    name ? name : "(unknown)");
+ 	sepol_bool_free(tmp_record);
++	*record = NULL;
+ 	return STATUS_ERR;
+ }
+ 
+diff --git a/libsepol/src/users.c b/libsepol/src/users.c
+index 6f91a0b5..8f460137 100644
+--- a/libsepol/src/users.c
++++ b/libsepol/src/users.c
+@@ -15,17 +15,33 @@
+ #include "mls.h"
+ 
+ static int user_to_record(sepol_handle_t *handle, const policydb_t *policydb,
+-			  int user_idx, sepol_user_t **record)
++			  uint32_t user_idx, sepol_user_t **record)
+ {
+-	const char *name = policydb->p_user_val_to_name[user_idx];
+-	user_datum_t *usrdatum = policydb->user_val_to_struct[user_idx];
++	const char *name;
++	user_datum_t *usrdatum;
+ 	ebitmap_t *roles;
+ 	ebitmap_node_t *rnode;
+ 	unsigned bit;
+ 
+ 	sepol_user_t *tmp_record = NULL;
+ 
+-	if (!usrdatum)
++	if (user_idx >= policydb->p_users.nprim)
++		goto err;
++
++	/*
++	 * The role names are checked where they are used below: a user
++	 * without roles, added by sepol_user_modify() to a fresh policydb,
++	 * must stay retrievable.
++	 */
++	if (policydb_sym_unindexed(policydb, SYM_USERS)) {
++		ERR(handle, "policy symbol indexes are not built");
++		goto err;
++	}
++
++	name = policydb->p_user_val_to_name[user_idx];
++	usrdatum = policydb->user_val_to_struct[user_idx];
++
++	if (!name || !usrdatum)
+ 		goto err;
+ 
+ 	roles = &(usrdatum->roles.roles);
+@@ -38,8 +54,13 @@ static int user_to_record(sepol_handle_t *handle, const policydb_t *policydb,
+ 
+ 	/* Extract roles */
+ 	ebitmap_for_each_positive_bit(roles, rnode, bit) {
++		if (bit >= policydb->p_roles.nprim ||
++		    !policydb->p_role_val_to_name) {
++			ERR(handle, "policy role name index is not built");
++			goto err;
++		}
+ 		char *role = policydb->p_role_val_to_name[bit];
+-		if (sepol_user_add_role(handle, tmp_record, role) < 0)
++		if (!role || sepol_user_add_role(handle, tmp_record, role) < 0)
+ 			goto err;
+ 	}
+ 
+@@ -103,7 +124,7 @@ static int user_to_record(sepol_handle_t *handle, const policydb_t *policydb,
+ 	return STATUS_SUCCESS;
+ 
+ err:
+-	/* FIXME: handle error */
++	*record = NULL;
+ 	sepol_user_free(tmp_record);
+ 	return STATUS_ERR;
+ }
+diff --git a/libsepol/tests/test-names.c b/libsepol/tests/test-names.c
+index c3dc5026..057a3a90 100644
+--- a/libsepol/tests/test-names.c
++++ b/libsepol/tests/test-names.c
+@@ -80,6 +80,16 @@ static int node_cb(const sepol_node_t *node, void *arg)
+ 	return count_cb(node, arg);
+ }
+ 
++static int user_cb(const sepol_user_t *user, void *arg)
++{
++	return count_cb(user, arg);
++}
++
++static int bool_cb(const sepol_bool_t *boolean, void *arg)
++{
++	return count_cb(boolean, arg);
++}
++
+ /* The port and interface records fail if a name in their context is gone. */
+ static void test_names_context(void)
+ {
+@@ -138,9 +148,51 @@ static void test_names_context(void)
+ 	CU_ASSERT_EQUAL(cnt, 1);
+ }
+ 
++/* User and boolean records fail if their name, or a role's, is gone. */
++static void test_names_records(void)
++{
++	policydb_t *p = &kern->p;
++	user_datum_t *u = hashtab_search(p->p_users.table, "USER1");
++	role_datum_t *r = hashtab_search(p->p_roles.table, "ROLE1");
++	cond_bool_datum_t *b = hashtab_search(p->p_bools.table, "BOOL1");
++	char *saved;
++	unsigned int cnt;
++
++	CU_ASSERT_PTR_NOT_NULL_FATAL(u);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(r);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(b);
++
++	saved = p->p_user_val_to_name[u->s.value - 1];
++	p->p_user_val_to_name[u->s.value - 1] = NULL;
++	cnt = 0;
++	CU_ASSERT(sepol_user_iterate(handle, kern, user_cb, &cnt) < 0);
++	p->p_user_val_to_name[u->s.value - 1] = saved;
++
++	saved = p->p_role_val_to_name[r->s.value - 1];
++	p->p_role_val_to_name[r->s.value - 1] = NULL;
++	cnt = 0;
++	CU_ASSERT(sepol_user_iterate(handle, kern, user_cb, &cnt) < 0);
++	p->p_role_val_to_name[r->s.value - 1] = saved;
++
++	saved = p->p_bool_val_to_name[b->s.value - 1];
++	p->p_bool_val_to_name[b->s.value - 1] = NULL;
++	cnt = 0;
++	CU_ASSERT(sepol_bool_iterate(handle, kern, bool_cb, &cnt) < 0);
++	p->p_bool_val_to_name[b->s.value - 1] = saved;
++
++	cnt = 0;
++	CU_ASSERT_EQUAL(sepol_user_iterate(handle, kern, user_cb, &cnt), 0);
++	CU_ASSERT_EQUAL(cnt, 2);
++	cnt = 0;
++	CU_ASSERT_EQUAL(sepol_bool_iterate(handle, kern, bool_cb, &cnt), 0);
++	CU_ASSERT_EQUAL(cnt, 2);
++}
++
+ int names_add_tests(CU_pSuite suite)
+ {
+ 	if (CU_add_test(suite, "names_context", test_names_context) == NULL)
+ 		return CU_get_error();
++	if (CU_add_test(suite, "names_records", test_names_records) == NULL)
++		return CU_get_error();
+ 	return 0;
+ }
 -- 
 2.56.1
 
