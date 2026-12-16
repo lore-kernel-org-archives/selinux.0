@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797452784;
-	b=325OGCWudpDaHJSF6CYP9h3cl6e/s9sbE8JqISE2cNi/KB6Roli/+NPb8RYzX2ji/Jpl
-	 C30rinLGuHJG7B+P/iyDfF8Ma2JAzml8IMkSK4JwA2vvLKn7mt+6jCWauoD1jeWX8zG+J
-	 J/vA91uWYCF/RvAxoiCp4cMo3NBh4xdTv/M5f6aR5a+ShRt6kCAn8k97E6pHLUm1iJfB5
-	 3KWgLhD5q6vkmj2twVbuIvp/H5o6B28ee+z9vqlzqczPSdMtbAkXAHpG8v4p9tx3VxiUd
-	 f/xR4ALujze40YbPYfIwfH8GETbKsl3rVcdO9mrpG6NfoD4OJWQOM/YsFSSt9H8hJZQ==
+	t=1797452785;
+	b=IjEJw8w2+5+1pAMU/Jmg42tP1Dt8x8tTIzn8D3SzMlZCPOw1PVbMENl1FlcqaRFOKjEB
+	 qnma2+cibPrXLWCaTNDNUvTna9vonAS38BIBD8AVbkMNP2wWiYIP2Ogs8IfSBVyzsXU21
+	 XoREu9J7+oVCMZUq1ZnElb3FrDZ59PoaFPGQ6y4agUr3GhfgF2hsZ5oYyVuDHrDIC6KXL
+	 mPQ5iow9Ynb9Bk5mZa9NPo+qtO6VV2uDAusOiYlEX3MgR+pEbxVYoAyjIcUBtkg3zLHUD
+	 JCDsJKxEImXm9JijMDALslPIJ+wDN/3MJH/nkIvjhESD+xjRtxoD8SzXRXKuo4zlPnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452784;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452785;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=blwKASWjyASAkkz9Sjydoqfxb5tPcCBJJP6G3napVt8=;
-	b=m8diCEWD9iAjxH4riO8E4TYp8rwXpTkW8Ke4PQ+LTl9hHj5yWKP5nKCa44NJliHFZrP8
-	 77zv65WrMGOthEeetajzx41pXEsZBwpzR3shKCv12dlTGcBswgMFqFaS8ZirCz2ifi+Go
-	 dZ7MtlBak8VLL629eBQu5gGSt/NgYeLZEybaRjjk5si97Bq+XHITnZHu9ntM8yJqKSLyD
-	 dNS0D+T1jW+UCWxU9gR1MYERt0Wm4zIUzCFHZN7fHVjuOjQTcxHeuOQ5zh1+7kCOCYmJo
-	 jsQbBUbWS2HwwH3bOMBcup8ZPq9gpPf4rquGKj0jxgTvbbcfxDDCByR32vRL1MfQz/A==
+	bh=RkMywR8XQAoTPlxVoez59vFUkjIq5nGmNBgCr//0u9Q=;
+	b=cDX2MiaQTbkmRcTbCcxhSTPnzdmIgm2aig0V7jL+VrUAcKvZSaWktfb978wrJMR3bWCD
+	 qBG+3sf6913G5f1quPtd5k/ubylOPB4OHfxJ1Bqtt2NF+E5zKd+Sr3Iwm4WIkGNhLnRt6
+	 gpk0Xr23gbOPVECcp5BT+wxE8MXcaDoulaCV3mUnS/W+5QrRaQz595b70h2SxK13laI96
+	 UfH1fLUiSVpn9lt0XN4os7NVB4nLfGQveAFEnX22iqRRGcSpOGoHTpx+vx80NpFCkuXUs
+	 uCsMfB++DzwCBBV5k9Lu8BpZgVbzK8C3+du0MutHLn5K20t++mK8u/46U2XB+AbJvjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z8VY5fd5;
-	arc=none smtp.remote-ip=209.85.160.171
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pVZuYHKg;
+	arc=none smtp.remote-ip=209.85.160.178
+Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEC2C606A69B
-	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 20:26:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEC2C606A69B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 051A9606A338
+	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 20:26:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 051A9606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z8VY5fd5
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-5602618c06aso896661cf.0
-        for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 12:26:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pVZuYHKg
+Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-55f19d45cf4so957371cf.0
+        for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 12:26:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797452774; x=1798057574; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797452780; x=1798057580; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=blwKASWjyASAkkz9Sjydoqfxb5tPcCBJJP6G3napVt8=;
-        b=z8VY5fd5Os44V1YynT9mmPbicZ0rkXYOkyyfEHRBmNsCkNEUuLmHqKExdMXhhDfkHZ
-         poaCUvXLZdcMIs5WHaUs3PkuxkWRi53tr4OK5dPfspq8g03QTj5hkEKaqAP3nlVEAFXD
-         A6TYT+MnDxRW+xuxrJ5ZHOQgAdkh4Qei6PGTVTGc6nbqFyDmzlzjIdQaCBX7oA+qdEnw
-         jBN59p/VrTerLllPUOEhZDX3BdAgrBI4YUGu6KfwLX8zvQdTAlp30oODm6CjkojYrD6p
-         XeaN8mEBonXS6GZimOscA3CPkzRST7g13jKKoNaWxmaWVgpF3x0MCPpxIL9RjSvxKj4K
-         9jGA==
+        bh=RkMywR8XQAoTPlxVoez59vFUkjIq5nGmNBgCr//0u9Q=;
+        b=pVZuYHKgO+73kBjRBkc5GL9cx+uBpnBCQqakn+kWNIPIG2M4Ck2leTYSEysXj9/xHU
+         5ZnFMqm02kb5g/SQT+X6JaNkCORQcAc4YAl0e9ARnS0WjCqxcD1BKYG/yPW8rVqzA/El
+         yWxzVq0Fy5cW8aPV9FOB5hvSIziOCEHtPWEv6phRPcpnjIx9+xvrzzyxEF9z5+77226e
+         Wl6iUnuX8uoWZQGRUYpRT8WyNux2UkrD0bitmbxcIV/7C7Mcr1Qy6PEekWp+Rp0YxQFF
+         mMSUTa7yiz9Zj/4AJc6yV0TFLaDwbn3vnbGXY/OYlVUIPEHnyEzZNyVCFGeeWUgMxGz6
+         SYhw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797452774; x=1798057574;
+        d=1e100.net; s=20260707; t=1797452780; x=1798057580;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=blwKASWjyASAkkz9Sjydoqfxb5tPcCBJJP6G3napVt8=;
-        b=ao+7MsMpsBaLyqb3Vxd0CXGRHiAk9kfLMwKHsgTjAQXd0dapbFu03uvyZ9iDsWGBOp
-         LqZLc6pJUQ5cdZrluOtDviSBsvK5/7yqf1f6rbCB44MtA71wFchzGRWRSQWOuSUv2s+V
-         OkAdHyo4CprH+zXcBh9f0qTV1G5nl62bx7aEAy1kmD0Mr1t9Mm64jg2/KljhuGxFc3DA
-         yo1rmS1CC0DNBsVdCOmxbX13YX+9wdg5X3fW+9b+IbV47UurabKF8t2M5Rzi3XSqF7f4
-         Q9phI0cX9BOHzkRisRCSFO+d1w7CdXxxB9+1jP/XWLIQJtVuDxqVOBQ3VdMVS7FGiXCJ
-         dJdA==
-X-Gm-Message-State: AB4q+uEMOdtS3xwSAzgoqzZI/bhBnU7WGiaffmobdUUYABSZ8Z1t5fHG
-	2+C8PBTCVT0k7gn8iFZR7Qm+uL7iFxAghcfUT1ITXEsShqHSLYmJmfAMMUQqedbR
-X-Gm-Gg: AZFdTZeHOcT9AoYjWL2VwfKHPXo1Qzw6XSfsOR3K5hqbbZM9KlFl1Spcbpbo/lPqlnP
-	+9bl6XZHai8W5EN9KVjRkJNt2uqtxDxy5V6XILMgyImrAr0zLmApryd65klpWkaPTp3Sm/PNpMY
-	wxcgSXWRxrEmgbfhioCo23c2idshjsgPXNz7ZJ5fiNp/w3KwkFYP4/JzpouAW00/Oo+FScXh6Fo
-	uAvbE8+7lZYPsWPV8lasaOCyRYRgHqn+XwWlYJ1586j5S5RJSeQkPmgUv/7ak1CU2/I2mf5y2vu
-	ZhpJ8z4n+lzpRlIIIcRZ89VNyvuSNPNhgY2s7LIv0i2E+XSkJmgFVtHr7D39HWfHuj6SW0iDgxH
-	bFjqVX0sUzvZF+q5u9CdDMEW1etqZ6SyhxAaczsIRqo/3ZaxyQnGpmyj/jYXZezMQ8kwWzlzlpH
-	jDMY6NAfS5uiCvf5pWlXThVU1sIe9bC/Fhc/6I9RlY+93S8YCO2dVpa3yx6AVs7ShqI+XYydzHc
-	FKM87Z47xB5Ju0uYrP5cWmsGm+23FM04zWBRZiGuHIcb288pWGz+0h5TYw8FmACQvVtBbaBbe2G
-	nTErXPKcaOp60kPPscsS3UWgESduJodHs8ui8Pvu+XcDDoHunrB2O16C4VkBVcCZn4uy85skn/q
-	pYsxOi3YkBtAApetqibc/s/qTwGY0J1IwFxg3SmDrXZOHRvtWELdtV6FaCY1rLEHE0RRS3B+cZr
-	/r6XHbv68pZoEQzfnAxqZCNm0hD6SJZiUJsTjiv6ZQWeUQZr7rz9OiObGp5Oa5rjbTwTTK
-X-Received: by 2002:a05:622a:251a:b0:560:2bdb:187 with SMTP id d75a77b69052e-5603dde1a34mr61113511cf.41.1797452773779;
-        Wed, 16 Dec 2026 12:26:13 -0800 (PST)
+        bh=RkMywR8XQAoTPlxVoez59vFUkjIq5nGmNBgCr//0u9Q=;
+        b=ltv4ay4x3S1SCFnsczo0iQ6uTTr8upobj87ztsOXGIraMVglbyYVWyO0aJOLEPJQ1D
+         gvlAIsxs1riW2fWLt4V5VtQkf0sENuJw3pqVqF4h3c3KBYxjkA2ZxTDlnQ8HU8EhQKMe
+         4ylu43bkeNgYQRyVwbac1iJxi5i9C7Z36NkmakDv3qYaqRh/eeTHykSDR+t30N2NDroh
+         2d/R0COqj+ZJ/QxFfub6Nl5HTVDUFeqN72zJgvpPUEgwGxtwYvO14MKS/RSDQJmH7Wy1
+         q1rvKRmsTnVor8fsQb5z2vmrW/KVqK8BGmd8+1Ocri5IVDbmbFeRlm8g3CT92qqbdSiF
+         0Y2A==
+X-Gm-Message-State: AB4q+uFYlxSiiiscTIfa5S0ALH/rFSzj8MnS+lNTZIWLdZyzk+BrErYc
+	sa14939JrkEY0kWZ8EAqWA4Dpo0Z52PZlIYsAXRu+0nms/vhuTY9SdLYNPJwdG/c
+X-Gm-Gg: AZFdTZe1miDXDr3J9FUwIxWj+IwKYrJoQGL2LNx/X3XepM17HXGNFq81KRRP8hbP1Bz
+	Tj2n3ENszLb+QD478BzbBZGvoiK+Q9jExG4bgHhqFMWLz1MxVbH0o1mXdPsbINz53quwSBj2BVN
+	rgRnaM5OEcJWQ5uPTULe9zWJNT7mgBtS9vndmAb8qv4wWJlGSPP35p/CKCjc/xswzB7txORUW/K
+	bTXW7dI2aYcr5CrY06d3hWLxY+kMow9luBjTYkU9SrhIneJgaesra8kQ8/pdsrtI9Z9KPxXzOqM
+	U9vTGyN5KletNSqnxkgFmmqnQqe1FsiEkbzuMWJFw4lgWVqjifclIqTkU8XXau47GWOS1KFiq6y
+	gii3VHQXc8skH90WrLir9V6u2l8msllQw2om7PnAAPt2wkMeDntSX0p43rsU49yexjnSoCagrGi
+	yqts4FDeVjoN1NEZkMquW2XYy2MSeJNsc24DF9glxY+fCpqYyCBf6IMUpw+SlxKjmwM+tzp3jVx
+	HXJrsuiUAk67HxGo2TIssHkxrGdstWkdQv3j6sB8pNNy52JFv4EvQRWSPE80Q63tghRoNUun2Fp
+	hLKqWT0qoboxc1rPWO6FqClsL5g/rMJRJbVe7ixmF9HhQTTslhZwsmqP8ch6R2dVbOJs2s32l6w
+	Ck8L8WR75YqD7/1nCiSV4BUeBxy/umAo5dXGwyc4Nm2aAtJzESBLcvgn0BiXaphQaiZHc53Cb9a
+	MQFpvCud2PxWLBrdrieVWUyHdyKe5VhbkFsrMkLZWL1ZgVLKL9YryQOiUIjyc0tDrA2DHt
+X-Received: by 2002:a05:622a:5a0f:b0:537:dea7:adb1 with SMTP id d75a77b69052e-5603db20ee2mr71544271cf.4.1797452779113;
+        Wed, 16 Dec 2026 12:26:19 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e0b1e4dsm26717041cf.19.2026.12.16.12.26.13
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e0b1e4dsm26717041cf.19.2026.12.16.12.26.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 12:26:13 -0800 (PST)
+        Wed, 16 Dec 2026 12:26:18 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH v5 02/11] policycoreutils/setfiles: canonicalize the -r alternate root
-Date: Wed, 16 Dec 2026 15:25:45 -0500
-Message-ID: <20261216202554.1160380-2-stephen.smalley.work@gmail.com>
+Subject: [PATCH v5 10/11] libselinux: fail getseuserbyname() when a lookup or seusers read fails
+Date: Wed, 16 Dec 2026 15:25:53 -0500
+Message-ID: <20261216202554.1160380-10-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216202554.1160380-1-stephen.smalley.work@gmail.com>
 References: <20261216202554.1160380-1-stephen.smalley.work@gmail.com>
@@ -104,264 +104,1092 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since setfiles started setting SELINUX_RESTORECON_REALPATH,
-libselinux canonicalizes every pathname to label before comparing it
-to the alternate root with strncmp(). set_rootpath() still stored the
--r argument as typed. So a relative root, a root containing "//" or
-"/./", or one reached through a symbolic link matched nothing:
-"setfiles -r rootfs file_contexts rootfs" reported "is not located in
-alt_rootpath" for every file and exited 255. This is a regression in
-3.12-rc1.
+check_group() returns 0, its value for "not a member", when getgrnam_r()
+fails, when an allocation fails and when getgrouplist() fails.
+getseuserbyname() then skips the %group entry in seusers and succeeds
+with the __default__ mapping, so a user who is confined only through a
+group entry is mapped to the default SELinux user whenever the group
+database cannot be read in the calling process, e.g. at the descriptor
+limit or while the directory service that holds the group is
+unavailable. getseuser() falls back to getseuserbyname() and is affected
+in the same way.
 
-Canonicalize the root with realpath(3) in set_rootpath(). setfiles
-turns on REALPATH, so it is the right place to do this. libselinux is
-left alone, because other users of
-selinux_restorecon_set_alt_rootpath(3) may pair a non-canonical root
-with non-canonical pathnames and no REALPATH.
+get_default_gid() has the same flaw one step earlier: it returns
+(gid_t)-1, its value for "no such user", when getpwnam_r() or its
+allocation fails, which silently drops a match on the user's primary
+group.
 
-Reject "/" after canonicalizing the root rather than before. Otherwise
-"//", "/." or a symbolic link to "/" passes the check, and libselinux
-strips the resulting "/" to an empty root, which is the same as not
-using -r at all.
+Make check_group() return -1 with errno set when membership cannot be
+determined, and keep 0 for a group that does not exist or that the user
+is not in. Make get_default_gid() report a failed lookup separately from
+an unknown user, which keeps (gid_t)-1. In getseuserbyname(), remember
+the first such error once a %group entry needs the answer and stop
+consulting groups, since a later group or the default can no longer be
+known to apply. Keep reading the file, because an entry for the user
+itself never depended on group membership: libsemanage sorts %group
+entries before user entries, so failing at once would lock out every
+explicitly mapped user, root included, while a group is unavailable. If
+no such entry is found, return -1 with the saved errno instead of the
+default or the Linux user name. A group matched before the failing one
+still wins, and a seusers file without %group entries does not need the
+primary group, as before.
 
-Behaviour changes: a root that cannot be resolved (a dangling symlink,
-EACCES) is now a fatal error instead of a per-file one. And
-"setfiles -r LINK spec LINK", with LINK a symlink to the root, now
-reports a mismatch where it used to label the symlink itself as "/";
-"setfiles -r LINK spec LINK/etc" now works.
+getgrouplist() does not report every error of the group database
+backends, and may then return a list without the group, which would again
+fall through to the default. The members listed in the group entry show
+some of these cases: if the user is one of them, but the group is missing
+from the list, log an error and treat the membership as unknown. Neither
+answer can be preferred, as either mapping may be the less restricted
+one. A user who is only in the result of getgrouplist() is a member, as
+before, since not all backends list the members of a group. If the result
+lacks such a group because of an unreported error, nothing shows it, and
+the user still gets the default.
 
-Add policycoreutils/tests/test_setfiles_alt_root.sh, run from the
-previously empty policycoreutils "test" target. It uses setfiles -n,
-so it needs neither root nor SELinux, and it fails without this fix.
-It is only skipped where the host is verified to keep setfiles from
-reporting labels: the policy does not know the context, or the file
-system has no labels. A setfiles that cannot be run fails the test.
+The two answers can also differ permanently, e.g. if an "initgroups:"
+line in nsswitch.conf leaves out a service that "group:" uses. The lookup
+then always fails for the users concerned, unless they have an entry of
+their own; the message names the user and the group.
 
-Reference: ANT-2026-93XS0ZCB
+A non-zero return from getgrnam_r() or getpwnam_r() is now always an
+error. With glibc that is the errno of the last configured service when
+it reports itself unavailable, which includes ENOENT for a missing
+/etc/group with "group: files".
+
+The seusers file itself needs the same care. Every failure to open it was
+taken as "there are no mappings", and the Linux user name returned as the
+SELinux user, e.g. with EMFILE. For some names, like root, such an SELinux
+user can exist. A read error was taken for the end of the file, and running
+out of memory while an entry is parsed for a malformed line, which is
+skipped: in both cases a user with an entry of their own could get the
+default mapping, as libsemanage writes those entries after __default__.
+
+Use the Linux user name only if seusers does not exist and REQUIRESEUSERS
+is not enabled, and fail with the error otherwise. This includes EACCES if
+no configuration root has a copy that can be opened: a caller that may not
+read seusers was given the Linux user name until now and gets an error
+instead. As before, a copy that may not be read is passed over if a later
+root has a readable one. Fail as well if reading stops before the end of
+the file, unless the entry for the user was already found. If a read fails
+in the middle of a line, glibc's getline() returns the part before the
+error like a complete line and sets the error indicator of the stream.
+Check that before parsing a line, as the SELinux user or the level in it
+may be cut short. Document the failures in getseuserbyname(3).
+
+Note for maintainers: failing closed reaches further than an exhausted
+process. With a network service after "files", e.g. "passwd: files
+sss" and "group: files sss" while sssd is stopped, a lookup of a name
+that is not in the local files can return an error instead of "not
+found". Once seusers has a %group entry, getseuserbyname() then fails
+for every user without an entry of their own, local users included,
+where it used to map them to __default__, so their logins fail while
+the service is down. That is the price of not handing a user who is
+confined through a group the default mapping, but it is a change of
+availability that distributions may want to weigh.
+
+Add a regression test that replaces the passwd and group lookups by
+fakes and covers both APIs, members and non-members, failed user and
+group lookups, the ERANGE retries, allocation failures, both
+getgrouplist() failures, conflicting and initgroups-only members, an
+absent group, group ordering, an entry for the user itself, files without
+a default or without groups, and a seusers file that is missing, cannot be
+opened or read, or is cut short in the middle of an entry.
+
+Reference: ANT-2026-DFM2Q3H7
+Fixes: 13cd4c896068 ("initial import from svn trunk revision 2950")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- policycoreutils/Makefile                      |  2 +
- policycoreutils/setfiles/setfiles.c           | 21 +++--
- policycoreutils/tests/setfiles_probe.sh       | 62 ++++++++++++
- .../tests/test_setfiles_alt_root.sh           | 94 +++++++++++++++++++
- 4 files changed, 171 insertions(+), 8 deletions(-)
- create mode 100644 policycoreutils/tests/setfiles_probe.sh
- create mode 100755 policycoreutils/tests/test_setfiles_alt_root.sh
+ libselinux/man/man3/getseuserbyname.3       |  29 +-
+ libselinux/src/seusers.c                    | 156 +++++-
+ libselinux/tests/.gitignore                 |   1 +
+ libselinux/tests/Makefile                   |   7 +-
+ libselinux/tests/test_seuser_group_lookup.c | 565 ++++++++++++++++++++
+ 5 files changed, 732 insertions(+), 26 deletions(-)
+ create mode 100644 libselinux/tests/test_seuser_group_lookup.c
 
-diff --git a/policycoreutils/Makefile b/policycoreutils/Makefile
-index 897065a4f680..132c1d3051c8 100644
---- a/policycoreutils/Makefile
-+++ b/policycoreutils/Makefile
-@@ -13,4 +13,6 @@ all install relabel clean:
+diff --git a/libselinux/man/man3/getseuserbyname.3 b/libselinux/man/man3/getseuserbyname.3
+index c231e65fb281..52e225bea153 100644
+--- a/libselinux/man/man3/getseuserbyname.3
++++ b/libselinux/man/man3/getseuserbyname.3
+@@ -28,6 +28,33 @@ is set appropriately.
+ The errors documented for the
+ .BR stat (2)
+ system call are also applicable here.
++
++The
++.I seusers
++file is looked up in each configuration root, see
++.BR selinux_policy_open (3).
++A copy that does not exist or may not be accessed
++.RB ( EACCES )
++is passed over if a later root has one that can be opened.
++
++If no root has the file, the Linux username is returned as the SELinux
++username, with no level, unless
++.B REQUIRESEUSERS
++is enabled in
++.IR /etc/selinux/config :
++the function fails then.  If no copy can be opened and access to at least one
++was refused, or if opening the file fails with any other error, for example
++.BR EMFILE ,
++the function always fails.  If reading the file fails, the function fails
++unless the entry for the Linux user was read before the error.
++
++An entry for the Linux user itself takes precedence over the entries for
++groups, and these over the default entry.  If the file has an entry for a group
++and the user or group database cannot be read, so that it is not known whether
++the user is a member, the function fails instead of using the default entry,
++unless there is an entry for the user itself or a group listed before matches.
++This can happen for any user without an entry of their own, for example while a
++network service that provides groups is unavailable.
+ .
+ .SH "SEE ALSO"
+-.BR selinux "(8)"
++.BR selinux "(8), " selinux_config "(5), " selinux_policy_open "(3)"
+diff --git a/libselinux/src/seusers.c b/libselinux/src/seusers.c
+index 8b7426fb4858..582d6e8be332 100644
+--- a/libselinux/src/seusers.c
++++ b/libselinux/src/seusers.c
+@@ -15,7 +15,8 @@
+ #include "callbacks.h"
  
- test:
- 	bash ./tests/test_fixfiles_exclude.sh
-+	(cd setfiles && $(MAKE) setfiles)
-+	LD_LIBRARY_PATH="$(CURDIR)/../libselinux/src:$(CURDIR)/../libsepol/src$${LD_LIBRARY_PATH:+:$$LD_LIBRARY_PATH}" sh ./tests/test_setfiles_alt_root.sh
- 	sh ./tests/test_fixfiles_onboot.sh
-diff --git a/policycoreutils/setfiles/setfiles.c b/policycoreutils/setfiles/setfiles.c
-index 194dabb842ac..02d2dcd8d981 100644
---- a/policycoreutils/setfiles/setfiles.c
-+++ b/policycoreutils/setfiles/setfiles.c
-@@ -49,17 +49,22 @@ static __attribute__((__noreturn__)) void usage(const char *const name)
- 
- static void set_rootpath(const char *arg)
+ /* Process line from seusers.conf and split into its fields.
+-   Returns 0 on success, -1 on comments, and -2 on error. */
++   Returns 0 on success, -1 on comments, -2 on a malformed line, and -3
++   if memory runs out. */
+ static int process_seusers(const char *buffer, char **luserp, char **seuserp,
+ 			   char **levelp, int mls_enabled)
  {
--	if (strlen(arg) == 1 && strncmp(arg, "/", 1) == 0) {
--		fprintf(stderr, "%s:  invalid alt_rootpath: %s\n",
--			r_opts.progname, arg);
-+	/*
-+	 * SELINUX_RESTORECON_REALPATH canonicalizes the pathnames to label,
-+	 * and they are matched against the alternate root as strings, so
-+	 * the alternate root has to be canonical as well.
-+	 */
-+	r_opts.rootpath = realpath(arg, NULL);
-+	if (!r_opts.rootpath) {
-+		fprintf(stderr, "%s:  cannot resolve alt_rootpath %s: %s\n",
-+			r_opts.progname, arg, strerror(errno));
- 		exit(-1);
+@@ -23,9 +24,10 @@ static int process_seusers(const char *buffer, char **luserp, char **seuserp,
+ 	char *luser = NULL, *seuser = NULL, *level = NULL;
+ 	char *start, *end;
+ 	int mls_found = 1;
++	int rc = -2;
+ 
+ 	if (!newbuf)
+-		goto err;
++		return -3;
+ 
+ 	start = newbuf;
+ 	while (isspace((unsigned char)*start))
+@@ -40,8 +42,10 @@ static int process_seusers(const char *buffer, char **luserp, char **seuserp,
+ 	*end = 0;
+ 
+ 	luser = strdup(start);
+-	if (!luser)
++	if (!luser) {
++		rc = -3;
+ 		goto err;
++	}
+ 
+ 	start = end + 1;
+ 	end = strchr(start, ':');
+@@ -55,8 +59,10 @@ static int process_seusers(const char *buffer, char **luserp, char **seuserp,
+ 	*end = 0;
+ 
+ 	seuser = strdup(start);
+-	if (!seuser)
++	if (!seuser) {
++		rc = -3;
+ 		goto err;
++	}
+ 
+ 	if (!strcmp(seuser, ""))
+ 		goto err;
+@@ -71,8 +77,10 @@ static int process_seusers(const char *buffer, char **luserp, char **seuserp,
+ 	*end = 0;
+ 
+ 	level = strdup(start);
+-	if (!level)
++	if (!level) {
++		rc = -3;
+ 		goto err;
++	}
+ 
+ 	if (!strcmp(level, ""))
+ 		goto err;
+@@ -88,7 +96,7 @@ err:
+ 	free(luser);
+ 	free(seuser);
+ 	free(level);
+-	return -2; /* error */
++	return rc;
+ }
+ 
+ int require_seusers = 0;
+@@ -96,22 +104,23 @@ int require_seusers = 0;
+ #include <pwd.h>
+ #include <grp.h>
+ 
+-static gid_t get_default_gid(const char *name)
++/* Stores the primary group of name in *gid, or (gid_t)-1 if there is no
++   such user. Returns -1 with errno set if the user cannot be looked up. */
++static int get_default_gid(const char *name, gid_t *gid)
+ {
+ 	struct passwd pwstorage, *pwent = NULL;
+-	gid_t gid = (gid_t)-1;
++	int rc;
+ 	/* Allocate space for the getpwnam_r buffer */
+ 	char *rbuf = NULL;
+ 	long rbuflen = sysconf(_SC_GETPW_R_SIZE_MAX);
+ 	if (rbuflen <= 0)
+ 		rbuflen = 1024;
+ 
++	*gid = (gid_t)-1;
+ 	for (;;) {
+-		int rc;
+-
+ 		rbuf = malloc(rbuflen);
+ 		if (rbuf == NULL)
+-			break;
++			return -1;
+ 
+ 		rc = getpwnam_r(name, &pwstorage, rbuf, rbuflen, &pwent);
+ 		if (rc == ERANGE &&
+@@ -120,18 +129,26 @@ static gid_t get_default_gid(const char *name)
+ 			continue;
+ 		}
+ 		if (rc == 0 && pwent)
+-			gid = pwent->pw_gid;
++			*gid = pwent->pw_gid;
+ 
+ 		break;
  	}
  
--	r_opts.rootpath = strdup(arg);
--	if (!r_opts.rootpath) {
--		fprintf(stderr,
--			"%s:  insufficient memory for r_opts.rootpath\n",
--			r_opts.progname);
-+	/* Check the canonical name, to catch every spelling of "/". */
-+	if (strcmp(r_opts.rootpath, "/") == 0) {
-+		fprintf(stderr, "%s:  invalid alt_rootpath: %s\n",
-+			r_opts.progname, arg);
- 		exit(-1);
- 	}
+ 	free(rbuf);
+-	return gid;
++	if (rc != 0) {
++		errno = rc;
++		return -1;
++	}
++	return 0;
  }
-diff --git a/policycoreutils/tests/setfiles_probe.sh b/policycoreutils/tests/setfiles_probe.sh
+ 
++/* Returns 1 if name is a member of group, 0 if it is not or there is no
++   such group, and -1 with errno set if membership cannot be determined. */
+ static int check_group(const char *group, const char *name, const gid_t gid)
+ {
+-	int match = 0;
++	int match = 0, listed = 0;
++	int saved_errno;
++	const int entry_errno = errno;
+ 	int i, ng = 0;
+ 	gid_t *groups = NULL;
+ 	struct group gbuf, *grent = NULL;
+@@ -144,29 +161,42 @@ static int check_group(const char *group, const char *name, const gid_t gid)
+ 	while (1) {
+ 		rbuf = malloc(rbuflen);
+ 		if (rbuf == NULL)
+-			return 0;
++			return -1;
+ 		int retval = getgrnam_r(group, &gbuf, rbuf, rbuflen, &grent);
+ 		if (retval == ERANGE && rbuflen < LONG_MAX / 2) {
+ 			free(rbuf);
+ 			rbuflen = rbuflen * 2;
+-		} else if (retval != 0 || grent == NULL) {
++		} else if (retval != 0) {
++			errno = retval;
++			goto err;
++		} else if (grent == NULL) {
+ 			goto done;
+ 		} else {
+ 			break;
+ 		}
+ 	}
+ 
++	/* getgrouplist() always includes the primary group. */
++	if (gid == grent->gr_gid) {
++		match = 1;
++		goto done;
++	}
++	for (i = 0; !listed && grent->gr_mem && grent->gr_mem[i]; i++)
++		listed = !strcmp(grent->gr_mem[i], name);
++
++	errno = 0;
+ 	if (getgrouplist(name, gid, NULL, &ng) < 0) {
+ 		if (ng == 0)
+-			goto done;
++			goto err;
+ 		groups = calloc(ng, sizeof(*groups));
+ 		if (!groups)
+-			goto done;
++			goto err;
++		errno = 0;
+ 		if (getgrouplist(name, gid, groups, &ng) < 0)
+-			goto done;
++			goto err;
+ 	} else {
+ 		/* WTF?  ng was 0 and we didn't fail? Are we in 0 groups? */
+-		goto done;
++		ng = 0;
+ 	}
+ 
+ 	for (i = 0; i < ng; i++) {
+@@ -176,10 +206,33 @@ static int check_group(const char *group, const char *name, const gid_t gid)
+ 		}
+ 	}
+ 
++	/*
++	 * getgrouplist() does not report every error of the group database
++	 * backends, and leaves out the groups of the failed ones. It is the
++	 * other way round for a user who is only in its result: not all
++	 * backends list the members of a group.
++	 */
++	if (listed) {
++		selinux_log(
++			SELINUX_ERROR,
++			"%s is listed as a member of group %s, but the group is missing from the groups of the user\n",
++			name, group);
++		errno = EIO;
++		goto err;
++	}
++
+ done:
+ 	free(groups);
+ 	free(rbuf);
++	errno = entry_errno;
+ 	return match;
++err:
++	/* getgrouplist() need not set errno, e.g. when the list has grown. */
++	saved_errno = errno ? errno : EAGAIN;
++	free(groups);
++	free(rbuf);
++	errno = saved_errno;
++	return -1;
+ }
+ 
+ int getseuserbyname(const char *name, char **r_seuser, char **r_level)
+@@ -188,6 +241,9 @@ int getseuserbyname(const char *name, char **r_seuser, char **r_level)
+ 	size_t size = 0;
+ 	char *buffer = NULL;
+ 	int rc;
++	int giderr = 0;
++	int grouperr = 0;
++	int readerr = 0;
+ 	unsigned long lineno = 0;
+ 	int mls_enabled = is_selinux_mls_enabled();
+ 
+@@ -199,14 +255,26 @@ int getseuserbyname(const char *name, char **r_seuser, char **r_level)
+ 	char *defaultseuser = NULL;
+ 	char *defaultlevel = NULL;
+ 
+-	gid_t gid = get_default_gid(name);
++	gid_t gid;
++
++	if (get_default_gid(name, &gid) < 0)
++		giderr = errno;
+ 
+ 	cfg = selinux_policy_fopen(selinux_usersconf_path(), "re");
+-	if (!cfg)
++	if (!cfg) {
++		/* Only a missing file means that there are no mappings. */
++		if (errno != ENOENT)
++			return -1;
+ 		goto nomatch;
++	}
+ 
+ 	__fsetlocking(cfg, FSETLOCKING_BYCALLER);
+ 	while (getline(&buffer, &size, cfg) > 0) {
++		/* If a read fails in the middle of a line, getline() returns
++		   the part before the error: do not take it for an entry. */
++		if (ferror(cfg))
++			break;
++
+ 		++lineno;
+ 		rc = process_seusers(buffer, &username, &seuser, &level,
+ 				     mls_enabled);
+@@ -219,14 +287,30 @@ int getseuserbyname(const char *name, char **r_seuser, char **r_level)
+ 			continue;
+ 		}
+ 
++		if (rc == -3) {
++			readerr = ENOMEM;
++			break;
++		}
++
+ 		if (!strcmp(username, name))
+ 			break;
+ 
+-		if (username[0] == '%' && !groupseuser &&
+-		    check_group(&username[1], name, gid)) {
++		/* Once a group lookup has failed, membership of the groups
++		   listed after it can no longer select the mapping. Without
++		   the primary group no membership can be ruled out at all. */
++		rc = 0;
++		if (username[0] == '%' && !groupseuser && !grouperr) {
++			if (giderr)
++				grouperr = giderr;
++			else
++				rc = check_group(&username[1], name, gid);
++		}
++		if (rc > 0) {
+ 			groupseuser = seuser;
+ 			grouplevel = level;
+ 		} else {
++			if (rc < 0)
++				grouperr = errno;
+ 			if (!defaultseuser &&
+ 			    !strcmp(username, "__default__")) {
+ 				defaultseuser = seuser;
+@@ -241,6 +325,21 @@ int getseuserbyname(const char *name, char **r_seuser, char **r_level)
+ 		seuser = NULL;
+ 	}
+ 
++	/* getline() also returns -1 on an error. An entry for the user, which
++	   overrides the others, may be in the part that was not read. */
++	if (!seuser && !readerr && (ferror(cfg) || !feof(cfg)))
++		readerr = errno ? errno : EIO;
++	if (readerr) {
++		free(buffer);
++		fclose(cfg);
++		free(defaultseuser);
++		free(defaultlevel);
++		free(groupseuser);
++		free(grouplevel);
++		errno = readerr;
++		return -1;
++	}
++
+ 	free(buffer);
+ 	fclose(cfg);
+ 
+@@ -255,6 +354,15 @@ int getseuserbyname(const char *name, char **r_seuser, char **r_level)
+ 		return 0;
+ 	}
+ 
++	/* Only an entry for the user itself overrides a group mapping, so
++	   do not fall back to the default when group membership is unknown. */
++	if (grouperr) {
++		free(defaultseuser);
++		free(defaultlevel);
++		errno = grouperr;
++		return -1;
++	}
++
+ 	if (groupseuser) {
+ 		free(defaultseuser);
+ 		free(defaultlevel);
+diff --git a/libselinux/tests/.gitignore b/libselinux/tests/.gitignore
+index 3dd549132308..9256fb198152 100644
+--- a/libselinux/tests/.gitignore
++++ b/libselinux/tests/.gitignore
+@@ -29,6 +29,7 @@ test-restorecon-digest
+ /test-class-lookup-failure
+ /test-restorecon-customizable
+ /test-customizable-load
++/test-seuser-group-lookup
+ /test-none-precedence
+ /test-regex-stems
+ /test-label-read-error
+diff --git a/libselinux/tests/Makefile b/libselinux/tests/Makefile
+index e8e5ac64ca45..eef5202feaf4 100644
+--- a/libselinux/tests/Makefile
++++ b/libselinux/tests/Makefile
+@@ -26,7 +26,7 @@ test: test-context-level
+ test-context-level: test_context_level.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=getcon,--wrap=security_check_context,--wrap=context_new,--wrap=context_range_set,--wrap=context_to_str $(PCRE_LDLIBS) -ldl -pthread
+ 
+-test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-restorecon-exclude test-restorecon-xdev test-label-init-oom test-label-merge test-substitution-hash test-substitution-restorecon test-readable-fallback test-digest-inputs test-load-policy-version test-auxiliary-duplicates test-android-specfiles test-regex-tls test-policy-root-boundary test-match-limit test-avc-lock-failure test-descendant-oom test-regex-context-lifetime test-avc-stale-locks test-check-access-unknown test-regex-context-exit test-precompiled-regex-anchoring test-class-lookup-failure test-restorecon-customizable test-none-precedence test-regex-stems test-label-read-error
++test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-restorecon-exclude test-restorecon-xdev test-label-init-oom test-label-merge test-substitution-hash test-substitution-restorecon test-readable-fallback test-digest-inputs test-load-policy-version test-auxiliary-duplicates test-android-specfiles test-regex-tls test-policy-root-boundary test-match-limit test-avc-lock-failure test-descendant-oom test-regex-context-lifetime test-avc-stale-locks test-check-access-unknown test-regex-context-exit test-precompiled-regex-anchoring test-class-lookup-failure test-restorecon-customizable test-seuser-group-lookup test-none-precedence test-regex-stems test-label-read-error
+ 	./test-restorecon-digest
+ 	./test-restorecon-errors
+ 	./test-restorecon-errno
+@@ -59,6 +59,7 @@ test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-r
+ 	./test-class-lookup-failure
+ 	./test-restorecon-customizable
+ 	./test-customizable-load
++	./test-seuser-group-lookup
+ 	./test-none-precedence ../utils/sefcontext_compile
+ 	./test-regex-stems ../utils/sefcontext_compile
+ 	./test-label-read-error ../utils/sefcontext_compile
+@@ -84,6 +85,7 @@ clean:
+ 	rm -f test-class-lookup-failure
+ 	rm -f test-restorecon-customizable
+ 	rm -f test-customizable-load
++	rm -f test-seuser-group-lookup
+ 	rm -f test-none-precedence
+ 	rm -f test-regex-stems
+ 	rm -f test-label-read-error
+@@ -171,6 +173,9 @@ test: test-customizable-load
+ test-customizable-load: test_customizable_load.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=fopen,--wrap=fopen64 $(PCRE_LDLIBS) -ldl -pthread
+ 
++test-seuser-group-lookup: test_seuser_group_lookup.c ../src/libselinux.a
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=is_selinux_mls_enabled,--wrap=getpwnam_r,--wrap=getgrnam_r,--wrap=getgrouplist,--wrap=malloc,--wrap=calloc,--wrap=getline,--wrap=__getdelim,--wrap=strdup,--wrap=fopen,--wrap=fopen64 $(PCRE_LDLIBS) -ldl -pthread
++
+ test-none-precedence: test_none_precedence.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(PCRE_LDLIBS) -ldl -pthread
+ 
+diff --git a/libselinux/tests/test_seuser_group_lookup.c b/libselinux/tests/test_seuser_group_lookup.c
 new file mode 100644
-index 000000000000..0cf2d6b29793
+index 000000000000..478f281c22b4
 --- /dev/null
-+++ b/policycoreutils/tests/setfiles_probe.sh
-@@ -0,0 +1,62 @@
-+# Sourced by the tests that look at what "setfiles -n -F -v" reports.
++++ b/libselinux/tests/test_seuser_group_lookup.c
+@@ -0,0 +1,565 @@
++#define _GNU_SOURCE
++#undef NDEBUG
++#include <assert.h>
++#include <errno.h>
++#include <grp.h>
++#include <pwd.h>
++#include <stdarg.h>
++#include <stdbool.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/resource.h>
++#include <sys/stat.h>
++#include <unistd.h>
++#include <selinux/selinux.h>
 +
-+#
-+# host_limitation CONTEXT DIR: after setfiles has exited with $rc and the
-+# messages $output, print why the host keeps it from reporting that DIR would
-+# get CONTEXT.  Fail if there is no such reason, or if it cannot be verified
-+# without setfiles: then setfiles itself is at fault.
-+#
-+host_limitation() {
-+    if [ "$rc" -eq 0 ]; then
-+        # With SELinux enabled, file systems without labels are left out.
-+        [ -z "$output" ] && [ -e /sys/fs/selinux/enforce ] &&
-+            options=$(findmnt -n -o OPTIONS -T "$2") &&
-+            [ -n "$options" ] || return 1
-+        case ",$options," in
-+            *,seclabel,*) return 1 ;;
-+        esac
-+        echo "the file system of $2 has no labels"
-+        return 0
-+    fi
-+    case $output in
-+        *"has invalid context $1"*)
-+            # With SELinux enabled, the policy has to know the context.
-+            [ -w /sys/fs/selinux/context ] &&
-+                ! printf '%s' "$1" 2> /dev/null > /sys/fs/selinux/context ||
-+                return 1
-+            echo "the policy of this host has no context $1"
-+            ;;
-+        *"Could not set context for $2:  Operation not supported"*)
-+            LC_ALL=C getfattr -h -n security.selinux "$2" 2>&1 |
-+                grep -q 'Operation not supported' || return 1
-+            echo "the file system of $2 does not support labels"
-+            ;;
-+        *) return 1 ;;
-+    esac
++/*
++ * getseuserbyname() must not treat a failed user or group lookup as "not
++ * a member": only an entry for the user itself may still decide the mapping.
++ * Nor may it treat a seusers file that cannot be read as missing or complete.
++ * The passwd and group databases are replaced by the fakes below, so the
++ * test depends on no host account and changes no host configuration.
++ */
++
++int __wrap_is_selinux_mls_enabled(void);
++int __wrap_getpwnam_r(const char *name, struct passwd *pwd, char *buf,
++		      size_t buflen, struct passwd **result);
++int __wrap_getgrnam_r(const char *name, struct group *grp, char *buf,
++		      size_t buflen, struct group **result);
++int __wrap_getgrouplist(const char *user, gid_t group, gid_t *groups,
++			int *ngroups);
++void *__wrap_malloc(size_t size);
++void *__real_malloc(size_t size);
++void *__wrap_calloc(size_t nmemb, size_t size);
++void *__real_calloc(size_t nmemb, size_t size);
++/* getline(3) is an inline wrapper of __getdelim() in optimized glibc builds. */
++ssize_t __real___getdelim(char **line, size_t *n, int delim, FILE *fp);
++ssize_t __wrap___getdelim(char **line, size_t *n, int delim, FILE *fp);
++ssize_t __wrap_getline(char **line, size_t *n, FILE *fp);
++char *__wrap_strdup(const char *str);
++char *__real_strdup(const char *str);
++FILE *__wrap_fopen(const char *path, const char *mode);
++FILE *__real_fopen(const char *path, const char *mode);
++FILE *__wrap_fopen64(const char *path, const char *mode);
++FILE *__real_fopen64(const char *path, const char *mode);
++
++#define GID_STAFF 100
++#define GID_CONFINED 200
++#define GID_OTHER 300
++
++enum fault {
++	FAULT_NONE,
++	FAULT_PWNAM, /* getpwnam_r() fails with EIO */
++	FAULT_PWNAM_RETRY, /* ... asks once for a larger buffer */
++	FAULT_PWNAM_RETRY_OOM, /* ... and that buffer cannot be allocated */
++	FAULT_GRNAM, /* getgrnam_r(fault_group) fails with EMFILE */
++	FAULT_GRNAM_RETRY, /* ... asks once for a larger buffer */
++	FAULT_GRNAM_RETRY_OOM, /* ... and that buffer cannot be allocated */
++	FAULT_LIST_NO_COUNT, /* getgrouplist() fails without a count */
++	FAULT_LIST_OOM, /* the group list cannot be allocated */
++	FAULT_LIST_GROWN, /* the group list grew between the two calls */
++	FAULT_LIST_PARTIAL, /* the group list lacks a group, without an error */
++	FAULT_SEUSERS_OPEN, /* no descriptor is left to open seusers */
++	FAULT_SEUSERS_PERM, /* seusers must not be read */
++	FAULT_SEUSERS_READ, /* reading seusers fails after the default */
++	FAULT_SEUSERS_CUT, /* reading seusers fails after the text cut */
++	FAULT_SEUSERS_OOM, /* the entry of carol cannot be copied */
++	FAULT_SEUSERS_REQUIRED, /* REQUIRESEUSERS=1, without seusers */
++};
++
++static enum fault fault;
++static const char *fault_group;
++static unsigned int grnam_calls, fault_hits, cases;
++static int fail_malloc, fail_calloc;
++static unsigned int logged;
++static char seusers[256];
++/* Set by libselinux from REQUIRESEUSERS in the configuration. */
++extern int require_seusers;
++static const char *cut;
++static int oom_at; /* the copy to fail: line, name, SELinux user, level */
++
++static int __attribute__((format(printf, 2, 3)))
++log_callback(int type, const char *fmt, ...)
++{
++	char msg[256];
++	va_list ap;
++
++	va_start(ap, fmt);
++	vsnprintf(msg, sizeof(msg), fmt, ap);
++	va_end(ap);
++	if (type == SELINUX_ERROR && strstr(msg, "dave") &&
++	    strstr(msg, "group confined"))
++		logged++;
++	return 0;
 +}
 +
-+#
-+# probe_setfiles CONTEXT DIR COMMAND...: run setfiles and check that it
-+# reports that DIR would get CONTEXT.  Skip the test if it does not because of
-+# a limitation of the host, and fail it for any other reason, for example if
-+# setfiles cannot be run.
-+#
-+probe_setfiles() {
-+    context=$1
-+    dir=$2
-+    shift 2
-+    rc=0
-+    output=$(LC_ALL=C "$@" 2>&1) || rc=$?
-+    if [ "$rc" -eq 0 ]; then
-+        case $output in
-+            *"Would relabel $dir from "*" to $context"*) return 0 ;;
-+        esac
-+    fi
-+    printf '%s\n' "$output"
-+    if reason=$(host_limitation "$context" "$dir"); then
-+        echo "SKIP: $reason"
-+        exit 0
-+    fi
-+    echo "FAIL: $* exits with $rc and does not report $dir" >&2
-+    exit 1
-+}
-diff --git a/policycoreutils/tests/test_setfiles_alt_root.sh b/policycoreutils/tests/test_setfiles_alt_root.sh
-new file mode 100755
-index 000000000000..38de8f05096c
---- /dev/null
-+++ b/policycoreutils/tests/test_setfiles_alt_root.sh
-@@ -0,0 +1,94 @@
-+#!/bin/sh
-+#
-+# setfiles -r must accept every spelling of the alternate root: the pathnames
-+# to label are canonicalized with realpath(3) before they are matched against
-+# it, so a relative root, a root with redundant components or a root reached
-+# through a symbolic link has to be canonicalized in the same way.
-+#
-+# Runs with -n (no labels are changed), so neither root nor SELinux is needed.
-+# With SELinux enabled, setfiles reports nothing to relabel on a file system
-+# without labels, and checks the contexts against the policy of the host. The
-+# test is skipped where setfiles without -r is verified to be limited by that.
-+#
-+set -eu
-+
-+# The libselinux that setfiles is tested with may be built with sanitizers,
-+# which the system utilities used below cannot load: keep it to setfiles.
-+SETFILES_LIBRARY_PATH=${LD_LIBRARY_PATH:-}
-+unset LD_LIBRARY_PATH
-+
-+BASEDIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-+# shellcheck source=setfiles_probe.sh
-+. "$BASEDIR/setfiles_probe.sh"
-+SETFILES=${SETFILES:-"${BASEDIR}/../setfiles/setfiles"}
-+OUTDIR=$(mktemp -d "${TMPDIR:-/tmp}/setfiles-alt-root.XXXXXX")
-+trap 'rm -rf "$OUTDIR"' EXIT HUP INT TERM
-+# The expected output names the files by their canonical pathnames.
-+OUTDIR=$(CDPATH= cd -- "$OUTDIR" && pwd -P)
-+
-+mkdir -p "$OUTDIR/real/rootfs/etc" "$OUTDIR/real/other"
-+ln -s real "$OUTDIR/link"
-+ln -s / "$OUTDIR/slash"
-+cat > "$OUTDIR/file_contexts" <<'EOF'
-+/		system_u:object_r:root_t:s0
-+/etc(/.*)?	system_u:object_r:etc_t:s0
-+EOF
-+
-+count=0
-+
-+run_setfiles() {
-+    LD_LIBRARY_PATH="$SETFILES_LIBRARY_PATH" "$SETFILES" -n -F -v -r "$1" \
-+        "$OUTDIR/file_contexts" "$2" > "$OUTDIR/output" 2>&1
++int __wrap_is_selinux_mls_enabled(void)
++{
++	return 1;
 +}
 +
-+fail() {
-+    cat "$OUTDIR/output"
-+    echo "FAIL: setfiles -r $1 file_contexts $2: $3" >&2
-+    exit 1
++int __wrap_getpwnam_r(const char *name, struct passwd *pwd, char *buf,
++		      size_t buflen, struct passwd **result)
++{
++	static size_t first_buflen;
++
++	(void)buf;
++	*result = NULL;
++	if (fault == FAULT_PWNAM) {
++		fault_hits++;
++		return EIO;
++	}
++	if (fault == FAULT_PWNAM_RETRY || fault == FAULT_PWNAM_RETRY_OOM) {
++		if (!fault_hits++) {
++			first_buflen = buflen;
++			fail_malloc = fault == FAULT_PWNAM_RETRY_OOM;
++			return ERANGE;
++		}
++		assert(buflen == 2 * first_buflen);
++	}
++	if (strcmp(name, "alice") && strcmp(name, "bob"))
++		return 0;
++	memset(pwd, 0, sizeof(*pwd));
++	pwd->pw_gid = strcmp(name, "alice") ? GID_OTHER : GID_STAFF;
++	*result = pwd;
++	return 0;
 +}
 +
-+# labels_etc ALT_ROOTPATH PATHNAME: rootfs/etc has to be labeled as /etc
-+labels_etc() {
-+    run_setfiles "$1" "$2" || fail "$1" "$2" "failed"
-+    grep -q "^Would relabel $OUTDIR/real/rootfs/etc from .* to system_u:object_r:etc_t:s0\$" \
-+        "$OUTDIR/output" || fail "$1" "$2" "rootfs/etc is not labeled as /etc"
-+    count=$((count + 1))
++int __wrap_getgrnam_r(const char *name, struct group *grp, char *buf,
++		      size_t buflen, struct group **result)
++{
++	static size_t first_buflen;
++
++	(void)buf;
++	grnam_calls++;
++	*result = NULL;
++	if (fault_group && !strcmp(name, fault_group)) {
++		if (fault == FAULT_GRNAM) {
++			fault_hits++;
++			return EMFILE;
++		}
++		if (fault == FAULT_GRNAM_RETRY ||
++		    fault == FAULT_GRNAM_RETRY_OOM) {
++			if (!fault_hits++) {
++				first_buflen = buflen;
++				fail_malloc = fault == FAULT_GRNAM_RETRY_OOM;
++				return ERANGE;
++			}
++			assert(buflen == 2 * first_buflen);
++		}
++	}
++	static char dave[] = "dave";
++	static char *confined_members[] = { dave, NULL };
++
++	memset(grp, 0, sizeof(*grp));
++	if (!strcmp(name, "staff")) {
++		grp->gr_gid = GID_STAFF;
++	} else if (!strcmp(name, "confined")) {
++		grp->gr_gid = GID_CONFINED;
++		grp->gr_mem = confined_members;
++	} else {
++		return 0;
++	}
++	*result = grp;
++	return 0;
 +}
 +
-+# The same label without -r, to see whether the host lets setfiles report it.
-+printf '%s(/.*)?\tsystem_u:object_r:etc_t:s0\n' "$OUTDIR/real/rootfs" \
-+    > "$OUTDIR/file_contexts.probe"
-+probe_setfiles system_u:object_r:etc_t:s0 "$OUTDIR/real/rootfs/etc" \
-+    env LD_LIBRARY_PATH="$SETFILES_LIBRARY_PATH" "$SETFILES" -n -F -v \
-+    "$OUTDIR/file_contexts.probe" "$OUTDIR/real/rootfs"
++/*
++ * alice: primary group staff, also in confined; anyone else: primary only.
++ * dave, who has no passwd entry, is also in confined, and is listed as a
++ * member of it.
++ */
++int __wrap_getgrouplist(const char *user, gid_t group, gid_t *groups,
++			int *ngroups)
++{
++	gid_t list[2] = { group, GID_CONFINED };
++	int n = strcmp(user, "alice") && strcmp(user, "dave") ? 1 : 2;
 +
-+# Relative pathnames are relative to the parent directory of the root.
-+cd "$OUTDIR/real"
++	if (fault == FAULT_LIST_NO_COUNT) {
++		fault_hits++;
++		errno = ENOMEM;
++		return -1;
++	}
++	if (fault == FAULT_LIST_PARTIAL) {
++		fault_hits++;
++		n = 1;
++	}
++	if (fault == FAULT_LIST_OOM && !groups)
++		fail_calloc = 1;
++	if (fault == FAULT_LIST_GROWN && groups) {
++		fault_hits++;
++		n = *ngroups + 1;
++	}
++	if (*ngroups < n) {
++		*ngroups = n;
++		return -1;
++	}
++	memcpy(groups, list, n * sizeof(*groups));
++	*ngroups = n;
++	return n;
++}
 +
-+labels_etc "$OUTDIR/real/rootfs" "$OUTDIR/real/rootfs"
-+labels_etc rootfs rootfs
-+labels_etc ./rootfs/ rootfs
-+labels_etc ../real/rootfs "$OUTDIR/real/rootfs"
-+labels_etc "$OUTDIR/real//rootfs/." "$OUTDIR/real/rootfs"
-+labels_etc "$OUTDIR/link/rootfs" "$OUTDIR/link/rootfs"
-+labels_etc "$OUTDIR/link/rootfs" rootfs/etc
++void *__wrap_malloc(size_t size)
++{
++	if (fail_malloc) {
++		fail_malloc = 0;
++		fault_hits++;
++		errno = ENOMEM;
++		return NULL;
++	}
++	return __real_malloc(size);
++}
 +
-+# A pathname outside of the alternate root still has to be rejected.
-+if run_setfiles rootfs other; then
-+    fail rootfs other "succeeded"
-+fi
-+grep -q "$OUTDIR/real/other is not located in alt_rootpath" "$OUTDIR/output" ||
-+    fail rootfs other "failed for another reason"
-+count=$((count + 1))
++void *__wrap_calloc(size_t nmemb, size_t size)
++{
++	if (fail_calloc) {
++		fail_calloc = 0;
++		fault_hits++;
++		errno = ENOMEM;
++		return NULL;
++	}
++	return __real_calloc(nmemb, size);
++}
 +
-+# "/" is not an alternate root, however it is spelled.
-+for root in / // /. /../ "$OUTDIR/slash"; do
-+    if run_setfiles "$root" rootfs; then
-+        fail "$root" rootfs "succeeded"
-+    fi
-+    grep -qF "invalid alt_rootpath: $root" "$OUTDIR/output" ||
-+        fail "$root" rootfs "failed for another reason"
-+    count=$((count + 1))
-+done
++static ssize_t next_line(char **line, size_t *n, int delim, FILE *fp)
++{
++	static int pending;
++	ssize_t rc;
 +
-+printf '%s\n' "setfiles alt root: $count cases passed"
++	if (pending) {
++		pending = 0;
++		fault_hits++;
++		errno = EIO;
++		return -1;
++	}
++	rc = __real___getdelim(line, n, delim, fp);
++	if (fault == FAULT_SEUSERS_READ && rc > 0 &&
++	    !strncmp(*line, "__default__:", 12))
++		pending = 1;
++	return rc;
++}
++
++ssize_t __wrap___getdelim(char **line, size_t *n, int delim, FILE *fp)
++{
++	return next_line(line, n, delim, fp);
++}
++
++ssize_t __wrap_getline(char **line, size_t *n, FILE *fp)
++{
++	return next_line(line, n, '\n', fp);
++}
++
++/* Return the text cut with the first read, and fail the second one. */
++static ssize_t cut_read(void *cookie, char *buf, size_t size)
++{
++	bool *done = cookie;
++	size_t len = strlen(cut);
++
++	if (*done) {
++		fault_hits++;
++		errno = EIO;
++		return -1;
++	}
++	*done = true;
++	assert(size >= len);
++	memcpy(buf, cut, len);
++	return len;
++}
++
++static FILE *open_cut(const char *path, const char *mode)
++{
++	static bool done;
++
++	if (fault != FAULT_SEUSERS_CUT || strcmp(path, seusers) ||
++	    mode[0] != 'r')
++		return NULL;
++	done = false;
++	return fopencookie(&done, "r",
++			   (cookie_io_functions_t){ .read = cut_read });
++}
++
++FILE *__wrap_fopen(const char *path, const char *mode)
++{
++	FILE *fp = open_cut(path, mode);
++
++	return fp ? fp : __real_fopen(path, mode);
++}
++
++FILE *__wrap_fopen64(const char *path, const char *mode)
++{
++	FILE *fp = open_cut(path, mode);
++
++	return fp ? fp : __real_fopen64(path, mode);
++}
++
++char *__wrap_strdup(const char *str)
++{
++	static int copies = -1;
++
++	if (fault == FAULT_SEUSERS_OOM) {
++		if (!strncmp(str, "carol:", 6))
++			copies = 0;
++		else if (copies >= 0)
++			copies++;
++		if (copies == oom_at) {
++			copies = -1;
++			fault_hits++;
++			errno = ENOMEM;
++			return NULL;
++		}
++	}
++	return __real_strdup(str);
++}
++
++static void put_file(const char *path, const char *text)
++{
++	FILE *fp = fopen(path, "w");
++
++	assert(fp);
++	assert(fputs(text, fp) >= 0);
++	assert(fclose(fp) == 0);
++}
++
++/*
++ * Look up name with the given fault injected for group.  A NULL seuser
++ * means the lookup must fail with error and leave the results untouched.
++ */
++static void run_case(int api, const char *name, enum fault how,
++		     const char *group, const char *seuser, const char *level,
++		     int error, unsigned int lookups)
++{
++	char *sentinel = (char *)&cases;
++	char *r_seuser = sentinel, *r_level = sentinel;
++	struct rlimit limit, none;
++	int rc, saved_errno;
++
++	fault = how;
++	fault_group = group;
++	grnam_calls = fault_hits = 0;
++	require_seusers = how == FAULT_SEUSERS_REQUIRED;
++	if (require_seusers)
++		fault_hits++;
++	if (how == FAULT_SEUSERS_OPEN) {
++		assert(getrlimit(RLIMIT_NOFILE, &limit) == 0);
++		none = limit;
++		none.rlim_cur = 0;
++		assert(setrlimit(RLIMIT_NOFILE, &none) == 0);
++		fault_hits++;
++	} else if (how == FAULT_SEUSERS_PERM) {
++		assert(chmod(seusers, 0) == 0);
++		fault_hits++;
++	}
++	errno = ERANGE;
++	if (api == 0)
++		rc = getseuserbyname(name, &r_seuser, &r_level);
++	else
++		rc = getseuser(name, "login", &r_seuser, &r_level);
++	saved_errno = errno;
++	if (how == FAULT_SEUSERS_OPEN)
++		assert(setrlimit(RLIMIT_NOFILE, &limit) == 0);
++	else if (how == FAULT_SEUSERS_PERM)
++		assert(chmod(seusers, 0600) == 0);
++	errno = saved_errno;
++	assert(!fail_malloc && !fail_calloc);
++	assert(grnam_calls == lookups);
++	if (seuser) {
++		assert(rc == 0);
++		/* A lookup that succeeds does not clear errno. */
++		assert(how != FAULT_NONE || errno != 0);
++		assert(!strcmp(r_seuser, seuser));
++		if (level)
++			assert(r_level && !strcmp(r_level, level));
++		else
++			assert(!r_level);
++		free(r_seuser);
++		free(r_level);
++	} else {
++		assert(fault_hits);
++		assert(rc == -1);
++		assert(errno == error);
++		assert(r_seuser == sentinel && r_level == sentinel);
++	}
++	cases++;
++}
++
++int main(void)
++{
++	char root[] = "/tmp/selinux-seuser-group-XXXXXX";
++	/* libsemanage sorts seusers by name: groups, default, then users. */
++	const char *group_first = "%confined:group_u:s0\n"
++				  "__default__:default_u:s0-s0:c0.c1023\n"
++				  "carol:carol_u:s0:c1\n";
++
++	assert(mkdtemp(root));
++	assert(snprintf(seusers, sizeof(seusers), "%s/seusers", root) > 0);
++	assert(selinux_set_policy_root(root) == 0);
++
++	selinux_set_callback(SELINUX_CB_LOG, (union selinux_callback){
++						     .func_log = log_callback,
++					     });
++
++	for (int api = 0; api < 2; api++) {
++		put_file(seusers, group_first);
++
++		/* Working lookups: member, non-member, buffer retry. */
++		run_case(api, "alice", FAULT_NONE, NULL, "group_u", "s0", 0, 1);
++		run_case(api, "bob", FAULT_NONE, NULL, "default_u",
++			 "s0-s0:c0.c1023", 0, 1);
++		run_case(api, "alice", FAULT_GRNAM_RETRY, "confined", "group_u",
++			 "s0", 0, 2);
++
++		/* Membership unknown: fail, whoever is asked about. */
++		run_case(api, "alice", FAULT_GRNAM, "confined", NULL, NULL,
++			 EMFILE, 1);
++		run_case(api, "bob", FAULT_GRNAM, "confined", NULL, NULL,
++			 EMFILE, 1);
++		run_case(api, "alice", FAULT_GRNAM_RETRY_OOM, "confined", NULL,
++			 NULL, ENOMEM, 1);
++		run_case(api, "alice", FAULT_LIST_NO_COUNT, NULL, NULL, NULL,
++			 ENOMEM, 1);
++		run_case(api, "alice", FAULT_LIST_OOM, NULL, NULL, NULL, ENOMEM,
++			 1);
++		run_case(api, "alice", FAULT_LIST_GROWN, NULL, NULL, NULL,
++			 EAGAIN, 1);
++
++		/*
++		 * A listed member whose group list lacks the group, or cannot
++		 * be read, gets neither mapping: either may be the wrong one.
++		 * A member who is only in the group list (alice) is not a
++		 * conflict, but if the list lacks the group nothing shows it.
++		 */
++		run_case(api, "dave", FAULT_NONE, NULL, "group_u", "s0", 0, 1);
++		logged = 0;
++		run_case(api, "dave", FAULT_LIST_PARTIAL, NULL, NULL, NULL, EIO,
++			 1);
++		assert(logged == 1);
++		run_case(api, "dave", FAULT_LIST_NO_COUNT, NULL, NULL, NULL,
++			 ENOMEM, 1);
++		run_case(api, "alice", FAULT_LIST_PARTIAL, NULL, "default_u",
++			 "s0-s0:c0.c1023", 0, 1);
++
++		/* Primary group unknown: no group can be ruled out. */
++		run_case(api, "alice", FAULT_PWNAM_RETRY, NULL, "group_u", "s0",
++			 0, 1);
++		run_case(api, "alice", FAULT_PWNAM, NULL, NULL, NULL, EIO, 0);
++		run_case(api, "bob", FAULT_PWNAM, NULL, NULL, NULL, EIO, 0);
++		run_case(api, "bob", FAULT_PWNAM_RETRY_OOM, NULL, NULL, NULL,
++			 ENOMEM, 0);
++
++		/* An entry for the user itself needs no group. */
++		run_case(api, "carol", FAULT_GRNAM, "confined", "carol_u",
++			 "s0:c1", 0, 1);
++		run_case(api, "carol", FAULT_PWNAM, NULL, "carol_u", "s0:c1", 0,
++			 0);
++
++		put_file(seusers, "%confined:group_u:s0\n"
++				  "__default__:default_u:s0\n"
++				  "dave:dave_u:s0\n");
++		run_case(api, "dave", FAULT_LIST_PARTIAL, NULL, "dave_u", "s0",
++			 0, 1);
++
++		/* A group that does not exist is skipped, not an error. */
++		put_file(seusers, "%missing:missing_u:s0\n"
++				  "%confined:group_u:s0\n"
++				  "__default__:default_u:s0\n");
++		run_case(api, "alice", FAULT_NONE, NULL, "group_u", "s0", 0, 2);
++		run_case(api, "bob", FAULT_NONE, NULL, "default_u", "s0", 0, 2);
++
++		/* The first matching group wins; later ones are not read. */
++		put_file(seusers, "%staff:staff_u:s0\n"
++				  "%confined:group_u:s0\n"
++				  "__default__:default_u:s0\n");
++		run_case(api, "alice", FAULT_GRNAM, "confined", "staff_u", "s0",
++			 0, 1);
++		/* So does a user whose primary group it is. */
++		run_case(api, "alice", FAULT_LIST_NO_COUNT, NULL, "staff_u",
++			 "s0", 0, 1);
++		run_case(api, "bob", FAULT_GRNAM, "confined", NULL, NULL,
++			 EMFILE, 2);
++
++		/* A later group must not stand in for the unknown one. */
++		put_file(seusers, "%confined:group_u:s0\n"
++				  "%staff:staff_u:s0\n"
++				  "__default__:default_u:s0\n");
++		run_case(api, "alice", FAULT_NONE, NULL, "group_u", "s0", 0, 1);
++		run_case(api, "alice", FAULT_GRNAM, "confined", NULL, NULL,
++			 EMFILE, 1);
++
++		/* Nor the Linux user name when there is no default. */
++		put_file(seusers, "%confined:group_u:s0\n");
++		run_case(api, "bob", FAULT_NONE, NULL, "bob", NULL, 0, 1);
++		run_case(api, "bob", FAULT_GRNAM, "confined", NULL, NULL,
++			 EMFILE, 1);
++
++		/* Without group entries the primary group is not needed. */
++		put_file(seusers, "__default__:default_u:s0\n");
++		run_case(api, "alice", FAULT_PWNAM, NULL, "default_u", "s0", 0,
++			 0);
++
++		/*
++		 * If seusers cannot be read, neither the default nor the name
++		 * of the Linux user may stand in for an entry that was missed.
++		 */
++		put_file(seusers, "%confined:group_u:s0\n"
++				  "bob:bob_u:s0\n"
++				  "__default__:default_u:s0\n"
++				  "carol:carol_u:s0\n");
++		run_case(api, "carol", FAULT_SEUSERS_OPEN, NULL, NULL, NULL,
++			 EMFILE, 0);
++		/* Permissions do not stop root. */
++		if (geteuid() != 0)
++			run_case(api, "carol", FAULT_SEUSERS_PERM, NULL, NULL,
++				 NULL, EACCES, 0);
++		run_case(api, "carol", FAULT_NONE, NULL, "carol_u", "s0", 0, 1);
++		run_case(api, "carol", FAULT_SEUSERS_READ, NULL, NULL, NULL,
++			 EIO, 1);
++		/* Even if a group matched: an own entry would override it. */
++		run_case(api, "alice", FAULT_SEUSERS_READ, NULL, NULL, NULL,
++			 EIO, 1);
++		/* An entry for the user before the error is final. */
++		run_case(api, "bob", FAULT_SEUSERS_READ, NULL, "bob_u", "s0", 0,
++			 1);
++
++		/*
++		 * If the error is in the middle of a line, getline() returns
++		 * the part before it: an entry that might be cut short is not
++		 * used, even if it looks complete.
++		 */
++		static const char *const cuts[] = {
++			"__default__:default_u:s0\ncarol:car",
++			"__default__:default_u:s0\ncarol:carol_u",
++			"__default__:default_u:s0\ncarol:carol_u:s0",
++			"__default__:default_u:s0\ncarol:carol_u:s0:c1,c",
++		};
++		for (size_t i = 0; i < sizeof(cuts) / sizeof(cuts[0]); i++) {
++			cut = cuts[i];
++			run_case(api, "carol", FAULT_SEUSERS_CUT, NULL, NULL,
++				 NULL, EIO, 0);
++		}
++		/* Nor is the group of such a line looked up. */
++		cut = "__default__:default_u:s0\n%confined:group_u:s0";
++		run_case(api, "alice", FAULT_SEUSERS_CUT, NULL, NULL, NULL, EIO,
++			 0);
++		/* A complete line before the error is still final. */
++		cut = "carol:carol_u:s0\n__default__:def";
++		run_case(api, "carol", FAULT_SEUSERS_CUT, NULL, "carol_u", "s0",
++			 0, 0);
++
++		/* Running out of memory does not make the entry malformed. */
++		for (oom_at = 0; oom_at < 4; oom_at++)
++			run_case(api, "carol", FAULT_SEUSERS_OOM, NULL, NULL,
++				 NULL, ENOMEM, 1);
++
++		/* Without seusers the Linux user name is used. */
++		assert(unlink(seusers) == 0);
++		run_case(api, "alice", FAULT_NONE, NULL, "alice", NULL, 0, 0);
++		/* ... unless the configuration requires seusers. */
++		run_case(api, "alice", FAULT_SEUSERS_REQUIRED, NULL, NULL, NULL,
++			 ENOENT, 0);
++	}
++
++	assert(rmdir(root) == 0);
++	printf("PASS %u seuser group lookup cases\n", cases);
++	return 0;
++}
 -- 
 2.56.1
 
