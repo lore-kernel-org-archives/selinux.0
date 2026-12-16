@@ -1,85 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797437747;
-	b=HOFDwovv77nD3E19sMK0twvY+MojtwBaPFeIryy4zqd7FZhua5cdIiBFC3V84/1aurFY
-	 CcFfBErFvSxvdLoRyrkGNoNjuXLxb4vo+1xbPoJuQ3JQ37fEww1nmHbW7zrbJOTod/Xis
-	 k7aTamxYcahM09AhX8pR2jiRenfEU07ObDJQuRD3A0cgzBt1SRyijAT5hsV23SivyZ2F8
-	 B/rd3a68Kslwl3QI+tMpsFQAFx5i+Sq9vzTRXEN/bOe59iI1xoC4+Tcbm6h4S07JyzAl1
-	 dKe8i4P3Cbc/uh0EgqeELNUWLnwVJM3whAGLZqblw8nakU71gIbeJ0HN660S/Vuzsiw==
+	b=iugrHNkf0YvdxUEOaiwPEnRBollKmUlpqxfcsykk97JZ98Cc1XM0yHsja5eCTweH0KDJ
+	 D/1RQkqz3IAfMDyCx/oW50MDA0DCyo2d4LP+WtyjIucbptcdW7lddeFrgBjv8+HRl5uop
+	 d+ziDDJPzXItYhMZR7DdLRiq8IfFCWzsfIdiuLzN2/XXPyO+cyQ4NdpsKOE1Ez0lI3gsI
+	 evrbhUYN4R8CuDrrStVU981h+bT8NDGFMgQhET08DBYejYlBmh7DDu8rmTEiccQpIZhgC
+	 Plk2UVV/9S84l+Zml+4/rZjk/+LJuAdEAE63odQocAu5Vn9iVrIqqnR7HRPFH2EWkbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797437747;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ghTs0JIdljNPmfOtoMYd5PF8sEd3ki+6zlL5e+g928g=;
-	b=FMWpyZo7I9XIlDrGmTD9A1JBrlTBRQlbiYsk9EENuOeJfC9S8icy4K8XiYYwKtFSAlxK
-	 +ViblUoaXBXyz6mKRHWffmilFkrsj/f87ld4tRtxHv3wKCsRmWXGFn8C1dD+4UBuF2PNx
-	 OZG4RYjrLo6wnZHlmL9O82l3qieEXw1jekci1+M1MpS3i/XCjobkZqJDS/yb3eIWNpA+G
-	 aPLwFaiXD1fFiqc1A8B666LuKxLSpduArwEk/ssxK0wCdqYF18m+hfWP187o72btEYW2p
-	 HUBsh6c/x+VPDt9V2hIMqAzKD6iNMuG+LeTg4p4s/xXhiy5zdaXsAP4sRVQ1FNMw4YQ==
+	bh=jkRDvHmIcpago4OtHeC4RdPSnE9wDN4sLBN/2DDA+Lg=;
+	b=WDyMrXpV+ku3UCcDDoyUn9wVUzUpjHiXFhBIBbMPgTUUEuc5LLcB0HI9Hiwi5SZH/c7G
+	 ru0yNak5KfdOpfsAo1NgvLr6tmC0nSUE5mxaLZCvkmTKulPfmOz2bVt73yAKxASGdVCxj
+	 1uwseENB4VM8tySJ68+GUNSjacLEV+D9WKh52AjNaYT+hCTdM6GVpBBl+ftsedvIRjvi7
+	 23B/h/pKuP9QsQh1JcF1TNfnzixKAO4I+3wcqFW/MNW5qjej2+1lPa6i3QEc6hLRH52/j
+	 /1H/vqscTXcxKm1f1tg6Re15XzWD4WBD/2QrHpftmjYOYuE7IeTZsizFW92HsQJs8Gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KjClMbVB;
-	arc=none smtp.remote-ip=209.85.219.52
-Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UULVAUci;
+	arc=none smtp.remote-ip=209.85.160.175
+Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 785AE606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9111606A331
 	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 16:15:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 785AE606A327
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9111606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KjClMbVB
-Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-9213922de73so27231286d6.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UULVAUci
+Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-560479d5bbfso3508281cf.2
         for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 08:15:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797437745; x=1798042545; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797437746; x=1798042546; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ghTs0JIdljNPmfOtoMYd5PF8sEd3ki+6zlL5e+g928g=;
-        b=KjClMbVBGMdixCytgKSocJ6buUoqAzfw+YkUHwFX+Fy0eIaMRYVhLb4L7rWSmTLzHG
-         TS8hDatzJM5iZ7sRMcASA7ZnbiQK6JZjGZoAw0t6wQVwoxgXlFujwfOKpala8+bQjYh4
-         w+NPvlz28epb4tO8GUNU4nbKNowxrGGLLlzCuePvuok/gymEGMc7yVGnJAK8/FmKzJ60
-         uOZDpMrGCSBQn21kWFBN1vqG9k6+4jdEzfqz313Xp5S/gs3TVQYGGihcV/BLHcHNUyWo
-         z0frra6+B+XarGHeEWD18rh4BbhQbaLpUBJHIY4q7/VED6fAG/eNpUed5GE1fwOHIxl4
-         SJLA==
+        bh=jkRDvHmIcpago4OtHeC4RdPSnE9wDN4sLBN/2DDA+Lg=;
+        b=UULVAUciGrhrO/UcsoOoFUpVeQpPR3B4dUJDPm+STUDDyJ8DHFw2N7JR5jVaXtSM2b
+         j6NsDc+lUEDJ4crUaljXQ7tbbc+AKMEYUxjv1LJYAggTqjVUyGbCAkoWZIcU808R4fVy
+         9eAZtPvavzrfyLO4LjWSGcb1F/LZfM9eeOiUULAZeTW5UoLHXHOhcHVBwOKeiB3cPFyv
+         Se9ATGuE5MBXYxrq7BzYujQXLD3QIUSL2DFYShoN5FbwedvtFBFLz2bTpHF8aOoIrNXx
+         CugrztkD384pIWLMN+yS/eKMQCbPq8MUDzWtlnDZMwdLzd0kPS11sUDWX7DfewpV9NMP
+         929w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797437745; x=1798042545;
+        d=1e100.net; s=20260707; t=1797437746; x=1798042546;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ghTs0JIdljNPmfOtoMYd5PF8sEd3ki+6zlL5e+g928g=;
-        b=ciSZoWVRl1bqshqqIJRPUy1R9MDQCb+uxZB1Enl3XRkCAoEOsS4OnrGdkdJdndATFn
-         OpRSJYREjRQIrdY56rz1S0Oj/b5jPk0jt5kL8dFzXp7X4Ye61INDw/aBipa/JDKaRl/B
-         8/CEOhif8n/3V/HAPyPxQTKcuAJRu4TT6eY0TnhI8W3XiNLdqDHod+Rgsbztda4rk5KJ
-         9EEitSXeqwiNDy1HrhdN4V9OT6qmE/yGpNmSjTQ+g8Qd7HRiPu2UzkOzNLk9bBhi603q
-         frj0CyEt1bHAsbshgXabfA11ZjbCHhJ7RTEjXQDtXft4p7iRhqK5M9Eid1Yr5lWSl+XN
-         Dv1g==
-X-Gm-Message-State: AB4q+uEpS3Lx1TpQGeFvSPztgRO/OlwLPGGtEP9Du7hBnYA2VhQw3kZm
-	azu758Wt9oOh+CrH6N2M5n/0coW8bYZ2gFxTOIZgX8lo1xePV5MW4If4xTiPaHtr
-X-Gm-Gg: AZFdTZcgcC8J5VS/QvO/DY4OwMmyIB0kDGQ+M+5edbaJGOwrqiM5hVrs7CdibQPM1wr
-	SGxY3P3oCHaIaakhuTZODn0luPA+LIfEh4jocpjmtWAnWnPszu+6gjhhqX4nyOj91rA8bnqs3sT
-	jvWVb+gPpVUd4QLBgheZ3y6S0UGHzN3rtRJksYKE4JYW5FIdKSoQT8kNI3j/ve1Ni8JJWRpWqqt
-	XJQJCoKU3m93v3hI7OcC02eLZSi2/DYe/GnFyUCFXd/nfjb6NT19Qp5FUjsCQar83cA+byQaNES
-	H9120xsk/+gN3YcuYLtKvNDjyye1BL4qoQ6UdFgqoPTBj3LNwY1UNgrd9A2GhnQPwo1sTJdGw2K
-	xSK4FcN3O/8BWJyPUM2cTo/tjQNfaYqC79sch7zsLB7JnysLtjHtSv/qxzrW0sLBdjSC0I2l3qm
-	GFvMvaOBy7SHDh0G0aURu7rxIgiM5y7ywLx5SMiqMcIErmqug+ZXxJIikO7h4Sb8+V3isXyT6L+
-	QprUC6VGKVT4fWI53p9ZIqz7iQilV+BM9qcqhdWCx/bS3RCZpNCwTvfU3BOTWzx+3KpxIa/XV8x
-	DkEqEkB94gpxuDlHszAqrijdMPR8ip0H51xBzxMLkIjD2mPK7mLCgxrkd6mE8Ddlpf0iKSRl//T
-	qPkkQVhKyJvXrlPE6zXbXcWO6z8c/+50QXV6jimWuT1zj7AmzeFyfEBvRUaEWlliiQxkcimkGmS
-	g8416HmYiVyR812d/ZN4pAYbO6dxmau+O9VN5q+xHGAO0uVcmi0cU35WtrhZzeJkg9Ec0M15ByE
-	HAnXiCcYYTvUQ4U5Q==
-X-Received: by 2002:ad4:5d64:0:b0:921:ecab:3d67 with SMTP id 6a1803df08f44-924358cbd4fmr56992386d6.53.1797437745157;
+        bh=jkRDvHmIcpago4OtHeC4RdPSnE9wDN4sLBN/2DDA+Lg=;
+        b=xCRxaXdOaFWC3ctcD5RZvvIL6qt8moCGtRqRxonopgxNKILOWHrtWrGMk/BJw4MKgK
+         LIrmli9ORqUDUrxpwPqGAKLhVXr2xwbV/9bmjjpNNCmo4KerX/XIseQywT6Z4tkTqBFS
+         XGOJxqQEdUHrmpEwYZ/KslMDYl1ibLtNlkCPv/jint5IxbwXe+nbCgdeULHJxt4AxhmH
+         iNCREhOXOIN507/4T9PqY8Ke69W2GZHdjxVkyBzi89ua9u+ApQiZpSjvqsdjR5qzEhRA
+         JTTa+7SgS5UZXgF8IsrLrmyL40Hbk9AB6nwgPkNGr+Af+DqawztAotEcpFyp36Tw3ruy
+         oZnA==
+X-Gm-Message-State: AB4q+uHuXu8NaKYSwztHPw8XD/Nb2UI93Ucqr6/ZAOgTdqCUPzvKR3al
+	2VcrZD75JthLt7qANUFVH6Xyyc670GbuNRapJiKgwOU1nL3jp+miFW0iRVCZUJDX
+X-Gm-Gg: AZFdTZf0bzCc6ZZsMAGyxnz0h9OgdB4VjgWySgYxfnpNr6WCCv/cvYzHtsbLpD8fZsI
+	/dzBpRxGVeqIt3eyYi/0kZn1VoPyj+ft3hESDCmx9aAEnDQRRW+DO174sxVdBBZahKWv9VcHS/l
+	EBWqMBKA61hIsyHN1f3CHSE0IpoXbP6A0i4Bx3EZdRydsUAttVXbwXY9nbjMSSnMvH+WkelqHyN
+	EPOq/AMxvcC6E0GNu25vW7c/8om2f84DMn1arNpChyckJkGs2gk8na5wH8ytYar+n7tEiiWkGDe
+	EQf61uCkjaPqaMDeHr6+osBFtwQyIJDNv4cZjIXhCL7NBJU4SY39sZIXICvsi8dmLqdsNoy84kt
+	mkcRsKHHCoyf0a2m/rrRJkjD8OHbeFU6d1JURBfLXh+U+6ghG3vFw+mobd/jZe5cvWn6YYYM6M8
+	6/tpu223QjCGQeBe10kpBFQaUFZPfWIZ6jrDWYp5fw7hYF2KGdmxhIGbsDhG1nQCXZD4gldTSZT
+	SpJJLKsh2lWA0Ina6g6O4VGgylqeSnUB9KGIKJircCiTfHn1gnbwski4U+5s6Js+zVrtmQb59Qg
+	PXoP5YMHLOeqsyO+6qN1VlJuZcx3wpvX+SZxVaqr2YyRW0+vV4tfvMjHFe/EWy9naUv4jrBq9wk
+	7i9VsQn4uw1RHVnAZnR7gT+68zpkUnlrI+YJQi3V+W1hhLwF7GHpmglQciaV/+sraf1bjgy2Mi4
+	sMQ2Jo1389LV7g8KTjXKRhujvm8K6GgPPlQzXJ3iOralmuOeoVX/8PjPnWGR7yEfebt0WK
+X-Received: by 2002:ac8:5f4b:0:b0:55e:af3a:ff59 with SMTP id d75a77b69052e-5603fdf0da4mr44516231cf.39.1797437745681;
         Wed, 16 Dec 2026 08:15:45 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924358474acsm21417566d6.35.2026.12.16.08.15.44
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924358474acsm21417566d6.35.2026.12.16.08.15.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 08:15:44 -0800 (PST)
+        Wed, 16 Dec 2026 08:15:45 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -88,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH v4 28/34] libsepol: convert all requirements of optional blocks to CIL
-Date: Wed, 16 Dec 2026 11:15:03 -0500
-Message-ID: <20261216161510.920406-28-stephen.smalley.work@gmail.com>
+Subject: [PATCH v4 29/34] libsepol: test what converted type sets without positive types allow
+Date: Wed, 16 Dec 2026 11:15:04 -0500
+Message-ID: <20261216161510.920406-29-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216161510.920406-1-stephen.smalley.work@gmail.com>
 References: <20261216161510.920406-1-stephen.smalley.work@gmail.com>
@@ -105,370 +104,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A block of a policy module is only enabled if all the symbols that it
-requires exist. CIL has no require statement and disables an optional
-block only if a name used in it fails to resolve. module_to_cil
-therefore adds the required types, roles and users of a block to the
-cil_gen_require attributes as a way to use them, but it drops the
-required booleans, tunables, classes, permissions, sensitivities and
-categories. An optional block that requires one of those without using
-it stays enabled when the requirement is not met. With a base policy
-that has neither a boolean debug_mode nor a class dbus,
+Commit a475eacfe1e6 ("libsepol: align module_to_cil type/role set
+handling with expand.c") stopped cil_print_attr_strs() from writing a
+type set with only excluded types as (not (N)), which CIL evaluates as
+every type except N. Its tests check the CIL text that is written.
 
-    optional {
-        require { bool debug_mode; }
-        allow app_t secret_t:file read;
-    }
-    optional {
-        require { class dbus send_msg; }
-        allow app_t secret_t:file write;
-    }
+Add tests that compile the converted policy and check what it allows:
+{ -x } grants nothing, { self -x } grants self only, and
+{ attr -x } grants the difference. A further test checks that a
+neverallow on the complemented set ~{ -x }, which is every type, still
+catches a violation after the conversion; it used to become
+(not (not (x))), x only.
 
-is converted to
-
-    (optional extra_optional_2
-        (allow app_t secret_t (file (read)))
-    )
-    (optional extra_optional_3
-        (allow app_t secret_t (file (write)))
-    )
-
-and both rules end up in the kernel policy after "semodule -i". The
-linker disables the block that requires the boolean; for a missing class
-or permission, link.c means to turn the block off, but semodule_expand
-or semodule_link fail instead.
-
-Use these symbols in the optional blocks that require them as well:
-
-    (optional extra_optional_2
-        (booleanif debug_mode (true (call extra_cil_gen_require)))
-        (allow app_t secret_t (file (read)))
-    )
-    (optional extra_optional_3
-        (classpermission extra_cil_gen_require_3_dbus)
-        (classpermissionset extra_cil_gen_require_3_dbus (dbus (send_msg)))
-        (allow app_t secret_t (file (write)))
-    )
-    (macro extra_cil_gen_require ())
-
-A boolean or tunable is tested by a conditional that only calls an
-empty macro, since a conditional can hold little else and may not be
-empty. The macro is declared once in a module that needs it, as macros
-are not allowed in optional blocks. Nothing is added for a boolean that
-a conditional of the block tests already, which keeps an extra, empty
-conditional out of the kernel policy in the common case. Required
-permissions are added to a classpermission, and a sensitivity or a
-category to a named level or categoryset; none of these reach the
-kernel policy.
-
-The requirements of the global scope are still not converted for these
-symbols. policy_module() of refpolicy requires every class, permission,
-sensitivity and category known when a module is built, so doing that
-would add more than a thousand statements to each module and would
-reject modules built with newer policy headers than the base policy
-that they are installed in. The permissions of a block include those
-required in the global scope, so leave those out of the classpermission
-for the same reason.
-
-Add a regression test that converts a base and a module with optional
-blocks that do not use their requirements, compiles both as CIL and
-checks which blocks are enabled, with the requirements met and not met.
-
-Reference: ANT-2026-WNY6624K
-Fixes: 3904db5ac99c ("policycoreutils: pp: mimic require block support in CIL")
+Reference: ANT-2026-3ZF2SDOC
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsepol/src/module_to_cil.c                  | 145 ++++++++++++++++--
- .../test-module-to-cil/base-metreq.conf       |  30 ++++
- .../test-module-to-cil/base-notmetreq.conf    |  23 +++
- .../test-module-to-cil/modreq-unused-opt.conf |  60 ++++++++
- .../test-module-to-cil/modreq-used-opt.conf   |  24 +++
- libsepol/tests/test-module-to-cil.c           | 112 ++++++++++++++
- 6 files changed, 381 insertions(+), 13 deletions(-)
- create mode 100644 libsepol/tests/policies/test-module-to-cil/base-metreq.conf
- create mode 100644 libsepol/tests/policies/test-module-to-cil/base-notmetreq.conf
- create mode 100644 libsepol/tests/policies/test-module-to-cil/modreq-unused-opt.conf
- create mode 100644 libsepol/tests/policies/test-module-to-cil/modreq-used-opt.conf
+ .../typeset-negset-comp.conf                  |  34 ++++
+ .../test-module-to-cil/typeset-negset.conf    |  50 ++++++
+ libsepol/tests/test-module-to-cil.c           | 152 ++++++++++++++++++
+ 3 files changed, 236 insertions(+)
+ create mode 100644 libsepol/tests/policies/test-module-to-cil/typeset-negset-comp.conf
+ create mode 100644 libsepol/tests/policies/test-module-to-cil/typeset-negset.conf
 
-diff --git a/libsepol/src/module_to_cil.c b/libsepol/src/module_to_cil.c
-index 8735951df207..ef50f3fef830 100644
---- a/libsepol/src/module_to_cil.c
-+++ b/libsepol/src/module_to_cil.c
-@@ -58,6 +58,7 @@
- #endif
- 
- static FILE *out_file;
-+static int gen_require_macro_used;
- 
- #define STACK_SIZE 16
- #define DEFAULT_LEVEL "systemlow"
-@@ -2294,17 +2295,72 @@ exit:
- }
- 
- static int class_to_cil(int indent, struct policydb *pdb,
--			struct avrule_block *UNUSED(block),
--			struct stack *UNUSED(decl_stack), char *key,
--			void *datum, int scope)
-+			struct avrule_block *block, struct stack *decl_stack,
-+			char *key, void *datum, int scope)
- {
- 	int rc = -1;
- 	struct class_datum *class = datum;
- 	const char *dflt;
- 	struct class_perm_array arr;
- 	uint32_t i;
-+	struct avrule_decl *decl = stack_peek(decl_stack);
-+	struct avrule_decl *global = pdb->global->branch_list;
-+	uint32_t idx = class->s.value - 1;
-+	struct ebitmap *map;
-+	struct ebitmap_node *node;
-+	uint32_t av = 0;
-+	char *perms;
- 
- 	if (scope == SCOPE_REQ) {
-+		// if a class or permission is in the REQ scope, then it could
-+		// cause an optional block to fail, even if it is never used.
-+		// However in CIL, symbols must be used in order to cause an
-+		// optional block to fail. So for classes in the REQ scope of an
-+		// optional block, add the required permissions to a
-+		// classpermission as a way to 'use' them in the optional
-+		// without affecting the resulting policy.
-+		if (!(block->flags & AVRULE_OPTIONAL) ||
-+		    idx >= decl->required.class_perms_len) {
-+			return 0;
-+		}
-+
-+		map = &decl->required.class_perms_map[idx];
-+		ebitmap_for_each_positive_bit(map, node, i) {
-+			av |= UINT32_C(1) << i;
-+		}
-+
-+		// Permissions required in the global scope are also in the
-+		// ebitmap of all avrule decls. The requirements of the global
-+		// scope are not checked, so leave those out here as well.
-+		if (global != NULL && idx < global->required.class_perms_len) {
-+			map = &global->required.class_perms_map[idx];
-+			ebitmap_for_each_positive_bit(map, node, i) {
-+				av &= ~(UINT32_C(1) << i);
-+			}
-+		}
-+
-+		if (av == 0) {
-+			return 0;
-+		}
-+
-+		perms = sepol_av_to_string(pdb, class->s.value, av);
-+		if (perms == NULL) {
-+			ERR(NULL, "Failed to generate permission string");
-+			return -1;
-+		}
-+		if (*perms == '\0') {
-+			ERR(NULL, "No permissions in permission string");
-+			free(perms);
-+			return -1;
-+		}
-+		cil_println(indent,
-+			    "(classpermission %s_" GEN_REQUIRE_ATTR "_%i_%s)",
-+			    pdb->name, decl->decl_id, key);
-+		cil_println(indent,
-+			    "(classpermissionset %s_" GEN_REQUIRE_ATTR
-+			    "_%i_%s (%s (%s)))",
-+			    pdb->name, decl->decl_id, key, key, perms + 1);
-+		free(perms);
- 		return 0;
- 	}
- 
-@@ -2714,12 +2770,14 @@ static int user_to_cil(int indent, struct policydb *pdb,
- 	return 0;
- }
- 
--static int boolean_to_cil(int indent, struct policydb *UNUSED(pdb),
--			  struct avrule_block *UNUSED(block),
--			  struct stack *UNUSED(decl_stack), char *key,
--			  void *datum, int scope)
-+static int boolean_to_cil(int indent, struct policydb *pdb,
-+			  struct avrule_block *block, struct stack *decl_stack,
-+			  char *key, void *datum, int scope)
- {
- 	struct cond_bool_datum *boolean = datum;
-+	struct avrule_decl *decl = stack_peek(decl_stack);
-+	struct cond_node *cond;
-+	struct cond_expr *expr;
- 	const char *type;
- 
- 	if (scope == SCOPE_DECL) {
-@@ -2731,17 +2789,50 @@ static int boolean_to_cil(int indent, struct policydb *UNUSED(pdb),
- 
- 		cil_println(indent, "(%s %s %s)", type, key,
- 			    boolean->state ? "true" : "false");
-+	} else if (block->flags & AVRULE_OPTIONAL) {
-+		// if a boolean/tunable is in the REQ scope, then it could cause
-+		// an optional block to fail, even if it is never used. However
-+		// in CIL, symbols must be used in order to cause an optional
-+		// block to fail. So for symbols in the REQ scope of an optional
-+		// block that are not used by one of its conditionals, test them
-+		// in a conditional that only calls an empty macro as a way to
-+		// 'use' them in the optional without adding rules to the
-+		// resulting policy.
-+		for (cond = decl->cond_list; cond != NULL; cond = cond->next) {
-+			if (!cond->avtrue_list && !cond->avfalse_list) {
-+				continue;
-+			}
-+
-+			for (expr = cond->expr; expr != NULL;
-+			     expr = expr->next) {
-+				if (expr->expr_type == COND_BOOL &&
-+				    expr->boolean == boolean->s.value) {
-+					return 0;
-+				}
-+			}
-+		}
-+
-+		if (boolean->flags & COND_BOOL_FLAGS_TUNABLE) {
-+			type = "tunableif";
-+		} else {
-+			type = "booleanif";
-+		}
-+
-+		cil_println(indent,
-+			    "(%s %s (true (call %s_" GEN_REQUIRE_ATTR ")))",
-+			    type, key, pdb->name);
-+		gen_require_macro_used = 1;
- 	}
- 
- 	return 0;
- }
- 
- static int sens_to_cil(int indent, struct policydb *pdb,
--		       struct avrule_block *UNUSED(block),
--		       struct stack *UNUSED(decl_stack), char *key, void *datum,
--		       int scope)
-+		       struct avrule_block *block, struct stack *decl_stack,
-+		       char *key, void *datum, int scope)
- {
- 	level_datum_t *level = datum;
-+	struct avrule_decl *decl = stack_peek(decl_stack);
- 
- 	if (!pdb->mls)
- 		return 0;
-@@ -2755,6 +2846,16 @@ static int sens_to_cil(int indent, struct policydb *pdb,
- 				indent, "(sensitivityaliasactual %s %s)", key,
- 				pdb->p_sens_val_to_name[level->level->sens - 1]);
- 		}
-+	} else if (block->flags & AVRULE_OPTIONAL) {
-+		// if a sensitivity is in the REQ scope, then it could cause an
-+		// optional block to fail, even if it is never used. However in
-+		// CIL, symbols must be used in order to cause an optional block
-+		// to fail. So for symbols in the REQ scope of an optional
-+		// block, add them to a level as a way to 'use' them in the
-+		// optional without affecting the resulting policy.
-+		cil_println(indent,
-+			    "(level %s_" GEN_REQUIRE_ATTR "_%i_%s (%s))",
-+			    pdb->name, decl->decl_id, key, key);
- 	}
- 
- 	if (!ebitmap_is_empty(&level->level->cat)) {
-@@ -2793,16 +2894,28 @@ static int sens_order_to_cil(int indent, struct policydb *pdb,
- }
- 
- static int cat_to_cil(int indent, struct policydb *pdb,
--		      struct avrule_block *UNUSED(block),
--		      struct stack *UNUSED(decl_stack), char *key, void *datum,
--		      int scope)
-+		      struct avrule_block *block, struct stack *decl_stack,
-+		      char *key, void *datum, int scope)
- {
- 	struct cat_datum *cat = datum;
-+	struct avrule_decl *decl = stack_peek(decl_stack);
- 
- 	if (!pdb->mls)
- 		return 0;
- 
- 	if (scope == SCOPE_REQ) {
-+		// if a category is in the REQ scope, then it could cause an
-+		// optional block to fail, even if it is never used. However in
-+		// CIL, symbols must be used in order to cause an optional block
-+		// to fail. So for symbols in the REQ scope of an optional
-+		// block, add them to a categoryset as a way to 'use' them in
-+		// the optional without affecting the resulting policy.
-+		if (block->flags & AVRULE_OPTIONAL) {
-+			cil_println(indent,
-+				    "(categoryset %s_" GEN_REQUIRE_ATTR
-+				    "_%i_%s (%s))",
-+				    pdb->name, decl->decl_id, key, key);
-+		}
- 		return 0;
- 	}
- 
-@@ -4499,6 +4612,7 @@ int sepol_module_policydb_to_cil(FILE *fp, struct policydb *pdb, int linked)
- 	int rc = -1;
- 
- 	out_file = fp;
-+	gen_require_macro_used = 0;
- 
- 	if (pdb == NULL) {
- 		rc = 0;
-@@ -4590,6 +4704,11 @@ int sepol_module_policydb_to_cil(FILE *fp, struct policydb *pdb, int linked)
- 		goto exit;
- 	}
- 
-+	if (gen_require_macro_used) {
-+		// empty macro called to mimic gen_require of booleans in CIL
-+		cil_println(0, "(macro %s_" GEN_REQUIRE_ATTR " ())", pdb->name);
-+	}
-+
- 	rc = 0;
- 
- exit:
-diff --git a/libsepol/tests/policies/test-module-to-cil/base-metreq.conf b/libsepol/tests/policies/test-module-to-cil/base-metreq.conf
+diff --git a/libsepol/tests/policies/test-module-to-cil/typeset-negset-comp.conf b/libsepol/tests/policies/test-module-to-cil/typeset-negset-comp.conf
 new file mode 100644
-index 000000000000..29fdf47fbda8
+index 000000000000..0d47de17b11b
 --- /dev/null
-+++ b/libsepol/tests/policies/test-module-to-cil/base-metreq.conf
-@@ -0,0 +1,30 @@
++++ b/libsepol/tests/policies/test-module-to-cil/typeset-negset-comp.conf
+@@ -0,0 +1,34 @@
++class process
 +class file
-+class msg
-+class sem
 +
 +sid kernel
 +
++class process { transition }
 +class file { read write }
-+class msg { send receive }
-+class sem { create destroy }
-+
-+ifdef(`enable_mls',`
-+sensitivity s0;
-+sensitivity s1;
-+dominance { s0 s1 }
-+category c0;
-+category c1;
-+level s0:c0.c1;
-+level s1:c0.c1;
-+
-+mlsconstrain file { write } ( h1 dom h2 );
-+')
-+
-+type sys_isid;
-+allow sys_isid self : file read;
-+role sys_role;
-+role sys_role types sys_isid;
-+bool bool_req false;
-+tunable tunable_req false;
-+gen_user(sys_user,, sys_role, s0, s0 - s1:c0.c1)
-+sid kernel gen_context(sys_user:sys_role:sys_isid, s0)
-diff --git a/libsepol/tests/policies/test-module-to-cil/base-notmetreq.conf b/libsepol/tests/policies/test-module-to-cil/base-notmetreq.conf
-new file mode 100644
-index 000000000000..ff6f93a247a4
---- /dev/null
-+++ b/libsepol/tests/policies/test-module-to-cil/base-notmetreq.conf
-@@ -0,0 +1,23 @@
-+class file
-+class msg
-+
-+sid kernel
-+
-+class file { read write }
-+class msg { send }
 +
 +ifdef(`enable_mls',`
 +sensitivity s0;
@@ -480,238 +150,249 @@ index 000000000000..ff6f93a247a4
 +')
 +
 +type sys_isid;
-+allow sys_isid self : file read;
++type other_t;
++
++type test1_src_t;
++type test1_neg_t;
++
++allow sys_isid self : process transition;
++
++## Test 1 (complement of only excluded types: the complement of the empty
++## set is every type, so the rule below violates the neverallow)
++neverallow test1_src_t ~{ -test1_neg_t } : file write;
++allow test1_src_t other_t : file write;
++
 +role sys_role;
-+role sys_role types sys_isid;
++role sys_role types { sys_isid other_t test1_src_t test1_neg_t };
 +gen_user(sys_user,, sys_role, s0, s0 - s0:c0)
 +sid kernel gen_context(sys_user:sys_role:sys_isid, s0)
-diff --git a/libsepol/tests/policies/test-module-to-cil/modreq-unused-opt.conf b/libsepol/tests/policies/test-module-to-cil/modreq-unused-opt.conf
+diff --git a/libsepol/tests/policies/test-module-to-cil/typeset-negset.conf b/libsepol/tests/policies/test-module-to-cil/typeset-negset.conf
 new file mode 100644
-index 000000000000..fccf60d3fd02
+index 000000000000..d2f3951d658e
 --- /dev/null
-+++ b/libsepol/tests/policies/test-module-to-cil/modreq-unused-opt.conf
-@@ -0,0 +1,60 @@
-+module modreq_unused_opt 1.0;
++++ b/libsepol/tests/policies/test-module-to-cil/typeset-negset.conf
+@@ -0,0 +1,50 @@
++class process
++class file
 +
-+require {
-+	class file { read write };
-+}
++sid kernel
 +
-+type mod_global_t;
-+
-+# Each optional block requires something that it does not use and
-+# declares a type that shows whether the block is enabled.
-+
-+optional {
-+	require {
-+		bool bool_req;
-+	}
-+
-+	type mod_opt_bool_t;
-+}
-+
-+optional {
-+	require {
-+		tunable tunable_req;
-+	}
-+
-+	type mod_opt_tunable_t;
-+}
-+
-+optional {
-+	require {
-+		class sem { create destroy };
-+	}
-+
-+	type mod_opt_obj_t;
-+}
-+
-+optional {
-+	require {
-+		class msg { send receive };
-+	}
-+
-+	type mod_opt_perm_t;
-+}
++class process { transition }
++class file { read write }
 +
 +ifdef(`enable_mls',`
-+optional {
-+	require {
-+		sensitivity s1;
-+	}
++sensitivity s0;
++dominance { s0 }
++category c0;
++level s0:c0;
 +
-+	type mod_opt_sens_t;
-+}
-+
-+optional {
-+	require {
-+		category c1;
-+	}
-+
-+	type mod_opt_cat_t;
-+}
++mlsconstrain file { write } ( h1 dom h2 );
 +')
-diff --git a/libsepol/tests/policies/test-module-to-cil/modreq-used-opt.conf b/libsepol/tests/policies/test-module-to-cil/modreq-used-opt.conf
-new file mode 100644
-index 000000000000..ee5a30b48a45
---- /dev/null
-+++ b/libsepol/tests/policies/test-module-to-cil/modreq-used-opt.conf
-@@ -0,0 +1,24 @@
-+module modreq_used_opt 1.0;
 +
-+require {
-+	class file { read write };
-+	bool bool_global_req;
-+}
++attribute test3_a;
 +
-+type mod_global_t;
++type sys_isid;
++type other_t;
 +
-+# The optional block uses the boolean that it requires and requires
-+# no more permissions than the global scope does.
++type test1_src_t;
++type test1_neg_t;
 +
-+optional {
-+	require {
-+		class file { read };
-+		bool bool_req;
-+	}
++type test2_src_t;
++type test2_neg_t;
 +
-+	type mod_opt_t;
++type test3_src_t;
++type test3_pos_t, test3_a;
++type test3_neg_t, test3_a;
 +
-+	if (bool_req) {
-+		allow mod_global_t mod_opt_t : file { read };
-+	}
-+}
++allow sys_isid self : process transition;
++
++## Test 1 (only excluded types: nothing to exclude from, the set is empty)
++allow test1_src_t { -test1_neg_t } : file write;
++
++## Test 2 (self and only excluded types: self only)
++allow test2_src_t { self -test2_neg_t } : file write;
++
++## Test 3 (types and excluded types: the difference)
++allow test3_src_t { test3_a -test3_neg_t } : file write;
++
++role sys_role;
++role sys_role types { sys_isid other_t };
++role sys_role types { test1_src_t test1_neg_t };
++role sys_role types { test2_src_t test2_neg_t };
++role sys_role types { test3_src_t test3_pos_t test3_neg_t };
++gen_user(sys_user,, sys_role, s0, s0 - s0:c0)
++sid kernel gen_context(sys_user:sys_role:sys_isid, s0)
 diff --git a/libsepol/tests/test-module-to-cil.c b/libsepol/tests/test-module-to-cil.c
-index 1d7670582f7e..6dcca373f8dd 100644
+index 6dcca373f8dd..709cd1918f7f 100644
 --- a/libsepol/tests/test-module-to-cil.c
 +++ b/libsepol/tests/test-module-to-cil.c
-@@ -4,6 +4,7 @@
+@@ -3,6 +3,7 @@
+ #include "helpers.h"
  
  #include <sepol/cil/cil.h>
++#include <sepol/errcodes.h>
  #include <sepol/module_to_cil.h>
-+#include <sepol/policydb.h>
+ #include <sepol/policydb.h>
  #include <sepol/policydb/expand.h>
- #include <sepol/policydb/link.h>
- 
-@@ -246,6 +247,107 @@ static void test_module_to_cil_star_with_negset(void)
- 	policydb_destroy(&basemod);
+@@ -348,6 +349,147 @@ static void test_module_to_cil_used_requires(void)
+ 	free(mod_cil);
  }
  
-+static char *policy_to_cil(int policy_type, const char *policy, size_t *len)
++/* Convert a source policy to CIL the way hll/pp converts a policy module. */
++static void source_policy_to_cil(const char *policy_name, char **buf,
++				 size_t *len)
 +{
-+	policydb_t p;
-+	char *buf = NULL;
++	policydb_t basemod;
 +	FILE *out;
 +
-+	if (test_load_policy(&p, policy_type, mls, "test-module-to-cil",
-+			     policy))
++	if (load_policy_quiet(&basemod, policy_name))
 +		CU_FAIL_FATAL("Failed to load policy");
 +
-+	/* the conversion names a base module itself */
-+	if (policy_type == POLICY_BASE) {
-+		free(p.name);
-+		p.name = NULL;
-+	}
++	/* a base module has no name, the converter gives it one */
++	free(basemod.name);
++	basemod.name = NULL;
 +
-+	out = open_memstream(&buf, len);
++	out = open_memstream(buf, len);
 +	CU_ASSERT_PTR_NOT_NULL_FATAL(out);
-+	CU_ASSERT(sepol_module_policydb_to_cil(out, &p, 0) == 0);
++	CU_ASSERT(sepol_module_policydb_to_cil(out, &basemod, 0) == 0);
 +	CU_ASSERT_FATAL(fclose(out) == 0);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(buf);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(*buf);
 +
-+	policydb_destroy(&p);
-+
-+	return buf;
++	policydb_destroy(&basemod);
 +}
 +
-+static int type_exists(sepol_policydb_t *pdb, const char *name)
++/* Compile CIL to a kernel policy; *pdb is only set on success. */
++static int cil_to_policy(const char *buf, size_t len, int disable_neverallow,
++			 sepol_policydb_t **pdb)
 +{
-+	return hashtab_search(pdb->p.p_types.table, name) != NULL;
-+}
-+
-+/*
-+ * Convert a base and a module whose optional blocks each require a symbol
-+ * without using it, compile both as CIL and check that exactly the blocks
-+ * with a requirement that the base meets are enabled.
-+ */
-+static void do_optional_requires(const char *base, int req_met)
-+{
-+	sepol_policydb_t *pdb = NULL;
 +	cil_db_t *db = NULL;
-+	char *base_cil, *mod_cil;
-+	size_t base_len, mod_len;
 +	int rc;
 +
-+	base_cil = policy_to_cil(POLICY_BASE, base, &base_len);
-+	mod_cil = policy_to_cil(POLICY_MOD, "modreq-unused-opt.conf", &mod_len);
-+
-+	/* CIL logs why it disables an optional block; that is expected here. */
-+	quiet_cil_logs = 1;
-+	cil_set_log_handler(test_cil_log_handler);
-+
 +	cil_db_init(&db);
-+	cil_set_mls(db, mls);
-+	rc = cil_add_file(db, "base", base_cil, base_len);
-+	CU_ASSERT_FATAL(rc == SEPOL_OK);
-+	rc = cil_add_file(db, "module", mod_cil, mod_len);
-+	CU_ASSERT_FATAL(rc == SEPOL_OK);
-+	CU_ASSERT_FATAL(cil_compile(db) == SEPOL_OK);
-+	CU_ASSERT_FATAL(cil_build_policydb(db, &pdb) == SEPOL_OK);
++	cil_set_disable_neverallow(db, disable_neverallow);
 +
-+	CU_ASSERT(type_exists(pdb, "mod_global_t"));
-+	CU_ASSERT(type_exists(pdb, "mod_opt_bool_t") == req_met);
-+	CU_ASSERT(type_exists(pdb, "mod_opt_tunable_t") == req_met);
-+	CU_ASSERT(type_exists(pdb, "mod_opt_obj_t") == req_met);
-+	CU_ASSERT(type_exists(pdb, "mod_opt_perm_t") == req_met);
-+	if (mls) {
-+		CU_ASSERT(type_exists(pdb, "mod_opt_sens_t") == req_met);
-+		CU_ASSERT(type_exists(pdb, "mod_opt_cat_t") == req_met);
-+	}
++	rc = cil_add_file(db, "policy.cil", buf, len);
++	CU_ASSERT_FATAL(rc == SEPOL_OK);
++	rc = cil_compile(db);
++	CU_ASSERT_FATAL(rc == SEPOL_OK);
++	rc = cil_build_policydb(db, pdb);
 +
-+	sepol_policydb_free(pdb);
 +	cil_db_destroy(&db);
-+	quiet_cil_logs = 0;
-+	free(mod_cil);
-+	free(base_cil);
++	return rc;
 +}
 +
-+static void test_module_to_cil_optional_requires(void)
++/* Is src allowed, directly or through attributes, to write tgt files? */
++static int file_write_allowed(policydb_t *p, const char *src, const char *tgt)
 +{
-+	do_optional_requires("base-metreq.conf", 1);
-+	do_optional_requires("base-notmetreq.conf", 0);
++	type_datum_t *stype, *ttype;
++	class_datum_t *cls;
++	perm_datum_t *perm;
++	avtab_datum_t *avd;
++	ebitmap_t *sattrs, *tattrs;
++	ebitmap_node_t *snode, *tnode;
++	avtab_key_t key;
++	unsigned int i, j;
++
++	stype = hashtab_search(p->p_types.table, src);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(stype);
++	ttype = hashtab_search(p->p_types.table, tgt);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(ttype);
++	cls = hashtab_search(p->p_classes.table, "file");
++	CU_ASSERT_PTR_NOT_NULL_FATAL(cls);
++	perm = hashtab_search(cls->permissions.table, "write");
++	CU_ASSERT_PTR_NOT_NULL_FATAL(perm);
++
++	sattrs = &p->type_attr_map[stype->s.value - 1];
++	tattrs = &p->type_attr_map[ttype->s.value - 1];
++	key.target_class = cls->s.value;
++	key.specified = AVTAB_ALLOWED;
++
++	ebitmap_for_each_positive_bit(sattrs, snode, i) {
++		ebitmap_for_each_positive_bit(tattrs, tnode, j) {
++			key.source_type = i + 1;
++			key.target_type = j + 1;
++			avd = avtab_search(&p->te_avtab, &key);
++			if (avd && (avd->data & (1U << (perm->s.value - 1))))
++				return 1;
++		}
++	}
++
++	return 0;
 +}
 +
 +/*
-+ * A requirement that the optional block uses itself needs no extra
-+ * statement, and the requirements of the global scope are left alone.
++ * A type set with excluded types but nothing to exclude them from is empty.
++ * The CIL writer must not turn it into "every type but the excluded ones".
 + */
-+static void test_module_to_cil_used_requires(void)
++static void test_module_to_cil_typeset_negset(void)
 +{
-+	char *mod_cil;
-+	size_t mod_len;
++	sepol_policydb_t *pdb = NULL;
++	policydb_t *p;
++	char *buf = NULL;
++	size_t len = 0;
 +
-+	mod_cil = policy_to_cil(POLICY_MOD, "modreq-used-opt.conf", &mod_len);
++	source_policy_to_cil("typeset-negset.conf", &buf, &len);
 +
-+	CU_ASSERT_PTR_NOT_NULL(strstr(mod_cil, "(booleanif (bool_req)\n"));
-+	CU_ASSERT_PTR_NULL(strstr(mod_cil, "cil_gen_require"));
++	CU_ASSERT_FATAL(cil_to_policy(buf, len, 0, &pdb) == SEPOL_OK);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(pdb);
++	p = &pdb->p;
 +
-+	free(mod_cil);
++	/* { -test1_neg_t } */
++	CU_ASSERT(!file_write_allowed(p, "test1_src_t", "test1_neg_t"));
++	CU_ASSERT(!file_write_allowed(p, "test1_src_t", "test1_src_t"));
++	CU_ASSERT(!file_write_allowed(p, "test1_src_t", "other_t"));
++
++	/* { self -test2_neg_t } */
++	CU_ASSERT(file_write_allowed(p, "test2_src_t", "test2_src_t"));
++	CU_ASSERT(!file_write_allowed(p, "test2_src_t", "test2_neg_t"));
++	CU_ASSERT(!file_write_allowed(p, "test2_src_t", "other_t"));
++
++	/* { test3_a -test3_neg_t } */
++	CU_ASSERT(file_write_allowed(p, "test3_src_t", "test3_pos_t"));
++	CU_ASSERT(!file_write_allowed(p, "test3_src_t", "test3_neg_t"));
++	CU_ASSERT(!file_write_allowed(p, "test3_src_t", "other_t"));
++
++	sepol_policydb_free(pdb);
++	free(buf);
++}
++
++/*
++ * The complement of such an empty type set is every type, so a neverallow
++ * rule using it must still catch a violation after the conversion to CIL.
++ */
++static void test_module_to_cil_typeset_negset_comp(void)
++{
++	sepol_policydb_t *pdb = NULL;
++	char *buf = NULL;
++	size_t len = 0;
++
++	source_policy_to_cil("typeset-negset-comp.conf", &buf, &len);
++
++	/* the policy is valid apart from the neverallow violation */
++	CU_ASSERT(cil_to_policy(buf, len, 1, &pdb) == SEPOL_OK);
++	sepol_policydb_free(pdb);
++	pdb = NULL;
++
++	CU_ASSERT(cil_to_policy(buf, len, 0, &pdb) != SEPOL_OK);
++	sepol_policydb_free(pdb);
++
++	free(buf);
 +}
 +
  int module_to_cil_add_tests(CU_pSuite suite)
  {
  	if (NULL == CU_add_test(suite, "module_to_cil_negset_without_positive",
-@@ -264,5 +366,15 @@ int module_to_cil_add_tests(CU_pSuite suite)
+@@ -376,5 +518,15 @@ int module_to_cil_add_tests(CU_pSuite suite)
  		CU_cleanup_registry();
  		return CU_get_error();
  	}
-+	if (NULL == CU_add_test(suite, "module_to_cil_optional_requires",
-+				test_module_to_cil_optional_requires)) {
++	if (NULL == CU_add_test(suite, "module_to_cil_typeset_negset",
++				test_module_to_cil_typeset_negset)) {
 +		CU_cleanup_registry();
 +		return CU_get_error();
 +	}
-+	if (NULL == CU_add_test(suite, "module_to_cil_used_requires",
-+				test_module_to_cil_used_requires)) {
++	if (NULL == CU_add_test(suite, "module_to_cil_typeset_negset_comp",
++				test_module_to_cil_typeset_negset_comp)) {
 +		CU_cleanup_registry();
 +		return CU_get_error();
 +	}
