@@ -1,56 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.103
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409393;
-	b=D4BqEWbQGFliKmovjroXkSOo+aWyXBNLQJ0W64nr3NwlYlsZYZ9hqRfDwmYjfqm3KIE6
-	 8HXKkq6S6v5QvASweqAs4YmdlrKi4CmZk15KeubjRZwEWWtPZJs/AVDhnPG8cSulq0lI4
-	 pipr5HGmnHn5jTFZ6FPYCa33/t2sBfeEPMr9p+QsKIk40v92BWWpgN9xE2IyBsBHPYpL9
-	 aWSvJeoBHsXl6yOMHoyZvUdpJngay/fXIhzjoBFF/f18+UPeuPYrAuDP/PaiWUyj8w5RN
-	 etVd/TociE9PIKEo3YOfQgOqtYYWMv3JdxF7WG8QUsB6v9Bia985W2OL9W2chlQwv2g==
+	t=1797409651;
+	b=NUjpJ1GC+7g7GapuySiU8dvV2A//Ck6c6EtlAMBHfQWXkPkDn3KSuPxj5kUqJn0Gpuom
+	 NfplI8/Ta+7VDhAJom5EH+yFdQvj1UvdUglf61G5oJ1OHGYPyJQILgX4bTOYtHZAX9cZs
+	 0M3Mf/RYvBHaqTEnWstuwYEHBPTVpiEFOPuOC/u9n1K4fW3GC0lZXs/zOTLaYnQVy0O5c
+	 pBkGodzDKPZkwAgB+63h1+Q1jCdGXwMEIGyegknwGVIPyJt/JVoYzJ1bxIifyrNlvgaPT
+	 1ljSSlJ9uiVmLXJF9Koz6+7l10ZBHEjClLxsdkGdvUoJ928oj8PpwRMidzA/eQ4Z/7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409393;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409651;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Vt9tz1/TFlQkFyyqzrZ6mIHU/Hg1b7kvHEXSYb/krmg=;
-	b=juEAmfqqKZaa0CMECQN2C6DliRMXgD24WYdLSwkl6SaqaJmdJKiPSVht5qkAvnTx1UPV
-	 pRGwYlzusIi4gVBgXZ2Y2lQMSOr+0+pfWR4kjrB/JEXVGcqXXuHZLkTkD4K9LzHTtudWF
-	 5OiFQlh1pJgUZdv5pIzWOki5CShINoSIovZ/fwUuZkJSqHx8SApMDBH7ZHb3KTvTE8o7P
-	 IffqFYD0d1eFXWfzY7MUj+cTdEHTw2VLtQF3kkh7+MZ0A8YRnv9En8BwTuWVR0ThhYigr
-	 AWmEgPgK51tX/uIF18k7asVTwFgmAUHZv89F9BFhHIRWYy6NGUAshZtegm8XbVFvxgA==
+	bh=swzWQ+fGVldIN6vKZGdcXkNRDAtWIfYQFLJHOwZQAf0=;
+	b=HQl07jR3IKmhrPWeAIZnI/CCEjpBSzkx2OYHBNHcXFjZHoLoj/+uik7/FAIUd4ueph9M
+	 wKgy8IBu/64ddPuhHFBK3VChZZv9YfS1mry6TlJ0iPZqG4iDr04fyfCpSwF4If8dv8fi8
+	 0Z25htEkZg5qp/j78PcPkYix+/U6a1p4pvtbZfwTFo6OKxa6vzblQ3yoFHSXEmR7fA27u
+	 ilyDVgL03jEkmpPWHH3Mr/o4Ng0cJ70ytj1sGNlE/vBvbzgKlaMzoAeoPxARY51ckkDnW
+	 qenOp3KTwXwU03udpcylMpLHC7pjtpTyra+mvTjD4LM+gHObLjffnKYSlD9okKbeOww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pm.me;
-	spf=pass smtp.mailfrom=pm.me;
-	dkim=pass header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=QQ3Dzu3M;
-	arc=none smtp.remote-ip=185.70.43.103
-Received: from mail-43103.protonmail.ch (mail-43103.protonmail.ch [185.70.43.103])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MFeWa05h;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2569606A31F
-	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 08:23:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2569606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pm.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pm.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDDA5606A326;
+	Wed, 16 Dec 2026 08:27:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=QQ3Dzu3M
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
-	s=protonmail3; t=1797409389; x=1797668589;
-	bh=Vt9tz1/TFlQkFyyqzrZ6mIHU/Hg1b7kvHEXSYb/krmg=;
-	h=Date:To:From:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=QQ3Dzu3MPdN02EfXv7r9AV0lhatMjst6Y7ZbYSHc4/SSg2Sck4EvbGWq9JuhObJtu
-	 44a2da9y35ZneCXynvGPClVRbrT8rOKeNtmqZ/Nnn9jUvQilgraDQEwKvbIFL3CyL6
-	 2aWDRpvYRqLpm6p+C6TlnS3/i3dt16AFj4ZYKJduTBKXqEifWtdv0KFyXZ5a4ZsPYo
-	 Rg5IsnyZp1aRmPNlI7/tJ345wUSpK0yIq9nF0rRsPO90Z2EBXXYe/HfCJFhdci0V65
-	 1x+09PlsJkqkGQNPcyFmePSe32kiWD4rqPAUwHvLpJlpmTfvV+qHIRt0NbGMgzvwI2
-	 sttpe+zCuNBwg==
-Date: Wed, 16 Dec 2026 08:23:05 +0000
-To: "selinux@vger.kernel.org" <selinux@vger.kernel.org>
-From: Dennis Lamm <dennis.lamm@pm.me>
-Subject: [BUG] semanage import fails for a login mapping to a new user
-Message-ID: <VYtPgNi_zp1Ew0SbsK-8B1xOYPFSgbAwgJM3poy-hLJiacj6bGbIMgva8HkCQ-LzL8YVqcYZ2CUqTfTTUeOOUIixBoayxXp4p2-EXjpFM1w=@pm.me>
-Feedback-ID: 144620015:user:proton
-X-Pm-Message-ID: 5ffd743812d0c776fb848d61cead57191dc06c6b
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MFeWa05h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E04601F01565;
+	Wed, 16 Dec 2026 08:27:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797409651;
+	bh=swzWQ+fGVldIN6vKZGdcXkNRDAtWIfYQFLJHOwZQAf0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=MFeWa05hqDgmcM4Pg5ZxtamC9ZiQAawYBUNYt/9SVgHXlOMYr4sSOv0/xKFkrclHj
+	 hTN/X+ZzGvPii3CqClHMk9zFm+NIYz0vX4q4jKyGdmM7Xya/IZAXft6zHvt8DtlaO+
+	 3LGhdvzU5RHyHAMAwxJJVyb1xsLHAC1Npkk6iIfmeygzWpu6o7GHln76hEa/nAnn6r
+	 GQ+T3V1pzEcDACcsdw9J8mcRooJOT2EvEFfLC5BteV7rn2P+zzJXRELu9Ed6kyXyHe
+	 C5J0FCdO4S5lGbGfy3VvxPPe/TzJOwFJwEqBoIfNnc6Yiqk9bG6IIhQR+ai6Z4piE/
+	 7Z/GotFtYA8Tw==
+From: "Jiri Slaby (SUSE)" <jirislaby@kernel.org>
+To: gregkh@linuxfoundation.org
+Cc: linux-serial@vger.kernel.org,
+	"Jiri Slaby (SUSE)" <jirislaby@kernel.org>,
+	Paul Moore <paul@paul-moore.com>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	=?UTF-8?q?Ondrej=20Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
+	selinux@vger.kernel.org
+Subject: [PATCH 04/19] selinux: use guard()s in flush_unauthorized_files()
+Date: Wed, 16 Dec 2026 09:27:06 +0100
+Message-ID: <80b46b5ea00ce2037d77b40ee2e355d3247caf0c.1797409533.git.jirislaby@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1797409533.git.jirislaby@kernel.org>
+References: <cover.1797409533.git.jirislaby@kernel.org>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -60,39 +63,87 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi,
+Use scoped_guard(tty_current) and guard(spinlock) in
+flush_unauthorized_files() instead of get_current_tty()/tty_kref_put()
+and explicit spin_lock()/spin_unlock(). This simplifies the code by
+dropping the explicit unlock and put and one level of indentation, as
+the !list_empty() block becomes an early break.
 
-semanage import fails when a single import adds an SELinux user and a
-login mapping to that user:
+no_tty() is still called only after both the lock and the tty reference
+are dropped. drop_tty is converted to bool and the comment is
+reformatted to the usual kernel style while at it.
 
-  # useradd probe
-  # printf '%s\n' 'user -a -R user_r probe_u' 'login -a -s probe_u probe' \
-      | semanage import -N
-  libsemanage.dbase_llist_query: could not query record value
-  OSError: [Errno 0] Error
+Assisted-by: LLM
+Signed-off-by: Jiri Slaby (SUSE) <jirislaby@kernel.org>
+Cc: Paul Moore <paul@paul-moore.com>
+Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
+Cc: "Ondrej Mosnáček" <omosnacek@gmail.com>
+---
+Cc: selinux@vger.kernel.org
+---
+ security/selinux/hooks.c | 43 ++++++++++++++++++++--------------------
+ 1 file changed, 22 insertions(+), 21 deletions(-)
 
-Neither probe_u nor the mapping is there afterwards. Putting the login
-line first, as semanage export does, fails the same way. Importing the
-two lines one at a time works.
+diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+index eb948a11a743..3262301b5a74 100644
+--- a/security/selinux/hooks.c
++++ b/security/selinux/hooks.c
+@@ -2542,30 +2542,31 @@ static inline void flush_unauthorized_files(const struct cred *cred,
+ 					    struct files_struct *files)
+ {
+ 	struct file *file, *devnull = NULL;
+-	struct tty_struct *tty;
+-	int drop_tty = 0;
++	bool drop_tty = false;
+ 	unsigned n;
+ 
+-	tty = get_current_tty();
+-	if (tty) {
+-		spin_lock(&tty->files_lock);
+-		if (!list_empty(&tty->tty_files)) {
+-			struct tty_file_private *file_priv;
+-
+-			/* Revalidate access to controlling tty.
+-			   Use file_path_has_perm on the tty path directly
+-			   rather than using file_has_perm, as this particular
+-			   open file may belong to another process and we are
+-			   only interested in the inode-based check here. */
+-			file_priv = list_first_entry(&tty->tty_files,
+-						struct tty_file_private, list);
+-			file = file_priv->file;
+-			if (file_path_has_perm(cred, file, FILE__READ | FILE__WRITE))
+-				drop_tty = 1;
+-		}
+-		spin_unlock(&tty->files_lock);
+-		tty_kref_put(tty);
++	scoped_guard(tty_current) {
++		struct tty_struct *tty = scoped_current_tty();
++
++		guard(spinlock)(&tty->files_lock);
++
++		if (list_empty(&tty->tty_files))
++			break;
++
++		struct tty_file_private *file_priv;
++
++		/*
++		 * Revalidate access to controlling tty.
++		 * Use file_path_has_perm on the tty path directly rather than using
++		 * file_has_perm, as this particular open file may belong to another process
++		 * and we are only interested in the inode-based check here.
++		 */
++		file_priv = list_first_entry(&tty->tty_files, struct tty_file_private, list);
++		file = file_priv->file;
++		if (file_path_has_perm(cred, file, FILE__READ | FILE__WRITE))
++			drop_tty = true;
+ 	}
++
+ 	/* Reset controlling tty. */
+ 	if (drop_tty)
+ 		no_tty();
+-- 
+2.56.1
 
-The error is the same as for a mapping to a user that doesn't exist, so
-I guess the login check doesn't see the user added earlier in the same
-transaction.
-
-I hit this with Leapp: after a RHEL 9 to 10 upgrade it feeds the saved
-semanage export to semanage import, and the login mappings to the custom
-SELinux user on my test host were lost.
-
-Reproduced on:
-
-  Fedora rawhide, targeted: libsemanage-3.11-4.fc46, policycoreutils-3.11-2=
-.fc45
-  RHEL 10.3, mls: libsemanage-3.11-1.el10, policycoreutils-3.11-1.el10,
-    libselinux-3.11-2.el10, libsepol-3.11-2.el10
-  current main (29419cc)
-
-Thanks,
-Dennis
