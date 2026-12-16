@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.178
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797440157;
-	b=yt6zgsa+MukGKGMtnuq36EMuWcEi7B24poJVoWqfFLtx97DB0MMI5mXBj8fVBvoInbY4
-	 LKkhVeBsVfr0TYmfWnDj9vMvDE9eivNNmxc6FCqrxQ5Jny31D4cMOxGYJ2f5oeidoELkk
-	 Jzey98P2iVary8eRqU3S9cheuGZV8ZSf01Dcs1TFTiM8NSiwlXtMQBmgltwyzQVL4aBCD
-	 sgj7NelthCvjmF+GIWcQ/v4hI/l2BFxtMkzs53w1bzXHTrCVE9fDfcE6vtb28ZTtLw2jy
-	 qW50wIqH2i9JavW7LsYMBR8QSz7YvxrUO3/okBXiBLMvvGNgJq1ELsm1wCa3RMgEhyg==
+	t=1797440710;
+	b=Kqkj5PTL167mtChiV2r0O1hbF1EFDcRO0cEUFZ2Ybf/YALfa+MTW47Eh8qI7gjSZo6Jb
+	 maHX7mZmVBc/qpKwft5ubyll+ktxYJrpGAggvv83iniGxXMFgBvrVGFJ6CH7C7r3NPDu0
+	 1kSjYq5oQrT7hBgW1KwkuU7ob/oXNj38AONgFq4f0JSSS68lX1rJ39WTfCSLgyQGrVvGS
+	 alOg8PSqbQJAp+g6toSZRaYdPYJAb3GqHy5UXuoF2gOF49KbJ/Wg1t1MJXIHzGUsEcGWK
+	 w/7umvbfWCSp65iN4zHV28hEawxnu9Edw7V5i+JSa1o0FRTJNmSXqgGktJUbbFSch0g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440157;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440710;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=g4EmhNaOxH2x3ENkGw6hBxnUcJEdL5wuMg2b7MC/kxg=;
-	b=TRA+WYWl0Yo/s+2IZ/oCaYfOiSILOCeD+qswRtiAqpkkKjR79uXuAee144oV1pjv5B6K
-	 5hJlVur9arHLAJUL3aR4e+eyVZBXCkkeMkhRWDpfIy8kWwBXqSj3RajzuVRuRaBMwXbmp
-	 bWVnN31qgfd/M2RPjvVFMrwZ4UN/OUogkZNgSAMrPPb5PGkQOFkCHdYesZsLmwMf0qP5c
-	 KskEd96dqTlTWEUwHjYkJ3VRzei1lyLmwYxHSgnBi4MxukttaxGO2J4H/x7yYfTH/ABBI
-	 bNA/rNjzXwvI57Lv+mELYG6MOfFQZ8ju6MQpUyL7yx62lE0+32OKThuX5/LRIBbRt+Q==
+	bh=q3j3sOkdAumvhqowj1Jx7olumqAhdh2iLmN9hHNJx7E=;
+	b=1GpysGGmzhZYlU/vfFyfzFZ9a0JNa4DwSx3NqlJQ6ooRlIttxuA0TFQatdtA0608J1Em
+	 Ovtvco6sI0XH4En9KzHUIiVcvdPhfegKxEOzAiinNeQ672Lwyw651YOuC/M/AYXg18+ZI
+	 zLqT/5f9XwGF7IenyzZvMvdsC35naJ/HtDb3VngbjrtyLBbKpdpWjbIJpbte7qt1larXF
+	 zD4r16U+mbUgJaLHNnflKY6I7Bal/woRukuzgpiBkKPk4FmQyY6MjUIqxBJnzaq5BWcYT
+	 19/LG/mhC/UINg1+wnc5ANk7kLqTiLceGdQnQKipeJ+tbOK3k5eDcX3ZJMS0FXPrX2Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BlBT25DZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
-Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E2KnfpxF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.178
+Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com [209.85.128.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79639606A680
-	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 16:55:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79639606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84AD8606A31D
+	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 17:05:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84AD8606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BlBT25DZ
-Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b7a47e4595so3352357b3.0
-        for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 08:55:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797440156; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E2KnfpxF
+Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b335eeb340so23424907b3.0
+        for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 09:05:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797440709; cv=none;
         d=google.com; s=arc-20260327;
-        b=Cq8Z5bAkXPDDRao84o9zPz+yrQ4560h8SyYOUGBDgTwMmvuH/18cDsK2YgpGIAUlqD
-         bsIi6vVxCuIpG4WQlk2t9FyaV8sh0iDTK1/J7LRR8cTrVdfDmcopJiRZ1rM1puPbD/cJ
-         csejr2oN3pBn3zudNX1g6NTJEU2LW4+KhdlXtdCtmZv8FU6p8Jdd/8apxkgwrycjeUok
-         WZ/GOl36Qkw4ZqA4t3HKBjj8zL6KHWOMLZ3peFJXIYaAVhANzlOSzDFhhLZgzAFBtRxq
-         jOJG3PKrw/uiWTDTctiyFLt1umBaMQzw7rz/5Fz1HPDhbXkCYCM+zvWN6yBrd2DigwOv
-         dNdA==
+        b=aakWzY48SviIa5QwJQ/Sc8Zz1h8FJY69mpijnChSybguNMBL7J4ZfNgDSKmGsmoMVX
+         bykI3LShBplRvCyB3RPWBy/8iscQqwP8icyaz4c51Tkh1Lds7ggOyvr5GOw2ochL/EUl
+         QxwDsLMoh1rSFvrGXQ5jqyCnUlxG1s1H1WIEvgj7fTbROud30FkyMxWNFvwY1Ifpw7ji
+         ILHt+TejAyagj63w9JZoM3SXJ4QVRFn/rsSNpvCddWMr11rDVuROmYCC+aGLf9VyGeI7
+         fr+cASEdnU7/5ociUqp4QA2wXpMQGh4NUqVPm0tpQKw1dVsb7lnBL7WvED4XdoQeAkeB
+         QVjA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=g4EmhNaOxH2x3ENkGw6hBxnUcJEdL5wuMg2b7MC/kxg=;
+        bh=q3j3sOkdAumvhqowj1Jx7olumqAhdh2iLmN9hHNJx7E=;
         fh=5+QJzvROxDCOLyqLZu15Mecc6E6RMVWMDE7QEnHFDSI=;
-        b=KY1iLw+M4TNAsPMxSFAyodEArHr5HeSwtNunFjNUea9bG8XoyclaKb0jFniLAOUzGd
-         MW84ouSRYAPBOyBEyii5quybT1EIW/kzNCHsFbztJzEy3p2tH9LfPSrYEWij6ovhJeZ0
-         /0pZu8X8m6RJRfOXy4V4EGviX5ok1qvcMJZKp8eb5Ah8At61+XAPjYBmVjmM1xlzUDXQ
-         nvAwQZKpv4crhW48+y/JUKhucY4hI8BUfEKPds4ycvRfkGuz8Da0fPsTXMaUboCdAxYH
-         rRIMcrC1/kdNeLzIkyUfvSDkzkaiUFlZILiOWasTbcvebgV6vaugNjFN4SXm+K5xHBJn
-         Z2ig==;
+        b=k9ZMbfPdk82jV/nQndlJMtk3/MneXnrtnxJ4U+NFRUmueMzalGABcHFNa4BE0unRoG
+         dDaBEeE+f4ZWJq/5MByndeLh3rwGqtEU7rNF2lVh2cIENbg5p4Z3UAu5XAVDvuhnd5VF
+         ZkxxmCTbrlsgHb2S4G4+5HUR9ri64wkGTrCTGsDS1TBO8TtwULLuyk/NnMZJj4RrsmZR
+         icB5zGu5OBPfib3rwQzlECG5Iik5E7xaQ4ymkIAGTrqUPgo+UykUmQHLDG0kSt1xISmw
+         8ik9Vy3zjJexCY0V5VGpNbXOkb3s2zRAwyAKyqZ+JgH6i1BBFSPQDhg0I8/ycF6YKCNi
+         Tiqw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797440156; x=1798044956; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797440709; x=1798045509; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=g4EmhNaOxH2x3ENkGw6hBxnUcJEdL5wuMg2b7MC/kxg=;
-        b=BlBT25DZlKZNyrhyFGNBc4V3OQL2AjtpLjmQOlJS8Qjhe1VOgkCvrOsX5zYjeLfNBq
-         b/B0ijHYt+x2PAQKHGuvv0pxCAdmVt1SVafGFV39GfH0DxQfln4wQajBF33tVApZKzCu
-         eTMUllFKF6PNdKbybQcPE2yKYEb+mP9vciOiB5WQN6F7LrpwhFrMf5WPBbJhn9M2BrZ+
-         XBG3ESY4r6pTa/REi8KPAZFE4s6FuTh6h4VU60Owy8qTYBYIFNuvZM0ywwQplN+pOkss
-         xi+VuZheH7+CmHBHwsXH7MViH2TonEMUT/TGuDp+T+cxkKgazeCan6eqwoqH9xuLkFm8
-         jLqw==
+        bh=q3j3sOkdAumvhqowj1Jx7olumqAhdh2iLmN9hHNJx7E=;
+        b=E2KnfpxFb843Dgx6CJuS7Dlbos2gsuBWQzWrD87S5aaBTPhwoiQUGOmTrSzOmNKJrb
+         XgolByMMYYY8ky9V7rQaF4ZCWGMxWl/UNwNUg+9FMu6rbOGgxPtXPJMyU20ovuOIXkcU
+         pC27V2+Z1K2w5pQu4AMVmf3GKGU9tq1dYjoY1S+urz1iQ1icGGLDhLDGulVGS3cDcEYj
+         Ipr0jreh6/ILncyBxM8BpDZRQncVY+YdqZPWOcW72oCZ7BEEYm50PklrDOoRl3Z/DpYG
+         f6tKjQiXI8UUvdbu4esg4xTemKMPc2WXLv0ZeQNcoXeTeM0K5EylK1ZPGaMj0ZoNOzUk
+         xbgw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797440156; x=1798044956;
+        d=1e100.net; s=20260707; t=1797440709; x=1798045509;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=g4EmhNaOxH2x3ENkGw6hBxnUcJEdL5wuMg2b7MC/kxg=;
-        b=AFs6VP9Zgz/BWLSZhmLLX7IIcHOwy4oPqMhuzkTstLU3y4JgVYmQ5bNq4HB4x5JUBq
-         3zj+x8vYFeWYfpyQmCjMya3HbaKjgGyiY2fFrH7GUkWOoj6AVU7szRNYTlEVYxZTD55I
-         8ldfL5d4JbgSrVNDvuMGQLNYKLvVq80ACCwfAipkNrpQ2FTcZQBq+MQI90K/Y9EFJ86W
-         arB4KdvORgomjbRLY2fdw3opxCdnm2tfm7CtxZfT7dO2ox91SmwX8mKN9i6UY6/QFG0n
-         7+tCV6E6SpW3KiRZ1DYxM9/eOl1J9eOwbaVaxdqXv2yhUYFaTOx0ASL7AxE4bUdw0hbz
-         JGYA==
-X-Gm-Message-State: AB4q+uFwkYFPionrPZ8wvbU5UWluNOf8k1j4yThpFnrGPfaxh3YVlag1
-	maLd74qzDba+Y/16sjBcvXBIrnQPHGjr6dN+36938bh+u+bsIMzxVh00bNGFbnlRipvjQuoM61d
-	nEoJOLnpebzXW5xqrZVKbO78A/VtIM78=
-X-Gm-Gg: AZFdTZeAN44EniFe/x/2tKdCtKxyg69GLATK8hJBcdr/vCafNhF+AuO82YHzkGtumUU
-	6Rvt040gfPx/U3xW+Kd+HMuos5Ww4jaB4XvZba07DuTe9xG/V7/ngLjSSr40Px0p+qf9Ck31anx
-	JtQq8Z06Uy/g1L7uTa/99ljnP/d/bbbPWHFZYJVtYKnlhzQIJfXcjjNCGiTRv8YRNVzKC+3BS21
-	8V004oR/Ki9MIDQoikdPhhCxsNYKGHt0YlB07NRY5NGIE1X7Bab1MOEhbzZB/f+Xmm+veloJCv/
-	obLsK8pWwbYRSHolrCD6lcqbVUODiqu6aVfrWTgDb7TN6Ab6jM/U25DgxsPBK5OrxApWrRcO2cG
-	Xqc/ShXPRiT9ZfYTOTUupVcSmV7Yin4sj5vDVwA3ihpbN9WuLn2sDHq0kO5QZRTBOFV9W06dFVD
-	l4lcVYaZX6ESsPvB8i0LycVOjYrTyHuT59Ctu1KsQ7CNrZV9K9oC3iZywhYJQ9G/jnZHRywVWMw
-	IXg/ygr
-X-Received: by 2002:a05:690c:c61a:b0:8b0:a30a:7f31 with SMTP id
- 00721157ae682-8b7ce76c3eamr1920357b3.29.1797440156136; Wed, 16 Dec 2026
- 08:55:56 -0800 (PST)
+        bh=q3j3sOkdAumvhqowj1Jx7olumqAhdh2iLmN9hHNJx7E=;
+        b=s3XW9STLieJyO23jQYWVNvQzh8Al7+fYF7vL9leAxEtq0RAelleOjpNUJKgh6mhD2q
+         HFcvUmqU8oSXVugUPq7BaucKdXK8FGkbqPVBtF7M4Z+gHkf7wrvmIy3dj9d1XMjQeGiu
+         Wkm5N28CLQBBeTwajkwmzyr1T8YRjqDg+OoutWHH/iPRKRavBy1qMGF+DkuwWy+2HG8T
+         Y+qPAtNBt3dYJyKxzkG3kcYyga2hSLHiKWhbktdnIa344sDQEupQovDLd1Ryy27NHIpq
+         fdnkUhxFIYIyV7qNmnwrEClW4xURJUhYmsFSdRZsTN56sWWVIDAq0Mm0eXI47arZSb3k
+         NmWA==
+X-Gm-Message-State: AB4q+uFFZXQNwhAHXflyWI46s6e93mKOGMiqvlAUP0N723B0UBAR/8aE
+	ug0TUdaHQ21xcfXrXBp+huag4WxgWNbV/p2WwqlUJMJpd9UwgNX+wdEi5hzsmIFfIaFUUaNlyhm
+	uHKAlx4gbkMCKQMo7LcTZudOXuZ/F8kcI1YfqGzE=
+X-Gm-Gg: AZFdTZcPzoPwNOQIKZHl/KW4rXNFh1HpmpZgfPqb3aRYCDq3kPbU7eaGxZGqG1KVu73
+	yp8i5/Gn+ikf/rTKsz12Gy06wNP5e4k2MXMI/3MIQfinOprr10q4pwy6nJNY5M7raeDoT/CVE+U
+	fTmonhi2Ak/zCM7IhEP/qygq4na6LEZIMWdyv4jnwShAKzAGylEt/qXOJ7AyzMFRKEaaBtSFXEb
+	R9xTerEQVoYB0MZt0qAkST0NCYLeH7EjR/rUi4kMGkwhYMoiQHMIOL9E+LCRqwk2PLv2YxrJdI6
+	Ck9GsM2Enn3ISJx8uNsf8W/8uIaWiocTdlDUerBgF6YQJLSRiQFF0FeZ5W0ee6fczV1ottfWKN0
+	aC37lh29qn0DyEk767HYl4nNiSC+S/lyypLu9cCfmtrFUiHNamXNm8TuxDlCrzEY4+c3reTZESP
+	kZ/B5FE9daaR5FIVc32j6r3BB5piHwL6enRDHgeOsw122rUlalJkPT/A1VOyu03Cp6MfvqF+NcQ
+	MbkneWs
+X-Received: by 2002:a05:690c:4f08:b0:8b4:b5e4:e76d with SMTP id
+ 00721157ae682-8b7bf2270b5mr8101917b3.59.1797440709103; Wed, 16 Dec 2026
+ 09:05:09 -0800 (PST)
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -105,14 +105,14 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215224940.306300-1-jjanasek@redhat.com> <20261215224940.306300-5-jjanasek@redhat.com>
-In-Reply-To: <20261215224940.306300-5-jjanasek@redhat.com>
+References: <20261215224940.306300-1-jjanasek@redhat.com> <20261215224940.306300-6-jjanasek@redhat.com>
+In-Reply-To: <20261215224940.306300-6-jjanasek@redhat.com>
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
-Date: Wed, 16 Dec 2026 11:55:45 -0500
-X-Gm-Features: Aa3M54of3STJr5oFi14ESrjJZ923TFl4blI6qayCSA3yobn3IyXMfVOBPxmCXIg
-Message-ID: <CAEjxPJ7H1ebqBfuG0bjdiyXYFQdu-7z_TFWkG4FM6D0opcz2jA@mail.gmail.com>
-Subject: Re: [PATCH userspace v3 4/5] libsepol: declare users added by
- sepol_user_modify() in module scope
+Date: Wed, 16 Dec 2026 12:04:58 -0500
+X-Gm-Features: Aa3M54orjf1AJTpsa03FizWCYV-xXzwis2mho0JoqiXbAb6CBldPkHofvvM7FbM
+Message-ID: <CAEjxPJ7bR6gKY5_2_7h9CFNX+M1AxXWzOKqmFfHOi4zvR3+_nQ@mail.gmail.com>
+Subject: Re: [PATCH userspace v3 5/5] libsepol: return users without an MLS
+ level instead of crashing
 To: Jan Janasek <jjanasek@redhat.com>
 Cc: selinux@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
@@ -123,83 +123,84 @@ rote:
 >
 > From: jan janasek <jjanasek@redhat.com>
 >
-> On a base or module policydb, sepol_user_modify() inserted a new user
-> into p_users but did not declare it. A user from a user statement has
-> a SCOPE_DECL entry in scope[SYM_USERS] for its declaring block, and its
-> bit set in that block's declared.scope[SYM_USERS]. Without the scope
-> entry, is_id_enabled() treats the user as undeclared, so
-> link_modules()/expand_module() silently drop it. Without the declared
-> bit, sepol_module_policydb_to_cil() leaves it out of the module's CIL.
+> user_to_record(), which sepol_user_query(), sepol_user_iterate() and
+> sepol_user_query_by_value() use, formats a user's expanded default
+> level and range. In a module every user, and in a base a user that the
+> policy only requires without declaring it, has no expanded level: its
+> sensitivity is 0. mls_to_string() then indexed the sensitivity name
+> array with -1, so for example sepol_user_iterate() crashed on an MLS
+> base policy with
+>     optional { require { user wanted_u; ... } ... }
+> and also after writing that policy and reading it back.
 >
-> Declare a new user in the global block, which policydb_init() creates
-> as global->branch_list. Set the declared bit and insert the scope entry
-> before storing the user, and undo both if a later step fails, so that a
-> failed call leaves no trace of the user. A kernel policydb, which is
-> what libsemanage passes in, has no use for either and is not changed.
->
-> On an MLS base or module policydb, a declared user also needs its level
-> and range in semantic form, which validation, expand and the CIL writer
-> read. Fill it in, for new and updated users, alongside the expanded
-> form that was already set.
+> Return such a user without MLS fields, as there is nothing to report.
 
-This works on a base policy, but on a module it can still grant
-categories that were not requested, so it needs another version.
+The fix works for me, but "nothing to report" is only right for a user
+that is required and not declared. A user declared in a module does have
+a level and range, in semantic form; only the expanded form is missing.
 
-> diff --git a/libsepol/src/users.c b/libsepol/src/users.c
-> index cfad5b09..544353f0 100644
-> --- a/libsepol/src/users.c
-> +++ b/libsepol/src/users.c
-> @@ -253,6 +281,15 @@ int sepol_user_modify(sepol_handle_t *handle, sepol_=
-policydb_t *p,
->                 }
->         }
+The caller cannot tell the two apart, and it cannot pass the returned
+record back to sepol_user_modify(), which fails with "no MLS default
+level was defined". Also, a user added to a module with
+sepol_user_modify() is returned with its level at first, but without it
+once the module has been written and read back.
+
+Not crashing is clearly better, so I am fine with the behavior, but
+please say in the description that the level is not available in this
+case, rather than that there is none.
+
+> diff --git a/libsepol/src/mls.h b/libsepol/src/mls.h
+> index f529701b..d5c13f86 100644
+> --- a/libsepol/src/mls.h
+> +++ b/libsepol/src/mls.h
+> @@ -31,6 +31,15 @@
+>  extern int mls_from_string(sepol_handle_t *handle, const policydb_t *pol=
+icydb,
+>                            const char *str, context_struct_t *mls);
 >
-> +       /*
-> +        * A base or module policy keeps a user's level and range in sema=
-ntic
-> +        * form, which is what validation, expand and the CIL writer read=
-.
-> +        */
-> +       if (have_mls && policydb->policy_type !=3D POLICY_KERN &&
-> +           (mls_level_to_semantic(&new_dfltlevel, &new_sem_dfltlevel) ||
-> +            mls_range_to_semantic(&new_range, &new_sem_range)))
-> +               goto omem;
+> +/*
+> + * True if both levels of the context name a sensitivity and categories =
+that
+> + * the policydb defines and has a name index for. Callers that format a
+> + * context with mls_compute_context_len()/mls_sid_to_context() must chec=
+k this
+> + * first on an MLS policydb: those index the name arrays unchecked.
+> + */
+> +extern int mls_context_in_policy(const policydb_t *policydb,
+> +                                const context_struct_t *context);
 > +
 
-A module numbers only the categories that it requires. If it requires
-just c63 and c128, they get the values 1 and 2, so they look adjacent in
-the bitmap and become a single semantic range. Linking then maps only
-the two endpoints to the base values.
+Nothing outside mls.c calls this, so it can be static until something
+does. The comment is also not accurate: context_to_string() calls both
+functions without this check.
 
-With such a module, adding a user with s0-s0:c63,c128 and then linking
-and expanding gives the user c63.c128, i.e. 66 categories instead of 2.
-The module's CIL has the same range:
+> diff --git a/libsepol/src/users.c b/libsepol/src/users.c
+> index 544353f0..9b055f51 100644
+> --- a/libsepol/src/users.c
+> +++ b/libsepol/src/users.c
+> @@ -43,8 +43,14 @@ static int user_to_record(sepol_handle_t *handle, cons=
+t policydb_t *policydb,
+>                         goto err;
+>         }
+>
+> -       /* Extract MLS info */
+> -       if (policydb->mls) {
+> +       /*
+> +        * Extract MLS info. A base or module policy can hold a user with=
+out
+> +        * an expanded level: in a module every user, and in a base a use=
+r
+> +        * that the policy only requires, not declares. Such a user is
+> +        * returned without MLS fields.
+> +        */
+> +       if (policydb->mls && !(policydb->policy_type !=3D POLICY_KERN &&
+> +                              usrdatum->exp_dfltlevel.sens =3D=3D 0)) {
 
-  (userrange apiu ((s0 ) (s0 (range c63 c128))))
+The same applies to this comment: please say that the level of a user
+declared in a module is omitted because it is only available in semantic
+form. A note in users.h that the MLS fields can be missing for a base or
+module policy would help callers too.
 
-A user statement in the same module with the same range is correct.
-
-If the module requires c128 before c63, the range comes out reversed and
-the module no longer links:
-
-  libsepol.mls_semantic_level_expand: Category range "c128.c63" is not vali=
-d
-
-Never merging adjacent values in a module would not fix this, because a
-requested c63.c128 would then lose the categories in between. The bitmap
-is the same for both requests, so it cannot be the source of the
-semantic form. policydb_user_cache() does not expand the MLS fields of
-users in a module for a related reason: the module does not have all of
-the MLS information.
-
-So please either build the semantic level and range directly from the
-level and range strings, or return an error for a POLICY_MOD policydb
-with MLS enabled. The latter is fine with me if you have no need for it.
-Either way, please add a test with a module that requires only c63 and
-c128; test_user_modify_category_gap() uses only a base policy, so it
-does not catch this.
-
-One existing limitation, which does not need to be fixed here: for a user
-declared inside an optional block, only the global datum is updated. If
-the new range differs from the one in the optional, expand_module()
-fails. Before this patch it failed even with the same range.
+Patches 1 and 2 are now merged, with a trivial conflict in
+libsepol/tests/libsepol-tests.c resolved in patch 1. Please rebase on
+main and resend only patches 3-5.
