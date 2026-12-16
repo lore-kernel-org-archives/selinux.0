@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.172
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.169
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797443652;
-	b=PW1gPpDNI6pzuubwyC3m72J80qy2bW3Os5JPik+3qubKX/4m3snN/nxArKKI5q2nnTL3
-	 bc6blZ7Xa9agvML6Di5qIkrTTp4yPDIiK6WVt5LQidT2z1IiyF+TZlCUKeYbHPLKHi/9O
-	 m2NDO5Wv09XBQeAvd5nWOcCAbXb1MOr7nUlh+NdpXpdV/L46vuBZ6l6A7ivM5tJf6E5dV
-	 NXIR61ACscw4dW7/M6l9EMTg/H3zmsDE0lHxwnWKOgBYy/2rptX4+ONqgu5xXh1MGQ8IX
-	 IweAuK9lrj4wrnN8LDIF2aEnvezFbCVPF6rYkGFQmdFmLF0YuIZ/wB8OcU+DovuO/Ew==
+	t=1797445696;
+	b=YYxqOi+7yQwoim7rVGUxImfLzni9Fq/gq2Xz0fn3WJUCc0AsH0A3+7iYkqDA3Jhv2rSI
+	 HZh86RviV6NO721LN8rXawrEA7Pi6+OVm3lly3qA+I5Aa98TDcgf5gvCZAN0ggLvQUjFY
+	 UbnuSfXlvtHZjz+24dLgAq/G/jAe9R8SePuAOYeepxVjEsnAMNGE52S0yJ3FW/sw/pmE8
+	 H8909zxGxizXiU/9WZMY0kLFgVzGOH4rpIq6Mea/Qj7qhaRPBVjD9MF0ut/37F8n/CyzL
+	 onq+tiCJ5d+tIY6ju/UVMnFRnQ9Izz6s+rvWTfSbtfDUitrcAcHTNYwoFKiMTGHJwtw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443652;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445696;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=Apxsxi3X4C/ZaAzGrweOJCQJZrVMxsEG1yp2n72s9DA=;
-	b=YWlq2HNtTbvtU7VLQyOTIgR2OWUo9TNv4K1LWyqGIzuD1gkPU14KNWlWixY4JZ71uHmD
-	 qOn6E+NEf9ANoqTmelx3G4eLVNi48UOuXajFEimYgJAT0a+O6H46ZalaThSnaNFS2Mfa3
-	 pTti+tol3m70qETW/9Tig9Q6Jo7HWHaaf7M7BbieZTz/Hks4bSStE/zJ9FhHmfm88hbrT
-	 QYFrES+ZT0XQsufU0k+VWkVuXFmEJoHqtQv9u7J/wD6wpJOTG2cTmHDXTUF0cXW1WN3Rs
-	 TJKUrrYrhTjA7tEUuaCTWagfvZmk3fKmuF6hOxZ4o9HqhoyyYnTCfSkKmHPTaIssYqw==
+	bh=TofwkP/O9d9JF8hv/nGwfrHj/d6XjqO8c01NuWQ89pg=;
+	b=Ih3NGUehrQBVhAD2NaJJKTA8O1rRTZiPfMGNPUximQFVpFpqdVE/Vz+OEjclodvRlK9n
+	 qTSZn6aUiGTbhM5UZN1OKKyuFS35ST8G+HyF6x3fEkYPu9LCLdesTyln3owfkGgozV4oN
+	 NgLqkm4m7K+rjAs0SXHKx1FswjQtr88QX7kmHiHkeg9MUXYQo633xOqGbgfiV42s6dk2I
+	 9OA5/5BznPmo50XBdXBxybBvVuwHWDOOfLIrMbMbRn7s1D5+ds5QjrPQsUcQFMgtg1BzG
+	 N5SWmgb4d25NaZv8obQTKzZEWpRlkEswJQjPcR0If5TUJSyneUPuCOKsTMIsJpC/tGg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hcAGRcPl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.172
-Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com [209.85.128.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="hWOhwMl/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.169
+Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9149D606A31D
-	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 17:54:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9149D606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E377606A32D
+	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 18:28:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E377606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hcAGRcPl
-Received: by mail-yw1-f172.google.com with SMTP id 00721157ae682-8b360828905so22477307b3.2
-        for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 09:54:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797443650; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hWOhwMl/
+Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b5981c4834so24638357b3.2
+        for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 10:28:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797445695; cv=none;
         d=google.com; s=arc-20260327;
-        b=PzLZL+6j/dQNWk6CvTC+p92CMU+bOEb8AhMGkyeFsfaSYOUxKRNcYFLyTfPUKO9UDD
-         jE/c22w0+q+nANRvV9SgJ6YuBgbETJfUhIWBynkJIzE1YJwx4E0/+CRSmNcaWuk/m4f4
-         aM8nzFUzGTM2+ATLnBgcJWyFDPwwvjNWuqopLR6cnCjNTW2E0PBeqZlD2+CUCJ2m2SjL
-         2SE3zsUIv43UFKso0Zcm2pFGhkFSKgWJqj2eVtJQmnuGXAoAZf/21StqbUYXZjmOxUxK
-         FIJBTR8sbJycDuZh2xlMF9IzNLDV8HsVscmh7OdsgskVORpUhg2o1BBCA0KhusLozW6C
-         N9tg==
+        b=rhyc4rKeWpvJK2Glj0PvOsl0kOb95dUKd1qwgA1JvhnAdOXW08Kxeaw7njPDrVLeD0
+         s4hTlrdCAPuHPgU3IMk2uYpnosXLAPRZGpydyrRR89eQpJgBhiMEZO32kgYUyZa2qi3x
+         xUrBUD42cDlBWEMWH24sDvGuiO8Ss9109wo1FjzbJOWTy9Hu6z1PRSQAhDBBCR7j7X6y
+         NV75/qmzAuae+MK6g8PrnDXYU6rmJgtVJkipIEX49yx91sLN64tQqmmE04zByf/UJvst
+         TyLrMn37BPzraxvEwfkwiNcreCZacjHib8wdsKjHB1/NdJcThw9TA/AebUvyxk60KLPQ
+         UmjA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=Apxsxi3X4C/ZaAzGrweOJCQJZrVMxsEG1yp2n72s9DA=;
-        fh=BszdgkZjMgwmyY4h0WGUR/y/DgLsg4KSM8NxxdpgErE=;
-        b=jHse259qGGO3L8xmt4SjQj8bDoqfDqnwB6+fK9VPgxH9SQT31gXP4zKoh5+69t2zho
-         Ms9GWCfWfoIk6Pb/PfeOe55umpA9EnB90JF7HMuTnTyZvfdSGvDXhrGb5rT2bZAjotfU
-         cqT3LbeUlyrcIbwttSvmQLDoVU0RrLwzaGPvc9xX2iLM8sYcK4Se716uYvWwrCY80MQJ
-         /T9C+zZ+wnnxA75bzNbgu1uEEhbmC2NGtmP31Aeh53tmL0H5H9jLVqVuViets0eqtBur
-         RyiuDFHVLU/zaWu5oeRfv4+R8TZUy05N7g1+/+Zhyo+jGHY0LO1oGTkDg/5J5kwDJepY
-         Jp/Q==;
+        bh=TofwkP/O9d9JF8hv/nGwfrHj/d6XjqO8c01NuWQ89pg=;
+        fh=5+QJzvROxDCOLyqLZu15Mecc6E6RMVWMDE7QEnHFDSI=;
+        b=aBMgD3cTfD+XUTrMyPEpGr7+i697yWwUWHARo5a8gdvQV8M6YOP1YYZ2QoCow4naU9
+         H7br4STJkbRiqKV9OclbLusamycdB8jb3ZMnTvBwXWlz4vMuoK5RY2q7yYQFUbqqEBCx
+         3w7KCbS+gS5tjvO4XlJZYJEdwCVwG+U28tBDQogKXIEP90Zz1qGtXh9CJ+x+oRmER7Gf
+         ethHm6gv1lOIe/uz5GdMbHq7nwwzYV8lBCGC1ixv643U3guQWcotN2CV+ZQuzeX6awrl
+         NBDRAY9jL+O6Qg0w8CvujZzQGE0509iYd3VjMQIUaYGpJUm1x0p/+dP1S1MAjbjB6/MN
+         vW0w==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797443650; x=1798048450; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797445695; x=1798050495; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Apxsxi3X4C/ZaAzGrweOJCQJZrVMxsEG1yp2n72s9DA=;
-        b=hcAGRcPlz82WAzti6tMzRCTJ/wMWKgXxBQ0b1bdEuxpjYPzmm5Od5btLfdd/q+V8w1
-         EdhOpjpiLblfLOST+v0t9czFXf3w0gtorayMbVHEk0sQL+y9hbffmz5WsruhIvKSXBpb
-         R1ELRQGP9vEgHwYJ8Ms/R3pfng/IU1a1sZ19avNI2BhhoDa0R2vD9sWhSZi4/PFdU/24
-         KFZI9w0dnWG11w444hOo0D4IuAQ4naw2kuUgAAa+cmvrF8Rw5eZVZDsOpodKADONNEQM
-         K+2cxDv8dYRyXaS3E3jYNngMtmLIpXaISGOGruOiC8Ewvc5/qAdc5XuZ5sRSh8kUoLMU
-         F3FA==
+        bh=TofwkP/O9d9JF8hv/nGwfrHj/d6XjqO8c01NuWQ89pg=;
+        b=hWOhwMl/Ej024Q0/ELpyPo8T2Pjqug/lv/RGbVSPXmg3baZE4lwMM72wVdKaC1wMXW
+         H+zt/62BDqIdNYgBIbbT0WMLp5go8R7X0FQdPLKiyQDXBrPhga/+9lLUbZPBC11VDJN+
+         1xCyx6H8HxNYHEtSRGSUjWohyFtaWm8Jgv5WScjrds/wXI7AuuyuymG6qBxgiSLOEKeB
+         vZzpDYXZ/+Xt5hGHDnAS1g+7YNC7jzzfFN7QddO75TicB2nTQW3WnUzMv95+TmEsuOoW
+         +5gA8ej3WEi9JbNpbLdtw2akPtC0S3eHEu3VbK6oSzlVvgaERM3VyHfmzJH6+gLn6pID
+         zSoA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797443650; x=1798048450;
+        d=1e100.net; s=20260707; t=1797445695; x=1798050495;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Apxsxi3X4C/ZaAzGrweOJCQJZrVMxsEG1yp2n72s9DA=;
-        b=hXTE1zbQQOXsHBQPBVEEt+tkJ+ERFonxssgp6Dx3UDaNlMD1eVKFhvCQ+iRurcbh/+
-         7dr5MmF6aKhcraoyQIlMkCXvkL6W0Clhpc/IoDmQ6keltmwQ6R3PhXTrkiFrdt0qW0zQ
-         Ed/VhoACSQ2PPLvue4lXLLHUmFd8PqR0pLTYYmLVuXGdCyaxgoa+SIhFcZV4ha8qj9FS
-         S/DXyJajoNbzmuSxTCCkk3GTisZJQfugY34Ow9h20NsK0xi5Ppn/8LaaNl+G9K8WCb1s
-         33fAU6ecGCsSUBdMqAcqjsJpzUegIDSlGoqvgXOJ7/Jg6at+eoDPe5pr9MPDbO/aC/dP
-         IHZA==
-X-Gm-Message-State: AB4q+uEs0sFJnIRxcrY7cZOcwZhyeQBLDrdywhiYMHjCPMJcTv2it8fl
-	OW57s9QY4uoia8Y/qPm+ESep2JEhee24eWZix0Uf8mmtWZkmgHf3ixNeq4Cvix/+m3YJ8CQ9Q9q
-	a0oG9W30VpKgXxgIYGC7zJZhq2FvJG/M=
-X-Gm-Gg: AZFdTZcxZG1pqyLErIkRDQviaYinM+4URyBdltEbf4qK0xe9DNX3/ZuJxmNrcsqAs1W
-	YpTGt05k2Daw3QRm5NBtek7XKdAtUiWJT6j7L7/xzPmLd+mVW5JmDSyvQ7Mxwz7VK1vADHuQH/7
-	3BFhCFLaRM2xJ6KtudtqHyoVnyV/Ts01zO6CpGVVUvwiJWAmNvheQbVEW0xkc6s2xixIWSi2r7j
-	0YS7pEwW8Wm7bdz3vI0fL1/TnnJM0vSzEcadpTHs0nYvu5M1Km/BVabCRBj3O4zeFgD3pWlfkmy
-	l5q+bcB9WMjH1cpc5s1v/plvhyL2p667XTaH7UOd/CRmNCBDsIKko23g7xuIkRDyFwXZaOo4Ou4
-	veEl92100LTfJaSbIzguR8vH4thDn/CLvpqd5uEYkEjqkwOJV8BaaeQkrG6a3Kng9mI7oSqWMoa
-	h8eF6CIud9+nxgLu+Bu6VHLabp7YHvsV4bjl4Y9TI2mEwZStKytcIlHwzBkDfnmIMoubJ5Z+Laa
-	S1cehEDsZB6pxcF66UGGcd0t1D/6w==
-X-Received: by 2002:a05:690c:6f8c:b0:8a7:1943:17cb with SMTP id
- 00721157ae682-8b7bf2542c4mr12092927b3.90.1797443650358; Wed, 16 Dec 2026
- 09:54:10 -0800 (PST)
+        bh=TofwkP/O9d9JF8hv/nGwfrHj/d6XjqO8c01NuWQ89pg=;
+        b=m8LPhFi9lEB8d45yZ+LJJeZiYratJDVbf6f0Pe9xC2ycKeLJxumgNkxZIanXY755Ho
+         CNEguZyUraIdfLHDsjjVs5FlC4VTmHW3dsfLOI0CuOh0Ne6U6jX19cgwzyg6WmtJPicm
+         KnbeiTGDxt8VwiGgo9q+TSaBjS3zFg+9GgkYAeEFqqX07JdHaSa2h7fh3UJySD6z94uZ
+         T84iIxLzoq9kv7IODSJ2ENAm7rsoPE/3KtrD8u5VaBg+AHdfFj7nlFpVsHkihTKcCcnh
+         Tos95oSubUBmO3L4TCCc+EehItHdfpWTRmdkfsmWB3nkSN5JcUawqiNhWa57GQzFWwT3
+         U5cQ==
+X-Gm-Message-State: AB4q+uHj6J8eL04SeSyq8ha0uQgUqR2ig7eCrsjhzLDUYZV9Cl2ffxvZ
+	acH0qT1mTgzKokErQGIkZeYV5nNyVA6XOfsfk0NwW60Kj4rfFnSxQCgAM1fVkzpM159F+Kh8q94
+	5gICP6vvFWQt/ZFmskn4MXBb4/lZ1UClCXe/xOnc=
+X-Gm-Gg: AZFdTZdtermVSYBES5oRXq8viFdl2ZqVwA9g8UoztZzom6tWPXpV5iucvBEwZ2DRcBo
+	qt4GsDBA6e3iWRyMe+HMG6govYdJYe9RgiO11SZiIt1Q5QySGXzm9KfBWKBqWPrfcOFsZzY9FGG
+	/YA4XCxzSzUdP7quY8KnZ2PLpJdzvsLRODC3EYqpJiVvfGsqxrrIomDBdBNBMuMXZvyCskEHScr
+	dDq+Ri7vTYa90Yg2UxMmgifAb2Gdp5eyhYU1rUAG4VqPHh3FHWs5eX/awp02EYUSEtrUCocFc+K
+	8cuk0rrmKPwZjmmweT6BAHOdd7p6qY+BwWqsJtjMhl6uLmXsn0IvG/u8MhHh/kDlC4Mxr2/Njrd
+	cqB4b4X0P7dne8RJEVXR5BQG3mybPFQ4L6WnL3xLgNvq48UyDrGeh77Fu64CRpug+wYDhx5AoMT
+	9CChI3zFBqUbQ50OO+I6FODCHzYDuHoOmskShpuRjwv1r0B8jYaQZNXmqWyaU7QA1sP68L7oEgO
+	LHVfaGI
+X-Received: by 2002:a05:690c:6893:b0:8b3:2eb4:1429 with SMTP id
+ 00721157ae682-8b7bf2a8449mr14052557b3.65.1797445695060; Wed, 16 Dec 2026
+ 10:28:15 -0800 (PST)
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -105,120 +105,169 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215205317.462-1-bsloane_git@owlcyberdefense.com> <20261215205317.462-5-bsloane_git@owlcyberdefense.com>
-In-Reply-To: <20261215205317.462-5-bsloane_git@owlcyberdefense.com>
+References: <20261215090544.173864-1-jjanasek@redhat.com> <20261215090544.173864-2-jjanasek@redhat.com>
+In-Reply-To: <20261215090544.173864-2-jjanasek@redhat.com>
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
-Date: Wed, 16 Dec 2026 12:53:58 -0500
-X-Gm-Features: Aa3M54pSMbzXmiaX97OAyAPjajgX20mQc3O6CAfonFxSUcr3Rpx2cVIEqOInBrM
-Message-ID: <CAEjxPJ79zwwe0S8XiKccVtYoffBE=HYiaWSx_FHc=Ddgg-cNRw@mail.gmail.com>
-Subject: Re: [PATCH v2 userspace 5/5] mcstrans: Support relative includes.
-To: bsloane_git@owlcyberdefense.com
-Cc: selinux@vger.kernel.org, Brandon Sloane <bsloane@owlcyberdefense.com>
+Date: Wed, 16 Dec 2026 13:28:04 -0500
+X-Gm-Features: Aa3M54ovtXEM_05suSV25aQdZfXRAo-j2UzVqpkerSW8fO6BatdeOFCwpxtDbxM
+Message-ID: <CAEjxPJ6tFktAMDbVhJmF_GRoRu_DsbgtPe7Wu5k+zox5i23FPw@mail.gmail.com>
+Subject: Re: [RFC PATCH userspace v4 01/17] libsepol: add internal hashtab
+ iterator and string list helpers
+To: Jan Janasek <jjanasek@redhat.com>
+Cc: selinux@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 15, 2026 at 3:53=E2=80=AFPM <bsloane_git@owlcyberdefense.com> w=
+On Tue, Dec 15, 2026 at 4:05=E2=80=AFAM Jan Janasek <jjanasek@redhat.com> w=
 rote:
 >
-> From: Brandon Sloane <bsloane@owlcyberdefense.com>
+> The public introspection API added in the commits that follow needs a
+> few pieces of shared plumbing. Add them up front, in one place, so the
+> later commits contain API surface and little else:
 >
-> When parsing an setrans config file, we now update our working directory
-
-The code no longer changes the working directory, so please update the
-description.
-
-> to match the location of the config file. As a result, we are able to
-> handle relative includes as being relative to the location of the file
-> specifying them.
+>   - hashtab_iter_init() / hashtab_iter_next(), a generic cursor over any
+>     policydb symbol table. This is the backend for the hashtab-backed
+>     public iterators (classes, types, commons, categories, sensitivities,
+>     filename and range transitions).
 >
-> Signed-off-by: Brandon Sloane <bsloane@owlcyberdefense.com>
+>   - string_list_contains() / _add() / _add_unique() / _del() / _scopy(),
+>     used to accumulate and hand back the name lists that several of the
+>     record getters produce. _scopy() is a shallow copy whose borrowed
+>     lifetime is documented on the declaration, since public getters are
+>     built on it later in the series.
+>
+>   - ebitmap_find_next_set_bit(), shared by the ebitmap-backed iterators.
+>
+>   These three are declared in a new, uninstalled src/iter_helpers.h;
+>   none of them is public API and no installed header changes.
+>
+>   - policydb_sym_unindexed() and DEFINE_VALUE_TO_NAME() in private.h.
+>     The first is the one test for "this symbol kind has no
+>     reverse-lookup index yet", so that count, exists, query and iterate
+>     for a kind always agree on such a policydb.
+>
+> One existing function is also changed, rather than only added to:
+> sepol_av_to_string() dereferenced policydbp->class_val_to_struct[tclass
+> - 1] before validating anything. It now rejects a NULL policydb, an
+> out-of-range class and a policydb whose class index has not been built,
+> and tolerates a NULL class_datum. Every in-tree
+> caller already passes an in-range class from an indexed policydb, so
+> this is not a fix for an observed bug; it is a precondition for the
+> public sepol_policydb_av_to_string() wrapper added later in the series,
+> which lets a caller supply the class value directly.
+>
+> Nothing else here has a caller until the commits that follow.
+>
+> Co-developed-by: Juraj Marcin <juraj@jurajmarcin.com>
+> Signed-off-by: Juraj Marcin <juraj@jurajmarcin.com>
+> Signed-off-by: Jan Janasek <jjanasek@redhat.com>
 > ---
+
+> diff --git a/libsepol/src/private.h b/libsepol/src/private.h
+> index 111be23a..8596c2dc 100644
+> --- a/libsepol/src/private.h
+> +++ b/libsepol/src/private.h
+> @@ -112,6 +112,70 @@ extern size_t put_entry(const void *ptr, size_t size=
+, size_t n,
+>                         struct policy_file *fp);
+>  extern int str_read(char **strp, struct policy_file *fp, size_t len);
 >
-> diff --git a/mcstrans/man/man5/setrans.conf.5 b/mcstrans/man/man5/setrans=
-.conf.5
-> index f63ffd0c..9edc498d 100644
-> --- a/mcstrans/man/man5/setrans.conf.5
-> +++ b/mcstrans/man/man5/setrans.conf.5
-> @@ -25,7 +25,7 @@ creates a new domain with the supplied name.
->
->  .TP
->  Include\fR
-> -read and process the contents of the specified configuration file.
-> +read and process the contents of the specified configuration file. Relat=
-ive paths are resolved relative to the file containing the include statemen=
-t.
+> +/*
+> + * Unindexed policydbs
+> + * =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> + * The reverse-lookup arrays (sym_val_to_name[] and the *_val_to_struct
+> + * arrays) are built by policydb_index_classes() and
+> + * policydb_index_others(), from policydb_read() and expand_module(). A
+> + * policydb from sepol_policydb_create() has none of them although
+> + * policydb_init() already declared object_r, sepol_user_modify() builds
+> + * only the user ones, and a failed read can leave some missing. Checkin=
+g
+> + * a value against nprim is not enough to make indexing them safe.
+> + *
+> + * The public API reports a symbol kind whose arrays are missing as
+> + * empty: *_count() 0, *_exists() "not present", *_iter_create() an empt=
+y
+> + * iterator, *_query() and *_query_by_value() NULL with success, and
+> + * *_value_to_name() an error. policydb_sym_unindexed() is the one test
+> + * for this; it checks every array of the kind, so all functions for one
+> + * kind agree. Code that needs another kind's names (a user's roles, a
+> + * role's types) checks that kind where it uses it.
+> + */
+> +static inline int policydb_sym_unindexed(const policydb_t *p, unsigned i=
+nt sym)
+> +{
+> +       if (!p->symtab[sym].nprim)
+> +               return 0;
+> +       if (!p->sym_val_to_name[sym])
+> +               return 1;
+> +       switch (sym) {
+> +       case SYM_CLASSES:
+> +               return !p->class_val_to_struct;
+> +       case SYM_ROLES:
+> +               return !p->role_val_to_struct;
+> +       case SYM_TYPES:
+> +               return !p->type_val_to_struct;
+> +       case SYM_USERS:
+> +               return !p->user_val_to_struct;
+> +       case SYM_BOOLS:
+> +               return !p->bool_val_to_struct;
+> +       default:
+> +               return 0;
+> +       }
+> +}
+> +
+> +/* Generate a sepol_*_value_to_name() for symbol kind `sym`. */
+> +#define DEFINE_VALUE_TO_NAME(fn, desc, sym)                             =
+ \
+> +       int fn(sepol_handle_t *handle, const sepol_policydb_t *p,        =
+\
+> +              uint32_t value, const char **name)                        =
+\
+> +       {                                                                =
+\
+> +               if (!name)                                               =
+\
+> +                       return STATUS_ERR;                               =
+\
+> +               *name =3D NULL;                                          =
+  \
+> +               if (!p)                                                  =
+\
+> +                       return STATUS_ERR;                               =
+\
+> +               if (value < 1 || value > p->p.symtab[sym].nprim) {       =
+\
+> +                       ERR(handle, "invalid " desc " value %u", value); =
+\
+> +                       return STATUS_ERR;                               =
+\
+> +               }                                                        =
+\
+> +               if (policydb_sym_unindexed(&p->p, sym)) {                =
+\
+> +                       ERR(handle,                                      =
+\
+> +                           "policy " desc " name index is not built");  =
+\
+> +                       return STATUS_ERR;                               =
+\
+> +               }                                                        =
+\
+> +               *name =3D p->p.sym_val_to_name[sym][value - 1];          =
+  \
+> +               return STATUS_SUCCESS;                                   =
+\
+> +       }
 
-This is not true when setrans.conf comes from a fallback configuration
-root, and that is my mistake. In my review of v1 I said that joining the
-include to the nominal directory would also get the fallback lookup. It
-does not, because glob() runs first and only looks in that directory.
+This returns success with *name =3D=3D NULL if the value is in range but no
+symbol uses it. policydb_validate() accepts such gaps: I edited a kernel
+policy so that it has 5 type values but uses only 4 of them. It loads,
+and sepol_type_value_to_name() for value 5 returns 0 and a NULL name.
+The headers only say "Returns non-zero on invalid value", so callers will
+not expect that.
 
-If only /usr/lib/selinux/mls/setrans.conf exists, selinux_policy_open()
-opens it, but state->filename and state->dirname still refer to
-/etc/selinux/mls. With "Include=3D./setrans.d/x.conf" in that file, I get:
-
-  /etc/selinux/mls/setrans.conf:2 Could not find included file
-./setrans.d/x.conf
-
-and mcstransd exits, even though /usr/lib/selinux/mls/setrans.d/x.conf
-exists. If /etc/selinux/mls/setrans.d/x.conf exists too, that one is
-loaded instead, without any message.
-
-selinux_policy_open() does not tell the caller which file it opened, so
-fixing this properly probably needs a libselinux change. I would be fine
-with documenting the limitation here instead: relative paths are
-resolved against the directory under /etc/selinux, even if the file was
-read from a fallback root, so a setrans.conf shipped under
-/usr/lib/selinux should use absolute paths for its own fragments. Commit
-cf7f7f16e92d already recommends absolute paths there.
-
-> diff --git a/mcstrans/src/mcstrans.c b/mcstrans/src/mcstrans.c
-> index f4e5a175..2593afb3 100644
-> --- a/mcstrans/src/mcstrans.c
-> +++ b/mcstrans/src/mcstrans.c
-> @@ -861,7 +864,12 @@ static int process_trans(char *buffer, process_trans=
-_state *state)
->         if (!strcmp(raw, "Include")) {
->                 unsigned int n;
->                 glob_t g =3D { 0 };
-> -               int rc =3D glob(tok, GLOB_ERR, &glob_errfunc, &g);
-> +               const char *glob_pattern =3D anchor_path(state->dirname, =
-tok);
-> +               if (!glob_pattern) {
-> +                       syslog(LOG_ERR, "%s:%d error processing include: =
-%s",
-> +                              state->filename, state->lineno, strerror(e=
-rrno));
-> +               }
-> +               int rc =3D glob(glob_pattern, GLOB_ERR, &glob_errfunc, &g=
-);
-
-Two problems here:
-
-- glob_pattern is never freed, so every Include line leaks it, again on
-  each reload. LeakSanitizer confirms it.
-
-- There is no return after the syslog() call, so a failure goes on to
-  call glob(NULL, ...). glibc returns an error for that, which only adds
-  a misleading "Error searching for" message, but other C libraries may
-  crash.
-
-This fixes both, and I tested it:
-
-                char *glob_pattern =3D anchor_path(state->dirname, tok);
-                if (!glob_pattern) {
-                        syslog(LOG_ERR, "%s:%d error processing include: %s=
-",
-                               state->filename, state->lineno, strerror(err=
-no));
-                        return -1;
-                }
-                int rc =3D glob(glob_pattern, GLOB_ERR, &glob_errfunc, &g);
-                free(glob_pattern);
-
-A smaller point: the directory name is now part of the glob pattern, so
-any glob characters in it are interpreted. A setrans.conf in a directory
-named "b[1]" cannot find its own relative includes. That is unlikely
-under /etc/selinux, but --setrans now accepts any path. Please either
-escape those characters in the directory part or mention it in the man
-page.
+I did not see a compiler produce such a policy, so this takes an unusual
+or crafted one, but then the caller dereferences NULL. Please return an
+error if the entry is NULL. I tried that: it fixes all eight functions
+and the tests still pass. sepol_class_perm_value_to_name() documents its
+NULL case and is fine as is.
