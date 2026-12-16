@@ -1,72 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797461724;
-	b=uIZ5sqyZoOU7ccF01qdX8OutZ9Dh7VJao7gEqr1uTskxK0pxD5Pi10Q9FJIwjK5whIEq
-	 zRo9l5uESCefqTmtM0KDsbM/EvEQ1lRbrWKq+YvuipGZTTSRWq0uUE5ECauD2rP1XvrLR
-	 RVIpFLkqmCQicrqRx71leIt3yCtjS4utoiqnA5c9DoiVJphObNHRU4jsawK21yBX7kGGk
-	 MGEHmizPREewL4pwpzqSqqbAB9FaFHrJJjb+1mqMYRyGi07cpFoQsCU6t2mWX641ItcR4
-	 aVHubqF8yZGEClaeISCuOkY0GwOP/xvk+qiSUJwwfDin7W1tc8lW11DKGDl/8AbiG1A==
+	t=1797461725;
+	b=luoBKE3eXlCYBY7ChkfjEH18Qv2pwwqpAOfWzdxa/H0VwQPL0h72x4/uaKmNFBvX+VBn
+	 NuYsjNyBqUhwzprCE1gk0qCQTVKmJ7d3d4VMsUqkQIBNWjjzrH9Ii/jC14iZqN4fxMK6d
+	 wb3TXCryDmV5UA8RY8X7aT7dtRY5aenx1mOqwXgTp0jBZq4RDWshzw/0SMqAYpY9Wz/tm
+	 8/FJL2/4h9h6ds3OHdRkMwNaPUXCtNJRm291zDIiSd33skxekixvA+pS8v/MZbmduwVwT
+	 Yn30FvAK7SOe1grTDU5AXaiBZDxKNIZUciLX6+VsRYCHHgmcKHocTLUJ+27j3dTnJFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797461724;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797461725;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=8cSiIMV8wzSLxTJ2IsY6ZtYhSF+Kv4SncD9eHL2ruLI=;
-	b=qX3P3hePfgxRNUo5qoWqJppd7MyMriZXn0tMjmpUqq25bSrTeTGPgSll3ykDbynTTcKR
-	 UU2hGYf8b+1N6KYOE46StL3HLFZB6hPIAi1fxUaDAKPoaAS+xTokoUTQzOIog3qN3NE/X
-	 Qy9jFwRZgWzQ0/kEzEtVgGGkeZFNblQGCYS1O6UXFnxllym3P7aBrYgqAlX0UpsdOTmhT
-	 w8SFfc0ydubg1/MLnwXZZY02eee1GxlvLDaygORnENY4gbOWBPaIjHR2XXo2fI2JOtwKT
-	 P5A6QnKtl6k8CEn1o326rTiXN6BUGRwNQxt5+mW6p4DqfD/a/ZMmlVobhR9QA06vl/Q==
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=rELQVlakT9PF3Ue4TQLztgPvIx35q3YJl7eb/lQeYww=;
+	b=RGhYkg15UJM12dM8YERyq4g9wx8zoNxl3kIeQ/Dmr0mZbQMApbpws40lw2xmYSvHGES3
+	 2guO1JtVBDFdLLbZomPoeWDadpmVwD+a5Wj/eozg8GmquPwAqBoBZ6FWDpTnNwJf4jprJ
+	 1FZDZ4oHhlYi7tJZahwo9FCpzA3PG3ojW2IuKKLhmfBRVgkshdclUIcw0tgegrIaUrs61
+	 EoWGRAruyW52RwcBja8XrZ0kYzJG/Ua8PiBxgV040PK9S6A+jBYXv8M0ljkTBKdu+83Ip
+	 Ab5cSHEt2YM8GlDRrLgIH2kcFWjzKwqpfVTr4PZFiRLd9NGpoizJm+DK7VVcxGhw2tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fYblcfOs;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AEfjLTtx;
 	arc=none smtp.remote-ip=170.10.133.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A12A5606A31D
-	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 22:55:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A12A5606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31161606A31D
+	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 22:55:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31161606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fYblcfOs
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AEfjLTtx
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797461722;
+	s=mimecast20190719; t=1797461724;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=8cSiIMV8wzSLxTJ2IsY6ZtYhSF+Kv4SncD9eHL2ruLI=;
-	b=fYblcfOsDbHke33ysP71H2RRvK1cN9KE0x9QOIFkleADZG880UbT1fo6yXChZZr2wtMhso
-	W7KMPAn2ZUM7x+OCIimKXDDCHmm0hmNzeA7RP9AWdlK/p4XS64EV8nDxmTkQ9NLYxXtgva
-	Ra8B2TK/xP7I4nwrDhQbRVpHBSs3HGU=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=rELQVlakT9PF3Ue4TQLztgPvIx35q3YJl7eb/lQeYww=;
+	b=AEfjLTtx/W3XE2NsuazfZUWVyvi/pgUx8S2mj1OpdMlunsOud4e1yH93Ka5vE3spZFqewn
+	5LnvIYp4VZmbIgvWZsRsL3tcMU4fILuAjUQIO6fvSLVN9tiJ5kv04OTrE5LzL8MW8amia9
+	ppmN+mX5m+ZTesjvpFOVdQsyMqksSzs=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-282-5t8HDvVjNVqWFebZ7_N1Yg-1; Wed,
- 16 Dec 2026 22:55:20 +0000
-X-MC-Unique: 5t8HDvVjNVqWFebZ7_N1Yg-1
-X-Mimecast-MFC-AGG-ID: 5t8HDvVjNVqWFebZ7_N1Yg_1797461719
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-332-vJ4zaYTSPpyHEkSq6U1gvA-1; Wed,
+ 16 Dec 2026 22:55:19 +0000
+X-MC-Unique: vJ4zaYTSPpyHEkSq6U1gvA-1
+X-Mimecast-MFC-AGG-ID: vJ4zaYTSPpyHEkSq6U1gvA_1797461718
 Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 8AF05195609E
-	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 22:55:19 +0000 (UTC)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 7E314180048E;
+	Wed, 16 Dec 2026 22:55:18 +0000 (UTC)
 Received: from jjanasek-thinkpadt14gen5.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id DFB7F1956086
-	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 22:55:18 +0000 (UTC)
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 6D5951956086;
+	Wed, 16 Dec 2026 22:55:17 +0000 (UTC)
 From: Jan Janasek <jjanasek@redhat.com>
 To: selinux@vger.kernel.org
-Subject: [RFC PATCH userspace v6 01/17] libsepol: add internal hashtab iterator and string list helpers
-Date: Wed, 16 Dec 2026 23:54:59 +0100
-Message-ID: <20261216225515.837661-2-jjanasek@redhat.com>
-In-Reply-To: <20261216225515.837661-1-jjanasek@redhat.com>
-References: <20261216225515.837661-1-jjanasek@redhat.com>
+Cc: Stephen Smalley <stephen.smalley.work@gmail.com>,
+	"Christopher J . PeBenito" <pebenito@ieee.org>
+Subject: [RFC PATCH userspace v6 00/17] libsepol: add public API for policy introspection
+Date: Wed, 16 Dec 2026 23:54:58 +0100
+Message-ID: <20261216225515.837661-1-jjanasek@redhat.com>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -79,369 +77,264 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-The public introspection API added in the commits that follow needs a
-few pieces of shared plumbing. Add them up front, in one place, so the
-later commits contain API surface and little else:
+Hi all,
 
-  - hashtab_iter_init() / hashtab_iter_next(), a generic cursor over any
-    policydb symbol table. This is the backend for the hashtab-backed
-    public iterators (classes, types, commons, categories, sensitivities,
-    filename and range transitions).
+This is v6 of the RFC series adding a public, read-only libsepol API for
+policy introspection.
 
-  - string_list_contains() / _add() / _add_unique() / _del() / _scopy(),
-    used to accumulate and hand back the name lists that several of the
-    record getters produce. _scopy() is a shallow copy whose borrowed
-    lifetime is documented on the declaration, since public getters are
-    built on it later in the series.
+It applies on top of "[PATCH userspace v4 0/3] libsepol:
+sepol_user_modify() fixes" and "[PATCH userspace 0/5] libsepol: fail
+instead of crashing on missing names". The second holds the fixes to
+existing functions that were still in the RFC, split out as you asked in
+the v4 review.
 
-  - ebitmap_find_next_set_bit(), shared by the ebitmap-backed iterators.
+v5: https://lore.kernel.org/selinux/20261215224949.306324-1-jjanasek@redhat.com/
 
-  These three are declared in a new, uninstalled src/iter_helpers.h;
-  none of them is public API and no installed header changes.
+Thank you, Stephen, for the reviews of v5 and of v4 patches 01 and 03.
 
-  - DEFINE_VALUE_TO_NAME() in private.h, which generates the
-    sepol_*_value_to_name() functions. The comment on
-    policydb_sym_unindexed() now also says how the public API reports a
-    symbol kind whose index is not built, so that count, exists, query
-    and iterate for a kind always agree on such a policydb. A value in range that no
-    symbol uses is an error, not success with a NULL name:
-    policydb_validate() accepts such gaps, and checkpolicy leaves one
-    in every kernel policy for each role attribute.
+Changes since v5
+----------------
+ - 01: sepol_*_value_to_name() fail for a value that no symbol uses
+   (test in patch 15); checkpolicy leaves one per role attribute in
+   kernel policies.
+ - 03: an alias reports its primary type's flags and bounds as well as
+   its own, so base and kernel policies agree.
+ - 05: users.h says when the _sens() getters return 0.
+ - 06: the description no longer claims that base and expanded policies
+   always agree.
+ - 09: policydb.h documents what optional blocks add that the records
+   miss, in your wording with one correction: the block's statements
+   are missing for its own symbols too. The two neverallow constants
+   are dropped.
+ - 10: a new test clears each kind of name an initial SID's context
+   uses.
 
-Nothing else here has a caller until the commits that follow.
+Applying your comments across the series:
+ - A missing name for an alias's primary type or for bounds makes a
+   lookup fail. SEPOL_TYPE_FLAGS_EXPAND_ATTR_* are dropped; no policy
+   file stores them.
+ - The headers use no internal names (constants.h excepted), no longer
+   overclaim (declaration order, constraint role names, nameless
+   capabilities), and document counts, aliases, unused values, the
+   getters' 0 or NULL results and the base/kernel differences.
+ - <sepol/sepol.h> adds no unprefixed names, and every public constant
+   that repeats an internal value is static_assert()ed.
 
-Co-developed-by: Juraj Marcin <juraj@jurajmarcin.com>
-Signed-off-by: Juraj Marcin <juraj@jurajmarcin.com>
-Signed-off-by: Jan Janasek <jjanasek@redhat.com>
----
- libsepol/src/hashtab.c      |  46 +++++++++++++++++
- libsepol/src/iter_helpers.h |  83 ++++++++++++++++++++++++++++++
- libsepol/src/private.h      |  37 +++++++++++--
- libsepol/src/util.c         | 100 ++++++++++++++++++++++++++++++++++++
- 4 files changed, 263 insertions(+), 3 deletions(-)
+Open questions
+--------------
+A test consumer using only the public headers matches seinfo and
+sesearch on a Fedora targeted policy, but has no value getter or
+name-to-value lookup, gets MLS levels only as strings, and needs
+<sepol/policydb/polcaps.h> for capability names. Which of these belong
+in the first version?
+
+Christopher, SETools uses the enabled state of conditional rules, which
+the API does not report yet. Would sepol_cond_rule_iter_is_enabled()
+work for you? The new portcon, netifcon, nodecon, ibpkeycon and
+ibendportcon iterators stay, as you and Stephen suggested.
+
+Not addressed yet
+-----------------
+ - From the v3 AI review: renaming has_next, a user value accessor,
+   query_by_value vs value_to_name on invalid values, an fscon
+   iterator, map entries only in the last patch.
+ - sepol_type_get_subtypes() differs between kernel and source-format
+   policies (documented); type records stay quadratic in their members,
+   as you allowed.
+ - Known limitations: sepol_policydb_to_image() leaks on a rejected
+   image (existing code), a policydb is unusable after a failed read,
+   and a base reports tunables as booleans.
+
+The series is on branch public-api-submit at
+https://github.com/JJanasek/selinux.
+
+Testing
+-------
+Every patch builds and passes the libsepol tests and make check-format.
+The final tree runs 195 and 190 (MLS) tests, is clean under
+ASan/UBSan, and the rest of userspace gives the same test results as on
+main.
+
+AI assistance disclosure
+------------------------
+Portions of this series were drafted with assistance from Cursor
+(https://cursor.com) under my direction and review. All code is
+submitted under my Signed-off-by.
+
+Thanks,
+Jan
+
+Jan Janasek (17):
+  libsepol: add internal hashtab iterator and string list helpers
+  libsepol: add MLS, category set, and common permission iterators
+  libsepol: add public type record structure and iterator
+  libsepol: add test infrastructure and type iterator tests
+  libsepol: add public user iterator and accessors
+  libsepol: add public role record structure and iterator
+  libsepol: add public class record structure
+  libsepol: add public class iterator and tests
+  libsepol: add public policy constants and policydb property getters
+  libsepol: add context resolution from policy values and SIDs
+  libsepol: add AV rule, conditional, and boolean iterators
+  libsepol: add AV rule and conditional iterator tests
+  libsepol: add ocontext iterators for initial SIDs and named contexts
+  libsepol: add filename transition, permissive, polcap, range
+    transition, and role rule iterators
+  libsepol: add record API tests for type, role, class, and user
+  libsepol: add tier-2 integration tests
+  libsepol: add symbol map entries and umbrella header for new public
+    API
+
+ libsepol/include/sepol/av_rule.h              |  167 +
+ libsepol/include/sepol/booleans.h             |   44 +
+ libsepol/include/sepol/cat_set.h              |   58 +
+ libsepol/include/sepol/class_record.h         |  201 ++
+ libsepol/include/sepol/classes.h              |   84 +
+ libsepol/include/sepol/common_perm.h          |   84 +
+ libsepol/include/sepol/conditional.h          |  162 +
+ libsepol/include/sepol/constants.h            |   59 +
+ libsepol/include/sepol/context.h              |   48 +
+ libsepol/include/sepol/filename_trans.h       |   60 +
+ libsepol/include/sepol/flask.h                |   31 +
+ libsepol/include/sepol/mls_iter.h             |  123 +
+ libsepol/include/sepol/ocontext.h             |  453 +++
+ libsepol/include/sepol/permissive.h           |   48 +
+ libsepol/include/sepol/polcap.h               |   64 +
+ libsepol/include/sepol/policydb.h             |  106 +
+ libsepol/include/sepol/policydb/flask_types.h |   52 +-
+ libsepol/include/sepol/range_trans.h          |   79 +
+ libsepol/include/sepol/role_record.h          |   80 +
+ libsepol/include/sepol/role_rule.h            |   74 +
+ libsepol/include/sepol/roles.h                |   83 +
+ libsepol/include/sepol/sepol.h                |   58 +-
+ libsepol/include/sepol/type_record.h          |   88 +
+ libsepol/include/sepol/types.h                |  114 +
+ libsepol/include/sepol/users.h                |  108 +-
+ libsepol/src/av_rule.c                        |  418 +++
+ libsepol/src/av_rule_internal.h               |   62 +
+ libsepol/src/booleans.c                       |  127 +
+ libsepol/src/cat_set.c                        |   79 +
+ libsepol/src/cat_set_internal.h               |   10 +
+ libsepol/src/class_record.c                   | 1052 +++++++
+ libsepol/src/class_record_internal.h          |  142 +
+ libsepol/src/classes.c                        |  639 ++++
+ libsepol/src/common_perm.c                    |  182 ++
+ libsepol/src/conditional_public.c             |  309 ++
+ libsepol/src/context.c                        |  201 ++
+ libsepol/src/filename_trans.c                 |  172 +
+ libsepol/src/hashtab.c                        |   46 +
+ libsepol/src/initial_sids.h                   |   31 +
+ libsepol/src/iter_helpers.h                   |   83 +
+ libsepol/src/kernel_to_common.h               |   22 +-
+ libsepol/src/libsepol.map.in                  |  274 ++
+ libsepol/src/mls_iter.c                       |  186 ++
+ libsepol/src/ocontext.c                       | 1217 ++++++++
+ libsepol/src/permissive_iter.c                |   85 +
+ libsepol/src/polcap_iter.c                    |   87 +
+ libsepol/src/policydb_public.c                |   50 +
+ libsepol/src/private.h                        |   37 +-
+ libsepol/src/range_trans.c                    |  132 +
+ libsepol/src/role_record.c                    |  332 ++
+ libsepol/src/role_record_internal.h           |   31 +
+ libsepol/src/role_rule.c                      |  144 +
+ libsepol/src/roles.c                          |  411 +++
+ libsepol/src/type_record.c                    |  370 +++
+ libsepol/src/type_record_internal.h           |   33 +
+ libsepol/src/types.c                          |  355 +++
+ libsepol/src/users.c                          |  215 ++
+ libsepol/src/util.c                           |  100 +
+ libsepol/tests/helpers.c                      |    6 +
+ libsepol/tests/helpers.h                      |    5 +
+ libsepol/tests/libsepol-tests.c               |   10 +
+ .../tests/policies/test-iter/alias-mod.conf   |   13 +
+ libsepol/tests/policies/test-iter/iter.conf   |  139 +
+ .../tests/policies/test-iter/nested-attr.conf |   44 +
+ .../policies/test-iter/nested-cycle.conf      |   44 +
+ libsepol/tests/test-av-rule.c                 |  912 ++++++
+ libsepol/tests/test-av-rule.h                 |   10 +
+ libsepol/tests/test-context-api.c             |  412 +++
+ libsepol/tests/test-context-api.h             |   10 +
+ libsepol/tests/test-iter-classes.c            |  373 +++
+ libsepol/tests/test-iter-classes.h            |    7 +
+ libsepol/tests/test-iter-roles.c              |  318 ++
+ libsepol/tests/test-iter-roles.h              |    9 +
+ libsepol/tests/test-iter-types.c              |  324 ++
+ libsepol/tests/test-iter-types.h              |   11 +
+ libsepol/tests/test-iter-users.c              |  213 ++
+ libsepol/tests/test-iter-users.h              |    8 +
+ libsepol/tests/test-iter.c                    |  147 +
+ libsepol/tests/test-iter.h                    |   10 +
+ libsepol/tests/test-records.c                 | 1737 +++++++++++
+ libsepol/tests/test-records.h                 |   10 +
+ libsepol/tests/test-tier2.c                   | 2762 +++++++++++++++++
+ libsepol/tests/test-tier2.h                   |   10 +
+ 83 files changed, 17610 insertions(+), 96 deletions(-)
+ create mode 100644 libsepol/include/sepol/av_rule.h
+ create mode 100644 libsepol/include/sepol/cat_set.h
+ create mode 100644 libsepol/include/sepol/class_record.h
+ create mode 100644 libsepol/include/sepol/classes.h
+ create mode 100644 libsepol/include/sepol/common_perm.h
+ create mode 100644 libsepol/include/sepol/conditional.h
+ create mode 100644 libsepol/include/sepol/constants.h
+ create mode 100644 libsepol/include/sepol/filename_trans.h
+ create mode 100644 libsepol/include/sepol/flask.h
+ create mode 100644 libsepol/include/sepol/mls_iter.h
+ create mode 100644 libsepol/include/sepol/ocontext.h
+ create mode 100644 libsepol/include/sepol/permissive.h
+ create mode 100644 libsepol/include/sepol/polcap.h
+ create mode 100644 libsepol/include/sepol/range_trans.h
+ create mode 100644 libsepol/include/sepol/role_record.h
+ create mode 100644 libsepol/include/sepol/role_rule.h
+ create mode 100644 libsepol/include/sepol/roles.h
+ create mode 100644 libsepol/include/sepol/type_record.h
+ create mode 100644 libsepol/include/sepol/types.h
+ create mode 100644 libsepol/src/av_rule.c
+ create mode 100644 libsepol/src/av_rule_internal.h
+ create mode 100644 libsepol/src/cat_set.c
+ create mode 100644 libsepol/src/cat_set_internal.h
+ create mode 100644 libsepol/src/class_record.c
+ create mode 100644 libsepol/src/class_record_internal.h
+ create mode 100644 libsepol/src/classes.c
+ create mode 100644 libsepol/src/common_perm.c
+ create mode 100644 libsepol/src/conditional_public.c
+ create mode 100644 libsepol/src/filename_trans.c
+ create mode 100644 libsepol/src/initial_sids.h
  create mode 100644 libsepol/src/iter_helpers.h
+ create mode 100644 libsepol/src/mls_iter.c
+ create mode 100644 libsepol/src/ocontext.c
+ create mode 100644 libsepol/src/permissive_iter.c
+ create mode 100644 libsepol/src/polcap_iter.c
+ create mode 100644 libsepol/src/range_trans.c
+ create mode 100644 libsepol/src/role_record.c
+ create mode 100644 libsepol/src/role_record_internal.h
+ create mode 100644 libsepol/src/role_rule.c
+ create mode 100644 libsepol/src/roles.c
+ create mode 100644 libsepol/src/type_record.c
+ create mode 100644 libsepol/src/type_record_internal.h
+ create mode 100644 libsepol/src/types.c
+ create mode 100644 libsepol/tests/policies/test-iter/alias-mod.conf
+ create mode 100644 libsepol/tests/policies/test-iter/iter.conf
+ create mode 100644 libsepol/tests/policies/test-iter/nested-attr.conf
+ create mode 100644 libsepol/tests/policies/test-iter/nested-cycle.conf
+ create mode 100644 libsepol/tests/test-av-rule.c
+ create mode 100644 libsepol/tests/test-av-rule.h
+ create mode 100644 libsepol/tests/test-context-api.c
+ create mode 100644 libsepol/tests/test-context-api.h
+ create mode 100644 libsepol/tests/test-iter-classes.c
+ create mode 100644 libsepol/tests/test-iter-classes.h
+ create mode 100644 libsepol/tests/test-iter-roles.c
+ create mode 100644 libsepol/tests/test-iter-roles.h
+ create mode 100644 libsepol/tests/test-iter-types.c
+ create mode 100644 libsepol/tests/test-iter-types.h
+ create mode 100644 libsepol/tests/test-iter-users.c
+ create mode 100644 libsepol/tests/test-iter-users.h
+ create mode 100644 libsepol/tests/test-iter.c
+ create mode 100644 libsepol/tests/test-iter.h
+ create mode 100644 libsepol/tests/test-records.c
+ create mode 100644 libsepol/tests/test-records.h
+ create mode 100644 libsepol/tests/test-tier2.c
+ create mode 100644 libsepol/tests/test-tier2.h
 
-diff --git a/libsepol/src/hashtab.c b/libsepol/src/hashtab.c
-index 663706fd..ad8b63fe 100644
---- a/libsepol/src/hashtab.c
-+++ b/libsepol/src/hashtab.c
-@@ -32,6 +32,7 @@
- #include <sepol/policydb/hashtab.h>
- 
- #include "private.h"
-+#include "iter_helpers.h"
- 
- hashtab_t hashtab_create(unsigned int (*hash_value)(hashtab_t h,
- 						    const_hashtab_key_t key),
-@@ -280,3 +281,48 @@ void hashtab_hash_eval(hashtab_t h, const char *tag)
- 	       tag, h->nel, slots_used, h->size, max_chain_len, chain2_len_sum,
- 	       chain2_len_sum ? (float)chain2_len_sum / slots_used : 0);
- }
-+
-+static void hashtab_iter_advance(hashtab_iter_t *iter)
-+{
-+	if (!iter->table || iter->bucket >= iter->table->size)
-+		return;
-+	if (iter->curr && iter->curr->next) {
-+		iter->curr = iter->curr->next;
-+		return;
-+	}
-+	iter->curr = NULL;
-+	do {
-+		iter->bucket++;
-+	} while (iter->bucket < iter->table->size &&
-+		 (iter->curr = iter->table->htable[iter->bucket]) == NULL);
-+}
-+
-+void hashtab_iter_init(hashtab_t table, hashtab_iter_t *iter)
-+{
-+	if (!iter)
-+		return;
-+	memset(iter, 0, sizeof(hashtab_iter_t));
-+	if (!table)
-+		return;
-+	iter->table = table;
-+	iter->curr = table->size > 0 ? table->htable[0] : NULL;
-+	if (!iter->curr)
-+		hashtab_iter_advance(iter);
-+}
-+
-+void hashtab_iter_next(hashtab_iter_t *iter, hashtab_key_t *key,
-+		       hashtab_datum_t *datum)
-+{
-+	if (!iter || !key || !datum)
-+		return;
-+
-+	hashtab_node_t *node = iter->curr;
-+	hashtab_iter_advance(iter);
-+	if (node) {
-+		*key = node->key;
-+		*datum = node->datum;
-+	} else {
-+		*key = NULL;
-+		*datum = NULL;
-+	}
-+}
-diff --git a/libsepol/src/iter_helpers.h b/libsepol/src/iter_helpers.h
-new file mode 100644
-index 00000000..1bc798ca
---- /dev/null
-+++ b/libsepol/src/iter_helpers.h
-@@ -0,0 +1,83 @@
-+#ifndef _SEPOL_ITER_HELPERS_H_
-+#define _SEPOL_ITER_HELPERS_H_
-+
-+/*
-+ * Internal helpers shared by the public iterator and record code. Not
-+ * installed: none of these are part of the libsepol API.
-+ */
-+
-+#include <stdint.h>
-+
-+#include <sepol/handle.h>
-+#include <sepol/policydb/ebitmap.h>
-+#include <sepol/policydb/hashtab.h>
-+
-+struct hashtab_iter {
-+	hashtab_t table;
-+	hashtab_node_t *curr;
-+	unsigned int bucket;
-+};
-+typedef struct hashtab_iter hashtab_iter_t;
-+
-+/*
-+ * The iterator caches a bucket index and a node pointer, so the table
-+ * must not be mutated while it is live: hashtab_remove() frees the node
-+ * it may be pointing at, and a resize inside hashtab_insert() relinks
-+ * every chain under it. Passing a NULL table is allowed and yields an
-+ * iterator that is immediately exhausted.
-+ */
-+extern void hashtab_iter_init(hashtab_t table, hashtab_iter_t *iter);
-+/*
-+   Advances to the next item in hashtab, sets both pointers to NULL if no items
-+   are left
-+ */
-+extern void hashtab_iter_next(hashtab_iter_t *iter, hashtab_key_t *key,
-+			      hashtab_datum_t *datum);
-+
-+extern int string_list_contains(char **const list, uint32_t num,
-+				const char *string);
-+extern int string_list_add(sepol_handle_t *handle, char ***list, uint32_t *num,
-+			   const char *string);
-+/*
-+ * Like string_list_add(), but a no-op success (STATUS_SUCCESS without
-+ * modifying the list) if string already appears in the list.
-+ */
-+extern int string_list_add_unique(sepol_handle_t *handle, char ***list,
-+				  uint32_t *num, const char *string);
-+/* Remove every entry equal to `string`, moving the last entry into each
-+ * freed slot, so the order of the list changes. */
-+extern int string_list_del(char **list, uint32_t *num, const char *string);
-+/*
-+ * Shallow copy: allocates a new array of `num` pointers, but the
-+ * pointers themselves alias the source list's strings rather than being
-+ * duplicated. The caller frees the returned array with free(); it must
-+ * not free the individual elements.
-+ *
-+ * The copy is therefore only valid for as long as the source list owns
-+ * those strings. Anything that frees an element of the source -
-+ * string_list_del(), or destroying the record that holds it -
-+ * invalidates the corresponding entry here. Callers handing this array
-+ * to a public getter must document the same borrowed lifetime.
-+ */
-+extern int string_list_scopy(sepol_handle_t *handle, char **list, uint32_t num,
-+			     const char ***copy, uint32_t *num_copy);
-+
-+/*
-+ * Resumable version of ebitmap_for_each_positive_bit(): advances the node
-+ * and bit position to the next set bit at or after the current bit
-+ * (exclusive of highbit), returning 1 if one was found or 0 if the walk
-+ * is exhausted. Used by stateful iterators that need to pause/resume the
-+ * walk across calls rather than consuming the whole bitmap in one loop.
-+ */
-+static inline int ebitmap_find_next_set_bit(ebitmap_node_t **n, uint32_t *bit,
-+					    uint32_t highbit)
-+{
-+	while (*bit < highbit) {
-+		if (ebitmap_node_get_bit(*n, *bit))
-+			return 1;
-+		*bit = ebitmap_next(n, *bit);
-+	}
-+	return 0;
-+}
-+
-+#endif
-diff --git a/libsepol/src/private.h b/libsepol/src/private.h
-index bd4c22a9..627b04ae 100644
---- a/libsepol/src/private.h
-+++ b/libsepol/src/private.h
-@@ -123,9 +123,13 @@ extern int str_read(char **strp, struct policy_file *fp, size_t len);
-  * only the user ones, and a failed read can leave some missing. Checking
-  * a value against nprim is not enough to make indexing them safe.
-  *
-- * policydb_sym_unindexed() tells whether the arrays of a symbol kind are
-- * missing; it checks every array of the kind. Code that needs another
-- * kind's names (a user's roles) checks that kind where it uses it.
-+ * The public API reports a symbol kind whose arrays are missing as
-+ * empty: *_count() 0, *_exists() "not present", *_iter_create() an empty
-+ * iterator, *_query() and *_query_by_value() NULL with success, and
-+ * *_value_to_name() an error. policydb_sym_unindexed() is the one test
-+ * for this; it checks every array of the kind, so all functions for one
-+ * kind agree. Code that needs another kind's names (a user's roles, a
-+ * role's types) checks that kind where it uses it.
-  */
- static inline int policydb_sym_unindexed(const policydb_t *p, unsigned int sym)
- {
-@@ -149,6 +153,33 @@ static inline int policydb_sym_unindexed(const policydb_t *p, unsigned int sym)
- 	}
- }
- 
-+/* Generate a sepol_*_value_to_name() for symbol kind `sym`. */
-+#define DEFINE_VALUE_TO_NAME(fn, desc, sym)                              \
-+	int fn(sepol_handle_t *handle, const sepol_policydb_t *p,        \
-+	       uint32_t value, const char **name)                        \
-+	{                                                                \
-+		if (!name)                                               \
-+			return STATUS_ERR;                               \
-+		*name = NULL;                                            \
-+		if (!p)                                                  \
-+			return STATUS_ERR;                               \
-+		if (value < 1 || value > p->p.symtab[sym].nprim) {       \
-+			ERR(handle, "invalid " desc " value %u", value); \
-+			return STATUS_ERR;                               \
-+		}                                                        \
-+		if (policydb_sym_unindexed(&p->p, sym)) {                \
-+			ERR(handle,                                      \
-+			    "policy " desc " name index is not built");  \
-+			return STATUS_ERR;                               \
-+		}                                                        \
-+		*name = p->p.sym_val_to_name[sym][value - 1];            \
-+		if (!*name) {                                            \
-+			ERR(handle, "no " desc " has value %u", value);  \
-+			return STATUS_ERR;                               \
-+		}                                                        \
-+		return STATUS_SUCCESS;                                   \
-+	}
-+
- #ifndef HAVE_REALLOCARRAY
- static inline void *reallocarray(void *ptr, size_t nmemb, size_t size)
- {
-diff --git a/libsepol/src/util.c b/libsepol/src/util.c
-index e4acf1d8..a80f96ad 100644
---- a/libsepol/src/util.c
-+++ b/libsepol/src/util.c
-@@ -27,7 +27,10 @@
- #include <sepol/policydb/flask_types.h>
- #include <sepol/policydb/policydb.h>
- #include <sepol/policydb/util.h>
-+#include <string.h>
- 
-+#include "debug.h"
-+#include "iter_helpers.h"
- #include "private.h"
- 
- struct val_to_name {
-@@ -346,3 +349,100 @@ exit:
- 	va_end(ap);
- 	return items;
- }
-+
-+int string_list_contains(char **const list, uint32_t num, const char *string)
-+{
-+	if (!list || !string)
-+		return 0;
-+	for (uint32_t i = 0; i < num; i++) {
-+		if (!strcmp(list[i], string))
-+			return 1;
-+	}
-+	return 0;
-+}
-+
-+int string_list_add(sepol_handle_t *handle, char ***list, uint32_t *num,
-+		    const char *string)
-+{
-+	if (!list || !num || !string)
-+		return STATUS_ERR;
-+	if (*num == UINT32_MAX)
-+		goto omem;
-+	char **tmp = reallocarray(*list, *num + 1, sizeof(char *));
-+	if (!tmp)
-+		goto omem;
-+	*list = tmp;
-+
-+	(*list)[*num] = strdup(string);
-+	if (!(*list)[*num])
-+		goto omem;
-+	(*num)++;
-+
-+	return STATUS_SUCCESS;
-+
-+omem:
-+	ERR(handle, "out of memory");
-+	/* tmp is assigned to list, no separate free needed */
-+	return STATUS_ERR;
-+}
-+
-+int string_list_add_unique(sepol_handle_t *handle, char ***list, uint32_t *num,
-+			   const char *string)
-+{
-+	if (!list || !num || !string)
-+		return STATUS_ERR;
-+	if (string_list_contains(*list, *num, string))
-+		return STATUS_SUCCESS;
-+	return string_list_add(handle, list, num, string);
-+}
-+
-+int string_list_del(char **list, uint32_t *num, const char *string)
-+{
-+	if (!num || !string)
-+		return STATUS_ERR;
-+	if (!list)
-+		return (*num == 0) ? STATUS_SUCCESS : STATUS_ERR;
-+
-+	for (uint32_t i = 0; i < *num;) {
-+		if (!strcmp(list[i], string)) {
-+			free(list[i]);
-+			(*num)--;
-+			if (i < *num)
-+				list[i] = list[*num];
-+		} else {
-+			i++;
-+		}
-+	}
-+	return STATUS_SUCCESS;
-+}
-+
-+/* shallow copy, does not copy strings in the list */
-+int string_list_scopy(sepol_handle_t *handle, char **list, uint32_t num,
-+		      const char ***copy, uint32_t *num_copy)
-+{
-+	if (!copy || !num_copy)
-+		return STATUS_ERR;
-+
-+	*copy = NULL;
-+	*num_copy = 0;
-+
-+	if (num == 0)
-+		return STATUS_SUCCESS;
-+
-+	if (!list)
-+		return STATUS_ERR;
-+
-+	const char **tmp = calloc(num, sizeof(char *));
-+	if (!tmp) {
-+		ERR(handle, "out of memory");
-+		return STATUS_ERR;
-+	}
-+
-+	for (uint32_t i = 0; i < num; i++)
-+		tmp[i] = list[i];
-+
-+	*copy = tmp;
-+	*num_copy = num;
-+
-+	return STATUS_SUCCESS;
-+}
 -- 
 2.56.1
 
