@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797452778;
-	b=HQir2NRh42rj6ybt9qytilMaPcerixto5ZOoVF3h640nO0Uc7lg33oan1JxoqsPSH0iH
-	 VMZ5+YiOkM3XnkcZwHWEdXUr4VftK1nVLyg32OLm0UdXO/7UvlXkuIeCqoTVNkKodcFnz
-	 iYUBF2QI3ppr/MX5uELbhtvcdWZeqzmF8pAQwYWf45fTHugpYhdiGkgyYZBhOLt08pbab
-	 7qs3gA+uYgkPK99zl0VW4aVAmjB+wJWTUCwrqN82Y8sZxbIRU6AaxZNIzaQHT+i+wx6kY
-	 Y0j1iJal3fq2vw9uuqN0/FPJGDBOOvQQPWdo1dfh4YAkWco2nrvKYDj1rR6yPtWHdyg==
+	t=1797452779;
+	b=IrLNMXJC+ELA2QT7ksmi9TsEpThlAv0glGlV43rbPpAGTbFdmxbIASDTwqIqGBO5l/T6
+	 +vrZQ/s2F1GJ7/lQqUuVpGnZy5J73OFpWFVlCB4AYgt4qskDVRkL2/7QSvOieFpMi8eQh
+	 whdP1qayD5/mH4giv6QIgFam6uUMy/qqGw2qfWApWeMt89+tgg1Xvw/eBcftcCfpJQeDr
+	 hgOyXnTiBlS9cvpwRgbLtwSmtw8T4FrVFlFKsCOh8BGlv0cHv0FBAMNErYlOLU4dR/HBO
+	 w9QH+TTUOxGiBuosTTMu7rQGg4Eargz4s+o8AwgOc+B2nBWY6rhC1B7Tsx2ERGziODQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452778;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452779;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=N78OaIKnOI2tK8pVfjzgkTvGS5P2/e493ALm2wJ+95A=;
-	b=IRTz6bvQtuRRg9T0CrBjnfbNy6kSUYBAmqW/nXbGRW1w/DJabk4ogUSkIsW33I3KOVCk
-	 wfqCeim4NSh+KWdpPahj2StzzNIHlrpdU3xA4ck4e6f0DzG0QWz2e8JdqVRjW6hhhbq+j
-	 /bAqd2zTNx0ITCFO4CneO4iV/bktVQMdewMP49jL2BFrmznkfzs5oBvkUoTGxlEQx08Ok
-	 xuXrhys7y2nkwiCLsWZ7vXPhIzdZ82dbvQjkytHFA1D2QjhiVCIzHL7zuTIWlyi4UTfRI
-	 BPvnKfheC/ibPccXmCUaPJviT8m8dMCmkvOImraUd9wEfe5RNOZmSwW84gCQVM6UI1w==
+	bh=j24agJMiPRYR9kZL++u567/6wAn4Stxo/wCKqBl+Xbk=;
+	b=yioMT+TyG21ub5xlEK0xJFY2dpzxxDujguopQI2XCIb2D6Dcm/zR+VsUOKuPCG6WNvzw
+	 SFqJaV7mdnRjIaVxnv17Uxa8n3oqCuKyuKoNKdtBrTYaOO2Mj2Nad9SJf1wxFgEimeG2j
+	 au4mrAahdE86vVbpEcfbvlYl+yYZ2a5Mwditm50HflHGsO6fMbLjNOagxuvHeFbobX/at
+	 1lAjf6MjD/1B8cTo4ONtp9b4ZOp+UuIceLWFVV3q8swcs1UNNU0Got8POvTHmNaIfLx4g
+	 gYS+1jZXgOTZpggS+guu7B5YnL0xFRPWS0TTSyEreg4EtJtH58RV9hgKqC2hk62TwPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wi6uVpw0;
-	arc=none smtp.remote-ip=209.85.160.173
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=axu6jJva;
+	arc=none smtp.remote-ip=209.85.160.174
+Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 459EB606A6AC
-	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 20:26:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 459EB606A6AC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9954F606A687
+	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 20:26:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9954F606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wi6uVpw0
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-55ece5e9717so562351cf.1
-        for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 12:26:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=axu6jJva
+Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-560211b9935so632971cf.2
+        for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 12:26:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797452777; x=1798057577; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797452776; x=1798057576; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=N78OaIKnOI2tK8pVfjzgkTvGS5P2/e493ALm2wJ+95A=;
-        b=Wi6uVpw0Uf4mOHlBrBEbISDiHsSiGz1GFmkZyR5lRETAaemAdNQJaFAbMI5s1LKeYD
-         PzLvOwyo6ZuqPBpkDIv9Np1B93eXHuLR1tcHzuAxnhCMk5czZcbyk/oCrsrWLx/bN/Ab
-         kv1YYmNPczAmXTAMcLku7uMX8LjTLRyCspQvJEo7drFSIznm1hWO8153JrdEy/T1BGWM
-         ZwZYGSBwoIIMUl7ACR6Eeb9RYEyEHlvdpDF+x12Y9gB7JC4XvBcLpj39uoNvPophvdd5
-         KAORPtUW+ECn+o5402M+G2oS6BknXQmDZ/bydJxWDLXplNNT6oISPNQBISwpRnAJmUbJ
-         +HgQ==
+        bh=j24agJMiPRYR9kZL++u567/6wAn4Stxo/wCKqBl+Xbk=;
+        b=axu6jJvaIaVYu/YgXZkSJtvclQwCdzELst+ElE/wOa3ExcqCvjisJQ6O/6hK9qJzUg
+         IKbhC7F0HLFxPCIyAy8ePr1b2rnu+W52uye5RvFrl+7lZ1vusZTwouwN/nFiQdIfv/SH
+         OmWNh8E/9LB+pWTztfuls8V1+hUX4sUNEfrleUpWUk8cBf0SdMS9ioqSsId71prbe/Gf
+         gQ6V7jNohrxu+9CFMMiUQbTo8cUtpQ+gELEuw5Xm7/W5689cB4MuIondiY40qzY9GGdh
+         tAO83cz3AD+rXut3BS9acdbGs58hIFJ94+lSpcO/rOUrTK/TCDHifsvQnnZofHdSV1be
+         eBLg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797452777; x=1798057577;
+        d=1e100.net; s=20260707; t=1797452776; x=1798057576;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=N78OaIKnOI2tK8pVfjzgkTvGS5P2/e493ALm2wJ+95A=;
-        b=UY8boWggZ/mP1s+Umly3jugdayh7yA5mChWw0PPflbOt36pIGZa/5dN2keqtYMGX7M
-         Ln1OFNi9rw7heNz2meyqPnCDiyo4CqqK8IEcwHbiuFCGHSnikN/Fe2MtlceLR3ZnKQr5
-         GWybGSt/iA4v0KBqlK8Zh88Y2jHj+kVelvdgf9lbPauIIEu2x6CTgjv4n8Kiw3P7dUa/
-         rYfYeqIkcXXprCWsVLwL7sKYgd8aTX/E1xBIzi+7NZH+h+gdZol0nuLvG3TuRrcAjpTK
-         MsDK8pXZGuy2Y351XvGItRK90EmW83Pn/vlKgZfNC/RXBh4L0RUoKaj+80erWHJ6W4Wt
-         7cEQ==
-X-Gm-Message-State: AB4q+uHfjtkqQ5dLPNS5RDjgM5aeYcIxVSh618GwEucDEJ5jC12XDHtV
-	twclMzVMQCmz3kjOzuLg6/12AffOjDuHZdy7D1eZNMKMMogSpRm7CRyIdpfix40v
-X-Gm-Gg: AZFdTZel0I7UVX0Vo2L+MxNZaPX8yU8U+Ol8zJn0ijY69h58fMBaaMt5w+BYQDXQnKd
-	8NzDCzFQimq9j9cz3Hp3zhOyXA7wXLHtK/GQJv6S8pfIAVOyWULU7QfM6cgmpY91SVTZ1rH1lAu
-	NEXjJmnOn4V7SVOGboZr45KVQ/DGMzPzKbVjmBWe10c/DWpLRXdsaONEdFhMTkxruu51gwInkRH
-	Qv426GFz0KCE6TiShwWd0IQOYTxDWqjGyjkWQcIOp1A5AN4YN8Ur+z4y6GXwLKIYj+0nAfR2UZV
-	JIo3gECGuiuYWwwn1BElc1JptlZPjBPmeYmSzSE/bvdIC95Y56HLMYZIQu536UT/cvb7lSsu/5g
-	6cCqMPPOdzmtDdsCGIkdfrZN+DFXDkx04pKzqam7kLsm211dHzfNB//2N5GHSFnwH52GEf+JM9b
-	Y1dlIdncKAEnkY7OAzDWbBgDU7u75mniiLcO/cL7ae89fvJO8Y/1RVXMpFNLxPIGxuex7AjlNwg
-	KZwF8gfKmvzfyvgexYcEABII5foPHsnMrugiP13NZzwmYnFGSjt2bcnqLcQjSwrWLamAIsER++N
-	xiqTXSC2LB4Mpw+ZbWw/z5F4pl0bJgG8OngbRR7qJkmQUWE29CdFyvzd7J0XrESngQ3csBp2bHb
-	3FRr8KyAt7q5I/JShY8IavaDv+0qeXhH6c6GyzE+kSrZUq8QaHN5T4cqWaC2QAk7ggq0tAggu7j
-	M5B/Y4Xl7LgWBKF0Wu8JyO/GBt6poUFR1o3eUkozyuKaCgCO9gPWU0jIKNr1anYUOVhz9J
-X-Received: by 2002:ac8:5fc6:0:b0:560:495:1dda with SMTP id d75a77b69052e-56048d6911amr20193001cf.21.1797452777039;
-        Wed, 16 Dec 2026 12:26:17 -0800 (PST)
+        bh=j24agJMiPRYR9kZL++u567/6wAn4Stxo/wCKqBl+Xbk=;
+        b=XWyQuT7ApOBr5ohsHDm6WrLQrdRAggxTSlNrF1h4U8U12Z5ZTNyOCnBdjp38VI9ZKF
+         DZXhzfzHiQlkt5pG32K4Lqu1Xxf7jSOp2u1W8Nr8nyVeoufG14FkjbMiYajqzBVZ+MfV
+         QQby+46JbiAuHrVmDpaXTmPiUz6Wv55sClHTAiqITvUu+uC84qk1MzCPOCvedrvTEQfq
+         aDcTLJpcWl+nS0TEKchdoqOXCx5+sI5hStkd6HtiEeRj0dp1VjuaHsek2Q7617bG52ks
+         RqNw6dE0ZxPQqaEHdkXXXFUUFAxKGAgMtf35PMxkoY0f/YrF3Zs/dEuVihJStEsKHLJ9
+         qs4Q==
+X-Gm-Message-State: AB4q+uGrje1Bkd9wSb1v1Tbjk0XPxWcwCjzzPWhIMyRLCR8IXUlPmLaf
+	jzZRqgQTbUxcE7PCW/vEzOnAsgv4nOw0zSHzzgODy9JRKdDkSnKs5Dghzb3PIaDn
+X-Gm-Gg: AZFdTZd8TIZ8zpe4mi9xgOiM5+Bz6rEBZ4tfU1yXnExKGCHWEkLxXvRcfrC6tkL+imy
+	1mrYxYgkvJrUtntSf1LZfeFOxUGtz1Ju2whnf5yE9N79ZdR8EpiDugBtTJIlhaKiKn9oGZpd/66
+	6yPsGXs3saTpEurB+bmA1k06qBKEoWM3ZP+QflUAk/XSnm4iF081WBnVQqL7HQKTuVBU7SZapEf
+	Urb9YWSEyfROEeZrAMFAO9XPN1TLC3Hk7BPC1q7ztQttp1XWrogsNK3hNARYC0p0odMWxGHGGmF
+	MglFGITHzhf+5BAfsiS6SDiOS1qQK7pv7vQ4eWc5ANfYInoynX4Gd8Ssvjzj34tHEN9GMWvzfKy
+	5tT123sNG0sYdqB9Z87q3UDGlQJyGYlbj+FXL4cF7bm/BVmq0Jg/LONKTps3PTmnFLaru8lPXC2
+	uutjvCWZzNiS/UpY4oaqgYGXxASzVy/9+PoEU56FUUznPD0/yA/TMuWv1XW3degondfkJ1R1ori
+	dFushe2AMGTy6BNkF3on556+4CLhFkuqPbY/1tzxPmX1tPJUwos2Ic132CxJLTfc0d1UR+ILOk4
+	8m9qBZEL8F/xT7thqFdKrllNLWlu+m+9tzW7+JEkGctBEB8eRW+6+k30zKGfEa/qfPTZSk/4KVu
+	gKa0y1PbGpbXHp9ekJzoog73NSSnq4Ju3t0piihljU3jC2yszC9DqYMUCW02P6sqiDuigK/ZM8F
+	G6zdoFAgw3qonh/ONNsBCfIJV/NnHDiG3DI+OVI7hnIE7K6GpygYcXDCkfMc97H7WJmbfDuRscv
+	0pTFfzl0yDfs0vcDok=
+X-Received: by 2002:a05:622a:4c8f:b0:55e:631a:9bcc with SMTP id d75a77b69052e-5603dca5a35mr67028521cf.34.1797452775421;
+        Wed, 16 Dec 2026 12:26:15 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e0b1e4dsm26717041cf.19.2026.12.16.12.26.16
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e0b1e4dsm26717041cf.19.2026.12.16.12.26.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 12:26:16 -0800 (PST)
+        Wed, 16 Dec 2026 12:26:15 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +88,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH v5 07/11] policycoreutils: fixfiles: honor fixfiles_exclude_dirs with -M
-Date: Wed, 16 Dec 2026 15:25:50 -0500
-Message-ID: <20261216202554.1160380-7-stephen.smalley.work@gmail.com>
+Subject: [PATCH v5 05/11] libselinux: flush the AVC when avc_open() makes it enforcing
+Date: Wed, 16 Dec 2026 15:25:48 -0500
+Message-ID: <20261216202554.1160380-5-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216202554.1160380-1-stephen.smalley.work@gmail.com>
 References: <20261216202554.1160380-1-stephen.smalley.work@gmail.com>
@@ -104,292 +105,318 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-fixfiles -M relabels each file system through a bind mount below
-/run/fixfiles.XXXXXXXXXX, but fix_labels_on_mountpoint() hands the
-excluded directories to setfiles unchanged. setfiles compares -e with the
-paths it walks, and -r only strips the alternate root for the
-file_contexts lookup, so "-e /srv/data/payroll" never matches
-/run/fixfiles.XXXXXXXXXX/srv/data/payroll. A directory listed in
-fixfiles_exclude_dirs is therefore reset to its file_contexts default
-by "fixfiles -M relabel", right after fixfiles printed "skipping the
-directory" for it. Only excluded mount points, and mounts below an
-excluded directory, were left alone, because filesystems_to_relabel()
-drops them from the list (since commit 0231ba75e83c).
+In permissive mode avc_has_perm_noaudit() adds the permissions that it
+allows to the cached decision. A setenforce event that switches to
+enforcing mode therefore flushes the cache, but avc_open() with
+AVC_OPT_SETENFORCE does not when it does the same to a running AVC. A
+permission that was checked before and that the policy denies is still
+allowed then, without another query, until the cache is reset.
 
-Pass the excluded directories to setfiles as they appear below the
-temporary root. Directories that are not on the file system being
-relabeled do not exist there and are left out, so that setfiles does
-not complain that it cannot stat them. An excluded "/" is left out as
-well: without -M it only keeps setfiles off the root mount, which
-filesystems_to_relabel() already omits, whereas below the temporary
-root it would exclude every file system.
+Reset the AVC in this case, as avc_process_setenforce() does, and fail
+avc_open() if a callback for the reset fails.
 
-Hand the names to the helper, which runs in a shell of its own, as
-separate arguments and build the -e options as an array, so that names
-with blanks or globbing characters stay as they are.
+The mode is enforcing even if a callback fails, so the next avc_open()
+would find nothing to do and report success, although the application has
+not dropped what it derived from the old decisions. Remember that a reset
+is pending, and repeat it in each avc_open() that leaves the mode
+enforcing until all callbacks succeed. Any other reset that succeeds
+clears this, too. Document it in avc_open(3).
 
-Add a regression test that runs fix_labels_on_mountpoint() the way
-restore() does, on a scratch directory and with the setfiles of the build,
-and checks what setfiles -n reports. It needs root and a private mount
-namespace and is skipped otherwise; it passes under "unshare -rm" and
-fails without this fix. A setfiles that cannot be run fails it, too. It
-picks a context that is valid and differs from that of the scratch
-directory, as setfiles would have nothing to report otherwise, and is
-skipped if there is none.
-Extend test_fixfiles_exclude.sh to check, without root, what restore()
-passes on with -M.
+Extend test_check_access_unknown with a known permission that the policy
+denies, and count the decisions that are computed. Unknown classes and
+permissions, which it has checked so far, do not get into the cache. Add
+a case with a callback that fails.
 
-Fixes: ba2d6c10635a ("fixfiles: correctly restore context of mountpoints")
-Reference: ANT-2026-X936GZSD
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- policycoreutils/Makefile                      |   5 +-
- policycoreutils/scripts/fixfiles              |  23 +++-
- .../tests/test_fixfiles_bind_mount_exclude.sh | 114 ++++++++++++++++++
- .../tests/test_fixfiles_exclude.sh            |  23 +++-
- 4 files changed, 158 insertions(+), 7 deletions(-)
- create mode 100755 policycoreutils/tests/test_fixfiles_bind_mount_exclude.sh
+ libselinux/man/man3/avc_open.3               |   7 +
+ libselinux/src/avc.c                         |  21 +++
+ libselinux/src/avc_internal.c                |   1 +
+ libselinux/src/avc_internal.h                |   2 +
+ libselinux/tests/Makefile                    |   2 +-
+ libselinux/tests/test_check_access_unknown.c | 137 ++++++++++++++++++-
+ 6 files changed, 168 insertions(+), 2 deletions(-)
 
-diff --git a/policycoreutils/Makefile b/policycoreutils/Makefile
-index 132c1d3051c8..5d8a83ac6c30 100644
---- a/policycoreutils/Makefile
-+++ b/policycoreutils/Makefile
-@@ -11,8 +11,11 @@ all install relabel clean:
- 		(cd $$subdir && $(MAKE) $@) || exit 1; \
- 	done
- 
-+TEST_LD_LIBRARY_PATH = $(CURDIR)/../libselinux/src:$(CURDIR)/../libsepol/src$${LD_LIBRARY_PATH:+:$$LD_LIBRARY_PATH}
+diff --git a/libselinux/man/man3/avc_open.3 b/libselinux/man/man3/avc_open.3
+index a02d7e0b895e..914021cda0cd 100644
+--- a/libselinux/man/man3/avc_open.3
++++ b/libselinux/man/man3/avc_open.3
+@@ -48,6 +48,13 @@ include the following:
+ .TP
+ .B AVC_OPT_SETENFORCE
+ This option forces the userspace AVC into enforcing mode if the option value is non-NULL; permissive mode otherwise.  The system enforcing mode will be ignored.
 +
- test:
- 	bash ./tests/test_fixfiles_exclude.sh
- 	(cd setfiles && $(MAKE) setfiles)
--	LD_LIBRARY_PATH="$(CURDIR)/../libselinux/src:$(CURDIR)/../libsepol/src$${LD_LIBRARY_PATH:+:$$LD_LIBRARY_PATH}" sh ./tests/test_setfiles_alt_root.sh
-+	LD_LIBRARY_PATH="$(TEST_LD_LIBRARY_PATH)" sh ./tests/test_setfiles_alt_root.sh
-+	LD_LIBRARY_PATH="$(TEST_LD_LIBRARY_PATH)" bash ./tests/test_fixfiles_bind_mount_exclude.sh
- 	sh ./tests/test_fixfiles_onboot.sh
-diff --git a/policycoreutils/scripts/fixfiles b/policycoreutils/scripts/fixfiles
-index 1bc89e65dea5..d0db20bee5a9 100755
---- a/policycoreutils/scripts/fixfiles
-+++ b/policycoreutils/scripts/fixfiles
-@@ -307,12 +307,27 @@ umount_TMP_MOUNT() {
- 	exit 130
++If the option switches a userspace AVC that is already running to enforcing mode, the cache is flushed.  If a callback for
++.B AVC_CALLBACK_RESET
++fails then (see
++.BR avc_add_callback (3)),
++.BR avc_open ()
++fails as well, but the mode is enforcing nevertheless.  Until a flush succeeds, each further call that leaves the mode enforcing flushes the cache again and calls all callbacks for it.
+ .
+ .SH "KERNEL STATUS PAGE"
+ Linux kernel version 2.6.37 supports the SELinux kernel status page, enabling userspace applications to
+diff --git a/libselinux/src/avc.c b/libselinux/src/avc.c
+index 01c6a12216bf..1b18792c0c59 100644
+--- a/libselinux/src/avc.c
++++ b/libselinux/src/avc.c
+@@ -259,6 +259,9 @@ err_locks:
+ 
+ int avc_open(const struct selinux_opt *opts, unsigned nopts)
+ {
++	const int was_enforcing = avc_enforcing;
++	int rc, errsave;
++
+ 	/* A running AVC keeps its mode unless the options change it. */
+ 	if (!avc_running)
+ 		avc_setenforce = 0;
+@@ -273,6 +276,22 @@ int avc_open(const struct selinux_opt *opts, unsigned nopts)
+ 		}
+ 	}
+ 
++	/*
++	 * Permissive mode adds what it allows to the cached decisions. If a
++	 * callback for the reset fails, the mode is enforcing nevertheless:
++	 * do not report success before a reset has succeeded.
++	 */
++	if (avc_running && avc_enforcing &&
++	    (!was_enforcing || avc_reset_pending) &&
++	    (rc = avc_ss_reset(0)) < 0) {
++		errsave = errno;
++		avc_log(SELINUX_ERROR,
++			"%s:  cache reset returned %d (errno %d)\n", avc_prefix,
++			rc, errno);
++		errno = errsave;
++		return rc;
++	}
++
+ 	return avc_init_internal("avc", NULL, NULL, NULL, NULL);
  }
  
--# The arguments are passed on to setfiles.
-+#
-+# Usage: fix_labels_on_mountpoint [excluded directory...] -- [setfiles option...]
-+#
- fix_labels_on_mountpoint() {
-+	local -a excludes=()
- 	test -z ${TMP_MOUNT+x} && echo "Unable to find temporary directory!" && exit 1
- 	mkdir -p "${TMP_MOUNT}${m}" || exit 1
- 	mount --bind "${m}" "${TMP_MOUNT}${m}" || exit 1
--	${SETFILES} ${VERBOSE} ${FORCEFLAG} ${DIGESTFLAG} ${THREADS} "$@" -q ${FC} -r "${TMP_MOUNT}" "${TMP_MOUNT}${m}"
-+	# setfiles compares -e with the paths it walks, which are below
-+	# ${TMP_MOUNT} here, so exclude the directories as seen through the
-+	# bind mount.  Those on other file systems do not exist there, and an
-+	# excluded / only covers the root mount, which filesystems_to_relabel
-+	# has already dropped.
-+	while [ "$1" != -- ]; do
-+		if [ "$1" != / ] && [ -d "${TMP_MOUNT}$1" ]; then
-+			excludes+=(-e "${TMP_MOUNT}$1")
-+		fi
-+		shift
-+	done
-+	shift
-+	${SETFILES} ${VERBOSE} "${excludes[@]}" ${FORCEFLAG} ${DIGESTFLAG} ${THREADS} "$@" -q ${FC} -r "${TMP_MOUNT}" "${TMP_MOUNT}${m}"
- 	umount "${TMP_MOUNT}${m}" || exit 1
- 	rm -rf "${TMP_MOUNT}" || echo "Error cleaning up."
+@@ -569,6 +588,7 @@ int avc_reset(void)
+ 			}
+ 		}
+ 	}
++	avc_reset_pending = rc < 0;
+ 	errno = errsave;
+ 	return rc;
  }
-@@ -373,10 +388,10 @@ case "$RESTORE_MODE" in
- 	            TMP_MOUNT="$(mktemp -p /run -d fixfiles.XXXXXXXXXX)"
- 	            export SETFILES VERBOSE FORCEFLAG DIGESTFLAG THREADS FC TMP_MOUNT m
- 	            if type unshare &> /dev/null; then
--	                unshare -m bash -c 'fix_labels_on_mountpoint "$@"' bash "${EXCLUDE_ARGS[@]}" "$@" || exit $?
-+	                unshare -m bash -c 'fix_labels_on_mountpoint "$@"' bash "${EXCLUDE_PATHS[@]}" -- "$@" || exit $?
- 	            else
- 	                trap umount_TMP_MOUNT EXIT
--	                fix_labels_on_mountpoint "${EXCLUDE_ARGS[@]}" "$@"
-+	                fix_labels_on_mountpoint "${EXCLUDE_PATHS[@]}" -- "$@"
- 	                trap EXIT
- 	            fi
- 	        done;
-diff --git a/policycoreutils/tests/test_fixfiles_bind_mount_exclude.sh b/policycoreutils/tests/test_fixfiles_bind_mount_exclude.sh
-new file mode 100755
-index 000000000000..83a17b756da9
---- /dev/null
-+++ b/policycoreutils/tests/test_fixfiles_bind_mount_exclude.sh
-@@ -0,0 +1,114 @@
-+#!/bin/bash
-+#
-+# fixfiles -M relabels every file system through a bind mount below a
-+# temporary directory.  Check that a directory from fixfiles_exclude_dirs
-+# is skipped there as it is without -M, and that its siblings are not.
-+#
-+# fixfiles has the locations of its configuration and of setfiles built in
-+# and relabels all mounted file systems, so this runs only its
-+# fix_labels_on_mountpoint(), the way restore() does, on a scratch tree and
-+# with the setfiles of this build.  setfiles is given -n and changes no
-+# label.  The bind mount needs root; the test is skipped otherwise.
-+#
-+
-+set -u
-+
-+BASEDIR=$(dirname -- "$0")
-+FIXFILES=${FIXFILES:-${BASEDIR}/../scripts/fixfiles}
-+SETFILES=${SETFILES:-${BASEDIR}/../setfiles/setfiles}
-+
-+if [ "$(id -u)" != 0 ] || ! unshare -m true 2>/dev/null; then
-+	echo "SKIP: fixfiles -M needs root and a private mount namespace"
-+	exit 0
-+fi
-+
-+tmp=$(mktemp -d "${TMPDIR:-/tmp}/fixfiles-bind-mount-exclude.XXXXXX") || exit 1
-+trap 'rm -rf "$tmp"' EXIT
-+
-+fail() {
-+	echo "FAIL: $*" >&2
-+	exit 1
-+}
-+
-+# One file system to relabel, with one excluded directory in it and one
-+# excluded directory outside of it.
-+mkdir -p "$tmp/fs/excluded/sub" "$tmp/fs/included" "$tmp/elsewhere" "$tmp/root"
-+# Names that a shell would split, or replace by the name of a sibling.
-+mkdir -p "$tmp/fs/private[1]/keep" "$tmp/fs/private1/peer" \
-+	"$tmp/fs/with space/keep" "$tmp/fs/with/peer"
-+
-+. "$BASEDIR/setfiles_probe.sh"
-+
-+context_of() {
-+	LC_ALL=C ls -dZ "$1" 2>/dev/null | awk '{print $1}'
-+}
-+
-+# distinct_context DIR: print a context that differs from that of DIR, as
-+# setfiles reports only what it would change, and that the policy knows, as
-+# setfiles validates it with SELinux enabled.
-+distinct_context() {
-+	local current candidate
-+	current=$(context_of "$1")
-+	for candidate in "$(context_of /etc)" "$(context_of /usr/bin)" \
-+		"$(context_of /tmp)" system_u:object_r:etc_t:s0 \
-+		system_u:object_r:bin_t:s0; do
-+		case $candidate in
-+		"$current") continue ;;
-+		*:*:*) ;;
-+		*) continue ;;
-+		esac
-+		if [ -e /sys/fs/selinux/context ] &&
-+			! printf '%s' "$candidate" 2>/dev/null >/sys/fs/selinux/context; then
-+			continue
-+		fi
-+		echo "$candidate"
-+		return 0
-+	done
-+	return 1
-+}
-+
-+if ! context=$(distinct_context "$tmp/fs/included"); then
-+	echo "SKIP: found no valid context that differs from that of $tmp/fs/included"
-+	exit 0
-+fi
-+printf '/.*\t%s\n' "$context" > "$tmp/file_contexts"
-+
-+# A file system without labels gives setfiles nothing to report.
-+probe_setfiles "$context" "$tmp/fs/included" \
-+	"$SETFILES" -n -F -v "$tmp/file_contexts" "$tmp/fs"
-+
-+eval "$(sed -n '/^fix_labels_on_mountpoint() {$/,/^}$/p' "$FIXFILES")"
-+type fix_labels_on_mountpoint > /dev/null 2>&1 ||
-+	fail "fix_labels_on_mountpoint not found in $FIXFILES"
-+export -f fix_labels_on_mountpoint
-+
-+# What restore() exports.
-+VERBOSE=-v
-+FORCEFLAG=-F
-+DIGESTFLAG=
-+THREADS=
-+FC="$tmp/file_contexts"
-+TMP_MOUNT="$tmp/root"
-+m="$tmp/fs"
-+export SETFILES VERBOSE FORCEFLAG DIGESTFLAG THREADS FC TMP_MOUNT m
-+
-+out=$(unshare -m bash -c 'fix_labels_on_mountpoint "$@"' bash \
-+	/ "$tmp/elsewhere" "$tmp/fs/excluded" "$tmp/fs/private[1]" \
-+	"$tmp/fs/with space" -- -n 2>&1) ||
-+	fail "fix_labels_on_mountpoint failed: $out"
-+echo "$out"
-+
-+echo "$out" | grep -F "Would relabel ${TMP_MOUNT}${m}/included " > /dev/null ||
-+	fail "the file system was not examined"
-+echo "$out" | grep -F "${m}/excluded" > /dev/null &&
-+	fail "the excluded directory was examined"
-+for name in private1/peer with/peer; do
-+	echo "$out" | grep -F "Would relabel ${TMP_MOUNT}${m}/$name " > /dev/null ||
-+		fail "$name, which is not excluded, was not examined"
-+done
-+echo "$out" | grep -F "/keep" > /dev/null &&
-+	fail "an excluded directory was examined: its name was not taken literally"
-+echo "$out" | grep -F "exclude path" > /dev/null &&
-+	fail "an exclude from another file system was passed to setfiles"
-+
-+echo "PASS: fixfiles -M skips the excluded directories"
-diff --git a/policycoreutils/tests/test_fixfiles_exclude.sh b/policycoreutils/tests/test_fixfiles_exclude.sh
-index 47ea286b7eeb..4c6cf588237d 100755
---- a/policycoreutils/tests/test_fixfiles_exclude.sh
-+++ b/policycoreutils/tests/test_fixfiles_exclude.sh
-@@ -18,7 +18,7 @@ fail() {
- 	exit 1
+@@ -611,6 +631,7 @@ void avc_destroy(void)
+ 	avc_lock = NULL;
+ 	avc_log_lock = NULL;
+ 	avc_free(avc_audit_buf);
++	avc_reset_pending = 0;
+ 	avc_running = 0;
  }
  
--mkdir -p "$tmp/conf/targeted/contexts/files" "$tmp/bin" "$tmp/fs" \
-+mkdir -p "$tmp/conf/targeted/contexts/files" "$tmp/bin" "$tmp/run" "$tmp/fs" \
- 	"$tmp/fs/private[1]" "$tmp/fs/private1" "$tmp/fs/with space" \
- 	"$tmp/fs/my-e dir" "$tmp/fs/dots/sub" "$tmp/fs/slashes" \
- 	"$tmp/fs/peer " "$tmp/fs/peer"
-@@ -44,8 +44,9 @@ sed -e "s|^SELINUX_CONFDIRS=.*|SELINUX_CONFDIRS='$tmp/conf'|" \
- 	-e 's|^FILESYSTEMSRW=.*|FILESYSTEMSRW=$MOUNTS|' \
- 	-e 's|^FILESYSTEMSRO=.*|FILESYSTEMSRO=|' \
- 	-e 's|/usr/sbin/genhomedircon|/nonexistent|g' \
-+	-e "s|mktemp -p /run|mktemp -p '$tmp/run'|" \
- 	"$FIXFILES" > "$tmp/fixfiles"
--[ "$(grep -c -F "$tmp" "$tmp/fixfiles")" = 3 ] &&
-+[ "$(grep -c -F "$tmp" "$tmp/fixfiles")" = 4 ] &&
- 	grep -q -F 'FILESYSTEMSRW=$MOUNTS' "$tmp/fixfiles" &&
- 	! grep -q genhomedircon "$tmp/fixfiles" ||
- 	fail "cannot redirect $FIXFILES"
-@@ -101,6 +102,21 @@ for name in "private[1]" "with space" "my-e dir" dots/sub slashes "peer "; do
- 		fail "$name is not reported: $out"
- done
+diff --git a/libselinux/src/avc_internal.c b/libselinux/src/avc_internal.c
+index ec19010ab3f2..2cacb5fb7223 100644
+--- a/libselinux/src/avc_internal.c
++++ b/libselinux/src/avc_internal.c
+@@ -51,6 +51,7 @@ char avc_prefix[AVC_PREFIX_SIZE] = "uavc";
+ int avc_running = 0;
+ int avc_enforcing = 1;
+ int avc_setenforce = 0;
++int avc_reset_pending = 0;
  
-+# With -M setfiles walks a bind mount of the file system below a temporary
-+# directory.  The stand-in for mount copies the directories there.
-+printf '#!/bin/bash\n[ "$1" = -m ] && shift && exec "$@"\n' > "$tmp/bin/unshare"
-+printf '#!/bin/bash\ncp -r "$2/." "$3"\n' > "$tmp/bin/mount"
-+printf '#!/bin/bash\n' > "$tmp/bin/umount"
-+chmod +x "$tmp/bin/"*
-+# An excluded directory on another file system is not there.
-+mkdir "$tmp/other"
-+echo "$tmp/other" >> "$tmp/conf/fixfiles_exclude_dirs"
-+run -M check
-+args=$(sed "s|$tmp/run/fixfiles\.[^]/]*||g" <<< "$args")
-+[[ $args == "[-v]$excludes[-n][-q]["*"/file_contexts][-r][][$tmp/fs]" ]] ||
-+	fail "fixfiles -M check: expected $excludes, got $args"
-+count=$((count + 1))
+ /* process setenforce events for netlink and sestatus */
+ int avc_process_setenforce(int enforcing)
+diff --git a/libselinux/src/avc_internal.h b/libselinux/src/avc_internal.h
+index 04c74a99179a..277aefe153e0 100644
+--- a/libselinux/src/avc_internal.h
++++ b/libselinux/src/avc_internal.h
+@@ -72,6 +72,8 @@ extern char avc_prefix[AVC_PREFIX_SIZE];
+ extern int avc_running;
+ extern int avc_enforcing;
+ extern int avc_setenforce;
++/* a callback for the last cache reset failed */
++extern int avc_reset_pending;
+ 
+ /* user-supplied callback interface for avc */
+ static inline void *avc_malloc(size_t size)
+diff --git a/libselinux/tests/Makefile b/libselinux/tests/Makefile
+index 3147b8b9d2a5..0707e5e1c594 100644
+--- a/libselinux/tests/Makefile
++++ b/libselinux/tests/Makefile
+@@ -146,7 +146,7 @@ test-avc-stale-locks: test_avc_stale_locks.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=malloc,--wrap=pthread_mutex_init,--wrap=pthread_mutex_destroy,--wrap=pthread_mutex_lock $(PCRE_LDLIBS) -ldl -pthread
+ 
+ test-check-access-unknown: test_check_access_unknown.c ../src/libselinux.a
+-	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=is_selinux_enabled,--wrap=getprevcon_raw,--wrap=avc_netlink_open,--wrap=avc_netlink_check_nb $(PCRE_LDLIBS) -ldl -pthread
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=is_selinux_enabled,--wrap=getprevcon_raw,--wrap=avc_netlink_open,--wrap=avc_netlink_check_nb,--wrap=security_compute_av_flags_raw $(PCRE_LDLIBS) -ldl -pthread
+ 
+ test-descendant-oom: test_descendant_oom.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=malloc,--wrap=calloc,--wrap=free,--wrap=getxattr $(PCRE_LDLIBS) -ldl -pthread
+diff --git a/libselinux/tests/test_check_access_unknown.c b/libselinux/tests/test_check_access_unknown.c
+index 21881a0416b2..a6e60acf84f9 100644
+--- a/libselinux/tests/test_check_access_unknown.c
++++ b/libselinux/tests/test_check_access_unknown.c
+@@ -20,9 +20,13 @@ int __wrap_is_selinux_enabled(void);
+ int __wrap_getprevcon_raw(char **con);
+ int __wrap_avc_netlink_open(int blocking);
+ int __wrap_avc_netlink_check_nb(void);
++int __wrap_security_compute_av_flags_raw(const char *scon, const char *tcon,
++					 security_class_t tclass,
++					 access_vector_t requested,
++					 struct av_decision *avd);
+ 
+ static char root[] = "/tmp/check-access-unknown-XXXXXX";
+-static unsigned cases;
++static unsigned cases, decisions;
+ 
+ int __wrap_is_selinux_enabled(void)
+ {
+@@ -47,6 +51,23 @@ int __wrap_avc_netlink_check_nb(void)
+ 	return 0;
+ }
+ 
++/* The policy allows nothing. */
++int __wrap_security_compute_av_flags_raw(const char *scon, const char *tcon,
++					 security_class_t tclass,
++					 access_vector_t requested,
++					 struct av_decision *avd)
++{
++	(void)scon;
++	(void)tcon;
++	(void)tclass;
++	(void)requested;
++	memset(avd, 0, sizeof(*avd));
++	avd->decided = ~0U;
++	avd->auditdeny = ~0U;
++	decisions++;
++	return 0;
++}
 +
- # Only the mounts that are excluded, or below an excluded directory, go.
- MOUNTS="$tmp/fs/private1 $tmp/fs/slashes $tmp/fs/dots $tmp/fs/dots/sub/mount"
- run check
-@@ -114,6 +130,9 @@ for name in / // /. /./; do
- 	run check
- 	[[ $args == *"[-e][/]"*"file_contexts][$tmp/fs]" ]] ||
- 		fail "wrong mounts are relabeled with $name excluded: $args"
-+	run -M check
-+	[[ $args != *"[-e]"* ]] ||
-+		fail "-M with $name excluded skips a file system: $args"
- done
+ static int __attribute__((format(printf, 2, 3))) quiet(int type,
+ 						       const char *fmt, ...)
+ {
+@@ -164,6 +185,118 @@ static void open_again(void)
+ 	expect_unknown(0);
+ }
  
- echo "PASS: fixfiles excludes directories literally in $count modes"
++/* Check a known permission, which takes this many decisions in total. */
++static void expect_known(int allowed, unsigned total)
++{
++	errno = 0;
++	assert(selinux_check_access(SCON, TCON, "service", "start", NULL) ==
++	       (allowed ? 0 : -1));
++	assert(allowed || errno == EACCES);
++	assert(decisions == total);
++}
++
++/* What permissive mode allowed is not allowed once the mode is enforcing. */
++static void open_again_cached(void)
++{
++	set_mode(1);
++	open_avc(NULL);
++	expect_known(1, 1);
++	expect_known(1, 1);
++	/* The cache is only flushed if the mode becomes enforcing. */
++	assert(avc_open(NULL, 0) == 0);
++	expect_known(1, 1);
++	open_avc("1");
++	expect_known(0, 2);
++	open_avc("1");
++	expect_known(0, 2);
++	open_avc(NULL);
++	expect_known(1, 2);
++
++	/* Likewise if the permissive mode was the one of the system. */
++	avc_destroy();
++	set_mode(0);
++	assert(avc_open(NULL, 0) == 0);
++	expect_known(1, 3);
++	open_avc("1");
++	expect_known(0, 4);
++}
++
++static int callback_error;
++static unsigned callbacks;
++
++static int reset_callback(uint32_t event, security_id_t ssid,
++			  security_id_t tsid, security_class_t tclass,
++			  access_vector_t perms, access_vector_t *out_retained)
++{
++	(void)ssid;
++	(void)tsid;
++	(void)tclass;
++	(void)perms;
++	(void)out_retained;
++	assert(event == AVC_CALLBACK_RESET);
++	callbacks++;
++	errno = callback_error;
++	return callback_error ? -1 : 0;
++}
++
++static void add_reset_callback(void)
++{
++	assert(avc_add_callback(reset_callback, AVC_CALLBACK_RESET, SECSID_WILD,
++				SECSID_WILD, 0, 0) == 0);
++}
++
++/* Open a running AVC with nopts options, with this many callbacks in total. */
++static void expect_open(const char *enforcing, unsigned nopts, int error,
++			unsigned total)
++{
++	const struct selinux_opt opt = { AVC_OPT_SETENFORCE, enforcing };
++
++	errno = 0;
++	assert(avc_open(&opt, nopts) == (error ? -1 : 0));
++	assert(!error || errno == error);
++	assert(callbacks == total);
++}
++
++/* A reset for which a callback failed is repeated until it succeeds. */
++static void open_again_callback_fails(void)
++{
++	set_mode(1);
++	open_avc(NULL);
++	add_reset_callback();
++	expect_known(1, 1);
++
++	callback_error = EIO;
++	expect_open("1", 1, EIO, 1);
++	expect_open("1", 1, EIO, 2);
++	expect_open(NULL, 0, EIO, 3);
++	/* The mode is enforcing even so. */
++	expect_known(0, 2);
++	callback_error = 0;
++	expect_open("1", 1, 0, 4);
++	expect_open("1", 1, 0, 4);
++	expect_open(NULL, 0, 0, 4);
++
++	/* Permissive mode does not need the reset, but does not cancel it. */
++	expect_open(NULL, 1, 0, 4);
++	callback_error = EIO;
++	expect_open("1", 1, EIO, 5);
++	expect_open(NULL, 1, 0, 5);
++	expect_open("1", 1, EIO, 6);
++	callback_error = 0;
++	/* Any other reset that succeeds will do. */
++	assert(avc_reset() == 0 && callbacks == 7);
++	expect_open("1", 1, 0, 7);
++
++	/* A new AVC has no callbacks and nothing to repeat. */
++	expect_open(NULL, 1, 0, 7);
++	callback_error = EIO;
++	expect_open("1", 1, EIO, 8);
++	avc_destroy();
++	expect_open("1", 1, 0, 8);
++	add_reset_callback();
++	expect_open("1", 1, 0, 8);
++}
++
+ /* Without a status page the mode must not depend on notifications. */
+ static void lost_notification(void)
+ {
+@@ -232,6 +365,8 @@ int main(void)
+ 	run(fixed_enforcing);
+ 	run(fixed_permissive);
+ 	run(open_again);
++	run(open_again_cached);
++	run(open_again_callback_fails);
+ 	run(lost_notification);
+ 	run(passwd_access);
+ 
 -- 
 2.56.1
 
