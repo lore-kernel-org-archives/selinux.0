@@ -1,58 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.48.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797427050;
-	b=TGr/ydOQpF7v4ObmkCpM3yIdKt06/rpypz0kKC5Ucph2uImHTBkuLp36TK83l2Om4WBk
-	 y91nd+6fXff0GbEnXuuqtAvR4GgORWBRsYOdIUWVqwviyHdelfMtS4ExIcLUYI3AEgXjV
-	 5m+PjqmzVr9U6iLCx4YIGT5gOusd30zcSCL9GgeDNCodTQe5FVlY86PUi15OM/igKSSuu
-	 mQNCCEQX9Z6h9oS8zJRrJwWqcHeogOb2UFj/f1fgDlgex1lIWu5UezO0CKNS22Zw9T3DK
-	 3y4sPYf+hZTrFgk/6yRm1NlbiEB/xevkrlqQ8M4yMPDaXCRJEELf3e6UoiGk7vH9GtA==
+	t=1797427439;
+	b=Cn6famPiR21UshlXuigpCIlR7mgpWn1uGHU404P0FGLSGx8eJ9ZpeuEq/NMNo4wZUH7d
+	 spmS52SmG6sqPuxm0cFVaw0lA99+h3ia7mrd47LRwwwTRNvHj+iEkiU6HuK14Nimoi+hC
+	 Q2+LwYVs+cXoxtG8QKSE8f+iSoZGQVFA+a/fDDIjxZZ6+Fq3w7lI8dlT9oW0iWBi4CUVe
+	 AzLN93muLXdvYJEfgPrvq098jcl5+GW1QHCmoD31La/ijdvr65BWBN/YZU68IqnnQSihc
+	 ANYi3cCmCBcc7lImJf0eyhw1OIAMmtKVTBKVuAOXyiigMu2J819sYu4eqYerd5QDLeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797427050;
-	h=DMARC-Filter:From:DKIM-Signature:To:Cc:Subject:Date:Message-ID:
-	 Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=zr+UqzEI00cHh0rARYtmn/2cLEHWQYfTqMDcM7TMg8Y=;
-	b=poH2+4Prq1sL2pt96QYSpH2r9mlrFEzhptrCxhcuc8qkerAtO9qnMWqXDcYiIvOUn++b
-	 wxgaBXBLVtztEmEQ7YTxUWKYuD7HKfrumr323TW14luDq0rCWM+/5PoXqmaDfl9mU+uqZ
-	 gn8FS6nB5MIVl2Rhwjc7h97TdUEfz6QiEdlZvq7m650KVKgbrUYP5pnarAdOfEtIlFPc9
-	 KJCwmhfq0+ebdbun8cR550ZvtyjGGMuHH+7UHEtZHV76AC1aZqbWmVi6rbeGZpLRKsutJ
-	 LhHo8+yw0OvgPJ/vsRMpBz8I/rFo0Z2eTSvnA3ZWhS63oOnDRI3bP8ZocB01GEfrsjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797427439;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=5TsEXeKS70WlrSx1Y2wCSiHF4daw4yJOkC6NSFbsDEM=;
+	b=ocbhCmZgHfC9wcV3KnXTyWgV482GBC5BCT/l6nDMN1fgi13JPX1YZKPZHvF9elQ/6Chx
+	 IGM1eR3NDxNYNiafak8p18TF2+rnV8Rvd7bMM29hmpLFO/G048SUvMbKAoaFKeRLY3f6l
+	 S6aWtHscKETROqQT4St3ajNt7THexWI8FzQdiSJwH8+CNp5YsekHXWS9v6IqGW1WGKQO3
+	 iTQzzBR81k/KZTExeNlp+6D30XLN3qCqawlAlRQapQF4w4hVUXnjd5DsOWEJS3JorSkZz
+	 aiQNWRLytRpar103vyJrjn01+CjByBXn5y5ANywKaLPZJaJqcU6ZDmBy5ospbC+FgCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=seltendoof.de;
-	spf=pass smtp.mailfrom=seltendoof.de;
-	dkim=pass header.d=seltendoof.de header.i=@seltendoof.de header.a=rsa-sha256 header.s=2023072701 header.b=XjJyKQhn;
-	arc=none smtp.remote-ip=168.119.48.163
-Received: from server02.seltendoof.de (server02.seltendoof.de [168.119.48.163])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AZzbn6MF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8D2D606A320
-	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 13:17:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8D2D606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=seltendoof.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seltendoof.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B68F6606A321
+	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 13:23:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=seltendoof.de header.i=@seltendoof.de header.a=rsa-sha256 header.s=2023072701 header.b=XjJyKQhn
-From: =?UTF-8?q?Christian=20G=C3=B6ttsche?= <cgoettsche@seltendoof.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=seltendoof.de;
-	s=2023072701; t=1797427047;
-	h=from:from:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:  content-transfer-encoding:content-transfer-encoding;
-	bh=zr+UqzEI00cHh0rARYtmn/2cLEHWQYfTqMDcM7TMg8Y=;
-	b=XjJyKQhnz+dYbcBpfTBLCgXHvNVUv0n0//St66ICSmRquOXB3vyAVosH5qFvLNoW3BhKb5
-	SSpfzP40iRkcWXs52tnvk4KlqrVd2ZymTUnlo87NBVdbN3vxgn2UxEraNkLQiVNan05LZy
-	IYf709LUW9zuSxr8DSS18wHreIa73mLLsA/phL1IU6Rdvb9QQbV9AAvy0DifteXaG5XUgQ
-	N/cGuUVkcW1eIx5JJ+iJbg+WniEL01vK3e/k+1WpmQy2wwA+/QdGFcOsPoVqXiLSuXDnz4
-	yJxACH6F84Z6x7bP1Qw+Jkk/Ug43MPEllcaCP5MS5cEOKPtJ+4uTmfSTd70K9A==
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AZzbn6MF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A0B71F00936
+	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 13:23:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797427439;
+	bh=5TsEXeKS70WlrSx1Y2wCSiHF4daw4yJOkC6NSFbsDEM=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=AZzbn6MFnokMtuW6j3fqFH+GA3PhMagkVMsib5xUt379caC4cY69Rb2w9KZm1NWQH
+	 tooFWPvzpZ2nR13kKH4nHahN1XTyfbimgm+pIwP7LPJdPMt7T1nHDGe0ElpL5e9DuR
+	 Cf/Qkpvtc6LNapJpypQZ2OEM8U6w22zSSY7Rw/HOy7umM7oejoNB7tZBQE5L91LTcp
+	 T3sNvDTnS+3FUPo0rZiaB/Lv2c0+UB81tYmhZ08EWDuVog1hei1a496hOJLzjoF7cl
+	 cseqyt5tLp57umx5fmC91NFbnWr3EoP9zduC6ZDaIwvqsYJAFw6Uztq/iQ21QAofkL
+	 oOVR1ME/E1eKg==
+Message-ID: <sashiko-outbox-273067@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] selinux: free InfiniBand end port device names on
+ policy teardown
+Reply-To: sashiko-reviews@lists.linux.dev
 To: selinux@vger.kernel.org
-Cc: Paul Moore <paul@paul-moore.com>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Ondrej Mosnacek <omosnacek@gmail.com>,
-	=?UTF-8?q?Christian=20G=C3=B6ttsche?= <cgzones@googlemail.com>
-Subject: [PATCH 2/2] selinux: free the converted context when mapping it to a string fails
-Date: Wed, 16 Dec 2026 14:17:18 +0100
-Message-ID: <20261216131719.2364304-1-cgoettsche@seltendoof.de>
-Reply-To: cgzones@googlemail.com
+In-Reply-To: <20261216131719.2364304-2-cgoettsche@seltendoof.de>
+References: <20261216131719.2364304-1-cgoettsche@seltendoof.de>
+ <20261216131719.2364304-2-cgoettsche@seltendoof.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -62,42 +60,10 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 13:23:59 +0000
 
-From: Christian Göttsche <cgzones@googlemail.com>
+Sashiko has reviewed this 2-patch series and found no issues.
 
-On a conversion error services_convert_context() keeps the target
-context only after context_struct_to_string() succeeds. If that
-allocation fails, the MLS categories already copied into the target
-stay behind. During a live sidtab conversion the failed slot is reused
-by the next insert, whose context_init() drops them.
-
-Destroy the target context before mapping the old one to a string.
-
-Fixes: ee1a84fdfeed ("selinux: overhaul sidtab to fix bug and improve performance")
-Signed-off-by: Christian Göttsche <cgzones@googlemail.com>
----
- security/selinux/ss/services.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/security/selinux/ss/services.c b/security/selinux/ss/services.c
-index e06233e40e97..cacca4ac8ded 100644
---- a/security/selinux/ss/services.c
-+++ b/security/selinux/ss/services.c
-@@ -2154,11 +2154,11 @@ int services_convert_context(struct convert_context_args *args,
- 
- 	return 0;
- bad:
-+	context_destroy(newc);
- 	/* Map old representation to string and save it. */
- 	rc = context_struct_to_string(args->oldp, oldc, &s, &len);
- 	if (rc)
- 		return rc;
--	context_destroy(newc);
- 	newc->str = s;
- 	newc->len = len;
- 	pr_info("SELinux:  Context %s became invalid (unmapped).\n",
--- 
-2.55.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216131719.2364=
+304-2-cgoettsche@seltendoof.de
