@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797452782;
-	b=HKI15jB7TAVsSeMsNr37qIT21mpk7n7WdcMEH560h4PnoVojwS3vn/BkHqs/Z1Oajvp7
-	 DO2aJLbqoK6056K0saXsTfV2zHldbQjC4LNARisoo6g7ASX5/kYgGYpWV4CFC/a7Ge1Jg
-	 FaD7BT6XtzkjgApkA9Pp90r/Qd+Tdj7J/L9iDlnG5U5BZw3Lp964G7yinkmEwhqy/ezvI
-	 Q1hX/4oa2u1tG3X3hMpxEwN0ppRCAP7C00Om/ESZKvvT8GGtWlEpUXFvumhK54d/j2P8r
-	 ZaGP1OZU2+P9Wn5Og7BVr887HT/g4VEs6K6p5iacI93SGy5Mj0zsI3Pz7lSOnzng6gQ==
+	b=a42rZlZTXc4WitTAwjSqGhvNZag28J5IBTiwlgCLjOoTv0nkfWMcq22qTidZ9IaEK/Ct
+	 eDWNoaxYla0aAOyHT2nCVaY9IhZCGd9Xbu4rxHqqPefEAgxaZ6AgQfvxJ15q1w89Hw6j1
+	 1velpalVqfkpsOASZc3rJFggEImCm5XudCJvTZs3C2+xAIm7TbiLsxDQXnMj4YkI4c1a1
+	 x/yXL1Y09WakmarKMvavEFk7j6z8IyfYdl01tMHLwGm/IEtjkVHOSW50iYm5g/2MSyRLR
+	 l3K0oesSXDHzFH9rAkq+CUNKQ4lcmnA64aMT1RxW6uV5amjNd7wMwujr6h9jtcB+PuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797452782;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=jx9RhZAUojf0vqGXeZDImcMUGZPqUST/+rPqmuJj6ts=;
-	b=nRT9KwW4ZhDiWwYC6S4NHUL1yXKElZA1J+9MvYMe5kldbVQ0ipyc2XR0G5R5MgB9mMZX
-	 HXMjsyYmSKYohcRJC9xrJ0MP6+TpHKtWUXR1sxFhZWuNb5M5Ti2Pz7m1O+0VrHekhOQ0Q
-	 zvDIxpV2DkMP6eOV4FEsW6Wyx6Viygg0Tj2dmmJgUGNX0aNfWSNWdOW/akknJ3rMVYNlk
-	 LLkL8+bdEs9sd0MaLkuOhXedEjOehh+KbldXte9+1rPEvKeaQK+LoAa7yT7ohnGXjfb/H
-	 7MdgHFoxpg/98lsAn2OCI3T6dxxnAwTGyLrp7T1+7OTRVP6dHCFxFCRbPJDRuymrRAw==
+	bh=mgwhMHmVKsYS8q6k2D3oUEKWvOOXBj86foJGYQ7wFAo=;
+	b=rsZE86v0GCREpAnEclmS6XPOhC3SAGTfRXUQUuKPItdIL79QK0kh+PLpqqDyVY2L+gfh
+	 /0hCUVt762A/bY9cRPjpx5wrAfvDpPUUdNIHLEB0wIbcZ/odvZ2CuXeT3Co0V7QOvBrZS
+	 wOpBWNQDv8cVgX6CfSVo6TpIJu96qfPdgSyCejGwDAQIxPT7G4VZpopEOLj/7Q+HqXKDq
+	 FGmdRFv5oN/bmcekcNntZa3CEC2/VQYxHOs6ILjueeZrQiaq/xZRZhwmbgqUc8KNEZiSx
+	 zxv98AkfEugxWti9wLEOZpm+iNfvjQO89fPpImdzxAZZe1nMq3RipRMSbEi4WxmzwNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HyOUIuIP;
-	arc=none smtp.remote-ip=209.85.160.181
-Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i06IKr3w;
+	arc=none smtp.remote-ip=209.85.160.179
+Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 093B4606A695
-	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 20:26:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 093B4606A695
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ABC4606A6B0
+	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 20:26:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9ABC4606A6B0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HyOUIuIP
-Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-5361e313e63so529201cf.3
-        for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 12:26:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i06IKr3w
+Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-5603d476bc8so809581cf.1
+        for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 12:26:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797452778; x=1798057578; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jx9RhZAUojf0vqGXeZDImcMUGZPqUST/+rPqmuJj6ts=;
-        b=HyOUIuIPylutJH2g9rurr4jH9+DlU6vO7Ijxlue2Su5hEfBjefOVRh3vD4bAd5itYz
-         Z5fTe3aFe4fg6+YVbeceH4jxLcfZVexObVg8peaZtLD3dAkK/1J1HD665A1AgpLCJZt9
-         ieAXjpLawOK0UQVpGO6lDCAeUmejblWBrRGn+IqefeQC+UdIjfVAPqlKLramPy7JfWGF
-         KZRFWkLxHfMZ6w0L31D6cEuYrP+BuaueFnFFCNBXmJwFJX48MiQWCjbSJMuAyi52F4dP
-         NA0PFOFcYEn6BLuMi0NURbwvKSfwrfgWMiWfxRegv3bUe9Io14STkVwjNigE3dW7VzDx
-         mbKw==
+        bh=mgwhMHmVKsYS8q6k2D3oUEKWvOOXBj86foJGYQ7wFAo=;
+        b=i06IKr3wxbzoX9K+qBSmsi7j5YCsFBjAgNZjzosZ3kSdlsES2ezB7IgMQsP29ELhYK
+         kNjrzkx+5yPn76CXp4wWzi4lgXqt3AXWDYkUj/+CvCNT87BS7VjgNi89Dxc4iwuetwkG
+         f1v/lAPnk9NFt4szvpV/XVi/kls8vdq7TWFNi2IQw8ivQAKQs+xJ1Q3dUBv3My+2JH0F
+         M05NEnfxk+aq5RHqBrvzkRGypOdDqp/se3wVWaHOk3R1fd439TIh8+MYBusWcz6s5ngC
+         TJJzBemPZ88SsuPsFBSfd0etzqP4ugCnCtP8btq6EN9caB7nreyMS3ASoYyxxG+Qgrl7
+         zaBQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797452778; x=1798057578;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jx9RhZAUojf0vqGXeZDImcMUGZPqUST/+rPqmuJj6ts=;
-        b=bNHsepMsuybIPmycXWAMPRqiuD1QYA1vmCCijtbPjSUUDTo6Qn2G1nqZaSmNCiSR53
-         f0a2ipNHPeVLIBmJz/r9AYAfSK/yW+DqNdvcyYK2IiIbOJYIbiI/qrsxzpoFeQ/CGZxV
-         MuliPCz9n6WumUNvs9iB9cL8rF6CCoYygXXy18gRJizscxLk7lATQP+tAXscoh7kjakB
-         Lhh/M0BsBsAJBhjZD68O4ld5TQI74bWqugawJXkSU8KOLoF/GYwuoP+oBSCILFPFWxmM
-         EbnFmJbu0wsN7TaMHwzxnV5eSndsFAm1qa2+mXoQUF3qXw3R2Q3MaYi2UWLW4Wj6h2ln
-         Kcog==
-X-Gm-Message-State: AB4q+uFhXu4TmOlr/8FewhDzQTwVZ3Z9bz/B9pfJ8r6URMZL/yWaX8ir
-	1qJK6FapTaAQMWh7grbD9IlHyYqP/NvR1k5G0CVgvGbR50Kb4k7tW+IZd6JujkwN
-X-Gm-Gg: AZFdTZcRIYN+v0tStc0+eP2r3lIQOhUOG2rvRTyCwr+unlwJdeBof7L0esTyMXHQsbj
-	zOiGxr2Lelfe+8i/fzJxDIzJ2c5Jk5p/ekrsenCSw19j9sATg8tyBq7I59pvFsSnpeiol3i9ct3
-	RUozKYKq0K9sEiPo3vxoHkPht8JsbXc/fEO6gziuI1nnx5LenSpUD1qt4qHzGPMvH8QumqGe7fB
-	4flyxwSGxpD76YjZCDhBmZdZkF0RiNJZLBo046cYBJeFVNcTRfymY/PdgGrh/LRuEfOmtXiZegS
-	TbH+PTcbI/MOpQlMvSFHFmz8F2ofkR2GFTM0l2gPmc0QbP4+oeJIxQ9XZGE/BFTgf9feBIvJraT
-	rPmQdpUYYA9RK2WOpX+GENiyOArGXkGHrMZNA43RJ4D4bp5Gys03YxpaNbGrSrRHTglXYAi7qtZ
-	L6SXpRyDBCu2B4UTGLRzLg4WYHur8rEcMTeQYHlXxCheizESm2pUuEMucQL51EYfYV5qzpxmvIv
-	2O2YdcxWylOFAb4uKd6TK0EWrqx+YZjYhOcz1xssGvNJbylMfx+rggVSLXqkuf9J0/n1LaS2naa
-	C8P2whEJ3uVfMJgyT3tQnsFyAOWcBAivp3znwyUsf4C77F8CPeAlXjyPNI6Zsb6dwTRat0PuDmR
-	TdDZ4QkyVgchTVTreAliNAKADrVEBXjeOwOp8KbclAImJ9qoWjIxpXaiZLLM4Aw1WV7L0i/tcLO
-	LOUV5Q7Divm/5OK8fxuilpHlC0RDJxc+HTX9C64SnyWJZCDU2VoFJ5UyVGoVwCSWpj/B18
-X-Received: by 2002:a05:622a:251a:b0:536:699d:9a1c with SMTP id d75a77b69052e-5603db20aafmr64224421cf.2.1797452777679;
-        Wed, 16 Dec 2026 12:26:17 -0800 (PST)
+        bh=mgwhMHmVKsYS8q6k2D3oUEKWvOOXBj86foJGYQ7wFAo=;
+        b=S8PdIuSNHWpYHpsMTbyLrKtdl8EwW2WFNocDLBb1MG8H5gfIaGzdIVAElamZKsHDtg
+         An3TQh0T9YnRm0n7oLvJzHuFD2KPi/BF4nDfrzB40JcWy6tfk1lj0t2o7wXZ0riX6bdV
+         umsh7r4A4UiutbsnS2EnFLPon3vm0DAVBFVcmUxa4vfvhV2nZpFB/QWT9CFGRBwx7vfT
+         KxB85AOhuYWcEn6/tfamEx/n+6FaC85wl8vlyYloys8dy0o+yG2StytEu23rQVpvXpaE
+         qL2nx1ZcbNwoxqqC9NxmC52tkoHbpqk+5UWCNkxcMtDgypPUeF9Jxx3vjRFNiu0tu78t
+         fn4w==
+X-Gm-Message-State: AB4q+uEP96PlP+HEevtshElReCtmJdrkua7359cg748980iJ1oJULv03
+	gIXxOPa0Xq1Co/97C7U/qSyYzp0Syr6/0GcFCzNnoMzCHAK8/S3nOMBIHkhEf4sS
+X-Gm-Gg: AZFdTZcod5miTvoA3wO/ZjNAErZrVof8M0ZY5uvwqsz3nFUQlEXxNepmeqzYpdUmted
+	lWJnvR65L4jSdJZt7J+LygT6Jo0TSx5VcAIGHAvcUllRGrWUdbtZj25lmNDXsio6IcgtggZ4qMY
+	AjOkZdWRO7MTvrbIIgkgHJTHLolHhO3XYaBa02A1YrfmQCHlwYM6kwjaN+6luo7zS/kw+IpAm0Z
+	NtXKLS5lFbpPMI6UD2Fat2b/b1PGwypQrLR4rNF1K2AGbPWwwX9C34LiUO2wfu1EFj0KtoYVRWw
+	XinDQZ35uca5q+B+xYPXKaeWwIXeE9hCxzmv6Dw1BxpevUkHIXDUluqKV6IANP8csuqvXSS4+wV
+	jmp4V0tfRP5uF7/wltbCQdUtfxZdmWaNiCsWVbIj/+foyTXCn4eJz96jIIntrwXiHD1mi6Fe2Jw
+	6AfIS7osL+0azb/XD7WC7KYg3y/RXeb5EDaKBuG25Ma51tzN9YRIsZOE1TbS2aIGzkicJM1vKV0
+	slDPLUTBPHZsUBFX5hydA6dcEQQmh3Kx4a2CMbL4Mz1jmDSt0h161icsgbGG8TfVuGtL00L3P5F
+	PMS7Wc1DgmqKdDWexRhmCDnRbHMnbND1RwY4osuWf7ujhl9wXGFkS5NoFIxuWP2IyaRYpGMFjSi
+	bnJDuWfrYh2w1goSZxFlxzQIVri+6SMmhnn1Dst3wTvTJgEXzcaX7ZgQPUoxmcVCxx3IO7FoRYC
+	Azf5bRIACnKRXAkFbdJuv41cUfBodQZAEMPO5KAkEfCWxalH91S0LiwH6w5rPdkBR2B1Pg
+X-Received: by 2002:a05:622a:8595:b0:55d:2caf:ae7c with SMTP id d75a77b69052e-5603dd93cacmr56679201cf.19.1797452778274;
+        Wed, 16 Dec 2026 12:26:18 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e0b1e4dsm26717041cf.19.2026.12.16.12.26.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 12:26:17 -0800 (PST)
+        Wed, 16 Dec 2026 12:26:18 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH v5 08/11] libsemanage: look up the installed module before writing the new one
-Date: Wed, 16 Dec 2026 15:25:51 -0500
-Message-ID: <20261216202554.1160380-8-stephen.smalley.work@gmail.com>
+Subject: [PATCH v5 09/11] libselinux: keep Python chcon(recursive=True) inside the tree it is given
+Date: Wed, 16 Dec 2026 15:25:52 -0500
+Message-ID: <20261216202554.1160380-9-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216202554.1160380-1-stephen.smalley.work@gmail.com>
 References: <20261216202554.1160380-1-stephen.smalley.work@gmail.com>
@@ -104,1056 +104,570 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-semanage_direct_set_module_info() gives a module that is installed
-without an explicit enabled status the status of the module of that
-name that is already installed, and enables it when there is none.
-The lookup for the installed module ran after the directory and the
-lang_ext file of the new module had been written, so it always found
-the module being installed and took its status from
-modules/disabled/<name>, whether or not a module of that name existed
-before.
+selinux.chcon(path, context, recursive=True) walks the tree with
+os.walk() and calls lsetfilecon() on the joined pathnames. os.walk()
+checks that a subdirectory is not a symbolic link when it has listed the
+parent, but opens it by name later, and lsetfilecon() only refrains from
+following the last component of a pathname. A process that can write to
+the tree can therefore replace a subdirectory that has been checked but
+not yet visited by a symbolic link, and chcon() then sets the context on
+everything in the directory that the link points to.
 
-With ro-store-root that file can outlive its module: a module of a
-read-only store is disabled in the writable store and a later vendor
-update drops the module, without semanage_direct_remove_key() ever
-being called for it. semodule -i of a module of that name then
-succeeds without a message and leaves the new module disabled, so its
-rules and file contexts are missing from the policy. The "will be
-disabled after install" warning of semanage_direct_install_info() is
-not printed because its lookup runs before anything is written and
-correctly finds no module. ro-store-root, and with it this case, is
-new in 3.12-rc1 (commit a5190d4eab56).
+sandbox calls chcon() this way on the -H, -T and -R directories at the
+start of every session with mounts. A program of another session that
+runs at the same time with the same home or runtime directory and level
+can write to it at that time, and so can make the launcher give files of
+the user outside of the sandbox the sandbox file context. (Since commit
+717463e8d514 ("sandbox/seunshare: run the sandbox in its own PID
+namespace"), nothing of a session outlives it, so the sessions must
+overlap.) The helper has walked
+by pathname since it was added in commit 537721089af4.
 
-Do the lookup before the module is written. With no module of that
-name installed the new module is enabled and
-semanage_module_set_enabled() removes the stale disabled file. A
-module that replaces or overrides a disabled one is left disabled as
-before.
+Walk with os.fwalk() instead. It opens each directory relative to the
+descriptor of its parent and verifies with lstat() and fstat() that it
+opened the directory it listed. Name each entry relative to that
+descriptor, as /proc/self/fd/<fd>/<name>, so that no directory which the
+other process controls is looked up a second time. Like
+selinux_restorecon(3) since commit 67bc978bfaf9 ("libselinux:
+restorecon: revisit pinning files to avoid TOCTOU issues"), keep using
+pathnames when /proc is not mounted, so that callers in such a chroot or
+mount namespace continue to work as before.
 
-Look only for a module directory of that name, at any priority and in
-any store, instead of calling semanage_module_get_module_info(). That
-fails if the lang_ext file of the module is missing or empty, but a
-module is installed nevertheless, and installing it again is the way to
-repair it: it must not be enabled by that. Use the same check for the
-warning, which was missing in this case as well.
+The path given is looked up by name several times as well. Open its parent
+directory and, relative to that, the file itself with O_PATH and O_NOFOLLOW
+before anything is labeled, so that there is one lookup that decides what
+is labeled. Open the directory to walk through the descriptor of the parent,
+and compare it with the one that was found: raise OSError if it is another
+one. O_NOFOLLOW alone does not protect the directory in "dir/" or "dir/.".
 
-With ro-store-root a writable module directory that has only a CIL file
-can also be the cache compiled from an HLL module of a read-only store
-that is gone since. It looks the same as a CIL module that has lost its
-lang_ext, so if there is a disabled file for it, a new module of that
-name is left disabled in this case too, but now with the warning. It can
-be enabled with "semodule -e".
+Keep following a symbolic link that is given as path: the link is labeled
+itself, and the directory that it leads to is walked. Read its target from
+the descriptor, so that a link that replaces it, or its parent, is not
+followed instead, and label the link through the descriptor, too:
+lsetfilecon() on the pathname would label whatever has that name by then.
+Still let the kernel follow the link to open the directory, as it may refuse
+that because of fs.protected_symlinks. A link that is already there at the
+first lookup cannot be told from one that is meant, and neither can a link
+that has replaced the target before that is looked up.
 
-If the only disabled file for the name is in a read-only store, the
-installation now fails with the existing "is disabled by the read-only
-store" error instead of silently installing a module that cannot be
-enabled.
+Any other file is still only labeled itself, but also through its
+descriptor. Without /proc, a link or such a file has to be labeled by name,
+since fsetfilecon() needs it for a descriptor opened with O_PATH. One
+difference remains: a directory that cannot be opened now raises OSError,
+before anything is labeled, instead of being skipped silently.
 
-Fail as well if a disabled file cannot be checked in one of the stores
-and none is found in the others. semanage_module_find_path() skips a
-store where access() fails for any reason and returns the path in the
-writable store, so a disabled file in a read-only store that may not be
-searched was taken for one that does not exist, and the module was
-reported as enabled. Add semanage_module_find_disabled(), which tells the
-two apart, and use it wherever the status is looked up.
-semanage_module_get_module_info() and what depends on it, like listing
-modules, disabling one or a commit, therefore fail as well if the status
-of a module cannot be determined, instead of taking it for enabled.
+Keep the names in the type of path, str or bytes, as os.walk() does.
 
-semanage_module_set_enabled() removed the disabled file in the writable
-store before it looked for one in the read-only stores. If that failed, or
-found one, it returned an error, but the module was enabled in the
-transaction, or would be once the read-only store no longer disables it.
-Look at the read-only stores first.
+PyPy does not define os.O_PATH, so use the generic Linux value there.
 
-Add a standalone regression test that installs a module over a stale
-disabled file, over disabled modules in the read-only and in the writable
-store, and over modules with a missing or an empty lang_ext, and with a
-disabled file that cannot be accessed, and that checks the state of the
-transaction after a module could not be enabled. It fails without this
-fix.
+Add tests that replace the path given, in several spellings, its parent, the
+target of a symbolic link given, or a directory in the middle of the walk
+and check that nothing outside of the tree is labeled, along with tests of
+the entries labeled in an ordinary tree, with a symbolic link or a
+non-directory as argument, with bytes, and without /proc.
 
-Fixes: d4048fa52268 ("libsemanage: get/set module info and enabled status")
-Reference: ANT-2026-4PE9KW46
+Reference: ANT-2026-NYJ0TZTP
+Fixes: 537721089af4 ("Add chcon method to libselinux python bindings")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsemanage/src/direct_api.c                  | 406 ++++++++++--------
- libsemanage/src/modules.c                     |  38 ++
- libsemanage/src/modules.h                     |  11 +
- libsemanage/tests/.gitignore                  |   1 +
- libsemanage/tests/Makefile                    |   7 +-
- .../regression/test_install_stale_disabled.c  | 364 ++++++++++++++++
- 6 files changed, 652 insertions(+), 175 deletions(-)
- create mode 100644 libsemanage/tests/regression/test_install_stale_disabled.c
+ libselinux/src/selinuxswig_python.i      |  86 +++++-
+ libselinux/tests/Makefile                |   1 +
+ libselinux/tests/test_chcon_recursive.py | 375 +++++++++++++++++++++++
+ 3 files changed, 458 insertions(+), 4 deletions(-)
+ create mode 100644 libselinux/tests/test_chcon_recursive.py
 
-diff --git a/libsemanage/src/direct_api.c b/libsemanage/src/direct_api.c
-index 90e384e0e18c..cccbba8724e3 100644
---- a/libsemanage/src/direct_api.c
-+++ b/libsemanage/src/direct_api.c
-@@ -2301,6 +2301,7 @@ static int semanage_direct_set_enabled(semanage_handle_t *sh,
- 	int ret = 0;
+diff --git a/libselinux/src/selinuxswig_python.i b/libselinux/src/selinuxswig_python.i
+index e3f98a49ef0a..58c5785cb3f5 100644
+--- a/libselinux/src/selinuxswig_python.i
++++ b/libselinux/src/selinuxswig_python.i
+@@ -46,12 +46,90 @@ def restorecon(path, recursive=False, verbose=False, force=False, nthreads=1):
+     selinux_restorecon_parallel(os.path.expanduser(path), restorecon_flags, nthreads)
  
- 	char fn[PATH_MAX];
-+	char ro_fn[PATH_MAX];
- 	const char *path = NULL;
- 	FILE *fp = NULL;
- 	semanage_module_info_t *modinfo = NULL;
-@@ -2379,6 +2380,27 @@ static int semanage_direct_set_enabled(semanage_handle_t *sh,
+ def chcon(path, context, recursive=False):
+-    """ Set the SELinux context on a given path """
+-    lsetfilecon(path, context)
+-    if recursive:
+-        for root, dirs, files in os.walk(path):
++    """ Set the SELinux context on a given path
++
++    Keyword arguments:
++    recursive -- Also set the context on everything below path, without
++    following symbolic links, except for path itself (default False). Path is
++    looked up once, before anything is labeled, and each entry is named relative
++    to the open descriptor of its directory in /proc/self/fd, so that a file
++    replaced by a symbolic link in the meantime does not lead outside of the
++    directory. If path is a symbolic link, the link that was found is labeled,
++    and the directory is the one that it leads to when its target is looked up
++    next. If path is replaced before the directory is opened, either this has
++    no effect, or OSError is raised and nothing is labeled. Without /proc,
++    pathnames are used for the entries, as in selinux_restorecon(3), and for
++    path itself unless it is a directory.
++    """
++    import errno
++    import stat
++
++    if not recursive:
++        lsetfilecon(path, context)
++        return
++    if not path:
++        raise OSError(errno.ENOENT, os.strerror(errno.ENOENT), path)
++
++    # Names must be of the type of path, str or bytes.
++    dot = b"." if isinstance(path, bytes) else "."
++    have_proc = os.path.isdir("/proc/self/fd")
++    # PyPy lacks os.O_PATH.
++    O_PATH = getattr(os, "O_PATH", 0o10000000)
++    fds = []
++
++    def open_fd(name, flags, dir_fd=None):
++        fds.append(os.open(name, flags | os.O_CLOEXEC, dir_fd=dir_fd))
++        return fds[-1]
++
++    try:
++        # Look at path once: it could be replaced before a second look. Keep
++        # its parent, too, as the target of a link can be relative to it.
++        parent = open_fd(os.path.dirname(path) or dot,
++                         O_PATH | os.O_DIRECTORY)
++        name = os.path.basename(path) or dot
++        pinned = open_fd(name, O_PATH | os.O_NOFOLLOW, parent)
++        observed = os.fstat(pinned)
++        is_link = stat.S_ISLNK(observed.st_mode)
++        if is_link:
++            try:
++                observed = os.stat(os.readlink(dot[:0], dir_fd=pinned),
++                                   dir_fd=parent)
++            except OSError:
++                pass
++
++        top = None
++        if stat.S_ISDIR(observed.st_mode):
++            # Let the kernel follow the link: it may refuse to, see
++            # fs.protected_symlinks in proc_sys_fs(5).
++            top = open_fd(name, os.O_RDONLY | os.O_DIRECTORY |
++                          (0 if is_link else os.O_NOFOLLOW), parent)
++            if not os.path.samestat(observed, os.fstat(top)):
++                raise OSError(errno.ESTALE, "Directory was replaced", path)
++            if not have_proc:
++                realpath = os.path.realpath(path)
++
++        if top is not None and not is_link:
++            fsetfilecon(top, context)
++        elif have_proc:
++            # This needs /proc for a descriptor opened with O_PATH.
++            fsetfilecon(pinned, context)
++        else:
++            lsetfilecon(path, context)
++        if top is None:
++            return
++
++        for root, dirs, files, dirfd in os.fwalk(dot, dir_fd=top):
++            if have_proc:
++                root = "/proc/self/fd/%d" % dirfd
++                if isinstance(path, bytes):
++                    root = os.fsencode(root)
++            else:
++                root = os.path.normpath(os.path.join(realpath, root))
+             for name in files + dirs:
+                 lsetfilecon(os.path.join(root, name), context)
++    finally:
++        for fd in fds:
++            os.close(fd)
  
- 		break;
- 	case 1: /* enable the module */
-+		/*
-+		 * A read-only store may still carry a disabled marker for
-+		 * this module; the writable store cannot override it. Check
-+		 * this first: if the module cannot be enabled, the marker in
-+		 * the writable store has to stay.
-+		 */
-+		ret = semanage_module_find_disabled(sh, modinfo, 1, ro_fn,
-+						    sizeof(ro_fn));
-+		if (ret < 0) {
-+			status = -1;
-+			goto cleanup;
-+		}
-+		if (ret > 0) {
-+			errno = 0;
-+			ERR(sh,
-+			    "Module %s is disabled by the read-only store at %s and cannot be enabled here.",
-+			    modkey->name, ro_fn);
-+			status = -1;
-+			goto cleanup;
-+		}
-+
- 		if (unlink(fn) < 0) {
- 			if (errno != ENOENT) {
- 				ERR(sh, "Unable to enable module %s",
-@@ -2391,23 +2413,6 @@ static int semanage_direct_set_enabled(semanage_handle_t *sh,
- 			}
- 		}
- 
--		/*
--		 * A read-only store may still carry a disabled marker for
--		 * this module; the writable store cannot override it.
--		 */
--		if (semanage_ro_root_count() > 0 &&
--		    semanage_module_find_path(sh, modinfo,
--					      SEMANAGE_MODULE_PATH_DISABLED, fn,
--					      sizeof(fn)) == 0 &&
--		    access(fn, F_OK) == 0) {
--			errno = 0;
--			ERR(sh,
--			    "Module %s is disabled by the read-only store at %s and cannot be enabled here.",
--			    modkey->name, fn);
--			status = -1;
--			goto cleanup;
--		}
--
- 		break;
- 	case -1: /* warn about ignored setting to default */
- 		WARN(sh, "Setting module %s to 'default' state has no effect",
-@@ -2465,7 +2470,6 @@ static int semanage_direct_get_module_info(semanage_handle_t *sh,
- 	char fn[PATH_MAX];
- 	FILE *fp = NULL;
- 	size_t size = 0;
--	struct stat sb;
- 	char *tmp = NULL;
- 
- 	int i = 0;
-@@ -2591,32 +2595,17 @@ static int semanage_direct_get_module_info(semanage_handle_t *sh,
- 	fp = NULL;
- 
- 	/* lookup enabled/disabled status */
--	ret = semanage_module_find_path(
--		sh, *modinfo, SEMANAGE_MODULE_PATH_DISABLED, fn, sizeof(fn));
--	if (ret != 0) {
-+	ret = semanage_module_find_disabled(sh, *modinfo, 0, fn, sizeof(fn));
-+	if (ret < 0) {
- 		status = -1;
- 		goto cleanup;
- 	}
- 
- 	/* set enabled/disabled status */
--	if (stat(fn, &sb) < 0) {
--		if (errno != ENOENT) {
--			ERR(sh, "Unable to access %s.", fn);
--			status = -1;
--			goto cleanup;
--		}
--
--		ret = semanage_module_info_set_enabled(sh, *modinfo, 1);
--		if (ret != 0) {
--			status = -1;
--			goto cleanup;
--		}
--	} else {
--		ret = semanage_module_info_set_enabled(sh, *modinfo, 0);
--		if (ret != 0) {
--			status = -1;
--			goto cleanup;
--		}
-+	ret = semanage_module_info_set_enabled(sh, *modinfo, !ret);
-+	if (ret != 0) {
-+		status = -1;
-+		goto cleanup;
- 	}
- 
- cleanup:
-@@ -2634,140 +2623,6 @@ cleanup:
- 	return status;
- }
- 
--static int
--semanage_direct_set_module_info(semanage_handle_t *sh,
--				const semanage_module_info_t *modinfo)
--{
--	int status = 0;
--	int ret = 0;
--
--	char fn[PATH_MAX];
--	const char *path = NULL;
--	int enabled = 0;
--	semanage_module_info_t *modinfo_tmp = NULL;
--
--	semanage_module_key_t modkey;
--	ret = semanage_module_key_init(sh, &modkey);
--	if (ret != 0) {
--		status = -1;
--		goto cleanup;
--	}
--
--	/* check transaction */
--	if (!sh->is_in_transaction) {
--		if (semanage_begin_transaction(sh) < 0) {
--			status = -1;
--			goto cleanup;
--		}
--	}
--
--	/* validate module */
--	ret = semanage_module_info_validate(modinfo);
--	if (ret != 0) {
--		status = -1;
--		goto cleanup;
--	}
--
--	sh->modules_modified = 1;
--
--	/* check for modules path, create if missing */
--	path = semanage_path(SEMANAGE_TMP, SEMANAGE_MODULES);
--
--	ret = semanage_mkdir(sh, path);
--	if (ret != 0) {
--		status = -1;
--		goto cleanup;
--	}
--
--	/* write priority */
--	ret = semanage_module_get_path(
--		sh, modinfo, SEMANAGE_MODULE_PATH_PRIORITY, fn, sizeof(fn));
--	if (ret != 0) {
--		status = -1;
--		goto cleanup;
--	}
--
--	ret = semanage_mkdir(sh, fn);
--	if (ret != 0) {
--		status = -1;
--		goto cleanup;
--	}
--
--	/* write name */
--	ret = semanage_module_get_path(sh, modinfo, SEMANAGE_MODULE_PATH_NAME,
--				       fn, sizeof(fn));
--	if (ret != 0) {
--		status = -1;
--		goto cleanup;
--	}
--
--	ret = semanage_mkdir(sh, fn);
--	if (ret != 0) {
--		status = -1;
--		goto cleanup;
--	}
--
--	/* write ext */
--	ret = semanage_direct_write_langext(sh, modinfo->lang_ext, modinfo);
--	if (ret != 0) {
--		status = -1;
--		goto cleanup;
--	}
--
--	/* write enabled/disabled status */
--
--	/* check for disabled path, create if missing */
--	path = semanage_path(SEMANAGE_TMP, SEMANAGE_MODULES_DISABLED);
--
--	ret = semanage_mkdir(sh, path);
--	if (ret != 0) {
--		status = -1;
--		goto cleanup;
--	}
--
--	ret = semanage_module_get_path(
--		sh, modinfo, SEMANAGE_MODULE_PATH_DISABLED, fn, sizeof(fn));
--	if (ret != 0) {
--		status = -1;
--		goto cleanup;
--	}
--
--	ret = semanage_module_key_set_name(sh, &modkey, modinfo->name);
--	if (ret != 0) {
--		status = -1;
--		goto cleanup;
--	}
--
--	if (modinfo->enabled == -1) {
--		/* default to enabled */
--		enabled = 1;
--
--		/* check if a module is already installed */
--		ret = semanage_module_get_module_info(sh, &modkey,
--						      &modinfo_tmp);
--		if (ret == 0) {
--			/* set enabled status to current one */
--			enabled = modinfo_tmp->enabled;
--		}
--	} else {
--		enabled = modinfo->enabled;
--	}
--
--	ret = semanage_module_set_enabled(sh, &modkey, enabled);
--	if (ret != 0) {
--		status = -1;
--		goto cleanup;
--	}
--
--cleanup:
--	semanage_module_key_destroy(sh, &modkey);
--
--	semanage_module_info_destroy(sh, modinfo_tmp);
--	free(modinfo_tmp);
--
--	return status;
--}
--
- static int semanage_priorities_filename_select(const struct dirent *d)
- {
- 	if (d->d_name[0] == '.' || strcmp(d->d_name, "disabled") == 0)
-@@ -2881,6 +2736,201 @@ static int semanage_scan_modules_root(semanage_handle_t *sh,
- 	return status;
- }
- 
-+/*
-+ * Get the enabled status that a module of this name has before it is
-+ * installed again: 0 or 1, or -1 if there is none. Returns 0 on success, -1 on
-+ * error.
-+ *
-+ * Only look at the names in the stores. The metadata of the module can be
-+ * missing or damaged, and installing the module is the way to repair it.
-+ */
-+static int semanage_installed_status(semanage_handle_t *sh, const char *name,
-+				     int *enabled)
-+{
-+	struct raw_module *raw = NULL;
-+	int raw_len = 0, found = 0, status = -1;
-+	unsigned int r;
-+	int disabled;
-+	char fn[PATH_MAX];
-+	semanage_module_info_t modinfo;
-+
-+	*enabled = -1;
-+
-+	if (semanage_module_info_init(sh, &modinfo) != 0)
-+		return -1;
-+
-+	if (semanage_scan_modules_root(sh,
-+				       semanage_path(sh->is_in_transaction ?
-+							     SEMANAGE_TMP :
-+							     SEMANAGE_ACTIVE,
-+						     SEMANAGE_MODULES),
-+				       &raw, &raw_len) != 0)
-+		goto cleanup;
-+
-+	for (r = 0; r < semanage_ro_root_count(); r++) {
-+		if (semanage_scan_modules_root(
-+			    sh, semanage_ro_active_path(r, SEMANAGE_MODULES),
-+			    &raw, &raw_len) != 0)
-+			goto cleanup;
-+	}
-+
-+	for (int i = 0; i < raw_len && !found; i++)
-+		found = !strcmp(raw[i].name, name);
-+
-+	if (found) {
-+		if (semanage_module_info_set_name(sh, &modinfo, name) != 0)
-+			goto cleanup;
-+		disabled = semanage_module_find_disabled(sh, &modinfo, 0, fn,
-+							 sizeof(fn));
-+		if (disabled < 0)
-+			goto cleanup;
-+		*enabled = !disabled;
-+	}
-+
-+	status = 0;
-+
-+cleanup:
-+	for (int i = 0; i < raw_len; i++)
-+		free(raw[i].name);
-+	free(raw);
-+	semanage_module_info_destroy(sh, &modinfo);
-+	return status;
-+}
-+
-+static int
-+semanage_direct_set_module_info(semanage_handle_t *sh,
-+				const semanage_module_info_t *modinfo)
-+{
-+	int status = 0;
-+	int ret = 0;
-+
-+	char fn[PATH_MAX];
-+	const char *path = NULL;
-+	int enabled = 0;
-+
-+	semanage_module_key_t modkey;
-+	ret = semanage_module_key_init(sh, &modkey);
-+	if (ret != 0) {
-+		status = -1;
-+		goto cleanup;
-+	}
-+
-+	/* check transaction */
-+	if (!sh->is_in_transaction) {
-+		if (semanage_begin_transaction(sh) < 0) {
-+			status = -1;
-+			goto cleanup;
-+		}
-+	}
-+
-+	/* validate module */
-+	ret = semanage_module_info_validate(modinfo);
-+	if (ret != 0) {
-+		status = -1;
-+		goto cleanup;
-+	}
-+
-+	sh->modules_modified = 1;
-+
-+	ret = semanage_module_key_set_name(sh, &modkey, modinfo->name);
-+	if (ret != 0) {
-+		status = -1;
-+		goto cleanup;
-+	}
-+
-+	enabled = modinfo->enabled;
-+	if (enabled == -1) {
-+		/*
-+		 * Keep the status of a module that is already installed. Look
-+		 * before the module is written below: afterwards there is
-+		 * always one, and it would inherit a stale disabled file left
-+		 * behind by a module that no longer exists in any store.
-+		 */
-+		ret = semanage_installed_status(sh, modinfo->name, &enabled);
-+		if (ret != 0) {
-+			status = -1;
-+			goto cleanup;
-+		}
-+
-+		/* default to enabled */
-+		if (enabled == -1)
-+			enabled = 1;
-+	}
-+
-+	/* check for modules path, create if missing */
-+	path = semanage_path(SEMANAGE_TMP, SEMANAGE_MODULES);
-+
-+	ret = semanage_mkdir(sh, path);
-+	if (ret != 0) {
-+		status = -1;
-+		goto cleanup;
-+	}
-+
-+	/* write priority */
-+	ret = semanage_module_get_path(
-+		sh, modinfo, SEMANAGE_MODULE_PATH_PRIORITY, fn, sizeof(fn));
-+	if (ret != 0) {
-+		status = -1;
-+		goto cleanup;
-+	}
-+
-+	ret = semanage_mkdir(sh, fn);
-+	if (ret != 0) {
-+		status = -1;
-+		goto cleanup;
-+	}
-+
-+	/* write name */
-+	ret = semanage_module_get_path(sh, modinfo, SEMANAGE_MODULE_PATH_NAME,
-+				       fn, sizeof(fn));
-+	if (ret != 0) {
-+		status = -1;
-+		goto cleanup;
-+	}
-+
-+	ret = semanage_mkdir(sh, fn);
-+	if (ret != 0) {
-+		status = -1;
-+		goto cleanup;
-+	}
-+
-+	/* write ext */
-+	ret = semanage_direct_write_langext(sh, modinfo->lang_ext, modinfo);
-+	if (ret != 0) {
-+		status = -1;
-+		goto cleanup;
-+	}
-+
-+	/* write enabled/disabled status */
-+
-+	/* check for disabled path, create if missing */
-+	path = semanage_path(SEMANAGE_TMP, SEMANAGE_MODULES_DISABLED);
-+
-+	ret = semanage_mkdir(sh, path);
-+	if (ret != 0) {
-+		status = -1;
-+		goto cleanup;
-+	}
-+
-+	ret = semanage_module_get_path(
-+		sh, modinfo, SEMANAGE_MODULE_PATH_DISABLED, fn, sizeof(fn));
-+	if (ret != 0) {
-+		status = -1;
-+		goto cleanup;
-+	}
-+
-+	ret = semanage_module_set_enabled(sh, &modkey, enabled);
-+	if (ret != 0) {
-+		status = -1;
-+		goto cleanup;
-+	}
-+
-+cleanup:
-+	semanage_module_key_destroy(sh, &modkey);
-+
-+	return status;
-+}
-+
- static int semanage_direct_list_all(semanage_handle_t *sh,
- 				    semanage_module_info_t **modinfos,
- 				    int *modinfos_len)
-@@ -3041,6 +3091,7 @@ static int semanage_direct_install_info(semanage_handle_t *sh,
- 	int status = 0;
- 	int ret = 0;
- 	int type;
-+	int enabled;
- 
- 	char path[PATH_MAX];
- 	mode_t mask = umask(0077);
-@@ -3085,8 +3136,15 @@ static int semanage_direct_install_info(semanage_handle_t *sh,
- 			     modinfo->name, higher_info->priority,
- 			     modinfo->priority);
- 		}
-+	}
- 
--		if (higher_info->enabled == 0 && modinfo->enabled == -1) {
-+	if (modinfo->enabled == -1) {
-+		ret = semanage_installed_status(sh, modinfo->name, &enabled);
-+		if (ret != 0) {
-+			status = -2;
-+			goto cleanup;
-+		}
-+		if (enabled == 0) {
- 			errno = 0;
- 			WARN(sh,
- 			     "%s module will be disabled after install as there is a disabled instance of this module present in the system.",
-diff --git a/libsemanage/src/modules.c b/libsemanage/src/modules.c
-index 8122a613f43e..cecddcfcfc6d 100644
---- a/libsemanage/src/modules.c
-+++ b/libsemanage/src/modules.c
-@@ -608,6 +608,44 @@ int semanage_module_find_path(semanage_handle_t *sh,
- 					  modinfo, type, path, len);
- }
- 
-+/*
-+ * Unlike semanage_module_find_path(), tell a disabled file that does not exist
-+ * from one that might: a module must not be enabled because the file that
-+ * disables it cannot be accessed. @path is the file that was found, or the
-+ * last one that could not be checked.
-+ */
-+int semanage_module_find_disabled(semanage_handle_t *sh,
-+				  const semanage_module_info_t *modinfo,
-+				  int ro_only, char *path, size_t len)
-+{
-+	unsigned int i, n = semanage_ro_root_count();
-+	const char *root;
-+	char fn[PATH_MAX];
-+	struct stat sb;
-+	int status = 0;
-+
-+	for (i = ro_only ? 1 : 0; i <= n; i++) {
-+		root = (i == 0) ?
-+			       semanage_module_write_root(sh) :
-+			       semanage_ro_active_path(i - 1, SEMANAGE_MODULES);
-+		if (semanage_module_build_path(sh, root, modinfo,
-+					       SEMANAGE_MODULE_PATH_DISABLED,
-+					       fn, sizeof(fn)) != 0)
-+			return -1;
-+		if (stat(fn, &sb) == 0) {
-+			snprintf(path, len, "%s", fn);
-+			return 1;
-+		}
-+		if (errno != ENOENT) {
-+			ERR(sh, "Unable to access %s.", fn);
-+			snprintf(path, len, "%s", fn);
-+			status = -1;
-+		}
-+	}
-+
-+	return status;
-+}
-+
- int semanage_module_key_create(semanage_handle_t *sh,
- 			       semanage_module_key_t **modkey)
- {
-diff --git a/libsemanage/src/modules.h b/libsemanage/src/modules.h
-index 22e6803ef59e..0461c56c3da6 100644
---- a/libsemanage/src/modules.h
-+++ b/libsemanage/src/modules.h
-@@ -110,6 +110,17 @@ int semanage_module_find_path(semanage_handle_t *sh,
- 			      enum semanage_module_path_type type, char *path,
- 			      size_t len);
- 
-+/*
-+ * Look for the disabled file of the module in the writable, unless @ro_only
-+ * is set, and in any ro-store-root modules root.
-+ *
-+ * Returns 1 if there is one, 0 if there is none in any root, and -1 if
-+ * there is none, but a root could not be checked.
-+ */
-+int semanage_module_find_disabled(semanage_handle_t *sh,
-+				  const semanage_module_info_t *modinfo,
-+				  int ro_only, char *path, size_t len);
-+
- extern const size_t CHECKSUM_CONTENT_SIZE;
- void semanage_hash_to_checksum_string(const uint8_t *hash, char *checksum);
- 
-diff --git a/libsemanage/tests/.gitignore b/libsemanage/tests/.gitignore
-index 395e7236b746..0a94ac45d294 100644
---- a/libsemanage/tests/.gitignore
-+++ b/libsemanage/tests/.gitignore
-@@ -1,6 +1,7 @@
- libsemanage-tests
- *.policy
- test-genhomedircon-parent
-+test-install-stale-disabled
- /test-config-empty
- test-ro-store-policydb
- /test-ro-store-self
-diff --git a/libsemanage/tests/Makefile b/libsemanage/tests/Makefile
-index 6ed8e4f445fc..d4bcc2a9d833 100644
---- a/libsemanage/tests/Makefile
-+++ b/libsemanage/tests/Makefile
-@@ -25,18 +25,20 @@ clean distclean:
- 	rm -f test-genhomedircon-parent test-ro-store-policydb
- 	rm -f test-ro-store-self
- 	rm -f test-read-lock-release
-+	rm -f test-install-stale-disabled
- 	rm -f test-ro-store-clear
- 	rm -f test-stale-linked
- 	rm -f test-genhomedircon-user-home
- 	rm -f test-genhomedircon-default-root
- 
--test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-release test-ro-store-clear test-genhomedircon-user-home test-genhomedircon-default-root
-+test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-release test-install-stale-disabled test-ro-store-clear test-genhomedircon-user-home test-genhomedircon-default-root
- 	./$(EXECUTABLE)
- 	./test-config-empty
- 	./test-genhomedircon-parent
- 	./test-ro-store-policydb
- 	./test-ro-store-self
- 	./test-read-lock-release
-+	./test-install-stale-disabled
- 	./test-ro-store-clear
- 	./test-stale-linked
- 	./test-genhomedircon-user-home
-@@ -59,6 +61,9 @@ test-genhomedircon-parent: regression/test_genhomedircon_parent.c ../src/genhome
- test-ro-store-policydb: regression/test_ro_store_policydb.c ../src/libsemanage.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
- 
-+test-install-stale-disabled: regression/test_install_stale_disabled.c ../src/libsemanage.a
-+	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
-+
- test-ro-store-clear: regression/test_ro_store_clear.c ../src/libsemanage.a
- 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
- 
-diff --git a/libsemanage/tests/regression/test_install_stale_disabled.c b/libsemanage/tests/regression/test_install_stale_disabled.c
+ def copytree(src, dest):
+     """ An SELinux-friendly shutil.copytree method """
+diff --git a/libselinux/tests/Makefile b/libselinux/tests/Makefile
+index 0707e5e1c594..e8e5ac64ca45 100644
+--- a/libselinux/tests/Makefile
++++ b/libselinux/tests/Makefile
+@@ -44,6 +44,7 @@ test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-r
+ 	./test-auxiliary-duplicates ../utils/sefcontext_compile
+ 	./test-android-specfiles
+ 	$(PYTHON) test_policy_open.py
++	$(PYTHON) test_chcon_recursive.py
+ 	./test-regex-tls
+ 	./test-policy-root-boundary
+ 	./test-match-limit
+diff --git a/libselinux/tests/test_chcon_recursive.py b/libselinux/tests/test_chcon_recursive.py
 new file mode 100644
-index 000000000000..54a27f8fdb25
+index 000000000000..672375365dc1
 --- /dev/null
-+++ b/libsemanage/tests/regression/test_install_stale_disabled.c
-@@ -0,0 +1,364 @@
-+/* SPDX-License-Identifier: CC0-1.0 */
-+#ifndef _GNU_SOURCE
-+#define _GNU_SOURCE
-+#endif
-+#undef NDEBUG
-+#include <assert.h>
-+#include <ftw.h>
-+#include <limits.h>
-+#include <stdarg.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/stat.h>
-+#include <unistd.h>
-+#include <semanage/semanage.h>
++++ b/libselinux/tests/test_chcon_recursive.py
+@@ -0,0 +1,375 @@
++import ast
++import os
++from pathlib import Path
++import tempfile
++import unittest
++from unittest import mock
 +
-+#define STORE "/store/targeted/active/modules"
-+#define RO_STORE "/vendor/targeted/active/modules"
-+#define MODULE_NAME "payroll"
 +
-+static char root[] = "/tmp/semanage-stale-disabled-XXXXXX";
-+static char cil[] = "(type payroll_t)\n";
++if os.environ.get("SELINUX_TEST_BINDING"):
++    import selinux
++    chcon = selinux.chcon
++else:
++    # Exercise the exact helper without requiring a built Python extension.
++    source = (Path(__file__).resolve().parents[1] / "src" /
++              "selinuxswig_python.i").read_text()
++    code = source.split("%pythoncode %{", 1)[1].split("%}", 1)[0]
++    function = next(node for node in ast.parse(code).body
++                    if isinstance(node, ast.FunctionDef) and
++                    node.name == "chcon")
++    namespace = {"os": os}
++    exec(compile(ast.Module(body=[function], type_ignores=[]),
++                 "selinuxswig_python.i", "exec"), namespace)
++    chcon = namespace["chcon"]
 +
-+static int remove_entry(const char *path, const struct stat *sb, int flag,
-+			struct FTW *ftw)
-+{
-+	(void)sb;
-+	(void)flag;
-+	(void)ftw;
-+	return remove(path);
-+}
++CONTEXT = "system_u:object_r:test_t:s0"
 +
-+static void remove_tree(const char *relative)
-+{
-+	char path[PATH_MAX];
-+	struct stat sb;
 +
-+	snprintf(path, sizeof(path), "%s%s", root, relative);
-+	if (lstat(path, &sb) == 0)
-+		assert(nftw(path, remove_entry, 16, FTW_DEPTH | FTW_PHYS) == 0);
-+}
++class ChconRecursiveTests(unittest.TestCase):
++    def setUp(self):
++        directory = tempfile.TemporaryDirectory()
++        self.addCleanup(directory.cleanup)
++        self.base = os.path.realpath(directory.name)
++        self.tree = os.path.join(self.base, "tree")
++        self.outside = os.path.join(self.base, "outside")
++        for name in ["tree/a/sub", "tree/b", "outside/dir"]:
++            os.makedirs(os.path.join(self.base, name))
++        for name in ["tree/file", "tree/a/file", "tree/a/sub/file",
++                     "tree/b/file", "outside/file", "outside/dir/file"]:
++            Path(self.base, name).touch()
 +
-+/* Create @relative below the test root, with every missing parent. */
-+static void write_file(const char *relative, const char *text)
-+{
-+	char path[PATH_MAX];
-+	FILE *fp;
-+	char *p;
++        # Stand in for lsetfilecon(): record the file each call would label.
++        # Like lsetfilecon(), resolve every component except the last one.
++        self.labelled = []
++        self.inodes = []
++        self.requested = []
++        self.on_label = None
++        patcher = mock.patch.dict(chcon.__globals__,
++                                  {"lsetfilecon": self.lsetfilecon,
++                                   "fsetfilecon": self.fsetfilecon})
++        patcher.start()
++        self.addCleanup(patcher.stop)
 +
-+	snprintf(path, sizeof(path), "%s%s", root, relative);
-+	for (p = path + strlen(root) + 1; (p = strchr(p, '/')); p++) {
-+		*p = '\0';
-+		assert(mkdir(path, 0700) == 0 || access(path, F_OK) == 0);
-+		*p = '/';
-+	}
-+	fp = fopen(path, "w");
-+	assert(fp);
-+	assert(fputs(text, fp) >= 0);
-+	assert(fclose(fp) == 0);
-+}
++    def lsetfilecon(self, path, context):
++        self.assertEqual(context, CONTEXT)
++        parent, name = os.path.split(path)
++        target = os.path.join(os.path.realpath(parent), name)
++        self.inodes.append(os.lstat(target).st_ino)
++        self.requested.append(path)
++        self.record(target)
 +
-+static int warned, inaccessible;
++    def fsetfilecon(self, fd, context):
++        self.assertEqual(context, CONTEXT)
++        target = os.readlink("/proc/self/fd/%d" % fd)
++        self.inodes.append(os.fstat(fd).st_ino)
++        self.requested.append(target)
++        self.record(target)
 +
-+#ifdef __GNUC__
-+__attribute__((format(printf, 3, 4)))
-+#endif
-+static void check_message(void *arg, semanage_handle_t *sh, const char *fmt,
-+			  ...)
-+{
-+	char msg[512];
-+	va_list ap;
++    def record(self, target):
++        self.labelled.append(os.fsdecode(target))
++        if self.on_label:
++            self.on_label(target)
 +
-+	(void)arg;
-+	va_start(ap, fmt);
-+	vsnprintf(msg, sizeof(msg), fmt, ap);
-+	va_end(ap);
-+	if (semanage_msg_get_level(sh) == SEMANAGE_MSG_WARN &&
-+	    strstr(msg, MODULE_NAME " module will be disabled after install"))
-+		warned = 1;
-+	if (semanage_msg_get_level(sh) == SEMANAGE_MSG_ERR &&
-+	    strstr(msg, "Unable to access ") &&
-+	    strstr(msg, "/disabled/" MODULE_NAME))
-+		inaccessible = 1;
-+}
++    def assert_inside(self, *trees):
++        escaped = [path for path in self.labelled
++                   if not any((path + os.sep).startswith(tree + os.sep)
++                              for tree in trees)]
++        self.assertEqual(escaped, [])
 +
-+/* The transaction has the language file that the installation writes. */
-+static void check_lang_ext(uint16_t priority)
-+{
-+	char path[PATH_MAX], text[8] = "";
-+	FILE *fp;
++    def paths(self, *names):
++        return sorted(os.path.join(self.base, name) for name in names)
 +
-+	snprintf(path, sizeof(path),
-+		 "%s/store/targeted/tmp/modules/%u/" MODULE_NAME "/lang_ext",
-+		 root, priority);
-+	fp = fopen(path, "r");
-+	assert(fp);
-+	assert(fgets(text, sizeof(text), fp));
-+	assert(!strcmp(text, "cil"));
-+	assert(fclose(fp) == 0);
-+}
++    def test_not_recursive(self):
++        chcon(self.tree, CONTEXT)
++        self.assertEqual(self.labelled, [self.tree])
 +
-+/* Begin a transaction on the stores as they are on disk. */
-+static semanage_handle_t *begin(void)
-+{
-+	semanage_handle_t *sh = semanage_handle_create();
++    def test_recursive(self):
++        os.symlink(self.outside, os.path.join(self.tree, "dirlink"))
++        os.symlink("missing", os.path.join(self.tree, "a", "dangling"))
++        chcon(self.tree, CONTEXT, recursive=True)
++        self.assertEqual(self.labelled[0], self.tree)
++        self.assertEqual(sorted(self.labelled),
++                         self.paths("tree", "tree/a", "tree/a/dangling",
++                                    "tree/a/file", "tree/a/sub",
++                                    "tree/a/sub/file", "tree/b",
++                                    "tree/b/file", "tree/dirlink",
++                                    "tree/file"))
 +
-+	assert(sh);
-+	semanage_msg_set_callback(sh, check_message, NULL);
-+	warned = inaccessible = 0;
-+	semanage_set_create_store(sh, 1);
-+	semanage_set_reload(sh, 0);
-+	semanage_set_store_root(sh, "/store");
-+	semanage_select_store(sh, "targeted", SEMANAGE_CON_DIRECT);
-+	assert(semanage_connect(sh) >= 0);
-+	assert(semanage_begin_transaction(sh) >= 0);
-+	return sh;
-+}
++    def test_recursive_without_proc(self):
++        isdir = os.path.isdir
 +
-+/*
-+ * Install MODULE_NAME with the default enabled status at @priority on
-+ * top of the stores as they are on disk and return the status it ends
-+ * up with in the transaction, which is then dropped.
-+ */
-+static int install_default(uint16_t priority)
-+{
-+	semanage_module_key_t *modkey = NULL;
-+	semanage_handle_t *sh = begin();
-+	int enabled = -1;
++        def isdir_without_proc(path):
++            return not path.startswith("/proc/") and isdir(path)
 +
-+	assert(semanage_set_default_priority(sh, priority) == 0);
-+	assert(semanage_module_install(sh, cil, strlen(cil), MODULE_NAME,
-+				       "cil") == 0);
++        with mock.patch("os.path.isdir", isdir_without_proc):
++            chcon(self.tree, CONTEXT, recursive=True)
++            self.assertEqual(sorted(self.requested),
++                             self.paths("tree", "tree/a", "tree/a/file",
++                                        "tree/a/sub", "tree/a/sub/file",
++                                        "tree/b", "tree/b/file", "tree/file"))
 +
-+	check_lang_ext(priority);
++            # The link and a file can only be labeled by name then.
++            link = os.path.join(self.base, "link")
++            os.symlink("tree", link)
++            for path in [link, os.path.join(self.tree, "file")]:
++                self.requested.clear()
++                chcon(path, CONTEXT, recursive=True)
++                self.assertEqual(self.requested[0], path)
 +
-+	assert(semanage_module_key_create(sh, &modkey) == 0);
-+	assert(semanage_module_key_set_name(sh, modkey, MODULE_NAME) == 0);
-+	assert(semanage_module_get_enabled(sh, modkey, &enabled) == 0);
-+	assert(semanage_module_key_destroy(sh, modkey) == 0);
-+	free(modkey);
++    def test_recursive_without_o_path(self):
++        # As with PyPy, which does not define it.
++        if hasattr(os, "O_PATH"):
++            self.addCleanup(setattr, os, "O_PATH", os.O_PATH)
++            del os.O_PATH
++        link = os.path.join(self.base, "link")
++        os.symlink("tree", link)
++        chcon(link, CONTEXT, recursive=True)
++        self.assertEqual(self.labelled[0], link)
++        self.assertEqual(len(self.labelled), 8)
 +
-+	assert(semanage_disconnect(sh) >= 0);
-+	semanage_handle_destroy(sh);
++    def test_recursive_symlink_argument(self):
++        link = os.path.join(self.base, "link")
++        os.symlink("tree", link)
++        chcon(link, CONTEXT, recursive=True)
++        self.assertEqual(self.labelled[0], link)
++        self.assertEqual(sorted(self.labelled),
++                         self.paths("link", "tree/a", "tree/a/file",
++                                    "tree/a/sub", "tree/a/sub/file",
++                                    "tree/b", "tree/b/file", "tree/file"))
 +
-+	remove_tree("/store");
-+	remove_tree("/vendor");
-+	/* It is announced if the module ends up disabled. */
-+	assert(warned == !enabled);
-+	return enabled;
-+}
++    def test_recursive_not_a_directory(self):
++        for name in ["file", "dangling"]:
++            with self.subTest(name=name):
++                path = os.path.join(self.tree, name)
++                if name == "dangling":
++                    os.symlink("missing", path)
++                self.labelled.clear()
++                chcon(path, CONTEXT, recursive=True)
++                self.assertEqual(self.labelled, [path])
 +
-+/*
-+ * Whether a module is disabled is not known if its disabled file cannot be
-+ * accessed: neither installing nor enabling it may succeed.
-+ */
-+static void check_inaccessible(void)
-+{
-+	semanage_module_key_t *modkey = NULL;
-+	semanage_handle_t *sh = begin();
++    def test_recursive_directory_replaced_by_symlink(self):
++        subdirs = self.paths("tree/a", "tree/b")
++        replaced = []
 +
-+	assert(semanage_set_default_priority(sh, 400) == 0);
-+	assert(semanage_module_install(sh, cil, strlen(cil), MODULE_NAME,
-+				       "cil") < 0);
-+	assert(inaccessible && !warned);
-+	assert(semanage_disconnect(sh) >= 0);
-+	semanage_handle_destroy(sh);
++        def replace_unvisited_directory(target):
++            # The walk has entered the first subdirectory and has already
++            # seen that the other one is a directory: swap that one now.
++            parent = os.path.dirname(target)
++            if replaced or parent not in subdirs:
++                return
++            victim = subdirs[1 - subdirs.index(parent)]
++            os.rename(victim, os.path.join(self.base, "moved"))
++            os.symlink(self.outside, victim)
++            replaced.append(victim)
 +
-+	sh = begin();
-+	assert(semanage_module_key_create(sh, &modkey) == 0);
-+	assert(semanage_module_key_set_name(sh, modkey, MODULE_NAME) == 0);
-+	assert(semanage_module_set_enabled(sh, modkey, 1) < 0);
-+	assert(inaccessible);
-+	assert(semanage_module_key_destroy(sh, modkey) == 0);
-+	free(modkey);
-+	assert(semanage_disconnect(sh) >= 0);
-+	semanage_handle_destroy(sh);
-+}
++        self.on_label = replace_unvisited_directory
++        chcon(self.tree, CONTEXT, recursive=True)
++        self.assertEqual(len(replaced), 1)
++        self.assert_inside(self.tree)
 +
-+/* Make the disabled files of the read-only store inaccessible, or undo it. */
-+static void set_accessible(int accessible)
-+{
-+	char path[PATH_MAX], moved[PATH_MAX];
++    def replace_once(self, victim, moved):
++        """ Replace victim by a link to outside after the first label """
++        def replace(target):
++            self.on_label = None
++            os.rename(victim, moved)
++            os.symlink(self.outside, victim)
++        self.on_label = replace
 +
-+	snprintf(path, sizeof(path), "%s" RO_STORE "/disabled", root);
-+	snprintf(moved, sizeof(moved), "%s/moved", root);
-+	/* Permissions do not stop root, but a file in place of it does. */
-+	if (accessible) {
-+		assert(unlink(path) == 0);
-+		assert(rename(moved, path) == 0);
-+	} else {
-+		assert(rename(path, moved) == 0);
-+		write_file(RO_STORE "/disabled", "");
-+	}
-+}
++    def test_recursive_root_replaced_by_symlink(self):
++        moved = os.path.join(self.base, "moved")
++        self.replace_once(self.tree, moved)
++        chcon(self.tree, CONTEXT, recursive=True)
++        self.assertEqual(self.labelled[0], self.tree)
++        self.assert_inside(self.tree, moved)
++        self.assertIn(os.path.join(moved, "a/sub/file"), self.labelled)
 +
-+static void expect_enabled(semanage_handle_t *sh, semanage_module_key_t *modkey,
-+			   int expected)
-+{
-+	int enabled = -1;
++    def chcon_and_replace(self, path, after, replace):
++        """ Call chcon() and replace() once, after so many calls of open(): the
++        parent of path, path itself and the directory to walk """
++        real_open = os.open
++        calls = []
 +
-+	inaccessible = 0;
-+	assert(semanage_module_get_enabled(sh, modkey, &enabled) ==
-+	       (expected < 0 ? -1 : 0));
-+	assert(enabled == expected);
-+	assert(inaccessible == (expected < 0));
-+}
++        def open_and_replace(*args, **kwargs):
++            fd = real_open(*args, **kwargs)
++            calls.append(args[0])
++            if len(calls) == after:
++                replace()
++            return fd
 +
-+/*
-+ * Enabling a module that is disabled in the writable store, the read-only
-+ * store or both must not change anything in the transaction if it fails.
-+ */
-+static void check_failed_enable(int rw_disabled, int ro_disabled)
-+{
-+	char marker[PATH_MAX];
-+	semanage_module_key_t *modkey = NULL;
-+	semanage_handle_t *sh;
++        with mock.patch("os.open", open_and_replace):
++            try:
++                chcon(path, CONTEXT, recursive=True)
++            finally:
++                self.assertGreaterEqual(len(calls), after)
 +
-+	write_file(RO_STORE "/100/" MODULE_NAME "/cil", cil);
-+	write_file(RO_STORE "/100/" MODULE_NAME "/lang_ext", "cil");
-+	write_file(RO_STORE "/disabled/other", "");
-+	if (ro_disabled)
-+		write_file(RO_STORE "/disabled/" MODULE_NAME, "");
-+	if (rw_disabled)
-+		write_file(STORE "/disabled/" MODULE_NAME, "");
-+	snprintf(marker, sizeof(marker),
-+		 "%s/store/targeted/tmp/modules/disabled/" MODULE_NAME, root);
++    def test_recursive_root_replaced(self):
++        moved = os.path.join(self.base, "moved")
++        os.mkdir(os.path.join(self.outside, "a"))
 +
-+	sh = begin();
-+	assert(semanage_module_key_create(sh, &modkey) == 0);
-+	assert(semanage_module_key_set_name(sh, modkey, MODULE_NAME) == 0);
-+	expect_enabled(sh, modkey, 0);
++        def replace():
++            os.rename(self.tree, moved)
++            os.symlink(self.outside, self.tree)
 +
-+	set_accessible(0);
-+	/* The status is known only if the writable store disables it. */
-+	expect_enabled(sh, modkey, rw_disabled ? 0 : -1);
-+	assert(semanage_module_set_enabled(sh, modkey, 1) < 0);
-+	assert(inaccessible);
-+	assert((access(marker, F_OK) == 0) == rw_disabled);
-+	expect_enabled(sh, modkey, rw_disabled ? 0 : -1);
++        names = [self.tree + end for end in ["", "/", "//", "/.", "/./",
++                                             "/a/.."]]
++        for name in names + [os.fsencode(name) for name in names]:
++            for after in [2, 3]:
++                with self.subTest(name=name, after=after):
++                    self.labelled.clear()
++                    if after == 2 and not name[len(self.tree):]:
++                        with self.assertRaises(OSError):
++                            self.chcon_and_replace(name, after, replace)
++                        self.assertEqual(self.labelled, [])
++                    else:
++                        # The directory has been opened already.
++                        self.chcon_and_replace(name, after, replace)
++                        self.assertEqual(self.labelled[0], moved)
++                        self.assert_inside(moved)
++                        self.assertEqual(len(self.labelled), 8)
++                os.unlink(self.tree)
++                os.rename(moved, self.tree)
 +
-+	set_accessible(1);
-+	expect_enabled(sh, modkey, 0);
-+	if (ro_disabled) {
-+		assert(semanage_module_set_enabled(sh, modkey, 1) < 0);
-+		assert((access(marker, F_OK) == 0) == rw_disabled);
-+		expect_enabled(sh, modkey, 0);
-+	} else {
-+		assert(semanage_module_set_enabled(sh, modkey, 1) == 0);
-+		assert(access(marker, F_OK) != 0);
-+		expect_enabled(sh, modkey, 1);
-+	}
++    def linked_tree(self):
++        """ A link to tree, and a file of the same name in outside """
++        parent = os.path.join(self.base, "parent")
++        os.mkdir(parent)
++        link = os.path.join(parent, "link")
++        os.symlink("../tree", link)
++        Path(self.outside, "link").touch()
++        return parent, link
 +
-+	assert(semanage_module_key_destroy(sh, modkey) == 0);
-+	free(modkey);
-+	assert(semanage_disconnect(sh) >= 0);
-+	semanage_handle_destroy(sh);
-+	remove_tree("/store");
-+	remove_tree("/vendor");
-+}
++    def check_link_replaced(self, replace, restore, fails):
++        """ Replace a link given as path after it has been looked at, and after
++        the directory has been opened """
++        _, link = self.linked_tree()
++        inode = os.lstat(link).st_ino
++        for name in [link, os.fsencode(link)]:
++            for after in [2, 3]:
++                with self.subTest(name=name, after=after):
++                    self.labelled.clear()
++                    self.inodes.clear()
++                    if after == 2 and fails:
++                        with self.assertRaises(OSError):
++                            self.chcon_and_replace(name, after, replace)
++                        self.assertEqual(self.labelled, [])
++                    else:
++                        self.chcon_and_replace(name, after, replace)
++                        self.assertEqual(self.inodes[0], inode)
++                        self.assertEqual(sorted(self.labelled[1:]),
++                                         self.paths("tree/a", "tree/a/file",
++                                                    "tree/a/sub",
++                                                    "tree/a/sub/file",
++                                                    "tree/b", "tree/b/file",
++                                                    "tree/file"))
++                restore()
 +
-+int main(void)
-+{
-+	char path[PATH_MAX];
++    def test_recursive_symlink_argument_replaced(self):
++        link = os.path.join(self.base, "parent", "link")
++        moved = os.path.join(self.base, "moved")
 +
-+	assert(mkdtemp(root));
-+	write_file("/etc/selinux/semanage.conf", "ro-store-root = /vendor\n");
-+	assert(semanage_set_root(root) == 0);
++        def replace():
++            os.rename(link, moved)
++            os.symlink("../outside", link)
 +
-+	/* No module of that name anywhere: installed enabled. */
-+	assert(install_default(400) == 1);
++        self.check_link_replaced(replace, lambda: os.rename(moved, link), True)
 +
-+	/*
-+	 * A read-only store module was disabled and the read-only store
-+	 * has since dropped it. Only the disabled file is left in the
-+	 * writable store, and it must not disable a newly installed module.
-+	 */
-+	write_file(STORE "/disabled/" MODULE_NAME, "");
-+	assert(install_default(400) == 1);
++    def test_recursive_symlink_argument_replaced_by_file(self):
++        link = os.path.join(self.base, "parent", "link")
++        moved = os.path.join(self.base, "moved")
 +
-+	/* A disabled read-only store module is overridden: stays disabled. */
-+	write_file(RO_STORE "/100/" MODULE_NAME "/cil", cil);
-+	write_file(RO_STORE "/100/" MODULE_NAME "/lang_ext", "cil");
-+	write_file(STORE "/disabled/" MODULE_NAME, "");
-+	assert(install_default(400) == 0);
++        def replace():
++            os.rename(link, moved)
++            os.link(os.path.join(self.outside, "link"), link)
 +
-+	/* Likewise if it is the read-only store that disables it. */
-+	write_file(RO_STORE "/100/" MODULE_NAME "/cil", cil);
-+	write_file(RO_STORE "/100/" MODULE_NAME "/lang_ext", "cil");
-+	write_file(RO_STORE "/disabled/" MODULE_NAME, "");
-+	assert(install_default(400) == 0);
++        self.check_link_replaced(replace, lambda: os.rename(moved, link), True)
 +
-+	/* The disabled file of the read-only store cannot be accessed. */
-+	write_file(RO_STORE "/100/" MODULE_NAME "/cil", cil);
-+	write_file(RO_STORE "/100/" MODULE_NAME "/lang_ext", "cil");
-+	write_file(RO_STORE "/disabled/" MODULE_NAME, "");
-+	snprintf(path, sizeof(path), "%s" RO_STORE "/disabled", root);
-+	/* Permissions do not stop root. */
-+	if (geteuid() != 0) {
-+		assert(chmod(path, 0) == 0);
-+		check_inaccessible();
-+		assert(chmod(path, 0700) == 0);
-+	}
-+	remove_tree(RO_STORE "/disabled");
-+	write_file(RO_STORE "/disabled", "");
-+	check_inaccessible();
++    def test_recursive_symlink_parent_replaced(self):
++        parent = os.path.join(self.base, "parent")
++        moved = os.path.join(self.base, "moved")
 +
-+	/* ... which does not matter if the writable store disables it. */
-+	write_file(STORE "/disabled/" MODULE_NAME, "");
-+	assert(install_default(400) == 0);
++        def replace():
++            os.rename(parent, moved)
++            os.symlink("outside", parent)
 +
-+	check_failed_enable(1, 0);
-+	check_failed_enable(0, 1);
-+	check_failed_enable(1, 1);
++        def restore():
++            os.unlink(parent)
++            os.rename(moved, parent)
 +
-+	/* A disabled writable store module is replaced: stays disabled. */
-+	write_file(STORE "/400/" MODULE_NAME "/cil", cil);
-+	write_file(STORE "/400/" MODULE_NAME "/lang_ext", "cil");
-+	write_file(STORE "/disabled/" MODULE_NAME, "");
-+	assert(install_default(400) == 0);
++        self.check_link_replaced(replace, restore, False)
 +
-+	/* ... also when it is installed at another priority. */
-+	write_file(STORE "/400/" MODULE_NAME "/cil", cil);
-+	write_file(STORE "/400/" MODULE_NAME "/lang_ext", "cil");
-+	write_file(STORE "/disabled/" MODULE_NAME, "");
-+	assert(install_default(100) == 0);
++    def test_recursive_file_replaced(self):
++        path = os.path.join(self.tree, "file")
++        moved = os.path.join(self.base, "moved")
 +
-+	/*
-+	 * The same if the language file of the disabled module is missing or
-+	 * empty: the installation repairs it, but does not enable the module.
-+	 * With a read-only store root, a directory with nothing but a CIL file
-+	 * can also be the cache of a module that is gone from there. This
-+	 * cannot be told apart, so the module stays disabled there as well.
-+	 */
-+	for (int layered = 0; layered < 2; layered++) {
-+		write_file("/etc/selinux/semanage.conf",
-+			   layered ? "ro-store-root = /vendor\n" :
-+				     "module-store = direct\n");
-+		for (int lang_ext = 0; lang_ext < 3; lang_ext++) {
-+			write_file(STORE "/400/" MODULE_NAME "/cil", cil);
-+			if (lang_ext)
-+				write_file(STORE "/400/" MODULE_NAME
-+						 "/lang_ext",
-+					   lang_ext == 1 ? "" : "cil");
-+			write_file(STORE "/disabled/" MODULE_NAME, "");
-+			assert(install_default(400) == 0);
++        def replace():
++            os.rename(path, moved)
++            os.link(os.path.join(self.outside, "file"), path)
 +
-+			/* Without the disabled file it stays enabled. */
-+			write_file(STORE "/400/" MODULE_NAME "/cil", cil);
-+			if (lang_ext)
-+				write_file(STORE "/400/" MODULE_NAME
-+						 "/lang_ext",
-+					   lang_ext == 1 ? "" : "cil");
-+			assert(install_default(400) == 1);
-+		}
-+		/* Only the disabled file is left. */
-+		write_file(STORE "/disabled/" MODULE_NAME, "");
-+		assert(install_default(400) == 1);
-+	}
++        self.chcon_and_replace(path, 2, replace)
++        self.assertEqual(self.labelled, [moved])
 +
-+	remove_tree("");
-+	printf("Stale disabled module files: %d cases passed.\n",
-+	       geteuid() != 0 ? 26 : 25);
-+	return 0;
-+}
++    def test_recursive_missing(self):
++        for name in ["", b"", os.path.join(self.base, "missing"),
++                     os.path.join(self.tree, "file", "")]:
++            with self.subTest(name=name):
++                with self.assertRaises(OSError):
++                    chcon(name, CONTEXT, recursive=True)
++                self.assertEqual(self.labelled, [])
++
++    def test_recursive_spellings(self):
++        expected = self.paths("tree", "tree/a", "tree/a/file", "tree/a/sub",
++                              "tree/a/sub/file", "tree/b", "tree/b/file",
++                              "tree/file")
++        # ".." is the parent of the directory that a link leads to.
++        os.symlink("../tree/a", os.path.join(self.outside, "link"))
++        link = os.path.join(self.base, "link")
++        os.symlink("tree", link)
++        for name in [self.tree + "/", self.tree + "/.", self.tree + "/a/..",
++                     link + "/", self.outside + "/link/.."]:
++            with self.subTest(name=name):
++                self.labelled.clear()
++                chcon(name, CONTEXT, recursive=True)
++                self.assertEqual(self.labelled[0], self.tree)
++                self.assertEqual(sorted(self.labelled), expected)
++
++    def test_recursive_symlink_target_replaced(self):
++        link = os.path.join(self.base, "link")
++        os.symlink("tree", link)
++        moved = os.path.join(self.base, "moved")
++        self.replace_once(self.tree, moved)
++        chcon(link, CONTEXT, recursive=True)
++        self.assertEqual(self.labelled[0], link)
++        self.assert_inside(link, moved)
++        self.assertIn(os.path.join(moved, "a/sub/file"), self.labelled)
++
++    def test_recursive_symlink_replaced(self):
++        link = os.path.join(self.base, "link")
++        os.symlink("tree", link)
++        self.replace_once(link, os.path.join(self.base, "moved"))
++        chcon(link, CONTEXT, recursive=True)
++        self.assert_inside(link, self.tree)
++        self.assertIn(os.path.join(self.tree, "a/sub/file"), self.labelled)
++
++    def test_recursive_bytes(self):
++        isdir = os.path.isdir
++        for proc in [True, False]:
++            with self.subTest(proc=proc):
++                self.labelled.clear()
++                with mock.patch("os.path.isdir", lambda path:
++                                (proc or path != "/proc/self/fd") and
++                                isdir(path)):
++                    chcon(os.fsencode(self.tree), CONTEXT, recursive=True)
++                self.assertEqual(sorted(map(os.fsdecode, self.labelled)),
++                                 self.paths("tree", "tree/a", "tree/a/file",
++                                            "tree/a/sub", "tree/a/sub/file",
++                                            "tree/b", "tree/b/file",
++                                            "tree/file"))
++
++    def test_recursive_descriptors(self):
++        before = len(os.listdir("/proc/self/fd"))
++        chcon(self.tree, CONTEXT, recursive=True)
++        self.assertEqual(len(os.listdir("/proc/self/fd")), before)
++
++
++if __name__ == "__main__":
++    unittest.main()
 -- 
 2.56.1
 
