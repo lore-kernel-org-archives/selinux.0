@@ -1,85 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797437741;
-	b=iCNo6qIXo8Ujykfl/Q6TLagErJeg3z9Df46W7LEfKnc6HmTbf8pD4RbqmtCkpEOTSN5q
-	 oOgAc77MrNbWZRlOJdlbk82PaMkDWp6proYYvZ9DNiyESKGI5vRCLAW662690EMqWmD9V
-	 dyzw79CTXo1fnXxBxuYXt9mRzY5pWTWmy6SKFZjL5basZhuN6Yz8asYnJifMsAQDMwcz3
-	 iBi9cITINm7VG5LuIbfoU8mqp7o70m/NGSKCpAWrU9AbciUthXae+ki8Vh2gCZ+HUvyYS
-	 k6Q9obqbfeE+/PoNiP0zrzi0awEx+G2W8J6aEITu/ASkJ2LY0LbhMdRvBT+A6U/xP9A==
+	b=uIxO0GUEsDiqBKU5Y6fywUgkAjQKRqxD4Xb0XNVM/QFrZX9vll9g/pYbeuiwidA0Emm2
+	 pGhL1wsOmunzlg1LJvn4nozxwLUnUAsI6QVhNlKR9hyODWq4C4vpzvqtaWSNjDyyl9hDC
+	 U2BEaD4u+PCy7VE7jJdbgdA+blr52Arb9k/CTWFIe/zvaLojOStxgVCtbkjAF5w9fSH1X
+	 HfxeNCMEiRfB78f6N9EHbrYG7X4HOow0HfayDU4IRL8LNU+n7mSzBpxHGggIn8kqyCR4W
+	 m1PK9NOWrJvdtXyOcPzhmJyp5+uOJq2457D6pHJppp+w8fpviDwjGkuRJuuDU4HtEOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797437741;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=L/bH2jHcUX+E3IurOlLkMNyz3waEtJet5pb8+g48WTo=;
-	b=pT9gB535VeE/Por6rgCTCcYKzGnKgUMR3JHcyQeJT+D/hXy6unvuB1T/QH7BevoiC5iX
-	 kmbS4y9Y+zWQYKO5A6jn0eXnpXXeUCY8IItr9vUqlylRPPFkajfq9+wWHfecvLoYPWZJz
-	 mtNQeQ0HSZwNpKCJDW7bTClonNVtpKJ5Fy78jDHTk4A4cedAZ2yu65V1ELWK6hIHYYpzs
-	 roVunp36IYTs5CfbF7V9/SRSX5O3thlDX6baOMsWXc+SwB8KB3Qp2R49oosYniWLmea48
-	 c7AGfoJ6HQaxMJLoURovCLPcqceP3gBhAlvX0mhzjBqOrZ0s+n+w5784E/m17qsHCFQ==
+	bh=yHl0KbExCHIFRmEcJ2Htqk5Yt5TwnseLZDTKxCXc20Q=;
+	b=whGr7a0Y5wmziuAtPCP0/rDsfzeHNpzxclUxPt4MQ9GebpACySJwWl8ndb+EbVWet0BX
+	 +BQAJLZoCVDrdSUopwVfwGY91E0C/II76oJQmWFb43007QOGlgO/is6jMzDq6edC09FP+
+	 krG3haOAUOXECK2onVSctm0zksVcTePmtaYb5BDSRC6YD2YV2zAtldkU9AbNTN3gl5spV
+	 39xbU0NmnD/K1x7EBEggNA0cnaUWz1X5atfNj4f4pbCOrWQvQFZWLRAQmL4TXJPUGtTNb
+	 lfWzex7A8iSLw9zgCYbEbMRXFinhQMjP4QrEG/kVK2ra9oiAn/YnRYaveYMxGcZIBgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hATd0XyX;
-	arc=none smtp.remote-ip=209.85.219.50
-Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kL4dAwDh;
+	arc=none smtp.remote-ip=209.85.219.53
+Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44CF3606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E8FF606A32E
 	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 16:15:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44CF3606A320
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E8FF606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hATd0XyX
-Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-9244003a207so3081126d6.3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kL4dAwDh
+Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-923e570583cso16143186d6.2
         for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 08:15:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797437740; x=1798042540; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=L/bH2jHcUX+E3IurOlLkMNyz3waEtJet5pb8+g48WTo=;
-        b=hATd0XyX71Kf9Le5vGn2DzhnPtk2XRPxMkAyTFZHVe7fDnRZ6BYQ5xh7Qzrl+0y3xG
-         saumX+GuEHk8/oQGb48+7849a6XaJKzP/vcrTPhOa+u4Jq2p6h/WHdSFhxeG6FOV97ij
-         iYnh9Um889xe6rFhdqvd9N0tFAZnWsaaAjgeFBVOjGLa2w1JW+KkC32dDzGYq+zydt0n
-         S7V5PcQ5hBDLuZjylyerVASS7nTgZX0ZF2DSoLP+Rp7dCNImOUzUK8u8CWjw1qAUkbc7
-         HrjdQVW/Nl4ACbAweDDybk4e2u2XL/ECDh+iYxSs/Mdb0RpNHAk8RP2d0B15+v7VvVcO
-         R3Jg==
+        bh=yHl0KbExCHIFRmEcJ2Htqk5Yt5TwnseLZDTKxCXc20Q=;
+        b=kL4dAwDh/4SZzf/2cMVVWGgWMMMGgRghjuAmgIuXkWFu77tpOknACEuZtA1gi9fRKB
+         5t0Sbd3aUrWKY/ugR+GAsToM97uYMS+xkA1YD0vUnqbB4/h/c7Hq9KKAtuB2GATE+95x
+         t5pYoARLGH38n59IN26vMn/CiolfsSWm8Z3F8mSw9+gB2Wn0N3V49Jjdd0Z8fMp+HFkf
+         yu0IcWGrSokekC672TrBW0oO4GY23lnx9tEwh4MR3xvS/pKTbXxPXV08pSbH6yrJfD0s
+         cmCOYiq00U12v8SLjFab/ta67PIiLxUE/+7R8rERiVijZLEuzAGpUXx0VdLyt+cCL4N2
+         4ivg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797437740; x=1798042540;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=L/bH2jHcUX+E3IurOlLkMNyz3waEtJet5pb8+g48WTo=;
-        b=B1vmlyiGy5ttdPbq9RuBskDag1Tu7O1r4NlkG73rP72V2Zjj2jwfF2sj7oqe7tBffq
-         3ynowKED6d7LexQna4ZK34zGLD/q8g0m96GiQxf/xrUsmKQVq/h9lCpjMepm4Nil5grh
-         GxnBR8Fxy4u9c/P1oxGfZPUH5xsevH9xOyn+W0xJE08fDQ/NfEIj4hC/f1M4O6zx49sa
-         y7XFjITeDY7JvMgSBsqyj/CS7KWn+UCr173WYUvMQcjg6JeP+SrmbwJDkWi1tKpyLleg
-         NWCE+2jdMUMuyvIWHqz6yoTc9/K9pJDmPSgzedJMDleFkRNkmREclBQLBiWESI4NR+vo
-         I3Xw==
-X-Gm-Message-State: AB4q+uFxOt9P5AUa3Sc/BYoDN3j6/tJrNX7osS2aEa25iZJB1z4iSvMJ
-	T5mOwR6yT307VftDQD2f3gjolN1qefb90OtGJ0nCF/ht0WYjXjydMMNmT2ck/aUT
-X-Gm-Gg: AZFdTZfjM/E+5r/JkzWmj4IPBHXcHDIY1R3zUgBYKIkBovfcshWRKUU6QEftA9fUE5e
-	fZiC3vmj6+1zp6fBZphc/7fKg/uuLgdozxdyr2A7CfLOlmIH+d5MeAUKKeHU8tWRRHlyLaFRQyr
-	KumsmWh1rO6kaj8/CJ05jZRjiINdpiOYQ+H0JLbrRQF9EqO1EDM/gfVCEGzyUgJ29Gj4TfVpPML
-	Mpzsf63YKGVA7bYL5IwSpvnHpVuqIJj+b6C4R3yhjOp5QJoiDgOLQvPy834FdVm3MKKH75ZS1bH
-	+YFKtHgD5e/TKp2yGxMcGiGZw6NvOguMdf6Rq17xJXx+HWmrd45ILgBPLbWlZVDe3yBXdjlpCNX
-	mEPUJWQY9nXIPuPz5eD+9ymCaYcoxrIxvyHt9B8X1c0r4XGEEVImCsMY2l7W125gwYivwIwkygZ
-	mnoTSzpZZ1zMYTwmdmmoB/1rNvPGMu3ySo7YcM7bwAS34l8AKE1GBWed1nDE2pW5sKOcQxOGjjB
-	Twt5R5DkxOsz7lEOeWl7owrVd+PgwPtMdfQ5VFik/MYk10imARJZXvA7sUaSnzeZoL9TLan8vC8
-	XoB1x6j3piT4EwO1Kk5+Ef9hU2h1rIAWVnmWd+onKKKI62lIgmyDk8GVY6yCJ8s5BZg/85OZ/NO
-	TZznqAgHwWPM3KGR0fpXwM5XJF+yPxrjIuvnvUMy2Csn5EH8u3EMvkbXY6cyT5uJ+BVdpaxnujN
-	V6bv4I65ts73bj0wr0D9xhXka3H6rcvDrig90JrZ9Xv7JcKDK0CUN8F11nNI9jU4dEf99+JXTAf
-	0LFzhE/OT+6FHqaig==
-X-Received: by 2002:a05:6214:4305:b0:921:2e2d:2a7f with SMTP id 6a1803df08f44-9243587e85dmr56197056d6.14.1797437739784;
-        Wed, 16 Dec 2026 08:15:39 -0800 (PST)
+        bh=yHl0KbExCHIFRmEcJ2Htqk5Yt5TwnseLZDTKxCXc20Q=;
+        b=xvFWvrrwx7GHYIwtfAn9RDtdj8vgODxpE2XqE5qkBHcqWZYsidzotRRZl3o6lwDYgB
+         DBPqWK7m5IHoWAYftyQWqiZOT+Cpiso7uS9ouKTjffJSXi7KeKRGUV06lLJtzOrmUghL
+         +IW0v2BWmj6S5bf2gXNpN+MEk0nOUf5NU1+HM/8R/gtre7LRXTisaz4fYqAvUUZmcTd4
+         7D9sqGWvB6zkRCyBIM6R8esE1USkc9wDRH0YQt8gOxEFf6sB2tBHsR7mR9TlEnYB+Tbq
+         uKjfJdy29lkS+m9OtVb2scEY5vjeeRUff0Yz92QoLNYsIGANP5lJio7eO3JTO5bLXTte
+         XqPQ==
+X-Gm-Message-State: AB4q+uE2tc1l3kv1DJL95VxhmUW2Cw1VH4ACAtuDZRot9fKnP6GFgLiW
+	9oJRBonVBDIDCwuPZosXz6SVpf/qfbt2QiV7TVzjpMGSF26/aCo8KmuUYP3/gZT9
+X-Gm-Gg: AZFdTZflgc8FZzoNIxjuJx3jZveioxgcJq5v3KVqKSUD9EYyrCiZ5gVmwr6ZyroRGZA
+	YEX/B8dEXA1f9/tcaWrZwgolVreqMz7BKrPtUDeTeUbdaLjxuIlT13R/PbiUCYL4nWjv8E3UCrn
+	9ySnykrIABlWOCrGGCGEPv3WM7iSmE0WNEtMd4INoBl78MJi+t+vIWQNamHH0yuGWN+3i77zzaG
+	oWqpVFWNXP5FLc/RNfDPccRjcxQWO2hBwKv7h2TithujKi5zYgPLJyH3yBImbjSK5dSgO5yx+TZ
+	Mip6PBjEuNt8XkrJa14coHlvnagLHZfyX+cnShSmkbHM9mZIt6miVVzKkcwq7W0zDdKHizwai7P
+	62VuM6XjGzU8BlWNWNklrk8ys8ANkSQE8b8C6OAkLj0Ek2hO+OEmFt24RXgAEVJExuV6X60Io3J
+	/svVJXS2OEeetNgQF8ePncesfV+KF8HdvMx841zfQ/E/6MxjVjXe9dOJcOV8nxnvjnjJlNJGnam
+	R2G8AnUZqlVMBt9KqufxMCO+PcW0PKe5nIrKnb14bb9GI//Uq42gWOktWRxHXVtz5Lv92pb4vGD
+	PyOZJC6UJEfFBA4bg69fifl5i6Dfvjl1ussLEN0BoPg460yArW2cRroahgoyFXG0RuW2+fSu0jX
+	fnZwLm3BtcaFy1tGABF4L5UGvxHGqRkdN7D3z1A4BL7oJEdjvfw9L5vyW3Un5aBbaJJt8E3Bzak
+	ktPkHFoOe0NrVt7lLi9OXGA03cTuB7+Y6xkItV/tDf7i/hBwJ625SlEjzo40DImmhXIswT
+X-Received: by 2002:a05:6214:43c1:b0:924:498f:65fd with SMTP id 6a1803df08f44-924498f669bmr748236d6.42.1797437740388;
+        Wed, 16 Dec 2026 08:15:40 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924358474acsm21417566d6.35.2026.12.16.08.15.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 08:15:39 -0800 (PST)
+        Wed, 16 Dec 2026 08:15:40 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -88,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH v4 19/34] libsepol: sort the booleans of a conditional before precomputing its values
-Date: Wed, 16 Dec 2026 11:14:54 -0500
-Message-ID: <20261216161510.920406-19-stephen.smalley.work@gmail.com>
+Subject: [PATCH v4 20/34] libsepol: strip all trailing NOTs when normalizing a conditional
+Date: Wed, 16 Dec 2026 11:14:55 -0500
+Message-ID: <20261216161510.920406-20-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216161510.920406-1-stephen.smalley.work@gmail.com>
 References: <20261216161510.920406-1-stephen.smalley.work@gmail.com>
@@ -105,292 +104,315 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-cond_normalize_expr() numbers the booleans of a conditional expression
-in the order in which they first appear and uses that number as the bit
-position in the index of the precomputed values in expr_pre_comp.
-cond_expr_equal() compares the booleans of two expressions as a set and
-then compares those values, so expressions that differ only in which
-boolean is which, e.g. "debug && !lockdown" and "lockdown && !debug",
-have the same values and compare equal. The rules of the second
-conditional are then merged into the first one, under the wrong
-condition; with tunables, a rule can become unconditional.
+cond_normalize_expr() turns "!expr" into "expr" and swaps the true and
+false lists, but it removes only one NOT per call. A conditional compiled
+by checkpolicy passes through it four times: in define_conditional(), in
+cond_normalize() during linking, and twice in cond_node_copy() during
+expansion. The last of these, in cond_node_map_bools(), works on a
+temporary node from cond_node_create() that has the expression but none
+of the rule lists, and the node of the output policy is then looked up by
+the expression of that temporary node. If a NOT is still left at that
+point it is removed from the copy while the swap exchanges two NULL
+pointers, and the rules end up in the wrong branches of the output node.
 
-Sort the booleans before the values are computed, so that the values
-do not depend on the order in which the booleans appear and equal
-values mean equal conditions. All lookups normalize the node just
-before cond_node_find(), and neither bool_ids nor expr_pre_comp is
-written to a binary policy. As a side effect, the same condition
-written with its booleans in another order is now recognized as such
-and its rules are merged into one node.
+As a result
 
-Add test_conditional_order to "make -C libsepol test".
+    bool b false;
+    if (!(!(!(!b)))) {
+            allow a_t b_t:file write;
+    }
 
-Reference: ANT-2026-BDMO6N7D
+is compiled to "if (b) { } else { allow a_t b_t:file write; }" without
+any diagnostic. This happens for every conditional enclosed in four or
+more NOTs, and in three if it only has an else branch, because
+define_conditional() then adds a NOT of its own.
+
+Remove every trailing NOT in one call and swap the lists once for each,
+so that a normalized expression never ends in a NOT and normalizing it
+again changes nothing. The CIL compiler calls it once and derives the
+swap from the lists, so it was and remains correct; the expressions it
+writes for such conditionals no longer keep the remaining NOTs.
+
+Add a test that compiles, links and expands conditionals with zero to
+eight NOTs, for both default values of the boolean and for a conditional
+that only has an else branch, and checks which rules are enabled.
+
+Reference: ANT-2026-17MJSD55
 Fixes: 13cd4c896068 ("initial import from svn trunk revision 2950")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsepol/src/conditional.c                    |  13 +-
- libsepol/tests/.gitignore                     |   1 +
- libsepol/tests/Makefile                       |  11 +-
- .../tests/regression/test_conditional_order.c | 177 ++++++++++++++++++
- 4 files changed, 199 insertions(+), 3 deletions(-)
- create mode 100644 libsepol/tests/regression/test_conditional_order.c
+ libsepol/src/conditional.c                    |  25 ++--
+ libsepol/tests/libsepol-tests.c               |   2 +
+ .../test-cond-normalize/nested-not.conf       |  64 ++++++++++
+ libsepol/tests/test-cond-normalize.c          | 113 ++++++++++++++++++
+ libsepol/tests/test-cond-normalize.h          |  10 ++
+ 5 files changed, 205 insertions(+), 9 deletions(-)
+ create mode 100644 libsepol/tests/policies/test-cond-normalize/nested-not.conf
+ create mode 100644 libsepol/tests/test-cond-normalize.c
+ create mode 100644 libsepol/tests/test-cond-normalize.h
 
 diff --git a/libsepol/src/conditional.c b/libsepol/src/conditional.c
-index 283ffe274a92..248500fe2630 100644
+index 248500fe2630..67f3d4777bed 100644
 --- a/libsepol/src/conditional.c
 +++ b/libsepol/src/conditional.c
-@@ -345,7 +345,7 @@ int cond_normalize_expr(policydb_t *p, cond_node_t *cn)
- 	cond_av_list_t *tmp;
- 	unsigned int i, j, orig_value[COND_MAX_BOOLS];
- 	int k;
--	uint32_t test = 0x0;
-+	uint32_t test = 0x0, id;
- 	avrule_t *tmp2;
+@@ -353,16 +353,23 @@ int cond_normalize_expr(policydb_t *p, cond_node_t *cn)
+ 	memset(cn->bool_ids, 0, sizeof(cn->bool_ids));
+ 	cn->expr_pre_comp = 0x0;
  
- 	cn->nbools = 0;
-@@ -403,6 +403,17 @@ int cond_normalize_expr(policydb_t *p, cond_node_t *cn)
- 
- 	/* only precompute for exprs with <= COND_AX_BOOLS */
- 	if (cn->nbools <= COND_MAX_BOOLS) {
-+		/* sort the bools: each of them is one bit of the index into
-+		 * the precomputed values, so their order must not depend on
-+		 * where they first appear in the expression or two equal
-+		 * expressions would not get equal precomputed values */
-+		for (i = 1; i < cn->nbools; i++) {
-+			id = cn->bool_ids[i];
-+			for (j = i; j > 0 && cn->bool_ids[j - 1] > id; j--)
-+				cn->bool_ids[j] = cn->bool_ids[j - 1];
-+			cn->bool_ids[j] = id;
+-	/* take care of !expr case */
+-	ne = NULL;
+-	e = cn->expr;
++	/*
++	 * take care of !expr case: strip every trailing not, so that
++	 * normalizing the result again (e.g. a copy without the rule
++	 * lists during expansion) finds nothing left to swap
++	 */
++	for (;;) {
++		ne = NULL;
++		e = cn->expr;
++
++		/* because it's RPN look at last element */
++		while (e->next != NULL) {
++			ne = e;
++			e = e->next;
 +		}
-+
- 		/* save the default values for the bools so we can play with them */
- 		for (i = 0; i < cn->nbools; i++) {
- 			orig_value[i] =
-diff --git a/libsepol/tests/.gitignore b/libsepol/tests/.gitignore
-index e2c3eb787c49..f6a41b370746 100644
---- a/libsepol/tests/.gitignore
-+++ b/libsepol/tests/.gitignore
-@@ -1,2 +1,3 @@
- libsepol-tests
- /regression/test_conditional_count
-+/regression/test_conditional_order
-diff --git a/libsepol/tests/Makefile b/libsepol/tests/Makefile
-index a47b452d9693..01bf982bf961 100644
---- a/libsepol/tests/Makefile
-+++ b/libsepol/tests/Makefile
-@@ -58,6 +58,7 @@ $(EXE): $(objs) $(parserobjs) $(LIBSEPOL)
++		if (e->expr_type != COND_NOT)
++			break;
  
- clean: 
- 	rm -f $(objs) $(EXE) regression/test_conditional_count
-+	rm -f regression/test_conditional_order
- 	rm -f $(policies)
- 	rm -f policies/test-downgrade/policy.hi policies/test-downgrade/policy.lo
+-	/* because it's RPN look at last element */
+-	while (e->next != NULL) {
+-		ne = e;
+-		e = e->next;
+-	}
+-	if (e->expr_type == COND_NOT) {
+ 		if (ne) {
+ 			ne->next = NULL;
+ 		} else { /* ne should never be NULL */
+diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
+index e0d4b143e098..996b054a3e5a 100644
+--- a/libsepol/tests/libsepol-tests.c
++++ b/libsepol/tests/libsepol-tests.c
+@@ -19,6 +19,7 @@
+  */
  
-@@ -67,7 +68,7 @@ clean:
- #   you should either link runtime to your application or manually preload it with LD_PRELOAD
- #
- # when the source code is built with ASan
--test: $(EXE) $(policies) test-conditional-count
-+test: $(EXE) $(policies) test-conditional-count test-conditional-order
- 	$(ENV) -i $(MKDIR) -p policies/test-downgrade
- 	../../checkpolicy/checkpolicy -M policies/test-cond/refpolicy-base.conf -o policies/test-downgrade/policy.hi	
- 	./$(EXE)
-@@ -78,4 +79,10 @@ regression/test_conditional_count: regression/test_conditional_count.c $(LIBSEPO
- test-conditional-count: regression/test_conditional_count
- 	./regression/test_conditional_count
+ #include "test-cond.h"
++#include "test-cond-normalize.h"
+ #include "test-ebitmap.h"
+ #include "test-linker.h"
+ #include "test-expander.h"
+@@ -73,6 +74,7 @@ static bool do_tests(int interactive, int verbose)
  
--.PHONY: all policies clean test test-conditional-count
-+regression/test_conditional_order: regression/test_conditional_order.c $(LIBSEPOL)
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< $(LIBSEPOL)
-+
-+test-conditional-order: regression/test_conditional_order
-+	./regression/test_conditional_order
-+
-+.PHONY: all policies clean test test-conditional-count test-conditional-order
-diff --git a/libsepol/tests/regression/test_conditional_order.c b/libsepol/tests/regression/test_conditional_order.c
+ 	DECLARE_SUITE(ebitmap);
+ 	DECLARE_SUITE(cond);
++	DECLARE_SUITE(cond_normalize);
+ 	DECLARE_SUITE(linker);
+ 	DECLARE_SUITE(expander);
+ 	DECLARE_SUITE(deps);
+diff --git a/libsepol/tests/policies/test-cond-normalize/nested-not.conf b/libsepol/tests/policies/test-cond-normalize/nested-not.conf
 new file mode 100644
-index 000000000000..cde198557ccd
+index 000000000000..97b914be9085
 --- /dev/null
-+++ b/libsepol/tests/regression/test_conditional_order.c
-@@ -0,0 +1,177 @@
-+#include <assert.h>
-+#include <stdio.h>
-+#include <string.h>
++++ b/libsepol/tests/policies/test-cond-normalize/nested-not.conf
+@@ -0,0 +1,64 @@
++class process
++class file
 +
-+#include <sepol/cil/cil.h>
++sid kernel
++
++class process { transition }
++class file { read }
++
++ifdef(`enable_mls',`
++sensitivity s0;
++dominance { s0 }
++category c0;
++level s0:c0;
++
++mlsconstrain process { transition } ( h1 dom h2 );
++')
++
++# Source types name the branch that holds the rule.
++type true_t;
++type false_t;
++
++# nested_not_test(number of NOTs, the NOTs)
++#
++# Every conditional has a boolean of its own, as conditionals with equivalent
++# expressions are merged into the first one seen.
++define(`nested_not_test',`
++bool off$1_b false;
++bool on$1_b true;
++bool else$1_b false;
++type off$1_t;
++type on$1_t;
++type else$1_t;
++if ($2 off$1_b) {
++	allow true_t off$1_t : file read;
++} else {
++	allow false_t off$1_t : file read;
++}
++if ($2 on$1_b) {
++	allow true_t on$1_t : file read;
++} else {
++	allow false_t on$1_t : file read;
++}
++if ($2 else$1_b) {
++} else {
++	allow false_t else$1_t : file read;
++}
++')
++
++nested_not_test(0, )
++nested_not_test(1, !)
++nested_not_test(2, ! !)
++nested_not_test(3, ! ! !)
++nested_not_test(4, ! ! ! !)
++nested_not_test(5, ! ! ! ! !)
++nested_not_test(6, ! ! ! ! ! !)
++nested_not_test(7, ! ! ! ! ! ! !)
++nested_not_test(8, ! ! ! ! ! ! ! !)
++
++type sys_isid;
++allow sys_isid self : process transition;
++role sys_role;
++role sys_role types sys_isid;
++gen_user(sys_user,, sys_role, s0, s0 - s0:c0)
++sid kernel gen_context(sys_user:sys_role:sys_isid, s0)
+diff --git a/libsepol/tests/test-cond-normalize.c b/libsepol/tests/test-cond-normalize.c
+new file mode 100644
+index 000000000000..458243cc9b3f
+--- /dev/null
++++ b/libsepol/tests/test-cond-normalize.c
+@@ -0,0 +1,113 @@
++#include "test-cond-normalize.h"
++
++#include "helpers.h"
++
 +#include <sepol/policydb/avtab.h>
-+#include <sepol/policydb/conditional.h>
-+#include <sepol/policydb/hashtab.h>
-+#include <sepol/policydb/policydb.h>
++#include <sepol/policydb/expand.h>
++#include <sepol/policydb/link.h>
 +
-+#define NBOOLS 5
++#include <stdio.h>
 +
-+struct cond {
-+	const char *cil;
-+	int (*eval)(const int *v);
-+};
++#define MAX_NOTS 8
 +
-+static const char *const bool_names[NBOOLS] = { "a", "b", "c", "d", "e" };
++extern int mls;
 +
-+static int eval_a_not_b(const int *v)
++int cond_normalize_test_init(void)
 +{
-+	return v[0] && !v[1];
++	return 0;
 +}
 +
-+static int eval_b_not_a(const int *v)
++int cond_normalize_test_cleanup(void)
 +{
-+	return v[1] && !v[0];
++	return 0;
 +}
 +
-+static int eval_ab_c(const int *v)
++static void check_rule(policydb_t *p, const char *src, const char *tgt,
++		       int enabled)
 +{
-+	return (v[0] || v[1]) && v[2];
-+}
-+
-+static int eval_ca_b(const int *v)
-+{
-+	return (v[2] || v[0]) && v[1];
-+}
-+
-+static int eval_a_not_b_cde(const int *v)
-+{
-+	return v[0] && !v[1] && v[2] && v[3] && v[4];
-+}
-+
-+static int eval_b_not_a_cde(const int *v)
-+{
-+	return v[1] && !v[0] && v[2] && v[3] && v[4];
-+}
-+
-+static int eval_a_b(const int *v)
-+{
-+	return v[0] && v[1];
-+}
-+
-+static int eval_a_or_bc(const int *v)
-+{
-+	return v[0] || (v[1] && !v[2]);
-+}
-+
-+static const struct cond a_not_b = { "(and a (not b))", eval_a_not_b };
-+static const struct cond b_not_a = { "(and b (not a))", eval_b_not_a };
-+static const struct cond ab_c = { "(and (or a b) c)", eval_ab_c };
-+static const struct cond ca_b = { "(and (or c a) b)", eval_ca_b };
-+static const struct cond a_not_b_cde = {
-+	"(and (and a (not b)) (and c (and d e)))", eval_a_not_b_cde
-+};
-+static const struct cond b_not_a_cde = {
-+	"(and (and b (not a)) (and c (and d e)))", eval_b_not_a_cde
-+};
-+static const struct cond a_b = { "(and a b)", eval_a_b };
-+static const struct cond b_a = { "(and b a)", eval_a_b };
-+static const struct cond a_or_bc = { "(or a (and b (not c)))", eval_a_or_bc };
-+static const struct cond cb_or_a = { "(or (and (not c) b) a)", eval_a_or_bc };
-+
-+static int rule_enabled(policydb_t *p, const char *name)
-+{
-+	const type_datum_t *type = hashtab_search(p->p_types.table, name);
-+	const class_datum_t *cls = hashtab_search(p->p_classes.table, "file");
++	const type_datum_t *stype, *ttype;
++	const class_datum_t *tclass;
 +	avtab_key_t key;
 +	avtab_ptr_t node;
++	int actual;
 +
-+	assert(type && cls);
-+	key.source_type = type->s.value;
-+	key.target_type = type->s.value;
-+	key.target_class = cls->s.value;
++	stype = hashtab_search(p->p_types.table, src);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(stype);
++	ttype = hashtab_search(p->p_types.table, tgt);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(ttype);
++	tclass = hashtab_search(p->p_classes.table, "file");
++	CU_ASSERT_PTR_NOT_NULL_FATAL(tclass);
++
++	key.source_type = stype->s.value;
++	key.target_type = ttype->s.value;
++	key.target_class = tclass->s.value;
 +	key.specified = AVTAB_ALLOWED;
++
 +	node = avtab_search_node(&p->te_cond_avtab, &key);
-+	assert(node && !avtab_search_node_next(node, AVTAB_ALLOWED));
-+	return !!(node->key.specified & AVTAB_ENABLED);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(node);
++
++	actual = !!(node->key.specified & AVTAB_ENABLED);
++	CU_ASSERT_EQUAL(actual, enabled);
++	if (actual != enabled)
++		fprintf(stderr, "allow %s %s:file read; is %s, expected %s\n",
++			src, tgt, actual ? "enabled" : "disabled",
++			enabled ? "enabled" : "disabled");
 +}
 +
 +/*
-+ * Compile a policy with one rule under each of the two conditions and check
-+ * how many conditional nodes it has and that each rule is enabled exactly
-+ * when its own condition is true.
++ * A conditional expression is normalized several times on its way from the
++ * source policy to the kernel policy, the last time on a copy that has no
++ * rule lists. Each rule must stay in the branch it was written in, however
++ * many NOTs enclose the expression.
 + */
-+static void check_pair(const struct cond *first, const struct cond *second,
-+		       unsigned int nodes)
++static void test_cond_normalize_nested_not(void)
 +{
-+	const char *base =
-+		"(handleunknown deny) (mls false) "
-+		"(sid kernel) (sidorder (kernel)) "
-+		"(sensitivity s0) (sensitivityorder (s0)) "
-+		"(user system_u) (role test_r) (type test_t) "
-+		"(userrole system_u test_r) (roletype test_r test_t) "
-+		"(userlevel system_u (s0)) (userrange system_u ((s0) (s0))) "
-+		"(sidcontext kernel (system_u test_r test_t ((s0) (s0)))) "
-+		"(class file (read write)) (classorder (file)) "
-+		"(allow test_t self (file (read))) "
-+		"(type t1) (type t2) "
-+		"(boolean a false) (boolean b false) (boolean c false) "
-+		"(boolean d false) (boolean e false) ";
-+	char text[2048];
-+	cil_db_t *db;
-+	sepol_policydb_t *compiled;
-+	policydb_t *p;
-+	cond_node_t *cond;
-+	cond_bool_datum_t *bools[NBOOLS];
-+	size_t used;
-+	unsigned int i, state, count = 0;
-+	int n, v[NBOOLS];
++	policydb_t basemod, expanded;
++	char tgt[16];
++	unsigned int nots;
++	int odd;
 +
-+	used = strlen(base);
-+	memcpy(text, base, used + 1);
-+	n = snprintf(text + used, sizeof(text) - used,
-+		     "(booleanif %s (true (allow t1 self (file (write)))))",
-+		     first->cil);
-+	assert(n > 0 && (size_t)n < sizeof(text) - used);
-+	used += n;
-+	n = snprintf(text + used, sizeof(text) - used,
-+		     "(booleanif %s (true (allow t2 self (file (write)))))",
-+		     second->cil);
-+	assert(n > 0 && (size_t)n < sizeof(text) - used);
-+	used += n;
-+	cil_db_init(&db);
-+	assert(cil_add_file(db, "conditional-order.cil", text, used) == 0);
-+	assert(cil_compile(db) == 0);
-+	assert(cil_build_policydb(db, &compiled) == 0);
-+	p = &compiled->p;
++	if (test_load_policy(&basemod, POLICY_BASE, mls, "test-cond-normalize",
++			     "nested-not.conf"))
++		CU_FAIL_FATAL("Failed to load policy");
 +
-+	for (cond = p->cond_list; cond; cond = cond->next)
-+		count++;
-+	assert(count == nodes);
-+	if (nodes == 2)
-+		assert(!cond_expr_equal(p->cond_list, p->cond_list->next));
++	if (link_modules(NULL, &basemod, NULL, 0, 0))
++		CU_FAIL_FATAL("Failed to link base module");
 +
-+	for (i = 0; i < NBOOLS; i++) {
-+		bools[i] = hashtab_search(p->p_bools.table, bool_names[i]);
-+		assert(bools[i]);
-+	}
-+	for (state = 0; state < (1U << NBOOLS); state++) {
-+		for (i = 0; i < NBOOLS; i++) {
-+			v[i] = !!(state & (1U << i));
-+			bools[i]->state = v[i];
-+		}
-+		assert(evaluate_conds(p) == 0);
-+		assert(rule_enabled(p, "t1") == first->eval(v));
-+		assert(rule_enabled(p, "t2") == second->eval(v));
++	if (policydb_init(&expanded))
++		CU_FAIL_FATAL("Failed to initialize policy");
++
++	if (expand_module(NULL, &basemod, &expanded, 0, 0))
++		CU_FAIL_FATAL("Failed to expand policy");
++
++	for (nots = 0; nots <= MAX_NOTS; nots++) {
++		odd = nots % 2;
++
++		/* the boolean is false, an odd number of NOTs makes it true */
++		snprintf(tgt, sizeof(tgt), "off%u_t", nots);
++		check_rule(&expanded, "true_t", tgt, odd);
++		check_rule(&expanded, "false_t", tgt, !odd);
++
++		/* the boolean is true, an odd number of NOTs makes it false */
++		snprintf(tgt, sizeof(tgt), "on%u_t", nots);
++		check_rule(&expanded, "true_t", tgt, !odd);
++		check_rule(&expanded, "false_t", tgt, odd);
++
++		/* only an else branch: the compiler adds a NOT of its own */
++		snprintf(tgt, sizeof(tgt), "else%u_t", nots);
++		check_rule(&expanded, "false_t", tgt, !odd);
 +	}
 +
-+	sepol_policydb_free(compiled);
-+	cil_db_destroy(&db);
++	policydb_destroy(&basemod);
++	policydb_destroy(&expanded);
 +}
 +
-+int main(void)
++int cond_normalize_add_tests(CU_pSuite suite)
 +{
-+	/* the same booleans used differently: the conditions stay apart */
-+	check_pair(&a_not_b, &b_not_a, 2);
-+	check_pair(&b_not_a, &a_not_b, 2);
-+	check_pair(&ab_c, &ca_b, 2);
-+	check_pair(&a_not_b_cde, &b_not_a_cde, 2);
-+	/* the same condition written in another order: still merged */
-+	check_pair(&a_b, &b_a, 1);
-+	check_pair(&a_or_bc, &cb_or_a, 1);
-+	puts("conditional order: 6 pairs of conditions passed");
++	if (NULL == CU_add_test(suite, "cond_normalize_nested_not",
++				test_cond_normalize_nested_not)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
 +	return 0;
 +}
+diff --git a/libsepol/tests/test-cond-normalize.h b/libsepol/tests/test-cond-normalize.h
+new file mode 100644
+index 000000000000..45f56c2cada7
+--- /dev/null
++++ b/libsepol/tests/test-cond-normalize.h
+@@ -0,0 +1,10 @@
++#ifndef TEST_COND_NORMALIZE_H__
++#define TEST_COND_NORMALIZE_H__
++
++#include <CUnit/Basic.h>
++
++int cond_normalize_test_init(void);
++int cond_normalize_test_cleanup(void);
++int cond_normalize_add_tests(CU_pSuite suite);
++
++#endif
 -- 
 2.56.1
 
