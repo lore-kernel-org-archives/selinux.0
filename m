@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797437733;
-	b=U1WolOrRKw3ZcxqZX5qk49P93HBI+IhQ3Fvc6GLUrd5TvgpOQ4wwpggLZs4+FArs+0qz
-	 hQQZVC2cvZXXy4P1RHahJTX4prrNavCYYR4B8haQc7TnNoA9EmsZarQAK8PKBM6WJDupf
-	 i7BYaMulZfgHKiY/PgfyhkSZvn22zBclh6BN3liO+A1Dj70No3HThVDdDCKKkjo4f7Xqj
-	 71wqUTXqWFcd7GWHxDyTGWEpvr39fPfFZ/d4Z/wOJnzsU3xIQLP3RhovBdefasTRth/Fz
-	 ftkLXpzqdBVbd8N0hdQlDtWjKn3BClEH0bWLaPxQ/7TGX0ML88IV5Yvad+x5QDc6Ziw==
+	b=5f6KlH/mxwjxPuxSsuREh8GRzdsFe13reqAMAIKborNFD8mTl+324ZTDDFR667cqEhTk
+	 y7gTsYv+NZGwkjB6XDRZkbSG7FpwkEbc8SvgMET5es1kWVx5m0oElyctCSDYdod94l428
+	 o1vEyx1Tbi3aiTL71VvsBMXiQk9LKqyS+4ifKsIUylJr+nPjdrQDDZO34AviPSMrya9m4
+	 Iu4H5q3sD3bQozbWOf5Lj8HxYFxOyHsc9aXTofQO6UduIvGb3CCVvt5+47HoEhEt2ia7r
+	 oMai7RIS5ob0LWcbf2NoiBMS/ABsiqZjVYAu5KkjfVqXXhXFPtNLFLl+J8FgYGpee0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797437733;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=30ygGAgu6SHlhoshutJUOYLr7zV04Hhl3dNQN+DkcRQ=;
-	b=dRhSG5Dn+77KOzK0cvXcD1W86jwRLB8wVY9v4sNzXUPLA/1E6aTCA3H0ide+N46HEKCO
-	 AjfhlQFKgfsPe0SRH0cEoltt7fROsq3hbMv9fjQNsI1hwrpMz0j2WL564JERdc2nQ6Wtk
-	 KsyMC3T7lBkxfJzcNJkdEi77zVPRvLGAOI6suWdMV5M9KdU4jZ1+Ea5vKINelMxZD1sr3
-	 va1JcPi3yS0GvyhgomBLa+RCre98e0kA24TIuyZZupz4ouRIjeS+IP1GQ7u+om/U9AZK7
-	 GLoA3vMPOCcjUrIFLqDW9Mc/s1jgI7g2bVNvidPkPh33a12+R86T8fM33E9DxYtoJkQ==
+	bh=/R7l35/++GRKdrY9APxIlpn66TvcNCjtk2i/IqQ5IfY=;
+	b=Bp85I6EH1AMmZ9+waLi8LadYcD1f8zcOxJPP59O+xpBMYfWSW2kgfWD1hRS7yJTInm6g
+	 K+Zw1+ZY3GjMseQQORoc3Qj9G6E8LR6zO3xgwfuUqkdOimlxBvCuW6cVWZqpSCuFAHPu+
+	 Sb0d3Xy85WAy4dO3K566JEkGlpVGCwbSH3MM3jknb0yqdwEs5Zn8+Fr7/sbZrrUQqwTJd
+	 DWkf+hRL2DGodSqj1xV1BF7CZPC0vWJCawjfVBP8MgOByNbYjh8eVTHvIwfNtSf/Zcyzv
+	 cEm82SweZkY3FxFsL0WMBlXOLUhq1DR6xs2SWu1QztOI9VAO57K04e4rP+QJc0uYHXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0FTGVfSp;
-	arc=none smtp.remote-ip=209.85.219.42
-Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L+5DOee7;
+	arc=none smtp.remote-ip=209.85.160.171
+Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B680B606A320
-	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 16:15:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B680B606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5377F606A321
+	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 16:15:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5377F606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0FTGVfSp
-Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-920fed989b2so18485776d6.2
-        for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 08:15:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L+5DOee7
+Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-5569551d19dso2003361cf.0
+        for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 08:15:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797437732; x=1798042532; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=30ygGAgu6SHlhoshutJUOYLr7zV04Hhl3dNQN+DkcRQ=;
-        b=0FTGVfSpUWLhHbjoKENVP0eGOT5YqzZRwgrUBHYp5nhUOSAdv0VrkxVxDCdmaY3JBj
-         s8WSWK8WdOo/EAoToAAav+ic5D9iLorb3GOrL0gQmrzEr9dcDYMuSvvqO5kFEmgXHP9I
-         k55snOFo9nQTF90V7Yihl4f3f7CAM0L4kXa2nahfYaBoI//Af7iJI0YzdcfSbT4TUROp
-         kOknOFMDK8ENMdVpwYUFTyXQZo2hpSHmS+yYIbtgLq0TmQpMQ8KKi01Bv8Z+gxlkRnFF
-         vRmXBLd0rbpr7F18pk8/d7+jD1V5sZhy7NuBNWQGsvT1FGoSiGIUCnsWBPnbJL9BACQX
-         P2IA==
+        bh=/R7l35/++GRKdrY9APxIlpn66TvcNCjtk2i/IqQ5IfY=;
+        b=L+5DOee73mfj5msBTc7kM3q4WR0lh98tux6A8Uz8M9DpzIQ063GMLBcqNdruXYUXXq
+         B//7NL2rbSU8cfhk+bDjuJr9jP6JGzqOrUvZ0V7UW/oepDS/zMV7KZPMe+LsLp0QgyiM
+         1e4BG4TF2TrD0r8SEVHicTyJl2xrnHIGLVVmyDtjba13RutWGQo+WSpOX21rdP7CXhEE
+         8LoiuGTQ2Iu+ut+W92xs7AfJLnTYt5N4teSeuI184nrE1YbQPJdeeYJUGvc/KqP4Ats1
+         FSd3nZO9mUHbMdOgrZ85AP2b6CHQpkYFYDmbPHkLef3Tgtf98lkTU5wqMrni+j5B1aGq
+         X6Rg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797437732; x=1798042532;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=30ygGAgu6SHlhoshutJUOYLr7zV04Hhl3dNQN+DkcRQ=;
-        b=me7Oj4Yb55gpgGkU2s8isBD6YUoBaNQb03GHq5K3G5K6n1BGTMOwFKpMF0R0VX88ml
-         fIhEFuyVelXqBqmZZf44iHCm01fMWVjc21BmQ+AjQywM1tID1+uftpzhCb8WMpM3cTZe
-         1cb38U/ZPZ9DIDXFM/GQpTAlzGfpzV5mgqUOCNGN6V5qig9Eo8j31miPVC/MIDJKkzs2
-         hYv0CwEfitJgyt7em6EvtGyVVpSKfX2AozAQaYCMuX/Gt/PZY5SO63SuLl3M3xeIrhdI
-         XE0RVAhE+SjEOyFWhDYG16SLF2F2HHZRymQUgMDGiGReckVPVydyi+3Euof047LThYlL
-         ubiQ==
-X-Gm-Message-State: AB4q+uEMuTAHAvycoCi+7FFu/wZl/6/TSjMfF7blFLXB5WDMO/9rv2T+
-	M0a+W2N2OlsY69yjgYg/ceiD7r3OAicdQo49+95HOi/LRZV69j3cgZpxEi34Dn2n
-X-Gm-Gg: AZFdTZeyWNCXSp2nlFYeJlKvRmVaapfTOqV1fyOkiwEHfZV0phsyjhixZGLOUIp+uCB
-	z/4PYLoP4vRIFQF0ojMgn2R6zLs7VrL0J9XL2SXyVUt8MZDCGsn7HU6KNCnmhXP99xikcTGldoq
-	S2PNHlSUdE2Xekpg1fPoPzYL/U0VG5j/Pve8zItwj7UEPwDrgt2e4oSGJpKAyL31Hpgq0fcRBxu
-	+zk11gVwZgw01bFHs4KkCI3ZBWbuxxPWqbMbExiw8JvtqC35kc2d6dMCh/uYNmkIAF1UkvtCN3W
-	COn7YuJhIBq7MP2Sp0qJZDE99Ei8p/8WmtKyNiUz1aPnseFxt60HfbtuDd5DnZbJ9x2fpn0hr7A
-	dL3ESZGblq3Vgyu963lcBjB8mZHoL3aNHK5Y+zxLj6eGrggyWYXxW/I0Ihvtwi9gsiSn0X46aw+
-	1mcF1s5aagabtoRQGgDQwcqkSdgJO+87qA/fg+I33mUHai+dyZo6yBpNW1I2N4WlXh5apZiOfex
-	9DAAtzU6Z8gekBK52+rkrJOo1iZeUaBAl43yuT8Yonx7nQwQK28PcvifYgjVldZ5u+5MVdCjSnF
-	EoVpyMLuaJztR2GI/BowxSp8mGJ6++M28Jn7tu+GJdVw0Pz9Xvbed85VbORMLMpcqxSL4N1WzlL
-	19/3RDIKs95VJOr7b5vt5RZ9Dtz9wLcWG8XG/xCsMxf/h8WPeqzqtt2wzIyqCslxG6JW/oFryop
-	uYRWI2FlWu8GJfQuifNyF3XC4b8NlJi1jE+LBjzQx9JK1iQQXR9An58yIKpJaG9ie4inWg
-X-Received: by 2002:a05:6214:448c:b0:923:e30e:e80e with SMTP id 6a1803df08f44-924359a793fmr53069876d6.58.1797437731548;
-        Wed, 16 Dec 2026 08:15:31 -0800 (PST)
+        bh=/R7l35/++GRKdrY9APxIlpn66TvcNCjtk2i/IqQ5IfY=;
+        b=FMg5N4qH9WYq8ohMR+XuTeA8cyHIyekr8CCezcpFmPWL9ac86JgE1gWbLYw/mRd+43
+         cTFn8USR1kH70fYEEvP9MKV/x4o0ZtKXzlykt2TiXZdb/3vDk64kIPF3p/KqAKWdc8zH
+         01c2Io8MY6w5OusuvGX+mpdSxoLmxA0gCF2Y38gPN+3zouhSzhNMM0PFNbqpGS1qQGKz
+         9WdXSLNrg5m4biFAqPZKs3xOWtQIVw88YwyJD7feMMEPuAMXDH2xwj/BhbV/Lw7d2dKl
+         RdbQJmDdKTiznoClScQbL41w5+HFklvfYnwxbp5yKRPrCrzIr+FmzfP7LgQxG8HjyBu4
+         clag==
+X-Gm-Message-State: AB4q+uGzE3cnWwGXZ4Ay0nznCpryn1Hu1CmRp5Prqwey9BaFG2fcCALW
+	Oqe8tNdpDmPneTlZGiZm7Q3mKGiIt4ExleaX+3/jBbu3bGzdq1+1/Oo/x6x8p5gs
+X-Gm-Gg: AZFdTZcrZLzNnN7cy6aUmcwOhvgZiz1fXe60iduDqyO5/sE46s+LWJHy9Cv2D110F/i
+	xXwbZHtkq5Yxv8/Rn/Kv3SSMGtGDkbmmTG5/fdAzFBX2bJSVo/ABm9Au5BIoZZilr7N6xJjO84e
+	IvHUULYfXKwfTpq/yNl7AhEe16LdwajFIJFU9tBj0QDLfp7SdKvpKiXJz2XhyUA6y0ejr/ejw7c
+	dKHLKhPhuwZNT3YniO+f+zlkZ7422JlrwhemhYNjsFTTCoY6+4LZtnkRFXjN5m5Rj+tWepuhU2M
+	nSSPVermtaSHrf7lz7WANWFznW+36R1F3/+1dmJrlgu8xyggSKUSq79yO0PMkKe1+3yBr3X8Etl
+	5oGhF6ZvKeptlsNdBEF/1Df6msK/Z3rBWuk8eS5N2TiCt+dAWzU2bv8JsKajkHLSXxoMDpuPyMw
+	dvpuERhOb2MxE41jSzJE1/jPK1np85bv3APom5TpESS8s6rpa+wPi5y3tRupkF6moKrdv7Vzzp6
+	cc+exXtMdOM/qnhE/H36/Q3lS572n6eKrS5IqlussLVNRJff7xLn1wuM7UDq3n6cS/LFJWyOpJe
+	1eV15nA1FVfuA4Op+4Z9BXBkIv44MwGE3gY6DouDvPZcgIl0/NCdyZNEciIiv3LuHUlS1dsKzRH
+	NVjTjc3S57jwc1kYMfvBjUK8NCJz36qCMmXxuw7ke9b5AGlDnU+HPoXbxFZ81J85cU9U9zBGV7J
+	ZtSNG4jcwmXPYhxmYMpik1rc2plH45TrYFhiXeBeHj1hZrMr+O9hdNg5p0R9Sgb+24Uksx
+X-Received: by 2002:a05:622a:e447:10b0:560:23dc:6065 with SMTP id d75a77b69052e-56048d8f6f4mr6545431cf.25.1797437732122;
+        Wed, 16 Dec 2026 08:15:32 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924358474acsm21417566d6.35.2026.12.16.08.15.30
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924358474acsm21417566d6.35.2026.12.16.08.15.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Wed, 16 Dec 2026 08:15:31 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH v4 06/34] libselinux: use only the file that loaded after a file_contexts fallback
-Date: Wed, 16 Dec 2026 11:14:41 -0500
-Message-ID: <20261216161510.920406-6-stephen.smalley.work@gmail.com>
+Subject: [PATCH v4 07/34] libselinux: stop sharing PCRE2 contexts between threads
+Date: Wed, 16 Dec 2026 11:14:42 -0500
+Message-ID: <20261216161510.920406-7-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216161510.920406-1-stephen.smalley.work@gmail.com>
 References: <20261216161510.920406-1-stephen.smalley.work@gmail.com>
@@ -104,486 +104,506 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-process_file() first loads the newer of a file_contexts file and its
-.bin. If that fails, it loads the other one. Both attempts add their
-entries to the tree of the handle, so when a text file is malformed, the
-entries before the bad line stay and are merged with those of the .bin
-that is then used. selabel_open() succeeds, and a path gets the context
-of an entry that exists only in the rejected file. A handle that
-validates its entries can instead fail, because it finds the entries that
-both files have twice.
+Commit cdaaf20491d3 ("libselinux: free shared regex contexts on library
+unload") frees the process-wide PCRE2 compile and match contexts in the
+library destructor. That destructor also runs from exit(), while other
+threads may still be inside selabel_lookup(). They then pass the freed
+contexts to pcre2_compile() or pcre2_match(), and the process crashes
+on its way out: pcre2_compile() calls through the context's malloc
+pointer, which free() has overwritten. This is a regression in
+3.12-rc1.
 
-Load each attempt into an empty tree and move the entries into the
-handle only once the file and its digest have been processed. The first
-file becomes the tree as it is, so only the .homedirs, .local and
-additional files are merged, as .bin files were before. Extend the merge
-to entries that were not loaded from mmap: their strings have an owner,
-and their child nodes are not sorted yet.
+Stop sharing the contexts, so the destructor frees nothing that
+another thread can be using. regex_prepare_data() creates and frees
+its own compile context on every call. The match context becomes a
+thread-local variable, created on first use and freed with the
+thread's match data by the existing TLS key destructor. The library
+destructor now releases only the calling thread's state before
+deleting the key. Unloading the library stays leak-free, which was the
+point of cdaaf20491d3.
 
-If moving the entries runs out of memory, fail instead of trying the
-other file, as some of them might have been moved. Adjust
-test_label_merge, which expected a second attempt to add the rest.
+Two behaviour changes: a failed compile context allocation now fails
+that one compilation instead of being retried once. And a thread that
+unloads the library after its own lookups no longer leaks its match
+data.
 
-Add test_label_fallback with a malformed text file newer than a valid
-.bin, as main and as .local file.
+Add test_regex_context_exit.c, which calls exit() while another thread
+is compiling or matching; it crashes without this fix. Update the
+allocation counts in test_regex_context_lifetime.c and add a case for
+lookups made by the unloading thread.
 
-Fixes: ba9bb2ebcb28 ("libselinux: correct error path to always try text")
+Fixes: cdaaf20491d3 ("libselinux: free shared regex contexts on library unload")
+Reference: ANT-2026-EPT62IY8
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libselinux/src/label_file.c            | 114 +++++++++++++++---
- libselinux/tests/.gitignore            |   1 +
- libselinux/tests/Makefile              |   6 +
- libselinux/tests/test_label_fallback.c | 158 +++++++++++++++++++++++++
- libselinux/tests/test_label_merge.c    |   7 +-
- 5 files changed, 265 insertions(+), 21 deletions(-)
- create mode 100644 libselinux/tests/test_label_fallback.c
+ libselinux/src/regex.c                        |  96 ++++++-----
+ libselinux/tests/.gitignore                   |   1 +
+ libselinux/tests/Makefile                     |   7 +-
+ libselinux/tests/test_regex_context_exit.c    | 162 ++++++++++++++++++
+ .../tests/test_regex_context_lifetime.c       |  36 +++-
+ 5 files changed, 248 insertions(+), 54 deletions(-)
+ create mode 100644 libselinux/tests/test_regex_context_exit.c
 
-diff --git a/libselinux/src/label_file.c b/libselinux/src/label_file.c
-index 52f65dd0fc23..76c7cfc021cc 100644
---- a/libselinux/src/label_file.c
-+++ b/libselinux/src/label_file.c
-@@ -234,15 +234,13 @@ out:
- 	return rc;
- }
- 
--static int merge_mmap_spec_nodes(struct spec_node *restrict dest,
--				 struct spec_node *restrict source)
-+static int merge_spec_nodes(struct spec_node *restrict dest,
-+			    struct spec_node *restrict source)
- {
- 	/* Nodes should have the same stem */
- 	assert((dest->stem == NULL && source->stem == NULL) ||
- 	       (dest->stem && source->stem && dest->stem_len &&
- 		source->stem_len && strcmp(dest->stem, source->stem) == 0));
--	/* Source should be loaded from mmap, so we can assume its data is sorted */
--	assert(source->from_mmap);
- 
- 	/*
- 	 * Merge literal specs
-@@ -274,6 +272,8 @@ static int merge_mmap_spec_nodes(struct spec_node *restrict dest,
- 			/* Cleanup moved source */
- 			for (uint32_t i = 0; i < source->literal_specs_num;
- 			     i++) {
-+				source->literal_specs[i].regex_str = NULL;
-+				source->literal_specs[i].literal_match = NULL;
- 				source->literal_specs[i].lr.ctx_raw = NULL;
- 				source->literal_specs[i].lr.ctx_trans = NULL;
- 			}
-@@ -318,6 +318,7 @@ static int merge_mmap_spec_nodes(struct spec_node *restrict dest,
- 
- 			/* Cleanup moved source */
- 			for (uint32_t i = 0; i < source->regex_specs_num; i++) {
-+				source->regex_specs[i].regex_str = NULL;
- 				source->regex_specs[i].lr.ctx_raw = NULL;
- 				source->regex_specs[i].lr.ctx_trans = NULL;
- 				source->regex_specs[i].regex = NULL;
-@@ -355,9 +356,13 @@ static int merge_mmap_spec_nodes(struct spec_node *restrict dest,
- 			if (!new_children)
- 				return -1;
- 
--			/* Since source is loaded from mmap its child nodes are sorted */
- 			qsort(dest->children, dest->children_num,
- 			      sizeof(struct spec_node), compare_spec_node);
-+			/* The child nodes of a node loaded from mmap are sorted */
-+			if (!source->from_mmap)
-+				qsort(source->children, source->children_num,
-+				      sizeof(struct spec_node),
-+				      compare_spec_node);
- 
- 			for (iter_dest = 0, iter_source = 0,
- 			    new_children_num = 0;
-@@ -374,8 +379,8 @@ static int merge_mmap_spec_nodes(struct spec_node *restrict dest,
- 				if (r == 0) {
- 					int rc;
- 
--					rc = merge_mmap_spec_nodes(
--						child_dest, child_source);
-+					rc = merge_spec_nodes(child_dest,
-+							      child_source);
- 					if (rc) {
- 						free(new_children);
- 						return rc;
-@@ -1088,7 +1093,7 @@ end_arch_check:
- 		data->root = root;
- 		root = NULL;
- 	} else {
--		rc = merge_mmap_spec_nodes(data->root, root);
-+		rc = merge_spec_nodes(data->root, root);
- 		if (rc)
- 			goto err;
- 
-@@ -1277,6 +1282,70 @@ static FILE *open_file(const char *path, const char *suffix, char *save_path,
- 	return fp;
- }
- 
-+static void free_mmap_areas(struct mmap_area *area)
-+{
-+	while (area) {
-+		struct mmap_area *next = area->next;
-+
-+		munmap(area->addr, area->len);
-+		free(area);
-+		area = next;
-+	}
-+}
-+
-+/* Free the entries of a file that have not been published. */
-+static void discard_staged(struct saved_data *staged)
-+{
-+	int saved_errno = errno;
-+
-+	if (staged->root) {
-+		free_spec_node(staged->root);
-+		free(staged->root);
-+	}
-+	free_mmap_areas(staged->mmap_areas);
-+	*staged = (struct saved_data){};
-+	errno = saved_errno;
-+}
-+
+diff --git a/libselinux/src/regex.c b/libselinux/src/regex.c
+index 3891610a0e5a..8fbce202403a 100644
+--- a/libselinux/src/regex.c
++++ b/libselinux/src/regex.c
+@@ -41,9 +41,12 @@ static pthread_once_t match_data_key_once = PTHREAD_ONCE_INIT;
+ static int match_data_key_alloc_failed = 0;
+ static int match_data_key_created = 0;
+ static pthread_once_t once = PTHREAD_ONCE_INIT;
+-static pthread_once_t compile_context_once = PTHREAD_ONCE_INIT;
+-static pcre2_match_context *match_context;
+-static pcre2_compile_context *compile_context;
 +/*
-+ * Move the entries of a completely loaded file into the handle. On failure
-+ * some of them might have been moved, so the handle must not be used.
++ * Owned by the thread and freed together with its match data. The library
++ * destructor also runs from exit(), while other threads may still be matching,
++ * so it must not free a context that other threads use.
 + */
-+static int publish_staged(struct saved_data *data, struct saved_data *staged)
-+{
-+	uint64_t num_specs;
-+	struct mmap_area **tail;
-+	int rc = 0;
-+
-+	if (__builtin_add_overflow(data->num_specs, staged->num_specs,
-+				   &num_specs)) {
-+		discard_staged(staged);
-+		errno = EOVERFLOW;
-+		return -1;
-+	}
-+
-+	/* Entries of either tree may point into these from here on. */
-+	for (tail = &staged->mmap_areas; *tail; tail = &(*tail)->next)
-+		;
-+	*tail = data->mmap_areas;
-+	data->mmap_areas = staged->mmap_areas;
-+	staged->mmap_areas = NULL;
-+
-+	if (data->num_specs == 0) {
-+		struct spec_node *root = data->root;
-+
-+		data->root = staged->root;
-+		staged->root = root;
-+	} else {
-+		rc = merge_spec_nodes(data->root, staged->root);
-+	}
-+	if (!rc)
-+		data->num_specs = num_specs;
-+
-+	discard_staged(staged);
-+	return rc;
-+}
-+
- static int process_file(const char *path, const char *suffix,
- 			struct selabel_handle *rec, const char *prefix,
- 			struct selabel_digest *digest, uint8_t inputno)
-@@ -1286,13 +1355,18 @@ static int process_file(const char *path, const char *suffix,
- 	struct stat sb;
- 	FILE *fp = NULL;
- 	char found_path[PATH_MAX];
-+	struct saved_data *data = rec->data;
++static __thread pcre2_match_context *match_context;
+ static char arch_string_buffer[32];
  
- 	/*
- 	 * On the first pass open the newest modified file. If it fails to
- 	 * process, then the second pass shall open the oldest file. If both
--	 * passes fail, then it's a fatal error.
-+	 * passes fail, then it's a fatal error. Each pass loads into an empty
-+	 * tree of its own, so that a file that fails to process leaves no
-+	 * entries behind.
- 	 */
- 	for (i = 0; i < 2; i++) {
-+		struct saved_data staged = {};
-+
- 		fp = open_file(path, suffix, found_path, sizeof(found_path),
- 			       &sb, i > 0);
- 		if (fp == NULL)
-@@ -1304,6 +1378,13 @@ static int process_file(const char *path, const char *suffix,
- 			return -1;
- 		}
+ /*
+@@ -88,40 +91,23 @@ struct regex_data {
+ 	pcre2_code *regex; /* compiled regular expression */
+ };
  
-+		staged.root = calloc(1, sizeof(*staged.root));
-+		if (!staged.root) {
-+			fclose_errno_safe(fp);
-+			return -1;
-+		}
-+		rec->data = &staged;
-+
- 		if (rc == 2) {
- 			COMPAT_LOG(
- 				SELINUX_INFO,
-@@ -1318,6 +1399,8 @@ static int process_file(const char *path, const char *suffix,
- 					       inputno);
- 		}
- 
-+		rec->data = data;
-+
- 		if (!rc)
- 			rc = digest_add_specfile(digest, fp, NULL, sb.st_size,
- 						 found_path);
-@@ -1325,7 +1408,9 @@ static int process_file(const char *path, const char *suffix,
- 		fclose_errno_safe(fp);
- 
- 		if (!rc)
--			return 0;
-+			return publish_staged(data, &staged);
-+
-+		discard_staged(&staged);
- 	}
- 	return -1;
- }
-@@ -1886,7 +1971,6 @@ finish:
- static void closef(struct selabel_handle *rec)
- {
- 	struct saved_data *data = (struct saved_data *)rec->data;
--	struct mmap_area *area, *last_area;
- 
- 	if (!data)
- 		return;
-@@ -1897,13 +1981,7 @@ static void closef(struct selabel_handle *rec)
- 	free_spec_node(data->root);
- 	free(data->root);
- 
--	area = data->mmap_areas;
--	while (area) {
--		munmap(area->addr, area->len);
--		last_area = area;
--		area = area->next;
--		free(last_area);
+-static void compile_context_init(void)
+-{
+-	pcre2_compile_context *cctx;
+-
+-	cctx = pcre2_compile_context_create(NULL);
+-	if (cctx) {
+-		pcre2_set_compile_extra_options(cctx, PCRE2_EXTRA_MATCH_LINE);
+-		compile_context = cctx;
 -	}
-+	free_mmap_areas(data->mmap_areas);
- 	free(data);
- 	rec->data = NULL;
+-}
+-
+ int regex_prepare_data(struct regex_data **regex, char const *pattern_string,
+ 		       struct regex_error_data *errordata, bool jit)
+ {
+-	pcre2_compile_context *cctx, *tmp_cctx = NULL;
++	pcre2_compile_context *cctx;
+ 
+ 	memset(errordata, 0, sizeof(struct regex_error_data));
+ 	*regex = NULL;
+ 
+-	__selinux_once(compile_context_once, compile_context_init);
+-	cctx = compile_context;
+-	if (!cctx) {
+-		/*
+-		 * One-time init failed (OOM); retry per call so a
+-		 * long-running process is not left permanently unable to
+-		 * compile file context entries.
+-		 */
+-		tmp_cctx = pcre2_compile_context_create(NULL);
+-		if (!tmp_cctx)
+-			return -1;
+-		pcre2_set_compile_extra_options(tmp_cctx,
+-						PCRE2_EXTRA_MATCH_LINE);
+-		cctx = tmp_cctx;
+-	}
++	/*
++	 * The compile context is owned by this call. A shared one could only
++	 * be freed by the library destructor, which also runs from exit()
++	 * while other threads may still be compiling.
++	 */
++	cctx = pcre2_compile_context_create(NULL);
++	if (!cctx)
++		return -1;
++	pcre2_set_compile_extra_options(cctx, PCRE2_EXTRA_MATCH_LINE);
+ 
+ 	*regex = regex_data_create();
+ 	if (!(*regex))
+@@ -152,11 +138,11 @@ int regex_prepare_data(struct regex_data **regex, char const *pattern_string,
+ 	if (jit)
+ 		(void)pcre2_jit_compile((*regex)->regex, PCRE2_JIT_COMPLETE);
+ 
+-	pcre2_compile_context_free(tmp_cctx);
++	pcre2_compile_context_free(cctx);
+ 	return 0;
+ 
+ err:
+-	pcre2_compile_context_free(tmp_cctx);
++	pcre2_compile_context_free(cctx);
+ 	regex_data_free(*regex);
+ 	*regex = NULL;
+ 	return -1;
+@@ -272,29 +258,34 @@ out:
+ static void match_data_thread_free(void *ptr)
+ {
+ 	pcre2_match_data_free(ptr);
++	pcre2_match_context_free(match_context);
++	match_context = NULL;
  }
+ 
+ static void match_data_key_init(void)
+ {
+-	pcre2_match_context *mctx;
+-
+ 	if (__selinux_key_create(&match_data_key, match_data_thread_free) == 0)
+ 		match_data_key_created = 1;
+ 	else
+ 		match_data_key_alloc_failed = 1;
+-
+-	mctx = pcre2_match_context_create(NULL);
+-	if (mctx) {
+-		pcre2_set_match_limit(mctx, REGEX_MATCH_LIMIT);
+-		match_context = mctx;
+-	}
+ }
+ 
+ static void __attribute__((destructor)) match_data_key_destroy(void)
+ {
+-	pcre2_compile_context_free(compile_context);
+-	pcre2_match_context_free(match_context);
++	void *match_data;
++
+ 	if (match_data_key_created) {
++		/*
++		 * Deleting the key does not run its destructor. Release what
++		 * the calling thread owns, so that a thread which unloads the
++		 * library after its own lookups leaks nothing; what any other
++		 * thread owns may still be in use and is left alone.
++		 */
++		match_data = __selinux_getspecific(match_data_key);
++		if (match_data) {
++			match_data_thread_free(match_data);
++			(void)__selinux_setspecific(match_data_key, NULL);
++		}
+ 		__selinux_key_delete(match_data_key);
+ 		match_data_key_created = 0;
+ 	}
+@@ -314,6 +305,7 @@ int regex_match(struct regex_data *regex, char const *subject, int partial)
+ 	int rc;
+ 	bool temporary = false;
+ 	pcre2_match_data *match_data = NULL;
++	pcre2_match_context *mctx;
+ 
+ 	__selinux_once(match_data_key_once, match_data_key_init);
+ 
+@@ -337,17 +329,33 @@ int regex_match(struct regex_data *regex, char const *subject, int partial)
+ 		temporary = true;
+ 	}
+ 
++	/*
++	 * Keep the match context for the thread only if the thread-specific
++	 * match data will have it freed at thread exit. Without a context the
++	 * match proceeds with the default limits.
++	 */
++	mctx = match_context;
++	if (!mctx) {
++		mctx = pcre2_match_context_create(NULL);
++		if (mctx) {
++			pcre2_set_match_limit(mctx, REGEX_MATCH_LIMIT);
++			if (!temporary)
++				match_context = mctx;
++		}
++	}
++
+ 	/* Use pcre2_match() rather than pcre2_jit_match(): pcre2_match()
+ 	 * automatically uses the JIT when the code has been compiled with
+ 	 * pcre2_jit_compile(), while pcre2_jit_match() is known to produce
+ 	 * incorrect results on some platforms (e.g. aarch64). */
+ 	rc = pcre2_match(regex->regex, (PCRE2_SPTR)subject,
+ 			 PCRE2_ZERO_TERMINATED, 0,
+-			 partial ? PCRE2_PARTIAL_SOFT : 0, match_data,
+-			 match_context);
++			 partial ? PCRE2_PARTIAL_SOFT : 0, match_data, mctx);
+ 
+ 	if (temporary)
+ 		pcre2_match_data_free(match_data);
++	if (mctx != match_context)
++		pcre2_match_context_free(mctx);
+ 
+ 	if (rc >= 0)
+ 		return REGEX_MATCH;
 diff --git a/libselinux/tests/.gitignore b/libselinux/tests/.gitignore
-index 38b3abd51d7a..ae6f10bdd4af 100644
+index ae6f10bdd4af..e294bb85782e 100644
 --- a/libselinux/tests/.gitignore
 +++ b/libselinux/tests/.gitignore
-@@ -20,5 +20,6 @@ test-restorecon-digest
+@@ -19,6 +19,7 @@ test-restorecon-digest
+ /test-avc-lock-failure
  /test-descendant-oom
  /test-regex-context-lifetime
++/test-regex-context-exit
  /test-context-level
-+/test-label-fallback
+ /test-label-fallback
  /test-avc-stale-locks
- /test-check-access-unknown
 diff --git a/libselinux/tests/Makefile b/libselinux/tests/Makefile
-index 7b4e9fba2529..110db0bf9274 100644
+index 110db0bf9274..7aff89fc5c0b 100644
 --- a/libselinux/tests/Makefile
 +++ b/libselinux/tests/Makefile
-@@ -34,6 +34,7 @@ test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-r
- 	./test-restorecon-xdev
- 	./test-label-init-oom
- 	./test-label-merge ../utils/sefcontext_compile
-+	./test-label-fallback ../utils/sefcontext_compile
- 	./test-substitution-hash
- 	./test-substitution-restorecon
- 	LD_LIBRARY_PATH=../src ./test-readable-fallback ../utils/sefcontext_compile
-@@ -55,6 +56,7 @@ test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-r
- clean:
- 	rm -f test-context-level
- 	rm -f test-restorecon-digest test-restorecon-errors test-restorecon-errno test-restorecon-exclude test-restorecon-xdev test-label-init-oom test-label-merge test-substitution-hash test-substitution-restorecon test-readable-fallback test-digest-inputs
-+	rm -f test-label-fallback
- 	rm -f test-load-policy-version
- 	rm -f test-auxiliary-duplicates
- 	rm -f test-android-specfiles android-label.o android-backend.o
-@@ -76,6 +78,10 @@ test-label-init-oom: test_label_init_oom.c ../src/libselinux.a
- test-label-merge: test_label_merge.c ../src/libselinux.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) -I../src -DUSE_PCRE2 -DPCRE2_CODE_UNIT_WIDTH=8 $(LDFLAGS) -o $@ $^ -Wl,--wrap=reallocarray $(PCRE_LDLIBS) -ldl -pthread
+@@ -26,7 +26,7 @@ test: test-context-level
+ test-context-level: test_context_level.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=getcon,--wrap=security_check_context,--wrap=context_new,--wrap=context_range_set,--wrap=context_to_str $(PCRE_LDLIBS) -ldl -pthread
  
-+test: test-label-fallback
-+test-label-fallback: test_label_fallback.c ../src/libselinux.a
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(PCRE_LDLIBS) -ldl -pthread
+-test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-restorecon-exclude test-restorecon-xdev test-label-init-oom test-label-merge test-substitution-hash test-substitution-restorecon test-readable-fallback test-digest-inputs test-load-policy-version test-auxiliary-duplicates test-android-specfiles test-regex-tls test-policy-root-boundary test-match-limit test-avc-lock-failure test-descendant-oom test-regex-context-lifetime test-avc-stale-locks test-check-access-unknown
++test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-restorecon-exclude test-restorecon-xdev test-label-init-oom test-label-merge test-substitution-hash test-substitution-restorecon test-readable-fallback test-digest-inputs test-load-policy-version test-auxiliary-duplicates test-android-specfiles test-regex-tls test-policy-root-boundary test-match-limit test-avc-lock-failure test-descendant-oom test-regex-context-lifetime test-avc-stale-locks test-check-access-unknown test-regex-context-exit
+ 	./test-restorecon-digest
+ 	./test-restorecon-errors
+ 	./test-restorecon-errno
+@@ -49,6 +49,7 @@ test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-r
+ 	./test-avc-lock-failure
+ 	./test-descendant-oom
+ 	./test-regex-context-lifetime ../src/libselinux.so.1
++	./test-regex-context-exit
+ 	./test-context-level
+ 	./test-avc-stale-locks
+ 	./test-check-access-unknown
+@@ -68,6 +69,7 @@ clean:
+ 	rm -f test-regex-context-lifetime
+ 	rm -f test-avc-stale-locks
+ 	rm -f test-check-access-unknown
++	rm -f test-regex-context-exit
+ 
+ test-restorecon-exclude: test_restorecon_exclude.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(EXCLUDE_WRAPS)) $(PCRE_LDLIBS) -ldl -pthread
+@@ -131,3 +133,6 @@ test-descendant-oom: test_descendant_oom.c ../src/libselinux.a
+ 
+ test-regex-context-lifetime: test_regex_context_lifetime.c
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< -Wl,--export-dynamic,--no-as-needed $(PCRE_LDLIBS) -ldl -pthread
 +
- test-substitution-hash: test_substitution_hash.c ../src/libselinux.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(PCRE_LDLIBS) -pthread
- test-substitution-restorecon: test_substitution_restorecon.c ../src/libselinux.a
-diff --git a/libselinux/tests/test_label_fallback.c b/libselinux/tests/test_label_fallback.c
++test-regex-context-exit: test_regex_context_exit.c ../src/libselinux.a
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=pcre2_compile_8,--wrap=pcre2_match_8,--wrap=pcre2_compile_context_free_8,--wrap=pcre2_match_context_free_8 $(PCRE_LDLIBS) -ldl -pthread
+diff --git a/libselinux/tests/test_regex_context_exit.c b/libselinux/tests/test_regex_context_exit.c
 new file mode 100644
-index 000000000000..31583ce64bde
+index 000000000000..c06f46137b02
 --- /dev/null
-+++ b/libselinux/tests/test_label_fallback.c
-@@ -0,0 +1,158 @@
-+/* SPDX-License-Identifier: CC0-1.0 */
++++ b/libselinux/tests/test_regex_context_exit.c
+@@ -0,0 +1,162 @@
 +#define _GNU_SOURCE
-+#undef NDEBUG
++#define PCRE2_CODE_UNIT_WIDTH 8
 +#include <assert.h>
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <stdbool.h>
++#include <pcre2.h>
++#include <pthread.h>
++#include <selinux/label.h>
++#include <selinux/selinux.h>
++#include <semaphore.h>
 +#include <stdio.h>
 +#include <stdlib.h>
 +#include <string.h>
-+#include <sys/stat.h>
 +#include <sys/wait.h>
 +#include <unistd.h>
-+#include <selinux/label.h>
-+#include <selinux/selinux.h>
 +
 +/*
-+ * When the newer of a file_contexts file and its .bin cannot be processed,
-+ * the other one is used instead.  None of the entries of the rejected file
-+ * may be left in the handle then.
++ * Library destructors also run from exit(), which does not wait for other
++ * threads. Park a worker inside pcre2_compile() or pcre2_match(), let the
++ * main thread exit, and fail if the context the worker was handed is freed.
 + */
 +
-+#define GENERIC "system_u:object_r:default_t:s0"
-+#define REJECTED "system_u:object_r:shadow_t:s0"
++enum { PARK_NOWHERE, PARK_IN_COMPILE, PARK_IN_MATCH };
 +
-+static const char *compiler;
++static unsigned park_in, jit;
++static const void *in_use;
++static sem_t parked;
++static struct selabel_handle *handle;
++static char path[] = "/tmp/selinux-regex-context-exit-XXXXXX";
 +
-+static int validate(char **context)
++pcre2_code *__wrap_pcre2_compile_8(PCRE2_SPTR pattern, PCRE2_SIZE length,
++				   uint32_t options, int *errorcode,
++				   PCRE2_SIZE *erroroffset,
++				   pcre2_compile_context *context);
++int __wrap_pcre2_match_8(const pcre2_code *code, PCRE2_SPTR subject,
++			 PCRE2_SIZE length, PCRE2_SIZE start, uint32_t options,
++			 pcre2_match_data *data, pcre2_match_context *context);
++void __wrap_pcre2_compile_context_free_8(pcre2_compile_context *context);
++void __wrap_pcre2_match_context_free_8(pcre2_match_context *context);
++
++static void __attribute__((noreturn)) park(const void *context)
 +{
-+	(void)context;
-+	return 0;
++	assert(context);
++	in_use = context;
++	assert(sem_post(&parked) == 0);
++	for (;;)
++		pause();
 +}
 +
-+static int __attribute__((format(printf, 2, 3)))
-+log_callback(int type, const char *fmt, ...)
++static void check_not_in_use(const void *context, const char *kind)
 +{
-+	(void)type;
-+	(void)fmt;
-+	return 0;
-+}
-+
-+static void put(const char *path, const char *text)
-+{
-+	FILE *fp = fopen(path, "we");
-+
-+	assert(fp && fputs(text, fp) >= 0 && fclose(fp) == 0);
-+}
-+
-+static void compile(const char *path)
-+{
-+	pid_t pid = fork();
-+	int status;
-+
-+	assert(pid >= 0);
-+	if (!pid) {
-+		execl(compiler, compiler, path, (char *)NULL);
-+		_exit(127);
++	if (context && context == in_use) {
++		dprintf(STDERR_FILENO,
++			"regex-context-exit: %s context freed while in use\n",
++			kind);
++		_exit(1);
 +	}
-+	assert(waitpid(pid, &status, 0) == pid);
-+	assert(WIFEXITED(status) && WEXITSTATUS(status) == 0);
 +}
 +
-+static void check_lookup(struct selabel_handle *handle, const char *path,
-+			 const char *expected)
++pcre2_code *__real_pcre2_compile_8(PCRE2_SPTR, PCRE2_SIZE, uint32_t, int *,
++				   PCRE2_SIZE *, pcre2_compile_context *);
++pcre2_code *__wrap_pcre2_compile_8(PCRE2_SPTR pattern, PCRE2_SIZE length,
++				   uint32_t options, int *errorcode,
++				   PCRE2_SIZE *erroroffset,
++				   pcre2_compile_context *context)
++{
++	if (park_in == PARK_IN_COMPILE)
++		park(context);
++	return __real_pcre2_compile_8(pattern, length, options, errorcode,
++				      erroroffset, context);
++}
++
++int __real_pcre2_match_8(const pcre2_code *, PCRE2_SPTR, PCRE2_SIZE, PCRE2_SIZE,
++			 uint32_t, pcre2_match_data *, pcre2_match_context *);
++int __wrap_pcre2_match_8(const pcre2_code *code, PCRE2_SPTR subject,
++			 PCRE2_SIZE length, PCRE2_SIZE start, uint32_t options,
++			 pcre2_match_data *data, pcre2_match_context *context)
++{
++	if (park_in == PARK_IN_MATCH)
++		park(context);
++	return __real_pcre2_match_8(code, subject, length, start, options, data,
++				    context);
++}
++
++void __real_pcre2_compile_context_free_8(pcre2_compile_context *);
++void __wrap_pcre2_compile_context_free_8(pcre2_compile_context *context)
++{
++	check_not_in_use(context, "compile");
++	__real_pcre2_compile_context_free_8(context);
++}
++
++void __real_pcre2_match_context_free_8(pcre2_match_context *);
++void __wrap_pcre2_match_context_free_8(pcre2_match_context *context)
++{
++	check_not_in_use(context, "match");
++	__real_pcre2_match_context_free_8(context);
++}
++
++static void lookup(void)
 +{
 +	char *context = NULL;
 +
-+	assert(selabel_lookup_raw(handle, &context, path, S_IFREG) == 0);
-+	assert(!strcmp(context, expected));
++	assert(selabel_lookup_raw(handle, &context, "/test/file", 0) == 0);
++	assert(!strcmp(context, "system_u:object_r:test_t:s0"));
 +	freecon(context);
 +}
 +
-+/*
-+ * local: the rejected file is the .local file instead of the main one.
-+ * marker: the entry of the rejected file only, a literal or a regex.
-+ */
-+static void run_case(bool local, const char *marker, bool validating)
++static void *worker(void *unused)
 +{
-+	char dir[] = "/tmp/label-fallback-XXXXXX";
-+	char fc[64], file[80], bin[96], text[512];
-+	const struct timespec newer[] = { { 2000000000, 0 },
-+					  { 2000000000, 0 } };
-+	const struct selinux_opt opts[] = {
-+		{ SELABEL_OPT_PATH, fc },
-+		{ SELABEL_OPT_VALIDATE, validating ? "1" : NULL },
-+		{ SELABEL_OPT_DIGEST, "1" },
++	(void)unused;
++	lookup();
++	return NULL;
++}
++
++static void __attribute__((noreturn)) exit_with_parked_worker(unsigned where)
++{
++	struct selinux_opt opts[] = {
++		{ SELABEL_OPT_PATH, path },
++		{ SELABEL_OPT_BASEONLY, "1" },
++		{ SELABEL_OPT_JIT, jit ? "1" : NULL },
 +	};
-+	struct selabel_handle *handle;
-+	unsigned char *digest;
-+	char **files;
-+	size_t digest_len, files_num;
++	pthread_t thread;
 +
-+	assert(mkdtemp(dir));
-+	assert(snprintf(fc, sizeof(fc), "%s/fc", dir) > 0);
-+	assert(snprintf(file, sizeof(file), "%s%s", fc, local ? ".local" : "") >
-+	       0);
-+	assert(snprintf(bin, sizeof(bin), "%s.bin", file) > 0);
-+
-+	put(fc, "/.*\t" GENERIC "\n");
-+	put(file, "/.*\t" GENERIC "\n/sub/kept\t" GENERIC "\n");
-+	compile(file);
-+
-+	/* Newer, with entries of its own before a line that is malformed. */
-+	assert(snprintf(text, sizeof(text),
-+			"/.*\t" GENERIC "\n%s\t" REJECTED "\n/malformed\n",
-+			marker) > 0);
-+	put(file, text);
-+	assert(utimensat(AT_FDCWD, file, newer, 0) == 0);
-+
++	/* Do not hang if the worker never reaches the parking call. */
++	alarm(60);
++	assert(sem_init(&parked, 0, 0) == 0);
 +	handle = selabel_open(SELABEL_CTX_FILE, opts, 3);
 +	assert(handle);
-+	check_lookup(handle, "/marker", GENERIC);
-+	check_lookup(handle, "/sub/marker", GENERIC);
-+	check_lookup(handle, "/sub/kept", GENERIC);
-+	assert(selabel_digest(handle, &digest, &digest_len, &files,
-+			      &files_num) == 0);
-+	assert(files_num == (local ? 2 : 1));
-+	assert(!strcmp(files[files_num - 1], bin));
-+	selabel_close(handle);
-+
-+	/* Without the .bin there is nothing to fall back to. */
-+	assert(unlink(bin) == 0);
-+	errno = 0;
-+	assert(!selabel_open(SELABEL_CTX_FILE, opts, 3));
-+	assert(errno == EINVAL);
-+
-+	assert(unlink(file) == 0);
-+	assert(!local || unlink(fc) == 0);
-+	assert(rmdir(dir) == 0);
++	/* The regex is compiled by the first lookup that needs it. */
++	if (where == PARK_IN_MATCH)
++		lookup();
++	park_in = where;
++	assert(pthread_create(&thread, NULL, worker, NULL) == 0);
++	assert(sem_wait(&parked) == 0);
++	exit(0);
 +}
 +
-+int main(int argc, char **argv)
++int main(void)
 +{
-+	static const char *const markers[] = { "/marker", "/marker.*",
-+					       "/sub/marker", "/sub/marker.*" };
-+	unsigned int cases = 0;
++	unsigned where, cases = 0;
++	int fd, status;
++	pid_t pid;
++	FILE *fp;
 +
-+	assert(argc == 2);
-+	compiler = argv[1];
-+	selinux_set_callback(SELINUX_CB_LOG, (union selinux_callback){
-+						     .func_log = log_callback,
-+					     });
-+	selinux_set_callback(SELINUX_CB_VALIDATE,
-+			     (union selinux_callback){
-+				     .func_validate = validate,
-+			     });
-+
-+	for (unsigned int local = 0; local < 2; local++) {
-+		for (unsigned int i = 0;
-+		     i < sizeof(markers) / sizeof(markers[0]); i++) {
-+			run_case(local, markers[i], false);
-+			run_case(local, markers[i], true);
-+			cases += 2;
++	fd = mkstemp(path);
++	assert(fd >= 0);
++	fp = fdopen(fd, "we");
++	assert(fp && fputs("/test/.* system_u:object_r:test_t:s0\n", fp) >= 0 &&
++	       fclose(fp) == 0);
++	for (jit = 0; jit < 2; jit++) {
++		for (where = PARK_IN_COMPILE; where <= PARK_IN_MATCH; where++) {
++			pid = fork();
++			assert(pid >= 0);
++			if (!pid)
++				exit_with_parked_worker(where);
++			assert(waitpid(pid, &status, 0) == pid);
++			assert(WIFEXITED(status) && WEXITSTATUS(status) == 0);
++			cases++;
 +		}
 +	}
-+	printf("Label file fallback: %u cases passed.\n", cases);
++	assert(unlink(path) == 0);
++	printf("regex-context-exit: %u scenarios passed\n", cases);
 +	return 0;
 +}
-diff --git a/libselinux/tests/test_label_merge.c b/libselinux/tests/test_label_merge.c
-index 0f67fbbf109e..cd056dfac783 100644
---- a/libselinux/tests/test_label_merge.c
-+++ b/libselinux/tests/test_label_merge.c
-@@ -103,9 +103,10 @@ static void run_case(const char *compiler, bool regex, bool nested,
- 	fail_at = persistent ? 2 : failure;
- 	struct selinux_opt opt = { SELABEL_OPT_PATH, base };
- 	struct selabel_handle *handle = selabel_open(SELABEL_CTX_FILE, &opt, 1);
--	assert(faults == (failure ? (persistent && !keep_text ? 2 : 1) : 0));
--	if (persistent && !keep_text)
--		assert(handle == NULL);
-+	/* A merge that failed might have moved entries: no second attempt. */
-+	assert(faults == (failure ? 1 : 0));
-+	if (failure)
-+		assert(handle == NULL && errno == ENOMEM);
- 	else
- 		check_handle(handle, prefix);
- 	fail_at = 0;
+diff --git a/libselinux/tests/test_regex_context_lifetime.c b/libselinux/tests/test_regex_context_lifetime.c
+index 71a0bf8703e1..4aedda55f253 100644
+--- a/libselinux/tests/test_regex_context_lifetime.c
++++ b/libselinux/tests/test_regex_context_lifetime.c
+@@ -116,8 +116,14 @@ static void *worker(void *unused)
+ 	};
+ 	struct selabel_handle *h = openfn(SELABEL_CTX_FILE, opts, 3);
+ 	assert(h);
++	/* A compile context that cannot be allocated fails that lookup only. */
++	unsigned failing = fail_compile;
+ 	for (unsigned i = 0; i < 3; i++) {
+ 		char *ctx = NULL;
++		if (i < failing) {
++			assert(lookupfn(h, &ctx, "/test/leaf", 0) < 0 && !ctx);
++			continue;
++		}
+ 		assert(lookupfn(h, &ctx, "/test/leaf", 0) == 0);
+ 		assert(!strcmp(ctx, "system_u:object_r:test_t:s0"));
+ 		free(ctx);
+@@ -138,7 +144,7 @@ int main(int argc, char **argv)
+ 	file = path;
+ 	unsigned cases = 0;
+ 	for (jit = 0; jit < 2; jit++) {
+-		for (unsigned mode = 0; mode < 5; mode++) {
++		for (unsigned mode = 0; mode < 6; mode++) {
+ 			for (unsigned cycle = 0; cycle < 3; cycle++) {
+ 				memset(allocated, 0, sizeof(allocated));
+ 				memset(freed, 0, sizeof(freed));
+@@ -151,7 +157,16 @@ int main(int argc, char **argv)
+ 					fprintf(stderr, "%s\n", dlerror());
+ 					abort();
+ 				}
+-				if (mode) {
++				if (mode == 5) {
++					/*
++					 * The unloading thread is still alive:
++					 * the library frees what it owns.
++					 */
++					worker(NULL);
++					assert(allocated[0] == 1U &&
++					       allocated[0] == freed[0]);
++					assert(allocated[1] == 1U && !freed[1]);
++				} else if (mode) {
+ 					for (unsigned repeat = 0; repeat < 3;
+ 					     repeat++) {
+ 						pthread_t thread;
+@@ -166,13 +181,16 @@ int main(int argc, char **argv)
+ 					       (mode == 2 || mode == 4));
+ 					assert(failures[1] ==
+ 					       (mode == 3 || mode == 4));
+-					assert(allocated[0] ==
+-					       (failures[0] ? 3U : 1U));
+-					assert(allocated[1] == !failures[1]);
+-					assert(allocated[0] - freed[0] ==
+-					       !failures[0]);
+-					assert(allocated[1] - freed[1] ==
+-					       !failures[1]);
++					/*
++					 * One compile context per compiled
++					 * regex, freed by the call, and one
++					 * match context per thread, freed when
++					 * the thread exits.
++					 */
++					assert(allocated[0] == 3U &&
++					       allocated[0] == freed[0]);
++					assert(allocated[1] == 3U &&
++					       allocated[1] == freed[1]);
+ 				} else {
+ 					assert(!allocated[0] && !allocated[1]);
+ 				}
 -- 
 2.56.1
 
