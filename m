@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438216;
-	b=mloZ27VOOomOoq3nsnct95ygCTG8HoqFH8fR8+3IK5ooAHgEEtMT9QzX1pEK/+FqifPA
-	 3cRce3EgcPoRuIazYr3zaJp9/18NMplQWyrI+nrACAuZgHaQ/kWSgS3rDzEq1hSnOaLLv
-	 T+mRZ7MRrShi7E+JUPhiDl9P14BXn1aA9trfi38BM9dHEAUeWIRaxBnurfbpjVZgcUgqa
-	 7JA443ZSOkXafJSE2TTJg/7WXcGAHavzBHkBKH1IyVkigev0+Jx1UcCDmZH3cAK+ag+Ya
-	 1aRmBtN9+4DugfLGk5B+tdw1kZhaMBNaZUTYF7H0rBBQCGDYQ90yEuc9dFdhwGNDrSQ==
+	t=1797438218;
+	b=fVhNZgv/i8ZpLCrnGLM2SdjJM8eySRrbV3Gcj1Dyk4fuZ70DeQGTv7fhsm02DAjMDpz5
+	 qnn2JFX78VOnSQkRo3q3LRIRw05GctU/qeXG68wHM6yKvGAES3rX4uvRPbfTDsyIA/Gjc
+	 zEpPNXOaQCL4igJ8JF4Hl2qobhCUaz83U/3UvwmVyChOv19IiVXtKJqfOiHmnpRHdI3Q0
+	 /ypk9STmvcwrJOYr0W4bvMWbHCkOIzFEyLJWVC2PFJ1nrO9DbkQj0Fp6OAPPF4k18GmGE
+	 hTkQOCiBBIA7mmoPljM+zyO5Rh7y1yEJA1u04uveIT0ENgp75Ede4sZDQEgmUREJ6qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438218;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=HOnP1nDGoYQsCY3qxix+b58frNUYSPM1rTqcbdoJnB8=;
-	b=ayWkd48ayt0ggCqP6MKaB8wZrF190jpGhuG98k71Hds4z5rWagzZYqB9fp5qRPv3tp/O
-	 K8jI8GJQyblyZ++l3KuzUBwB9gea29a4PFtFF9xlh3dgYY/5zJ7+WuhC+u3sNTvh4elYS
-	 LeLhgnlZQyhstSNYaO3EI9dJ7Z9/+6ekSZOJL8bRT1nhlzrgF6YWLzhkdSWmLA6hDxAPa
-	 FRgJEq09UfWOmP6m6uqqjvlcW9kdsJN1kFZSkCI1LkXpUboBUogytcyi8+XmEofDGetIe
-	 2UZkZ25Xd5SqWXmHOhuyxPsT5zozWRvPXV9oHLy4iudoGRzmjHIalrNXx7QzU3uQSEQ==
+	bh=Ab6Kkqf827BEmgWAa4NQP0nPsjobCNKnrehyjX86DPU=;
+	b=rqFgCzPvrAkGO38ScN32mDwxCHKgbaUjcTSghPkEs35SPmsIJBKm/GeOiRzYvWJ98+F+
+	 ihhCA6Gli2F0NigPJRjvLBowj+eVsJfvS9nq6gWn6aw4FGcLoCTP4rf/ZHtJ8rCck0Bz3
+	 ZPrbGWvlHNPi+x1XJzBGQEOUInUZCqUaaE9Qu+gljjbWPGpycK0sL+kKLFu9u3rM/eMPe
+	 lnhyUvNYm/1CqiTTSHTfBPFXUWEmfY1/cxvbLC+tTGkOnMwJKl8Xrisarz4bKyz6piHdp
+	 MUxcv2bUtRWN9HUGJSiJrbKfmuSLWkqRy249a3F6sTbyUVz0uCg3OlxiXQLKj3hhzbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g32LTwT1;
-	arc=none smtp.remote-ip=209.85.160.175
-Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qZn0IWlX;
+	arc=none smtp.remote-ip=209.85.160.169
+Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64EF8606A320
-	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 16:23:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64EF8606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42D55606A320
+	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 16:23:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42D55606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g32LTwT1
-Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-55ece5e9717so2437591cf.1
-        for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 08:23:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qZn0IWlX
+Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-5602618c06aso21160701cf.0
+        for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 08:23:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797438215; x=1798043015; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797438216; x=1798043016; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HOnP1nDGoYQsCY3qxix+b58frNUYSPM1rTqcbdoJnB8=;
-        b=g32LTwT1bsYezLyeLm3F0BDQvoLqziZom6wFwImNrIc6BNPVhZeVJKvhR98A9CWUg2
-         jkE7MV2MmPUDS2OfrsQUmx5gshQBktC0FXzsUTC1nJpE8QkzngqZbzYMAARsfYS5wymX
-         6hGGHcBOWBFm6yn4zNQq0Rc8V17DHOCBsbf43tNIQJKBtJQ+G5147cOm9h0zf/Td0RGo
-         KSprd6qAFnPovQHe5ZhYNcY/wnJRGI0KRXXBwS8g9c8lcv7vK4d2V4e5M/CI5gAlZUg5
-         TCRPUuWKGfF2oZRiynjk9hDj3v4C7LmVovcTDXnFU36gb6D60HajOKOdWYHmQur4wpZd
-         5Ypg==
+        bh=Ab6Kkqf827BEmgWAa4NQP0nPsjobCNKnrehyjX86DPU=;
+        b=qZn0IWlX14gFWTKmi15G9bXbXsFHEpwBv2GUqUrgArknHx47MykueSECgYO6Wli+wo
+         tnDhwyONielVkG9AQHNX9m4vsmH0zPYjppLXJriUU/xusuP4551GllfkZA4lG+C7Lohh
+         +GOThnFVhiiQn1NC+/Fcu4joF0OcKszQppTrpV4Brdh8hP9Qckz/1j3XHT1PfFM0lOT6
+         oa/EtOHDCve+fV0+/ZNxuzIrYKZjs2sgvqtFOblYthES2VPLBTW1VDf9VElUdTkNEoIK
+         mAZLZI/DigObVX7bkPmwbmnZXc1g7yLCvx7QMpAMjQzUnivlbWafe/hXONbpbDYlnq4z
+         88Zw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797438215; x=1798043015;
+        d=1e100.net; s=20260707; t=1797438216; x=1798043016;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HOnP1nDGoYQsCY3qxix+b58frNUYSPM1rTqcbdoJnB8=;
-        b=2qC3qj9eJb9BT4fPHcPxpkYUGFYWVW/pSPYxjyLvEmy0Cvb281XxwuBWRLg3+Z4zvm
-         QRDHeL7y8Qn6ahdTPnccQx1PGKq/bqYCyXOV0FNpoCr6MnoRGxKNtBNdnAv5rfJKiAh2
-         dGDijvgM0M2qPbsjlws+v/u+W+ZfFfyx6iYffDdDF2pL30uC4s839t89X74jqRl91NRm
-         kt5WJsShfWhYP4jyJs9Dkbu9+1aAPR6ogjY65G+Y37xmWOJzK5rfir+70k2SLS6ApJ2d
-         xALL/AO9BDECCHd7LT+Xe1A1s29mfnNKGGqV0jjj1ZjF/Qfu2Zi99U7DcCz5TxAA/nFM
-         i/mw==
-X-Gm-Message-State: AB4q+uHda1HnnYRTZ8uIUZFf5WIEDhVSI+KljB1IIBUWvEcv8f4iYgBW
-	Ap5kFYCMJrazK3RAShkBzwqPn4VAza8JTMw3KjB6plWQMHikiB6hOiJpBKJ06v/J
-X-Gm-Gg: AZFdTZdISxZqvAFtGG/04wI7Tq5E4jJlDWGwJrnc+xuzO+3jP/m9WlS7KaDFh555/Il
-	3ouEVNBbd2sCDK+YaqpNXVxvdGTYmIyWKKRa/QAl5GC45wNwd6AXOsRQfVD98ot38iSThZC+hJk
-	yPG2qCgxnV9EeXOTQUn5YJC47rSveqoz93I77QXCfcHPcTUDaFjrjpZCxXLmw+eDEkyZ4IYmOxr
-	I0eFGYX6W9vahvmvlo3TVokCZnq/RtKqmsNc1WI34VA1lF6jsLccejSax4tCwqaMTGL7XSMn6Fx
-	+O9Lq1qW+AfYPTH6tprCWM6L5k4NJL706X2+S2cCVVfYv/q0Lc4lW7X+oeS99Pk6UPlR7wB+asn
-	y951G9BiJJcnheZ/2bIF2jL9gz5G1PToWs674I7Knm70xA7mSrWLtx9NWQWsC4fX4nxedPFbIMb
-	mSLtPnX2JpzmyRzlLTQF1o4qirLvs3RBTtPjzEXvJD48VmxoiHmszzxL7BXL44BJ6eK+8CvxTq/
-	BiP/xREdPy5/JVRo3AN6Dw6/MBCKaQyB3gJHKlWX3i6C0pKFA01s2YZGIpxbLhh0nESV5rfLPzz
-	oUTCDF/ciaxMeMNeoKbgBdbBiBEqNKUhNOZeq4+GH/MD4p4IkA5d2Z5TFE/NRn5Tmn1m5Kpk2k/
-	sVPZaBIO82u0Jaw+zSR1G5WiCOYUiBZTgfXl+LbiX5o5hTVhRasBca8q30cpVC5s0vwRmKB0+GG
-	noeqU89ZsfDp6Cct6/QCWOA+nJmBsqaDpWQOirJbEQkwxSi310k7kKE6RG9UMzqKncVL7nmA==
-X-Received: by 2002:ac8:5985:0:b0:560:22c8:a165 with SMTP id d75a77b69052e-56048cb0b58mr8902131cf.17.1797438215229;
+        bh=Ab6Kkqf827BEmgWAa4NQP0nPsjobCNKnrehyjX86DPU=;
+        b=DRwdkHYhw6vHOk4swCQTS9WvrQLTxzjPGGGhnmE+faNHpCVZ2J7kKZj7Wvh6i2QTmG
+         vt7HhKNkVOwE9aztFLReHapfz4HAeY+wvX0KLoBR6LYt+0Odlv9YDsZ9TyTpVjB/Se3X
+         S5I24LN3YxMVCuiuUiotaULgsgsWkFEv+K/tZ4tm5nmMRFE8UnjZKh9U60P86ICYJOtg
+         2cuPOoBRVfNqoq351ctsDuq7gaMxlrBGN2XHf/nSGNLXivARDArdh/nEXgT+rA3mNU05
+         8fklpAXdHIpaNTMkSJ2CRWmdxGzf99sxj3AsFAu3UHA30Wv9P8HT2T0F1uDkFIvC3pFW
+         Y3/Q==
+X-Gm-Message-State: AB4q+uEBnPQTSn8CtILx8ls9qt9MSBTQ4pNph3zuMlrqMqsq94cXXpOt
+	8+5YSNH08vueZ4MWVnpBCJg+mjRZZDftzfOKzdlYy/oOvT8YnSKZkTQYQxu0Oqca
+X-Gm-Gg: AZFdTZf4acjprzAU0GjvOl/AmULfUMX7zwMT4r8KNkIdBs8+NBpYVEDyj36SxujRg+b
+	39f9bG4IKXmO5Nwi0zZPWVlYePfE49Eyn8shBOFoOJu+rsmPuC7T2GgNP7f+SuCFcqYd0fSPhxR
+	yeIQKWnrYOurvx9HD9u9E+p85Dw6viDHJrzBonFk4ERlUGh88d0ewaDCfwm6phRoBG8kdSpD6cZ
+	WHUQHkLjU58NKupASDihP86tgMTdKjcCWoIR/iy6iZRAvEN259+Q7wfCeTZKFODVZor6t2ImdMD
+	uMJJoIAvFGovRYFj8ABg7Orr/KQcDa33vEccLlnQ3NV3EB0gKIza6RaAOj6/GNtqfr7+2ufjTx3
+	VZAbjwdmGdnPgJQuwRz8ztLrBq042gux9KAQ2nBqt5QstrTPz34adJkpGJ51O4Fb2CxivCij/SF
+	y7jBc4KyAIew03cucyLwkrNooqxjhotRoXNJWbr3q4JaCiqH9Y1TKm0qBdfuJYFAskfT34MrpDg
+	zLSEtckri/1WF2lFAX9mrMKEcMg/yINpBVNt/PUtOA0Z6KS4jdCiy6FDphG62sDmwRnmXKwbWCB
+	x5cVs3Vq5eFwYHubRb9ErCLsbJl0Q2wqGV1BIcy9sltup2DXCDsJ0MywDGxfibBfzdegpM7bo3Y
+	Zrtcvqoxm1KH5IAS0uXbI0GoigCP+30MXJFMAcdTnxErBhCqBry11iCBoUr+dqenBonSHZh2uAJ
+	y6hURe2jR0X+0BLFOm6op3I5+9X9jTFIZSsk93cjOy8IIqhz3UqTHsS5KJ8p56hwnyjgVhWJqP6
+	zvl1WPTkAjeE9kbug==
+X-Received: by 2002:a05:622a:1f0a:b0:55f:5dc8:ba15 with SMTP id d75a77b69052e-5603dd93becmr54020321cf.12.1797438215864;
         Wed, 16 Dec 2026 08:23:35 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e086ad4sm22638641cf.8.2026.12.16.08.23.34
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e086ad4sm22638641cf.8.2026.12.16.08.23.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 08:23:34 -0800 (PST)
+        Wed, 16 Dec 2026 08:23:35 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +88,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH v4 5/9] policycoreutils: fixfiles: honor fixfiles_exclude_dirs with -M
-Date: Wed, 16 Dec 2026 11:23:12 -0500
-Message-ID: <20261216162317.923345-5-stephen.smalley.work@gmail.com>
+Subject: [PATCH v4 6/9] libsemanage: look up the installed module before writing the new one
+Date: Wed, 16 Dec 2026 11:23:13 -0500
+Message-ID: <20261216162317.923345-6-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216162317.923345-1-stephen.smalley.work@gmail.com>
 References: <20261216162317.923345-1-stephen.smalley.work@gmail.com>
@@ -104,263 +105,872 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-fixfiles -M relabels each file system through a bind mount below
-/run/fixfiles.XXXXXXXXXX, but fix_labels_on_mountpoint() hands the
-excluded directories to setfiles unchanged. setfiles compares -e with the
-paths it walks, and -r only strips the alternate root for the
-file_contexts lookup, so "-e /srv/data/payroll" never matches
-/run/fixfiles.XXXXXXXXXX/srv/data/payroll. A directory listed in
-fixfiles_exclude_dirs is therefore reset to its file_contexts default
-by "fixfiles -M relabel", right after fixfiles printed "skipping the
-directory" for it. Only excluded mount points, and mounts below an
-excluded directory, were left alone, because filesystems_to_relabel()
-drops them from the list (since commit 0231ba75e83c).
+semanage_direct_set_module_info() gives a module that is installed
+without an explicit enabled status the status of the module of that
+name that is already installed, and enables it when there is none.
+The lookup for the installed module ran after the directory and the
+lang_ext file of the new module had been written, so it always found
+the module being installed and took its status from
+modules/disabled/<name>, whether or not a module of that name existed
+before.
 
-Pass the excluded directories to setfiles as they appear below the
-temporary root. Directories that are not on the file system being
-relabeled do not exist there and are left out, so that setfiles does
-not complain that it cannot stat them. An excluded "/" is left out as
-well: without -M it only keeps setfiles off the root mount, which
-filesystems_to_relabel() already omits, whereas below the temporary
-root it would exclude every file system.
+With ro-store-root that file can outlive its module: a module of a
+read-only store is disabled in the writable store and a later vendor
+update drops the module, without semanage_direct_remove_key() ever
+being called for it. semodule -i of a module of that name then
+succeeds without a message and leaves the new module disabled, so its
+rules and file contexts are missing from the policy. The "will be
+disabled after install" warning of semanage_direct_install_info() is
+not printed because its lookup runs before anything is written and
+correctly finds no module. ro-store-root, and with it this case, is
+new in 3.12-rc1 (commit a5190d4eab56).
 
-Hand the names to the helper, which runs in a shell of its own, as
-separate arguments and build the -e options as an array, so that names
-with blanks or globbing characters stay as they are.
+Do the lookup before the module is written. With no module of that
+name installed the new module is enabled and
+semanage_module_set_enabled() removes the stale disabled file. A
+module that replaces or overrides a disabled one is left disabled as
+before.
 
-Add a regression test that runs fix_labels_on_mountpoint() the way
-restore() does, on a scratch directory and with the setfiles of the build,
-and checks what setfiles -n reports. It needs root and a private mount
-namespace and is skipped otherwise; it passes under "unshare -rm" and
-fails without this fix. A setfiles that cannot be run fails it, too.
-Extend test_fixfiles_exclude.sh to check, without root, what restore()
-passes on with -M.
+Look only for a module directory of that name, at any priority and in
+any store, instead of calling semanage_module_get_module_info(). That
+fails if the lang_ext file of the module is missing or empty, but a
+module is installed nevertheless, and installing it again is the way to
+repair it: it must not be enabled by that. Use the same check for the
+warning, which was missing in this case as well.
 
-Fixes: ba2d6c10635a ("fixfiles: correctly restore context of mountpoints")
-Reference: ANT-2026-X936GZSD
+With ro-store-root a writable module directory that has only a CIL file
+can also be the cache compiled from an HLL module of a read-only store
+that is gone since. It looks the same as a CIL module that has lost its
+lang_ext, so if there is a disabled file for it, a new module of that
+name is left disabled in this case too, but now with the warning. It can
+be enabled with "semodule -e".
+
+If the only disabled file for the name is in a read-only store, the
+installation now fails with the existing "is disabled by the read-only
+store" error instead of silently installing a module that cannot be
+enabled.
+
+Fail as well if a disabled file cannot be checked in one of the stores
+and none is found in the others. semanage_module_find_path() skips a
+store where access() fails for any reason and returns the path in the
+writable store, so a disabled file in a read-only store that may not be
+searched was taken for one that does not exist, and the module was
+reported as enabled. Add semanage_module_find_disabled(), which tells the
+two apart, and use it for the status of the installed module and in
+semanage_module_set_enabled().
+
+Add a standalone regression test that installs a module over a stale
+disabled file, over disabled modules in the read-only and in the writable
+store, and over modules with a missing or an empty lang_ext, and with a
+disabled file that cannot be accessed. It fails without this fix.
+
+Fixes: d4048fa52268 ("libsemanage: get/set module info and enabled status")
+Reference: ANT-2026-4PE9KW46
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- policycoreutils/Makefile                      |  5 +-
- policycoreutils/scripts/fixfiles              | 23 ++++-
- .../tests/test_fixfiles_bind_mount_exclude.sh | 88 +++++++++++++++++++
- .../tests/test_fixfiles_exclude.sh            | 23 ++++-
- 4 files changed, 132 insertions(+), 7 deletions(-)
- create mode 100755 policycoreutils/tests/test_fixfiles_bind_mount_exclude.sh
+ libsemanage/src/direct_api.c                  | 351 +++++++++++-------
+ libsemanage/src/modules.c                     |  38 ++
+ libsemanage/src/modules.h                     |  11 +
+ libsemanage/tests/.gitignore                  |   1 +
+ libsemanage/tests/Makefile                    |   7 +-
+ .../regression/test_install_stale_disabled.c  | 278 ++++++++++++++
+ 6 files changed, 545 insertions(+), 141 deletions(-)
+ create mode 100644 libsemanage/tests/regression/test_install_stale_disabled.c
 
-diff --git a/policycoreutils/Makefile b/policycoreutils/Makefile
-index 132c1d3051c8..5d8a83ac6c30 100644
---- a/policycoreutils/Makefile
-+++ b/policycoreutils/Makefile
-@@ -11,8 +11,11 @@ all install relabel clean:
- 		(cd $$subdir && $(MAKE) $@) || exit 1; \
- 	done
- 
-+TEST_LD_LIBRARY_PATH = $(CURDIR)/../libselinux/src:$(CURDIR)/../libsepol/src$${LD_LIBRARY_PATH:+:$$LD_LIBRARY_PATH}
-+
- test:
- 	bash ./tests/test_fixfiles_exclude.sh
- 	(cd setfiles && $(MAKE) setfiles)
--	LD_LIBRARY_PATH="$(CURDIR)/../libselinux/src:$(CURDIR)/../libsepol/src$${LD_LIBRARY_PATH:+:$$LD_LIBRARY_PATH}" sh ./tests/test_setfiles_alt_root.sh
-+	LD_LIBRARY_PATH="$(TEST_LD_LIBRARY_PATH)" sh ./tests/test_setfiles_alt_root.sh
-+	LD_LIBRARY_PATH="$(TEST_LD_LIBRARY_PATH)" bash ./tests/test_fixfiles_bind_mount_exclude.sh
- 	sh ./tests/test_fixfiles_onboot.sh
-diff --git a/policycoreutils/scripts/fixfiles b/policycoreutils/scripts/fixfiles
-index 1bc89e65dea5..d0db20bee5a9 100755
---- a/policycoreutils/scripts/fixfiles
-+++ b/policycoreutils/scripts/fixfiles
-@@ -307,12 +307,27 @@ umount_TMP_MOUNT() {
- 	exit 130
+diff --git a/libsemanage/src/direct_api.c b/libsemanage/src/direct_api.c
+index 90e384e0e18c..818b75e72927 100644
+--- a/libsemanage/src/direct_api.c
++++ b/libsemanage/src/direct_api.c
+@@ -2395,11 +2395,13 @@ static int semanage_direct_set_enabled(semanage_handle_t *sh,
+ 		 * A read-only store may still carry a disabled marker for
+ 		 * this module; the writable store cannot override it.
+ 		 */
+-		if (semanage_ro_root_count() > 0 &&
+-		    semanage_module_find_path(sh, modinfo,
+-					      SEMANAGE_MODULE_PATH_DISABLED, fn,
+-					      sizeof(fn)) == 0 &&
+-		    access(fn, F_OK) == 0) {
++		ret = semanage_module_find_disabled(sh, modinfo, fn,
++						    sizeof(fn));
++		if (ret < 0) {
++			status = -1;
++			goto cleanup;
++		}
++		if (ret > 0) {
+ 			errno = 0;
+ 			ERR(sh,
+ 			    "Module %s is disabled by the read-only store at %s and cannot be enabled here.",
+@@ -2634,140 +2636,6 @@ cleanup:
+ 	return status;
  }
  
--# The arguments are passed on to setfiles.
-+#
-+# Usage: fix_labels_on_mountpoint [excluded directory...] -- [setfiles option...]
-+#
- fix_labels_on_mountpoint() {
-+	local -a excludes=()
- 	test -z ${TMP_MOUNT+x} && echo "Unable to find temporary directory!" && exit 1
- 	mkdir -p "${TMP_MOUNT}${m}" || exit 1
- 	mount --bind "${m}" "${TMP_MOUNT}${m}" || exit 1
--	${SETFILES} ${VERBOSE} ${FORCEFLAG} ${DIGESTFLAG} ${THREADS} "$@" -q ${FC} -r "${TMP_MOUNT}" "${TMP_MOUNT}${m}"
-+	# setfiles compares -e with the paths it walks, which are below
-+	# ${TMP_MOUNT} here, so exclude the directories as seen through the
-+	# bind mount.  Those on other file systems do not exist there, and an
-+	# excluded / only covers the root mount, which filesystems_to_relabel
-+	# has already dropped.
-+	while [ "$1" != -- ]; do
-+		if [ "$1" != / ] && [ -d "${TMP_MOUNT}$1" ]; then
-+			excludes+=(-e "${TMP_MOUNT}$1")
-+		fi
-+		shift
-+	done
-+	shift
-+	${SETFILES} ${VERBOSE} "${excludes[@]}" ${FORCEFLAG} ${DIGESTFLAG} ${THREADS} "$@" -q ${FC} -r "${TMP_MOUNT}" "${TMP_MOUNT}${m}"
- 	umount "${TMP_MOUNT}${m}" || exit 1
- 	rm -rf "${TMP_MOUNT}" || echo "Error cleaning up."
+-static int
+-semanage_direct_set_module_info(semanage_handle_t *sh,
+-				const semanage_module_info_t *modinfo)
+-{
+-	int status = 0;
+-	int ret = 0;
+-
+-	char fn[PATH_MAX];
+-	const char *path = NULL;
+-	int enabled = 0;
+-	semanage_module_info_t *modinfo_tmp = NULL;
+-
+-	semanage_module_key_t modkey;
+-	ret = semanage_module_key_init(sh, &modkey);
+-	if (ret != 0) {
+-		status = -1;
+-		goto cleanup;
+-	}
+-
+-	/* check transaction */
+-	if (!sh->is_in_transaction) {
+-		if (semanage_begin_transaction(sh) < 0) {
+-			status = -1;
+-			goto cleanup;
+-		}
+-	}
+-
+-	/* validate module */
+-	ret = semanage_module_info_validate(modinfo);
+-	if (ret != 0) {
+-		status = -1;
+-		goto cleanup;
+-	}
+-
+-	sh->modules_modified = 1;
+-
+-	/* check for modules path, create if missing */
+-	path = semanage_path(SEMANAGE_TMP, SEMANAGE_MODULES);
+-
+-	ret = semanage_mkdir(sh, path);
+-	if (ret != 0) {
+-		status = -1;
+-		goto cleanup;
+-	}
+-
+-	/* write priority */
+-	ret = semanage_module_get_path(
+-		sh, modinfo, SEMANAGE_MODULE_PATH_PRIORITY, fn, sizeof(fn));
+-	if (ret != 0) {
+-		status = -1;
+-		goto cleanup;
+-	}
+-
+-	ret = semanage_mkdir(sh, fn);
+-	if (ret != 0) {
+-		status = -1;
+-		goto cleanup;
+-	}
+-
+-	/* write name */
+-	ret = semanage_module_get_path(sh, modinfo, SEMANAGE_MODULE_PATH_NAME,
+-				       fn, sizeof(fn));
+-	if (ret != 0) {
+-		status = -1;
+-		goto cleanup;
+-	}
+-
+-	ret = semanage_mkdir(sh, fn);
+-	if (ret != 0) {
+-		status = -1;
+-		goto cleanup;
+-	}
+-
+-	/* write ext */
+-	ret = semanage_direct_write_langext(sh, modinfo->lang_ext, modinfo);
+-	if (ret != 0) {
+-		status = -1;
+-		goto cleanup;
+-	}
+-
+-	/* write enabled/disabled status */
+-
+-	/* check for disabled path, create if missing */
+-	path = semanage_path(SEMANAGE_TMP, SEMANAGE_MODULES_DISABLED);
+-
+-	ret = semanage_mkdir(sh, path);
+-	if (ret != 0) {
+-		status = -1;
+-		goto cleanup;
+-	}
+-
+-	ret = semanage_module_get_path(
+-		sh, modinfo, SEMANAGE_MODULE_PATH_DISABLED, fn, sizeof(fn));
+-	if (ret != 0) {
+-		status = -1;
+-		goto cleanup;
+-	}
+-
+-	ret = semanage_module_key_set_name(sh, &modkey, modinfo->name);
+-	if (ret != 0) {
+-		status = -1;
+-		goto cleanup;
+-	}
+-
+-	if (modinfo->enabled == -1) {
+-		/* default to enabled */
+-		enabled = 1;
+-
+-		/* check if a module is already installed */
+-		ret = semanage_module_get_module_info(sh, &modkey,
+-						      &modinfo_tmp);
+-		if (ret == 0) {
+-			/* set enabled status to current one */
+-			enabled = modinfo_tmp->enabled;
+-		}
+-	} else {
+-		enabled = modinfo->enabled;
+-	}
+-
+-	ret = semanage_module_set_enabled(sh, &modkey, enabled);
+-	if (ret != 0) {
+-		status = -1;
+-		goto cleanup;
+-	}
+-
+-cleanup:
+-	semanage_module_key_destroy(sh, &modkey);
+-
+-	semanage_module_info_destroy(sh, modinfo_tmp);
+-	free(modinfo_tmp);
+-
+-	return status;
+-}
+-
+ static int semanage_priorities_filename_select(const struct dirent *d)
+ {
+ 	if (d->d_name[0] == '.' || strcmp(d->d_name, "disabled") == 0)
+@@ -2881,6 +2749,201 @@ static int semanage_scan_modules_root(semanage_handle_t *sh,
+ 	return status;
  }
-@@ -373,10 +388,10 @@ case "$RESTORE_MODE" in
- 	            TMP_MOUNT="$(mktemp -p /run -d fixfiles.XXXXXXXXXX)"
- 	            export SETFILES VERBOSE FORCEFLAG DIGESTFLAG THREADS FC TMP_MOUNT m
- 	            if type unshare &> /dev/null; then
--	                unshare -m bash -c 'fix_labels_on_mountpoint "$@"' bash "${EXCLUDE_ARGS[@]}" "$@" || exit $?
-+	                unshare -m bash -c 'fix_labels_on_mountpoint "$@"' bash "${EXCLUDE_PATHS[@]}" -- "$@" || exit $?
- 	            else
- 	                trap umount_TMP_MOUNT EXIT
--	                fix_labels_on_mountpoint "${EXCLUDE_ARGS[@]}" "$@"
-+	                fix_labels_on_mountpoint "${EXCLUDE_PATHS[@]}" -- "$@"
- 	                trap EXIT
- 	            fi
- 	        done;
-diff --git a/policycoreutils/tests/test_fixfiles_bind_mount_exclude.sh b/policycoreutils/tests/test_fixfiles_bind_mount_exclude.sh
-new file mode 100755
-index 000000000000..a1bdb81a19e9
---- /dev/null
-+++ b/policycoreutils/tests/test_fixfiles_bind_mount_exclude.sh
-@@ -0,0 +1,88 @@
-+#!/bin/bash
-+#
-+# fixfiles -M relabels every file system through a bind mount below a
-+# temporary directory.  Check that a directory from fixfiles_exclude_dirs
-+# is skipped there as it is without -M, and that its siblings are not.
-+#
-+# fixfiles has the locations of its configuration and of setfiles built in
-+# and relabels all mounted file systems, so this runs only its
-+# fix_labels_on_mountpoint(), the way restore() does, on a scratch tree and
-+# with the setfiles of this build.  setfiles is given -n and changes no
-+# label.  The bind mount needs root; the test is skipped otherwise.
-+#
+ 
++/*
++ * Get the enabled status that a module of this name has before it is
++ * installed again: 0 or 1, or -1 if there is none. Returns 0 on success, -1 on
++ * error.
++ *
++ * Only look at the names in the stores. The metadata of the module can be
++ * missing or damaged, and installing the module is the way to repair it.
++ */
++static int semanage_installed_status(semanage_handle_t *sh, const char *name,
++				     int *enabled)
++{
++	struct raw_module *raw = NULL;
++	int raw_len = 0, found = 0, status = -1;
++	unsigned int r;
++	int disabled;
++	char fn[PATH_MAX];
++	semanage_module_info_t modinfo;
 +
-+set -u
++	*enabled = -1;
 +
-+BASEDIR=$(dirname -- "$0")
-+FIXFILES=${FIXFILES:-${BASEDIR}/../scripts/fixfiles}
-+SETFILES=${SETFILES:-${BASEDIR}/../setfiles/setfiles}
++	if (semanage_module_info_init(sh, &modinfo) != 0)
++		return -1;
 +
-+if [ "$(id -u)" != 0 ] || ! unshare -m true 2>/dev/null; then
-+	echo "SKIP: fixfiles -M needs root and a private mount namespace"
-+	exit 0
-+fi
++	if (semanage_scan_modules_root(sh,
++				       semanage_path(sh->is_in_transaction ?
++							     SEMANAGE_TMP :
++							     SEMANAGE_ACTIVE,
++						     SEMANAGE_MODULES),
++				       &raw, &raw_len) != 0)
++		goto cleanup;
 +
-+tmp=$(mktemp -d "${TMPDIR:-/tmp}/fixfiles-bind-mount-exclude.XXXXXX") || exit 1
-+trap 'rm -rf "$tmp"' EXIT
++	for (r = 0; r < semanage_ro_root_count(); r++) {
++		if (semanage_scan_modules_root(
++			    sh, semanage_ro_active_path(r, SEMANAGE_MODULES),
++			    &raw, &raw_len) != 0)
++			goto cleanup;
++	}
 +
-+fail() {
-+	echo "FAIL: $*" >&2
-+	exit 1
++	for (int i = 0; i < raw_len && !found; i++)
++		found = !strcmp(raw[i].name, name);
++
++	if (found) {
++		if (semanage_module_info_set_name(sh, &modinfo, name) != 0)
++			goto cleanup;
++		disabled = semanage_module_find_disabled(sh, &modinfo, fn,
++							 sizeof(fn));
++		if (disabled < 0)
++			goto cleanup;
++		*enabled = !disabled;
++	}
++
++	status = 0;
++
++cleanup:
++	for (int i = 0; i < raw_len; i++)
++		free(raw[i].name);
++	free(raw);
++	semanage_module_info_destroy(sh, &modinfo);
++	return status;
 +}
 +
-+# One file system to relabel, with one excluded directory in it and one
-+# excluded directory outside of it.
-+mkdir -p "$tmp/fs/excluded/sub" "$tmp/fs/included" "$tmp/elsewhere" "$tmp/root"
-+# Names that a shell would split, or replace by the name of a sibling.
-+mkdir -p "$tmp/fs/private[1]/keep" "$tmp/fs/private1/peer" \
-+	"$tmp/fs/with space/keep" "$tmp/fs/with/peer"
++static int
++semanage_direct_set_module_info(semanage_handle_t *sh,
++				const semanage_module_info_t *modinfo)
++{
++	int status = 0;
++	int ret = 0;
 +
-+# With SELinux enabled setfiles validates the context against the policy:
-+# take one that is in use.  It only has to differ from the scratch tree's.
-+context=$(ls -dZ /etc 2>/dev/null | awk '{print $1}')
-+case "$context" in
-+*:*:*) ;;
-+*) context=system_u:object_r:etc_t:s0 ;;
-+esac
-+printf '/.*\t%s\n' "$context" > "$tmp/file_contexts"
++	char fn[PATH_MAX];
++	const char *path = NULL;
++	int enabled = 0;
 +
-+# A file system without labels gives setfiles nothing to report.
-+. "$BASEDIR/setfiles_probe.sh"
-+probe_setfiles "$context" "$tmp/fs/included" \
-+	"$SETFILES" -n -F -v "$tmp/file_contexts" "$tmp/fs"
++	semanage_module_key_t modkey;
++	ret = semanage_module_key_init(sh, &modkey);
++	if (ret != 0) {
++		status = -1;
++		goto cleanup;
++	}
 +
-+eval "$(sed -n '/^fix_labels_on_mountpoint() {$/,/^}$/p' "$FIXFILES")"
-+type fix_labels_on_mountpoint > /dev/null 2>&1 ||
-+	fail "fix_labels_on_mountpoint not found in $FIXFILES"
-+export -f fix_labels_on_mountpoint
++	/* check transaction */
++	if (!sh->is_in_transaction) {
++		if (semanage_begin_transaction(sh) < 0) {
++			status = -1;
++			goto cleanup;
++		}
++	}
 +
-+# What restore() exports.
-+VERBOSE=-v
-+FORCEFLAG=-F
-+DIGESTFLAG=
-+THREADS=
-+FC="$tmp/file_contexts"
-+TMP_MOUNT="$tmp/root"
-+m="$tmp/fs"
-+export SETFILES VERBOSE FORCEFLAG DIGESTFLAG THREADS FC TMP_MOUNT m
++	/* validate module */
++	ret = semanage_module_info_validate(modinfo);
++	if (ret != 0) {
++		status = -1;
++		goto cleanup;
++	}
 +
-+out=$(unshare -m bash -c 'fix_labels_on_mountpoint "$@"' bash \
-+	/ "$tmp/elsewhere" "$tmp/fs/excluded" "$tmp/fs/private[1]" \
-+	"$tmp/fs/with space" -- -n 2>&1) ||
-+	fail "fix_labels_on_mountpoint failed: $out"
-+echo "$out"
++	sh->modules_modified = 1;
 +
-+echo "$out" | grep -F "Would relabel ${TMP_MOUNT}${m}/included " > /dev/null ||
-+	fail "the file system was not examined"
-+echo "$out" | grep -F "${m}/excluded" > /dev/null &&
-+	fail "the excluded directory was examined"
-+for name in private1/peer with/peer; do
-+	echo "$out" | grep -F "Would relabel ${TMP_MOUNT}${m}/$name " > /dev/null ||
-+		fail "$name, which is not excluded, was not examined"
-+done
-+echo "$out" | grep -F "/keep" > /dev/null &&
-+	fail "an excluded directory was examined: its name was not taken literally"
-+echo "$out" | grep -F "exclude path" > /dev/null &&
-+	fail "an exclude from another file system was passed to setfiles"
++	ret = semanage_module_key_set_name(sh, &modkey, modinfo->name);
++	if (ret != 0) {
++		status = -1;
++		goto cleanup;
++	}
 +
-+echo "PASS: fixfiles -M skips the excluded directories"
-diff --git a/policycoreutils/tests/test_fixfiles_exclude.sh b/policycoreutils/tests/test_fixfiles_exclude.sh
-index 47ea286b7eeb..4c6cf588237d 100755
---- a/policycoreutils/tests/test_fixfiles_exclude.sh
-+++ b/policycoreutils/tests/test_fixfiles_exclude.sh
-@@ -18,7 +18,7 @@ fail() {
- 	exit 1
++	enabled = modinfo->enabled;
++	if (enabled == -1) {
++		/*
++		 * Keep the status of a module that is already installed. Look
++		 * before the module is written below: afterwards there is
++		 * always one, and it would inherit a stale disabled file left
++		 * behind by a module that no longer exists in any store.
++		 */
++		ret = semanage_installed_status(sh, modinfo->name, &enabled);
++		if (ret != 0) {
++			status = -1;
++			goto cleanup;
++		}
++
++		/* default to enabled */
++		if (enabled == -1)
++			enabled = 1;
++	}
++
++	/* check for modules path, create if missing */
++	path = semanage_path(SEMANAGE_TMP, SEMANAGE_MODULES);
++
++	ret = semanage_mkdir(sh, path);
++	if (ret != 0) {
++		status = -1;
++		goto cleanup;
++	}
++
++	/* write priority */
++	ret = semanage_module_get_path(
++		sh, modinfo, SEMANAGE_MODULE_PATH_PRIORITY, fn, sizeof(fn));
++	if (ret != 0) {
++		status = -1;
++		goto cleanup;
++	}
++
++	ret = semanage_mkdir(sh, fn);
++	if (ret != 0) {
++		status = -1;
++		goto cleanup;
++	}
++
++	/* write name */
++	ret = semanage_module_get_path(sh, modinfo, SEMANAGE_MODULE_PATH_NAME,
++				       fn, sizeof(fn));
++	if (ret != 0) {
++		status = -1;
++		goto cleanup;
++	}
++
++	ret = semanage_mkdir(sh, fn);
++	if (ret != 0) {
++		status = -1;
++		goto cleanup;
++	}
++
++	/* write ext */
++	ret = semanage_direct_write_langext(sh, modinfo->lang_ext, modinfo);
++	if (ret != 0) {
++		status = -1;
++		goto cleanup;
++	}
++
++	/* write enabled/disabled status */
++
++	/* check for disabled path, create if missing */
++	path = semanage_path(SEMANAGE_TMP, SEMANAGE_MODULES_DISABLED);
++
++	ret = semanage_mkdir(sh, path);
++	if (ret != 0) {
++		status = -1;
++		goto cleanup;
++	}
++
++	ret = semanage_module_get_path(
++		sh, modinfo, SEMANAGE_MODULE_PATH_DISABLED, fn, sizeof(fn));
++	if (ret != 0) {
++		status = -1;
++		goto cleanup;
++	}
++
++	ret = semanage_module_set_enabled(sh, &modkey, enabled);
++	if (ret != 0) {
++		status = -1;
++		goto cleanup;
++	}
++
++cleanup:
++	semanage_module_key_destroy(sh, &modkey);
++
++	return status;
++}
++
+ static int semanage_direct_list_all(semanage_handle_t *sh,
+ 				    semanage_module_info_t **modinfos,
+ 				    int *modinfos_len)
+@@ -3041,6 +3104,7 @@ static int semanage_direct_install_info(semanage_handle_t *sh,
+ 	int status = 0;
+ 	int ret = 0;
+ 	int type;
++	int enabled;
+ 
+ 	char path[PATH_MAX];
+ 	mode_t mask = umask(0077);
+@@ -3085,8 +3149,15 @@ static int semanage_direct_install_info(semanage_handle_t *sh,
+ 			     modinfo->name, higher_info->priority,
+ 			     modinfo->priority);
+ 		}
++	}
+ 
+-		if (higher_info->enabled == 0 && modinfo->enabled == -1) {
++	if (modinfo->enabled == -1) {
++		ret = semanage_installed_status(sh, modinfo->name, &enabled);
++		if (ret != 0) {
++			status = -2;
++			goto cleanup;
++		}
++		if (enabled == 0) {
+ 			errno = 0;
+ 			WARN(sh,
+ 			     "%s module will be disabled after install as there is a disabled instance of this module present in the system.",
+diff --git a/libsemanage/src/modules.c b/libsemanage/src/modules.c
+index 8122a613f43e..78d26b657df1 100644
+--- a/libsemanage/src/modules.c
++++ b/libsemanage/src/modules.c
+@@ -608,6 +608,44 @@ int semanage_module_find_path(semanage_handle_t *sh,
+ 					  modinfo, type, path, len);
  }
  
--mkdir -p "$tmp/conf/targeted/contexts/files" "$tmp/bin" "$tmp/fs" \
-+mkdir -p "$tmp/conf/targeted/contexts/files" "$tmp/bin" "$tmp/run" "$tmp/fs" \
- 	"$tmp/fs/private[1]" "$tmp/fs/private1" "$tmp/fs/with space" \
- 	"$tmp/fs/my-e dir" "$tmp/fs/dots/sub" "$tmp/fs/slashes" \
- 	"$tmp/fs/peer " "$tmp/fs/peer"
-@@ -44,8 +44,9 @@ sed -e "s|^SELINUX_CONFDIRS=.*|SELINUX_CONFDIRS='$tmp/conf'|" \
- 	-e 's|^FILESYSTEMSRW=.*|FILESYSTEMSRW=$MOUNTS|' \
- 	-e 's|^FILESYSTEMSRO=.*|FILESYSTEMSRO=|' \
- 	-e 's|/usr/sbin/genhomedircon|/nonexistent|g' \
-+	-e "s|mktemp -p /run|mktemp -p '$tmp/run'|" \
- 	"$FIXFILES" > "$tmp/fixfiles"
--[ "$(grep -c -F "$tmp" "$tmp/fixfiles")" = 3 ] &&
-+[ "$(grep -c -F "$tmp" "$tmp/fixfiles")" = 4 ] &&
- 	grep -q -F 'FILESYSTEMSRW=$MOUNTS' "$tmp/fixfiles" &&
- 	! grep -q genhomedircon "$tmp/fixfiles" ||
- 	fail "cannot redirect $FIXFILES"
-@@ -101,6 +102,21 @@ for name in "private[1]" "with space" "my-e dir" dots/sub slashes "peer "; do
- 		fail "$name is not reported: $out"
- done
- 
-+# With -M setfiles walks a bind mount of the file system below a temporary
-+# directory.  The stand-in for mount copies the directories there.
-+printf '#!/bin/bash\n[ "$1" = -m ] && shift && exec "$@"\n' > "$tmp/bin/unshare"
-+printf '#!/bin/bash\ncp -r "$2/." "$3"\n' > "$tmp/bin/mount"
-+printf '#!/bin/bash\n' > "$tmp/bin/umount"
-+chmod +x "$tmp/bin/"*
-+# An excluded directory on another file system is not there.
-+mkdir "$tmp/other"
-+echo "$tmp/other" >> "$tmp/conf/fixfiles_exclude_dirs"
-+run -M check
-+args=$(sed "s|$tmp/run/fixfiles\.[^]/]*||g" <<< "$args")
-+[[ $args == "[-v]$excludes[-n][-q]["*"/file_contexts][-r][][$tmp/fs]" ]] ||
-+	fail "fixfiles -M check: expected $excludes, got $args"
-+count=$((count + 1))
++/*
++ * Unlike semanage_module_find_path(), tell a disabled file that does not exist
++ * from one that might: a module must not be enabled because the file that
++ * disables it cannot be accessed. @path is the file that was found, or the
++ * last one that could not be checked.
++ */
++int semanage_module_find_disabled(semanage_handle_t *sh,
++				  const semanage_module_info_t *modinfo,
++				  char *path, size_t len)
++{
++	unsigned int i, n = semanage_ro_root_count();
++	const char *root;
++	char fn[PATH_MAX];
++	struct stat sb;
++	int status = 0;
 +
- # Only the mounts that are excluded, or below an excluded directory, go.
- MOUNTS="$tmp/fs/private1 $tmp/fs/slashes $tmp/fs/dots $tmp/fs/dots/sub/mount"
- run check
-@@ -114,6 +130,9 @@ for name in / // /. /./; do
- 	run check
- 	[[ $args == *"[-e][/]"*"file_contexts][$tmp/fs]" ]] ||
- 		fail "wrong mounts are relabeled with $name excluded: $args"
-+	run -M check
-+	[[ $args != *"[-e]"* ]] ||
-+		fail "-M with $name excluded skips a file system: $args"
- done
++	for (i = 0; i <= n; i++) {
++		root = (i == 0) ?
++			       semanage_module_write_root(sh) :
++			       semanage_ro_active_path(i - 1, SEMANAGE_MODULES);
++		if (semanage_module_build_path(sh, root, modinfo,
++					       SEMANAGE_MODULE_PATH_DISABLED,
++					       fn, sizeof(fn)) != 0)
++			return -1;
++		if (stat(fn, &sb) == 0) {
++			snprintf(path, len, "%s", fn);
++			return 1;
++		}
++		if (errno != ENOENT) {
++			ERR(sh, "Unable to access %s.", fn);
++			snprintf(path, len, "%s", fn);
++			status = -1;
++		}
++	}
++
++	return status;
++}
++
+ int semanage_module_key_create(semanage_handle_t *sh,
+ 			       semanage_module_key_t **modkey)
+ {
+diff --git a/libsemanage/src/modules.h b/libsemanage/src/modules.h
+index 22e6803ef59e..19b0c0460133 100644
+--- a/libsemanage/src/modules.h
++++ b/libsemanage/src/modules.h
+@@ -110,6 +110,17 @@ int semanage_module_find_path(semanage_handle_t *sh,
+ 			      enum semanage_module_path_type type, char *path,
+ 			      size_t len);
  
- echo "PASS: fixfiles excludes directories literally in $count modes"
++/*
++ * Look for the disabled file of the module in the writable and in any
++ * ro-store-root modules root.
++ *
++ * Returns 1 if there is one, 0 if there is none in any root, and -1 if
++ * there is none, but a root could not be checked.
++ */
++int semanage_module_find_disabled(semanage_handle_t *sh,
++				  const semanage_module_info_t *modinfo,
++				  char *path, size_t len);
++
+ extern const size_t CHECKSUM_CONTENT_SIZE;
+ void semanage_hash_to_checksum_string(const uint8_t *hash, char *checksum);
+ 
+diff --git a/libsemanage/tests/.gitignore b/libsemanage/tests/.gitignore
+index 395e7236b746..0a94ac45d294 100644
+--- a/libsemanage/tests/.gitignore
++++ b/libsemanage/tests/.gitignore
+@@ -1,6 +1,7 @@
+ libsemanage-tests
+ *.policy
+ test-genhomedircon-parent
++test-install-stale-disabled
+ /test-config-empty
+ test-ro-store-policydb
+ /test-ro-store-self
+diff --git a/libsemanage/tests/Makefile b/libsemanage/tests/Makefile
+index 6ed8e4f445fc..d4bcc2a9d833 100644
+--- a/libsemanage/tests/Makefile
++++ b/libsemanage/tests/Makefile
+@@ -25,18 +25,20 @@ clean distclean:
+ 	rm -f test-genhomedircon-parent test-ro-store-policydb
+ 	rm -f test-ro-store-self
+ 	rm -f test-read-lock-release
++	rm -f test-install-stale-disabled
+ 	rm -f test-ro-store-clear
+ 	rm -f test-stale-linked
+ 	rm -f test-genhomedircon-user-home
+ 	rm -f test-genhomedircon-default-root
+ 
+-test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-release test-ro-store-clear test-genhomedircon-user-home test-genhomedircon-default-root
++test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-release test-install-stale-disabled test-ro-store-clear test-genhomedircon-user-home test-genhomedircon-default-root
+ 	./$(EXECUTABLE)
+ 	./test-config-empty
+ 	./test-genhomedircon-parent
+ 	./test-ro-store-policydb
+ 	./test-ro-store-self
+ 	./test-read-lock-release
++	./test-install-stale-disabled
+ 	./test-ro-store-clear
+ 	./test-stale-linked
+ 	./test-genhomedircon-user-home
+@@ -59,6 +61,9 @@ test-genhomedircon-parent: regression/test_genhomedircon_parent.c ../src/genhome
+ test-ro-store-policydb: regression/test_ro_store_policydb.c ../src/libsemanage.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+ 
++test-install-stale-disabled: regression/test_install_stale_disabled.c ../src/libsemanage.a
++	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
++
+ test-ro-store-clear: regression/test_ro_store_clear.c ../src/libsemanage.a
+ 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+ 
+diff --git a/libsemanage/tests/regression/test_install_stale_disabled.c b/libsemanage/tests/regression/test_install_stale_disabled.c
+new file mode 100644
+index 000000000000..6150c4b5b595
+--- /dev/null
++++ b/libsemanage/tests/regression/test_install_stale_disabled.c
+@@ -0,0 +1,278 @@
++/* SPDX-License-Identifier: CC0-1.0 */
++#ifndef _GNU_SOURCE
++#define _GNU_SOURCE
++#endif
++#undef NDEBUG
++#include <assert.h>
++#include <ftw.h>
++#include <limits.h>
++#include <stdarg.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/stat.h>
++#include <unistd.h>
++#include <semanage/semanage.h>
++
++#define STORE "/store/targeted/active/modules"
++#define RO_STORE "/vendor/targeted/active/modules"
++#define MODULE_NAME "payroll"
++
++static char root[] = "/tmp/semanage-stale-disabled-XXXXXX";
++static char cil[] = "(type payroll_t)\n";
++
++static int remove_entry(const char *path, const struct stat *sb, int flag,
++			struct FTW *ftw)
++{
++	(void)sb;
++	(void)flag;
++	(void)ftw;
++	return remove(path);
++}
++
++static void remove_tree(const char *relative)
++{
++	char path[PATH_MAX];
++	struct stat sb;
++
++	snprintf(path, sizeof(path), "%s%s", root, relative);
++	if (lstat(path, &sb) == 0)
++		assert(nftw(path, remove_entry, 16, FTW_DEPTH | FTW_PHYS) == 0);
++}
++
++/* Create @relative below the test root, with every missing parent. */
++static void write_file(const char *relative, const char *text)
++{
++	char path[PATH_MAX];
++	FILE *fp;
++	char *p;
++
++	snprintf(path, sizeof(path), "%s%s", root, relative);
++	for (p = path + strlen(root) + 1; (p = strchr(p, '/')); p++) {
++		*p = '\0';
++		assert(mkdir(path, 0700) == 0 || access(path, F_OK) == 0);
++		*p = '/';
++	}
++	fp = fopen(path, "w");
++	assert(fp);
++	assert(fputs(text, fp) >= 0);
++	assert(fclose(fp) == 0);
++}
++
++static int warned, inaccessible;
++
++#ifdef __GNUC__
++__attribute__((format(printf, 3, 4)))
++#endif
++static void check_message(void *arg, semanage_handle_t *sh, const char *fmt,
++			  ...)
++{
++	char msg[512];
++	va_list ap;
++
++	(void)arg;
++	va_start(ap, fmt);
++	vsnprintf(msg, sizeof(msg), fmt, ap);
++	va_end(ap);
++	if (semanage_msg_get_level(sh) == SEMANAGE_MSG_WARN &&
++	    strstr(msg, MODULE_NAME " module will be disabled after install"))
++		warned = 1;
++	if (semanage_msg_get_level(sh) == SEMANAGE_MSG_ERR &&
++	    strstr(msg, "Unable to access ") &&
++	    strstr(msg, "/disabled/" MODULE_NAME))
++		inaccessible = 1;
++}
++
++/* The transaction has the language file that the installation writes. */
++static void check_lang_ext(uint16_t priority)
++{
++	char path[PATH_MAX], text[8] = "";
++	FILE *fp;
++
++	snprintf(path, sizeof(path),
++		 "%s/store/targeted/tmp/modules/%u/" MODULE_NAME "/lang_ext",
++		 root, priority);
++	fp = fopen(path, "r");
++	assert(fp);
++	assert(fgets(text, sizeof(text), fp));
++	assert(!strcmp(text, "cil"));
++	assert(fclose(fp) == 0);
++}
++
++/* Begin a transaction on the stores as they are on disk. */
++static semanage_handle_t *begin(void)
++{
++	semanage_handle_t *sh = semanage_handle_create();
++
++	assert(sh);
++	semanage_msg_set_callback(sh, check_message, NULL);
++	warned = inaccessible = 0;
++	semanage_set_create_store(sh, 1);
++	semanage_set_reload(sh, 0);
++	semanage_set_store_root(sh, "/store");
++	semanage_select_store(sh, "targeted", SEMANAGE_CON_DIRECT);
++	assert(semanage_connect(sh) >= 0);
++	assert(semanage_begin_transaction(sh) >= 0);
++	return sh;
++}
++
++/*
++ * Install MODULE_NAME with the default enabled status at @priority on
++ * top of the stores as they are on disk and return the status it ends
++ * up with in the transaction, which is then dropped.
++ */
++static int install_default(uint16_t priority)
++{
++	semanage_module_key_t *modkey = NULL;
++	semanage_handle_t *sh = begin();
++	int enabled = -1;
++
++	assert(semanage_set_default_priority(sh, priority) == 0);
++	assert(semanage_module_install(sh, cil, strlen(cil), MODULE_NAME,
++				       "cil") == 0);
++
++	check_lang_ext(priority);
++
++	assert(semanage_module_key_create(sh, &modkey) == 0);
++	assert(semanage_module_key_set_name(sh, modkey, MODULE_NAME) == 0);
++	assert(semanage_module_get_enabled(sh, modkey, &enabled) == 0);
++	assert(semanage_module_key_destroy(sh, modkey) == 0);
++	free(modkey);
++
++	assert(semanage_disconnect(sh) >= 0);
++	semanage_handle_destroy(sh);
++
++	remove_tree("/store");
++	remove_tree("/vendor");
++	/* It is announced if the module ends up disabled. */
++	assert(warned == !enabled);
++	return enabled;
++}
++
++/*
++ * Whether a module is disabled is not known if its disabled file cannot be
++ * accessed: neither installing nor enabling it may succeed.
++ */
++static void check_inaccessible(void)
++{
++	semanage_module_key_t *modkey = NULL;
++	semanage_handle_t *sh = begin();
++
++	assert(semanage_set_default_priority(sh, 400) == 0);
++	assert(semanage_module_install(sh, cil, strlen(cil), MODULE_NAME,
++				       "cil") < 0);
++	assert(inaccessible && !warned);
++	assert(semanage_disconnect(sh) >= 0);
++	semanage_handle_destroy(sh);
++
++	sh = begin();
++	assert(semanage_module_key_create(sh, &modkey) == 0);
++	assert(semanage_module_key_set_name(sh, modkey, MODULE_NAME) == 0);
++	assert(semanage_module_set_enabled(sh, modkey, 1) < 0);
++	assert(inaccessible);
++	assert(semanage_module_key_destroy(sh, modkey) == 0);
++	free(modkey);
++	assert(semanage_disconnect(sh) >= 0);
++	semanage_handle_destroy(sh);
++}
++
++int main(void)
++{
++	char path[PATH_MAX];
++
++	assert(mkdtemp(root));
++	write_file("/etc/selinux/semanage.conf", "ro-store-root = /vendor\n");
++	assert(semanage_set_root(root) == 0);
++
++	/* No module of that name anywhere: installed enabled. */
++	assert(install_default(400) == 1);
++
++	/*
++	 * A read-only store module was disabled and the read-only store
++	 * has since dropped it. Only the disabled file is left in the
++	 * writable store, and it must not disable a newly installed module.
++	 */
++	write_file(STORE "/disabled/" MODULE_NAME, "");
++	assert(install_default(400) == 1);
++
++	/* A disabled read-only store module is overridden: stays disabled. */
++	write_file(RO_STORE "/100/" MODULE_NAME "/cil", cil);
++	write_file(RO_STORE "/100/" MODULE_NAME "/lang_ext", "cil");
++	write_file(STORE "/disabled/" MODULE_NAME, "");
++	assert(install_default(400) == 0);
++
++	/* Likewise if it is the read-only store that disables it. */
++	write_file(RO_STORE "/100/" MODULE_NAME "/cil", cil);
++	write_file(RO_STORE "/100/" MODULE_NAME "/lang_ext", "cil");
++	write_file(RO_STORE "/disabled/" MODULE_NAME, "");
++	assert(install_default(400) == 0);
++
++	/* The disabled file of the read-only store cannot be accessed. */
++	write_file(RO_STORE "/100/" MODULE_NAME "/cil", cil);
++	write_file(RO_STORE "/100/" MODULE_NAME "/lang_ext", "cil");
++	write_file(RO_STORE "/disabled/" MODULE_NAME, "");
++	snprintf(path, sizeof(path), "%s" RO_STORE "/disabled", root);
++	/* Permissions do not stop root. */
++	if (geteuid() != 0) {
++		assert(chmod(path, 0) == 0);
++		check_inaccessible();
++		assert(chmod(path, 0700) == 0);
++	}
++	remove_tree(RO_STORE "/disabled");
++	write_file(RO_STORE "/disabled", "");
++	check_inaccessible();
++
++	/* ... which does not matter if the writable store disables it. */
++	write_file(STORE "/disabled/" MODULE_NAME, "");
++	assert(install_default(400) == 0);
++
++	/* A disabled writable store module is replaced: stays disabled. */
++	write_file(STORE "/400/" MODULE_NAME "/cil", cil);
++	write_file(STORE "/400/" MODULE_NAME "/lang_ext", "cil");
++	write_file(STORE "/disabled/" MODULE_NAME, "");
++	assert(install_default(400) == 0);
++
++	/* ... also when it is installed at another priority. */
++	write_file(STORE "/400/" MODULE_NAME "/cil", cil);
++	write_file(STORE "/400/" MODULE_NAME "/lang_ext", "cil");
++	write_file(STORE "/disabled/" MODULE_NAME, "");
++	assert(install_default(100) == 0);
++
++	/*
++	 * The same if the language file of the disabled module is missing or
++	 * empty: the installation repairs it, but does not enable the module.
++	 * With a read-only store root, a directory with nothing but a CIL file
++	 * can also be the cache of a module that is gone from there. This
++	 * cannot be told apart, so the module stays disabled there as well.
++	 */
++	for (int layered = 0; layered < 2; layered++) {
++		write_file("/etc/selinux/semanage.conf",
++			   layered ? "ro-store-root = /vendor\n" :
++				     "module-store = direct\n");
++		for (int lang_ext = 0; lang_ext < 3; lang_ext++) {
++			write_file(STORE "/400/" MODULE_NAME "/cil", cil);
++			if (lang_ext)
++				write_file(STORE "/400/" MODULE_NAME
++						 "/lang_ext",
++					   lang_ext == 1 ? "" : "cil");
++			write_file(STORE "/disabled/" MODULE_NAME, "");
++			assert(install_default(400) == 0);
++
++			/* Without the disabled file it stays enabled. */
++			write_file(STORE "/400/" MODULE_NAME "/cil", cil);
++			if (lang_ext)
++				write_file(STORE "/400/" MODULE_NAME
++						 "/lang_ext",
++					   lang_ext == 1 ? "" : "cil");
++			assert(install_default(400) == 1);
++		}
++		/* Only the disabled file is left. */
++		write_file(STORE "/disabled/" MODULE_NAME, "");
++		assert(install_default(400) == 1);
++	}
++
++	remove_tree("");
++	printf("Stale disabled module files: %d cases passed.\n",
++	       geteuid() != 0 ? 23 : 22);
++	return 0;
++}
 -- 
 2.56.1
 
