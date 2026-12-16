@@ -1,98 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797452787;
-	b=xcH4eybmtZ6A5J54LxnNe1C+ltjSgMpjLqh4C3RMuv3bZ6vwszdgrJ3Fu+eizsYVJMIl
-	 A7FxPliuqS2d2rQTNkq82RGBjfMr3kCLagK5SCIld2JCjSuGGB9SuAAOd+evqKGZi16Gw
-	 ozOgRqDcqppOQ02QNBKLHEaokh+lDaJlZcaY3+cV8RWlsiINVCdK/1SX9DVRXuFQI6AmD
-	 Ew57TBE10Ul/gTkSWkH2uz+sEMM4u3YVJvpKhOaRXRpA6KCfmB/EXDpKj0C0SS1lukRD9
-	 2ACDBEamcZz0erWQNXnX6VuZL1yNgN8QJWvAo2vQJC5eSVIFUOjPqxVOW0M06TojWxA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452787;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797453513;
+	b=c4y4GtAvbXHmb9XnbYxDXweo/ZONg3MKJ8K5/nGTlPElAFfYL8BNNvFKz/HEUsFVmPo9
+	 grX5CfsOFhRLPz5FCCzEL8K5Gwov91iUYXJLCydkmMwNjxwQruvKekQ5ZmuzdL5I8A01j
+	 aCbVGDuOhcfhEaanujT9cKAjXd9AQnw16CiRVh89MNTKZLHtSb1NHgXqeVHfCGI6b2y6V
+	 nruSVKFiHlUGQOwFp44yYqZ5SsaN1hy9F8TwRw/xo3CrJytWIJoTPaO3tvNZ9QvxXEZ03
+	 +O8WmUaB5CrTi/h4460qCN5w7EUuXhV8/hXKMkqiaS7BUjKJRoWZZAVkSgc/GcpaOJA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797453513;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=njWbwWFstPSlbDard0e0cZLVV8161i3LtTIrZLv0q6Y=;
-	b=duKQXI6Df3HE81z9AoncplX6kkjkuzHxC5Dz5f24SE76TkYdyEUymiAR9okImMdoeQ8M
-	 1uDI9AHFYMvgnKgsARWHg5jj05ip6wxA90q1pU+vKQQISLxP/L8KXW66RGgl+8aTkcayh
-	 qEJcCQallHCSx1RH5qc+LGTmCw4wZGBj974QK9ly61muiybOTazpb0DDYeVYPg4PCHPnL
-	 bZF+SWD+Yife8+J+m1sy7s3wPRb6Qyn7lBx5Yg0bDQJFCeN/VzCsyO25SfOfK4iH4TXHg
-	 CzAbXKHmz/kLJ989lGdBXAbvOvSkBIITrtwuRMD1VRlnz0wtkQLRJDXXSiUhE/JeXrA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=mgbKx63/iev4PDeTfrs5/jM8d95K/5TwmeJMFIEcx8s=;
+	b=jO1oI+/4nry2dray73UA2OhwYc2mjKmka8N3VBEtRi4dK3oSZVbi3+el5sw6P0EyMzNK
+	 3ZzZdpV49JDE3jxVx3TREJjWRSU3yJa4APT8bCFcASWnbY4NaCuhXuMwb79QbGahO1liI
+	 Z2IgBSedR0AaYnwCtYKxhq//zqQdajEH3Wd62K/prQY36WLcouzK3doiLbeGp3CbUQKzA
+	 QGaatHXlsKw2fZlCxc+3nG2aW7PnzCjqw5m+K7A7hvkX1JGRXlodF8c6RaCUc+DPFGkyT
+	 VrcKOG2y4VpyFJEvugxKJ0xxDaK0LsN2CWyB2kyMlGGnbBKoueU0vcAos9DjLIqGN6Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BjLHMo12;
-	arc=none smtp.remote-ip=209.85.160.170
-Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PXcwLc8y;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
+Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2F2C606A6A8
-	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 20:26:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2F2C606A6A8
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BE8D606A6B3
+	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 20:38:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BE8D606A6B3
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BjLHMo12
-Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-55eafee7931so586501cf.3
-        for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 12:26:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PXcwLc8y
+Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b2d14968c9so26594597b3.0
+        for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 12:38:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797453510; cv=none;
+        d=google.com; s=arc-20260327;
+        b=GebaJ1MJu+Dsb8m3wupK2jtLxOqkUw7L8SrIjEL722TDm1UwghftR/rHpAtSYdGRoR
+         RLCDJbWjGtlGlixw8ddVs6pBg/k9aiG7WyFTy40VB7C8spO08T8gQnJJMrTXLRGUn91t
+         9Hvh3INifrZNIbF75oOgcK9FS6/Cr/YHKIToo0ZOgjhoyMWVYZGIsq6H6dq8zld87mIK
+         Sv6fk//j+mKETSkypeoGrYhgVQbblM6vzQW1NicqM9csBM89vYXNb2YCHHmC2VjAE76y
+         aS81CrzLRMB6nQZWIz7mro/6aJoRRqjxTuceW3xj5P4eZyDg0CwlHYgDxVycPs+je88J
+         yLLA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=mgbKx63/iev4PDeTfrs5/jM8d95K/5TwmeJMFIEcx8s=;
+        fh=rzYTdnd7E+ruLxAk8u4uP27kGRW5HT2Lzj29mxv1Evk=;
+        b=DV0ZvqAP87gvgLpJ2LGcOLHe5Tz9lugKTw+hxQaxY0ef85vl5lTQEFULhTMi51Qew+
+         emp1OUU8H17GkDI7Z87tP9Yl81pXso4d+UYVc984LX0e7CLZLVFM5qEFT0lr5sul7lHB
+         KVs5KpX2TeAZcDcM+FhxB9LKb2X4dC9XqfiXxDt1yrWuVVaNRht8FhCgdZUChUgv8guN
+         cPZGQql2slRpFnNZ/pnigA410/DcjIH6Qe7pzetR4Pc8aNemLWbi43F6oabdbIkpyKLX
+         QaiHo2RLFC8DvFrMPSosZAgclL/afVtByPGfr5uaR5D5UOt1T4YwVEg6ao2DOhIiaMYB
+         NHDA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797452777; x=1798057577; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=njWbwWFstPSlbDard0e0cZLVV8161i3LtTIrZLv0q6Y=;
-        b=BjLHMo12EaB525m+VX5xixpV2s8b9TcCawR61GdJC33SHrKSlqP4tMqCeHI2aT58/z
-         NyfkSXHqZlT2pfgNZ5olFS2yuF0f6PNj7uoYGOcahLlJOnkTocf7luboUdmqd+ETT6fd
-         Sef+tAiDkwsmtoEQ7+I7dboZO5i40JJVExG8PEq5/G4cVeNFX4NE5j+qxTU+d4js4Sz0
-         TNqzut6w5q2E+5lRzxoODyM5M6DoRd21yeoo65fOJW4sCBvQW9h2DbY0IOmpDYIFedzz
-         3mLXF2tgIaE2V9afJ+uB13ajidkP8ZlSx1cDcRealid1VMmM/kYQ745Wu0i4vo2yxd1L
-         Jtww==
+        d=gmail.com; s=20260707; t=1797453510; x=1798058310; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mgbKx63/iev4PDeTfrs5/jM8d95K/5TwmeJMFIEcx8s=;
+        b=PXcwLc8y3vxN/Kf6J7ddSD8Q0InkryRxLV/XgemFu1Pzzd7tylTa5Egaf005r7y1k9
+         PdOZzwp0Q5p3c9QqmzCvVpDlvJLzI0v/u//gg0ZK3uN7KAZHpJnhNXq3Jhi9Ayq0oa7d
+         XMzSR6QbvZcDNPZCEfdMTMkIpXHaAVUVX77p0rSQdb0aReVe/nV8yprjU3Rxptalcdwx
+         ZC6WVuMxwXKqc6TGVi6LfPbJ6Cl8whsciL7gsHuQZSALcHjpz1HPfu2DXy9bDNjn3FBl
+         XtFPTbKl1qVf8pSGW2yZEzWBiMkBnfTVtgSVnRK4Cnd4A/OVbyjNv3PmHDN9+S65vWHJ
+         iyyA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797452777; x=1798057577;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=njWbwWFstPSlbDard0e0cZLVV8161i3LtTIrZLv0q6Y=;
-        b=Voogapmv1dKV9BKcz+WL6WwBSDRz0jZfgX86EQ9udibCQkbS+UUoZvNbBxJOWfEjkk
-         Aeh7VrX0yVrzAx6Z07j/ObhFY3teRCqumkCMTW3d6Snu3QXk/aC/wW3rHltssEP4sZ6b
-         2RwCU3yhag3eREFoCs/c7EnOyQookxIINLjygmN2tN1khYKDCEmbMM/wKobBkTB9gaJM
-         j5z9yaWm2Ln6RKjLChQMsqSeOgFk0fWpND3xn4liKR22iHGkq6NpqdUNip4r2ziPqwgq
-         x3dkt6UNqT5xGvcRpcI3RhFnaoJ837xmboSEV+alrzqrU9MO7Z+IRq6xVtwzu26JM56A
-         z1+g==
-X-Gm-Message-State: AB4q+uH8Q+5/6ZROHZTLoFH6jfR39qaULLu6j79me7pypPA4iPCoSGxr
-	8YNo8QA8NjshQ1lJ6IMq62gHyNUT8qbvJsDGGtyVIGyVyasGmidwteTKhEbKFshy
-X-Gm-Gg: AZFdTZe0VE8KxI5SLWzs7W1hPe7S3gEt+14AJBO4vz4UwLFjG4KYjwn+aY4hr9XC09n
-	jyuqbjlgWgmV8sMk5devQcDR9OVDhskvqLTwc+cGSpf47jmHobxsDAtVNqzO6AzD+ar+x+DrF5x
-	wIN45BAUcvpF1ZhURMFrU1ZTvWhRjFzdA2ShBwYqOkrPIxvaLp44X7Xgcu370oHZWJsk99B6OYS
-	/HD5R9cFbsEIoVF07vFM4BAR81B5mJUjrCNaqo20F74REPPsOLM7x8MRZ5vL+qMS9Mw6YcQ0FEP
-	wmYOLXjqSB7QbQMsTNXEfCcN42Fja3LQsUSsX/htWvpMgwz4a6Dndfvr75OjCgtCtsY64pPiC86
-	1kfyeGwrqjeBTSck8yI0p/y0JfIN/RN/UvEuiU+t5ElWpO8PX5sKz0ExZVQCgIjwOH0MhFML0Ld
-	bKAVtRjG93JkHnbotab5Be5yPLY7pweyMsfpXRl+7waesPIexHu8msPDaaoq9QmyuGsUshL5IVe
-	cVX7GeXSa+AVqX8K+3Erb7nK494kjo6Esf7+iFk6FK/4vd+DIdP9Q2XVuPGKWDocqlPjfYQ4VNs
-	n1acaBnJWGFyXKqz0s9F0iLsCLCHr7YB+OR+k93fJaHr4aSKiyMGfARbNtHU21L7oSd6gS+fzWQ
-	p2762sKRdEDaZcCeTpc7KsL7CtzmI8hlM3lBdD2fbXjAItMbonHRFY6Dnl2zy/8P/VGbKuQaeub
-	MnFIRM8ExCBlXyz8WPUVuElaUNinhKG4SvbNkKBbB2zwYeXJBGuVTejFgXH+z1aYE0ntdt
-X-Received: by 2002:a05:622a:1651:b0:55d:846f:cae2 with SMTP id d75a77b69052e-5603fe01a34mr56553131cf.21.1797452776195;
-        Wed, 16 Dec 2026 12:26:16 -0800 (PST)
-Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e0b1e4dsm26717041cf.19.2026.12.16.12.26.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 12:26:15 -0800 (PST)
-From: Stephen Smalley <stephen.smalley.work@gmail.com>
-To: selinux@vger.kernel.org
-Cc: plautrba@redhat.com,
-	omosnacek@gmail.com,
-	jason@perfinion.com,
-	jwcart2@gmail.com,
-	cathy.hu@suse.com,
-	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH v5 06/11] libselinux: repeat a failed cache reset after a setenforce event
-Date: Wed, 16 Dec 2026 15:25:49 -0500
-Message-ID: <20261216202554.1160380-6-stephen.smalley.work@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216202554.1160380-1-stephen.smalley.work@gmail.com>
-References: <20261216202554.1160380-1-stephen.smalley.work@gmail.com>
+        d=1e100.net; s=20260707; t=1797453510; x=1798058310;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mgbKx63/iev4PDeTfrs5/jM8d95K/5TwmeJMFIEcx8s=;
+        b=K11Y2jOBpYDnVlksvpnF8Yz+H7B+nMhQFkKj5O/W8C5vodH2IoU9/Nym2Fo4BE6bJF
+         uS/eATSuYQ1hm8zA6BWt9WX7vy6m2ZGydVVSEwZE/2TRdygdVQyQ1LXvwLgEYK7bCOxF
+         shY22XTkN4Tt2hEpg8TeA+Y/bKFPF3VKwLkO+Qgf7FdopWKaTKuz8/FWh3YL4atqwRMZ
+         HmtEJ9K6ezb0MeEuWcIZZJMsZCw45HPjwYsyUqrKNey3WxaVLeqwv6EMUg6ny+3OYBv4
+         hZkwqVSK0ijarJLGCmJB9/CluWW7lQ37KF+mYJsl09CGIl6p31YOLdbDFcml1KXOks3o
+         WM4g==
+X-Forwarded-Encrypted: i=1; AL+hErEC6Bi2K8WUm/mXwW6MnH2SAMYMG9LMlVEHe1NnUvj01JfZMrTDUL47d8TIkmXse/76PxfeyXJM@vger.kernel.org
+X-Gm-Message-State: AB4q+uGShiaiPVAkAEqxcIkx/WZP4JBHoPzGIl+AcXZG+YjkqlSnVTiP
+	spP3aWTSVqK/ZWQgeDozcRqzxLkA0sRN+zt25Ze9M1ETWbQehIcW63NwSPMEKex3HrHVY6lQLTr
+	Vf803o8qLdGqphs5LvGk7LhaJULxAs+w=
+X-Gm-Gg: AZFdTZfBLjSvjj1Nw9b47hC+dw7Mn1jGfrZRiB5eTgN0g+ylzDXFNExoguiwprNyfSq
+	wLqnkrcym1Rngs2xo3HOFjurtgOFeY//1BFrjhwdcor7JR8yC3rIvyx0luUK760gMU9kmje2F0z
+	y74Mdw2upM/e59P5hDZ8cJ1xwF4QNtOXRn3vY7Sgbm2RBWTWWlmwafAVQPK9XyFkUC8/lLv2cFl
+	qo6qk+lz5Q8BjoX5tquatamIEwKExJI+y1tup0I4GfMGMdMva8X7ivuGug6S8IozSU7B8o17GBV
+	vPAj445mxo/mBItYjez68PJvwvOlmjAIzfNUtNp3S1cA2M18I5zzrbX7sTpm2p1tUGkbVZQfOIY
+	EjuHqCnXryb7YGClkHi/yTAIUiPCdFU/RO3KG3FQgK0xWIVg3EGsMvkoY2tC2G8f7Jk2O4Fc6x0
+	384YBXWMjjuSDF9jFEGhnuNz3JrsqSIq9+SMAvNM6FI2TCVMBKnY+2tftErssPvvDYqViDyUnKH
+	jI3sJ+P
+X-Received: by 2002:a05:690c:a206:10b0:8b7:a371:193a with SMTP id
+ 00721157ae682-8b7bedaeeb7mr9240927b3.1.1797453510669; Wed, 16 Dec 2026
+ 12:38:30 -0800 (PST)
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -102,141 +106,52 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261203120210.2-1-kim@sondrup.io>
+In-Reply-To: <20261203120210.2-1-kim@sondrup.io>
+From: Stephen Smalley <stephen.smalley.work@gmail.com>
+Date: Wed, 16 Dec 2026 15:38:20 -0500
+X-Gm-Features: Aa3M54qWItUFe-gbmag2K1V_wYuEXpKUEeK24bKbrBs2suF1kRM3VC29E5gV3yE
+Message-ID: <CAEjxPJ6hyWRTDdritUpRCNzq=_pxU3N861Sy2H3r4+CxOVy4rw@mail.gmail.com>
+Subject: Re: [PATCH] cachefiles: Use the cache's credentials for reads and writes
+To: Kim Sondrup <kim@sondrup.io>
+Cc: David Howells <dhowells@redhat.com>, Christian Brauner <brauner@kernel.org>, 
+	Paulo Alcantara <pc@manguebit.org>, Jeff Layton <jlayton@kernel.org>, Paul Moore <paul@paul-moore.com>, 
+	=?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>, 
+	netfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, selinux@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-When the system becomes enforcing, selinux_status_updated() calls
-avc_process_setenforce(), which sets avc_enforcing and resets the cache.
-If a callback for the reset fails, selinux_status_updated() returns -1,
-but the next call finds the mode up to date and returns 1 without another
-reset. An application that failed to drop what it derived from the old
-decisions is never told again. A policy load does not have this problem,
-since last_policyload is only updated after a successful reset.
+On Thu, Dec 3, 2026 at 7:02=E2=80=AFAM Kim Sondrup <kim@sondrup.io> wrote:
+>
+> When a confined task (such as a container or VM running under
+> container_t) reads from a network filesystem with fscache under SELinux
+> enforcing, every cache read fails and data is refetched from the server.
+> Furthermore, since commit e2d46f2ec332 ("netfs: Change the read result
+> collector to only use one work item"), in-task copy-to-cache writes
+> (such as through memory mappings) are denied as well. Each failure logs
+> an SELinux denial:
+>
+>   avc:  denied  { read } for  pid=3D... comm=3D...
+>     scontext=3Dsystem_u:system_r:container_t:s0:c355,c657
+>     tcontext=3Dsystem_u:object_r:cachefiles_var_t:s0 tclass=3Dfile
+>
+> Cachefiles opens backing cache files with the cache's credentials, and
+> Documentation/filesystems/caching/cachefiles.rst ("Security Model and
+> SELinux") specifies that it should switch to those credentials when
+> accessing the cache. However, cachefiles_read() and __cachefiles_write()
+> do not switch, so vfs_iocb_iter_read() and vfs_iocb_iter_write()
+> revalidate access against the calling task's SID via
+> security_file_permission(), which gets denied.
+>
+> Switch to the cache's credentials around the read and write operations,
+> matching cachefiles_prepare_write() and cachefiles_issue_write(). Primary
+> access checks remain enforced on the network filesystem inode, so the
+> task gains no unauthorized access. With this change, cache reads and
+> writes succeed under SELinux enforcing with zero denials.
+>
+> Fixes: 047487c947e8 ("cachefiles: Implement the I/O routines")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Kim Sondrup <kim@sondrup.io>
 
-Repeat the reset while one is pending and the AVC follows the mode of the
-system, and return -1 until it succeeds. A policy load at the same time
-resets the cache anyway, so do it only once then.
-
-Permission checks ignore the result of selinux_status_updated(), so they
-go on with the new mode as before, but each of them repeats the reset now.
-
-The netlink fallback for kernels without a status page is not changed: it
-ignores all errors of the callbacks.
-
-Fixes: 05bdc03130d7 ("libselinux: use kernel status page by default")
-Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
----
- libselinux/src/sestatus.c                    | 11 ++++
- libselinux/tests/test_check_access_unknown.c | 54 +++++++++++++++++++-
- 2 files changed, 63 insertions(+), 2 deletions(-)
-
-diff --git a/libselinux/src/sestatus.c b/libselinux/src/sestatus.c
-index 9302410a1ea6..33358f524a45 100644
---- a/libselinux/src/sestatus.c
-+++ b/libselinux/src/sestatus.c
-@@ -154,6 +154,17 @@ int selinux_status_updated(void)
- 			__pthread_mutex_unlock(&status_lock);
- 			return -1;
- 		}
-+	} else if (enforcing && !avc_setenforce && avc_reset_pending &&
-+		   last_policyload == policyload) {
-+		/*
-+		 * The mode is already set if a callback for the reset has
-+		 * failed: repeat the reset until it succeeds. A policy load
-+		 * does that by itself below.
-+		 */
-+		if (avc_ss_reset(0) < 0) {
-+			__pthread_mutex_unlock(&status_lock);
-+			return -1;
-+		}
- 	}
- 	if (last_policyload != policyload) {
- 		if (avc_process_policyload(policyload) < 0) {
-diff --git a/libselinux/tests/test_check_access_unknown.c b/libselinux/tests/test_check_access_unknown.c
-index a6e60acf84f9..857329c05080 100644
---- a/libselinux/tests/test_check_access_unknown.c
-+++ b/libselinux/tests/test_check_access_unknown.c
-@@ -27,6 +27,7 @@ int __wrap_security_compute_av_flags_raw(const char *scon, const char *tcon,
- 
- static char root[] = "/tmp/check-access-unknown-XXXXXX";
- static unsigned cases, decisions;
-+static uint32_t policyloads = 1;
- 
- int __wrap_is_selinux_enabled(void)
- {
-@@ -96,8 +97,8 @@ static void put(const char *name, const void *data, size_t len)
- static void set_mode(int enforcing)
- {
- 	static uint32_t sequence;
--	const uint32_t page[5] = { 1, sequence += 2, (uint32_t)enforcing, 1,
--				   1 };
-+	const uint32_t page[5] = { 1, sequence += 2, (uint32_t)enforcing,
-+				   policyloads, 1 };
- 
- 	put("enforce", enforcing ? "1" : "0", 1);
- 	put("status", page, sizeof(page));
-@@ -297,6 +298,54 @@ static void open_again_callback_fails(void)
- 	expect_open("1", 1, 0, 8);
- }
- 
-+static void expect_updated(int rc, unsigned total)
-+{
-+	errno = 0;
-+	assert(selinux_status_updated() == rc);
-+	assert(rc >= 0 || errno == callback_error);
-+	assert(callbacks == total);
-+}
-+
-+/* Likewise if the system has become enforcing. */
-+static void setenforce_callback_fails(void)
-+{
-+	set_mode(0);
-+	assert(avc_open(NULL, 0) == 0);
-+	add_reset_callback();
-+	expect_known(1, 1);
-+
-+	callback_error = EIO;
-+	set_mode(1);
-+	expect_updated(-1, 1);
-+	expect_updated(-1, 2);
-+	/* Checks go on with the new mode, and repeat the reset as well. */
-+	expect_known(0, 2);
-+	assert(callbacks > 2);
-+	callback_error = 0;
-+	callbacks = 0;
-+	expect_updated(1, 1);
-+	expect_updated(0, 1);
-+	expect_known(0, 3);
-+
-+	/* Permissive mode does not need the reset. */
-+	set_mode(0);
-+	expect_updated(1, 1);
-+	callback_error = EIO;
-+	set_mode(1);
-+	expect_updated(-1, 2);
-+	set_mode(0);
-+	expect_updated(1, 2);
-+
-+	/* With a policy load there is one reset for both. */
-+	set_mode(1);
-+	expect_updated(-1, 3);
-+	callback_error = 0;
-+	policyloads++;
-+	set_mode(1);
-+	expect_updated(1, 4);
-+	expect_updated(0, 4);
-+}
-+
- /* Without a status page the mode must not depend on notifications. */
- static void lost_notification(void)
- {
-@@ -367,6 +416,7 @@ int main(void)
- 	run(open_again);
- 	run(open_again_cached);
- 	run(open_again_callback_fails);
-+	run(setenforce_callback_fails);
- 	run(lost_notification);
- 	run(passwd_access);
- 
--- 
-2.56.1
-
+Acked-by: Stephen Smalley <stephen.smalley.work@gmail.com>
