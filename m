@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797437736;
-	b=mI6pxNO/tqNdyVxY+/GCtcmfkzduAG00tkbGayUedt1KARseObko4A4NBA9+aJROsSnF
-	 7NdKZNde1XDHDjthJA5G5I2Xuy+fiFNrj1NNYaeVD5frqpaT+snNgvcCtGyRl3KCP6MZ3
-	 Mr/u6qNcox5eikb4UZ8FjwewyHVPI5osxQmtVL19NzU4rw6TNCUBy+ozp9IQu6+tc8S+s
-	 uNRQWqweY1zQd+etn8FP6hJVmdRTWROOWGQAZqyFpQrbKpEqSuhqaLb21o84KLiKI5oNT
-	 hjj3Nl+uLnex0o98epi8FAaGNOzth3YGg6+Bv8VoYC6ESrYYeiRb1BfvyQdh2RPIXyA==
+	b=XBgwvllc89goNrGLNqjbkhGEZ5yo/y9pZ2Y1MxTlDdWEuKv0HojsjTqZwCQX0Evb5mNj
+	 RejyX0boHp1YE9bTnI0ZgbT+ON0sH0V79OrKS71QCLiQH6FezVPVOIVlOgsQlOoCW9pFS
+	 joEJlkOQy7fr2Qq3VeMYlTeFZzAzceh+1ep/xkD0RoU6iPcns2sAvJBBfZbKDRHuuhb93
+	 xtyWmt9uLx5XSoLzyrOM7ymnW0FUAxl60Y8Yyoea/2WgsXB+F/6WfkBf7YrdMrpzciVvV
+	 uVklP2MKuFsWGkZ7bSXL3SrLNlh6CIENxL/ytEU2HUGo/4rNv4tokRoQFbN7J6U28qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797437736;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=tQyoiK0Y8XQeWAoTOyVXJbzK3NmoSXK6tkSH7L203Dw=;
-	b=aqchKlBAmuTdki4A4X+q6TNvMJkJSFpDfT8jQgqvpyfWBADFHqlDlS+m8aXFYjwpBusD
-	 xfizaIn+HIcDro60drBp+A7FyiZlusBvxM4fAa6JBCgKg4qysp2LH3I/brFx94mDYdT7V
-	 SH+a1AlY36V5VOALoHueV7Z9jVfPCx1G8Y35tGV8eKyXSFI4D7kTA6FCSqAwoCrwNMB75
-	 Ue8iGTHk42H0biiY3NQ+aGXVpFRirLSJfc6kFcrSjtwHcmNJBUbC6tQg3pk/LE3s2xgVj
-	 AL5q89rlGDJkF9XwzNyPenb3D/I+zndxWYimHeoN1Fn2qJkaZFmgad6nu8XFufG8pLw==
+	bh=nBdsc+uXPivW82Iet+7zaXy/VxqpdxPa1ptLS+sFzZU=;
+	b=RU/F+dwKd8EwqAv7mOyP+BEkHkDYUmJ76T7ohN3DKHAa84aJVzB9gV3GBrrejDKFrB4F
+	 FGnOPcG3t8tl27Gz1cM303cJCcKODoe//ARTHELec1/+ljL81igcg1JXiqvuJcrNnc3s2
+	 Tc08MXyLXHK3UT+Sve2iCQIriBrTCyRjXOm9du4SOnUyngATSnsOYk4cbcYPpZAm4tAF6
+	 JmGJAqkTJXy9DtxhpOzAvBcjKLxV0fmRQGc/79D5RS0ZT6d3MuI11W/r8bdN+HG6By93G
+	 TMTv4IC9hi/JOXzbN0QwBghCi2/REdVeZusHCS7UDWEe4VutN2Zsu5KPZ0p/OuCja0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J3Jhkk+6;
-	arc=none smtp.remote-ip=209.85.219.50
-Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="tCq/4/KW";
+	arc=none smtp.remote-ip=209.85.160.181
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA7CA606A327
-	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 16:15:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA7CA606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 622FC606A322
+	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 16:15:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 622FC606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J3Jhkk+6
-Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-920fed989b2so18486346d6.2
-        for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 08:15:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tCq/4/KW
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-55e717f7c9fso22939181cf.1
+        for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 08:15:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797437735; x=1798042535; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tQyoiK0Y8XQeWAoTOyVXJbzK3NmoSXK6tkSH7L203Dw=;
-        b=J3Jhkk+6K4sTgtGI1K3Hn7lgii4rPWNKzfLXHpYW60XaeXQ3zD74gCAZqCZuy+4Xn6
-         N3eJdQiJa0Ah690snVEPJvuHJ3pEQQMjCsGAeDd7eXM7OCsKUfL/2kOtiSidfi2Y2m3O
-         yCB0AVQax+RNugqrdBUm/1XcOV8C3UcZMjSyt/g4eJE3L1MyL16NFTzcxhiahAt9neND
-         z8HKlII/Y4r63x9gU8UImcYJpacnuQEG9SdK/EL1YUMILuguQeWt+PD2Xv0fR/Y/zCo1
-         fVZnMgfBYYJ1Mp1t+UrY6EayHR+7G1ciY8Z4GRyiyTKGOn61V1kHqOnVTps/HYHLiyKv
-         k1aQ==
+        bh=nBdsc+uXPivW82Iet+7zaXy/VxqpdxPa1ptLS+sFzZU=;
+        b=tCq/4/KWNbrsjYKjsYUN88oVShCIdM1W9sC4tTqyv35cWcwD9pJ05yIARUvoN9nlOV
+         MLJyhpLYVMWEAtQenJxDmJCrK9JfmrwCtCvcFof1N/YhhuHiKjTV9/Afrnq/87W9oEWu
+         waBBRBMkzazMyXRC5AQ+3O94HhV6DPn8oveE0dBRJhf8rgq9SgRzZMWekLwG6tXiQDIx
+         2WAXcu6mAqlu/QZk5wlt8TISo+bQS5N/p1s8TVoob7PuvtT/VX5BT6Br02TIPsGO76eZ
+         mX58TTHAZhQ2+S9wghGuX0kA7f5PAE662WNLRy9jv39ZNyk/aty4dt9SjRPQpB0OVQFr
+         2lMQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797437735; x=1798042535;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tQyoiK0Y8XQeWAoTOyVXJbzK3NmoSXK6tkSH7L203Dw=;
-        b=jiJFi3Uwzr5xxtz8zsv10rxqD3+LIGkMLzdUecCy9bR9VldhCwyODnUuI3mDyxIkR0
-         u6V8bPEzQDuyOy5j4PZ5yENyG0ktNG6ZU+wY0QjUcrPORGgmfxZDDV1f0YoIqol0EFbh
-         nAvPjDWe92HreDHLh3CCGppOX4sLJjlytsr99nXmax0z4bTWZ/NqJxHnfcEa4yIqkxrR
-         v0GOdlxNOmfeKN0XfD2ogzBuU4uhDabp56vBEOte7k/SpUm9i6c20BZfO34xaP6RqjVz
-         UEa+nHuX2B4izVAr0RRq8aaPD1y7Bzpo0Eqnnu4Crdzci+XLPbYuzn07NASi13Ywsxgr
-         7Rsw==
-X-Gm-Message-State: AB4q+uF2sl1Lbt6YReYmg/FZgEuOkzOvlo9S6cuLG5u3hgdpPW5U5Jbp
-	Tj+YXXiX3TFRBNMVTxNzEn6/B4WMZd+PEgyzvqpsrnUL2PB0UFme2WKf1Z5uGZJc
-X-Gm-Gg: AZFdTZdeht7flvu9+1gzVO9m1gWviVCPTRxqNYVvOPS1XVSdqmqh+UbF86c5YJsxy9s
-	LUOp5JnwpdrDuddOLdELHrkaPSrGYCIM/ozJTRxNegu5RIQVmy35qWujy11RCiRxWlvx6mjskNi
-	EJjMTfb6RTgh3Tn9qFTalkuqFdsvvSMThSTU7Catgb1lcpED7aKzDGxngSwjHFLNK4HtOYpRhO3
-	vPbACnTxAxL1ZnkuOC7kaa8Kv84seQnWIJz8cZc580nfmhesX5Vf6HLXiCHvPEjUQM87HTFtlEK
-	HjF8n9BA5ypeyJf4qQMwIkOuEQ4rhC2T6YpYdqakz1t09ukpe172PY5x39KR56HLF5c5g+xDmsM
-	LvHOY119u/WQK8BGxicf0MvjgJ6xugNjoxo7pb0ikr/nzzsl6AcBu0X5XoMoqEPJ/5CJ7PCFCWM
-	BxaOTxSDnxlvpvBcupRoOHknFSCSlSL7Aot83T+I88jOn4DFs72/5UHt9AEvSRG6eZAqk6Nfhhi
-	ZAUa5Y7MuuAGUN8wc2928Ic2KxzL8mrC5sG8BnkK2P+cEq00RsF6ByCsUnbxxzZo+/DXClhX7jh
-	XjvYaDcYMig04zy1Dv22BefTLwZmDQUTXKn9mV4Xom1GoYgKzEWdw+HXzjFgJv1efNr1rshx92s
-	My9b2LFJ9DiJq47aueGbiZLMibV5sL8tQH+O1qjkb2rQhieASIsNgERP0S2RioWb8L3lz1Zxcf+
-	j4tyyKaTO+sZamoxspaXAB2cgafCkz+orYMUO35werk6MzYUpjstIWzx7wUg2+m32grDDA
-X-Received: by 2002:a05:6214:4903:b0:921:231f:b614 with SMTP id 6a1803df08f44-924358f163dmr51035246d6.39.1797437734481;
-        Wed, 16 Dec 2026 08:15:34 -0800 (PST)
+        bh=nBdsc+uXPivW82Iet+7zaXy/VxqpdxPa1ptLS+sFzZU=;
+        b=vqocQ/zQSnnkcfSt+SDm+G7TpOCwvI9ZNgUxRzFUxFomM0Uy/XtYVomBan4Tkd8kw+
+         FMbzLvoOxE2R19o2ypOBBwH8bWoGP8FgiZDwFeumTh+0mC6ysNe3DK0/8tA6FwsPORAl
+         VRlhQ79pgHa+gaJBI1nxp0+hueIjayT99WrEJKB5aSCj54Q8pp8DqVIz1H39MBMwvwKc
+         /cRXIOa+g62VXDdRj3HVOJ43NtgSUOCJgnPIsmkAAsiNsqakk1+rZWToveEEWLA46e4/
+         EE2BY4QhYeTDwTV4BOk7v0MNLlpdvkWrfTkCh4H9KScdw0nwWPFyh5NoXp57q0oaN5Qp
+         fQGA==
+X-Gm-Message-State: AB4q+uFRZ0xlADPemMQttM17rvibMJLig6HZittY7ea0tBcZNVpJ3U4D
+	0+qyc1LvfpZksK5Ll0cc425GnVmM2S4h/poFb3e17eUZxXY0Sb//A3VQMcDxbxDL
+X-Gm-Gg: AZFdTZd4jBjaf+LvyWea4qwAMTGsnAWs7Dh/iSD1WI8EdKSx+ge3aO02nif16UpRZhA
+	q69lRQjcNr5T10R3HZQqvAUtfTnAu+pHPHFvfRTan4QEmIB45P+iFpediQ6jN6I9hwYnok5YmFw
+	mn+RKOgprSZ4j6EIJbtG+77DbbpNTh14oknSFrOCarZfLEXtJgz1rrTDBGAD+PeLEv8eT0i5+if
+	84h0FWiL/cSvPogsnf+QNddPoYW08LIqipvP2TrkyHG6ImrQ3Qa9Ztn3sJcbpV0j+QmPsAoRVbr
+	SP2ohaOmJHzUmsrKZkISbW7mWGAtasa7vFamJzCMmceBEz//3x0ZsWIl+6/Jjv9MteRtZV/72+U
+	9idTyQyCYkN5Rxj6qMFzoEvdpZEbE1zdt6P2BNnXLYbHFITWbyb+AGfe7rSsipTLQQRUVolgWM7
+	Y1swneKN09n3mP9b+LTHjy7UZAqe2PioZPSNWFeFNFXhHeACqcBVdpcI+/S43D2FQpOCDdQyS6/
+	gvzGiTzWfCU7yiwDqke1Px6tlFVcH55x5QJftsp5y8I2wp8W+uKRK7ESO0bVKwndxnr4CaYo7lp
+	9S5dIahZsb3NorFqTL8zICiZbnAe/csnkUNwK9oqo7M5MJE/v1baMi8NOYucTPGspMkEncRKune
+	THJuDrD5XZtLjDbbH3c9BJuRnExbTgzUZhuEuCK+UdAmc5RBXn/t/azsnGshbr5UenbsBHd3aFw
+	D0UucXDrg4A5ARaFBGRYynqA+A8Ik+aitQjG7JGYIXXmvMbH6jDmEPlCWJRHJiwmdFXN9W
+X-Received: by 2002:a05:622a:164e:b0:560:2217:32d0 with SMTP id d75a77b69052e-5603ff5e558mr41943371cf.28.1797437735198;
+        Wed, 16 Dec 2026 08:15:35 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924358474acsm21417566d6.35.2026.12.16.08.15.33
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924358474acsm21417566d6.35.2026.12.16.08.15.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Wed, 16 Dec 2026 08:15:34 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH v4 11/34] libsemanage: keep file databases cleared when ro-store-root is set
-Date: Wed, 16 Dec 2026 11:14:46 -0500
-Message-ID: <20261216161510.920406-11-stephen.smalley.work@gmail.com>
+Subject: [PATCH v4 12/34] libsemanage: do not restore seusers of removed modules from .linked files
+Date: Wed, 16 Dec 2026 11:14:47 -0500
+Message-ID: <20261216161510.920406-12-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216161510.920406-1-stephen.smalley.work@gmail.com>
 References: <20261216161510.920406-1-stephen.smalley.work@gmail.com>
@@ -104,126 +104,133 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When the enabled modules yield no seusers or users_extra records,
-semanage_direct_commit() calls clear() on the policy database, so that
-the commit writes an empty file plus the local records. For a file
-database this is dbase_llist_clear(): it installs an empty, modified
-cache at the current serial, but it does not go through
-dbase_file_cache(), so cache_in_transaction keeps the value it got in
-dbase_file_init() or in the last read outside of the transaction.
+A rebuild of the policy saves the seusers and users_extra records of the
+modules in seusers.linked and users_extra.linked. A commit that does not
+need a rebuild, e.g. after a change of a boolean or of a local login,
+copies these files over seusers and users_extra and merges the local
+records into them.
 
-With ro-store-root set, the next cache() of that database, in
-semanage_base_merge_components() of the same commit, takes the cleared
-cache for a view from before the transaction, drops it together with
-its modified flag and reads the old file back from the sandbox.
-Removing or disabling the last module with selinuxuser or userprefix
-statements then succeeds, but its login mappings stay in seusers and
-its prefixes in users_extra, also after further rebuilds, and the
-logins keep the SELinux user that was meant to be revoked.
+When the modules have no such records, the rebuild only clears seusers
+and users_extra and leaves the .linked files as they are. After the last
+module with a selinuxuser statement has been removed or disabled, its
+login mappings are gone, but the next commit without a rebuild brings
+them back, and the logins get the SELinux user again that was meant to be
+revoked. The same goes for userprefix statements. This happens with and
+without ro-store-root.
 
-Give the file database a clear() of its own that records the
-transaction state the cleared cache belongs to, as cache() does for a
-cache it loads. The callers that update seusers and users_extra in a
-commit and the child databases cleared by dbase_join_flush() are covered.
+Write empty .linked files in this case. A store that has an old file
+already is corrected by its next rebuild, e.g. with "semodule -B".
 
-This makes the records go away in the commit that removes the module. A
-later commit that does not rebuild the policy can still bring them back
-from the seusers.linked and users_extra.linked files; that also happens
-without ro-store-root and is fixed separately.
+Both files are required for a commit without a rebuild. They now exist
+even if no module has had such records, so that stores without them no
+longer rebuild the policy on every commit.
 
-Add a regression test that installs and removes such a module in a
-store with an empty read-only store root, and checks both databases
-through the public API. It fails without this fix.
+Add a regression test that removes and disables such a module, with and
+without a read-only store root, and then commits a change of a local
+login, both before and after a forced rebuild.
 
-Fixes: fe595f540127 ("libsemanage: preserve read-only store overrides")
-Reference: ANT-2026-JJAPSE3S
+Fixes: 8702a865e08b ("libsemanage: Save linked policy, skip re-link when possible")
+Reference: ANT-2026-7GKXK6TB
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsemanage/src/database_file.c               |  13 +-
+ libsemanage/src/direct_api.c                  |  20 ++
  libsemanage/tests/.gitignore                  |   1 +
- libsemanage/tests/Makefile                    |   7 +-
- .../tests/regression/test_ro_store_clear.c    | 234 ++++++++++++++++++
- 4 files changed, 253 insertions(+), 2 deletions(-)
- create mode 100644 libsemanage/tests/regression/test_ro_store_clear.c
+ libsemanage/tests/Makefile                    |   6 +
+ .../tests/regression/test_stale_linked.c      | 295 ++++++++++++++++++
+ 4 files changed, 322 insertions(+)
+ create mode 100644 libsemanage/tests/regression/test_stale_linked.c
 
-diff --git a/libsemanage/src/database_file.c b/libsemanage/src/database_file.c
-index b57bbb2ce5f6..125072b217f8 100644
---- a/libsemanage/src/database_file.c
-+++ b/libsemanage/src/database_file.c
-@@ -121,6 +121,17 @@ err:
- 	return STATUS_ERR;
+diff --git a/libsemanage/src/direct_api.c b/libsemanage/src/direct_api.c
+index 18ff7d0afa9c..90e384e0e18c 100644
+--- a/libsemanage/src/direct_api.c
++++ b/libsemanage/src/direct_api.c
+@@ -531,6 +531,18 @@ static int write_file(semanage_handle_t *sh, const char *filename,
+ 	return 0;
  }
  
-+/* Clear database - the emptied cache belongs to the current
-+ * transaction state, so cache() must not drop it as a stale view */
-+static int dbase_file_clear(semanage_handle_t *handle, dbase_file_t *dbase)
++/*
++ * Empty the baseline that a commit without re-linking starts from, when the
++ * modules have no entries for it. An old one would bring back its entries.
++ */
++static int clear_linked_file(semanage_handle_t *sh,
++			     enum semanage_sandbox_defs file)
 +{
-+	if (dbase_llist_clear(handle, &dbase->llist) < 0)
-+		return STATUS_ERR;
++	const char *path = semanage_path(SEMANAGE_TMP, file);
 +
-+	dbase->cache_in_transaction = handle->is_in_transaction;
-+	return STATUS_SUCCESS;
++	return path ? write_file(sh, path, "", 0) : -1;
 +}
 +
- /* Flush database to file */
- static int dbase_file_flush(semanage_handle_t *handle, dbase_file_t *dbase)
+ static int semanage_direct_update_user_extra(semanage_handle_t *sh,
+ 					     cil_db_t *cildb)
  {
-@@ -233,7 +244,7 @@ dbase_table_t const SEMANAGE_FILE_DTABLE = {
- 	.add = (void *)dbase_llist_add,
- 	.set = (void *)dbase_llist_set,
- 	.del = (void *)dbase_llist_del,
--	.clear = (void *)dbase_llist_clear,
-+	.clear = dbase_file_clear,
- 	.modify = (void *)dbase_llist_modify,
- 	.query = (void *)dbase_llist_query,
- 	.count = (void *)dbase_llist_count,
+@@ -578,6 +590,10 @@ static int semanage_direct_update_user_extra(semanage_handle_t *sh,
+ 		pusers_extra->dtable->drop_cache(pusers_extra->dbase);
+ 
+ 	} else {
++		retval = clear_linked_file(sh, SEMANAGE_USERS_EXTRA_LINKED);
++		if (retval < 0)
++			goto cleanup;
++
+ 		retval = pusers_extra->dtable->clear(sh, pusers_extra->dbase);
+ 	}
+ 
+@@ -632,6 +648,10 @@ static int semanage_direct_update_seuser(semanage_handle_t *sh, cil_db_t *cildb)
+ 
+ 		pseusers->dtable->drop_cache(pseusers->dbase);
+ 	} else {
++		retval = clear_linked_file(sh, SEMANAGE_SEUSERS_LINKED);
++		if (retval < 0)
++			goto cleanup;
++
+ 		retval = pseusers->dtable->clear(sh, pseusers->dbase);
+ 	}
+ 
 diff --git a/libsemanage/tests/.gitignore b/libsemanage/tests/.gitignore
-index af2b90c2729b..5b0a0a86102d 100644
+index 5b0a0a86102d..08c54b9cb306 100644
 --- a/libsemanage/tests/.gitignore
 +++ b/libsemanage/tests/.gitignore
-@@ -5,3 +5,4 @@ test-genhomedircon-parent
- test-ro-store-policydb
+@@ -6,3 +6,4 @@ test-ro-store-policydb
  /test-ro-store-self
  test-read-lock-release
-+/test-ro-store-clear
+ /test-ro-store-clear
++/test-stale-linked
 diff --git a/libsemanage/tests/Makefile b/libsemanage/tests/Makefile
-index 2cb3abce9b6a..58808ec5df7a 100644
+index 58808ec5df7a..8ca5b1d0468d 100644
 --- a/libsemanage/tests/Makefile
 +++ b/libsemanage/tests/Makefile
-@@ -25,14 +25,16 @@ clean distclean:
- 	rm -f test-genhomedircon-parent test-ro-store-policydb
+@@ -26,6 +26,7 @@ clean distclean:
  	rm -f test-ro-store-self
  	rm -f test-read-lock-release
-+	rm -f test-ro-store-clear
+ 	rm -f test-ro-store-clear
++	rm -f test-stale-linked
  
--test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-release
-+test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-release test-ro-store-clear
+ test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-release test-ro-store-clear
  	./$(EXECUTABLE)
- 	./test-config-empty
- 	./test-genhomedircon-parent
- 	./test-ro-store-policydb
+@@ -35,6 +36,7 @@ test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-releas
  	./test-ro-store-self
  	./test-read-lock-release
-+	./test-ro-store-clear
+ 	./test-ro-store-clear
++	./test-stale-linked
  
  test-config-empty: regression/test_config_empty.c ../src/libsemanage.a
  	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=strdup $(LDLIBS)
-@@ -51,6 +53,9 @@ test-genhomedircon-parent: regression/test_genhomedircon_parent.c ../src/genhome
- test-ro-store-policydb: regression/test_ro_store_policydb.c ../src/libsemanage.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+@@ -56,6 +58,10 @@ test-ro-store-policydb: regression/test_ro_store_policydb.c ../src/libsemanage.a
+ test-ro-store-clear: regression/test_ro_store_clear.c ../src/libsemanage.a
+ 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
  
-+test-ro-store-clear: regression/test_ro_store_clear.c ../src/libsemanage.a
++test: test-stale-linked
++test-stale-linked: regression/test_stale_linked.c ../src/libsemanage.a
 +	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
 +
  # Requires SWIG, Python development headers and the built shared library.
  PYTHON ?= python3
  .PHONY: test-python-module-buffer
-diff --git a/libsemanage/tests/regression/test_ro_store_clear.c b/libsemanage/tests/regression/test_ro_store_clear.c
+diff --git a/libsemanage/tests/regression/test_stale_linked.c b/libsemanage/tests/regression/test_stale_linked.c
 new file mode 100644
-index 000000000000..f97b67e1150a
+index 000000000000..209374a2c7df
 --- /dev/null
-+++ b/libsemanage/tests/regression/test_ro_store_clear.c
-@@ -0,0 +1,234 @@
++++ b/libsemanage/tests/regression/test_stale_linked.c
+@@ -0,0 +1,295 @@
 +/* SPDX-License-Identifier: CC0-1.0 */
 +#define _GNU_SOURCE
 +#undef NDEBUG
@@ -237,8 +244,13 @@ index 000000000000..f97b67e1150a
 +#include <unistd.h>
 +#include <semanage/semanage.h>
 +
++/*
++ * A commit that does not rebuild the policy starts from the seusers and
++ * users_extra records that the last rebuild saved in the .linked files. Check
++ * that it does not bring back records of a module that is gone.
++ */
++
 +static const char conf[] = "module-store = direct\n"
-+			   "ro-store-root = /ro\n"
 +			   "disable-genhomedircon = true\n"
 +			   "[sefcontext_compile]\n"
 +			   "path = /bin/true\n"
@@ -284,7 +296,7 @@ index 000000000000..f97b67e1150a
 +static char logins[] = "(selinuxuser alice sysadm_u ((s0) (s0)))\n"
 +		       "(userprefix sysadm_u sysadm)\n";
 +
-+static char root[] = "/tmp/semanage-ro-store-XXXXXX";
++static char root[64];
 +
 +static void make_dir(const char *name)
 +{
@@ -362,14 +374,15 @@ index 000000000000..f97b67e1150a
 +	assert(rc >= 0);
 +}
 +
-+static void map_default_login(semanage_handle_t *sh, const char *sename)
++static void map_login(semanage_handle_t *sh, const char *name,
++		      const char *sename)
 +{
 +	semanage_seuser_key_t *key;
 +	semanage_seuser_t *seuser;
 +
-+	assert(semanage_seuser_key_create(sh, "__default__", &key) >= 0);
++	assert(semanage_seuser_key_create(sh, name, &key) >= 0);
 +	assert(semanage_seuser_create(sh, &seuser) >= 0);
-+	assert(semanage_seuser_set_name(sh, seuser, "__default__") >= 0);
++	assert(semanage_seuser_set_name(sh, seuser, name) >= 0);
 +	assert(semanage_seuser_set_sename(sh, seuser, sename) >= 0);
 +	assert(semanage_seuser_set_mlsrange(sh, seuser, "s0") >= 0);
 +	assert(semanage_seuser_modify_local(sh, key, seuser) >= 0);
@@ -404,24 +417,36 @@ index 000000000000..f97b67e1150a
 +}
 +
 +/* The records of the module are there or not; the local one always is. */
-+static void check_records(int installed)
++static void check_records(int enabled)
 +{
 +	semanage_handle_t *sh = connect_store();
 +
-+	assert(login_exists(sh, "alice") == installed);
++	assert(login_exists(sh, "alice") == enabled);
 +	assert(login_exists(sh, "__default__"));
-+	assert(user_has_prefix(sh, "sysadm_u", "sysadm") == installed);
++	assert(user_has_prefix(sh, "sysadm_u", "sysadm") == enabled);
 +	disconnect_store(sh);
 +}
 +
-+int main(void)
++static void set_enabled(semanage_handle_t *sh, const char *name, int enabled)
 +{
++	semanage_module_key_t *key;
++
++	assert(semanage_module_key_create(sh, &key) == 0);
++	assert(semanage_module_key_set_name(sh, key, name) == 0);
++	assert(semanage_module_set_enabled(sh, key, enabled) == 0);
++	semanage_module_key_destroy(sh, key);
++	free(key);
++}
++
++static void run_case(int layered, int disable)
++{
++	static const char template[] = "/tmp/semanage-stale-linked-XXXXXX";
 +	semanage_handle_t *sh;
 +	char name[] = "logins";
 +	char path[256];
 +	FILE *fp;
 +
-+	/* A store with an (empty) read-only store root configured. */
++	memcpy(root, template, sizeof(template));
 +	assert(mkdtemp(root));
 +	make_dir("/etc");
 +	make_dir("/etc/selinux");
@@ -429,6 +454,8 @@ index 000000000000..f97b67e1150a
 +	snprintf(path, sizeof(path), "%s/etc/selinux/semanage.conf", root);
 +	fp = fopen(path, "w");
 +	assert(fp);
++	if (layered)
++		assert(fputs("ro-store-root = /ro\n", fp) >= 0);
 +	assert(fputs(conf, fp) >= 0);
 +	assert(fclose(fp) == 0);
 +	assert(semanage_set_root(root) == 0);
@@ -438,24 +465,65 @@ index 000000000000..f97b67e1150a
 +	install(sh, "base", base);
 +	install(sh, name, logins);
 +	commit(sh);
-+
-+	/* A local record, to be merged into the cleared database later. */
 +	sh = begin();
-+	map_default_login(sh, "user_u");
++	map_login(sh, "__default__", "user_u");
 +	commit(sh);
 +	check_records(1);
 +
-+	/*
-+	 * Removing the module leaves no module record: both databases are
-+	 * cleared, in a transaction that has not cached them before.
-+	 */
 +	sh = begin();
-+	assert(semanage_module_remove(sh, name) >= 0);
++	if (disable)
++		set_enabled(sh, name, 0);
++	else
++		assert(semanage_module_remove(sh, name) >= 0);
 +	commit(sh);
 +	check_records(0);
 +
++	/* A change of local records only does not rebuild the policy. */
++	sh = begin();
++	map_login(sh, "bob", "user_u");
++	commit(sh);
++	check_records(0);
++
++	/* Nor is there anything left after a rebuild. */
++	sh = begin();
++	semanage_set_rebuild(sh, 1);
++	commit(sh);
++	check_records(0);
++
++	sh = begin();
++	map_login(sh, "carol", "user_u");
++	commit(sh);
++	check_records(0);
++
++	/* The records come back with the module, and stay. */
++	sh = begin();
++	if (disable)
++		set_enabled(sh, name, 1);
++	else
++		install(sh, name, logins);
++	commit(sh);
++	check_records(1);
++
++	sh = begin();
++	map_login(sh, "dave", "user_u");
++	commit(sh);
++	check_records(1);
++
 +	assert(nftw(root, remove_entry, 16, FTW_DEPTH | FTW_PHYS) == 0);
-+	printf("Read-only store root cleared records: passed.\n");
++}
++
++int main(void)
++{
++	unsigned int cases = 0;
++
++	/* With and without a read-only store root; remove or disable. */
++	for (int layered = 0; layered < 2; layered++) {
++		for (int disable = 0; disable < 2; disable++) {
++			run_case(layered, disable);
++			cases++;
++		}
++	}
++	printf("Stale linked files: %u cases passed.\n", cases);
 +	return 0;
 +}
 -- 
