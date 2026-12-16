@@ -1,102 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797453513;
-	b=c4y4GtAvbXHmb9XnbYxDXweo/ZONg3MKJ8K5/nGTlPElAFfYL8BNNvFKz/HEUsFVmPo9
-	 grX5CfsOFhRLPz5FCCzEL8K5Gwov91iUYXJLCydkmMwNjxwQruvKekQ5ZmuzdL5I8A01j
-	 aCbVGDuOhcfhEaanujT9cKAjXd9AQnw16CiRVh89MNTKZLHtSb1NHgXqeVHfCGI6b2y6V
-	 nruSVKFiHlUGQOwFp44yYqZ5SsaN1hy9F8TwRw/xo3CrJytWIJoTPaO3tvNZ9QvxXEZ03
-	 +O8WmUaB5CrTi/h4460qCN5w7EUuXhV8/hXKMkqiaS7BUjKJRoWZZAVkSgc/GcpaOJA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797453513;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797455710;
+	b=07g/FXOURh2mPllRg2zKUEqbhK704y9UWsOgV6v5pHkeY0upH2VMfzqtFWja3nVPcGGV
+	 a3Cd86FL+EFJhYKLb5Hzh06EL0teOi2LtEcOhhsGH2Mt4rq9be9IbEr30h583/sr3BmNV
+	 IN39hTY24Wal/Wd6KmMTDUuuj/zs7fxT+0nvMMimjmz6A32MUKalg8PafGM43ZhSno5aj
+	 iPf++K4Ttsxfu9imdcTH9iA+f/ylksS/0MlqOMfZIdkcVXpzcrZeJJ/MXHTPJtqJj4igl
+	 Chb0fSKoTvJrnPdZ3Vt85EIc6equq4agiokGyYI2a3YYulCLyoAH3rNrsFTK09Gbkag==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797455710;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=mgbKx63/iev4PDeTfrs5/jM8d95K/5TwmeJMFIEcx8s=;
-	b=jO1oI+/4nry2dray73UA2OhwYc2mjKmka8N3VBEtRi4dK3oSZVbi3+el5sw6P0EyMzNK
-	 3ZzZdpV49JDE3jxVx3TREJjWRSU3yJa4APT8bCFcASWnbY4NaCuhXuMwb79QbGahO1liI
-	 Z2IgBSedR0AaYnwCtYKxhq//zqQdajEH3Wd62K/prQY36WLcouzK3doiLbeGp3CbUQKzA
-	 QGaatHXlsKw2fZlCxc+3nG2aW7PnzCjqw5m+K7A7hvkX1JGRXlodF8c6RaCUc+DPFGkyT
-	 VrcKOG2y4VpyFJEvugxKJ0xxDaK0LsN2CWyB2kyMlGGnbBKoueU0vcAos9DjLIqGN6Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=y7G1VAzkY29cTgATlZqd41R0+m6f6k4+sros1OFljzg=;
+	b=DNMDl/SqTGaVcBE7D2b0dE27I1MS4vl430Uh8qW1HKsqEjTq9H2n+ZV5GhMYDUMqN7d6
+	 JBxSIL9tsexHCZMXL6MhsoTl7hffgXezopiAlQPhihYYNUTT2xiiYMIiecEmFQXNgVHQ1
+	 NBfVy93lLUmGNSyJutSoXiFeZ7P0ySYqUhMM4eT3WIrgRx42n0JdSoRUfTi0XtZqXmSHi
+	 ZFSV5EjKoJnzuUGf0PFP8caBdBlbcs+SEG2toSqzcQvSOtlptFbVAPCMZMkNoLU5fricd
+	 epE7AKiLs+o2MCUM2MXvNPpDB5uiqtvJ6p30C1zJsD3XZJZPVLTGpxFLyj5N7sOdTWg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PXcwLc8y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QtN0FdOV;
+	arc=none smtp.remote-ip=209.85.222.177
+Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BE8D606A6B3
-	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 20:38:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BE8D606A6B3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91CCF606A329
+	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 21:15:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91CCF606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PXcwLc8y
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b2d14968c9so26594597b3.0
-        for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 12:38:31 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797453510; cv=none;
-        d=google.com; s=arc-20260327;
-        b=GebaJ1MJu+Dsb8m3wupK2jtLxOqkUw7L8SrIjEL722TDm1UwghftR/rHpAtSYdGRoR
-         RLCDJbWjGtlGlixw8ddVs6pBg/k9aiG7WyFTy40VB7C8spO08T8gQnJJMrTXLRGUn91t
-         9Hvh3INifrZNIbF75oOgcK9FS6/Cr/YHKIToo0ZOgjhoyMWVYZGIsq6H6dq8zld87mIK
-         Sv6fk//j+mKETSkypeoGrYhgVQbblM6vzQW1NicqM9csBM89vYXNb2YCHHmC2VjAE76y
-         aS81CrzLRMB6nQZWIz7mro/6aJoRRqjxTuceW3xj5P4eZyDg0CwlHYgDxVycPs+je88J
-         yLLA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=mgbKx63/iev4PDeTfrs5/jM8d95K/5TwmeJMFIEcx8s=;
-        fh=rzYTdnd7E+ruLxAk8u4uP27kGRW5HT2Lzj29mxv1Evk=;
-        b=DV0ZvqAP87gvgLpJ2LGcOLHe5Tz9lugKTw+hxQaxY0ef85vl5lTQEFULhTMi51Qew+
-         emp1OUU8H17GkDI7Z87tP9Yl81pXso4d+UYVc984LX0e7CLZLVFM5qEFT0lr5sul7lHB
-         KVs5KpX2TeAZcDcM+FhxB9LKb2X4dC9XqfiXxDt1yrWuVVaNRht8FhCgdZUChUgv8guN
-         cPZGQql2slRpFnNZ/pnigA410/DcjIH6Qe7pzetR4Pc8aNemLWbi43F6oabdbIkpyKLX
-         QaiHo2RLFC8DvFrMPSosZAgclL/afVtByPGfr5uaR5D5UOt1T4YwVEg6ao2DOhIiaMYB
-         NHDA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QtN0FdOV
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-94c649bfeb0so9731085a.3
+        for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 13:15:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797453510; x=1798058310; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=mgbKx63/iev4PDeTfrs5/jM8d95K/5TwmeJMFIEcx8s=;
-        b=PXcwLc8y3vxN/Kf6J7ddSD8Q0InkryRxLV/XgemFu1Pzzd7tylTa5Egaf005r7y1k9
-         PdOZzwp0Q5p3c9QqmzCvVpDlvJLzI0v/u//gg0ZK3uN7KAZHpJnhNXq3Jhi9Ayq0oa7d
-         XMzSR6QbvZcDNPZCEfdMTMkIpXHaAVUVX77p0rSQdb0aReVe/nV8yprjU3Rxptalcdwx
-         ZC6WVuMxwXKqc6TGVi6LfPbJ6Cl8whsciL7gsHuQZSALcHjpz1HPfu2DXy9bDNjn3FBl
-         XtFPTbKl1qVf8pSGW2yZEzWBiMkBnfTVtgSVnRK4Cnd4A/OVbyjNv3PmHDN9+S65vWHJ
-         iyyA==
+        d=gmail.com; s=20260707; t=1797455703; x=1798060503; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=y7G1VAzkY29cTgATlZqd41R0+m6f6k4+sros1OFljzg=;
+        b=QtN0FdOVuojtTMtISLhOYADF8gd0OIn4XM36iMFDvCBcPxx/SGHIBZPVoZh00yo8JJ
+         3X3pZxo2U+r4+0Y6u5U29B/kkKuaGDbpnG0LgQGufQWvuN4K2GIUa7uvMxd+hipoO67Q
+         hTaFXMAwqFje3q+OswtdUBv8LYAqbbYlWhLYZZxynJLl+QDU1GBK3ejSFDj1cPkcQjG3
+         3WhCE7WTWxT6wMd6SrmJqGSAzKUeaZQ0HgGGgVx78QbU/bdeYZpqHuQtYH3vjbfinRVJ
+         Be+LkpyCXo/IymnmUc7wwYXCKzVe9AhHru7wTq3tdkqb8GmAENQb4G1Svvnv+L4MftlV
+         Jy1A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797453510; x=1798058310;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mgbKx63/iev4PDeTfrs5/jM8d95K/5TwmeJMFIEcx8s=;
-        b=K11Y2jOBpYDnVlksvpnF8Yz+H7B+nMhQFkKj5O/W8C5vodH2IoU9/Nym2Fo4BE6bJF
-         uS/eATSuYQ1hm8zA6BWt9WX7vy6m2ZGydVVSEwZE/2TRdygdVQyQ1LXvwLgEYK7bCOxF
-         shY22XTkN4Tt2hEpg8TeA+Y/bKFPF3VKwLkO+Qgf7FdopWKaTKuz8/FWh3YL4atqwRMZ
-         HmtEJ9K6ezb0MeEuWcIZZJMsZCw45HPjwYsyUqrKNey3WxaVLeqwv6EMUg6ny+3OYBv4
-         hZkwqVSK0ijarJLGCmJB9/CluWW7lQ37KF+mYJsl09CGIl6p31YOLdbDFcml1KXOks3o
-         WM4g==
-X-Forwarded-Encrypted: i=1; AL+hErEC6Bi2K8WUm/mXwW6MnH2SAMYMG9LMlVEHe1NnUvj01JfZMrTDUL47d8TIkmXse/76PxfeyXJM@vger.kernel.org
-X-Gm-Message-State: AB4q+uGShiaiPVAkAEqxcIkx/WZP4JBHoPzGIl+AcXZG+YjkqlSnVTiP
-	spP3aWTSVqK/ZWQgeDozcRqzxLkA0sRN+zt25Ze9M1ETWbQehIcW63NwSPMEKex3HrHVY6lQLTr
-	Vf803o8qLdGqphs5LvGk7LhaJULxAs+w=
-X-Gm-Gg: AZFdTZfBLjSvjj1Nw9b47hC+dw7Mn1jGfrZRiB5eTgN0g+ylzDXFNExoguiwprNyfSq
-	wLqnkrcym1Rngs2xo3HOFjurtgOFeY//1BFrjhwdcor7JR8yC3rIvyx0luUK760gMU9kmje2F0z
-	y74Mdw2upM/e59P5hDZ8cJ1xwF4QNtOXRn3vY7Sgbm2RBWTWWlmwafAVQPK9XyFkUC8/lLv2cFl
-	qo6qk+lz5Q8BjoX5tquatamIEwKExJI+y1tup0I4GfMGMdMva8X7ivuGug6S8IozSU7B8o17GBV
-	vPAj445mxo/mBItYjez68PJvwvOlmjAIzfNUtNp3S1cA2M18I5zzrbX7sTpm2p1tUGkbVZQfOIY
-	EjuHqCnXryb7YGClkHi/yTAIUiPCdFU/RO3KG3FQgK0xWIVg3EGsMvkoY2tC2G8f7Jk2O4Fc6x0
-	384YBXWMjjuSDF9jFEGhnuNz3JrsqSIq9+SMAvNM6FI2TCVMBKnY+2tftErssPvvDYqViDyUnKH
-	jI3sJ+P
-X-Received: by 2002:a05:690c:a206:10b0:8b7:a371:193a with SMTP id
- 00721157ae682-8b7bedaeeb7mr9240927b3.1.1797453510669; Wed, 16 Dec 2026
- 12:38:30 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797455703; x=1798060503;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=y7G1VAzkY29cTgATlZqd41R0+m6f6k4+sros1OFljzg=;
+        b=wkfeSOLhnvGaQQQEF2yX9FIDaJUaGQ3tye0EFz3eHJnahg018jWne28Mi4j7V8bUnr
+         fcr7k28qpafexf66e9BcIlBoE4oODb3yzA/SWS7Iprsd3t5HbIZLouOP1OROYLm2LHWe
+         rn3CGUi1uyz/GSee5BNQEp4I+/p3Tn264ajoPWrk2KYz/sF3NdK6CtG1kw89V8dURnCA
+         d1zIB+6gsGPjgtAO3Gir7o3u2w59fsVts9L/YTzzzuxdVk7XzBzuC0ap8vpgztOMKjYR
+         WenReIdSla5BprChp/ic63jSJvUAy9KXBbQbyQBIK5kaHfOF/TuPjBPbW0T/HE4tUH8x
+         7t7Q==
+X-Gm-Message-State: AB4q+uEnNT+dI4A6Z9Ol8aOcqSwGFJVtH75RzFy6mZEwrFBRvfpew550
+	Ja1Y43/1+iCyajM7sJiNhpD/zSlSa53x4y31QAvZ5J3EkE1dL/tjEx6HpKvUfSgB
+X-Gm-Gg: AZFdTZfq61CaRYwyNcFQ+17Ek2KKe9TSvvA0WkeltlL8AJNRs6aAZsVHyAJz8z8Cm+s
+	MCe0CbyGA0SjyqhaWyWwAIO2+0xTh3qaFVXwS5RXYiehvd0evjBe7xB+Q31lwOMj/nbXzVdXhdc
+	4tz/EmVUMuHxWPBhGjOU/wiUrkrYP8msiXq3oKQpJCisf1Nbhhv6RtX7uleWaynitFrQyz8PK2x
+	CXTVtDjO486BHKbbq4Dp99ZYiIDF+wK+QopZ8gfm4szRHpgOH0U7L7B5g/WXSirA1bXLaLpKArT
+	NAdq9N/Jv7rFTRQVCccypzQArE8ZBAFLEuBn0cM7fmzv6BWele0wSfwD/HiVAhxwzFIl+uuoXjS
+	YeXLkc96QyHeeQg5Tpc1uSwjP3uotYOQd5lGoqLBmTcSiGR1QtfL3WEac6XcZi+Bnzgf6gY6Now
+	/D6T6GthVlpb7dOr1TO3JmhE8UxKvWXh2Vs75TBkEHBwo3mHyHeEkPBd0nwvI0CeseK2mJjiqvq
+	AdTQVqtttkr76Nk8Y7lIYsTPWhnaCqSdgXl00FAKRTBMs2SSdA2DM5oi0pPNLazKsRq7fkJH6az
+	pRMwKDlQM23TqHglXdK2XbMwO0JCkvNaoTbWI/CnZAtALeB7mAne5f8duIjhBhL9sOAuaMQA0iA
+	++M+mjr5RzRFzu0hjNRHtB9y+EaGK3Iiony/uaJWccdo6DrZbJewMwd1StaNFtb5/vwZ3TWn88L
+	tLYf0SwX/+GgnoylbM1dq0zAV2GVKvnCZ7Er74Te2pYSQ+NDqjL8LLUH3lR6sJy2m3OaQ3IA==
+X-Received: by 2002:a05:620a:5389:20b0:949:8d0d:6f66 with SMTP id af79cd13be357-94d80c01986mr463406885a.68.1797455703327;
+        Wed, 16 Dec 2026 13:15:03 -0800 (PST)
+Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357d38e0sm28046836d6.15.2026.12.16.13.15.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 13:15:03 -0800 (PST)
+From: Stephen Smalley <stephen.smalley.work@gmail.com>
+To: selinux@vger.kernel.org
+Cc: plautrba@redhat.com,
+	omosnacek@gmail.com,
+	jason@perfinion.com,
+	jwcart2@gmail.com,
+	cathy.hu@suse.com,
+	Stephen Smalley <stephen.smalley.work@gmail.com>
+Subject: [PATCH] newrole,libselinux: document the purpose of securetty_types
+Date: Wed, 16 Dec 2026 16:14:47 -0500
+Message-ID: <20261216211447.1219571-1-stephen.smalley.work@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -106,52 +98,121 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203120210.2-1-kim@sondrup.io>
-In-Reply-To: <20261203120210.2-1-kim@sondrup.io>
-From: Stephen Smalley <stephen.smalley.work@gmail.com>
-Date: Wed, 16 Dec 2026 15:38:20 -0500
-X-Gm-Features: Aa3M54qWItUFe-gbmag2K1V_wYuEXpKUEeK24bKbrBs2suF1kRM3VC29E5gV3yE
-Message-ID: <CAEjxPJ6hyWRTDdritUpRCNzq=_pxU3N861Sy2H3r4+CxOVy4rw@mail.gmail.com>
-Subject: Re: [PATCH] cachefiles: Use the cache's credentials for reads and writes
-To: Kim Sondrup <kim@sondrup.io>
-Cc: David Howells <dhowells@redhat.com>, Christian Brauner <brauner@kernel.org>, 
-	Paulo Alcantara <pc@manguebit.org>, Jeff Layton <jlayton@kernel.org>, Paul Moore <paul@paul-moore.com>, 
-	=?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>, 
-	netfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, selinux@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 3, 2026 at 7:02=E2=80=AFAM Kim Sondrup <kim@sondrup.io> wrote:
->
-> When a confined task (such as a container or VM running under
-> container_t) reads from a network filesystem with fscache under SELinux
-> enforcing, every cache read fails and data is refetched from the server.
-> Furthermore, since commit e2d46f2ec332 ("netfs: Change the read result
-> collector to only use one work item"), in-task copy-to-cache writes
-> (such as through memory mappings) are denied as well. Each failure logs
-> an SELinux denial:
->
->   avc:  denied  { read } for  pid=3D... comm=3D...
->     scontext=3Dsystem_u:system_r:container_t:s0:c355,c657
->     tcontext=3Dsystem_u:object_r:cachefiles_var_t:s0 tclass=3Dfile
->
-> Cachefiles opens backing cache files with the cache's credentials, and
-> Documentation/filesystems/caching/cachefiles.rst ("Security Model and
-> SELinux") specifies that it should switch to those credentials when
-> accessing the cache. However, cachefiles_read() and __cachefiles_write()
-> do not switch, so vfs_iocb_iter_read() and vfs_iocb_iter_write()
-> revalidate access against the calling task's SID via
-> security_file_permission(), which gets denied.
->
-> Switch to the cache's credentials around the read and write operations,
-> matching cachefiles_prepare_write() and cachefiles_issue_write(). Primary
-> access checks remain enforced on the network filesystem inode, so the
-> task gains no unauthorized access. With this change, cache reads and
-> writes succeed under SELinux enforcing with zero denials.
->
-> Fixes: 047487c947e8 ("cachefiles: Implement the I/O routines")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Kim Sondrup <kim@sondrup.io>
+newrole -l checks the terminal type against securetty_types because it is
+about to relabel the terminal to a different level. The kernel does not
+control information flow between a pty and its master, so relabeling only
+the pty would allow an uncontrolled flow between the two levels.
 
-Acked-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+The check is not meant to restrict from where a user may change levels,
+so skipping it when stdin is not a tty is correct: nothing is relabeled
+in that case. Say so in a comment and in the man pages, since the check
+has been mistaken for such a restriction. Also advise against listing pty
+types if the system uses MLS and this flow is not acceptable.
+
+No functional change.
+
+Reference: ANT-2026-CS7FDNYM
+Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+---
+ libselinux/man/man5/securetty_types.5 |  6 +++++-
+ policycoreutils/newrole/newrole.1     | 28 +++++++++++++++++++++++++--
+ policycoreutils/newrole/newrole.c     | 11 +++++++++++
+ 3 files changed, 42 insertions(+), 3 deletions(-)
+
+diff --git a/libselinux/man/man5/securetty_types.5 b/libselinux/man/man5/securetty_types.5
+index ac33a725b2f1..f90e2768c2be 100644
+--- a/libselinux/man/man5/securetty_types.5
++++ b/libselinux/man/man5/securetty_types.5
+@@ -18,7 +18,11 @@ Where \fI{SELINUXTYPE}\fR is the entry from the selinux configuration file \fIco
+ .BR selinux_check_securetty_context "(3) reads this file to determine if a context is for a secure tty defined in the active policy. "
+ .sp
+ SELinux-aware applications such as
+-.BR newrole "(1) use this information to check the status of a tty. "
++.BR newrole "(1) use this information to check whether a tty may be relabeled to a different level. "
++.sp
++The kernel does not control information flow between a pseudo-terminal and its master, so relabeling a pseudo-terminal to a different level allows an uncontrolled information flow between the two levels. If the system uses MLS and this flow is not acceptable, pseudo-terminal types should not be listed.
++.sp
++This file is not intended to restrict from where a user may change levels; that is determined by the SELinux policy.
+ .
+ .SH "FILE FORMAT"
+ Each line in the file consists of the following entry:
+diff --git a/policycoreutils/newrole/newrole.1 b/policycoreutils/newrole/newrole.1
+index b1e94c93eacb..a98a2ff2d6ee 100644
+--- a/policycoreutils/newrole/newrole.1
++++ b/policycoreutils/newrole/newrole.1
+@@ -78,6 +78,29 @@ or
+ .B --version
+ shows the current version of newrole
+ .SH CAVEATS
++If standard input is a terminal,
++.B newrole
++relabels it for the new context.
++With
++.BR \-l ,
++this is only done for terminals whose type is listed in
++.BR securetty_types (5);
++on any other terminal
++.B newrole
++exits with an error.
++The kernel does not control information flow between a pseudo-terminal and
++its master, so relabeling a pseudo-terminal to a different level allows an
++uncontrolled information flow between the two levels.
++If the system uses MLS and this flow is not acceptable, do not list
++pseudo-terminal types in that file.
++.PP
++This check only protects the relabeling of the terminal.
++It is not intended to restrict from where a user may change levels, and it
++does not apply if standard input is not a terminal, since no terminal is
++relabeled in that case.
++Whether the level change itself is allowed is determined by the SELinux
++policy.
++.PP
+ If the caller has a controlling terminal, the new shell or command
+ shares it.
+ On systems that permit the
+@@ -144,7 +167,7 @@ overrides the default configuration provided by the vendor in
+ .I /etc/selinux/{SELINUXTYPE}/contexts/securetty_types
+ .TP
+ .I /usr/lib/selinux/{SELINUXTYPE}/contexts/securetty_types
+-Contains securetty types authorized for level changes. The file in
++Contains the types of terminals that may be relabeled to a different level. The file in
+ .B /etc
+ overrides the default configuration provided by the vendor in
+ .BR /usr/lib .
+@@ -158,7 +181,8 @@ overrides the default configuration provided by the vendor in
+ .BR /usr/lib .
+ .br
+ .SH SEE ALSO
+-.BR runcon (1)
++.BR runcon (1),
++.BR securetty_types (5)
+ .SH AUTHORS
+ .nf
+ Anthony Colatrella
+diff --git a/policycoreutils/newrole/newrole.c b/policycoreutils/newrole/newrole.c
+index 5e0aa57fcfc5..a81c35866734 100644
+--- a/policycoreutils/newrole/newrole.c
++++ b/policycoreutils/newrole/newrole.c
+@@ -950,6 +950,17 @@ static int parse_command_line_arguments(int argc, char **argv, char *ttyn,
+ 						  "specified\n"));
+ 				return -1;
+ 			}
++			/*
++			 * Only relabel a tty to a new level if its type is
++			 * listed in securetty_types.  The kernel does not
++			 * control information flow between a pty and its
++			 * master, so relabeling only the pty would allow an
++			 * uncontrolled flow between the two levels.  This
++			 * is not intended to restrict where newrole -l may be
++			 * run from: if ttyn is NULL, relabel_tty() relabels
++			 * nothing and there is nothing to check.  Policy
++			 * controls the level change itself.
++			 */
+ 			if (ttyn) {
+ 				if (fgetfilecon(STDIN_FILENO, &tty_con) >= 0) {
+ 					if (selinux_check_securetty_context(
+-- 
+2.56.1
+
