@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797448419;
-	b=cuzv+mQmomhA5Z8pW5+GOVgJ638xF9NV02xIOgxIMPHJ2yCLCM7jfm7kZqynTFf1hq7p
-	 O0Xb18X0GfRN9ItQbRsWS7CtzgHqjGTlLEikKqIepXAYalp4ZwJNqzySre1ygyPQzXJBk
-	 kO8YMgRPaapY2AUpCtTQAyRs8mMi1GpcoPPgdqFRdzZdB0hJkEg0Vw7R04sWGp159RmUn
-	 Fn76QrKKuCnqismn0cK7uoIB3+vpp/cE+D0Lu6tb+T3doNsfMwDnEhhl+MKjEkBsMqoNO
-	 vUrbhnsZ8CslcRm5gZ5EqP96aN1itjibW8+yC9xZZsUjzg5E9DoKI/TKzNEOhaBEMJw==
+	t=1797450473;
+	b=2OfoqlrrnOBUGbTaRrO7Tr4slo4v9On8dkFhiK2v+/RII5rrhwCOejkoPKVNEFwmfD3G
+	 AosMnOrKMfk+Vy5aqtYg+Peihxl1ra2Eky76D9ZsleTjQgkYB5Wu0EYkDtpNO2AEyInoj
+	 zhCHrQOjDcO7rQOIPLD7vcErqJj7KE8cJK9F4kVAaM8BZFJdi1WAYl/yfOhjVZ9KjimMe
+	 IR10ZkAcPKB0/ZVeqvTrB9PEJYsSnna/w83tZv/HTu35gTXyOYsXjiWXfUx9ZruYUZcNr
+	 4AINmQCkjWBz2/b5S5oYt+tGoZzU0BeSDn5Q5atyuODtqpQqH4aGQ/bCE0+ae36HbrQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797448419;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797450473;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=8hwCyzdR5jDN81N27vakQEeBvZTU+b2kz1nFG0vYEkM=;
-	b=t+y1R9VLLvdAU/smk9DwT6rzpADD1N9iXItX7fvoMc83ZFl46O8QH0fdbSCCrh/9zbPq
-	 mX0YvwsuD3KK/bzIZJM08vDuni5vAiQUNQim/4pZJHOksP8dphQ/mlq0NqaWGwU5hJZc7
-	 3Gg8KYPs+vIMazhgGQiOeVg5k8f6yAmUq2DzoVgEirf3ROOdyy80Hzh2ALFo+BDPYWcLh
-	 1T0xkARcKELQjEDaUQaF7j+swO9HdH0U41AlPH/8rtrhzyeuBpye8qySsRZ/mB8MZYx0O
-	 Is4ltxXojSIAxr3EJm7sLhUPwk3DqDzWM7Em4i7TpBpbdm8cVnqXyDpmbr/tJGknpVw==
+	bh=+LV9rrYWs25RB/ft+ljEciCi6ekqmpJs3TI2Mmij5Wk=;
+	b=4lXSLCej8wTxTJKpoYRM+g7pXyY1MsCEyyGyXWeguZuYwgCpAXYCmnEf/9h1hLiIvkeM
+	 rWOhZCK3yxC1fvhS2kv527IHoIx34he5UsN2ETqeA53w6a9chGkJPJxTTBdk42Ulv9Kol
+	 yb8xI7rzUGQmWTrdUEYKbb+beqjZInn80vtpBx3IS5lDROxA/Kp7GKF8mHfI7pbKKucl/
+	 yGDqZ8CClsX80hLNpIy4VH8WYFYjQJMVtb3vgeLClXNYws0Ypbd+8YtwUyLbqJlkMssDg
+	 8SBjbQNGv98GKhojALPFvxbtGRTJDvSudPYH/Kt1TjZLbghKpF4TOpLYUp8sstphgCw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zS+lxknu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
-Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ChM5onSy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
+Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27BEC606A31D
-	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 19:13:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27BEC606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BDD4606A31D
+	for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 19:47:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BDD4606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zS+lxknu
-Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b5f67966adso24491747b3.3
-        for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 11:13:39 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797448418; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ChM5onSy
+Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b51871c5c4so4330187b3.1
+        for <selinux@vger.kernel.org>; Wed, 16 Dec 2026 11:47:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797450472; cv=none;
         d=google.com; s=arc-20260327;
-        b=iU49QUYhhleNdOPayf2tkxz/GT8LcZZ7xRYvJko9CN/upRgBqTeoRs3WVhke8MwoFr
-         yXcGEMS9YPrGPz3DtdYzigYTR45hPSFTXBl/qovW5EZSQxt8PQgFynN1Pz2QV7sC+7VR
-         wdiuOCho4Axw0q0S5Hq+jFG0BrnnMytNNIQwCJ73/OpRWXVjzZGjABMo5Ks/iVbmPR41
-         IDMYs3+ktb2WJsE71ayUxklnkHDbxkOgF/Z/txIj1WlksMA+fIEbgy+cdIQesFSEbgdl
-         UVIGNZWM+CdPDGnWW5qVd927XZt8UL91AeC1u719WbLNMuhn72MMiPWloAX9/bnkWKIh
-         jaBw==
+        b=sosxCD60a3a//W65+u5sWaQ+oL6JXqnGl1+FDXCVfVTaOiu2+jfNGWNn0z+fBZFdaO
+         y31AdXNbVi2CWU7RXBlMMjMgJceCOdk0JuqgS9fw81ur5GFVjk+5r+7HGJyQoFmpD/9W
+         bYucLt2/OAV3BmZjqFuGDdeC1BvbnaCJn5swb5Ih16X7GTyuaZ+briaxcs5+A0/tgHM/
+         M31XZitMv1UGRciHnIggBtEjzNWHilQg8p/Gmz7JWm6KUQOM4S4Mw3BxkBxH/G9NNn7j
+         w0RmdSLUyWepSgCAo5LmCgahYcSzQJDRF8xLTX2o4C75Hm59RowJzp0ZURC8LknfgJ7Y
+         LbWA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=8hwCyzdR5jDN81N27vakQEeBvZTU+b2kz1nFG0vYEkM=;
+        bh=+LV9rrYWs25RB/ft+ljEciCi6ekqmpJs3TI2Mmij5Wk=;
         fh=5+QJzvROxDCOLyqLZu15Mecc6E6RMVWMDE7QEnHFDSI=;
-        b=iQwlKy9sk8tznyjM0uap7o4kIJdZAEzRjO69y52W5cYk27uSbz7tJYpYigNdGt1qKl
-         yb2sDqTkr+8m0K3HCSolMOnP6L91EJxkevnN3nNLoBd9RY5XsDwdBNBWnjufisUWiOs/
-         1ZaphCdstHhjf26U/Ag028aSN0IyHACvvJykFOaaPCuHufWybf+JV1IYJgoZBVkdxaan
-         ctNwmey83cbu1zGtZ5+e6sNuIk/ye+hFkRzRfm3NOjtmkE40eKTB8o5Q17yow9iRHyx5
-         VdQSlh2d9UrUBoJZfadSpSRuRF9gzvcodRT+E340/dqyk7Ac2VzVqZHx8O2ZfzDcQhGN
-         k8oA==;
+        b=CTGS9q4Rf0igPmwKs9plycrmCER1fOz22UcMqIWwp1EKUJwscTFkrvxjZJYX40mG7q
+         ytoLfKHcjIg5fuH0ANXrYDuAW8xNe+i6lfNa9vfjR3AIWRkig/jxeGl4iL5ZgM37zVq9
+         tUS2OtQ9+mYtR4mukN/T2RVMUyvuAAst/qEeugzjvBHlOFu+jEuBwggwOGWscJRsqNui
+         m/wg1dcUEktmyvMSmggN3ray3chacx1NQqR7fXvO31abmvGytss6Sd6YxnnfZSTrQADZ
+         xiHGhilD9+fbPH3p0qAjIrhfEmEpcum008NQewHVtysrMOBaU4FOf+hLwBD790xA0N/w
+         6mMQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797448418; x=1798053218; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797450472; x=1798055272; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=8hwCyzdR5jDN81N27vakQEeBvZTU+b2kz1nFG0vYEkM=;
-        b=zS+lxknudfKczzEs32TSP+eqkMHlO3vUl20/LuZsk2mEHkrrY1gT7qzModySUJ4+Vt
-         fphRn1Zcg386gHMuTejyuKbOUv0qol1M57AxCAwUBiVPKxxjVoR113T0WCFNIRdDvRGm
-         GNvlaN9LHhlXhKOJbw3nvS1tfl4SfDsykacFbk7A5bYJqsHHSHC5gWAa5RPyL+4tr36A
-         ZY+HcATIcxDpdfREsEafavC8bkwXmPKcyOaBbC1TlzJBh5hn/C21J/donVoP0deNcjdQ
-         IAm8JMBqQFScbwGAx/067eKRcnxmtEG+1sEwwORD8sKktLMHwRFmYaj1649BVICO4NC6
-         M7Eg==
+        bh=+LV9rrYWs25RB/ft+ljEciCi6ekqmpJs3TI2Mmij5Wk=;
+        b=ChM5onSyRUMTfBDXKM/x0ncTPqpevSEMbGPHRqI+Pgve1Mz4hrswOvSsRU9Pdihvcn
+         OCfP5TdoZcKgWKvjyBKTkU4XpC1yBDRcpw6nA0pyqu4UJCnVfq/FusZ2e5TEvUKtzdQl
+         FaBHF6d5J2C765abR6GgQ3kMfxCVe3xMNIbrFlqzXOsd/9x54KeoZsaUijWa70s5DZie
+         tM5yPShET9faHnZtq5TC4xbzFJ7qevvVfFM9MdIFennqQUtetDVq7XpIPPN6vKQSot7T
+         iqcJMC27nn8/q7LFxV9VqnL4EdHX9EzfXzEWSYp0m7XzfeipXDT+76EXfT/xzFjG/Q27
+         NWHg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797448418; x=1798053218;
+        d=1e100.net; s=20260707; t=1797450472; x=1798055272;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8hwCyzdR5jDN81N27vakQEeBvZTU+b2kz1nFG0vYEkM=;
-        b=dlLnjG1aQSr1rg+OSjyWdXrBI1uIb1K77chb2zvymwQXU3rLV15OOwRJuaeLCVuioV
-         41y58oBFPTCSeoE6HG+g3oerfa+MMDEt1lytnNS7luJZZrISelkU+WOD1zgeq1z8D2i1
-         32Orgd8fpLz9nVps5x0jVOqYi6xSJJqeHJayTJjM/TPM7UZmANPyRnyXeDroKodVd5E/
-         yBYtV4/5Z4Olji65shzKMQ/N5kIZi18R1Xws4Rhib9iaRP1bszJWAxb8FFMCESJMBTqL
-         tIpUDhiFCZVGEaa9QsCybaUa1kAcKEop7DVueVg9S6IJVgwUArNAX3BDaG373f1W7ucI
-         OUhw==
-X-Gm-Message-State: AB4q+uE0o2qeW8RiwxXcUzUuuaggOKHtvt2ntcT7ulwDSxPYOsfh36WV
-	HuWTzLVprHiLWNzkAOn/JGLfQBlmBdwjLMlez5Kt90UE0+rRoyJwLMgGRU+XJ8VDFUlEAGGFuJp
-	T6c56dt+3EyogeWawm/VdAbN+aOMM0XQ=
-X-Gm-Gg: AZFdTZdwXzcjxgK1glZEBLI3Vq00ZbK376JRnGGx52GyeBgQqzNYC9pIinIpChberz4
-	mIbN4qbMmUgqjZT/lWUWQX2ySaHFSxre6zDahY3bwhbvTW0JTsHfldObiOB4rW52Qv0P5lodUK/
-	YW7rM6Fkmi/LGxJSCkrgtxkNRSja2OwDJGLyf34x0maxthG+euVD/zG6idvB1kuMf3OR2iIY0QN
-	uOccBrzN8M+wvy4yKuyG46S4T6lHCxgat2N3fXvGiFOAH+bWZ0lITNgPyOERV8nUlSuxPHAOvhu
-	inSyUqyd/KBFt1xV4sR14NRUoVubCeGUch7445t68Rou46RYcrfK4IU3rC7+NCSYkA6kxuwDQsm
-	YO03gc+LA15jemu4AtCre1S2ugNOzsQZOexs+1ABr8PSiwPqkqe/lbnBXqKLpJVtPNem0suhIDX
-	wYNlOttKYAtuuArmyRBSCPtQKtzUbOK0j62CvothJlzZ5j5g73FtxfGrNxVYNNpZQYKgD7PYFpO
-	hQzKtpWYQ==
-X-Received: by 2002:a05:690c:e1c9:10b0:8ac:6e11:3dde with SMTP id
- 00721157ae682-8b7bf2b8c3bmr10786067b3.60.1797448418143; Wed, 16 Dec 2026
- 11:13:38 -0800 (PST)
+        bh=+LV9rrYWs25RB/ft+ljEciCi6ekqmpJs3TI2Mmij5Wk=;
+        b=1Md8BIVMsja31g/2EPMVFsn5LxS59k6Xm1xRQpetSkj91CwGJBOEZcC02MtlHjZ9/m
+         B47WCYF6z0kuczS4HNhX+MIC11tHSc3Ia0250l/8Ee7ck5DoQiLbDI2qy+OfNhKHjXHT
+         H/KwcmI+A1x4wK5UCxau6YHhh3S3/v8DwUTY+si7ea6OBGGwB4qRmLdCgDScx2ErVK7s
+         7KpS9CgCKCC1yEStDwgigGHvLt6EXucTz08aFFsRUqIP1jwuhJzUurM+Qri25o/EUV6O
+         RJpu0iwwORAiXHZL+zwySFKq0zHPz99Rv5O8vClX+NGC2iLRRyD1cwq+W1ed3PZm0KOo
+         mpYA==
+X-Gm-Message-State: AB4q+uErXKHSMN6+E4PYoKHbw8Cp0bdxvFQcPyY3Cl1p9JeanuJt2ezv
+	pH4wLQ/x+4L7NeRwSNdTEwLn2V1vBFf703neEewUym0pr7Zh8Shkx4I2BKEUNOAdSfYod+agYAs
+	jEKvnYvOh1qSDxkHacJmQrpZ0JHOcxXc=
+X-Gm-Gg: AZFdTZfdCmn5rc+eYShVKrujVAno9BcZQu0GyUuoXmSic9Cd0r6RsIk0INL1bij64m9
+	vsiY5NLzn6db3VtRxXSTsZXHFNm9+yYim1OB1ooYEAS+KAt3EajKqC0NMWuJ0KoFkZrAt3epGzZ
+	xy/P70uJjtf1sgHtS6q6AfT1Dj0UDFeo3uHOp6IuymbGzlrvcMrMTnTlvhELLxOQWXID1GpxuNM
+	zLV9O8aLrrMVOou2k1au/4LVcsGmKrI4ZobQS46DcxJx8LWbTH+sjagTqd36VPE4QnkK+TPsNPw
+	jAmOLKbdCDZ8N2mWmjAhx1SzZrpyhKbNpYFaxu8kbOwXykHMoEn6YObyAuINH9lVGeNvReChgVQ
+	3YctoFLzu9xYvo00nwPNIYiZe4LFi4hteNau0450E0WlirOXrfHMsgKT4quKEoG8Cwm6Qiit7Ma
+	Qgu8R1sTHMJjlgFi+tZ1FArIp7fyek+BRFxlxF+ZcdcAKm18MYKeLDBJ76PPtGogyvoT38yOiCK
+	GNE1XHWwq3TuGWXw/sIwHarORWU3w==
+X-Received: by 2002:a05:690c:13:b0:8ae:98ce:5497 with SMTP id
+ 00721157ae682-8b7cdfe2f13mr5146617b3.0.1797450472308; Wed, 16 Dec 2026
+ 11:47:52 -0800 (PST)
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -105,92 +105,113 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215224949.306324-1-jjanasek@redhat.com> <20261215224949.306324-15-jjanasek@redhat.com>
-In-Reply-To: <20261215224949.306324-15-jjanasek@redhat.com>
+References: <20261216184153.403089-1-jjanasek@redhat.com> <20261216184153.403089-2-jjanasek@redhat.com>
+In-Reply-To: <20261216184153.403089-2-jjanasek@redhat.com>
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
-Date: Wed, 16 Dec 2026 14:13:27 -0500
-X-Gm-Features: Aa3M54qQvGtIW-if42RHFA6gZrJ6SiDGF2WS6Lc1aHgZHbul137jt1x59bmGDpE
-Message-ID: <CAEjxPJ4WTdc3mFY6ckjiW8uaJR0iapGpKxS7EaNFSQDGvhD-Qg@mail.gmail.com>
-Subject: Re: [RFC PATCH userspace v5 14/17] libsepol: add filename transition,
- permissive, polcap, range transition, and role rule iterators
+Date: Wed, 16 Dec 2026 14:47:41 -0500
+X-Gm-Features: Aa3M54ognL4_SghdV2sg0mZ6jh0ld6CM8Az-g1fK6j7IH5d-W-GpZeH_0taEReA
+Message-ID: <CAEjxPJ7V0LbKcEDtZ5KikKg41i+kQ5egoNFytB41AETh=JkpDQ@mail.gmail.com>
+Subject: Re: [PATCH userspace v4 1/3] libsepol: validate a user before
+ changing it in sepol_user_modify()
 To: Jan Janasek <jjanasek@redhat.com>
 Cc: selinux@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 15, 2026 at 5:50=E2=80=AFPM Jan Janasek <jjanasek@redhat.com> w=
+On Wed, Dec 16, 2026 at 1:42=E2=80=AFPM Jan Janasek <jjanasek@redhat.com> w=
 rote:
 >
-> Add sepol_filename_trans_iter for filename_trans rules,
-> sepol_permissive_iter for permissive types, sepol_polcap_iter for
-> policy capabilities, and sepol_range_trans_iter for MLS range
-> transition rules, with sepol_range_trans_iter_get_low_sens()/
-> _high_sens() and _get_low_cat()/_get_high_cat() to reach the level
-> endpoints; the category accessors hand back a sepol_cat_set_iter.
+> From: jan janasek <jjanasek@redhat.com>
 >
-> sepol_polcap_getname() and sepol_polcap_getnum() are not new here.
-> They have been exported since LIBSEPOL_1.1 and are unchanged; a caller
-> that needs them includes <sepol/policydb/polcaps.h>. The new
-> <sepol/polcap.h> does not include it, so that <sepol/sepol.h> does not
-> pull the internal POLICYDB_CAP_* names into the public namespace.
+> sepol_user_modify() destroyed an existing user's data before looking at
+> the new data. A modification that then failed, for example on an
+> undefined role or a malformed MLS level, returned an error but left the
+> user with no roles and an empty role cache, so contexts using the user
+> were no longer valid.
 >
-> Add two separate role-rule iterators: sepol_role_allow_iter for
-> role-allow rules and sepol_role_trans_iter for role-transition rules.
-> They are kept apart because the two rule kinds carry different
-> operands - a role-transition additionally has a target type and a
-> target class - so a single iterator would have to leave fields
-> unset for half its items.
+> It also built the user's expanded role cache, which context_is_valid()
+> uses, only when adding a user. Modifying an existing user left the
+> cache empty, so after a successful modification no context using that
+> user was valid until something else rebuilt the cache.
 >
-> sepol_filename_trans_iter_get_count() walks the table rather than
-> reading policydb_t::filename_trans_count, so the snapshot is
-> guaranteed to match what the iterator yields: the iterator emits one
-> item per set bit of each datum's stypes ebitmap, which is the same
-> walk. The policydb field is maintained separately by the insert and
-> read paths.
+> Resolve and validate the roles and the MLS level and range, and build
+> the role cache, before touching the user; then replace the user's data
+> in one step. Also reject a NULL policydb, key or record, and the
+> addition of a user when the user count is already at its maximum.
+>
+> On a base or module policy, also refuse a default level outside the
+> user's range, and a level or range with a category that its sensitivity
+> does not allow: expand_module() rejects the whole policy for such a
+> user. A kernel policy has always accepted both and still does.
+>
+> Keep the user's bounds when modifying it. user_datum_init() cleared
+> them and only the value was restored, so modifying the child of a
+> userbounds statement dropped the bound. That predates this change.
+> Since the bound now stays, refuse on a kernel policy a role that the
+> bounding user does not have: the kernel would not load the policy. A
+> base or module policy checks bounds when it is expanded.
+>
+> Add tests on a kernel policy: a failed modification leaves the user's
+> roles and contexts as they were, and after changing a user's roles the
+> contexts with the new role are valid and those with the old one are not;
+> that a base policy refuses a default level outside the range while a
+> kernel policy accepts it; that a base policy refuses a category that the
+> sensitivity does not allow, in the level or the range; and that a
+> modified user keeps its bounds and cannot get a role that its bounding
+> user does not have.
 >
 > Signed-off-by: Jan Janasek <jjanasek@redhat.com>
 > ---
 
-> diff --git a/libsepol/include/sepol/permissive.h b/libsepol/include/sepol=
-/permissive.h
-> new file mode 100644
-> index 00000000..1ece0c43
-> --- /dev/null
-> +++ b/libsepol/include/sepol/permissive.h
-> @@ -0,0 +1,47 @@
-<snip>
-> +/*
-> + * Exhaustion: on success, *_next() returns 0. *has_next is set to 1 whe=
-n
-> + * a permissive type was produced (*type_value is the 1-based type value=
-,
-> + * matching sepol_type_query()/type_datum_t.s.value), or 0 when the
+> diff --git a/libsepol/src/users.c b/libsepol/src/users.c
+> index bd257dcd..0fa0c6e8 100644
+> --- a/libsepol/src/users.c
+> +++ b/libsepol/src/users.c
+> @@ -223,10 +281,97 @@ int sepol_user_modify(sepol_handle_t *handle, sepol=
+_policydb_t *p,
+>                 goto err;
+>         }
+>
+> +       /*
+> +        * A modified user keeps its bounds, so on a kernel policy refuse=
+ roles
+> +        * that the bounding user does not have: the kernel rejects a pol=
+icy
+> +        * whose user bounds are violated. A base or module policy checks
+> +        * bounds when it is expanded.
+> +        */
+> +       if (policydb->policy_type =3D=3D POLICY_KERN) {
+> +               const user_datum_t *cur =3D
+> +                       hashtab_search(policydb->p_users.table, cname);
+> +
+> +               if (cur && cur->bounds) {
+> +                       const user_datum_t *upper =3D
+> +                               policydb->user_val_to_struct[cur->bounds =
+- 1];
+> +
+> +                       if (upper && !ebitmap_contains(&upper->roles.role=
+s,
+> +                                                      &new_roles)) {
 
-Nit: type_datum_t is internal, and sepol_type_query() does not return a
-value. Please refer to sepol_type_value_to_name() and
-sepol_type_query_by_value() instead.
+libsemanage applies the local users one by one, in
+semanage_base_merge_components(), so the result depends on their order.
+If a single semanage transaction gives a new role to both a bounding user
+and the user that it bounds, the commit works if the bounding user comes
+first, but fails if the bounded user does:
 
-> diff --git a/libsepol/include/sepol/polcap.h b/libsepol/include/sepol/pol=
-cap.h
-> new file mode 100644
-> index 00000000..b379a949
-> --- /dev/null
-> +++ b/libsepol/include/sepol/polcap.h
-<snip>
-> +/*
-> + * Exhaustion: on success, *_next() returns 0. *has_next is set to 1 whe=
-n
-> + * a capability was produced (*cap_num is a 0-based POLICYDB_CAP_*
-> + * number), or 0 when the iterator is exhausted, in which case *cap_num
-> + * is set to 0 and *cap_name to NULL. Returns non-zero on error. Note
-> + * that 0 is a valid capability number, so exhaustion must be detected
-> + * via *has_next, not via *cap_num.
-> + *
-> + * *cap_name may be NULL even when *has_next is 1: a policy built agains=
-t
-> + * a newer libsepol can set a capability bit this build has no name for
-> + * (sepol_polcap_getname() returns NULL above POLICYDB_CAP_MAX). The
+  libsepol.sepol_user_modify: roles of user bchild_u exceed those of its
+  bounding user aparent_u
 
-Nit: this header no longer provides the POLICYDB_CAP_* names, so please
-describe the number without them, for example "0-based policy capability
-number, see sepol_polcap_getname()".
+The resulting policy would be valid in both cases. On main, both commits
+succeed (although the bound is lost).
+
+The check also misses the opposite case: removing a role from the
+bounding user is accepted even if the bounded user still has it, which
+gives the same kind of invalid policy.
+
+This can only be checked once all users have been modified. Please keep
+the bounds but drop the check from this function, along with the part of
+test_user_modify_keeps_bounds() that expects the role to be refused.
+If you want to catch such a policy, bounds_check_users() already does it
+for the whole policy, and could be called after libsemanage has merged
+the local users, but that can be a separate patch.
