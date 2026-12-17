@@ -1,100 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797522231;
-	b=zqrIzu6AxPRAez4u9qaCEQaUhCM5ySSn8DaAWNoLCOwTu4neawUQI9AyW3scUMEsMS5t
-	 eniUSigKQ5z7Wpv+WImJNsj+gFDZHa8iEh23oVbvfE+E0CHD5kxUM3F1YJg70mhe2nYeR
-	 590HpDv+/u+RZD9SY57dLSqOfLJF6FGgVUb0l/Jv7wSfKqoDKKLkv3GuNvtAEqnXEfR06
-	 wIIr/0D2E/c5jc9LGxcQVsJQ1VMEDGWIxOZa98Dt351G22iL5Dy/K0Qhls6aP//d59Af9
-	 D4R/8W+vj4CT/IXRI9kXPmO0PbazRUQVUV/+xXGCx02EcYPYwRgJgFKKumGEk17+E3A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797522231;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797527714;
+	b=LsFq30MgZjSUvs2aWrIbBSX/OdUOBoTwxDc3apceLQJN7tdqu2S6iJEoMpPl7gcN3UnH
+	 o3stxZ8A70HO8NdQH7iQeE5Tu7fWINSrmSQ7tPGAp5MMpposZXNQYSR8y+YocyPsxT0ek
+	 D78pPQQ/8AS5J4nrJAPCqrEqiJu/dUgR5ZPmRHXUo1FThG+GkTmjYVg/KtBUHFKml6KH+
+	 ZFIip0823OyGXIwiFmsXMKFJ6ed2C0OfbHyFR4AtSmSoFhKD+T1Oqibc+1tDTKAbQBDmW
+	 u+8z0XSxIuAnfsS0SrqksDoMljG9wq5ND1+lW5Zp5LeGnR4kgUuVSeE3UD8lfCMH5MQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527714;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=IAEJ6hPYKWYujE0s/49pWvs2nxfYdqfdbPVHCDCmpKE=;
-	b=GwGhTjlrTVYCzJB/XWcNgLcnsz8zCuhiMJenTYoeehuUNPETwEqjXAqGhKLBDPXUhkvf
-	 1xvH48gizkxQ+wsBFmebVRSxQqV3NlsWot0jGbaGtDiHPgYJM769P0ElTL8b9M19oLiqg
-	 VTfMUjihC3ngYpCFTAGVESr1jCKtdPEUtJgFWivyH35t+SgCTIhfVNDnmUwOOjeIvIqjx
-	 aqnCJ2QE9wSeViXrheohtCA9biQGwZNOUTn/sfBp3DxQdjk9RcPYddGDmAXdTJOMkCGrs
-	 nh2lhv+xgZ2BFjYF0Q2UZPSRrWG3wC9URKXJ15Cuu8oe0+3XzYBA32W/Dhff1H8R6sw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=axoI9Uj7X4HPdC7AVolGkaE44Ts5PTtShyIEbYn7AME=;
+	b=y0qHtpAyjSzrBld9xS44bEXf+MvNk4libkKDzXpoTF5bdK/9h63xNCpcEsn476ZExXsc
+	 lSMUyobNXhLB/GV3gZqiD9Pme/eqU/+JpHV8I0zjByqCbcxLlUNk3puCAbx5dP4ddTF1m
+	 oBe56d+sf5gU/3NqCLfpYjXaUDtLtKNFOBln5ti+MngOzFhABoRaFXvki8yyP5StwpEgB
+	 vZJVWSe+Cfi683/e6X3id/M1Op0ItluMm26akiyLVpCFgsHZicJmGkFAtppsLWL1J/BeN
+	 oawblWPCRdcOZy2VCC0qj8OkjN9rNqeyzatZsIlKO8qrsTvdzzi6Fm3AnEgd6bWbueg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fzLVaxUC;
-	arc=none smtp.remote-ip=209.85.160.179
-Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qmTxqlwG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
+Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 679DD606A32D
-	for <selinux@vger.kernel.org>; Thu, 17 Dec 2026 15:43:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 679DD606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 407CF606A68C
+	for <selinux@vger.kernel.org>; Thu, 17 Dec 2026 17:15:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 407CF606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fzLVaxUC
-Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-55e717f7c9fso10397591cf.1
-        for <selinux@vger.kernel.org>; Thu, 17 Dec 2026 07:43:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qmTxqlwG
+Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b7bf894fecso14845517b3.0
+        for <selinux@vger.kernel.org>; Thu, 17 Dec 2026 09:15:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797527713; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KtqdW2BhxGHNCn6nvQZEG5eS8QMPMJiaPM7WCEOdMtTEW/gKDNkVi+Nv8rRX4/saRC
+         ezULmrvEu4yLvBiLj7sEjMS62WLE61G0holNoQXgNm9I/aguhUhKQ4Hi6jP1lhSZNhfc
+         yakBoEaYnqoB8+Y9zDYgY+JLQqNDdaTMkNbCAGsyRjOYSNWHpKF8GAUMg5KVMkH7LQzj
+         S3n/7zGdafPFh1taQQ6gUnhDgpYNpIYl6d5e+9yRBKhGBlQVch9EbqOV51aQToqxMvaQ
+         A8L8oDnFC13A+SOzaULffdi9w0TqwO90+uQc+XshdNRbuZJzGWpnMnQ/6yq+qL1O9ZwI
+         U1EQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=axoI9Uj7X4HPdC7AVolGkaE44Ts5PTtShyIEbYn7AME=;
+        fh=5+QJzvROxDCOLyqLZu15Mecc6E6RMVWMDE7QEnHFDSI=;
+        b=kpSuVO9+acHvCwkC5HlL+e0cf16xzDsh4z9BOukPY8vbgA2CDcrbY+/GRXzRtDdYup
+         OPFr5YwoUJVctq1wXBlbXsfTPZv5KTTZvmqFfuNwC5VgUTNyVId3k+D8u/rYpPLDqOZI
+         vj7Ieet0AR+BS0CR+jrC8wujDR2E2cMMA9WNrPLuGMmVRDSQ0IjGmyiPxkyTXTjMen+q
+         cDpV6BvWdQ7PyvKtaa2dEO6xwufxRIfWVRUlwU7SAu67xUd+j3fyND6T9zD6s1qSEqPL
+         yqHuBTq0DHLFyRHDF9l37cMwfn3WcDCfdBb5UgYUbqJA0zMKYv5F+BrqQ+P6qEHm47oh
+         PxEQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797522230; x=1798127030; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IAEJ6hPYKWYujE0s/49pWvs2nxfYdqfdbPVHCDCmpKE=;
-        b=fzLVaxUClqp2w6yvl3sQewXNKLQH9aGkk25LzoPpuZPPygSNFank7cD/H3GLSKaooP
-         /Gw0lIB6gkscc2eX0JJG8VfRJzJDzH+ddxuN2veAmuIcucQjgy30XjbPprWiRrt1jL6F
-         dbS6KSeedusT23cyM12GOA+Fd5h8w+d9LEdxCDM49tIbRtruZ+oReKf6cqgibF9tJImf
-         KFRA0GbfBDMWhzVProFi38sk9NFahFsLZsyTvgO7Mv4AtebzB11Q1krPiYvqS5xO9+tL
-         fj8Ibtsa34EEkZy3/JR94rW58yweyYjF3v94OTJULvRH0JeiM7Y4EIk+y8mSzMUyqTdo
-         dDog==
+        d=gmail.com; s=20260707; t=1797527713; x=1798132513; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=axoI9Uj7X4HPdC7AVolGkaE44Ts5PTtShyIEbYn7AME=;
+        b=qmTxqlwG8gvMJBCwfIuMVfoetMbvJyRrJV50PF7cOIASZpvXB9hikVfD9xGxB1gFJC
+         uJkQCkgIlQbr15qRaKqhi5vmGmZ+Wk8kJ76LJ8//EuvVmK94/2PBeNcE4rvgF10ph/3t
+         AqktcumRMvqXD5sVWs+Ax8LS8p51FJ5hd9dXUfmetrSENUqPsUM47J1lGsrRgvq3vWD1
+         Z55PC5bY0G/oCnugJzXVyjaasxYKUd5IRqNXmW3DOpHVNfsCDmKz9LVHi0Gk/qv7qpQr
+         kIt10OTa3Fd2NZWSYOjaMERZ+LqJPuTZPNppZDM7H/eX9TalA6ltVPnP0aIUsKjlS+u4
+         z4BA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797522230; x=1798127030;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IAEJ6hPYKWYujE0s/49pWvs2nxfYdqfdbPVHCDCmpKE=;
-        b=qBmsZnt14N2NEA8ZYTHQ396XiLn668UBP709BqwNcEXku6pVBIQajS8d32/YAHs11t
-         pj+4WsnDe93lE9BJJOlYLkymCokYURkt+efL7Qw/yYVo60WJDW9Gpni7RzeIGDcPChP8
-         5FoySAlhk4ZBPwtRfWMwHt1qVPOYFwXqyGXbD4cvdX8Dps11C3PX6EiwMUJB31ikPMUP
-         Gw/JyHXoV3xxeF+vQW7BfvocZEI2YJRhZj7VVMgzvO29qJfLZODJwu52dUmkzX4VwfWZ
-         f4OFHMeMFuLCTv1Qj5Nh7E09qbgSrjAwmcIuEsFJjX4AtnSz+UUNsNzRA2L6QEdTJAui
-         8awA==
-X-Gm-Message-State: AB4q+uFmolHf/Q5hUesmhi1RyvgAgH6HCccKE4yADE6DadOSRA/PNeaB
-	Gi5Fz+Xt4CJWtSc33q01vTSQ+gIjcvvRg9tPpLgbkHXKYRjBN8k/Ao8MoWMgdH0c
-X-Gm-Gg: AZFdTZfZKPp6CiewUQQpjfY+uQSuQJAq21aXTQWXEdIG5wnzUeSlmLjF90VtROlfVJs
-	71uYPM/WG5FlZq2rSve+VtqGC04SQBPBA1mwuYjkEUO9YG1eT3713v1JYihCVV5N+UDljdRxA9g
-	JwjcWvTYfoBmsSAx/K1OTlwB5QYxxKxb2z9jrchxVYozjw8SXbGbWyqvzs0EMrvzfFC33K1YInl
-	wkDXOMVXsyGCwwuyc2EITlJU/jy5YsvICA6jBF9l2RB9JHVJO5/aRohcdy0yGirsZGwSGiHlX+k
-	HmBcNRfgLVuosQvAptO1KP8rFSwAkmxAZ7xqJEofZJpKRH+xmofUIPd88JDilHObF5mN5NHD6UM
-	y0fuVv4kWbdxsYwO0sQcP0cGo/d9t8E7lYfCyKOmhgYrozw/8lxy7HocV9n6YJ2zcfgAXV0Fkwi
-	dN04xwsNUOPCuFZ1NgY+zHaJdsUddG/9TQsmuc++dIeW3MzpqID/Yg3Xvy5cXbWFTnq+rh6HHpn
-	grO9Hj4AUx5LvrMsgeLznpjq+/Hw0mW3JB3tWXIFCi2Ebk/B/A0pL+4vtAKQvPs+pQbUZ1+ikWr
-	5Glj0gwzi78OqNsQ/0A19z2zPb/4cDWTV7OQ6sGkWG5Dval1WtddnUwilh1A41Fs1rPVc8sN2to
-	Y9HoFpGLbbeEoXmEts2vyfaivDuCJghMLVef9oMu2Mlr3Y38kE8i4Avb3zRbd008MwI1jQpfTO2
-	aIDHO229QLMl/GhhjyZnxOU1MrlM1120O/OYRVXYyfTmJzjoh86srUt7gNLaInJJsLxaLHvymo9
-	FmGyyNU3qUb3hcTdw==
-X-Received: by 2002:a05:622a:a74e:b0:55e:b05f:2e13 with SMTP id d75a77b69052e-56050b19185mr28467511cf.73.1797522230294;
-        Thu, 17 Dec 2026 07:43:50 -0800 (PST)
-Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603dfd83f4sm47877451cf.1.2026.12.17.07.43.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 07:43:50 -0800 (PST)
-From: Stephen Smalley <stephen.smalley.work@gmail.com>
-To: selinux@vger.kernel.org
-Cc: plautrba@redhat.com,
-	omosnacek@gmail.com,
-	jason@perfinion.com,
-	jwcart2@gmail.com,
-	cathy.hu@suse.com,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Dennis Lamm <dennis.lamm@pm.me>
-Subject: [PATCH v3 5/5] python/semanage: allow login mappings to users added in the same import
-Date: Thu, 17 Dec 2026 10:43:14 -0500
-Message-ID: <20261217154314.1621921-5-stephen.smalley.work@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261217154314.1621921-1-stephen.smalley.work@gmail.com>
-References: <20261217154314.1621921-1-stephen.smalley.work@gmail.com>
+        d=1e100.net; s=20260707; t=1797527713; x=1798132513;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=axoI9Uj7X4HPdC7AVolGkaE44Ts5PTtShyIEbYn7AME=;
+        b=BMqVY7ihvoodwr2D4ssdbFtc7+MiWEbBd7LvT1AtvSxB6k9H82GozFh90aEV2cJ/4Z
+         gGIPgDxItzmbrEarV/kWV8/yjRRRON2VMz3d+dzvb+6QH+8uXokYoV+dYkmdKQV4V4L0
+         SJ+rXLzV1Eh+1Ns9yCBsK4eqPu7yjnrVQC+d3L3T3IG9IL9aI4vxH+SBQnvTyCxofTtW
+         EP6RRLIbdIZ94FcyUVpdWwDEBdjPp7nP7jk5dVAFPmQR+tbD6YpjGae54KGkMhvdcacw
+         2tIXYyaMr4Bb6yZPaOuOCFMxHVOdgkJ9VWte9dAv+5SwX2n3ZDHjb+bAHkIUjdzyw5KN
+         WI8g==
+X-Gm-Message-State: AB4q+uGJLVm7AmOLpBjsGAkXANoaq1T0GpemKBWhIpafolvzmkvZG7h2
+	dM+17UcW+M4ji2/jgpIy/MnH/ISL/54Ud/I2kp+axKq0vOHnW49BJW8nUa5JysdNYdSHNf88Uxf
+	6B25PsMgHaZ8o0JQvylTvlYXapcrBy8wE5KhE
+X-Gm-Gg: AZFdTZfI8YQe7HUePRetbv298J82OHAr03ELOddMIM5ZLtNZo5Wy+UUhBHx7F0XmBvL
+	j9Iph1NqqfNkv8iiemHrL1dUVHmB9kUZHc2Vhyqi5G1i2Xm1NUn9GtIbsGsACv0zIxPYonpoVCQ
+	GEo0VQpn3NEd4wLVovhKFTQkl/CMZ64CtDuNXbglXhX92qWJ9fDdLeL7tBN6nIlKTAdMbC8CAEp
+	uiR07xSbgKs2Vo3m+vHjsarGrt1QzyGor4RDOGrvYPljAmRx3goHI9+Ww4pr8I0csq32BjjidDz
+	6KNRYW9oK0NtVefYUChjlz95j1juUdx/jPTWoVLBZIcLrdJdYh1L1YntBCWuyK7j2TO74wsgRrJ
+	JHGSt4wU2/vDSOqNYFV9PqGm3Jwhaf4nJ+kml+PRnX7DUM4mnmoGaki4xamL4fB6l65YwcEi+zm
+	p88UTp3ZqwsvV62qwot4GVKDDqeG9EjN9D05S4C8rMRJqEttBhcQhkKSHzWwoKJDhnOjY7lfy7I
+	gC7BR7E
+X-Received: by 2002:a05:690c:368e:b0:8b7:f009:2560 with SMTP id
+ 00721157ae682-8b7f0092e20mr40767b3.24.1797527713226; Thu, 17 Dec 2026
+ 09:15:13 -0800 (PST)
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -104,369 +105,87 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261216225507.837605-1-jjanasek@redhat.com> <20261216225507.837605-4-jjanasek@redhat.com>
+In-Reply-To: <20261216225507.837605-4-jjanasek@redhat.com>
+From: Stephen Smalley <stephen.smalley.work@gmail.com>
+Date: Thu, 17 Dec 2026 12:15:02 -0500
+X-Gm-Features: Aa3M54rj8hM3iR6v6ZlkHDgBuRpZisJHowjgZohvwFC62H7n6bCXwgOFlK5B9yw
+Message-ID: <CAEjxPJ4Fsk8WE9dRr3ytQaGeJyaEzoJWz5HddA=AVdFmZHNtdA@mail.gmail.com>
+Subject: Re: [PATCH userspace 3/5] libsepol: skip unused values when iterating
+ users and booleans
+To: Jan Janasek <jjanasek@redhat.com>
+Cc: selinux@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-semanage import runs its commands in one transaction. If it adds an SELinux
-user and a login mapping to that user, it fails in either order:
+On Wed, Dec 16, 2026 at 5:55=E2=80=AFPM Jan Janasek <jjanasek@redhat.com> w=
+rote:
+>
+> policydb_validate() accepts a user or boolean value that no user or
+> boolean uses. sepol_user_iterate() and sepol_bool_iterate() walked every
+> value and failed on such a one, so a policy that loads could not be
+> iterated. Skip it. sepol_user_count() and sepol_bool_count() counted
+> every value, unused ones included; count the users and booleans in the
+> table instead, so that they agree with the iteration.
+>
+> Add a test: with one user value and one boolean value made unused as in
+> a policy read with a gap, both functions iterate over the remaining
+> user and boolean, and the counts match.
+>
+> Reported-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+> Signed-off-by: Jan Janasek <jjanasek@redhat.com>
+> ---
 
-  # printf '%s\n' 'user -a -R user_r probe_u' 'login -a -s probe_u probe' \
-      | semanage import -N
-  libsemanage.dbase_llist_query: could not query record value
-  OSError: [Errno 0] Error
+> diff --git a/libsepol/src/booleans.c b/libsepol/src/booleans.c
+> index 9b592c40..8e801e9f 100644
+> --- a/libsepol/src/booleans.c
+> +++ b/libsepol/src/booleans.c
+> @@ -194,6 +195,15 @@ int sepol_bool_iterate(sepol_handle_t *handle, const=
+ sepol_policydb_t *p,
+>         for (i =3D 0; i < nbools; i++) {
+>                 int status;
+>
+> +               /*
+> +                * A value that no boolean uses is skipped rather than fa=
+iling
+> +                * the whole iteration; policydb_validate() accepts such =
+a
+> +                * value.
+> +                */
+> +               if (!policydb_sym_unindexed(policydb, SYM_BOOLS) &&
+> +                   !policydb->bool_val_to_struct[i])
+> +                       continue;
+> +
 
-loginRecords looks up the old and the new SELinux user of a mapping with
-seluserRecords.get(), which only searches the policy, where a user added
-in the same transaction is not found.
+A missing datum is not necessarily an unused value. With the posted
+two-user, two-boolean fixture I cleared only the BOOL2 and USER2 datum
+slots in memory, leaving their names and hash entries intact. On 2/5
+both iterators return -1; on 3/5 both return 0 after delivering just
+one record, although both counts return two. In contrast, with actual
+unused values written to a binary and read back, both counts and
+callbacks give one. Please skip only slots with neither name nor
+datum, and return an error for a half-populated slot. Test the
+datum-only removal as well as the genuine gap.
 
-The lookups were added to get the roles for the audit record. libsemanage
-writes that record since 56d9d20a647a ("Pull auditing into libsemanage."),
-so the roles are no longer used. What is left is the default range of a
-new mapping, which libsemanage also sets when the caller gives none.
-Remove the lookups from adding and modifying a mapping. A mapping to a
-user that does not exist is still refused, by libsemanage, when the
-transaction is committed or, without a range, when it is added.
+> diff --git a/libsepol/src/users.c b/libsepol/src/users.c
+> index 8f460137..026a849a 100644
+> --- a/libsepol/src/users.c
+> +++ b/libsepol/src/users.c
+> @@ -635,6 +636,15 @@ int sepol_user_iterate(sepol_handle_t *handle, const=
+ sepol_policydb_t *p,
+>         for (i =3D 0; i < nusers; i++) {
+>                 int status;
+>
+> +               /*
+> +                * A value that no user uses is skipped rather than faili=
+ng
+> +                * the whole iteration; policydb_validate() accepts such =
+a
+> +                * value.
+> +                */
+> +               if (!policydb_sym_unindexed(policydb, SYM_USERS) &&
+> +                   !policydb->user_val_to_struct[i])
+> +                       continue;
+> +
 
-Deleting a mapping has the same unused lookups, and needlessly fails if
-one of the users is not in the policy. Remove them too.
-
-All three also look up the mapping in the live seusers file, again only for
-the old audit record. With REQUIRESEUSERS=1 in /etc/selinux/config and
-neither a matching mapping nor one for __default__, getseuserbyname() fails,
-so a valid mapping cannot be added. Remove these lookups and the attributes
-that held the results.
-
-This also fixes importing the output of semanage export, which lists
-login mappings before users. A mapping without a range still has to come
-after its user on an MLS policy, but export writes the range.
-
-This needs the preceding libsemanage changes.
-
-Fixes: a0e538c208e5 ("policycoreutils: semanage: proper auditting of user changes for LSPP")
-Reported-by: Dennis Lamm <dennis.lamm@pm.me>
-Link: https://lore.kernel.org/selinux/VYtPgNi_zp1Ew0SbsK-8B1xOYPFSgbAwgJM3poy-hLJiacj6bGbIMgva8HkCQ-LzL8YVqcYZ2CUqTfTTUeOOUIixBoayxXp4p2-EXjpFM1w=@pm.me/
-Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
----
- python/semanage/Makefile             |   1 +
- python/semanage/seobject.py          |  46 +-----
- python/semanage/test-login-import.py | 200 +++++++++++++++++++++++++++
- 3 files changed, 204 insertions(+), 43 deletions(-)
- create mode 100755 python/semanage/test-login-import.py
-
-diff --git a/python/semanage/Makefile b/python/semanage/Makefile
-index 0474390ba181..c12789d2a9c7 100644
---- a/python/semanage/Makefile
-+++ b/python/semanage/Makefile
-@@ -33,6 +33,7 @@ install: all
- 
- test:
- 	@$(PYTHON) test-permissive-store.py
-+	@$(PYTHON) test-login-import.py
- 	@$(PYTHON) test-semanage.py -a
- clean:
- 	rm -rf __pycache__
-diff --git a/python/semanage/seobject.py b/python/semanage/seobject.py
-index 7e703cf8b234..e56ac390d6a5 100644
---- a/python/semanage/seobject.py
-+++ b/python/semanage/seobject.py
-@@ -533,27 +533,13 @@ class permissiveRecords(semanageRecords):
- 
- class loginRecords(semanageRecords):
- 
--    def __init__(self, args = None):
--        semanageRecords.__init__(self, args)
--        self.oldsename = None
--        self.oldserange = None
--        self.sename = None
--        self.serange = None
--
-     def __add(self, name, sename, serange):
--        rec, self.oldsename, self.oldserange = selinux.getseuserbyname(name)
-         if sename == "":
-             sename = "user_u"
- 
--        userrec = seluserRecords(self.args)
--        range, (rc, oldserole) = userrec.get(self.oldsename)
--        range, (rc, serole) = userrec.get(sename)
--
--        if is_mls_enabled == 1:
--            if serange != "":
--                serange = untranslate(serange)
--            else:
--                serange = range
-+        # Without a range, libsemanage uses the range of the SELinux user
-+        if is_mls_enabled == 1 and serange != "":
-+            serange = untranslate(serange)
- 
-         (rc, k) = semanage_seuser_key_create(self.sh, name)
-         if rc < 0:
-@@ -621,23 +607,9 @@ class loginRecords(semanageRecords):
-         return exists
- 
-     def __modify(self, name, sename="", serange=""):
--        rec, self.oldsename, self.oldserange = selinux.getseuserbyname(name)
-         if sename == "" and serange == "":
-             raise ValueError(_("Requires seuser or serange"))
- 
--        userrec = seluserRecords(self.args)
--        range, (rc, oldserole) = userrec.get(self.oldsename)
--
--        if sename != "":
--            range, (rc, serole) = userrec.get(sename)
--        else:
--            serole = oldserole
--
--        if serange != "":
--            self.serange = serange
--        else:
--            self.serange = range
--
-         (rc, k) = semanage_seuser_key_create(self.sh, name)
-         if rc < 0:
-             raise ValueError(_("Could not create a key for %s") % name)
-@@ -652,16 +624,11 @@ class loginRecords(semanageRecords):
-         if rc < 0:
-             raise ValueError(_("Could not query seuser for %s") % name)
- 
--        self.oldserange = semanage_seuser_get_mlsrange(u)
--        self.oldsename = semanage_seuser_get_sename(u)
-         if (is_mls_enabled == 1) and (serange != ""):
-             semanage_seuser_set_mlsrange(self.sh, u, untranslate(serange))
- 
-         if sename != "":
-             semanage_seuser_set_sename(self.sh, u, sename)
--            self.sename = sename
--        else:
--            self.sename = self.oldsename
- 
-         rc = semanage_seuser_modify_local(self.sh, k, u)
-         if rc < 0:
-@@ -679,10 +646,6 @@ class loginRecords(semanageRecords):
-             raise error
- 
-     def __delete(self, name):
--        rec, self.oldsename, self.oldserange = selinux.getseuserbyname(name)
--        userrec = seluserRecords(self.args)
--        range, (rc, oldserole) = userrec.get(self.oldsename)
--
-         (rc, k) = semanage_seuser_key_create(self.sh, name)
-         if rc < 0:
-             raise ValueError(_("Could not create a key for %s") % name)
-@@ -705,9 +668,6 @@ class loginRecords(semanageRecords):
- 
-         semanage_seuser_key_free(k)
- 
--        rec, self.sename, self.serange = selinux.getseuserbyname("__default__")
--        range, (rc, serole) = userrec.get(self.sename)
--
-     def delete(self, name):
-         try:
-             self.begin()
-diff --git a/python/semanage/test-login-import.py b/python/semanage/test-login-import.py
-new file mode 100755
-index 000000000000..0f5e126da37a
---- /dev/null
-+++ b/python/semanage/test-login-import.py
-@@ -0,0 +1,200 @@
-+#!/usr/bin/python3
-+#
-+# Add SELinux users and login mappings to them in one transaction, as
-+# semanage import does, against a private, throw-away policy store. This
-+# needs neither root nor an SELinux enabled system, only the semanage
-+# bindings and seobject importable.
-+
-+import os
-+import shutil
-+import sys
-+import tempfile
-+import types
-+import unittest
-+from unittest import mock
-+
-+import semanage
-+
-+# seobject imports sepolicy (which requires setools) at module level, but
-+# the user and login record operations exercised here never use it. Provide
-+# an empty placeholder when setools is not available, e.g. in CI, so that
-+# the bindings themselves are still exercised.
-+try:
-+    import sepolicy  # noqa: F401
-+except ImportError:
-+    sys.modules["sepolicy"] = types.ModuleType("sepolicy")
-+
-+try:
-+    import setools  # noqa: F401
-+except ImportError:
-+    setools = types.ModuleType("setools")
-+    setools.policyrep = types.ModuleType("setools.policyrep")
-+    setools.policyrep.SELinuxPolicy = type("SELinuxPolicy", (), {})
-+    setools.typequery = types.ModuleType("setools.typequery")
-+    setools.typequery.TypeQuery = type("TypeQuery", (), {})
-+    sys.modules["setools"] = setools
-+    sys.modules["setools.policyrep"] = setools.policyrep
-+    sys.modules["setools.typequery"] = setools.typequery
-+
-+import seobject
-+
-+BASE_CIL = b"""
-+(typeattribute cil_gen_require)
-+(roleattribute cil_gen_require)
-+(handleunknown allow)
-+(mls true)
-+(sid security)
-+(sidorder (security))
-+(sensitivity s0)
-+(sensitivityorder (s0))
-+(category c0)
-+(categoryorder (c0))
-+(sensitivitycategory s0 (c0))
-+(user system_u)
-+(userrole system_u object_r)
-+(userlevel system_u (s0))
-+(userrange system_u ((s0) (s0)))
-+(userrole system_u user_r)
-+(role object_r)
-+(role user_r)
-+(roletype user_r test_t)
-+(roletype object_r test_t)
-+(type test_t)
-+(sidcontext security (system_u object_r test_t ((s0) (s0))))
-+(class test_class (test_perm))
-+(classorder (test_class))
-+(allow test_t self (test_class (test_perm)))
-+"""
-+
-+STORE = "store"
-+
-+
-+class LoginImportTests(unittest.TestCase):
-+
-+    # libsemanage computes its paths once per process, so all tests share a
-+    # store and use different names.
-+    @classmethod
-+    def setUpClass(cls):
-+        cls.root = tempfile.mkdtemp(prefix="semanage-login-test-")
-+        os.makedirs(os.path.join(cls.root, "etc", "selinux"))
-+        with open(os.path.join(cls.root, "etc", "selinux", "semanage.conf"), "w") as f:
-+            f.write("disable-genhomedircon = true\n")
-+            f.write("[sefcontext_compile]\n")
-+            f.write("path = /bin/true\n")
-+            f.write("args = $@\n")
-+            f.write("[end]\n")
-+        base = os.path.join(cls.root, STORE, "active", "modules", "100", "base")
-+        os.makedirs(base)
-+        with open(os.path.join(base, "cil"), "wb") as f:
-+            f.write(BASE_CIL)
-+        with open(os.path.join(base, "lang_ext"), "w") as f:
-+            f.write("cil")
-+        semanage.semanage_set_root(cls.root)
-+
-+    @classmethod
-+    def tearDownClass(cls):
-+        semanage.semanage_set_root("/")
-+        shutil.rmtree(cls.root)
-+
-+    def connect(self):
-+        sh = semanage.semanage_handle_create()
-+        self.assertIsNotNone(sh)
-+        self.addCleanup(semanage.semanage_handle_destroy, sh)
-+        semanage.semanage_set_create_store(sh, 1)
-+        semanage.semanage_set_reload(sh, 0)
-+        semanage.semanage_set_check_contexts(sh, 0)
-+        semanage.semanage_set_store_root(sh, "")
-+        semanage.semanage_select_store(sh, STORE, semanage.SEMANAGE_CON_DIRECT)
-+        self.assertGreaterEqual(semanage.semanage_connect(sh), 0)
-+        self.addCleanup(semanage.semanage_disconnect, sh)
-+        return sh
-+
-+    def setUp(self):
-+        self.sh = self.connect()
-+
-+        # Build the policy of the new store
-+        self.assertGreaterEqual(semanage.semanage_begin_transaction(self.sh), 0)
-+        semanage.semanage_set_rebuild(self.sh, 1)
-+        self.assertGreaterEqual(semanage.semanage_commit(self.sh), 0)
-+
-+        # Do not depend on the accounts of this system, nor on its login
-+        # mappings: with REQUIRESEUSERS=1 and no match, the lookup fails.
-+        for patch in (
-+                mock.patch.object(seobject, "is_mls_enabled", 1, create=True),
-+                mock.patch.object(seobject.selinux, "getseuserbyname",
-+                                  side_effect=OSError),
-+                mock.patch.object(seobject.pwd, "getpwnam"),
-+                mock.patch.object(seobject, "untranslate", lambda level: level)):
-+            patch.start()
-+            self.addCleanup(patch.stop)
-+
-+        self.trans = self.records(seobject.semanageRecords)
-+        self.users = self.records(seobject.seluserRecords)
-+        self.logins = self.records(seobject.loginRecords)
-+        self.trans.start()
-+        self.addCleanup(setattr, seobject.semanageRecords, "transaction", False)
-+
-+    def records(self, cls):
-+        # Bypass semanageRecords.__init__(), which consults the policy
-+        # configuration of the running system.
-+        records = object.__new__(cls)
-+        records.sh = self.sh
-+        records.args = None
-+        records.noreload = True
-+        records.mylog = seobject.nulllogger()
-+        return records
-+
-+    def add_user(self, name, serange="s0"):
-+        self.users.add(name, ["user_r"], "s0", serange, "user")
-+
-+    def check(self, name, sename, serange):
-+        self.trans.finish()
-+        self.assertEqual(self.logins.get_all()[name][:2], (sename, serange))
-+
-+    def test_user_first(self):
-+        self.add_user("first_u")
-+        self.logins.add("first", "first_u", "s0")
-+        self.check("first", "first_u", "s0")
-+
-+    def test_login_first(self):
-+        # The order in the output of semanage export
-+        self.logins.add("second", "second_u", "s0")
-+        self.add_user("second_u")
-+        self.check("second", "second_u", "s0")
-+
-+    def test_default_range(self):
-+        self.add_user("third_u", "s0-s0:c0")
-+        self.logins.add("third", "third_u", "")
-+        self.check("third", "third_u", "s0-s0:c0")
-+
-+    def test_modify(self):
-+        self.logins.add("fourth", "system_u", "s0")
-+        self.trans.finish()
-+        self.trans.start()
-+        self.add_user("fourth_u")
-+        self.logins.modify("fourth", "fourth_u")
-+        self.check("fourth", "fourth_u", "s0")
-+
-+    def test_delete(self):
-+        self.logins.add("seventh", "system_u", "s0")
-+        self.trans.finish()
-+        self.trans.start()
-+        self.logins.delete("seventh")
-+        self.trans.finish()
-+        self.assertNotIn("seventh", self.logins.get_all())
-+
-+    def test_missing_user(self):
-+        self.logins.add("fifth", "missing_u", "s0")
-+        with self.assertRaises((OSError, ValueError)):
-+            self.trans.finish()
-+        # Read the store again, not what the failed commit left in memory
-+        self.logins.sh = self.connect()
-+        self.assertNotIn("fifth", self.logins.get_all())
-+
-+    def test_missing_user_default_range(self):
-+        with self.assertRaises((OSError, ValueError)):
-+            self.logins.add("sixth", "missing_u", "")
-+
-+
-+if __name__ == "__main__":
-+    unittest.main()
--- 
-2.56.1
-
+Same point as above.
