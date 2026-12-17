@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797539492;
-	b=ECEe3yKwvVD+gltQZbu6bCqwXif2QUieIHeoxDLO/6mECnC2CB6dbiKcOtlSBBmlhw7D
-	 ajnpu9wyNzyBI4HRoviF4fRx36mSge1YrU5XDjCHsL/suErSypTNqZ5vZp2yby8DTXJK5
-	 Paj3ulAkL0nhtIl6hacuqOS1tgwHkQJoKiqit2n0ryB0PtjsPvbNr/ihcYOR0yfXbi8xE
-	 Y1Gsv9OS63HGbUdAOncb9xd99v6/XsAkmaDYXnYAuVjq4zlYFETB98wJoKVSf5h5N4Ii6
-	 BwOEtjf0i9Z4l+/mscBQUgMi0Um1y387DefL/e0sAKCYp9C5caxlTey+6knuETpIZhA==
+	t=1797539521;
+	b=viMBGfAM3kHZ4G1BmlggsQKvJBPvX+KR9lmvGdoHTycKJE/7DtJxqKV7GYNBCg0EJSXR
+	 5yY3kPRFozNjVJvYzZMWoZLIpNKi9666pIh/OR6PQurntIbLzvvEhnjBBXPWmASxst7ar
+	 5p2j79y+6dThG+lcMvhvn+CtTyaCV4aPqjVE8txkhV4YCfZshLTHTONj8hD0bA1Jovmgk
+	 LeUd8JoW8NdbsxHJ/xq6Tj82CKOM0DG2UOsv8HyJZMP47UciJHNdWUpyyC7DK3//rn5rX
+	 aFCH+SqtFJXagTSuDDNc6oni6/nF9WUFqTnFMNB44/1zdwedVbG50QHx8yNM6gWBXzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797539492;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797539521;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=hEXa4DRZk/j5uIbj9uiNvQvV+ofsI+9A4FQS/L/wIFA=;
-	b=TKFPXnNz+SfRYkWvD38/nwAWRF5XG97JCKa4RKPGNw7ZZoQbgseuphqdnvWikL9C7z4Y
-	 p5bFbEucFo86Q8qjerPcaFh//xUMll0NA6Bezw9dUkT0IwG6C/FtnJ31Oo1A7l5uKMkZ6
-	 lbdiMwdLwY82Lsye6QWeLcYZ6TfS+dR7CtrMNHcMPH5iTbCnLkNt6HG2TaB2JCCxDpeQ+
-	 oy0k9C0zWlwHeWzXn13/clbH9CAcKmp8xS4+TlOMiXgV13HtE9xSTOZxm4khVd38pxsOW
-	 v2ijC3dSs8Cp7528ogQHx1vFBZ3M4brzaz0QXychQbzuybLUXArgavTA99D4JTZcMtg==
+	bh=lSzp8AH/WYqfhRedIIeofqm1rnALqfzwLRPhm8wfZ1I=;
+	b=Zq+q31aEcZ4ujCm503Uiwp+X0fQbe4hgvjSumsgkUUc04Vdsb3lzPemQmOe9hlUQtbet
+	 5aJ697ZyDG3Dyk+lUNjZdbXgL1HnOplSGua/Hl3VC0eT54MIsnMQKB4BzmYHq8u1wL4jo
+	 Ls5hzClWGti+0kvFAXkRSvB7l5iJhmm1E4POVCkf21NLt/q9BzzTIrSyweqzz1NRXDT7h
+	 FN+z4O6ufTUO5nHL4UlLPbU0TYU7aMzpZVXSUfd9yNioxKMAMWkEgWZ9cWKLAg/q1sbUz
+	 nfysHVysRUlJgp1mU8fYX++E0cyn3NIYXpmPsMC/QzHeBNNIrHav7sISrElDIeGVxOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K8zTcbtT;
-	arc=none smtp.remote-ip=209.85.160.181
-Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lTtiQzTi;
+	arc=none smtp.remote-ip=209.85.217.44
+Received: from mail-vs1-f44.google.com (mail-vs1-f44.google.com [209.85.217.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47814606A31D
-	for <selinux@vger.kernel.org>; Thu, 17 Dec 2026 20:31:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47814606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CC01606A31D
+	for <selinux@vger.kernel.org>; Thu, 17 Dec 2026 20:32:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CC01606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K8zTcbtT
-Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-560479d5bbfso12306281cf.2
-        for <selinux@vger.kernel.org>; Thu, 17 Dec 2026 12:31:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lTtiQzTi
+Received: by mail-vs1-f44.google.com with SMTP id ada2fe7eead31-7d2bf046ceaso581295137.3
+        for <selinux@vger.kernel.org>; Thu, 17 Dec 2026 12:32:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797539491; x=1798144291; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797539520; x=1798144320; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hEXa4DRZk/j5uIbj9uiNvQvV+ofsI+9A4FQS/L/wIFA=;
-        b=K8zTcbtT+JmxSb3VRvvPfZD4Q2t6h30rJDq2FodOoHZik3ia/TaiXNgphOapxJiktI
-         hsQf/ESvz5XhjTg9NuYh0XqP0g45tv1l5lKykHOLceyEbN5WCuRU36RA8a8E1QdHEucg
-         W5CA/vdMnhVvdLYbz2uLWE/wLl8GPI3XXHKd6LfX7KXlu3zpRDsu8hun6RqJxojZ0PLO
-         mGQpQOrzykjfM2xAXxzbf+JwTbGiqU5OpooSUg3kDE4JQkLFrniC73MJeoWkcD9M3TQf
-         kCHxxBBk4W/tN7zHDEB+rFrp9IY2u/htriikuHfVen0EApHq0BB+DQZiVTwBmGH1wojT
-         4v+A==
+        bh=lSzp8AH/WYqfhRedIIeofqm1rnALqfzwLRPhm8wfZ1I=;
+        b=lTtiQzTiMjM8DAQEkKti5cWWLBXPhhpu5gD5/NLgGv/kg5V+FucjgvSsTvwizUiuYe
+         k7a9As9f3jjO8daNTyIKE3kxUib/6oPVAsQ+zfoToJpB9pISQNITwrI+EHZOgvcS50Rr
+         ZZ0HHfIjZpLvSidXYUgJtrh5fo5GIF7w+Z8MJoEj6C+U/98mYj8sWyDJ/5YvJIMw4/H5
+         +wknR2t2ZrlkUY8mv5IOaYeaZZuaqzXkWATYgip1KipAE5LLDj6QgFQ/BPvvQbYbkNzq
+         PkmYV6QB5Kak6Jy6UtUp6mCZ6Z5OPqTKlFSfp0NAhb+WC8HxlvjCwKUe1Dzo87q4Fevj
+         ykNw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797539491; x=1798144291;
+        d=1e100.net; s=20260707; t=1797539520; x=1798144320;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hEXa4DRZk/j5uIbj9uiNvQvV+ofsI+9A4FQS/L/wIFA=;
-        b=LLAvjGgnSA5OgvbZcpfTyxgXpwZBYiMUy4jXxjwwB/O4KzGpCkjRm+RifG36tzvEYH
-         9RSbOJfLJLPizg4luNJncx2Ka3B7vJjZW5MW7MrUXR9eK0H/GezvQaIgG3p+luIoQ6kV
-         WFLczVdEUSFDGY4d4L+5t8MuuFifECTIlk5Jerk1klzw0NHkpKd2tEyTOkMqStE3rX5X
-         G6e7tjtR5ELzwUpLbyrwDd3DwzWHaOqyiXAk4nATi7f5dSQSN7u/jf3CLzzVzIPvuVi7
-         0IA3PwvHgWSdoQ7dST3DJ17izp/Zg6W3u4xuBHzEYHnXev/mU5hzQSGQo6v+o5UZtaRQ
-         i9bw==
-X-Gm-Message-State: AB4q+uHS/P2+k/veqoHUgdMp3rx5oyIdfM8YjwIABLcqtNOawHK2sHdk
-	Gn18xY8tlsfqHtpLMpeKkxnY9ENY2ukYCwxjropRRSn7CVTltmWTgjHyPfC8zpfy
-X-Gm-Gg: AZFdTZf3Lc/7Ge9CYMTofjpDwoWLwRJexVyE7WfUHR0d8Eq1YKJh6Hp8FLN28mKzq4S
-	Fv3uNctjMuNPf+g4zNRsLoEGyfQNrcCY2ZXhgh4cWvPXni4KvvWJNCxDturEYAWuG2ZT3ghB1lG
-	P6eo9R1Ndk/DZ/54/mbgmK7t+ILuRdtqjCwJuUrlwoKkEpup4tMY4Ypw32/VyQnNQ0MEASFDIyg
-	1uJj6mzE+QYR5ez0pUf++MMgAe2LuP8ykgVItsfWSnIdqazqrnI/tQtZ8UMDD8Qyds4QoYIHoZb
-	Ra7MASnU49ejvClMlKBQGpN1r9snVNWRaBxKQ1XA/BabBPaZSwqXlEii1+frOxVSxowwqyFiV9G
-	Z89ZPCFBi+s433WZTKCBKeuzhpSq9uryGEzv0rlUJa5QuU13f1RzzTA5XPLusB82bfryT/265LL
-	BYVFiRCtecca5zqlhMXUiWIllWSIReAUbMeYP3hpd0ARpl+wnefM1LSOp4UQTa+C8imXmH+/0ej
-	06qVA2iUuHYrdCj4cwelHD8cwlK24zDGEuWmuywTFbqEeempPwj6oh8o4+yU1o87MVw84lF7pky
-	RpprfcjMTbOIYh4gHSrDGVF75jFtqPGhc8gVh6enB5xTkxmWfuV4HqF4MrXZWtbJ3b/8mB7vF2W
-	oIgRGUKB+mz87cHtpVHQyf65hdFmUyUtsNg1i7TuT13h8t7t8e4kb8e8e06xHQ4plp9B1UkStDD
-	/IUxE6RnVTr4cPwsLYl97gJ88VCBxxRgz+iMQ5G/Qxpko3qNT037FSQHUpjKvMCOQBloJC
-X-Received: by 2002:a05:622a:453:b0:560:2391:3d93 with SMTP id d75a77b69052e-56050a27d8bmr52064731cf.37.1797539491095;
-        Thu, 17 Dec 2026 12:31:31 -0800 (PST)
+        bh=lSzp8AH/WYqfhRedIIeofqm1rnALqfzwLRPhm8wfZ1I=;
+        b=Lx6e3+y/k93wTgctA38oJu5CAAhGUb+zSRz5nkhWa2mdZaSh0wsR1PeRaFrvYfuBtt
+         UAPC4o8o7GXKcDrpoXzbkdvcSqXWmcRE3U+YAYZRCGlNXc424ALUtzslB3/Os1GEMKU4
+         Ieslogzz625eywt4kaKsNf6MuceFxEoacjhPQrRO/35D6hY7MReYLMIwDttljOACDCpf
+         9zH+Pl2TB9pQL3/qdfIKy7e31dL3tIKKTF9EnxLRm9f+4mOJOmxH8KZ4QanPInTkN4UB
+         csphs6EDqSmSogAdbiRbe3m4S9Tu+pL87ulsEhKQM8Tp/faitQXCCBGQadbAnJo/C792
+         KAjQ==
+X-Gm-Message-State: AB4q+uHAXk6eiqXpfkpfTtgpifAnOtIqOk4g20Q24jlHMCJNGiInW2/U
+	D1lBC4kKR/eBb08o5iNPQ1D58JWa6ujT4N2H39DVHK2OvgoC1JEkhQ3cD7pF+QsQ
+X-Gm-Gg: AZFdTZfKQ4ZdJETtGWb9bYXtOZIvor1hvZ1CVs1E7KwCg1TU3HHDeP/nS20rjnfvtBk
+	njnz6bbXiz+Aynvbi19Ovab3571KrNpJpEfXudJk6Dkk5+1EqDU6Ul7qRxb90o2C0Rc9xh7gIC7
+	KIAFoPbA6gvYS/iobR4MpOksTVGnkpgQHgrJDRLAHN6cRVtIVMeydApcvkj9UrtozW7N5A1146T
+	Jkf6gqPAK5rFN8NylRZ15fQwvA0Mu53dnDtTEVztXEu8X22xp8vJI9DQUnfKTdbU05Fmb6fkH+H
+	ZU5VZ+qM1O1UB5511Fgs+u2KtgzYVqTmvvFrnOoYNPBoU8p42VNaHltqCE6PCoyTobH+QTGpmQb
+	Uwx+x2rmx3bMkXjjFkvokbii9VTwMOuPNHiQJWvkKWCd+3L/JtfvK7cRViR0nmIXcpdDs7W6cpU
+	jlevBRyhRV+Q8HTo1tjVzk4KyTjbuytQADU3tJ/qBJ1P7zbgsimXVPN1aGcdBv7bxlGkblD4Y2E
+	EzA2EnOpyUGbeNtcwXXYDsOYxFPmY6JOpyCWlSBx8T4Gs6SwdmZhTnoLcW19Et8Mh0lmAXw7+L9
+	AIDrGt/wvM3Nmstf/vSiTmV95kX50AFAn/esucnVPW2/gjMT4M6mPhOu5MXGuyRTlOrboqSeJFr
+	X5BGXw2SxeepuN9FZ2xF41kIz/snlqMwXYhg7ajdstPiHtkE04GohN7pqJnJ/KoC7YLcffATwXP
+	IDkSTwApWTK3nms9SPnumHNpU6QYq7zv8YTlj/UPxVkI3fCVD+4WYY4+WehprhsSuaIVI4
+X-Received: by 2002:a05:6102:149a:b0:7d2:7266:2c8a with SMTP id ada2fe7eead31-7dd6c50d519mr1856739137.32.1797539520261;
+        Thu, 17 Dec 2026 12:32:00 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e0ca49esm53671561cf.22.2026.12.17.12.31.30
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9243586fc4dsm52058336d6.41.2026.12.17.12.31.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 12:31:30 -0800 (PST)
+        Thu, 17 Dec 2026 12:31:59 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -85,9 +85,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH] libselinux: do not advise re-creating the class mapping on policy load
-Date: Thu, 17 Dec 2026 15:31:16 -0500
-Message-ID: <20261217203116.1943423-1-stephen.smalley.work@gmail.com>
+Subject: [PATCH] sandbox: document that processes can outlive the default sandbox
+Date: Thu, 17 Dec 2026 15:31:45 -0500
+Message-ID: <20261217203145.1943468-1-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
@@ -100,145 +100,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since commit 784b029c3ffe ("libselinux: update man pages for userspace
-policy enforcers"), selinux_set_mapping(3), avc_has_perm(3) and
-security_compute_av(3) tell applications to call selinux_set_mapping()
-again from a SELINUX_CB_POLICYLOAD callback, in case the new policy
-changes class or permission values. This is neither safe nor necessary.
+Without -M or -X, sandbox gives the command the caller's terminal as
+stdin, stdout and stderr and returns as soon as that one process has
+exited.  A process that the command forked can stay behind with the
+terminal still open, and read what the user types there after sandbox
+has returned.
 
-selinux_set_mapping() replaces the mapping without any locking, so it must
-not be called while other threads use libselinux, and it leaves no mapping
-at all if it fails. Applications are expected to call it only during
-startup. Policy updates do not change the values of existing classes and
-permissions while the system is running; a policy that does so is only
-deployed across a reboot. An application that should use classes or
-permissions added by a new policy can be restarted.
+The -M and -X paths do not have this problem since commit 717463e8d514
+("sandbox/seunshare: run the sandbox in its own PID namespace"), but
+creating a PID namespace takes privilege that sandbox does not have in
+the default path.  Finding and killing the leftover processes there
+would take a lot of code for little gain: the command can already imitate
+a shell prompt while it runs, and the policy may not allow the caller to
+kill sandbox_t.  Document the behavior in sandbox.8 and recommend -M for
+untrusted applications instead.
 
-Document this, and add a THREAD SAFETY section to selinux_set_mapping(3).
-Also drop the statement from the other two man pages that the values may
-change across a policy reload, and qualify "no shared userspace state" in
-security_compute_av(3), as the functions share the mapping.
-
-Reference: ANT-2026-35UAFHO2
+Reference: ANT-2026-JEIOPY62
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libselinux/man/man3/avc_has_perm.3        | 12 +++++++-----
- libselinux/man/man3/security_compute_av.3 | 16 ++++++++++------
- libselinux/man/man3/selinux_set_mapping.3 | 19 +++++++++++++------
- 3 files changed, 30 insertions(+), 17 deletions(-)
+ sandbox/sandbox.8 | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/libselinux/man/man3/avc_has_perm.3 b/libselinux/man/man3/avc_has_perm.3
-index 9ea7c35da3af..828c1b322032 100644
---- a/libselinux/man/man3/avc_has_perm.3
-+++ b/libselinux/man/man3/avc_has_perm.3
-@@ -48,11 +48,13 @@ classes or permissions as inputs, use
- and
- .BR string_to_av_perm(3)
- to map the class and permission names to their policy values.
--These values may change across a policy reload, so they should be
--re-acquired on every use or using a
-+The values of existing classes and permissions do not change while the
-+system is running.
-+Names that were not found can be looked up again after a policy reload,
-+e.g. from a
- .B SELINUX_CB_POLICYLOAD
- callback set via
--.BR selinux_set_callback(3).
-+.BR selinux_set_callback (3).
+diff --git a/sandbox/sandbox.8 b/sandbox/sandbox.8
+index 70e4c02e8bcd..b65efbdca61c 100644
+--- a/sandbox/sandbox.8
++++ b/sandbox/sandbox.8
+@@ -14,6 +14,8 @@ sandbox \- Run cmd under an SELinux sandbox
+ Run the
+ .I cmd
+ application within a tightly confined SELinux domain.  The default sandbox domain only allows applications the ability to read and write stdin, stdout and any other file descriptors handed to it. It is not allowed to open any other files.  The \-M option will mount an alternate homedir and tmpdir to be used by the sandbox.
++.PP
++Without \-M or \-X, processes started by the application may keep running, and keep using the terminal, after sandbox exits. Use \-M when running untrusted applications from a terminal.
  
- An alternative approach is to use
- .BR selinux_set_mapping(3)
-@@ -61,8 +63,8 @@ used by the application to the policy values,
- thereby allowing the application to pass its own
- fixed constants for the classes and permissions to
- these functions and internally mapping them on demand.
--However, this also requires setting up a callback as above
--to address policy reloads.
-+The mapping should be established only once, during startup; see
-+.BR selinux_set_mapping (3).
- 
- .BR avc_entry_ref_init ()
- initializes an
-diff --git a/libselinux/man/man3/security_compute_av.3 b/libselinux/man/man3/security_compute_av.3
-index 98e530959fdf..d777f1c28281 100644
---- a/libselinux/man/man3/security_compute_av.3
-+++ b/libselinux/man/man3/security_compute_av.3
-@@ -67,11 +67,13 @@ classes or permissions as inputs, use
- and
- .BR string_to_av_perm(3)
- to map the class and permission names to their policy values.
--These values may change across a policy reload, so they should be
--re-acquired on every use or using a
-+The values of existing classes and permissions do not change while the
-+system is running.
-+Names that were not found can be looked up again after a policy reload,
-+e.g. from a
- .B SELINUX_CB_POLICYLOAD
- callback set via
--.BR selinux_set_callback(3).
-+.BR selinux_set_callback (3).
- 
- An alternative approach is to use
- .BR selinux_set_mapping(3)
-@@ -80,8 +82,8 @@ used by the application to the policy values,
- thereby allowing the application to pass its own
- fixed constants for the classes and permissions to
- these functions and internally mapping them on demand.
--However, this also requires setting up a callback as above
--to address policy reloads.
-+The mapping should be established only once, during startup; see
-+.BR selinux_set_mapping (3).
- 
- .BR security_compute_av ()
- queries whether the policy permits the source context
-@@ -198,7 +200,9 @@ in
- .BR selinux_set_callback (3).
- .
- The remaining security_compute_* ()
--functions are direct kernel queries with no shared userspace state.
-+functions are direct kernel queries with no shared userspace state,
-+other than the class and permission mapping; see
-+.BR selinux_set_mapping (3).
- .
- .SH "SEE ALSO"
- .BR string_to_security_class (3),
-diff --git a/libselinux/man/man3/selinux_set_mapping.3 b/libselinux/man/man3/selinux_set_mapping.3
-index bb48eb4317a8..2a839c08c6b4 100644
---- a/libselinux/man/man3/selinux_set_mapping.3
-+++ b/libselinux/man/man3/selinux_set_mapping.3
-@@ -19,12 +19,12 @@ struct security_class_mapping {
- .
- .SH "DESCRIPTION"
- .BR selinux_set_mapping ()
--establishes a mapping from a user-provided ordering of object classes and permissions to the numbers actually used by the loaded system policy. If using this function, applications should also set a
--.B SELINUX_CB_POLICYLOAD
--callback via
--.BR selinux_set_callback(3)
--that calls this function again upon a policy reload to re-create the mapping
--in case the class or permission values change in the new policy.
-+establishes a mapping from a user-provided ordering of object classes and permissions to the numbers actually used by the loaded system policy.
-+Applications should call this function only once, during startup, before
-+creating any threads that use libselinux.
-+The mapping is not updated upon a policy reload.
-+To refresh it, e.g. to use a class or permission that a new policy has
-+added, restart the application.
- Generally it is preferred to instead use
- .BR selinux_check_access(3)
- instead of
-@@ -92,6 +92,13 @@ and
- .B file
- class) will be identified by 1, 2, 4, and 8 respectively.  Classes and permissions not listed in the mapping cannot be used.
- .
-+.SH "THREAD SAFETY"
-+.BR selinux_set_mapping ()
-+is not thread-safe.
-+It must not be called while other threads may be using libselinux,
-+including
-+.BR selinux_check_access (3).
-+.
- .SH "AUTHOR"
- Originally Eamon Walsh.  Updated by Stephen Smalley <stephen.smalley.work@gmail.com>
- .
+ If you have the
+ .I policycoreutils-sandbox
 -- 
 2.56.1
 
