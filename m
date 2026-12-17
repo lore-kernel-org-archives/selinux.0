@@ -1,82 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797522145;
-	b=0bvkm1H+IZH6FgVf9ANXuLm7aXWa6ETzPsBuXplayi5P7jRnHglWAKtZGG4+QQed0NuK
-	 9iHMkU6k2+toLqXZo3XmrbTX7UockpUAQyNRKAx+xLeaDL+lJ+yDFsCrczmlmcBucaMsD
-	 PQJPyjEpgqZq8dDE5REmnzl8RhSFzCtPfemMrXuTbT5j71ncHG9k8CYmi8FF7MRM8ZUEb
-	 /HJ452FqqAaZmMlRlHx8VJauIW1Jc/OvIAAVLuE9+PyxZxb03eMERqf+vRb8LTP8IJiV0
-	 SdPJtGs1pVbipjUX8LnrrvnKFXQfwm/1mU7gOSfV+y0dx/5446LpvHso3N9qzV0E8/w==
+	t=1797522146;
+	b=gfxZS3fEELvGKkKYXpfv1wKrkbA5zFDZDQLODbmTFeQfSU3garTVNfSIeTCkJVQXGo68
+	 AGSMl7SqZ1/wAQnTVYuYB3KHFmvV/iARSNmhuwAH23NlVIz0rMAgOj28qqL0iTU0ePm8r
+	 /bY4fqnMVbHVHAbp9RWFs3SkyZIC/AKKoLuBai08e11ILzekhoerrMkXSU9K88CF97E08
+	 U+3x3W16rP6x0oWmcgXm0Kq0UbicogglF+vhiIMeD0CcOLIjgfzHO203KdIB8rysLSp5E
+	 LFRcACW116c76B1iguxxSIVflOyirII2DnVvVQei/vzUswJyGcRgoV/+SiaaoAI7H7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797522145;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797522146;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=qKZ0QweqrcBx2tfG3iguz02/TAAUsfGtO0ExRulnv+g=;
-	b=PVVL2xJYnIifGkb4eKW71wNRDVnHsgMagkrPX6AgZzPkBR7mxLDeOQy1SeB3SXPXAuFE
-	 ZiPCzwTAAYteACtrO2j0MFjbI/dvyNAx7IYeEhVbiYj2W325kbib66aVPbSJGukAasWCi
-	 uAwa1GML971q+pfsjZ78OajTMQUyikw+3qcUtPU/eEMvcto3cUnIFc1uv+Qn+0212Dpb3
-	 lVs/r98ck+t08A8gTMa+h4Ff6Ixe2erxrOtqFLDcHw/8sbSNz+pk/DbQ+XZeaonlyxpOA
-	 WJ9QdsEHTZgORTNNZ0WZA+oIQKV0mVqLt51Rr+RAFusWk8Uo4nFB5PZVhdY4iOcovqA==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jxE9vR0hj1G2EGeO5YIreFNIFXSb6PmQFQPZuO99ZNc=;
+	b=QtkpDhnhm14OC8chR0H03/KSzqKFzJpmZ/ZLKAc66qze27vcXgEd84HQCLC5RScMUDcq
+	 u94W4k8btOfVEeOGxGX+Qx6B/57YfAPLYvhX6qwC4/hi9/riNbu9RYFdt8IxmUdLMEJkG
+	 jkHl9zpekRLoIjoeN6NZ+WaHKpBZCldCdXkcDneZV9M7UCwu5SOqunfvzkl0V5a+okkCn
+	 8rZirQvz3IvWjxlS4XPhoT2lztYRznnilnre86NQdLlWdELR46LOZin4J3o6oUeZztF3X
+	 8uNt7jJDvjvyXHhjOFYq2c5yhGZgdtQKqGyfSKDHL6tGroMHqIXs2Sal+mm2Vi8DEsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qi5RCeuj;
-	arc=none smtp.remote-ip=209.85.219.43
-Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M3cst52y;
+	arc=none smtp.remote-ip=209.85.160.180
+Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03D3C606A33C
-	for <selinux@vger.kernel.org>; Thu, 17 Dec 2026 15:42:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03D3C606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAE20606A688
+	for <selinux@vger.kernel.org>; Thu, 17 Dec 2026 15:42:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAE20606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qi5RCeuj
-Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-921cf98f9e4so3448256d6.3
-        for <selinux@vger.kernel.org>; Thu, 17 Dec 2026 07:42:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M3cst52y
+Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-53644ab1f7bso8046211cf.3
+        for <selinux@vger.kernel.org>; Thu, 17 Dec 2026 07:42:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797522144; x=1798126944; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qKZ0QweqrcBx2tfG3iguz02/TAAUsfGtO0ExRulnv+g=;
-        b=qi5RCeuj498gLWYsY1XiIesMOuGJ4HAuwHS7fIXc/QmyhzZY1M/InM1nmaVY8WHWNH
-         TnXnZOIgbvmhunVqormcCorm/zt5qEk1EYTarpOprgwapAv/opEVcYANMa8i5LpWb90h
-         cyYCjkWBwPL0tRn3uTOZ6ZRJA+MJAJeecKUCIsopLJ8qKvi69AF87c4e+bkK8sDwfX/z
-         KnODE4MZgebDdj6LIYenXfXT0vDQyLBWpHSWPYQTSGLkWHb8LIU8BrRswl3BJH8/gvxq
-         HLs1MPGBkUlWB3W/e1NHlasFm35Z/RaHUmIQLzi52DVHKl8hXwE6PNu/iGVFuJJrskOF
-         hhIQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797522144; x=1798126944;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797522145; x=1798126945; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qKZ0QweqrcBx2tfG3iguz02/TAAUsfGtO0ExRulnv+g=;
-        b=Y0jEbncUJwui3yJqbToosu+MMobDJNFEDosNhpyiuZXqQtsMshBVDZ7D36WYf06oMC
-         Mhrp/tdfUJf3sihXYAI6PH9PJ2MCpmfJRQFrwrJAd8nBxd7ejUZ1ZKMhttikHtGAbFjK
-         7YoS53NDJaiGQyuT9KadO47hKUvO5CdJ39osF4sDpaZ8tlsPeg4u3XJyZ9a8v4laHZxg
-         Ft4CzX2tDATWAtFYTuORlat1xi8dtZ4KvXPVJXPCe5k03cAn+qGFSMk4gZu8/OuV23je
-         9adQ5b5VbGSQAEvGhAsWOYUbVpZvdUWERx96XN1hO0tD9UPqVGNKNtQaTKaEjCnq8RhM
-         PzKw==
-X-Gm-Message-State: AB4q+uGSkUi/XRm+f+C9sunXhePrO5KvElTntXmT2Zx3UxOQKG1bDNzh
-	P7noufOQsl9rKEmtWZQOo7WZRyyIKfrDQCMYfEjQ/ucZhKEMeeNrk4lyrPxRVqh8
-X-Gm-Gg: AZFdTZfBXd0Q0ZzGsdLkWuS6QwcW0TnYy7I3pbsTgLyc+GopgQKdvhUrA/yccuVC0A3
-	BgaPw+vsfdpLkaF19PEJZ8etjSVzCSiWq67Obcp/ZlMON7CD2qqG1S5RtjQxDjqeJfv6NWNQxBQ
-	vsKSdkdO7Nvju6UYH20nAyX3CURsv/i0/trIEgpOhXmUNlW8pr09igOfn9Jr30xUfuYLfgmcOTO
-	KXgG/S8yELhX2GFd9TZpKQg4KXTJN0ChffUmqeLRGUM2Ut8ofyQvZoffzXY+tOl3t7hD34/3FAH
-	dE06XKHTsVI8GafR0pq05EI5tKZfZh5kPw0l97MZO9AwA3i6vnn3z8jE7LFHrYKkUCy6oTbjIPe
-	b0z3j0ijxNTB/tBhIwv6duYPAU46cjW6KJK8XIvBDGg7S8TMHJ096Tr7p9VrTRWvF8zJ7kwSp7b
-	H09PszXHXUz/511GHH5o2wUJxZqWic3HjeMbxhnr/hwsBRPLqLvqb/4u2Q7KS+WrAHBZYcU2Ljs
-	BtVKohJphxb36JEc5m37ZcvhacPNCmuimOQTNe7KlHlK5M1qQB3pfNNNABx2VE4G8qP1zEKE2/E
-	hIRzi4OG+vO+4FezcZt52Xe972AXwarqYfyiWxpZ+Ojygg44KzxvYnm4grtSbNceaKvLOLEnTVN
-	hTY03NnFD+fxMAv3NqLxuU5W8wpnFMTLChxheh8vZWBLCZHJs38ctkcW7sUHCpkEPJd5Lxy1mWC
-	cX1DFvY7f++nGbLUi7/KMN37uPn/zaPlBMls6OQHiO6pLKpq9oSIY73RhHkUuUpaUkyUt/mg==
-X-Received: by 2002:ad4:5c47:0:b0:924:5280:fd95 with SMTP id 6a1803df08f44-92453213e07mr46024766d6.0.1797522143521;
-        Thu, 17 Dec 2026 07:42:23 -0800 (PST)
+        bh=jxE9vR0hj1G2EGeO5YIreFNIFXSb6PmQFQPZuO99ZNc=;
+        b=M3cst52ymOv0MaKQqlkGSTDBjOX1g6Vb79ZdRqUSgy93xBMX5ZX4TC6/Y0cu0Op8R8
+         DJM4hAd4OAovlMB8dLGsKa3+8jfkPbcOfprXBtq/8XqLiXCCbLlPRkzKiabQ+l/2dz4H
+         ML5BhHnrwnAkpbdQnfmx7sZvN3h4ZIJaFwBWzdZEEaMdI5FUQWhkEw/TqDhVkWzngJEY
+         z2PNtYLqnMQ/NVSjTJlCTGDAVUfFip4a4V1ss6d7METyKIHekoevRG5pRBedIn6ahI83
+         bq7tNwgi6pCnzAj1csocNs7oHm2rEHoDy/wBeN7yoQT80aQkdJvZZAXbT24qBtanTK7X
+         rpSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797522145; x=1798126945;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jxE9vR0hj1G2EGeO5YIreFNIFXSb6PmQFQPZuO99ZNc=;
+        b=W6L/4SqJvkI7HcQFlaa4zL/jBXlQ3eYitrDU6BgCPfvvJVkz8t9WFWs3cXhELDQzak
+         eBdlWAhwRFRGsRkctc66Y4++ZDFAO8WJ67YWfVpqn++eI2ozLGHAafXiCO7bhshHlh3r
+         YZSyXGPmPPSR/fFeDaq2y5PFVfIhw/OExLHI0nZIikhOZEIqh0R1W9TFleJSjMo2NrOn
+         I4giQw9G0NXWFMjcApPUwLor0tzOMwooNWt8EOHDsheifPAuBipJ6yFbRAlAlxj/TJ2k
+         z8+F8CQ+AaHTyu1H0CSKlsL76zo4EXY1zQCdAjOjiFys2cqgDVo/iE2QL5zwDdKgzo3c
+         kwSw==
+X-Gm-Message-State: AB4q+uHlRNQ8lxNt8RXuwN6ZPHh7pPkjNhppKz+6x8ELlauuMfRS/45a
+	0F2hqKrHrNTZFAeFUmD6cVF75NrCGS9crw9mt0DqIrFcjjClBgxk/u2UuXMtKVJR
+X-Gm-Gg: AZFdTZcHfJ8+8FoBVsJ41IyUn1F5r5UnFJ3eaxEfqWJU5zhVwZBQqxG9+W3A3JlI2le
+	rklMKimX8dJl6ZXkXuNAE7wtKNo8zbich2N7UTWwVW2cn9cjZk2BLtcR85UCHCfO5TNMgAdQGNy
+	bPlescVpyb/mGklvVur+bGZgWwhIqmrNVYKi99rfQdj9bpH0I3HN69fJuyzaGq1aWYdpWyCwv7V
+	P9Igy+1BDIb26PlCu70CgHHyBq9ScaabqvCMiuT7P36yFEDomaknrXoQ7hHF0euX/0PX0iyY6tK
+	07aHVV3LO9CRp8Gt8Qpl3e/ILKFTrZDiFQ1lSHkVwFVnQQj3trpAPwCFlFJ6ThDNzobJlM0ukKE
+	nKJ4kJhSP5AmqmSUkUqeoCP1orXvKFOOR3rJ5FKOntF3lEb4aLSv054VYInYC3NuvFaaeV3E0Ih
+	Z24cyJqfw/1VaJd/OmGzAoCtaW5RUSUkhOBrx+pUyJckNdcLojpQNdWz9NyQts0iXQt0WOkfffY
+	eVvdwDSQ7fY733rj7427OIh4D090XUlROcC4V3IK1jM0Nt2dXFew08Fsx84RlsUkCIgJ9qnFXGc
+	IY/ZBnlBPyQAXqukPFwxji1okdG+roC7Uy6rZY3Gg5IE40GcuCA3VTeLHcIi/UzkRnPpRkDqsTn
+	sQ/zNaFL4UeUZ3ARPsXfpCk3QNqeBI/boMYje6KUTBnX2WDdTRxqkhA26suNRmoWUvdSFwycuvf
+	Wf7oC67mmUy4daHe5aKgm2UHgDPxxG3HRBKbDHcrVdRAovs2EgMQjrA6IPLH2jqgREkbOKOQ==
+X-Received: by 2002:a05:622a:1791:b0:55e:b02a:12ae with SMTP id d75a77b69052e-56050aa3994mr32883361cf.35.1797522144583;
+        Thu, 17 Dec 2026 07:42:24 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9243586fee6sm46795566d6.42.2026.12.17.07.42.22
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9243586fee6sm46795566d6.42.2026.12.17.07.42.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 07:42:23 -0800 (PST)
+        Thu, 17 Dec 2026 07:42:24 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -85,10 +87,12 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH v6 01/12] policycoreutils: fixfiles: take fixfiles_exclude_dirs literally
-Date: Thu, 17 Dec 2026 10:41:56 -0500
-Message-ID: <20261217154207.1621860-1-stephen.smalley.work@gmail.com>
+Subject: [PATCH v6 03/12] policycoreutils/setfiles: canonicalize the -r and -e directories
+Date: Thu, 17 Dec 2026 10:41:58 -0500
+Message-ID: <20261217154207.1621860-3-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261217154207.1621860-1-stephen.smalley.work@gmail.com>
+References: <20261217154207.1621860-1-stephen.smalley.work@gmail.com>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -100,626 +104,387 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Except with -N and -B, fixfiles collects the directories listed in
-fixfiles_exclude_dirs in a string of -e options and expands it unquoted.
-A name with a blank is split, and one with globbing characters is
-replaced by the names that match it: with private[1] excluded and a
-directory private1 next to it, setfiles and restorecon relabel the former
-and skip the latter. filesystems_to_relabel() drops the wrong mount in
-the same way, and also breaks names that contain "-e ".
+Since setfiles started setting SELINUX_RESTORECON_REALPATH,
+libselinux canonicalizes every pathname to label before comparing it
+to the alternate root with strncmp(). set_rootpath() still stored the
+-r argument as typed. So a relative root, a root containing "//" or
+"/./", or one reached through a symbolic link matched nothing:
+"setfiles -r rootfs file_contexts rootfs" reported "is not located in
+alt_rootpath" for every file and exited 255. This is a regression in
+3.12-rc1.
 
-Use the array that -N and -B already use in all modes, always quoted.
-Nothing can depend on the globbing: an entry that does not name a
-directory literally has always been skipped.
+Canonicalize the root with realpath(3) in set_rootpath(). setfiles
+turns on REALPATH, so it is the right place to do this. libselinux is
+left alone, because other users of
+selinux_restorecon_set_alt_rootpath(3) may pair a non-canonical root
+with non-canonical pathnames and no REALPATH.
 
-The mount points have the same problem. They are kept in strings that are
-expanded unquoted, and in the notation of /proc/self/mounts, where a blank
-is written as \040. An excluded mount point "with space" is therefore not
-recognized as excluded, and setfiles is told to relabel "with\040space"
-instead, which is a different directory if it exists. Read the mount table
-once, decode the names and keep them in arrays. setfiles expands its
-arguments with glob(3), so escape the pattern characters for it, as for
-find -path. The options of a mount are now taken from its own line, rather
-than from any line that contains the name of the mount point.
+Reject "/" after canonicalizing the root rather than before. Otherwise
+"//", "/." or a symbolic link to "/" passes the check, and libselinux
+strips the resulting "/" to an empty root, which is the same as not
+using -r at all.
 
-Blanks around a name in fixfiles_exclude_dirs are still ignored, as they
-are more likely left there by accident than part of the name. A name that
-does end with a blank can be given with a slash after it. Say so in
-fixfiles(8).
+The directories given with -e are compared with the same pathnames, and
+have the same problem, with and without -r: an exclude that is reached
+through a symbolic link, or that contains "//" or "/./", is ignored
+without a message, and the directory is relabeled. With -r this was hidden
+by the error above. Exclude the directory that realpath(3) finds as well as
+the name as typed, which still matters for other files that are given to
+restorecon without -R. This applies to restorecon in general, which has
+always canonicalized the pathnames. Say so in setfiles(8) and
+restorecon(8).
 
-setfiles and restorecon compare the excluded directories with the canonical
-pathnames that they walk. An entry such as /srv//data or /srv/./data, or one
-that leads through a symbolic link, is therefore ignored, although fixfiles
-prints that it skips the directory. Resolve the entries with realpath(1).
+Behaviour changes: a root that cannot be resolved (a dangling symlink,
+EACCES) is now a fatal error instead of a per-file one. And
+"setfiles -r LINK spec LINK", with LINK a symlink to the root, now
+reports a mismatch where it used to label the symlink itself as "/";
+"setfiles -r LINK spec LINK/etc" now works.
+"-e LINK", with LINK a symlink to a directory, now excludes that directory
+as well. "fixfiles -C" excludes /home and others in this way, so it now skips
+e.g. /var/home where /home is a link to it.
 
-Add a test that runs fixfiles with a scratch mount table and stand-ins for
-setfiles and restorecon and checks their arguments.
+Add policycoreutils/tests/test_setfiles_alt_root.sh, run from the
+previously empty policycoreutils "test" target. It uses setfiles -n,
+so it needs neither root nor SELinux, and it fails without this fix.
+It also checks that a sibling whose name starts with that of the root is
+rejected, which needs the previous patch, and the excluded directories.
+It is only skipped where the host is verified to keep setfiles from
+reporting labels: the policy does not know the context, no policy is
+loaded, so that the kernel replaces it by its own, or the file system has
+no labels. A setfiles that cannot be run fails the test.
 
-Fixes: 275560b2a380 ("policycoreutils: fixfiles: introduce /etc/selinux/fixfiles_exclude_dirs")
+Reference: ANT-2026-93XS0ZCB
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- policycoreutils/Makefile                      |   1 +
- policycoreutils/scripts/fixfiles              | 220 ++++++++++--------
- policycoreutils/scripts/fixfiles.8            |   6 +-
- .../tests/test_fixfiles_exclude.sh            | 173 ++++++++++++++
- 4 files changed, 299 insertions(+), 101 deletions(-)
- create mode 100755 policycoreutils/tests/test_fixfiles_exclude.sh
+ policycoreutils/Makefile                      |   2 +
+ policycoreutils/setfiles/restorecon.8         |   1 +
+ policycoreutils/setfiles/setfiles.8           |   1 +
+ policycoreutils/setfiles/setfiles.c           |  41 +++++-
+ policycoreutils/tests/setfiles_probe.sh       |  78 +++++++++++
+ .../tests/test_setfiles_alt_root.sh           | 128 ++++++++++++++++++
+ 6 files changed, 244 insertions(+), 7 deletions(-)
+ create mode 100644 policycoreutils/tests/setfiles_probe.sh
+ create mode 100755 policycoreutils/tests/test_setfiles_alt_root.sh
 
 diff --git a/policycoreutils/Makefile b/policycoreutils/Makefile
-index 37fdd4cee30f..897065a4f680 100644
+index 897065a4f680..132c1d3051c8 100644
 --- a/policycoreutils/Makefile
 +++ b/policycoreutils/Makefile
-@@ -12,4 +12,5 @@ all install relabel clean:
- 	done
+@@ -13,4 +13,6 @@ all install relabel clean:
  
  test:
-+	bash ./tests/test_fixfiles_exclude.sh
+ 	bash ./tests/test_fixfiles_exclude.sh
++	(cd setfiles && $(MAKE) setfiles)
++	LD_LIBRARY_PATH="$(CURDIR)/../libselinux/src:$(CURDIR)/../libsepol/src$${LD_LIBRARY_PATH:+:$$LD_LIBRARY_PATH}" sh ./tests/test_setfiles_alt_root.sh
  	sh ./tests/test_fixfiles_onboot.sh
-diff --git a/policycoreutils/scripts/fixfiles b/policycoreutils/scripts/fixfiles
-index 02df2e5aca30..779a69f00e22 100755
---- a/policycoreutils/scripts/fixfiles
-+++ b/policycoreutils/scripts/fixfiles
-@@ -36,34 +36,48 @@ function useseclabel {
- }
+diff --git a/policycoreutils/setfiles/restorecon.8 b/policycoreutils/setfiles/restorecon.8
+index ca72d0a59b8f..2dbbc6f3b6e9 100644
+--- a/policycoreutils/setfiles/restorecon.8
++++ b/policycoreutils/setfiles/restorecon.8
+@@ -84,6 +84,7 @@ but operates in a slightly different manner depending on its argv[0].
+ .TP
+ .BI \-e \ directory
+ exclude a directory (repeat the option to exclude more than one directory, Requires full path).
++If the name leads through symbolic links, the directory that it leads to is excluded.
+ .TP
+ .BI \-f \ infilename
+ .I infilename
+diff --git a/policycoreutils/setfiles/setfiles.8 b/policycoreutils/setfiles/setfiles.8
+index 26f8760132e5..09e3f5a5a740 100644
+--- a/policycoreutils/setfiles/setfiles.8
++++ b/policycoreutils/setfiles/setfiles.8
+@@ -78,6 +78,7 @@ show what specification matched each file.
+ .TP
+ .BI \-e \ directory
+ directory to exclude (repeat option for more than one directory).
++If the name leads through symbolic links, the directory that it leads to is excluded.
+ .TP
+ .BI \-E
+ treat conflicting specifications as errors, such as where two hardlinks for
+diff --git a/policycoreutils/setfiles/setfiles.c b/policycoreutils/setfiles/setfiles.c
+index 194dabb842ac..22edbd64b162 100644
+--- a/policycoreutils/setfiles/setfiles.c
++++ b/policycoreutils/setfiles/setfiles.c
+@@ -49,19 +49,46 @@ static __attribute__((__noreturn__)) void usage(const char *const name)
  
- #
--# Get all mount points that support labeling.  Use the 'seclabel' field if it
--# is available.  Else fall back to known fs types which likely support xattrs
--# and we know were not context mounted.
--#
--get_all_labeled_mounts() {
--FS="`cat /proc/self/mounts | sort | uniq | awk '{print $2}'`"
--for i in $FS; do
--	if [ `useseclabel` -ge 0 ]
--	then
--		grep -F " $i " /proc/self/mounts | awk '{print $4}' | grep -E --silent '(^|,)seclabel(,|$)' && echo $i
--	else
--		grep -F " $i " /proc/self/mounts | grep -v "context=" | grep -E --silent '(ext[234]| ext4dev | gfs2 | xfs | jfs | btrfs )' && echo $i
--	fi
--done
--}
--
--get_rw_labeled_mounts() {
--FS=`get_all_labeled_mounts | sort | uniq`
--for i in $FS; do
--	grep -F " $i " /proc/self/mounts | awk '{print $4}' | grep -E --silent '(^|,)rw(,|$)' && echo $i
--done
-+# Set DECODED_NAME to a name from /proc/self/mounts, where the kernel writes
-+# blanks, newlines and backslashes as octal escapes.  The backslash comes
-+# last, so that its result is not taken for the start of another escape.
-+#
-+decode_mount_name() {
-+    DECODED_NAME=${1//\\040/ }
-+    DECODED_NAME=${DECODED_NAME//\\011/$'\t'}
-+    DECODED_NAME=${DECODED_NAME//\\012/$'\n'}
-+    DECODED_NAME=${DECODED_NAME//\\134/\\}
- }
- 
--get_ro_labeled_mounts() {
--FS=`get_all_labeled_mounts | sort | uniq`
--for i in $FS; do
--	grep -F " $i " /proc/self/mounts | awk '{print $4}' | grep -E --silent '(^|,)ro(,|$)' && echo $i
--done
-+#
-+# Set the arrays FILESYSTEMSRW and FILESYSTEMSRO to the mount points that
-+# support labeling.  Use the 'seclabel' field if it is available.  Else fall
-+# back to known fs types which likely support xattrs and we know were not
-+# context mounted.  Always expand the arrays quoted: the names may contain
-+# blanks and globbing characters.
-+#
-+get_labeled_mounts() {
-+    local dev dir type opts rest seclabel lastrw= lastro=
-+    FILESYSTEMSRW=()
-+    FILESYSTEMSRO=()
-+    seclabel=$(useseclabel)
-+    # Sorted by mount point, so that repeated ones are next to each other.
-+    # Not with <(...), which needs /dev/fd: a chroot may lack it.
-+    while read -r dev dir type opts rest; do
-+	if [ "$seclabel" -ge 0 ]; then
-+	    [[ ,$opts, == *,seclabel,* ]] || continue
-+	else
-+	    [[ $opts != *context=* ]] || continue
-+	    [[ $type =~ ^(ext[234]|ext4dev|gfs2|xfs|jfs|btrfs)$ ]] || continue
-+	fi
-+	decode_mount_name "$dir"
-+	if [[ ,$opts, == *,rw,* && $dir != "$lastrw" ]]; then
-+	    FILESYSTEMSRW+=("$DECODED_NAME")
-+	    lastrw=$dir
-+	fi
-+	if [[ ,$opts, == *,ro,* && $dir != "$lastro" ]]; then
-+	    FILESYSTEMSRO+=("$DECODED_NAME")
-+	    lastro=$dir
-+	fi
-+    done <<< "$(LC_ALL=C sort -k2,2 /proc/self/mounts)"
- }
- 
- SELINUX_CONFDIRS="/etc/selinux /usr/lib/selinux"
-@@ -77,11 +91,18 @@ selinux_resolve() {
-     return 1
- }
- 
-+#
-+# Set the array EXCLUDE_PATHS to the directories listed in
-+# fixfiles_exclude_dirs.  Always expand it quoted: the names may contain
-+# blanks and globbing characters.  The names are canonical, so that they can
-+# be compared with the mount points and the ones setfiles, restorecon and find
-+# walk, also below the temporary root of -M.
-+#
- exclude_dirs_from_relabelling() {
-     local f i p
-     EXCLUDE_PATHS=()
--    exclude_from_relabelling=
-     f=$(selinux_resolve fixfiles_exclude_dirs) || return 0
-+    # read drops the blanks around a name.  They are hardly ever intended.
-     while read -r i || [ -n "$i" ]
-     do
- 	# skip blank line and comment
-@@ -91,19 +112,20 @@ exclude_dirs_from_relabelling() {
- 	[[ "${i}" =~ ^[[:blank:]]*# ]] && continue
- 	[[ ! "${i}" =~ ^/.* ]] && continue
- 	[[ ! -d "${i}" ]] && continue
--	# Legacy callers expand this string unquoted. Keep the file's
--	# spelling, including a trailing slash, so private[1]/ does not
--	# match the sibling file private1.
--	exclude_from_relabelling="$exclude_from_relabelling -e $i"
--	# The array is quoted. Drop every trailing slash, but leave "/"
--	# alone. One slash would turn /// into // and private// into private/.
--	p=$i
--	while [[ $p != / && $p == */ ]]; do
--		p=${p%/}
--	done
-+	p=$(realpath -- "$i") || p=$i
- 	EXCLUDE_PATHS+=("$p")
-     done < "$f"
--    echo "$exclude_from_relabelling"
-+}
+ static void set_rootpath(const char *arg)
+ {
+-	if (strlen(arg) == 1 && strncmp(arg, "/", 1) == 0) {
++	/*
++	 * SELINUX_RESTORECON_REALPATH canonicalizes the pathnames to label,
++	 * and they are matched against the alternate root as strings, so
++	 * the alternate root has to be canonical as well.
++	 */
++	r_opts.rootpath = realpath(arg, NULL);
++	if (!r_opts.rootpath) {
++		fprintf(stderr, "%s:  cannot resolve alt_rootpath %s: %s\n",
++			r_opts.progname, arg, strerror(errno));
++		exit(-1);
++	}
 +
-+#
-+# Set the array EXCLUDE_ARGS to the options that exclude EXCLUDE_PATHS.
-+#
-+set_exclude_args() {
-+    local e
-+    EXCLUDE_ARGS=()
-+    for e in "${EXCLUDE_PATHS[@]}"; do
-+	EXCLUDE_ARGS+=(-e "$e")
-+    done
++	/* Check the canonical name, to catch every spelling of "/". */
++	if (strcmp(r_opts.rootpath, "/") == 0) {
+ 		fprintf(stderr, "%s:  invalid alt_rootpath: %s\n",
+ 			r_opts.progname, arg);
+ 		exit(-1);
+ 	}
++}
+ 
+-	r_opts.rootpath = strdup(arg);
+-	if (!r_opts.rootpath) {
+-		fprintf(stderr,
+-			"%s:  insufficient memory for r_opts.rootpath\n",
+-			r_opts.progname);
++/*
++ * Exclude a directory. The excluded directories are matched as strings against
++ * the pathnames to label, which SELINUX_RESTORECON_REALPATH canonicalizes, so
++ * exclude the canonical name as well.
++ */
++static void exclude_directory(const char *arg)
++{
++	char *resolved;
++
++	add_exclude(arg);
++
++	resolved = realpath(arg, NULL);
++	if (!resolved && errno == ENOMEM) {
++		fprintf(stderr, "%s:  out of memory while excluding %s\n",
++			r_opts.progname, arg);
+ 		exit(-1);
+ 	}
++	if (resolved && strcmp(resolved, arg) != 0)
++		add_exclude(resolved);
++	free(resolved);
  }
  
- #
-@@ -121,8 +143,7 @@ RESTORE_MODE=""
- BIND_MOUNT_FILESYSTEMS=""
- SETFILES=/sbin/setfiles
- RESTORECON=/sbin/restorecon
--FILESYSTEMSRW=`get_rw_labeled_mounts`
--FILESYSTEMSRO=`get_ro_labeled_mounts`
-+get_labeled_mounts
- SELINUXTYPE="targeted"
- SELINUXCONFIG=$(selinux_resolve config)
- if [ -n "$SELINUXCONFIG" ]; then
-@@ -137,21 +158,12 @@ fi
- # Log all Read Only file systems
- #
- LogReadOnly() {
--if [ ! -z "$FILESYSTEMSRO" ]; then
-+if [ "${#FILESYSTEMSRO[@]}" -gt 0 ]; then
-     echo "Warning: Skipping the following R/O filesystems:"
--    echo "$FILESYSTEMSRO"
-+    printf '%s\n' "${FILESYSTEMSRO[@]}"
- fi
- }
- 
--#
--# Log directories excluded from relabelling by configuration file
--#
--LogExcluded() {
--for i in ${EXCLUDEDIRS//-e / }; do
--    echo "skipping the directory $i"
--done
--}
--
- #
- # Log exclude paths without word-splitting or globbing the names.
- #
-@@ -163,43 +175,41 @@ LogExcludedPaths() {
- }
- 
- #
--# Drop mount points that are excluded, or that sit under an excluded
--# directory, from the list printed and passed to setfiles.  -e is still
--# passed so the same paths are skipped if reached from a parent mount.
-+# Set the array FILESYSTEMS_TO_RELABEL to the mount points to print and pass
-+# to setfiles: those that are not excluded and do not sit under an excluded
-+# directory.  -e is still passed so the same paths are skipped if reached
-+# from a parent mount.
- #
- filesystems_to_relabel() {
--    local m e skip result
--    result=
--    for m in ${FILESYSTEMSRW}; do
--        skip=
--        for e in ${EXCLUDEDIRS//-e /}; do
--            e="${e%/}"
--            [ -z "$e" ] && e=/
-+    local m e
-+    FILESYSTEMS_TO_RELABEL=()
-+    for m in "${FILESYSTEMSRW[@]}"; do
-+        for e in "${EXCLUDE_PATHS[@]}"; do
-+            # An excluded / only covers the root mount
-             case "$m" in
-             "$e"|"$e"/*)
--                skip=1
--                break
-+                continue 2
-                 ;;
-             esac
-         done
--        [ -n "$skip" ] && continue
--        result="${result} ${m}"
-+        FILESYSTEMS_TO_RELABEL+=("$m")
-     done
--    echo "${result# }"
- }
- 
- #
--# Escape find -path metacharacters so the exclude entry stays a literal path.
-+# Set ESCAPED_NAME to a name with the pattern metacharacters escaped, so that
-+# it stays a literal path for find -path and for setfiles, which expands its
-+# arguments with glob(3).
- #
--escape_find_path() {
--	local p=$1
--	p=${p//\\/\\\\}
--	p=${p//\*/\\*}
--	p=${p//\?/\\?}
--	p=${p//\[/\\[}
--	p=${p//\]/\\]}
--	printf '%s' "$p"
-+escape_pattern() {
-+	ESCAPED_NAME=${1//\\/\\\\}
-+	ESCAPED_NAME=${ESCAPED_NAME//\*/\\*}
-+	ESCAPED_NAME=${ESCAPED_NAME//\?/\\?}
-+	ESCAPED_NAME=${ESCAPED_NAME//\[/\\[}
-+	ESCAPED_NAME=${ESCAPED_NAME//\]/\\]}
-+	ESCAPED_NAME=${ESCAPED_NAME//\{/\\\{}
- }
-+export -f escape_pattern
- 
- #
- # True when this mount root is an exclude entry, or is already inside one.
-@@ -221,15 +231,16 @@ newer() {
-     DATE=$1
-     shift
-     LogReadOnly
--    local -a prune=() exclude_args=()
-+    local -a prune=()
-     local e m rc=0 status
-     for e in "${EXCLUDE_PATHS[@]}"; do
--	prune+=(-path "$(escape_find_path "$e")" -prune -o)
--	exclude_args+=(-e "$e")
-+	escape_pattern "$e"
-+	prune+=(-path "$ESCAPED_NAME" -prune -o)
-     done
--    for m in ${FILESYSTEMSRW}; do
-+    set_exclude_args
-+    for m in "${FILESYSTEMSRW[@]}"; do
- 	mount_excluded "$m" && continue
--	find "$m" -mount \( "${prune[@]}" -newermt "$DATE" -print0 \) 2>/dev/null | ${RESTORECON} ${FORCEFLAG} ${DIGESTFLAG} ${VERBOSE} ${THREADS} "${exclude_args[@]}" "$@" -i -0 -f -
-+	find "$m" -mount \( "${prune[@]}" -newermt "$DATE" -print0 \) 2>/dev/null | ${RESTORECON} ${FORCEFLAG} ${DIGESTFLAG} ${VERBOSE} ${THREADS} "${EXCLUDE_ARGS[@]}" "$@" -i -0 -f -
- 	# Without pipefail this is restorecon's status. Keep the last
- 	# failure so a later mount cannot reset it.
- 	status=$?
-@@ -243,11 +254,12 @@ newer() {
- # run restorecon on all files affected by the differences.
- #
- diff_filecontext() {
--EXCLUDEDIRS="`exclude_dirs_from_relabelling`"
-+exclude_dirs_from_relabelling
- for i in /sys /proc /mnt /var/tmp /var/lib/BackupPC /home /root /tmp; do
--    [ -e $i ]  && EXCLUDEDIRS="${EXCLUDEDIRS} -e $i";
-+    [ -e $i ]  && EXCLUDE_PATHS+=("$i")
- done
--LogExcluded
-+LogExcludedPaths
-+set_exclude_args
- 
- if [ -f ${PREFC} -a -x /usr/bin/diff ]; then
- 	TEMPFILE=`mktemp`
-@@ -278,7 +290,7 @@ if [ -f ${PREFC} -a -x /usr/bin/diff ]; then
- 		  esac;
- 	       fi;
- 	    done |
--	${RESTORECON} ${VERBOSE} ${EXCLUDEDIRS} ${FORCEFLAG} ${DIGESTFLAG} ${THREADS} $* -i -R -f -;
-+	${RESTORECON} ${VERBOSE} "${EXCLUDE_ARGS[@]}" ${FORCEFLAG} ${DIGESTFLAG} ${THREADS} "$@" -i -R -f -;
- 	rm -f ${TEMPFILE} ${PREFCTEMPFILE}
- fi
- }
-@@ -297,11 +309,13 @@ umount_TMP_MOUNT() {
- 	exit 130
- }
- 
-+# The arguments are passed on to setfiles.
- fix_labels_on_mountpoint() {
- 	test -z ${TMP_MOUNT+x} && echo "Unable to find temporary directory!" && exit 1
- 	mkdir -p "${TMP_MOUNT}${m}" || exit 1
- 	mount --bind "${m}" "${TMP_MOUNT}${m}" || exit 1
--	${SETFILES} ${VERBOSE} ${EXCLUDEDIRS} ${FORCEFLAG} ${DIGESTFLAG} ${THREADS} $* -q ${FC} -r "${TMP_MOUNT}" "${TMP_MOUNT}${m}"
-+	escape_pattern "$m"
-+	${SETFILES} ${VERBOSE} ${FORCEFLAG} ${DIGESTFLAG} ${THREADS} "$@" -q ${FC} -r "${TMP_MOUNT}" "${TMP_MOUNT}${ESCAPED_NAME}"
- 	umount "${TMP_MOUNT}${m}" || exit 1
- 	rm -rf "${TMP_MOUNT}" || echo "Error cleaning up."
- }
-@@ -317,7 +331,7 @@ shift
- 
- # [-B | -N time ]
- if [ -n "$BOOTTIME" ]; then
--	exclude_dirs_from_relabelling >/dev/null
-+	exclude_dirs_from_relabelling
- 	LogExcludedPaths
- 	newer "$BOOTTIME" "$@"
- 	return
-@@ -325,46 +339,52 @@ fi
- 
- # -C PREVIOUS_FILECONTEXT
- if [ "$RESTORE_MODE" == PREFC ]; then
--	diff_filecontext $*
-+	diff_filecontext "$@"
- 	return
- fi
- 
- [ -x /usr/sbin/genhomedircon ] && /usr/sbin/genhomedircon
- 
--EXCLUDEDIRS="`exclude_dirs_from_relabelling`"
--LogExcluded
-+exclude_dirs_from_relabelling
-+LogExcludedPaths
-+set_exclude_args
- 
- case "$RESTORE_MODE" in
-     RPMFILES)
- 	for i in `echo "$RPMFILES" | sed 's/,/ /g'`; do
--	    rpmlist $i | ${RESTORECON} ${VERBOSE} ${EXCLUDEDIRS} ${FORCEFLAG} ${DIGESTFLAG} ${THREADS} $* -i -R -f -
-+	    rpmlist $i | ${RESTORECON} ${VERBOSE} "${EXCLUDE_ARGS[@]}" ${FORCEFLAG} ${DIGESTFLAG} ${THREADS} "$@" -i -R -f -
- 	done
-     ;;
-     FILEPATH)
--	${RESTORECON} ${VERBOSE} ${EXCLUDEDIRS} ${FORCEFLAG} ${DIGESTFLAG} ${THREADS} $* -R -- "$FILEPATH"
-+	${RESTORECON} ${VERBOSE} "${EXCLUDE_ARGS[@]}" ${FORCEFLAG} ${DIGESTFLAG} ${THREADS} "$@" -R -- "$FILEPATH"
-     ;;
-     *)
--	if [ -n "${FILESYSTEMSRW}" ]; then
-+	if [ "${#FILESYSTEMSRW[@]}" -gt 0 ]; then
- 	    LogReadOnly
--	    FILESYSTEMS_TO_RELABEL="`filesystems_to_relabel`"
--            if [ -z "${FILESYSTEMS_TO_RELABEL}" ]; then
-+	    filesystems_to_relabel
-+            if [ "${#FILESYSTEMS_TO_RELABEL[@]}" -eq 0 ]; then
-                echo >&2 "fixfiles: No suitable file systems found"
-             else
--            echo "${OPTION}ing `echo ${FILESYSTEMS_TO_RELABEL}`"
-+            echo "${OPTION}ing ${FILESYSTEMS_TO_RELABEL[*]}"
- 
- 	    if [ -z "$BIND_MOUNT_FILESYSTEMS" ]; then
--	        ${SETFILES} ${VERBOSE} ${EXCLUDEDIRS} ${FORCEFLAG} ${DIGESTFLAG} $* -q ${THREADS} ${FC} ${FILESYSTEMS_TO_RELABEL}
-+	        local -a mounts=()
-+	        for m in "${FILESYSTEMS_TO_RELABEL[@]}"; do
-+	            escape_pattern "$m"
-+	            mounts+=("$ESCAPED_NAME")
-+	        done
-+	        ${SETFILES} ${VERBOSE} "${EXCLUDE_ARGS[@]}" ${FORCEFLAG} ${DIGESTFLAG} "$@" -q ${THREADS} ${FC} "${mounts[@]}"
- 	    else
- 	        # we bind mount so we can fix the labels of files that have already been
- 	        # mounted over
--	        for m in `echo $FILESYSTEMS_TO_RELABEL`; do
-+	        for m in "${FILESYSTEMS_TO_RELABEL[@]}"; do
- 	            TMP_MOUNT="$(mktemp -p /run -d fixfiles.XXXXXXXXXX)"
--	            export SETFILES VERBOSE EXCLUDEDIRS FORCEFLAG DIGESTFLAG THREADS FC TMP_MOUNT m
-+	            export SETFILES VERBOSE FORCEFLAG DIGESTFLAG THREADS FC TMP_MOUNT m
- 	            if type unshare &> /dev/null; then
--	                unshare -m bash -c "fix_labels_on_mountpoint $*" || exit $?
-+	                unshare -m bash -c 'fix_labels_on_mountpoint "$@"' bash "${EXCLUDE_ARGS[@]}" "$@" || exit $?
- 	            else
- 	                trap umount_TMP_MOUNT EXIT
--	                fix_labels_on_mountpoint $*
-+	                fix_labels_on_mountpoint "${EXCLUDE_ARGS[@]}" "$@"
- 	                trap EXIT
- 	            fi
- 	        done;
-diff --git a/policycoreutils/scripts/fixfiles.8 b/policycoreutils/scripts/fixfiles.8
-index 00cfd3e74440..4b0663af77e3 100644
---- a/policycoreutils/scripts/fixfiles.8
-+++ b/policycoreutils/scripts/fixfiles.8
-@@ -40,7 +40,11 @@ jfs and btrfs file systems as long as they do not have a security context mount
- option.  You can use the \-R flag to use rpmpackages as an alternative.
- The file /etc/selinux/fixfiles_exclude_dirs (or
- /usr/lib/selinux/fixfiles_exclude_dirs if that does not exist) can
--contain a list of directories excluded from relabeling.
-+contain a list of directories excluded from relabeling, one absolute
-+pathname per line.  Blanks at the start and at the end of a line are
-+ignored; add a slash after a name that does end with a blank.  Apart from
-+that, the names are taken literally.  If a name leads through symbolic links,
-+the directory that it leads to is excluded.
- .P
- .B fixfiles onboot
- will setup the machine to relabel on the next reboot.
-diff --git a/policycoreutils/tests/test_fixfiles_exclude.sh b/policycoreutils/tests/test_fixfiles_exclude.sh
-new file mode 100755
-index 000000000000..92e5a84e32b8
+ /*
+@@ -302,7 +329,7 @@ int main(int argc, char **argv)
+ 					optarg, strerror(errno));
+ 				break;
+ 			}
+-			add_exclude(optarg);
++			exclude_directory(optarg);
+ 			break;
+ 		case 'f':
+ 			use_input_file = 1;
+diff --git a/policycoreutils/tests/setfiles_probe.sh b/policycoreutils/tests/setfiles_probe.sh
+new file mode 100644
+index 000000000000..c2c78098645e
 --- /dev/null
-+++ b/policycoreutils/tests/test_fixfiles_exclude.sh
-@@ -0,0 +1,173 @@
-+#!/bin/bash
-+#
-+# Check that fixfiles passes the directories in fixfiles_exclude_dirs to
-+# setfiles and restorecon literally, whatever characters they contain, and
-+# in the form that these compare with the paths they walk.
-+#
-+# Check as well that the mount points are told apart and passed to setfiles
-+# literally, although /proc/self/mounts escapes their names and setfiles
-+# expands its arguments with glob(3).
-+#
-+# Run a copy of fixfiles that reads a scratch configuration and a scratch
-+# mount table and runs stand-ins that record their arguments.
-+#
-+set -u
++++ b/policycoreutils/tests/setfiles_probe.sh
+@@ -0,0 +1,78 @@
++# Sourced by the tests that look at what "setfiles -n -F -v" reports.
 +
-+FIXFILES=${FIXFILES:-./scripts/fixfiles}
-+tmp=$(mktemp -d "${TMPDIR:-/tmp}/fixfiles-exclude.XXXXXX") || exit 1
-+trap 'rm -rf "$tmp"' EXIT
-+# fixfiles passes on the canonical names.
-+tmp=$(cd -- "$tmp" && pwd -P) || exit 1
-+
-+fail() {
-+	echo "FAIL: $*" >&2
-+	exit 1
++#
++# canonical_context CONTEXT: print CONTEXT as the kernel returns it.
++#
++canonical_context() {
++    {
++        printf '%s' "$1" >&3 && tr -d '\0' <&3
++    } 2> /dev/null 3<> /sys/fs/selinux/context
 +}
 +
-+mkdir -p "$tmp/conf/targeted/contexts/files" "$tmp/bin" "$tmp/fs" \
-+	"$tmp/fs/private[1]" "$tmp/fs/private1" "$tmp/fs/with space" \
-+	"$tmp/fs/my-e dir" "$tmp/fs/dots/sub" "$tmp/fs/slashes" \
-+	"$tmp/fs/peer " "$tmp/fs/peer" "$tmp/fs/blank " "$tmp/fs/blank" \
-+	"$tmp/fs/data/linked" "$tmp/fs/target"
-+ln -s "$tmp/fs/data" "$tmp/fs/absolute"
-+ln -s fs/target "$tmp/link"
-+echo '/.* system_u:object_r:default_t:s0' > \
-+	"$tmp/conf/targeted/contexts/files/file_contexts"
-+echo '/old system_u:object_r:default_t:s0' > "$tmp/previous"
-+
-+# Record each argument in brackets, so that split names show.
-+for name in setfiles restorecon; do
-+	cat > "$tmp/bin/$name" <<-EOF
-+	#!/bin/bash
-+	printf '[%s]' "\$@" >> "$tmp/args"
-+	echo >> "$tmp/args"
-+	EOF
-+done
-+printf '#!/bin/bash\necho "0 /some/file"\n' > "$tmp/bin/rpm"
-+chmod +x "$tmp/bin/"*
-+export PATH="$tmp/bin:$PATH"
-+
-+sed -e "s|^SELINUX_CONFDIRS=.*|SELINUX_CONFDIRS='$tmp/conf'|" \
-+	-e "s|^SETFILES=.*|SETFILES='$tmp/bin/setfiles'|" \
-+	-e "s|^RESTORECON=.*|RESTORECON='$tmp/bin/restorecon'|" \
-+	-e "s|/proc/self/mounts)|'$tmp/mounts')|" \
-+	-e 's|/usr/sbin/genhomedircon|/nonexistent|g' \
-+	"$FIXFILES" > "$tmp/fixfiles"
-+[ "$(grep -c -F "$tmp" "$tmp/fixfiles")" = 4 ] &&
-+	grep -q -F "'$tmp/mounts')" "$tmp/fixfiles" &&
-+	! grep -q genhomedircon "$tmp/fixfiles" ||
-+	fail "cannot redirect $FIXFILES"
-+
-+# set_mounts NAME... - set the mount table, with the names as the kernel
-+# writes them
-+set_mounts() {
-+	local name
-+	for name; do
-+		name=${name//\\/\\134}
-+		name=${name// /\\040}
-+		name=${name//$'\t'/\\011}
-+		name=${name//$'\n'/\\012}
-+		printf '%s\n' "/dev/vda $name ext4 rw,seclabel,relatime 0 0"
-+	done > "$tmp/mounts"
++#
++# host_limitation CONTEXT DIR: after setfiles has exited with $rc and the
++# messages $output, print why the host keeps it from reporting that DIR would
++# get CONTEXT.  Fail if there is no such reason, or if it cannot be verified
++# without setfiles: then setfiles itself is at fault.
++#
++host_limitation() {
++    if [ "$rc" -eq 0 ]; then
++        # Without a policy, the kernel takes any context for that of itself.
++        if [ -w /sys/fs/selinux/context ] &&
++            canonical=$(canonical_context "$1") &&
++            [ -n "$canonical" ] && [ "$canonical" != "$1" ]; then
++            echo "the kernel replaces the context $1 by $canonical"
++            return 0
++        fi
++        # With SELinux enabled, file systems without labels are left out.
++        [ -z "$output" ] && [ -e /sys/fs/selinux/enforce ] &&
++            options=$(findmnt -n -o OPTIONS -T "$2") &&
++            [ -n "$options" ] || return 1
++        case ",$options," in
++            *,seclabel,*) return 1 ;;
++        esac
++        echo "the file system of $2 has no labels"
++        return 0
++    fi
++    case $output in
++        *"has invalid context $1"*)
++            # With SELinux enabled, the policy has to know the context.
++            [ -w /sys/fs/selinux/context ] &&
++                ! printf '%s' "$1" 2> /dev/null > /sys/fs/selinux/context ||
++                return 1
++            echo "the policy of this host has no context $1"
++            ;;
++        *"Could not set context for $2:  Operation not supported"*)
++            LC_ALL=C getfattr -h -n security.selinux "$2" 2>&1 |
++                grep -q 'Operation not supported' || return 1
++            echo "the file system of $2 does not support labels"
++            ;;
++        *) return 1 ;;
++    esac
 +}
 +
-+# run OPTION... - run fixfiles with stdout in $out and the recorded
-+# arguments in $args
-+run() {
-+	rm -f "$tmp/args"
-+	out=$(bash "$tmp/fixfiles" "$@" < /dev/null 2>&1) ||
-+		fail "fixfiles $*: $out"
-+	args=$(cat "$tmp/args" 2>/dev/null) || fail "fixfiles $* ran nothing"
++#
++# probe_setfiles CONTEXT DIR COMMAND...: run setfiles and check that it
++# reports that DIR would get CONTEXT.  Skip the test if it does not because of
++# a limitation of the host, and fail it for any other reason, for example if
++# setfiles cannot be run.
++#
++probe_setfiles() {
++    context=$1
++    dir=$2
++    shift 2
++    rc=0
++    output=$(LC_ALL=C "$@" 2>&1) || rc=$?
++    if [ "$rc" -eq 0 ]; then
++        case $output in
++            *"Would relabel $dir from "*" to $context"*) return 0 ;;
++        esac
++    fi
++    printf '%s\n' "$output"
++    if reason=$(host_limitation "$context" "$dir"); then
++        echo "SKIP: $reason"
++        exit 0
++    fi
++    echo "FAIL: $* exits with $rc and does not report $dir" >&2
++    exit 1
 +}
+diff --git a/policycoreutils/tests/test_setfiles_alt_root.sh b/policycoreutils/tests/test_setfiles_alt_root.sh
+new file mode 100755
+index 000000000000..fd94040d0d58
+--- /dev/null
++++ b/policycoreutils/tests/test_setfiles_alt_root.sh
+@@ -0,0 +1,128 @@
++#!/bin/sh
++#
++# setfiles -r must accept every spelling of the alternate root: the pathnames
++# to label are canonicalized with realpath(3) before they are matched against
++# it, so a relative root, a root with redundant components or a root reached
++# through a symbolic link has to be canonicalized in the same way.
++#
++# Runs with -n (no labels are changed), so neither root nor SELinux is needed.
++# With SELinux enabled, setfiles reports nothing to relabel on a file system
++# without labels, and checks the contexts against the policy of the host. The
++# test is skipped where setfiles without -r is verified to be limited by that.
++#
++set -eu
 +
-+cat > "$tmp/conf/fixfiles_exclude_dirs" <<EOF
-+# a comment
-+relative
-+$tmp/fs/missing
-+$tmp/fs/private[1]
-+$tmp/fs/with space
-+$tmp/fs/my-e dir/
-+$tmp/.//fs/././dots//sub/.
-+$tmp///fs/slashes///
-+$tmp/fs/absolute/linked
-+$tmp/link
++# The libselinux that setfiles is tested with may be built with sanitizers,
++# which the system utilities used below cannot load: keep it to setfiles.
++SETFILES_LIBRARY_PATH=${LD_LIBRARY_PATH:-}
++unset LD_LIBRARY_PATH
++
++BASEDIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
++# shellcheck source=setfiles_probe.sh
++. "$BASEDIR/setfiles_probe.sh"
++SETFILES=${SETFILES:-"${BASEDIR}/../setfiles/setfiles"}
++OUTDIR=$(mktemp -d "${TMPDIR:-/tmp}/setfiles-alt-root.XXXXXX")
++trap 'rm -rf "$OUTDIR"' EXIT HUP INT TERM
++# The expected output names the files by their canonical pathnames.
++OUTDIR=$(CDPATH= cd -- "$OUTDIR" && pwd -P)
++
++mkdir -p "$OUTDIR/real/rootfs/etc" "$OUTDIR/real/other" \
++    "$OUTDIR/real/rootfs-peer"
++ln -s real "$OUTDIR/link"
++ln -s / "$OUTDIR/slash"
++cat > "$OUTDIR/file_contexts" <<'EOF'
++/		system_u:object_r:root_t:s0
++/etc(/.*)?	system_u:object_r:etc_t:s0
 +EOF
-+# Blanks around a name are ignored, unless a slash follows them.
-+printf ' \t%s \t\n' "$tmp/fs/peer" >> "$tmp/conf/fixfiles_exclude_dirs"
-+echo "$tmp/fs/blank /" >> "$tmp/conf/fixfiles_exclude_dirs"
-+excludes="[-e][$tmp/fs/private[1]][-e][$tmp/fs/with space]"
-+excludes+="[-e][$tmp/fs/my-e dir][-e][$tmp/fs/dots/sub][-e][$tmp/fs/slashes]"
-+excludes+="[-e][$tmp/fs/data/linked][-e][$tmp/fs/target]"
-+excludes+="[-e][$tmp/fs/peer][-e][$tmp/fs/blank ]"
-+set_mounts "$tmp/fs"
 +
 +count=0
-+check() {
-+	run "$@"
-+	[[ $args == *"$excludes"* ]] ||
-+		fail "fixfiles $*: expected $excludes, got $args"
-+	[[ $args != *private1* ]] || fail "fixfiles $*: excluded private1: $args"
-+	[[ $args != *"[$tmp/fs/peer ]"* && $args != *"[$tmp/fs/blank]"* ]] ||
-+		fail "fixfiles $*: excluded the wrong sibling: $args"
-+	count=$((count + 1))
++
++run_setfiles() {
++    LD_LIBRARY_PATH="$SETFILES_LIBRARY_PATH" "$SETFILES" -n -F -v -r "$1" \
++        "$OUTDIR/file_contexts" "$2" > "$OUTDIR/output" 2>&1
 +}
 +
-+check check
-+check check "$tmp/fs"
-+check -R some-package check
-+check -N 2000-01-01 check
-+if [ -x /usr/bin/diff ]; then
-+	check -C "$tmp/previous" check
-+fi
++fail() {
++    cat "$OUTDIR/output"
++    echo "FAIL: setfiles -r $1 file_contexts $2: $3" >&2
++    exit 1
++}
 +
-+run check
-+for name in "private[1]" "with space" "my-e dir" dots/sub slashes peer \
-+	"blank " data/linked target; do
-+	grep -q -x -F "skipping the directory $tmp/fs/$name" <<< "$out" ||
-+		fail "$name is not reported: $out"
++# labels_etc ALT_ROOTPATH PATHNAME: rootfs/etc has to be labeled as /etc
++labels_etc() {
++    run_setfiles "$1" "$2" || fail "$1" "$2" "failed"
++    grep -q "^Would relabel $OUTDIR/real/rootfs/etc from .* to system_u:object_r:etc_t:s0\$" \
++        "$OUTDIR/output" || fail "$1" "$2" "rootfs/etc is not labeled as /etc"
++    count=$((count + 1))
++}
++
++# The same label without -r, to see whether the host lets setfiles report it.
++printf '%s(/.*)?\tsystem_u:object_r:etc_t:s0\n' "$OUTDIR/real/rootfs" \
++    > "$OUTDIR/file_contexts.probe"
++probe_setfiles system_u:object_r:etc_t:s0 "$OUTDIR/real/rootfs/etc" \
++    env LD_LIBRARY_PATH="$SETFILES_LIBRARY_PATH" "$SETFILES" -n -F -v \
++    "$OUTDIR/file_contexts.probe" "$OUTDIR/real/rootfs"
++
++# Relative pathnames are relative to the parent directory of the root.
++cd "$OUTDIR/real"
++
++labels_etc "$OUTDIR/real/rootfs" "$OUTDIR/real/rootfs"
++labels_etc rootfs rootfs
++labels_etc ./rootfs/ rootfs
++labels_etc ../real/rootfs "$OUTDIR/real/rootfs"
++labels_etc "$OUTDIR/real//rootfs/." "$OUTDIR/real/rootfs"
++labels_etc "$OUTDIR/link/rootfs" "$OUTDIR/link/rootfs"
++labels_etc "$OUTDIR/link/rootfs" rootfs/etc
++
++# A pathname outside of the alternate root still has to be rejected, also if
++# its name starts with that of the root.
++for root in rootfs "$OUTDIR/real/rootfs"; do
++    for path in other rootfs-peer; do
++        if run_setfiles "$root" "$path"; then
++            fail "$root" "$path" "succeeded"
++        fi
++        grep -q "$OUTDIR/real/$path is not located in alt_rootpath" \
++            "$OUTDIR/output" ||
++            fail "$root" "$path" "failed for another reason"
++        count=$((count + 1))
++    done
 +done
 +
-+# Only the mounts that are excluded, or below an excluded directory, go.
-+set_mounts "$tmp/fs/private1" "$tmp/fs/slashes" "$tmp/fs/dots" \
-+	"$tmp/fs/dots/sub/mount"
-+run check
-+[[ $args == *"file_contexts][$tmp/fs/dots][$tmp/fs/private1]" ]] ||
-+	fail "wrong mounts are relabeled: $args"
-+
-+# A mount point whose name looks like the escaped name of an excluded one, or
-+# like a pattern, is a different one.  setfiles gets the names escaped.
-+set_mounts "$tmp/fs/with space" "$tmp/fs/with space/below" \
-+	"$tmp/fs/with\\040space" "$tmp/fs/a b"$'\t\n' "$tmp/fs/[x]*?{y,z}"
-+run check
-+expected="[$tmp/fs/\\[x\\]\\*\\?\\{y,z}][$tmp/fs/a b"$'\t\n'"]"
-+expected+="[$tmp/fs/with\\\\040space]"
-+[[ $args == *"file_contexts]$expected" ]] ||
-+	fail "mount points are not passed literally: expected $expected, got $args"
-+# With -N there is one restorecon for each mount point that is not excluded.
-+run -N 2000-01-01 check
-+[ "$(wc -l < "$tmp/args")" = 3 ] ||
-+	fail "-N does not check the three mounts that are not excluded: $args"
-+
-+# Each mount point is listed once, and only if it supports labeling.
-+cat > "$tmp/mounts" <<EOF
-+/dev/vda $tmp/fs ext4 rw,seclabel 0 0
-+/dev/vdb $tmp/fs/nolabel ext4 rw,relatime 0 0
-+/dev/vdc $tmp/fs/ro\\040only ext4 ro,seclabel 0 0
-+/dev/vda $tmp/fs ext4 rw,seclabel 0 0
-+EOF
-+run check
-+[[ $args == *"file_contexts][$tmp/fs]" ]] ||
-+	fail "wrong mounts are relabeled: $args"
-+grep -q -x -F "$tmp/fs/ro only" <<< "$out" ||
-+	fail "the read-only mount is not reported: $out"
-+
-+# An excluded / is only the root mount, however it is spelled.
-+for name in / // /. /./; do
-+	echo "$name" > "$tmp/conf/fixfiles_exclude_dirs"
-+	set_mounts / "$tmp/fs"
-+	run check
-+	[[ $args == *"[-e][/]"*"file_contexts][$tmp/fs]" ]] ||
-+		fail "wrong mounts are relabeled with $name excluded: $args"
++# "/" is not an alternate root, however it is spelled.
++for root in / // /. /../ "$OUTDIR/slash"; do
++    if run_setfiles "$root" rootfs; then
++        fail "$root" rootfs "succeeded"
++    fi
++    grep -qF "invalid alt_rootpath: $root" "$OUTDIR/output" ||
++        fail "$root" rootfs "failed for another reason"
++    count=$((count + 1))
 +done
 +
-+echo "PASS: fixfiles excludes directories literally in $count modes"
++# excludes_etc EXCLUDE PATHNAME [OPTION...]: rootfs/etc is not labeled, but
++# rootfs is, if EXCLUDE names the former, in whatever way.
++excludes_etc() {
++    exclude=$1
++    path=$2
++    shift 2
++    LD_LIBRARY_PATH="$SETFILES_LIBRARY_PATH" "$SETFILES" -n -F -v \
++        -e "$exclude" "$@" "$path" > "$OUTDIR/output" 2>&1 &&
++        grep -q "^Would relabel $OUTDIR/real/rootfs from " "$OUTDIR/output" &&
++        ! grep -q "^Would relabel $OUTDIR/real/rootfs/etc" "$OUTDIR/output" || {
++        cat "$OUTDIR/output"
++        echo "FAIL: setfiles -e $exclude $* $path" >&2
++        exit 1
++    }
++    count=$((count + 1))
++}
++
++# The excluded directories are matched against the same canonical pathnames.
++ln -s "$OUTDIR/link/rootfs/etc" "$OUTDIR/etc-link"
++for exclude in "$OUTDIR/real/rootfs/etc" "$OUTDIR/link/rootfs/etc" \
++    "$OUTDIR/link//rootfs/./etc/" "$OUTDIR/link/rootfs/etc/." \
++    "$OUTDIR/etc-link"; do
++    excludes_etc "$exclude" "$OUTDIR/link/rootfs" \
++        -r "$OUTDIR/link/rootfs" "$OUTDIR/file_contexts"
++    excludes_etc "$exclude" "$OUTDIR/link/rootfs" "$OUTDIR/file_contexts.probe"
++done
++
++printf '%s\n' "setfiles alt root: $count cases passed"
 -- 
 2.56.1
 
