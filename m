@@ -1,94 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797539521;
-	b=viMBGfAM3kHZ4G1BmlggsQKvJBPvX+KR9lmvGdoHTycKJE/7DtJxqKV7GYNBCg0EJSXR
-	 5yY3kPRFozNjVJvYzZMWoZLIpNKi9666pIh/OR6PQurntIbLzvvEhnjBBXPWmASxst7ar
-	 5p2j79y+6dThG+lcMvhvn+CtTyaCV4aPqjVE8txkhV4YCfZshLTHTONj8hD0bA1Jovmgk
-	 LeUd8JoW8NdbsxHJ/xq6Tj82CKOM0DG2UOsv8HyJZMP47UciJHNdWUpyyC7DK3//rn5rX
-	 aFCH+SqtFJXagTSuDDNc6oni6/nF9WUFqTnFMNB44/1zdwedVbG50QHx8yNM6gWBXzw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797539521;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.169
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797539648;
+	b=vR2CsfdrgkyuySUpWIjjSeUGh0CGvzcdufJMYNO51UMTLFYTr6BwB3SpnQnmSuNJcFLj
+	 HOXpf6yqHnKF4jufsJqCzmm8iA+OShoHzMbu77onISY+fUUbw//N25mtzw5M+rrFyW1QK
+	 dOvgkJCmKbDhkIeoxUf4TANxMZ55bRouyJOidLcGlQAbTS6BJygRUiO+fbMzdO0PyicPb
+	 7dpfhxDSy8KRi0VX/suHfGPwwRW50Ouy1elf8L/HfQY4tgKI1fXSf4Axk1SYxwhMNfqAD
+	 IWG8bf3RrgKphVe7SJVBHF9SzE9scp2qx7DHfvDhwu/8jm7ncNX24zG/QvYdH66ZsTw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797539648;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=lSzp8AH/WYqfhRedIIeofqm1rnALqfzwLRPhm8wfZ1I=;
-	b=Zq+q31aEcZ4ujCm503Uiwp+X0fQbe4hgvjSumsgkUUc04Vdsb3lzPemQmOe9hlUQtbet
-	 5aJ697ZyDG3Dyk+lUNjZdbXgL1HnOplSGua/Hl3VC0eT54MIsnMQKB4BzmYHq8u1wL4jo
-	 Ls5hzClWGti+0kvFAXkRSvB7l5iJhmm1E4POVCkf21NLt/q9BzzTIrSyweqzz1NRXDT7h
-	 FN+z4O6ufTUO5nHL4UlLPbU0TYU7aMzpZVXSUfd9yNioxKMAMWkEgWZ9cWKLAg/q1sbUz
-	 nfysHVysRUlJgp1mU8fYX++E0cyn3NIYXpmPsMC/QzHeBNNIrHav7sISrElDIeGVxOw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=baE/NTpLOBNqKeiCzHLFGlvmYDsnON80vfrU4gE3Mxc=;
+	b=BKA8ZP3dLR2Vy/AEBKaDataxZMHPHJ5SXfjac4HaqaC55l15oyR8fL8QfNeLySJGAfjj
+	 HZ7iD+QfYizHKtrX9cX8P8H8FB8DDSYyVIFA4XerJBgK5K0hXtAVJW+b0HaJZy+ypRjZX
+	 uGGWmd0xTBzSC5YA5RqVMKfjOVNjAm7xCluGkwmGCRWKgELczdnUSzBVpiKh2Ig0vj17c
+	 a4kG5vxPTYZushs8OFaAJbx1rX6jIzwBbmptMdpPOB5+eMY+ogxOTiEx/1tI8MQFTBakb
+	 SrU7UKy+TGfGDzl74B2a1llC5pYj4tW5b7yHi0uYV9ILmSqSOYieMtNFRrNvcdrE8OQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lTtiQzTi;
-	arc=none smtp.remote-ip=209.85.217.44
-Received: from mail-vs1-f44.google.com (mail-vs1-f44.google.com [209.85.217.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EZ7fIRb0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.169
+Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CC01606A31D
-	for <selinux@vger.kernel.org>; Thu, 17 Dec 2026 20:32:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CC01606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63B5B606A31D
+	for <selinux@vger.kernel.org>; Thu, 17 Dec 2026 20:34:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63B5B606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lTtiQzTi
-Received: by mail-vs1-f44.google.com with SMTP id ada2fe7eead31-7d2bf046ceaso581295137.3
-        for <selinux@vger.kernel.org>; Thu, 17 Dec 2026 12:32:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EZ7fIRb0
+Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b335eeb340so11302017b3.0
+        for <selinux@vger.kernel.org>; Thu, 17 Dec 2026 12:34:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797539647; cv=none;
+        d=google.com; s=arc-20260327;
+        b=rP2dWza1z3+Za8TQN+jsOV7eodHrRps2TEgFR1TU5+jXtBYWg+9Brs/YA3+HICHYoQ
+         FLyIIS4QA2O4BaAYUjCk3ZTt3PjT9YUxi852w/QdfnpKeH2/ovOe2+xiPPt74KysKI7G
+         81rRvPHRdB0UmQdld+ySuZwo6ZS5KzIi232uo9BQiqRxGsOq+mMlxpN2GfttSxmRYo+h
+         byPAf3wp1R3Gd1flzmUKqLWs+ekWj2SpZOcGZTAZgZmxJAlMlF8W2bfZpSsbn2MiUZr4
+         4pWrTXn3KAM6wYASIYV9OpuK7nVb6QBPVaILWwCrki3QTNrGGyqBXtobk2iI8ugyqfdH
+         cnmg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=baE/NTpLOBNqKeiCzHLFGlvmYDsnON80vfrU4gE3Mxc=;
+        fh=oY3YJwlQJe6qc1tfsT1YP2sL1SDhL9BUcCb87gGht54=;
+        b=i2A3ATEGNSM0e/hxaJUP0dZbX7+6bFSSW4UfSDPkAl/7Xf81q1VQdOqh7yERUc6hHh
+         hMC/M5ceNx01aCkFK+HDP1NunJWpzyDDCZuYk0QrERHtU2aQv8KUrRTseNWkP4Xg9YOq
+         qyp5R9+W39/JERomLwWEt4+Eh1AFwdZ3PI5t9irKceoayDw9Flodlu2UDvYZj/FFpoec
+         qXnaLB0VP0qjvKEk7KPyIj2HY0qXgsPcbbyiJZhNh8t8JeRdu0CbqQyfmowOeNB07Fsr
+         YQHcoYkxSRG+zUKvOsEiqyxUVbv+jd2pmcmjoY+ZrEpipvvSpdMJF0TvUXQ3IWUXHRlY
+         dN+Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797539520; x=1798144320; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lSzp8AH/WYqfhRedIIeofqm1rnALqfzwLRPhm8wfZ1I=;
-        b=lTtiQzTiMjM8DAQEkKti5cWWLBXPhhpu5gD5/NLgGv/kg5V+FucjgvSsTvwizUiuYe
-         k7a9As9f3jjO8daNTyIKE3kxUib/6oPVAsQ+zfoToJpB9pISQNITwrI+EHZOgvcS50Rr
-         ZZ0HHfIjZpLvSidXYUgJtrh5fo5GIF7w+Z8MJoEj6C+U/98mYj8sWyDJ/5YvJIMw4/H5
-         +wknR2t2ZrlkUY8mv5IOaYeaZZuaqzXkWATYgip1KipAE5LLDj6QgFQ/BPvvQbYbkNzq
-         PkmYV6QB5Kak6Jy6UtUp6mCZ6Z5OPqTKlFSfp0NAhb+WC8HxlvjCwKUe1Dzo87q4Fevj
-         ykNw==
+        d=gmail.com; s=20260707; t=1797539647; x=1798144447; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=baE/NTpLOBNqKeiCzHLFGlvmYDsnON80vfrU4gE3Mxc=;
+        b=EZ7fIRb03wYH4hy1ksuZJciWOugcqoaRkgt/zarhUL/OPFfOkI7C/wOyflcP723ZNY
+         RydbgFTh/4RjfhiN4vL/NIgt1xf3yvfgaOF6OW740kFAniRhMHORjjq3hOeS9PkVoFCY
+         i1k8qbtmpAN/p6d4XdYuGCUoSjBTyeFekwmdXR9y8cbunIVL0m3iwl/7kG8CCf9rPqZs
+         03g4EwhM81g2rFRauJTeXNyYMVjexJENGjHLCyOdIrZtyvS41IGx8yoQsSEok79URtbA
+         fzpbF6UX6lumSjt4Uwlbjt8gW26JF8cZg9qkwVhVeS+DqQ02W5VgX5dA0Pgsl0o7jurr
+         wkzQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797539520; x=1798144320;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lSzp8AH/WYqfhRedIIeofqm1rnALqfzwLRPhm8wfZ1I=;
-        b=Lx6e3+y/k93wTgctA38oJu5CAAhGUb+zSRz5nkhWa2mdZaSh0wsR1PeRaFrvYfuBtt
-         UAPC4o8o7GXKcDrpoXzbkdvcSqXWmcRE3U+YAYZRCGlNXc424ALUtzslB3/Os1GEMKU4
-         Ieslogzz625eywt4kaKsNf6MuceFxEoacjhPQrRO/35D6hY7MReYLMIwDttljOACDCpf
-         9zH+Pl2TB9pQL3/qdfIKy7e31dL3tIKKTF9EnxLRm9f+4mOJOmxH8KZ4QanPInTkN4UB
-         csphs6EDqSmSogAdbiRbe3m4S9Tu+pL87ulsEhKQM8Tp/faitQXCCBGQadbAnJo/C792
-         KAjQ==
-X-Gm-Message-State: AB4q+uHAXk6eiqXpfkpfTtgpifAnOtIqOk4g20Q24jlHMCJNGiInW2/U
-	D1lBC4kKR/eBb08o5iNPQ1D58JWa6ujT4N2H39DVHK2OvgoC1JEkhQ3cD7pF+QsQ
-X-Gm-Gg: AZFdTZfKQ4ZdJETtGWb9bYXtOZIvor1hvZ1CVs1E7KwCg1TU3HHDeP/nS20rjnfvtBk
-	njnz6bbXiz+Aynvbi19Ovab3571KrNpJpEfXudJk6Dkk5+1EqDU6Ul7qRxb90o2C0Rc9xh7gIC7
-	KIAFoPbA6gvYS/iobR4MpOksTVGnkpgQHgrJDRLAHN6cRVtIVMeydApcvkj9UrtozW7N5A1146T
-	Jkf6gqPAK5rFN8NylRZ15fQwvA0Mu53dnDtTEVztXEu8X22xp8vJI9DQUnfKTdbU05Fmb6fkH+H
-	ZU5VZ+qM1O1UB5511Fgs+u2KtgzYVqTmvvFrnOoYNPBoU8p42VNaHltqCE6PCoyTobH+QTGpmQb
-	Uwx+x2rmx3bMkXjjFkvokbii9VTwMOuPNHiQJWvkKWCd+3L/JtfvK7cRViR0nmIXcpdDs7W6cpU
-	jlevBRyhRV+Q8HTo1tjVzk4KyTjbuytQADU3tJ/qBJ1P7zbgsimXVPN1aGcdBv7bxlGkblD4Y2E
-	EzA2EnOpyUGbeNtcwXXYDsOYxFPmY6JOpyCWlSBx8T4Gs6SwdmZhTnoLcW19Et8Mh0lmAXw7+L9
-	AIDrGt/wvM3Nmstf/vSiTmV95kX50AFAn/esucnVPW2/gjMT4M6mPhOu5MXGuyRTlOrboqSeJFr
-	X5BGXw2SxeepuN9FZ2xF41kIz/snlqMwXYhg7ajdstPiHtkE04GohN7pqJnJ/KoC7YLcffATwXP
-	IDkSTwApWTK3nms9SPnumHNpU6QYq7zv8YTlj/UPxVkI3fCVD+4WYY4+WehprhsSuaIVI4
-X-Received: by 2002:a05:6102:149a:b0:7d2:7266:2c8a with SMTP id ada2fe7eead31-7dd6c50d519mr1856739137.32.1797539520261;
-        Thu, 17 Dec 2026 12:32:00 -0800 (PST)
-Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9243586fc4dsm52058336d6.41.2026.12.17.12.31.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 12:31:59 -0800 (PST)
-From: Stephen Smalley <stephen.smalley.work@gmail.com>
-To: selinux@vger.kernel.org
-Cc: plautrba@redhat.com,
-	omosnacek@gmail.com,
-	jason@perfinion.com,
-	jwcart2@gmail.com,
-	cathy.hu@suse.com,
-	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH] sandbox: document that processes can outlive the default sandbox
-Date: Thu, 17 Dec 2026 15:31:45 -0500
-Message-ID: <20261217203145.1943468-1-stephen.smalley.work@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1797539647; x=1798144447;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=baE/NTpLOBNqKeiCzHLFGlvmYDsnON80vfrU4gE3Mxc=;
+        b=a0qSjxOWhkS5efL2bD455dwi5JULbZR+Ubiixm+uGCT0emnvELzQsc11jwiGwHy2XL
+         pKdJ4t6RWMKpvHrfNBnEQGSf1RmumQ8WMzZ2Yo+tIuZtN8oAA4B/hUg5yaU5QeajlMXc
+         0uClXKXcP8loWw9W03o6OvZqkHU6wGkMhwiTpPihxdpPXu87xpXXryDV4eWrgGJmRy3U
+         +QNXVNBX3ZsDQ0wA3GtunlsGFAzrmHU8t79g5Xjps5At7iJPUym4mJwq4z7tlMZspW3Y
+         99YJNQRTniGU5p1s+TiZEvRROwuMgWPnzOj0Aprtxm8biKI/fKGYx5pOgwVOy+ZIi/li
+         asmA==
+X-Gm-Message-State: AB4q+uF77FcDH/5UALH6fvCkMGcT/UH3NqBJcTa/F//wCWqqoIHOSudZ
+	mdtHU0P5/JhKdbRnJUEnvFE2F+F8OobsIvZUCrIzEfshcSLl7l8ouNg4IYUsLPZSX3kO2BXmgt/
+	bA5rxxrbi+pY1VbZtyYbxu0lwAm8WaNWavsLC
+X-Gm-Gg: AZFdTZeaXwNJPbDn4ZyLbt28RhjyvuhUrnMf/yWHFn//4lOYgDZOHI1YwX2HqhX5L4+
+	VndvMk0YmheBUxGaXZ04yupOo2V4ewlpbsoQKYid6COwLfLHUwL5uxq5G16ukO2vy57FS54UnrA
+	gCXojouHVabcWhXHat1O9gvzVaYZhReV6CVjhrSPqF9o8cICWlAYWnLYoogtSwCYyK/TwtTgncT
+	ku+JHg12fHkxG0CPJjo6jjjDN/8TVaOg8OoniCSsqVTf9SJfdY+Q13kHWlX4R4k5ozQoDTNfCbE
+	ovw1ZXeGYKdS1n+YQyWF+bwtrUJFfpB4/xWbWfv+Ogb9Uqjf1FyESuORJhYt5ZIzUGMsma1jfxv
+	0Ehq8OE9ZzAom7tAyEi8RcFwDVaDZ1VXX3n/sogH12FeEQlfZAxH05aZ2O6L+4BGCsN4fHsS3iV
+	4ccL9iQZnW2M9bPTupoJmQj21jhjUW1n+FDYkh2b5ZgRtt0yEjxBzkmlEWobVMgaaR+vslTViXU
+	qqa0kEl
+X-Received: by 2002:a05:690c:e1ce:10b0:8b3:416:b1cf with SMTP id
+ 00721157ae682-8b7d8a04594mr8500337b3.49.1797539647540; Thu, 17 Dec 2026
+ 12:34:07 -0800 (PST)
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -98,42 +105,45 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261217191954.1939776-1-stephen.smalley.work@gmail.com>
+In-Reply-To: <20261217191954.1939776-1-stephen.smalley.work@gmail.com>
+From: Stephen Smalley <stephen.smalley.work@gmail.com>
+Date: Thu, 17 Dec 2026 15:33:56 -0500
+X-Gm-Features: Aa3M54pzN3uMsldp7XKqpLf06iSUbUBzTo7Nb45GyFdqOlSS-mw6OSZpuIrZLtw
+Message-ID: <CAEjxPJ75Z1B9iLUTCGyGyHetqqhHPk1kaqoeVwVvdiLx7D2Ayg@mail.gmail.com>
+Subject: Re: [PATCH v2] libselinux: do not advise re-creating the class
+ mapping on policy load
+To: selinux@vger.kernel.org
+Cc: plautrba@redhat.com, omosnacek@gmail.com, jason@perfinion.com, 
+	jwcart2@gmail.com, cathy.hu@suse.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Without -M or -X, sandbox gives the command the caller's terminal as
-stdin, stdout and stderr and returns as soon as that one process has
-exited.  A process that the command forked can stay behind with the
-terminal still open, and read what the user types there after sandbox
-has returned.
+On Thu, Dec 17, 2026 at 2:20=E2=80=AFPM Stephen Smalley
+<stephen.smalley.work@gmail.com> wrote:
+>
+> Since commit 784b029c3ffe ("libselinux: update man pages for userspace
+> policy enforcers"), selinux_set_mapping(3), avc_has_perm(3) and
+> security_compute_av(3) tell applications to call selinux_set_mapping()
+> again from a SELINUX_CB_POLICYLOAD callback, in case the new policy
+> changes class or permission values. This is neither safe nor necessary.
+>
+> selinux_set_mapping() replaces the mapping without any locking, so it mus=
+t
+> not be called while other threads use libselinux, and it leaves no mappin=
+g
+> at all if it fails. Applications are expected to call it only during
+> startup. Policy updates do not change the values of existing classes and
+> permissions while the system is running; a policy that does so is only
+> deployed across a reboot. An application that should use classes or
+> permissions added by a new policy can be restarted.
+>
+> Document this, and add a THREAD SAFETY section to selinux_set_mapping(3).
+> Also drop the statement from the other two man pages that the values may
+> change across a policy reload, and qualify "no shared userspace state" in
+> security_compute_av(3), as the functions share the mapping.
+>
+> Reference: ANT-2026-35UAFHO2
+> Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 
-The -M and -X paths do not have this problem since commit 717463e8d514
-("sandbox/seunshare: run the sandbox in its own PID namespace"), but
-creating a PID namespace takes privilege that sandbox does not have in
-the default path.  Finding and killing the leftover processes there
-would take a lot of code for little gain: the command can already imitate
-a shell prompt while it runs, and the policy may not allow the caller to
-kill sandbox_t.  Document the behavior in sandbox.8 and recommend -M for
-untrusted applications instead.
-
-Reference: ANT-2026-JEIOPY62
-Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
----
- sandbox/sandbox.8 | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/sandbox/sandbox.8 b/sandbox/sandbox.8
-index 70e4c02e8bcd..b65efbdca61c 100644
---- a/sandbox/sandbox.8
-+++ b/sandbox/sandbox.8
-@@ -14,6 +14,8 @@ sandbox \- Run cmd under an SELinux sandbox
- Run the
- .I cmd
- application within a tightly confined SELinux domain.  The default sandbox domain only allows applications the ability to read and write stdin, stdout and any other file descriptors handed to it. It is not allowed to open any other files.  The \-M option will mount an alternate homedir and tmpdir to be used by the sandbox.
-+.PP
-+Without \-M or \-X, processes started by the application may keep running, and keep using the terminal, after sandbox exits. Use \-M when running untrusted applications from a terminal.
- 
- If you have the
- .I policycoreutils-sandbox
--- 
-2.56.1
-
+This patch is merged.
