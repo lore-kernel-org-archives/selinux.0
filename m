@@ -1,85 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797522147;
-	b=i8WnhMtdAm9ONyY/FAX+ZdBYb9zXp+8bNKgwu/u3uGTO+6E/beDWYRGX3lM/iuWRLz+T
-	 exAFh3aPkf7ylmqIPBRw0gZNeYvjb42UGUoIRB1fSOPVN10/J7HRKfTm5/Duplsl0zqUI
-	 8jUUFodz77kzZp6+tyTBswP5PJsEojv0dUobaqmc9anMaiRFCOi2P/r2+Ag26rbKG/IFl
-	 /+h/iw4t2K5p4G2imzN1RIpgUCSOm35eI70tIYHNcs2aFsnykW9ogdPKPig0GdDxId5TI
-	 Raa+qR7XkBotxRAB81uYhMYC9BGYz4sIoYdyucpjMZCel17Y4/G+p370uvuDtg9ZGHw==
+	t=1797522148;
+	b=Y0n1FFex45nOZ1DG2/3UCa/TbvBqK/H3kM12BSg8XkVkHDHQXRfuhWiN+eeDNZ4Gf/1X
+	 zUVbZSLV/UMtwCA9/rI2kktYE4vbTNj6Ti/gMdkRLAhfyu9SrBdLIgGnSWQsm4d7khEc1
+	 vt58jTlK2wTgswD8gR3/LkBnH1d0ALE7trnRXDZ8em9ZSmGWh69342otwmiWs0ZZm5wbf
+	 pDWRVlcYFd9ESrl8WNBb1h5q8xEFVhFo2p5BAjlb5lzJdIi6kszecU8Jva6iSfagP7K+s
+	 hX2KwCLy0L4Bedbm9uLWNA+G4qCygYVRcRmcI9hgfn/zsa9f3V27wNgBwTj5QjLnXXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797522147;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797522148;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=5cNJWz/SUhIqeWCkfceH15YMscb74kPfLOK0urBQHPc=;
-	b=ncbtcryc4uUFUo+P+j1/SIZsznHpF/p7QbkrpcY/7zyL6DaEJbbh0/sRZrJwt9KPQ9lL
-	 DTZy1VFIDPJSmIOzS3bRDSVJGLCzcB/4t1n8EUz/L77XwGowdOYIZPh9CBShDRruqNqyk
-	 hR6KXWO0YJiqc5DasCRPRXajgeOjlv/pWXbIMtsp2y8zayMfW6Buqte5iTy8eqtKW1C9o
-	 QNcrwIwhUCSTn11aNVVcLUB7T2A6JM1wVSftSLywuGnP/TZuow8mlymvnWpf3gWuDIiqE
-	 x3gEcPjg1CIZNpwCEIZfiT7uJ3Athj1GgitxcyJpxd1fVHrF7UKck7rnWqKflrrxAMQ==
+	bh=4wScfIjsF3/lypT7mN3FZvzQ4bEKga47MY/wTY0NgkQ=;
+	b=eZFE3cPgWQ+BvxtS0hEu4iImcrBESR5Fh4Hbz0lsTsg1pJ3POqzNZJfgz17acMixqbsY
+	 1/tiBFSMO9+LWW+x7ftRXNjmZDE2HtwyuPeUaeYpSbgTlmZqYQQ8WjLno1stU3lEVeXoF
+	 oaQmR5SMf4uqS0mVXbvtay6tDDUJeX/zmyS2iYZ0LccWmN4O2io3pDL6BsWB003YWqO2t
+	 yzI4ogg9m9OXvD2G2ictwV9/s8jbpX8tfGi6GBz8bz+CmiX/M1R/YR8IkMQGtSiH+/Xz9
+	 NxEKRTD7ZAeQ1prLJZ4t1CqVxwuQdgB2yrdnt6buX/UY7WJ7y25wzigvtD03+uwsISw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0DABb5PP;
-	arc=none smtp.remote-ip=209.85.219.54
-Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WKbcgmim;
+	arc=none smtp.remote-ip=209.85.219.44
+Received: from mail-qv1-f44.google.com (mail-qv1-f44.google.com [209.85.219.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 346B0606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFC8F606A69F
 	for <selinux@vger.kernel.org>; Thu, 17 Dec 2026 15:42:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 346B0606A688
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFC8F606A69F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0DABb5PP
-Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-9244388f85cso8513046d6.3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WKbcgmim
+Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-923f5ac8741so8837176d6.0
         for <selinux@vger.kernel.org>; Thu, 17 Dec 2026 07:42:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797522146; x=1798126946; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797522147; x=1798126947; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5cNJWz/SUhIqeWCkfceH15YMscb74kPfLOK0urBQHPc=;
-        b=0DABb5PPGApOzgtSaNjkmornV0xeDQTZLIfxiCDPpcW7Lq34ae/t4YYdPDN5ZcHMnh
-         vR2iUEeZ+u5fdT5QQ4QVf1JecvYQkaDq4hwcSpjJqd2ji+EnXgc1ITTvKNCLh0SP4OQH
-         JgM72MiXCQVvkd31PGQI8aUqtwpqnUSPLLn3W+P8HjQiYZmHE+70griiiiY/TNUtGHoT
-         NYhSE2DCOYerTeQ/8ve/6aXGgv9C9tZxU3x0WKbBgTrfhpV32rJmn8ZJ+OQS26JvF2m7
-         R6yd6ytIXoVvOAxDAfimo5ouv0nZOh8f56IPiTu/K+UJY4wehwIO/nXr4iNaVozMYTYp
-         RScA==
+        bh=4wScfIjsF3/lypT7mN3FZvzQ4bEKga47MY/wTY0NgkQ=;
+        b=WKbcgmimFekZirbI45offOlbKbmFUIiuGos74j+POV+DcZAokdk0gznZ7PwqhdqT0x
+         9T8MtLxUd12p8ELVRXdeXxOIOyH+IEhbd8j0pp+QlcZBj5dbYjTVkJ5GM4FLh023pSy4
+         vEYGGiuWfqipNqgdcWh9bCoupkHTIK6KajP1L/SE7ZUc/GYVVTgGGs+xmAS1HjPTdvOi
+         lXuuTVUt6fqw9Fxa4Y//psWGo8hss2E/eUHTuwI/iAMCQ3e0Xe1AQCx0xajhDIt3btSs
+         68WCdUccSKm+09DWY/lqpJ8i4UyEUkcCZedoEBrWGauf5uGhryW6qGp+95q/7D7IvnLO
+         IRgg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797522146; x=1798126946;
+        d=1e100.net; s=20260707; t=1797522147; x=1798126947;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5cNJWz/SUhIqeWCkfceH15YMscb74kPfLOK0urBQHPc=;
-        b=07v+1mZnDFYCgNJGj26j9BHV72O0KhLB93yYWHL1jd4qKGr4i9IOMDc9QW5FfeouZQ
-         98HldRKgzPI9NNZBwY33kw0xFV3p0ZRE4cmReBzuEXWXrin+6IImInL3i5zl1zEiFWDG
-         tc8KJLrHpnKUyiY0+YieOxxEymcStWZOiyt8z7kd4r8E6Q0nj/yvfHjI1yhPZdsYCX6Q
-         WIp615XsiHrGTbZnYQck8pYQcAJUpB/huV5FsGrUZDwzdL0uQwS2Gb5xteu7WAh2CTvo
-         GxARWtv/UcWiGki7fTTb8jQ3uG5iWPfsi4yTuH8tFPd/68xA0OwZGSRqwe72uMNcT3JW
-         ER/w==
-X-Gm-Message-State: AB4q+uH7F0yUf55YduBGPEsF852KL8dzA9HNG41BmqWSJ8cvEjda0vhF
-	Te7NrLilk3Z3WDWQtp0bxEKQtWwj8T0fabodGHcKVpTT1VR3GIyHRnHf9z6XEdYN
-X-Gm-Gg: AZFdTZe47I4YL/8JMeXIdgO+wbhQG0W/VvHNhw490EgPN4n+RGdWPaA3Q7QxFAYUYDj
-	Vf/lWwLURjvRswWylANpiXEiedUWBWzwkBp9JhxbfvhAujOgD/gD7KE77PnQ5icZ8fiptuFf1+7
-	npXcDy5RqnLbw+6zXyaKTaoRN0SboEmSS7LVt18yp/3xdPAGVaZ/YdaGeAQ/TA3a/Cm45TN+FA4
-	z/DIoiCdNhnP6iWNHHtVLhhtSfHhEiXHkjnnrDJoDXRto4pTEZTGtr4EAM3g/7OPTbbuDdH6gFH
-	geiNAnv9cK1g/IPFIBTImKFBi4WReh/PyfjCKWaTj478+ysVAvxK3QB9AH026kJ2bBE9VEr8Ni8
-	sXc1JBkZQGeeyDoZUU3FPA0NrMdWHAotjASuEbFJhS6A2yaF+wGhIseFp+RFm3VnaHjxSEx7oY8
-	21UbXhGy1hgoSw2AVFH2+tzwOCld6RUtQOgmftTg8oddiXqTZRJeV1qok59PSB+jcmK2B0FFeta
-	TjL9xxruLbkq7H6LR6fm3snzUuio6Q3u+ZNW91I6nRS4jp6zaNWxPQm5aKvYhql7eNdIpLPNmXR
-	TydRtbZMkuME7/+ontrVfKJZ0W06Udp+wl3Tp9jYRPe96TDEMj1O7fUSpH+qy54qYTf0wd7halb
-	qPpbU8ew4l7EA4Q04PcbPabaBr0LV/MnoQiEb4iVIpwjGPx9gQiXrZ0kaOHK9yuT3TFCJzSmeKx
-	JyF3u6dSLsSXYUs2PAplr/Hzg30KbH9RTbnvaH7souCP5EdwDjN8CF1vogOGS5+q4N9GVBxyyxY
-	9mjFTADM5bdzNIFyms=
-X-Received: by 2002:a05:6214:5291:b0:924:4934:ed6e with SMTP id 6a1803df08f44-924533a57d7mr43064116d6.50.1797522145969;
-        Thu, 17 Dec 2026 07:42:25 -0800 (PST)
+        bh=4wScfIjsF3/lypT7mN3FZvzQ4bEKga47MY/wTY0NgkQ=;
+        b=F5Wr7m7Z/8JHmmHE4jRWZtGYRGe0EyxzTYSJmp4BQvVcDchaMOMfJUK2Zxup7aZCxN
+         tkG/MgHHHNvlmd/dzkYAWuK0I11iQLXhr0mAU7z2vSkhM5IsqO86Q5RTY5cPIzHpwyuW
+         VQupRysr6jiVm6ZbgFv/MA2KFgJmeUOI+aElV/qGdZNMd4L96hOB52Ei2p7MqaRNkqDl
+         Qqxv+oJq6LzoCyMmrnpEElRRRIJJ8cWYpvFfjFrzAmBHJEceswhjCRcLoZeUDiEnBkL8
+         DvA24/RYbUVFQPke9cWeBDtrAlICwzSyA1vqACT/wBIqYJTEkS1eCUzoCd3M1/odLYSY
+         Cehw==
+X-Gm-Message-State: AB4q+uGSmfdCQd8AlanX0RyN9BDPwaFlqkdjClzOOixuzMC47unvBqGM
+	pwmusDYQz53aPC1MgvweOsaN3jefTHM95NMLQsFZyXDuW4QgcAuf4/362F3HbRhT
+X-Gm-Gg: AZFdTZfYBaUExQ1BNLWaVRtPHrnjGmiVL+/FRb0W24JG7s/Y/KQiHIyKzsy204u3EQm
+	qxNm9rJ8VpCiWVrPOn9/WxNQW6gQc29vFBQApuF3tY78v4QT8LxN4jrE6amKt47NnhoquN7T7z1
+	VL4WAEkBnDv66fQZrThZLLcNM6f01o5K6ewZltrBH9areQ1sXCqTapcKH7J2dOm93LDreSKRKeT
+	oCEg8l8VvmpV/hHN7iH8nkvES3dy0Kp5jQCK5lSdaR7p7lA+Xlv1tvnwguZMeQTGrWRQ/S09a2s
+	srVss9oi2QhuQ4FhYHATAo+1P31Nd394m+YVwxs+4RfzUcW7mTzfF8ygA10VJjEmwQbCEN3gT21
+	jdM0tItpE25/PIZxtRbc5DSrstJdx31wUU3RAXqegIpGyxcrUe3ozvbuV1EjVAhuqgTk5tNnWUN
+	I73lAe7gJvoeWsK9cx9I8reC44V8S7waG8AoBifhwkSYuoDD1YN36I6KSkX8OHF0KsmR06BS0QV
+	iQmZQY0Q7cYF6i/9yx8YSrYVxLyyqLGfpXDAYE3mlZG6f+d/A6Qv54xfkaLcHTHAHrHr0usgxH3
+	hQXgb4uyQ9SqAyUZv2DzmsbJHgy0Tp050GmDh1Pf+oOpkZp+4UPlETNTnm53aE7ir+Rb/aoGq0F
+	EAIaM1QPooKE7fkkqAUcORtQb0x1mPMNJIH/d9G2XJqgut7lpZHJQo+RpI3zVCAlyNWV4hfFO5w
+	WzRF0JE1eXBYibVOb1fSzuo9/40hNFQPFMob9nH1JewET5XuSU4sy9SeaOt8N2yh3YAxcX
+X-Received: by 2002:a05:6214:85c6:20b0:924:56b8:ae57 with SMTP id 6a1803df08f44-92456b8b3c5mr20038566d6.35.1797522146528;
+        Thu, 17 Dec 2026 07:42:26 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9243586fee6sm46795566d6.42.2026.12.17.07.42.25
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9243586fee6sm46795566d6.42.2026.12.17.07.42.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 07:42:25 -0800 (PST)
+        Thu, 17 Dec 2026 07:42:26 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -88,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH v6 05/12] libselinux: detect read errors in file_contexts files
-Date: Thu, 17 Dec 2026 10:42:00 -0500
-Message-ID: <20261217154207.1621860-5-stephen.smalley.work@gmail.com>
+Subject: [PATCH v6 06/12] libselinux: flush the AVC when avc_open() makes it enforcing
+Date: Thu, 17 Dec 2026 10:42:01 -0500
+Message-ID: <20261217154207.1621860-6-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261217154207.1621860-1-stephen.smalley.work@gmail.com>
 References: <20261217154207.1621860-1-stephen.smalley.work@gmail.com>
@@ -105,450 +104,318 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-process_text_file() reads a file_contexts file with getline(3) and
-returns success once getline() returns -1. But getline() also returns
--1 when read(2) or an allocation fails, so a file cut short by an error
-is accepted as complete. Lookups of paths whose entries were not read
-then fall back to an earlier, more generic entry, and restorecon and
-setfiles relabel those files with it.
+In permissive mode avc_has_perm_noaudit() adds the permissions that it
+allows to the cached decision. A setenforce event that switches to
+enforcing mode therefore flushes the cache, but avc_open() with
+AVC_OPT_SETENFORCE does not when it does the same to a running AVC. A
+permission that was checked before and that the policy denies is still
+allowed then, without another query, until the cache is reset.
 
-After the loop, fail unless the end of the file was reached without an
-error. Log the file and the last line read, and set errno to EIO unless
-it is ENOMEM: errno is stale if the stream was already in error. A failed
-fread() in fcontext_is_binary() also leaves the stream in error, so a
-.bin file that cannot be read is now rejected as well, and process_file()
-falls back to the text file.
+Reset the AVC in this case, as avc_process_setenforce() does, and fail
+avc_open() if a callback for the reset fails.
 
-If there is no other file to fall back to, selabel_open() now fails where
-it returned a handle with part of the entries, or none, e.g. for a
-directory given as the spec file. The exception are the .homedirs and
-.local files that selabel_open() looks for by itself: they are optional,
-and one that cannot be read is ignored with a warning like one that
-cannot be opened. None of its entries are used then. Running out of
-memory is an error for these, too.
+The mode is enforcing even if a callback fails, so the next avc_open()
+would find nothing to do and report success, although the application has
+not dropped what it derived from the old decisions. Remember that a reset
+is pending, and repeat it in each avc_open() that leaves the mode
+enforcing until all callbacks succeed. Any other reset that succeeds
+clears this, too. Document it in avc_open(3).
 
-process_file() of sefcontext_compile has the same loop. The entries read
-before the error are compiled and the exit status is 0, so an existing
-file_contexts.bin is replaced by one that lacks the rest, and libselinux
-prefers it over a file_contexts file that is not newer. Report the error
-and fail there, too: no output is written then, and an existing .bin is
-left alone.
+Extend test_check_access_unknown with a known permission that the policy
+denies, and count the decisions that are computed. Unknown classes and
+permissions, which it has checked so far, do not get into the cache. Add
+a case with a callback that fails.
 
-Add test_label_read_error to "make -C libselinux test", with read
-errors and getline() ENOMEM, with the error indicator clear or, as in
-glibc 2.43 and later, set, in the main file, in the optional ones and in
-a .local file given with SELABEL_OPT_PATH, with and without a final
-newline, and in a text file that is newer than its .bin, and with
-sefcontext_compile given a directory.
-
-Reference: ANT-2026-1U6TE69Z
-Fixes: 13cd4c896068 ("initial import from svn trunk revision 2950")
-Fixes: dac8b32c1781 ("libselinux: utils: new file context regex compiler")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libselinux/src/label_file.c              |  18 ++
- libselinux/tests/.gitignore              |   1 +
- libselinux/tests/Makefile                |   7 +-
- libselinux/tests/test_label_read_error.c | 294 +++++++++++++++++++++++
- libselinux/utils/sefcontext_compile.c    |  10 +
- 5 files changed, 329 insertions(+), 1 deletion(-)
- create mode 100644 libselinux/tests/test_label_read_error.c
+ libselinux/man/man3/avc_open.3               |   7 +
+ libselinux/src/avc.c                         |  21 +++
+ libselinux/src/avc_internal.c                |   1 +
+ libselinux/src/avc_internal.h                |   2 +
+ libselinux/tests/Makefile                    |   2 +-
+ libselinux/tests/test_check_access_unknown.c | 137 ++++++++++++++++++-
+ 6 files changed, 168 insertions(+), 2 deletions(-)
 
-diff --git a/libselinux/src/label_file.c b/libselinux/src/label_file.c
-index c9c1882fdec6..1378442e0538 100644
---- a/libselinux/src/label_file.c
-+++ b/libselinux/src/label_file.c
-@@ -257,6 +257,24 @@ FUZZ_EXTERN int process_text_file(FILE *fp, const char *prefix,
- 		if (rc)
- 			goto out;
- 	}
+diff --git a/libselinux/man/man3/avc_open.3 b/libselinux/man/man3/avc_open.3
+index a02d7e0b895e..914021cda0cd 100644
+--- a/libselinux/man/man3/avc_open.3
++++ b/libselinux/man/man3/avc_open.3
+@@ -48,6 +48,13 @@ include the following:
+ .TP
+ .B AVC_OPT_SETENFORCE
+ This option forces the userspace AVC into enforcing mode if the option value is non-NULL; permissive mode otherwise.  The system enforcing mode will be ignored.
 +
-+	/*
-+	 * getline(3) also returns -1 on a read or allocation failure, not
-+	 * only at end of file: do not accept a partially read file.
-+	 */
-+	if (ferror(fp) || !feof(fp)) {
-+		/* errno is stale if the stream was already in error. */
-+		const int error = errno == ENOMEM ? ENOMEM : EIO;
-+
-+		errno = error;
-+		COMPAT_LOG(SELINUX_ERROR, "%s:  read error after line %u: %m\n",
-+			   path, lineno);
-+		/* The caller depends on it, and logging may change it. */
-+		errno = error;
-+		rc = -1;
-+		goto out;
-+	}
-+
- 	rc = 0;
- out:
- 	free(line_buf);
-diff --git a/libselinux/tests/.gitignore b/libselinux/tests/.gitignore
-index 1cecf66df764..3dd549132308 100644
---- a/libselinux/tests/.gitignore
-+++ b/libselinux/tests/.gitignore
-@@ -31,3 +31,4 @@ test-restorecon-digest
- /test-customizable-load
- /test-none-precedence
- /test-regex-stems
-+/test-label-read-error
-diff --git a/libselinux/tests/Makefile b/libselinux/tests/Makefile
-index 764b96065451..caefe553a789 100644
---- a/libselinux/tests/Makefile
-+++ b/libselinux/tests/Makefile
-@@ -26,7 +26,7 @@ test: test-context-level
- test-context-level: test_context_level.c ../src/libselinux.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=getcon,--wrap=security_check_context,--wrap=context_new,--wrap=context_range_set,--wrap=context_to_str $(PCRE_LDLIBS) -ldl -pthread
++If the option switches a userspace AVC that is already running to enforcing mode, the cache is flushed.  If a callback for
++.B AVC_CALLBACK_RESET
++fails then (see
++.BR avc_add_callback (3)),
++.BR avc_open ()
++fails as well, but the mode is enforcing nevertheless.  Until a flush succeeds, each further call that leaves the mode enforcing flushes the cache again and calls all callbacks for it.
+ .
+ .SH "KERNEL STATUS PAGE"
+ Linux kernel version 2.6.37 supports the SELinux kernel status page, enabling userspace applications to
+diff --git a/libselinux/src/avc.c b/libselinux/src/avc.c
+index 01c6a12216bf..1b18792c0c59 100644
+--- a/libselinux/src/avc.c
++++ b/libselinux/src/avc.c
+@@ -259,6 +259,9 @@ err_locks:
  
--test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-restorecon-exclude test-restorecon-xdev test-label-init-oom test-label-merge test-substitution-hash test-substitution-restorecon test-readable-fallback test-digest-inputs test-load-policy-version test-auxiliary-duplicates test-android-specfiles test-regex-tls test-policy-root-boundary test-match-limit test-avc-lock-failure test-descendant-oom test-regex-context-lifetime test-avc-stale-locks test-check-access-unknown test-regex-context-exit test-precompiled-regex-anchoring test-class-lookup-failure test-restorecon-customizable test-none-precedence test-regex-stems
-+test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-restorecon-exclude test-restorecon-xdev test-label-init-oom test-label-merge test-substitution-hash test-substitution-restorecon test-readable-fallback test-digest-inputs test-load-policy-version test-auxiliary-duplicates test-android-specfiles test-regex-tls test-policy-root-boundary test-match-limit test-avc-lock-failure test-descendant-oom test-regex-context-lifetime test-avc-stale-locks test-check-access-unknown test-regex-context-exit test-precompiled-regex-anchoring test-class-lookup-failure test-restorecon-customizable test-none-precedence test-regex-stems test-label-read-error
- 	./test-restorecon-digest
- 	./test-restorecon-errors
- 	./test-restorecon-errno
-@@ -60,6 +60,7 @@ test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-r
- 	./test-customizable-load
- 	./test-none-precedence ../utils/sefcontext_compile
- 	./test-regex-stems ../utils/sefcontext_compile
-+	./test-label-read-error ../utils/sefcontext_compile
- 
- clean:
- 	rm -f test-context-level
-@@ -84,6 +85,7 @@ clean:
- 	rm -f test-customizable-load
- 	rm -f test-none-precedence
- 	rm -f test-regex-stems
-+	rm -f test-label-read-error
- 
- test-restorecon-exclude: test_restorecon_exclude.c ../src/libselinux.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(EXCLUDE_WRAPS)) $(PCRE_LDLIBS) -ldl -pthread
-@@ -173,3 +175,6 @@ test-none-precedence: test_none_precedence.c ../src/libselinux.a
- 
- test-regex-stems: test_regex_stems.c ../src/libselinux.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(PCRE_LDLIBS) -ldl -pthread
+ int avc_open(const struct selinux_opt *opts, unsigned nopts)
+ {
++	const int was_enforcing = avc_enforcing;
++	int rc, errsave;
 +
-+test-label-read-error: test_label_read_error.c ../src/libselinux.a
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=getline,--wrap=__getdelim $(PCRE_LDLIBS) -ldl -pthread
-diff --git a/libselinux/tests/test_label_read_error.c b/libselinux/tests/test_label_read_error.c
-new file mode 100644
-index 000000000000..4a1f317412cd
---- /dev/null
-+++ b/libselinux/tests/test_label_read_error.c
-@@ -0,0 +1,294 @@
-+/* SPDX-License-Identifier: CC0-1.0 */
-+#define _GNU_SOURCE
-+#undef NDEBUG
-+#include <assert.h>
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <stdarg.h>
-+#include <stdbool.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/stat.h>
-+#include <sys/wait.h>
-+#include <unistd.h>
-+#include <selinux/label.h>
-+#include <selinux/selinux.h>
-+
-+/* The read following this line of a specification file fails. */
-+#define MARKER "# fail after this line\n"
-+/* More than any stdio buffer, so that the next rule is never buffered. */
-+#define PADDING (1024 * 1024)
-+
-+#define GENERIC "system_u:object_r:default_t:s0"
-+#define SPECIFIC "system_u:object_r:shadow_t:s0"
-+#define OPTIONAL "system_u:object_r:local_t:s0"
-+
-+enum fault {
-+	FAULT_NONE,
-+	/* read(2) fails: the stream error indicator is set */
-+	FAULT_READ,
-+	/* getline(3) cannot allocate: errno is all there is to tell */
-+	FAULT_ALLOC,
-+	/* ... with glibc 2.43 and later the error indicator is set as well */
-+	FAULT_ALLOC_INDICATOR,
-+};
-+
-+static enum fault fault;
-+static bool pending;
-+static int dir_fd = -1;
-+static unsigned int faults, errors, warnings;
-+
-+/* getline(3) is an inline wrapper of __getdelim() in optimized glibc builds. */
-+ssize_t __real___getdelim(char **line, size_t *n, int delim, FILE *fp);
-+ssize_t __wrap___getdelim(char **line, size_t *n, int delim, FILE *fp);
-+ssize_t __wrap_getline(char **line, size_t *n, FILE *fp);
-+
-+static ssize_t next_line(char **line, size_t *n, int delim, FILE *fp)
-+{
-+	ssize_t rc;
-+
-+	if (pending) {
-+		pending = false;
-+		if (fault == FAULT_ALLOC_INDICATOR) {
-+			/* Get it set by a read that fails. */
-+			assert(dup2(dir_fd, fileno(fp)) == fileno(fp));
-+			while (__real___getdelim(line, n, delim, fp) > 0)
-+				;
-+			assert(ferror(fp));
-+		}
-+		faults++;
-+		errno = ENOMEM;
-+		return -1;
-+	}
-+
-+	rc = __real___getdelim(line, n, delim, fp);
-+	if (fault != FAULT_NONE && rc > 0 && !strcmp(*line, MARKER)) {
-+		if (fault != FAULT_READ) {
-+			pending = true;
-+		} else {
-+			/* Reads from a directory fail with EISDIR. */
-+			assert(dup2(dir_fd, fileno(fp)) == fileno(fp));
-+			faults++;
-+		}
-+	}
-+	return rc;
-+}
-+
-+ssize_t __wrap___getdelim(char **line, size_t *n, int delim, FILE *fp)
-+{
-+	return next_line(line, n, delim, fp);
-+}
-+
-+ssize_t __wrap_getline(char **line, size_t *n, FILE *fp)
-+{
-+	return next_line(line, n, '\n', fp);
-+}
-+
-+static int __attribute__((format(printf, 2, 3)))
-+log_callback(int type, const char *fmt, ...)
-+{
-+	(void)fmt;
-+	if (type == SELINUX_ERROR)
-+		errors++;
-+	else if (type == SELINUX_WARNING)
-+		warnings++;
-+	/* A callback may change errno. */
-+	errno = EBADF;
-+	return 0;
-+}
-+
-+/*
-+ * A generic rule, optionally the failure point, and a more specific rule that
-+ * is only reached by reading the file to its end.
-+ */
-+static void write_specs(const char *path, const char *early,
-+			const char *specific, bool marker, bool newline)
-+{
-+	FILE *fp = fopen(path, "we");
-+
-+	assert(fp);
-+	assert(fprintf(fp, "%s\n", early) > 0);
-+	if (marker)
-+		assert(fputs(MARKER, fp) >= 0);
-+	for (size_t len = 0; len < PADDING; len += 64)
-+		assert(fprintf(fp, "#%062d\n", 0) == 64);
-+	assert(fprintf(fp, "/etc/shadow\t%s%s", specific, newline ? "\n" : "") >
-+	       0);
-+	assert(fclose(fp) == 0);
-+}
-+
-+static void check_lookup(struct selabel_handle *handle, const char *path,
-+			 const char *expected)
-+{
-+	char *context = NULL;
-+
-+	assert(selabel_lookup_raw(handle, &context, path, S_IFREG) == 0);
-+	assert(!strcmp(context, expected));
-+	free(context);
-+}
-+
-+/* The file that cannot be read */
-+enum input {
-+	MAIN,
-+	LOCAL, /* the optional .local file */
-+	HOMEDIRS, /* the optional .homedirs file */
-+	EXPLICIT, /* the .local file, given as another specification file */
-+	INPUTS
-+};
-+
-+static void run_case(enum fault mode, enum input input, bool newline)
-+{
-+	char dir[] = "/tmp/label-read-error-XXXXXX";
-+	char fc[64], other[80];
-+	struct selinux_opt opts[] = {
-+		{ SELABEL_OPT_PATH, fc },
-+		{ SELABEL_OPT_PATH, input == EXPLICIT ? other : NULL },
-+	};
-+	struct selabel_handle *handle;
-+	/* An optional file that cannot be read is ignored, as a whole. */
-+	const bool ignored = mode == FAULT_READ &&
-+			     (input == LOCAL || input == HOMEDIRS);
-+	int error;
-+
-+	assert(mkdtemp(dir));
-+	assert(snprintf(fc, sizeof(fc), "%s/file_contexts", dir) > 0);
-+	assert(snprintf(other, sizeof(other), "%s.%s", fc,
-+			input == HOMEDIRS ? "homedirs" : "local") > 0);
-+	write_specs(fc, "/.*\t" GENERIC, SPECIFIC,
-+		    mode != FAULT_NONE && input == MAIN, newline);
-+	if (input != MAIN)
-+		write_specs(other, "/early\t" OPTIONAL, OPTIONAL,
-+			    mode != FAULT_NONE, newline);
-+	dir_fd = open(dir, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
-+	assert(dir_fd >= 0);
-+
-+	fault = mode;
-+	faults = errors = warnings = 0;
-+	errno = 0;
-+	handle = selabel_open(SELABEL_CTX_FILE, opts, 2);
-+	error = errno;
-+	fault = FAULT_NONE;
-+	assert(!pending);
-+
-+	if (mode == FAULT_NONE) {
-+		assert(handle && faults == 0 && errors == 0 && warnings == 0);
-+	} else {
-+		assert(faults > 0 && errors > 0);
-+		if (ignored) {
-+			assert(handle && warnings == 1);
-+			check_lookup(handle, "/early", GENERIC);
-+			check_lookup(handle, "/etc/shadow", SPECIFIC);
-+			selabel_close(handle);
-+		} else {
-+			/* A partially read file must not be used. */
-+			assert(handle == NULL);
-+			assert(error == (mode == FAULT_READ ? EIO : ENOMEM));
-+		}
-+
-+		/* The same files load once they can be read. */
-+		handle = selabel_open(SELABEL_CTX_FILE, opts, 2);
-+		assert(handle);
-+	}
-+	check_lookup(handle, "/early", input == MAIN ? GENERIC : OPTIONAL);
-+	check_lookup(handle, "/etc/shadow",
-+		     input == MAIN ? SPECIFIC : OPTIONAL);
-+	selabel_close(handle);
-+
-+	assert(close(dir_fd) == 0);
-+	assert(unlink(other) == 0 || input == MAIN);
-+	assert(unlink(fc) == 0 && rmdir(dir) == 0);
-+}
-+
-+/* The .bin is used instead of a newer text file that cannot be read. */
-+static void run_fallback(const char *compiler, enum fault mode)
-+{
-+	char dir[] = "/tmp/label-read-error-XXXXXX";
-+	char fc[64], bin[80];
-+	const struct timespec newer[] = { { 2000000000, 0 },
-+					  { 2000000000, 0 } };
-+	struct selinux_opt opts[] = { { SELABEL_OPT_PATH, fc } };
-+	struct selabel_handle *handle;
-+	int status;
-+	pid_t pid;
-+
-+	assert(mkdtemp(dir));
-+	assert(snprintf(fc, sizeof(fc), "%s/file_contexts", dir) > 0);
-+	assert(snprintf(bin, sizeof(bin), "%s.bin", fc) > 0);
-+	write_specs(fc, "/.*\t" GENERIC, SPECIFIC, false, true);
-+	pid = fork();
-+	assert(pid >= 0);
-+	if (!pid) {
-+		execl(compiler, compiler, fc, (char *)NULL);
-+		_exit(127);
-+	}
-+	assert(waitpid(pid, &status, 0) == pid);
-+	assert(WIFEXITED(status) && WEXITSTATUS(status) == 0);
-+	write_specs(fc, "/early\t" OPTIONAL, OPTIONAL, true, true);
-+	assert(utimensat(AT_FDCWD, fc, newer, 0) == 0);
-+	dir_fd = open(dir, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
-+	assert(dir_fd >= 0);
-+
-+	fault = mode;
-+	faults = errors = 0;
-+	handle = selabel_open(SELABEL_CTX_FILE, opts, 1);
-+	fault = FAULT_NONE;
-+	assert(handle && faults == 1 && errors == 1);
-+	check_lookup(handle, "/early", GENERIC);
-+	check_lookup(handle, "/etc/shadow", SPECIFIC);
-+	selabel_close(handle);
-+
-+	assert(close(dir_fd) == 0);
-+	assert(unlink(bin) == 0 && unlink(fc) == 0 && rmdir(dir) == 0);
-+}
-+
-+/* The compiler must not write a .bin for a file that it cannot read. */
-+static void run_compiler(const char *compiler)
-+{
-+	char dir[] = "/tmp/label-read-error-XXXXXX";
-+	char bin[64];
-+	int status;
-+	pid_t pid;
-+
-+	assert(mkdtemp(dir));
-+	assert(snprintf(bin, sizeof(bin), "%s.bin", dir) > 0);
-+	pid = fork();
-+	assert(pid >= 0);
-+	if (!pid) {
-+		/* A directory can be opened, but reading it fails. */
-+		execl(compiler, compiler, dir, (char *)NULL);
-+		_exit(127);
-+	}
-+	assert(waitpid(pid, &status, 0) == pid);
-+	assert(WIFEXITED(status) && WEXITSTATUS(status) != 0 &&
-+	       WEXITSTATUS(status) != 127);
-+	assert(access(bin, F_OK) < 0 && errno == ENOENT);
-+	assert(rmdir(dir) == 0);
-+}
-+
-+int main(int argc, char **argv)
-+{
-+	union selinux_callback cb = { .func_log = log_callback };
-+	unsigned int cases = 0;
-+
-+	assert(argc == 2);
-+	selinux_set_callback(SELINUX_CB_LOG, cb);
-+
-+	for (unsigned int newline = 0; newline < 2; newline++) {
-+		for (unsigned int input = 0; input < INPUTS; input++) {
-+			run_case(FAULT_NONE, input, newline);
-+			run_case(FAULT_READ, input, newline);
-+			run_case(FAULT_ALLOC, input, newline);
-+			run_case(FAULT_ALLOC_INDICATOR, input, newline);
-+			cases += 4;
-+		}
-+	}
-+	run_fallback(argv[1], FAULT_READ);
-+	run_fallback(argv[1], FAULT_ALLOC);
-+	run_fallback(argv[1], FAULT_ALLOC_INDICATOR);
-+	run_compiler(argv[1]);
-+	cases += 4;
-+
-+	printf("Label read error: %u cases passed.\n", cases);
-+	return 0;
-+}
-diff --git a/libselinux/utils/sefcontext_compile.c b/libselinux/utils/sefcontext_compile.c
-index 44728ec6835d..a46e13b0587d 100644
---- a/libselinux/utils/sefcontext_compile.c
-+++ b/libselinux/utils/sefcontext_compile.c
-@@ -60,6 +60,16 @@ static int process_file(struct selabel_handle *rec, const char *filename)
- 			goto out;
+ 	/* A running AVC keeps its mode unless the options change it. */
+ 	if (!avc_running)
+ 		avc_setenforce = 0;
+@@ -273,6 +276,22 @@ int avc_open(const struct selinux_opt *opts, unsigned nopts)
  		}
  	}
-+
+ 
 +	/*
-+	 * getline(3) also returns -1 on a read or allocation failure, not
-+	 * only at end of file: do not compile a partially read file.
++	 * Permissive mode adds what it allows to the cached decisions. If a
++	 * callback for the reset fails, the mode is enforcing nevertheless:
++	 * do not report success before a reset has succeeded.
 +	 */
-+	if (ferror(context_file) || !feof(context_file)) {
-+		fprintf(stderr, "Error reading %s after line %u: %m\n",
-+			filename, line_num);
-+		rc = -1;
++	if (avc_running && avc_enforcing &&
++	    (!was_enforcing || avc_reset_pending) &&
++	    (rc = avc_ss_reset(0)) < 0) {
++		errsave = errno;
++		avc_log(SELINUX_ERROR,
++			"%s:  cache reset returned %d (errno %d)\n", avc_prefix,
++			rc, errno);
++		errno = errsave;
++		return rc;
 +	}
- out:
- 	free(line_buf);
- 	fclose(context_file);
++
+ 	return avc_init_internal("avc", NULL, NULL, NULL, NULL);
+ }
+ 
+@@ -569,6 +588,7 @@ int avc_reset(void)
+ 			}
+ 		}
+ 	}
++	avc_reset_pending = rc < 0;
+ 	errno = errsave;
+ 	return rc;
+ }
+@@ -611,6 +631,7 @@ void avc_destroy(void)
+ 	avc_lock = NULL;
+ 	avc_log_lock = NULL;
+ 	avc_free(avc_audit_buf);
++	avc_reset_pending = 0;
+ 	avc_running = 0;
+ }
+ 
+diff --git a/libselinux/src/avc_internal.c b/libselinux/src/avc_internal.c
+index ec19010ab3f2..2cacb5fb7223 100644
+--- a/libselinux/src/avc_internal.c
++++ b/libselinux/src/avc_internal.c
+@@ -51,6 +51,7 @@ char avc_prefix[AVC_PREFIX_SIZE] = "uavc";
+ int avc_running = 0;
+ int avc_enforcing = 1;
+ int avc_setenforce = 0;
++int avc_reset_pending = 0;
+ 
+ /* process setenforce events for netlink and sestatus */
+ int avc_process_setenforce(int enforcing)
+diff --git a/libselinux/src/avc_internal.h b/libselinux/src/avc_internal.h
+index 04c74a99179a..277aefe153e0 100644
+--- a/libselinux/src/avc_internal.h
++++ b/libselinux/src/avc_internal.h
+@@ -72,6 +72,8 @@ extern char avc_prefix[AVC_PREFIX_SIZE];
+ extern int avc_running;
+ extern int avc_enforcing;
+ extern int avc_setenforce;
++/* a callback for the last cache reset failed */
++extern int avc_reset_pending;
+ 
+ /* user-supplied callback interface for avc */
+ static inline void *avc_malloc(size_t size)
+diff --git a/libselinux/tests/Makefile b/libselinux/tests/Makefile
+index caefe553a789..b40988225713 100644
+--- a/libselinux/tests/Makefile
++++ b/libselinux/tests/Makefile
+@@ -146,7 +146,7 @@ test-avc-stale-locks: test_avc_stale_locks.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=malloc,--wrap=pthread_mutex_init,--wrap=pthread_mutex_destroy,--wrap=pthread_mutex_lock $(PCRE_LDLIBS) -ldl -pthread
+ 
+ test-check-access-unknown: test_check_access_unknown.c ../src/libselinux.a
+-	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=is_selinux_enabled,--wrap=getprevcon_raw,--wrap=avc_netlink_open,--wrap=avc_netlink_check_nb $(PCRE_LDLIBS) -ldl -pthread
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=is_selinux_enabled,--wrap=getprevcon_raw,--wrap=avc_netlink_open,--wrap=avc_netlink_check_nb,--wrap=security_compute_av_flags_raw $(PCRE_LDLIBS) -ldl -pthread
+ 
+ test-descendant-oom: test_descendant_oom.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=malloc,--wrap=calloc,--wrap=free,--wrap=getxattr $(PCRE_LDLIBS) -ldl -pthread
+diff --git a/libselinux/tests/test_check_access_unknown.c b/libselinux/tests/test_check_access_unknown.c
+index 21881a0416b2..a6e60acf84f9 100644
+--- a/libselinux/tests/test_check_access_unknown.c
++++ b/libselinux/tests/test_check_access_unknown.c
+@@ -20,9 +20,13 @@ int __wrap_is_selinux_enabled(void);
+ int __wrap_getprevcon_raw(char **con);
+ int __wrap_avc_netlink_open(int blocking);
+ int __wrap_avc_netlink_check_nb(void);
++int __wrap_security_compute_av_flags_raw(const char *scon, const char *tcon,
++					 security_class_t tclass,
++					 access_vector_t requested,
++					 struct av_decision *avd);
+ 
+ static char root[] = "/tmp/check-access-unknown-XXXXXX";
+-static unsigned cases;
++static unsigned cases, decisions;
+ 
+ int __wrap_is_selinux_enabled(void)
+ {
+@@ -47,6 +51,23 @@ int __wrap_avc_netlink_check_nb(void)
+ 	return 0;
+ }
+ 
++/* The policy allows nothing. */
++int __wrap_security_compute_av_flags_raw(const char *scon, const char *tcon,
++					 security_class_t tclass,
++					 access_vector_t requested,
++					 struct av_decision *avd)
++{
++	(void)scon;
++	(void)tcon;
++	(void)tclass;
++	(void)requested;
++	memset(avd, 0, sizeof(*avd));
++	avd->decided = ~0U;
++	avd->auditdeny = ~0U;
++	decisions++;
++	return 0;
++}
++
+ static int __attribute__((format(printf, 2, 3))) quiet(int type,
+ 						       const char *fmt, ...)
+ {
+@@ -164,6 +185,118 @@ static void open_again(void)
+ 	expect_unknown(0);
+ }
+ 
++/* Check a known permission, which takes this many decisions in total. */
++static void expect_known(int allowed, unsigned total)
++{
++	errno = 0;
++	assert(selinux_check_access(SCON, TCON, "service", "start", NULL) ==
++	       (allowed ? 0 : -1));
++	assert(allowed || errno == EACCES);
++	assert(decisions == total);
++}
++
++/* What permissive mode allowed is not allowed once the mode is enforcing. */
++static void open_again_cached(void)
++{
++	set_mode(1);
++	open_avc(NULL);
++	expect_known(1, 1);
++	expect_known(1, 1);
++	/* The cache is only flushed if the mode becomes enforcing. */
++	assert(avc_open(NULL, 0) == 0);
++	expect_known(1, 1);
++	open_avc("1");
++	expect_known(0, 2);
++	open_avc("1");
++	expect_known(0, 2);
++	open_avc(NULL);
++	expect_known(1, 2);
++
++	/* Likewise if the permissive mode was the one of the system. */
++	avc_destroy();
++	set_mode(0);
++	assert(avc_open(NULL, 0) == 0);
++	expect_known(1, 3);
++	open_avc("1");
++	expect_known(0, 4);
++}
++
++static int callback_error;
++static unsigned callbacks;
++
++static int reset_callback(uint32_t event, security_id_t ssid,
++			  security_id_t tsid, security_class_t tclass,
++			  access_vector_t perms, access_vector_t *out_retained)
++{
++	(void)ssid;
++	(void)tsid;
++	(void)tclass;
++	(void)perms;
++	(void)out_retained;
++	assert(event == AVC_CALLBACK_RESET);
++	callbacks++;
++	errno = callback_error;
++	return callback_error ? -1 : 0;
++}
++
++static void add_reset_callback(void)
++{
++	assert(avc_add_callback(reset_callback, AVC_CALLBACK_RESET, SECSID_WILD,
++				SECSID_WILD, 0, 0) == 0);
++}
++
++/* Open a running AVC with nopts options, with this many callbacks in total. */
++static void expect_open(const char *enforcing, unsigned nopts, int error,
++			unsigned total)
++{
++	const struct selinux_opt opt = { AVC_OPT_SETENFORCE, enforcing };
++
++	errno = 0;
++	assert(avc_open(&opt, nopts) == (error ? -1 : 0));
++	assert(!error || errno == error);
++	assert(callbacks == total);
++}
++
++/* A reset for which a callback failed is repeated until it succeeds. */
++static void open_again_callback_fails(void)
++{
++	set_mode(1);
++	open_avc(NULL);
++	add_reset_callback();
++	expect_known(1, 1);
++
++	callback_error = EIO;
++	expect_open("1", 1, EIO, 1);
++	expect_open("1", 1, EIO, 2);
++	expect_open(NULL, 0, EIO, 3);
++	/* The mode is enforcing even so. */
++	expect_known(0, 2);
++	callback_error = 0;
++	expect_open("1", 1, 0, 4);
++	expect_open("1", 1, 0, 4);
++	expect_open(NULL, 0, 0, 4);
++
++	/* Permissive mode does not need the reset, but does not cancel it. */
++	expect_open(NULL, 1, 0, 4);
++	callback_error = EIO;
++	expect_open("1", 1, EIO, 5);
++	expect_open(NULL, 1, 0, 5);
++	expect_open("1", 1, EIO, 6);
++	callback_error = 0;
++	/* Any other reset that succeeds will do. */
++	assert(avc_reset() == 0 && callbacks == 7);
++	expect_open("1", 1, 0, 7);
++
++	/* A new AVC has no callbacks and nothing to repeat. */
++	expect_open(NULL, 1, 0, 7);
++	callback_error = EIO;
++	expect_open("1", 1, EIO, 8);
++	avc_destroy();
++	expect_open("1", 1, 0, 8);
++	add_reset_callback();
++	expect_open("1", 1, 0, 8);
++}
++
+ /* Without a status page the mode must not depend on notifications. */
+ static void lost_notification(void)
+ {
+@@ -232,6 +365,8 @@ int main(void)
+ 	run(fixed_enforcing);
+ 	run(fixed_permissive);
+ 	run(open_again);
++	run(open_again_cached);
++	run(open_again_callback_fails);
+ 	run(lost_notification);
+ 	run(passwd_access);
+ 
 -- 
 2.56.1
 
