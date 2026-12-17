@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797529688;
-	b=5ZokO3b4FqA4baB97fiPISA/gXXSyAD/T0yyDuZX9dDoySXvhlFvdlFNRK+4a3t5v1YN
-	 0uKkZEvw2x4WhOU+E+MrKOHshpk0lQ9RvyHaekBuedQZTqp7iLv2wHkdWSQCmAN4oA1r4
-	 /sMyQnIErK0a5hIG+zFkl8xDIDjdkt0C8bW+bznB2bnp5Sh8N0JwMj8XnhWsWA47g2CWy
-	 3dytLuy1mmn+PC+onRoHjcg/kYfGwFUtctOvc79WzXYeB1CZR31koovBpWxQVfwkXbCvr
-	 crmO2QZAHRZPTfmJ52iyb87lZTwI0L0ty87OyeSNokqkjWaozI2Y9mxqAfGt/HKZqtw==
+	t=1797530306;
+	b=X/gl7v78ES6vm56xcyVDeBPxcwV6kTlBzK0u5d2ZYcgzy1xNI3RtJcmUCBSShk1akq8f
+	 H6449U/Bz21N56NFqdmm88lBvjbdpJLCV6HZKAef1Fngr287KAaXF2veSLhVLS8q/Mb8r
+	 NJY3HAM7Gdq36bC5jlrvmgzxb5oOe6T5/PN404bS/U8XK9vVzLQM8rlo/jmYZPeoBsgtE
+	 2xGzkEyP0YD6yRKy6KdwwsMS0Ky9/T6IbzxboiMRJ29BNyuyItfIo9vsXiaJNUbrjjCin
+	 nqCszQHqfE0AalCsAD5zSjL0MFQ4+d2K0ZI49MUJffJLC/cxMX1mHoqDm7ypjkHCKFQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797529688;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530306;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=oXQXVjrQlyNJ0Mlp/6vSFPCBtnSXZcgplacFw47BH2I=;
-	b=xohwOQWycIhGzRsYybZOuuxKkKsKdNWI5WzY8cokM7WRgW1YMafFJLV0Bx0NB5zAldwa
-	 +o0bPyPmwU9kZ5NFyUJgbY0bMUxoNdNxx3kgFs0qvFDji8FhwxOLEvlnoyxMtXwv4cjZf
-	 yezpn/qC1hTaPPX63IhFYy3ir7x5DYOOUGolK1XWZf4HGS9u5ry+05nihgMLHNsBKvcVZ
-	 PW0GpuJlxzYgfWFdE4vUHqyMU2cORBV9OKmddwLQwim4ecaRlcO89OXJFYUlRxafd0oq1
-	 mG8mdF2QOB0cG9X6yKh09F23UunVk2zHBrx2yI+vqPFuTZ4TaTkNyNZByvezx3sEKmg==
+	bh=ya2Vltw1SPEkJFTI1gXz/IgZaKBkERdaQCyCf9Skvcc=;
+	b=LwAwM6oggC/xFjIhuvzhZk0TxpQH7sIY0xpajheOAR2mjAjmQ/enk51Mzz4dLpEGFMy3
+	 oRYQ1uW7kXiDi84CQtRAFZNl1X99Zb6zTC79RBiR8JSvVEPV6++6sA/b4f6SoqbjXgMeW
+	 WUg6b+MZ8zRavcvaWJ8SqJ+434CLXXrYU92hxJbHgTTnuYbMpBRUvknsy1bzSuWUK7jJK
+	 UwQQnD8LcGbm4wDRXN0BJG6mhUqyg1bph+SuS+fFiP8V57ooK7PIkmk5PPzK8qhEPexZJ
+	 meYFdyYr9Ztjlomu0HKZE9MQR7YQjFvm6ZaHG4B3FuAK9plDmBoJaGVwU6109PFw9ow==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=umStxEdZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
-Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zjigQBT9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
+Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com [74.125.224.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01888606A31D
-	for <selinux@vger.kernel.org>; Thu, 17 Dec 2026 17:48:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01888606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1F15606A32F
+	for <selinux@vger.kernel.org>; Thu, 17 Dec 2026 17:58:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1F15606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=umStxEdZ
-Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b7c4178744so11954827b3.1
-        for <selinux@vger.kernel.org>; Thu, 17 Dec 2026 09:48:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797529687; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zjigQBT9
+Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-680c0245f7eso711037d50.0
+        for <selinux@vger.kernel.org>; Thu, 17 Dec 2026 09:58:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797530305; cv=none;
         d=google.com; s=arc-20260327;
-        b=lMVKjOyBiJMap4KkkMEpcAJY51X5mKH2tyfiUl5u7eloXCqGHWUu1iromKE6IpvUii
-         kEgiePTDUEey1NmHbMLaPg7QKePbewJDrJb3atUdvt/hWCweX1lZxngg1wuT06NyCVmn
-         nHeHArgLD4/x9ZrKgH2ijHxzmtlskKf6eDgB5JB93+8+d4/po2ASRcX1sUSCpu8w+Xxq
-         Nc0KHuMp6/SxNtTgr21MHBrmNCFtBHTkyQZBSJ93F7o+XDpP51ed3EvwrnZtD3uLI7AM
-         2AeaZ1EOZ4RqxBySJBippt+DoaKXq2DJJ/igl1dJxbaMtZr5CGfW+JEXkH8YLGO/DVdn
-         A1sw==
+        b=agjfO89NXwJG+PuXJdGEdT5qvXHnWCHlQhzqcfVdtcp3CFShwS96g3uC86hassR3+j
+         FGhU9ntYad0pQXx3jH49ldUAgbL8UWn1m6SSn3/rO1MGgYrNkyX4DzX5C1bi/bw+TAwQ
+         rhlZFOFrqkBXeNL0r7puQowU9tkRCKnvihc3qVLpiobW/0m/JkfjhwLt6FLFnm05OnEU
+         GCDNBJBQy13n+jUaZNVI4z0bbY0OC+GrunsGocB+bwcNbvCGHP43oeKFkuNipyCfSsVX
+         Q70/Zx0464oKgT3NYbAECgJVzPwDQ4/ZsVIj53xp5Tm2XLBwfPXI67GrXEAdRkKtHHZm
+         dhew==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=oXQXVjrQlyNJ0Mlp/6vSFPCBtnSXZcgplacFw47BH2I=;
+        bh=ya2Vltw1SPEkJFTI1gXz/IgZaKBkERdaQCyCf9Skvcc=;
         fh=5+QJzvROxDCOLyqLZu15Mecc6E6RMVWMDE7QEnHFDSI=;
-        b=L15n3sfun2sQqsbOUmYKBxR1+mQZb9tQVLuPUnh+m54m5b9YWpDI8OtiDdsoCaj6h5
-         IhqXd1NxqNu1iLMIefFBi5kn1xAj7qbwMcYldMvB0he2EwvJKq1olp/dtXHNaiQdYrQK
-         ools+332qSWFX1h86Pp/j0PtqpA4SKQk45a4LCrfzmOWGPHchseMC92KHgDXw2wCuKAT
-         d82HfT9XTeoZy/Ity05T4tEQ3yGrsW/g7IRqY+EzzZvT66qXvfw1uU8B07M5JmQKJ4WG
-         BzyW6LwyBzZC+spiT3ramvzCVh4t8zceQDU07UAxFxKs0N7KxnSWb61F8bS4CBl4UUPI
-         n3+Q==;
+        b=KF6sn7K3oWWUHx06ybIEJ+z3t//5K7PAE+7JjoARysd49zyZ6aEQIJ1HVgMBX6RZIU
+         Nl4pSGkClV+O6zzS6XMbVESL3dnJ3F5CGw0wazW299MtQ+w2KpJlIZqrkoY6YsguVPA7
+         9MpMQHtEHh3GtnuJUTVmIAJTbf4dBUiktnyEoevd0PeegaKfzchNavCMlGcrkX9DFR4Z
+         44o0HHS+JlIhK3x1iTMoiRhZyc9JJ+3SGb2aI3HnvSE76GPnGLS2hGbTvg93ZcThVH0y
+         DRAMiXZTa7cG6bxr5YFEsxTz4f4wv3Pfc8pYcZWvuEIX8ynqlM9KUJZOgyxvDBdBowYB
+         M0SQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797529687; x=1798134487; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797530305; x=1798135105; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=oXQXVjrQlyNJ0Mlp/6vSFPCBtnSXZcgplacFw47BH2I=;
-        b=umStxEdZFKKEQmSJ0mLRG5ORiqQ2cej27xlPiwcKx5e+eZv106sZ5Xj9H7iZSxYWTW
-         7ylJPXDKWYmIac8/wd6EBoTU1kxWCKr1y2SWHOeErtcrQ+KWoIGkri0+9b8EQhC+k8my
-         deZDb7HYrSSsmhWbXw3wZGcNpoTNQa3n/rhuX7481Ha52+xMFCfKf/HMGxDHqM2eY2+k
-         9OTrJ+JfR3QapzT6vWAnsf3Db6ryQtkD6O9uzZLdnD7UOyi2IdDM10xe9osThpCYShJC
-         aqHn4eZuc6TsuhmvWzr24OUbyYzDQeE0wk+PU/AoAVaKwMflHNhiYiLI/doWeVJCLMBP
-         DdPQ==
+        bh=ya2Vltw1SPEkJFTI1gXz/IgZaKBkERdaQCyCf9Skvcc=;
+        b=zjigQBT9+fO2KfxpX3ID5I1yw4KMt5LhIT8bmg0l8V5VgO1sjtUapOBlIqVNi4jClc
+         8/geDtLk3pV5/tu1/IQSgkQin0KrzEh+8RFL+6wdAjim6VF32/feKQLQ8v7L6ZUx4GxK
+         0vbMJvVy5HGNL+voNJ0EgD61aFlOQkMBKGcnm0cUK7DpN+N2W3wPNel/Q4BSc7rpc2c6
+         2Zhf+2J/O8x0m5iDEe3Jy+IUJ50irBFAPwc1gUO6JuGLkkULy/IBq/E5MiMmZYAEScFu
+         Fzi5qCf9TOMD3TwL5bRGDCR2N/KwG7Pz3UcpcMIkfqMttNeK3yshY/WnyUiTKPyBBlsj
+         bJPg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797529687; x=1798134487;
+        d=1e100.net; s=20260707; t=1797530305; x=1798135105;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=oXQXVjrQlyNJ0Mlp/6vSFPCBtnSXZcgplacFw47BH2I=;
-        b=kaV3kTlae656yGl1fGxftky+ZAmUzc/el9R7b9r1gZmUAqgPaidoxYjraeY/y34Dk8
-         21lg1aNoTXeecAHmO25e7C0STVpRp4/0WDqa1D5xa8+G/JyDE1OCUCyZHW9QyzQC9nqS
-         btz85TvqQGsRVx74mhzNzElXNbUkcnz0aJIz5DSi+KkZfaxs3W/b6Rwjcbm9dhnANbOq
-         ha75PO+BMhljwvuZcZMIzz8C1v2XrQigN6GAeKTLqFKPhbH4a/LaRyZI8BRyC9v1lulU
-         uXoGysE7B9g0IMlUlU5TtgfQxDpjcYkkeMKI7+MGlghiEegZsDEPXxXG0KjfvFoB62oL
-         tuwA==
-X-Gm-Message-State: AB4q+uHJueUq3kU+MgezuSD/w2QOkWPQr/iwBfmIILAAWRQ8x015c1ru
-	hhrfXVJncfUbT7ufwY6cu/ENBNzY9nDzn4+M2Z1Ws1jrhSnPPYgbiXzNNyrCOF8nN1uSeDzJTQh
-	8xH0UEt59i4wI0EjvI009xhUrpL//L6ahGrZIlmU=
-X-Gm-Gg: AZFdTZcl/IB8qQ+pwG/R/xYEpk46627RFlIuawgWZdyuVNUVKi6h1jNnLqtTTwnDrMA
-	UVlt4o9/atOnO1lkRPe1enGisKkN2gIEcXW3ZmdG1sEvFGZj6a7/5HELuriQWkm5rBbUKIB4t5Q
-	ArsmabAWtujpshcZfJnjCjtEytFdPrM+zeUwfJnn94E9uBaUWMdh+9nltOVihdkSq75v42oDD2e
-	2kg+aEdz88HwoAOelzzdlKtd4++hDdsWMOhndxOAMuyONFyYVvzxLvs8xOGFSmWIzffU1Q0JpgR
-	7yQoSK9QBNPVXcoRLd3UqVix01zTshV2vn1haGooIaSOqIFw6d/gGDKIxTY1AfWZq88RV8AdJGb
-	LUsbH9UyGf6xFc8Wm/NdCFatg+QVJhIweIxxDOOszLeNO8jV6LUPUzl/wgREw7vM2VywPFSBotC
-	cDDMv+qvOkTZum2ASBHE9naq+kydoFUaNHT1349PGb0MGBG+7cOq4uVZs9PJ0wYkSsZR+JT+1U3
-	AVwt8uh
-X-Received: by 2002:a05:690c:e299:10b0:8b7:eb6a:4b53 with SMTP id
- 00721157ae682-8b7eb6a4c99mr5247737b3.51.1797529686871; Thu, 17 Dec 2026
- 09:48:06 -0800 (PST)
+        bh=ya2Vltw1SPEkJFTI1gXz/IgZaKBkERdaQCyCf9Skvcc=;
+        b=vlZ5pTuMjPVr6yRxKrSoczAjUbLlb37Sy83cf1L3AfcbE6LaymdhQ7BW3Nog6bOyh2
+         EL460YtJxRU9Abym+QMUaL6RWhFpcAYOHQgIRcwbcij1VEhU6fU+RMt8wBKVEZFDu0JG
+         BdBlQ4ewsExTyNgFl7z7jwK0J45rienkt0PTs465XLEQeZ+XqWqFfYRWHLwgqQ4nRRJy
+         JSnQBhYR1MFZLrWIGfJ5GlCf9mpP+KZJ99wuuoV8b8z4T+uqAdPUmdjnFmS7opNHsoCf
+         MMocp45tWYsTo71rlRjrLfZ3eOV6T8Azwbu/hSGSYSUTVfvodbQi6tLUVyylICC4qc/k
+         QrJA==
+X-Gm-Message-State: AB4q+uG3rhlvgAcHfs9p/A+zdcK/kQeFy42I8y6nshuOKhVhOAJcZacP
+	Zl4Aoms74LoxydtJy6WRFcge3TvH7jm/p728ok8sAkWP0//83RZ2u5/PW/PLvWj53Lz68JvRm1u
+	5YuRV9vEOCH0D8xJFJckXA7FkOkQ4e+7rUi2i
+X-Gm-Gg: AZFdTZc66DOKq8alh4REb74j7eQIATctAJX9kbG+iBn7K8gp4tIbNHljJ+dQPxaBYRi
+	t2usdrMrj4X1iXraIZDz/sOFK5nRXQ819D0YNSp4CLKPDQFOGLiTyo7lLtxvWPZTD5s59K54MDb
+	QIEff8gdVZShtORPg/JgrRVBVcbA5KS71GzEEAR99fk2uy6Xi8m1w1eWKoihSftGuQ+3SZNuB2o
+	DtcIGPVECbx0BU9CndV+IcUyk+DkjVL5NU/330qobduGehUrzATEcf6NyVWscHQdmI5T7auCzEJ
+	uPMBhVK07yrD9gax1QQsLoLrb8BCefql7tD/E4G7POZDvlfHbLGaOI1eGyHcVmftQvvVm34SRLC
+	Vsn7rAj8xoX00FsBX/Vlrd0tFeleoKQeJgzcB1JB++I5/p0oIhpemWgT2jzJIsFY7kfPZPpUAPS
+	Bf7JtW5z/w8PsWSFPvLeVMPr6RISCw5hsZyBGvr6BkAAyKcuWyY7LZPMntbT9L/9lReo9/vO9yw
+	Y4Ch56ah718NdQ1+WlbLyzBCideoQ==
+X-Received: by 2002:a05:690e:474f:b0:680:b70d:3535 with SMTP id
+ 956f58d0204a3-680bd5adbebmr823102d50.51.1797530305052; Thu, 17 Dec 2026
+ 09:58:25 -0800 (PST)
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -105,14 +105,14 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216225515.837661-1-jjanasek@redhat.com> <20261216225515.837661-6-jjanasek@redhat.com>
-In-Reply-To: <20261216225515.837661-6-jjanasek@redhat.com>
+References: <20261216225515.837661-1-jjanasek@redhat.com> <20261216225515.837661-11-jjanasek@redhat.com>
+In-Reply-To: <20261216225515.837661-11-jjanasek@redhat.com>
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
-Date: Thu, 17 Dec 2026 12:47:55 -0500
-X-Gm-Features: Aa3M54qCtsxbKjmsWbTvuG-P9w7uVOcLlj35a3ArndrrDSgiiz-Y2KJ7Egg6vo4
-Message-ID: <CAEjxPJ6Sk48XN-1smO2QQUMHFjUPUVKsjLpNQVYFa-eomEbAmw@mail.gmail.com>
-Subject: Re: [RFC PATCH userspace v6 05/17] libsepol: add public user iterator
- and accessors
+Date: Thu, 17 Dec 2026 12:58:13 -0500
+X-Gm-Features: Aa3M54q6L1jVm9OsipGavsuVqZ6jmfskMvVyarZPkep_5I7kST7nNx14wqN0ZXk
+Message-ID: <CAEjxPJ54=pX4YvcaFMiq=+MFancv6F-h7Ztt5-adZC8sfEQFJQ@mail.gmail.com>
+Subject: Re: [RFC PATCH userspace v6 10/17] libsepol: add context resolution
+ from policy values and SIDs
 To: Jan Janasek <jjanasek@redhat.com>
 Cc: selinux@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
@@ -121,98 +121,144 @@ Content-Transfer-Encoding: quoted-printable
 On Wed, Dec 16, 2026 at 5:55=E2=80=AFPM Jan Janasek <jjanasek@redhat.com> w=
 rote:
 >
-> Add sepol_user_iter for iterating users, sepol_user_count(), and
-> sepol_user_value_to_name()/sepol_user_query_by_value() for resolving a
-> 1-based user value.
+> Add sepol_values_to_context_string()/sepol_values_to_context_record()
+> to build a security context string or sepol_context_t from raw
+> user/role/type values plus an MLS range string (required on an MLS
+> policy, absent otherwise), without the caller ever touching
+> context_struct_t.
 >
-> Add six accessors for a user's MLS level and range, keyed by user
-> value because the sensitivity and category data lives on the policydb
-> rather than on the user record:
+> Add sepol_policydb_sid_to_context_string()/_record() to resolve an
+> initial SID to its context in a given sepol_policydb_t, by walking the
+> policy's initial-SID list. They use no process-global state and,
+> unlike the kernel and sepol_sid_to_context(), fail for a SID the
+> policy does not define instead of reporting the unlabeled context.
 >
->   sepol_user_get_dflt_level_sens()   sepol_user_get_dflt_level_cat()
->   sepol_user_get_range_low_sens()    sepol_user_get_range_low_cat()
->   sepol_user_get_range_high_sens()   sepol_user_get_range_high_cat()
+> Both resolve through context_to_string() and context_to_record(), which
+> check the indexes, the values and the names before formatting since
+> "libsepol: fail instead of crashing on a missing name in a context". A
+> test clears, one at a time, a name of each kind that an initial SID's
+> context uses (user, role, type and, with MLS, a sensitivity and a
+> category) and checks that both SID-to-context functions fail.
 >
-> The _cat() ones hand back a sepol_cat_set_iter. A sensitivity getter
-> returns 0 both for an invalid user value and for a real user in a
-> non-MLS policydb; the two are not distinguishable from the return
-> value alone, which the header now says.
+> Move the basic Flask types and constants from
+> <sepol/policydb/flask_types.h> into a new <sepol/flask.h>, which
+> flask_types.h now re-exports so existing includes keep working. This
+> lets the public context API be used without including anything from
+> the policydb/ subdirectory. The policy file magic numbers,
+> SELINUX_MAGIC and SELINUX_MOD_MAGIC, and the include of <sys/types.h>
+> stay in flask_types.h, so that <sepol/sepol.h> adds no unprefixed
+> names.
 >
-> The new by-value and iterator functions build records with
-> user_to_record(), which checks the value, the indexes and the names
-> since "libsepol: fail instead of crashing on a missing user, role or
-> boolean name".
->
-> This changes three existing functions, exported since LIBSEPOL_1.0, so
-> that they agree with the new iterator on a policydb that has users but
-> whose user index is not built, as a failed read can leave:
-> sepol_user_count() returns 0 there, sepol_user_exists() reports 0, and
-> sepol_user_query() returns NULL with success instead of crashing.
+> Signed-off-by: Jan Janasek <jjanasek@redhat.com>
+> ---
 
-The last part is out of date since "libsepol: fail instead of crashing
-on a missing user, role or boolean name" fixed the crash already.
-
-> diff --git a/libsepol/src/users.c b/libsepol/src/users.c
-> index 026a849a..13722c02 100644
-> --- a/libsepol/src/users.c
-> +++ b/libsepol/src/users.c
-> @@ -581,6 +619,11 @@ int sepol_user_exists(sepol_handle_t *handle __attri=
-bute__((unused)),
->         const char *cname;
->         sepol_user_key_unpack(key, &cname);
->
-> +       if (policydb_sym_unindexed(policydb, SYM_USERS)) {
-> +               *response =3D 0;
-> +               return STATUS_SUCCESS;
+> diff --git a/libsepol/src/context.c b/libsepol/src/context.c
+> index 45448683..a70bff35 100644
+> --- a/libsepol/src/context.c
+> +++ b/libsepol/src/context.c
+> @@ -369,3 +370,203 @@ int sepol_context_check(sepol_handle_t *handle,
+>         free(con);
+>         return ret;
+>  }
+> +
+> +/*
+> + * Populate ctx from policy-internal values (1-based) and optional MLS r=
+ange text.
+> + */
+> +static int values_prepare_context(sepol_handle_t *handle, const policydb=
+_t *p,
+> +                                 uint32_t user_val, uint32_t role_val,
+> +                                 uint32_t type_val, const char *mls_rang=
+e,
+> +                                 context_struct_t *ctx)
+> +{
+> +       type_datum_t *typdatum;
+> +
+> +       if (policydb_sym_unindexed(p, SYM_USERS) ||
+> +           policydb_sym_unindexed(p, SYM_ROLES) ||
+> +           policydb_sym_unindexed(p, SYM_TYPES)) {
+> +               ERR(handle, "policy symbol indexes are not built");
+> +               errno =3D EINVAL;
+> +               return STATUS_ERR;
 > +       }
 > +
-
-Please drop this check and the two other ones further down. They tell
-the caller that the users do not exist, when in fact the policydb is damage=
-d.
-They also disagree with sepol_user_iterate(), which fails in the same state=
-.
-I loaded a policy with 8 users and cleared user_val_to_struct:
-
-                         without this patch    with it
-  sepol_user_count()     0, 8 users            0, 0 users
-  sepol_user_exists()    0, found              0, not found
-  sepol_user_query()     error                 0, NULL
-  sepol_user_iterate()   error                 error
-
-sepol_user_count() and sepol_user_exists() only use the hash table, so
-they need no check, and user_to_record() already makes
-sepol_user_query() fail.
-
-That would also leave no changes to existing functions in this patch. If
-you want the new functions to agree with the existing ones, I would
-rather have sepol_user_iter_create() and sepol_user_query_by_value()
-fail for an unindexed policydb than report no users. A policydb fresh
-from sepol_policydb_create() has no users, so policydb_sym_unindexed() is
-false for it and it would still give an empty iterator.
-
-> @@ -590,6 +633,11 @@ int sepol_user_count(sepol_handle_t *handle __attrib=
-ute__((unused)),
->                      const sepol_policydb_t *p, unsigned int *response)
->  {
->         const policydb_t *policydb =3D &p->p;
-> +       if (policydb_sym_unindexed(policydb, SYM_USERS)) {
-> +               *response =3D 0;
-> +               return STATUS_SUCCESS;
+> +       if (user_val < 1 || user_val > p->p_users.nprim ||
+> +           !p->p_user_val_to_name[user_val - 1]) {
+> +               ERR(handle, "invalid user value %u", user_val);
+> +               errno =3D EINVAL;
+> +               return STATUS_ERR;
 > +       }
 > +
-
-Ditto.
-
-> @@ -605,6 +653,11 @@ int sepol_user_query(sepol_handle_t *handle, const s=
-epol_policydb_t *p,
->         const char *cname;
->         sepol_user_key_unpack(key, &cname);
->
-> +       if (policydb_sym_unindexed(policydb, SYM_USERS)) {
-> +               *response =3D NULL;
-> +               return STATUS_SUCCESS;
+> +       if (role_val < 1 || role_val > p->p_roles.nprim ||
+> +           !p->p_role_val_to_name[role_val - 1]) {
+> +               ERR(handle, "invalid role value %u", role_val);
+> +               errno =3D EINVAL;
+> +               return STATUS_ERR;
 > +       }
 > +
+> +       if (type_val < 1 || type_val > p->p_types.nprim ||
+> +           !p->p_type_val_to_name[type_val - 1]) {
+> +               ERR(handle, "invalid type value %u", type_val);
+> +               errno =3D EINVAL;
+> +               return STATUS_ERR;
+> +       }
+> +
+> +       typdatum =3D p->type_val_to_struct[type_val - 1];
+> +       if (!typdatum || typdatum->flavor =3D=3D TYPE_ATTRIB) {
+> +               ERR(handle, "invalid type value %u", type_val);
+> +               errno =3D EINVAL;
+> +               return STATUS_ERR;
+> +       }
+> +
+> +       ctx->user =3D user_val;
+> +       ctx->role =3D role_val;
+> +       ctx->type =3D type_val;
+> +
+> +       if (p->mls) {
+> +               if (!mls_range || !*mls_range) {
+> +                       ERR(handle, "MLS is enabled but MLS range is miss=
+ing");
+> +                       errno =3D EINVAL;
+> +                       return STATUS_ERR;
+> +               }
+> +               if (mls_from_string(handle, p, mls_range, ctx) < 0)
+> +                       return STATUS_ERR;
+> +       } else {
+> +               if (mls_range && *mls_range) {
 
-Ditto
+On a fully loaded MLS policy, both sepol_values_context_to_string()
+and sepol_values_to_context_record() accept "s0-s0:c0-not_a_level" and
+return the range "s0-s0:c0". The value prefix alone gives the same
+result; "s0-not_a_level" is correctly rejected. The existing parser
+handles a '-' after the high category as another range separator, then
+exits its two-level loop without validating that tail. Please reject
+unconsumed MLS input and test both conversions with an extra separator
+after the high category. This is silent normalization of invalid input
+by the new public calls, not widening of the valid prefix.
+
+> +                       ERR(handle,
+> +                           "MLS is disabled, but MLS range \"%s\" was su=
+pplied",
+> +                           mls_range);
+> +                       errno =3D EINVAL;
+> +                       return STATUS_ERR;
+> +               }
+> +       }
+> +
+> +       if (!context_is_valid(p, ctx)) {
+> +               ERR(handle, "invalid security context from values");
+> +               errno =3D EINVAL;
+> +               return STATUS_ERR;
+> +       }
+
+The MLS name guard in the formatter runs too late for this call path.
+I failed just the sensitivity-name-array calloc during a real
+sepol_policydb_read(). It returned -1 with the user, role and type
+indexes built, and the sensitivity hash populated but its name array
+NULL. With USER1, object_r, TYPE1, and "s0", both new value converters
+segfault in separate runs; parsing resolves s0 by hash, then
+mls_context_isvalid() indexes the absent array. Both calls succeed
+without the injected fault. Please check mls_context_in_policy()
+before this validity check on MLS policies, or guard the array in the
+validity checker itself. Exercise this case independently of the SID
+renderers.
