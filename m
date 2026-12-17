@@ -1,101 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797534516;
-	b=dKSDc28JJ3wv/BRpiznosRECVCPtGJYuQFgs0vO2olZwr5noNim0JiIUTVcWSUGvKrRt
-	 HWIVodoVeqMeknhxc1uMwi/7VOHWvMhdZB8S1K2byt0htKFMMBGkNwGIanfRW7cc3j3qz
-	 sGgVFpGvFbWMX3J8KvaZZKKRJgerr+MzG1DEHFWRYj0yP4aQVzdIJ3/MntM1mOM2fI0mJ
-	 j1VPT7yFdv0/qYwHK0+eQryzodxSGG8/MB3TMI/zMwQgR5oZA/5QNyBjKa2DIDXUTyeNh
-	 Lv4iOFpaUygtJrgXI6hA9+mgJDH6DPd6uIWphbLXFrJt9NAtvK0Buc17BKel6ZrzQGA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797534516;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797534676;
+	b=nTkhhkgFpZ4D8sQu/3HmSe85G2ga/viuktjVpXvQdOZog8KqYegEyQHDYwT5ZETQmV5L
+	 nUSQPTsg+1A10bxt+5U1AOCB4TZx40V42B40qYCgf7W8LR+/dwGop9sFLjmQmcxw+Q4CE
+	 uJhZDPPrXwsZQPyFHRBQzLWCyz8CHzel4LnkMr2kq78Zlghe/tG7B0k5ldbl1n+9wYSeS
+	 JgZ6qdSNBa9hPptjd4m5KO4I5IOxjVkUtWl4ulYGXn9reGXRAT1S1GMkkVBLl6Vv/+8ya
+	 h/DZjgkqAs9Scv0qZzMgtg5F0X5JOzlBa2xlis7Aobjh6cZAaBU0y/AWnliaJhcuMpg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797534676;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=AfT45sMedZ+jz1gFDjhdEh8kKQswEhWpAfGXv594THg=;
-	b=SqIIZnYMYi1+30YBBah2anghsgX+gkMgwvG91Tv93uJNp1t63m3yIDe0WJx+ZYFATGXw
-	 XoLlBdgNf2qhb4hcpKsl+TaFkCr8wdfN70XwHB/uJt3cz+md6CiaxDBcsjERypZyE3ERj
-	 /eQPiWgo7zPMCjdgv5RrnOaM1ahiYPgiqhaR7i5dpP3+tr0QkGBvPECa03G1LLmLLZBY6
-	 3m8U5ZFa5bFIDS/Q4y6h0V05rJ03TTdg8Py5NuBajjN66jSkI+7IqSSB3XXAnodAgkOKP
-	 fMD+hz2N2D9GDOt5lOv4PC1gcMr7uA6c2OwGancjHEFbigNMUDeL3LWJ3pO3/B4iZCQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=eMK0GZ0Wi67ItxTG7OLQXD7AmO6/wfm4IGNmXq38kwo=;
+	b=w1uGrWXrqbQnG6wxzpeBzO0AfjyuAXqam5me0EDiP74LUsQr56jwQiBRIJ/MWKyFASvq
+	 iDkQMrqTUikPRJncx70qEzq1WNHQBpCsztytRo69z5EJrej/Eu2xo/6z9VEfqvjDdljRX
+	 fUsiYyIGQBXiaRwWoP/V0+q02NnaR4zWXdtbmuu8AIF4jpVxQJFqhbwTMOl3SG6+ZibH6
+	 x1AQ1Z+zrsJBJefr3tkQouHUvbjESQezhSaQG5C/molohZ8cBDO6F76+mwMMg18NyJmTy
+	 nySW4W2qdVU65S9G+nWUs/vi3h54Nc+MG9FwDfNZE83Iw5ufcGjEOuf5sFx30600FMQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j9HwEpfp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uwVQzeGl;
+	arc=none smtp.remote-ip=209.85.222.44
+Received: from mail-ua1-f44.google.com (mail-ua1-f44.google.com [209.85.222.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DD2B606A31D
-	for <selinux@vger.kernel.org>; Thu, 17 Dec 2026 19:08:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DD2B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09B1F606A32F
+	for <selinux@vger.kernel.org>; Thu, 17 Dec 2026 19:11:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09B1F606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j9HwEpfp
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b503e2a87bso12788477b3.3
-        for <selinux@vger.kernel.org>; Thu, 17 Dec 2026 11:08:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797534515; cv=none;
-        d=google.com; s=arc-20260327;
-        b=RH9i9wCh8myVEGZH7zEAbdeQzNtj3S8YOO7PoJbehKh68eCNhkj5nvaQr3q5zFIRzA
-         bmCzLQcvHHas58M66baph6IaNjFs8oELA1DU6YH6pDavpQrAqoIw0h2RJ5QZASQePGgD
-         AoDHhbfzAm+nJeiF5eAayoKVuFGiz+0bYPZ1PmcCebFKNRJJyEmHFS6oF5H2L6lpSpP/
-         ScX+Aiy+IPoRzAcJkudY3+FmsM3ldwQdnlRTwMd/tXyAyevNPnlCWQBpEhAGPNAxD2eN
-         7425IRBApkDyvP+czD7aymmxutEQX8CvZPKU9keFtWSYCCsXHBSgEZCQTEgrIQsoQhCU
-         0UGQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=AfT45sMedZ+jz1gFDjhdEh8kKQswEhWpAfGXv594THg=;
-        fh=gXnozRp1NJZTAfzuhpMFGyzFP5fPkhw6XbaqUBKjvm0=;
-        b=p73rhYHT6ntScNaIbPudD0CmRtJ3njSg4IntBWomcTE2WfXiz/FyouQXKoH78wuRbv
-         A9niqYl4o1EmLIHngKIvzbqp/VLvy3J/sneMXGxrA3jycUNTboXXI9kr0WXedEUc0JhV
-         TjqZGWLYhNTPxc60Dm7wLZLtVpndfY1pOGxJOBk+KWlUHBpFYIkwa3pFE11oSTztog1h
-         CCT7gfP1UhP+uN1HRXJKio/xD6MrkvarpQFh5LrjMfql7pp+lRZpJPKUUTXDZkFIU/Jd
-         9u3/ErusZCt98xX+vccyTVU5+4eLs04wSa91Y1nNakFpiiDe3F1DVNecoS6HbCa+2Ra3
-         Kqhw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uwVQzeGl
+Received: by mail-ua1-f44.google.com with SMTP id a1e0cc1a2514c-97ca72f2cd9so586403241.2
+        for <selinux@vger.kernel.org>; Thu, 17 Dec 2026 11:11:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797534515; x=1798139315; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=AfT45sMedZ+jz1gFDjhdEh8kKQswEhWpAfGXv594THg=;
-        b=j9HwEpfptn5mQ0eZekmkVnkdXt7E5n+7PJHpI5+l0NYDt9fW7P1KdpTXm2K2KoZiFb
-         R4+kyAHHD8La+ewn4Kat0bqn2/innd033vLamxCFL/fVgOudpYbq8BnDkXhAYpoCd2se
-         NGrNiY2kGwQ5oeDVBv/FY9uUAqz2ybymY3OggHLoFgeAqXsi4+biWLuhy6W3Y2rEF3Pa
-         P+I/w5zc+vba3eiBb16v9aAAAJA6vXrkJXatfpOghcGvhR/je8nLE029jRbbd5b9tCey
-         ZJIiqMIg1PxBxSXKd+1sPbhxwaqX50g33mFulpJWEjvgAKrmERUTtKWknb9GEoX6cnEj
-         7oVQ==
+        d=gmail.com; s=20260707; t=1797534675; x=1798139475; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eMK0GZ0Wi67ItxTG7OLQXD7AmO6/wfm4IGNmXq38kwo=;
+        b=uwVQzeGl4HEjstZDaS9OINxXVlz21HCpyXrh6FqOubk+S6WlIc5B179EOok46G7NDu
+         axiFGe9W/P5fBWVU89zv20RAQ7//M6TGsDo8VpijQdprDHpMO5xDY9pfThSJn60NsvNg
+         OkEqx/fq0IXnjv6nEbainLCnx1Ewr3QBcsX2hZehHUtLQOqCF5lautMMp/DzVX9b2zFw
+         SoF6a8/6zlWlV6Cwlk5tvmo+GVNza8rKEXYpzM2+NscXrXVp7JlMOXq0+K2OJuC3rFv+
+         UsHS1XMmLpeYm5WfMgsYG+1bOkh8/xmuL804v/39jA9i075sFpwRlwnUXGIoLqpkanl0
+         3UFw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797534515; x=1798139315;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AfT45sMedZ+jz1gFDjhdEh8kKQswEhWpAfGXv594THg=;
-        b=BQQ/B+sEADYeqtXL7IPOVTyQ4tk/+5sEkZPqlXlo6zBh0k/hLpnSshOQDiWE5kLU7+
-         OLPGbTprU2ABgvHgv+XXxO96Hy5q7RZsQjVYGQae/vrzj1QjR4MpZOw6/wHI7ZcfaEh8
-         K4L3ZYydTyfXQ+kGjOD282QjI/+x68q+c0bmmpWIKkz+IDAlyTxjYyNywtp9kUJ4LbQZ
-         cHJgGUWVtjWaLcKBIg1G/u39hb+fXVAoRdiz2F2lxdjZFZ0rcp9KlRol/jeXituNu923
-         TAAX/hq4yv58oixhvx5UuWQhaFrBpnTkbvT2iXyRayjlBVG26dmgfNwijoxKmVUAThGC
-         VVsg==
-X-Gm-Message-State: AB4q+uHJHTC1k2tKFEsF9QwS+CPar+AFeAtFgOKmDfMOq+RzIIuN0tZI
-	TWHF0x14fUZOfVnMkWxdlCR5BQTlR1Ry0ibPACv+uTaju1NvpwGjPhXrmDOLQDQAIglsHNlKWlT
-	do7zJz1+Du0r/MisBmylNXAIippxDvwyzW+AF
-X-Gm-Gg: AZFdTZdpNu1mxprZ3N+UjW0Dk4QBA10dtCTiUYiao2u/Mp7JFOJ33Sd6ERvlYXgHtJ1
-	eUSEBGoH4d4dVhJp18NeIMMEPE9PW/79XjcL7Cja9tDiltyDZ/x+3szw2/x6sfJvRRm0QYM1CPx
-	vJbWtSJWeJ1kd/9QjvFbm55Ftd3RQLW9vT7RFDB17KR0kSz2WthDqltFkkQNM0ch+foylRd0RZS
-	8DKIoHGu8onkoluHDiahvRNiv1amUpA0WoUrPc1rlypkBb20vQ0qpXT36L+SjMbySlTfJHdNoVI
-	0Rb1xu8TLfPPJ9eIgNfKicc2glTbbGZsxgPb1d4Wje0WOSfgho3U75dIUCXKgiC2NP4qOpxerVp
-	xyx6HuM9R0lc6aDMC82rRl77O+3rxNXCjvWCZDauU8ZDmtJaqUn4FMFbLj4iqVWRisDmP1rHVG+
-	3TunroYkYdwub5vVchB/9Rxy6u36Yv+ciE8BmguQWLNKWls7p8v5CskywAWVcxcaS2Vjz0FIzQV
-	uto2/e4
-X-Received: by 2002:a05:690c:c62f:b0:8b4:f46c:cc71 with SMTP id
- 00721157ae682-8b7d89e63b7mr9394877b3.33.1797534515226; Thu, 17 Dec 2026
- 11:08:35 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797534675; x=1798139475;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eMK0GZ0Wi67ItxTG7OLQXD7AmO6/wfm4IGNmXq38kwo=;
+        b=WdGmT4/6OV2YIQW5Ln7ypYaowM8h8Na9Db/qEpoHUtx9tXT5tLAxDQ+GYmDxHtDYbO
+         /uo/qo0PRo1Lj8g2N5IcMXrok59J18KKi4Lv0Mb6Q5fPCJ+W7tzXOwtQDxBMVCh6Ggte
+         H3KSET3vVhda+5SIzZztPs2dTtlCNWN79qMEsKYN12TtBhARHX1SjdlbasJCkEpdjG5A
+         d2oDq/hd60t1AnDei2BM3BVY/w6AoFzpMA3yGOETAiP976vTHwiQN3Hz+N9YRcQC+S9j
+         wxGlamxzW7LLG2SdCud7T0dX3UPZtF79/1zuBaR1Hlt7y841W5Drx+z+ki28vb/UUPqx
+         VEwg==
+X-Forwarded-Encrypted: i=1; AL+hErGFtXqAM3PDobwBR0A0B4MRTIo1WDW3aW2xAyhn2hD/8WnQUt4mawCZpyVNDnN6vyo+D+u3oOQ0@vger.kernel.org
+X-Gm-Message-State: AB4q+uHz/OUof1EGS2m9F+SqKpD8L8tk9etiWXYfe8fpxamlKlaevu9X
+	vUKDgSjZ3Co9/hVocwfZBKTx+CgUrNaUaNCUQOxrvZwhRt2BAlzEmyRU
+X-Gm-Gg: AZFdTZdD1/lbGcwQ18/fDbMI/V6wnl1rtzEJzFgDtT9mzpDGlIZZQo0dyVWM0v7CWe0
+	JPvv9UQdfU8UpHU1McwKvGDLTcoH3JKH38K+pv+fr0UELoDP0fx1j6BPVaN9kLUsoqmCW6Kkdfz
+	GtDP8kIxfPA0qJFuvczrJIFd37WHyi1aZJE0VfJVUszSIunEAbH/OqfQKT+0vk4vwBlHemz43qF
+	zx2KZQbBJlz8qGmNB9nbpvoY28/lE1LJ+rHW1+b+FkludXnI3vqatrveh/NNY4RPiCAoMJ+0uxl
+	E7oYpe19bEInHGm6Vv0rAGvjHYYLFR8ak7LtLx9CF+nUXj+xCXqDpbHo7CisgGD8fiM1PyPVYP8
+	G1E2LrdZ/bzHYhleL7jGxIe4aMdlBmOvizXvA4nMVDwQko472T1ePlHLqIJqKHEXx+p6xGxjRkG
+	D3DFbot7bv7Q2MvB9n6ZPjuojDo//Au6LaULCwEiAJEmqFbQBxBrlgx5QaAmvD1bBAvT6oE3p/d
+	P77awDXbdgFTl8HIyWkDUOAL7vqRzYT7Fa6q6J+sG1g8Czew1iFNjcSQZXm2qp3MxKnXtb6VWYd
+	mY4bL86X1yrZJKo+1ZnMqHZaZgXUmLmTqMNw/e4xxY17bw++lQnxyp8RBcLKma/Xi5rpQZ3c/qC
+	vzrH8O4clk1Fyr80ZloDhSZtaXg==
+X-Received: by 2002:a05:6102:a46:b0:7db:2e75:9dbf with SMTP id ada2fe7eead31-7dd6c35f331mr1694262137.17.1797534674989;
+        Thu, 17 Dec 2026 11:11:14 -0800 (PST)
+Received: from localhost ([138.197.109.108])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357fa7fcsm51023326d6.16.2026.12.17.11.11.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 11:11:14 -0800 (PST)
+From: Nikolai Dokutovich <ndokutovich@gmail.com>
+To: Paul Moore <paul@paul-moore.com>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>
+Cc: =?UTF-8?q?Ondrej=20Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
+	selinux@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] selinuxfs: Fix 32-bit truncation of mmap policy offset
+Date: Thu, 17 Dec 2026 22:11:12 +0300
+Message-ID: <20261217191112.52-1-ndokutovich@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -105,66 +97,47 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217182136.1937105-1-stephen.smalley.work@gmail.com> <20261217182136.1937105-2-stephen.smalley.work@gmail.com>
-In-Reply-To: <20261217182136.1937105-2-stephen.smalley.work@gmail.com>
-From: Stephen Smalley <stephen.smalley.work@gmail.com>
-Date: Thu, 17 Dec 2026 14:08:24 -0500
-X-Gm-Features: Aa3M54paoASrpwCWu2D3VYWY5qfOWg-3UVHaJ3i6qakxuDOAogjr8WSOwTj2FRk
-Message-ID: <CAEjxPJ7HRJ=8fo9D7xvuUzzXhQPRfLWLyE9A-v8w+4LzAzvY1A@mail.gmail.com>
-Subject: Re: [PATCH v4 2/6] libsemanage: use the users being committed, not a
- stale cache
-To: selinux@vger.kernel.org
-Cc: plautrba@redhat.com, omosnacek@gmail.com, jason@perfinion.com, 
-	jwcart2@gmail.com, cathy.hu@suse.com, Dennis Lamm <dennis.lamm@pm.me>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 1:21=E2=80=AFPM Stephen Smalley
-<stephen.smalley.work@gmail.com> wrote:
->
-> semanage_direct_commit() merges the local users into the two policy
-> databases that hold the parts of a user record. It then validates the
-> local login mappings and runs genhomedircon, which both read the users
-> through the join of those two databases. The join has a cache of its own,
-> which the commit never drops. If anything queried a policy user earlier i=
-n
-> the transaction, both use the users from before the transaction.
->
-> semanage checks whether a user exists before adding it, so a transaction
-> that adds a user and a login mapping to it fails:
->
->   libsemanage.validate_handler: selinux user probe_u does not exist
->   libsemanage.validate_handler: seuser mapping [probe -> (probe_u, s0)] i=
-s invalid
->
-> The range of a user modified in the same transaction is stale in the same
-> way, so a mapping can be refused although the new range allows it, or
-> accepted although it does not.
->
-> genhomedircon likewise uses the old prefix and level of a modified user.
-> After
->
->   # semanage user -m -P two probe_u
->
-> file_contexts.homedirs still has the entries for the old prefix, until
-> another commit generates it again.
->
-> Drop the cached join after merging the local changes. Drop it again at th=
-e
-> end, together with the database of the prefixes that the users were merge=
-d
-> into: if the commit fails, the next transaction on the same handle would
-> find the users of the failed one.
->
-> semanage import also fails earlier, in seobject.py; that is fixed
-> separately.
->
-> Reference: ANT-2026-89P1EHGI
-> Fixes: 13cd4c896068 ("initial import from svn trunk revision 2950")
-> Reported-by: Dennis Lamm <dennis.lamm@pm.me>
-> Link: https://lore.kernel.org/selinux/VYtPgNi_zp1Ew0SbsK-8B1xOYPFSgbAwgJM=
-3poy-hLJiacj6bGbIMgva8HkCQ-LzL8YVqcYZ2CUqTfTTUeOOUIixBoayxXp4p2-EXjpFM1w=3D=
-@pm.me/
-> Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+sel_mmap_policy_fault() computes the policy file offset as:
 
-This series is merged.
+    offset = vmf->pgoff << PAGE_SHIFT;
+
+On 32-bit kernels this shift is evaluated in 32-bit unsigned long before
+the comparison with roundup(plm->len, PAGE_SIZE).  A mapping at a file
+offset at or above 4 GiB therefore wraps to a low offset, passes the
+bounds check and maps an unrelated (low) page of the policy image instead
+of returning SIGBUS.
+
+Use a u64 offset and cast vmf->pgoff before shifting.
+
+Fixes: 845ca30fe969 ("selinux: implement mmap on /selinux/policy")
+Cc: stable@vger.kernel.org
+Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+---
+ security/selinux/selinuxfs.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/security/selinux/selinuxfs.c b/security/selinux/selinuxfs.c
+index 96a33b7d2b7b..b9f5d4ff022b 100644
+--- a/security/selinux/selinuxfs.c
++++ b/security/selinux/selinuxfs.c
+@@ -396,13 +396,13 @@ static ssize_t sel_read_policy(struct file *filp, char __user *buf,
+ static vm_fault_t sel_mmap_policy_fault(struct vm_fault *vmf)
+ {
+ 	struct policy_load_memory *plm = vmf->vma->vm_file->private_data;
+-	unsigned long offset;
++	u64 offset;
+ 	struct page *page;
+ 
+ 	if (vmf->flags & (FAULT_FLAG_MKWRITE | FAULT_FLAG_WRITE))
+ 		return VM_FAULT_SIGBUS;
+ 
+-	offset = vmf->pgoff << PAGE_SHIFT;
++	offset = (u64)vmf->pgoff << PAGE_SHIFT;
+ 	if (offset >= roundup(plm->len, PAGE_SIZE))
+ 		return VM_FAULT_SIGBUS;
+ 
+-- 
+2.43.0
+
