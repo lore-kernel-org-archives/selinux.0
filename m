@@ -1,57 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.26
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797577461;
-	b=z+xhccwHM96nVrRjzyVq3vl6cBAxMFC+2Sf/mu7NuH27yqkFyL1WyMP51Ef1v21vXfWX
-	 cxWYhdg1TM9KoqdrUjAjWrKuY0QMom8QtVuxPM1XGXqy+GJrjfyzZ0lnF9KctsKLN/J/0
-	 DnhtN3PlQ5qeASyD0GJZJEwXHSFlhXi3rXMVDkpomTf3PAhPa2/hgqP7EMsHbYkCl9SNI
-	 hYPMUhwpvzAkjMYZ6EuW226ZSxOMk09Xp35lfIIlFtNus2GlrMwwQsXJV+uDOB5P7NIPu
-	 rg48ZyOHVliQfBAzo1tcQOgOq0r48/vyuXlgehlvRd/YyhX9323EoI2xc+fIs04XB4A==
+	t=1797577691;
+	b=WEvpH2gY8jLw7P55UTl0Fxgpw0SiAujUFl3Eu69OI9TwBl4xxaA87JfxInL8o8dBl08P
+	 hmZlgAJjgRuHqIGrBOdvP6CDWGsFeo5UB7xea+TVkZeHHgOBHxkRiOMQwlxRfAxzd7zHW
+	 SLwV0CNt/G9dmmp3Fy+JX1mlHZS4bzp3br2MzUrHRYBWw3kw9z3ZOMXo1qRxZpVIxOcTE
+	 rGAq5UEjpGG8c+M4w1i+8wTlgOdwYgVpfnJAMtfd+BJGZ1njwc044IDodRbPFZBWvLpqh
+	 jJBKpxBs2PT02YcweAVPbBc6QKe9V5gIMv8bSO0Ics0RMSINOvprVMJfg4NUVU5W5/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797577461;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=HsvcQ0jJWRjZmwuy2YDk1wPD9/QC9GAYaqimloUYZa4=;
-	b=RwijL8q4b0fcewyINX1SX+zyz+KHJ7dTlYNqbLcDZ6yM5ZnUBiM4I9mtsymoy/HwJQ+M
-	 NJH/T2NRXjGA1CULzuecSNmVR65ewJ0aRIJjOKuqoWSNoI1DavP49LVLh1ng3nSEmjq7K
-	 2iFw4IP9VYcSAYipw9qiuoNPNRzhE513xMtRuMr9QLrppJT4kT7KFmFz3qixyG+oZ9pMG
-	 x/Gh0lX3x5/Wa96WGRqcdG8G3dERCdh1iu28/ITtKh6dPEYQT6f14YHN3GOyDU70Ln1dg
-	 2w/B9AHYHqriFGVF3xy2/cqV9toibnfTcWxiIQmHyK9hIZl7T14gwrqCOhJK9XJxcaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797577691;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=I6TKy5OQm5KJX3EV4BLBR6eC7Ocj7exfzmq8Nws1Tp4=;
+	b=cQRGqYWel/oNYr4N4ENLXxLakprEeglMONa4OyhbfoZomYjLKuzhe3muc1O48dkow5xp
+	 dRA0Cn73DaxEExZYnRav+7WIZ0SrNbA35I2hJXG9Jm498MS36rcv+ze5RuvKZB/fqJrqd
+	 bdwjwvYLMngA5AOpOz5lQqxvWeh+Q9uq987Yco3x4ls7gpFm6xeaWxqVKYObxqCOq1QlI
+	 LpWJQiyXSDNBz6BuMYDGYpDO/ePbzzezUk+WnpjwBurDqTzjxlzWCDIJxtAgNsHXSgkwk
+	 HsyYVMJUf8shDmd2UK2QS52jVMy9a+3nE97iSgetuQWSw7dc+TSfzvw/q37Ux2ZZ8eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=rQJ6WvcP;
-	arc=none smtp.remote-ip=109.224.244.26
-Received: from mail-24426.protonmail.ch (mail-24426.protonmail.ch [109.224.244.26])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UsWNU2d3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55778606A32D
-	for <selinux@vger.kernel.org>; Fri, 18 Dec 2026 07:04:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55778606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D87C4606A32D;
+	Fri, 18 Dec 2026 07:08:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=rQJ6WvcP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797577448; x=1797836648;
-	bh=HsvcQ0jJWRjZmwuy2YDk1wPD9/QC9GAYaqimloUYZa4=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=rQJ6WvcPE+lo+bRV3CgCn9oLkGOqtnnC/kuqc5FTlBPUFRswn3QI///WyYQBzBnGg
-	 jePHzLptSLTj6QMQLltSxB4Ielyqr6Ye6QQb3ntaDW0KhuvjXfQTjgLlPOfUOqgMoC
-	 Tuv0MeXtKrUnPrug4uxqSg/a8vQSd5oTFqu04BTqVbEBTvSUt9aFCP5zI5yatbPqlb
-	 arhMcL3XdAwXkNAClhgOROaHUlrwb+dRUZua9ckZQ8zq+X6xtwB+KcwiUGI8S2r4ra
-	 KTwogeMcd4QcRX8RtLuV2+5c8dPhrVF3aj2etOWSC4tfP7X9OXFeeUhn5u5fgtscQ+
-	 9MeRCn4AC3JmQ==
-Date: Fri, 18 Dec 2026 07:04:02 +0000
-To: Stephen Smalley <stephen.smalley.work@gmail.com>, "paul@paul-moore.com" <paul@paul-moore.com>
-From: vaibhav agarwal <contectforbusiness@proton.me>
-Cc: "omosnacek@gmail.com" <omosnacek@gmail.com>, "selinux@vger.kernel.org" <selinux@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: [PATCH v2] selinux: fix memory leak on early failures in  policydb_read()
-Message-ID: <1mW6X0tPNm96HEZ6fqir_qxHi_C1uDySQ3V03u8turnxqzoVITBt7yfZjr9F6Ry5miS2Lxfy2uXIpoJF_mn1DBLYWPSJD2MoxKBMzCtjQp4=@proton.me>
-Feedback-ID: 147676893:user:proton
-X-Pm-Message-ID: bcfd9a292e2a743e6a446204d599b59f63fcc117
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UsWNU2d3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 639151F000D9;
+	Fri, 18 Dec 2026 07:07:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797577691;
+	bh=I6TKy5OQm5KJX3EV4BLBR6eC7Ocj7exfzmq8Nws1Tp4=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=UsWNU2d3avG0Y8OG1HepkNAUUXro8It1u//t4xlNIr/5BkDu7F8Og+jnoKQh5NAyx
+	 UIj260rPYnVUtQqcXjgf3+BgLXyO2GiQFf34I8wY6Irw+rNf7MZVjZjxdHbvs2EoTa
+	 0T95F6GC8MjqMGR86CYyYuRSvZtnbrHx2qAHHxjqbjq+DvwNo9c6dnqXDK+OSgYuD8
+	 7HmRPTQE+mYAUCRiLte5junWhvDL75hft9N9xs5zx9/ftLpF8nJR0oNbhEevSGaFTz
+	 tpV3kolHA75XT4TJG99nv1EsAgPDatG4X7orxzKXki4QZ0z9HBx4np4/oM4cC1I+mT
+	 0oVsbbe9HNvyg==
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -61,103 +49,316 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v6 2/7] dma-heap: charge dma-buf memory via explicit
+ memcg
+From: Sumit Garg <sumit.garg@kernel.org>
+To: Albert Esteve <aesteve@redhat.com>
+Cc: Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+ =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Sumit Semwal <sumit.semwal@linaro.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
+ Brian Starkey <Brian.Starkey@arm.com>, John Stultz <jstultz@google.com>, 
+ "T.J. Mercier" <tjmercier@google.com>, 
+ Christian Brauner <brauner@kernel.org>, Paul Moore <paul@paul-moore.com>, 
+ James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
+ Stephen Smalley <stephen.smalley.work@gmail.com>, 
+ Shuah Khan <shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
+ =?utf-8?q?Ondrej_Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>, 
+ Jens Wiklander <jenswi@kernel.org>, Sumit Garg <sumit.garg@kernel.org>, 
+ Philipp Stanner <phasta@kernel.org>, airlied@gmail.com, 
+ cgroups@vger.kernel.org, linux-doc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org, 
+ linux-mm@kvack.org, linux-security-module@vger.kernel.org, 
+ selinux@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ op-tee@lists.trustedfirmware.org, echanude@redhat.com, mripard@kernel.org
+In-Reply-To: <20261124-v2_20230123_tjmercier_google_com-v6-2-dce12fa03ad6@redhat.com>
+References: <20261124-v2_20230123_tjmercier_google_com-v6-0-dce12fa03ad6@redhat.com>
+ <20261124-v2_20230123_tjmercier_google_com-v6-2-dce12fa03ad6@redhat.com>
+Date: Fri, 18 Dec 2026 12:37:51 +0530
+Message-Id: <179757767120.126338.6845410529077089945.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10307;
+ i=sumit.garg@kernel.org; h=from:subject:message-id;
+ bh=FVf2oPIMh01hnMstY8raWHzP5LIsGo5o6weYPoSl5LA=;
+ b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLJVbp96mDQ1evd0nvj3QVtVOI488mMNTPtx1ufdv3ca2
+ 7we39ia01HKwiDGxSArpsiS+vXbtG1C/2pDrU7wwMxhZQIZwsDFKQATMZZlZLjrkn5Fe9ptH65r
+ XYc0GK42xrt+i+dyWJS0XG3hyuyaKU2MDA/39TK84vyg4MUWF3/p7TSlInbpDXfYtq35vb7/dKv
+ kNWYA
+X-Developer-Key: i=sumit.garg@kernel.org; a=openpgp;
+ fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
 
-From: Vaibhav Agarwal <contectforbusiness@proton.me>
+> On embedded platforms a central process often allocates dma-buf
+> memory on behalf of client applications. Without a way to
+> attribute the charge to the requesting client's cgroup, the
+> cost lands on the allocator, making per-cgroup memory limits
+> ineffective for the actual consumers.
+> 
+> Add charge_fd to struct dma_heap_allocation_data. When set to
+> a valid pidfd or cgroupfd, DMA_HEAP_IOCTL_ALLOC resolves the target
+> task's or cgroup's memcg and charges the buffer there via
+> obj_cgroup_reserve_dmabuf() inside heap's allocate() callback.
+> In the system heap, the object cgroup is passed through
+> dma_buf_export_info so that dma_buf_export() stores it and updates
+> the MEMCG_DMABUF stat. Without charge_fd, and with the mem_accounting
+> module parameter enabled, the buffer is charged to the allocator's own
+> cgroup. The __GFP_ACCOUNT flag is removed from system heap allocations
+> to avoid double counting. CMA and TEE heaps accept the objcg in the
+> callback but ignore it.
+> 
+> Resolving a charge target outside the caller's own memcg subtree
+> requires CAP_SYS_RESOURCE. Without it, any process could charge the
+> root cgroup to escape its own limits, or push reclaim and OOM onto
+> unrelated cgroups. Charging within the caller's subtree cannot escape
+> limits, since descendant usage counts toward the ancestor, and needs
+> no privilege.
+> 
+> Usage examples:
+> 
+>   1. Central allocator charging to a client at allocation time.
+>      The allocator knows the client's PID (e.g., from binder's
+>      sender_pid) and uses pidfd to attribute the charge:
+> 
+>        pid_t client_pid = txn->sender_pid;
+>        int pidfd = pidfd_open(client_pid, 0);
+> 
+>        struct dma_heap_allocation_data alloc = {
+>            .len         = buffer_size,
+>            .fd_flags    = O_RDWR | O_CLOEXEC,
+>            .charge_fd   = pidfd,
+>        };
+>        ioctl(heap_fd, DMA_HEAP_IOCTL_ALLOC, &alloc);
+>        close(pidfd);
+>        /* alloc.fd is now charged to client's cgroup */
+> 
+>   2. Default allocation (no pidfd, mem_accounting=1).
+>      When charge_fd is not set and the mem_accounting module
+>      parameter is enabled, the buffer is charged to the allocator's
+>      own cgroup:
+> 
+>        struct dma_heap_allocation_data alloc = {
+>            .len      = buffer_size,
+>            .fd_flags = O_RDWR | O_CLOEXEC,
+>        };
+>        ioctl(heap_fd, DMA_HEAP_IOCTL_ALLOC, &alloc);
+>        /* charged to current process's cgroup */
+> 
+> Current limitations:
+> 
+>  - Single-owner model: a dma-buf carries one memcg charge regardless of
+>    how many processes share it. Means only the first owner (and exporter)
+>    of the shared buffer bears the charge.
+>  - Only memcg accounting supported. While this makes sense for system
+>    heap buffers, other heaps (e.g., CMA heaps) will require selectively
+>    charging also for the dmem controller.
+> 
+> Signed-off-by: Albert Esteve <aesteve@redhat.com>
+>
+> diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
+> index f1f6808c5600..c6bf2e435d74 100644
+> --- a/Documentation/admin-guide/cgroup-v2.rst
+> +++ b/Documentation/admin-guide/cgroup-v2.rst
+> @@ -1667,8 +1667,10 @@ The following nested keys are defined.
+>  		structures.
+>  
+>  	  dmabuf (npn)
+> -		Amount of memory used for exported DMA buffers allocated by the cgroup.
+> -		Stays with the allocating cgroup regardless of how the buffer is shared.
+> +		Amount of memory used for exported DMA buffers allocated by or on
+> +		behalf of the cgroup, this currently includes system heap
+> +		allocations. Stays with the cgroup regardless of how the buffer
+> +		is shared.
+>  
+>  	  workingset_refault_anon
+>  		Number of refaults of previously evicted anonymous pages.
+> diff --git a/drivers/dma-buf/dma-buf.c b/drivers/dma-buf/dma-buf.c
+> index 945438b88fab..3184e31d9e4c 100644
+> --- a/drivers/dma-buf/dma-buf.c
+> +++ b/drivers/dma-buf/dma-buf.c
+> @@ -750,6 +750,7 @@ struct dma_buf *dma_buf_export(const struct dma_buf_export_info *exp_info)
+>  	dmabuf->size = exp_info->size;
+>  	dmabuf->exp_name = exp_info->exp_name;
+>  	dmabuf->owner = exp_info->owner;
+> +	dmabuf->objcg = exp_info->objcg;
+>  	spin_lock_init(&dmabuf->name_lock);
+>  	init_waitqueue_head(&dmabuf->poll);
+>  	dmabuf->cb_in.poll = dmabuf->cb_out.poll = &dmabuf->poll;
+> @@ -771,6 +772,8 @@ struct dma_buf *dma_buf_export(const struct dma_buf_export_info *exp_info)
+>  
+>  	DMA_BUF_TRACE(trace_dma_buf_export, dmabuf);
+>  
+> +	mem_cgroup_commit_dmabuf(dmabuf);
+> +
+>  	return dmabuf;
+>  
+>  err_file:
+> diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
+> index 8a6c2b6e0cc6..2f53bc95a45a 100644
+> --- a/drivers/dma-buf/dma-heap.c
+> +++ b/drivers/dma-buf/dma-heap.c
+> @@ -10,6 +10,7 @@
+>  #include <linux/device.h>
+>  #include <linux/dma-buf.h>
+>  #include <linux/dma-heap.h>
+> +#include <linux/memcontrol.h>
+>  #include <linux/err.h>
+>  #include <linux/export.h>
+>  #include <linux/list.h>
+> @@ -78,6 +79,7 @@ static struct dma_buf *dma_heap_ioctl_allocate(struct file *file, void *data)
+>  	struct dma_heap_allocation_data *heap_allocation = data;
+>  	struct dma_heap *heap = file->private_data;
+>  	struct dma_buf *dmabuf;
+> +	struct obj_cgroup *objcg = NULL;
+>  	int fd;
+>  	size_t len;
+>  
+> @@ -90,15 +92,34 @@ static struct dma_buf *dma_heap_ioctl_allocate(struct file *file, void *data)
+>  	if (heap_allocation->heap_flags & ~DMA_HEAP_VALID_HEAP_FLAGS)
+>  		return ERR_PTR(-EINVAL);
+>  
+> +	if (heap_allocation->__padding != 0)
+> +		return ERR_PTR(-EINVAL);
+> +
+> +	if (heap_allocation->charge_fd) {
+> +		objcg = get_obj_cgroup_from_fd(heap_allocation->charge_fd);
+> +		if (IS_ERR(objcg))
+> +			return ERR_CAST(objcg);
+> +	}
+> +
+> +	if (!objcg && mem_accounting && !mem_cgroup_disabled())
+> +		objcg = get_obj_cgroup_from_current();
+> +
+>  	len = PAGE_ALIGN(heap_allocation->len);
+> -	if (!len)
+> +	if (!len) {
+> +		obj_cgroup_put(objcg);
+>  		return ERR_PTR(-EINVAL);
+> +	}
+>  
+>  	dmabuf = heap->ops->allocate(heap, len, heap_allocation->fd_flags,
+> -				     heap_allocation->heap_flags);
+> +				     heap_allocation->heap_flags, objcg);
+>  
+> -	if (IS_ERR(dmabuf))
+> +	if (IS_ERR(dmabuf)) {
+> +		obj_cgroup_put(objcg);
+>  		return dmabuf;
+> +	}
+> +
+> +	if (!dmabuf->objcg)
+> +		obj_cgroup_put(objcg);
+>  
+>  	fd = get_unused_fd_flags(heap_allocation->fd_flags);
+>  	if (fd < 0) {
+> diff --git a/drivers/dma-buf/heaps/cma_heap.c b/drivers/dma-buf/heaps/cma_heap.c
+> index 3fb4b946c91a..6c08dc25b177 100644
+> --- a/drivers/dma-buf/heaps/cma_heap.c
+> +++ b/drivers/dma-buf/heaps/cma_heap.c
+> @@ -281,7 +281,8 @@ static const struct dma_buf_ops cma_heap_buf_ops = {
+>  static struct dma_buf *cma_heap_allocate(struct dma_heap *heap,
+>  					 unsigned long len,
+>  					 u32 fd_flags,
+> -					 u64 heap_flags)
+> +					 u64 heap_flags,
+> +					 struct obj_cgroup *objcg)
+>  {
+>  	struct cma_heap *cma_heap = dma_heap_get_drvdata(heap);
+>  	struct cma_heap_buffer *buffer;
+> diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_heap.c
+> index c8959eadc71d..ad94bb5be736 100644
+> --- a/drivers/dma-buf/heaps/system_heap.c
+> +++ b/drivers/dma-buf/heaps/system_heap.c
+> @@ -17,6 +17,7 @@
+>  #include <linux/err.h>
+>  #include <linux/highmem.h>
+>  #include <linux/mem_encrypt.h>
+> +#include <linux/memcontrol.h>
+>  #include <linux/mm.h>
+>  #include <linux/set_memory.h>
+>  #include <linux/module.h>
+> @@ -388,8 +389,6 @@ static struct page *alloc_largest_available(unsigned long size,
+>  		if (max_order < orders[i])
+>  			continue;
+>  		flags = order_flags[i];
+> -		if (mem_accounting)
+> -			flags |= __GFP_ACCOUNT;
+>  		page = alloc_pages(flags, orders[i]);
+>  		if (!page)
+>  			continue;
+> @@ -401,11 +400,13 @@ static struct page *alloc_largest_available(unsigned long size,
+>  static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+>  					    unsigned long len,
+>  					    u32 fd_flags,
+> -					    u64 heap_flags)
+> +					    u64 heap_flags,
+> +					    struct obj_cgroup *objcg)
+>  {
+>  	struct system_heap_buffer *buffer;
+>  	DEFINE_DMA_BUF_EXPORT_INFO(exp_info);
+>  	unsigned long size_remaining = len;
+> +	unsigned long nr_pages = PAGE_ALIGN(len) >> PAGE_SHIFT;
+>  	unsigned int max_order = orders[0];
+>  	struct system_heap_priv *priv = dma_heap_get_drvdata(heap);
+>  	bool cc_shared = priv->cc_shared;
+> @@ -416,10 +417,15 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+>  	struct page *page, *tmp_page;
+>  	int i, ret = -ENOMEM;
+>  
+> -	buffer = kzalloc_obj(*buffer);
+> -	if (!buffer)
+> +	if (!obj_cgroup_reserve_dmabuf(objcg, GFP_KERNEL, nr_pages))
+>  		return ERR_PTR(-ENOMEM);
+>  
+> +	buffer = kzalloc_obj(*buffer);
+> +	if (!buffer) {
+> +		ret = -ENOMEM;
+> +		goto cancel_charge;
+> +	}
+> +
+>  	INIT_LIST_HEAD(&buffer->attachments);
+>  	mutex_init(&buffer->lock);
+>  	buffer->heap = heap;
+> @@ -473,6 +479,7 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+>  	exp_info.size = buffer->len;
+>  	exp_info.flags = fd_flags;
+>  	exp_info.priv = buffer;
+> +	exp_info.objcg = objcg;
+>  	dmabuf = dma_buf_export(&exp_info);
+>  	if (IS_ERR(dmabuf)) {
+>  		ret = PTR_ERR(dmabuf);
+> @@ -498,6 +505,8 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+>  	list_for_each_entry_safe(page, tmp_page, &pages, lru)
+>  		__free_pages(page, compound_order(page));
+>  	kfree(buffer);
+> +cancel_charge:
+> +	obj_cgroup_cancel_dmabuf(objcg, nr_pages);
+>  
+>  	return ERR_PTR(ret);
+>  }
+> diff --git a/drivers/tee/tee_heap.c b/drivers/tee/tee_heap.c
+> index 007c00156520..83fd14a0aaec 100644
+> --- a/drivers/tee/tee_heap.c
+> +++ b/drivers/tee/tee_heap.c
+> @@ -167,7 +167,8 @@ static const struct dma_buf_ops tee_heap_buf_ops = {
+>  
+>  static struct dma_buf *tee_dma_heap_alloc(struct dma_heap *heap,
+>  					  unsigned long len, u32 fd_flags,
+> -					  u64 heap_flags)
+> +					  u64 heap_flags,
+> +					  struct obj_cgroup *objcg)
 
-Three error paths in the symbol-table loop of policydb_read()
-jump to "out" instead of "bad" on failure: the size_check()
-on nel, symtab_init() and roles_init(). Every other failure
-in the function goes to "bad", including the analogous
-role-transition size_check() just below and every read_f[]()
-failure inside the loop body.
+FWIW, for the TEE heap change:
 
-Jumping to "out" returns without calling policydb_destroy(),
-so everything allocated so far -- the symbol tables (htables,
-entries, keys and datums, including nested structures) built
-in earlier iterations, the current table when roles_init()
-fails, and any pre-loop ebitmaps -- is leaked. The caller,
-security_load_policy(), frees only the sidtab and the
-policydb container on this path, and the policydb is
-embedded in that container, so all of those allocations are
-orphaned. Repeated malformed policy loads therefore leak
-kernel memory without bound, roughly 66 bytes per attempt
-for a single valid commons entry.
+Acked-by: Sumit Garg <sumit.garg@oss.qualcomm.com> # For TEE bits
 
-Route all three failures to "bad" instead. This is safe at
-each site:
+-Sumit
 
-* size_check(): symtab[i] has not been initialised yet for
-  this iteration; earlier tables are complete and
-  destroyable.
-* symtab_init(): hashtab_init() zeroes nel/size/htable
-  before allocating and leaves htable =3D=3D NULL and size =3D=3D 0
-  on -ENOMEM, which hashtab_destroy() handles.
-* roles_init(): it frees its own key and role datum on
-  failure and inserts nothing on failure; symtab_init() has
-  already allocated the roles htable, which
-  policydb_destroy() then frees.
-
-In all three cases rtk and rtd are still NULL (initialised
-so at function entry and first allocated only after the
-loop), so the kfree(rtk)/kfree(rtd) in "bad:" are no-ops.
-"bad:" is already the error label used at the top of this
-function with a fully zeroed policydb, so destroying the
-partially built one here follows the existing design.
-
-Testing: reproduced in QEMU (GitHub Actions run
-https://github.com/thisisforlearn/kproof/actions/runs/48776777043):
-100 single-write loads of a crafted 65-byte policy (valid
-commons entry, then classes nel=3D0x10000000 failing
-size_check) each return -EINVAL; on the unpatched kernel
-kmemleak reports the leaked policydb allocations
-(common_read/str_read/hashtab_init + policydb_read stacks),
-with the fix there are no predicted-site hits and the
--EINVAL result is preserved. checkpatch --strict: 0 errors.
-Harness: https://github.com/thisisforlearn/kproof
-
-Fixes: 9f515660c829 ("selinux: check length fields in policies")
-Fixes: e0ac568de1fa ("selinux: reduce the use of hard-coded hash sizes")
-Signed-off-by: Vaibhav Agarwal <contectforbusiness@proton.me>
-Acked-by: Stephen Smalley <stephen.smalley.work@gmail.com>
----
-Changes in v2:
-- Add explicit From: header to match Signed-off-by.
-- Add Acked-by from Stephen Smalley.
-- Add Fixes: e0ac568de1fa for the symtab_init()/roles_init() paths.
-- Link to v1: https://lore.kernel.org/selinux/xNs8NpObr1ypcNaYPpxh6nN48YLbk=
-qoPMwsBTEfkd8I0GTDXHmNfZvWqLn-31juVxTNz1J-p7YjAN3O08czPQFR_aYo1OFT0bWO4D6be=
-4G4=3D@proton.me/
-
- security/selinux/ss/policydb.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/security/selinux/ss/policydb.c b/security/selinux/ss/policydb.=
-c
-index fe0c0792583f8..7f90960a4a6e1 100644
---- a/security/selinux/ss/policydb.c
-+++ b/security/selinux/ss/policydb.c
-@@ -3021,16 +3021,16 @@ int policydb_read(struct policydb *p, struct policy=
-_file *fp)
- =09=09 */
- =09=09rc =3D size_check(4 * sizeof(u32), nel, fp);
- =09=09if (rc)
--=09=09=09goto out;
-+=09=09=09goto bad;
-=20
- =09=09rc =3D symtab_init(&p->symtab[i], nel);
- =09=09if (rc)
--=09=09=09goto out;
-+=09=09=09goto bad;
-=20
- =09=09if (i =3D=3D SYM_ROLES) {
- =09=09=09rc =3D roles_init(p);
- =09=09=09if (rc)
--=09=09=09=09goto out;
-+=09=09=09=09goto bad;
- =09=09}
-=20
- =09=09for (j =3D 0; j < nel; j++) {
---=20
-2.43.0
+-- 
+Sumit Garg <sumit.garg@kernel.org>
