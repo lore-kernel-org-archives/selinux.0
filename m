@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797606697;
-	b=QxyIxvTaYn4j9TCxU9rnVR3AFdWDuVjP7ZViSuPDnkiR6Jo6+ka6NQUSS0GBXZZmYHMB
-	 4SXnx/+FF4DpRRq50Z6y4SgBe72FWZNZmaSCW7W08uPbzWd9AdQG46LXoKiiq1g+g1QQY
-	 UPlrDbBfVe6rH8DrAjy7//aTUx4hQ+7MKiE7E7tHX0RmQ6OIgMZEVcjCBs8KFTGGfa7xX
-	 IPy4/uevSluAmH+M2BN1QH/KVfnGY4S4dH29mAqIp1hsm5okt+Zrs2oFDK4MeH98vBfRx
-	 u7QOmAf4rsB8SJgWswN/gAGhn0lYoRw3rMo/UztjKAGzRSO4Lp6arpWBpjhAakN8sxQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606697;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
-	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=9fIo1M/n+RDgKohvDDfVenQkc7EwwXlrVUJBU+GDVqI=;
-	b=pWAbLigVSP78IM/ukTvyfXW1XsA8ReER6aqXQQpq+menbnM0pxYTJzkSxdO0y58IRkyl
-	 8OmwNScTBbd5nC7J7qRbMwk6InhQYaTpp1l4/bquVZ0PjBH2eHYv5qwve24Fio0X5TOYn
-	 AqhSyqPxYDcJ3vhsQ1RnMoL8xfRwNeP5x5M9bVsflRgGDnf8ac07NU5Ez3Tcz9hV4KRU1
-	 6U8fZPezlxBvGPM7XZoR/K4sJpPUONtCac9fXaWbNU5nsnOXHAjIaMF377YOjRuz2huPH
-	 Wz0C3oZjhUl5zb0RXGX6o1zYgdwf/Y7OM72gF1Z8JeP3a8hBj8HFEiLX3Mg5D34UsQQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JAZkRQY+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797610596;
+	b=JKkSMyHeCYYWpuD9aIjsPGf2t0zHnTq6wysGXBgQsbtV2scfqU7sSK9lz26Rxr2kN8ne
+	 Wn8mAH+lTe2ZL4PKks9TO2sCRQjfBum+PMrvT9ogFQMvrniKN21r/U2Ba/Ix7vNLUJg8e
+	 ouyIlhNjdWqgihQStN0YltcIu9Z39v6ZTs129bCxoRNQwOEwtr/F/eqQfJQlnZBmhS/uz
+	 5T1ySqotSYFcL1XwEsD46MSSKRKi5Z0UU8LcMipycExBJoiG+FDUnUe3o3l65JdOKTV/h
+	 BGRI7D7UocXpQ17X+Qtjp9De9PqMN4BuIYmcSSncxKUKOy+3xE2+8DL/mGfSBNvQ01w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797610596;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=+Fg9Ny/U8Wwge/K0/bwAo5jOBKHXDvl3vXQkEsEdF70=;
+	b=0Mun9fbeDRDy0MILqKvNf7/Ljiu0LLQB9O3OOM8psj1nBXyvFw5+Quc09mGvAu7HkSOz
+	 SrRxVF7dG1pk/M7rpmOx7xkpwXhXuHCY38dW+2ikDpXOzmGvcq2i3QaVQ9oynfRGbmsdZ
+	 4Jr9iMlvODO+wo9XmiJBTcUS3P6RCw91/aGoi9lAVNG6UX7RKjmHwBlj2FMAziVpkJtDN
+	 9GiWTKKOeo11bazt1Veg7E32sGH/ZF8FgMhFFQqK3cgazUwJFlSYHRE/yNCsEXg9icSC+
+	 t5it86DLK1Y3uR45kaOhEut64VsPLhPZoWQnJhgyCunhqUbZLxGC+GSwatWeEuIQccA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=amacapital.net;
+	spf=pass smtp.mailfrom=amacapital.net;
+	dkim=pass header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ob0xJXKd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.41
+Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D50DA60A5BE6;
-	Fri, 18 Dec 2026 15:11:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFC93606A331
+	for <selinux@vger.kernel.org>; Fri, 18 Dec 2026 16:16:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFC93606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amacapital.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amacapital.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JAZkRQY+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DB0B1F000E4;
-	Fri, 18 Dec 2026 15:11:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797606697;
-	bh=9fIo1M/n+RDgKohvDDfVenQkc7EwwXlrVUJBU+GDVqI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JAZkRQY+2ZzhLJ6apsb/XZAo0L4dCglLaZDAMfu8DSsK8JpT73aOf+yWKis+aL2cy
-	 vrjpU9xBn8EMwjCMnOoujLLgtRG46Fd+oBLWapoBLxpLrjp9cPSQzcIMyB2QhGYeru
-	 AExgedl1XA0A6Gfb4kSowJNknlS69a7owEGwhe7YM156AOox+y3IfLmTNzaBP29O78
-	 0wCoyOg+bqOESZgCc7R8cmWwK6yROP+Y5e4TDzpuM7xf1vCWdWQjqxfO6EUBSRJP7T
-	 DuG79fJL2/42u1RZ/DbbeIiFwJmb6cC7T+as4cb1qyv0MbFUAvkfo5XFsC6NViRn8F
-	 RgCt9E8IYPIJw==
-From: Christian Brauner <brauner@kernel.org>
-To: Eric Biggers <ebiggers@kernel.org>,
-	Roberto Sassu <roberto.sassu@huaweicloud.com>
-Cc: Christian Brauner <brauner@kernel.org>,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	viro@zeniv.linux.org.uk,
-	jack@suse.cz,
-	mcgrof@kernel.org,
-	petr.pavlu@suse.com,
-	da.gomez@kernel.org,
-	samitolvanen@google.com,
-	atomlin@atomlin.com,
-	akpm@linux-foundation.org,
-	wufan@kernel.org,
-	paul@paul-moore.com,
-	jmorris@namei.org,
-	serge@hallyn.com,
-	stephen.smalley.work@gmail.com,
-	omosnacek@gmail.com,
-	mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-api@vger.kernel.org,
-	linux-modules@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	selinux@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	bpf@vger.kernel.org,
-	zohar@linux.ibm.com,
-	dmitry.kasatkin@gmail.com,
-	eric.snowberg@oracle.com,
-	linux-integrity@vger.kernel.org,
-	pbrobinson@gmail.com,
-	zbyszek@in.waw.pl,
-	hch@lst.de,
-	mjg59@srcf.ucam.org,
-	pmatilai@redhat.com,
-	jannh@google.com,
-	dhowells@redhat.com,
-	jikos@kernel.org,
-	mkoutny@suse.com,
-	petr.vorel@gmail.com,
-	lennart@poettering.net,
-	kgold@linux.ibm.com,
-	linux@weissschuh.net,
-	Roberto Sassu <roberto.sassu@huawei.com>
-Subject: Re: [PATCH v7 00/20] fs: Introduce the Integrity Digest Cache
-Date: Fri, 18 Dec 2026 16:11:15 +0100
-Message-ID: <20261218-neuland-automation-delfin-733ab49ed661@brauner>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212202451.GA8422@quark>
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com> <20261209030904.GC2380@sol> <56ae1089-c682-4ff8-be56-8296e85d0ae3@huaweicloud.com> <20261210214330.GA1983@quark> <716e2678-377b-4dd9-a196-04877b8fddfa@huaweicloud.com> <20261212202451.GA8422@quark>
+	dkim=pass (2048-bit key, unprotected) header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ob0xJXKd
+Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-9215934a14cso22624306d6.0
+        for <selinux@vger.kernel.org>; Fri, 18 Dec 2026 08:16:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797610595; cv=none;
+        d=google.com; s=arc-20260327;
+        b=cHsrutaTaIeyXuYwt0hXPEp82x9KYcRl1q7pvKgmKQDsRGQMd2Y8Xy/G7WCMAEEVX1
+         mROkYBQqpDWIt6+jX9r/jQINFt+t8sCTGnC0j//f5D0bgIuEHCcfGACpDOI9zk0ckJQT
+         +P5Gyi+ogfJgoEyUbgPe7cTYYWAOBdX6QFMZKwWH1QnWlo1+3p48QYuX6PuX1pFny6Nl
+         k/a3F8vjmVJjHOWVDmetMTupvftgps67j4q/pQLyywuMMGTl5rOa4Ouyyu/1kxww/dDu
+         UYfwbPvLmOXqyikHMLHwTCv8MqmjQ7GTknz8QuxHxEfhls+Pd1EyqRIRH7qewd8CMkgz
+         PRDA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=+Fg9Ny/U8Wwge/K0/bwAo5jOBKHXDvl3vXQkEsEdF70=;
+        fh=2rYlgN9yfdHs3QQPkN42vhtPmg310BXX+BNzab8HGa8=;
+        b=hfE6Zq9kSuNRDKNZG+k6/837gXiqQMHEkF5RQLe7GEZwQTdFKJ7+yD52mpGUqdlPS0
+         Gcrcc67ZlQ3V7F6E7JR0oa1LXloxWUagFP8Hm9PkoRKlpam0DDcGan2Or68T/7Zj5rv3
+         M6A3GhRZGzwvR6dmN50wDaSnMVW3uNNkvdloz74Nb0aKNZhMWJDtYfZnkNagFksOtYnx
+         Gd5/cNel4nUfX7zXNsnj5So9m8MmPdR+DSotRG7IWFniiaUeMmY9IkfsVBMHo738bb4E
+         ydkMseB9iqSjVRW5c3zsN0x13VUxOHPoCsfEmMoR9Y/A5++iBN0Zt9wCejMlctDCPe74
+         oCvQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1797610595; x=1798215395; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+Fg9Ny/U8Wwge/K0/bwAo5jOBKHXDvl3vXQkEsEdF70=;
+        b=ob0xJXKddpMMPOAF2wx17xsS0XgvVefI7a8y+PrqvkkrbXK2jsPT21GSZo69tvNaMO
+         333a48Tac7QYKnOnY0XY89KvJaYxjr8NQdCyLlxvHsuWtsHMtZmGB6ClACXm8aY9Izpr
+         8jTf6XLDShGTyFGB/Q08XtFxmeqtLriR1qUKQnE1Nnjhib+te/WXjgaV6rbb/FXwS2s5
+         2j3tbWQFPUnju5XiMQl04tgdALtmPFfpNp1uN8PCx+wiKlPqGFnweovvYeThc9rlRAm5
+         A5mVPnJHIiSgesqoopwGzYD4R25nkonfDdR2pYgQd+F/MusvOlKCc48XLEwg+q/Rl5n+
+         jjtA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797610595; x=1798215395;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+Fg9Ny/U8Wwge/K0/bwAo5jOBKHXDvl3vXQkEsEdF70=;
+        b=vrZHaO67XPzW1Y8MmAA1hOY6sf4I478z6noHDcqYwV+StPqDpyTtQw/yWdD75UYn2S
+         jJO+nzgNda0odI7KuGuF2tKuh8oNvfE/n6/zrZBrCpzjgG4j5r8zYOTCOBPKHFVEzsw7
+         jjKR9+pCtN8GdvKWqIKF8r6CAoT2uM21han4dHtlgtKUKI/flaGRoMTB8EEh5aYoJQ8Z
+         HINCTXOC2rd8aekXqWm9g05dZ0RZ6PfbMs9f0eZZDoQWni+r2MXGGr+f2eVvnyHnhS0f
+         K/nv/w36DONp2zebXLtlx1r+tj+buNlNZzYyBiBYcLejwAmRFDpRbR7RZjKLm4OkR9By
+         hY3Q==
+X-Forwarded-Encrypted: i=1; AL+hErG4pkcqRPZN43XHvvE0gLT7zMoALCym0kq8ZSOGUdhas3BH6qqcOoYKCzVTowBzE1+loSa8DNXv@vger.kernel.org
+X-Gm-Message-State: AB4q+uE76ePIFKPAh/REpu12Jdb1RP2jmVYjEcif049DY8N4cU2hbDJI
+	JxH1jgtGbQ8mwKu/FJW54IJMh7Mfvo+hmz+l1IsusTOkuoAjkNjuF0GMHS0cAq3TUGlbdhAVSyp
+	FcQmCbxQD29yoN4o7BfAOFd78sIMAtZ3eMMHwh7XT
+X-Gm-Gg: AZFdTZcXrYC2rCyyOqy0JVN1Irt9xDoaM+FUXpeCs8UlB8RNd7Qaf+drBeJyp1Fxff+
+	ZPbqpI+JaqOjNmDLapM7KuusgrjTD0gaUCeRog2Du6AJDSZIkJstKnwNnrGq5zZh8Hao8KphMmn
+	zxmM2VIQoyO4AXvFK7WYbliaVs5PnjvYjtWb89cW4HECGkNg9TUM+iRl11dCsrwgmfauJ6sawxk
+	1JxIl/r2/nV9WoqpEmkraOvLU733yVUpgYDPfJp1Zi5EP3F5cA/6uiLZ66ma9xlE+NdO4RXGwjg
+	MyWe/ofBgTrGsPCxE10lU/YSdMMWPPrV44VzgFSzey6YBSFLwZSCR01kxm2MrVytwTS/T7FtPVq
+	p19l9q2OE2z45YJRY7QXGpE7mg21bKQSQ6oh7vD9mr96BQy2pN4r/ObkWXyxuXJV5QFoF1jQoS9
+	Ih
+X-Received: by 2002:a05:6214:2f0d:b0:923:c6dc:a72b with SMTP id
+ 6a1803df08f44-9245336d32bmr112495696d6.23.1797610594750; Fri, 18 Dec 2026
+ 08:16:34 -0800 (PST)
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -105,90 +105,62 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3551; i=brauner@kernel.org; h=from:subject:message-id; bh=/E5l76ZwUr8BwqTydaOYX9w9ehUQe9qDr67Q2D25Jdg=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJU0aVweSNmE+Iq4ameLur9pvHPNYimQboyG7X GWy13mFNASJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayVNGgAKCRCOsFbVPuyx LRE6D/95hAfb0Waqju3yuoOGstuPsAcwW8i2GgLHG9sqX8Mt58yNka5OiJNvJL9VYqhVz6wuUzr fdMcifNeSd2JqSP1lW3pC8yRsRBAAKs6ft/w7EqnXZzM8PRNy9l6vGuef4KLtQitku9AfHVpWt5 7/BLZEd/jPRLrqAFhuLOhI7mCTt1squLIHUsvrfApyA4VxsDpaEgICahJt57nGfoqpPbgWONxla iN70xH8A9hxGaK4olmHbQKwuOpKNZbr8iAUevBSUEo2o6pBA3vcgCeiCs2otKtxsRM0g4kJZAX6 IUgR1EQZ7rLgJiOfanJQw744kIELJmOJsCllq/4ri2AWTBaZcoh/B+bnvib21145/UB2bKW+2hz 6Le1LMBXgrP+q22s4YRR+D5Bz42a0xbkJd8crUzIIv1piauFzeo08cMp4I+r+x60dOYa9L3F9JY /HV7xpd1CR1DUmmjHsvwhQaw9H72t2th6uRjgZ4pEkbkjDJ3/TvyJoHXSe2/Ufoyo2oUrL3i0CC i5dxBYM5JKEFa2wrhLn0vYZs58XUC+SdemYNnEFBhguIQWcGKkwkBXfdRzYuWz3kW8Fx35D7Bga NANXFFnxp249rjPEa2ircfpsiMPHUqswPzFffmLQy4Cfx5UytyPCq1lxUmIR2Qm1wI4V2KJ7V1y Q14F8e19hZ
- yYbEA==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-Content-Transfer-Encoding: 8bit
+References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
+ <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net> <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
+ <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org>
+In-Reply-To: <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org>
+From: Andy Lutomirski <luto@amacapital.net>
+Date: Fri, 18 Dec 2026 08:16:21 -0800
+X-Gm-Features: Aa3M54r8ln3rUiR5g7SGgyJDSlnIjZZeYsX7UxTPt5lhegA2MZur1qhHxQlaOJY
+Message-ID: <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com>
+Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
+ bounding set for user namespaces)
+To: Kees Cook <kees@kernel.org>
+Cc: Christian Brauner <brauner@kernel.org>, Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org, 
+	apparmor@lists.ubuntu.com, "Hallgrimur H. Gunnarsson" <halg@google.com>, 
+	Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>, 
+	James Morris <jmorris@namei.org>, David Howells <dhowells@redhat.com>, 
+	Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	=?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
+	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>, 
+	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+	Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>, 
+	Linux FS Devel <linux-fsdevel@vger.kernel.org>, 
+	LSM List <linux-security-module@vger.kernel.org>, 
+	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev, 
+	keyrings@vger.kernel.org, 
+	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, linux-kselftest@vger.kernel.org, 
+	LKML <linux-kernel@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, Dec 12, 2026 at 12:24:51PM -0800, Eric Biggers wrote:
-> This series opens files, iterates directories, loads kernel modules,
-> etc. inside arbitrary VFS/LSM hooks (file_post_open, bprm_check,
-> mmap_file) triggered by file operations by arbitrary tasks.
-> 
-> That naturally causes a lot of reentrancy and locking problems, along
-> with hacks to try to work around those problems.
+On Fri, Dec 18, 2026 at 6:53=E2=80=AFAM Kees Cook <kees@kernel.org> wrote:
+>
 
-The immediate reaction is Oppenheimer:
-"Now I am become a second module loader, the destroyer of kernels."
+>
+> I'll go dig through the thread, but I think we don't want a way to undo N=
+NP at all. The whole point was to make it permanent, and a lot of the secco=
+mp and LSM logic is predicated on it being irreversible. Why is this flag n=
+eeded?
 
-Instant NAK.
+The idea is that CLONE_NEWUSER | CLONE_CLEAR_NNP is both useful and safe.
 
-Most of the problems have been pointed out already:
+It's useful because people want to run entire host systems with nnp
+set but still run non-nnp containers on them.  That needs an escape
+hatch.
 
-* Christoph: in-tree hooks for an out-of-tree rpm parser are an instant
-  NAK.
-* Luis: this is a second module loader.
-* Linus: no rpm parsing in the kernel. That's the only reason the
-  parser lives out of tree and needs these hooks to begin with.
-* Paul: this isn't an LSM and he suggested IMA as its home.
-* Eric Snowberg: a digest isn't bound to a path which weakens
-  revocation.
-* Eric: opening files from the kernel is the wrong model and userspace
-  should push the data instead.
-* Sashiko: a modprobe of a parser that's appraised through the cache
-  deadlocks on itself.
+It's safe because of the CLONE_NEWUSER.  If I'm a task (even
+unprivileged) and I make a new user namespace, then I automatically
+have full capabilities inside the userns, and I get to be root inside
+the userns, and I even get to set the id mappings to make myself be
+any uid/gid in the namespace.  So letting my children use setuid-root
+programs inside the namespace doesn't do anything I couldn't do
+directly,
 
-Let me chime in as well:
+A task in a userns is already effectively nnp relative to the outside,
+and we already rely on this.  For example, a fully unprivileged task
+can create a userns and thus acquire CAP_SYS_ADMIN inside, and then it
+can set seccomp rules without nnp.
 
-* This is not a "policy-neutral VFS service". A global default path,
-  trusted.* labels, prefetch ordering for PCR values and verification
-  data for IMA is all IMA policy. That's IMA's business and I don't want
-  VFS to own the recursive locking problems of IMA, IPE and BPF LSM
-  programs.
-
-  This has nothing to do in the VFS and it will not get close to it with a ten
-  foot pole.
-
-* The creds change with every step. The path is walked in init's
-  fs_struct with the caller's creds, the list is opened with
-  digest_cache_cred and read from a kworker, the directory is iterated
-  as the caller, and loading a parser needs the caller's
-  CAP_SYS_MODULE.
-
-  And path lookup from kworker must be shot, set on fire, sealed in lead tomb
-  and thrown into a crevasse.
-
-* Whoever triggers the cache first decides for everyone. If a confined
-  task gets EACCES on the digest list directory that result is cached
-  until the inode goes away.
-
-* Put the digest lists on FUSE or under a fanotify permission listener
-  and the daemon hangs on the cache that the task it serves is filling.
-
-* fsnotify decides whether a cached security decision is still valid.
-  It doesn't see changes made by an NFS server, a FUSE daemon or in the
-  lower layers of overlayfs. FS_MOVE_SELF is lost while a cache is
-  created and renaming a parent directory resets nothing. A stale cache
-  simply means the file is accepted.
-
-* Every file that's checked gets a mark that stays until the inode goes
-  away. So libc and every shared library are off of fsnotify's fast
-  path.
-
-* Without labels a single exec of a binary that isn't in any list makes
-  the kernel load every list in the directory and none of that memory
-  is accounted.
-
-* trusted.digest_cache.* in uapi and a global sysfs path that isn't
-  namespaced are things we won't ever get rid of. And containers aren't
-  supported at all.
-
-* There are no users in this series. IMA, IPE and BPF only use it in a
-  repo on github.
-
-The overlayfs comparison doesn't hold either. Overlayfs opens files in
-its own layers with the mounter's creds. It doesn't pull security policy
-from /etc in the middle of a random task's exec.
-
-Load that stuff through securityfs for all I care. Keep it away from the VFS.
-I'm sorry but let's be blunt: this is an absolutely insane idea.
+--Andy
