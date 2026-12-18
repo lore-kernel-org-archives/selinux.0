@@ -1,55 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797577798;
-	b=I8QMlFwHqdQ7BY1ne3nqoKLHtFmgiuZDfhmv76yuz7tnvrHOnY59yEfcBDwPuipdkWfg
-	 ggzlKPUBCsnH65HwA/S4r3zTsP/kwfrfoXYzCHcIDlARs6Crz/ffdct/683LZsAoJVdi/
-	 TQiotC0vYIzeUrH5loaIGJ/znrndzmZX5K4iDs4hVi7KnCAOU27nR0gAF8DcX5s9N72Sk
-	 5oFEd0cqpwS14JMlcpTKCeYcteEwaDZ1xPWDvhuxo98M/uma8eWa4Fseudo3CHiWbH1B5
-	 MhXA013YDHR69TQN+aDPpif17LXOAVbJHs5bZVcrhBKtGKXyrbRCzojTjKclZj9grCw==
+	t=1797585644;
+	b=XZc6NW3deb8hWB0ISyh7cLw0QoF4N49vrbKfSSzKm3HEMKV+0FooOnHJI6BsEt7GOPqX
+	 bWRGcZkpLA5HBmMX2kae74wKQcLRclg1+zE+yFWeJBs1Pw/QH5hJ12wh8XQZIiuEWBZEk
+	 pgyQHy2U6H37VBAEWRUJR/a25wSWwUFslFpsU0hcA+yZpAetZCy083L2se5/EKTW2B8og
+	 LmFilThvdiDvHK5U+JmnJ4G7WNVgUQNOP2bDDUqSqmvLjuBTAxqBs0D2TlvAlHjSGKMN2
+	 89Hf0r4CkbyBHkX79UKY6n4v4mMI7jzn8ex1WzfCyUtch1RVam7q6tAC03Kc44eHxYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797577798;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=J++Yo1WkhShp14ZyN3vHmT3IhCTAVbubxVVxTAmR02c=;
-	b=YVUAIwhfFcKFRb1nXpRPMxIkI3LASS9FKiTofdJxRvt16KVv7ZLWkbY9j5vATc5I8sZV
-	 WIxTn0Vq/iSUWhMHBJjYj9uEXBEcNojeEPUC8bG+v+wiJ/ZZgchHbtiI/RayJvC2/YxdH
-	 u7kyZRpNmo9rRSOr5PIS8sk/hiaBNQr4M+vt7mhU8PwNs3xduNIh114LBpyMGTun0fGzR
-	 j8khw+NHAvrKw82ODglDcjJkvn9I8PBB1YMtD2K1E38bRawItQxvsvR9kl/vkIPaUzVo8
-	 Qv1cz0VSBuqjZlqqlFsA3tcNnRIyxqedTspGjVxbwP8wmb9Y7is/TUIWMD0VG+pWPhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797585644;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=gc06dDAp28k5p8ZYIYquRzeMqXIH9w9oiuzVgpCF6OM=;
+	b=JBSjmESLEiAKDZ/BnJNHWC+awp2kFXQvq2csbH6zSX/bbtGwc15XgAkQtbaCKoPJ7C+R
+	 uraiwTDJOhcKH6on0PC/tIpNY1RucV6weaYgQooPFxGl4cMURZCfjbGF4HGA1KZrN5Ss5
+	 pQ9NeVOFx9QeuxWQFKUodNmnBGnAgbvWTY6vuiqAtjSJihz/9AWrxtrrLCVMmOnUHdlK5
+	 1EsRBz6gsBPbQqMDONToBmVrVOqJcPvVwCglMDbITdweNYIIXX5JeSWzYUnoYh9Aopjxl
+	 CD6eOe26gYfQH8sGjKgVCYH+UYX3VZSz5QSFX7i5CK5SqNgX4RZN5IdzYkURvc/j0dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EvmbTCGv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oNovOyOR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B06DA606A32E
-	for <selinux@vger.kernel.org>; Fri, 18 Dec 2026 07:09:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A5E5606A32D;
+	Fri, 18 Dec 2026 09:20:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EvmbTCGv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84DCB1F000D9
-	for <selinux@vger.kernel.org>; Fri, 18 Dec 2026 07:09:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oNovOyOR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C29A1F000DC;
+	Fri, 18 Dec 2026 09:20:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797577798;
-	bh=J++Yo1WkhShp14ZyN3vHmT3IhCTAVbubxVVxTAmR02c=;
-	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=EvmbTCGvdnIym/3Lfym8krlQlX45um73MUKbvwj/SVAKzBJZPj/oYHOX4wquvxKEj
-	 r2jm+uspuJ5c4EhoKTGpP9L90kcRIAXFuQTWdaWdMtoL6hlhfcL8vsv+WCfix9N9c2
-	 iPl4B3LUkxYS5IYRbPCZxE6Fxc8wSesPjNEWPFwYR58ZLLzY8v4AroOUmMwjAX/5kw
-	 +xxcOHPqFaGqIhI8aaA7PXB8QctMoxZw489l77Ik7ssSMgTBdH3AUDZ5w6wsUVcQjT
-	 ehT7U3rPUlX81rKXXd0n71gMseOWuynBsows53fQem1PVft6Z1ItJqygAJIITvc2kl
-	 tfi/4vaUdq9AQ==
-Message-ID: <sashiko-outbox-276874@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] selinux: fix memory leak on early failures in
-  policydb_read()
-Reply-To: sashiko-reviews@lists.linux.dev
-Cc: =?utf-8?b?c2VsaW51eEB2Z2VyLmtlcm5lbC5vcmc=?= <selinux@vger.kernel.org>
-In-Reply-To: <1mW6X0tPNm96HEZ6fqir_qxHi_C1uDySQ3V03u8turnxqzoVITBt7yfZjr9F6Ry5miS2Lxfy2uXIpoJF_mn1DBLYWPSJD2MoxKBMzCtjQp4=@proton.me>
-References: <1mW6X0tPNm96HEZ6fqir_qxHi_C1uDySQ3V03u8turnxqzoVITBt7yfZjr9F6Ry5miS2Lxfy2uXIpoJF_mn1DBLYWPSJD2MoxKBMzCtjQp4=@proton.me>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797585644;
+	bh=gc06dDAp28k5p8ZYIYquRzeMqXIH9w9oiuzVgpCF6OM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oNovOyORmlFEsZXMzZU0FsLMv6Flss4a0vSbJO01fMmVyhTyIwExqXZf85Fgq+3PO
+	 azcSmD8JUtsNloQ2s2zupZNLwzhQeF2PC20Im1x7fUBS6GpDfEG87rpODQaIB+Rjgs
+	 vFXclmklfe+20A7HzEWk/ZBpjqPL/sc5pvQKTbKK1LytfpGci1rdEYgWDDOaisk6NC
+	 hoikpYRhl0aUBTfNebT5EN3znT4FTgK4munAOovv69lQzKkJxihRt/RF15dafeqKpa
+	 gf3jmztpQQOSByRdHVJwcZL9UKjSramB8mFE7M24wk+Nza6GzG06GN+U9MdmQ20Lh3
+	 mZyfJxXOjGXkw==
+Date: Fri, 18 Dec 2026 10:20:35 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Andy Lutomirski <luto@amacapital.net>
+Cc: Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org, 
+	apparmor@lists.ubuntu.com, "Hallgrimur H. Gunnarsson" <halg@google.com>, 
+	Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>, 
+	James Morris <jmorris@namei.org>, David Howells <dhowells@redhat.com>, 
+	Jarkko Sakkinen <jarkko@kernel.org>, Kees Cook <kees@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	=?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, Jonathan Calmels <jcalmels@3xx0.net>, 
+	Jann Horn <jannh@google.com>, =?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, 
+	Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>, 
+	Linux FS Devel <linux-fsdevel@vger.kernel.org>, LSM List <linux-security-module@vger.kernel.org>, 
+	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev, keyrings@vger.kernel.org, 
+	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, linux-kselftest@vger.kernel.org, 
+	LKML <linux-kernel@vger.kernel.org>
+Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
+ bounding set for user namespaces)
+Message-ID: <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
+References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
+ <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -59,33 +70,33 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 07:09:58 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net>
 
-> From: Vaibhav Agarwal <contectforbusiness@proton.me>
->=20
-> Three error paths in the symbol-table loop of policydb_read()
-> jump to "out" instead of "bad" on failure: the size_check()
-> on nel, symtab_init() and roles_init(). Every other failure
-> in the function goes to "bad", including the analogous
-> role-transition size_check() just below and every read_f[]()
-> failure inside the loop body.
->=20
-> Jumping to "out" returns without calling policydb_destroy(),
-> so everything allocated so far -- the symbol tables (htables,
-> entries, keys and datums, including nested structures) built
-> in earlier iterations, the current table when roles_init()
-> fails, and any pre-loop ebitmaps -- is leaked. The caller,
-> security_load_policy(), frees only the sidtab and the
-> [ ... ]
-> Harness: https://github.com/thisisforlearn/kproof
->=20
-> Fixes: 9f515660c829 ("selinux: check length fields in policies")
-> Fixes: e0ac568de1fa ("selinux: reduce the use of hard-coded hash sizes")
-> Signed-off-by: Vaibhav Agarwal <contectforbusiness@proton.me>
+On Thu, Dec 10, 2026 at 07:14:46AM -0800, Andy Lutomirski wrote:
+> 
+> 
+> > On Dec 10, 2026, at 6:27 AM, Christian Brauner <brauner@kernel.org> wrote:
+> > 
+> > ﻿On Tue, Dec 01, 2026 at 02:38:33PM -0800, Andy Lutomirski wrote:
+> >> I'm thinking that this isn't a problem (except with LSMs, and I have
+> >> that covered).  So I actually suggest relaxing the rule so that
+> >> CLONE_PIDFD_AUTOKILL | CLONE_NEWUSER | CLONE_CLEAR_NNP is also
+> >> allowed, mostly for consistency.  (I'm less comfortable with it
+> >> without the CLONE_CLEAR_NNP part because that would bypass LSMs, at
+> >> least the way I've structured it.)
+> >> 
+> >> What do you think?
+> > 
+> > Yeah, that sounds totally fine. The caller owns the new user namespace.
+> > Which means they have CAP_KILL over everything. So they can already
+> > kill(2) whatever autokill would kill.
+> 
+> I feel silly :)  I came up with a far more elaborate argument that the
+> caller could still kill the target, but yours is much more
+> straightforward.  I’ll update the comments and such and send it out.
 
-Sashiko has reviewed this patch and found no issues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/1mW6X0tPNm96HEZ6fqi=
-r_qxHi_C1uDySQ3V03u8turnxqzoVITBt7yfZjr9F6Ry5miS2Lxfy2uXIpoJF_mn1DBLYWPSJD2=
-MoxKBMzCtjQp4=3D@proton.me?part=3D1
+An LLM might be the only thing left able to understand all the reasons
+for why X holds privilege over Y. ;)
