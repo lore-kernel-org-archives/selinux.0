@@ -1,94 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797644818;
-	b=jC04HxBx1kE/cf8GNLqhbAPPxoLkqi1lkiiTRstpbznAixos5seTZDxxmvFh/k61oWvS
-	 RUk8vdtLzWJ8F2fUHKWIEkWpm0/ThbRV2IiDodzQrjZXaqiCO7H1yyPm6uKF1z9Jxu9tP
-	 uPZZreMZYVthjtdG4mVc/vYO+CoiuY0TPk1G7FT+wcpdtNgurpozPt/9/QNcxqE0QFkke
-	 SFobStUJThhfhq+2eEFpyug7we9NEwwp6yESVMRJBsF8k1Ps6M+FApRBzbFqXYxG3LQJL
-	 RGhvMpjX0uAp3DF9tPZr+wrr4oRXEZiyI0DtuDmOhFLm8CrdfL5cGTWny0R4ub3eFYw==
+	t=1797645512;
+	b=ApauBfOz4nK6bjLk7U/UhKep8LPUwpX8FX6X77upZ8jKUA67TF0AUzqdKvWra2xQyg7y
+	 lqEwYX30MVlCJngij4E9b5kvLXZR0f1QL31pKHepLcfrD29wHUxoX/rru6KfD1Oz8lvrv
+	 u1IpvbhpUnAkCT+3N/GTSgYLMw3PSindMxNRsEby+P6/VSnU6gYgWTxRHJD03C0kToEMa
+	 /OUYa1SVpj6fmsGuUVVBFmQ0rB1Scs3po0spoIuLr/bxq5cZ5+NCwaH4mOeb6lH3TmtqN
+	 /DnU+TLyYCEnzyByFxwHn5slYiE9MOn16i+Tf65cRcqeFChViTUjnaqExEMN0KhPH8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797644818;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797645512;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:CC:
-	 Subject:User-Agent:In-Reply-To:References:Message-ID:MIME-Version:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Subject:
+	 User-Agent:In-Reply-To:References:Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=/8rt2E3WzOTD0/Ls0vDNhfqJNiojKvOs6S8h3gOYxqM=;
-	b=FQvWEFMZKmf/3GUSS5HbJrNJsA9j/jr/mxdPf3mcdN6aqFElvy4mvE5erLG4yfAOxSx7
-	 DdLMLvZmOUFDzWlKJu/8yPIi1JUUqayfZj1rUOdzcKxJ2UOdjdRSCIE1tcqwxaOQG5Gsp
-	 DCnP+GAa+HZGX6bcPoXz4nbZAykNZQ6iwCc2bwUY0L3J4mfk7WpvnJsaaXIrWLgmSFnNA
-	 BTEIuybF7MlfSctYK80NpRwqBPXPj1SjCGd0ayRIEu3yKRrfzYkZoj13DAgiNDdfDtfQH
-	 OUZGKf8TPw4yzbfsQspfF4VpGij1tbztdBs9MX5zhd6Vga1E58NZP3Qfmvl4UH8fPLw==
+	bh=pPwVfA+BumtDodzupRf1upAA9fOUkcTLd9pNtNE/gq0=;
+	b=JYgXelkwmcIQkDwazMBhNnF5iQMeAjgNsft9gXi0C7UhS4+Lp86URRNclH8f38qfDGcy
+	 gMbERLrkc7lmPUQ03iw9dmPDEDyJLJ6nMV3kQLZP2D9KOnt+8Yi74kO/bbUa4nfneUP+y
+	 AOXbDFVPUPk0Q8mUJHTucGJUHJcvoI9t13bzXwgQb9crjLpYEWeZA+kdv6h6lZS0qO1U1
+	 zTmYMo7zfJ0vAxB6fAUpkn7p0YvVdFujIzFY390VLXlY4xF8UMFqtAqWHmOvN1o9gqpt3
+	 w3bYo6sf8wEfqyFWA79fZz3oMd0/9PFsYrrslQBdazmVDTyYBZJUxMiAlqvWQrKe0kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IVz3JjEt;
-	arc=none smtp.remote-ip=209.85.160.169
-Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NmoAaChl;
+	arc=none smtp.remote-ip=209.85.219.41
+Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7CEE606A32D
-	for <selinux@vger.kernel.org>; Sat, 19 Dec 2026 01:46:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7CEE606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11A2D606A32D
+	for <selinux@vger.kernel.org>; Sat, 19 Dec 2026 01:58:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11A2D606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IVz3JjEt
-Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-55fc7e8596fso30417051cf.0
-        for <selinux@vger.kernel.org>; Fri, 18 Dec 2026 17:46:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NmoAaChl
+Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-92110499585so22567816d6.0
+        for <selinux@vger.kernel.org>; Fri, 18 Dec 2026 17:58:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797644817; x=1798249617; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797645511; x=1798250311; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:message-id
-         :references:in-reply-to:user-agent:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=/8rt2E3WzOTD0/Ls0vDNhfqJNiojKvOs6S8h3gOYxqM=;
-        b=IVz3JjEtUSuedpcTrPOW717uan7cI5zprJCggneJ15yI0bvidPlYezON4JlJ3HgsKf
-         RBqJN6CaZCkKBr6oKyvvlnwaALHo+0sJfEMj+EbmFxMk2lUO3KZlP5W45vrV18piFoOP
-         kOWwbC9xalXgvclY0Vf+s5KHfjLPN3Bw+aHite7BOfHs8CFlzcN6Rvd3QVCffodUeEaY
-         lLH0J/buBW853Xv3X+t/zXIGLXjG1PVgUg5YPOmhhF/x77MhbdPd90UEaVdksPeUxgUH
-         N9kiisHCXfkaH9xExgx+RfuTECVOnwvs8r9rKkPTUXYc31JdUe8mD6/NEXZ4JuJ68wqq
-         99Bg==
+         :references:in-reply-to:user-agent:subject:to:from:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=pPwVfA+BumtDodzupRf1upAA9fOUkcTLd9pNtNE/gq0=;
+        b=NmoAaChlocRDklj+npLmbOppCLMVXCg+eJi3OQPMBa95qUM4dk30/Kivjbic3weAuv
+         9GcDozMKB+9J+OirvGoHcXwPzK+oLMjCiDxUHQr3JGuX5p8uhY/z8jgxKSaYd3sJ+Hqc
+         K/7DLwwEWdmYQU8MkVv4DfLm7G2T3MNLEXQu3WrWY8TQV2BistkUyjq3j9DZfQcL1C0k
+         P8xyzAzu4C598EoOx7wD4REQlg2E3jnXEBL7DiviBmseQlW9aH23NZ4JuFk+3m7iuJdZ
+         TSJr2O8LYCGNi6BFDGhT3QzFAhQOvoo3zj0244VOaMke9n60EaTrglYEwb/W3iNmwuAl
+         dY6w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797644817; x=1798249617;
+        d=1e100.net; s=20260707; t=1797645511; x=1798250311;
         h=content-transfer-encoding:content-type:mime-version:message-id
-         :references:in-reply-to:user-agent:subject:cc:to:from:date:x-gm-gg
+         :references:in-reply-to:user-agent:subject:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/8rt2E3WzOTD0/Ls0vDNhfqJNiojKvOs6S8h3gOYxqM=;
-        b=GLpRPaZwzmVJvce2yB5WTs5l6LQFpaRnmTwgKt+hwLGk9vdgAsunleyaHUvmIy+NA/
-         3wKzSjyHGfkS9w4rluq6HwOUcoPt/OxyXBsspWNUg/2WzflfXCSKp8PuUlOH/fRrBQ4s
-         PKbgGTg+RpXkfDhstbNgEhWr8LzuSbeF9lS++PIi2CkpF1J4cAPQJNlU/9dFDuSKsuwE
-         pVOZf5j09hq5wmWBx3MM82ihjFfjMRHgnmDnPk4nPdCq8WYvhvjsqQUj/LqtDMCRedOQ
-         PB0KCTbHVdwNertlsolQuTrSm+8GSNGuyBlPzo5wu/qY03I6BMIspWL47xNVGZE7J9yd
-         yBbg==
-X-Gm-Message-State: AB4q+uGFvA0ikSsQdNi6szTP3VbF/VOooQHGjKJF5rrSuSn8CgWFguob
-	5ZlTvEBdywtgIc5RYZoIYBFEvuYK/8p3p8sbUZB+yEqKd1dpcFtq2US09YEy4Q==
-X-Gm-Gg: AZFdTZfNYozHGMNn5WYFiFlRiisWjtuZEAq0tJdqY1PcBLyFenBCiHtOpjhCj8PpXgg
-	sg0WSIrYpyG5VH0BAXF+iwN1GI/ugQCS84ExskXpZ25VzDJHQnEhfciZIrOfxKnN9Z4Nq0Rs1PO
-	JaqJAbCE8HMfCF3cSoF/S0vFXhAWp5MJ22zW+ndzLVTwFSBzx9Rv85sgynsKec7ba3otz2Xajqo
-	jfyvkanG1bz66ZE53hQ/jmiVP4Jjt0VvB9VXcFrSxrAQ2LxH0sTHVhishDEIEyqSaN+jSL7/46Q
-	qKBhr/OHNHccnkrIqsXvj6YrxWJGnmTdGWemqzjPpX2DuFwDvPxXTaogsCY39vEURoCa+b53Oj3
-	Dr35aMfI0G6QLmat6vsaEWOTtFcNrcYSvJHiJtl374ba8RZVqQZlEb30mzndohq/tWIWWFLyr4P
-	Y5NQc8M/vOatmda8yb28AO1cZ+7YUNvUdB4k8FeiJARbcRGsEw0TjrGOTPxb5Q3HodJe6ThTQP8
-	g5K0vxXU1OBCPNxoeQvjwS7G9vR5E3CbSAu45MMQ3UV9JRj/BUcsITR1gLy7SXXRV1mUoel0VVE
-	0Rio0Ev6Ue9qMqzebcx1pUYeT0ucp8M3Xdg+EU485EerDNIxbSSZ5xu0BhmrRH1T1aki4YO2IBf
-	at/HYgeiGlJoBILQJqmTBF+DZ1LiHTTq3EcI6blP7cn6ugl+0NsvjMPbpDRrzWfLTczAw0Y95vJ
-	dLcdeAh3iXKjxWdRSKgj9kVfU1yyfufZsjy+LjITTrJd/LN6CD80goA6+l5r+kTJkZhbsHUA==
-X-Received: by 2002:ac8:6f1b:0:b0:560:6691:d964 with SMTP id d75a77b69052e-5606c4aed3dmr839961cf.59.1797644816699;
-        Fri, 18 Dec 2026 17:46:56 -0800 (PST)
+        bh=pPwVfA+BumtDodzupRf1upAA9fOUkcTLd9pNtNE/gq0=;
+        b=yVAbCX7YX5yFz4iJVy2o6NmgseDKxyLzEA4EhwzK0uqkPQ6SgY05SD52jk8R3XbtFz
+         vt0nOpQQdCT3pY5HCrkQZXc1iGSvuYxgunv4UZOSQxCKzGgPd01XpxH93E7AkSLgZqP4
+         Qy5BB4hBnt4RP8e81B/zaIMVhGxLrKqjywOOOxSQLhx3EiBD1J2rCW56PbVeJPBViDlC
+         wGn7Geh2GuxIFFFvLy4I0MUU4VrevEDEjqRcBrPpcM+nk/cSUQXx/r8cLIUJiuKsZiaG
+         miqNfwIfFQ/tekVrmqIsU0Z3nX5FsoHitiSgC8mn1G6YuLT8AA7aSLx8amxZthLoVbBl
+         cDDA==
+X-Gm-Message-State: AB4q+uHO6YtUzoZg3mdKZDRN5hxAg91s/HtHtwaTqzGuTyvTNaD1GWyA
+	ykmMXetM74j9Mi6Wbt68tRTQayJa0b4Ygl8MZtEJu42hZmVQdOfsdhewb1iZUQ==
+X-Gm-Gg: AZFdTZcaM5tpn3zkY2AloVqXiIruvf51+RrMry5VZ6vrICqsLPjI2WzRfYtoarnU348
+	6VfZS20rhvVJgnCR1O/aomYP/nzNNMHzYoXUeW+aOaLflgcmsnUc9V/95IeVnANRIt19K9G8v8m
+	J8P7DO8GE8z7mjp58ckQbEJU4mlEwN21hcfDrznBlYlFY7YIpbJNXDrl6foZfJzMkskDXZOS9Cy
+	RyrPmnrF5kyYDWW/5/tEsDSzFOJFfskCgWrScZXv2MBDFQB4wPM0KJsOiFlLsb3w9i6hXfxk4JF
+	KjKOJbDS3aIvcJRFxLJwI4xug+2NaZ2MY75KEice374rzo9n6YGEX83r9l28aA1ua0pYCtVye/+
+	ghkJv/D4/N7As2T64MpR4xV4S3vfYkSeBitWhuPMUPCSiyTYAhXV/BBsfkTuqM1CwxlQakxEyg5
+	ww9DzdWyHtEkuZW2GyoGL84Sg3fqMcr8dW/pvJSCqyLW4KRX7/hE3wZ18iGSA4PdHXbXcJxNZhW
+	sgt9bTq25ZwtumDbf6F2A1v3j2bcFO+Ds356hW7js0RROZqqCrcYPyjlu7DJSLMBYuK6K3bE5Ig
+	BA0sc9wktjB+JrTEayCMHObS8FXgOzCrmMD3CKvr1zXY9JfIniCZ/zpyQYvHtD1D+Lie7p2N1fG
+	R/kIyvYo1f6mfHYf23MGZpsk5qphYW9zUXRYgue9GOoFDjTxAw94FcPyWmAXmPY2z+Wbzl4HrSa
+	7ZVkIDgZ9+OjWok0RBuHpJH82Vptk/lzy32RjpkmsNfi/8XlAHsu+ScpyynaDWoVYjacj5ow==
+X-Received: by 2002:a05:6214:5b0d:b0:921:317c:89b5 with SMTP id 6a1803df08f44-9246ee15946mr7122776d6.44.1797645510906;
+        Fri, 18 Dec 2026 17:58:30 -0800 (PST)
 Received: from ehlo.thunderbird.net (pool-96-244-147-163.bltmmd.fios.verizon.net. [96.244.147.163])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a669940sm3164871cf.16.2026.12.18.17.46.55
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef15fadsm2390286d6.12.2026.12.18.17.58.30
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 17:46:56 -0800 (PST)
-Date: Fri, 18 Dec 2026 20:46:55 -0500
+        Fri, 18 Dec 2026 17:58:30 -0800 (PST)
+Date: Fri, 18 Dec 2026 20:58:29 -0500
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
-To: selinux@vger.kernel.org, bsloane_git@owlcyberdefense.com
-CC: Brandon Sloane <bsloane@owlcyberdefense.com>
-Subject: Re: [PATCH v4 userspace 5/5] mcstrans: Support relative includes.
+To: selinux@vger.kernel.org,
+ =?ISO-8859-1?Q?David_H=E4rdeman?= <david@hardeman.nu>
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_1/2=5D_libselinux=3A_show_progres?=
+ =?US-ASCII?Q?s_percentage_when_relabeling_a_mount_root?=
 User-Agent: Thunderbird for Android
-In-Reply-To: <20261218171945.1611-5-bsloane_git@owlcyberdefense.com>
-References: <20261218171945.1611-1-bsloane_git@owlcyberdefense.com> <20261218171945.1611-5-bsloane_git@owlcyberdefense.com>
-Message-ID: <77D54D28-4E6D-4630-ABB7-DA5CA4949A97@gmail.com>
+In-Reply-To: <20261218180213.37061-2-david@hardeman.nu>
+References: <20261218180213.37061-1-david@hardeman.nu> <20261218180213.37061-2-david@hardeman.nu>
+Message-ID: <0161DBEC-F1AD-435F-9A26-812776C5E9B0@gmail.com>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -98,136 +99,134 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed;
- boundary=----64P1Z18T0URO2WD5ZK8GG10YYKR3AW
-Content-Transfer-Encoding: 7bit
-
-------64P1Z18T0URO2WD5ZK8GG10YYKR3AW
 Content-Type: text/plain;
  charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 18, 2026 at 12:20 PM <bsloane_git@owlcyberdefense=2Ecom> wrote:
+On Fri, Dec 18, 2026 at 1:02 PM David H=C3=A4rdeman <david@hardeman=2Enu> w=
+rote:
 >
-> From: Brandon Sloane <bsloane@owlcyberdefense=2Ecom>
+> selinux_restorecon() only shows a percentage with
+> SELINUX_RESTORECON_PROGRESS for a mass relabel of "/"; otherwise it
+> prints the number of files processed=2E fixfiles -M relabels each file
+> system through a bind mount, so it never gets a percentage=2E
 >
-> When parsing an setrans config file, we now attempt to resolve relative
-> includes relative to the location of the current configuration file=2E
+> When the walk starts at the root of a mounted file system, estimate the
+> total from that file system's inode count, as file_system_count()
+> already does for the mass relabel=2E Mass relabel handling, including th=
+e
+> audit event, is unchanged=2E
 
-Please also say here that this changes how an existing relative Include
-is read=2E Until now it was resolved against the working directory of the
-process, which is / for a daemonized mcstransd, so something like
-"Include=3Detc/selinux/mls/setrans=2Ed/foo=2Econf" loads today and fails w=
-ith
-this patch=2E I do not expect anyone to rely on that, but the description
-should mention it=2E
+This changes the -p output of every recursive setfiles/restorecon run
+that starts at a mount point, not only fixfiles -M, and in some of those
+the percentage is misleading where the count was not=2E Details below=2E I
+tried this with setfiles -n -p and with a small program calling
+selinux_restorecon() directly, on tmpfs and bind mounts in a user
+namespace=2E
 
-<snip>
-> +read and process the contents of the specified configuration file=2E Re=
-lative paths are resolved relative to the directory of the file containing =
-the include statement=2E However, if the top level   configuration file was=
- read from a fallback location (e=2Eg=2E /usr/lib/selinux/{SELINUXTYPE}/set=
-rans=2Econf), its relative includes are still resolved relative to the prim=
-ary location (e=2Eg=2E /etc/selinux/{SELINUXTYPE}), so a file installed in =
-a fallback location should use absolute paths=2E
+> @@ -767,10 +768,10 @@ static int restorecon_sb(int fd, const char *pathn=
+ame, const struct stat *sb,
+>
+>                 if (fc_count_local % STAR_COUNT =3D=3D 0) {
+>                         __pthread_mutex_lock(&progress_mutex);
+> -                       if (flags->mass_relabel && efile_count > 0) {
+> -                               float pc =3D (fc_count_local < efile_cou=
+nt) ?
+> +                       if (progress_total > 0) {
+> +                               float pc =3D (fc_count_local < progress_=
+total) ?
+>                                                    (100=2E0 * fc_count_l=
+ocal /
+> -                                                   efile_count) :
+> +                                                   progress_total) :
+>                                                    100;
+>                                 fprintf(stdout, "\r%-=2E1f%%", (double)p=
+c);
+
+The line that completes this output is still only printed for a mass
+relabel, at the end of selinux_restorecon_common():
+
+        if (state=2Eflags=2Eprogress && state=2Eflags=2Emass_relabel)
+                fprintf(stdout, "\r%s 100=2E0%%\n", pathname);
+
+so in the new case the last thing shown is whatever the final 1024-file
+update happened to be=2E A tmpfs with 20001 inodes ends at "97=2E3%"=2E Wi=
+th
+more than one pathname it also leaves stale characters behind when a
+percentage is followed by a count: for "setfiles -p file_contexts A B"
+with A a mount root and B not, the output is "97=2E3%\r1k\r2k", which a
+terminal displays as "1k=2E3%", "2k=2E3%"=2E Please print the final line
+whenever a percentage was shown=2E
+
+> +       /*
+> +        * Show a percentage for a mass relabel, and also when the walk =
+starts
+> +        * at the root of a mounted file system (e=2Eg=2E fixfiles -M, w=
+hich
+> +        * relabels each file system through a bind mount), estimated fr=
+om
+> +        * that file system's inode count=2E
+> +        */
+> +       progress_total =3D 0;
+> +       if (state=2Eflags=2Eprogress) {
+> +               struct stat parent_sb;
 > +
+> +               if (state=2Eflags=2Emass_relabel)
+> +                       progress_total =3D efile_count;
+> +               else if (fstatat(top_fd, "=2E=2E", &parent_sb, 0) =3D=3D=
+ 0 &&
+> +                        (parent_sb=2Est_dev !=3D sb=2Est_dev ||
+> +                         parent_sb=2Est_ino =3D=3D sb=2Est_ino))
+> +                       progress_total =3D file_system_count(pathname);
+> +       }
 
-Nits: there are three spaces in "top level   configuration", and the
-added empty line is not needed (there is already one before =2ETP)=2E
+Two cases where the walk and the estimate do not cover the same files:
 
-<snip>
-> +		int rc =3D glob(glob_pattern, GLOB_ERR, &glob_errfunc, &g);
-> +		free(glob_pattern);
->  		if (rc !=3D 0) {
->  			if (rc =3D=3D GLOB_NOMATCH) {
->  				syslog(LOG_ERR,
+1=2E Without SELINUX_RESTORECON_XDEV the walk descends into file systems
+mounted below pathname, but the total only counts the top one=2E With a
+submount holding twice as many files as its parent, 39 of 58 updates
+read "100=2E0%"=2E That is "restorecon -R -p /home" without -x and somethi=
+ng
+mounted underneath; today it shows a count that keeps moving=2E setfiles
+always sets XDEV, so fixfiles -M is not affected=2E I think the estimate
+should only be used when state=2Eflags=2Eset_xdev is set=2E
 
-The two messages below this still print the Include as written (tok)
-rather than the pattern that was searched=2E Now that the two differ, the
-pattern is the more useful one to log=2E This matters most in the fallback
-case from your description=2E With setrans=2Econf only in
-/usr/lib/selinux/mls and "Include=3Dsetrans=2Ed/*=2Econf" in it, I get:
+2=2E The root of a mount is not necessarily the root of the file system=2E
+For a bind mount of a subdirectory, the total is still the inode count
+of the entire file system: a bind mount of a directory with ~55k entries
+from an ext4 with ~215k used inodes finished at "25=2E3%"=2E I have not
+tried it, but I would expect the same from fixfiles -M on systems where
+several mount points are subtrees of one file system (e=2Eg=2E ostree-base=
+d
+ones)=2E I don't have a cheap test to suggest for this; mountinfo has the
+root of each mount, but that is a lot of machinery for a progress
+indicator=2E At a minimum the limitation should be stated in the commit
+message and the man pages=2E
 
-  Glob error on path '/etc/selinux/mls/setrans=2Ed': No such file or direc=
-tory
-  /etc/selinux/mls/setrans=2Econf:3 Error searching for setrans=2Ed/*=2Eco=
-nf
+Smaller points on the same hunk:
 
-and when the directory exists but nothing matches, only:
+- file_system_count(pathname) resolves the path a second time=2E The
+fstatfs(top_fd, &state=2Esfsb) immediately below already has f_files and
+f_ffree for the directory that was opened; if you move this block after
+it you can use those and drop the extra statvfs()=2E
 
-  /etc/selinux/mls/setrans=2Econf:3 Could not find included file setrans=
-=2Ed/*=2Econf
+- The "=2E=2E" comparison does not see a bind mount onto the same file
+system, so fixfiles -M still shows a count for /run itself (bound under
+/run/fixfiles=2EXXXXXXXXXX)=2E statx() with STATX_ATTR_MOUNT_ROOT would
+answer the question directly, if you think that case matters=2E
 
-Something like this on top (tested):
+- It might be worth saying in the commit message that file systems
+reporting no inode counts keep the count output=2E That includes btrfs,
+so this does nothing for a default Fedora install=2E
 
- 		int rc =3D glob(glob_pattern, GLOB_ERR, &glob_errfunc, &g);
--		free(glob_pattern);
- 		if (rc !=3D 0) {
- 			if (rc =3D=3D GLOB_NOMATCH) {
- 				syslog(LOG_ERR,
- 				       "%s:%d Could not find included file %s",
--				       state->filename, state->lineno, tok);
-+				       state->filename, state->lineno,
-+				       glob_pattern);
- 			} else if (rc =3D=3D GLOB_NOSPACE) {
- 				syslog(LOG_ERR,
- 				       "process_trans: allocation error");
- 			} else {
- 				syslog(LOG_ERR, "%s:%d Error searching for %s",
--				       state->filename, state->lineno, tok);
-+				       state->filename, state->lineno,
-+				       glob_pattern);
- 			}
-+			free(glob_pattern);
- 			globfree(&g);
- 			return -1;
- 		}
-+		free(glob_pattern);
+Finally, the documentation needs to follow the code=2E All of these say
+that a percentage is only shown when relabeling the entire OS:
 
-<snip>
-> -Include=3D/etc/selinux/mls/setrans=2Ed/rel=2Econf
-> -Include=3D/etc/selinux/mls/setrans=2Ed/eyes-only=2Econf
-> -Include=3D/etc/selinux/mls/setrans=2Ed/constraints=2Econf
-> +Include=3D=2E/setrans=2Ed/rel=2Econf
-> +Include=3D=2E/setrans=2Ed/eyes-only=2Econf
-> +Include=3D=2E/setrans=2Ed/constraints=2Econf
+- libselinux/man/man3/selinux_restorecon=2E3, under
+  SELINUX_RESTORECON_PROGRESS and SELINUX_RESTORECON_MASS_RELABEL
+- policycoreutils/setfiles/setfiles=2E8 and restorecon=2E8, under -p
+- the comment describing file_system_count() in selinux_restorecon=2Ec
+  ("The count is only used if SELINUX_RESTORECON_PROGRESS is set and a
+  mass relabel is requested=2E")
 
-With this the nato example loads in place from share/examples/nato,
-which is nice=2E The include, pipes and urcsts-via-include examples still
-hard-code /etc/selinux/mls/setrans=2Ed; converting them too could be a
-follow-up=2E
-
-Otherwise this looks good to me=2E Nested relative includes resolve
-against the including file, and a configuration below a directory whose
-name contains glob characters loads its own includes=2E
-
-------64P1Z18T0URO2WD5ZK8GG10YYKR3AW
-Content-Type: text/plain;
- name=suggested-5of5-fixup.diff
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment;
- filename=suggested-5of5-fixup.diff;
- size=1087
-
-ZGlmZiAtLWdpdCBhL21jc3RyYW5zL3NyYy9tY3N0cmFucy5jIGIvbWNzdHJhbnMvc3JjL21jc3Ry
-YW5zLmMKaW5kZXggNjAzMTBjYjkuLjU3MTZiMTU5IDEwMDY0NAotLS0gYS9tY3N0cmFucy9zcmMv
-bWNzdHJhbnMuYworKysgYi9tY3N0cmFucy9zcmMvbWNzdHJhbnMuYwpAQCAtOTAyLDIyICs5MDIs
-MjUgQEAgc3RhdGljIGludCBwcm9jZXNzX3RyYW5zKGNoYXIgKmJ1ZmZlciwgcHJvY2Vzc190cmFu
-c19zdGF0ZSAqc3RhdGUpCiAJCQlyZXR1cm4gLTE7CiAJCX0KIAkJaW50IHJjID0gZ2xvYihnbG9i
-X3BhdHRlcm4sIEdMT0JfRVJSLCAmZ2xvYl9lcnJmdW5jLCAmZyk7Ci0JCWZyZWUoZ2xvYl9wYXR0
-ZXJuKTsKIAkJaWYgKHJjICE9IDApIHsKIAkJCWlmIChyYyA9PSBHTE9CX05PTUFUQ0gpIHsKIAkJ
-CQlzeXNsb2coTE9HX0VSUiwKIAkJCQkgICAgICAgIiVzOiVkIENvdWxkIG5vdCBmaW5kIGluY2x1
-ZGVkIGZpbGUgJXMiLAotCQkJCSAgICAgICBzdGF0ZS0+ZmlsZW5hbWUsIHN0YXRlLT5saW5lbm8s
-IHRvayk7CisJCQkJICAgICAgIHN0YXRlLT5maWxlbmFtZSwgc3RhdGUtPmxpbmVubywKKwkJCQkg
-ICAgICAgZ2xvYl9wYXR0ZXJuKTsKIAkJCX0gZWxzZSBpZiAocmMgPT0gR0xPQl9OT1NQQUNFKSB7
-CiAJCQkJc3lzbG9nKExPR19FUlIsCiAJCQkJICAgICAgICJwcm9jZXNzX3RyYW5zOiBhbGxvY2F0
-aW9uIGVycm9yIik7CiAJCQl9IGVsc2UgewogCQkJCXN5c2xvZyhMT0dfRVJSLCAiJXM6JWQgRXJy
-b3Igc2VhcmNoaW5nIGZvciAlcyIsCi0JCQkJICAgICAgIHN0YXRlLT5maWxlbmFtZSwgc3RhdGUt
-PmxpbmVubywgdG9rKTsKKwkJCQkgICAgICAgc3RhdGUtPmZpbGVuYW1lLCBzdGF0ZS0+bGluZW5v
-LAorCQkJCSAgICAgICBnbG9iX3BhdHRlcm4pOwogCQkJfQorCQkJZnJlZShnbG9iX3BhdHRlcm4p
-OwogCQkJZ2xvYmZyZWUoJmcpOwogCQkJcmV0dXJuIC0xOwogCQl9CisJCWZyZWUoZ2xvYl9wYXR0
-ZXJuKTsKIAkJZm9yIChuID0gMDsgbiA8IGcuZ2xfcGF0aGM7IG4rKykgewogCQkJaWYgKHJlYWRf
-dHJhbnNsYXRpb25zKGcuZ2xfcGF0aHZbbl0sIHN0YXRlKSA8IDApIHsKIAkJCQlnbG9iZnJlZSgm
-Zyk7Cg==
-
-------64P1Z18T0URO2WD5ZK8GG10YYKR3AW--
+2/2 looks fine to me and does not depend on this patch=2E
