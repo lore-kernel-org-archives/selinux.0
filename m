@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=94.130.186.121
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797688298;
-	b=cLgyAqvk1hnOlJp0ppySu8CnqgSLEqqQ3lYUg1aTOgmmXHhKUIUPSq4+XmoXltCTX8xs
-	 VkaQ1nvBRbyhWTwsMlhdc7qfp66HJYzPTnVJ60K4zP5ydeNBoDiHxVty/Vsc88zGV094s
-	 gv6wWhDKMrelsQsgBkG178EqkjBgq6ncGQ3vM0tKXaDzvwux2UwAoU9nEpoMyCvkNBD/7
-	 0saQDgJksoc90OYPfGKA1xdVDcvbT81VnhrTLz6hWxtxBH/pe5I7ZXmpt7zgeX1DmG1Rx
-	 SrSyi6r2fhHK2j/doZkMMF/UJN1Is449jygre3x4+pNhnsczctVq9O2oGflsadpaE4Q==
+	b=i3ieWeALkg4rVOLZq69fAWMkA3F8ma5LfWmhO6xZGK32jgOdKLsVpwWEehrKZS7GOFNQ
+	 +1AjD8swalqCakT8FxfHwtAmSuvezUYNpKR33nz/H/tu70vd7INIG2W3A+m9SYzWib944
+	 Hpn4ZmJHlY5F7cstdMC83CGB+yir6kjK/wD14v1YgRGZJ7aPjNtno/nPnMw7dIb1yB6Cn
+	 hhUcwhfyBQ9+Tr/eD8Jy1gjY6zgZr2Lyfib36stA1T2kIu22YFdS8sYC1eQRk2MWWyB5z
+	 8Uil78xLV3lG7HtNWC1DuX5quiLPnajhM+VqyfdoJJDSOZcqbtQlIO49+yN+Dqq0TGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797688298;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=vFA8h3EEW+HLJhsH4z+4plqz1YUOqcENkg4KB7GZokM=;
-	b=BWl4KrXt6+UngJ3NfVSKAk6gMdncKUQe2hpBoFNhII4BJ3jTds5tR2evJylelbEqxGo9
-	 MESACb8wDlNRwD7QZfsrEo+oArx+KQFd9MQBKSD3/dogdVZL0YbMevhvgEGk8m5jRQXh4
-	 lre5aHyuFW9W9hd9FVHT5agajfpvSiLBdbMQ3sfltDSw7ezG9CcHRciPkdrPfsD+Ir+Ko
-	 Ok8fDZ61VT9xzy5PdoT2iF35UNxk8y5bPLnRpTCEkd6+y0wkNAI+sQrdYOTHnjGdrcKsa
-	 CXckcbqcki+xuvB8NV8XpoHt5l9kUhikRUh6sdvz7FmDqxNVPpKkq16r7k0kudz28Zg==
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=uki2CQ7/M7gHPGD6a+3ZCBERzFgZbRZkqCgUvwIH/JM=;
+	b=S61u7vYpfzgAHmew2C3q+2IamsQ42ZV9wPJOUm8g24zNj0t9kQidJDDCEUQ9Sa7jfbAq
+	 h0ruLcJkQYzvl4y2du7sBmu9HA0r3lut6OJva9q2eTwq4YBhqAD5O4oxM5Z4nQNHlTr5m
+	 pI1GKTS9tAQRwh1zn4rFfxB/Wl4F+cVSJKrleZhcgjmmbdHLVZrv+ih1EKIjCOx83mCdb
+	 ZIAWJDvdKgFsuJAjechuTMoi3KfYuBShoU13HAxzUQ2QYSk9kGcWm7hP0V5BWzzJ5fnVW
+	 rmbj128xyWweTbgoTEWi7I2mGmoGHMceYFR7vkdKsI9hSwiIYTezLqTwA6YGXBWAdRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=hardeman.nu;
 	spf=pass smtp.mailfrom=hardeman.nu;
@@ -25,9 +25,9 @@ Received: from thor.hardeman.nu (thor.hardeman.nu [94.130.186.121])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43278606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43283606A332
 	for <selinux@vger.kernel.org>; Sat, 19 Dec 2026 13:51:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43278606A32F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43283606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hardeman.nu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hardeman.nu
 Received: from thor.hardeman.nu (thor.hardeman.nu [IPv6:fd27:2a41:8fcb:2::f])
@@ -36,43 +36,39 @@ Received: from thor.hardeman.nu (thor.hardeman.nu [IPv6:fd27:2a41:8fcb:2::f])
 	 client-signature ECDSA (secp384r1) client-digest SHA384)
 	(Client CN "thor.hardeman.nu", Issuer "Hardeman Internal Mail Relay CA" (verified OK))
 	(Authenticated sender: nullmailer@mil.hardeman.nu)
-	by thor.hardeman.nu (Postfix) with ESMTPSA id 4js5Xk3VKHzFpm0;
-	Sat, 19 Dec 2026 14:51:34 +0100 (CET)
+	by thor.hardeman.nu (Postfix) with ESMTPSA id 4js5Xj2qxCzFpbx;
+	Sat, 19 Dec 2026 14:51:33 +0100 (CET)
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=hardeman.nu;
-	s=202611-ed25519; t=1797688294;
+	s=202611-ed25519; t=1797688293;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=vFA8h3EEW+HLJhsH4z+4plqz1YUOqcENkg4KB7GZokM=;
-	b=lQRyOG/qWCiBHgP20tSuN9q7CsqySNy8X3q617nPLJxI+6fRnnguLDG6HQfu3sYwaAsqc/
-	4eQwwj4PKNQT0ABg==
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=uki2CQ7/M7gHPGD6a+3ZCBERzFgZbRZkqCgUvwIH/JM=;
+	b=uZCLZi5jhFBPh4JhqqOlzYR8Z/OONNa/pJwNf7stbcUmbH2K3vzWsgqbJ7ioIf+oVgH9oW
+	4UCRsrLQ3P9gS+Dw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hardeman.nu; s=202611-rsa;
-	t=1797688294;
+	t=1797688293;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=vFA8h3EEW+HLJhsH4z+4plqz1YUOqcENkg4KB7GZokM=;
-	b=MCx+ddjG/Bgu7/zId1yQJ3EAZOaTcv/sgOKY4z6X2YPUAAq4WFGde/X8Kfm+VlWdOMGf/N
-	E/6rQRpWG+zdSnJw11DlqvA26OvooWNgbH3Jgf8RuDFTLLO+PrFjd2Oxs90hwMHVx5Jk2e
-	1oFYgi5Y72TNr8Zv3PIh93wJD3jjpG08pHMUe6ddFkI8c3/GaGOS3E6/asnSwDeiBFUOKT
-	E+QxXW90uJPwwfkamAt5nAPjE4keLCoGowDXOl1xls+FXl1R6/sG16jaqD+HJ4V5UeaBGH
-	ExbpXbPlJftH4l/oAw8aZVUKk/nQmzgz/qc1mIVS0UCGhcq7VIs2uq9utDRqvw==
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=uki2CQ7/M7gHPGD6a+3ZCBERzFgZbRZkqCgUvwIH/JM=;
+	b=WlJqA+sdGJ6/iDd6girCSgtybOGbPJWKaLjWuErX3cnqLhiYgn8FH0I8tb7vpry61dxkkb
+	tnOX52/3qaqSB5Xh4ylSYTmUQN0vB3VHT3Tw7O64wOpfsYMUwooYv2W+s6exFiEbUT0e41
+	iXejMX7YPFDrQYVUcra58nASTIQ3d7hLHpkJu3vevJcFIJvAebw1AfSE+m9qtd3vxMxHyQ
+	HD1hlaVHDeJ39NzfbJ5c6Syvwyt507iL5c1rr5tYUf+La+ku8IKaROpAZ02xCe995Dru7U
+	0oKcwl3mpOyutl7NtPJyVUyJUyZSxBog5MEbATSvqXyU6mFX0zdxMGDW5uyceg==
 Received: from mil.hardeman.nu ([fd27:2a41:8fcb:2::f])
 	by thor.hardeman.nu with ESMTPSA
-	id U0pGG+aLJmuJVTYAWTs42w
-	(envelope-from <david@mil.hardeman.nu>); Sat, 19 Dec 2026 14:51:34 +0100
-Received: (nullmailer pid 46138 invoked by uid 2002000001);
+	id P9WQDeWLJmuAVTYAWTs42w
+	(envelope-from <david@mil.hardeman.nu>); Sat, 19 Dec 2026 14:51:33 +0100
+Received: (nullmailer pid 46131 invoked by uid 2002000001);
 	Sat, 19 Dec 2026 13:51:33 -0000
 From: =?UTF-8?q?David=20H=C3=A4rdeman?= <david@hardeman.nu>
 To: selinux@vger.kernel.org
 Cc: stephen.smalley.work@gmail.com, =?UTF-8?q?David=20H=C3=A4rdeman?= <david@hardeman.nu>
-Subject: [PATCH v2 2/2] fixfiles: show which file system is being relabeled with -M
-Date: Sat, 19 Dec 2026 14:51:30 +0100
-Message-ID: <20261219135130.46115-3-david@hardeman.nu>
-In-Reply-To: <20261219135130.46115-1-david@hardeman.nu>
-References: <20261219135130.46115-1-david@hardeman.nu>
+Subject: [PATCH v2 0/2] show progress for fixfiles -M
+Date: Sat, 19 Dec 2026 14:51:28 +0100
+Message-ID: <20261219135130.46115-1-david@hardeman.nu>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -85,38 +81,36 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With -M, fixfiles relabels each file system in turn through a bind
-mount, and setfiles -p shows the progress of the current one only. Print
-the mount point and its position before each file system when there is
-more than one, e.g. "Relabeling /home (2/3)", in the same form as the
-existing "Relabeling <mount points>" line.
+fixfiles -M relabels each file system through a bind mount, so setfiles
+-p only shows a running file count instead of a percentage, and the
+output doesn't say which file system is being relabeled. Patch 1 gives
+a percentage when the walk starts at a mount root and stays on that file
+system, patch 2 prints the file system and its position before each
+pass.
 
-Signed-off-by: David Härdeman <david@hardeman.nu>
----
-v2:
-- no code change; commit message example corrected ("Relabeling", as
-  printed by fixfiles)
+Changes since v1 (thanks to Stephen for the review):
+- patch 1: only estimate with SELINUX_RESTORECON_XDEV, print the final
+  "100.0%" line whenever a percentage was shown, take the inode counts
+  from the existing fstatfs() instead of a second statvfs(), check for a
+  mount root with STATX_ATTR_MOUNT_ROOT (falling back to the ".."
+  comparison), state the limitations (subtree mounts, no inode counts)
+  in the commit message, and update selinux_restorecon.3, setfiles.8 and
+  restorecon.8
+- patch 2: code unchanged, example in the commit message corrected
 
- policycoreutils/scripts/fixfiles | 5 +++++
- 1 file changed, 5 insertions(+)
+v1: https://lore.kernel.org/selinux/20261218180213.37061-1-david@hardeman.nu/
 
-diff --git a/policycoreutils/scripts/fixfiles b/policycoreutils/scripts/fixfiles
-index 3333567f..936c251d 100755
---- a/policycoreutils/scripts/fixfiles
-+++ b/policycoreutils/scripts/fixfiles
-@@ -394,7 +394,12 @@ case "$RESTORE_MODE" in
- 	    else
- 	        # we bind mount so we can fix the labels of files that have already been
- 	        # mounted over
-+	        local -i fs_index=0
- 	        for m in "${FILESYSTEMS_TO_RELABEL[@]}"; do
-+	            fs_index+=1
-+	            if [ ${#FILESYSTEMS_TO_RELABEL[@]} -gt 1 ]; then
-+	                echo "${OPTION}ing ${m} (${fs_index}/${#FILESYSTEMS_TO_RELABEL[@]})"
-+	            fi
- 	            TMP_MOUNT="$(mktemp -p /run -d fixfiles.XXXXXXXXXX)"
- 	            export SETFILES VERBOSE FORCEFLAG DIGESTFLAG THREADS FC TMP_MOUNT m
- 	            if type unshare &> /dev/null; then
+David Härdeman (2):
+  libselinux: show progress percentage when relabeling a mount root
+  fixfiles: show which file system is being relabeled with -M
+
+ libselinux/man/man3/selinux_restorecon.3 |  8 ++++
+ libselinux/src/selinux_restorecon.c      | 53 ++++++++++++++++++++++--
+ policycoreutils/scripts/fixfiles         |  5 +++
+ policycoreutils/setfiles/restorecon.8    |  8 +++-
+ policycoreutils/setfiles/setfiles.8      |  7 +++-
+ 5 files changed, 75 insertions(+), 6 deletions(-)
+
 -- 
 2.47.3
 
