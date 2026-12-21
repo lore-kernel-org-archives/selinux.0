@@ -1,65 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.27.67
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.25.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797843082;
-	b=CnPmfYrg5tMaWhlJ13uGCjYjV93kJs0Gu5KPtA+EaX69K8U5k0X1NMi7NRSTG1Wy1+BB
-	 noNefIZ7sidDjOvnmn72nxP4cdpAjusWgkpxkXUxb7aBMWaFYAgU68bzciTqrzS0wI+Rq
-	 Johl/tbGMeCFUWbq16V/gr2ma04LW/1lcdLHS3raRJDfI5oXlckvHwDhsnYk3mhH7YkL5
-	 df3tCl5n+ufUFhj7SxMEJv6VYLg9vMShm9SOMpbaoTpwlqDtP+dsSpNvM8GGfi2/Xesf3
-	 6yDsSgj8UyfyXq5Pr8TQXXAW1OD/uha7k4zE2rgrrLG0fd6QCRrgESUxfnLiVyBhNXQ==
+	t=1797863662;
+	b=E5sUoAgIiRQqFr2b7keYcB16dYv8OqDDC8miYFzVfJOcHwg3KZ9pxzFRucGGyG9faLFr
+	 fpvCdDrdas1uLsUN2naoJ5vm9IGE1OsARnUUKwZoGt8Y8PzWkb6nj5AfYUM4uVfHn3BXS
+	 0jKsLe6rvc2+GMzi/C9oTGswhGkepsaCeN08J3oPTujOdtaxg42bxC0Onpkgk+ogHGTf7
+	 YANQ0Mo52muvIgxdwWq8HwpSwIJp8swTprBviWr32mKClDtYb0dI3Uh70r4+INpJ4V8st
+	 caDHAtjhMI8CIFcwBaidEjvn5St+NS+O+38XRs9YG2ipedw1SZbVZvzwQyovxbM77oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797843082;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 Feedback-ID:X-SES-Outgoing;
-	bh=0zcgsI+BRaEeqgQNuaBm/2T1rvwo8YmrK8dADraSxb0=;
-	b=4i7aU5Vdw7s1yMIUPlL14MQFjj96hIJcUedzK2vNnNuGW2Z/Mrvbjf7Pu3BDIth27Rfc
-	 aDLByQraKB1W1F/DsZOnmU+SzGfntBaDhCd0hLTpxgcxSuN/AKdncZhXKDXmtdAYrR1K/
-	 VoDHI43jsrLpYFATIqgXepRVdjq8taAN1E5pEf6nyZ7PxlJUYMBR9mD9F5t744pCtwS6A
-	 9GoF4N0dmh7SeNQa9A/A5n1PBE5UtndpFd/tK5xTAXRSjA7r0o1Jansgp4Em4Q6F1Fz2x
-	 KYEWhFo3i2Rbkzmz0Kofpc3uF84Nav09h+ZESzD1RndTaKWIqwerSxyOMTNpPa4Di1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797863662;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Infomaniak-Routing;
+	bh=09iC4P69rci3w7ke/Q8IVOWQshcpDfgkMzwKo/Wt08E=;
+	b=dSCsIPC+O2cj8ZBpBOuE+err7WD/VvLI+RW+xoWAEmXtKa5ILnBOryMVoVxYVcgmb6ze
+	 d/wmDnyUcWzPW5bXJbGsMuYNzNq0uVcLsSBSz2r4oR5FHB1Rm0PQClX3ZNHv495zh1GwA
+	 z7qUHpR4WlI+cxKazX4n9Fjm0LxIflJestGYxBnHylpJtyUrLd53RVlJuBg81LYc8RWPk
+	 uLsd2WW3jkFsh8i4GtAl4FKe/UmPP33XuLIDNqVeNYsiCu3O0wxEdX8i4Whuq47V1vtyA
+	 XJqfRSIWzMBeWf5gpJkYK44QyhZQk6EnoP5IPprnyR0MJ8DfTAO81nzqqlCE2ItHaTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lime-technology.com;
-	spf=pass smtp.mailfrom=us-west-2.amazonses.com;
-	dkim=pass header.d=lime-technology.com header.i=@lime-technology.com header.a=rsa-sha256 header.s=qowqvhjm6afz3clx5gdyljzijri7jh7i header.b=guP1w1pt;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=THDv2vjl;
-	arc=none smtp.remote-ip=54.240.27.67
-Received: from a27-67.smtp-out.us-west-2.amazonses.com (a27-67.smtp-out.us-west-2.amazonses.com [54.240.27.67])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=digikod.net;
+	spf=pass smtp.mailfrom=digikod.net;
+	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=OgrCipKg;
+	arc=none smtp.remote-ip=185.125.25.10
+Received: from smtp-190a.mail.infomaniak.ch (smtp-190a.mail.infomaniak.ch [185.125.25.10])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7E42606A338
-	for <selinux@vger.kernel.org>; Mon, 21 Dec 2026 08:51:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7E42606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=lime-technology.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=us-west-2.amazonses.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCAA0606A6A3
+	for <selinux@vger.kernel.org>; Mon, 21 Dec 2026 14:34:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCAA0606A6A3
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lime-technology.com header.i=@lime-technology.com header.a=rsa-sha256 header.s=qowqvhjm6afz3clx5gdyljzijri7jh7i header.b=guP1w1pt;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=THDv2vjl
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=qowqvhjm6afz3clx5gdyljzijri7jh7i; d=lime-technology.com;
-	t=1797843081;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Transfer-Encoding;
-	bh=AlhQPlrVUbwq1aJIjCAxzssjJz/NXozAY1746M9M7w4=;
-	b=guP1w1pt+21zEcdJDgyl0e3fsEXB0844su3E8TSTyEeMn6j5AQpUjzwtjviLcvKr
-	mrn1VsTHYarlT+N06CZYhVWofd3RHzepL+IzpYG0yb+RC/CuFMuZqscAUqAF57NvzMW
-	ORoZEXIwRlzBtAbWTgLYJj3EX9ijs+GQHtJdlPuG6Mi7Xt+tOLaUiJMLDMJ6cnL1VGS
-	CbXutY2VJmjFKGzkTEjIxB2hkhd3DX9bKz7E+IxSyVSDxT0NfW8dpTGlQDxXlW9oTSj
-	ZOsPQTcNAa4h0IAuQn1HkmexOFT/oLOxOUOzmsJ76bcNutTl4OUXQItYzdNaun+P+SV
-	dxHWHquOIg==
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1797843081;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Transfer-Encoding:Feedback-ID;
-	bh=AlhQPlrVUbwq1aJIjCAxzssjJz/NXozAY1746M9M7w4=;
-	b=THDv2vjljTLFaNE6OsaIjQ5lCR+FuMir5DvK8XGhu5JNuWXbgUCrwWaWjWd3HXiW
-	1tz5WRNMWFT4HRQI+uD22+jpG3a3CFgSPLeSsx8XFpOoWNcoPzriHKbQkE+lu4SB7Rg
-	Hgn840xxtiQ7mCKjK+Ifg7OgbAPSMpJxLpSOm5cM=
-From: simon@lime-technology.com
-To: selinux@vger.kernel.org
-Cc: simon@lime-technology.com
-Subject: [RFC PATCH userspace] libsemanage: restore final policy files after a failed reload
-Date: Mon, 21 Dec 2026 08:51:21 +0000
-Message-ID: <010101a297cc5886-c0311165-7058-4211-b00b-7e2bc32a84f8-000000@us-west-2.amazonses.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=OgrCipKg
+Received: from smtp-4-0001.mail.infomaniak.ch (smtp-4-0001.mail.infomaniak.ch [10.7.10.108])
+	by smtp-3-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jtLNz3RCRztQM;
+	Mon, 21 Dec 2026 15:34:11 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
+	s=20191114; t=1797863651;
+	bh=09iC4P69rci3w7ke/Q8IVOWQshcpDfgkMzwKo/Wt08E=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=OgrCipKg7eFxLCbILQISG3uIBe+GXrAjBphexqPsGyhE1VfVJTAcKs6Jpp4Z/u0sL
+	 Z5BRzD/8tw3ZMDACQbkfg7VXcxAKEpTQZIaqaFwH0Q1BrKGNGn4u14KAV6yGmbByrP
+	 +YX0mNuMOF9khsUtL+Bj0dkF4iK7svV1zm0ecZNE=
+Received: from unknown by smtp-4-0001.mail.infomaniak.ch (Postfix) with ESMTPA id 4jtLNw3GqHzJNB;
+	Mon, 21 Dec 2026 15:34:08 +0100 (CET)
+Date: Mon, 21 Dec 2026 15:34:03 +0100
+From: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
+To: Paul Moore <paul@paul-moore.com>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>, 
+	Casey Schaufler <casey@schaufler-ca.com>, Georgia Garcia <georgia.garcia@canonical.com>, 
+	=?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, James Morris <jmorris@namei.org>, 
+	John Johansen <john.johansen@canonical.com>, Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>, 
+	Stephen Smalley <stephen.smalley.work@gmail.com>, Christian Brauner <brauner@kernel.org>, 
+	KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, apparmor@lists.ubuntu.com, 
+	bpf@vger.kernel.org, kernel-team@cloudflare.com, linux-kernel@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, selinux@vger.kernel.org
+Subject: Re: [PATCH v2 1/6] lsm: Add a capable_lsm hook for capabilities
+ guarding an LSM's policy
+Message-ID: <20261221.Gie0aere7fiz@digikod.net>
+References: <20261117101845.2523770-1-mic@digikod.net>
+ <20261117101845.2523770-2-mic@digikod.net>
+ <CAHC9VhR=nDNKhGs8zJb1aR+7WUXKb+vdcwKAkUxJhRFuiUkCNA@mail.gmail.com>
+ <CAHC9VhSAZakZQjppT9ki75fgzMn5RfE+WFh+jREJU28kNa+g_g@mail.gmail.com>
+ <axwoL9x/q2WJSkvN@hallyn.com>
+ <CAHC9VhTV=HD4sOb1YhAJ6Q196DLYLYRUW9mc_4uo+1OyTdPFng@mail.gmail.com>
+ <20261219.phepheiYa2ih@digikod.net>
+ <CAHC9VhQz0q5i_hBAmsc7V4Pn92wnsaR7LBZfCgVAaUHyWad57A@mail.gmail.com>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -69,510 +77,142 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Feedback-ID: ::1.us-west-2.xARkzjMu0fo7E6GQ7417QKVSxxtxp2LwwGoVph/f1Sk=:AmazonSES
-X-SES-Outgoing: 2026.12.21-54.240.27.67
+In-Reply-To: <CAHC9VhQz0q5i_hBAmsc7V4Pn92wnsaR7LBZfCgVAaUHyWad57A@mail.gmail.com>
+X-Infomaniak-Routing: alpha
 
-From: Simon Fairweather <simon@lime-technology.com>
+On Sun, Dec 20, 2026 at 12:23:14PM -0500, Paul Moore wrote:
+> On Sat, Dec 19, 2026 at 5:34 PM Mickaël Salaün <mic@digikod.net> wrote:
+> > On Sun, Dec 13, 2026 at 10:14:05PM -0500, Paul Moore wrote:
+> > > On Fri, Dec 11, 2026 at 11:43 AM Serge E. Hallyn <serge@hallyn.com> wrote:
+> > > > On Fri, Dec 11, 2026 at 10:54:39AM -0500, Paul Moore wrote:
+> > > > > On Fri, Dec 11, 2026 at 10:47 AM Paul Moore <paul@paul-moore.com> wrote:
+> > > > > > On Tue, Nov 17, 2026 at 5:18 AM Mickaël Salaün <mic@digikod.net> wrote:
+> > > > > > >
+> > > > > > > AppArmor, Smack and SELinux check the capabilities that guard their own
+> > > > > > > policy (e.g. CAP_MAC_ADMIN, CAP_MAC_OVERRIDE, or CAP_SYS_PTRACE for
+> > > > > > > Smack's ptrace rule) with cap_capable(), usually followed by their own
+> > > > > > > internal check.  They use cap_capable() instead of capable() on purpose:
+> > > > > > > other stacked LSMs should not have to authorize these capabilities,
+> > > > > > > which may mean something else for their security model.  This also hides
+> > > > > > > these capability uses from LSMs that restrict capability use in general:
+> > > > > > > a Landlock domain that denies CAP_MAC_ADMIN does not prevent a process
+> > > > > > > from managing AppArmor policy.
+> > > > > > >
+> > > > > > > Add security_capable_lsm() for these checks, and a capable_lsm hook that
+> > > > > > > it calls after cap_capable().  Only LSMs that implement this new hook
+> > > > > > > see these checks, so LSMs that only implement the capable hook are still
+> > > > > > > not asked about another LSM's policy, and the calling LSM's own capable
+> > > > > > > hook is not called.  The hook gets the LSM_ID_* of the LSM whose policy
+> > > > > > > the capability guards, so that BPF LSM programs can tell these checks
+> > > > > > > apart, and so that an LSM calling the helper can recognize its own
+> > > > > > > checks.  Landlock implements this hook in the next commit.
+> > > > > > >
+> > > > > > > The new hook changes nothing for current users of the capable hook, and
+> > > > > > > only adds a new BPF LSM attach point.  Calling every capable hook except
+> > > > > > > the caller's would not keep this property: BPF LSM programs attached to
+> > > > > > > the capable hook would start seeing, and could deny, these checks after
+> > > > > > > a kernel update, and the other MAC LSMs would be asked about another
+> > > > > > > LSM's policy again.  A new CAP_OPT_* flag for these checks would have
+> > > > > > > the same effect on BPF LSM programs, and would require every MAC LSM to
+> > > > > > > explicitly ignore the flagged checks.
+> > > > > > >
+> > > > > > > Cc: Casey Schaufler <casey@schaufler-ca.com>
+> > > > > > > Cc: Günther Noack <gnoack@google.com>
+> > > > > > > Cc: John Johansen <john.johansen@canonical.com>
+> > > > > > > Cc: KP Singh <kpsingh@kernel.org>
+> > > > > > > Cc: Matt Bobrowski <matt@bobrowski.net>
+> > > > > > > Cc: Paul Moore <paul@paul-moore.com>
+> > > > > > > Cc: Serge Hallyn <serge@hallyn.com>
+> > > > > > > Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
+> > > > > > > Signed-off-by: Mickaël Salaün <mic@digikod.net>
+> > > > > > > ---
+> > > > > > >  include/linux/lsm_hook_defs.h |  2 ++
+> > > > > > >  include/linux/security.h      |  9 +++++++
+> > > > > > >  security/security.c           | 47 +++++++++++++++++++++++++++++++++++
+> > > > > > >  3 files changed, 58 insertions(+)
+> > > > > >
+> > > > > > My apologies, you had a couple of patchsets in flight with similar
+> > > > > > names and when I was clearing out my review queue I mistakenly thought
+> > > > > > this was superseeded by the patchset below (based solely on the name).
+> > > > > > I'll try to get to this today, this weekend, or early next week.
+> > > > > >
+> > > > > > https://lore.kernel.org/linux-security-module/20261118145217.2551053-1-mic@digikod.net
+> > > > >
+> > > > > I'm quickly skimming the code and descriptions and I thought I would
+> > > > > put this out for a quick sanity check: this patchset allows any LSM
+> > > > > that registers a security_capable_lsm() to enforce policy on other
+> > > > > LSMs when those LSMs call security_capable_lsm()?  Is that correct?
+> > > >
+> > > > Yes.
+> > > >
+> > > > I was wondering whether there would be objections on those grounds.  But
+> > > > it's what landmark needs (well, wants).
+> > >
+> > > Yeah, to be honest I'm kinda surprised this was even proposed, but I
+> > > guess it doesn't hurt to toss an idea out to see if there is any
+> > > interest.  However, in this particular case I'm not convinced the new
+> > > security_capable_lsm() hook has much value as it is currently
+> > > implemented (patch 1/6), and I don't want to change the CAP_MAC_ADMIN
+> > > behavior in SELinux at this moment (patch 5/6).
+> > >
+> > > Looking at patch 1/6 and patch 2/6, we see that security_capable_lsm()
+> > > is being introduced as a way of enforcing a capability check on a
+> > > specific LSM.  Unfortunately, the only LSM to register a callback in
+> > > this patchset is Landlock, and it ignores the LSM parameter, removing
+> > > the only thing that makes this hook unique, effectively turning this
+> > > into another security_capable() hook.  This is not a very convincing
+> > > argument for the new hook.
+> >
+> > The reason for the separate hook is to preserve what the existing
+> > capable hook sees. These call sites deliberately use cap_capable() so
+> > that existing capable consumers aren't asked to authorize capability
+> > checks that guard another LSM's policy. Changing the call sites to
+> > security_capable() would expose these checks to those consumers,
+> > including existing BPF LSM programs. The separate hook keeps the
+> > commoncap check and lets interested consumers opt in.
+> >
+> > Landlock applies the same restriction in both hooks, but the distinction
+> > is which consumers are called, not how Landlock decides. Landlock
+> > doesn't need the LSM ID, and I'd leave it out unless there's a concrete
+> > use for it.
+> 
+> There is no practical distinction in this patchset, and the argument
+> that this new hook is different from the existing security_capable()
+> hook simply because no other LSMs (currently) provide a callback
+> implementation is tenuous at best.
 
-When the policy loader returns an error, semanage_commit_sandbox()
-restores the previous active store and installs the final files from
-the failed transaction again. The restored store can then disagree
-with the policy that will be loaded at the next boot.
+Does that mean that you're ok to just use the security_capable() hook?
 
-Keep adjacent hidden hard links to the original final inodes. Restore
-replaced paths, including their prior absence, before attempting to
-reload the old policy. Keep any original that could not be restored
-so a later commit reports the incomplete rollback.
+How would current LSMs handle their own capability checks?
 
-Add a regression with a private store and a stand-in loader. Check the
-restored active and final policy, the restoration of a previously
-absent file, and a later successful commit.
+> 
+> > > Even if Landlock incorporated the specified LSM into the capability
+> > > check, I'm not convinced this is a good idea, or even in keeping with
+> > > the basic concept of capabilities.  If Landlock wants to enfoce
+> > > capability restrictions on other LSMs, LSMs that have explicitly
+> > > avoided this in the past, I think Landlock first needs to convince
+> > > those other LSMs to use security_capable().
+> >
+> > Wherever the kernel checks a task's capability to authorize an
+> > operation, that check should be subject to LSM mediation. That includes
+> > checks made by SELinux. A direct call to cap_capable() checks the
+> > capability without invoking the LSM capability hooks, so other stacked
+> > LSMs cannot deny that capability use at this call site.
+> >
+> > In the SELinux case, Landlock would enforce the task's restriction on
+> > using CAP_MAC_ADMIN, not decide what a security context means or
+> > whether SELinux policy allows the operation. SELinux would still make
+> > its own policy decision. I'd keep SELinux in scope for the design
+> > discussion: the goal is to mediate the task's use of the capability
+> > without changing what existing capable consumers see or how SELinux
+> > makes its own policy decision.
+> 
+> As I mentioned in my last response, I see no reason to change the
+> existing SELinux behavior.
 
-Signed-off-by: Simon Fairweather <simon@lime-technology.com>
----
- libsemanage/src/semanage_store.c              | 138 +++++++++++-
- libsemanage/tests/.gitignore                  |   1 +
- libsemanage/tests/Makefile                    |   8 +-
- .../tests/regression/test_final_rollback.c    | 198 ++++++++++++++++++
- 4 files changed, 333 insertions(+), 12 deletions(-)
- create mode 100644 libsemanage/tests/regression/test_final_rollback.c
+Do you think SELinux is special wrt capability checks?
 
-diff --git a/libsemanage/src/semanage_store.c b/libsemanage/src/semanage_store.c
-index 8131918c..91691d47 100644
---- a/libsemanage/src/semanage_store.c
-+++ b/libsemanage/src/semanage_store.c
-@@ -4,6 +4,7 @@
-  *          Christopher Ashworth <cashworth@tresys.com>
-  *          Chris PeBenito <cpebenito@tresys.com>
-  *	    Caleb Case <ccase@tresys.com>
-+ *	    Simon Fairweather <simon@lime-technology.com> (rollback)
-  *
-  * Copyright (C) 2004-2006,2009 Tresys Technology, LLC
-  * Copyright (C) 2005 Red Hat, Inc.
-@@ -1010,10 +1011,11 @@ int semanage_copy_file(semanage_handle_t *sh, const char *src, const char *dst,
- 		retval = -1;
- 	}
- 
--	if (!retval && rename(tmp, dst) == -1)
--		return -1;
--
--	semanage_setfiles(sh, dst);
-+	if (!retval) {
-+		if (rename(tmp, dst) == -1)
-+			return -1;
-+		semanage_setfiles(sh, dst);
-+	}
- out:
- 	errno = errsv;
- 	return retval;
-@@ -1978,10 +1980,91 @@ cleanup:
- 	return status;
- }
- 
-+struct semanage_final_backup {
-+	char *path;
-+	bool has_original;
-+	bool installed;
-+	bool preserve_backup;
-+};
-+
-+/* A prior rollback may have failed. Leave its backups in place and
-+ * refuse to publish new files over a store that may need recovery. */
-+static int semanage_prepare_final_backups(semanage_handle_t *sh,
-+					  struct semanage_final_backup *backups)
-+{
-+	for (int i = 1; i < SEMANAGE_FINAL_PATH_NUM; i++) {
-+		const char *dst =
-+			semanage_final_path(SEMANAGE_FINAL_SELINUX, i);
-+		const char *basename = strrchr(dst, '/');
-+		char *path;
-+		struct stat st;
-+
-+		assert(basename);
-+		if (asprintf(&path, "%.*s/.semanage-rollback-%s",
-+			     (int)(basename - dst), dst, basename + 1) < 0) {
-+			ERR(sh, "Could not allocate backup path for %s.", dst);
-+			return -1;
-+		}
-+		backups[i].path = path;
-+		if (lstat(path, &st) == 0) {
-+			errno = EEXIST;
-+			ERR(sh, "Final policy backup %s already exists.", path);
-+			return -1;
-+		}
-+		if (errno != ENOENT) {
-+			ERR(sh, "Could not inspect final policy backup %s: %m.",
-+			    path);
-+			return -1;
-+		}
-+	}
-+	return 0;
-+}
-+
-+static int semanage_restore_final(semanage_handle_t *sh,
-+				  struct semanage_final_backup *backups)
-+{
-+	int status = 0;
-+
-+	for (int i = 1; i < SEMANAGE_FINAL_PATH_NUM; i++) {
-+		struct semanage_final_backup *backup = &backups[i];
-+		const char *dst =
-+			semanage_final_path(SEMANAGE_FINAL_SELINUX, i);
-+		int ret;
-+
-+		if (!backup->installed)
-+			continue;
-+
-+		if (backup->has_original)
-+			ret = rename(backup->path, dst);
-+		else {
-+			ret = unlink(dst);
-+			if (ret < 0 && errno == ENOENT)
-+				ret = 0;
-+		}
-+
-+		if (ret < 0) {
-+			if (backup->has_original) {
-+				ERR(sh, "Could not restore %s from %s: %m.",
-+				    dst, backup->path);
-+				/* Keep the original inode available for recovery. */
-+				backup->preserve_backup = true;
-+			} else {
-+				ERR(sh,
-+				    "Could not remove new final policy file %s: %m.",
-+				    dst);
-+			}
-+			status = -1;
-+		}
-+	}
-+	return status;
-+}
-+
- /* Load the contexts of the final tmp into the final selinux directory.
-  * Return 0 on success, -3 on error.
-  */
--static int semanage_install_final_tmp(semanage_handle_t *sh)
-+static int semanage_install_final_tmp(semanage_handle_t *sh,
-+				      struct semanage_final_backup *backups,
-+				      bool *reload_attempted)
- {
- 	int status = -3;
- 	int ret = 0;
-@@ -2018,12 +2101,24 @@ static int semanage_install_final_tmp(semanage_handle_t *sh)
- 			goto cleanup;
- 		}
- 
-+		/* Keep the original inode, including a symlink itself. The new
-+		 * file replaces dst by rename, so no policy payload is copied
-+		 * to make the backup. */
-+		if (linkat(AT_FDCWD, dst, AT_FDCWD, backups[i].path, 0) == 0) {
-+			backups[i].has_original = true;
-+		} else if (errno != ENOENT) {
-+			ERR(sh, "Could not back up final policy file %s: %m.",
-+			    dst);
-+			goto cleanup;
-+		}
-+
- 		ret = semanage_copy_file(sh, src, dst, sh->conf->file_mode,
- 					 true);
- 		if (ret < 0) {
- 			ERR(sh, "Could not copy %s to %s.", src, dst);
- 			goto cleanup;
- 		}
-+		backups[i].installed = true;
- 	}
- 
- 	if (!sh->do_reload)
-@@ -2056,6 +2151,7 @@ static int semanage_install_final_tmp(semanage_handle_t *sh)
- 		goto skip_reload;
- 	}
- 
-+	*reload_attempted = true;
- 	if (semanage_reload_policy(sh)) {
- 		goto cleanup;
- 	}
-@@ -2073,6 +2169,8 @@ cleanup:
- static int semanage_commit_sandbox(semanage_handle_t *sh)
- {
- 	int commit_number, fd, retval;
-+	struct semanage_final_backup backups[SEMANAGE_FINAL_PATH_NUM] = { 0 };
-+	bool reload_attempted = false;
- 	char write_buf[32];
- 	const char *commit_filename =
- 		semanage_path(SEMANAGE_TMP, SEMANAGE_COMMIT_NUM_FILE);
-@@ -2129,6 +2227,11 @@ static int semanage_commit_sandbox(semanage_handle_t *sh)
- 	if (semanage_get_active_lock(sh) < 0) {
- 		return -1;
- 	}
-+	if (semanage_prepare_final_backups(sh, backups) < 0) {
-+		retval = -1;
-+		goto cleanup;
-+	}
-+
- 	/* make the backup of the current active directory */
- 	if (stat(backup, &buf) == 0) {
- 		if (S_ISDIR(buf.st_mode) &&
-@@ -2163,11 +2266,10 @@ static int semanage_commit_sandbox(semanage_handle_t *sh)
- 		retval = -1;
- 		goto cleanup;
- 	}
--	if (semanage_install_final_tmp(sh) != 0) {
--		/* note that if an error occurs during the next three
--		 * function then the store will be left in an
--		 * inconsistent state */
-+	if (semanage_install_final_tmp(sh, backups, &reload_attempted) != 0) {
- 		int errsv = errno;
-+		bool active_restored = false;
-+
- 		if (semanage_rename(sh, active, sandbox) < 0)
- 			ERR(sh, "Error while renaming %s back to %s.", active,
- 			    sandbox);
-@@ -2175,7 +2277,12 @@ static int semanage_commit_sandbox(semanage_handle_t *sh)
- 			ERR(sh, "Error while renaming %s back to %s.", backup,
- 			    active);
- 		else
--			semanage_install_final_tmp(sh);
-+			active_restored = true;
-+
-+		if (semanage_restore_final(sh, backups) == 0 &&
-+		    active_restored && reload_attempted &&
-+		    semanage_reload_policy(sh) != 0)
-+			ERR(sh, "Could not reload the restored final policy.");
- 		errno = errsv;
- 		retval = -1;
- 		goto cleanup;
-@@ -2193,6 +2300,17 @@ static int semanage_commit_sandbox(semanage_handle_t *sh)
- 	}
- 
- cleanup:
-+	for (int i = 1; i < SEMANAGE_FINAL_PATH_NUM; i++) {
-+		int errsv = errno;
-+		struct semanage_final_backup *file = &backups[i];
-+
-+		if (file->has_original && !file->preserve_backup &&
-+		    unlink(file->path) < 0 && errno != ENOENT)
-+			WARN(sh, "Could not remove final policy backup %s: %m.",
-+			     file->path);
-+		free(file->path);
-+		errno = errsv;
-+	}
- 	semanage_release_active_lock(sh);
- 
- 	if (sh->conf->relabel_store) {
-diff --git a/libsemanage/tests/.gitignore b/libsemanage/tests/.gitignore
-index 510d1240..bb8550f0 100644
---- a/libsemanage/tests/.gitignore
-+++ b/libsemanage/tests/.gitignore
-@@ -8,6 +8,7 @@ test-ro-store-policydb
- test-read-lock-release
- /test-ro-store-clear
- /test-stale-linked
-+/test-final-rollback
- test-genhomedircon-user-home
- test-genhomedircon-default-root
- /test-pending-user
-diff --git a/libsemanage/tests/Makefile b/libsemanage/tests/Makefile
-index 5c2d2e67..e95e0624 100644
---- a/libsemanage/tests/Makefile
-+++ b/libsemanage/tests/Makefile
-@@ -30,7 +30,7 @@ clean distclean:
- 	rm -f test-stale-linked
- 	rm -f test-genhomedircon-user-home
- 	rm -f test-genhomedircon-default-root
--	rm -f test-pending-user
-+	rm -f test-pending-user test-final-rollback
- 
- test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-release test-install-stale-disabled test-ro-store-clear test-genhomedircon-user-home test-genhomedircon-default-root test-pending-user
- 	./$(EXECUTABLE)
-@@ -42,6 +42,7 @@ test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-releas
- 	./test-install-stale-disabled
- 	./test-ro-store-clear
- 	./test-stale-linked
-+	./test-final-rollback
- 	./test-genhomedircon-user-home
- 	./test-genhomedircon-default-root
- 	./test-pending-user
-@@ -72,7 +73,7 @@ test-install-stale-disabled: regression/test_install_stale_disabled.c ../src/lib
- test-ro-store-clear: regression/test_ro_store_clear.c ../src/libsemanage.a
- 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
- 
--test: test-stale-linked
-+test: test-stale-linked test-final-rollback
- test-stale-linked: regression/test_stale_linked.c ../src/libsemanage.a
- 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
- 
-@@ -88,3 +89,6 @@ PYTHON ?= python3
- .PHONY: test-python-module-buffer
- test-python-module-buffer:
- 	$(PYTHON) regression/test_module_buffer.py
-+
-+test-final-rollback: regression/test_final_rollback.c ../src/libsemanage.a
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
-diff --git a/libsemanage/tests/regression/test_final_rollback.c b/libsemanage/tests/regression/test_final_rollback.c
-new file mode 100644
-index 00000000..bd85735d
---- /dev/null
-+++ b/libsemanage/tests/regression/test_final_rollback.c
-@@ -0,0 +1,198 @@
-+/* SPDX-License-Identifier: CC0-1.0 */
-+/* Author: Simon Fairweather <simon@lime-technology.com> */
-+#ifndef _GNU_SOURCE
-+#define _GNU_SOURCE
-+#endif
-+#undef NDEBUG
-+#include <assert.h>
-+#include <errno.h>
-+#include <ftw.h>
-+#include <limits.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/stat.h>
-+#include <unistd.h>
-+#include <selinux/selinux.h>
-+#include <semanage/semanage.h>
-+#include "semanage_store.h"
-+
-+static char root[] = "/tmp/semanage-final-rollback-XXXXXX";
-+static char policy_root[PATH_MAX];
-+static char extra_policy[] = "(type rollback_test_t)\n"
-+			     "(filecon \"/run/semanage-rollback-test\" file "
-+			     "(system_u object_r test_t ((s0) (s0))))\n";
-+
-+static int remove_entry(const char *path, const struct stat *sb, int flag,
-+			struct FTW *ftw)
-+{
-+	(void)sb;
-+	(void)flag;
-+	(void)ftw;
-+	return remove(path);
-+}
-+
-+static void make_path(const char *relative, char *path)
-+{
-+	assert(snprintf(path, PATH_MAX, "%s%s", root, relative) < PATH_MAX);
-+}
-+
-+static void write_file(const char *path, const char *contents)
-+{
-+	FILE *file = fopen(path, "w");
-+
-+	assert(file);
-+	assert(fputs(contents, file) >= 0);
-+	assert(fclose(file) == 0);
-+}
-+
-+struct contents {
-+	char *bytes;
-+	size_t length;
-+};
-+
-+static struct contents read_file(const char *path)
-+{
-+	struct contents contents;
-+	FILE *file = fopen(path, "rb");
-+	long length;
-+
-+	assert(file);
-+	assert(fseek(file, 0, SEEK_END) == 0);
-+	length = ftell(file);
-+	assert(length >= 0);
-+	assert(fseek(file, 0, SEEK_SET) == 0);
-+	contents.length = length;
-+	contents.bytes = malloc(contents.length + 1);
-+	assert(contents.bytes);
-+	assert(fread(contents.bytes, 1, contents.length, file) ==
-+	       contents.length);
-+	assert(fclose(file) == 0);
-+	return contents;
-+}
-+
-+static int matches_file(const char *path, const struct contents *expected)
-+{
-+	struct contents actual = read_file(path);
-+	int equal = actual.length == expected->length &&
-+		    memcmp(actual.bytes, expected->bytes, actual.length) == 0;
-+
-+	free(actual.bytes);
-+	return equal;
-+}
-+
-+static semanage_handle_t *begin(int reload)
-+{
-+	semanage_handle_t *sh = semanage_handle_create();
-+
-+	assert(sh);
-+	semanage_set_create_store(sh, 1);
-+	semanage_set_reload(sh, reload);
-+	semanage_set_check_contexts(sh, 0);
-+	semanage_set_store_root(sh, "/store");
-+	semanage_select_store(sh, "rollback-test", SEMANAGE_CON_DIRECT);
-+	assert(semanage_connect(sh) >= 0);
-+	assert(semanage_begin_transaction(sh) >= 0);
-+	return sh;
-+}
-+
-+static void disconnect(semanage_handle_t *sh)
-+{
-+	assert(semanage_disconnect(sh) >= 0);
-+	semanage_handle_destroy(sh);
-+}
-+
-+static void setup(void)
-+{
-+	char path[PATH_MAX], loader[PATH_MAX];
-+	FILE *conf;
-+
-+	assert(mkdtemp(root));
-+	make_path("/etc", path);
-+	assert(mkdir(path, 0700) == 0);
-+	make_path("/etc/selinux", path);
-+	assert(mkdir(path, 0700) == 0);
-+	make_path("/etc/selinux/rollback-test", policy_root);
-+	make_path("/loader", loader);
-+	write_file(loader, "#!/bin/sh\ncd \"${0%/*}\" || exit 1\n"
-+			   "echo load >> calls || exit 1\ntest -f allow\n");
-+	assert(chmod(loader, 0700) == 0);
-+
-+	make_path("/etc/selinux/semanage.conf", path);
-+	conf = fopen(path, "w");
-+	assert(conf);
-+	assert(fprintf(conf,
-+		       "module-store = direct\ndisable-genhomedircon = true\n"
-+		       "[load_policy]\npath = %s\nargs = $@\n[end]\n"
-+		       "[sefcontext_compile]\npath = /bin/true\nargs = $@\n[end]\n",
-+		       loader) > 0);
-+	assert(fclose(conf) == 0);
-+	assert(semanage_set_root(root) == 0);
-+	(void)selinux_policy_root();
-+	assert(selinux_set_policy_root(policy_root) == 0);
-+}
-+
-+int main(void)
-+{
-+	semanage_handle_t *sh;
-+	struct contents old_policy, old_contexts, old_active, calls;
-+	char *policy, *contexts, *active;
-+	char path[PATH_MAX];
-+
-+	setup();
-+	sh = begin(0);
-+	assert(semanage_module_install_file(sh, "test_handle.cil") >= 0);
-+	assert(semanage_commit(sh) >= 0);
-+	policy = strdup(
-+		semanage_final_path(SEMANAGE_FINAL_SELINUX, SEMANAGE_KERNEL));
-+	contexts = strdup(
-+		semanage_final_path(SEMANAGE_FINAL_SELINUX, SEMANAGE_FC));
-+	active = strdup(semanage_path(SEMANAGE_ACTIVE, SEMANAGE_STORE_KERNEL));
-+	assert(policy && contexts && active);
-+	disconnect(sh);
-+	old_policy = read_file(policy);
-+	old_contexts = read_file(contexts);
-+	old_active = read_file(active);
-+
-+	sh = begin(1);
-+	assert(semanage_module_install(sh, extra_policy, strlen(extra_policy),
-+				       "extra", "cil") >= 0);
-+	assert(semanage_commit(sh) < 0);
-+	disconnect(sh);
-+	make_path("/calls", path);
-+	calls = read_file(path);
-+	assert(calls.length == strlen("load\nload\n"));
-+	free(calls.bytes);
-+	assert(matches_file(active, &old_active));
-+	assert(matches_file(policy, &old_policy));
-+	assert(matches_file(contexts, &old_contexts));
-+
-+	/* A failed transaction must also restore the absence of a file. */
-+	assert(unlink(contexts) == 0);
-+	sh = begin(1);
-+	assert(semanage_module_install(sh, extra_policy, strlen(extra_policy),
-+				       "extra", "cil") >= 0);
-+	assert(semanage_commit(sh) < 0);
-+	disconnect(sh);
-+	assert(access(contexts, F_OK) < 0 && errno == ENOENT);
-+	assert(matches_file(policy, &old_policy));
-+
-+	make_path("/allow", path);
-+	write_file(path, "");
-+	sh = begin(1);
-+	assert(semanage_module_install(sh, extra_policy, strlen(extra_policy),
-+				       "extra", "cil") >= 0);
-+	assert(semanage_commit(sh) >= 0);
-+	disconnect(sh);
-+	assert(!matches_file(policy, &old_policy));
-+	assert(!matches_file(contexts, &old_contexts));
-+	free(old_policy.bytes);
-+	free(old_contexts.bytes);
-+	free(old_active.bytes);
-+	free(policy);
-+	free(contexts);
-+	free(active);
-+	assert(nftw(root, remove_entry, 16, FTW_DEPTH | FTW_PHYS) == 0);
-+	puts("Final policy rollback after a loader error passed.");
-+	return 0;
-+}
--- 
-2.54.0 (Apple Git-157)
-
+Why do you think SELinux behavior would be changed with this series?
