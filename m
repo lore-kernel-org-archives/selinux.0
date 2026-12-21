@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797865503;
-	b=U0PuiopIO8eRNKb+ZSz8vnM98J3n5ngDSlyyrU1VygE/a2g3A5VNqBLKx0MamDIvomWV
-	 kGhzr6AmoTEAxg2aFTUSl7AeGOTrHHtXHEcutHw1euVONT5e5wnV0m0Uvaae4adRUuHkB
-	 bskDGXQCeaJfpYz9/pkJDxxny/UQNqFSKgO+XntI1GGmWJ28VqrnopkFenBrDTanAo3Al
-	 Pvv5ixsgFKzKaO1rUPVANYPAviS2NvZADz27+9KZoqtqE4/Z9JQXzYAo6z1doOc5uu2Ag
-	 yw1puBqh8Kgp+KMWzYlxGPEL7R/xb+alWvANMCWe+4YFYPZ4R0QvFJNW7s+kPTwT6Kg==
+	t=1797865662;
+	b=ZA6TcVteZ0s7DbwZckLTfu/2oDA9tMZux5m8vMCdirhH7GwANGg/uY8PooCg2pEbP6U3
+	 rgMoehuyu75ed7MCiiRQXLrE/IG8kl38uFXo2AlU75Q53hqFUmphwtaYFEvDtY6EPmbgi
+	 tFvHzIXBvRXT1JUra/Hx9uLxyWaAhvkujZj2HYRRzvP00t2NJVrAwD4vYqjUCf4SElU2E
+	 jjJ0zYN571dJaJ1MQNkAWSit2qyOpzOLKGm8KL8DRvE0zRIw8IJoOQQ++5pV9AJsokW+U
+	 V7uDf2mgnDQxGlRF+tibdzrxu/cr+nxvrxga10c5dl4PNsrbpH7OBjIkN98nXjXqPlw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797865503;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797865662;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=aflSAJeKtrphFC8dDweJJK8PmO68ALGN1tWIxBmL404=;
-	b=oW96cMsvsxJxqtDI6OjIDwrhO0p7KozWIi0mGhVURwPvNizalOb9YMIaA4D0HY8h5ooW
-	 kfyAf89WkGa0ysQ9JGwyIjyEkCv7akVSiebcwlkOUQxc+WT5UQSRpP8hMLObpe/f7pc82
-	 uwfJ7lE0+hRSPPfQCDjxI7bYW6CvExSVYIW6KOkpVTSJlxpVxmAgDIbpwFtEJe3WpeNM0
-	 nDF++IO7ik4gA5NeOH3Vct1fnkxMlagd63tz5DEeMrAqZ6kRr3piSEej1uBmvVeDRPR5H
-	 AbVTREWsI1yANaWKhhMfey3kjX4RLTJwnjXO4crOpDDT4oV+oMgJACX8R5ejxSdgc3A==
+	bh=6lUoQs61LwVV/gJ0frcvhB+rLLmM60Um9mC/1fRq5Jw=;
+	b=L8dfmLTdnp6T8fQx/DSYz2PJJEIQ8IfTlN21aIcV2gisK7iBdDkShWVRNqC3I5Flgzd4
+	 9C3F8Q5oJ7xnld8rblL+Gfb+ucOqdoyYxZBJTSU1kUkh9Nc18J6qyVX4fr4/CO/QoLlgO
+	 qMrFsDwe21uHDjtU4cHj7bpqTAa2qoXBsPjRAXvo0gOod/TlJknaZMgsrrfEvBE+XqODu
+	 8j1WZZEAJVjO0cQIz1a40ChxuyM5iQU70Y8U65eC5xkXkKmOmenYLsjV53NZONdqGkvO6
+	 1CAWsAUMteEehQ+Is0/902o1D/M9jPYt3Co8IeVkRAhMKkS56Blk9tR2HQsjp/wgdvw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XEO2LMt4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
-Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oxANhrGd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
+Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11824606A31A
-	for <selinux@vger.kernel.org>; Mon, 21 Dec 2026 15:05:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11824606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0489C606A68A
+	for <selinux@vger.kernel.org>; Mon, 21 Dec 2026 15:07:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0489C606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XEO2LMt4
-Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b5c0d8a835so39309857b3.2
-        for <selinux@vger.kernel.org>; Mon, 21 Dec 2026 07:05:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797865502; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oxANhrGd
+Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b7bf894fecso2638857b3.0
+        for <selinux@vger.kernel.org>; Mon, 21 Dec 2026 07:07:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797865661; cv=none;
         d=google.com; s=arc-20260327;
-        b=E++zhbRzIe2sNmns0fPOFz0YpHI3VNcRW/ixUf74aIBVBn1IELOqgJXLY7WUuUt4/J
-         gi4jEAAf490380XIu6ri6zYYqBoz0y3D0yv1RQ5OUq+n7svCJHBbuFqXGeaeeZFHuwS7
-         QNza4AGlPVvOmOARa2vNupFVgZcyXkJTSVXvtgb9oVmCB3IfJ7a/SwG5OWXKUOjcDd70
-         EwIYSzbkZFXAiF5eZyulG/dVz4wN0+gt4Ax032i6Z4q0FJ3yYtyp10nwlAH2HBcrLRic
-         mSWM7vv4FKP+SOHQ3z7Y3JDSnvKvc29Q0/xZ+1vFaLTc79oj/9s0KdyjsjIVKfH766hm
-         RueQ==
+        b=GgspiWZaeobY4oCQ4mIz0LXJBrWVqyMH7ulXZFlOHYfB2FBGPbuLqOmEZRfIgg1Ldf
+         ldHFVzdsxY/AnF4X3LMCp1iS01DaZQWl65g1DCb0InEsH6x55F2F+PqWEeiAMmt2Ch1q
+         xbNfBvHOGYUZmYeeHLAT09DTNlOeEl+8Dl94qZQuV+xz2i8aPRkyiEg6rrUriW+0ishF
+         GkjqFklpWY27nh+fjznOw51wegAnGAE363tdT0YtGmC/46zFGtMTNAFAbi0FZevTtKyq
+         mmp5P6Bbcg0NcezjxuqcgIPHvo37Nzn9QyXDAz74k3waRrP2tKXXzYDxdQR+xz5sysuF
+         t5dw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=aflSAJeKtrphFC8dDweJJK8PmO68ALGN1tWIxBmL404=;
-        fh=0cf2GLi1RrNryc5KHNxV5T2cDZ0QErl1IU6O0365bis=;
-        b=WzBzGYTDo4HDrS7CX3XBHNutrA50sK1kbwsOlvHh1KZeyyvYFMQyU0kNEtoNFEIBXg
-         CRx+2dtyONDhBg9gBbcCyFa4LJT01+3/l6XGDDoSOgKldEB7nazIAA+6vv/g1z/u7W+Q
-         l8Hsx6NEdrV6KDro28XqMBn8j8QpT3eKnQ0FviJ8g98YEPS56zeJ3Ba7/JVqgDm3AXqR
-         yvF9xEeze4Spm6SS+tBLAMSX4HsuvglRNZ/G869JBj6wYwqx85R+7a9aiXg5Dlxx430F
-         x0TaqIZqPRY8Ov7PvDBQiNJZwWhPR/4b6xBOrFv0vFk8jYL7fCkwaIqb94rIyW3VXet/
-         u0jQ==;
+        bh=6lUoQs61LwVV/gJ0frcvhB+rLLmM60Um9mC/1fRq5Jw=;
+        fh=Z9YGLmRicMzkZN1HkunrZwRski12U+PJYJ+35ggLvR0=;
+        b=gI5niBO4ZiwbfC61dwpYfq0WKvZVF2lepEo1V4ZfAFMrAqTR6g294PU2VB9eg/eR8G
+         Loo4bg/rvQ/BN8s1K70weZ8hlCMSYCFkZGQCdio8l3huADJJUjpaO8gTjali3V+gXBpH
+         uzUZbR+N7XJ9SOJpNmxl2jMbSXGhBP48TNL6pcnP/eC0FaonPPCQOQs2x+n2UqW/kBIS
+         /8VgdFGSGLZWR9G/k0J5YbTrYym8MLNTH527gVUdfhsEdhdbTif9cioBu+6xz0yqPgZN
+         rWVrKq1+8uGlLuelmdlXylWONpVZxAmjyBx6qmN+Vm2ybI09afzXrf9MnYBCGYPhy6Dl
+         /NLA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797865502; x=1798470302; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797865661; x=1798470461; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=aflSAJeKtrphFC8dDweJJK8PmO68ALGN1tWIxBmL404=;
-        b=XEO2LMt4UpCo8nkzNECUfs0brqA5MAvkF3uHm5+0mdku2Tkyg+5lsNwETTDWmRCrPJ
-         Z8KAE/x9/c3JPIf0DeTx8uGaGh93CMd/nxz9rW3QkYj5t2m/U64oF/txYr6MaEHqtqkG
-         mo159q11c8Ykf587DYKYjoVEy25L/eSUB+UYEpRZPmHMoDjW23Ty+MZWVOanNdTUAtck
-         EZTD6dQUif1xcSSJg1f19jFvCbO5nicRbHDbqOfLwnsDF3j00nq1DVCO9DRoP3wEnH9T
-         AY6yyPcTse9mNnJd4MSlxkwTqmd0jCRBk92YtQBucuzZU4qyYlvb7lOT8O5xDpSoPITg
-         sZlQ==
+        bh=6lUoQs61LwVV/gJ0frcvhB+rLLmM60Um9mC/1fRq5Jw=;
+        b=oxANhrGdowj3YFmiVDi7QkxjByWGO2Ak2Djdelk9LSojntNO/oorAmPO60Y5q5AOh6
+         DtZngarVcpXKqrj1NDih4fq1Cnu6TmZyY7uCE3GiS8bb6dg+VSuaedOtzyJJ2PJu/JA7
+         /AAH/kczlPUxJwBneAsqoiw/XPROFMTbfvfDawlNejG2Rw6+CO6ghqRKK34KKi0XYIGS
+         2nS3ZsUuYicJITdSejaHBFIGdKhJ8N5JInT5Z+IHdUgnSITjtZ8hv6zZwzxARZ1hS4Xi
+         2rck3nJ9wxjfruQIvUpCmaV9GLuoVXKx8uQXpmS/niBDNl6c4BpfGzKK2c8ubrsJcZZ2
+         ijSA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797865502; x=1798470302;
+        d=1e100.net; s=20260707; t=1797865661; x=1798470461;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=aflSAJeKtrphFC8dDweJJK8PmO68ALGN1tWIxBmL404=;
-        b=mw6iyB8MOVPebDza4AZE+lXMFKH3d8Jdu25Fv1XPoSnUT1n3MjaeAjZ/iz6mOI12vf
-         b4o1aTkUptke88oHYWi+7i3s6465dh4eqG790R1mk+ThUEOnZwFHnWeNlafLZcEO3pK7
-         IaHyJMNzIRw55/NVygRzfUzUxWOUCOV90C9haSgDkzgk1j3aatqhz+DUkHDN3UvO7ZaR
-         Aq6eo4Ie9EydA9ytCEx//P1WrvhNsK+9G9oApNNJZfXuEFIoAC2/YhzSvy4YOzQZdXLx
-         oFtPMxWmmprhkmMwV7xGKcJ5YNvSRhtYN4nJBqY7TL8ry/Ym0IOePqLqzI9OjZj91eub
-         801w==
-X-Gm-Message-State: AB4q+uHb8Vw1wjQjVw3moYp5TQXGk65bcWvVwZhsbw+jv/zobn2lQOXc
-	yEKK/4R0rAMD78gU+Qs8pbkcpVexj2ZA3AF1ZEThDuVqq6EiXVL7jlv3GJWycyU/LjOgw0SSBNr
-	swwekEvon59++OOBnKHwpT91zmauhNH44AxU2o14=
-X-Gm-Gg: AZFdTZeuVrvxW/sxxG2lxTl54grGnj+YXf6p1sa2ldsTPCLHygI9TulfUTlOQP2419D
-	nTQUeoA23fJZHZvl9nwoPWVBQDwpwiTcMfHrfIqAG2WveJEjnq/zKeeF2GR+4+trdnhrXYKIHDw
-	eOWNvi9gnTy0hyFumKZ2WA1rwxliwX7wwNVx9UPfI14CUOBtBqI6j3jxAnPq5a27gUKhbGHc5o1
-	rwr9bAtFWEmGgnFNcXCAgHEl5p7pdUsmOVxkdx0t+Ib5y4UoxJNRz+qZ0/c3q0KGKL2zHBRrZ1a
-	m9iNixSLaCdxR5KA6KxOQDZ74qBVXSDRhBwW7j6brWOx2KofiKqMIsw7gMvdOUhlQ7DRk6nw3/l
-	iikuXrz3q4Ydm9KLKXBj23ewPRJHA3LN+95el5fugdwLqvD4EXT5jHUDnBc6abs19e0RBMBwjeM
-	UN94VYX13M0TZmOAyLBhInPwcLzW64MI71YrQsmTr7wOeg5eHKW5higCTtfG4koF4ykvC2nMyRO
-	anguyRh2kl7Nlm+wKkOKn6rkBv2IQ==
-X-Received: by 2002:a05:690c:294:b0:8b9:4ad:635a with SMTP id
- 00721157ae682-8b904ad6c1bmr9092267b3.10.1797865501415; Mon, 21 Dec 2026
- 07:05:01 -0800 (PST)
+        bh=6lUoQs61LwVV/gJ0frcvhB+rLLmM60Um9mC/1fRq5Jw=;
+        b=R1a6IrP8Oh5xK2hTiEaUpmCfbL5Zb0erySb8BH6uzR0kjI/2EPx6OoHq8qHI4j/zJf
+         7P7J8+MGJc/TC0yfVLiQVXhE91s21jom+/99fR+9isNfQft1L2cjvSWSvX/MsJr51jES
+         s1SToqRe7VgALYnLxV66mAIoeY31lAEQdRkfuU0CxjA6BMU2yyK5pKwmSAw8AFbP5Zpz
+         tecb2n6YEqBEDOw3OWihqxA5wPWAxbBJ+kUe4aOnULzMZzhBPuxYtWffT0OcztMxsxQB
+         1NTYdRr0w5096J9fOB+Ou8v4NavY+HtMN6PlsPaTxHB5/UgptXLGvFjGDpLqF+jDR/mY
+         k2Xg==
+X-Gm-Message-State: AB4q+uHrzgdSssE10Iw+kqTNfUR5Gcondwv14TDAgSgpIbvXamkfEKfl
+	3iqKFLkgrHZD6lUBpm2AozRUt5QLdZO2ELUKbL8wtEN1wSqvcZSA7idiK38wCp7lxSPkTc/2+dN
+	3/30G/GyKY8yHCHUxszuw5EfAW8wTaDl24Acvuuo=
+X-Gm-Gg: AZFdTZdZMV3LxYVYHStmTyCnzya6y6Y/QDJn4TdjmAl+b/ac2yy5lDRnz46jyJStVtr
+	O2l2r0vll9eoBEj3UIEPRTa9pOjgiMZMqJ94325ydtkee9FD651oE9xI3athYpBiLi/YmVq/ZWx
+	Gqq7eH2N2mv0rKKjansbRRZMwVRv6+yRacbIQLaMoXcUtWckEkZINNT8rwGfjq2byBJJMyS01Oh
+	6EAhVG4Np3F+vpRcwuxCaahFNZFaWTdkeKWJx+6utUxaEbO0FuG5uXIjfE9ygp6IkJlIb8QwH24
+	mC1nlSrpz43t+/CZJSnWWVWBkWaZbsY8EaNlxi+o2AIZcXQtCKZh+FalbJWKbv6YmhFgzVTP4K0
+	GaHzVyYO7N/9DFt4MN30nwY3FD+SYNwMX8VgeN0dPSdI/3nZchuQ1LrXKTd4h30+0G6AU3mNs6n
+	AlcD3P0ARb8Ea9RJUWvPSI5s2UbAmMce0GYFgPVHcw/en3rPLabGGzuEcsQhG9sV0Xy4tcVY2le
+	tWN0p74
+X-Received: by 2002:a05:690c:ec2:b0:8ac:e48c:4f95 with SMTP id
+ 00721157ae682-8b9115bfc4fmr1056737b3.1.1797865660843; Mon, 21 Dec 2026
+ 07:07:40 -0800 (PST)
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -105,189 +105,30 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219135130.46115-1-david@hardeman.nu> <20261219135130.46115-2-david@hardeman.nu>
-In-Reply-To: <20261219135130.46115-2-david@hardeman.nu>
+References: <ayeAzKLfdmkanHsS@localhost>
+In-Reply-To: <ayeAzKLfdmkanHsS@localhost>
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
-Date: Mon, 21 Dec 2026 10:04:50 -0500
-X-Gm-Features: Aa3M54orqroiql8qnmcO6lbJa6MvrHBjmv6HBxguM0oMCWblRKFBoulQvcdlq2s
-Message-ID: <CAEjxPJ4csdh+mB-0vs=sjpLHczNKqSBdCwBkQiY8D4rboGDx8g@mail.gmail.com>
-Subject: Re: [PATCH v2 1/2] libselinux: show progress percentage when
- relabeling a mount root
-To: =?UTF-8?Q?David_H=C3=A4rdeman?= <david@hardeman.nu>
+Date: Mon, 21 Dec 2026 10:07:28 -0500
+X-Gm-Features: Aa3M54rZe-cldNuxl5SbQuzaqRxvD25f4LANBtYnPPzM4enWDO6oai2tnCqNO7o
+Message-ID: <CAEjxPJ5MUzZHBRa=AtP+q=D73yO_pXSPRZkVM3a=mMyg7vzgGw@mail.gmail.com>
+Subject: Re: [PATCH userspace] libsemanage: add unistd.h to modules.c
+To: Yanase Yuki <dev@zpc.st>
 Cc: selinux@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Sat, Dec 19, 2026 at 8:51=E2=80=AFAM David H=C3=A4rdeman <david@hardeman=
-.nu> wrote:
+On Sun, Dec 20, 2026 at 2:16=E2=80=AFAM Yanase Yuki <dev@zpc.st> wrote:
 >
-> selinux_restorecon() only shows a percentage with
-> SELINUX_RESTORECON_PROGRESS for a mass relabel of "/"; otherwise it
-> prints the number of files processed. fixfiles -M relabels each file
-> system through a bind mount, so it never gets a percentage.
+> libsemanage 3.12.1 with musl causes the following compile error:
+> modules.c: In function 'semanage_module_find_path':
+> modules.c:582:21: error: implicit declaration of function 'access' [-Wimp=
+licit-function-declaration]
+>   582 |                 if (access(path, F_OK) !=3D 0)
 >
-> When SELINUX_RESTORECON_XDEV is set and the walk starts at the root of
-> a mount, estimate the total from the number of used inodes of that file
-> system, and print the final "100.0%" line as for a mass relabel. setfiles
-> always sets SELINUX_RESTORECON_XDEV, restorecon does with -x. The mount
-> root check uses STATX_ATTR_MOUNT_ROOT where available, so a bind mount
-> onto the same file system is recognized too.
+> Adding unistd.h fixes this error.
 >
-> The estimate is too high if the mount is only a subtree of the file
-> system (e.g. a bind mount of a subdirectory); the percentage then jumps
-> to 100% at the end. File systems that do not report inode counts, such
-> as btrfs, keep showing the number of files processed. Mass relabel
-> handling, including the audit event, is unchanged.
->
-> Signed-off-by: David H=C3=A4rdeman <david@hardeman.nu>
-> ---
+> Signed-off-by: Yanase Yuki <dev@zpc.st>
 
-> diff --git a/libselinux/man/man3/selinux_restorecon.3 b/libselinux/man/ma=
-n3/selinux_restorecon.3
-> index bafa86a2..f698bb8b 100644
-> --- a/libselinux/man/man3/selinux_restorecon.3
-> +++ b/libselinux/man/man3/selinux_restorecon.3
-> @@ -132,6 +132,14 @@ show progress by outputting the number of files in 1=
-k blocks processed
->  to stdout. If the
->  .B SELINUX_RESTORECON_MASS_RELABEL
->  flag is also set then the approximate percentage complete will be shown.
-> +The approximate percentage is also shown when
-> +.B SELINUX_RESTORECON_XDEV
-> +is set and
-> +.I pathname
-> +is the root of a mount, estimated from the number of used inodes of that
-> +file system. The estimate is too high if the mount is only a subtree of =
-the
-> +file system (e.g. a bind mount of a subdirectory). File systems that do =
-not
-> +report inode counts (e.g. btrfs) keep showing the number of files.
-
-The estimate can also be too low: restorecon_sb() counts names, not
-inodes, so a tree with many hard links reaches 100% early and stays
-there until the walk ends. And it is too high as well when directories
-are excluded or names have no entry in file_contexts, since those are
-not counted. I would not list all of this, but "is only an estimate,
-e.g. too high if ..." would be closer than naming one case.
-
-Not for this patch, and from reading the code only: with "/" among the
-pathnames setfiles sets the mass relabel flag for all of them, so
-"setfiles -p spec / /boot /home" (what fixfiles does without -M)
-compares the count of each file system with the total of all of them.
-The estimate added here would be the better one there as well, since
-setfiles never leaves the file system.
-
-> diff --git a/libselinux/src/selinux_restorecon.c b/libselinux/src/selinux=
-_restorecon.c
-> index 95b9f17e..d643c670 100644
-> --- a/libselinux/src/selinux_restorecon.c
-> +++ b/libselinux/src/selinux_restorecon.c
-> @@ -1800,6 +1824,26 @@ static int selinux_restorecon_common(const char *p=
-athname_orig,
->                 goto cleanup;
->         }
->
-> +       /*
-> +        * Show a percentage for a mass relabel, and also when the walk s=
-tarts
-> +        * at the root of a mount and stays on that file system (e.g. fix=
-files
-> +        * -M, which relabels each file system through a bind mount). The
-> +        * total is then the number of used inodes of the file system, so=
- it is
-> +        * only an estimate if the mount is a subtree of the file system =
-(a bind
-> +        * mount of a subdirectory). File systems that do not report inod=
-e
-> +        * counts keep showing the number of files processed.
-> +        */
-> +       progress_total =3D 0;
-> +       if (state.flags.progress) {
-> +               if (state.flags.mass_relabel)
-> +                       progress_total =3D efile_count;
-> +               else if (state.flags.set_xdev && state.sfsb.f_files > 0 &=
-&
-> +                        state.sfsb.f_files >=3D state.sfsb.f_ffree &&
-> +                        is_mount_root(top_fd, &sb))
-> +                       progress_total =3D
-> +                               state.sfsb.f_files - state.sfsb.f_ffree;
-> +       }
-
-progress_total is only reset here, which is after the early return for
-a call without SELINUX_RESTORECON_RECURSE, and that path calls
-restorecon_sb() too. So such a call still sees the total of an earlier
-recursive one. Nothing is printed for it today, because fc_count starts
-again at 0 and a single file never reaches STAR_COUNT, but it would be
-more robust to reset progress_total where fc_count is reset.
-
-A pathname that is not a directory can be a mount root as well (a file
-that is bind mounted). "setfiles -p spec FILE" for such a file now
-prints "FILE 100.0%", where it printed nothing before. Checking
-S_ISDIR(sb.st_mode) here would avoid that.
-
-> @@ -1887,7 +1931,8 @@ static int selinux_restorecon_common(const char *pa=
-thname_orig,
->         error =3D state.error;
->         skipped_errors =3D state.skipped_errors;
->
-> -       if (state.flags.progress && state.flags.mass_relabel)
-> +       if (state.flags.progress &&
-> +           (state.flags.mass_relabel || progress_total > 0))
->                 fprintf(stdout, "\r%s 100.0%%\n", pathname);
-
-With fixfiles -M the pathname is below the temporary directory, so the
-line reads e.g. "/run/fixfiles.XXXXXXXXXX/home 100.0%". That is how the
-other messages print pathnames under an alternate root too, and patch 2
-names the real mount point just before it, so I am fine with it as it
-is; printing the name without the alternate root would look nicer for
-this case.
-
-> diff --git a/policycoreutils/setfiles/restorecon.8 b/policycoreutils/setf=
-iles/restorecon.8
-> index 2dbbc6f3..29d02ecb 100644
-> --- a/policycoreutils/setfiles/restorecon.8
-> +++ b/policycoreutils/setfiles/restorecon.8
-> @@ -140,7 +140,13 @@ Deprecated - This option is no longer supported.
->  .TP
->  .B \-p
->  show progress by printing the number of files in 1k blocks unless relabe=
-ling the entire
-> -OS, that will then show the approximate percentage complete. Note that t=
-he
-> +OS, that will then show the approximate percentage complete. With
-> +.BR \-x ,
-> +the approximate percentage is also shown when a
-> +.I pathname
-> +is the root of a mount, estimated from the number of used inodes of that=
- file
-> +system (too high if the mount is only a subtree of the file system; file=
- systems
-> +that do not report inode counts keep showing the number of files). Note =
-that the
-
-Similar comment as the earlier one about the estimates.
-
-> diff --git a/policycoreutils/setfiles/setfiles.8 b/policycoreutils/setfil=
-es/setfiles.8
-> index 09e3f5a5..737df54e 100644
-> --- a/policycoreutils/setfiles/setfiles.8
-> +++ b/policycoreutils/setfiles/setfiles.8
-> @@ -141,7 +141,12 @@ Deprecated - This option is no longer supported.
->  .TP
->  .B \-p
->  show progress by printing the number of files in 1k blocks unless relabe=
-ling the entire
-> -OS, that will then show the approximate percentage complete. Note that t=
-he
-> +OS, that will then show the approximate percentage complete. The approxi=
-mate
-> +percentage is also shown when a
-> +.I pathname
-> +is the root of a mount, estimated from the number of used inodes of that=
- file
-> +system (too high if the mount is only a subtree of the file system; file=
- systems
-> +that do not report inode counts keep showing the number of files). Note =
-that the
-
-Ditto.
+Fixes: 524a85f05abc ("libsemanage: add semanage_module_find_path() and
+use it for reads")
+Reviewed-by: Stephen Smalley <stephen.smalley.work@gmail.com>
