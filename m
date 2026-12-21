@@ -1,73 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.25.10
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797863662;
-	b=E5sUoAgIiRQqFr2b7keYcB16dYv8OqDDC8miYFzVfJOcHwg3KZ9pxzFRucGGyG9faLFr
-	 fpvCdDrdas1uLsUN2naoJ5vm9IGE1OsARnUUKwZoGt8Y8PzWkb6nj5AfYUM4uVfHn3BXS
-	 0jKsLe6rvc2+GMzi/C9oTGswhGkepsaCeN08J3oPTujOdtaxg42bxC0Onpkgk+ogHGTf7
-	 YANQ0Mo52muvIgxdwWq8HwpSwIJp8swTprBviWr32mKClDtYb0dI3Uh70r4+INpJ4V8st
-	 caDHAtjhMI8CIFcwBaidEjvn5St+NS+O+38XRs9YG2ipedw1SZbVZvzwQyovxbM77oQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797863662;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-Infomaniak-Routing;
-	bh=09iC4P69rci3w7ke/Q8IVOWQshcpDfgkMzwKo/Wt08E=;
-	b=dSCsIPC+O2cj8ZBpBOuE+err7WD/VvLI+RW+xoWAEmXtKa5ILnBOryMVoVxYVcgmb6ze
-	 d/wmDnyUcWzPW5bXJbGsMuYNzNq0uVcLsSBSz2r4oR5FHB1Rm0PQClX3ZNHv495zh1GwA
-	 z7qUHpR4WlI+cxKazX4n9Fjm0LxIflJestGYxBnHylpJtyUrLd53RVlJuBg81LYc8RWPk
-	 uLsd2WW3jkFsh8i4GtAl4FKe/UmPP33XuLIDNqVeNYsiCu3O0wxEdX8i4Whuq47V1vtyA
-	 XJqfRSIWzMBeWf5gpJkYK44QyhZQk6EnoP5IPprnyR0MJ8DfTAO81nzqqlCE2ItHaTQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=digikod.net;
-	spf=pass smtp.mailfrom=digikod.net;
-	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=OgrCipKg;
-	arc=none smtp.remote-ip=185.125.25.10
-Received: from smtp-190a.mail.infomaniak.ch (smtp-190a.mail.infomaniak.ch [185.125.25.10])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797865503;
+	b=U0PuiopIO8eRNKb+ZSz8vnM98J3n5ngDSlyyrU1VygE/a2g3A5VNqBLKx0MamDIvomWV
+	 kGhzr6AmoTEAxg2aFTUSl7AeGOTrHHtXHEcutHw1euVONT5e5wnV0m0Uvaae4adRUuHkB
+	 bskDGXQCeaJfpYz9/pkJDxxny/UQNqFSKgO+XntI1GGmWJ28VqrnopkFenBrDTanAo3Al
+	 Pvv5ixsgFKzKaO1rUPVANYPAviS2NvZADz27+9KZoqtqE4/Z9JQXzYAo6z1doOc5uu2Ag
+	 yw1puBqh8Kgp+KMWzYlxGPEL7R/xb+alWvANMCWe+4YFYPZ4R0QvFJNW7s+kPTwT6Kg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797865503;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=aflSAJeKtrphFC8dDweJJK8PmO68ALGN1tWIxBmL404=;
+	b=oW96cMsvsxJxqtDI6OjIDwrhO0p7KozWIi0mGhVURwPvNizalOb9YMIaA4D0HY8h5ooW
+	 kfyAf89WkGa0ysQ9JGwyIjyEkCv7akVSiebcwlkOUQxc+WT5UQSRpP8hMLObpe/f7pc82
+	 uwfJ7lE0+hRSPPfQCDjxI7bYW6CvExSVYIW6KOkpVTSJlxpVxmAgDIbpwFtEJe3WpeNM0
+	 nDF++IO7ik4gA5NeOH3Vct1fnkxMlagd63tz5DEeMrAqZ6kRr3piSEej1uBmvVeDRPR5H
+	 AbVTREWsI1yANaWKhhMfey3kjX4RLTJwnjXO4crOpDDT4oV+oMgJACX8R5ejxSdgc3A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XEO2LMt4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
+Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCAA0606A6A3
-	for <selinux@vger.kernel.org>; Mon, 21 Dec 2026 14:34:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCAA0606A6A3
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11824606A31A
+	for <selinux@vger.kernel.org>; Mon, 21 Dec 2026 15:05:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11824606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=OgrCipKg
-Received: from smtp-4-0001.mail.infomaniak.ch (smtp-4-0001.mail.infomaniak.ch [10.7.10.108])
-	by smtp-3-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jtLNz3RCRztQM;
-	Mon, 21 Dec 2026 15:34:11 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
-	s=20191114; t=1797863651;
-	bh=09iC4P69rci3w7ke/Q8IVOWQshcpDfgkMzwKo/Wt08E=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=OgrCipKg7eFxLCbILQISG3uIBe+GXrAjBphexqPsGyhE1VfVJTAcKs6Jpp4Z/u0sL
-	 Z5BRzD/8tw3ZMDACQbkfg7VXcxAKEpTQZIaqaFwH0Q1BrKGNGn4u14KAV6yGmbByrP
-	 +YX0mNuMOF9khsUtL+Bj0dkF4iK7svV1zm0ecZNE=
-Received: from unknown by smtp-4-0001.mail.infomaniak.ch (Postfix) with ESMTPA id 4jtLNw3GqHzJNB;
-	Mon, 21 Dec 2026 15:34:08 +0100 (CET)
-Date: Mon, 21 Dec 2026 15:34:03 +0100
-From: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
-To: Paul Moore <paul@paul-moore.com>
-Cc: "Serge E. Hallyn" <serge@hallyn.com>, 
-	Casey Schaufler <casey@schaufler-ca.com>, Georgia Garcia <georgia.garcia@canonical.com>, 
-	=?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, James Morris <jmorris@namei.org>, 
-	John Johansen <john.johansen@canonical.com>, Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>, 
-	Stephen Smalley <stephen.smalley.work@gmail.com>, Christian Brauner <brauner@kernel.org>, 
-	KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, apparmor@lists.ubuntu.com, 
-	bpf@vger.kernel.org, kernel-team@cloudflare.com, linux-kernel@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, selinux@vger.kernel.org
-Subject: Re: [PATCH v2 1/6] lsm: Add a capable_lsm hook for capabilities
- guarding an LSM's policy
-Message-ID: <20261221.Gie0aere7fiz@digikod.net>
-References: <20261117101845.2523770-1-mic@digikod.net>
- <20261117101845.2523770-2-mic@digikod.net>
- <CAHC9VhR=nDNKhGs8zJb1aR+7WUXKb+vdcwKAkUxJhRFuiUkCNA@mail.gmail.com>
- <CAHC9VhSAZakZQjppT9ki75fgzMn5RfE+WFh+jREJU28kNa+g_g@mail.gmail.com>
- <axwoL9x/q2WJSkvN@hallyn.com>
- <CAHC9VhTV=HD4sOb1YhAJ6Q196DLYLYRUW9mc_4uo+1OyTdPFng@mail.gmail.com>
- <20261219.phepheiYa2ih@digikod.net>
- <CAHC9VhQz0q5i_hBAmsc7V4Pn92wnsaR7LBZfCgVAaUHyWad57A@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XEO2LMt4
+Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b5c0d8a835so39309857b3.2
+        for <selinux@vger.kernel.org>; Mon, 21 Dec 2026 07:05:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797865502; cv=none;
+        d=google.com; s=arc-20260327;
+        b=E++zhbRzIe2sNmns0fPOFz0YpHI3VNcRW/ixUf74aIBVBn1IELOqgJXLY7WUuUt4/J
+         gi4jEAAf490380XIu6ri6zYYqBoz0y3D0yv1RQ5OUq+n7svCJHBbuFqXGeaeeZFHuwS7
+         QNza4AGlPVvOmOARa2vNupFVgZcyXkJTSVXvtgb9oVmCB3IfJ7a/SwG5OWXKUOjcDd70
+         EwIYSzbkZFXAiF5eZyulG/dVz4wN0+gt4Ax032i6Z4q0FJ3yYtyp10nwlAH2HBcrLRic
+         mSWM7vv4FKP+SOHQ3z7Y3JDSnvKvc29Q0/xZ+1vFaLTc79oj/9s0KdyjsjIVKfH766hm
+         RueQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=aflSAJeKtrphFC8dDweJJK8PmO68ALGN1tWIxBmL404=;
+        fh=0cf2GLi1RrNryc5KHNxV5T2cDZ0QErl1IU6O0365bis=;
+        b=WzBzGYTDo4HDrS7CX3XBHNutrA50sK1kbwsOlvHh1KZeyyvYFMQyU0kNEtoNFEIBXg
+         CRx+2dtyONDhBg9gBbcCyFa4LJT01+3/l6XGDDoSOgKldEB7nazIAA+6vv/g1z/u7W+Q
+         l8Hsx6NEdrV6KDro28XqMBn8j8QpT3eKnQ0FviJ8g98YEPS56zeJ3Ba7/JVqgDm3AXqR
+         yvF9xEeze4Spm6SS+tBLAMSX4HsuvglRNZ/G869JBj6wYwqx85R+7a9aiXg5Dlxx430F
+         x0TaqIZqPRY8Ov7PvDBQiNJZwWhPR/4b6xBOrFv0vFk8jYL7fCkwaIqb94rIyW3VXet/
+         u0jQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797865502; x=1798470302; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=aflSAJeKtrphFC8dDweJJK8PmO68ALGN1tWIxBmL404=;
+        b=XEO2LMt4UpCo8nkzNECUfs0brqA5MAvkF3uHm5+0mdku2Tkyg+5lsNwETTDWmRCrPJ
+         Z8KAE/x9/c3JPIf0DeTx8uGaGh93CMd/nxz9rW3QkYj5t2m/U64oF/txYr6MaEHqtqkG
+         mo159q11c8Ykf587DYKYjoVEy25L/eSUB+UYEpRZPmHMoDjW23Ty+MZWVOanNdTUAtck
+         EZTD6dQUif1xcSSJg1f19jFvCbO5nicRbHDbqOfLwnsDF3j00nq1DVCO9DRoP3wEnH9T
+         AY6yyPcTse9mNnJd4MSlxkwTqmd0jCRBk92YtQBucuzZU4qyYlvb7lOT8O5xDpSoPITg
+         sZlQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797865502; x=1798470302;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aflSAJeKtrphFC8dDweJJK8PmO68ALGN1tWIxBmL404=;
+        b=mw6iyB8MOVPebDza4AZE+lXMFKH3d8Jdu25Fv1XPoSnUT1n3MjaeAjZ/iz6mOI12vf
+         b4o1aTkUptke88oHYWi+7i3s6465dh4eqG790R1mk+ThUEOnZwFHnWeNlafLZcEO3pK7
+         IaHyJMNzIRw55/NVygRzfUzUxWOUCOV90C9haSgDkzgk1j3aatqhz+DUkHDN3UvO7ZaR
+         Aq6eo4Ie9EydA9ytCEx//P1WrvhNsK+9G9oApNNJZfXuEFIoAC2/YhzSvy4YOzQZdXLx
+         oFtPMxWmmprhkmMwV7xGKcJ5YNvSRhtYN4nJBqY7TL8ry/Ym0IOePqLqzI9OjZj91eub
+         801w==
+X-Gm-Message-State: AB4q+uHb8Vw1wjQjVw3moYp5TQXGk65bcWvVwZhsbw+jv/zobn2lQOXc
+	yEKK/4R0rAMD78gU+Qs8pbkcpVexj2ZA3AF1ZEThDuVqq6EiXVL7jlv3GJWycyU/LjOgw0SSBNr
+	swwekEvon59++OOBnKHwpT91zmauhNH44AxU2o14=
+X-Gm-Gg: AZFdTZeuVrvxW/sxxG2lxTl54grGnj+YXf6p1sa2ldsTPCLHygI9TulfUTlOQP2419D
+	nTQUeoA23fJZHZvl9nwoPWVBQDwpwiTcMfHrfIqAG2WveJEjnq/zKeeF2GR+4+trdnhrXYKIHDw
+	eOWNvi9gnTy0hyFumKZ2WA1rwxliwX7wwNVx9UPfI14CUOBtBqI6j3jxAnPq5a27gUKhbGHc5o1
+	rwr9bAtFWEmGgnFNcXCAgHEl5p7pdUsmOVxkdx0t+Ib5y4UoxJNRz+qZ0/c3q0KGKL2zHBRrZ1a
+	m9iNixSLaCdxR5KA6KxOQDZ74qBVXSDRhBwW7j6brWOx2KofiKqMIsw7gMvdOUhlQ7DRk6nw3/l
+	iikuXrz3q4Ydm9KLKXBj23ewPRJHA3LN+95el5fugdwLqvD4EXT5jHUDnBc6abs19e0RBMBwjeM
+	UN94VYX13M0TZmOAyLBhInPwcLzW64MI71YrQsmTr7wOeg5eHKW5higCTtfG4koF4ykvC2nMyRO
+	anguyRh2kl7Nlm+wKkOKn6rkBv2IQ==
+X-Received: by 2002:a05:690c:294:b0:8b9:4ad:635a with SMTP id
+ 00721157ae682-8b904ad6c1bmr9092267b3.10.1797865501415; Mon, 21 Dec 2026
+ 07:05:01 -0800 (PST)
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -77,142 +105,189 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAHC9VhQz0q5i_hBAmsc7V4Pn92wnsaR7LBZfCgVAaUHyWad57A@mail.gmail.com>
-X-Infomaniak-Routing: alpha
+References: <20261219135130.46115-1-david@hardeman.nu> <20261219135130.46115-2-david@hardeman.nu>
+In-Reply-To: <20261219135130.46115-2-david@hardeman.nu>
+From: Stephen Smalley <stephen.smalley.work@gmail.com>
+Date: Mon, 21 Dec 2026 10:04:50 -0500
+X-Gm-Features: Aa3M54orqroiql8qnmcO6lbJa6MvrHBjmv6HBxguM0oMCWblRKFBoulQvcdlq2s
+Message-ID: <CAEjxPJ4csdh+mB-0vs=sjpLHczNKqSBdCwBkQiY8D4rboGDx8g@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] libselinux: show progress percentage when
+ relabeling a mount root
+To: =?UTF-8?Q?David_H=C3=A4rdeman?= <david@hardeman.nu>
+Cc: selinux@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 20, 2026 at 12:23:14PM -0500, Paul Moore wrote:
-> On Sat, Dec 19, 2026 at 5:34 PM Mickaël Salaün <mic@digikod.net> wrote:
-> > On Sun, Dec 13, 2026 at 10:14:05PM -0500, Paul Moore wrote:
-> > > On Fri, Dec 11, 2026 at 11:43 AM Serge E. Hallyn <serge@hallyn.com> wrote:
-> > > > On Fri, Dec 11, 2026 at 10:54:39AM -0500, Paul Moore wrote:
-> > > > > On Fri, Dec 11, 2026 at 10:47 AM Paul Moore <paul@paul-moore.com> wrote:
-> > > > > > On Tue, Nov 17, 2026 at 5:18 AM Mickaël Salaün <mic@digikod.net> wrote:
-> > > > > > >
-> > > > > > > AppArmor, Smack and SELinux check the capabilities that guard their own
-> > > > > > > policy (e.g. CAP_MAC_ADMIN, CAP_MAC_OVERRIDE, or CAP_SYS_PTRACE for
-> > > > > > > Smack's ptrace rule) with cap_capable(), usually followed by their own
-> > > > > > > internal check.  They use cap_capable() instead of capable() on purpose:
-> > > > > > > other stacked LSMs should not have to authorize these capabilities,
-> > > > > > > which may mean something else for their security model.  This also hides
-> > > > > > > these capability uses from LSMs that restrict capability use in general:
-> > > > > > > a Landlock domain that denies CAP_MAC_ADMIN does not prevent a process
-> > > > > > > from managing AppArmor policy.
-> > > > > > >
-> > > > > > > Add security_capable_lsm() for these checks, and a capable_lsm hook that
-> > > > > > > it calls after cap_capable().  Only LSMs that implement this new hook
-> > > > > > > see these checks, so LSMs that only implement the capable hook are still
-> > > > > > > not asked about another LSM's policy, and the calling LSM's own capable
-> > > > > > > hook is not called.  The hook gets the LSM_ID_* of the LSM whose policy
-> > > > > > > the capability guards, so that BPF LSM programs can tell these checks
-> > > > > > > apart, and so that an LSM calling the helper can recognize its own
-> > > > > > > checks.  Landlock implements this hook in the next commit.
-> > > > > > >
-> > > > > > > The new hook changes nothing for current users of the capable hook, and
-> > > > > > > only adds a new BPF LSM attach point.  Calling every capable hook except
-> > > > > > > the caller's would not keep this property: BPF LSM programs attached to
-> > > > > > > the capable hook would start seeing, and could deny, these checks after
-> > > > > > > a kernel update, and the other MAC LSMs would be asked about another
-> > > > > > > LSM's policy again.  A new CAP_OPT_* flag for these checks would have
-> > > > > > > the same effect on BPF LSM programs, and would require every MAC LSM to
-> > > > > > > explicitly ignore the flagged checks.
-> > > > > > >
-> > > > > > > Cc: Casey Schaufler <casey@schaufler-ca.com>
-> > > > > > > Cc: Günther Noack <gnoack@google.com>
-> > > > > > > Cc: John Johansen <john.johansen@canonical.com>
-> > > > > > > Cc: KP Singh <kpsingh@kernel.org>
-> > > > > > > Cc: Matt Bobrowski <matt@bobrowski.net>
-> > > > > > > Cc: Paul Moore <paul@paul-moore.com>
-> > > > > > > Cc: Serge Hallyn <serge@hallyn.com>
-> > > > > > > Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-> > > > > > > Signed-off-by: Mickaël Salaün <mic@digikod.net>
-> > > > > > > ---
-> > > > > > >  include/linux/lsm_hook_defs.h |  2 ++
-> > > > > > >  include/linux/security.h      |  9 +++++++
-> > > > > > >  security/security.c           | 47 +++++++++++++++++++++++++++++++++++
-> > > > > > >  3 files changed, 58 insertions(+)
-> > > > > >
-> > > > > > My apologies, you had a couple of patchsets in flight with similar
-> > > > > > names and when I was clearing out my review queue I mistakenly thought
-> > > > > > this was superseeded by the patchset below (based solely on the name).
-> > > > > > I'll try to get to this today, this weekend, or early next week.
-> > > > > >
-> > > > > > https://lore.kernel.org/linux-security-module/20261118145217.2551053-1-mic@digikod.net
-> > > > >
-> > > > > I'm quickly skimming the code and descriptions and I thought I would
-> > > > > put this out for a quick sanity check: this patchset allows any LSM
-> > > > > that registers a security_capable_lsm() to enforce policy on other
-> > > > > LSMs when those LSMs call security_capable_lsm()?  Is that correct?
-> > > >
-> > > > Yes.
-> > > >
-> > > > I was wondering whether there would be objections on those grounds.  But
-> > > > it's what landmark needs (well, wants).
-> > >
-> > > Yeah, to be honest I'm kinda surprised this was even proposed, but I
-> > > guess it doesn't hurt to toss an idea out to see if there is any
-> > > interest.  However, in this particular case I'm not convinced the new
-> > > security_capable_lsm() hook has much value as it is currently
-> > > implemented (patch 1/6), and I don't want to change the CAP_MAC_ADMIN
-> > > behavior in SELinux at this moment (patch 5/6).
-> > >
-> > > Looking at patch 1/6 and patch 2/6, we see that security_capable_lsm()
-> > > is being introduced as a way of enforcing a capability check on a
-> > > specific LSM.  Unfortunately, the only LSM to register a callback in
-> > > this patchset is Landlock, and it ignores the LSM parameter, removing
-> > > the only thing that makes this hook unique, effectively turning this
-> > > into another security_capable() hook.  This is not a very convincing
-> > > argument for the new hook.
-> >
-> > The reason for the separate hook is to preserve what the existing
-> > capable hook sees. These call sites deliberately use cap_capable() so
-> > that existing capable consumers aren't asked to authorize capability
-> > checks that guard another LSM's policy. Changing the call sites to
-> > security_capable() would expose these checks to those consumers,
-> > including existing BPF LSM programs. The separate hook keeps the
-> > commoncap check and lets interested consumers opt in.
-> >
-> > Landlock applies the same restriction in both hooks, but the distinction
-> > is which consumers are called, not how Landlock decides. Landlock
-> > doesn't need the LSM ID, and I'd leave it out unless there's a concrete
-> > use for it.
-> 
-> There is no practical distinction in this patchset, and the argument
-> that this new hook is different from the existing security_capable()
-> hook simply because no other LSMs (currently) provide a callback
-> implementation is tenuous at best.
+On Sat, Dec 19, 2026 at 8:51=E2=80=AFAM David H=C3=A4rdeman <david@hardeman=
+.nu> wrote:
+>
+> selinux_restorecon() only shows a percentage with
+> SELINUX_RESTORECON_PROGRESS for a mass relabel of "/"; otherwise it
+> prints the number of files processed. fixfiles -M relabels each file
+> system through a bind mount, so it never gets a percentage.
+>
+> When SELINUX_RESTORECON_XDEV is set and the walk starts at the root of
+> a mount, estimate the total from the number of used inodes of that file
+> system, and print the final "100.0%" line as for a mass relabel. setfiles
+> always sets SELINUX_RESTORECON_XDEV, restorecon does with -x. The mount
+> root check uses STATX_ATTR_MOUNT_ROOT where available, so a bind mount
+> onto the same file system is recognized too.
+>
+> The estimate is too high if the mount is only a subtree of the file
+> system (e.g. a bind mount of a subdirectory); the percentage then jumps
+> to 100% at the end. File systems that do not report inode counts, such
+> as btrfs, keep showing the number of files processed. Mass relabel
+> handling, including the audit event, is unchanged.
+>
+> Signed-off-by: David H=C3=A4rdeman <david@hardeman.nu>
+> ---
 
-Does that mean that you're ok to just use the security_capable() hook?
+> diff --git a/libselinux/man/man3/selinux_restorecon.3 b/libselinux/man/ma=
+n3/selinux_restorecon.3
+> index bafa86a2..f698bb8b 100644
+> --- a/libselinux/man/man3/selinux_restorecon.3
+> +++ b/libselinux/man/man3/selinux_restorecon.3
+> @@ -132,6 +132,14 @@ show progress by outputting the number of files in 1=
+k blocks processed
+>  to stdout. If the
+>  .B SELINUX_RESTORECON_MASS_RELABEL
+>  flag is also set then the approximate percentage complete will be shown.
+> +The approximate percentage is also shown when
+> +.B SELINUX_RESTORECON_XDEV
+> +is set and
+> +.I pathname
+> +is the root of a mount, estimated from the number of used inodes of that
+> +file system. The estimate is too high if the mount is only a subtree of =
+the
+> +file system (e.g. a bind mount of a subdirectory). File systems that do =
+not
+> +report inode counts (e.g. btrfs) keep showing the number of files.
 
-How would current LSMs handle their own capability checks?
+The estimate can also be too low: restorecon_sb() counts names, not
+inodes, so a tree with many hard links reaches 100% early and stays
+there until the walk ends. And it is too high as well when directories
+are excluded or names have no entry in file_contexts, since those are
+not counted. I would not list all of this, but "is only an estimate,
+e.g. too high if ..." would be closer than naming one case.
 
-> 
-> > > Even if Landlock incorporated the specified LSM into the capability
-> > > check, I'm not convinced this is a good idea, or even in keeping with
-> > > the basic concept of capabilities.  If Landlock wants to enfoce
-> > > capability restrictions on other LSMs, LSMs that have explicitly
-> > > avoided this in the past, I think Landlock first needs to convince
-> > > those other LSMs to use security_capable().
-> >
-> > Wherever the kernel checks a task's capability to authorize an
-> > operation, that check should be subject to LSM mediation. That includes
-> > checks made by SELinux. A direct call to cap_capable() checks the
-> > capability without invoking the LSM capability hooks, so other stacked
-> > LSMs cannot deny that capability use at this call site.
-> >
-> > In the SELinux case, Landlock would enforce the task's restriction on
-> > using CAP_MAC_ADMIN, not decide what a security context means or
-> > whether SELinux policy allows the operation. SELinux would still make
-> > its own policy decision. I'd keep SELinux in scope for the design
-> > discussion: the goal is to mediate the task's use of the capability
-> > without changing what existing capable consumers see or how SELinux
-> > makes its own policy decision.
-> 
-> As I mentioned in my last response, I see no reason to change the
-> existing SELinux behavior.
+Not for this patch, and from reading the code only: with "/" among the
+pathnames setfiles sets the mass relabel flag for all of them, so
+"setfiles -p spec / /boot /home" (what fixfiles does without -M)
+compares the count of each file system with the total of all of them.
+The estimate added here would be the better one there as well, since
+setfiles never leaves the file system.
 
-Do you think SELinux is special wrt capability checks?
+> diff --git a/libselinux/src/selinux_restorecon.c b/libselinux/src/selinux=
+_restorecon.c
+> index 95b9f17e..d643c670 100644
+> --- a/libselinux/src/selinux_restorecon.c
+> +++ b/libselinux/src/selinux_restorecon.c
+> @@ -1800,6 +1824,26 @@ static int selinux_restorecon_common(const char *p=
+athname_orig,
+>                 goto cleanup;
+>         }
+>
+> +       /*
+> +        * Show a percentage for a mass relabel, and also when the walk s=
+tarts
+> +        * at the root of a mount and stays on that file system (e.g. fix=
+files
+> +        * -M, which relabels each file system through a bind mount). The
+> +        * total is then the number of used inodes of the file system, so=
+ it is
+> +        * only an estimate if the mount is a subtree of the file system =
+(a bind
+> +        * mount of a subdirectory). File systems that do not report inod=
+e
+> +        * counts keep showing the number of files processed.
+> +        */
+> +       progress_total =3D 0;
+> +       if (state.flags.progress) {
+> +               if (state.flags.mass_relabel)
+> +                       progress_total =3D efile_count;
+> +               else if (state.flags.set_xdev && state.sfsb.f_files > 0 &=
+&
+> +                        state.sfsb.f_files >=3D state.sfsb.f_ffree &&
+> +                        is_mount_root(top_fd, &sb))
+> +                       progress_total =3D
+> +                               state.sfsb.f_files - state.sfsb.f_ffree;
+> +       }
 
-Why do you think SELinux behavior would be changed with this series?
+progress_total is only reset here, which is after the early return for
+a call without SELINUX_RESTORECON_RECURSE, and that path calls
+restorecon_sb() too. So such a call still sees the total of an earlier
+recursive one. Nothing is printed for it today, because fc_count starts
+again at 0 and a single file never reaches STAR_COUNT, but it would be
+more robust to reset progress_total where fc_count is reset.
+
+A pathname that is not a directory can be a mount root as well (a file
+that is bind mounted). "setfiles -p spec FILE" for such a file now
+prints "FILE 100.0%", where it printed nothing before. Checking
+S_ISDIR(sb.st_mode) here would avoid that.
+
+> @@ -1887,7 +1931,8 @@ static int selinux_restorecon_common(const char *pa=
+thname_orig,
+>         error =3D state.error;
+>         skipped_errors =3D state.skipped_errors;
+>
+> -       if (state.flags.progress && state.flags.mass_relabel)
+> +       if (state.flags.progress &&
+> +           (state.flags.mass_relabel || progress_total > 0))
+>                 fprintf(stdout, "\r%s 100.0%%\n", pathname);
+
+With fixfiles -M the pathname is below the temporary directory, so the
+line reads e.g. "/run/fixfiles.XXXXXXXXXX/home 100.0%". That is how the
+other messages print pathnames under an alternate root too, and patch 2
+names the real mount point just before it, so I am fine with it as it
+is; printing the name without the alternate root would look nicer for
+this case.
+
+> diff --git a/policycoreutils/setfiles/restorecon.8 b/policycoreutils/setf=
+iles/restorecon.8
+> index 2dbbc6f3..29d02ecb 100644
+> --- a/policycoreutils/setfiles/restorecon.8
+> +++ b/policycoreutils/setfiles/restorecon.8
+> @@ -140,7 +140,13 @@ Deprecated - This option is no longer supported.
+>  .TP
+>  .B \-p
+>  show progress by printing the number of files in 1k blocks unless relabe=
+ling the entire
+> -OS, that will then show the approximate percentage complete. Note that t=
+he
+> +OS, that will then show the approximate percentage complete. With
+> +.BR \-x ,
+> +the approximate percentage is also shown when a
+> +.I pathname
+> +is the root of a mount, estimated from the number of used inodes of that=
+ file
+> +system (too high if the mount is only a subtree of the file system; file=
+ systems
+> +that do not report inode counts keep showing the number of files). Note =
+that the
+
+Similar comment as the earlier one about the estimates.
+
+> diff --git a/policycoreutils/setfiles/setfiles.8 b/policycoreutils/setfil=
+es/setfiles.8
+> index 09e3f5a5..737df54e 100644
+> --- a/policycoreutils/setfiles/setfiles.8
+> +++ b/policycoreutils/setfiles/setfiles.8
+> @@ -141,7 +141,12 @@ Deprecated - This option is no longer supported.
+>  .TP
+>  .B \-p
+>  show progress by printing the number of files in 1k blocks unless relabe=
+ling the entire
+> -OS, that will then show the approximate percentage complete. Note that t=
+he
+> +OS, that will then show the approximate percentage complete. The approxi=
+mate
+> +percentage is also shown when a
+> +.I pathname
+> +is the root of a mount, estimated from the number of used inodes of that=
+ file
+> +system (too high if the mount is only a subtree of the file system; file=
+ systems
+> +that do not report inode counts keep showing the number of files). Note =
+that the
+
+Ditto.
