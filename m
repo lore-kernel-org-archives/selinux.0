@@ -1,85 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797969711;
-	b=e4vtLR9817gdrS4+jKwH1qZh7a/EnCbWKfiXN8Grvs/tpEcsGEbTftaB8fjldB4GpSVa
-	 qtfih47LZlzXh9KfMlHkHfuOPNLkW0XzDk+cz1hJyUyYK6+CuWQLFkbHZZbCXAshMIBIb
-	 ksN5TRVybqsTdQy7Nzhq5qxCkV6Ve8RH8Qsf1UrtQLtvruNQHzWrrQlLgqy8OT4LVd0HZ
-	 vGmLOslY8jI/IIhRqR+omcIi2ugZ+WpkvkoTcItgyH/J6wbWLUyO83WC625GJQM+mRhPm
-	 yUX0dHUrPtjVcf+i4B9VmLxfijD6ggau6xdyNUDqUlKUOq03nUbk5bd9tocxrjC7wKA==
+	t=1797969712;
+	b=ZJZh97QtDfNn0rfvVCTfq74qPa+4L9/c78lWYnzmW/s46jUgVigHQq9Ie+SAqJ8wakT9
+	 hnifz+0odoNGSI+4dbIu8qsMT3oKdsEi9nBI4OIprPvGbc/x9pzyejIrxI0w2NUu+Oo8M
+	 xtcsO8tMkp3TJsaqC/4jfT9bFmTxJVc0eRoQe/lmDb6L3Az/fgrMbbxo/tYBCHGhy62Wp
+	 ud3AnHvRf+DHoBVGxNRlfQhNBHZ8+v+qsy56YXYhAozrpLHAKjEAipQOIS4OB5w+bCldH
+	 rzt4ximJ4XJtlWyZssMNcfuF0snwaU3sc6BOyJwRrzFRp6tjpNpcuu12uxUFC53Vbqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797969711;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797969712;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VOjdG/rXnZxmKU2KcnqjOsgIMa99URT7tsyM1mV2Pic=;
-	b=lAJro4xjRaL7szRDfdH1WZa5/AMhMFJT+w7al/MmLfatXtUE2oaeA83+4xRHYJBEHKyx
-	 m0bYx4sRYAfYTcUCsq9toLSEcSsyPT2EGYX+BR4rjaRIZVXlgOOrONSjcTrd+R6WKkbJr
-	 wu56Z0kT0ECw4c0QhrRWq4oxBQkvSEh9IMH1RFLUrmNK5E31aqguBQmSCU+OQAoRQhKQv
-	 hCdOPSdAZty0cV4Fr1sYopb8bgsTr/3tZhRieX3dHnIUzK3LIp1zOWY5h6JtfuxumQJvs
-	 ucht96ErQzoiECPpCJx8BKK/9Nbdn6q1gg9y927gU2iq/oT/g8op8bdNW1Vb5GrRbOw==
+	bh=Lok1Aq7KlOS3mSwl4N+UJFXEhzBHBYmeiHRW/Yh9+LY=;
+	b=2rhj7S1fcYd1k20CTOpRe5AYY2Pxo/0eKZ2fZX70iySSlkGp4WXcHVsXZGP3Ab9rzySz
+	 4QaAM7zmIIFJbxp8hQwWKMHasBm3HESV+8oYPvwqKlx1kG0vBAGeMD/AtcO3kGtL08ayO
+	 fuTe8U6RBc4LjP3X/Co21fRMF0zG5hu/5iS5V0iUTpR4i+779uSo7W+yypOhjKP1hFDvW
+	 sny5zdpglCQ08RW0UF5ctyXaeI2UYgYXytI4Y/kqMERlxVViain14p16wOUe8+68bT0Ip
+	 CiI9/mXCkd20ledqufbdsasBJUGSFsz0w2GEHTRomwtL1LbQl4tAU2i6osWgOcuXBYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qtQYGHer;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JDKnMIKA;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26F5A606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24B69606A69A
 	for <selinux@vger.kernel.org>; Tue, 22 Dec 2026 20:01:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26F5A606A33A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24B69606A69A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qtQYGHer
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so893540c88.1
-        for <selinux@vger.kernel.org>; Tue, 22 Dec 2026 12:01:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JDKnMIKA
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b589050416so1020397c88.0
+        for <selinux@vger.kernel.org>; Tue, 22 Dec 2026 12:01:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797969710; x=1798574510; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797969711; x=1798574511; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VOjdG/rXnZxmKU2KcnqjOsgIMa99URT7tsyM1mV2Pic=;
-        b=qtQYGHerZ5Ei065p7j1dG9YNEn8L8a6GM7MCZYBqsojdacQ4Dmpnn0rFjjA81I9bm8
-         /9j8W7Qb41yNUB7df9MATAR/2EGSxs0VWEvc7e2oK1F9fhhF/t6mYNwt8r9SYxWVtRmS
-         12TKgvXnAqD+YtcvH9FlWNP/l31ZmtzHRkMO20kCcSjE4DJ5eRPAyuwbxml273O4gIHZ
-         F9nEUsFoFfIv7+ihq+ssfGE7EDCHlwYQgYgkBQ9uurMkkM8xrA+H9vk+3v4vc6+0/lad
-         1vT1w3/I681JNlF32+NIoXVBxkbQdEdBOhnOlxpMpXSbOLbSQvkkwN3pFTDMvb313lgR
-         mSIA==
+        bh=Lok1Aq7KlOS3mSwl4N+UJFXEhzBHBYmeiHRW/Yh9+LY=;
+        b=JDKnMIKAlfMOD+2GDpsWhGmGLcwfx4AywXuJP/hmCkptO7Ou6bQTXK3kUPd1VQSWr4
+         aDesGZlqB9+tryo/+P5MepLTFtfLOD6wsanbBs8pRchhpGfS0X21k8CC4GXW/7CzCMX2
+         cKVx/SK3Qp5dKh4SUa8JX1HShBHuhINZF25QADMGeKpofTR06eq4/djR/gucbJYkMU76
+         pm/Ei6iWkUPQMmBhWgrQLMxBT72p7AnCrdHEzCy5VfYE+hz9nmdbaFWmnfGDI9opBegB
+         Su+DiGUh7u4ARadtTSKPOI2LJ/uePMbdeJqSum62ysvZh9zHfFchrwdlVZbW0Il3PgmL
+         7AGg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797969710; x=1798574510;
+        d=1e100.net; s=20260707; t=1797969711; x=1798574511;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VOjdG/rXnZxmKU2KcnqjOsgIMa99URT7tsyM1mV2Pic=;
-        b=u0xcCwXnIKFYDrDlvcmCvSGyq8GWFWpy9jB1dHTQI0E4iL2/6mLCFwx5kcbmJ8Ef1p
-         j35dUWwOJsblOUdxvOaTjzAXrZmSmnLN1BeAmzStE7T0vByG0SF3wxQqAA/mW20M8/SI
-         7B7P687lvftlvQIrQzFkXLUKzH/LAvGC4LAZF6m0U1OkzGdlDe2skBpXjOTHjsPCvFim
-         CI0D/jM+7aChqiVVXjJGFVCQ7TgGGkQFfqwtRztRaTc7xtZqzTW/w21qenIjMxWo5fRn
-         BZeICrXOdqaDw24FPHXYgibkDL4/5vftqyawH4fwsRLXF8DJmgmcDZWPHco70pfksxgD
-         FPDA==
-X-Forwarded-Encrypted: i=1; AL+hErH2+D8GzddFHZCFZPeLAcTbv4OOVWclf4oShVs0j7cQleio3ci63ImRBn820ZyEfxWq5o38ET0y@vger.kernel.org
-X-Gm-Message-State: AB4q+uGcO0btQV++8k88Sf/Hggur3PXHsP6WFyAX2LozteoSecGdpxA9
-	6zs254s5edk2XScvM7ryHuElMfYtirOTFBbW4MYSWGyDj0x6PYQayebl
-X-Gm-Gg: AZFdTZc3huReZViRL5blUrJfPO7+PT922kMi6n3d48Te4mAt9DuObhAd7a6A4GrCiPP
-	nClbttmrLZp4EXw7iI7C3E3Ht8v/Qkf1frxtXWX8/Ut8mHYTPB11wtyTpvmR9ZoEVl0rJV6g8aw
-	YCJpJl6SNzxIl21iNN800Njw+6UHcjb9jELX7UitxVvSVmycBnUUJAGMN/ArsbCoYAJCn51e+mi
-	0FqOnU4TD5zYDfKk0jOm7nwI359Ar/JfAOytP4EuUlmadtTukDJIvYmWcCGPmHYO5tblML9yAf7
-	grhicHs/BgE+cddGGuNUBJVxRJ4daEAeQWryWlfT1QPPKuUoN5WIDdWLLGASzrRGVLP3Jr8BBCB
-	EQNOJj2DLqtyd+naLLnyTqyixPz3S/S8WoCoeDLJUy2af3xa9gB2ZVQjqG36zjfsq7CGnfSF6BB
-	Ktr6CQ1HhjYFeuWGkAF7MIkrQ+Ll0vd7s6SYXLmAOTQgkHdUBK0zQoE5C9c9tSZAYLIwskUiIfR
-	gz4uKYxchJCWTlJLs8gEUCb2xA9i7gVMXVvG0h/8/pjOIQA5C6XgI1j14Ondoik0eG3EsfOxtjF
-	aEcH16LISNQB3kspFOsRlBwUg65krENl2yknpumiVcaiXODT8xVYhpgkiy0XzN9Qi3VXTWgfQy8
-	bEAE48CHzDqgNiH9D+lZZqFYQ6Pin76IjU7uqvfkGKm1j6ventcaCc19q6cWOJvDYqWRIRmEiWh
-	ysLG3Y+kKkWTAZ
-X-Received: by 2002:a05:701a:cc4b:20b0:1b3:bae1:f5f3 with SMTP id a92af1059eb24-1c9b75feff6mr2724495c88.6.1797969710131;
-        Tue, 22 Dec 2026 12:01:50 -0800 (PST)
+        bh=Lok1Aq7KlOS3mSwl4N+UJFXEhzBHBYmeiHRW/Yh9+LY=;
+        b=UyPjwWx05bXeTdfDunepV9T1TZMFzM2ZTeJL/xJJXctr3TRU/q9/FVxP/yaoTfKqQx
+         XElGA6c9CL6hVTDXlq4w1Ju2uOw4c5RSW2FFyfRYmBsf30++HR2+Tdt1hz1y1QJHFvMP
+         7NUgj9+cY9+iHHKWhQzmUBvfHrZP/BUDVjxVBUKGswNHNCYTWpc8SXfkQCXfHBYjtJD5
+         lYT+tjVNUdklhTxmirkLae0Dh7snccZSwLFEDiqdyIRYNUA1MBKUEjks0SnzsVJauIVe
+         O3QVfk3UnMcLEO+WDamJHO/2jcxQfA3LLyIw4IyEwNOSWqLthsfUQmN37e0/FvCiSPWr
+         bq1Q==
+X-Forwarded-Encrypted: i=1; AL+hErEMPMalmecgA7eOK2elSzBcR0icJx5qrQpA3TY0S0TQLSXOnqpSx/5EF5CkxsqTf7uQnYZw75fX@vger.kernel.org
+X-Gm-Message-State: AB4q+uEePO9YNlzET0P90pGUttWjzXd2WlWwgxd0EW8ouHtSRlQao2h8
+	KuxnA0s7Rg1kztfjDYVG/8SxuJtQGdri4f5eKbz6CzGVtXaFQTmu/RF3
+X-Gm-Gg: AZFdTZdRvm8RQOdLIlrzqnwGdsX/ak8651t6+IVH/sILDrIONM4JREyUsvQTrClI5rg
+	GKHwe4nFTiNCToIuy9LPUe8eNHmkOfipAxs8FFvtVROd7IXkc/CAniiEongIU13aBJ4cg8gBfQq
+	DnyL6b4A6sB+rSuKQZwdmiZrSUE1zIXfqgRZ+BTPTJZ1jWg9kIDRBlBuJVFK6w61mk1ILyyeZMJ
+	bcqIfBn0HQab8sCHaKYzmIB2wB1VMtRCSYDpXJsfAos53wjgm23KRYqrrzOSzRndzqMbqAf/a3/
+	STekyAYsX1RgUW0Mikn+Qetl6t0PZeaSFI1ftIk57+aj/0E/i44w7ZGm2Ls2sdmvlR55B6CcE93
+	UyWb5aCdsbWL1JLoL6HIStGCEuBwKSQhK4sjUHS6OF/cLVWd0wgGRUE/fdGddIYHP/XQ0awVGRt
+	Zike1kmkslzcZbbLNQOm/DBvOy8sq5br7ueeVY2my5GBFOBrofInoAlekqNONwqe64+QRBX9iJl
+	JJoVPBUinfwat1qoxmFcEqSQ6bMbDDl1zTD3BezfI5kq1IpV9azZiUWeZ6plLrGYO2xGHNYfod1
+	KwnKbrxRxSOqBSjLVDwY1xyu+sni/ezszpt2qD11uTmMPzCiDVNSMAcFNLGgAu0OcbhfM7MbLd4
+	fZl1pnrsyBQKCuFzgjxxDqmm3n1QtARpLKq61r6F3J3KLRs4P5LQE/C1sOrdWDX/SNwE=
+X-Received: by 2002:a05:701a:cbd5:10b0:199:e38c:29a0 with SMTP id a92af1059eb24-1c9b83721aamr2682045c88.31.1797969711133;
+        Tue, 22 Dec 2026 12:01:51 -0800 (PST)
 Received: from l ([2603:8002:ea00:6800:97b3:7a8a:5d8f:b72a])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm25428100c88.2.2026.12.22.12.01.49
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm25428100c88.2.2026.12.22.12.01.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:01:49 -0800 (PST)
+        Tue, 22 Dec 2026 12:01:50 -0800 (PST)
 From: Dave Seddon <dave.seddon.ca@gmail.com>
 To: netdev@vger.kernel.org
 Cc: "David S. Miller" <davem@davemloft.net>,
@@ -102,9 +101,9 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	dave.seddon.ca@gmail.com
-Subject: [RFC PATCH net-next 1/6] net: add get_net_ns_after() to walk namespaces in cookie order
-Date: Tue, 22 Dec 2026 12:01:42 -0800
-Message-ID: <20261222200147.131735-2-dave.seddon.ca@gmail.com>
+Subject: [RFC PATCH net-next 2/6] tcp_diag: factor the hash table walk into tcp_diag_dump_table()
+Date: Tue, 22 Dec 2026 12:01:43 -0800
+Message-ID: <20261222200147.131735-3-dave.seddon.ca@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261222200147.131735-1-dave.seddon.ca@gmail.com>
 References: <20261222200147.131735-1-dave.seddon.ca@gmail.com>
@@ -119,129 +118,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A multipart dump can release its namespace reference before waiting for
-userspace and use the namespace ID to resume. Expose the existing nstree
-successor lookup and add a helper to read the last published ID. Bound
-the successor search by this ID and skip namespaces at refcount zero.
+Split the body of tcp_diag_dump() into a helper that takes the
+inet_hashinfo to walk and reports whether it reached the end of the
+table or stopped because the skb is full.
 
-The bound limits forward progress to a finite range of IDs. Allocation
-precedes publication, so a lower ID may still become visible during
-the walk. Without CONFIG_NET_NS the type-specific tree is empty.
+A later patch walks more than one established hash table in a single
+dump and needs both. No functional change: a completed walk now records
+the end of the table in cb->args[1] on every path, which the next call
+already treated as "nothing left".
 
 Signed-off-by: Dave Seddon <dave.seddon.ca@gmail.com>
 ---
- include/linux/nstree.h      |  2 ++
- include/net/net_namespace.h |  1 +
- kernel/nstree.c             | 25 +++++++++++++++++--------
- net/core/net_namespace.c    | 29 +++++++++++++++++++++++++++++
- 4 files changed, 49 insertions(+), 8 deletions(-)
+ net/ipv4/tcp_diag.c | 28 ++++++++++++++++++++--------
+ 1 file changed, 20 insertions(+), 8 deletions(-)
 
-diff --git a/include/linux/nstree.h b/include/linux/nstree.h
-index eeed713804be..ef380970adbc 100644
---- a/include/linux/nstree.h
-+++ b/include/linux/nstree.h
-@@ -45,6 +45,8 @@ u64 __ns_tree_gen_id(struct ns_common *ns, u64 id);
- void __ns_tree_add(struct ns_common *ns, struct ns_tree_root *ns_tree);
- void __ns_tree_remove(struct ns_common *ns, struct ns_tree_root *ns_tree);
- struct ns_common *ns_tree_lookup_rcu(u64 ns_id, int ns_type);
-+u64 ns_tree_last_id(struct ns_tree_root *root);
-+struct ns_common *ns_tree_lookup_after_rcu(u64 ns_id, int ns_type);
- struct ns_common *__ns_tree_adjoined_rcu(struct ns_common *ns,
- 					 struct ns_tree_root *ns_tree,
- 					 bool previous);
-diff --git a/include/net/net_namespace.h b/include/net/net_namespace.h
-index 4a4d72080acd..1b0466672537 100644
---- a/include/net/net_namespace.h
-+++ b/include/net/net_namespace.h
-@@ -464,6 +464,7 @@ int peernet2id_alloc(struct net *net, struct net *peer, gfp_t gfp);
- int peernet2id(const struct net *net, struct net *peer);
- bool peernet_has_id(const struct net *net, struct net *peer);
- struct net *get_net_ns_by_id(const struct net *net, int id);
-+struct net *get_net_ns_after(u64 cookie, u64 limit);
- 
- struct pernet_operations {
- 	struct list_head list;
-diff --git a/kernel/nstree.c b/kernel/nstree.c
-index 44e07d0fa8e5..1935ddec3011 100644
---- a/kernel/nstree.c
-+++ b/kernel/nstree.c
-@@ -610,14 +610,23 @@ static ssize_t do_listns_userns(struct klistns *kls)
- 	return ret;
- }
- 
--/*
-- * Lookup a namespace with id > ns_id in either the unified tree or a type-specific tree.
-- * Returns the namespace with the smallest id that is > ns_id.
-- *
-- * No reference is taken. The caller must hold rcu_read_lock() and may only
-- * use the result as the starting point of an RCU list walk.
-+/* Last currently published ID in this type-specific tree. */
-+u64 ns_tree_last_id(struct ns_tree_root *root)
-+{
-+	struct list_head *head = &root->ns_list_head;
-+
-+	guard(ns_tree_locked_reader)();
-+	if (list_empty(head))
-+		return 0;
-+	return list_last_entry(head, struct ns_common,
-+			       ns_tree_node.ns_list_entry)->ns_id;
-+}
-+EXPORT_SYMBOL_GPL(ns_tree_last_id);
-+
-+/* Return the first namespace after ns_id. The caller holds rcu_read_lock()
-+ * and must acquire a reference before using the result outside RCU.
+diff --git a/net/ipv4/tcp_diag.c b/net/ipv4/tcp_diag.c
+index 67a21b3cf910..4aa2020b8262 100644
+--- a/net/ipv4/tcp_diag.c
++++ b/net/ipv4/tcp_diag.c
+@@ -317,20 +317,22 @@ static void twsk_build_assert(void)
   */
--static struct ns_common *lookup_ns_id_after(u64 ns_id, int ns_type)
-+struct ns_common *ns_tree_lookup_after_rcu(u64 ns_id, int ns_type)
- {
- 	struct ns_common *ret = NULL;
- 	struct ns_tree_root *ns_tree = NULL;
-@@ -710,7 +719,7 @@ static ssize_t do_listns(struct klistns *kls)
- 	rcu_read_lock();
+ #define SKARR_SZ 16
  
- 	if (kls->last_ns_id) {
--		first_ns = lookup_ns_id_after(kls->last_ns_id, ns_type);
-+		first_ns = ns_tree_lookup_after_rcu(kls->last_ns_id, ns_type);
- 		if (!first_ns) {
- 			rcu_read_unlock();
- 			return -ENOENT;
-diff --git a/net/core/net_namespace.c b/net/core/net_namespace.c
-index 217021eeab13..e4439c9dca26 100644
---- a/net/core/net_namespace.c
-+++ b/net/core/net_namespace.c
-@@ -392,6 +392,35 @@ struct net *get_net_ns_by_id(const struct net *net, int id)
- }
- EXPORT_SYMBOL_GPL(get_net_ns_by_id);
- 
-+/**
-+ * get_net_ns_after - get the next live netns in cookie order
-+ * @cookie: return the netns with the smallest cookie greater than this
-+ * @limit: highest cookie eligible for this walk
-+ *
-+ * Namespaces whose refcount already dropped to zero are skipped. The caller
-+ * must put_net() the result. Returns NULL when there is none, which is always
-+ * the case without CONFIG_NET_NS.
+-static void tcp_diag_dump(struct sk_buff *skb, struct netlink_callback *cb,
+-			  const struct inet_diag_req_v2 *r)
++/* Returns true when @hashinfo has been walked to the end, false when the
++ * skb filled up and the walk must resume from cb->args[].
 + */
-+struct net *get_net_ns_after(u64 cookie, u64 limit)
-+{
-+	struct ns_common *ns;
-+	struct net *net = NULL;
-+
-+	rcu_read_lock();
-+	while ((ns = ns_tree_lookup_after_rcu(cookie, CLONE_NEWNET))) {
-+		if (ns->ns_id > limit)
-+			break;
-+		net = maybe_get_net(to_net_ns(ns));
-+		if (net)
-+			break;
-+		cookie = ns->ns_id;
-+	}
-+	rcu_read_unlock();
-+
-+	return net;
-+}
-+EXPORT_SYMBOL_GPL(get_net_ns_after);
-+
- static __net_init void preinit_net_sysctl(struct net *net)
++static bool tcp_diag_dump_table(struct sk_buff *skb, struct netlink_callback *cb,
++				const struct inet_diag_req_v2 *r,
++				struct inet_hashinfo *hashinfo)
  {
- 	net->core.sysctl_somaxconn = SOMAXCONN;
+ 	bool net_admin = netlink_net_capable(cb->skb, CAP_NET_ADMIN);
+ 	struct inet_diag_dump_data *cb_data = cb->data;
+ 	struct net *net = sock_net(skb->sk);
+ 	u32 idiag_states = r->idiag_states;
+-	struct inet_hashinfo *hashinfo;
+ 	struct sock *sk_arr[SKARR_SZ];
+ 	int num_arr[SKARR_SZ];
+ 	int i, num, s_i, s_num;
+ 	struct sock *sk;
+ 
+-	hashinfo = net->ipv4.tcp_death_row.hashinfo;
+ 	if (idiag_states & TCPF_SYN_RECV)
+ 		idiag_states |= TCPF_NEW_SYN_RECV;
+ 	s_i = cb->args[1];
+@@ -542,7 +544,7 @@ static void tcp_diag_dump(struct sk_buff *skb, struct netlink_callback *cb,
+ 			sock_gen_put(sk_arr[idx]);
+ 		}
+ 		if (res < 0)
+-			break;
++			goto done;
+ 
+ 		cond_resched();
+ 
+@@ -551,12 +553,22 @@ static void tcp_diag_dump(struct sk_buff *skb, struct netlink_callback *cb,
+ 			goto next_chunk;
+ 		}
+ 	}
+-
++out:
++	cb->args[1] = hashinfo->ehash_mask + 1;
++	cb->args[2] = 0;
++	return true;
+ done:
+ 	cb->args[1] = i;
+ 	cb->args[2] = num;
+-out:
+-	;
++	return false;
++}
++
++static void tcp_diag_dump(struct sk_buff *skb, struct netlink_callback *cb,
++			  const struct inet_diag_req_v2 *r)
++{
++	struct net *net = sock_net(skb->sk);
++
++	tcp_diag_dump_table(skb, cb, r, net->ipv4.tcp_death_row.hashinfo);
+ }
+ 
+ static struct sock *tcp_diag_find_one_icsk(struct net *net,
