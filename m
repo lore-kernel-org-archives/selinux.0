@@ -1,83 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797969710;
-	b=q4QgZGMIHKx1V9a32N/qSCKqkbRNjCiLq5AyYVrtJl3VQgf5HdT9XFJn/6/JO7/9Ho+L
-	 ZsvxcIbetvIJPgqVB0uYR6puMRmhARPJZKs7tWaqYWP/BnW6cZMzePuviFDDm0oDQGeia
-	 kS+N/KnGyCuxDB4dKyiEOEeLybi8qRP7XL1yJ1F2Mkm8kuQQuJtLhGeSyW4iFxIUJHCNl
-	 ekr3Rd9m8Xkg43VbhUt7qDa6ccjKfJSQBCnGo4q2uIIoLuqCZ1Prf2AoWu4JKGbtWJduT
-	 esrUY9idlVTu18RpobprM9Ibn4+2GLkPS6opyOp13D2ioHt7IQCJeUKJtoUvWf6Pq/w==
+	t=1797969711;
+	b=e4vtLR9817gdrS4+jKwH1qZh7a/EnCbWKfiXN8Grvs/tpEcsGEbTftaB8fjldB4GpSVa
+	 qtfih47LZlzXh9KfMlHkHfuOPNLkW0XzDk+cz1hJyUyYK6+CuWQLFkbHZZbCXAshMIBIb
+	 ksN5TRVybqsTdQy7Nzhq5qxCkV6Ve8RH8Qsf1UrtQLtvruNQHzWrrQlLgqy8OT4LVd0HZ
+	 vGmLOslY8jI/IIhRqR+omcIi2ugZ+WpkvkoTcItgyH/J6wbWLUyO83WC625GJQM+mRhPm
+	 yUX0dHUrPtjVcf+i4B9VmLxfijD6ggau6xdyNUDqUlKUOq03nUbk5bd9tocxrjC7wKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797969710;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797969711;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=LV9x6BbEUFR1vKTsw+0NuLzaMo41G1sMZRjX42eElRw=;
-	b=TCyQ4PqZ2s3SRMhotmkAcHVqJL3eNzaLFnfD6i2DyXs0yrbGdf7xpWWLXQAuGS3Tuavk
-	 KolvaTEvFdJh5V3h1b19/e4o1Xb5WkMzCJ1BYP9h853V85C0hGaU2Q5BjLx9J/zSgjBND
-	 fJ7tU4d8xZH7LfwdMZC/G9Vblz6sawRLDAXud1SVphj5nHRtHns1Aq/gnSJPaKYmq/mij
-	 F+KRJLHNGiK2VRiZondKqa0VD9mH5oGBzOVFQypb85wtw0xG1nuMpdU2R4MMakamNbC8W
-	 F+EVtIEPBM0nc+d2B2eCH/oYxWgKJSUGNWTVPJnB2Tcq+bcynss2zz6WrzhDO7hMBzQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=VOjdG/rXnZxmKU2KcnqjOsgIMa99URT7tsyM1mV2Pic=;
+	b=lAJro4xjRaL7szRDfdH1WZa5/AMhMFJT+w7al/MmLfatXtUE2oaeA83+4xRHYJBEHKyx
+	 m0bYx4sRYAfYTcUCsq9toLSEcSsyPT2EGYX+BR4rjaRIZVXlgOOrONSjcTrd+R6WKkbJr
+	 wu56Z0kT0ECw4c0QhrRWq4oxBQkvSEh9IMH1RFLUrmNK5E31aqguBQmSCU+OQAoRQhKQv
+	 hCdOPSdAZty0cV4Fr1sYopb8bgsTr/3tZhRieX3dHnIUzK3LIp1zOWY5h6JtfuxumQJvs
+	 ucht96ErQzoiECPpCJx8BKK/9Nbdn6q1gg9y927gU2iq/oT/g8op8bdNW1Vb5GrRbOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a2Ug7bEh;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qtQYGHer;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 612B9606A33B
-	for <selinux@vger.kernel.org>; Tue, 22 Dec 2026 20:01:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 612B9606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26F5A606A33A
+	for <selinux@vger.kernel.org>; Tue, 22 Dec 2026 20:01:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26F5A606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a2Ug7bEh
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1c00498b961so1871388c88.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qtQYGHer
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so893540c88.1
         for <selinux@vger.kernel.org>; Tue, 22 Dec 2026 12:01:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797969709; x=1798574509; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LV9x6BbEUFR1vKTsw+0NuLzaMo41G1sMZRjX42eElRw=;
-        b=a2Ug7bEh9B4l/kYt9a7U25G1bF6hkLtAgF59J9iGZwL7dNDFCoXOFAa85sebIrf1AG
-         I6mMcKSrw2n0Xi6t1Xktznnu5QRUvGojeg9+myVsiM87gIYgLAf2iW8LYUsdjDDtcRU4
-         sqHng8+Ifuu3OU2MYqeGCMp/z/+ANJKOTg9Tfj/ItNqQod6TFGGJINnekyR/z3EE/UZ4
-         q7QV2RJp3JrIZ8TI6rJflFvhXKVNiB4MYvvOr5g5U0O/j9DSoBe5yLiaOhSjKhzRiq3F
-         skx+RL/GtMuHj9vyjESOrDnKLrmE+SUKH66kpuw/vJ6/xjf+KYIDbkVLCIzZcKtRR2e9
-         LHoQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797969709; x=1798574509;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797969710; x=1798574510; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LV9x6BbEUFR1vKTsw+0NuLzaMo41G1sMZRjX42eElRw=;
-        b=ZrzfeVR3a4QNKgxB7n665CLHDCT4jhjIRTl9M4V27PVR9ubkF21AlwStqkG6uveTGr
-         VqXjQI2ELXBPsFlCspP5DaOAewqXelkcTNmRbu5SLCYlHPG9SRc/PIERl3i++cWWW05U
-         PnqrzzkTkuNbnbRDtOdZRSZgicI4Yu2ytcFo49RNwC2O6GFGmtr6loIFCAwGmtTst3tE
-         6lsNH35jmmTNyHUEJgQ2+MrSedmjsIzH67mfaAG06qHT0ZPnb5ls/BcCCGjbNTY+fzqR
-         vzyHJ3ACRMNAwWEhj6Se5U0Cu5/EzUdcGIHUqcna5SgA/RBcrZaG9BK9Emjm3C7ARm7j
-         OjJw==
-X-Forwarded-Encrypted: i=1; AL+hErGtStbPVXFWkN8JD+VBOPCoc4G5gTrmp733nRiyxxOZFZ1+O7E8aXTWdr/OHgArwbQysMnnL9S0@vger.kernel.org
-X-Gm-Message-State: AB4q+uFutIfXhK2/euiX57BmknbaU6JDfMZ7e5MSRvSphE6fZu2CsMQE
-	KuCfrl/Ows1FA8C273X+rIhu/ziXi+guwMB8L6WzRfWkilhC6FBMJj6t
-X-Gm-Gg: AZFdTZdjBZF6MySLyaIjQ3QYCIO3pbJSZy/ooovIS5+eRDmiysWFrThWDFeIHGTpsCe
-	fFxqROWohXCYy9NbNLy/3sb1tftfWDYaXMgnbB57D560qR/pywrqhb9BkGkmb/Lysf9PapQUbSr
-	QpEA87jbR2tWlkwwGj3NcqpjHle+tnNbdJ/itcTAl/KcTDmr2pC9GmZVNMixlb+0wz6KytXZOtX
-	pYtM1nPc2yfhQqz3axlYd0BK2rbMxtCxYhbstcVszOgnty1u/EuJNFXVfCWMqPW2WYRiS3J4hm4
-	T8wJSa1uvw1tBl6YMuVNVAhWa+X+g+O3MTsorKBH+ETMsZPLKZcleX0drnz3G+V8FP5MV9uYaTo
-	6GcDMSxaIIm/QU5NdVVg0RV5zQt1mNOc80Oar4HHNsQjFvGXpqeqxlLdmDmZgJ1ypOpmOVdY1+d
-	Z4bo+TjtPqNzfFMiO0d079zZBCV/B6JsjST3egrz1hhPUTitfUQ2ByPa5LcfBVeugyi4OR1ZsJQ
-	/Rc8XJ75hjBiBEPArANRw+0q6kTJbfTkvz6UpOIEEoqSJcfhUSIIVviVFvZHi8Y9tivkd/nFlEU
-	5Qc2Q8B4FpAqq9yssVqyN6fR9JYtatU9ModOlPwKGo5U6G7RLvpsdP7GnBrXpMPRzuQuBdBPO5y
-	1CTTPdsobd9ZwstfTgbqlihMvaNkYA3XLBmtXch6mW3Gq7Tf+5cKE/fxMg0J6Km2nHZM=
-X-Received: by 2002:a05:701a:cb86:10b0:16d:1e24:5cc3 with SMTP id a92af1059eb24-1c9b893e7demr2812976c88.19.1797969709208;
-        Tue, 22 Dec 2026 12:01:49 -0800 (PST)
+        bh=VOjdG/rXnZxmKU2KcnqjOsgIMa99URT7tsyM1mV2Pic=;
+        b=qtQYGHerZ5Ei065p7j1dG9YNEn8L8a6GM7MCZYBqsojdacQ4Dmpnn0rFjjA81I9bm8
+         /9j8W7Qb41yNUB7df9MATAR/2EGSxs0VWEvc7e2oK1F9fhhF/t6mYNwt8r9SYxWVtRmS
+         12TKgvXnAqD+YtcvH9FlWNP/l31ZmtzHRkMO20kCcSjE4DJ5eRPAyuwbxml273O4gIHZ
+         F9nEUsFoFfIv7+ihq+ssfGE7EDCHlwYQgYgkBQ9uurMkkM8xrA+H9vk+3v4vc6+0/lad
+         1vT1w3/I681JNlF32+NIoXVBxkbQdEdBOhnOlxpMpXSbOLbSQvkkwN3pFTDMvb313lgR
+         mSIA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797969710; x=1798574510;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VOjdG/rXnZxmKU2KcnqjOsgIMa99URT7tsyM1mV2Pic=;
+        b=u0xcCwXnIKFYDrDlvcmCvSGyq8GWFWpy9jB1dHTQI0E4iL2/6mLCFwx5kcbmJ8Ef1p
+         j35dUWwOJsblOUdxvOaTjzAXrZmSmnLN1BeAmzStE7T0vByG0SF3wxQqAA/mW20M8/SI
+         7B7P687lvftlvQIrQzFkXLUKzH/LAvGC4LAZF6m0U1OkzGdlDe2skBpXjOTHjsPCvFim
+         CI0D/jM+7aChqiVVXjJGFVCQ7TgGGkQFfqwtRztRaTc7xtZqzTW/w21qenIjMxWo5fRn
+         BZeICrXOdqaDw24FPHXYgibkDL4/5vftqyawH4fwsRLXF8DJmgmcDZWPHco70pfksxgD
+         FPDA==
+X-Forwarded-Encrypted: i=1; AL+hErH2+D8GzddFHZCFZPeLAcTbv4OOVWclf4oShVs0j7cQleio3ci63ImRBn820ZyEfxWq5o38ET0y@vger.kernel.org
+X-Gm-Message-State: AB4q+uGcO0btQV++8k88Sf/Hggur3PXHsP6WFyAX2LozteoSecGdpxA9
+	6zs254s5edk2XScvM7ryHuElMfYtirOTFBbW4MYSWGyDj0x6PYQayebl
+X-Gm-Gg: AZFdTZc3huReZViRL5blUrJfPO7+PT922kMi6n3d48Te4mAt9DuObhAd7a6A4GrCiPP
+	nClbttmrLZp4EXw7iI7C3E3Ht8v/Qkf1frxtXWX8/Ut8mHYTPB11wtyTpvmR9ZoEVl0rJV6g8aw
+	YCJpJl6SNzxIl21iNN800Njw+6UHcjb9jELX7UitxVvSVmycBnUUJAGMN/ArsbCoYAJCn51e+mi
+	0FqOnU4TD5zYDfKk0jOm7nwI359Ar/JfAOytP4EuUlmadtTukDJIvYmWcCGPmHYO5tblML9yAf7
+	grhicHs/BgE+cddGGuNUBJVxRJ4daEAeQWryWlfT1QPPKuUoN5WIDdWLLGASzrRGVLP3Jr8BBCB
+	EQNOJj2DLqtyd+naLLnyTqyixPz3S/S8WoCoeDLJUy2af3xa9gB2ZVQjqG36zjfsq7CGnfSF6BB
+	Ktr6CQ1HhjYFeuWGkAF7MIkrQ+Ll0vd7s6SYXLmAOTQgkHdUBK0zQoE5C9c9tSZAYLIwskUiIfR
+	gz4uKYxchJCWTlJLs8gEUCb2xA9i7gVMXVvG0h/8/pjOIQA5C6XgI1j14Ondoik0eG3EsfOxtjF
+	aEcH16LISNQB3kspFOsRlBwUg65krENl2yknpumiVcaiXODT8xVYhpgkiy0XzN9Qi3VXTWgfQy8
+	bEAE48CHzDqgNiH9D+lZZqFYQ6Pin76IjU7uqvfkGKm1j6ventcaCc19q6cWOJvDYqWRIRmEiWh
+	ysLG3Y+kKkWTAZ
+X-Received: by 2002:a05:701a:cc4b:20b0:1b3:bae1:f5f3 with SMTP id a92af1059eb24-1c9b75feff6mr2724495c88.6.1797969710131;
+        Tue, 22 Dec 2026 12:01:50 -0800 (PST)
 Received: from l ([2603:8002:ea00:6800:97b3:7a8a:5d8f:b72a])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm25428100c88.2.2026.12.22.12.01.48
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm25428100c88.2.2026.12.22.12.01.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:01:48 -0800 (PST)
+        Tue, 22 Dec 2026 12:01:49 -0800 (PST)
 From: Dave Seddon <dave.seddon.ca@gmail.com>
 To: netdev@vger.kernel.org
 Cc: "David S. Miller" <davem@davemloft.net>,
@@ -100,10 +102,12 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	dave.seddon.ca@gmail.com
-Subject: [RFC PATCH net-next 0/6] sock_diag: host-wide TCP socket dumps
-Date: Tue, 22 Dec 2026 12:01:41 -0800
-Message-ID: <20261222200147.131735-1-dave.seddon.ca@gmail.com>
+Subject: [RFC PATCH net-next 1/6] net: add get_net_ns_after() to walk namespaces in cookie order
+Date: Tue, 22 Dec 2026 12:01:42 -0800
+Message-ID: <20261222200147.131735-2-dave.seddon.ca@gmail.com>
 X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261222200147.131735-1-dave.seddon.ca@gmail.com>
+References: <20261222200147.131735-1-dave.seddon.ca@gmail.com>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -115,177 +119,129 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi,
+A multipart dump can release its namespace reference before waiting for
+userspace and use the namespace ID to resume. Expose the existing nstree
+successor lookup and add a helper to read the last published ID. Bound
+the successor search by this ID and skip namespaces at refcount zero.
 
-I maintain a TCP monitor that reads inet_diag for every socket on a
-host. Today it finds network namespaces through /proc/<pid>/ns/net
-and /run/netns, enters each one, and sends one dump request per
-address family in each.
+The bound limits forward progress to a finite range of IDs. Allocation
+precedes publication, so a lower ID may still become visible during
+the walk. Without CONFIG_NET_NS the type-specific tree is empty.
 
-That misses a namespace which has no process and no bind mount but
-still has sockets, for example after a socket was passed to another
-process and the namespace's last process exited.
+Signed-off-by: Dave Seddon <dave.seddon.ca@gmail.com>
+---
+ include/linux/nstree.h      |  2 ++
+ include/net/net_namespace.h |  1 +
+ kernel/nstree.c             | 25 +++++++++++++++++--------
+ net/core/net_namespace.c    | 29 +++++++++++++++++++++++++++++
+ 4 files changed, 49 insertions(+), 8 deletions(-)
 
-listns() does not list such a namespace either. As I read
-kernel/nstree.c, it takes each entry with ns_get_unless_inactive(),
-so a namespace without an active reference is skipped, and a socket
-does not hold one. The selftest in patch 6 shows this: after
-"ip netns del", with a TCP socket still open, the namespace is gone
-from listns(CLONE_NEWNET). SIOCGSKNS can open the namespace of a
-socket, but it needs the socket's fd, which the collector does not
-have.
-
-The loop also repeats work. When namespaces share the established
-table, every per-namespace dump walks all of it. CPU time of one
-IPv4 plus IPv6 poll of the host and 15 more namespaces, 512 sockets
-reported (515 on the BPI-F3, which has three of its own), median of
-21. Both collectors open their netlink sockets beforehand, so
-entering namespaces is not timed: the loop is 32 requests on 16
-sockets, the host-wide dump 2 requests on one.
-
-    table buckets    per-namespace loop    one host-wide dump
-    KVM guest on a Raspberry Pi 5 (arm64)
-       16,384              6.1 ms                4.5 ms
-    1,048,576             52.4 ms                7.5 ms
-    Banana Pi BPI-F3 (riscv64), not a guest
-       65,536              106 ms                 50 ms
-    1,048,576              409 ms                 69 ms
-
-When the 15 namespaces each have a private table of 4,096 buckets,
-and only the host uses the 1,048,576-bucket table, the two are
-closer: 8.3 and 7.5 ms on the Pi, 87 and 69 ms on the BPI-F3.
-
-This RFC adds a dump that covers all namespaces with one request per
-address family:
-
-- a new message type, SOCK_DIAG_BY_FAMILY_ALL_NETNS, so that an older
-  kernel rejects the request instead of answering with a local dump;
-- INET_DIAG_NETNS_COOKIE on every record;
-- TCP over IPv4 and IPv6 only;
-- allowed only on a socket in init_net, for a sender with
-  CAP_NET_ADMIN in the initial user namespace;
-- off by default. The feature has its own switch,
-  net.core.sock_diag_all_netns (patch 5), which exists only in
-  init_net.
-
-My question: is a host-wide dump like this acceptable, or should a
-collector use listns() and per-namespace dumps, with the socket-only
-case solved somewhere else?
-
-How the walk works
-
-- Tables shared between namespaces are walked once per request.
-  Private established tables (tcp_child_ehash_entries) are walked
-  one namespace at a time, found through the namespace tree under
-  RCU, up to the largest namespace ID published when the dump
-  started.
-- No namespace reference is held while the reader is away. A
-  namespace that goes away during the dump loses its remaining
-  records.
-
-What I may have wrong:
-
-- I have no report from anyone else. The need comes from my own
-  collector.
-- There may be an existing way that I missed. As I read the code,
-  the BPF TCP iterator only shows sockets of the namespace it was
-  created in (seq_sk_match()), and sock_diag has no target-netns
-  attribute.
-- Patch 1 exports ns_tree_lookup_after_rcu() and reads the netns
-  tree from net core. Christian may prefer a different interface.
-- Lifetimes. For timewait and request sockets the cookie is read
-  under the bucket lock, relying on tcp_sk_exit_batch() purging them
-  before the namespace is freed. For kernel sockets, which hold no
-  namespace reference, the fill takes one and skips the socket if
-  teardown has begun. I am not sure either is right or needed.
-- Cost of empty private tables. An unprivileged user in its own user
-  and network namespace can set tcp_child_ehash_entries up to 16M,
-  and each empty table still has to be walked. On the BPI-F3 one
-  request then spent 1.26 s in the kernel. The walk calls
-  cond_resched() but does not check for a pending signal. Should it
-  stop on a signal, or is this cost not acceptable at all?
-
-  CPU time of one IPv4 request, median of ten, on 2 vCPU KVM guests
-  (x86-64, and arm64 on a Pi 5) and directly on the BPI-F3:
-
-                                   x86-64      arm64    riscv64
-    16 tables x 65,536 buckets     1.7 ms     1.9 ms      11 ms
-    16 tables x 1M buckets          27 ms      22 ms     159 ms
-     1 table  x 16M buckets         27 ms      22 ms     159 ms
-     8 tables x 16M buckets        200 ms     172 ms    1264 ms
-
-  With the last fixture, how late a 1 ms sleeper pinned to the
-  reader's CPU woke (PREEMPT_LAZY, HZ=250):
-
-                                   x86-64      arm64    riscv64
-    no reader, median             0.07 ms    0.06 ms    0.06 ms
-    no reader, 99th percentile    0.10 ms    0.07 ms    0.23 ms
-    reader running, median        0.40 ms     3.0 ms     2.0 ms
-    reader running, 99th pct.     0.41 ms     3.0 ms     2.0 ms
-
-  I did not measure lock hold times.
-- Ordinary dumps may be slightly slower. CPU time of a local dump,
-  median of ten, two boots of each kernel:
-
-                                     unpatched       with the series
-    BPI-F3, 100,008 sockets       565.2, 565.3 ms    568.7, 568.8 ms
-    BPI-F3, 1,006 sockets          6.88, 6.88 ms      7.03, 7.02 ms
-    Pi 5 guest, 100,003 sockets    83.7, 83.7 ms      80.6, 84.7 ms
-
-  I have not looked for the cause.
-- Nothing ran on a big-endian kernel or on a 32-bit kernel, apart
-  from the 32-bit decoder check below.
-
-Testing, on the base commit below plus this series:
-
-- The selftest, 38 cases, with lockdep and DEBUG_NET: x86-64 and
-  arm64 guests, and directly on the Pi 5 and the BPI-F3. With KASAN:
-  an x86-64 guest and the BPI-F3. rds_tcp is built in, so every
-  namespace has a kernel-owned listener.
-- An earlier selftest with 37 cases (no listns case, same kernel
-  patches), in x86-64 guests: INET_DIAG as modules, a longer stress
-  run, and KCSAN. KCSAN logged 7 data-race reports, in lockdep
-  against pipe_poll() and run_posix_cpu_timers(). None has a
-  function of this series in its stack.
-- Without CONFIG_SYSCTL the request is refused. Without
-  CONFIG_NET_NS it returns the same sockets as a local dump, each
-  with the cookie.
-- SELinux: a policy with netlink_xperm that allows local dumps and
-  denies type 22 does so.
-- The selftest's reply decoder, built and run as i686.
-
-Claude, Codex and GLM 5.3 (AI models) helped me write and test this
-series.
-
-Thanks,
-Dave
-
-Dave Seddon (6):
-  net: add get_net_ns_after() to walk namespaces in cookie order
-  tcp_diag: factor the hash table walk into tcp_diag_dump_table()
-  inet_diag: add INET_DIAG_NETNS_COOKIE
-  sock_diag: add opt-in host-wide TCP dumps
-  net: add a host sysctl for host-wide socket diagnostics
-  selftests: net: test host-wide TCP socket dumps
-
- Documentation/admin-guide/sysctl/net.rst      |  14 +
- include/linux/inet_diag.h                     |  10 +
- include/linux/nstree.h                        |   2 +
- include/linux/sock_diag.h                     |   4 +
- include/net/net_namespace.h                   |   1 +
- include/uapi/linux/inet_diag.h                |   1 +
- include/uapi/linux/sock_diag.h                |   2 +
- kernel/nstree.c                               |  25 +-
- net/core/net_namespace.c                      |  29 +
- net/core/sock_diag.c                          |  50 +-
- net/core/sysctl_net_core.c                    |  10 +
- net/ipv4/inet_diag.c                          |  70 +-
- net/ipv4/tcp_diag.c                           | 159 +++-
- security/selinux/nlmsgtab.c                   |   1 +
- tools/testing/selftests/net/Makefile          |   1 +
- .../selftests/net/inet_diag_all_netns.py      | 859 ++++++++++++++++++
- 16 files changed, 1203 insertions(+), 35 deletions(-)
- create mode 100755 tools/testing/selftests/net/inet_diag_all_netns.py
-
-
-base-commit: 73726e7bf8e67ff0c71e4034a23d16afb6412304
+diff --git a/include/linux/nstree.h b/include/linux/nstree.h
+index eeed713804be..ef380970adbc 100644
+--- a/include/linux/nstree.h
++++ b/include/linux/nstree.h
+@@ -45,6 +45,8 @@ u64 __ns_tree_gen_id(struct ns_common *ns, u64 id);
+ void __ns_tree_add(struct ns_common *ns, struct ns_tree_root *ns_tree);
+ void __ns_tree_remove(struct ns_common *ns, struct ns_tree_root *ns_tree);
+ struct ns_common *ns_tree_lookup_rcu(u64 ns_id, int ns_type);
++u64 ns_tree_last_id(struct ns_tree_root *root);
++struct ns_common *ns_tree_lookup_after_rcu(u64 ns_id, int ns_type);
+ struct ns_common *__ns_tree_adjoined_rcu(struct ns_common *ns,
+ 					 struct ns_tree_root *ns_tree,
+ 					 bool previous);
+diff --git a/include/net/net_namespace.h b/include/net/net_namespace.h
+index 4a4d72080acd..1b0466672537 100644
+--- a/include/net/net_namespace.h
++++ b/include/net/net_namespace.h
+@@ -464,6 +464,7 @@ int peernet2id_alloc(struct net *net, struct net *peer, gfp_t gfp);
+ int peernet2id(const struct net *net, struct net *peer);
+ bool peernet_has_id(const struct net *net, struct net *peer);
+ struct net *get_net_ns_by_id(const struct net *net, int id);
++struct net *get_net_ns_after(u64 cookie, u64 limit);
+ 
+ struct pernet_operations {
+ 	struct list_head list;
+diff --git a/kernel/nstree.c b/kernel/nstree.c
+index 44e07d0fa8e5..1935ddec3011 100644
+--- a/kernel/nstree.c
++++ b/kernel/nstree.c
+@@ -610,14 +610,23 @@ static ssize_t do_listns_userns(struct klistns *kls)
+ 	return ret;
+ }
+ 
+-/*
+- * Lookup a namespace with id > ns_id in either the unified tree or a type-specific tree.
+- * Returns the namespace with the smallest id that is > ns_id.
+- *
+- * No reference is taken. The caller must hold rcu_read_lock() and may only
+- * use the result as the starting point of an RCU list walk.
++/* Last currently published ID in this type-specific tree. */
++u64 ns_tree_last_id(struct ns_tree_root *root)
++{
++	struct list_head *head = &root->ns_list_head;
++
++	guard(ns_tree_locked_reader)();
++	if (list_empty(head))
++		return 0;
++	return list_last_entry(head, struct ns_common,
++			       ns_tree_node.ns_list_entry)->ns_id;
++}
++EXPORT_SYMBOL_GPL(ns_tree_last_id);
++
++/* Return the first namespace after ns_id. The caller holds rcu_read_lock()
++ * and must acquire a reference before using the result outside RCU.
+  */
+-static struct ns_common *lookup_ns_id_after(u64 ns_id, int ns_type)
++struct ns_common *ns_tree_lookup_after_rcu(u64 ns_id, int ns_type)
+ {
+ 	struct ns_common *ret = NULL;
+ 	struct ns_tree_root *ns_tree = NULL;
+@@ -710,7 +719,7 @@ static ssize_t do_listns(struct klistns *kls)
+ 	rcu_read_lock();
+ 
+ 	if (kls->last_ns_id) {
+-		first_ns = lookup_ns_id_after(kls->last_ns_id, ns_type);
++		first_ns = ns_tree_lookup_after_rcu(kls->last_ns_id, ns_type);
+ 		if (!first_ns) {
+ 			rcu_read_unlock();
+ 			return -ENOENT;
+diff --git a/net/core/net_namespace.c b/net/core/net_namespace.c
+index 217021eeab13..e4439c9dca26 100644
+--- a/net/core/net_namespace.c
++++ b/net/core/net_namespace.c
+@@ -392,6 +392,35 @@ struct net *get_net_ns_by_id(const struct net *net, int id)
+ }
+ EXPORT_SYMBOL_GPL(get_net_ns_by_id);
+ 
++/**
++ * get_net_ns_after - get the next live netns in cookie order
++ * @cookie: return the netns with the smallest cookie greater than this
++ * @limit: highest cookie eligible for this walk
++ *
++ * Namespaces whose refcount already dropped to zero are skipped. The caller
++ * must put_net() the result. Returns NULL when there is none, which is always
++ * the case without CONFIG_NET_NS.
++ */
++struct net *get_net_ns_after(u64 cookie, u64 limit)
++{
++	struct ns_common *ns;
++	struct net *net = NULL;
++
++	rcu_read_lock();
++	while ((ns = ns_tree_lookup_after_rcu(cookie, CLONE_NEWNET))) {
++		if (ns->ns_id > limit)
++			break;
++		net = maybe_get_net(to_net_ns(ns));
++		if (net)
++			break;
++		cookie = ns->ns_id;
++	}
++	rcu_read_unlock();
++
++	return net;
++}
++EXPORT_SYMBOL_GPL(get_net_ns_after);
++
+ static __net_init void preinit_net_sysctl(struct net *net)
+ {
+ 	net->core.sysctl_somaxconn = SOMAXCONN;
