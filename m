@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798056129;
-	b=U7owPnt4Y+lXL8CwVsRvigizDJIpqSHPN7S/3pzI58UGrW+QBPT1C152knx2eBv5HHlz
-	 htcV3sPiKCcoNIpkLHCi6I5GGkq3kEWW8jd92yX6x+dKBKEIAW1qShO4CJ1h5dEmGysPY
-	 q0yly1ZLFgg9PloCMYkdEvoRpMmpc1DK/H8UeJKH8OhCT9QmyukuXD3ow/UsYMdnBI/AM
-	 iDSsbyS+oyBuGXLPJ8JRr4/21MA9PysKHyRIIDdHLp8BZVtiF0sVqx0aCVswetF3EvAzf
-	 BbzXP2OMmCVRG2ZPS2In12X8dUwgkbi3S2LQKhLxeeeyYJYic34OxFPsDANCFKikfJQ==
+	b=nQIOA/othug8SFiBoF96JqnJV+Mj2OBTOzKOzE5cUYI4Pwm4jNWGHhZXAT5TItitXxgY
+	 VsJko2N0mYsq9X22rzZ9tgwmW+Wt14rNTPjjEFZ+8hGBaFdb63D9req+kGFoVBTC3XolP
+	 10ukSTxjhiYIY8SWmLfgYhq7wCu2jdILnPnLJZs0P1FtDUiH/E5bXnX7xJP7QbzViuqWd
+	 gf78k7v1BwRVOv9Z4WrYcIGoTDqdKmmpsM0buwKgKXz3aO/5CgFqM9O7t0TuqyIaRn6l4
+	 PbA37n7tIWWem4vHj+M2YUB53eeioBbXQZBRH1Gi2kSnyJlI3pCnTx4mTCShQV1wnLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798056129;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=eKhCDBkFrSUE6cYXxl750Uby2w8D4BusDo4CHj0QY+Q=;
-	b=yyZXKbEU70sv3GGhRwkrUHSL/0Vr7ZGJ0D/u1y8WqfuokccQUR9SSAlIj2WM4dPwyCKp
-	 ciCB0+0dbBRAvchpdehUry5mutRA4f+pDyUymfMVIWgqx5YASSMrILmvIt1tDbvKU5emq
-	 nN7Ws/t20mN0M/U1nDOrn8XktveXLsRoBP5gxYekKbqkSffKk7dbztoztBwT22xeGEfGk
-	 O9Mtx3z16cDo9DuVfkndSF6/hkrknjntuf3j5FPvVWTaXm8zlOfORPi/u8Im6xX7SAi/0
-	 E7YpM0AS2KoEhSG3VUTIB5s4d2A73v1//muRVvXdCWA77Bxrwge5m8T+++Fm+rBbceQ==
+	bh=GCZFHHef6lBqA/vlFLbzalMoz6l3TMA9lI/afVl2Dzw=;
+	b=fxD+8kRbQ0mCiAuZPIdybb2EE+eV8ZW6FVLlAnrrLyXBfGUtHLgtanYJpfJ2CgasEOma
+	 /+1h6vHxBEhlvh1hRY05AIrrdAdZ1AxuXT7KsggVuB3p0LhUIKp9N45haCKIc9hQZKfyg
+	 XiXvLLAYQVTOgnu/kepqE1kU2LYnY2huck1MbERzf02vzTQdx5w5bgAPFupwqnyqYNddW
+	 Bu7y9x+7uKG4mI7jy20crLm/TkoEWQ7nowUota6kBSPjyp6clOWgMsA+2vRetBbH4iPmD
+	 bo0S195nbq9x9944ULoV/9jLRVZ+UIbKKdXqrteAIbJAIuulGGuW3oV1BaQuVFHd23A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N0tXVAYP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gb20CVyO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 017B3606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81CE9606A31A
 	for <selinux@vger.kernel.org>; Wed, 23 Dec 2026 20:02:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N0tXVAYP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDD611F000D9
-	for <selinux@vger.kernel.org>; Wed, 23 Dec 2026 20:02:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gb20CVyO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51F301F000D9
+	for <selinux@vger.kernel.org>; Wed, 23 Dec 2026 20:02:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798056128;
-	bh=eKhCDBkFrSUE6cYXxl750Uby2w8D4BusDo4CHj0QY+Q=;
+	s=k20260515; t=1798056129;
+	bh=GCZFHHef6lBqA/vlFLbzalMoz6l3TMA9lI/afVl2Dzw=;
 	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=N0tXVAYPXKelHBOfV4ezrqaG6HvrPNdlqQz8dtkozwefyWqbZd7bfnKj+gRdwPz6Z
-	 5yZ2RP+NZfgpEBRX7jRlg8HyXK3AeyB7NCZWqIQs0dzdNFJUMidz+dpdAc4ozxVx2M
-	 oKvQghPkb5mqr9rGOJJAufw5ZdiYlJ1TTpxdcb+IbVjBqVFx+gIKsLdeiIuDuuFWaR
-	 q/CENo9L5mlVLBCrx8ZaC5qzzmbk0Ua0HDErno+uuLp+VjjudlLyEC4rAxRFEesJY3
-	 yQ7a/gnjS976uZvrsru5i0YjGJGI4rQS+npdW2Akdvx06RbmVuUDTvNnk6V1VRYnX0
-	 Ietn3NSVqf9KA==
-Message-ID: <sashiko-outbox-286558@kernel.org>
+	b=gb20CVyOQQdvsjQ5sNE9GsTrr3SxO4pcdMB1jGBffhbRftYj3OTjm+HZBzbKJHQN0
+	 TKSukfsf0yLRpObVejQBddU87bP9Hyg1d5U/PRkfExmHdRtLw4dMgJCjtjFemXnrka
+	 f6aDJVEzjlchJ7RQsbkhhnbb6mkp4GSYsKsJPtd+1KCbrGrOBEwgy/P7dpZ3sK7UFr
+	 1KrSVF9iNuOecUwd2/4Yy8DjXFJ11XeKAxS065us0Ecnp5tEkWA892p+jH5/HZfvQs
+	 DANjFATSs6pd1/a7/hY3UW56Qr/xxcX9/5pakAdotY/k38hO/HMRAQzavbMHzzRkbx
+	 sYIG26XYuCCRw==
+Message-ID: <sashiko-outbox-286561@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH net-next 1/6] net: add get_net_ns_after() to walk
- namespaces in cookie order
+Subject: Re: [RFC PATCH net-next 4/6] sock_diag: add opt-in host-wide TCP
+ dumps
 Reply-To: sashiko-reviews@lists.linux.dev
 Cc: selinux@vger.kernel.org
-In-Reply-To: <20261222200147.131735-2-dave.seddon.ca@gmail.com>
+In-Reply-To: <20261222200147.131735-5-dave.seddon.ca@gmail.com>
 References: <20261222200147.131735-1-dave.seddon.ca@gmail.com>
- <20261222200147.131735-2-dave.seddon.ca@gmail.com>
+ <20261222200147.131735-5-dave.seddon.ca@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: selinux@vger.kernel.org
@@ -62,165 +62,76 @@ Precedence: list
 MIME-Version: 1.0
 Date: Wed, 23 Dec 2026 20:02:08 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] net: get_net_ns_after() re-acquires ns_tree_lock in loop on
-  dying netns
-- [Low] nstree: ns_tree_last_id() takes raw ns_tree_root instead of
-  ns_type
-- [Low] nstree: ns_tree_lookup_after_rcu() omits RCU_LOCKDEP_WARN()
-  check
-- [Low] net: undocumented process-context requirement on new
-  nstree/netns APIs
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] tcp_diag: O(N log N) ns_tree_lock walk in
+  tcp_diag_dump_all_netns()
 --
 
-commit 491777749c5f1046ed704c172852117433b78324
+commit 24ceffae3be5ce8303af20095b5af595035ec22e
 Author: Dave Seddon <dave.seddon.ca@gmail.com>
 
-net: add get_net_ns_after() to walk namespaces in cookie order
+sock_diag: add opt-in host-wide TCP dumps
 
-This commit exports ns_tree_last_id() and exposes ns_tree_lookup_after_rcu()
-to look up namespaces by ID, and adds get_net_ns_after() to iterate live
-network namespaces in cookie order up to a caller-supplied limit.
-
-> diff --git a/kernel/nstree.c b/kernel/nstree.c
-> index 44e07d0fa8e5d..1935ddec30116 100644
-> --- a/kernel/nstree.c
-> +++ b/kernel/nstree.c
-> @@ -610,14 +610,23 @@ static ssize_t do_listns_userns(struct klistns *kls)
->  	return ret;
->  }
-> =20
-> -/*
-> - * Lookup a namespace with id > ns_id in either the unified tree or a ty=
-pe-specific tree.
-> - * Returns the namespace with the smallest id that is > ns_id.
-> - *
-> - * No reference is taken. The caller must hold rcu_read_lock() and may o=
-nly
-> - * use the result as the starting point of an RCU list walk.
-> +/* Last currently published ID in this type-specific tree. */
-> +u64 ns_tree_last_id(struct ns_tree_root *root)
-> +{
-> +	struct list_head *head =3D &root->ns_list_head;
-> +
-> +	guard(ns_tree_locked_reader)();
-> +	if (list_empty(head))
-> +		return 0;
-> +	return list_last_entry(head, struct ns_common,
-> +			       ns_tree_node.ns_list_entry)->ns_id;
-> +}
-> +EXPORT_SYMBOL_GPL(ns_tree_last_id);
-
-[Severity: Low]
-Should ns_tree_last_id() take an int ns_type instead of a raw
-struct ns_tree_root *?
-
-Sibling public lookups (ns_tree_lookup_rcu(), ns_tree_lookup_after_rcu())
-take int ns_type, while raw ns_tree_root helpers use a double-underscore
-prefix wrapped by _Generic macros.
-
-Because struct ns_tree_root is also used by ns_unified_root and
-ns_owner_root, which link via ns_unified_node and ns_owner_node, passing
-either would silently compute the wrong container_of offset through
-ns_tree_node.ns_list_entry.
-
-Also, net_ns_tree is the only per-type root exported to modules, so
-taking int ns_type (or adding a netns helper alongside get_net_ns_after())
-avoids forcing modular callers to reach directly for &net_ns_tree.
-
-> +
-> +/* Return the first namespace after ns_id. The caller holds rcu_read_loc=
-k()
-> + * and must acquire a reference before using the result outside RCU.
->   */
-> -static struct ns_common *lookup_ns_id_after(u64 ns_id, int ns_type)
-> +struct ns_common *ns_tree_lookup_after_rcu(u64 ns_id, int ns_type)
-
-[Severity: Low]
-Should ns_tree_lookup_after_rcu() check rcu_read_lock_held() with
-RCU_LOCKDEP_WARN() at entry?
-
-Unlike ns_tree_lookup_rcu() and __ns_tree_adjoined_rcu(), it uses
-guard(ns_tree_locked_reader)() without calling any RCU primitive
-internally.  A caller that forgets rcu_read_lock() receives an
-unreferenced pointer without triggering a CONFIG_PROVE_RCU warning.
+This patch adds SOCK_DIAG_BY_FAMILY_ALL_NETNS so a host administrator on an
+init_net socket can dump IPv4 or IPv6 TCP sockets across all network
+namespaces, walking shared tables once and then iterating per-netns ehash
+tables.
 
 [ ... ]
 
-> diff --git a/net/core/net_namespace.c b/net/core/net_namespace.c
-> index 217021eeab131..e4439c9dca268 100644
-> --- a/net/core/net_namespace.c
-> +++ b/net/core/net_namespace.c
-> @@ -392,6 +392,35 @@ struct net *get_net_ns_by_id(const struct net *net, =
-int id)
->  }
->  EXPORT_SYMBOL_GPL(get_net_ns_by_id);
-> =20
-> +/**
-> + * get_net_ns_after - get the next live netns in cookie order
-> + * @cookie: return the netns with the smallest cookie greater than this
-> + * @limit: highest cookie eligible for this walk
-> + *
-> + * Namespaces whose refcount already dropped to zero are skipped. The ca=
-ller
-> + * must put_net() the result. Returns NULL when there is none, which is =
-always
-> + * the case without CONFIG_NET_NS.
-> + */
+> diff --git a/net/ipv4/tcp_diag.c b/net/ipv4/tcp_diag.c
+> index a9317eded2e07..2863ce402d7b7 100644
+> --- a/net/ipv4/tcp_diag.c
+> +++ b/net/ipv4/tcp_diag.c
 
-[Severity: Low]
-Should the comments on get_net_ns_after(), ns_tree_last_id(), and
-ns_tree_lookup_after_rcu() document that callers must be in process
-context?
+[ ... ]
 
-All three acquire ns_tree_lock via guard(ns_tree_locked_reader)(), which
-takes plain spin_lock() without disabling BH or IRQs.
+> @@ -573,12 +613,69 @@ static bool tcp_diag_dump_table(struct sk_buff *skb=
+, struct netlink_callback *cb
 
-Because get_net_ns_after() sits right below BH/IRQ-safe get_net_ns_by_id()
-and ns_tree_lookup_after_rcu() carries an _rcu suffix like lockless
-ns_tree_lookup_rcu(), calling them from softirq, hardirq, or under a
-raw_spinlock_t would self-deadlock or trigger a raw lock nesting warning.
+[ ... ]
 
-> +struct net *get_net_ns_after(u64 cookie, u64 limit)
-> +{
-> +	struct ns_common *ns;
-> +	struct net *net =3D NULL;
+> +	/* lhash2 and bhash2 are never per-netns; cb->args[0] stays past them. =
+*/
+> +	while (cb_data->net_cursor < cb_data->net_limit &&
+> +	       (net =3D get_net_ns_after(cb_data->net_cursor, cb_data->net_limi=
+t))) {
+> +		struct inet_hashinfo *hashinfo =3D net->ipv4.tcp_death_row.hashinfo;
+> +		u64 cookie =3D net->net_cookie;
+> +		bool done =3D true;
 > +
-> +	rcu_read_lock();
-> +	while ((ns =3D ns_tree_lookup_after_rcu(cookie, CLONE_NEWNET))) {
-> +		if (ns->ns_id > limit)
-> +			break;
-> +		net =3D maybe_get_net(to_net_ns(ns));
-> +		if (net)
-> +			break;
-> +		cookie =3D ns->ns_id;
-> +	}
-> +	rcu_read_unlock();
-> +
-> +	return net;
-> +}
+> +		if (hashinfo->ehash !=3D shared->ehash) {
+> +			/* First visit, or the netns we stopped in is gone. */
+> +			if (cb_data->net_partial !=3D cookie) {
+> +				cb->args[1] =3D 0;
+> +				cb->args[2] =3D 0;
+> +			}
+> +			cb_data->net_partial =3D cookie;
+> +			done =3D tcp_diag_dump_table(skb, cb, r, hashinfo);
+> +		}
+> +		put_net(net);
 
 [Severity: Medium]
-Can this loop contend heavily on the global ns_tree_lock when skipping
-dying network namespaces?
+Can this loop cause O(N log N) global ns_tree_lock contention on hosts with
+many network namespaces, even when no private TCP ehash tables exist?
 
-Each iteration calls ns_tree_lookup_after_rcu(), which takes
-read_seqlock_excl(&ns_tree_lock) and descends the rbtree from the root.
-That lock is an exclusive global spinlock shared across all eight
-namespace types.
+inet_diag_dump_start() sets cb_data->net_limit whenever any state outside
+TCPF_LISTEN | TCPF_BOUND_INACTIVE is requested.  With the default
+sysctl_tcp_child_ehash_entries =3D=3D 0, every child shares init_net's ehas=
+h,
+yet this loop still visits every netns and bounces its refcount twice.
 
-Because __put_net() defers ns_tree_remove() to the single cleanup_net()
-worker, a backlog of K dying namespaces causes K + 1 global spinlock
-acquisitions and O(K log N) rbtree walks, directly contending with
-cleanup_net() trying to unlink them.  Calls with cookie >=3D limit or
-cookie =3D=3D 0 also acquire ns_tree_lock unnecessarily.
+Each step calls get_net_ns_after() -> ns_tree_lookup_after_rcu(), taking
+the global exclusive ns_tree_lock via read_seqlock_excl() and descending
+the rbtree from the root (repeating inside rcu_read_lock() for dying
+namespaces), contending with namespace creation and teardown host-wide.
 
-Since net_ns_tree.ns_list_head is sorted by ns_id and unlinked with
-list_bidir_del_rcu(), this could return NULL early on cookie >=3D limit,
-do at most one rbtree lookup (or start from ns_list_head.next when
-cookie =3D=3D 0), and step forward locklessly under RCU as do_listns() does.
+Tracking whether any per-netns TCP hashinfo is allocated would skip this
+walk in the common case, and walking ns_list_head under RCU instead of
+re-descending the rbtree per step would avoid repeated ns_tree_lock
+acquisitions when private tables are in use.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222200147.1317=
-35-1-dave.seddon.ca@gmail.com?part=3D1
+35-1-dave.seddon.ca@gmail.com?part=3D4
