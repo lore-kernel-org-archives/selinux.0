@@ -1,69 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.27.209
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.167
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798037565;
-	b=JzI1Iud0wWgy/PuxlxU32XIXX4mtF+ZNYIo6SxnfJbFl4zUkBzKG6R3Lk037ndwktGdo
-	 QebS2MZSLbzoCyUZmu63INRFMVlj7lp4kHGiGt5aSriUXFv5DQ7Y9OJOGf2cM0lDX6pob
-	 jm2kKwgsa+xNI/BgEP8gOYLHTgOL1FpAFRouO/J/KdAEsetu/dMRcrLRHYYELazm+rlqx
-	 TXD5GXtFMkk/KEjGsUusOid6ONBxtbf+B8w6Z8bk+bXoxTUlwK0Mt3GDdVt07hAZTM5xo
-	 tI/jXIbgp33podZ+49+DDbLZxb7BgcYXTd18gtg4rf8mR1fbIONxJqq7hp77deea/dw==
+	t=1798038767;
+	b=mAfwfvXXIUNxEC2ep+wbWKYg8v2jNJk9ugI7h+zGAAOsq+meFvFWJ1VdWTZ04ZaqM9nn
+	 DKbK8Qf4T4M6x+ey3QNns0CIyGJlC0Qvrw1ES2hNxrm8XLazTRSQFqxP8A1hhWEcmMd4d
+	 Cnct7FhGd3SngO5ua4dfF/xxB7atFFOPtSu3uAhoxxmWYvx07irhTjEJ9Nmj/IFQvdNuD
+	 fkPc6CET5y40qqrHtQtfcQV75AlJ12FjjzIKYDrQFF+8c702bdPzs21OPa4/VVC7pnGDA
+	 wBMlkUbjmx6HyPkAbgjvnygeLnJQGko5b3cTab2jjp1Cyl8xPGrcHVtsj8n7bnyjibA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798037565;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:Feedback-ID:X-SES-Outgoing;
-	bh=1gAto56HDnJ6Ku6uRmZvp1p9RANyOics0yojCWxYeUs=;
-	b=KyfDS2lvXqtCINBrfsnA/2INcbBabTaRlvfvDWy5SQisx7WzNwBWII2VX4mkhJkncTqz
-	 6h1nxwUvIscRFvLvlErFRw3rDT5CaRbVh0f9QxwEn5iy2UESdhhZts003OGumMa06NZfQ
-	 HdPsivj/FWTPo7eG2j42OyhTJjIBPQPbRJPXOmStuTMpkXK3h4H77Tm2fzvYTz4M+oLZw
-	 eSn+MrFkXPzyF51OcGUJEBtLW3NRVwbuhe2DH496EEWoZ2nZye3zFGw8E3LZFXJ1d6F9g
-	 nkYa/Gn7if/NvASqFNnGZL7DVEgGeA1tU2y3aF5Sjyl2ES339vCGX7rqg6XpK+M0FaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798038767;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=vQoe81Xrrce3S9/KKhT2O+ZKuZMz0XZMv9jOPTBzvvQ=;
+	b=hOlwH/xvucxdYaRUHGXFMbjqblUOGnHgbCz6BP7Vzy7z8C0kRLMlZkP1VLyF+zbQ4FSd
+	 x780alBLz54QWe7QJDDXD16iTQe0bffS9QPZO1I5U6L32CXPN9pqhxAfrFBiFje7gqTtE
+	 I9IPUTaroQUfAonfRkJC/G4ElECcpRoeYoni4LZN4UIGyGyizWnoZpXbgrdxJ1bpfiNH7
+	 NLeynQfcE6PT9xvtudQkOZIlBRu1ynrFtNENgnA5vtXdV4UeiCprMfHa6BdYqu3reBP+t
+	 yxVy+INLiwhapkWisr076K75vPXlIcUcqD0//KAUwr23JeVDL1B2sTQ0ZGnUkA/IjIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lime-technology.com;
-	spf=pass smtp.mailfrom=us-west-2.amazonses.com;
-	dkim=pass header.d=lime-technology.com header.i=@lime-technology.com header.a=rsa-sha256 header.s=qowqvhjm6afz3clx5gdyljzijri7jh7i header.b=uw4crq9Z;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=j0Dr9ETv;
-	arc=none smtp.remote-ip=54.240.27.209
-Received: from a27-209.smtp-out.us-west-2.amazonses.com (a27-209.smtp-out.us-west-2.amazonses.com [54.240.27.209])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b="Ya7DdB/V";
+	arc=none smtp.remote-ip=185.70.43.167
+Received: from mail-43167.protonmail.ch (mail-43167.protonmail.ch [185.70.43.167])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2F30606A31A
-	for <selinux@vger.kernel.org>; Wed, 23 Dec 2026 14:52:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2F30606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=lime-technology.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=us-west-2.amazonses.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8FDB606A31A;
+	Wed, 23 Dec 2026 15:12:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8FDB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lime-technology.com header.i=@lime-technology.com header.a=rsa-sha256 header.s=qowqvhjm6afz3clx5gdyljzijri7jh7i header.b=uw4crq9Z;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=j0Dr9ETv
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=qowqvhjm6afz3clx5gdyljzijri7jh7i; d=lime-technology.com;
-	t=1798037564;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=YNFFJ4r7cwvqphO6ETAN/nDEEOZoYLX4NTTFb6EHqSk=;
-	b=uw4crq9ZtcJhchonGefmL4SZ4mhv/vezwxmxavWMSNA8j1mZDCAb2BIe4zuvPRs0
-	oa9S9s2fcTw2gHkCKXaw/sa/OCyCYBKTh6hNgchmiyJPbA5cehr+Fld4lcTWOUwedHr
-	mhYqJ7YEL40LooQycxJr3c9GKG+CcfzGso6G8cd56LaMgd9iaTXOXvs2H0wChnAXS57
-	bfQZQKGND66z2XeWOTuIufpbyz8IIAeabHO23bj9181yudlWmDKpABUXdvE4pV9Gfob
-	A89g1GXpmtscNyEydhw4DHafyfTkcNsUrMZpQM05wIiaxK8PoO1CEc4SbVcfIlX9CcD
-	PETlWWfT5w==
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798037564;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:MIME-Version:Feedback-ID;
-	bh=YNFFJ4r7cwvqphO6ETAN/nDEEOZoYLX4NTTFb6EHqSk=;
-	b=j0Dr9ETvs1JaTp/boI7CKDuEQF2SfQxiVHoq+mAsGhQNYoIRa+THd/BQVNUGNxGY
-	xyQlmvkyz++OdKAaEvAp3EOfYBZsD+Rx0Or1Hn9u/qg4O7POQL0MiJRWIvYgiISVGmo
-	R15Tz7f3kvOlpDqOZ6vUSNINTdqT6gCv4KSI+i9s=
-From: Simon Fairweather <simon@lime-technology.com>
-To: selinux@vger.kernel.org
-Cc: stephen.smalley.work@gmail.com
-Subject: [RFC PATCH userspace v2 2/2] libsemanage: restore final policy files
- when installation fails
-Date: Wed, 23 Dec 2026 14:52:44 +0000
-Message-ID: <010101a2a363ec6d-462fc9a2-e47a-4f00-9818-29dd291863b0-000000@us-west-2.amazonses.com>
-In-Reply-To: <010101a2a363e495-c1807d65-d5cb-4364-bf4d-e4614b2b4c93-000000@us-west-2.amazonses.com>
-References: <010101a2a363e495-c1807d65-d5cb-4364-bf4d-e4614b2b4c93-000000@us-west-2.amazonses.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Ya7DdB/V
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1798038754; x=1798297954;
+	bh=vQoe81Xrrce3S9/KKhT2O+ZKuZMz0XZMv9jOPTBzvvQ=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=Ya7DdB/VKa7F9TvIwc2Z6vP2pIh6kaOz7i4q6kFCITBVy3HbTHX8xPeTbJ6x0J8tK
+	 /gJz1eAoru3okofleG+VFI5QENNvJ8RnzlUWgc02XWlaOZZr/zQZ6nBgmZNfttx0Lo
+	 wu3oooXjNgj6xFyzXLAWWN0r+czB2jF1hr2v/PxdK9xdLNDxFyAQnOFgJSq3CzXP+U
+	 HY8M95gx1cXmjPKRXQdSsZ9rIA2t3zj/OQ/2aqvDfADnpSPy4LQ+w+gdCLAfGRtxCG
+	 9stil+vleZqV+XMMxXv2r4CNFOoyK77qjH6nlzXnvHl9r6AN37Uwo4g0384ABiru2p
+	 J4p4u4zvtua9A==
+Date: Wed, 23 Dec 2026 15:12:28 +0000
+To: Stephen Smalley <stephen.smalley.work@gmail.com>, "paul@paul-moore.com" <paul@paul-moore.com>
+From: vaibhav agarwal <contectforbusiness@proton.me>
+Cc: "omosnacek@gmail.com" <omosnacek@gmail.com>, "selinux@vger.kernel.org" <selinux@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: ping: [PATCH v2] selinux: fix memory leak on early failures in  policydb_read()
+Message-ID: <SDI4njJ3pOCDwW2UEt9i7R6LvvzF6-0E5dWunGHVAMFHIhhERolHmn2ZuM0MonCiRZjQUyLjX1TMs5d9y8SOs5NygKK9UCVejb84MQRQIYI=@proton.me>
+In-Reply-To: <1mW6X0tPNm96HEZ6fqir_qxHi_C1uDySQ3V03u8turnxqzoVITBt7yfZjr9F6Ry5miS2Lxfy2uXIpoJF_mn1DBLYWPSJD2MoxKBMzCtjQp4=@proton.me>
+References: <1mW6X0tPNm96HEZ6fqir_qxHi_C1uDySQ3V03u8turnxqzoVITBt7yfZjr9F6Ry5miS2Lxfy2uXIpoJF_mn1DBLYWPSJD2MoxKBMzCtjQp4=@proton.me>
+Feedback-ID: 147676893:user:proton
+X-Pm-Message-ID: 7f0dc4e2db32c5e6c9ec8dae9f1ced011be96e73
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -73,572 +64,111 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Feedback-ID: ::1.us-west-2.xARkzjMu0fo7E6GQ7417QKVSxxtxp2LwwGoVph/f1Sk=:AmazonSES
-X-SES-Outgoing: 2026.12.23-54.240.27.209
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-The active store can roll back while the final policy files retain
-the failed transaction. Link the existing files before replacing them
-and restore each replaced path when final installation or reload fails.
-Reload the restored policy if the previous load was attempted and the
-active store and final files were both restored.
+Is there anything wrong with this, or do you need any help? It's been some =
+time since I received a reply. I know you all are busy with the holidays an=
+d work, and I also just want to say happy holidays to all of you. I love al=
+l the work that you put into maintaining the kernel that the world relies o=
+n
+-------- Original Message --------
+On Friday, 12/18/26 at 12:34 vaibhav agarwal <contectforbusiness@proton.me>=
+ wrote:
+From: Vaibhav Agarwal <contectforbusiness@proton.me>
 
-Once the next commit has the active lock, remove stale backup links
-and warn. The commit installs the final files from the store again.
-This lets later commits proceed after an interruption without copying
-policy payloads to a separate backup store.
+Three error paths in the symbol-table loop of policydb_read()
+jump to "out" instead of "bad" on failure: the size_check()
+on nel, symtab_init() and roles_init(). Every other failure
+in the function goes to "bad", including the analogous
+role-transition size_check() just below and every read_f[]()
+failure inside the loop body.
 
-Cover a loader error, restoration of an absent path, a failure after
-file_contexts was replaced, and a retry with leftover backup links.
+Jumping to "out" returns without calling policydb_destroy(),
+so everything allocated so far -- the symbol tables (htables,
+entries, keys and datums, including nested structures) built
+in earlier iterations, the current table when roles_init()
+fails, and any pre-loop ebitmaps -- is leaked. The caller,
+security_load_policy(), frees only the sidtab and the
+policydb container on this path, and the policydb is
+embedded in that container, so all of those allocations are
+orphaned. Repeated malformed policy loads therefore leak
+kernel memory without bound, roughly 66 bytes per attempt
+for a single valid commons entry.
 
-Signed-off-by: Simon Fairweather <simon@lime-technology.com>
+Route all three failures to "bad" instead. This is safe at
+each site:
+
+* size_check(): symtab[i] has not been initialised yet for
+  this iteration; earlier tables are complete and
+  destroyable.
+* symtab_init(): hashtab_init() zeroes nel/size/htable
+  before allocating and leaves htable =3D=3D NULL and size =3D=3D 0
+  on -ENOMEM, which hashtab_destroy() handles.
+* roles_init(): it frees its own key and role datum on
+  failure and inserts nothing on failure; symtab_init() has
+  already allocated the roles htable, which
+  policydb_destroy() then frees.
+
+In all three cases rtk and rtd are still NULL (initialised
+so at function entry and first allocated only after the
+loop), so the kfree(rtk)/kfree(rtd) in "bad:" are no-ops.
+"bad:" is already the error label used at the top of this
+function with a fully zeroed policydb, so destroying the
+partially built one here follows the existing design.
+
+Testing: reproduced in QEMU (GitHub Actions run
+https://github.com/thisisforlearn/kproof/actions/runs/48776777043):
+100 single-write loads of a crafted 65-byte policy (valid
+commons entry, then classes nel=3D0x10000000 failing
+size_check) each return -EINVAL; on the unpatched kernel
+kmemleak reports the leaked policydb allocations
+(common_read/str_read/hashtab_init + policydb_read stacks),
+with the fix there are no predicted-site hits and the
+-EINVAL result is preserved. checkpatch --strict: 0 errors.
+Harness: https://github.com/thisisforlearn/kproof
+
+Fixes: 9f515660c829 ("selinux: check length fields in policies")
+Fixes: e0ac568de1fa ("selinux: reduce the use of hard-coded hash sizes")
+Signed-off-by: Vaibhav Agarwal <contectforbusiness@proton.me>
+Acked-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsemanage/src/semanage_store.c              | 125 +++++++-
- libsemanage/tests/.gitignore                  |   1 +
- libsemanage/tests/Makefile                    |  10 +-
- .../tests/regression/test_final_rollback.c    | 283 ++++++++++++++++++
- 4 files changed, 410 insertions(+), 9 deletions(-)
- create mode 100644 libsemanage/tests/regression/test_final_rollback.c
+Changes in v2:
+- Add explicit From: header to match Signed-off-by.
+- Add Acked-by from Stephen Smalley.
+- Add Fixes: e0ac568de1fa for the symtab_init()/roles_init() paths.
+- Link to v1: https://lore.kernel.org/selinux/xNs8NpObr1ypcNaYPpxh6nN48YLbk=
+qoPMwsBTEfkd8I0GTDXHmNfZvWqLn-31juVxTNz1J-p7YjAN3O08czPQFR_aYo1OFT0bWO4D6be=
+4G4=3D@proton.me/
 
-diff --git a/libsemanage/src/semanage_store.c b/libsemanage/src/semanage_store.c
-index ee018e506..e518342a1 100644
---- a/libsemanage/src/semanage_store.c
-+++ b/libsemanage/src/semanage_store.c
-@@ -4,6 +4,7 @@
-  *          Christopher Ashworth <cashworth@tresys.com>
-  *          Chris PeBenito <cpebenito@tresys.com>
-  *	    Caleb Case <ccase@tresys.com>
-+ *	    Simon Fairweather <simon@lime-technology.com> (rollback)
-  *
-  * Copyright (C) 2004-2006,2009 Tresys Technology, LLC
-  * Copyright (C) 2005 Red Hat, Inc.
-@@ -1979,10 +1980,87 @@ cleanup:
- 	return status;
- }
- 
-+struct semanage_final_backup {
-+	char *path;
-+	bool has_original;
-+	bool installed;
-+	bool preserve_backup;
-+};
-+
-+/* The active lock is held and this commit will install new final files.
-+ * Discard backups from an interrupted commit or a failed rollback. */
-+static int semanage_prepare_final_backups(semanage_handle_t *sh,
-+					  struct semanage_final_backup *backups)
-+{
-+	for (int i = 1; i < SEMANAGE_FINAL_PATH_NUM; i++) {
-+		const char *dst =
-+			semanage_final_path(SEMANAGE_FINAL_SELINUX, i);
-+		const char *basename = strrchr(dst, '/');
-+		char *path;
-+
-+		assert(basename);
-+		if (asprintf(&path, "%.*s/.semanage-rollback-%s",
-+			     (int)(basename - dst), dst, basename + 1) < 0) {
-+			ERR(sh, "Could not allocate backup path for %s.", dst);
-+			return -1;
-+		}
-+		backups[i].path = path;
-+		if (unlink(path) == 0) {
-+			WARN(sh, "Removed stale final policy backup %s.", path);
-+		} else if (errno != ENOENT) {
-+			ERR(sh, "Could not remove stale final policy backup %s: %m.",
-+			    path);
-+			return -1;
-+		}
-+	}
-+	return 0;
-+}
-+
-+static int semanage_restore_final(semanage_handle_t *sh,
-+				  struct semanage_final_backup *backups)
-+{
-+	int status = 0;
-+
-+	for (int i = 1; i < SEMANAGE_FINAL_PATH_NUM; i++) {
-+		struct semanage_final_backup *backup = &backups[i];
-+		const char *dst =
-+			semanage_final_path(SEMANAGE_FINAL_SELINUX, i);
-+		int ret;
-+
-+		if (!backup->installed)
-+			continue;
-+
-+		if (backup->has_original)
-+			ret = rename(backup->path, dst);
-+		else {
-+			ret = unlink(dst);
-+			if (ret < 0 && errno == ENOENT)
-+				ret = 0;
-+		}
-+
-+		if (ret < 0) {
-+			if (backup->has_original) {
-+				ERR(sh, "Could not restore %s from %s: %m.",
-+				    dst, backup->path);
-+				/* Keep the original inode available for recovery. */
-+				backup->preserve_backup = true;
-+			} else {
-+				ERR(sh,
-+				    "Could not remove new final policy file %s: %m.",
-+				    dst);
-+			}
-+			status = -1;
-+		}
-+	}
-+	return status;
-+}
-+
- /* Load the contexts of the final tmp into the final selinux directory.
-  * Return 0 on success, -3 on error.
-  */
--static int semanage_install_final_tmp(semanage_handle_t *sh)
-+static int semanage_install_final_tmp(semanage_handle_t *sh,
-+				      struct semanage_final_backup *backups,
-+				      bool *reload_attempted)
- {
- 	int status = -3;
- 	int ret = 0;
-@@ -2019,12 +2097,24 @@ static int semanage_install_final_tmp(semanage_handle_t *sh)
- 			goto cleanup;
- 		}
- 
-+		/* Keep the original inode, including a symlink itself. The new
-+		 * file replaces dst by rename, so no policy payload is copied
-+		 * to make the backup. */
-+		if (linkat(AT_FDCWD, dst, AT_FDCWD, backups[i].path, 0) == 0) {
-+			backups[i].has_original = true;
-+		} else if (errno != ENOENT) {
-+			ERR(sh, "Could not back up final policy file %s: %m.",
-+			    dst);
-+			goto cleanup;
-+		}
-+
- 		ret = semanage_copy_file(sh, src, dst, sh->conf->file_mode,
- 					 true);
- 		if (ret < 0) {
- 			ERR(sh, "Could not copy %s to %s.", src, dst);
- 			goto cleanup;
- 		}
-+		backups[i].installed = true;
- 	}
- 
- 	if (!sh->do_reload)
-@@ -2057,6 +2147,7 @@ static int semanage_install_final_tmp(semanage_handle_t *sh)
- 		goto skip_reload;
- 	}
- 
-+	*reload_attempted = true;
- 	if (semanage_reload_policy(sh)) {
- 		goto cleanup;
- 	}
-@@ -2074,6 +2165,8 @@ cleanup:
- static int semanage_commit_sandbox(semanage_handle_t *sh)
- {
- 	int commit_number, fd, retval;
-+	struct semanage_final_backup backups[SEMANAGE_FINAL_PATH_NUM] = { 0 };
-+	bool reload_attempted = false;
- 	char write_buf[32];
- 	const char *commit_filename =
- 		semanage_path(SEMANAGE_TMP, SEMANAGE_COMMIT_NUM_FILE);
-@@ -2130,6 +2223,11 @@ static int semanage_commit_sandbox(semanage_handle_t *sh)
- 	if (semanage_get_active_lock(sh) < 0) {
- 		return -1;
- 	}
-+	if (semanage_prepare_final_backups(sh, backups) < 0) {
-+		retval = -1;
-+		goto cleanup;
-+	}
-+
- 	/* make the backup of the current active directory */
- 	if (stat(backup, &buf) == 0) {
- 		if (S_ISDIR(buf.st_mode) &&
-@@ -2164,11 +2262,10 @@ static int semanage_commit_sandbox(semanage_handle_t *sh)
- 		retval = -1;
- 		goto cleanup;
- 	}
--	if (semanage_install_final_tmp(sh) != 0) {
--		/* note that if an error occurs during the next three
--		 * function then the store will be left in an
--		 * inconsistent state */
-+	if (semanage_install_final_tmp(sh, backups, &reload_attempted) != 0) {
- 		int errsv = errno;
-+		bool active_restored = false;
-+
- 		if (semanage_rename(sh, active, sandbox) < 0)
- 			ERR(sh, "Error while renaming %s back to %s.", active,
- 			    sandbox);
-@@ -2176,7 +2273,12 @@ static int semanage_commit_sandbox(semanage_handle_t *sh)
- 			ERR(sh, "Error while renaming %s back to %s.", backup,
- 			    active);
- 		else
--			semanage_install_final_tmp(sh);
-+			active_restored = true;
-+
-+		if (semanage_restore_final(sh, backups) == 0 &&
-+		    active_restored && reload_attempted &&
-+		    semanage_reload_policy(sh) != 0)
-+			ERR(sh, "Could not reload the restored final policy.");
- 		errno = errsv;
- 		retval = -1;
- 		goto cleanup;
-@@ -2194,6 +2296,17 @@ static int semanage_commit_sandbox(semanage_handle_t *sh)
- 	}
- 
- cleanup:
-+	for (int i = 1; i < SEMANAGE_FINAL_PATH_NUM; i++) {
-+		int errsv = errno;
-+		struct semanage_final_backup *file = &backups[i];
-+
-+		if (file->has_original && !file->preserve_backup &&
-+		    unlink(file->path) < 0 && errno != ENOENT)
-+			WARN(sh, "Could not remove final policy backup %s: %m.",
-+			     file->path);
-+		free(file->path);
-+		errno = errsv;
-+	}
- 	semanage_release_active_lock(sh);
- 
- 	if (sh->conf->relabel_store) {
-diff --git a/libsemanage/tests/.gitignore b/libsemanage/tests/.gitignore
-index 510d1240f..bb8550f07 100644
---- a/libsemanage/tests/.gitignore
-+++ b/libsemanage/tests/.gitignore
-@@ -8,6 +8,7 @@ test-ro-store-policydb
- test-read-lock-release
- /test-ro-store-clear
- /test-stale-linked
-+/test-final-rollback
- test-genhomedircon-user-home
- test-genhomedircon-default-root
- /test-pending-user
-diff --git a/libsemanage/tests/Makefile b/libsemanage/tests/Makefile
-index 5c2d2e67f..dd8315410 100644
---- a/libsemanage/tests/Makefile
-+++ b/libsemanage/tests/Makefile
-@@ -30,9 +30,9 @@ clean distclean:
- 	rm -f test-stale-linked
- 	rm -f test-genhomedircon-user-home
- 	rm -f test-genhomedircon-default-root
--	rm -f test-pending-user
-+	rm -f test-pending-user test-final-rollback
- 
--test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-release test-install-stale-disabled test-ro-store-clear test-genhomedircon-user-home test-genhomedircon-default-root test-pending-user
-+test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-release test-install-stale-disabled test-ro-store-clear test-genhomedircon-user-home test-genhomedircon-default-root test-pending-user test-final-rollback
- 	./$(EXECUTABLE)
- 	./test-config-empty
- 	./test-genhomedircon-parent
-@@ -42,6 +42,7 @@ test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-releas
- 	./test-install-stale-disabled
- 	./test-ro-store-clear
- 	./test-stale-linked
-+	./test-final-rollback
- 	./test-genhomedircon-user-home
- 	./test-genhomedircon-default-root
- 	./test-pending-user
-@@ -72,7 +73,7 @@ test-install-stale-disabled: regression/test_install_stale_disabled.c ../src/lib
- test-ro-store-clear: regression/test_ro_store_clear.c ../src/libsemanage.a
- 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
- 
--test: test-stale-linked
-+test: test-stale-linked test-final-rollback
- test-stale-linked: regression/test_stale_linked.c ../src/libsemanage.a
- 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
- 
-@@ -88,3 +89,6 @@ PYTHON ?= python3
- .PHONY: test-python-module-buffer
- test-python-module-buffer:
- 	$(PYTHON) regression/test_module_buffer.py
-+
-+test-final-rollback: regression/test_final_rollback.c ../src/libsemanage.a
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
-diff --git a/libsemanage/tests/regression/test_final_rollback.c b/libsemanage/tests/regression/test_final_rollback.c
-new file mode 100644
-index 000000000..40ef48d71
---- /dev/null
-+++ b/libsemanage/tests/regression/test_final_rollback.c
-@@ -0,0 +1,283 @@
-+/* SPDX-License-Identifier: CC0-1.0 */
-+/* Author: Simon Fairweather <simon@lime-technology.com> */
-+#ifndef _GNU_SOURCE
-+#define _GNU_SOURCE
-+#endif
-+#undef NDEBUG
-+#include <assert.h>
-+#include <errno.h>
-+#include <ftw.h>
-+#include <limits.h>
-+#include <stdbool.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/stat.h>
-+#include <unistd.h>
-+#include <selinux/selinux.h>
-+#include <semanage/semanage.h>
-+#include "semanage_store.h"
-+
-+static char root[] = "/tmp/semanage-final-rollback-XXXXXX";
-+static char policy_root[PATH_MAX];
-+static char extra_policy[] = "(type rollback_test_t)\n"
-+			     "(filecon \"/run/semanage-rollback-test\" file "
-+			     "(system_u object_r test_t ((s0) (s0))))\n";
-+
-+static int remove_entry(const char *path, const struct stat *sb, int flag,
-+			struct FTW *ftw)
-+{
-+	(void)sb;
-+	(void)flag;
-+	(void)ftw;
-+	return remove(path);
-+}
-+
-+static void make_path(const char *relative, char *path)
-+{
-+	assert(snprintf(path, PATH_MAX, "%s%s", root, relative) < PATH_MAX);
-+}
-+
-+static void write_file(const char *path, const char *contents)
-+{
-+	FILE *file = fopen(path, "w");
-+
-+	assert(file);
-+	assert(fputs(contents, file) >= 0);
-+	assert(fclose(file) == 0);
-+}
-+
-+struct contents {
-+	char *bytes;
-+	size_t length;
-+};
-+
-+static struct contents read_file(const char *path)
-+{
-+	struct contents contents;
-+	FILE *file = fopen(path, "rb");
-+	long length;
-+
-+	assert(file);
-+	assert(fseek(file, 0, SEEK_END) == 0);
-+	length = ftell(file);
-+	assert(length >= 0);
-+	assert(fseek(file, 0, SEEK_SET) == 0);
-+	contents.length = length;
-+	contents.bytes = malloc(contents.length + 1);
-+	assert(contents.bytes);
-+	assert(fread(contents.bytes, 1, contents.length, file) ==
-+	       contents.length);
-+	assert(fclose(file) == 0);
-+	return contents;
-+}
-+
-+static int matches_file(const char *path, const struct contents *expected)
-+{
-+	struct contents actual = read_file(path);
-+	int equal = actual.length == expected->length &&
-+		    memcmp(actual.bytes, expected->bytes, actual.length) == 0;
-+
-+	free(actual.bytes);
-+	return equal;
-+}
-+
-+struct partial_install {
-+	const char *contexts;
-+	const struct contents *old_contexts;
-+	bool copy_failed;
-+};
-+
-+static void check_partial_install(void *data, semanage_handle_t *sh,
-+				  const char *fmt, ...)
-+{
-+	struct partial_install *result = data;
-+
-+	if (semanage_msg_get_level(sh) == SEMANAGE_MSG_ERR &&
-+	    strcmp(semanage_msg_get_fname(sh), "semanage_install_final_tmp") == 0 &&
-+	    strcmp(fmt, "Could not copy %s to %s.") == 0) {
-+		assert(!matches_file(result->contexts, result->old_contexts));
-+		result->copy_failed = true;
-+	}
-+}
-+
-+static void count_stale_backups(void *data, semanage_handle_t *sh,
-+				const char *fmt, ...)
-+{
-+	size_t *count = data;
-+
-+	if (semanage_msg_get_level(sh) == SEMANAGE_MSG_WARN &&
-+	    strcmp(fmt, "Removed stale final policy backup %s.") == 0)
-+		(*count)++;
-+}
-+
-+static char *final_backup_path(const char *dst)
-+{
-+	const char *basename = strrchr(dst, '/');
-+	char *path;
-+
-+	assert(basename);
-+	assert(asprintf(&path, "%.*s/.semanage-rollback-%s",
-+			(int)(basename - dst), dst, basename + 1) >= 0);
-+	return path;
-+}
-+
-+static semanage_handle_t *begin(int reload)
-+{
-+	semanage_handle_t *sh = semanage_handle_create();
-+
-+	assert(sh);
-+	semanage_set_create_store(sh, 1);
-+	semanage_set_reload(sh, reload);
-+	semanage_set_check_contexts(sh, 0);
-+	semanage_set_store_root(sh, "/store");
-+	semanage_select_store(sh, "rollback-test", SEMANAGE_CON_DIRECT);
-+	assert(semanage_connect(sh) >= 0);
-+	assert(semanage_begin_transaction(sh) >= 0);
-+	return sh;
-+}
-+
-+static void disconnect(semanage_handle_t *sh)
-+{
-+	assert(semanage_disconnect(sh) >= 0);
-+	semanage_handle_destroy(sh);
-+}
-+
-+static void setup(void)
-+{
-+	char path[PATH_MAX], loader[PATH_MAX];
-+	FILE *conf;
-+
-+	assert(mkdtemp(root));
-+	make_path("/etc", path);
-+	assert(mkdir(path, 0700) == 0);
-+	make_path("/etc/selinux", path);
-+	assert(mkdir(path, 0700) == 0);
-+	make_path("/etc/selinux/rollback-test", policy_root);
-+	make_path("/loader", loader);
-+	write_file(loader, "#!/bin/sh\ncd \"${0%/*}\" || exit 1\n"
-+			   "echo load >> calls || exit 1\ntest -f allow\n");
-+	assert(chmod(loader, 0700) == 0);
-+
-+	make_path("/etc/selinux/semanage.conf", path);
-+	conf = fopen(path, "w");
-+	assert(conf);
-+	assert(fprintf(conf,
-+		       "module-store = direct\ndisable-genhomedircon = true\n"
-+		       "[load_policy]\npath = %s\nargs = $@\n[end]\n"
-+		       "[sefcontext_compile]\npath = /bin/true\nargs = $@\n[end]\n",
-+		       loader) > 0);
-+	assert(fclose(conf) == 0);
-+	assert(semanage_set_root(root) == 0);
-+	(void)selinux_policy_root();
-+	assert(selinux_set_policy_root(policy_root) == 0);
-+}
-+
-+int main(void)
-+{
-+	semanage_handle_t *sh;
-+	struct contents old_policy, old_contexts, old_active, calls;
-+	char *policy, *contexts, *active, *blocked_tmp;
-+	const char *final_files[3];
-+	char *stale[3];
-+	size_t stale_warnings = 0;
-+	char path[PATH_MAX];
-+
-+	setup();
-+	sh = begin(0);
-+	assert(semanage_module_install_file(sh, "test_handle.cil") >= 0);
-+	assert(semanage_commit(sh) >= 0);
-+	policy = strdup(
-+		semanage_final_path(SEMANAGE_FINAL_SELINUX, SEMANAGE_KERNEL));
-+	contexts = strdup(
-+		semanage_final_path(SEMANAGE_FINAL_SELINUX, SEMANAGE_FC));
-+	active = strdup(semanage_path(SEMANAGE_ACTIVE, SEMANAGE_STORE_KERNEL));
-+	assert(policy && contexts && active);
-+	disconnect(sh);
-+	old_policy = read_file(policy);
-+	old_contexts = read_file(contexts);
-+	old_active = read_file(active);
-+
-+	sh = begin(1);
-+	assert(semanage_module_install(sh, extra_policy, strlen(extra_policy),
-+				       "extra", "cil") >= 0);
-+	assert(semanage_commit(sh) < 0);
-+	disconnect(sh);
-+	make_path("/calls", path);
-+	calls = read_file(path);
-+	assert(calls.length == strlen("load\nload\n"));
-+	free(calls.bytes);
-+	assert(matches_file(active, &old_active));
-+	assert(matches_file(policy, &old_policy));
-+	assert(matches_file(contexts, &old_contexts));
-+
-+	/* file_contexts is installed before policy. Block only the latter. */
-+	assert(asprintf(&blocked_tmp, "%s.tmp", policy) >= 0);
-+	assert(mkdir(blocked_tmp, 0700) == 0);
-+	struct partial_install partial = { contexts, &old_contexts, false };
-+	sh = begin(1);
-+	semanage_msg_set_callback(sh, check_partial_install, &partial);
-+	assert(semanage_module_install(sh, extra_policy, strlen(extra_policy),
-+				       "extra", "cil") >= 0);
-+	assert(semanage_commit(sh) < 0);
-+	assert(partial.copy_failed);
-+	disconnect(sh);
-+	assert(rmdir(blocked_tmp) == 0);
-+	free(blocked_tmp);
-+	calls = read_file(path);
-+	assert(calls.length == strlen("load\nload\n"));
-+	free(calls.bytes);
-+	assert(matches_file(active, &old_active));
-+	assert(matches_file(policy, &old_policy));
-+	assert(matches_file(contexts, &old_contexts));
-+
-+	/* A failed transaction must also restore the absence of a file. */
-+	make_path("/original-contexts", path);
-+	assert(rename(contexts, path) == 0);
-+	sh = begin(1);
-+	assert(semanage_module_install(sh, extra_policy, strlen(extra_policy),
-+				       "extra", "cil") >= 0);
-+	assert(semanage_commit(sh) < 0);
-+	disconnect(sh);
-+	assert(access(contexts, F_OK) < 0 && errno == ENOENT);
-+	assert(matches_file(policy, &old_policy));
-+
-+	/* Leave the hard links an interrupted commit would leave behind. */
-+	final_files[0] = policy;
-+	final_files[1] = contexts;
-+	final_files[2] =
-+		semanage_final_path(SEMANAGE_FINAL_SELINUX, SEMANAGE_SEUSERS);
-+	assert(rename(path, contexts) == 0);
-+	for (size_t i = 0; i < sizeof(stale) / sizeof(stale[0]); i++) {
-+		stale[i] = final_backup_path(final_files[i]);
-+		assert(link(final_files[i], stale[i]) == 0);
-+	}
-+	make_path("/allow", path);
-+	write_file(path, "");
-+	sh = begin(1);
-+	semanage_msg_set_callback(sh, count_stale_backups, &stale_warnings);
-+	assert(semanage_module_install(sh, extra_policy, strlen(extra_policy),
-+				       "extra", "cil") >= 0);
-+	assert(semanage_commit(sh) >= 0);
-+	disconnect(sh);
-+	assert(stale_warnings == sizeof(stale) / sizeof(stale[0]));
-+	for (size_t i = 0; i < sizeof(stale) / sizeof(stale[0]); i++) {
-+		assert(access(stale[i], F_OK) < 0 && errno == ENOENT);
-+		free(stale[i]);
-+	}
-+	make_path("/calls", path);
-+	calls = read_file(path);
-+	assert(calls.length == strlen("load\nload\nload\nload\nload\n"));
-+	free(calls.bytes);
-+	assert(!matches_file(policy, &old_policy));
-+	assert(!matches_file(contexts, &old_contexts));
-+	free(old_policy.bytes);
-+	free(old_contexts.bytes);
-+	free(old_active.bytes);
-+	free(policy);
-+	free(contexts);
-+	free(active);
-+	assert(nftw(root, remove_entry, 16, FTW_DEPTH | FTW_PHYS) == 0);
-+	puts("Final policy rollback and stale backup recovery passed.");
-+	return 0;
-+}
+ security/selinux/ss/policydb.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/security/selinux/ss/policydb.c b/security/selinux/ss/policydb.=
+c
+index fe0c0792583f8..7f90960a4a6e1 100644
+--- a/security/selinux/ss/policydb.c
++++ b/security/selinux/ss/policydb.c
+@@ -3021,16 +3021,16 @@ int policydb_read(struct policydb *p, struct policy=
+_file *fp)
+ =09=09 */
+ =09=09rc =3D size_check(4 * sizeof(u32), nel, fp);
+ =09=09if (rc)
+-=09=09=09goto out;
++=09=09=09goto bad;
+
+ =09=09rc =3D symtab_init(&p->symtab[i], nel);
+ =09=09if (rc)
+-=09=09=09goto out;
++=09=09=09goto bad;
+
+ =09=09if (i =3D=3D SYM_ROLES) {
+ =09=09=09rc =3D roles_init(p);
+ =09=09=09if (rc)
+-=09=09=09=09goto out;
++=09=09=09=09goto bad;
+ =09=09}
+
+ =09=09for (j =3D 0; j < nel; j++) {
+--
+2.43.0
