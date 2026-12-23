@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798056129;
-	b=nQIOA/othug8SFiBoF96JqnJV+Mj2OBTOzKOzE5cUYI4Pwm4jNWGHhZXAT5TItitXxgY
-	 VsJko2N0mYsq9X22rzZ9tgwmW+Wt14rNTPjjEFZ+8hGBaFdb63D9req+kGFoVBTC3XolP
-	 10ukSTxjhiYIY8SWmLfgYhq7wCu2jdILnPnLJZs0P1FtDUiH/E5bXnX7xJP7QbzViuqWd
-	 gf78k7v1BwRVOv9Z4WrYcIGoTDqdKmmpsM0buwKgKXz3aO/5CgFqM9O7t0TuqyIaRn6l4
-	 PbA37n7tIWWem4vHj+M2YUB53eeioBbXQZBRH1Gi2kSnyJlI3pCnTx4mTCShQV1wnLA==
+	t=1798056130;
+	b=e7XEC4QQQeHCR1ZHTdgCwypcJiartlaa55HLiiMVMcmBp9MZWl7uCrsb0J/nbY7L8ijH
+	 abYIZX9A+S6srDAf7FrkFrA+kjr5u2ilPGwX4qyMV24e02aGcwLKLzJ+KJkO2N/XPth0z
+	 3xyvKDSYuN0QSXZJuhvtJ0HIGwVnshVU9yYLLX877unjt7MhgIq4cgVCjOiaqptdixLFd
+	 4x8chBkbfVjNzZpbJOCeQ7yzaSerfSaOzliRWfW3a2wbYzPURRRYmnSdcVwwKR+GU/QpH
+	 8Ce3/T+vVPhP2/aGCKKIz8+f1osE0woLfN4OZ7C6FJn9f8kPEthud/CHyJuMwbDI7dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798056129;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798056130;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=GCZFHHef6lBqA/vlFLbzalMoz6l3TMA9lI/afVl2Dzw=;
-	b=fxD+8kRbQ0mCiAuZPIdybb2EE+eV8ZW6FVLlAnrrLyXBfGUtHLgtanYJpfJ2CgasEOma
-	 /+1h6vHxBEhlvh1hRY05AIrrdAdZ1AxuXT7KsggVuB3p0LhUIKp9N45haCKIc9hQZKfyg
-	 XiXvLLAYQVTOgnu/kepqE1kU2LYnY2huck1MbERzf02vzTQdx5w5bgAPFupwqnyqYNddW
-	 Bu7y9x+7uKG4mI7jy20crLm/TkoEWQ7nowUota6kBSPjyp6clOWgMsA+2vRetBbH4iPmD
-	 bo0S195nbq9x9944ULoV/9jLRVZ+UIbKKdXqrteAIbJAIuulGGuW3oV1BaQuVFHd23A==
+	bh=Rba4N2p2IeyIgkn6hdTSWK4epzrCSv7BPw9rszLdLmo=;
+	b=fbYA0Q+24DC2nxge1kDsRcytjd7XdOaJ5RD/XDJNUzJ4Iho4uEiJrJN+oBiSP1OmOQZh
+	 /K9rSlrJmhyQpNEqDYmdmNtAEmKNPVNV+eHNqWqMsDlU8EkF3Cvi7jIXlRryLmXp8ceyw
+	 CHx+ILuWtg5Q9txF9OmydqfU3d1kYWVluaWakNY/0tUUObtwACURTdLMdk4QsyXfQLKsp
+	 HWsEcd2q6g9BFqdPVoBLGE1YCaZbJIY0g2bfOZqq/vf+6SfydzmqlGGaxNnjtWTmRVFb7
+	 m9IYsB/jtj63Kj6Ye2EB9piDQ8Y+t0bw+6G5D113MHolfFR087b8A44SaVBqZr3u4vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gb20CVyO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G3X1Xqok;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81CE9606A31A
-	for <selinux@vger.kernel.org>; Wed, 23 Dec 2026 20:02:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1200B606A31A
+	for <selinux@vger.kernel.org>; Wed, 23 Dec 2026 20:02:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gb20CVyO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51F301F000D9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G3X1Xqok
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8C891F000D9
 	for <selinux@vger.kernel.org>; Wed, 23 Dec 2026 20:02:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798056129;
-	bh=GCZFHHef6lBqA/vlFLbzalMoz6l3TMA9lI/afVl2Dzw=;
+	bh=Rba4N2p2IeyIgkn6hdTSWK4epzrCSv7BPw9rszLdLmo=;
 	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=gb20CVyOQQdvsjQ5sNE9GsTrr3SxO4pcdMB1jGBffhbRftYj3OTjm+HZBzbKJHQN0
-	 TKSukfsf0yLRpObVejQBddU87bP9Hyg1d5U/PRkfExmHdRtLw4dMgJCjtjFemXnrka
-	 f6aDJVEzjlchJ7RQsbkhhnbb6mkp4GSYsKsJPtd+1KCbrGrOBEwgy/P7dpZ3sK7UFr
-	 1KrSVF9iNuOecUwd2/4Yy8DjXFJ11XeKAxS065us0Ecnp5tEkWA892p+jH5/HZfvQs
-	 DANjFATSs6pd1/a7/hY3UW56Qr/xxcX9/5pakAdotY/k38hO/HMRAQzavbMHzzRkbx
-	 sYIG26XYuCCRw==
-Message-ID: <sashiko-outbox-286561@kernel.org>
+	b=G3X1XqokRbrs09YC/2PDaZKsiZcEIfyos79RcWFmWzWt7U5lPPZgilHLL/0pwX5YV
+	 ggRO+Urf2ZotgQbva62p/SGTM1FwTTCjNwOtHCcQcoe6aMdEf0SohWvcFaGWamAf3V
+	 l1rluSivC5d0i+o2+Sh9oFhQxJc/buxU0b8m2g58So/tODc520M2/5I5gvDm0Uiaey
+	 1YInnH6fL0a0Mbs94UXcEATJcerT+twJfMJsHFJDfqsd4K1gp5bjK/TdZSji3U80Ap
+	 5kJOAAVGQHba+SuJPxx8DjLXR4FvToSZMxJ/r41O2UfZK8J9oCFB6+FiS6SaRKnRBx
+	 dwGCKGAT3pBpg==
+Message-ID: <sashiko-outbox-286562@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH net-next 4/6] sock_diag: add opt-in host-wide TCP
- dumps
+Subject: Re: [RFC PATCH net-next 5/6] net: add a host sysctl for host-wide
+ socket diagnostics
 Reply-To: sashiko-reviews@lists.linux.dev
 Cc: selinux@vger.kernel.org
-In-Reply-To: <20261222200147.131735-5-dave.seddon.ca@gmail.com>
+In-Reply-To: <20261222200147.131735-6-dave.seddon.ca@gmail.com>
 References: <20261222200147.131735-1-dave.seddon.ca@gmail.com>
- <20261222200147.131735-5-dave.seddon.ca@gmail.com>
+ <20261222200147.131735-6-dave.seddon.ca@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: selinux@vger.kernel.org
@@ -60,78 +60,66 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 20:02:08 +0000
+Date: Wed, 23 Dec 2026 20:02:09 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] tcp_diag: O(N log N) ns_tree_lock walk in
-  tcp_diag_dump_all_netns()
+- [Medium] net: CAP_NET_ADMIN can self-enable
+  net.core.sock_diag_all_netns
 --
 
-commit 24ceffae3be5ce8303af20095b5af595035ec22e
+commit d812d46d3200fbf7adc36d73517c279641f07355
 Author: Dave Seddon <dave.seddon.ca@gmail.com>
 
-sock_diag: add opt-in host-wide TCP dumps
+net: add a host sysctl for host-wide socket diagnostics
 
-This patch adds SOCK_DIAG_BY_FAMILY_ALL_NETNS so a host administrator on an
-init_net socket can dump IPv4 or IPv6 TCP sockets across all network
-namespaces, walking shared tables once and then iterating per-netns ehash
-tables.
+This commit adds the net.core.sock_diag_all_netns sysctl, defaulting to
+0, and checks it in sock_diag_all_netns_check() before admitting host-wide
+TCP socket dumps.
 
-[ ... ]
-
-> diff --git a/net/ipv4/tcp_diag.c b/net/ipv4/tcp_diag.c
-> index a9317eded2e07..2863ce402d7b7 100644
-> --- a/net/ipv4/tcp_diag.c
-> +++ b/net/ipv4/tcp_diag.c
+> diff --git a/net/core/sysctl_net_core.c b/net/core/sysctl_net_core.c
+> index 375af3bc208aa..ead86fb273ec2 100644
+> --- a/net/core/sysctl_net_core.c
+> +++ b/net/core/sysctl_net_core.c
 
 [ ... ]
 
-> @@ -573,12 +613,69 @@ static bool tcp_diag_dump_table(struct sk_buff *skb=
-, struct netlink_callback *cb
-
-[ ... ]
-
-> +	/* lhash2 and bhash2 are never per-netns; cb->args[0] stays past them. =
-*/
-> +	while (cb_data->net_cursor < cb_data->net_limit &&
-> +	       (net =3D get_net_ns_after(cb_data->net_cursor, cb_data->net_limi=
-t))) {
-> +		struct inet_hashinfo *hashinfo =3D net->ipv4.tcp_death_row.hashinfo;
-> +		u64 cookie =3D net->net_cookie;
-> +		bool done =3D true;
-> +
-> +		if (hashinfo->ehash !=3D shared->ehash) {
-> +			/* First visit, or the netns we stopped in is gone. */
-> +			if (cb_data->net_partial !=3D cookie) {
-> +				cb->args[1] =3D 0;
-> +				cb->args[2] =3D 0;
-> +			}
-> +			cb_data->net_partial =3D cookie;
-> +			done =3D tcp_diag_dump_table(skb, cb, r, hashinfo);
-> +		}
-> +		put_net(net);
+> @@ -436,6 +437,15 @@ proc_dolongvec_minmax_bpf_restricted(const struct ct=
+l_table *table, int write,
+>  #endif
+> =20
+>  static struct ctl_table net_core_table[] =3D {
+> +	{
+> +		.procname	=3D "sock_diag_all_netns",
+> +		.data		=3D &sysctl_sock_diag_all_netns,
+> +		.maxlen		=3D sizeof(sysctl_sock_diag_all_netns),
+> +		.mode		=3D 0644,
+> +		.proc_handler	=3D proc_dou8vec_minmax,
+> +		.extra1		=3D SYSCTL_ZERO,
+> +		.extra2		=3D SYSCTL_ONE,
+> +	},
+>  	{
+>  		.procname	=3D "mem_pcpu_rsv",
+>  		.data		=3D &net_hotdata.sysctl_mem_pcpu_rsv,
 
 [Severity: Medium]
-Can this loop cause O(N log N) global ns_tree_lock contention on hosts with
-many network namespaces, even when no private TCP ehash tables exist?
+Can a process with only CAP_NET_ADMIN self-enable
+net.core.sock_diag_all_netns?
 
-inet_diag_dump_start() sets cb_data->net_limit whenever any state outside
-TCPF_LISTEN | TCPF_BOUND_INACTIVE is requested.  With the default
-sysctl_tcp_child_ehash_entries =3D=3D 0, every child shares init_net's ehas=
-h,
-yet this loop still visits every netns and bounces its refcount twice.
+net_core_table is registered under net_sysctl_root on init_net, where
+net_ctl_permissions() grants write access on mode 0644 entries to any
+caller holding CAP_NET_ADMIN in init_user_ns, and proc_dou8vec_minmax()
+performs no additional capability check.
 
-Each step calls get_net_ns_after() -> ns_tree_lookup_after_rcu(), taking
-the global exclusive ns_tree_lock via read_seqlock_excl() and descending
-the rbtree from the root (repeating inside rcu_read_lock() for dying
-namespaces), contending with namespace creation and teardown host-wide.
+Because sock_diag_all_netns_check() already requires host CAP_NET_ADMIN on
+an init_net socket, the exact caller gated by the switch can flip it to 1
+and dump TCP sockets across all network namespaces without the
+CAP_SYS_ADMIN needed for setns().
 
-Tracking whether any per-netns TCP hashinfo is allocated would skip this
-walk in the common case, and walking ns_list_head under RCU instead of
-re-descending the rbtree per step would avoid repeated ns_tree_lock
-acquisitions when private tables are in use.
+Wrapping proc_dou8vec_minmax() with a write-side capable(CAP_SYS_ADMIN)
+check, as proc_dointvec_minmax_bpf_enable() does right above, would prevent
+CAP_NET_ADMIN from toggling the host switch.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222200147.1317=
-35-1-dave.seddon.ca@gmail.com?part=3D4
+35-1-dave.seddon.ca@gmail.com?part=3D5
