@@ -1,56 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798039146;
-	b=2FzJRTLXGCaTc/aux64KSlGZEg42yGR25xPTr3HifeONu3lPf0EP6V06CtOD1SZv3U0t
-	 CgG1WoD+PqdY3Ai357gB1N4LRmiU2AnS1znrN/HZhqLayd9PssDVmxIuaaDVc84UmsYv5
-	 XxFolflJRJer3/ZVSS9cTEHpjR/kH+zwTHuB9B2RwGJKA9bbvfQTBJkoqsZoHFvkQvUxx
-	 6czHm0MHKgDu61SVYBBmPhspIptI0ClPDoIG1hX9cIdUmX5PsTuV9CsP0VpI7+SY8cDXg
-	 15SWR92iO7a6PuWXydvUog1utaHqIkG5UQt/vJNmbSuTf3HQas8xvyCsRlv1VBUQzsA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798039146;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=tUdSV1y4uOS3RrW1aEkL4hcoi7EeH8D9nmIawurJPdI=;
-	b=Qx8V5Z6q0V7grIvESLgLP6iZv8AOAXIOOT6A+T1lMXHX7JAYGebjR+XJHLreMYHm364j
-	 Ya5IPoG3+bWSJ9kz9rOfITStUPLAcRPqzyxoxByvBWVeZiWgiw2+ngulNHgS4d2ZZsfXP
-	 XdbU+ZulBUwojgQONkKfmmQZEt0myZOig8+XrMEoUjdCx1tzeVE7zi33ePBzdmMeQkw3n
-	 ciigaBfUULriHI3cLCfs/OK3dbHixGGtFzqaLiIlAJArHKEcG62vu8qe7rtY7LSMFO9oS
-	 mAMWQyCZT3pikQMf/Sa+pjF6zyTiNqDYzkXWkTnHxDxgWvQIymkp90TG7cSxh/xYhXw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FamwRVrb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798040418;
+	b=gIhvdlzDpumzfeOVOnYbZ2pexXb38Iok4ySdMXpUKvbGnTC+/ItdQbgiP40dDVeBsgTM
+	 60E7P6yEqvG9/OcmbuGtQLCw7C7A+X0jv8zNRdg+gM94PitCQl7d3qRwCuhAdF/hDfWEC
+	 H4+o3iRWLt7OuzzF4L9sa7AO8XWiwEjndCx8n6AiOuX7RJeKUvChMV/cXE4/SXnewlgR/
+	 p7OG2aq76v+froXYMetjaS1n/ZslMvGUJhbjV36st14sG1LePwab1BmD1gcFkgFBWiy23
+	 DKVOtg5VnFbwrNvtkJ4Ist94gR8Y1BF6f6D70UjThbZzTaZkHi01IwUtMj1jAVk2ryw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798040418;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=kmoZC16WDptEZDFhBPxkcjaVUADNQef69tDCD/jYMNQ=;
+	b=EaNUWOVYrefWNC/NWQKP4vrBalbyits6S3tMt61xx03Yz9kVTAytaNWkBcsCApI/J92u
+	 wVyG3mWpepmWkRU1h+G6OSi31H3jdmlHo+iNJE+SlYN+D2MeT0MaHm1acro1OeEE4NjmD
+	 G97mR3PCsO0smCgLyf4sA3Rbuw7JGKP3dr7mXOhwcd0/IE7giOCkDw9ud8/JhTvIv+qTm
+	 pzjY7f7NXSxVpSpDjcDEWm9E7Xhf4tSlsyBKTni4GKZEdht7dM/yh5MwkqOpqKtKWToDx
+	 KKGE0CS0CTS6Dqj3WdCFJ3luAFM+DtjoWSYbbAKU7BCyd7QsMpq1YV8OSDxYx4taK3A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vcYlhsbC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
+Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19702606A31A
-	for <selinux@vger.kernel.org>; Wed, 23 Dec 2026 15:19:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32CFA606A31A
+	for <selinux@vger.kernel.org>; Wed, 23 Dec 2026 15:40:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32CFA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FamwRVrb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C54D31F000D9
-	for <selinux@vger.kernel.org>; Wed, 23 Dec 2026 15:19:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798039145;
-	bh=tUdSV1y4uOS3RrW1aEkL4hcoi7EeH8D9nmIawurJPdI=;
-	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=FamwRVrbwXmNNXLORE21q4YzthLQfBOYrmZnK2FuK3E3IQ12lI2tHpRBgbqgRt6wP
-	 doohOqZf2aO/hhr+ZgEvrnleSPHV1yhDgehLEuuq4e4Tu1SPZ6t9bsgWqZt/HZuKBa
-	 ORkULr0Izj21a2eyCd/v2beRIvYdkFCisNsK83xWNHZuzJaXh7mfzc9teAGIqTGiRP
-	 FWa7Qb4SQbbwDT4pO/4P/Jmg2a9JOB8bWg9yLBD9xEp+/EgyTGymraDL+MrwZRPd1H
-	 FaDjkuv7wcdLIxNGsUAXvX7R+1Cr4gDaVffAsnICLB9pxOVmNOsdfHIGeglj6U2xEE
-	 X6nXr39Ros4og==
-Message-ID: <sashiko-outbox-286337@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: ping: [PATCH v2] selinux: fix memory leak on early failures in
-  policydb_read()
-Reply-To: sashiko-reviews@lists.linux.dev
-Cc: =?utf-8?b?c2VsaW51eEB2Z2VyLmtlcm5lbC5vcmc=?= <selinux@vger.kernel.org>
-In-Reply-To: <SDI4njJ3pOCDwW2UEt9i7R6LvvzF6-0E5dWunGHVAMFHIhhERolHmn2ZuM0MonCiRZjQUyLjX1TMs5d9y8SOs5NygKK9UCVejb84MQRQIYI=@proton.me>
-References: <1mW6X0tPNm96HEZ6fqir_qxHi_C1uDySQ3V03u8turnxqzoVITBt7yfZjr9F6Ry5miS2Lxfy2uXIpoJF_mn1DBLYWPSJD2MoxKBMzCtjQp4=@proton.me>
- <SDI4njJ3pOCDwW2UEt9i7R6LvvzF6-0E5dWunGHVAMFHIhhERolHmn2ZuM0MonCiRZjQUyLjX1TMs5d9y8SOs5NygKK9UCVejb84MQRQIYI=@proton.me>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vcYlhsbC
+Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-681e52d248bso1463084d50.2
+        for <selinux@vger.kernel.org>; Wed, 23 Dec 2026 07:40:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798040417; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ls5KIp5IHj+ohMBnLW2cujTz17ShuNu1utmLKJwhc2C81UM/+LDmfmFMo45kOLHvoN
+         XZC0NuIpOJXaEuVQOYLkEszwRV0pJlIj05XuMYsx7edy3MNi+qOhS0ot+esNAOs3DgAo
+         Kh1a1oFKOY2wbh2DRt5HYrEwLbq3JsOpTZuO6ziTW99YozPLKAsM7LNBdcnZZTyyZKSl
+         Smi4dOE7kBbFAkhwS9TmRpu+bNlhGRmcdIH1huW1mDqo1wppoYB77YnBqt7mFy6sTMyE
+         ceiH39tHMHRfjOUAj5QjE3DqUKAVcaqFyTCb3OFI5PV3txdc71c6OAuTBNA+95UYyrML
+         zj3A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=kmoZC16WDptEZDFhBPxkcjaVUADNQef69tDCD/jYMNQ=;
+        fh=y56n1FKGsPTj1mLwiux8/jxuAeOQkutEZZUb79puFns=;
+        b=qbDZpdjCK5xET5y2W/Ega4p/t4zX2thdmIUjKUDu/iAZr8J9/UBrYaTNomexBIDrtM
+         VBeGpmEeE2qndkJemqSBEDfv//CHyfIMFIAkGNI6pQfg5zQp+6UQB426JMnKQ9IuUp7g
+         yszlIrr1z6hMpq6wHqObu0wYUkPfMFlo6Jg7HlkDq6VqlVMPe6wRZ3vQ7cIJq7p8Togz
+         tx30gqE/BN+LZfcBeRD/0bhR7A+8oBPkus/fKtr6HzsKwbw8B2lMz2HwrSzExLAd1+sZ
+         s2GpOfKAT16p2aF4eNb9ODoHzFI2x8tRxjvX30C7cXtsfMLK96Fz4+jm+uD6QlnlRoZY
+         AD9w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798040417; x=1798645217; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=kmoZC16WDptEZDFhBPxkcjaVUADNQef69tDCD/jYMNQ=;
+        b=vcYlhsbCwscquIIkCHMHNEnJ9UKPTXtawvOLuDSaRZRYqwzTJ8Q3Vj1RM6OR/alV+n
+         LuQMIs2QjiOADiQwRlyqzV+b5JJvsnZTWo8M/NhvFblzSknbZDmpcmZuIlUlZHffKEJ2
+         yCglaGzVWb3m54DtB9pU8x1O2homHVzOZrvM2nu+kDm717ILOfUqjvKEC7i++y7LdI+x
+         U4k0hpsdllHWO5R8ME0pW8RKn7lSzrfLtm41LC+aYWmJP39Z1A1QENdXE/Xsf8fb6Eiw
+         vTy+p3LAG47xcR5fMjvC0M8685Vr92lBzeSvnzoZtLB9ArMAXIfrhiI59qlTOsbl/tZi
+         Wexg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798040417; x=1798645217;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kmoZC16WDptEZDFhBPxkcjaVUADNQef69tDCD/jYMNQ=;
+        b=K4hbG2/phBPXpX/zrl5rH4oDVBv0fJ7lrqAovZ8/ei4Hd9HVQ8u+AjkpAS13YPhlrC
+         +aHJY7etIoC/hP8cIVdSNE0swhXv5CueTa9uaMjDRspxR6CXkE1QC+TNbzAU/haw1UuF
+         RJdFz5fhm8hJ+OjqFB65nkMagtBGgqSftw3LVoYtElaONjIBR++Wwb6waoLlEkta1JSE
+         7f+GKYc6RvsmTvXr+wokA915k9qgHlhjvn9j22SzYw1D1q2gKoerv/uUp1lxKK9KL0cD
+         BkCcxu8qUXr7dOazOQoqfprzLtyCDzE4WRClxq9JDX//KSu1xxo0ocfY0UXrOdtFC0sP
+         IuaQ==
+X-Gm-Message-State: AB4q+uHcAJH6BS8W6Xz1PFh1T1VZoDg5PMSxNb2+ezOd/Ef+hEGL7UGL
+	Gwb9gZNcjlmklXbkOsRmpkHi+fGcbRr2B+wVCNLmQb2bX2OnPgZV55gEMuT9wJxq8ZxFyB/4h6f
+	xalokdtttGfeEc7ljxOJYvg+mCuJSLyttvy9X
+X-Gm-Gg: AZFdTZduotMTy3FOir+hQnw+VNwvyd4/Ygueq08m3brleMiNwYaGzVxfFdSzXOYDuPL
+	J52Vc7PlUbb+DNge7qnX2rZUHK43QWiEuzG2A1uWg9/7lG0M3L2ixQUqVeaWQXJ+ExHwm/vomFe
+	jBWZcZUA5vU/qFo4bJ8SfSnMIiwBnqWWWBry5LBev2GHrBpARUiaPrTREKYsvucBx9FgHL9WJQb
+	5XC8aZ2GY3WyT1iUYYPZU0Up4f/B5RzasPSO4zdiqtd1MeUPHoFFOXjVjMBeotnUpia7+KosZLQ
+	jqU3bRgJk2dFwtBp3D1Dl8gyV029JBCWme9USRBAQztHrzzxkg3QQO+efiE2oewFOZHTVt3Pbml
+	dVXH2g/+c9yCEjdVuLrt5C3FjXqXQEK8AfWvA74QhVFBPoMMzLyfoq29wY7S/Tn45KO9nszkyv+
+	DI0yyr2bVsgXqol9CZ2mQ3hvL64qVg4v6lUIQF+XeDFCLGqyzVp078g25Tg1ehLtvzoY8u6mxt8
+	4ufp2DD
+X-Received: by 2002:a53:bf12:0:b0:67d:c305:ca24 with SMTP id
+ 956f58d0204a3-6820eb774bemr1179005d50.110.1798040417139; Wed, 23 Dec 2026
+ 07:40:17 -0800 (PST)
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -60,101 +105,33 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 15:19:05 +0000
+References: <010101a2a363e495-c1807d65-d5cb-4364-bf4d-e4614b2b4c93-000000@us-west-2.amazonses.com>
+ <010101a2a363e888-0f0df229-4eee-487a-a613-f122a27e84f9-000000@us-west-2.amazonses.com>
+In-Reply-To: <010101a2a363e888-0f0df229-4eee-487a-a613-f122a27e84f9-000000@us-west-2.amazonses.com>
+From: Stephen Smalley <stephen.smalley.work@gmail.com>
+Date: Wed, 23 Dec 2026 10:40:06 -0500
+X-Gm-Features: Aa3M54qdH-LOcNZcEJiz-phGh9nh-6PCClJVSgxWxeJtzjKaBWtglJAzQW8PmH8
+Message-ID: <CAEjxPJ7ufLfvLoFDj8pUam=a-kY48oLFcb5nfqiFyBkfY1kAww@mail.gmail.com>
+Subject: Re: [RFC PATCH userspace v2 1/2] libsemanage: relabel the destination
+ after a successful copy
+To: Simon Fairweather <simon@lime-technology.com>
+Cc: selinux@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] selinux: ping wrapper breaks From override and
-  Author/Signed-off-by match
---
+On Wed, Dec 23, 2026 at 9:52=E2=80=AFAM Simon Fairweather
+<simon@lime-technology.com> wrote:
+>
+> A failed write, sync or close leaves the old file at the destination. Rel=
+abel only after the temporary file has replaced it. This preserves the old =
+inode metadata on failure, including when a caller has linked that inode fo=
+r rollback.
 
-commit 19b88e9c5172719f8eacb029eabbaf980438aa6f
-Author: vaibhav agarwal <contectforbusiness@proton.me>
+Thanks for splitting this out.
+Nit: please wrap the text for the description.
 
-> ping: [PATCH v2] selinux: fix memory leak on early failures in policydb_r=
-ead()
 >
-> Is there anything wrong with this, or do you need any help? It's been som=
-e time since I received a reply. I know you all are busy with the holidays =
-and work, and I also just want to say happy holidays to all of you. I love =
-all the work that you put into maintaining the kernel that the world relies=
- on
-> -------- Original Message --------
-> On Friday, 12/18/26 at 12:34 vaibhav agarwal <contectforbusiness@proton.m=
-e> wrote:
-> From: Vaibhav Agarwal <contectforbusiness@proton.me>
->
-> Three error paths in the symbol-table loop of policydb_read()
-> jump to "out" instead of "bad" on failure: the size_check()
-> on nel, symtab_init() and roles_init(). Every other failure
-> in the function goes to "bad", including the analogous
-> role-transition size_check() just below and every read_f[]()
-> failure inside the loop body.
->
-> Jumping to "out" returns without calling policydb_destroy(),
-> so everything allocated so far -- the symbol tables (htables,
-> entries, keys and datums, including nested structures) built
-> in earlier iterations, the current table when roles_init()
-> fails, and any pre-loop ebitmaps -- is leaked. The caller,
-> security_load_policy(), frees only the sidtab and the
-> policydb container on this path, and the policydb is
-> embedded in that container, so all of those allocations are
-> orphaned. Repeated malformed policy loads therefore leak
-> kernel memory without bound, roughly 66 bytes per attempt
-> for a single valid commons entry.
->
-> Route all three failures to "bad" instead. This is safe at
-> each site:
->
-> * size_check(): symtab[i] has not been initialised yet for
->   this iteration; earlier tables are complete and
->   destroyable.
-> * symtab_init(): hashtab_init() zeroes nel/size/htable
->   before allocating and leaves htable =3D=3D NULL and size =3D=3D 0
->   on -ENOMEM, which hashtab_destroy() handles.
-> * roles_init(): it frees its own key and role datum on
->   failure and inserts nothing on failure; symtab_init() has
->   already allocated the roles htable, which
->   policydb_destroy() then frees.
->
-> In all three cases rtk and rtd are still NULL (initialised
-> so at function entry and first allocated only after the
-> loop), so the kfree(rtk)/kfree(rtd) in "bad:" are no-ops.
-> "bad:" is already the error label used at the top of this
-> function with a fully zeroed policydb, so destroying the
-> partially built one here follows the existing design.
->
-> Testing: reproduced in QEMU (GitHub Actions run
-> https://github.com/thisisforlearn/kproof/actions/runs/48776777043):
-> 100 single-write loads of a crafted 65-byte policy (valid
-> commons entry, then classes nel=3D0x10000000 failing
-> size_check) each return -EINVAL; on the unpatched kernel
-> kmemleak reports the leaked policydb allocations
-> (common_read/str_read/hashtab_init + policydb_read stacks),
-> with the fix there are no predicted-site hits and the
-> -EINVAL result is preserved. checkpatch --strict: 0 errors.
-> Harness: https://github.com/thisisforlearn/kproof
->
-> Fixes: 9f515660c829 ("selinux: check length fields in policies")
-> Fixes: e0ac568de1fa ("selinux: reduce the use of hard-coded hash sizes")
-> Signed-off-by: Vaibhav Agarwal <contectforbusiness@proton.me>
-> Acked-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+> Signed-off-by: Simon Fairweather <simon@lime-technology.com>
 
-[Severity: Low]
-Because this patch was picked up from a ping reply email, the "ping:"
-subject prefix, conversational text, and forwarded-message header are
-embedded in the commit subject and description.
-
-This also leaves the in-body From: header below the ping text, so git am
-does not override the commit Author.  As a result, the lowercase Author
-name ("vaibhav agarwal") does not match Signed-off-by ("Vaibhav Agarwal"),
-triggering a From:/Signed-off-by: name mismatch warning in checkpatch.pl.
-
-Resending the patch cleanly without the ping wrapper (or pinging in a
-reply without quoting the patch) will let git am apply the in-body From:
-header and keep the commit log clean.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/SDI4njJ3pOCDwW2UEt9=
-i7R6LvvzF6-0E5dWunGHVAMFHIhhERolHmn2ZuM0MonCiRZjQUyLjX1TMs5d9y8SOs5NygKK9UC=
-Vejb84MQRQIYI=3D@proton.me?part=3D1
+Otherwise, for this patch only (not 2/2 see separate comments there),
+Reviewed-by: Stephen Smalley <stephen.smalley.work@gmail.com>
