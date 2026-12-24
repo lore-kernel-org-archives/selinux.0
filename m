@@ -1,95 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798138361;
-	b=lfHHnAdisxsqmjobcXkd2517DPPzTZrthQFWWKlqa434KcYcISdP2lmmXNcqvBHsnL6e
-	 WRw6xuFpJKp2WGK8ELrV4NCVAW9N1HrUd8gD0oIwtn5ZqSMikq+Onm2kDZX0/cKkmiq3e
-	 d6ZO8g9AugNAeHonE/qyzpUFVP1bZoui97tAkhvedSlwA3Tq6xkbMYSkJguNyz0sXH3KO
-	 NhGP6uoFK5X6kLUZfotTT3MotBvTRcosLXn0aIe/TtK3GWvusUaAa2kOWFBXZpCSkly0z
-	 v61P/bxrbHCu9bagGC0gZSZEJmTgQNvCyT64NO+mDQTyYlm3ukhw6VRSw55//NiC3Dw==
+	t=1798145102;
+	b=KZwF0oOjSefAyeoB8+PQjlD3yA9wIHG7vRZLJPWSQHuAu2/DgsrY3gwyGgnnVnMoS9RP
+	 wyG8AmdvsEFn4A1+y1J4ndxsV1wnT/HX6ZlvX7JNBfDMbEwdIeGs0o2ngpwwkDPB398hc
+	 CQebxSJPOF+QF4hCYQE5qrMxaHYPpjTae9+WNl5VHB0Gc3bgOWkbby/5mK5iL3mxCD2VC
+	 +To9HCBlr3fTz3WJSog53O+1FKUuyj9c8+69YnqnEuLDdAK1cUT7sf1w0GuNpFKzvde6M
+	 lyY8zUv/Fq8fT4+0AoOyQHRSEyNFuDJe0VYYM1PgA8OgneghRbujSxKcMFZ63HoYs4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798138361;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798145102;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Subject:User-Agent:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=RQKksay9TwES2MpmnUsUJ6HwEC6EkZLVJpI3Ht8LpDY=;
-	b=P6PJKy0eCUsrQGAUSOJYoNbY/AZ0tu582egiuLMjUO622njQAdnaElmCKi7ZuRp6nlPX
-	 Jxq6a/gBc3HEZNV3PaD8p2NGa6+zIzjV3MNmjrHgTOdR5/FvhqfgkfcdkhwJCltX0wDUZ
-	 Uplk3lvS3bheTb9ylSUdR/Qsy9YMcWiaeLY9FzkWno20qFvHgoTTin7/st9m7J4MhJ0jr
-	 lK569angkqmR8iQ/1btZBiC+i2/JBKL8TLBeJ1HpgYmI+CPOc282dltbVUWI4iWZ2d11+
-	 BhxoT3mwTPls8/+lOjpFwTJnbIH6O+zau5SVTflFt9afyaT2rl01p2CRqamQVYIWDxw==
+	 Content-Type:Content-Transfer-Encoding:From:Mime-Version:Subject:Date:
+	 Message-Id:References:Cc:In-Reply-To:To:X-Mailer;
+	bh=TPNhQ+NpBpZ0G7e8DPDof5kWfGRYFaK4BijLD915rv0=;
+	b=HbU2KdaVMotDr0f8GvJkG/Y4nqnAuHCNWVk8KmEwGurseX4eOcjksi/d4HGVZw26vntT
+	 WQSIOoismU04jlBN7X1ld9Lua39SgBvTcIAGOmK7nviQRdmgKw/2fndpc/R4sGdHult12
+	 G6k5Is/F9ERV2nR4F4bk7hIxbNlJ6JMHYCaLFIZGIdaJkUqzlLExH1jI8eTQx0wAGNthi
+	 RoTfp+6MqJjruavXSQV/5dkCgtVOG19rmdhhOKdcxBTtnyZNumFALxaakvH9BRg/60cUp
+	 qrznspRazOSXxI77+Ndl9gl6KJyVwnP0N9VJMrlw4+rKmbz76R8yD2EStuAF+HZndLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NaLyBOG3;
-	arc=none smtp.remote-ip=209.85.219.51
-Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
+	dmarc=none header.from=amacapital.net;
+	spf=pass smtp.mailfrom=amacapital.net;
+	dkim=pass header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=J4zj7YqA;
+	arc=none smtp.remote-ip=209.85.160.175
+Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80941606A320
-	for <selinux@vger.kernel.org>; Thu, 24 Dec 2026 18:52:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80941606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB948606A31F
+	for <selinux@vger.kernel.org>; Thu, 24 Dec 2026 20:45:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB948606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amacapital.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amacapital.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NaLyBOG3
-Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-92110499585so32249966d6.0
-        for <selinux@vger.kernel.org>; Thu, 24 Dec 2026 10:52:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=J4zj7YqA
+Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-56075a8ef5cso30276941cf.2
+        for <selinux@vger.kernel.org>; Thu, 24 Dec 2026 12:45:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798138359; x=1798743159; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id
-         :references:in-reply-to:user-agent:subject:to:from:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=RQKksay9TwES2MpmnUsUJ6HwEC6EkZLVJpI3Ht8LpDY=;
-        b=NaLyBOG36OPOzXl3hv21SfShTMaPWfPIqxfHX2wLzdhl/FGzkG7RUdI2yHlqw5ADfo
-         SRMk43aXqvCGfeifAwAzfWBiggt5dvDhs70Dzsl+pw2xlze+zrJE9wnwyB4axhRgTQGm
-         OVl/anYd7vll6oMXQzmhfB7Zoh6xT7VHLbN/U4l3L0niDH6qQiEVLfUVL0nxKyZb/0Ot
-         u1yz+rduEQmKKtzh+RmtGZWwA6gXM9FndtIIgupn9HAiPIJm78bLPclDCD9Gx33skVKm
-         U/bJSInpDBryEnUqdgcU5MVMks3/ehhDKkpq4WEPfEHlnS9wKCpIYjM9Bd0ZJtOJRxDX
-         6Svw==
+        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1798145101; x=1798749901; darn=vger.kernel.org;
+        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
+         :from:content-transfer-encoding:content-type:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TPNhQ+NpBpZ0G7e8DPDof5kWfGRYFaK4BijLD915rv0=;
+        b=J4zj7YqAXhreD9ICUduwE402ViV2eM9QZl7SS3GrUISk2GAqtMSv10GNaV1zAf8y0K
+         Hoe/gNQsZiOMVBI5lIxd2MhCmiG+lEa34mzpMKM/5YEWuIxiEwgfY+gEddvNcOkJejde
+         L0aPbW6m7KLzPNGrWhDDOHfjyToCdC3k867+TXbOyWmIu1hvxP/6WzEacO8C4m9MlWoB
+         lih+T2y1fNwZ5xCZ0hQkYhIZJXn7rbganCkg+wMavQ0SqGqTRmlSTrnGzuHDcl4tCiMi
+         CF24fuu/5h0sAULzvMRreGEv81aXUHPtlIvhhPBDcbPONKxv3nasgIk9UzKyDmEdN5Bi
+         GJrA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798138359; x=1798743159;
-        h=content-transfer-encoding:content-type:mime-version:message-id
-         :references:in-reply-to:user-agent:subject:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1798145101; x=1798749901;
+        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
+         :from:content-transfer-encoding:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RQKksay9TwES2MpmnUsUJ6HwEC6EkZLVJpI3Ht8LpDY=;
-        b=0W6Ahpedx+9IJHxA7a30JvllTYaqVCZqumyooif/6bQjNR/6ltgHQzHsvnvasmJ4KX
-         BlYNoPvYMluCbosTikUyz69r+qQBTXmlNehze1dGTwoTv0O1EvGMB6sCmUkBQLDKwoZB
-         uJykOfum7wvXS0Hu+boWnq2e9m84sPNP2gNeSpXNiRIM33qfN8EOaqdGCu99KJNbqVQG
-         ZdGv/b77Wm2IbH3u8Z8loxo2IGMn4D7TtJ0zMWrNsI8VcNq7LilBbKLC0RAF/j/I0scP
-         Iu/A7L2+6vvt5c5bI1MlEJVarpb4trSJ3zw5AESyuAab2XRAimvWkqryUpBEOeG2n5VM
-         z6yg==
-X-Forwarded-Encrypted: i=1; AL+hErEuzm6J5KWxY5KEdFEfL2lZtPWrrAfy5Vz3Hax+Qbkl2cgN/COvh+GaDf7dJfDDE+DBw202hQA3@vger.kernel.org
-X-Gm-Message-State: AB4q+uHtVOIxxw6SBKA+tqjHyRmsuNLHsRPPuPph0486mCtlGoDYeiF8
-	anJPxr6z6B4AUzWmuG4tjpOw8DlV1JkMlKsMd8/D1J7pX1sSx+Weeb50Wegedw==
-X-Gm-Gg: AZFdTZc0dH36821RX5FbqyQBRd4/1vUH3gzOKW/I8wNj88cqhqgso3oLMv51yWatKlU
-	Ji1tOnPZtnD5I+5+cUfoVxeL7+Ivypn8LDPMtjYoZbj3AD5spFdInB8uJO5q4XqpbEzd9hEbtMo
-	pjEJisAph/XLsD4P4cY1enTKt4iPDLI35fhEfCFEShm93RFLN2N4g5OntFBkke0GSbpPtTt0p1Z
-	vRRg1H+FijbiYOvuDFGSrIFOUdU16ONSieIDTAOXdvomU4g1XCjAOwzXs16y8x0hKVDuj/sgUQD
-	XM5S836dSF44Ak6cBIVWYJr/dDH/ahdatMmzgYK/He5hUmaA4jOsoGii7u48L+a1clapZHEnD7k
-	9Lmjypk5zOrfHHXTRDSIJMW7FyNyGG5NMMDtRL9vEGk3c+D0rIJCMahku3AzuRxsv/bLalPNn26
-	GPiuj6CI39eBuCQbjdVHphiah2vs8P/H2KLmpD4Y6OXtJLpO0wd8swoCDV+BBNdyoeqAXL3Fz5T
-	BvMum0OYJVxQPZpo2BNnRhbizlzMoBWEf+Ba/OThhH8BS6OMXGsLKeICTwvZYK2jG7cpKEG94QB
-	kX4oDr2vJpAyCAWjhRODE0pniosjtLUh+5GjUWJ4mkkCzFK8VPjKGMWgQO5u/3DmvE4f4eF4bB1
-	CAsQCbZC/Vvw6/NT3nWDTFSBT9WiZcdogzmR+BNgjZMYyn/bD595VA7jQmTBlJ5o/9aefBgDnp4
-	pMKdyDM1aHrtvTQ1PkgR4wvde0LWqK2MtpqLsxWEeR/qg8PQ==
-X-Received: by 2002:a05:6214:224d:b0:923:e168:5e46 with SMTP id 6a1803df08f44-9249fd368ffmr168798646d6.12.1798138359271;
-        Thu, 24 Dec 2026 10:52:39 -0800 (PST)
-Received: from ehlo.thunderbird.net (dyn-153-115-54.myactv.net. [24.153.115.54])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9264c9049a1sm66734416d6.31.2026.12.24.10.52.38
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 24 Dec 2026 10:52:38 -0800 (PST)
-Date: Thu, 24 Dec 2026 13:52:38 -0500
-From: Stephen Smalley <stephen.smalley.work@gmail.com>
-To: Simon Fairweather <simon@lime-technology.com>, selinux@vger.kernel.org
-Subject: =?US-ASCII?Q?Re=3A_=5BRFC_PATCH_userspace_v3_2/2=5D_libsemanag?=
- =?US-ASCII?Q?e=3A_recover_interrupted_final_policy_rollback?=
-User-Agent: Thunderbird for Android
-In-Reply-To: <010101a2a7a85640-4ac9ef7a-16ea-45e1-9e8e-8eb5aa2b41e3-000000@us-west-2.amazonses.com>
-References: <010101a2a363e495-c1807d65-d5cb-4364-bf4d-e4614b2b4c93-000000@us-west-2.amazonses.com> <010101a2a363ec6d-462fc9a2-e47a-4f00-9818-29dd291863b0-000000@us-west-2.amazonses.com> <010101a2a7a85640-4ac9ef7a-16ea-45e1-9e8e-8eb5aa2b41e3-000000@us-west-2.amazonses.com>
-Message-ID: <422BA11A-3300-4357-A2B3-36972CF06326@gmail.com>
+        bh=TPNhQ+NpBpZ0G7e8DPDof5kWfGRYFaK4BijLD915rv0=;
+        b=uZR6J378m8lvqyc1h0V0N6jKHPi6UZ943Ke924bRHzHhkV+gMpRy897FSOOZjxUkyD
+         T6QOODX2KfkfATZOknNn9lx3jB28e1C2JJgOZZoNNSpoLqEDeRU7V0YiEvDMYRnISt7M
+         rYpQ/afWuoqrnahgLQZ1GNSJTaJCxzF0IR6FolmV1FGDdqOh+nDieph/h4/4aAZeZDtN
+         fIWu7rBYJaUIFRLYeY5zZ/oTQ7ygUgSMaxY5tI4bQFu+qYc/qZzn+qwgrQVlh1885mjd
+         R8bDen8i6G2FHFGdZApE79TCxvdVbZXuXjKROfFFGLG7FCflDgsPlOMAT3zAgcISxhIO
+         Cy/g==
+X-Forwarded-Encrypted: i=1; AL+hErE6/Vz/FYvK6Lm/0LA720Vlc2EuqmmhULP8Rg3FPU35jot+hehJ8IvxgCti4TcnhnKNQV+x+bUb@vger.kernel.org
+X-Gm-Message-State: AB4q+uEjfDAV8KDOxChE7UoUyyVhgRXV7MRuKoSdUe6IfAdBdTCu69W6
+	EiA1DWriDvIIe1forlKofZdW7IMvC05T8Zvlu8necTcE1LtiTROVR3zZCP+GFJzVPZR4PE5wLLs
+	/63t/kw==
+X-Gm-Gg: AZFdTZfIsOS7JMnP60XV/WICgB0CEuliBRj6fZRQG4JImwGBRLU0V7K7i6Sg/xLCIjn
+	Lq75vKclXlr1mhljjvdMiua3SVb7uip++6awUOCKYF6rBOtbIsDt3EB0TdLqSH7CdMCmuQvbYFC
+	0a86btp00AWgxuWqWTKCnWfLTG+QFDjmc8IRiUgbszDgytEtHuI3UMNq83yP8FNTo+GiJ9q0Y6V
+	Dp4BcavQYEhjfrUu44cNeNZOD2V/Ot/mP2gSWx5YWmJQOioc2pq+bthNZXwMWOLEHpvduPJXlJG
+	fDaQSWgRC1j1ZwOxEXlXR9Z38hc+ifcN/QAsY6/nQjkBLyHEGxxpimZi6pwkQ0LmwV2kSn9hIEC
+	m2w53Ebj1ixu4Tw9updnUGfAW0Q7k5zrzuIffx+6h6ppeHFWHznISJ4QHogtnyw/lPZGbWHDpp5
+	0HC2Sum0SwZe3NvQECAZbr+B8fjznskijclAB5T9Z8SovFOYbQyDbiBRERJRePQqtarUrjW6X2o
+	xOIrdAGorE/goCGiZrDUj2BR4eZAH9f6xSQvwQfgY2P6628OZWZ5SbQVEnOilPYOpTLN9sPL34S
+	UzL0a646yOvRdH07r+5hYhax0r1Lg1rNZKETynyGij8rQ3ik/2k7szdcLe219d8ksqremCeJxXV
+	DezbX
+X-Received: by 2002:a05:622a:454:b0:55f:b356:3c6e with SMTP id d75a77b69052e-5608f4c3f75mr162572371cf.36.1798145100574;
+        Thu, 24 Dec 2026 12:45:00 -0800 (PST)
+Received: from smtpclient.apple ([172.58.166.196])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9265863599fsm32439746d6.38.2026.12.24.12.44.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 12:44:58 -0800 (PST)
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: Andy Lutomirski <luto@amacapital.net>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -98,288 +92,224 @@ List-Subscribe: <mailto:selinux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0 (1.0)
+Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability bounding set for user namespaces)
+Date: Thu, 24 Dec 2026 14:44:36 -0600
+Message-Id: <65693068-2855-426E-A753-792475DBB970@amacapital.net>
+References: <ay0pS3yYavthp5cS@hallyn.com>
+Cc: Kees Cook <kees@kernel.org>, Christian Brauner <brauner@kernel.org>,
+ Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org,
+ apparmor@lists.ubuntu.com, "Hallgrimur H. Gunnarsson" <halg@google.com>,
+ Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>,
+ James Morris <jmorris@namei.org>, David Howells <dhowells@redhat.com>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
+ Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>,
+ =?utf-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
+ Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>,
+ Linux FS Devel <linux-fsdevel@vger.kernel.org>,
+ LSM List <linux-security-module@vger.kernel.org>,
+ Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev,
+ keyrings@vger.kernel.org,
+ "open list:DOCUMENTATION" <linux-doc@vger.kernel.org>,
+ linux-kselftest@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>
+In-Reply-To: <ay0pS3yYavthp5cS@hallyn.com>
+To: "Serge E. Hallyn" <serge@hallyn.com>
+X-Mailer: iPhone Mail (24B156)
 
-On Thu, Dec 24, 2026 at 5:45 AM Simon Fairweather
-<simon@lime-technology=2Ecom> wrote:
->
-> Before replacing active or its final files, record the original
-> active directory and which final paths existed=2E Keep hard links to
-> existing policy files on their own filesystems=2E Leave the record and
-> links in place when any step of rollback fails=2E
->
-> Check for unfinished recovery under the transaction and active locks
-> before copying active into the next sandbox=2E Restore the original
-> files and remove paths that were absent=2E If the original active
-> directory cannot be verified, stop and explain how to restore it
-> without discarding the previous store=2E Keep ambiguous backup links=2E
-> Only remove differing links after the commit or rollback is resolved=2E
->
-> Tests fail restoration of an existing policy file, removal of a new
-> local file-contexts file, and restoration of the active store=2E Fresh
-> handles verify the loader inputs and file-context lookups=2E Also cover
-> an absent original binary policy, with no old policy to reload=2E
->
-> Signed-off-by: Simon Fairweather <simon@lime-technology=2Ecom>
-> ---
 
-Thanks, this covers what I asked for on v2=2E With a loader that rejects
-the new policy, the final files are the originals again and the
-original policy is reloaded, where main leaves the rejected policy
-installed=2E I also killed a committing process before each
-rename/link/unlink it makes and began a transaction from a fresh
-process each time=2E Whenever recovery ran by itself the result was
-consistent (final policy matches the active store, no backup links or
-pending record left), and every refusal still had the original store
-in previous=2E
+--Andy
 
-Two things need to change before this can go in: the new test does not
-build with the default flags, and a pending record locks the store
-whenever policy cannot be reloaded=2E The remaining comments are about
-cases where the store now refuses transactions that it could recover
-by itself=2E Details inline=2E
+> On Dec 24, 2026, at 8:16=E2=80=AFAM, Serge E. Hallyn <serge@hallyn.com> wr=
+ote:
+>=20
+> =EF=BB=BFOn Mon, Dec 21, 2026 at 09:23:22AM -0800, Andy Lutomirski wrote:
+>>> On Sun, Dec 20, 2026 at 6:07=E2=80=AFPM Serge E. Hallyn <serge@hallyn.co=
+m> wrote:
+>>>=20
+>>> On Sat, Dec 19, 2026 at 10:46:05AM -0800, Andy Lutomirski wrote:
+>>>> On Fri, Dec 18, 2026 at 10:58=E2=80=AFAM Kees Cook <kees@kernel.org> wr=
+ote:
+>>>>>=20
+>>>>> I think you're right about the hooks. NNP needs them because an LSM po=
+licy
+>>>>> may rely on it, but nobody can rely on a new flag that's documented to=
 
-> Fedora 44 aarch64 and native x86-64 passed the libsemanage test target
-> and format checks=2E Each run passed 168 tests and 3,396 assertions=2E
+>>>>> go away with the next user namespace.
+>>>>>=20
+>>>>> I'd want two things from it:
+>>>>>=20
+>>>>> - A name and a prctl() of its own, so that nobody takes it for NNP by
+>>>>>  mistake. PR_GET_NO_NEW_PRIVS and "NoNewPrivs:" in /proc/$pid/status
+>>>>>  would keep reporting only NNP.
+>>>>> - It doesn't count where we ask for NNP today, as in seccomp, Landlock=
+,
+>>>>>  and io_uring.
+>>>>=20
+>>>> I think this latter one may almost completely defeat the purpose.
+>>>>=20
+>>>> I thought about all this yesterday and overnight, and here's a sort of
+>>>> philosophical answer in the form of a counterfactual scenario:
+>>>>=20
+>>>> Suppose we we back in time (or had enormous staffing or, um, enormous
+>>>> LLM resources) and we designed a spiritually Linux-like system from
+>>>> scratch.  And we wanted to get the security model right, remembering
+>>>> all the lessons from the last few decades.  I bet we would settle on
+>>>> something where exec (or spawn) just starts a process and does nothing
+>>>> that that a process couldn't do itself.  The evolution of a task's
+>>>=20
+>>> I haven't read this thread in enough detail, but felt I should point out=
 
-With the default CFLAGS from the top-level Makefile the test target
-fails to build for me:
+>>> that this idea flies in the face of "type enforcement" in systems like
+>>> selinux, a well thought out and studied system where the new execution
+>>> domain very much is dependant on what is being executed.  Exec is in
+>>> fact the main place where auto transitions happen.
+>>>=20
+>>> Can you be a bit more precise about what you do propose as the
+>>> credential or privilege switching mechanism?  It sounds like you are
+>>> suggesting that new privilege only comes in a VM or a container?  So
+>>> once init launches something, it can never change privilege again?
+>>=20
+>> No, that's not what I'm trying to say.
+>>=20
+>> In my idealized model, processes/tasks would have a tree (just like in
+>> most OSes including Linux).  But there would be two rules that Linux
+>> does not have:
+>>=20
+>> 1. The ordinary spawn API never grants privilege: if task A directly
+>> spawns task B, then task B cannot do anything that task A could not
+>> have done.
+>>=20
+>> 2. The ordinary spawn API grants complete control over the child: if
+>> task A directly spawns task B, then task A may fully control task B.
+>>=20
+>> and there would be a couple features that Linux makes somewhat
+>> awkward.  First, there would be real capability passing.  Second, the
+>> process tree would be less entangled with terminals and such -- it
+>> should be completely non-awkward for task C to ask task I to spawn D
+>> where D lives in C's terminal.  And third, I'm fine with having tasks
+>> have types, labels, etc, and even a way to attest to their labels (but
+>> labels need to have an appropriately transitive definition here: a
+>> task should not be able to arbitrarily label its children).
+>>=20
+>> In this model, no_new_privs is basically implicit.
+>>=20
+>> But I think that TE works even better than it does in Linux.  It just
+>> feels a little different.  Let's suppose that we want to use TE to
+>> make some rules: let's make it so that /home/user/.ssh can only be
+>> accessed by ssh, sshd and ssh-agent.  We can make up labels for sshd,
+>> ssh and ssh-agent.  sshd gets its label from systemd.  But ssh is
+>> tricky.
+>>=20
+>> In Linux, if I'm in bash and I do:
+>>=20
+>> $ ssh host
+>>=20
+>> then, with SELinux running, a transition rule gets evaluated
+>> implicitly as part of the execve() call and, if no_new_privs is not
+>> set, then ssh gets labeled ssh_t:user. [0]
+>>=20
+>> In my hypothetical system, that doesn't work at all.  If bash is
+>> labeled user:user/bash, then at best ssh can get labeled
+>> user:user/bash/ssh, and user:user/bash/ssh can only do things that
+>> user:user/bash can do, which had better not include accessing
+>> /home/user/.ssh.
+>>=20
+>> So instead bash doesn't directly spawn ssh.  Bash observes that the
+>> user wants to run ssh and calls out to the user's service manager,
+>> which is part of the user's TCB.  So bash says:
+>>=20
+>> "Hey user:user/tcb, I'm user:user/bash.  Please run ssh host in my
+>> terminal.  Here's the capability to launch into my terminal."
+>>=20
+>> the service manager runs its AAA code and decides that this is okay.
+>> It spawns ssh into the terminal with label user:user/tcb/ssh.  And the
+>> MAC policy grants the appopriate access.
+>>=20
+>> sshd, in contrast, can probably get its label directly as
+>> systemd/service:sshd or something.
+>>=20
+>> Notably, bash is free to set seccomp and io_uring task restrictions,
+>> but those restrictions are not inherited by ssh, because ssh is not
+>> actually bash's direct child.
+>>=20
+>>=20
+>> Now we run a Linux container.  Per #2 above, it's completely fine for
+>> a task (whatever unprivileged program decided to run the container) to
+>> start the container tasks under completely different rules, so long as
+>> the container itself can't do anything that the parent can't do.  If
+>> that means that no_new_privs=3D0 inside the container, that's fine --
+>> nothing in the container will ever gain a privilege that the parent
+>> didn't have unless the container convinces an outside service to grant
+>> a privilege.  (And the container can't even *talk to* outside services
+>> without permission from the manager.)
+>>=20
+>>=20
+>>=20
+>> [0] I'm pretending that ssh_t:user is the label for this particular
+>> user's ssh client.  I imagine that selinux can do this, possibly with
+>> extreme awkwardness.  I try to never write selinux policies.
+>>=20
+>>>=20
+>>> There's a strong push right now to use large centralized network
+>>> services to hand out credentials and resources (like user namespace
+>>> ranges) and ban setuid (or filecap) executables entirely.  I've also
+>>> previously submitted p9auth patches, but centralized services have
+>>> their downsides (for instance challenge in providing separation that
+>>> TE provides) and completely lose their advantage when they become
+>>> large, complicated, consolidated, and frequently updated.  So I'm
+>>> curious what you're envisioning.
+>>=20
+>> Did the above answer the question?
+>=20
+> Yes, thank you.
+>=20
+> The "task A asks task C to start task D in A's terminal" is scary
+> given that A may be able to greatly control D through the terminal,
+> but I'm sure that's solvable.
+>=20
+>> (FWIW, I really really dislike selinux, primarily because it does not
+>> work the way
+>>=20
+>>=20
+>> In any case, I'm not actually advocating that Linux fully implement my
+>> dream, although I think it would be nice.  But I am trying to argue
+>> that no_new_privs=3D1 is a bit like my dream, and this sort of
+>> interpretation of no_new_privs=3D1 is fully compatible with running a
+>> container that has no_new_privs=3D0 inside.  And Linux could spell that
+>> CLONE_CLEAR_NNP | CLONE_NEWUSER.
+>=20
+> I'm not a big NNP user, but I'd have two comments,
+>=20
+> 1. If you do CLONE_CLEAR_NNP | CLONE_NEWUSER, then you should not be
+>   allowed to map uid 0 into the container, right?
 
-regression/test_final_rollback=2Ec:35:5: error: no previous prototype for =
-'__wrap_rename' [-Werror=3Dmissing-prototypes]
-regression/test_final_rollback=2Ec:48:5: error: no previous prototype for =
-'__wrap_unlink' [-Werror=3Dmissing-prototypes]
+Do we need a special rule here?  If you=E2=80=99re already uid 0 or CAP_SETU=
+ID, you can map outer 0.  If you=E2=80=99re uid 1000, you can call it 0 insi=
+de, but it=E2=80=99s still uid 1000 to the outside world.
 
-See below at the test=2E With that fixed I get the same 168 tests and
-3,396 assertions, the new test passes (also under ASan/UBSan), and
-the format check is clean=2E
+If you have NNP set outside, you can=E2=80=99t run newuidmap directly, but y=
+ou are welcome to ask another service to do it for you, and that service nee=
+d to have its own policy.
 
-> diff --git a/libsemanage/src/direct_api=2Ec b/libsemanage/src/direct_api=
-=2Ec
-> index e87c05dff=2E=2Efcbaa1e3b 100644
-> --- a/libsemanage/src/direct_api=2Ec
-> +++ b/libsemanage/src/direct_api=2Ec
-> @@ -471,6 +471,8 @@ static int semanage_direct_begintrans(semanage_handl=
-e_t *sh)
->  	if (semanage_get_trans_lock(sh) < 0) {
->  		return -1;
->  	}
-> +	if (semanage_recover_final(sh) < 0)
-> +		goto err_unlock;
+> 2. If people use NNP with the expectation that it prevent exercising
+>   less-trusted kernel code, then I guess this would not be ok unless
+>   the new user namespace continues to have no capabilities.  If that's
+>   not the case, then that's no problem.
 
-semanage_begin_transaction() now takes the active lock and can run
-load_policy=2E Please say so in the commit message=2E
+I don=E2=80=99t think anything changes here. NNP has never prevented anyone f=
+rom acquiring a capability inside a userns they create.  This isn=E2=80=99t e=
+levation-on-exec; it=E2=80=99s just the built-in behavior of CLONE_NEWUSER a=
+nd of ns_capable.  If you know of a juice kernel bug in iptables, you can ex=
+ploit it from an unprivileged context using just clone or unshare and socket=
+ without calling execve at all.
 
-> diff --git a/libsemanage/src/semanage_store=2Ec b/libsemanage/src/semana=
-ge_store=2Ec
-> index ee018e506=2E=2E8ab9adec9 100644
-> --- a/libsemanage/src/semanage_store=2Ec
-> +++ b/libsemanage/src/semanage_store=2Ec
-> +static int semanage_move_store(semanage_handle_t *sh, const char *src,
-> +			       const char *dst,
-> +			       struct semanage_final_recovery *recovery)
-> +{
-> +	int status =3D rename(src, dst);
-> +
-> +	if (status =3D=3D 0 || errno !=3D EXDEV)
-> +		return status;
-> +
-> +	/* A copy-and-remove fallback can change the store without changing
-> +	 * the original directory inode=2E Record that it cannot prove recover=
-y
-> +	 * before entering that non-atomic path=2E */
-> +	recovery->inode =3D 0;
-> +	if (semanage_write_recovery(recovery) < 0)
-> +		return -1;
-> +	return semanage_rename(sh, src, dst);
-> +}
+(We should really consider a way to tell the init-ns module loader user code=
+ when a request originates from a cgroup and/or userns so that the loader ca=
+n choose to deny it.)
 
-I made the store renames return EXDEV (with a preload, not a real
-overlay) to get here=2E A commit that succeeds is fine=2E A commit whose
-load is rejected rolls the store and the final files back correctly,
-but with the inode zeroed semanage_is_original_active() fails in
-semanage_commit_sandbox(), so the restored policy is not reloaded and
-the record stays=2E Every later transaction is then refused, and the
-message tells the admin to restore a backup although nothing is wrong
-on disk=2E
-
-The process that has just completed both moves knows that they
-succeeded=2E Only a later process needs proof from the record=2E Please
-let the committing process finish its own rollback in this case=2E
-
-> +static bool
-> +semanage_is_original_active(const struct semanage_final_recovery *recov=
-ery)
-> +{
-> +	struct stat sb;
-> +	const char *active =3D semanage_path(SEMANAGE_ACTIVE, SEMANAGE_TOPLEVE=
-L);
-> +
-> +	return recovery->inode && stat(active, &sb) =3D=3D 0 &&
-> +	       (uintmax_t)sb=2Est_dev =3D=3D recovery->device &&
-> +	       (uintmax_t)sb=2Est_ino =3D=3D recovery->inode;
-> +}
-
-st_dev is not stable across reboots on a number of setups (anonymous
-devices for btrfs subvolumes and NFS, dm and NVMe minors that are
-assigned in activation or probe order), and a reboot after an
-interrupted commit is the main case for the record=2E I have not
-reproduced that with a real reboot; I changed the device number in a
-pending record by hand=2E Recovery was then refused although active was
-the original directory, and the advice in the message does not apply
-because there is nothing to move=2E
-
-Could you compare the inode only, or compare against the store root's
-current device rather than a saved number? Recording commit_num would
-be another way to identify the original: the rejected store has the
-next number, and it would survive a reboot and the copy fallback above=2E
-
-> +static void semanage_recovery_error(semanage_handle_t *sh)
-> +{
-> +	int errsv =3D errno;
-> +
-> +	errno =3D 0;
-> +	ERR(sh,
-> +	    "Incomplete policy transaction recorded in %s=2E "
-> +	    "Preserve this record, the final policy backups and the active and=
- previous stores=2E "
-> +	    "If active was not restored, move the rejected active directory as=
-ide and "
-> +	    "restore the original directory from previous, then retry a transa=
-ction=2E "
-> +	    "If the original cannot be identified, restore a known good backup=
- of the "
-> +	    "active store and final policy files before moving the recovery re=
-cord and "
-> +	    "its backup links aside=2E",
-> +	    semanage_files[SEMANAGE_RECOVERY]);
-> +	errno =3D errsv;
-> +}
-
-This one text is printed for every refusal=2E In the cases in this mail
-where everything is already restored (no reload possible, copy
-fallback, device mismatch), moving directories or restoring a backup
-is the wrong advice=2E Please say which condition was hit, and give the
-paths of the active and previous directories and the name pattern of
-the links instead of "the final policy backups"=2E A short description
-of the record and the links in a man page (semanage=2Econf=2E5 or
-semodule=2E8) would help an admin who finds them=2E
-
-> +int semanage_recover_final(semanage_handle_t *sh)
-> +{
-> +	struct semanage_final_recovery recovery;
-> +	int pending, resolved, status =3D -1;
-> +
-> +	if (semanage_get_active_lock(sh) < 0)
-> +		return -1;
-> +	pending =3D semanage_read_recovery(SEMANAGE_RECOVERY, &recovery);
-> +	if (pending < 0)
-> +		goto refused;
-> +	if (pending) {
-> +		bool reload =3D recovery=2Ereload &&
-> +			      recovery=2Efiles[SEMANAGE_KERNEL] !=3D
-> +				      SEMANAGE_FINAL_ABSENT;
-> +
-> +		if (!semanage_is_original_active(&recovery))
-> +			goto refused;
-
-A process killed anywhere between the rename of the sandbox to active
-and the rename of the record to =2Edone ends up here, and that window
-includes the whole policy load=2E Every later transaction is refused
-until someone moves the directories by hand=2E I followed the message
-(move active aside, move previous to active) at three points in that
-window, including after a completed load, and the next transaction
-did restore the final files and reload the original, so the procedure
-works=2E
-
-On main the next transaction simply proceeds from the new store, so
-this is a new way for an interrupted commit to leave the store
-unusable until it is repaired manually=2E setsebool -P has no signal
-handlers, so Ctrl-C at the wrong moment is enough=2E
-
-At each point I looked at, previous was the directory named in the
-record=2E Both locks are held here, so could this function do the two
-renames itself when previous matches, and refuse only when neither
-active nor previous does? I did write "recover or refuse", and
-refusing is right when the original cannot be identified, but here it
-can=2E
-
-> +		if (reload && semanage_should_reload(sh) !=3D 1) {
-> +			ERR(sh,
-> +			    "Recovery requires a reload of the active policy store=2E "
-> +			    "Retry with policy reload enabled=2E");
-> +			goto refused;
-> +		}
-> +		if (semanage_restore_final(sh, &recovery) < 0 ||
-> +		    semanage_sync_final_dirs(&recovery) < 0)
-> +			goto refused;
-> +		if (reload && semanage_reload_policy(sh) !=3D 0)
-> +			goto refused;
-
-This makes every later transaction depend on being able to load policy=2E
-
-I killed a commit before it renamed active, so nothing on disk had
-changed=2E A transaction with reload disabled (what semodule -n,
-semanage -N and setsebool -N do) was then refused with the message
-above=2E So was one from an unmodified handle on a system with SELinux
-disabled, since do_reload defaults to is_selinux_enabled() > 0=2E That
-is the selinux=3D0 boot, rescue image or chroot from which one would
-normally repair a system after a bad commit, and package scriptlets
-that use semodule -n are refused too=2E
-
-I also used a loader that fails for every policy=2E The commit failed,
-the store and all final files were restored, the reload of the
-restored policy failed as well, and the record stayed=2E After that
-every transaction was refused, with or without reload=2E On main the
-next transaction with reload disabled succeeds=2E
-
-Please don't refuse here=2E When the handle will not reload, restore
-the files, resolve the record and warn that the loaded policy may
-differ from the installed one=2E That also gives a way out when the
-loader keeps failing=2E
-
-The ERR() above runs with errno left over from an earlier call, so
-the default handler appends an unrelated "(No such file or
-directory)=2E" to it=2E
-
-> @@ -2144,8 +2566,9 @@ static int semanage_commit_sandbox(semanage_handle=
-_t *sh)
->  		goto cleanup;
->  	}
->
-> -	if (semanage_rename(sh, active, backup) =3D=3D -1) {
-> +	if (semanage_move_store(sh, active, backup, &recovery) =3D=3D -1) {
->  		ERR(sh, "Error while renaming %s to %s=2E", active, backup);
-> +		semanage_recovery_error(sh);
-
-Nit: this call and the next one test =3D=3D -1, the three further down
-test < 0=2E In its copy fallback semanage_rename() can return -2 to -4
-from semanage_remove_directory(), which passes as success here=2E That
-predates your patch, but please use < 0 while you are changing the
-lines=2E
-
-> diff --git a/libsemanage/tests/regression/test_final_rollback=2Ec b/libs=
-emanage/tests/regression/test_final_rollback=2Ec
-> new file mode 100644
-> index 000000000=2E=2Ea98209baa
-> --- /dev/null
-> +++ b/libsemanage/tests/regression/test_final_rollback=2Ec
-> +extern int __real_rename(const char *src, const char *dst);
-> +extern int __real_unlink(const char *path);
-> +
-> +int __wrap_rename(const char *src, const char *dst)
-> +{
-
-This is the build failure mentioned at the top=2E Please declare
-__wrap_rename() and __wrap_unlink() before defining them, as
-test_genhomedircon_user_home=2Ec does for its wrapper=2E
-
-Please also add tests for the cases above: recovery with reload
-disabled, and a record left by a process that died without rolling
-anything back itself=2E
-
-Have you run this against the real store on an enforcing
-system?
+There=E2=80=99s a whole extra thread with ideas like =E2=80=9Cepriv=E2=80=9D=
+ and =E2=80=9Ccap_userns=E2=80=9D to improve this situation (in respect to A=
+PI, not specifically modules), but I think it=E2=80=99s largely orthogonal.=
