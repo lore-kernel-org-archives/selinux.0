@@ -1,59 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798217453;
-	b=AZPbt1b5RuocYSjHWtm8GfYyc3hRt2CBF29jDvVJbOeBcRZfFEZHq8kEfd4HaEGC+Y3o
-	 X0T3pr3g3zp51Nk6vd2hAID+5nPdq+X7YdXyXYgWv5/1upMKCoc0dkXG3wDNCPBUzGjnG
-	 lp4PIgzMMtkUcq0s6lDHin4Yx/3GOpeT8A+tPUkRNnOrOUwqK0oLt6AqoyC1WkbavLlh4
-	 0nlji7C3Wh3r1HM1ocfjkUC4yUC6O/plW3x4Q4OqCHjb+YmbKn7fVrIHMml5N/aG7kldg
-	 gqWvwLe4f1DAyL4HtDhKyAFouVUJ1OEIZUrr2pRbCTC15dKj0tJWhFplzlVX/crNnkA==
+	t=1798217674;
+	b=nNF8xXTybrKkHBL3Ny39a59a8xaWN6GRWw6a3ywvxUkK25tfU0r6lYQM3OUxQP/c3D/g
+	 ieS0dWzthsRjiIjr0TN4jEPjzjBBNN7GyR5pnYX9UhZVTtF9uc03vvU3brjxWXsmyvETK
+	 4zmxSV38ZnuW0dRY25H92CBwqhbCSCrx9/Jb49fK2Q8WYP4EF6b4EEt9QdD1JWjwjX4y+
+	 cZpUbnleLKgDyYeleZEJsG278iFGmUs5ueHbv38iGrdHrrpCl0dfyZqKb8BrKtUsIroum
+	 VIZGzjDL4LQJr0l+tSHSs48xzICAi7nfqBY73M9g29EWe8vynyoZAqTiqAeuTnpeq2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798217453;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798217674;
 	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=6so2X/dDl9xrkTw2RdSBS7SSVCG84fEzKQ4HgVc1t+A=;
-	b=4bV74F3z2p8XOtaf1OpjGThYv8YHAJ7noiTw9kJJe+yknLD2ECRsi4y9Jj1l5syHVipc
-	 05atDLfkDySVn8rMR5hsg/XapV3hxlFcZKPZzmQeB/heu6L3MzmbflkvwWM79YMnxTRYZ
-	 fIN7UlXCFVT40/Z9PA57wL0U83l2ryiMQo2FbrxTI+wqa56rlhk8pj0lPNinZvkyHbY8S
-	 7I2auZp9QSRbMubP9vrbUCa06nEHQm5/px1CtyQp2x+vpEHBeb5S8/AhgBA/1UCz/Xddo
-	 YwVK7dWlOci3xq/nZnusi9reSwNMgaOFHGD6JMh1N7+351KZ2bBj5E8jvz/2vsIADvw==
+	 Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding;
+	bh=nM6ogyMRIndz4P8N4E/pndFmROH2rlzasrFhGZQ9pjo=;
+	b=PM9RdcvcyEHnCvUf2vlRp0PQ1RZjMgY64QZ+Ytko3eh987gATGfDRBLWkhmILqvjwAsL
+	 O5/GR4mLgikdrhNFfS50aU3CbdjaTw7ngMKkelK1dKXhQhzF4iOBPYdGojgTXcpqM4ezw
+	 ssOLfeQhMKi21X41TRnRgndsNTFuB/gaZzAbpUc72e+SpIYb9hp9rv/aSnN1Bed8LZJ1Z
+	 7I475MQEO67dpGlwB4eSmekKaTAtFU2p0dvLsULPbJIIVepjeOzmyYWHQCW6f+TnYzI19
+	 B23m1eKBMzbxnr/DX/ymyQTRhUEUnuvHVvX+a53Q0m+hO5/sS6t0wbvOQSLW2LKEYiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hallyn.com;
 	spf=pass smtp.mailfrom=hallyn.com;
-	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=kkdkE6dg;
+	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=uHhyLNqY;
 	arc=none smtp.remote-ip=178.63.66.53
 Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78AF9606A31A;
-	Fri, 25 Dec 2026 16:50:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78AF9606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B33F7606A31F;
+	Fri, 25 Dec 2026 16:54:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B33F7606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hallyn.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=kkdkE6dg
+	dkim=pass (2048-bit key) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=uHhyLNqY
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
-	t=1798217449; bh=9fqkU52Cc7Y4hPG73tq8HVc4q5gVXc0VLnEypLzd2l8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=kkdkE6dg1wwW6cgDnC62ciO9+LBPDyrQAuonllfZ5LdLIBZLClRZK1/HESowUgVh1
-	 4nMBybIp+oow6ZxZZclt7cDwmH3v660hn+/RAtElF2MkBGsKJUIcduWHoOT7DvYNrC
-	 vFDlhus1/OkU9oqsPHg+mZmobLZWx7KY9chdEVrjaAhVmwQ5Y3Q0glBEKt/8wCUN1O
-	 NHSUkJg6d1s6HF5TKice56b1lOR/JbEfLsme/lqcUIbFiFLjSESy2rs40HcghuCygj
-	 MMF2DDA8bMqIorX62C+T/OPi/29+Xtm79u3NMziwCW5zUtbeh6iG9eqhs2FMrYFXy+
-	 Megqlp1KItqOQ==
+	t=1798217671; bh=XhCdLGNNreFFJYCe4H76ODPWMaFIRDMBa73YbxdmNKI=;
+	h=Date:From:To:Cc:Subject:From;
+	b=uHhyLNqYGWvHwFB57TOe/8OwTatS8gUZI2kYNK3IZCkDUw0cA8h+kkySjJqncZtjH
+	 8WGbCXQuCr/Kx/y9Mw/zr+SpRMcG/sGgJ453Ge1HVN6ruTZbOgbI247mx/3iEm0PX3
+	 3RysJjrACF/TSl/xxMVKhHj1wiNW59GW8TcjBhzMa4w57d7Y9MNfF0RK6BgGZP33GL
+	 ln+ot6o2sXJCCKiys+P29uXlppnVdgnKRt8jUkM2ogvSfKSAcKqhB86CzNrEHUbrxX
+	 jba28rNUYAVngzIcnZZSfmUyCvw0x9T8OGtsrl/UweZqxy14fYF1XuEBx9qpVbmB3z
+	 jKUmQ10Vi31lA==
 Received: by mail.hallyn.com (Postfix, from userid 1001)
-	id 1CF502A5; Fri, 25 Dec 2026 10:50:49 -0600 (CST)
-Date: Fri, 25 Dec 2026 10:50:49 -0600
+	id D521D2A5; Fri, 25 Dec 2026 10:54:31 -0600 (CST)
+Date: Fri, 25 Dec 2026 10:54:31 -0600
 From: "Serge E. Hallyn" <serge@hallyn.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: selinux@vger.kernel.org, linux-security-module@vger.kernel.org
-Subject: Re: [PATCH 1/2] selinux: don't check setfcap when creating a user
- namespace
-Message-ID: <ay6e6en3k3U+mcgq@hallyn.com>
-References: <20261225024254.88465-1-danishkhateeb03@gmail.com>
- <sashiko-outbox-287865@kernel.org>
- <ay6YwhOk965ToMQq@hallyn.com>
+To: Danish Khateeb <danishkhateeb03@gmail.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	John Johansen <john.johansen@canonical.com>,
+	Georgia Garcia <georgia.garcia@canonical.com>
+Cc: Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Christian Brauner <brauner@kernel.org>,
+	Serge Hallyn <serge@hallyn.com>,
+	Bradley Morgan <bradley.morgan@linux.dev>,
+	"Dr. David Alan Gilbert" <linux@treblig.org>,
+	Adam Williamson <adamwill@fedoraproject.org>,
+	selinux@vger.kernel.org, apparmor@lists.ubuntu.com,
+	linux-security-module@vger.kernel.org, regressions@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [serge@hallyn.com: Re: [PATCH 1/2] selinux: don't check setfcap when
+ creating a user namespace]
+Message-ID: <ay6fx9dg6zbMnvzT@hallyn.com>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -66,7 +76,21 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <ay6YwhOk965ToMQq@hallyn.com>
+
+Apologies, I hadn't noticed that sashiko trimmed a lot of the
+to/cc, so forwarding back to the original list of recipients.
+
+(oops, also adding an in-line edit, dropping the word 'not' where
+it was not intended, and clarifying my third sentence.)
+
+----- Forwarded message from "Serge E. Hallyn" <serge@hallyn.com> -----
+
+Date: Fri, 25 Dec 2026 10:50:49 -0600
+From: "Serge E. Hallyn" <serge@hallyn.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: selinux@vger.kernel.org, linux-security-module@vger.kernel.org
+Subject: Re: [PATCH 1/2] selinux: don't check setfcap when creating a user namespace
+Message-ID: <ay6e6en3k3U+mcgq@hallyn.com>
 
 On Fri, Dec 25, 2026 at 10:24:34AM -0600, Serge E. Hallyn wrote:
 > On Fri, Dec 25, 2026 at 03:12:06AM +0000, sashiko-bot@kernel.org wrote:
@@ -111,8 +135,8 @@ On Fri, Dec 25, 2026 at 10:24:34AM -0600, Serge E. Hallyn wrote:
 > 
 > Yikes, that is a good point.  This needs some more thought.
 
-Yeah see this is weird.  The CAP_OPT_USERNS_CREATE is not in the wrong place,
-isn't it?  It actually gating the namespace creation.  It's only being used
+Yeah see this is weird.  The CAP_OPT_USERNS_CREATE is in the wrong place,
+isn't it?  It is not actually gating the namespace creation.  It's only being used
 to check parent_could_setfcap.  That check should NOT have CAP_OPT_USERNS_CREATE.
 The security_create_user_ns() check above that, if it were a capability check,
 would be the one that should use it.
@@ -128,3 +152,5 @@ would be the one that should use it.
 > > 
 > > -- 
 > > Sashiko AI review · https://sashiko.dev/#/patchset/20261225024254.88465-1-danishkhateeb03@gmail.com?part=1
+
+----- End forwarded message -----
