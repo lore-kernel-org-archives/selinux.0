@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798384198;
-	b=mAqEX7H9BNGBNyH5I52tn+VjzrKukUyqzrnQy+zh4Oz2xwdR9KurjREpC/t/YVYhExSv
-	 U7PpJX+uf3PLaWMMnqnu4BHTraEtTyf/2b81EpWNqy+esvj6BS4poI0FZz69hr6+6h0LU
-	 d1qGlMmW+V19Txt0nQ7iQGKIp/nQszGIYWTiywuwXpDT57B96q9ANMLGctD+t9ebjKg7b
-	 +1e32HvanPW5LVnhInwQSevTC6ljyipHUmsZROjcNwFMPSrm10l0wJ3IJ9vHwxvSqNoKh
-	 MOkx3Ls+aTpc77WGb/wDkMAffxaXLI51OFqm9TopQWUDlFfBzkKyjiM1IJo/8Oozbmg==
+	t=1798384224;
+	b=VhSLPciTUEQt026hPYgvrnkKv9reEe1dFyr40kFwgcl0p0QLXgZvPikh4sTTra8yzlDM
+	 GJ4eAXeAyO1HbM2VklCFCzoQaSOy+Ktj1vJ0jIohNU5NVNgiiQlLiQoxKze8/DhufeCet
+	 CX+iQ0RTmh/snDsNTn6YCwBPvyRBRq6cGIC43ruhUlSMe59dKnA1LIhLNgY2POJawRze4
+	 IoSWnbYmdgfac1PM5ZrHCbvNAGOROwV2gzsnZKlmWu4dAJ5NpfgS4YbNHZfO+Nfcy+Nbq
+	 Nzm9Q9cZ2mX4xOGW9SKbqP6qXDbHpZvsGPUo0g+LTS6n0afKcdXaiK6dWJTX8DQTbmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798384198;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798384224;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=UyMTmekeI1RSzlnCn7fdlzOhJKwP2dzEDRmj3kZ1Ogg=;
-	b=ou8ynfV9268avPJk0pGEKs2XzlnWADPLjCrDijGq3N1DHWKEdlLrdNyF8XtVdSOjmcnb
-	 eWwCqnw2lsjjFh12e3QIZJUOMBpgjZWiALxKszezWoyYPTcBrPYl15/z+FACzvj7n67JK
-	 1UQSsginl8fanidYmc/0YFEPPbclZ859s4w/95xL9ZUapHSsJmhQNHzrhcv96X0ymdEdP
-	 svBrw3jwwpoT74DiE5ivFobnaxcg+rHTfIL74UHRRq2sfgbWEsrh4wyyOKYVVdJuMaXpl
-	 MVjs+Z5cKXWxJC+vGJ9sG1zKiwjTT1zVmRL2HiqFBiD0UhPCPabf+toxKXtS+9NnVdQ==
+	bh=1kznrXNuSR7xyLZKGSc1pCV4wB85zaN0N7+KZP3LzTU=;
+	b=ctg+DapQWUFI3+HCOFB9yJBrvkc0MK0eCTPA3Hnt4bgDRKtFRjujrXofClyN6wv0ZYsr
+	 +Whbae/fRyYX2GsL+/uwIF3vt/SJi/JqPEU7Ti/Obc6Z+xHQgjaUppUpmyCQlXKhsOMRv
+	 qNprR7QuDJtu2OzG9AXSU8QwSWrwnxqWQJRdO1LpFMCDDZ8MYlA/icGUWtbAg7XIuB4zU
+	 gE4fOd6myx/dps5OFaMJoSbL1I2+7uTZF/E2bzezsb8bEaQDKYejhPTTDV28g9aEvcgek
+	 TAuAvwj3s/EWY0TODnqJQBN0Ohv0k7NdogkuqdPYhNGTsoXpQC+FbUzQcrIaiuevi8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IIt5xZzy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=APEbsTF7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1170B606A31A;
-	Sun, 27 Dec 2026 15:09:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F406C606A31A;
+	Sun, 27 Dec 2026 15:10:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IIt5xZzy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D2191F000D9;
-	Sun, 27 Dec 2026 15:09:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=APEbsTF7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9704D1F000D9;
+	Sun, 27 Dec 2026 15:10:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798384197;
-	bh=UyMTmekeI1RSzlnCn7fdlzOhJKwP2dzEDRmj3kZ1Ogg=;
+	s=k20260515; t=1798384223;
+	bh=1kznrXNuSR7xyLZKGSc1pCV4wB85zaN0N7+KZP3LzTU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IIt5xZzyXz22qSLht21l9jLleZYxDoJ95mTN4vJhsSdAXl6Aiq999X+stbNdkd1AQ
-	 mlvqS0FYSOTpeOL/bQqrIkc+Fy6meeEliU7V4NaDWyLxNFdQEaLrb7frgKOu5CF01X
-	 5mak9f3uM/oWeO0kPtp74i1w2g35zcKVG9NIG5j+O61JTQRUgKrWjGT9LR7EWeHK/u
-	 W6R1RLVB0RJeRrvcWk+Ch/pN3DtGw/C6Gh5lzFEDBNPAanpCUQ8WOqhJrJ2o7j8lWj
-	 xa+9/KC+qWICwp/ctRkAnfG7hlS6Nn+dBFodUgEVsQEGgpuf7UTzSXqfatl1IgwVB5
-	 hONyqZo8eUmjg==
-Message-ID: <sashiko-outbox-289629@kernel.org>
+	b=APEbsTF73fvKIrC9UhfjUZBLSkyL/5SikAxy9lVNJA0hiNB3SPKcr5r8tS8uFEThe
+	 lyLSp8W7EAI1qeeqzPf3TKAKiygeUSNkx3FoSo/WdZPzsgYGjArKkxmcJL2P5+NvdP
+	 0RRX5Lo1OKeqqQ8JORnj00HdxgbjM+VZj38LQziE2L+RW4bJBbE4oBYvt3I+llOV41
+	 bu6/fW9vb0hTHxh/b4VYa0dHsqyp/CGN6Vt1ATh/e6pePs8zQxCgWGFZ2V13wtyZaD
+	 TErH85nQ/0o8iuqtiS9qCuZc3pAKQWtXn9ffd4fuCRFqO+ZfOHHYvsq2yfnq383egw
+	 YyTZDTX0l8puQ==
+Message-ID: <sashiko-outbox-289633@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 1/4] kernfs: add lazy directories
+Subject: Re: [RFC PATCH 3/4] of: Create the sysfs files of properties on
+ demand
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Pengfei Zhang" <zhangfeionline@gmail.com>
 Cc: devicetree@vger.kernel.org, selinux@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261227145429.71634-2-zhangfeionline@gmail.com>
+In-Reply-To: <20261227145429.71634-4-zhangfeionline@gmail.com>
 References: <20261227145429.71634-1-zhangfeionline@gmail.com>
- <20261227145429.71634-2-zhangfeionline@gmail.com>
+ <20261227145429.71634-4-zhangfeionline@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: selinux@vger.kernel.org
@@ -60,170 +61,220 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 15:09:56 +0000
+Date: Sun, 27 Dec 2026 15:10:23 +0000
 
 Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] kernfs: lazy lookup/readdir mutates dir timestamps while
-  invalidation skips them
-- [Medium] kernfs: missing release-acquire ordering for KERNFS_LAZY_DIR
-  in readdir
-- [Medium] kernfs: readdir calls lazy_populate() on every chunk and
-  listing, O(N^2)
-- [Low] kernfs: KCSAN data races on kn->flags from lazy directory flag
-  accesses
+- [Medium] of: of_node_property_populate() rescans on every readdir with
+  O(N^2 log N)
+- [Medium] of: of_node_property_lookup() takes global locks for O(N)
+  scan on misses
+- [Low] of: case-changing SPARC update skips hidden-property warning in
+  sysfs
+- [Low] sysfs: unmarked kobj->sd write races with READ_ONCE() in lazy
+  file creation
 --
 
-commit cd2853bc74ff8cde8a058a1c46f806d015931f51
+commit a9723daf4676ec65555cbd7e58ef172d9e8f0e75
 Author: Pengfei Zhang <zhangfeionline@gmail.com>
 
-kernfs: add lazy directories
+of: Create the sysfs files of properties on demand
 
-This commit adds lazy kernfs directories whose files are created on demand
-via new kernfs_syscall_ops.lazy_lookup and .lazy_populate callbacks, along
-with kernfs_enable_lazy_dir() and kernfs_invalidate_lazy_dir().
+This commit switches devicetree property files in sysfs to on-demand
+creation via the lazy private binary file callbacks, removing upfront
+file creation when nodes are attached.
 
-> diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
-> index 53b508b19375f..ebfd7e15425fb 100644
-> --- a/fs/kernfs/dir.c
-> +++ b/fs/kernfs/dir.c
-> @@ -1240,6 +1240,69 @@ const struct dentry_operations kernfs_dops =3D {
->  	.d_revalidate	=3D kernfs_dop_revalidate,
->  };
+> diff --git a/drivers/of/kobj.c b/drivers/of/kobj.c
+> index cf12396ae1850..68a86ec067cfc 100644
+> --- a/drivers/of/kobj.c
+> +++ b/drivers/of/kobj.c
+> @@ -34,8 +34,84 @@ static ssize_t of_node_property_read(struct kobject *k=
+obj, void *priv,
+>  	return memory_read_from_buffer(buf, count, &offset, pp->value, pp->leng=
+th);
+>  }
 > =20
-> +/**
-> + * kernfs_invalidate_lazy_dir - make the negative dentries of a director=
-y stale
-> + * @kn: the directory
-> + *
-> + * To be called when &kernfs_syscall_ops.lazy_lookup would create a file=
- for a
-> + * name that it has been asked for in vain before.
-> + */
-> +void kernfs_invalidate_lazy_dir(struct kernfs_node *kn)
+> +static int of_node_create_property_file(struct device_node *np,
+> +					struct property *pp)
 > +{
-> +	struct kernfs_root *root =3D kernfs_root(kn);
+> +	/* Important: Don't leak passwords */
+> +	bool secure =3D strncmp(pp->name, "security-", 9) =3D=3D 0;
 > +
-> +	down_write(&root->kernfs_rwsem);
-> +	kernfs_inc_rev(kn);
-> +	up_write(&root->kernfs_rwsem);
-> +}
-> +
-> +/**
-> + * kernfs_enable_lazy_dir - make a directory a lazy one
-> + * @kn: the directory
-> + *
-> + * From now on &kernfs_syscall_ops.lazy_lookup is asked for the names th=
-at are
-> + * not found in @kn, and &kernfs_syscall_ops.lazy_populate is called bef=
-ore
-> + * @kn is listed. Both are called with an active reference on @kn and wi=
-thout
-> + * kernfs locks, and create the files with the usual functions. An error=
- fails
-> + * the lookup or the listing; that there is no such file is not an error.
-> + */
-
-[Severity: Medium]
-Does creating lazy files through the usual kernfs functions cause read-only
-lookup and readdir operations to mutate the directory's mtime and ctime,
-while kernfs_invalidate_lazy_dir() skips updating them?
-
-Every regular creation path goes through kernfs_add_one(), which
-unconditionally calls kernfs_dir_update_times(parent).  Whenever
-parent->iattr is allocated (for example after setxattr() or SELinux
-labeling), the first lookup or readdir of a lazy file overwrites ia_mtime
-and ia_ctime as reported by stat().  Conversely, when a new lazy entry
-appears, kernfs_invalidate_lazy_dir() only bumps dir.rev and leaves the
-directory timestamps unchanged.
-
-> +void kernfs_enable_lazy_dir(struct kernfs_node *kn)
-> +{
-> +	struct kernfs_root *root =3D kernfs_root(kn);
-> +
-> +	down_write(&root->kernfs_rwsem);
-> +	WRITE_ONCE(kn->flags, kn->flags | KERNFS_LAZY_DIR);
-> +	kernfs_inc_rev(kn);
-> +	up_write(&root->kernfs_rwsem);
+> +	return sysfs_create_lazy_priv_bin_file(&np->kobj, pp->name,
+> +					       secure ? 0400 : 0444,
+> +					       secure ? 0 : pp->length, pp);
 > +}
 
 [Severity: Low]
-Can modifying kn->flags on a live directory here and reading it locklessly
-in kernfs_fop_readdir() trigger KCSAN data races?
+Can sysfs_create_lazy_priv_bin_file() race with sysfs_remove_dir() on
+kobj->sd?
 
-kernfs_lockdep() (called on every kernfs_get_active() and
-kernfs_put_active()) and kernfs_ns_enabled() (called outside kernfs_rwsem
-from kernfs_create_link()) read kn->flags without READ_ONCE(), racing with
-WRITE_ONCE(kn->flags, ...) here.  In the other direction,
-kernfs_fop_readdir() reads parent->flags with READ_ONCE() outside
-kernfs_rwsem, racing with plain writes to kn->flags in kernfs_activate_one()
-and kernfs_remove_self().  Marking the remaining post-publication writers
-with WRITE_ONCE() and lockless readers with READ_ONCE() would keep KCSAN
-clean.
+CPU0                              CPU1
+of_detach_node()                  kernfs_lazy_lookup()
+  ...                               sysfs_lazy_lookup()
+  sysfs_remove_dir()                  mutex_lock(&sysfs_lazy_mutex)
+    spin_lock(&sysfs_symlink_...)     of_node_property_lookup()
+    kobj->sd =3D NULL;                    sysfs_create_lazy_priv_bin_file()
+    spin_unlock(&sysfs_symlink_...)       READ_ONCE(kobj->sd)  <-- data race
+    kernfs_remove(kn)
+
+This patch wires the first in-tree caller of sysfs_create_lazy_priv_bin_fil=
+e(),
+which reads kobj->sd with READ_ONCE() under sysfs_lazy_mutex.  Concurrently,
+sysfs_remove_dir() clears kobj->sd with a plain store under
+sysfs_symlink_target_lock before kernfs_remove() drains active directory
+references, producing a data race and KCSAN reports.
+
+Using WRITE_ONCE(kobj->sd, NULL) in sysfs_remove_dir() would pair with
+READ_ONCE(kobj->sd).
+
+> +
+> +/* The names of files are case sensitive, of_prop_cmp() is not on SPARC =
+*/
+> +static struct property *of_node_find_property_exact(const struct device_=
+node *np,
+> +						    const char *name)
+> +{
+> +	struct property *pp;
+> +	unsigned long flags;
+> +
+> +	raw_spin_lock_irqsave(&devtree_lock, flags);
+> +	for (pp =3D np->properties; pp; pp =3D pp->next)
+> +		if (strcmp(pp->name, name) =3D=3D 0)
+> +			break;
+> +	raw_spin_unlock_irqrestore(&devtree_lock, flags);
+> +
+> +	return pp;
+> +}
+> +
+> +/*
+> + * lookup() and populate() use properties outside of devtree_lock. sysfs=
+ calls
+> + * them under the mutex that of_node_property_changed() takes, and a pro=
+perty
+> + * is only freed after of_remove_property() has called that.
+> + */
+> +static int of_node_property_lookup(struct kobject *kobj, const char *nam=
+e)
+> +{
+> +	struct device_node *np =3D container_of(kobj, struct device_node, kobj);
+> +	struct property *pp =3D of_node_find_property_exact(np, name);
+> +
+> +	return pp ? of_node_create_property_file(np, pp) : 0;
+> +}
+
+[Severity: Medium]
+Does of_node_property_lookup() allow unprivileged lookup misses to contend
+on global locks?
+
+Every miss in kernfs_find_ns() enters sysfs_lazy_lookup() under the global
+uninterruptible sysfs_lazy_mutex and walks np->properties linearly under
+devtree_lock with local IRQs disabled, regressing from O(log N) read-shared
+kernfs_rwsem rbtree lookups.  Creating any lazy file in the directory also
+bumps parent->dir.rev in kernfs_link_sibling(), invalidating cached negative
+dentries and sending subsequent probes back through sysfs_lazy_lookup().
+
+Because /sys/firmware/devicetree directories are world-readable, an
+unprivileged user probing non-existent names in large nodes such as
+/sys/firmware/devicetree/base/__symbols__ can induce repeated IRQ-off
+latency spikes on devtree_lock and starve concurrent devicetree updates in
+sysfs_update_priv_bin_file() under of_mutex.
+
+> +
+> +static int of_node_property_populate(struct kobject *kobj)
+> +{
+> +	struct device_node *np =3D container_of(kobj, struct device_node, kobj);
+> +	struct property **pps =3D NULL, *pp;
+> +	unsigned long flags;
+> +	int i, n, max =3D 0, ret =3D 0;
+> +
+> +	/* Files cannot be created under devtree_lock: take a copy of the list =
+*/
+> +	for (;;) {
+> +		n =3D 0;
+> +		raw_spin_lock_irqsave(&devtree_lock, flags);
+> +		for (pp =3D np->properties; pp; pp =3D pp->next) {
+> +			if (n < max)
+> +				pps[n] =3D pp;
+> +			n++;
+> +		}
+> +		raw_spin_unlock_irqrestore(&devtree_lock, flags);
+> +		if (n <=3D max)
+> +			break;
+> +
+> +		kvfree(pps);
+> +		pps =3D kvmalloc_array(n, sizeof(*pps), GFP_KERNEL);
+> +		if (!pps)
+> +			return -ENOMEM;
+> +		max =3D n;
+> +	}
+> +
+> +	for (i =3D 0; i < n && !ret; i++)
+> +		ret =3D of_node_create_property_file(np, pps[i]);
+> +
+> +	kvfree(pps);
+> +	return ret;
+> +}
+
+[Severity: Medium]
+Will of_node_property_populate() rescan all properties on every
+getdents64() call?
+
+kernfs_fop_readdir() invokes kernfs_lazy_populate() whenever KERNFS_LAZY_DIR
+is set and ctx->pos < INT_MAX.  KERNFS_LAZY_DIR is never cleared, and
+kernfs_name_hash() bounds ctx->pos strictly below INT_MAX on every non-EOF
+return, so every continuation buffer of a multi-buffer readdir and every
+subsequent listing re-enters of_node_property_populate().
+
+Because no per-node populated state is tracked, each call does two
+IRQ-disabled devtree_lock walks, an unaccounted kvmalloc_array()/kvfree()
+cycle, and N kernfs_find_and_get() rbtree lookups under sysfs_lazy_mutex.
+Listing a large node such as /sys/firmware/devicetree/base/__symbols__
+degrades to O(N^2 log N), permanently regresses repeated listings contrary
+to the commit message, and lets unprivileged users monopolize
+sysfs_lazy_mutex and devtree_lock with small-buffer getdents64() loops.
+
+Tracking whether a directory has already been populated (or clearing
+KERNFS_LAZY_DIR once populated) would avoid rescanning on subsequent
+getdents64() calls.
 
 [ ... ]
 
-> @@ -2078,6 +2157,14 @@ static int kernfs_fop_readdir(struct file *file, s=
-truct dir_context *ctx)
->  			return -ENOMEM;
->  	}
-> =20
-> +	if ((READ_ONCE(parent->flags) & KERNFS_LAZY_DIR) &&
-> +	    ctx->pos < INT_MAX) {
-> +		int ret =3D kernfs_lazy_populate(parent);
-> +
-> +		if (ret)
-> +			return ret;
+>  void __of_update_property_sysfs(struct device_node *np, struct property =
+*newprop,
+>  		const struct property *oldprop)
+>  {
+> -	/* At early boot, bail out and defer setup to of_init() */
+> -	if (!of_kset || !of_node_is_attached(np))
+> +	if (!oldprop) {
+> +		__of_add_property_sysfs(np, newprop);
+>  		return;
 > +	}
-> +
->  	root =3D kernfs_root(parent);
->  	down_read(&root->kernfs_rwsem);
+> =20
+> -	if (oldprop)
+> -		__of_sysfs_remove_bin_file(np, oldprop);
+> -	__of_add_property_sysfs(np, newprop);
+> +	/* On SPARC the names may differ in case, which makes them two files */
+> +	if (strcmp(oldprop->name, newprop->name))
+> +		of_node_property_changed(np, oldprop);
+> +	of_node_property_changed(np, newprop);
+>  }
 
-[Severity: Medium]
-Is there a missing release-acquire ordering between
-kernfs_enable_lazy_dir() and this lockless READ_ONCE(parent->flags)?
+[Severity: Low]
+Should a case-changing property update on SPARC go through
+__of_add_property_sysfs()?
 
-The uncontended down_write() fast path in rwsem_write_trylock() uses
-atomic_long_try_cmpxchg_acquire(), which provides acquire semantics only.
-On weakly-ordered architectures like arm64, setup stores done by a caller
-before kernfs_enable_lazy_dir() can be reordered past WRITE_ONCE(kn->flags,
-...), allowing a concurrent readdir() to invoke lazy_populate() before that
-state is visible:
+On SPARC, of_prop_cmp() is strcasecmp(), while sysfs filenames are case
+sensitive, so a node can contain both a property "FOO" and a child directory
+"foo".  When of_update_property() replaces "FOO" with "foo", oldprop is
+non-NULL, so __of_update_property_sysfs() skips the KERNFS_DIR collision
+check in __of_add_property_sysfs() and silently hides the property without
+the pr_warn().
 
-CPU0                                CPU1
-<caller setup, e.g. kobj->sd =3D kn>
-kernfs_enable_lazy_dir(kn)
-  down_write(&root->kernfs_rwsem)
-  WRITE_ONCE(kn->flags, ...)
-                                    kernfs_fop_readdir()
-                                      READ_ONCE(parent->flags)
-                                      kernfs_lazy_populate(parent)
-                                        scops->lazy_populate(parent)
-                                          <-- sees uninitialized state
-  up_write(&root->kernfs_rwsem)
-
-Unlike kernfs_iop_lookup(), which reads parent->flags under kernfs_rwsem,
-kernfs_fop_readdir() bypasses up_write()'s release barrier and can fail
-with -ENOENT if the callback observes stale caller state.  Using
-smp_store_release() in kernfs_enable_lazy_dir() paired with
-smp_load_acquire() here (or checking parent->flags under kernfs_rwsem)
-would prevent this reordering.
-
-[Severity: Medium]
-Will this invoke kernfs_lazy_populate() on every 4-8 KiB getdents() chunk
-and on every subsequent readdir() of the directory?
-
-do_getdents() loops iterate_dir_pass() -> kernfs_fop_readdir() in 4-8 KiB
-chunks, and kernfs_name_hash() bounds every resumed ctx->pos to
-[2, INT_MAX - 1], so ctx->pos < INT_MAX stays true on every pass until EOF.
-Because KERNFS_LAZY_DIR is never cleared and kernfs tracks no populated
-state, listing a large lazy directory repeats the full lazy_populate() scan
-across chunks (O(N^2) work for a callback that scans all N entries), and
-every later readdir() continues taking parent->active on cacheline 0 of
-struct kernfs_node under iterate_shared.  Tracking whether the directory
-has already been populated until kernfs_invalidate_lazy_dir() is called
-would avoid both the repeated scans and the cacheline contention.
+Calling __of_add_property_sysfs(np, newprop) when
+strcmp(oldprop->name, newprop->name) is non-zero would keep the warning
+consistent for all newly introduced property filenames.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227145429.7163=
-4-1-zhangfeionline@gmail.com?part=3D1
+4-1-zhangfeionline@gmail.com?part=3D3
