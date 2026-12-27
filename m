@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798384124;
-	b=0enb/1YZbOoM/RqL9iDS9fdhzPUVPonvAXTVLzmc1Nnxoa/z64Y/eYlo0X6yjTrKK9Fr
-	 0zTOkehS2tCht0cSOi5EznaRoMrzh5WM8wI0cy3EeQHfiARzGE0h1Wb0fzwQgOQ7u/bkX
-	 p+4AfSAXM4/4OTmQqir6zBsXFDE4mva38htigdknTUfbfAtQ0qGltxRjbZRCSu9uDrk5Q
-	 ej4hXzJnhpKg7h5hEf6IqK2bPZQr1bTm3iiCmFSjrj5EGBBwvoQO/NGD77RtGVtJYKxzP
-	 UOuP/GsU19VBpmsrOtupuyBxZWANocL29p1v8dsmNu/ndnqGmVx72db1tB+tX5SZY+Q==
+	t=1798384198;
+	b=mAqEX7H9BNGBNyH5I52tn+VjzrKukUyqzrnQy+zh4Oz2xwdR9KurjREpC/t/YVYhExSv
+	 U7PpJX+uf3PLaWMMnqnu4BHTraEtTyf/2b81EpWNqy+esvj6BS4poI0FZz69hr6+6h0LU
+	 d1qGlMmW+V19Txt0nQ7iQGKIp/nQszGIYWTiywuwXpDT57B96q9ANMLGctD+t9ebjKg7b
+	 +1e32HvanPW5LVnhInwQSevTC6ljyipHUmsZROjcNwFMPSrm10l0wJ3IJ9vHwxvSqNoKh
+	 MOkx3Ls+aTpc77WGb/wDkMAffxaXLI51OFqm9TopQWUDlFfBzkKyjiM1IJo/8Oozbmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798384124;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798384198;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=7GYFR+gEGJEOqYYxRRbPAsZZgBub82cuVM8SD2lKtCw=;
-	b=mBOB0+dX/uF9uQsFq7bhuFzTtrnvKf5doPVGOd7kTSAWuA6z9aqhSBA1IOBqZ8XD7hNj
-	 S+WL0utc2lN+HOnAUyKwn99VOEVVSlQQ8vU/z14Pij645oieJ0VgdwNZhc9cUttXE2n9X
-	 9FsX0NG7HIwX9YRkt/FvkrCUKNMZBfyYVqIph7XoofNxRXxiAmisLuP8sbKfRxB7BxmfE
-	 sKjVRg/Jul09VaBH5m/tStpp5JZQ1xd2CWPiwZ3jiBctugcHYERsOgIjsQc9K2vcp8v79
-	 bq5/0paoYY4wcpJ/KOYTQShdyeW10ncjoT6BwoHGukf+sh7CVWwOywX5k00YMR+VkZw==
+	bh=UyMTmekeI1RSzlnCn7fdlzOhJKwP2dzEDRmj3kZ1Ogg=;
+	b=ou8ynfV9268avPJk0pGEKs2XzlnWADPLjCrDijGq3N1DHWKEdlLrdNyF8XtVdSOjmcnb
+	 eWwCqnw2lsjjFh12e3QIZJUOMBpgjZWiALxKszezWoyYPTcBrPYl15/z+FACzvj7n67JK
+	 1UQSsginl8fanidYmc/0YFEPPbclZ859s4w/95xL9ZUapHSsJmhQNHzrhcv96X0ymdEdP
+	 svBrw3jwwpoT74DiE5ivFobnaxcg+rHTfIL74UHRRq2sfgbWEsrh4wyyOKYVVdJuMaXpl
+	 MVjs+Z5cKXWxJC+vGJ9sG1zKiwjTT1zVmRL2HiqFBiD0UhPCPabf+toxKXtS+9NnVdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Q/XHOo7/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IIt5xZzy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB736606A31A;
-	Sun, 27 Dec 2026 15:08:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1170B606A31A;
+	Sun, 27 Dec 2026 15:09:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q/XHOo7/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA8091F000D9;
-	Sun, 27 Dec 2026 15:08:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IIt5xZzy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D2191F000D9;
+	Sun, 27 Dec 2026 15:09:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798384123;
-	bh=7GYFR+gEGJEOqYYxRRbPAsZZgBub82cuVM8SD2lKtCw=;
+	s=k20260515; t=1798384197;
+	bh=UyMTmekeI1RSzlnCn7fdlzOhJKwP2dzEDRmj3kZ1Ogg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Q/XHOo7/XkJfy9by0p76VNDQsujAImj0X3T9jJ3iYHwisFVy3LierUY6HaeGXZzGG
-	 yZZbHLM002yZkfQS5kskO72datDXOMXAZNLusduOUnhspDHPkH7WskqTZhMX2pHOKd
-	 6xfBRUqRq88PUCTrFY9E0yDsKUyUDrEfW5c+iCsyA9CORTceJ+rYXVp6qGlXqhA7Ui
-	 6Ty0acbXTlws2ua16tFY0uTKiGe46X+5Kv7wy2Ch/JmcIT0aiWdrrueARW/jWN4wRT
-	 Jxf/zi6HhHWRx5YD1IRzZ1tisj4b2F3Z6R88qaEXJr6ODwRsxCZ+5dWxnqwuN9gU55
-	 mAuvc0IcOTYwA==
-Message-ID: <sashiko-outbox-289627@kernel.org>
+	b=IIt5xZzyXz22qSLht21l9jLleZYxDoJ95mTN4vJhsSdAXl6Aiq999X+stbNdkd1AQ
+	 mlvqS0FYSOTpeOL/bQqrIkc+Fy6meeEliU7V4NaDWyLxNFdQEaLrb7frgKOu5CF01X
+	 5mak9f3uM/oWeO0kPtp74i1w2g35zcKVG9NIG5j+O61JTQRUgKrWjGT9LR7EWeHK/u
+	 W6R1RLVB0RJeRrvcWk+Ch/pN3DtGw/C6Gh5lzFEDBNPAanpCUQ8WOqhJrJ2o7j8lWj
+	 xa+9/KC+qWICwp/ctRkAnfG7hlS6Nn+dBFodUgEVsQEGgpuf7UTzSXqfatl1IgwVB5
+	 hONyqZo8eUmjg==
+Message-ID: <sashiko-outbox-289629@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 2/4] sysfs: add lazy private binary files
+Subject: Re: [RFC PATCH 1/4] kernfs: add lazy directories
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Pengfei Zhang" <zhangfeionline@gmail.com>
 Cc: devicetree@vger.kernel.org, selinux@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261227145429.71634-3-zhangfeionline@gmail.com>
+In-Reply-To: <20261227145429.71634-2-zhangfeionline@gmail.com>
 References: <20261227145429.71634-1-zhangfeionline@gmail.com>
- <20261227145429.71634-3-zhangfeionline@gmail.com>
+ <20261227145429.71634-2-zhangfeionline@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: selinux@vger.kernel.org
@@ -60,184 +60,170 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 15:08:43 +0000
+Date: Sun, 27 Dec 2026 15:09:56 +0000
 
 Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] sysfs: unmarked kobj->sd stores and missing barrier before
-  KERNFS_LAZY_DIR
-- [Medium] sysfs: global sysfs_lazy_mutex serializes unrelated lazy dirs
-  and drains
-- [Medium] sysfs: sysfs_lazy_populate() repopulates dir on every readdir
-  call
-- [Low] sysfs: inaccurate and incomplete locking contract for lazy priv
-  bin ops
+- [Medium] kernfs: lazy lookup/readdir mutates dir timestamps while
+  invalidation skips them
+- [Medium] kernfs: missing release-acquire ordering for KERNFS_LAZY_DIR
+  in readdir
+- [Medium] kernfs: readdir calls lazy_populate() on every chunk and
+  listing, O(N^2)
+- [Low] kernfs: KCSAN data races on kn->flags from lazy directory flag
+  accesses
 --
 
-commit 76ede46dceb7c0066bd67fbc951d230d51e058c7
+commit cd2853bc74ff8cde8a058a1c46f806d015931f51
 Author: Pengfei Zhang <zhangfeionline@gmail.com>
 
-sysfs: add lazy private binary files
+kernfs: add lazy directories
 
-This commit adds lazy private binary files to sysfs by enabling kernfs
-lazy directories for kobjects that define priv_bin_ops->lookup() and
-->populate(), wiring sysfs_syscall_ops into sysfs_root, and serializing
-lazy file creation and updates with a new sysfs_lazy_mutex.
+This commit adds lazy kernfs directories whose files are created on demand
+via new kernfs_syscall_ops.lazy_lookup and .lazy_populate callbacks, along
+with kernfs_enable_lazy_dir() and kernfs_invalidate_lazy_dir().
 
-> diff --git a/fs/sysfs/dir.c b/fs/sysfs/dir.c
-> index ffdcd4153c584..f8a5e0eeed1a8 100644
-> --- a/fs/sysfs/dir.c
-> +++ b/fs/sysfs/dir.c
-> @@ -65,6 +65,9 @@ int sysfs_create_dir_ns(struct kobject *kobj, const str=
-uct ns_common *ns)
->  	}
+> diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
+> index 53b508b19375f..ebfd7e15425fb 100644
+> --- a/fs/kernfs/dir.c
+> +++ b/fs/kernfs/dir.c
+> @@ -1240,6 +1240,69 @@ const struct dentry_operations kernfs_dops =3D {
+>  	.d_revalidate	=3D kernfs_dop_revalidate,
+>  };
 > =20
->  	kobj->sd =3D kn;
-> +	if (kobj->ktype && kobj->ktype->priv_bin_ops &&
-> +	    kobj->ktype->priv_bin_ops->lookup)
-> +		kernfs_enable_lazy_dir(kn);
->  	return 0;
->  }
-
-[Severity: Medium]
-Can a concurrent readdir() on a newly created lazy directory observe
-KERNFS_LAZY_DIR before kobj->sd =3D kn is visible and fail with -ENOENT?
-
-kernfs_create_dir_ns() has already linked kn, and kernfs_enable_lazy_dir()
-sets KERNFS_LAZY_DIR with a relaxed WRITE_ONCE() after down_write(), whose
-fast path is acquire-only.  Because kernfs_fop_readdir() checks
-KERNFS_LAZY_DIR locklessly outside kernfs_rwsem, kobj->sd =3D kn can reorder
-past the flag store on weakly-ordered architectures:
-
-CPU0                            CPU1
-sysfs_create_dir_ns()
-  kernfs_create_dir_ns()
-  kobj->sd =3D kn (reordered)
-  kernfs_enable_lazy_dir(kn)
-    WRITE_ONCE(kn->flags, ...)
-                                kernfs_fop_readdir()
-                                  READ_ONCE(parent->flags)
-                                  sysfs_lazy_populate()
-                                    ...
-                                    READ_ONCE(kobj->sd) <-- NULL (-ENOENT)
-
-Both kobj->sd =3D kn here and kobj->sd =3D NULL in sysfs_remove_dir() are a=
-lso
-plain stores racing with READ_ONCE(kobj->sd) in
-sysfs_create_lazy_priv_bin_file() without a shared lock, which is a data
-race.  Using WRITE_ONCE() for the kobj->sd stores and ordering kobj->sd
-before KERNFS_LAZY_DIR (for example with smp_wmb() or smp_store_release())
-would close both issues.
-
-> diff --git a/fs/sysfs/file.c b/fs/sysfs/file.c
-> index 6cc50b0397815..634893489b301 100644
-> --- a/fs/sysfs/file.c
-> +++ b/fs/sysfs/file.c
-
-[ ... ]
-
-> @@ -727,6 +728,116 @@ int sysfs_remove_priv_bin_file(struct kobject *kobj=
-, const char *name,
->  	return ret;
->  }
-> =20
-> +/* serializes the creation of lazy files with sysfs_update_priv_bin_file=
-() */
-> +static DEFINE_MUTEX(sysfs_lazy_mutex);
-
-[ ... ]
-
-> +void sysfs_update_priv_bin_file(struct kobject *kobj, const char *name)
+> +/**
+> + * kernfs_invalidate_lazy_dir - make the negative dentries of a director=
+y stale
+> + * @kn: the directory
+> + *
+> + * To be called when &kernfs_syscall_ops.lazy_lookup would create a file=
+ for a
+> + * name that it has been asked for in vain before.
+> + */
+> +void kernfs_invalidate_lazy_dir(struct kernfs_node *kn)
 > +{
-> +	struct kernfs_node *kn;
+> +	struct kernfs_root *root =3D kernfs_root(kn);
 > +
-> +	mutex_lock(&sysfs_lazy_mutex);
-> +	kn =3D kernfs_find_and_get(kobj->sd, name);
-> +	if (kn) {
-> +		if (sysfs_is_priv_bin_file(kn)) {
-> +			kernfs_remove(kn);
-> +			/* if this fails, the next lookup creates the file */
-> +			kobj->ktype->priv_bin_ops->lookup(kobj, name);
-> +		}
-> +		kernfs_put(kn);
-> +	}
-> +	kernfs_invalidate_lazy_dir(kobj->sd);
-> +	mutex_unlock(&sysfs_lazy_mutex);
+> +	down_write(&root->kernfs_rwsem);
+> +	kernfs_inc_rev(kn);
+> +	up_write(&root->kernfs_rwsem);
 > +}
+> +
+> +/**
+> + * kernfs_enable_lazy_dir - make a directory a lazy one
+> + * @kn: the directory
+> + *
+> + * From now on &kernfs_syscall_ops.lazy_lookup is asked for the names th=
+at are
+> + * not found in @kn, and &kernfs_syscall_ops.lazy_populate is called bef=
+ore
+> + * @kn is listed. Both are called with an active reference on @kn and wi=
+thout
+> + * kernfs locks, and create the files with the usual functions. An error=
+ fails
+> + * the lookup or the listing; that there is no such file is not an error.
+> + */
 
 [Severity: Medium]
-Does holding a single global sysfs_lazy_mutex across kernfs_remove() stall
-all unrelated lazy sysfs directories?
+Does creating lazy files through the usual kernfs functions cause read-only
+lookup and readdir operations to mutate the directory's mtime and ctime,
+while kernfs_invalidate_lazy_dir() skips updating them?
 
-kernfs_remove() sleeps in kernfs_drain() until active readers of kn finish,
-so any active reader on one updated file blocks every lazy lookup miss and
-readdir() across all other lazy kobjects.  Even without updates, the single
-global mutex serializes concurrent readdir() and lookup misses on unrelated
-directories.
+Every regular creation path goes through kernfs_add_one(), which
+unconditionally calls kernfs_dir_update_times(parent).  Whenever
+parent->iattr is allocated (for example after setxattr() or SELinux
+labeling), the first lookup or readdir of a lazy file overwrites ia_mtime
+and ia_ctime as reported by stat().  Conversely, when a new lazy entry
+appears, kernfs_invalidate_lazy_dir() only bumps dir.rev and leaves the
+directory timestamps unchanged.
 
-kernfs_invalidate_lazy_dir() also unconditionally takes a write lock on
-root->kernfs_rwsem under sysfs_lazy_mutex, even when kernfs_remove() or
-lookup() already updated the directory revision.
-
-[ ... ]
-
-> +static int sysfs_lazy_populate(struct kernfs_node *parent)
+> +void kernfs_enable_lazy_dir(struct kernfs_node *kn)
 > +{
-> +	struct kobject *kobj =3D parent->priv;
-> +	int ret;
+> +	struct kernfs_root *root =3D kernfs_root(kn);
 > +
-> +	mutex_lock(&sysfs_lazy_mutex);
-> +	ret =3D kobj->ktype->priv_bin_ops->populate(kobj);
-> +	mutex_unlock(&sysfs_lazy_mutex);
-> +	return ret;
+> +	down_write(&root->kernfs_rwsem);
+> +	WRITE_ONCE(kn->flags, kn->flags | KERNFS_LAZY_DIR);
+> +	kernfs_inc_rev(kn);
+> +	up_write(&root->kernfs_rwsem);
 > +}
-
-[Severity: Medium]
-Should sysfs_lazy_populate() avoid re-populating a directory that has
-already been populated?
-
-Because KERNFS_LAZY_DIR is never cleared and ctx->pos stays below INT_MAX
-until EOF, kernfs_fop_readdir() calls sysfs_lazy_populate() on every
-getdents() call of a multi-buffer listing as well as on every later
-readdir() of an already-populated directory.  Each pass takes the global
-sysfs_lazy_mutex and calls kernfs_find_and_get() for all N files, turning
-a multi-buffer listing into O(N^2 / B) lock and RB-tree work for buffer
-capacity B.
-
-[ ... ]
-
-> diff --git a/include/linux/sysfs.h b/include/linux/sysfs.h
-> index b18918cda1988..b7a495a855db3 100644
-> --- a/include/linux/sysfs.h
-> +++ b/include/linux/sysfs.h
-> @@ -355,10 +355,30 @@ struct bin_attribute {
-
-[ ... ]
-
-> + * @lookup and @populate are called with a mutex of sysfs held, which
-> + * sysfs_update_priv_bin_file() takes as well. So a file that they descr=
-ibe
-> + * is created before a later change of it is processed.
->   */
->  struct sysfs_priv_bin_ops {
 
 [Severity: Low]
-Could the locking contract for lookup(), populate(), and
-sysfs_update_priv_bin_file() be documented more accurately here and in
-the commit message?
+Can modifying kn->flags on a live directory here and reading it locklessly
+in kernfs_fop_readdir() trigger KCSAN data races?
 
-The commit message says the owner needs no lock of its own in the
-callbacks, but sysfs_lazy_mutex is not held while the owner mutates its
-data before calling sysfs_update_priv_bin_file().  Callbacks still run
-concurrently with those mutations and need owner-side synchronization to
-read backing structures safely.
+kernfs_lockdep() (called on every kernfs_get_active() and
+kernfs_put_active()) and kernfs_ns_enabled() (called outside kernfs_rwsem
+from kernfs_create_link()) read kn->flags without READ_ONCE(), racing with
+WRITE_ONCE(kn->flags, ...) here.  In the other direction,
+kernfs_fop_readdir() reads parent->flags with READ_ONCE() outside
+kernfs_rwsem, racing with plain writes to kn->flags in kernfs_activate_one()
+and kernfs_remove_self().  Marking the remaining post-publication writers
+with WRITE_ONCE() and lockless readers with READ_ONCE() would keep KCSAN
+clean.
 
-Because sysfs_update_priv_bin_file() also acquires sysfs_lazy_mutex, any
-lock held across it establishes the order caller_lock -> sysfs_lazy_mutex,
-so lookup() and populate() must never acquire that lock or an ABBA
-deadlock will occur.  Documenting both constraints in the kernel-doc
-would help future callers avoid data races and deadlocks.
+[ ... ]
+
+> @@ -2078,6 +2157,14 @@ static int kernfs_fop_readdir(struct file *file, s=
+truct dir_context *ctx)
+>  			return -ENOMEM;
+>  	}
+> =20
+> +	if ((READ_ONCE(parent->flags) & KERNFS_LAZY_DIR) &&
+> +	    ctx->pos < INT_MAX) {
+> +		int ret =3D kernfs_lazy_populate(parent);
+> +
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+>  	root =3D kernfs_root(parent);
+>  	down_read(&root->kernfs_rwsem);
+
+[Severity: Medium]
+Is there a missing release-acquire ordering between
+kernfs_enable_lazy_dir() and this lockless READ_ONCE(parent->flags)?
+
+The uncontended down_write() fast path in rwsem_write_trylock() uses
+atomic_long_try_cmpxchg_acquire(), which provides acquire semantics only.
+On weakly-ordered architectures like arm64, setup stores done by a caller
+before kernfs_enable_lazy_dir() can be reordered past WRITE_ONCE(kn->flags,
+...), allowing a concurrent readdir() to invoke lazy_populate() before that
+state is visible:
+
+CPU0                                CPU1
+<caller setup, e.g. kobj->sd =3D kn>
+kernfs_enable_lazy_dir(kn)
+  down_write(&root->kernfs_rwsem)
+  WRITE_ONCE(kn->flags, ...)
+                                    kernfs_fop_readdir()
+                                      READ_ONCE(parent->flags)
+                                      kernfs_lazy_populate(parent)
+                                        scops->lazy_populate(parent)
+                                          <-- sees uninitialized state
+  up_write(&root->kernfs_rwsem)
+
+Unlike kernfs_iop_lookup(), which reads parent->flags under kernfs_rwsem,
+kernfs_fop_readdir() bypasses up_write()'s release barrier and can fail
+with -ENOENT if the callback observes stale caller state.  Using
+smp_store_release() in kernfs_enable_lazy_dir() paired with
+smp_load_acquire() here (or checking parent->flags under kernfs_rwsem)
+would prevent this reordering.
+
+[Severity: Medium]
+Will this invoke kernfs_lazy_populate() on every 4-8 KiB getdents() chunk
+and on every subsequent readdir() of the directory?
+
+do_getdents() loops iterate_dir_pass() -> kernfs_fop_readdir() in 4-8 KiB
+chunks, and kernfs_name_hash() bounds every resumed ctx->pos to
+[2, INT_MAX - 1], so ctx->pos < INT_MAX stays true on every pass until EOF.
+Because KERNFS_LAZY_DIR is never cleared and kernfs tracks no populated
+state, listing a large lazy directory repeats the full lazy_populate() scan
+across chunks (O(N^2) work for a callback that scans all N entries), and
+every later readdir() continues taking parent->active on cacheline 0 of
+struct kernfs_node under iterate_shared.  Tracking whether the directory
+has already been populated until kernfs_invalidate_lazy_dir() is called
+would avoid both the repeated scans and the cacheline contention.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227145429.7163=
-4-1-zhangfeionline@gmail.com?part=3D2
+4-1-zhangfeionline@gmail.com?part=3D1
