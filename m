@@ -1,57 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=94.130.186.121
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798384224;
-	b=VhSLPciTUEQt026hPYgvrnkKv9reEe1dFyr40kFwgcl0p0QLXgZvPikh4sTTra8yzlDM
-	 GJ4eAXeAyO1HbM2VklCFCzoQaSOy+Ktj1vJ0jIohNU5NVNgiiQlLiQoxKze8/DhufeCet
-	 CX+iQ0RTmh/snDsNTn6YCwBPvyRBRq6cGIC43ruhUlSMe59dKnA1LIhLNgY2POJawRze4
-	 IoSWnbYmdgfac1PM5ZrHCbvNAGOROwV2gzsnZKlmWu4dAJ5NpfgS4YbNHZfO+Nfcy+Nbq
-	 Nzm9Q9cZ2mX4xOGW9SKbqP6qXDbHpZvsGPUo0g+LTS6n0afKcdXaiK6dWJTX8DQTbmg==
+	t=1798399432;
+	b=v+JB3xM17YpyKCSpv3tzV20uYbtVCubF5EC8s+ODUirwWJyLLVQf9KIcBir0G9mo9hbT
+	 oS+7W2kgHXPqYd8GoftvG20Cqudxh+b5I7a4+G35pJNXkyIiM2A/14GBvTe06SSg2QRf7
+	 RxwPPne1UUW3oCqC7NX+5TYhqzi8lh26ySTwSkU83OHPW4kYF5Hv3MVP1suqnPDgXGCOt
+	 stXSIJIyQ+bJRNZ486EzLteYVB2BEDN7y8EOOBa5swLpDcbRsTiMNnUrp8k4tav3Y823P
+	 YqfPFG3DIsXjPlViXuJqAJvyV0fjrKhJxxXD0c6JrSPSOWFHVT0/ngp9SaB7p7YVM2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798384224;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=1kznrXNuSR7xyLZKGSc1pCV4wB85zaN0N7+KZP3LzTU=;
-	b=ctg+DapQWUFI3+HCOFB9yJBrvkc0MK0eCTPA3Hnt4bgDRKtFRjujrXofClyN6wv0ZYsr
-	 +Whbae/fRyYX2GsL+/uwIF3vt/SJi/JqPEU7Ti/Obc6Z+xHQgjaUppUpmyCQlXKhsOMRv
-	 qNprR7QuDJtu2OzG9AXSU8QwSWrwnxqWQJRdO1LpFMCDDZ8MYlA/icGUWtbAg7XIuB4zU
-	 gE4fOd6myx/dps5OFaMJoSbL1I2+7uTZF/E2bzezsb8bEaQDKYejhPTTDV28g9aEvcgek
-	 TAuAvwj3s/EWY0TODnqJQBN0Ohv0k7NdogkuqdPYhNGTsoXpQC+FbUzQcrIaiuevi8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798399432;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=UCZfOblHaNxv249II3zy0WKklpwa94q25AAAaqPkRvk=;
+	b=gaCGCuxTbrHzxGiA+sFUS1CbcthQybtxmX2KcRFJF7/GcdqtOUIOBUL1SKeyZbOkPHcV
+	 vUs92pJ2K/4TQ/MDJIGxhKBSC3aoK2bKo5lVjkLYKTBULA8Q8viOHQF6WxIwKc+jhQYJ9
+	 0FckfpyHuXCm2NWQ1Q9Y4A4jok/ASnAGCm5+m1Amtalhv9k49Fs0VgETNkv23/F4hoPTa
+	 rSA+37rlG2rYFQlEE+M19oEKvgbsNuxwBWQm1aN5o3JnhqzmolxzwxyN6fdzABU+V6owi
+	 RohzaRCB7vE4RVKt/uhMVSnVuk5CPEqMCjocapKPLuwzN3yFIr9nJOgMweAy73mfC2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=APEbsTF7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=hardeman.nu;
+	spf=pass smtp.mailfrom=hardeman.nu;
+	arc=none smtp.remote-ip=94.130.186.121
+Received: from thor.hardeman.nu (thor.hardeman.nu [94.130.186.121])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F406C606A31A;
-	Sun, 27 Dec 2026 15:10:23 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=APEbsTF7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9704D1F000D9;
-	Sun, 27 Dec 2026 15:10:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798384223;
-	bh=1kznrXNuSR7xyLZKGSc1pCV4wB85zaN0N7+KZP3LzTU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=APEbsTF73fvKIrC9UhfjUZBLSkyL/5SikAxy9lVNJA0hiNB3SPKcr5r8tS8uFEThe
-	 lyLSp8W7EAI1qeeqzPf3TKAKiygeUSNkx3FoSo/WdZPzsgYGjArKkxmcJL2P5+NvdP
-	 0RRX5Lo1OKeqqQ8JORnj00HdxgbjM+VZj38LQziE2L+RW4bJBbE4oBYvt3I+llOV41
-	 bu6/fW9vb0hTHxh/b4VYa0dHsqyp/CGN6Vt1ATh/e6pePs8zQxCgWGFZ2V13wtyZaD
-	 TErH85nQ/0o8iuqtiS9qCuZc3pAKQWtXn9ffd4fuCRFqO+ZfOHHYvsq2yfnq383egw
-	 YyTZDTX0l8puQ==
-Message-ID: <sashiko-outbox-289633@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 3/4] of: Create the sysfs files of properties on
- demand
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Pengfei Zhang" <zhangfeionline@gmail.com>
-Cc: devicetree@vger.kernel.org, selinux@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261227145429.71634-4-zhangfeionline@gmail.com>
-References: <20261227145429.71634-1-zhangfeionline@gmail.com>
- <20261227145429.71634-4-zhangfeionline@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C2F5606A31A
+	for <selinux@vger.kernel.org>; Sun, 27 Dec 2026 19:23:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C2F5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hardeman.nu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hardeman.nu
+Received: from thor.hardeman.nu (thor.hardeman.nu [IPv6:fd27:2a41:8fcb:2::f])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "thor.hardeman.nu", Issuer "Hardeman Internal Mail Relay CA" (verified OK))
+	(Authenticated sender: nullmailer@mil.hardeman.nu)
+	by thor.hardeman.nu (Postfix) with ESMTPSA id 4jy8XF0BlqzFpgW;
+	Sun, 27 Dec 2026 20:23:40 +0100 (CET)
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=hardeman.nu;
+	s=202611-ed25519; t=1798399421;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=UCZfOblHaNxv249II3zy0WKklpwa94q25AAAaqPkRvk=;
+	b=KLIDWceBT3t3P6VWCuYkF17v7oqp0Uh9w4QmgtvhuyxESUfxHzIT/fqMkTT/FlsR51kg5m
+	FobCjChbo12STADg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hardeman.nu; s=202611-rsa;
+	t=1798399421;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=UCZfOblHaNxv249II3zy0WKklpwa94q25AAAaqPkRvk=;
+	b=CQ2KAPksPaltwbVk7BreCOCJyVoHkyObntXfGh8Q91KDqk/ugZgGdK1pH7Hmy//VSgnuIh
+	FUz7EFFD/+lbIOS69z/GtciX/2gHyvWsxdErsi/Bhh1fh5WvZfAUJHOSiJzZ6a5AoxdpLl
+	NF6ixjrqm6nqSydlUI3h0JzEbxHdXniie6GFl+gffDOhAHR6mO39hnybRzkJAkvnFEr+PW
+	QucwWbRXwa9FX0G6gK9ZGWJYDAanvjihFaaDsJG1bEiDH6KFyXhvlZP/HDqtzpJkogpWaK
+	VNYKAqIKZCGGy1b12BPfl6bPZDEQaCLNK7Re8nn5QM95xLKm37o0v33U1z4nFg==
+Received: from mil.hardeman.nu ([fd27:2a41:8fcb:2::f])
+	by thor.hardeman.nu with ESMTPSA
+	id 1OJEMrxlMWteijgAWTs42w
+	(envelope-from <david@mil.hardeman.nu>); Sun, 27 Dec 2026 20:23:40 +0100
+Received: (nullmailer pid 24621 invoked by uid 2002000001);
+	Sun, 27 Dec 2026 19:23:40 -0000
+From: =?UTF-8?q?David=20H=C3=A4rdeman?= <david@hardeman.nu>
+To: selinux@vger.kernel.org
+Cc: Stephen Smalley <stephen.smalley.work@gmail.com>, =?UTF-8?q?David=20H=C3=A4rdeman?= <david@hardeman.nu>
+Subject: [PATCH] libsemanage: genhomedircon: don't fail if an NSS service is unavailable
+Date: Sun, 27 Dec 2026 20:23:35 +0100
+Message-ID: <20261227192335.24609-1-david@hardeman.nu>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -61,220 +78,87 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 15:10:23 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] of: of_node_property_populate() rescans on every readdir with
-  O(N^2 log N)
-- [Medium] of: of_node_property_lookup() takes global locks for O(N)
-  scan on misses
-- [Low] of: case-changing SPARC update skips hidden-property warning in
-  sysfs
-- [Low] sysfs: unmarked kobj->sd write races with READ_ONCE() in lazy
-  file creation
---
+If a login mapping exists for a user that is not in /etc/passwd, and sssd is
+configured in nsswitch.conf but not running, getpwnam_r() returns
+ECONNREFUSED. genhomedircon treats that as fatal, so the policy can't be
+rebuilt at all:
 
-commit a9723daf4676ec65555cbd7e58ef172d9e8f0e75
-Author: Pengfei Zhang <zhangfeionline@gmail.com>
+  # systemctl stop sssd
+  # semodule -B
+  libsemanage.semanage_direct_commit: semanage_genhomedircon returned error
+  code -1. (Connection refused).
+  semodule:  Failed!
 
-of: Create the sysfs files of properties on demand
+This can also happen while the system boots or during an upgrade. It is
+especially unfortunate if the policy is what keeps sssd from starting, since a
+fixed policy can't be installed then.
 
-This commit switches devicetree property files in sysfs to on-demand
-creation via the lazy private binary file callbacks, removing upfront
-file creation when nodes are attached.
+The user might not exist at all. E.g. Debian's policy comes with a mapping for
+the user sddm, whether or not sddm is installed.
 
-> diff --git a/drivers/of/kobj.c b/drivers/of/kobj.c
-> index cf12396ae1850..68a86ec067cfc 100644
-> --- a/drivers/of/kobj.c
-> +++ b/drivers/of/kobj.c
-> @@ -34,8 +34,84 @@ static ssize_t of_node_property_read(struct kobject *k=
-obj, void *priv,
->  	return memory_read_from_buffer(buf, count, &offset, pp->value, pp->leng=
-th);
->  }
-> =20
-> +static int of_node_create_property_file(struct device_node *np,
-> +					struct property *pp)
-> +{
-> +	/* Important: Don't leak passwords */
-> +	bool secure =3D strncmp(pp->name, "security-", 9) =3D=3D 0;
-> +
-> +	return sysfs_create_lazy_priv_bin_file(&np->kobj, pp->name,
-> +					       secure ? 0400 : 0444,
-> +					       secure ? 0 : pp->length, pp);
-> +}
+getpwnam(3) lists the errors that are real failures, and says that others can
+mean that the user wasn't found. So only fail for the former, and otherwise
+skip the user with a warning, as is done for users that don't exist.
 
-[Severity: Low]
-Can sysfs_create_lazy_priv_bin_file() race with sysfs_remove_dir() on
-kobj->sd?
+The downside is that a mapped user who does exist, but can't be looked up at
+the moment, is left out of file_contexts.homedirs until the next rebuild. The
+same goes for home directory roots that are only known from such users, as
+get_home_dirs() already returns an incomplete list in this case. The warnings
+name the users that are skipped.
 
-CPU0                              CPU1
-of_detach_node()                  kernfs_lazy_lookup()
-  ...                               sysfs_lazy_lookup()
-  sysfs_remove_dir()                  mutex_lock(&sysfs_lazy_mutex)
-    spin_lock(&sysfs_symlink_...)     of_node_property_lookup()
-    kobj->sd =3D NULL;                    sysfs_create_lazy_priv_bin_file()
-    spin_unlock(&sysfs_symlink_...)       READ_ONCE(kobj->sd)  <-- data race
-    kernfs_remove(kn)
+Signed-off-by: David Härdeman <david@hardeman.nu>
+---
+Tested on Debian sid with SELinux enforcing, with a mapping for a user from
+LDAP: with sssd stopped, "semodule -B" fails without this patch and works with
+it. An EIO from getpwnam_r() is still fatal. The unit tests pass.
 
-This patch wires the first in-tree caller of sysfs_create_lazy_priv_bin_fil=
-e(),
-which reads kobj->sd with READ_ONCE() under sysfs_lazy_mutex.  Concurrently,
-sysfs_remove_dir() clears kobj->sd with a plain store under
-sysfs_symlink_target_lock before kernfs_remove() drains active directory
-references, producing a data race and KCSAN reports.
+The patch is based on main. It also applies to outgoing-20261225, and the
+unit tests pass there too.
 
-Using WRITE_ONCE(kobj->sd, NULL) in sysfs_remove_dir() would pair with
-READ_ONCE(kobj->sd).
+ libsemanage/src/genhomedircon.c | 22 ++++++++++++++++++++--
+ 1 file changed, 20 insertions(+), 2 deletions(-)
 
-> +
-> +/* The names of files are case sensitive, of_prop_cmp() is not on SPARC =
-*/
-> +static struct property *of_node_find_property_exact(const struct device_=
-node *np,
-> +						    const char *name)
-> +{
-> +	struct property *pp;
-> +	unsigned long flags;
-> +
-> +	raw_spin_lock_irqsave(&devtree_lock, flags);
-> +	for (pp =3D np->properties; pp; pp =3D pp->next)
-> +		if (strcmp(pp->name, name) =3D=3D 0)
-> +			break;
-> +	raw_spin_unlock_irqrestore(&devtree_lock, flags);
-> +
-> +	return pp;
-> +}
-> +
-> +/*
-> + * lookup() and populate() use properties outside of devtree_lock. sysfs=
- calls
-> + * them under the mutex that of_node_property_changed() takes, and a pro=
-perty
-> + * is only freed after of_remove_property() has called that.
-> + */
-> +static int of_node_property_lookup(struct kobject *kobj, const char *nam=
-e)
-> +{
-> +	struct device_node *np =3D container_of(kobj, struct device_node, kobj);
-> +	struct property *pp =3D of_node_find_property_exact(np, name);
-> +
-> +	return pp ? of_node_create_property_file(np, pp) : 0;
-> +}
+diff --git a/libsemanage/src/genhomedircon.c b/libsemanage/src/genhomedircon.c
+index bc729f71..c35f329f 100644
+--- a/libsemanage/src/genhomedircon.c
++++ b/libsemanage/src/genhomedircon.c
+@@ -1424,11 +1424,29 @@ retry:
+ 		goto retry;
+ 	}
+ 	if (retval != 0 || pwent == NULL) {
+-		if (retval != 0 && retval != ENOENT) {
++		switch (retval) {
++		case EINTR:
++		case EIO:
++		case EMFILE:
++		case ENFILE:
++		case ENOMEM:
++		case ERANGE:
++			ERR(s->h_semanage, "could not look up user %s: %s",
++			    name, strerror(retval));
+ 			goto cleanup;
++		case 0:
++		case ENOENT:
++			WARN(s->h_semanage, "user %s not in password file",
++			     name);
++			break;
++		default:
++			/* an NSS service is unavailable, see getpwnam(3) */
++			WARN(s->h_semanage,
++			     "could not look up user %s, ignoring: %s", name,
++			     strerror(retval));
++			break;
+ 		}
+ 
+-		WARN(s->h_semanage, "user %s not in password file", name);
+ 		retval = STATUS_SUCCESS;
+ 		goto cleanup;
+ 	}
 
-[Severity: Medium]
-Does of_node_property_lookup() allow unprivileged lookup misses to contend
-on global locks?
+base-commit: f7a94d7695754094712d81d725965466cd06e575
+-- 
+2.47.3
 
-Every miss in kernfs_find_ns() enters sysfs_lazy_lookup() under the global
-uninterruptible sysfs_lazy_mutex and walks np->properties linearly under
-devtree_lock with local IRQs disabled, regressing from O(log N) read-shared
-kernfs_rwsem rbtree lookups.  Creating any lazy file in the directory also
-bumps parent->dir.rev in kernfs_link_sibling(), invalidating cached negative
-dentries and sending subsequent probes back through sysfs_lazy_lookup().
-
-Because /sys/firmware/devicetree directories are world-readable, an
-unprivileged user probing non-existent names in large nodes such as
-/sys/firmware/devicetree/base/__symbols__ can induce repeated IRQ-off
-latency spikes on devtree_lock and starve concurrent devicetree updates in
-sysfs_update_priv_bin_file() under of_mutex.
-
-> +
-> +static int of_node_property_populate(struct kobject *kobj)
-> +{
-> +	struct device_node *np =3D container_of(kobj, struct device_node, kobj);
-> +	struct property **pps =3D NULL, *pp;
-> +	unsigned long flags;
-> +	int i, n, max =3D 0, ret =3D 0;
-> +
-> +	/* Files cannot be created under devtree_lock: take a copy of the list =
-*/
-> +	for (;;) {
-> +		n =3D 0;
-> +		raw_spin_lock_irqsave(&devtree_lock, flags);
-> +		for (pp =3D np->properties; pp; pp =3D pp->next) {
-> +			if (n < max)
-> +				pps[n] =3D pp;
-> +			n++;
-> +		}
-> +		raw_spin_unlock_irqrestore(&devtree_lock, flags);
-> +		if (n <=3D max)
-> +			break;
-> +
-> +		kvfree(pps);
-> +		pps =3D kvmalloc_array(n, sizeof(*pps), GFP_KERNEL);
-> +		if (!pps)
-> +			return -ENOMEM;
-> +		max =3D n;
-> +	}
-> +
-> +	for (i =3D 0; i < n && !ret; i++)
-> +		ret =3D of_node_create_property_file(np, pps[i]);
-> +
-> +	kvfree(pps);
-> +	return ret;
-> +}
-
-[Severity: Medium]
-Will of_node_property_populate() rescan all properties on every
-getdents64() call?
-
-kernfs_fop_readdir() invokes kernfs_lazy_populate() whenever KERNFS_LAZY_DIR
-is set and ctx->pos < INT_MAX.  KERNFS_LAZY_DIR is never cleared, and
-kernfs_name_hash() bounds ctx->pos strictly below INT_MAX on every non-EOF
-return, so every continuation buffer of a multi-buffer readdir and every
-subsequent listing re-enters of_node_property_populate().
-
-Because no per-node populated state is tracked, each call does two
-IRQ-disabled devtree_lock walks, an unaccounted kvmalloc_array()/kvfree()
-cycle, and N kernfs_find_and_get() rbtree lookups under sysfs_lazy_mutex.
-Listing a large node such as /sys/firmware/devicetree/base/__symbols__
-degrades to O(N^2 log N), permanently regresses repeated listings contrary
-to the commit message, and lets unprivileged users monopolize
-sysfs_lazy_mutex and devtree_lock with small-buffer getdents64() loops.
-
-Tracking whether a directory has already been populated (or clearing
-KERNFS_LAZY_DIR once populated) would avoid rescanning on subsequent
-getdents64() calls.
-
-[ ... ]
-
->  void __of_update_property_sysfs(struct device_node *np, struct property =
-*newprop,
->  		const struct property *oldprop)
->  {
-> -	/* At early boot, bail out and defer setup to of_init() */
-> -	if (!of_kset || !of_node_is_attached(np))
-> +	if (!oldprop) {
-> +		__of_add_property_sysfs(np, newprop);
->  		return;
-> +	}
-> =20
-> -	if (oldprop)
-> -		__of_sysfs_remove_bin_file(np, oldprop);
-> -	__of_add_property_sysfs(np, newprop);
-> +	/* On SPARC the names may differ in case, which makes them two files */
-> +	if (strcmp(oldprop->name, newprop->name))
-> +		of_node_property_changed(np, oldprop);
-> +	of_node_property_changed(np, newprop);
->  }
-
-[Severity: Low]
-Should a case-changing property update on SPARC go through
-__of_add_property_sysfs()?
-
-On SPARC, of_prop_cmp() is strcasecmp(), while sysfs filenames are case
-sensitive, so a node can contain both a property "FOO" and a child directory
-"foo".  When of_update_property() replaces "FOO" with "foo", oldprop is
-non-NULL, so __of_update_property_sysfs() skips the KERNFS_DIR collision
-check in __of_add_property_sysfs() and silently hides the property without
-the pr_warn().
-
-Calling __of_add_property_sysfs(np, newprop) when
-strcmp(oldprop->name, newprop->name) is non-zero would keep the warning
-consistent for all newly introduced property filenames.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227145429.7163=
-4-1-zhangfeionline@gmail.com?part=3D3
