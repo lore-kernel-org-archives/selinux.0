@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492194;
-	b=ETO5rCXdpY92Z+2r0UrfFdq/wLgwkQqazyHhB9BxXfMsgXnqAgQxN0tNlWz2ndRYuEeY
-	 o/tPy76csMl0lpy4CM0uPg5xq46WpIBUVOaIZcEFlA94SKQ+um3HHxuIUGU0/wE4rqsy1
-	 aPOBCk1SaR9PzSjptSiMcqXRNy/rGO8UP3WZzDYKf5dpOyHJsJqplUv1+lMTOTHSS3fuc
-	 YyvWke55pg6yodPUIz3XKhUdH66KjEcGeKhhGjhOZITUXQoYJJT6WDoACc7zaWeaeQoMZ
-	 xQ2Fg4hCg02P9AP/KtIVcpwJPvi+PNq0kULWqxZqagCKLRtrMjPG2EZXGTSD8XP0vWw==
+	t=1798492195;
+	b=ILfD5Fwb56i247tgpRRsCJVGlgrDFRw6opZGradXXAJIq5kut3kowS7+56VicDI69cEB
+	 WT8Ikyv61V/emFa573rtVyHM4CQD0zxtg78vfN0FW01+RftJCPhySI8PrrhHXBgm4+nHr
+	 fvwpxuo6HFDcKciA+DwZn/hVZFROElMi7p0K19T8FPe6c5tCP0K2MG4rw8lPZmHV+Np2x
+	 2AHRcNGx+cQRiBzs3pVERVJ4m6pq0kwOk9RF1U+1e+fpoOaTefMQ1XKyL2aTEOM81IujE
+	 6ugbIuxo4CgPPVtWkqS0s8aI/mWy7MxMJJwNnquQdSBMURl0Jxbl3EbGO4tDdqzZgWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492194;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492195;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=2KmNV68ru7JmeQ6hcNENvtbptH65LsL7qlFWFkTlUvw=;
-	b=s8Ldk/zwe2/2yT6lTcABzmqeqIuYQc3XzhpTVJoKXLHv4p5eCG/NUakZxyj/t/TTJ4Z3
-	 qFVPx7sFoTkDMKkycZP2FcsjUj2Ovq81G3fNlb45Yf0tRPdu8X3Pcxhg5JJhdUmaMAKer
-	 xTZF1RWxVBhd5VfpkjsqqSQt04zlbKvJCBdoVpPjeYTPXZd+hVOwQO1EAWShauaV6irj7
-	 W0N+Px7u2mkV34OVbQjVbl3IMd9UO7jnY6qrXPbzH24epF5uQko0Pqq7N9hYW83MnkLiY
-	 xukmbZ0zgoCZVRqu1tqgUdO3oOoHCF3/gRLVhtmU2LCNQEHDo7k/a2tOx5QTKlde5dw==
+	bh=rLRSgKQfk6A3vZXcRTdkj1Mm7Yh3BDTO6oyiYc/UWxc=;
+	b=KLeYMY2hZnAj65T59lmsc70jk6A0S7jsMFaiB33BIVYu4X+h3wm2mug5qTJDr9MFIm65
+	 aeDHTMrC9idb8ytzok4XhvJbs0jbxioMzpPnRcvsn0o+qhCwmcNtQcl5AwiJp3PcX9dv0
+	 EdaisAaEsToHMJ97YVMQ4L9eQRkqy29zpYZoWqL0+3hb952p9X8ACJ3A/tjJh8X3DOJ1D
+	 FDYOzGP3KdjA4C+UTCUP0/eHCuWIByWfJELHma6ya1ZW/R2AbqNNUVyXe6Gwsb8qcqslc
+	 sPTo9kDqKAOIr6/OI218/KhUezG8/zcwFtKSaZWi2vYrpJZ4iWpGJRduoyKrglEmC7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SgwWESrB;
-	arc=none smtp.remote-ip=209.85.222.174
-Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zs+ieLER;
+	arc=none smtp.remote-ip=209.85.222.176
+Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 523BE606A699
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2B60606A695
 	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 523BE606A699
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2B60606A695
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SgwWESrB
-Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-9524f0aecfdso711711785a.2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zs+ieLER
+Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-95275a6db79so579547085a.0
         for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492193; x=1799096993; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492194; x=1799096994; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2KmNV68ru7JmeQ6hcNENvtbptH65LsL7qlFWFkTlUvw=;
-        b=SgwWESrBwVSoGpsOTNMp/+NQxR1oVA8g7xm/+AOapmLsMCTeM9DktQf/wITouJy6bb
-         3TSY+xWnU8sckYhg7lCTMajRXt5lTzDpL7bROSA5R4ioA2n6zxgOqDph3pFUQevx1pw9
-         KSkPQK6NHUifLtijpJ1gL6P670GhrN/Rp/yRwjaPV3dLpuVsSgFw259ao7XMP6XpRV2a
-         ktzal4qIlf1CJ5C2FnjiSX/O5RNWHXUZWCCsAvUq7najSLi8MQoyRlZH+nKZ0GjHqIow
-         vcBsKPRN9TXpMmI5ETr+DmFEjjihxCUWeAofZdKYlgZIjZWYKrY0gx3oUlQXtq5dK6yY
-         PVzg==
+        bh=rLRSgKQfk6A3vZXcRTdkj1Mm7Yh3BDTO6oyiYc/UWxc=;
+        b=zs+ieLERkSVuFWf9F5uJs3bQC1Vtr345+5MBZ0MUFEVf+gKfDTrzv7rgMvxyCbj+0Y
+         FHIEScRdgUHAGcw8YBJ7kf1DqjL3ciyn3q/pXAPm/AswmDvsC40pOph6tNCrpR1Cr2uQ
+         /sRicPuHKRjRKBm60HEbInOSfU0CFq9IdKstXJdg7mzqYB1Y/6nN6sxnSy3rW0ZiTVB0
+         G5brOCtR/hw+THL4wa2Unjg/sfJDT5Tsdk9pp6vve3Ao0/qj4RzEukFom6nkOeJQX5jd
+         OZx3lBq2PG2YD71Zh27TV6SGxdWAxaryvs/qQRIdhhdXaj1aXgKDdwlfqP68cxptcv4A
+         bCuA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492193; x=1799096993;
+        d=1e100.net; s=20260707; t=1798492194; x=1799096994;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2KmNV68ru7JmeQ6hcNENvtbptH65LsL7qlFWFkTlUvw=;
-        b=FSsg3LBHvIuiw4HojgFXJJDEFywU6iU2zJVywS9wTtZrz7DVj2GlBuawI+p6sjaR+A
-         bs+uhN5YLaVaHS/UiyQBPxwOoaPia4cUGQx/iE/R8HfhoEwzacBXUQJ7D8lRQktlcdeZ
-         hw8IHCpY/Sf6GHAeLnWRfvddqzdNeNJLMbmnqaoyhbU84CilpH2zNhgGib8KN3q0iQKA
-         bbjsYKyinFWEVJLnokdIUn6+VBvKqgHquoBHel0qAD74ouzfhEcc5BzgZ7Z8Gs9ygFz4
-         /X8nDqW0ppFMKtJ5XHsCTpVagnH7mPg2+CEKh+KuRYOx4mH7ffZR0bdor3XGxG3/0Ahu
-         7cHQ==
-X-Gm-Message-State: AB4q+uHRixJYE+ey1U1GOnWxUSRIBnprDAAI/uQR0SX7iIhjoyQjki8s
-	UlZ5HKf6loIbwI2zHMx5spGrpWZDCfhJYZy2eVejd8kEVbi920HMrSJrKBAjHhys
-X-Gm-Gg: AZFdTZfnb8RccRCROv50bPcMgHT57VXDkE1CGOO9CE6wnVlA7BfvK8r7Q4FE881pxOD
-	SItMW/qEtK7MTAk59cBNg870W+9z8n9LR9apmGrbLiaGCpg1iGoYlvMG8iFwLvcvGJnrU9rp1CK
-	GTs4IIATkRNdDZf9jIVMoGy4Dt2ePmel0tcBfvvkzCmFJheFWBu6ZwCXvkwHDfI+srDL1QxWkHk
-	5hR7sLAu4fh+nxpAi80ikdQ/KsiYfD1xpNbi7tMzmRnW3o/I9/FUr82lJ+VaCLv7JINqHt509K9
-	FTnb6TwZCleXPLa5yjgnhg0N6pqdY6nvS1ehkWe0NnJ8sWXN8z6U1qk+ea185bKTS6CkxDOS/tW
-	AOpvKRdN5RyI21Zzt5Qm+Q7R3RSXH8Qedw9q7xCFFpuzyqa7HuEmjzVKNwj2147Jd/ObjFdAOva
-	hWqXjxFM9s8i0C/DfCwA8nxcdYBtawjH8+8sdalXqL/Do821HDbsktVCWteJu566q8M8AsM45s9
-	OenYBrks7tMRDndDUFq9mBSm7i/eq0TMm0miDAnM0k/EFcZIYhWcJXpZxd9YxismYvzKMuZUuxf
-	Ltg+q+lJk/bNUytK8yvHJSjBC69BkM7zPGihDTySXvhoaPDu/LjrvYFK+19ozwaPjEEywUu4OvL
-	FtMGKz6AporZLVUNfU7edCgvPTmra1wRzymQPSfvzf2p6oYs9MreGs3uWSZUkJUi1+0Rth25Z/X
-	2cc9SuByl73IYgs3msW6aei+wMneMXJXcQ+0ZcgpzcPBnzc7aH4bvDnhbngwKrxj9J98nHi2AYv
-	NWZwwbzebHg4cFG3Q==
-X-Received: by 2002:a05:620a:1988:b0:94c:ace0:b64c with SMTP id af79cd13be357-9562c7c8557mr4014970485a.40.1798492193363;
+        bh=rLRSgKQfk6A3vZXcRTdkj1Mm7Yh3BDTO6oyiYc/UWxc=;
+        b=LXUjDrnvD+loC8+CLr3BSHUKMvsSRt/z2znM/azoS4pkwy1g2CfFrcSVTUS5gj7UYv
+         j5Zr1gwfNR/xU9J0njCW0+kCw/L2lUJeL92ow0bJ1Kq9Rtmd4ZhiwVofgBFRV54iWOX6
+         IufeZAcyzy8KOSzQYuo2WEeix2QIpowsF+Ru507plCN4B804T9/eTuFeywyfa6AkSYv5
+         0wPVidv7j6FKq5rPtgFBdUsHCfrVmKL4VlseJHUqW/RzZ4xK+JoS2hZw6ln0IgtOeNtj
+         uq6mqyjb4Ut7TCnXRyTzjnGEHX413vn8y+Ix58a9P78YCAI42209RyTlCX4qwMK3hMSp
+         qCaw==
+X-Gm-Message-State: AB4q+uHpFvvui5HQFClHbT8FHxnV+czceLN7fbABinG6wmITvxRqcK72
+	n7kLXW+IkPsHjsrFluVgxLUwaNqG0DhRyIBadHSyqLKBjnPokgHtIO/GEWpILgaf
+X-Gm-Gg: AZFdTZddsA4YS7SndEymUhabg+Z/QCl3t6PTXiV2hwu9ByflDSe94Gls1wgM3B5Inbt
+	Pmr4pIKwtujt4/eGgLFg5KOsoKu4TCldbfmETcaQPDYHMTbTnfyMmfagac0fDvYYyfRxJDeYL+Y
+	ptg/K7E1klem2BcdgczQRO73jzMPUPnFMfIMuYdYI0ja5ZdHSXdpaeqihUAoXskv7NPTRKdzqec
+	tjw+yArTpuE5c1YgkA5C96a7gwM2QgzGl+HpGBIXXNdUTFVi6F/wOh+u0zKOLL6ctqAjwFI49lz
+	qF7We8Pg+PBxYhwiUpqJN86+01ZZtWsjdtsCW0Q6sjXmTJ8TbblVxDdKwp9dZHNzBOw5JBgc0Rc
+	hRk7JtsFi/KJan/M8qcDDAU5cW08w/nnEdG3spAyqEXdwJksB7+Rlv+2ILk99z/fDHK4FsMGhY0
+	s/cfNwEJmvHvH3Xr/L8dAcOuEbbR0jUlSrG9SgpkNKxrcc1BIpNlj0IEMw5uXmvOA53UNLrEX5a
+	ppIMQICY4V389bn2zmkXf85F7Lq2Xq+Wh4oFxxUa8EsufDzrcEO21HmgOWJVWPLqT7ov6nA9wAd
+	VJVa1IA087HiEwUgtcSMSFeeO7AE3KG4OrMToFZU49xnnEAgUBG0avSp0PI+2tblHSPzCZwkmw1
+	EZ6D5BtOuW3+bZ69fNk3MDPr2YseP5ivpMRx02zX9x0JwtC6dgqRHHfkHAPSDI8Co4oQlcSzO0x
+	K+BxVxfpHen1Jm788pvEKMCyE28jKvH60ugsyuPoXcv5DXfs3a1brd4Gf6GZL/l2GJWebLIzk5V
+	4AWzgAcvvCfSo41vg==
+X-Received: by 2002:a05:620a:2986:b0:94c:9c7d:6615 with SMTP id af79cd13be357-9562c2ecc5cmr3783453485a.24.1798492193927;
         Mon, 28 Dec 2026 13:09:53 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.52
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Mon, 28 Dec 2026 13:09:53 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
@@ -88,9 +88,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 277/423] python/semanage: quote a login name with a blank on export
-Date: Mon, 28 Dec 2026 16:03:48 -0500
-Message-ID: <20261228210648.3758819-277-stephen.smalley.work@gmail.com>
+Subject: [PATCH 278/423] gui: keep the categories of the level of a file context rule
+Date: Mon, 28 Dec 2026 16:03:49 -0500
+Message-ID: <20261228210648.3758819-278-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -105,146 +105,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-semanage export and semanage login -E write the name of a login mapping
-as it is.  For a name with a blank, as the group "%domain users" has,
-the line cannot be read back:
+On the File Labeling page of system-config-selinux, Properties and OK
+save a rule without the categories of its level, whether anything was
+changed in the dialog or not: a rule at s0:c1,c2 is written back at s0,
+and one at s0-s15:c0.c1023 at s0-s15.  The dialog shows the short level
+in its MLS field.
 
-    # semanage export | semanage import
-    semanage: error: unrecognized arguments: users
+The page lists a rule as TYPE:LEVEL, and context.__init__() splits that
+text at every colon and takes the second part for the level.
 
-When the import stops there, the lines that delete the local
-customizations are committed already, and all of them are gone.
+Split it at the first colon only.
 
-Put such a name between single quotes, as the file specification of an
-fcontext line is.  semanage import reads the words between the quotes
-as one argument.  A name without a blank is written as before.
-
-Not changed: mkargv() joins the words between quotes with one blank and
-takes any quote for the start or the end of such a group, so a name
-with a tab, with blanks in a row or with a quote is still not read
-back, and a failing line of an import still leaves the customizations
-deleted.
-
-Reference: ANT-2026-6GJE3V62
-Fixes: f3fbc5d6dee7 ("policycoreutils: semanage: introduce extraction of local configuration")
+Reference: ANT-2026-25X1CO9P
+Fixes: 514af85b89ff ("policycoreutils: gui: system-config-selinux gui")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- python/semanage/Makefile             |  1 +
- python/semanage/seobject.py          |  7 ++-
- python/semanage/test-export-login.py | 72 ++++++++++++++++++++++++++++
- 3 files changed, 78 insertions(+), 2 deletions(-)
- create mode 100755 python/semanage/test-export-login.py
+ gui/fcontextPage.py             |  4 +++-
+ gui/tests/test_fcontext_page.py | 23 +++++++++++++++++++++++
+ 2 files changed, 26 insertions(+), 1 deletion(-)
 
-diff --git a/python/semanage/Makefile b/python/semanage/Makefile
-index 121a06da26ce..a82fdce36df4 100644
---- a/python/semanage/Makefile
-+++ b/python/semanage/Makefile
-@@ -37,6 +37,7 @@ test:
- 	@$(PYTHON) test-login-import.py
- 	@$(PYTHON) test-boolean-import.py
- 	@$(PYTHON) test-boolean-delete.py
-+	@$(PYTHON) test-export-login.py
- 	@$(PYTHON) test-boolean-store.py
- 	@$(PYTHON) test-modify-without-type.py
- 	@$(PYTHON) test-user-modify.py
-diff --git a/python/semanage/seobject.py b/python/semanage/seobject.py
-index 8f9d1902299e..2671b167e7df 100644
---- a/python/semanage/seobject.py
-+++ b/python/semanage/seobject.py
-@@ -752,10 +752,13 @@ class loginRecords(semanageRecords):
-         l = []
-         ddict = self.get_all(True)
-         for k in sorted(ddict.keys()):
-+            # semanage import takes a name with a blank as one word only
-+            # between quotes
-+            name = "'%s'" % k if " " in k else k
-             if ddict[k][1]:
--                l.append("-a -s %s -r '%s' %s" % (ddict[k][0], ddict[k][1], k))
-+                l.append("-a -s %s -r '%s' %s" % (ddict[k][0], ddict[k][1], name))
-             else:
--                l.append("-a -s %s %s" % (ddict[k][0], k))
-+                l.append("-a -s %s %s" % (ddict[k][0], name))
-         return l
+diff --git a/gui/fcontextPage.py b/gui/fcontextPage.py
+index 82c621ccd4e1..289848354fe0 100644
+--- a/gui/fcontextPage.py
++++ b/gui/fcontextPage.py
+@@ -46,7 +46,9 @@ class context:
  
-     def list(self, heading=1, locallist=0):
-diff --git a/python/semanage/test-export-login.py b/python/semanage/test-export-login.py
-new file mode 100755
-index 000000000000..e2ef976a1bb5
---- /dev/null
-+++ b/python/semanage/test-export-login.py
-@@ -0,0 +1,72 @@
-+#!/usr/bin/python3
-+#
-+# Check that the login mappings written by semanage export come back from
-+# semanage import with the same name, SELinux user and range. This needs
-+# neither root nor an SELinux enabled system, only seobject importable.
+     def __init__(self, scontext):
+         self.scontext = scontext
+-        con = scontext.split(":")
++        # scontext is "TYPE:LEVEL" and a level with categories contains
++        # colons itself (e.g. s0:c1,c2), so split at the first one only.
++        con = scontext.split(":", 1)
+         self.type = con[0]
+         if len(con) > 1:
+             self.mls = con[1]
+diff --git a/gui/tests/test_fcontext_page.py b/gui/tests/test_fcontext_page.py
+index 14fc335d0e4c..da1d02c0ba29 100644
+--- a/gui/tests/test_fcontext_page.py
++++ b/gui/tests/test_fcontext_page.py
+@@ -123,6 +123,29 @@ class FcontextPageTests(unittest.TestCase):
+         self.module.fcontextPage.delete(page)
+         page.error.assert_called_once_with("ValueError: no such rule")
+ 
++    def test_level(self):
++        "Verify that the level of a rule is taken whole, with its categories"
++        for level in ("s0", "s0:c1,c2", "s15:c0.c1023", "s0-s15:c0.c1023",
++                      "s0:c1-s15:c0.c1023"):
++            con = self.module.context("etc_t:" + level)
++            self.assertEqual((con.type, con.mls), ("etc_t", level))
++            self.assertEqual(str(con), "etc_t:" + level)
++        con = self.module.context("<<None>>")
++        self.assertEqual((con.type, con.mls), ("<<None>>", "s0"))
 +
-+import importlib.machinery
-+import importlib.util
-+import os
-+import sys
-+import types
-+import unittest
++    def test_properties_level(self):
++        "Verify that Properties opens with the whole level of the row"
++        page = self.page()
++        store = page.view.get_selection().get_selected.return_value[0]
++        store.get_value.side_effect = lambda it, column: {
++            self.module.SPEC_COL: "/srv/data(/.*)?",
++            self.module.TYPE_COL: "var_t:s0:c1,c2",
++            self.module.FTYPE_COL: "all files"}[column]
++        page.fcontextFileTypeCombo.get_model().get_iter_first.return_value = None
++        self.module.fcontextPage.dialogInit(page)
++        page.fcontextTypeEntry.set_text.assert_called_once_with("var_t")
++        page.fcontextMLSEntry.set_text.assert_called_once_with("s0:c1,c2")
 +
-+SRCDIR = os.path.dirname(os.path.abspath(__file__))
-+sys.path.insert(0, SRCDIR)
-+
-+# seobject imports sepolicy and setools at module level, but the code
-+# exercised here never uses them. Provide empty placeholders when setools
-+# is not available, e.g. in CI.
-+try:
-+    import sepolicy  # noqa: F401
-+except ImportError:
-+    sys.modules["sepolicy"] = types.ModuleType("sepolicy")
-+
-+try:
-+    import setools  # noqa: F401
-+except ImportError:
-+    setools = types.ModuleType("setools")
-+    setools.policyrep = types.ModuleType("setools.policyrep")
-+    setools.policyrep.SELinuxPolicy = type("SELinuxPolicy", (), {})
-+    setools.typequery = types.ModuleType("setools.typequery")
-+    setools.typequery.TypeQuery = type("TypeQuery", (), {})
-+    sys.modules["setools"] = setools
-+    sys.modules["setools.policyrep"] = setools.policyrep
-+    sys.modules["setools.typequery"] = setools.typequery
-+
-+import seobject  # noqa: E402
-+
-+# "semanage" as a module name already belongs to the libsemanage bindings.
-+loader = importlib.machinery.SourceFileLoader("semanage_cli", os.path.join(SRCDIR, "semanage"))
-+cli = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
-+loader.exec_module(cli)
-+
-+
-+def export(name, serange):
-+    # Skip semanageRecords.__init__(): it would connect to the policy store.
-+    records = object.__new__(seobject.loginRecords)
-+    records.get_all = lambda locallist: {name: ("staff_u", serange, "*")}
-+    return ["login %s\n" % line for line in records.customized()]
-+
-+
-+class ExportLoginTests(unittest.TestCase):
-+
-+    def test_round_trip(self):
-+        for name in ["alice", "%users", "EXAMPLE\\alice", "%domain users",
-+                     "%EXAMPLE\\domain users", "%a b c"]:
-+            for serange in ["s0", None]:
-+                with self.subTest(name=name, serange=serange):
-+                    line, = export(name, serange)
-+                    args = cli.createCommandParser(importing=True).parse_args(cli.mkargv(line))
-+                    self.assertEqual(args.login, name)
-+                    self.assertEqual(args.seuser, "staff_u")
-+                    self.assertEqual(args.range, serange or "")
-+
-+    def test_single_word_is_not_quoted(self):
-+        for name in ["alice", "%users", "EXAMPLE\\alice"]:
-+            self.assertEqual(export(name, "s0"), ["login -a -s staff_u -r 's0' %s\n" % name])
-+            self.assertEqual(export(name, None), ["login -a -s staff_u %s\n" % name])
-+
-+
-+if __name__ == "__main__":
-+    unittest.main()
+ 
+ if __name__ == "__main__":
+     unittest.main()
 -- 
 2.56.1
 
