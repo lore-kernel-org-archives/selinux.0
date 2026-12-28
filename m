@@ -1,80 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492108;
-	b=Scy400sEiBvpxjZD/RHFwNydQtfPaUpvf3Mr3zD/vV52n+7rykFDANCjcP5A+ivkSLcW
-	 EkLFtMiWwAAeIaN3qf/l6FiP0Br54dMwn3f6lgul6RdKXGgR6f3w+Qzr1HD5FqApd+NvW
-	 X09tJ5A60aTrggk+JF3qjmNjDXRlglMyWlcVZqNagDbROO5EUqqncentbTlYRJjHUk8A3
-	 CfhsGD7xyadr0sgokg2u8geKVJvJs+gjuqMvkwlClNGFf19B2zIrfQyiiSXfBTwaKNbyn
-	 vm7pAyUecfL5ADliEmCQa2vvvMXmispeaDSz22L7Lny1nqDqDg8az1yA2xnoVAuUNIA==
+	t=1798492109;
+	b=jICkhYvGa+JS0ma/YqetmwEMjPMt6S/9T6bhYW+luoqfDBH+qOsuUczg/I0iYFR6GwG2
+	 V2FPQu4uCXz0gwXk4bB6VFadbUF7BmBBLxJVnOn0ePsAa5hhZZvOZVHFGb7Ox3rHBx8YR
+	 JX9AUpm7xP431P3l/KVHGqAcCtr8n47NQtBH2Ha1DEFYVN/pPfFmTWhskxOphHJTXQ5pY
+	 JXJtZMrIeMhhrlCAERcypGZMx5W78P0Zc2srYsrU0FBy53QYap2DbexlGcmC6hGONHsrv
+	 3c/KaAQEC2AgdfGn29zoOfNGxsLDWCibmT5qp6Tm9JGlT9TsWR7Qtxa1xZWxkvJARrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492108;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492109;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=AsmvZ0TTGP7qAxujKQGGyadnhn8SjUR72ZNR83mj1Hc=;
-	b=E3FLEfxuCk/syaLi+UYUZilDCjh6oxQV++WvY4sB4mgiPyReI1/m7R9e9Lddtvm9ruBc
-	 wojEIR1S5e6fegSRM7ByUzSANeK/WSzu1stU2JhgjbVHlVBYAnw3Eo4HnHV22q4bQOYGh
-	 TW+b+4cDdlOVb++TBWbysIRr+8Rpu2UsO91P60V1zkeNNuI+UEIT0aCSTo8Q6VMJHvrvo
-	 ctk0mRib/Jc9r1kJkAsG4w5mdLY4OPBLtLayfl06Pk42EDXR2bKf+8Dha5dXiwuaq7my/
-	 PE9RTMbnvxNo4fuoMSDt/+xTUm+9zmRE0opcPNempgg4zFqt/Rdqf1x/iOcdo6sBanQ==
+	bh=nq9EvANlZ8pr2b42OhqTY3ipAB9Tq1fgqfrf/CBJ7dg=;
+	b=B7AuxuP4HTj/kKFXyl0oZYB+Ar/NSPMq7fj9B7gBTNYTdkfT/EWgC7boLYuHBcRCWtmK
+	 aoFSzMYlGhqAGLjcRMh/jQaFvPis0SQRsOp0ZUK/yS839ulHlEGwKMgx1sNnL/w8joLtf
+	 PlJD272dTLBCRwislczi04TE+g6retv1yxu/ZZVhzVfDXCpzLnMB82ry9PrGf3Irpa6RX
+	 drBYRh7Pm8XjSR7Sn18BafTjCbOKbFCZXf4/6fx64xDstiaZ9gyHNLUry1SpqTpfOQL/A
+	 SOfqVpAK/Y+0DIgszbWRGk4e51dFT47bzq27EgZJXEvdB/lWRKbmUAo4Ap/qNFrAHzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tpJKqzLM;
-	arc=none smtp.remote-ip=209.85.222.173
-Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QhETGrUx;
+	arc=none smtp.remote-ip=209.85.160.175
+Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6376B606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02E70606A682
 	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6376B606A683
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02E70606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tpJKqzLM
-Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-952863b7614so887718685a.2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QhETGrUx
+Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-5603e0fe3bcso64482201cf.1
         for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492107; x=1799096907; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492108; x=1799096908; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=AsmvZ0TTGP7qAxujKQGGyadnhn8SjUR72ZNR83mj1Hc=;
-        b=tpJKqzLM+oIYPgxWOojkaqcYUCfzib1UM39zJuwBjCX+WJyLJUrywZy5RaRh9sKNVr
-         J80nCq73gTQWfXP6HFdSENmWMjfC/KrFuAQpLejNBJGWqtg7e/1Zw4wh7zArALWfN9ap
-         To4aMp/H9+v1MLOooTw2EzKoFhVV32ZFG8IZmOY3kkUOGcpNVg89ZYson5U+zVF/en8H
-         BYcQK9UyLZ9wy15ri8Dn1jOv0PJ7qqQnrOiYNtPfitIi4dTDBf6hT12EfHw29YPp/FF6
-         NHjdduH6yqwBX+1/mQA2orqZEtscZTvIa9pw9O1KQnr+Zspf6xiXdAgVK4u8pP/mIRrS
-         CocA==
+        bh=nq9EvANlZ8pr2b42OhqTY3ipAB9Tq1fgqfrf/CBJ7dg=;
+        b=QhETGrUxbaCXXMyIFlJV+PyNj/vF4zd/hdGQW8cUUiNzmqGOHmDu6Jl3Z0NJsSYiEn
+         U1Z/0Aly1O/ScxulTnLFQTJ9W5Ylnh6HfZMrhLhqJYIA+sRw3wZ7KmDsRVK5LiAdDmis
+         qU2lcFVcCqFYkg01WV007Kr8gboPZJb39lR2V5FVUHbdwJdN3cy16aCM2AFCiajDPhQ4
+         gQRlyN4PX4RJ0ieOBtsyjf6a2BkRDNl7+qofTWozru7J7Zku9lpmkIFd5sPMYrL+U7W3
+         AR3FVUzKdwmlByr7c6/7moRB8bPGwUhDBMi/mwgGytlwCzPAzlUQy2OAKIpjkiduYe3H
+         RnCw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492107; x=1799096907;
+        d=1e100.net; s=20260707; t=1798492108; x=1799096908;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AsmvZ0TTGP7qAxujKQGGyadnhn8SjUR72ZNR83mj1Hc=;
-        b=YsDUs9Gqn8WlQpoWTUnWM5fTd2SMrzLm5BUENrd3fJkd1TmhrgA+00znzeEzWzrHNb
-         jV+AKcGyL/UZaodDiPyS+/uI49YNXl367s6j4Ei3KbNAO/R5GE+GGfmWZPF7SKSCZemC
-         pFl4y5Rcge8F3ieqH/0PRZARgf2VfcoXFseEKfFXbLe644SwkNEwgeWX+BaiyH47M0Lt
-         fsB/oM7sPtLK25bP8NMBoV8SEfbpRh5iwXTHvKcK4CyOBFb58+7QhQQQHisq97DiXN2D
-         jAIPS3kiBTCl2JV7yt3XBQ+1GV2VeW4+aGVLdRYvu/mWxOuHfSes4nbce3szzgHAnHY2
-         jiKg==
-X-Gm-Message-State: AB4q+uElKUGP+g9nIRsaw9mT3/Nsr65kh0trB0+1ijlTCaOOW5vEN4UK
-	Eg8U94iukW+1oppWhG1VAa9PBQo+hA7IgeHlw3Yg+O7sbJwmt2uBHQzZL1Hu0rnk
-X-Gm-Gg: AZFdTZeAf4jLMoGkV4zAQD2Zw6hgIRFS7POW1IJwYoSiZUdzfCIfHKIYBPd3/U/JkWM
-	DZOxmmMF15J4RhTb10o7TOwvap8Wh8glinaU6Ym4p7Mulrvif4x4Y3Y/7kzFJgYrf6MI9GAGS9q
-	u5iiBEg5zXlTB79gm+FLgjmy9OtaWPPZsE0yy5/hlRvWox6xV3oXUJH5QftUSEFm5O/8KP1IS1P
-	qgS2v51uRUBt3nGnd9iKoinebW7qFapFX4A7dY0/4HRVsXnv6tC/IXYua6JQ2rGMsCKuQqGL2h+
-	FRg8Wwjn5E9wz26KQ0Fkp0ipB0fv5TSooe7CMsvMzNTQ0FqzPDBYt6O0O2tUMNrjlF0Wx901NIm
-	dFIJeCI2/6iYyQRsQIWAr/hgF9USEgNsVElRqJ+TkRcNBDFXernK0nGpX8eQwnDAZZfumDItI9c
-	HAhZ9HIQuVALp8nKneHJZmWY0JR6fDg5qb2ink26xH89QX2p2EwTbNUQZf2YyI1ZUiWDgZn8yhf
-	VUTioZ1rd/CSsRtx2Gb4baGVb3wZXsj4CBUIXDvxdQFQO2fGlfFPzvI7JHVfWHipoTE124YnJ1B
-	Vs1RmtwagX+D94PW9CHedJwmn2fNfjfsr9wAfb0PekSqmljiyp9zvDAS2EJZzr7z486fsIWFhkI
-	NRST+T5jowBpK0l2tDWsqUzAzorMbVzxnny16NS5A770QX+Kyuqd16o2gKz7bTh7Lj7h+jb4bnb
-	VdYbwaTapNHZoGJ3KVvUfsW1YggKqBW3uuyRD1aV2EURimhJ3YAmQZ9wEA2TDcGRO1xuPJFAAPr
-	r0yNXSrtwjm2HSusQ==
-X-Received: by 2002:a05:620a:31a3:b0:954:f292:c4a4 with SMTP id af79cd13be357-9562c6cf904mr3875421485a.72.1798492107466;
+        bh=nq9EvANlZ8pr2b42OhqTY3ipAB9Tq1fgqfrf/CBJ7dg=;
+        b=LOOwCcDBoAnWpAAJ90+4cH5O8H475l5WiYRsV144ixFZehfP+yPqDQXqaSds52OM3k
+         1QsuXwxGY1EmZDdyYcj9xmWpp6+LmgBkxXeMHdtPDi6wbR/FosU4KF6pWFGkCfK/AO/P
+         T0YdPHVZ+Q6FYFpmIlLUREZq4XU1XOdM6N0iTLsda3iXc97Z1CbZytLaaKBMxXgk0pVP
+         HranqSAXlaJ6MeFo25k/zG/wmbNaaEihm244pNIzP+YeeMK+LeqzPL2EjGXr1xNkQ2RI
+         avOTrboN0Mug1SW2IZVFrU3K8f4iOuCglHPL0mEbxMaG6KTGGl3zDdcdKHPJHAEtOTIb
+         hZ2A==
+X-Gm-Message-State: AB4q+uF2zT8u18tJ1bjmprCMhWFOQcuTlQ6a2OXwR/nIqqTnM0vH9qsx
+	TnHSs2t/x5IoqHFpZHfRuojKwTyITJJok8ZrRecWH6X3yyQXwyMiG8LXwr/PPKIO
+X-Gm-Gg: AZFdTZeBOHgDu2zdDTu0DsaumDv7HDCD8UTlRAEMbqFl1JUmH6VZ/aS8r+kOSrhavUM
+	PQezgoFch1+6YfNm2U7SBFGA6va6f8sc5rHD9g6k7CJnYj0gOGZy6v03pl0WuBvMAgs+uSmf9kD
+	qdgNfuVvgqGRzLkFOvvtUjfSMq4/eRw+g4Xt2fW7jZOOOzMXtxUQiDH7KGlmTuY+vk5nakxfpMM
+	Fr8yfF+ehmeD56pn5csADrzrHa0coD+T9mqvr3NaOJ/E+rjUx3mEPBcaQkGJoGu+UZHrT66Okde
+	PYFX9+3kQpDwTrWUiP4gM9leUhZY/rj6fPTFj8ZG0srDwMyIgkRVPNWScSXxSyM4klOuNr0clcp
+	clsOcuw6DRDCnCGgZk/e300jLsvyL+bp9Bc4acQ+nPXFNd9bjJC7NLdf3Th6HIeM6PRCUE/cjk4
+	4m/VsdENnEbeTlx/tD9YAcyM2L2ewZkcwiuOETHUXRR0rua4Rk2rOGXhl79FQWgbD+ap1kMzJ2z
+	0KddmmVRPQiwyqPdmKEgWCl3X5eSJj1pgIHBknkvUfOJpdRCkLi+zmcGiRl7lqise1GAWI5sVGt
+	rUukQaySNFl8TMhyD3Z6RqEN12MVuMtKqmIXjLilu5WTLdNdoUsF0G9HtKcGx+5qVqml1kva3IY
+	c6DL4b3ToV8Q2EsLIt6cYGq1C1d8KyHkSI/I/04uD4zUwN+hcSx9/X+UnF7YAIwPMZeqPvKlDMc
+	qjjYb91uBvOOfZP0mQEQLNfsS553uyZocyTuZ51z1o5G1wWIfFf8lCDuqCGKdt9/4TFiy3
+X-Received: by 2002:a05:620a:2699:b0:95f:d652:8d7c with SMTP id af79cd13be357-95fd6528e34mr1357047985a.55.1798492107991;
         Mon, 28 Dec 2026 13:08:27 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.27
@@ -88,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 129/423] libsepol/cil: do not write a resolved tunableif or in-statement
-Date: Mon, 28 Dec 2026 16:01:20 -0500
-Message-ID: <20261228210648.3758819-129-stephen.smalley.work@gmail.com>
+Subject: [PATCH 130/423] libsepol/cil: refuse a macro or block that "in after" puts in a macro
+Date: Mon, 28 Dec 2026 16:01:21 -0500
+Message-ID: <20261228210648.3758819-130-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -105,140 +104,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-secil2tree writes the resolved AST of
+A macro may hold neither a block nor another macro, and secilc refuses
+both when an in-statement adds them:
 
-    (tunable tn true)
-    (tunableif tn
-        (true (allow t self (file (read))))
-        (false (dontaudit t self (file (read)))))
+    (macro setup ())
+    (in setup (macro helper () (allow t self (file (write)))))
 
-with a line
+    macro is not allowed in macro
 
-    (tunableif (tn))
+With "in after" the same statement compiles without a message.
 
-in front of the rule that was selected, and every in-statement as
+The check is made for the nodes that the resolve walk visits below a
+macro, and after the pass for the after in-statements the walk does
+not enter macros any more.  The contents of those statements are only
+copied into their targets once the walk of that pass is over, so no
+walk sees what they put into a macro.
 
-    (in o)
+Enter macros for one more pass.  That pass resolves calls, and leaves
+the calls inside of a macro alone.
 
-secilc refuses that output with "Bad tunableif declaration".
-
-Resolving such a statement copies its contents to where they belong
-and leaves the node behind without children, and the writer closes
-it like a whole statement.  Leave these nodes out of the AST of the
-resolve and post phases, together with a booleanif or a true or
-false block that holds nothing else.  The AST of the build phase is
-written as before.
-
-Fixes: 0b31424ac714 ("libsepol/cil: Create functions to write the CIL AST")
-Reference: ANT-2026-8PM0UOJN
+Fixes: 68573634b4c3 ("libsepol/cil: Improve in-statement to allow use after inheritance")
+Reference: ANT-2026-CBZXMKTF
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsepol/cil/src/cil_write_ast.c            |  31 +++
- libsepol/tests/libsepol-tests.c             |   2 +
- libsepol/tests/test-cil-write-ast-emptied.c | 220 ++++++++++++++++++++
- libsepol/tests/test-cil-write-ast-emptied.h |  10 +
- 4 files changed, 263 insertions(+)
- create mode 100644 libsepol/tests/test-cil-write-ast-emptied.c
- create mode 100644 libsepol/tests/test-cil-write-ast-emptied.h
+ libsepol/cil/src/cil_resolve_ast.c |   6 +-
+ libsepol/tests/libsepol-tests.c    |   2 +
+ libsepol/tests/test-cil-in-macro.c | 173 +++++++++++++++++++++++++++++
+ libsepol/tests/test-cil-in-macro.h |  10 ++
+ 4 files changed, 190 insertions(+), 1 deletion(-)
+ create mode 100644 libsepol/tests/test-cil-in-macro.c
+ create mode 100644 libsepol/tests/test-cil-in-macro.h
 
-diff --git a/libsepol/cil/src/cil_write_ast.c b/libsepol/cil/src/cil_write_ast.c
-index edafe18ba1c2..fba9dec03085 100644
---- a/libsepol/cil/src/cil_write_ast.c
-+++ b/libsepol/cil/src/cil_write_ast.c
-@@ -1692,6 +1692,7 @@ void cil_write_ast_node(FILE *out, struct cil_tree_node *node)
- struct cil_write_ast_args {
- 	FILE *out;
- 	int depth;
-+	int resolved; /* the AST has been resolved */
- };
- 
- /*
-@@ -1768,6 +1769,30 @@ static int __write_parse_ast_last_child_helper(struct cil_tree_node *node,
-  * Helper functions for writing the CIL AST for the build and resolve phases
-  */
- 
-+/*
-+ * A resolved tunableif or in-statement has had its contents copied elsewhere
-+ * and is left childless. Neither it, nor a booleanif, nor a true or false
-+ * block, is valid CIL when it holds nothing but such leftovers. Before the
-+ * AST is resolved, an in-statement without contents is what the policy has.
-+ */
-+static int __cil_node_is_emptied(const struct cil_tree_node *node)
-+{
-+	const struct cil_tree_node *child;
-+
-+	if (node->flavor != CIL_TUNABLEIF && node->flavor != CIL_IN &&
-+	    node->flavor != CIL_BOOLEANIF && node->flavor != CIL_CONDBLOCK) {
-+		return CIL_FALSE;
-+	}
-+
-+	for (child = node->cl_head; child; child = child->next) {
-+		if (!__cil_node_is_emptied(child)) {
-+			return CIL_FALSE;
-+		}
-+	}
-+
-+	return CIL_TRUE;
-+}
-+
- static int __write_cil_ast_node_helper(struct cil_tree_node *node,
- 				       uint32_t *finished, void *extra_args)
- {
-@@ -1782,6 +1807,11 @@ static int __write_cil_ast_node_helper(struct cil_tree_node *node,
- 		return SEPOL_OK;
+diff --git a/libsepol/cil/src/cil_resolve_ast.c b/libsepol/cil/src/cil_resolve_ast.c
+index 7d9f432f4d1d..8959df7d73a2 100644
+--- a/libsepol/cil/src/cil_resolve_ast.c
++++ b/libsepol/cil/src/cil_resolve_ast.c
+@@ -4401,7 +4401,11 @@ static int __cil_resolve_ast_node_helper(struct cil_tree_node *node,
  	}
  
-+	if (args->resolved && __cil_node_is_emptied(node)) {
-+		*finished = CIL_TREE_SKIP_HEAD;
-+		return SEPOL_OK;
-+	}
-+
- 	fprintf(args->out, "%*s", args->depth * 4, "");
- 
- 	cil_write_ast_node(args->out, node);
-@@ -1835,6 +1865,7 @@ int cil_write_ast(FILE *out, enum cil_write_ast_phase phase,
- 
- 	extra_args.out = out;
- 	extra_args.depth = 0;
-+	extra_args.resolved = phase >= CIL_WRITE_AST_PHASE_RESOLVE;
- 
- 	if (phase == CIL_WRITE_AST_PHASE_PARSE) {
- 		rc = cil_tree_walk(node, __write_parse_ast_node_helper,
+ 	if (node->flavor == CIL_MACRO) {
+-		if (pass > CIL_PASS_IN_AFTER) {
++		/* The contents of after in-statements are only copied once the
++		 * CIL_PASS_IN_AFTER walk is over, so keep entering macros for
++		 * one more pass to check what was added to them.
++		 */
++		if (pass > CIL_PASS_CALL1) {
+ 			*finished = CIL_TREE_SKIP_HEAD;
+ 			rc = SEPOL_OK;
+ 			goto exit;
 diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
-index 6617433dc753..492c0edf64b3 100644
+index 492c0edf64b3..f9c361321ba3 100644
 --- a/libsepol/tests/libsepol-tests.c
 +++ b/libsepol/tests/libsepol-tests.c
-@@ -51,6 +51,7 @@
- #include "test-cil-write-ast.h"
+@@ -52,6 +52,7 @@
  #include "test-cil-policy.h"
  #include "test-cil-write-ast-in.h"
-+#include "test-cil-write-ast-emptied.h"
+ #include "test-cil-write-ast-emptied.h"
++#include "test-cil-in-macro.h"
  #include "test-cil-write-ast-classorder.h"
  
  #include <CUnit/Basic.h>
-@@ -127,6 +128,7 @@ static bool do_tests(int interactive, int verbose)
- 	DECLARE_SUITE(cil_write_ast);
+@@ -129,6 +130,7 @@ static bool do_tests(int interactive, int verbose)
  	DECLARE_SUITE(cil_policy);
  	DECLARE_SUITE(cil_write_ast_in);
-+	DECLARE_SUITE(cil_write_ast_emptied);
+ 	DECLARE_SUITE(cil_write_ast_emptied);
++	DECLARE_SUITE(cil_in_macro);
  	DECLARE_SUITE(cil_write_ast_classorder);
  
  	if (verbose)
-diff --git a/libsepol/tests/test-cil-write-ast-emptied.c b/libsepol/tests/test-cil-write-ast-emptied.c
+diff --git a/libsepol/tests/test-cil-in-macro.c b/libsepol/tests/test-cil-in-macro.c
 new file mode 100644
-index 000000000000..01fa6afcecfd
+index 000000000000..37b18eb3cab1
 --- /dev/null
-+++ b/libsepol/tests/test-cil-write-ast-emptied.c
-@@ -0,0 +1,220 @@
-+#include "test-cil-write-ast-emptied.h"
++++ b/libsepol/tests/test-cil-in-macro.c
+@@ -0,0 +1,173 @@
++#include "test-cil-in-macro.h"
 +
 +#include "helpers.h"
 +
 +#include <sepol/cil/cil.h>
-+#include <sepol/policydb.h>
 +
 +#include <stdio.h>
-+#include <stdlib.h>
 +#include <string.h>
 +
 +extern int mls;
@@ -256,66 +202,90 @@ index 000000000000..01fa6afcecfd
 +			   "(userrole u r)\n"
 +			   "(userlevel u (s0))\n"
 +			   "(userrange u ((s0) (s0)))\n"
-+			   "(type t)\n"
-+			   "(roletype r t)\n"
-+			   "(sidcontext kernel (u r t ((s0) (s0))))\n"
-+			   "(allow t self (file (read)))\n"
-+			   "(tunable on true)\n"
-+			   "(tunable off false)\n"
-+			   "(boolean b true)\n";
++			   "(type kernel_t)\n"
++			   "(roletype r kernel_t)\n"
++			   "(sidcontext kernel (u r kernel_t ((s0) (s0))))\n"
++			   "(macro helper ()\n"
++			   "  (allow kernel_t self (file (write))))\n";
 +
-+static const char tunif[] = "(tunableif on\n"
-+			    "  (true (allow t self (file (write))))\n"
-+			    "  (false (dontaudit t self (file (write)))))\n"
-+			    "(tunableif off\n"
-+			    "  (true (auditallow t self (file (write)))))\n";
++/* An after in-statement may still add what a macro is allowed to contain. */
++static const char after_allowed[] = "(macro setup ())\n"
++				    "(in after setup\n"
++				    "  (type t)\n"
++				    "  (call helper))\n"
++				    "(block b\n"
++				    "  (call setup))\n";
 +
-+static const char tunif_nested[] =
-+	"(tunableif on\n"
-+	"  (true\n"
-+	"    (optional o\n"
-+	"      (tunableif off\n"
-+	"        (false (allow t self (file (write))))))))\n";
++static const char before_macro[] = "(macro setup ())\n"
++				   "(in before setup\n"
++				   "  (macro helper ()))\n"
++				   "(block b\n"
++				   "  (call setup)\n"
++				   "  (call helper))\n";
 +
-+/* The true block ends up with no rules, so only the false block remains. */
-+static const char boolif_branch[] =
-+	"(booleanif b\n"
-+	"  (true\n"
-+	"    (tunableif off (true (allow t self (file (write))))))\n"
-+	"  (false\n"
-+	"    (tunableif on (true (dontaudit t self (file (write)))))))\n";
++static const char after_macro[] = "(macro setup ())\n"
++				  "(in after setup\n"
++				  "  (macro helper ()))\n"
++				  "(block b\n"
++				  "  (call setup)\n"
++				  "  (call helper))\n";
 +
-+/* The whole booleanif ends up with no rules. */
-+static const char boolif_empty[] =
-+	"(booleanif b\n"
-+	"  (true\n"
-+	"    (tunableif off (true (allow t self (file (write)))))))\n";
++static const char after_block[] = "(macro setup ())\n"
++				  "(in after setup\n"
++				  "  (block sub))\n"
++				  "(block b\n"
++				  "  (call setup))\n";
 +
-+/* A true or false block may hold nothing but a line mark. */
-+static const char boolif_linemark[] =
-+	"(booleanif b\n"
-+	"  (true\n"
-+	";;* lmx 1 b.te\n"
-+	"    (tunableif off (true (allow t self (file (write)))))\n"
-+	";;* lme\n"
-+	"))\n";
++/* The calls come first, so they are expanded before the macro is reached. */
++static const char after_call_first[] = "(block b\n"
++				       "  (call setup)\n"
++				       "  (call helper))\n"
++				       "(macro setup ())\n"
++				       "(in after setup\n"
++				       "  (macro helper ()))\n";
 +
-+static const char in[] =
-+	"(optional o)\n"
-+	"(in o\n"
-+	"  (tunableif on (true (allow t self (file (write))))))\n";
++/* The target macro is only there after the blockinherit has been resolved. */
++static const char after_inherited[] = "(block t\n"
++				      "  (blockabstract t)\n"
++				      "  (macro setup ()))\n"
++				      "(block b\n"
++				      "  (blockinherit t)\n"
++				      "  (call setup)\n"
++				      "  (call helper))\n"
++				      "(in after b.setup\n"
++				      "  (macro helper ()))\n";
 +
-+int cil_write_ast_emptied_test_init(void)
++/* The target is an optional in a macro that nothing calls. */
++static const char after_optional[] = "(macro setup ()\n"
++				     "  (optional o\n"
++				     "    (call helper)))\n"
++				     "(in after setup.o\n"
++				     "  (macro helper ()))\n";
++
++static const char *expected_msg;
++static int expected_msg_found;
++
++static void log_handler(__attribute__((unused)) int lvl, const char *msg)
++{
++	if (!expected_msg)
++		fprintf(stderr, "%s", msg);
++	else if (strstr(msg, expected_msg))
++		expected_msg_found = 1;
++}
++
++int cil_in_macro_test_init(void)
++{
++	cil_set_log_handler(log_handler);
++	return 0;
++}
++
++int cil_in_macro_test_cleanup(void)
 +{
 +	return 0;
 +}
 +
-+int cil_write_ast_emptied_test_cleanup(void)
-+{
-+	return 0;
-+}
-+
-+static cil_db_t *new_db(const char *cil1, const char *cil2)
++/* With msg, compiling cil has to fail and log msg; without, it has to work. */
++static void test_compile(const char *cil, const char *msg)
 +{
 +	cil_db_t *db = NULL;
 +	int rc;
@@ -323,147 +293,78 @@ index 000000000000..01fa6afcecfd
 +	cil_db_init(&db);
 +	cil_set_mls(db, mls);
 +
-+	rc = cil_add_file(db, "first.cil", cil1, strlen(cil1));
++	rc = cil_add_file(db, "base.cil", base, strlen(base));
 +	CU_ASSERT_FATAL(rc == SEPOL_OK);
-+	rc = cil_add_file(db, "second.cil", cil2, strlen(cil2));
++	rc = cil_add_file(db, "in.cil", cil, strlen(cil));
 +	CU_ASSERT_FATAL(rc == SEPOL_OK);
 +
-+	return db;
-+}
-+
-+static void compile(const char *cil1, const char *cil2, void **image,
-+		    size_t *len)
-+{
-+	cil_db_t *db = new_db(cil1, cil2);
-+	sepol_policydb_t *sepol_db = NULL;
-+	int rc;
-+
++	expected_msg = msg;
++	expected_msg_found = 0;
 +	rc = cil_compile(db);
-+	CU_ASSERT_FATAL(rc == SEPOL_OK);
-+	rc = cil_build_policydb(db, &sepol_db);
-+	CU_ASSERT_FATAL(rc == SEPOL_OK);
-+	rc = sepol_policydb_to_image(NULL, sepol_db, image, len);
-+	CU_ASSERT_FATAL(rc == 0);
++	expected_msg = NULL;
 +
-+	sepol_policydb_free(sepol_db);
++	if (msg) {
++		CU_ASSERT(rc != SEPOL_OK);
++		CU_ASSERT(expected_msg_found);
++	} else {
++		CU_ASSERT(rc == SEPOL_OK);
++	}
++
 +	cil_db_destroy(&db);
 +}
 +
-+/* Compiling the written AST must give the policy of the expected rules. */
-+static void test_phase(int (*write_ast)(FILE *out, cil_db_t *db),
-+		       const char *cil, const char *expected)
++static void test_cil_in_macro_allowed(void)
 +{
-+	cil_db_t *db = new_db(base, cil);
-+	void *image = NULL, *expected_image = NULL;
-+	size_t ast_len, len, expected_len;
-+	char *ast = NULL;
-+	FILE *out;
-+	int rc;
-+
-+	out = open_memstream(&ast, &ast_len);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(out);
-+	rc = write_ast(out, db);
-+	CU_ASSERT_FATAL(rc == SEPOL_OK);
-+	rc = fclose(out);
-+	CU_ASSERT_FATAL(rc == 0);
-+	cil_db_destroy(&db);
-+
-+	compile(ast, "", &image, &len);
-+	compile(base, expected, &expected_image, &expected_len);
-+
-+	CU_ASSERT_FATAL(len == expected_len);
-+	CU_ASSERT(memcmp(image, expected_image, len) == 0);
-+
-+	free(expected_image);
-+	free(image);
-+	free(ast);
++	test_compile(after_allowed, NULL);
 +}
 +
-+static void test_phases(const char *cil, const char *resolved)
++static void test_cil_in_macro_before(void)
 +{
-+	test_phase(cil_write_build_ast, cil, cil);
-+	test_phase(cil_write_resolve_ast, cil, resolved);
-+	test_phase(cil_write_post_ast, cil, resolved);
++	test_compile(before_macro, "macro is not allowed in macro");
 +}
 +
-+static void test_cil_write_ast_tunif(void)
++static void test_cil_in_macro_after(void)
 +{
-+	test_phases(tunif, tunif);
++	test_compile(after_macro, "macro is not allowed in macro");
++	test_compile(after_block, "block is not allowed in macro");
++	test_compile(after_call_first, "macro is not allowed in macro");
++	test_compile(after_inherited, "macro is not allowed in macro");
++	test_compile(after_optional, "macro is not allowed in macro");
 +}
 +
-+static void test_cil_write_ast_tunif_nested(void)
++int cil_in_macro_add_tests(CU_pSuite suite)
 +{
-+	test_phases(tunif_nested, tunif_nested);
-+}
-+
-+static void test_cil_write_ast_boolif_branch(void)
-+{
-+	test_phases(boolif_branch, boolif_branch);
-+}
-+
-+static void test_cil_write_ast_boolif_empty(void)
-+{
-+	test_phases(boolif_empty, "");
-+}
-+
-+static void test_cil_write_ast_boolif_linemark(void)
-+{
-+	test_phases(boolif_linemark, boolif_linemark);
-+}
-+
-+static void test_cil_write_ast_in(void)
-+{
-+	test_phases(in, in);
-+}
-+
-+int cil_write_ast_emptied_add_tests(CU_pSuite suite)
-+{
-+	if (NULL == CU_add_test(suite, "cil_write_ast_tunif",
-+				test_cil_write_ast_tunif)) {
++	if (NULL == CU_add_test(suite, "cil_in_macro_allowed",
++				test_cil_in_macro_allowed)) {
 +		CU_cleanup_registry();
 +		return CU_get_error();
 +	}
-+	if (NULL == CU_add_test(suite, "cil_write_ast_tunif_nested",
-+				test_cil_write_ast_tunif_nested)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	if (NULL == CU_add_test(suite, "cil_write_ast_boolif_branch",
-+				test_cil_write_ast_boolif_branch)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	if (NULL == CU_add_test(suite, "cil_write_ast_boolif_empty",
-+				test_cil_write_ast_boolif_empty)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	if (NULL == CU_add_test(suite, "cil_write_ast_boolif_linemark",
-+				test_cil_write_ast_boolif_linemark)) {
++	if (NULL == CU_add_test(suite, "cil_in_macro_before",
++				test_cil_in_macro_before)) {
 +		CU_cleanup_registry();
 +		return CU_get_error();
 +	}
 +	if (NULL ==
-+	    CU_add_test(suite, "cil_write_ast_in", test_cil_write_ast_in)) {
++	    CU_add_test(suite, "cil_in_macro_after", test_cil_in_macro_after)) {
 +		CU_cleanup_registry();
 +		return CU_get_error();
 +	}
 +	return 0;
 +}
-diff --git a/libsepol/tests/test-cil-write-ast-emptied.h b/libsepol/tests/test-cil-write-ast-emptied.h
+diff --git a/libsepol/tests/test-cil-in-macro.h b/libsepol/tests/test-cil-in-macro.h
 new file mode 100644
-index 000000000000..dedc185eacac
+index 000000000000..98bd98c883fe
 --- /dev/null
-+++ b/libsepol/tests/test-cil-write-ast-emptied.h
++++ b/libsepol/tests/test-cil-in-macro.h
 @@ -0,0 +1,10 @@
-+#ifndef TEST_CIL_WRITE_AST_EMPTIED_H__
-+#define TEST_CIL_WRITE_AST_EMPTIED_H__
++#ifndef TEST_CIL_IN_MACRO_H__
++#define TEST_CIL_IN_MACRO_H__
 +
 +#include <CUnit/Basic.h>
 +
-+int cil_write_ast_emptied_test_init(void);
-+int cil_write_ast_emptied_test_cleanup(void);
-+int cil_write_ast_emptied_add_tests(CU_pSuite suite);
++int cil_in_macro_test_init(void);
++int cil_in_macro_test_cleanup(void);
++int cil_in_macro_add_tests(CU_pSuite suite);
 +
 +#endif
 -- 
