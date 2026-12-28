@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492149;
-	b=5eLGH7gcgLsT7y/aG7jt4bXmfMcYPSrNS2VwXWzVIWbS1Pw0OH+XzvaDzMJ65WCDvLrm
-	 8Tajyh0WCLUg+qvZrz0zGHKvwkre+WQxFH8/wh1lXLnmsaX0sJcmfcfnXsSXVqzRLrRHH
-	 7rmjZXpx3ACvn+ZJTEKh89CXEaahcMWTMICyvHsIGumd+kfai+MykYU9MWfAlLOL4uzjs
-	 P4YCBXxeZh/u8NGkLEVK40UjgnWVCbX7W4rMDVK/ChUsfZLpWyNPcgo3rWi6wn8exZyDA
-	 HHFgLKcbQGpPa2/HwizJtWYVvuTUmoF15qr1JLLd7IDyRYU3kTLsVMwmHukAlJ7pWDg==
+	t=1798492150;
+	b=aLmYTSP9g/F04VJE5CaIlumOt2/n2FYBwvb0QCSKbYvIIMG53QGuCFp/5jEnlJnM80sP
+	 s2bFMbvNqR7cBE6yaBgqWZ4N+RPhXhn067J1kUw3ixWdmCVsFmZsom/sl1YmQBoPfz7+0
+	 LEzvGSY3CaevH/YtWrExGD3GIUe5u6eufu/INWXJ57ACSpQIKpL4yMGqczOGmrk4bEfmK
+	 pwVh8ZZ9vXnNvKBGqoUg2YeOtQ0UJSfK2+W3zsEWWdvrK6/u/DRv53g3MVc1GnAnvdsnt
+	 8VW15CI72q3HmkqnkTH0pJB4PODbJe2nWOeuX65/RVs9rqGie7JAUDC2mcueDSDm3rQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492149;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492150;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=PaEpMkyQ2/bE16p5DQLSXUHqZ4YFUVPsS0uF9gNDY9k=;
-	b=XFGM1E/RzFY3OLBTQxVvQ9WKad52QA5sDIBTfLz4pKOG00inOI/FNt6f/3JP45GDP7uE
-	 xutW1BU8Eblwo0V8ycQKn3/GRJRwz71gGYaqg6L0VjtF7bMbLcGWbfdlbZgSTlzHydlV3
-	 1imD4QE1sGAvLWeff2Q1JyXzs8RJ2rXbNdJyfApEVzt1L8WfYqaydpzPIB3uGGJdWJF9C
-	 58oljYd+i2qx9+maSc+ClO2a28SEZ3Mzhw6AGMe1diYks8n3Ul+tiGfunp6blp6pTHs2B
-	 DkcfbI1exaFw95eKpvgxD4F6HogUR0WNYPqmGOQfk90N5znHu0yORlw0og23IZibW6w==
+	bh=T98bGkZGe7yZCmtfwBnGSg0/FCS1i/7SAR3pLtL4LX8=;
+	b=rWvZ4OAg+ZZkhsufxYSXfPl0HXfgZydebvT5c/7hOgx5AIkfosVYgAGx0A1kMXO8nI8Q
+	 qZrIpMuQrGMjA4b+H5yOTaXOYhZJzqipciJ5MurPADx2VdiNfc67/ucRcbuGfYTktQXAE
+	 Ox61D6envWM0U2Qxm6YsuPJXsjVQVvIdHFJvfVeFgH5Bx18ev54AK3opOU48+NtblvODh
+	 K0oPHmh7fHNXNbS7PKCM16eqbUjLMP2Q7oVxHQumYBYNZvk+jAmOh4H87CV+ZUd5l7CYy
+	 Oq3Wdg1VQkUgH+Lza4z7lluqtHTJ3Re5uWw0+1OiS3g7oJlOkoOuQzHb/YtpjB9U/Ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Be2LluQI;
-	arc=none smtp.remote-ip=209.85.222.173
-Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ru/fUgkj";
+	arc=none smtp.remote-ip=209.85.222.182
+Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C760606A68A
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C760606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADF10606A68E
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADF10606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Be2LluQI
-Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-95302c86c24so715286285a.0
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ru/fUgkj
+Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-9543c361cb3so691873085a.3
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492148; x=1799096948; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492149; x=1799096949; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PaEpMkyQ2/bE16p5DQLSXUHqZ4YFUVPsS0uF9gNDY9k=;
-        b=Be2LluQICNkPu14dG/DwEU1SATzTje0GaCPCV0NPtYCLkKN7kLihm44D2RhmES9Tjy
-         lOkrygRt34t5EbheG5LGpc6jAQfDEW0oflqEOfQGIOTpUhePgkGV9cPZeEFPRpqTr7kz
-         veeAeS8GSlbPU5fQnUSyXe42CQYh01JJmXFwwp+v/LNaisyCHXx1Zq7cfBTCNm5YCu+P
-         yW5ixoXWcL1mKvsOQMkFqoE38oeDps/82Y63UV0XY9K/iBrKKZMQgrsIQ8/HPPmgPEba
-         /hVdafe7Lk6GhZgPjxwIbipEjLh4Myqqs2oDMsesuIiRxxRpY9HKdHPqjVN2Id+GOrq0
-         WZzg==
+        bh=T98bGkZGe7yZCmtfwBnGSg0/FCS1i/7SAR3pLtL4LX8=;
+        b=ru/fUgkjxBB2L7pD1W6zOa4Q/xNMz5qW7Gn/ACxWIrxYDQjF1VJYupHIyaZ8Lhh64E
+         XZxeiGt0j/f2LY6IUK437vivM9rY/G2rndzoSC1MWBjyiHxRq6awP4w58i1m+F5sY9Zz
+         DrIWoP85BlavdnqYPhxb4YCS2cSZ6RCTr7e4Bmz1b8C+1SaSCFLexKKGPbfPHQD63dj0
+         1cPHslTlGn++xyYlvedgF+0ovD9M9GcpfbWHtVk+atHdA7ayNCd8lkNN2uErc7YwvWmF
+         gCLhtk48ws+yVZFKYfhXnpDGpzO0B51+QSHBkAepkkFgc125Yjs/ypw5j0diXGJWd2KU
+         2fqQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492148; x=1799096948;
+        d=1e100.net; s=20260707; t=1798492149; x=1799096949;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PaEpMkyQ2/bE16p5DQLSXUHqZ4YFUVPsS0uF9gNDY9k=;
-        b=VygluB1WHOlPjHJx7Irfl5wlGGKcwRH923ZT7gduJsWBEAwPuf4FVJg/nT+yBV2vUs
-         nHWjh1BIa0xqjjp60j2jKPr2zh8kFQWtFaqZWt6sywUMyv9Sf6Svp9ScbSQ6zyHONM8f
-         WxU5os92We1jNM8wOSHie5qNv1s2t/3T9mloadH4AIVRSlWk9RIjgR2REakt4RA/5qzG
-         UcORJXmWGgRpfhXlQaElB4B4cFjB6WW79BIuBD1Sscpi5/fysT8l8sA/CjXiG739TWex
-         Zt+p9G2eC8L75kSuMIep2KL4t+43y3mykdMYI0EErgLP6xSQOP7NMTFTFGwJSC5dEyhl
-         pFvw==
-X-Gm-Message-State: AB4q+uFVtPEF39Xsoj667WT8J3d9UM+SN8pBRMc+nJpOeaNMJq4+7Hld
-	ffIu+87JPk1Pn3yaMeIEmUhOn2FmB0ELYlZNmmlG6AwT/dmwgBkBdahgCsUJXLH0
-X-Gm-Gg: AZFdTZeuCOuzHPprh0pDb0Fyl8n6mrlG9qP7GA0maYox6UYt5OkVIXnUfrTPQcuj8G7
-	nLhVdi7EbEUhPWTGjZ8zEigG32JEpUu3GABPGYuEWLdSExLZFsZ5CFj9XM1vrxzK8ACIH8yYymr
-	DIRFgXDbsfhb0BNRmKtpM7tp9sJZd+4yTDVgDl2r7darYGmVVJ0HvnDWforo2pZodoo8ODS8Yjb
-	UJPVpIrWQkB/XS8K5E4K+AKFqDTxK06wzcUpYttPQ0kS7rXiNWtKIqtKg/cFUmeAwf0twxWuVTL
-	/9iKIUSxkXI1W0L/NTuqU32dzsRdMmaixWI828WdqSwBO1eqnOAqDnyZFfj9LTTPRZ1Vqn7gN5c
-	srWY4VBI6E+Ghspl10iNc11oiP1mCKcmhUOaQi1hyzjmhf/KkbQS4G6AkiSSLx1Bseka2piu5Qo
-	VND4Bi5p5SoHlOQyHWst4JtyIbXBXmdjxkQp8u7/4b7uRE3pteeOt21pRfTkcgGVtRYYLpFWqwf
-	kDWAt1Wola1iM1V2TP+gSbh5xecbWia5zeU1emoZQBOt/NxhYCWeUkF+nroaB7vKwwLZ65bGCjI
-	9QuaP4CjWPlDzjUPAxHQTOKJoqHPVlcgJ+NPkZKTv552YCgHI8AhC8cCDIp3Ogsg+jMWKJnZpmT
-	t7SgdUklTyKi/AVne607/ZRitR/gMPh38rtsfsei/v4tYFPsxfXC57p7qt7iMYbuFjbjJurPBb4
-	lByDcGUqJTfllyfsmUGLw5fJ2ZTC9P1SfeXUtSMq3sOr/2PNACGYssqq5v5DlKR/IzF51O
-X-Received: by 2002:a05:620a:c41:b0:952:c6c7:7309 with SMTP id af79cd13be357-9562cda2218mr3899198385a.61.1798492148045;
+        bh=T98bGkZGe7yZCmtfwBnGSg0/FCS1i/7SAR3pLtL4LX8=;
+        b=JM7iFooobz5RjKWuWcRzU42748QynnyWAQEGHAkqbhLOz5wOSpEmXZy8y9rOpB4+8s
+         PtYciOhApiOohMa3K78yg7IrjBg6BJdj8HYNUghMQLhyG3mX8FzoQMA8WeFYJ+42H1cO
+         C75FtKKa2NUR2NKxlpjHyjyqas/27U/TJJekr5l6RsAH2MYTKE2XAE3Kze8LrX2AQy6I
+         MAnLHDK8GmPu36ql/BR9RJ556z2wUtJgQyIuVKAT2GZ+bHOdDujGdrw27jfheuzXFOXF
+         xhjj31BAxJ6GeA1J7Ql96TpzqUppSOm1eBmYH8lr5+D+++B8ikQFpjpmofg6mPTcQlGB
+         lhvg==
+X-Gm-Message-State: AB4q+uETjNC83pgQhZXQ2X64K/YdH+SUGOnOJyvvakLqtlpstvmYkyhL
+	Xc3131WuPo11PmTgCZcRGahtMmtNOZiL8PLEoPhC5mRxxUKfLVzgYdfCa6YHi/x4
+X-Gm-Gg: AZFdTZfhXiTqpS9Vf6wMTpMPhnRF8oRfZDIJ90FU2QrTni9M1nU2Hm+hN0P6R2cfbn1
+	/mcbfgdNVRPceKmQ9V9TWWKcS44vPTildayNq6ypCUEjKoQPyVNL6QV9fg79TKJpfQuTq20m+BH
+	gfvu2jVtKYYN5klR/VVpK1X/dbAoBYKbiJEIE0UTnENSuGG5fN9mu4IwOI64BdxDqHSxR4Ugzap
+	VkQPrlXMDTB/efSyzoC/BCu2j/qPfmsM6bGPd7OMGpEbnr2u4KAn6+Z1dgyFPwo1iS1cnZg8I+V
+	XPUry5EQJWC1k48nc7ac6+ky3qZYEdibdKica2gSkc8weLh1EtzBHapBKQs2PaWUnBCqW+fYkey
+	gAv4qCklIDaDTzjrCp6f4kncg/9tC5cjKE3ssNmEu3470pGr0byvZSgJUWXH+D9ih2KaJq4d8UD
+	xpZ2BT2GuIR0pOsjnB5hzyxbbnCYmRHDCBX1do71acEu8/AkeSY1X3PvS4Yq09KA5wR1K3ep+c8
+	kBg+p78+ous43sfz4/Pt4MUg10T2DEJr+Xmc0dTfSV7Dbn2hBZZu/eiWqatRvZdKsGryYspmswn
+	uaQVgjFx1/uQpsWtxGYAfIR1fOiEqxePUq4IPvp2KHI60Ombmu/7mhYNJW3ZKS2FpiW3oVLL5HO
+	TE6ojakqkscE3zUiBNc57fZ/ZvdbbgTNw9FTEWIQLDp4qopr3/SSzqm1/GtYgNiyGm7nOB71hG/
+	Jsz28aAbN0JYUmQ5OVtxgLOUPFxEFGccW2yTqj2QwlZbSHptp/35DHBQkoD67aIsPxmebSyGXB4
+	Jr73yY3tzKO6cw2kg==
+X-Received: by 2002:a05:620a:7009:b0:93e:bcbe:f709 with SMTP id af79cd13be357-9562c002d97mr4009835985a.16.1798492148584;
         Mon, 28 Dec 2026 13:09:08 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.07
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:09:07 -0800 (PST)
+        Mon, 28 Dec 2026 13:09:08 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +88,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 198/423] libsepol: write the else branch of a disabled optional block to CIL
-Date: Mon, 28 Dec 2026 16:02:29 -0500
-Message-ID: <20261228210648.3758819-198-stephen.smalley.work@gmail.com>
+Subject: [PATCH 199/423] libsepol/cil: reject an extended permission range with its ends swapped
+Date: Mon, 28 Dec 2026 16:02:30 -0500
+Message-ID: <20261228210648.3758819-199-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,302 +105,309 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-checkpolicy -C wrote the rules of the wrong branch for an optional block
-that is disabled and has an else branch:
+A range of extended permissions whose first value is the higher one, as
+in
 
-    optional {
-        require { type helper_t; }      # declared nowhere
-        allow app_t self:file write;
-    } else {
-        allow app_t self:file read;
-    }
+    (neverallowx app_t dev_t (ioctl chr_file (range 0x6420 0x6400)))
 
-The binary policy has "allow app_t self:file { read };", the CIL has
-"(allow app_t self (file (write)))" and no rule of the else branch.
-Nothing is reported.  That holds for every kind of rule in the block:
-access vector rules, type, role and range transitions, role allow rules
-and conditionals.  secilc builds a policy with the rules of the disabled
-branch from this, or fails if one of them names what the block requires
-and the policy does not have.
+was compiled as the empty set.  secilc and "semodule -i" print "Failed to
+set permissionx bits", without a file or a line, and succeed.  A
+neverallowx rule with such a range checks nothing, an auditallowx or
+dontauditx rule is left out, and where the range is excluded, every
+value is in the set:
 
-linked_block_to_cil() picks the branch that link_modules() enabled and
-pushes it on the stack of declarations, but block_to_cil() started over
-with the first branch of the block for the rules, while the functions it
-calls for aliases and scopes take the top of the stack.  All three
-callers push the declaration right before the call, and for the global
-block and for a module that is not linked (checkmodule -C, pp) it is the
-first branch, so take the top of the stack there as well.  That output
-does not change: an else branch is still left out with a warning.
+    (allowx app_t dev_t (ioctl chr_file (not (range 0x6420 0x6400))))
 
-The new test compares the rules of the policy built from the CIL with
-those that expanding the linked policy gives, for each kind of rule, for
-a disabled and an enabled block with an else branch and for a disabled
-one without.  The test for a block inside a disabled one now
-compares the CIL for the blocks whose else branch applies as well.
+allows 0x0-0xffff.  The same holds for a named permissionx and for nlmsg
+values.  Only an allowx rule that has nothing but such a range is
+rejected, since 5fe517a80c6b, as a rule without extended permissions.
+checkpolicy does not accept such a range ("must be in ascending order"),
+and CIL does not accept it for categories.
 
-An optional block in an else branch, whose own else branch the linker
-may enable where the else branch around it does not apply, does not get
-here: the compiler refuses it since the previous commit.
+ebitmap_init_range() fails for such a range, but
+__cil_permissionx_expr_range_to_bitmap_helper() then returns the status
+of the conversion of the second value, which is SEPOL_OK.  Return an
+error when ebitmap_init_range() fails, which it also does without memory,
+and check the order of the two values before, to name them in the
+message.
 
-Reference: ANT-2026-QL1DHD2Q
-Fixes: 451433255076 ("libsepol: add function to generate CIL from a module policydb")
+Add test_cil_permissionx_range to "make -C libsepol test".
+
+Reference: ANT-2026-5U2ZC0TM
+Fixes: ef93dfe0393c ("libsepol/cil: add ioctl whitelist support")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsepol/src/module_to_cil.c                  |   6 +-
- .../test-module-to-cil/optional-else.conf     |  80 ++++++++++++
- libsepol/tests/test-module-to-cil.c           | 114 +++++++++++++++---
- 3 files changed, 182 insertions(+), 18 deletions(-)
- create mode 100644 libsepol/tests/policies/test-module-to-cil/optional-else.conf
+ libsepol/.gitignore                           |   1 +
+ libsepol/cil/src/cil_post.c                   |   7 +
+ libsepol/tests/.gitignore                     |   1 +
+ libsepol/tests/Makefile                       |  11 +-
+ .../regression/test_cil_permissionx_range.c   | 173 ++++++++++++++++++
+ 5 files changed, 191 insertions(+), 2 deletions(-)
+ create mode 100644 libsepol/tests/regression/test_cil_permissionx_range.c
 
-diff --git a/libsepol/src/module_to_cil.c b/libsepol/src/module_to_cil.c
-index f66841132059..837218383cfb 100644
---- a/libsepol/src/module_to_cil.c
-+++ b/libsepol/src/module_to_cil.c
-@@ -4267,7 +4267,11 @@ static int block_to_cil(struct policydb *pdb, struct avrule_block *block,
- 	struct list *type_attr_list = NULL;
- 	struct list *role_attr_list = NULL;
+diff --git a/libsepol/.gitignore b/libsepol/.gitignore
+index 269dc90677e2..afee05969f4b 100644
+--- a/libsepol/.gitignore
++++ b/libsepol/.gitignore
+@@ -9,6 +9,7 @@ tests/regression/test_conditional_count
+ tests/regression/test_typebounds_depth
+ tests/regression/test_cil_context_cats
+ tests/regression/test_cil_empty_allowx
++tests/regression/test_cil_permissionx_range
+ tests/regression/test_netifcon_order
+ tests/regression/test_neverallowxperm_cond
+ tests/regression/test_cil_deny_tail
+diff --git a/libsepol/cil/src/cil_post.c b/libsepol/cil/src/cil_post.c
+index 2660c15a0345..22dcb1d4165a 100644
+--- a/libsepol/cil/src/cil_post.c
++++ b/libsepol/cil/src/cil_post.c
+@@ -1517,9 +1517,16 @@ static int __cil_permissionx_expr_range_to_bitmap_helper(
+ 		goto exit;
+ 	}
  
--	decl = block->branch_list;
-+	/*
-+	 * The declaration that the caller chose and pushed. For a linked
-+	 * policy that is the else branch if the block is disabled.
-+	 */
-+	decl = stack_peek(stack);
++	if (v1 > v2) {
++		cil_log(CIL_ERR, "Invalid permissionx range %s %s\n", p1, p2);
++		rc = SEPOL_ERR;
++		goto exit;
++	}
++
+ 	if (ebitmap_init_range(bitmap, v1, v2)) {
+ 		cil_log(CIL_ERR, "Failed to set permissionx bits\n");
+ 		ebitmap_destroy(bitmap);
++		rc = SEPOL_ERR;
+ 		goto exit;
+ 	}
  
- 	rc = list_init(&type_attr_list);
- 	if (rc != 0) {
-diff --git a/libsepol/tests/policies/test-module-to-cil/optional-else.conf b/libsepol/tests/policies/test-module-to-cil/optional-else.conf
+diff --git a/libsepol/tests/.gitignore b/libsepol/tests/.gitignore
+index 7c47bcc77170..7337cdf3ebe3 100644
+--- a/libsepol/tests/.gitignore
++++ b/libsepol/tests/.gitignore
+@@ -4,6 +4,7 @@ libsepol-tests
+ /regression/test_conditional_order
+ /regression/test_cil_context_cats
+ /regression/test_cil_empty_allowx
++/regression/test_cil_permissionx_range
+ /regression/test_netifcon_order
+ /regression/test_neverallowxperm_cond
+ /regression/test_cil_deny_tail
+diff --git a/libsepol/tests/Makefile b/libsepol/tests/Makefile
+index 2faccbdaa763..790637c73b4c 100644
+--- a/libsepol/tests/Makefile
++++ b/libsepol/tests/Makefile
+@@ -64,6 +64,7 @@ clean:
+ 	rm -f regression/test_cil_deny_tail
+ 	rm -f regression/test_cil_context_cats
+ 	rm -f regression/test_cil_empty_allowx
++	rm -f regression/test_cil_permissionx_range
+ 	rm -f regression/test_netifcon_order
+ 	rm -f $(policies)
+ 	rm -f policies/test-downgrade/policy.hi policies/test-downgrade/policy.lo
+@@ -74,7 +75,7 @@ clean:
+ #   you should either link runtime to your application or manually preload it with LD_PRELOAD
+ #
+ # when the source code is built with ASan
+-test: $(EXE) $(policies) test-conditional-count test-conditional-order test-cil-context-cats test-cil-empty-allowx test-netifcon-order
++test: $(EXE) $(policies) test-conditional-count test-conditional-order test-cil-context-cats test-cil-empty-allowx test-cil-permissionx-range test-netifcon-order
+ 	$(ENV) -i $(MKDIR) -p policies/test-downgrade
+ 	../../checkpolicy/checkpolicy -M policies/test-cond/refpolicy-base.conf -o policies/test-downgrade/policy.hi	
+ 	./$(EXE)
+@@ -124,10 +125,16 @@ regression/test_cil_empty_allowx: regression/test_cil_empty_allowx.c $(LIBSEPOL)
+ test-cil-empty-allowx: regression/test_cil_empty_allowx
+ 	./regression/test_cil_empty_allowx
+ 
++regression/test_cil_permissionx_range: regression/test_cil_permissionx_range.c $(LIBSEPOL)
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< $(LIBSEPOL)
++
++test-cil-permissionx-range: regression/test_cil_permissionx_range
++	./regression/test_cil_permissionx_range
++
+ regression/test_netifcon_order: regression/test_netifcon_order.c $(LIBSEPOL)
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< $(LIBSEPOL)
+ 
+ test-netifcon-order: regression/test_netifcon_order
+ 	./regression/test_netifcon_order
+ 
+-.PHONY: all policies clean test test-conditional-count test-typebounds-depth test-cil-deny-tail test-neverallowxperm-cond test-conditional-order test-cil-context-cats test-cil-empty-allowx test-netifcon-order
++.PHONY: all policies clean test test-conditional-count test-typebounds-depth test-cil-deny-tail test-neverallowxperm-cond test-conditional-order test-cil-context-cats test-cil-empty-allowx test-cil-permissionx-range test-netifcon-order
+diff --git a/libsepol/tests/regression/test_cil_permissionx_range.c b/libsepol/tests/regression/test_cil_permissionx_range.c
 new file mode 100644
-index 000000000000..d1b5ee54d124
+index 000000000000..1555074bd967
 --- /dev/null
-+++ b/libsepol/tests/policies/test-module-to-cil/optional-else.conf
-@@ -0,0 +1,80 @@
-+class process
-+class file
++++ b/libsepol/tests/regression/test_cil_permissionx_range.c
+@@ -0,0 +1,173 @@
++#include <assert.h>
++#include <stdio.h>
++#include <string.h>
 +
-+sid kernel
++#include <sepol/cil/cil.h>
++#include <sepol/policydb/avtab.h>
++#include <sepol/policydb/policydb.h>
 +
-+class process { transition }
-+class file { read write }
++/* What becomes of a policy, other than the values that it allows. */
++#define INVALID_RANGE (-1) /* not compiled: a range is the wrong way round */
++#define NEVERALLOW (-2) /* compiled, but a neverallowx rule is violated */
 +
-+ifdef(`enable_mls',`
-+sensitivity s0;
-+sensitivity s1;
-+dominance { s0 s1 }
-+category c0;
-+level s0:c0;
-+level s1:c0;
++static char reported[64];
 +
-+mlsconstrain file { write } ( h1 dom h2 );
-+')
-+
-+type kernel_t;
-+type init_t;
-+type app_t;
-+type file_t;
-+
-+# on_t and on_r are for the rules that apply, off_t and off_r for the others
-+type on_t;
-+type off_t;
-+role on_r;
-+role off_r;
-+
-+bool app_bool false;
-+
-+role system_r;
-+role system_r types { kernel_t init_t app_t on_t off_t };
-+
-+## Test 1 (the else branch of a block that is disabled)
-+optional {
-+	require {
-+		type missing_t;
-+	}
-+	allow app_t off_t : file write;
-+	allow app_t missing_t : file write;
-+	type_transition app_t file_t : file off_t "off";
-+	allow system_r off_r;
-+	role_transition system_r off_t off_r;
-+	ifdef(`enable_mls',`range_transition app_t off_t : process s1;')
-+	if (app_bool) {
-+		allow app_t off_t : file read;
-+	}
-+} else {
-+	allow app_t on_t : file write;
-+	type_transition app_t file_t : file on_t "on";
-+	allow system_r on_r;
-+	role_transition system_r on_t on_r;
-+	ifdef(`enable_mls',`range_transition app_t on_t : process s1;')
-+	if (app_bool) {
-+		allow app_t on_t : file read;
-+	}
++static void log_handler(__attribute__((unused)) int lvl, const char *msg)
++{
++	if (!strncmp(msg, "Invalid permissionx range", 25))
++		snprintf(reported, sizeof(reported), "%s", msg);
 +}
 +
-+## Test 2 (the else branch of a block that is enabled)
-+optional {
-+	require {
-+		type app_t;
-+	}
-+	allow init_t on_t : file write;
-+} else {
-+	allow init_t off_t : file write;
-+}
++/* Mark the ioctl and nlmsg values that the allowx rules of a table allow. */
++static void collect(const avtab_t *avtab, unsigned char *values)
++{
++	const avtab_extended_perms_t *xperms;
++	avtab_ptr_t node;
++	uint32_t i, v;
 +
-+## Test 3 (a block that is disabled and has no else branch)
-+optional {
-+	require {
-+		type missing_t;
++	for (i = 0; i < avtab->nslot; i++) {
++		for (node = avtab->htable[i]; node; node = node->next) {
++			if (!(node->key.specified & AVTAB_XPERMS_ALLOWED))
++				continue;
++			xperms = node->datum.xperms;
++			for (v = 0; v <= 0xffff; v++) {
++				if (xperms->specified ==
++				    AVTAB_XPERMS_IOCTLDRIVER) {
++					if (xperm_test(v >> 8, xperms->perms))
++						values[v] = 1;
++				} else if (xperms->driver == v >> 8 &&
++					   xperm_test(v & 0xff,
++						      xperms->perms)) {
++					values[v] = 1;
++				}
++			}
++		}
 +	}
-+	allow kernel_t off_t : file write;
-+}
-+
-+gen_user(sys_user,, system_r, s0, s0 - s1:c0)
-+sid kernel gen_context(sys_user:system_r:kernel_t, s0)
-diff --git a/libsepol/tests/test-module-to-cil.c b/libsepol/tests/test-module-to-cil.c
-index a22381092da9..f6729be5267a 100644
---- a/libsepol/tests/test-module-to-cil.c
-+++ b/libsepol/tests/test-module-to-cil.c
-@@ -594,28 +594,23 @@ static char *kernel_policy_to_conf(policydb_t *p)
-  * enable its else branch, and the CIL of the linked policy has no rule of
-  * either branch. An else branch applies where its block is not in a
-  * disabled one.
-- *
-- * The CIL is only compared for the blocks without a branch that applies
-- * here: for a block whose else branch applies, it has the rules of the
-- * other one.
-  */
- static void test_module_to_cil_linked_nested_else(void)
- {
- 	static const struct {
- 		const char *rule; /* the start of a line of the policy.conf */
- 		int expected;
--		int in_cil;
- 	} cases[] = {
--		{ "allow test1_t off_t", 0, 1 },
--		{ "allow test2_t off_t", 0, 1 },
--		{ "allow test3_t off_t", 0, 1 },
--		{ "allow test4_t on_t:file { read };", 1, 1 },
--		{ "allow test4_t on_t:process { transition };", 1, 0 },
--		{ "allow test4_t off_t", 0, 0 },
--		{ "allow test5_t on_t:file { read };", 1, 0 },
--		{ "allow test5_t off_t", 0, 0 },
--		{ "allow test6_t on_t:file { read };", 1, 0 },
--		{ "allow test6_t off_t", 0, 1 },
-+		{ "allow test1_t off_t", 0 },
-+		{ "allow test2_t off_t", 0 },
-+		{ "allow test3_t off_t", 0 },
-+		{ "allow test4_t on_t:file { read };", 1 },
-+		{ "allow test4_t on_t:process { transition };", 1 },
-+		{ "allow test4_t off_t", 0 },
-+		{ "allow test5_t on_t:file { read };", 1 },
-+		{ "allow test5_t off_t", 0 },
-+		{ "allow test6_t on_t:file { read };", 1 },
-+		{ "allow test6_t off_t", 0 },
- 	};
- 	policydb_t basemod, expanded;
- 	sepol_policydb_t *pdb = NULL;
-@@ -646,8 +641,87 @@ static void test_module_to_cil_linked_nested_else(void)
- 		int in_direct = has_cil_line_with(direct, cases[i].rule, "");
- 		int in_via_cil = has_cil_line_with(via_cil, cases[i].rule, "");
- 
--		if (!cases[i].in_cil)
--			in_via_cil = expected;
-+		if (in_direct != expected || in_via_cil != expected)
-+			printf("\"%s\": expected %d, expanded %d, through CIL %d\n",
-+			       cases[i].rule, expected, in_direct, in_via_cil);
-+		CU_ASSERT(in_direct == expected);
-+		CU_ASSERT(in_via_cil == expected);
-+	}
-+
-+	free(via_cil);
-+	free(direct);
-+	policydb_destroy(&expanded);
-+	policydb_destroy(&basemod);
-+	sepol_policydb_free(pdb);
-+	free(cil);
 +}
 +
 +/*
-+ * Linking enables the else branch of an optional block whose requirements
-+ * are not met. The CIL of the linked policy must then have the rules of
-+ * the else branch and none of the disabled one: the policy built from it
-+ * has to have the rules that expanding the linked policy gives.
++ * Compile a policy that allows app_t every ioctl on dev_t and every nlmsg on
++ * itself, plus the given rules. Returns the number of values that the allowx
++ * rules of the binary policy allow, which must then be the values from
++ * @first on, or why there is no policy. @range is what the message about a
++ * range that is the wrong way round has to name.
 + */
-+static void test_module_to_cil_linked_optional_else(void)
++static int check(const char *rules, uint16_t first, const char *range)
 +{
-+	static const struct {
-+		const char *rule; /* the start of a line of the policy.conf */
-+		int expected;
-+		int mls_only;
-+	} cases[] = {
-+		/* Test 1: the block is disabled */
-+		{ "allow app_t on_t:file { write };", 1, 0 },
-+		{ "allow app_t off_t:file", 0, 0 },
-+		{ "type_transition app_t file_t:file on_t \"on\";", 1, 0 },
-+		{ "type_transition app_t file_t:file off_t", 0, 0 },
-+		{ "allow system_r on_r;", 1, 0 },
-+		{ "allow system_r off_r", 0, 0 },
-+		{ "role_transition system_r on_t:process on_r;", 1, 0 },
-+		{ "role_transition system_r off_t", 0, 0 },
-+		{ "range_transition app_t on_t:process s1", 1, 1 },
-+		{ "range_transition app_t off_t", 0, 1 },
-+		/* the rules of its conditional are indented */
-+		{ "    allow app_t on_t:file { read };", 1, 0 },
-+		{ "    allow app_t off_t:file", 0, 0 },
-+		/* Test 2: the block is enabled */
-+		{ "allow init_t on_t:file { write };", 1, 0 },
-+		{ "allow init_t off_t:file", 0, 0 },
-+		/* Test 3: the block is disabled and has no else branch */
-+		{ "allow kernel_t off_t:file", 0, 0 },
-+	};
-+	policydb_t basemod, expanded;
-+	sepol_policydb_t *pdb = NULL;
-+	char *cil, *direct, *via_cil;
-+	size_t len = 0;
-+	unsigned int i;
++	const char *base =
++		"(handleunknown deny) (mls false) "
++		"(sid kernel) (sidorder (kernel)) "
++		"(sensitivity s0) (sensitivityorder (s0)) "
++		"(user system_u) (role test_r) (type app_t) (type dev_t) "
++		"(userrole system_u test_r) "
++		"(roletype test_r app_t) (roletype test_r dev_t) "
++		"(userlevel system_u (s0)) (userrange system_u ((s0) (s0))) "
++		"(sidcontext kernel (system_u test_r app_t ((s0) (s0)))) "
++		"(class chr_file (read ioctl)) (class netlink_socket (nlmsg)) "
++		"(classorder (chr_file netlink_socket)) "
++		"(allow app_t dev_t (chr_file (read ioctl))) "
++		"(allow app_t self (netlink_socket (nlmsg))) "
++		"(boolean b true) ";
++	static unsigned char values[0x10000];
++	char text[2048], message[sizeof(reported)];
++	cil_db_t *db;
++	sepol_policydb_t *policy = NULL;
++	uint32_t value;
++	int n, count = 0;
 +
-+	if (test_load_policy(&basemod, POLICY_BASE, mls, "test-module-to-cil",
-+			     "optional-else.conf"))
-+		CU_FAIL_FATAL("Failed to load policy");
-+	if (link_modules(NULL, &basemod, NULL, 0, 0))
-+		CU_FAIL_FATAL("Failed to link the base module");
++	n = snprintf(text, sizeof(text), "%s%s", base, rules);
++	assert(n > 0 && (size_t)n < sizeof(text));
++	reported[0] = '\0';
++	cil_db_init(&db);
++	assert(cil_add_file(db, "permissionx-range.cil", text, (size_t)n) == 0);
++	if (cil_compile(db) != 0) {
++		snprintf(message, sizeof(message),
++			 "Invalid permissionx range %s\n", range);
++		if (strcmp(reported, message))
++			fprintf(stderr, "%s: expected %sgot %s\n", rules,
++				message, reported);
++		assert(!strcmp(reported, message));
++		count = INVALID_RANGE;
++	} else if (cil_build_policydb(db, &policy) != 0) {
++		assert(!reported[0]);
++		count = NEVERALLOW;
++	} else {
++		assert(!reported[0]);
++		memset(values, 0, sizeof(values));
++		collect(&policy->p.te_avtab, values);
++		collect(&policy->p.te_cond_avtab, values);
++		for (value = 0; value <= 0xffff; value++) {
++			if (!values[value])
++				continue;
++			/* one run of values, which starts at @first */
++			assert(value == (uint32_t)first + count);
++			count++;
++		}
++		sepol_policydb_free(policy);
++	}
++	cil_db_destroy(&db);
++	return count;
++}
++
++#define RULE(kind, set) "(" kind " app_t dev_t (ioctl chr_file (" set ")))"
++#define ALLOWX(set) RULE("allowx", set)
++#define NEVER(set) RULE("neverallowx", set)
++#define SWAPPED "range 0x6420 0x6400"
++
++int main(void)
++{
++	static const char *const kinds[] = { "allowx", "auditallowx",
++					     "dontauditx", "neverallowx" };
++	char rules[256];
++	size_t i;
++
++	cil_set_log_handler(log_handler);
++
++	/* Without an allowx rule in the policy, every ioctl is allowed. */
++	assert(check("", 0, "") == 0);
++	assert(check(ALLOWX("range 0x6400 0x6420"), 0x6400, "") == 33);
++	assert(check(ALLOWX("range 0x6410 0x6410"), 0x6410, "") == 1);
++	assert(check(ALLOWX("range 0 65535"), 0, "") == 0x10000);
++	/* A neverallowx rule with a range checks the values of the range. */
++	assert(check(ALLOWX("0x6410") NEVER("range 0x6500 0x65ff"), 0x6410,
++		     "") == 1);
++	assert(check(ALLOWX("0x6410") NEVER("range 0x6400 0x6420"), 0, "") ==
++	       NEVERALLOW);
++	/* A macro that is not called is not looked at. */
++	assert(check("(macro m () " ALLOWX(SWAPPED) ")", 0, "") == 0);
 +
 +	/*
-+	 * The disabled branch also has a rule for the type it requires,
-+	 * which the CIL compiler could not resolve.
++	 * A range that is the wrong way round is not the empty set: that
++	 * would be a rule that is left out, a neverallowx rule that checks
++	 * nothing, and every value where the range is excluded.
 +	 */
-+	cil = module_to_cil_buf(&basemod, &len);
-+	CU_ASSERT_FATAL(cil_to_policy(cil, len, 0, &pdb) == SEPOL_OK);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(pdb);
-+
-+	if (policydb_init(&expanded))
-+		CU_FAIL_FATAL("Failed to initialize the policy");
-+	if (expand_module(NULL, &basemod, &expanded, 0, 0))
-+		CU_FAIL_FATAL("Failed to expand the base module");
-+
-+	direct = kernel_policy_to_conf(&expanded);
-+	via_cil = kernel_policy_to_conf(&pdb->p);
-+
-+	for (i = 0; i < sizeof(cases) / sizeof(cases[0]); i++) {
-+		int expected = cases[i].expected && (mls || !cases[i].mls_only);
-+		int in_direct = has_cil_line_with(direct, cases[i].rule, "");
-+		int in_via_cil = has_cil_line_with(via_cil, cases[i].rule, "");
-+
- 		if (in_direct != expected || in_via_cil != expected)
- 			printf("\"%s\": expected %d, expanded %d, through CIL %d\n",
- 			       cases[i].rule, expected, in_direct, in_via_cil);
-@@ -800,6 +874,12 @@ int module_to_cil_add_tests(CU_pSuite suite)
- 		return CU_get_error();
- 	}
- 
-+	if (NULL == CU_add_test(suite, "module_to_cil_linked_optional_else",
-+				test_module_to_cil_linked_optional_else)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
++	for (i = 0; i < sizeof(kinds) / sizeof(kinds[0]); i++) {
++		snprintf(rules, sizeof(rules),
++			 "(%s app_t dev_t (ioctl chr_file (" SWAPPED ")))",
++			 kinds[i]);
++		assert(check(rules, 0, "0x6420 0x6400") == INVALID_RANGE);
++		snprintf(rules, sizeof(rules),
++			 "(permissionx swapped (ioctl chr_file (" SWAPPED ")))"
++			 "(%s app_t dev_t swapped)",
++			 kinds[i]);
++		assert(check(rules, 0, "0x6420 0x6400") == INVALID_RANGE);
 +	}
++	assert(check("(permissionx unused (ioctl chr_file (" SWAPPED ")))", 0,
++		     "0x6420 0x6400") == INVALID_RANGE);
++	assert(check(ALLOWX("not (" SWAPPED ")"), 0, "0x6420 0x6400") ==
++	       INVALID_RANGE);
++	assert(check(ALLOWX("and (range 0x6400 0x6420) "
++			    "(not (range 0x6410 0x6405))"),
++		     0, "0x6410 0x6405") == INVALID_RANGE);
++	assert(check(ALLOWX("range 65535 0"), 0, "65535 0") == INVALID_RANGE);
++	assert(check("(allowx app_t self (nlmsg netlink_socket "
++		     "(range 0x20 0x10)))",
++		     0, "0x20 0x10") == INVALID_RANGE);
++	assert(check("(booleanif b (true " ALLOWX(SWAPPED) "))", 0,
++		     "0x6420 0x6400") == INVALID_RANGE);
++	assert(check("(macro m () " ALLOWX(SWAPPED) ") (call m)", 0,
++		     "0x6420 0x6400") == INVALID_RANGE);
 +
- 	if (NULL == CU_add_test(suite, "module_to_cil_module_names",
- 				test_module_to_cil_module_names)) {
- 		CU_cleanup_registry();
++	puts("cil permissionx range: 15 rejections and 7 controls passed");
++	return 0;
++}
 -- 
 2.56.1
 
