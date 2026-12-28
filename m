@@ -1,85 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798492155;
-	b=B8HctmxNRrUH3yqvz+famUkYFYWHDmazc5pNaI/Lgd3GYjL2HRMTYdsVH6rBSG97XWQ0
-	 ZFX0zEEoXtPHUhjoxqdHp0ibQiKPYBrPMGOlOpMQ9tKyoqjcTg8jIh1tHwcw1aD4w0Lpe
-	 LRUmFLw++Vvl3WkSgPHz3bnoFWsdIJLy3hhZ9Xxp9qGMPZTI4kisuNkvvt5jryhoPhaMC
-	 DJ9cVuq1IDhkW3tSq4XbWPy2fZ2mqwYvIHcK1CiMgDkEzkM1wrt/O3ZsqiDt8oIYGpB1b
-	 ShF3QsrPMVpRhpaYY+Ux+GRiesIuzOR6sGAZ4+Jt3rsYWLX36GL/a/YQF9CYfkumJQQ==
+	b=YVVmK4eHn+/nfhbLcsntKwMwy2Eep1LYKO53gU19cwgLbRg7E4Q1JiJl2zuCg9v5QqTs
+	 v2ULTK9Z3t0CIfeP7iOFfhMFgrb7NOtUbBvDwD/GvzlJEpmWQXvJRJln2Z3wRdaclGCxd
+	 sNshXV2mANTcHoXpryeiTNLUeyxc4J2iO5cfi4db2vGcbVS7x0hUPcrioSl/h29HvrITB
+	 GikH1/77Qn4Jq29B0tAeizkeIUwQLK9Mfv+CeHaKYH77uCl2JJ8FU6uKd9h0TlQyEKodp
+	 JExP1slrLgOv8HgnTEjgr1I7kVh7P69/tToaHUqR2fwYJo42sndKQ/9Zolzs/c5/FOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798492155;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=OFu0RwLeDH5OUUIEyt8ofAv+Z99U+QODXjwTRTL4QD4=;
-	b=OqhiPAQrMxg+A51M63/kLwTk1OlMR5jUfVaUuRekeL9dxUxGyFuxIh/L8IJyiKqR2EIU
-	 x5KIXnyUwblVMs9ZZtxSarmo2M6naHQUdF1GZG8rO+h5NEomEtlmnJflvFQqkO7EgeE6g
-	 5j5/itiHTOpLl91ZkDwrkdlgs11vWyJ6Tn+CoQ2bi5HPzwJvXcwkLXu29ZjJAwBbmILZW
-	 LDt3a6of9qJQd2M0qfDknCLia/R89xEw+y06ZA3SJhFMKyXZzCSobGOyIlkcHl0MAWBvu
-	 p1OXb6sgKZmyp9/ADAkEKw7WnmtAfgk26oWLBT7LUSkZARdOSuKt2rZNQeBM3khtQVQ==
+	bh=HAnfIS5L6SrJk9F4QRakHOdFVz+lRva+1oEqd21gzS4=;
+	b=cZ1HOWvFY/5M1zUzPvdOoC8es8GJDxDm+LcfoYGavGjWzeDmND2U4WpTcX/IxoaxQHd0
+	 EcV9PHGSBLsMOOCDWp+7Bl64VpNZ4rSSmpMHrUv73Way6EzqiH++N1nn6SbANqoff5dkx
+	 fFJRivKD14fEM1I+0Bky1JDxz5523P+H2vifXoccfVL1fEMj7sLcNeAwCi5iw8Zs67BoU
+	 CdV3VOlHIxiHuc87b7wRrTJoJDpJdTrIRL97eXsPGr7fmzFZpiMKhdqUBCw0puvqBn4gY
+	 QqVlAg3bmcTjy7qR6ugJ7ohS7DJTEY6J/mQe8/2qDt4yLpHVsMMNTgLZRfjv0yu+YDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IfPQ+Xtc;
-	arc=none smtp.remote-ip=209.85.222.171
-Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z7nnWZ3n;
+	arc=none smtp.remote-ip=209.85.222.177
+Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2AD9606A692
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2AD9606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EC1D606A68F
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EC1D606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IfPQ+Xtc
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-952c36154ceso565390985a.0
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z7nnWZ3n
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-9543c361cb3so691880085a.3
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798492154; x=1799096954; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OFu0RwLeDH5OUUIEyt8ofAv+Z99U+QODXjwTRTL4QD4=;
-        b=IfPQ+Xtc8JhTf4ZsYW8bb956/MhXtvAE+MzJYOlzU/E9JPM4jk4ftio3lZjx8pGNzV
-         190ef/DzotL30c9QyLhUFe6AQ7yKa3g//jWjzo08M/zu0qWu1Y8BRxOon+bYJohSSdfS
-         jwoQ2MsYrWkjzq00h++40WD55qTh5C1gzGhhtequ2ic6eHA0yXGYw1KF7MsMoOTlI2PI
-         aVUPBSbN9e+gCcxIAYr/bQODUavLBX8/hFx1kdJvSkn8Ao7hViS5PufTewN80d1IIZFl
-         mAjyVl3yDzVyiG0gDV6Yt10ylS1Jy1R8UHWmReVMlUd6yUqjGjFCCAwscHMhDYmuvSer
-         /BcA==
+        bh=HAnfIS5L6SrJk9F4QRakHOdFVz+lRva+1oEqd21gzS4=;
+        b=z7nnWZ3ne5PleNaC0waZ8/InKN2fgkC6JDWWCNu8XyaMkWPX3p5ROhxN4y9bZFOoCP
+         5cyEyZPxgdtGQkrwunFCO12BO/Wt/mEJjyfNQcuA6axqV7vetAefdPcSurZKEj6Ig4g1
+         As4RiDT4TWYK7Qo81VkRwXJkJP3lsh5ZT55LvrqvTPpaX3eI4wZbeh9gHJGFYfcjmOY/
+         tnaN2ehI0oAIIvVFXmfebMzc8OMLC5BWRCEQKU6IOmARPbPhQfhW+1yoK6iXA7hJvx7d
+         Sf31wxeDZZdGqM45OyCBnm6xUx3mbQmm/Xjhs8FMw3OTzoJwzWts65t3tNDRPHmeZJ2J
+         16Vg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798492154; x=1799096954;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OFu0RwLeDH5OUUIEyt8ofAv+Z99U+QODXjwTRTL4QD4=;
-        b=nSIN4DUGs1NbCQuyRUmNmbIVmchmIgaLhHIqBqhgFS5KYtuhEfIlOMukYyggKiYany
-         Tu1s4gBvuxAPeTUlt4WsXi35/tZElaJeR+8C/rplJXEB00qPlmef6EY7opf2m3+plaWa
-         30ynPjYSJPUpfj95Tj0UItxnEeWZ4J3bIup0rCtNyZo7W++pAJNVpWghBT0PqnJSK5Ir
-         hKlj/PoTCzBswQYWCS5CXlDkOJrOlJ0hMWIpeJpYCxn1tp+RTLBzbpQE7IQpjMjOxvtb
-         vSRWHXogc0uqDslKwNARR3xrFdUf5O8hPbp5kE2lV6K81bI+F5pBqhg3XyvbQuojb+3U
-         8QMw==
-X-Gm-Message-State: AB4q+uFuUzgvzmAsNyhcAhOXrPap0iIJbkoDtqjTOXvGslKwD7hRT91w
-	48bC6y/rs1k1eMjQrPTK+y9/tEEZv4q40vgLi7ORJhAxjbw57bSmBij84/3TvAAX
-X-Gm-Gg: AZFdTZeoigj6AnX8gAAtZBg5YBuY+1fcng3+Gn8Mz4c+EZpM6pz/WmvCBLBBb2sZc/c
-	L2g8KJKgBN3r9w+CnJ9nSUFvolYIce/8/ocLQIu9IpfiqCCiVj4KGYmxpOfrjvbhWFxz+sH5epS
-	VJo/lMlm3T9xRT53vFGe7vE+PQz4NbzQAAGA7Rf1boPoi/rVSxlmKrvYuV+wsrULm+WIKWF1WOj
-	0hBwSN3k8IBnsay0aB1J9IkP/AH31gcp6yjCJ/WmRtx5Zvzwt0gS1gqa4IEQ19W0igRIqjHrPsy
-	XeGQL+LpiBmJIVBv9NcqeOkSW48Ou9oW5oxcdLUpXBrJt1AlnqCIyljWV3IgE5isuUWzDc9+1CM
-	eokrn0tTGBKMEiCeUhTStPDGAvaQnHFkdwY3VZ9B4GO0s+czv2O+8h5Q0Jyxn+b4Z9cWVxy2+EG
-	Zpz18s6qs04siGdvYOcAJ+b9ndt0TTFi6zOB3QY0j8UsKOC20OphJqiUFWFlpJXq2A/irasOigb
-	6hEzo4pxNh7t5AFc+TR3a+n0Hk3V4nSfW/Uoc2wVpkjHhv1QHTNSehwbsRa7JwdseJOI3WbcVJv
-	rt6YJ00F3ryKuaq9yiXt88TTv/iiBFbahT7upJPPoyM/89DC7463nC0j6L3UyCsiugldr80zmso
-	z3fa3sgwUjHyXRrUlS9gNtZC9s1ux6Dj0V/wVMQoq+6OdlxyJHhjK6q2tU4q9VoVwzBCS0wNiLa
-	4wK4FW20PlNWgjA7uAxMZlb4qUO+QKTVgO+mU14t4taZ41mlROk8Y8XnRv4KctWoNIIc3vPreY5
-	Ucgn0UnIbjWfFCscN0=
-X-Received: by 2002:a05:620a:448f:b0:93e:746e:235c with SMTP id af79cd13be357-9562b3666dcmr3621704285a.15.1798492153715;
-        Mon, 28 Dec 2026 13:09:13 -0800 (PST)
+        bh=HAnfIS5L6SrJk9F4QRakHOdFVz+lRva+1oEqd21gzS4=;
+        b=SGN/5Rl124896Ptq/QW9GvTUEfyeNvUHUhDy0/3J5YtnTqH6LCPSEkuyJGktXvgt9L
+         9GfUlBy6lszdB3gGlnP9O2lDMj8FaS89mQeZgS3IeiOD8zM43TZqERv0FMwqcPIXDKAL
+         T98fY0Hu2P63Ui2AqAQnU4gmh+8QjCWzSPtiJUxkpjsiqVx5Lx+dFh8hul+ddRlCKwQ5
+         9ooVHduCND9T62S0xE4wR0XQutNs8PqdjZxtFJ5Y/uIE8YIeK/9Ojv8ufgRgvgDZ98bg
+         tT7hM7xUshJz9w5e6mlCY4xElilupy5dRsH7hadt1fd8zZjE2figkR7dbvHLjCbZ7Xrh
+         9aPw==
+X-Gm-Message-State: AB4q+uHGrps1XrF2v5K/T3ZrzfORMUdtzTGXMNw6X7sUzbPcVgH92wjL
+	94sNZRorsGi7L+Rj7HNWcb/9LPGXGJvbNDx12v0G21HEr8zqdqtbk+m+K8MiLetN
+X-Gm-Gg: AZFdTZcZ7SYoOhiBCAZVf+4RpSGkgv7roNsfukPrCve7d8Tz7h0/V1KENjtUyQF8C6E
+	nYgCe5uU5XfDylZagBiv8zw66uSZKuS4PC4hfKE17GIbdIs0RQ0aSWiGk33E95M1nIayKlczdZJ
+	Wy4Jc3zmB/k6RAoX/tnhIyBV3cjRh9bU7HWz6swIfH3PGTMbHG3gIa1azdWk5dpxY2zcC/YwB2d
+	aA5kXe9LIq31LYIOkT323TW7X5FVMLAY5P4GBGNkh+sle1bMD/G3jrtmKAzld38pWmzh7Ak44Wh
+	n3T2Qm7ZzqIp8zbxtme242AcnFO4hXmnWAORZsdOqnxlqWAhMO2r7z/DXnQFfmGKE/92n8miyqA
+	NO+bKkiYBfOxEClldzd3qsEuknrViJVfLPyXqHE6LsemOFFIfZceXl2hBtu1ysh87XjRAsc+bp+
+	tZMuWccARpD3F/DMsd3Jr6RhDNt2fyC+WZPjRBS7WjBsa1a2zRh+CGdIGvhBx+1NaCJjJNQQqa8
+	3P1G8tWWsZvB0xQQ4KzumHbMMdg0vXo/TVUDbntQnhLCs88FDY/OMjmVrX3ETjYiYUwXlOh6Xb/
+	ZF+jYtRx0CD4Ut/ZWTIaUmMb6FTpJ7j7oVwXOjIXDejwKFpNJ8NiwGalnyFcpIS61tnwUq/yNOX
+	Q6cNm4ofF+Gk/25q9/G4KxAQcdX9tEfe9Nu34CYJP8N4+o09JzQl57Q4bk894w4H7WUc6VwndWu
+	2kqkJ6zpRFDn2C/acOHiglv/eMimw/pOhGEvAsPsq6w1RP5jAQ4BeVxf5yk3iGPgnizZ2K
+X-Received: by 2002:a05:620a:2981:b0:93e:c12c:9b6d with SMTP id af79cd13be357-9562cf9191cmr3868389685a.72.1798492154282;
+        Mon, 28 Dec 2026 13:09:14 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:09:13 -0800 (PST)
+        Mon, 28 Dec 2026 13:09:14 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -88,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 208/423] libsepol: count only the allow rules of a parent type under a conditional
-Date: Mon, 28 Dec 2026 16:02:39 -0500
-Message-ID: <20261228210648.3758819-208-stephen.smalley.work@gmail.com>
+Subject: [PATCH 209/423] libsepol: keep neverallowxperm rules for different drivers apart when expanded
+Date: Mon, 28 Dec 2026 16:02:40 -0500
+Message-ID: <20261228210648.3758819-209-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -105,328 +104,365 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A policy in which a bounded type is allowed, under a boolean, what
-its parent is not allowed is accepted when the parent has another
-rule for the same access under that boolean, as
+A program that has the neverallow rules of a module expanded gets
+one entry where two neverallowxperm rules have the same source,
+target and class:
 
-    if (b) {
-        dontaudit parent_t file_t:file write;
-        allow child_t file_t:file { open read };
-    }
+    neverallowxperm subject_t object_t:file ioctl { 0x1211 };
+    neverallowxperm subject_t object_t:file ioctl { 0x5622 };
 
-The check collects what the parent is allowed under the conditional,
-and took every rule there, dontaudit, auditallow and type rules too,
-for an allow rule.  The loops beside it look at the kind of the rule.
+come back as the single entry { 0x5611 0x5622 }.  The driver of the
+second rule replaces that of the first, and the functions of both
+are put together.
 
-Take only the allow rules.  Such a policy is now refused when it is
-built.
+Entries of extended permissions are told apart by their driver when
+they are looked up and inserted, but that was done for the allowxperm,
+auditallowxperm and dontauditxperm entries only.  Do it for the
+neverallowxperm entries as well.
 
-Fixes: 798faf12274d ("libsepol: Refactored bounds (hierarchy) checking code")
-Reference: ANT-2026-40BJOU08
+The check of the neverallow rules when a policy is built does not
+use this table.
+
+Fixes: 0ca5562e9782 ("libsepol: Fully expand neverallowxperm rules")
+Reference: ANT-2026-M0JWL0BP
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsepol/src/hierarchy.c                      |   2 +
- libsepol/tests/libsepol-tests.c               |   2 +
- .../policies/test-bounds/policy_cond.conf     | 122 ++++++++++++++++++
- libsepol/tests/test-bounds-cond.c             | 109 ++++++++++++++++
- libsepol/tests/test-bounds-cond.h             |  10 ++
- 5 files changed, 245 insertions(+)
- create mode 100644 libsepol/tests/policies/test-bounds/policy_cond.conf
- create mode 100644 libsepol/tests/test-bounds-cond.c
- create mode 100644 libsepol/tests/test-bounds-cond.h
+ libsepol/src/avtab.c                          |   3 +-
+ libsepol/src/expand.c                         |   5 +-
+ .../test-expander/neverallowxperm.conf        |  34 ++++
+ .../tests/test-expander-neverallowxperm.c     | 184 ++++++++++++++++++
+ .../tests/test-expander-neverallowxperm.h     |  22 +++
+ libsepol/tests/test-expander.c                |   6 +
+ 6 files changed, 251 insertions(+), 3 deletions(-)
+ create mode 100644 libsepol/tests/policies/test-expander/neverallowxperm.conf
+ create mode 100644 libsepol/tests/test-expander-neverallowxperm.c
+ create mode 100644 libsepol/tests/test-expander-neverallowxperm.h
 
-diff --git a/libsepol/src/hierarchy.c b/libsepol/src/hierarchy.c
-index e130ba07196c..aea44d410193 100644
---- a/libsepol/src/hierarchy.c
-+++ b/libsepol/src/hierarchy.c
-@@ -138,6 +138,8 @@ static int bounds_expand_cond_rules(sepol_handle_t *handle, policydb_t *p,
+diff --git a/libsepol/src/avtab.c b/libsepol/src/avtab.c
+index 34fb5ce5a518..9709d5b28069 100644
+--- a/libsepol/src/avtab.c
++++ b/libsepol/src/avtab.c
+@@ -151,7 +151,8 @@ int avtab_insert(avtab_t *h, avtab_key_t *key, avtab_datum_t *datum)
+ 		    key->target_class == cur->key.target_class &&
+ 		    (specified & cur->key.specified)) {
+ 			/* Extended permissions are not necessarily unique */
+-			if (specified & AVTAB_XPERMS)
++			if (specified &
++			    (AVTAB_XPERMS | AVTAB_XPERMS_NEVERALLOW))
+ 				break;
+ 			return SEPOL_EEXIST;
+ 		}
+diff --git a/libsepol/src/expand.c b/libsepol/src/expand.c
+index f591d7178d18..803f01dc0f61 100644
+--- a/libsepol/src/expand.c
++++ b/libsepol/src/expand.c
+@@ -1919,7 +1919,7 @@ static avtab_ptr_t find_avtab_node(sepol_handle_t *handle, avtab_t *avtab,
+ 	int match = 0;
  
- 	for (; cur; cur = cur->next) {
- 		avtab_ptr_t n = cur->node;
-+		if (!(n->key.specified & AVTAB_ALLOWED))
-+			continue;
- 		rc = bounds_expand_rule(handle, p, avtab, global, other, parent,
- 					n->key.source_type, n->key.target_type,
- 					n->key.target_class, n->datum.data);
-diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
-index cebabd123e34..b662be9fefb1 100644
---- a/libsepol/tests/libsepol-tests.c
-+++ b/libsepol/tests/libsepol-tests.c
-@@ -73,6 +73,7 @@
- #include "test-module-to-cil-xen.h"
- #include "test-cil-validatetrans.h"
- #include "test-cil-filecon-any.h"
-+#include "test-bounds-cond.h"
- #include "test-cil-write-ast-classorder.h"
- #include "test-cil-write-ast-blockinherit.h"
- #include "test-cil-write-ast-defaultrange.h"
-@@ -176,6 +177,7 @@ static bool do_tests(int interactive, int verbose)
- 	DECLARE_SUITE(module_to_cil_xen);
- 	DECLARE_SUITE(cil_validatetrans);
- 	DECLARE_SUITE(cil_filecon_any);
-+	DECLARE_SUITE(bounds_cond);
- 	DECLARE_SUITE(cil_write_ast_classorder);
- 	DECLARE_SUITE(cil_write_ast_blockinherit);
- 	DECLARE_SUITE(cil_write_ast_defaultrange);
-diff --git a/libsepol/tests/policies/test-bounds/policy_cond.conf b/libsepol/tests/policies/test-bounds/policy_cond.conf
+ 	/* AVTAB_XPERMS entries are not necessarily unique */
+-	if (key->specified & AVTAB_XPERMS) {
++	if (key->specified & (AVTAB_XPERMS | AVTAB_XPERMS_NEVERALLOW)) {
+ 		if (xperms == NULL) {
+ 			ERR(handle, "searching xperms NULL");
+ 			node = NULL;
+@@ -3707,7 +3707,7 @@ static int expand_avtab_insert(avtab_t *a, avtab_key_t *k, avtab_datum_t *d)
+ 	unsigned int i;
+ 	unsigned int match = 0;
+ 
+-	if (k->specified & AVTAB_XPERMS) {
++	if (k->specified & (AVTAB_XPERMS | AVTAB_XPERMS_NEVERALLOW)) {
+ 		/*
+ 		 * AVTAB_XPERMS entries are not necessarily unique.
+ 		 * find node with matching xperms
+@@ -3751,6 +3751,7 @@ static int expand_avtab_insert(avtab_t *a, avtab_key_t *k, avtab_datum_t *d)
+ 	case AVTAB_XPERMS_ALLOWED:
+ 	case AVTAB_XPERMS_AUDITALLOW:
+ 	case AVTAB_XPERMS_DONTAUDIT:
++	case AVTAB_XPERMS_NEVERALLOW:
+ 		for (i = 0; i < ARRAY_SIZE(xperms->perms); i++)
+ 			xperms->perms[i] |= d->xperms->perms[i];
+ 		break;
+diff --git a/libsepol/tests/policies/test-expander/neverallowxperm.conf b/libsepol/tests/policies/test-expander/neverallowxperm.conf
 new file mode 100644
-index 000000000000..3e714df20a43
+index 000000000000..a59484f47c2f
 --- /dev/null
-+++ b/libsepol/tests/policies/test-bounds/policy_cond.conf
-@@ -0,0 +1,122 @@
-+class process
++++ b/libsepol/tests/policies/test-expander/neverallowxperm.conf
+@@ -0,0 +1,34 @@
 +class file
-+
++class netlink_route_socket
 +sid kernel
-+
-+class process { transition }
-+class file { getattr ioctl open read write }
++class file { read ioctl }
++class netlink_route_socket { ioctl nlmsg }
 +
 +ifdef(`enable_mls',`
 +sensitivity s0;
 +dominance { s0 }
-+category c0; category c1;
-+
-+level s0:c0.c1;
-+
-+mlsconstrain file { write } ( h1 dom h2 );
++category c0;
++level s0:c0;
++mlsconstrain file read ( h1 dom h2 );
 +')
 +
-+bool boolean1 false;
++attribute subject_attr;
++type subject_t, subject_attr;
++type object_t;
++type other_t;
++allow subject_t object_t:file read;
 +
++neverallowxperm subject_t object_t:file ioctl 0x1211;
++neverallowxperm subject_t object_t:file ioctl 0x5622;
++neverallowxperm subject_t object_t:file ioctl 0x1233;
++neverallowxperm subject_attr object_t:file ioctl 0x1244;
 +
-+########################################
-+#
-+# Test start
-+#
-+########################################
++neverallowxperm subject_t other_t:file ioctl ~0x1211;
 +
++neverallowxperm subject_t object_t:netlink_route_socket ioctl 0x1211;
++neverallowxperm subject_t object_t:netlink_route_socket nlmsg 0x1222;
 +
-+## Test 1 (parent has only a conditional dontaudit - fail)
-+
-+type test1_parent_t;
-+type test1_child_t;
-+type test1_obj_t;
-+typebounds test1_parent_t test1_child_t;
-+if boolean1 {
-+	dontaudit test1_parent_t test1_obj_t : file write;
-+	allow test1_child_t test1_obj_t : file { open read };
-+}
-+
-+
-+## Test 2 (parent has only a conditional auditallow - fail)
-+
-+type test2_parent_t;
-+type test2_child_t;
-+type test2_obj_t;
-+typebounds test2_parent_t test2_child_t;
-+if boolean1 {
-+	auditallow test2_parent_t test2_obj_t : file read;
-+	allow test2_child_t test2_obj_t : file read;
-+}
-+
-+
-+## Test 3 (parent has only a conditional type_transition - fail)
-+## The datum of the type rule is the value of test3_new_t, not permissions.
-+
-+type test3_parent_t;
-+type test3_child_t;
-+type test3_obj_t;
-+type test3_new_t;
-+typebounds test3_parent_t test3_child_t;
-+if boolean1 {
-+	type_transition test3_parent_t test3_obj_t : file test3_new_t;
-+	allow test3_child_t test3_obj_t : file { getattr ioctl open read write };
-+}
-+
-+
-+## Test 4 (parent dontaudit in both branches, unconditional child - fail)
-+
-+type test4_parent_t;
-+type test4_child_t;
-+type test4_obj_t;
-+typebounds test4_parent_t test4_child_t;
-+allow test4_child_t test4_obj_t : file { open read };
-+if boolean1 {
-+	dontaudit test4_parent_t test4_obj_t : file write;
-+} else {
-+	dontaudit test4_parent_t test4_obj_t : file write;
-+}
-+
-+
-+## Test 5 (parent conditional allow next to a dontaudit - no failure)
-+
-+type test5_parent_t;
-+type test5_child_t;
-+type test5_obj_t;
-+typebounds test5_parent_t test5_child_t;
-+if boolean1 {
-+	allow test5_parent_t test5_obj_t : file { open read };
-+	dontaudit test5_parent_t test5_obj_t : file write;
-+	allow test5_child_t test5_obj_t : file { open read };
-+}
-+
-+
-+## Test 6 (parent allow in both branches, unconditional child - no failure)
-+
-+type test6_parent_t;
-+type test6_child_t;
-+type test6_obj_t;
-+typebounds test6_parent_t test6_child_t;
-+allow test6_child_t test6_obj_t : file read;
-+if boolean1 {
-+	allow test6_parent_t test6_obj_t : file { open read };
-+	dontaudit test6_parent_t test6_obj_t : file write;
-+} else {
-+	allow test6_parent_t test6_obj_t : file { read write };
-+	dontaudit test6_parent_t test6_obj_t : file open;
-+}
-+
-+
-+########################################
-+#
-+# Test End
-+#
-+########################################
-+
-+
-+type sys_isid;
-+allow sys_isid self : process transition;
 +role sys_role;
-+role sys_role types sys_isid;
-+gen_user(sys_user,, sys_role, s0, s0 - s0:c0.c1)
-+sid kernel gen_context(sys_user:sys_role:sys_isid, s0)
-diff --git a/libsepol/tests/test-bounds-cond.c b/libsepol/tests/test-bounds-cond.c
++role sys_role types { subject_t object_t other_t };
++gen_user(sys_user,, sys_role, s0, s0 - s0:c0)
++sid kernel gen_context(sys_user:sys_role:subject_t, s0)
+diff --git a/libsepol/tests/test-expander-neverallowxperm.c b/libsepol/tests/test-expander-neverallowxperm.c
 new file mode 100644
-index 000000000000..1ec4340e612f
+index 000000000000..d43ba8098909
 --- /dev/null
-+++ b/libsepol/tests/test-bounds-cond.c
-@@ -0,0 +1,109 @@
-+#include "test-bounds-cond.h"
++++ b/libsepol/tests/test-expander-neverallowxperm.c
+@@ -0,0 +1,184 @@
++/*
++ *  This library is free software; you can redistribute it and/or
++ *  modify it under the terms of the GNU Lesser General Public
++ *  License as published by the Free Software Foundation; either
++ *  version 2.1 of the License, or (at your option) any later version.
++ *
++ *  This library is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++ *  Lesser General Public License for more details.
++ *
++ *  You should have received a copy of the GNU Lesser General Public
++ *  License along with this library; if not, write to the Free Software
++ *  Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
++ */
 +
++#include "test-expander-neverallowxperm.h"
 +#include "helpers.h"
 +
++#include <sepol/policydb/policydb.h>
++#include <sepol/policydb/avtab.h>
 +#include <sepol/policydb/expand.h>
-+#include <sepol/policydb/hierarchy.h>
 +#include <sepol/policydb/link.h>
-+#include <sepol/policydb/util.h>
++#include <CUnit/Basic.h>
 +
 +#include <stdlib.h>
 +
 +extern int mls;
 +
-+int bounds_cond_test_init(void)
++static uint32_t nax_value(const policydb_t *p, int symtab, const char *name)
 +{
-+	return 0;
++	const symtab_datum_t *datum =
++		hashtab_search(p->symtab[symtab].table, name);
++
++	CU_ASSERT_PTR_NOT_NULL_FATAL(datum);
++	return datum->value;
 +}
 +
-+int bounds_cond_test_cleanup(void)
++static void nax_key(const policydb_t *p, const char *target, const char *tclass,
++		    avtab_key_t *key)
 +{
-+	return 0;
++	key->source_type = nax_value(p, SYM_TYPES, "subject_t");
++	key->target_type = nax_value(p, SYM_TYPES, target);
++	key->target_class = nax_value(p, SYM_CLASSES, tclass);
++	key->specified = AVTAB_XPERMS_NEVERALLOW;
 +}
 +
-+/*
-+ * Check the rules of the bounded type child against those of its parent.
-+ * expected is the list of permissions on target that exceed the bounds, in
-+ * the format of sepol_av_to_string(), or NULL if the child stays within them.
-+ */
-+static void check_type_bounds(policydb_t *p, const char *child,
-+			      const char *target, const char *expected)
++static unsigned int nax_count_entries(avtab_t *avtab, avtab_key_t *key)
 +{
-+	type_datum_t *c = hashtab_search(p->p_types.table, child);
-+	type_datum_t *t = hashtab_search(p->p_types.table, target);
-+	avtab_ptr_t bad = NULL;
-+	int numbad = 0;
-+	char *perms;
++	avtab_ptr_t node;
++	unsigned int count = 0;
 +
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(c);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(t);
-+	CU_ASSERT_FATAL(c->bounds != 0);
++	for (node = avtab_search_node(avtab, key); node;
++	     node = avtab_search_node_next(node, key->specified))
++		count++;
 +
-+	CU_ASSERT_FATAL(bounds_check_type(NULL, p, c->s.value, c->bounds, &bad,
-+					  &numbad) == 0);
++	return count;
++}
 +
-+	if (!expected) {
-+		CU_ASSERT_EQUAL(numbad, 0);
-+		CU_ASSERT_PTR_NULL(bad);
-+	} else {
-+		CU_ASSERT_EQUAL(numbad, 1);
-+		CU_ASSERT_PTR_NOT_NULL_FATAL(bad);
-+		CU_ASSERT_PTR_NULL(bad->next);
-+		CU_ASSERT_EQUAL(bad->key.source_type, c->s.value);
-+		CU_ASSERT_EQUAL(bad->key.target_type, t->s.value);
-+		perms = sepol_av_to_string(p, bad->key.target_class,
-+					   bad->datum.data);
-+		CU_ASSERT_PTR_NOT_NULL_FATAL(perms);
-+		CU_ASSERT_STRING_EQUAL(perms, expected);
-+		free(perms);
++/* Bitmap of the key's entry for this kind and driver; it has to be there. */
++static const uint32_t *nax_perms(avtab_t *avtab, avtab_key_t *key,
++				 uint8_t specified, uint8_t driver)
++{
++	avtab_ptr_t node;
++
++	for (node = avtab_search_node(avtab, key); node;
++	     node = avtab_search_node_next(node, key->specified)) {
++		if (node->datum.xperms->specified == specified &&
++		    node->datum.xperms->driver == driver)
++			break;
 +	}
 +
-+	bounds_destroy_bad(bad);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(node);
++	return node->datum.xperms->perms;
++}
++
++static unsigned int nax_count_bits(const uint32_t *perms)
++{
++	unsigned int i, count = 0;
++
++	for (i = 0; i < EXTENDED_PERMS_LEN * 32; i++)
++		count += xperm_test(i, perms);
++
++	return count;
++}
++
++static void nax_check(const policydb_t *p, avtab_t *avtab, int attr_expanded)
++{
++	avtab_key_t key;
++	const uint32_t *perms;
++
++	/* two drivers give two entries, rules of one driver share theirs */
++	nax_key(p, "object_t", "file", &key);
++	CU_ASSERT_EQUAL(nax_count_entries(avtab, &key), 2);
++	perms = nax_perms(avtab, &key, AVTAB_XPERMS_IOCTLFUNCTION, 0x12);
++	CU_ASSERT_EQUAL(nax_count_bits(perms), attr_expanded ? 3 : 2);
++	CU_ASSERT_TRUE(xperm_test(0x11, perms));
++	CU_ASSERT_TRUE(xperm_test(0x33, perms));
++	if (attr_expanded)
++		CU_ASSERT_TRUE(xperm_test(0x44, perms));
++	perms = nax_perms(avtab, &key, AVTAB_XPERMS_IOCTLFUNCTION, 0x56);
++	CU_ASSERT_EQUAL(nax_count_bits(perms), 1);
++	CU_ASSERT_TRUE(xperm_test(0x22, perms));
++
++	/* a complement: whole drivers beside the functions of one driver */
++	nax_key(p, "other_t", "file", &key);
++	CU_ASSERT_EQUAL(nax_count_entries(avtab, &key), 2);
++	perms = nax_perms(avtab, &key, AVTAB_XPERMS_IOCTLDRIVER, 0);
++	CU_ASSERT_EQUAL(nax_count_bits(perms), 255);
++	CU_ASSERT_FALSE(xperm_test(0x12, perms));
++	perms = nax_perms(avtab, &key, AVTAB_XPERMS_IOCTLFUNCTION, 0x12);
++	CU_ASSERT_EQUAL(nax_count_bits(perms), 255);
++	CU_ASSERT_FALSE(xperm_test(0x11, perms));
++
++	/* same driver byte, but ioctl and nlmsg do not share an entry */
++	nax_key(p, "object_t", "netlink_route_socket", &key);
++	CU_ASSERT_EQUAL(nax_count_entries(avtab, &key), 2);
++	perms = nax_perms(avtab, &key, AVTAB_XPERMS_IOCTLFUNCTION, 0x12);
++	CU_ASSERT_EQUAL(nax_count_bits(perms), 1);
++	CU_ASSERT_TRUE(xperm_test(0x11, perms));
++	perms = nax_perms(avtab, &key, AVTAB_XPERMS_NLMSG, 0x12);
++	CU_ASSERT_EQUAL(nax_count_bits(perms), 1);
++	CU_ASSERT_TRUE(xperm_test(0x22, perms));
++}
++
++static int nax_copy(avtab_key_t *key, avtab_datum_t *datum, void *args)
++{
++	return avtab_insert(args, key, datum);
 +}
 +
 +/*
-+ * Only the allow rules of the parent bound its child: conditional dontaudit,
-+ * auditallow and type rules of the parent must not be counted as permissions
-+ * granted to it.
++ * An expanded neverallowxperm rule gets an entry of its own for each
++ * kind of extended permission and each driver, just as allowxperm,
++ * auditallowxperm and dontauditxperm rules do.
 + */
-+static void test_bounds_cond(void)
++void test_expander_neverallowxperm(void)
 +{
-+	policydb_t basemod, base_expanded;
++	policydb_t base, out;
++	avtab_t expanded, copy;
++	uint32_t *typemap, i;
 +
-+	if (policydb_init(&base_expanded))
-+		CU_FAIL_FATAL("Failed to initialize policy");
-+
-+	if (test_load_policy(&basemod, POLICY_BASE, mls, "test-bounds",
-+			     "policy_cond.conf"))
++	if (test_load_policy(&base, POLICY_BASE, mls, "test-expander",
++			     "neverallowxperm.conf"))
 +		CU_FAIL_FATAL("Failed to load policy");
 +
-+	if (link_modules(NULL, &basemod, NULL, 0, 0))
++	if (link_modules(NULL, &base, NULL, 0, 0))
 +		CU_FAIL_FATAL("Failed to link base module");
 +
-+	if (expand_module(NULL, &basemod, &base_expanded, 0, 0))
++	if (policydb_init(&out))
++		CU_FAIL_FATAL("Failed to initialize policy");
++
++	if (expand_module(NULL, &base, &out, 0, 0))
 +		CU_FAIL_FATAL("Failed to expand policy");
 +
-+	check_type_bounds(&base_expanded, "test1_child_t", "test1_obj_t",
-+			  " open read");
-+	check_type_bounds(&base_expanded, "test2_child_t", "test2_obj_t",
-+			  " read");
-+	check_type_bounds(&base_expanded, "test3_child_t", "test3_obj_t",
-+			  " getattr ioctl open read write");
-+	check_type_bounds(&base_expanded, "test4_child_t", "test4_obj_t",
-+			  " open read");
-+	check_type_bounds(&base_expanded, "test5_child_t", "test5_obj_t", NULL);
-+	check_type_bounds(&base_expanded, "test6_child_t", "test6_obj_t", NULL);
++	typemap = calloc(base.p_types.nprim, sizeof(*typemap));
++	CU_ASSERT_PTR_NOT_NULL_FATAL(typemap);
++	for (i = 0; i < base.p_types.nprim; i++)
++		typemap[i] =
++			nax_value(&out, SYM_TYPES, base.p_type_val_to_name[i]);
 +
-+	policydb_destroy(&basemod);
-+	policydb_destroy(&base_expanded);
++	avtab_destroy(&out.te_avtab);
++	avtab_destroy(&out.te_cond_avtab);
++	if (expand_module_avrules(NULL, &base, &out, typemap, NULL, NULL, NULL,
++				  0, 1))
++		CU_FAIL_FATAL("Failed to expand rules");
++	nax_check(&out, &out.te_avtab, 0);
++
++	avtab_init(&expanded);
++	if (expand_avtab(&out, &out.te_avtab, &expanded))
++		CU_FAIL_FATAL("Failed to expand attributes");
++	nax_check(&out, &expanded, 1);
++
++	avtab_init(&copy);
++	if (avtab_alloc(&copy, out.te_avtab.nel) ||
++	    avtab_map(&out.te_avtab, nax_copy, &copy))
++		CU_FAIL_FATAL("Failed to copy rules");
++	nax_check(&out, &copy, 0);
++
++	avtab_destroy(&copy);
++	avtab_destroy(&expanded);
++	free(typemap);
++	policydb_destroy(&out);
++	policydb_destroy(&base);
 +}
+diff --git a/libsepol/tests/test-expander-neverallowxperm.h b/libsepol/tests/test-expander-neverallowxperm.h
+new file mode 100644
+index 000000000000..84dbf2d23b7b
+--- /dev/null
++++ b/libsepol/tests/test-expander-neverallowxperm.h
+@@ -0,0 +1,22 @@
++/*
++ *  This library is free software; you can redistribute it and/or
++ *  modify it under the terms of the GNU Lesser General Public
++ *  License as published by the Free Software Foundation; either
++ *  version 2.1 of the License, or (at your option) any later version.
++ *
++ *  This library is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++ *  Lesser General Public License for more details.
++ *
++ *  You should have received a copy of the GNU Lesser General Public
++ *  License along with this library; if not, write to the Free Software
++ *  Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
++ */
 +
-+int bounds_cond_add_tests(CU_pSuite suite)
-+{
-+	if (NULL == CU_add_test(suite, "bounds_cond", test_bounds_cond)) {
++#ifndef __TEST_EXPANDER_NEVERALLOWXPERM_H__
++#define __TEST_EXPANDER_NEVERALLOWXPERM_H__
++
++void test_expander_neverallowxperm(void);
++
++#endif
+diff --git a/libsepol/tests/test-expander.c b/libsepol/tests/test-expander.c
+index e8500e4592ed..80cf3e487bec 100644
+--- a/libsepol/tests/test-expander.c
++++ b/libsepol/tests/test-expander.c
+@@ -40,6 +40,7 @@
+ #include "test-expander-alias.h"
+ #include "test-expander-tunables.h"
+ #include "test-expander-nested-attr.h"
++#include "test-expander-neverallowxperm.h"
+ 
+ #include <sepol/policydb/policydb.h>
+ #include <sepol/policydb/expand.h>
+@@ -378,5 +379,10 @@ int expander_add_tests(CU_pSuite suite)
+ 		CU_cleanup_registry();
+ 		return CU_get_error();
+ 	}
++	if (NULL == CU_add_test(suite, "expander_neverallowxperm",
++				test_expander_neverallowxperm)) {
 +		CU_cleanup_registry();
 +		return CU_get_error();
 +	}
-+
-+	return 0;
-+}
-diff --git a/libsepol/tests/test-bounds-cond.h b/libsepol/tests/test-bounds-cond.h
-new file mode 100644
-index 000000000000..c471a3fa7d8d
---- /dev/null
-+++ b/libsepol/tests/test-bounds-cond.h
-@@ -0,0 +1,10 @@
-+#ifndef TEST_BOUNDS_COND_H__
-+#define TEST_BOUNDS_COND_H__
-+
-+#include <CUnit/Basic.h>
-+
-+int bounds_cond_test_init(void);
-+int bounds_cond_test_cleanup(void);
-+int bounds_cond_add_tests(CU_pSuite suite);
-+
-+#endif /* TEST_BOUNDS_COND_H__ */
+ 	return 0;
+ }
 -- 
 2.56.1
 
