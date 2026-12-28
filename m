@@ -1,80 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798492192;
-	b=Mw55S1gP1Z/4pfOe9+EQl3ujPfHFyafcOG4/biyKbdFJeLQPnrhKLmFcBL3O4ZEwhUN8
-	 OGVl+mYsC74CaGkLUOEwB15e8gZB/0ZclyXxc6zUFGJclrD3OK2X+F4E9IEKxMNhczntp
-	 5B+3EYiNSSioxkaUuV2K1COAEQGo0SK3L7c0YmFNXD4m9T9qUgVAYXcGwpZF5D+XHHQ+u
-	 G2Nqh37x9IoaejFD6/CXqRm8AxKNLXSwFbbcO184Q2N2q1F5HSAeHABpdgPI55htBEhNO
-	 AIZ07HMvYcyQtYCVcyirA9kNn9zOSGxs8cYH+cuLX10u+3dPGNdwfNyoAEHtMLfW4lg==
+	b=oQoC3GyMNElPCQoa25aNzJUsFpgLuXQamIWpzHiVYcuSobKtY3HL1pbsuPmJHIed/qjS
+	 rl01ApsiRfLpr7FQShTAu6ldKMmeigZRCs1qzL/MLtGtXQ/4670zwrDpYz0LRQUoXdslJ
+	 CGT48TduPpMpYL2MRbeDlgih6qFcfgvKbjZfz91j4vbhKwjBRLdZXEuCCBJXDlx0UIkHT
+	 F3hxHO4ASAg5jb2DaX1bvoIFspVfSYpjwyJlwxQyq0P4v+FsZUslvVMEwTT9mKvxqe95v
+	 FxsTg9YsfBdddvOaLN864pWjbRWaF6b4QwKhEiyfV4kY4Mv781YroRJz3225mtr4I8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798492192;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=SLf0HfKYQAamVx4CD6FFb9FAf9yHf9wWx6/mTPeVvo0=;
-	b=xtWkCjsYGl8wnBYG2bNePo7Qn/SKWyuBKfddaF58MjpfBOlqGzdSXouRNovIvqihnWvu
-	 03WJgiDLk3rTOoZ5HyQTXXdImDFe7/94pMMWMJThZCc3Jl2tr+M54htoFjI/ic1ZwdYY1
-	 /Krujv475g5bjlOuVrFP7F2XPzwM4mM2/p6PPVQOzTfFW9gG+cMIh+TKkk6oGMEeenEYn
-	 5J9K4mSPM3lBfFS0150h9VIx9khOY8EN1JagjsBirhprUk0wewilGqkuvREX4LbLTnIb/
-	 zgRpEkwwlzSB5tLqBg3+BsYZuWT+ulMtx7muW8huoEb91OgL8okabsd6ykm2G9HgY8A==
+	bh=9nxPNOPDIN3NNV4JGls66ZlolV5xc191fq/qlS1SYAo=;
+	b=a5rXO50hiGkW/AVwtytAHli0Z73kZF3IZ/b7R2nY8JMIL9+j+z9rPMp5Oc9Or/IvcF6O
+	 U/SAzGBRvU0uQtaCB2vIoI19A4ZQ5isCp413/oVYu5owcO/WiUMbLZD0FNt7+HQQF8wB8
+	 ddpXG0MptCMzJ3+uEF8dJRmf/CkAonrIVWdwsOFN0tqmOwvR/7QKf05x0Nb7f6QtqtCK/
+	 ssArYux3J7FnDG3PjRK5J4N9HlrkfolskuEf9aDSqx7dcIBYpd43NkN1KvcQwoJxlykXR
+	 cmSr/whdV5GimTpokCzkUQppybUYBx7hfM57curuoaPUR9C2p4v8/hc2BmfU8gj/8QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lwiThqYG;
-	arc=none smtp.remote-ip=209.85.222.179
-Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com [209.85.222.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="c8/Fe+qe";
+	arc=none smtp.remote-ip=209.85.222.182
+Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93E8B606A69A
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93E8B606A69A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FA82606A699
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FA82606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lwiThqYG
-Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-94c91e29ebaso753174185a.0
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c8/Fe+qe
+Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-952e66f8555so694999185a.1
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798492191; x=1799096991; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=SLf0HfKYQAamVx4CD6FFb9FAf9yHf9wWx6/mTPeVvo0=;
-        b=lwiThqYGWepGdGjfTmGClhPampo/SL15JHCaBBNOWQcjuSslrpvFlz8JLx8zgv4Xcv
-         BoIexnE806vaCIUbXLOxfZSi2tzxF8oLv3cH1VnmdG1xepJzJ0Vg8MnabcE7ZyiioZ3r
-         EVwZojM7KmG6LUG4jG0l5t8BitegjN06CqUE1mRiLQQG+NT3r5hb2W8N6mPjvolSKEjY
-         GwIFeFLKt+iw9TaKbc4HMorq5OshgX25r5ZnHtHe2IkNhslP7VQ8UcWM3vBOf7ZhcWFK
-         fl2WLgR+bP1IR+RKBDteLd6GWd0zVhWXB0JBhe6GE/M9OD/6uknH5YQbWgs0cl/WUzbU
-         66jw==
+        bh=9nxPNOPDIN3NNV4JGls66ZlolV5xc191fq/qlS1SYAo=;
+        b=c8/Fe+qemlCVrIhweK1s53vG9EvDja4GQ07PJcATP8QXprMvGqVYYKfKIPlMWGlTdC
+         kY2+FPsAyKQIDW2VM72ldhFkv95QqboNY59lVocczHqUUfMhvM3AOGxddW6MnRhIhqhw
+         tOqIqjzkVz3MiZrufbRv0DxzpeyPoJW+xNfxJXWL1KAAD9+jf3hmdWq7VIOmWErKlR+k
+         udl0mf8MEzPcAznCxTisqBDTUXFqgfLp8p4NzNszD/2Sro9PwcqILmL10G0+JCN8iqyK
+         2LRPct2uggDwSQAYXm4eN6mEhhxAzrMWQHU0xgDAgQ4+ofRwfZf0jUt27JqZ4uNpMMkU
+         U2MA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798492191; x=1799096991;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SLf0HfKYQAamVx4CD6FFb9FAf9yHf9wWx6/mTPeVvo0=;
-        b=ZLR89Xy9fP4111rR3C7ws19l9w8j2+zAPDNNX/d8YINCNu7GEdeBSAS5TC4FwUMozS
-         9P/PbTImSw2a/quV4zF9s0oAgazdcjK2K9FRay3UoA5bz0GV+dNzdJ4EQ7IdbnHfLkEG
-         u4bjVeL3YLnstNK+XaQnOjTsZZppilMqMyWgPHjqmhDlAb8rK2lt0pFAHoc5RM+5kBA/
-         pwITviLmlbvRtp7fAfw8+IZ2f0JGkYIh6gEZkrtqglZ2zKOdlYB9yGQ4SoeqTH+ISTde
-         UYm8Qs5TRrvEbyp/8eHIbWuu1e2LhCCFnQ4Rk3D9scuFQzUe4Ark5/PU20iD8f0OPBYC
-         620A==
-X-Gm-Message-State: AB4q+uFPcObDgfjQ5nhvAq286VW/1WYL8wWS4oB6936H+EJxA4ie6lPQ
-	IqcVIUnE0AOpTLPIhoWMJjS42abAlsCrbZFkSBPvQ7RCRv9RgoridT8lMcHUwewX
-X-Gm-Gg: AZFdTZcO4AcVR3xL4LoCGev4q4GhkJjDS3YfUcH9pR2TaNfQhgF3H2+3+fpePMskv3j
-	tHXqsTOyEvDIn36KeuXu/r+XK9eqEvz6Kilm/MPX6bwjdyqeHvW5EM2xzhk0ien+yV10RKdryAy
-	PoMNqCm3Kbrl9Sv/6RaRcEXGke1F8O4eZwQrNJHuHVnAbgQJsdcZl7R4h4H3QEnp7eYJPBpcJgj
-	GOef1TlI3BzCct53K2xuIXGMCuAK3NsO69clQmwbsrC2UP0bPx1r1XnOpj2sg3san2GcQUtdjS7
-	IGY7NwHki27dkQdRuZ4amUqnM80RZ4TqUP3OhfRxrOW1A6Wt/qGVJGLgYDy/cjpVAWUur+OT1j4
-	4gOJ7rWJ1auYlxrcbSkLlsH6Pw6Jq7S22foWdPs/hbQVISvfTL8h5YsbscKsXNSxF4Cg6XPWoBQ
-	cQICz4/v+e4FWETdItvqRBWtG5HxNsWPrZYozExAEJxP9XmDsUqYQeS6MmaaTqpzTVdzeGbMBnz
-	KGHGcSr7TKMWqZepiQoYpDqxEgflp9N3j8xNIif/XwHdxx69NwobRX9e/mq5NVC4qmm7pLtiHdc
-	R5sAwmH/n+VqymHd3ODy1S3nov9kvIVq9rlNG//s/KVo5QCC6XeEaduHCb8nyKWodZvwKxLZtYt
-	qh0XvsWLlrIpk4c1Shr8kBK1XNf32pTSS337KQOSSUaSIThbFi19tH6tkMD8UxE1NXY88QBoaar
-	pYc8xskHSMvn764acgnNq2+A+5AKqAE62qX3YabAH0spJrsawrgJSS2+MRuvYPXPjVy6EH
-X-Received: by 2002:a05:620a:f10:b0:964:2580:4f3 with SMTP id af79cd13be357-96425800987mr771181285a.79.1798492190567;
-        Mon, 28 Dec 2026 13:09:50 -0800 (PST)
+        bh=9nxPNOPDIN3NNV4JGls66ZlolV5xc191fq/qlS1SYAo=;
+        b=VCcUEW3b3f4Uh+0h4x02v9HsJTkR+M8N5J1d4h5SAeMxUDNkCVXeHvYBVqoQ/pcuRp
+         h5JdAuTOJ426/1UvZTDiQQbuPV0EMmFbJR5+2EUKsweUoLZk0Y9DhKPp1CF2/oRs7D98
+         qN37sJaV7MkuHp6/6Y4ZD4sCXsJRaU4lIe4Q7M3yNZD3gS9auMnRbhSF73DlfcNKNFAP
+         3ddoO6vWdQXY+8rl5LinqrBXFVcnb7hW1skeAT+CslMnueA5jkoD3iLhhr9TY4rEhxm/
+         iE+grv1vXxqMwFdPITufzmWC0eRRPfeVkHpldFFZ65bQHIgD22/Flwc78fQnYLQSviuA
+         ir3g==
+X-Gm-Message-State: AB4q+uEo2h9o94JxAyV5Kv9q67ailtmCbh/CFxD7bYZrgJqY1kDHm4GL
+	nbeH/A8W83NGn8DY1JihpJz8xlksQosHHvqyF4g2XGC1RWkxfYYaxfUnNija//6U
+X-Gm-Gg: AZFdTZep+AkZVd56A5/8C8AWWrofBpL8f6cRh76B+9xxe1uwKxEwbf96+OuLjGXrnez
+	u3719i7UpOlqhG9TCv+hQI5VGJxw9+4gMCKJUchvlCSlJfhroI7j5VqRms+wk/mNCidw6A/9fLC
+	kLizDp40hzSBmVv8My/It22Xi3LvRGPZ857TmjkxORr47rez5KjtfWBatSlqWOqjF/YWaBdY8rk
+	/MCbwGsUb24ZPiTDmZFS/lsbYt4qzMXwG8jlkSqf5fafGFfWC8TySle922FdEKQG0CAVfPV26MX
+	rbXtSL/Xt/AMEvlVhws6q/HPsPPGmVoqP9GYW5Rhcc/Q/mIUqdzJYiGvAd6wViCKRMQ0yPngGOb
+	kHzuODSNPrhy/PsEMpT3BubQ2dgsx8qbavRbpNuaa5lm2wACVXrc/rGX8yo8KyPVgKYpjtFOWbK
+	qSzP22kR/fi0drZH92o+/9k6Z0FHkGQx+rHXJxD8AOVhZWAuTgT6L6laT7nDfgo8Hems8Izf2zl
+	NUUcIY/z6uxUzbjvFkoskEJrd8Ad851U7azf+YoI74SplazwuQhSYb4YQkEudAN4BEEWLdbmaLM
+	2Yb/ZnNdXs5eXk5TPeoBmdKrTZ7vay8BCcKHth6dVwSMzCsy0VnPwlHrWN40jguu4levGjlkfVY
+	MTXI4mtUnKEYoxl4c+6+tv2bxWccB1Q3O/rJToPuzYvNhZXIfZ9E6HABjgSe2a4ojauImsewzMP
+	nhh0DmijnSXxbvJ+AUmdo+ARkrjQURuxTOSrbTv+yieI8ZFCi+RGGoF6zMUztn/ysIu2EC
+X-Received: by 2002:a05:620a:46a1:b0:94a:93b8:2951 with SMTP id af79cd13be357-955a292438emr3905921285a.31.1798492191202;
+        Mon, 28 Dec 2026 13:09:51 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 272/423] restorecond: reread the watch list of the user instance after a queue overflow
-Date: Mon, 28 Dec 2026 16:03:43 -0500
-Message-ID: <20261228210648.3758819-272-stephen.smalley.work@gmail.com>
+Subject: [PATCH 273/423] libselinux: document the netlink fallback of the status page and fork
+Date: Mon, 28 Dec 2026 16:03:44 -0500
+Message-ID: <20261228210648.3758819-273-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,231 +104,125 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-All directories that restorecond watches share one queue of inotify
-events. When the queue is full, the kernel drops events and queues one
-with IN_Q_OVERFLOW in their place. The system daemon rereads its watch
-list then, which relabels every file on it, but the event loop of the
-user instance (-u) only looks at events with a name and passes that one
-over. Another user who may create and rename files in one watched
-directory, such as a group-writable ~/public_html, can keep the queue
-full, and the files that the owner creates or moves in any watched
-directory meanwhile keep the label they had.
+selinux_status_open.3 describes the netlink fallback as something for
+kernels without the status page. It is also used when the page cannot
+be opened or mapped: a policy that does not allow that, or a failure of
+open() or mmap() for want of a descriptor or of memory, is enough.
 
-Reread the watch list in the user instance as well.
+A process then has a netlink socket that its children share after
+fork(). Each event goes to one of them, and the others miss a policy
+load or a change of the mode. Say so, and what a child has to do: open
+the interface again and check that this worked, which subscribes it to
+the events that follow and to nothing else. The events that another
+process has received or that came in between are not recovered, and the
+decisions, the mode and the classes that the child has inherited are
+not brought up to date.
 
-Reference: ANT-2026-IJXB1C38
+avc_reset() and selinux_flush_class_cache() do not do that either: they
+leave the enforcing mode of the AVC as it was, so that a child which
+has missed a change to enforcing still allows what the policy denies.
+Give the order that works for a child with a single thread in an
+application without a mapping: avc_destroy(), which closes the status
+and invalidates the SIDs and the callbacks; selinux_status_open() with
+the fallback, as avc_open() opens the status without it;
+selinux_flush_class_cache() for the classes that were looked up by
+name; then avc_open(), which reads the mode. Say that the application
+has to get its SIDs and add its callbacks again itself, as avc_open()
+does neither.
+
+Say as well what this is not: advice for the child of a process with
+several threads before execve(), which should not set the library up
+again, and a way to refresh a mapping, which selinux_set_mapping(3)
+says to set once at startup and to refresh by a restart.
+
+Reference: ANT-2026-POTQQK1I
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- restorecond/.gitignore                 |   1 +
- restorecond/Makefile                   |   8 +-
- restorecond/tests/test_user_overflow.c | 112 +++++++++++++++++++++++++
- restorecond/user.c                     |  17 +++-
- 4 files changed, 134 insertions(+), 4 deletions(-)
- create mode 100644 restorecond/tests/test_user_overflow.c
+ libselinux/man/man3/selinux_status_open.3 | 65 +++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
 
-diff --git a/restorecond/.gitignore b/restorecond/.gitignore
-index 6e49ab0602a7..8682c7a57b02 100644
---- a/restorecond/.gitignore
-+++ b/restorecond/.gitignore
-@@ -1,5 +1,6 @@
- restorecond
- tests/test_watch_dots
-+tests/test_user_overflow
- tests/test_user_stdin
- tests/test_log_escape
- tests/test_linked_home
-diff --git a/restorecond/Makefile b/restorecond/Makefile
-index 32508753f8bd..9a322a0680e3 100644
---- a/restorecond/Makefile
-+++ b/restorecond/Makefile
-@@ -57,11 +57,14 @@ relabel: install
- 	/sbin/restorecon $(DESTDIR)$(SBINDIR)/restorecond 
- 
- clean:
--	-rm -f restorecond *.o *~ tests/test_watch_dots tests/test_log_escape tests/test_linked_home tests/test_user_stdin tests/test_watch_openat2
-+	-rm -f restorecond *.o *~ tests/test_watch_dots tests/test_user_overflow tests/test_log_escape tests/test_linked_home tests/test_user_stdin tests/test_watch_openat2
- 
- tests/test_watch_dots: tests/test_watch_dots.c watch.c stringslist.o restorecond.h
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< stringslist.o $(LDLIBS)
- 
-+tests/test_user_overflow: tests/test_user_overflow.c user.c restorecond.h
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< $(LDLIBS)
-+
- tests/test_log_escape: tests/test_log_escape.c watch.c stringslist.o restorecond.h
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< stringslist.o $(LDLIBS)
- 
-@@ -74,8 +77,9 @@ tests/test_user_stdin: tests/test_user_stdin.c user.c restorecond.h
- tests/test_watch_openat2: tests/test_watch_openat2.c watch.o stringslist.o utmpwatcher.o restorecond.h
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< watch.o stringslist.o utmpwatcher.o $(LDLIBS)
- 
--test: tests/test_watch_dots tests/test_log_escape tests/test_linked_home tests/test_user_stdin tests/test_watch_openat2
-+test: tests/test_watch_dots tests/test_user_overflow tests/test_log_escape tests/test_linked_home tests/test_user_stdin tests/test_watch_openat2
- 	./tests/test_watch_dots
-+	./tests/test_user_overflow
- 	./tests/test_log_escape
- 	./tests/test_linked_home
- 	./tests/test_user_stdin
-diff --git a/restorecond/tests/test_user_overflow.c b/restorecond/tests/test_user_overflow.c
-new file mode 100644
-index 000000000000..ccbb6204a188
---- /dev/null
-+++ b/restorecond/tests/test_user_overflow.c
-@@ -0,0 +1,112 @@
-+/*
-+ * Check that the user instance of restorecond rereads its watch list when
-+ * the kernel reports that it dropped events.
-+ *
-+ * All watched directories share one queue of events. When it is full, the
-+ * kernel queues one event with IN_Q_OVERFLOW in place of the ones it drops,
-+ * among them the events for files that restorecond is to relabel.
-+ *
-+ * user.c is compiled into the test. The events come from a pipe, and the
-+ * functions of watch.c are replaced by ones that record their calls.
-+ */
-+#define _GNU_SOURCE
-+#include <sys/inotify.h>
-+#include <fcntl.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <unistd.h>
-+
-+#include "../user.c"
-+
-+int debug_mode = 0;
-+int run_as_user = 1;
-+int master_wd = -1;
-+const char *homedir = "/";
-+volatile sig_atomic_t terminate = 0;
-+
-+static char calls[1024];
-+
-+void exitApp(const char *msg)
-+{
-+	perror(msg);
-+	exit(2);
-+}
-+
-+void read_config(int fd __attribute__((unused)), const char *watch_file)
-+{
-+	strcat(calls, "read_config ");
-+	strcat(calls, watch_file);
-+	strcat(calls, "\n");
-+}
-+
-+int watch_list_find(int wd __attribute__((unused)), const char *file)
-+{
-+	strcat(calls, "watch_list_find ");
-+	strcat(calls, file);
-+	strcat(calls, "\n");
-+	return 0;
-+}
-+
-+int watch_list_isempty(void)
-+{
-+	return 0;
-+}
-+
-+static int failures;
-+
-+static void check(const char *what, const char *expected)
-+{
-+	int ok = !strcmp(calls, expected);
-+
-+	printf("%s: %s\n", ok ? "ok" : "FAIL", what);
-+	if (!ok) {
-+		printf("calls:\n%sexpected:\n%s", calls, expected);
-+		failures++;
-+	}
-+	calls[0] = '\0';
-+}
-+
-+/* Queue an event as the kernel does, the name padded with NUL bytes. */
-+static void queue(int fd, uint32_t mask, const char *name)
-+{
-+	char buf[sizeof(struct inotify_event) + 16] = { 0 };
-+	struct inotify_event *event = (struct inotify_event *)buf;
-+
-+	event->wd = name ? 1 : -1;
-+	event->mask = mask;
-+	event->len = name ? 16 : 0;
-+	if (name)
-+		strcpy(event->name, name);
-+	if (write(fd, buf, sizeof(*event) + event->len) < 0)
-+		exitApp("write");
-+}
-+
-+int main(void)
-+{
-+	static char watch_file[] = "the watch list";
-+	GIOChannel *channel;
-+	int fds[2];
-+
-+	if (pipe2(fds, O_NONBLOCK | O_CLOEXEC) < 0)
-+		exitApp("pipe2");
-+	channel = g_io_channel_unix_new(fds[0]);
-+
-+	queue(fds[1], IN_CREATE, "first");
-+	queue(fds[1], IN_MOVED_TO, "second");
-+	io_channel_callback(channel, G_IO_IN, watch_file);
-+	check("the files of the events are looked up",
-+	      "watch_list_find first\nwatch_list_find second\n");
-+
-+	queue(fds[1], IN_CREATE, "first");
-+	queue(fds[1], IN_Q_OVERFLOW, NULL);
-+	io_channel_callback(channel, G_IO_IN, watch_file);
-+	check("the watch list is read again after an overflow",
-+	      "watch_list_find first\nread_config the watch list\n");
-+
-+	io_channel_callback(channel, G_IO_IN, watch_file);
-+	check("nothing is done without an event", "");
-+
-+	g_io_channel_unref(channel);
-+	return failures ? 1 : 0;
-+}
-diff --git a/restorecond/user.c b/restorecond/user.c
-index 30236784ed10..2c773bc7a7f1 100644
---- a/restorecond/user.c
-+++ b/restorecond/user.c
-@@ -106,8 +106,9 @@ static int dbus_server(GMainLoop *loop)
- #define BUF_LEN (1024 * (EVENT_SIZE + 16))
- 
- static gboolean io_channel_callback(GIOChannel *source, GIOCondition condition,
--				    gpointer data __attribute__((__unused__)))
-+				    gpointer data)
- {
-+	const char *watch_file = data;
- 	char buffer[BUF_LEN + 1];
- 	ssize_t bytes_read;
- 	ssize_t i = 0;
-@@ -137,6 +138,18 @@ static gboolean io_channel_callback(GIOChannel *source, GIOCondition condition,
- 				printf("wd=%d mask=%u cookie=%u len=%u\n",
- 				       event->wd, event->mask, event->cookie,
- 				       event->len);
-+			if (event->mask & IN_Q_OVERFLOW) {
-+				/*
-+				 * The kernel dropped events, and any of them
-+				 * may have been for a watched file. Reread the
-+				 * watch list, as watch() does, which relabels
-+				 * every file on it. The rest of the buffer was
-+				 * queued before that scan.
-+				 */
-+				read_config(g_io_channel_unix_get_fd(source),
-+					    watch_file);
-+				break;
-+			}
- 			if (event->len)
- 				watch_list_find(event->wd, event->name);
- 
-@@ -317,7 +330,7 @@ int server(int master_fd, const char *watch_file)
- 		c, g_io_channel_get_flags(c) | G_IO_FLAG_NONBLOCK, NULL);
- 
- 	g_io_add_watch_full(c, G_PRIORITY_HIGH, G_IO_IN | G_IO_ERR | G_IO_HUP,
--			    io_channel_callback, NULL, NULL);
-+			    io_channel_callback, (gpointer)watch_file, NULL);
- 
- 	/* Handle SIGTERM */
- 	g_unix_signal_add_full(G_PRIORITY_DEFAULT, SIGTERM, sigterm_handler,
+diff --git a/libselinux/man/man3/selinux_status_open.3 b/libselinux/man/man3/selinux_status_open.3
+index fdc8766fd229..facf5fea1a37 100644
+--- a/libselinux/man/man3/selinux_status_open.3
++++ b/libselinux/man/man3/selinux_status_open.3
+@@ -51,6 +51,69 @@ In this case, this function tries to open a netlink socket using
+ and overwrite corresponding callbacks (setenforce and policyload).
+ Thus, we need to pay attention to the interaction with these interfaces,
+ when fallback mode is enabled.
++The fallback is also used when the kernel status page exists but cannot be
++opened or mapped, for example because the policy does not allow it.
++A process created by
++.BR fork (2)
++shares the netlink socket, and each event is received by only one of the
++processes that read from it: a child that goes on using these interfaces
++should call
++.BR selinux_status_close ()
++and
++.BR selinux_status_open ()
++again, and check the result: if that fails, it is told of no event at all.
++.sp
++Opening again only subscribes the child to the events that follow. It does
++not recover an event that another process has received, or one that came
++before the new socket was open, and it brings nothing up to date that the
++child has inherited: the access decisions and the enforcing mode held by the
++userspace AVC, and the classes and permissions that have been looked up.
++Flushing with
++.BR avc_reset (3)
++and
++.BR selinux_flush_class_cache (3)
++is not enough, as neither reads the enforcing mode again.
++.sp
++A child with a single thread that goes on using the userspace AVC, in an
++application that has set no mapping with
++.BR selinux_set_mapping (3),
++can set the AVC up again, in this order:
++.RS
++.IP \(bu 2
++.BR avc_destroy (3),
++which also closes the status. It invalidates the SIDs that the child holds
++and removes the callbacks that were added with
++.BR avc_add_callback (3).
++.IP \(bu 2
++.BR selinux_status_open ()
++with
++.I fallback
++set:
++.BR avc_open (3)
++opens the status without the fallback, and fails where the page is still
++not available.
++.IP \(bu 2
++.BR selinux_flush_class_cache (3),
++for the classes and permissions that libselinux has looked up by name.
++.IP \(bu 2
++.BR avc_open (3),
++which reads the enforcing mode. It restores neither the SIDs nor the
++callbacks: the application has to get every SID that it uses again, e.g.
++with
++.BR avc_context_to_sid (3),
++and to add its callbacks again with
++.BR avc_add_callback (3).
++.RE
++.sp
++This is not a general recipe. The child of a process with several threads
++may only call async-signal-safe functions until it calls
++.BR execve (2),
++which those of libselinux are not: it should not set libselinux up again,
++nor rely on what it has inherited, and the program that it executes starts
++anew. A mapping is meant to be set once, at startup, and is brought up to
++date by restarting the application, see
++.BR selinux_set_mapping (3):
++the steps above do not refresh it.
+ .sp
+ .BR selinux_status_close ()
+ unmap the kernel status page and close its file descriptor, or close the
+@@ -130,5 +193,7 @@ are not serialized against concurrent callers of the other functions.
+ .nh
+ .BR mmap (2),
+ .BR avc_netlink_open (3),
++.BR avc_open (3),
++.BR selinux_flush_class_cache (3),
+ .BR security_getenforce (3),
+ .BR security_deny_unknown (3)
 -- 
 2.56.1
 
