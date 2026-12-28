@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798492137;
-	b=jWg850JVz+96gxlymEIrWcbU6i9en5MOUkJe9Mtvy5K0fPDWvFkELV2xRlUMNhFUoZeN
-	 5lhbeykmEosIACSgzva6xiA0oTdgNaxGdy9wAwujrERXeXmgbap/xZcb4ek6MuNi+MtTv
-	 bJ23a5SVeeMG8SiWRR+2lWxh6LPI/nWSml3bFawbi6kuSyaueNNDda9hc998cxu0mADCb
-	 BIz8XT5Qnq1YnO4HpWYOA/f0aIZ1j+G2FvhiUpeUv0kxxJt7G5fR3XjJqADBT0l4dG3hl
-	 ooYnZIHqktY3dCy4miFtYe+LCW148EPMU5tTjmxh9Kfi0Z4l2QD0UTswvcxWmAPN3rA==
+	b=5AsD5bczObKopjdQS9HKJK76h9rLX6TdhIuMYMp/qeMAKF0oKhkvngRqB7bYwBpMJPoB
+	 xcIfQKuhd7fHTVmgk4Feg/HNrFplGjmhoWLvcwNnS9gVWV7GlFlcxd9Uc2hihfHcAoxeB
+	 QK0lgOgRCQet3dgbo9zfBYvH9pCphjWnxP9ceT3S8str39W8HkTcXF+d0GIqIRvyGwLGI
+	 4O0lobaPZykPSM4UVbXzJmMEMYojqws8hXE4cBmI52FV8O5BjafM80cqciR09GVmH7e+M
+	 qrQeA970qAdK6U8Lb6NzZaQJM6ehSMxvOdOakbVm1O3DtCrW81gepX6sxALHWZkrgNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798492137;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ZVg7St5w1KMoo7stX8ThmK0DB7cXUqbPIEiuKrZFUPo=;
-	b=5O0z5HoBrmKY1dkTkTyBnAHHOjMeifgC+YvxfhaFzTGdOiv1scMS+hCpjaDBWvcgRull
-	 Tk+1FtbxXqBjnWCq1QmmjngabljlPmNcP2v9iCo8T2/aGZje1nsP2jw3yxfvXi6US2aj5
-	 wd9GyOaUnuNAoVr4FOZivds4Glonbcl0oj4cTdvcKfFG6J/qEcdOEX8O4/QVYalbFERFN
-	 uNhdIoDzo/eeuI5J5KXy79ML5PP/VIGoGqwg2YKOkVLPi580gsHA3thjgtjvvMCumCX3A
-	 UoBm3j5Jchz0v05u3adcVXVB0jPWeWPd+DHI3CSCz7kyt7X0HdDE+O5hE02ttGmsDYA==
+	bh=e7ie5heJB4LZqPqsHjCZgf2rpn6xYJS0FA8/wcx9kuo=;
+	b=zW9LcDyNLGDUNE4IIaBIRhNDwRtbxYT6qV8wTypRhpdtFASNNXm0UWQ5JpQkv/JeaVbc
+	 0GOrsfpAkIiRCNBGcIPmNyo0HVBk4/j4hE7XdBg8+XlDC4rbE75zur2o7VBX6wciVHMPc
+	 Pbcqz22w8tcT7hzKH7/fvgis01NYZOFWRUMDVUG93LVGgsU1xeQ8VSiwXjf406senBNJt
+	 S79r8KTgb5zIXm8Y6jXfD0x7+WWKHxvIGgn32yKdttEdsEmt/yBEEm1JYY0h6vqfJ9Wnh
+	 VXW4CVxdOoFaaq2doLWUuLmaQTSCI1YbnvUQKEzWw8jaQvNw2DZU27EociwBSlFIcTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pcywz9Ww;
-	arc=none smtp.remote-ip=209.85.222.174
-Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sZaQk9Ge;
+	arc=none smtp.remote-ip=209.85.222.178
+Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F87B606A68C
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F87B606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EC4D606A68A
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EC4D606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pcywz9Ww
-Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-9525216ba0bso715826685a.1
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sZaQk9Ge
+Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-9543c361cb3so691858385a.3
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798492136; x=1799096936; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ZVg7St5w1KMoo7stX8ThmK0DB7cXUqbPIEiuKrZFUPo=;
-        b=pcywz9WwXLqYIT2Ntr9+jPysyqqCuhPP/tJ4s7Hnq1CZRoyfylvFsqMdc37WMu7P9Y
-         WsTX2WiGWRHCJVbIZrRVWBAZE7NBGvt4YMCCI4nBnkmumfBKN3T9PqAtV3ZRFMBwi0/W
-         pdK3XwOvDvIZCoUX+ZkDn80hFHxY2L47uKXeZi02qr07aXCGFVZBvnWdtwfQkLxXs/LY
-         q1VQeHhmiQQ9ye4BTee23Gx8DeY6a7GKSi8hcJ0G1fB8wkS7CitkNm82nYSINHUZ3bSN
-         ZX7CtWnVrIqkqJMAZcpH1HgST9+KWK5nsRqKik+2fj3ykDL+35Px9kVQRf3nJ0wHOWUK
-         jnsQ==
+        bh=e7ie5heJB4LZqPqsHjCZgf2rpn6xYJS0FA8/wcx9kuo=;
+        b=sZaQk9Gen6n+aQRX7/F5zguh8lykfMvhAD9SplNO5yKM+LyYOTrm9kDMInxxwAfmHE
+         BITwo7mek2JNADKSKFYDgWJ04N0JzzBoNBnuShh2NMpZc72XSasHESgu6bTSyoQ0DoON
+         HU9rzu/wilWGnOpTIZ7wQ1S8ZdhFnfLeTtAU9YKvklOUV2T957hO+B7F9zFbI5YducKh
+         6aptM+5RF+QtyU6bjUGKBbDgkivxr7U1r3eVe5QLq1/bF4k0m0UjrgtbXkq/HHpRDp9L
+         EnxU63YPwfEvfRl9aYPgrwJqzN4JKNhO7rk9bEUfL2dpPDTRBhG2wdFzrszoJ62JNnCa
+         wX5A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492136; x=1799096936;
+        d=1e100.net; s=20260707; t=1798492137; x=1799096937;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZVg7St5w1KMoo7stX8ThmK0DB7cXUqbPIEiuKrZFUPo=;
-        b=sp+G0mLkqIjXmbajG3Al8vkNh9PCdvm3DxnT618/WteN5T7Wokk7LzUge0R7aLJbLZ
-         jF1IEwZ8sn8wneaj8BcCEsSZJJ/EQbISIQQODTy0jtGQGFMzYRr65GFyi9GYvFAUt/nv
-         GD6TDV/fFToPMnlNE7PtXqUzGwDosNWGhWoxLVzrZ3Rtb3PS81JCjh2c55E+W15EOyRK
-         is4rMIh4Jdnfmmr3Ek/O5B8nj5V69pE8GOed+v/y1MXu2tjV5Sy+DG87dIW1lQuipybR
-         9vEIhGuhVPjBGPSyLIcmvlb0UIO3qPM6OyY3v8sboQi3yH9101JY541GRI8PGYtmvCDy
-         mb2g==
-X-Gm-Message-State: AB4q+uEA8aZLrbjth6JqCvLF29/midFUSZpW8USyskC0gS8xyLMnHkZC
-	gXvR3i8HFZQJaVQc3Ab2Dcy3iXqeVKIiepaQIYUca95Wyj1nWS6D5SuPwmmPIOwb
-X-Gm-Gg: AZFdTZfBvNQPbsjy2mOweXhdFfJZ0cjmiApYlMyVxQs9nQBdH923lrwxRoPp2UA7GR6
-	qtJwJavMQerjVOz9B6H03+dgr7aW7HW/2qSJZ681ELPRupfg/BlhDUw0PsZb/+boY/AqORTbDW3
-	0yrH1+o3MDJmvZSgk3CbOGQvY3kH/BeMzMRULQO4e2gExh1izrgXdsii/ObklEG+HGpKRymtODX
-	zpRjIpotdqlvG0Sla8Um8D1RscXxiOB95Sfctvxhclmqm5QsQDXi1LWfGDngrOClZNc025WrBxP
-	ARikLXr5lnUVAB0iOuEg/Kqt7tf3NuvFdHAiW5c+2O5fWSuxI6zmIG+TpWkbhHdznhuMv9IEkaB
-	BpAgbWo2rY/l3V/l1ZOFg7ygkDp8QPNcboorT6bHa7BAQYuS5FlLBpWNxpMqhpbQT+/1yWRpCkN
-	AnKqHp6lKYAQbh3kaOkrnJy07beVwV+BI0FKjGWjYWHDcEJ7NiTGzOnQhruV5s7Y8vylCAGHKfD
-	Ktv/8+nj2gvvd9Bnssf+GMUKlt1J+9BGvyOaklTU4hOhneLb4xoMBMaUntEA0+XjevNyZcfChYR
-	7ZcpSqJxupYaDYWUkIcTigzujdjfdQHy2oQq+hs5FD5XUJ4g/M29MNR/fy7Pnbo2pXrj6RAiCff
-	2Dj/fHijzvw1UI+VnHzg5bxjjV7DFX6LtOaupwgXpLtXyVVtmbD7reFzVQ3EpbJLor++i6qCdIS
-	cLpVqPg0rfG/GNArKmVGKWm00Nc/K3UD7oRiRCpQVMNJc5j0R0WMQ/5o1pluE4ilKO/J5P
-X-Received: by 2002:a05:620a:4613:b0:949:7015:7968 with SMTP id af79cd13be357-9562b83e23fmr4006784085a.18.1798492135937;
-        Mon, 28 Dec 2026 13:08:55 -0800 (PST)
+        bh=e7ie5heJB4LZqPqsHjCZgf2rpn6xYJS0FA8/wcx9kuo=;
+        b=RMB56UW6Luabel5IXHH2lBBNTuDzcYo521dpRg4fieBDb6WGuPQ5J6LZImzWR68k+9
+         j7eGPCcPgR5l0YsYBkc3BoyA6wln9/orZArPQ3G3kGWFI1wPts68Vim/xNMhYkejBwZE
+         vlXQ2+XKcDqmvxhyS5DmHP4E/F3ZULpCjA5udtumR6xb1l9N9wgQot3K1d2D+eiNfuUA
+         M/OS8KsAeytfq0Dt3MUel7GGCv5xCL5XT76NjZ4dteNKel62GS3aLjq2S8dS0jukeOdY
+         XUs06iFM+oPCYNBEjBfe11uQvCSX88VbbZh0O9QYEzs3kP80xi2nsWbW3roKUolthbc7
+         qBkQ==
+X-Gm-Message-State: AB4q+uFhp6EsOxykLwh/ADT47YqRNS+gnFMh5KYhi4oez25spQP8+red
+	pYsZlFTmjc2iDHz4KOrnyQgYxK1cowPKOmD34BTO59i+bQiivUGmmPMDx2UcHeJE
+X-Gm-Gg: AZFdTZdQn5/Mmdj6ISRkHrxkOdDrLDX6SLSEU1j8zDGc83ZNYf2bMdrI652ujrm0riL
+	Yuy+cQk0yINzMeccXo/+BmqmmUmDVt/kNrcuGtMv5xR4t5hnWbtMxdKQRUHLdEc+jM6DE+TAhTP
+	096sGUFRQA2HFNds8OGXpXhW+B4GDRVw3CyKzc9Pp8qGc+zBQ41xx6KpMaHb0Z3SOm6IeEsS//K
+	ncsqgV02o90MClGFBXKjIXN/p/4CmekgYIO7aMgW296rFfszKsCUDho+6Nt3qKSJJ7H5F9fJJKg
+	M3tSOTFSJb2I0VZSB3LcO1BlBcACryhJcJ2lenH/ZcPutakGikOh9yw1S3EYEwFg9VcYIE/4e3v
+	StaKms24eYzD9LtaD0ESpTgZpLpTwxN49TM7uX6FdcdVp7QY08WIMQ9w33fz2Foh7c1fs18Ddsu
+	5fOPNCBASR5wyjjwhtTQfcx7OhHBwR6RKmA+YHeO/WOKfg4JjfltIpFrP+cWGO5mmKfHszsbQzF
+	L27NUnFiNjzfz/G2r0YbL+9cyOmYVHWa9ljk98nQrbPrI54FqpnRMVMWSmhS7LE4FWbT2GPLvO0
+	2TRF0zrIm65eWKo+lYgJdOK5N9m1LAZ/l3xCCzCMDLvaHPFSwjs4lr2o9dHC3xF0lGoa1N52IEb
+	OTnr5z6irbI976QkzfE7NalBVFJc6VMWjw1xCT2fFzQkeqphol1jKlVP7BmDOrRRgyAoCbhZAyt
+	8oH0mrGG7aNFFeUlcLOkL3xh/heZyGrN6XiJHTTkXpVuCAxzG3+p34TptN8jhgB8OYui/L
+X-Received: by 2002:a05:620a:454c:b0:94a:8f2c:9ee9 with SMTP id af79cd13be357-9562c5d1dcdmr3795777385a.38.1798492136557;
+        Mon, 28 Dec 2026 13:08:56 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.55
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:08:55 -0800 (PST)
+        Mon, 28 Dec 2026 13:08:56 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 178/423] libsepol: warn when ibpkeycon or ibendportcon statements are not written
-Date: Mon, 28 Dec 2026 16:02:09 -0500
-Message-ID: <20261228210648.3758819-178-stephen.smalley.work@gmail.com>
+Subject: [PATCH 179/423] libsepol: refuse type bounds that loop or are too deep
+Date: Mon, 28 Dec 2026 16:02:10 -0500
+Message-ID: <20261228210648.3758819-179-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,279 +104,228 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A policy that is written in version 30 or older, e.g. with
-"secilc -c 30" or "checkpolicy -c 30", has none of its ibpkeycon and
-ibendportcon statements, and nothing says so.  The pkeys and end
-ports then have the label of the unlabeled initial SID.
+checkpolicy compiles a type that is bounded by itself,
 
-The format of these versions has no place for the statements, and
-only the object contexts that the format has are written.
+    typebounds app_t app_t;
 
-Warn that the statements are discarded, as is done for other parts of
-a policy that an old version cannot hold:
+and libsepol reads a binary policy in which the bounds of types form
+a loop.  When an access vector is computed for such a type, e.g. by
+audit2why or by sepol_compute_av(), the bounds are followed without
+an end and the program runs out of stack.
 
-    ibpkeycon statements are defined but policy version is 30 (31
-    required), discarding
+The validation of a type only looks at the type that bounds it.
+Follow the bounds from each type, check every step, and fail after
+POLICYDB_BOUNDS_MAXDEPTH steps, as the kernel does when it loads a
+policy.  The limit is 4 there, so a type can have three types above
+it; a policy with more is refused now when it is written by
+checkpolicy and when it is read.
 
-Fixes: 9fbb3112769a ("libsepol: Add ibpkey ocontext handling")
-Fixes: 118c0cd1038e ("libsepol: Add ibendport ocontext handling")
-Reference: ANT-2026-17M0GI8A
+Fixes: 7e09f584e1f7 ("libsepol,libselinux,audit2allow: teach audit2why about type bounds failures")
+Reference: ANT-2026-DO4XF8NU
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsepol/src/write.c                          |  19 +++
- libsepol/tests/libsepol-tests.c               |   2 +
- libsepol/tests/policies/test-write/ibcon.conf |  28 ++++
- libsepol/tests/test-write.c                   | 138 ++++++++++++++++++
- libsepol/tests/test-write.h                   |  10 ++
- 5 files changed, 197 insertions(+)
- create mode 100644 libsepol/tests/policies/test-write/ibcon.conf
- create mode 100644 libsepol/tests/test-write.c
- create mode 100644 libsepol/tests/test-write.h
+ libsepol/.gitignore                           |  1 +
+ libsepol/src/policydb_validate.c              | 23 +++++-
+ libsepol/src/private.h                        |  6 ++
+ libsepol/tests/.gitignore                     |  1 +
+ libsepol/tests/Makefile                       | 10 ++-
+ .../tests/regression/test_typebounds_depth.c  | 74 +++++++++++++++++++
+ 6 files changed, 111 insertions(+), 4 deletions(-)
+ create mode 100644 libsepol/tests/regression/test_typebounds_depth.c
 
-diff --git a/libsepol/src/write.c b/libsepol/src/write.c
-index c27aeeed8495..0d10d40e1d7a 100644
---- a/libsepol/src/write.c
-+++ b/libsepol/src/write.c
-@@ -1328,6 +1328,25 @@ static int ocontext_write_selinux(const struct policydb_compat_info *info,
- 			}
- 		}
- 	}
+diff --git a/libsepol/.gitignore b/libsepol/.gitignore
+index 8a39019ea6d1..269dc90677e2 100644
+--- a/libsepol/.gitignore
++++ b/libsepol/.gitignore
+@@ -6,6 +6,7 @@ utils/sepol_compute_relabel
+ utils/sepol_validate_transition
+ libsepol.map
+ tests/regression/test_conditional_count
++tests/regression/test_typebounds_depth
+ tests/regression/test_cil_context_cats
+ tests/regression/test_cil_empty_allowx
+ tests/regression/test_netifcon_order
+diff --git a/libsepol/src/policydb_validate.c b/libsepol/src/policydb_validate.c
+index 27a6917c19e8..a84c400b1cd0 100644
+--- a/libsepol/src/policydb_validate.c
++++ b/libsepol/src/policydb_validate.c
+@@ -684,6 +684,9 @@ bad:
+ static int validate_type_datum(sepol_handle_t *handle, const type_datum_t *type,
+ 			       const policydb_t *p, validate_t flavors[])
+ {
++	const type_datum_t *upper;
++	int depth = 0;
 +
-+	/* Only the first info->ocon_num object context lists are written. */
-+	if (info->ocon_num <= OCON_IBPKEY && p->ocontexts[OCON_IBPKEY])
-+		WARN(fp->handle,
-+		     "ibpkeycon statements are defined but %spolicy version is %u (%d required), discarding",
-+		     p->policy_type == POLICY_KERN ? "" : "module ",
-+		     p->policyvers,
-+		     p->policy_type == POLICY_KERN ?
-+			     POLICYDB_VERSION_INFINIBAND :
-+			     MOD_POLICYDB_VERSION_INFINIBAND);
-+	if (info->ocon_num <= OCON_IBENDPORT && p->ocontexts[OCON_IBENDPORT])
-+		WARN(fp->handle,
-+		     "ibendportcon statements are defined but %spolicy version is %u (%d required), discarding",
-+		     p->policy_type == POLICY_KERN ? "" : "module ",
-+		     p->policyvers,
-+		     p->policy_type == POLICY_KERN ?
-+			     POLICYDB_VERSION_INFINIBAND :
-+			     MOD_POLICYDB_VERSION_INFINIBAND);
-+
- 	return POLICYDB_SUCCESS;
- }
+ 	if (validate_value(type->s.value, &flavors[SYM_TYPES]))
+ 		goto bad;
  
-diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
-index a1b1a1b5c4ab..033e9c56e8c8 100644
---- a/libsepol/tests/libsepol-tests.c
-+++ b/libsepol/tests/libsepol-tests.c
-@@ -65,6 +65,7 @@
- #include "test-cil-empty-cats.h"
- #include "test-cil-permx-classmap.h"
- #include "test-cil-ocon-range.h"
-+#include "test-write.h"
- #include "test-cil-validatetrans.h"
- #include "test-cil-filecon-any.h"
- #include "test-cil-write-ast-classorder.h"
-@@ -161,6 +162,7 @@ static bool do_tests(int interactive, int verbose)
- 	DECLARE_SUITE(cil_empty_cats);
- 	DECLARE_SUITE(cil_permx_classmap);
- 	DECLARE_SUITE(cil_ocon_range);
-+	DECLARE_SUITE(write);
- 	DECLARE_SUITE(cil_validatetrans);
- 	DECLARE_SUITE(cil_filecon_any);
- 	DECLARE_SUITE(cil_write_ast_classorder);
-diff --git a/libsepol/tests/policies/test-write/ibcon.conf b/libsepol/tests/policies/test-write/ibcon.conf
+@@ -717,9 +720,23 @@ static int validate_type_datum(sepol_handle_t *handle, const type_datum_t *type,
+ 		   (type->flavor == TYPE_ALIAS)) {
+ 		if (!ebitmap_is_empty(&type->types))
+ 			goto bad;
+-		if (type->bounds &&
+-		    validate_simpletype(type->bounds, p, flavors))
+-			goto bad;
++		/*
++		 * The bounds are followed recursively when computing access
++		 * vectors, so like the kernel reject a chain of bounds that
++		 * is too deep or loops.
++		 */
++		upper = type;
++		while (upper->bounds) {
++			if (validate_simpletype(upper->bounds, p, flavors))
++				goto bad;
++			if (++depth == POLICYDB_BOUNDS_MAXDEPTH) {
++				ERR(handle,
++				    "Type %s: too deep or looped bounds",
++				    p->p_type_val_to_name[type->s.value - 1]);
++				goto bad;
++			}
++			upper = p->type_val_to_struct[upper->bounds - 1];
++		}
+ 		if ((type->flavor == TYPE_TYPE) && type->primary) {
+ 			if (type->primary > 1)
+ 				goto bad;
+diff --git a/libsepol/src/private.h b/libsepol/src/private.h
+index 111be23a999d..80b0fa716a2f 100644
+--- a/libsepol/src/private.h
++++ b/libsepol/src/private.h
+@@ -45,6 +45,12 @@
+ 
+ #define MAX_ALIAS_REPEATS 32
+ 
++/*
++ * The maximum depth of a chain of type bounds, as enforced by the kernel
++ * when it loads a policy.
++ */
++#define POLICYDB_BOUNDS_MAXDEPTH 4
++
+ /*
+  * Whether the binary policy stores filename transitions in the compressed
+  * format introduced with POLICYDB_VERSION_COMP_FTRANS. Xen policy versions
+diff --git a/libsepol/tests/.gitignore b/libsepol/tests/.gitignore
+index a9d1bcf5f6bf..7c47bcc77170 100644
+--- a/libsepol/tests/.gitignore
++++ b/libsepol/tests/.gitignore
+@@ -1,5 +1,6 @@
+ libsepol-tests
+ /regression/test_conditional_count
++/regression/test_typebounds_depth
+ /regression/test_conditional_order
+ /regression/test_cil_context_cats
+ /regression/test_cil_empty_allowx
+diff --git a/libsepol/tests/Makefile b/libsepol/tests/Makefile
+index 6962f41e3741..2faccbdaa763 100644
+--- a/libsepol/tests/Makefile
++++ b/libsepol/tests/Makefile
+@@ -59,6 +59,7 @@ $(EXE): $(objs) $(parserobjs) $(LIBSEPOL)
+ clean: 
+ 	rm -f $(objs) $(EXE) regression/test_conditional_count
+ 	rm -f regression/test_conditional_order
++	rm -f regression/test_typebounds_depth
+ 	rm -f regression/test_neverallowxperm_cond
+ 	rm -f regression/test_cil_deny_tail
+ 	rm -f regression/test_cil_context_cats
+@@ -84,6 +85,13 @@ regression/test_conditional_count: regression/test_conditional_count.c $(LIBSEPO
+ test-conditional-count: regression/test_conditional_count
+ 	./regression/test_conditional_count
+ 
++regression/test_typebounds_depth: regression/test_typebounds_depth.c $(LIBSEPOL)
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< $(LIBSEPOL)
++
++test: test-typebounds-depth
++test-typebounds-depth: regression/test_typebounds_depth
++	./regression/test_typebounds_depth
++
+ regression/test_neverallowxperm_cond: regression/test_neverallowxperm_cond.c $(LIBSEPOL)
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< $(LIBSEPOL)
+ 
+@@ -122,4 +130,4 @@ regression/test_netifcon_order: regression/test_netifcon_order.c $(LIBSEPOL)
+ test-netifcon-order: regression/test_netifcon_order
+ 	./regression/test_netifcon_order
+ 
+-.PHONY: all policies clean test test-conditional-count test-cil-deny-tail test-neverallowxperm-cond test-conditional-order test-cil-context-cats test-cil-empty-allowx test-netifcon-order
++.PHONY: all policies clean test test-conditional-count test-typebounds-depth test-cil-deny-tail test-neverallowxperm-cond test-conditional-order test-cil-context-cats test-cil-empty-allowx test-netifcon-order
+diff --git a/libsepol/tests/regression/test_typebounds_depth.c b/libsepol/tests/regression/test_typebounds_depth.c
 new file mode 100644
-index 000000000000..904bdd90a923
+index 000000000000..c80ebf892f84
 --- /dev/null
-+++ b/libsepol/tests/policies/test-write/ibcon.conf
-@@ -0,0 +1,28 @@
-+class process
-+
-+sid kernel
-+
-+class process { transition }
-+
-+ifdef(`enable_mls',`
-+sensitivity s0;
-+dominance { s0 }
-+category c0;
-+level s0:c0;
-+
-+mlsconstrain process { transition } ( h1 dom h2 );
-+')
-+
-+type sys_isid;
-+type pkey_t;
-+type endport_t;
-+allow sys_isid self : process transition;
-+role sys_role;
-+role sys_role types { sys_isid pkey_t endport_t };
-+gen_user(sys_user,, sys_role, s0, s0 - s0:c0)
-+sid kernel gen_context(sys_user:sys_role:sys_isid, s0)
-+
-+# Both statements need POLICYDB_VERSION_INFINIBAND (base modules:
-+# MOD_POLICYDB_VERSION_INFINIBAND); older versions cannot hold them.
-+ibpkeycon fe80:: 0xFFFF gen_context(sys_user:sys_role:pkey_t, s0)
-+ibendportcon mlx4_0 1 gen_context(sys_user:sys_role:endport_t, s0)
-diff --git a/libsepol/tests/test-write.c b/libsepol/tests/test-write.c
-new file mode 100644
-index 000000000000..6888c240d191
---- /dev/null
-+++ b/libsepol/tests/test-write.c
-@@ -0,0 +1,138 @@
-+#include "test-write.h"
-+
-+#include "helpers.h"
-+
-+#include <sepol/debug.h>
-+#include <sepol/handle.h>
-+#include <sepol/policydb/expand.h>
-+#include <sepol/policydb/link.h>
-+
-+#include <stdarg.h>
++++ b/libsepol/tests/regression/test_typebounds_depth.c
+@@ -0,0 +1,74 @@
++#include <assert.h>
 +#include <stdio.h>
++#include <stdlib.h>
 +#include <string.h>
 +
-+extern int mls;
++#include <sepol/cil/cil.h>
++#include <sepol/policydb/policydb.h>
 +
-+struct ibcon_warnings {
-+	unsigned int ibpkey;
-+	unsigned int ibendport;
-+};
++#include "../../src/policydb_validate.h"
 +
-+int write_test_init(void)
++int main(void)
 +{
++	/* t0 bounds t1, t1 bounds t2 and t2 bounds t3; t4 is not bounded. */
++	const char *text =
++		"(handleunknown deny) (mls false) "
++		"(sid kernel) (sidorder (kernel)) "
++		"(sensitivity s0) (sensitivityorder (s0)) "
++		"(user system_u) (role test_r) (type t0) "
++		"(userrole system_u test_r) (roletype test_r t0) "
++		"(userlevel system_u (s0)) (userrange system_u ((s0) (s0))) "
++		"(sidcontext kernel (system_u test_r t0 ((s0) (s0)))) "
++		"(class file (read write)) (classorder (file)) "
++		"(allow t0 self (file (read))) "
++		"(type t1) (type t2) (type t3) (type t4) "
++		"(typebounds t0 t1) (typebounds t1 t2) (typebounds t2 t3) ";
++	cil_db_t *db;
++	sepol_policydb_t *compiled, *loaded;
++	type_datum_t *t0, *t1, *t3, *t4;
++	void *image;
++	size_t image_len;
++
++	cil_db_init(&db);
++	assert(cil_add_file(db, "typebounds-depth.cil", text, strlen(text)) ==
++	       0);
++	assert(cil_compile(db) == 0);
++	assert(cil_build_policydb(db, &compiled) == 0);
++
++	/* Three bounds above t3 are as deep as the kernel accepts. */
++	assert(sepol_policydb_to_image(NULL, compiled, &image, &image_len) ==
++	       0);
++	assert(sepol_policydb_create(&loaded) == 0);
++	assert(sepol_policydb_from_image(NULL, image, image_len, loaded) == 0);
++	free(image);
++	assert(policydb_validate(NULL, &loaded->p) == 0);
++
++	t0 = hashtab_search(loaded->p.p_types.table, "t0");
++	t1 = hashtab_search(loaded->p.p_types.table, "t1");
++	t3 = hashtab_search(loaded->p.p_types.table, "t3");
++	t4 = hashtab_search(loaded->p.p_types.table, "t4");
++	assert(t0 && t1 && t3 && t4);
++	assert(!t0->bounds && t1->bounds == t0->s.value && !t4->bounds);
++
++	/* A fourth bound is too deep. */
++	t4->bounds = t3->s.value;
++	assert(policydb_validate(NULL, &loaded->p) == -1);
++
++	/* A type bounded by itself. */
++	t4->bounds = t4->s.value;
++	assert(policydb_validate(NULL, &loaded->p) == -1);
++	t4->bounds = 0;
++
++	/* Two types bounding each other. */
++	t0->bounds = t1->s.value;
++	assert(policydb_validate(NULL, &loaded->p) == -1);
++	t0->bounds = 0;
++
++	assert(policydb_validate(NULL, &loaded->p) == 0);
++
++	sepol_policydb_free(loaded);
++	sepol_policydb_free(compiled);
++	cil_db_destroy(&db);
++	puts("typebounds depth: 1 chain and 3 invalid controls passed");
 +	return 0;
 +}
-+
-+int write_test_cleanup(void)
-+{
-+	return 0;
-+}
-+
-+#ifdef __GNUC__
-+__attribute__((format(printf, 3, 4)))
-+#endif
-+static void count_ibcon_warnings(void *varg, sepol_handle_t *handle,
-+				 const char *fmt, ...)
-+{
-+	struct ibcon_warnings *warnings = varg;
-+	char msg[256];
-+	va_list ap;
-+
-+	va_start(ap, fmt);
-+	vsnprintf(msg, sizeof(msg), fmt, ap);
-+	va_end(ap);
-+
-+	if (sepol_msg_get_level(handle) != SEPOL_MSG_WARN)
-+		return;
-+	if (strstr(msg, "ibpkeycon"))
-+		warnings->ibpkey++;
-+	if (strstr(msg, "ibendportcon"))
-+		warnings->ibendport++;
-+}
-+
-+/* Write the policy in the given version and count the InfiniBand warnings. */
-+static void write_policy(sepol_handle_t *handle, policydb_t *p,
-+			 unsigned int version, struct ibcon_warnings *warnings)
-+{
-+	struct policy_file pf;
-+
-+	warnings->ibpkey = 0;
-+	warnings->ibendport = 0;
-+
-+	policy_file_init(&pf);
-+	pf.type = PF_LEN;
-+	pf.handle = handle;
-+
-+	p->policyvers = version;
-+	CU_ASSERT(policydb_write(p, &pf) == 0);
-+}
-+
-+/*
-+ * ibpkeycon and ibendportcon statements cannot be represented in policies
-+ * older than POLICYDB_VERSION_INFINIBAND or base modules older than
-+ * MOD_POLICYDB_VERSION_INFINIBAND. Writing such a version drops them, which
-+ * must be reported, since the InfiniBand objects then become unlabeled.
-+ */
-+static void test_write_ibcon_discarded(void)
-+{
-+	policydb_t basemod, expanded;
-+	struct ibcon_warnings warnings;
-+	sepol_handle_t *handle;
-+
-+	handle = sepol_handle_create();
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(handle);
-+	sepol_msg_set_callback(handle, count_ibcon_warnings, &warnings);
-+
-+	if (test_load_policy(&basemod, POLICY_BASE, mls, "test-write",
-+			     "ibcon.conf"))
-+		CU_FAIL_FATAL("Failed to load policy");
-+
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(basemod.ocontexts[OCON_IBPKEY]);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(basemod.ocontexts[OCON_IBENDPORT]);
-+
-+	write_policy(handle, &basemod, MOD_POLICYDB_VERSION_INFINIBAND,
-+		     &warnings);
-+	CU_ASSERT_EQUAL(warnings.ibpkey, 0);
-+	CU_ASSERT_EQUAL(warnings.ibendport, 0);
-+
-+	write_policy(handle, &basemod, MOD_POLICYDB_VERSION_INFINIBAND - 1,
-+		     &warnings);
-+	CU_ASSERT_EQUAL(warnings.ibpkey, 1);
-+	CU_ASSERT_EQUAL(warnings.ibendport, 1);
-+
-+	basemod.policyvers = MOD_POLICYDB_VERSION_MAX;
-+	if (link_modules(NULL, &basemod, NULL, 0, 0))
-+		CU_FAIL_FATAL("Failed to link base module");
-+
-+	if (policydb_init(&expanded))
-+		CU_FAIL_FATAL("Failed to initialize policy");
-+
-+	if (expand_module(NULL, &basemod, &expanded, 0, 0))
-+		CU_FAIL_FATAL("Failed to expand policy");
-+
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(expanded.ocontexts[OCON_IBPKEY]);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(expanded.ocontexts[OCON_IBENDPORT]);
-+
-+	write_policy(handle, &expanded, POLICYDB_VERSION_INFINIBAND, &warnings);
-+	CU_ASSERT_EQUAL(warnings.ibpkey, 0);
-+	CU_ASSERT_EQUAL(warnings.ibendport, 0);
-+
-+	write_policy(handle, &expanded, POLICYDB_VERSION_INFINIBAND - 1,
-+		     &warnings);
-+	CU_ASSERT_EQUAL(warnings.ibpkey, 1);
-+	CU_ASSERT_EQUAL(warnings.ibendport, 1);
-+
-+	policydb_destroy(&basemod);
-+	policydb_destroy(&expanded);
-+	sepol_handle_destroy(handle);
-+}
-+
-+int write_add_tests(CU_pSuite suite)
-+{
-+	if (NULL == CU_add_test(suite, "write_ibcon_discarded",
-+				test_write_ibcon_discarded)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	return 0;
-+}
-diff --git a/libsepol/tests/test-write.h b/libsepol/tests/test-write.h
-new file mode 100644
-index 000000000000..67833b8e3bd5
---- /dev/null
-+++ b/libsepol/tests/test-write.h
-@@ -0,0 +1,10 @@
-+#ifndef TEST_WRITE_H__
-+#define TEST_WRITE_H__
-+
-+#include <CUnit/Basic.h>
-+
-+int write_test_init(void);
-+int write_test_cleanup(void);
-+int write_add_tests(CU_pSuite suite);
-+
-+#endif
 -- 
 2.56.1
 
