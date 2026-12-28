@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492083;
-	b=ky4RfouD0W6JioptpRGANAJkhkyGR9OkhBgUEKXsVBsYmz9n4/NRnuYbAhwMKn2BT2y5
-	 IhBd8NSjlNKPENNRf3yz8rLaW5juUW8ZOesSQ2R6MziNTQ2NLRQscdBKlNPspNCuqpq4O
-	 6LOH/ytH/LrumJUR8Ht7MiU9CG0rrcQBkyMlsJsVITYluGmaINxQi2djxjX2EiH2UPR/R
-	 r67oFl0yg4LPy1JqBkhLkRMoKuWxcFd94H2HKihURyNDZkG1b1RV2eg7333nmJZhN39tM
-	 bpQsDL3bkKD/oaGNXeRbFBkPEH6OfqoMdcr2BJsl0QYXO7TtscKLzNfBvGhcx13wq8Q==
+	t=1798492084;
+	b=yUjK52XKB91H+cLJb/WMVOO+7d2mPqt1BctUt5CN7nsp3UykMiF/JIxLWVkX/iUfy1hM
+	 pNiM24kuJKDodAF7mASMEipJS2tcfxHqv/AykXzzJQJag+J8RAsmM5MwK8YFDgao1493V
+	 Z4/5JHnNsZEYtJUCIVgfyzu/6Wv47b0M2UgCR43N6qSdcDFfnpoc/cLn/+P9huJiz+jyu
+	 nX5fG5VvrLOeoNllufRD1lESkCM9FA2H1Lu8EnDZi1ccEhh0VabDBBUMgdAKx2nER2m5n
+	 sQxD7GAfsWPyKl1fhvUKSHUJbq9/xawjXI/YxkmxhfquCJoRelNBg/8FrJT/jVNVjtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492083;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492084;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=43o+3rB5qu4WC7B5m6mpJGeBVkNu9oZveJ6hMsUJnnA=;
-	b=oKkMWawZtEKQRR9YnL3JheqjAW0BCkv8xc4JtdTx0B6/7B5+Gy28QmEKR/n/ZqS5SO0t
-	 d8AcrvoHI7U2HbXIe5hZFmOAC2sJwR2SvWaGsiOR3AeLdqnGyRYIfW5q/S0QC3RJGoS68
-	 jEpZNELRFDVazzz8yS8oeTvJo1NAVaGcT5pqF1uI0IB3BAMdUYUmiBNeApsjJy9APE4hB
-	 IC7xakvxIiyukReyi0R3JcEkjjCDLg6xfP+37a+vGrwep4gfczfHKvoWy9w5db+3zbDzO
-	 rJ9L5Ezsx8WDpUAuxaluCwNkyoYqL6s67byAW+rEw2tnTtiGE1mu4/eVsHHbUODOt9A==
+	bh=YkXscul6J65QuBQXw4SLIVVb2Ow+rmMI1SX7QW3DOs0=;
+	b=G9fT7L4ZxYqUDKzjoq0V0tjQ+X4mXylthBA7tlrSrtLMaMzaI+3UK3lnQHa/20Yc9mkt
+	 n1wCDFBg0Sp/JvI+sxQVYLQJmcpQfoILa/sO0GTb7geyAfFklI9LnFHus9EjWom/tXvUj
+	 jdRqkZhSQ9oUlHRWhrWLfJdCzAmCbwaSHnIacqduL3EpcwsK7lH98Ch8w4YbftLQdl/Xz
+	 UhU96HIztpdYc4H1qEOdbXI0ZQf70Mx2w21Lt7cNzdMvRr0EFAHYkhIljlGlqku/ogU3u
+	 PVBeIThJn5AcGe1UnCZTABUD/elXPQXUa65GW978A105u5o1sSwJi3tLqHgTLnUoqrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="c7X/aJH6";
-	arc=none smtp.remote-ip=209.85.222.175
-Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EZbDtiUQ;
+	arc=none smtp.remote-ip=209.85.160.174
+Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D862606A6A1
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D862606A6A1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAD0A606A69D
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAD0A606A69D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c7X/aJH6
-Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-93a40a9a01aso761963885a.0
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EZbDtiUQ
+Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-5603d476bc8so64033951cf.1
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492082; x=1799096882; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492083; x=1799096883; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=43o+3rB5qu4WC7B5m6mpJGeBVkNu9oZveJ6hMsUJnnA=;
-        b=c7X/aJH6YAfFVynOf+4PkwSGiE7bBx52vO26hu/mUJ47+zbZ+klMlxPmtVqP3JPXqr
-         3BSIFDYxfBDLoUVM6Y1Q8gLZ/5ptJ9w9zP+GR8fOmpSgiJcQlgPedjrPUyDBmm4eYpI0
-         TQOKYyHU9QNR3BMFVujunfvrM/dj4hAnlfYvifaf3fIIOZwDqkrrt7gNe40wEIffOWEY
-         rveiRLBoHwWCo0gTKrMkk5DWtT8J4MFTCVklRphWnL0G5IIW3pqxonQEuWA3eAkW1/Av
-         IYIVj6Q32EtVFE+PnW8tQVrE1+ep1yH66JvlfTvWXI3mJfUydiBBaWEILI1iylazt22X
-         guOA==
+        bh=YkXscul6J65QuBQXw4SLIVVb2Ow+rmMI1SX7QW3DOs0=;
+        b=EZbDtiUQl3Kl/TFTFXNsxFQw8j6tTezGmCXYNWmgLj5MP8QdEkAhhPDT/M1g1KA3Ts
+         NBg5Z4erF/TNrc2i6b16zeqDmEp/NZBvwYoPbXArMRS7lnh73K3hXnnEt7ZUkQw80veT
+         fFkaMag78dtYTBCumBfCCWAWvG9CPQ50j+kXjsq2qwsSLkCf2icwNhtpmUI8OgvIJLcx
+         HmOi0QXHR+0WusPhTuFiabAqulRKUn3C6WWsKMB/CrVquGp8W+JcWlgBMUWtsCl0FGtH
+         sDtEqgMS1ap77JvispV9h1B4JQcQVTmW2cuaGmmNITi1PKjZKqMozOUiBmTB3ySo8iol
+         EWOw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492082; x=1799096882;
+        d=1e100.net; s=20260707; t=1798492083; x=1799096883;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=43o+3rB5qu4WC7B5m6mpJGeBVkNu9oZveJ6hMsUJnnA=;
-        b=kF9jO0fiR4tUyY+BUkZye2CwtQZyPwmL50NZXbSILVXY6aE/IB2pCetu9OcOAZU2Rv
-         d25f4A+qTGWmjUHpaIXA1P++Kf9VpF2WYc6iCsWwaB7wp/Ud/RfsCmSnr0124pvWM8mV
-         S1I9lL6nVy9VC2ra9gUcZDopTpYYld4N1fvYN4kZRUh1zkAs0eYuwNoFPEnQJsYld//e
-         EMVO5SMD3YwpY+bj20cFs5WuQx7h3+lypoqU/3IUVH1sKhS6y9nSRo9vsLLw/OtMd3o2
-         lXKuJS5Qrtw6hYBRMHSDAwBxuvD+yozqxlVMBOtt536D1z5Lw38h+WXfjC5uGudag1sY
-         8g6A==
-X-Gm-Message-State: AB4q+uFe6Rgi87soHPz39uTx5OEjk4/A1j2yTJJ/vjGFxc0H6gDpAu5J
-	mOSXFHs7FB/GdaWVaG/15QpFBSpx7U/Ts9PTCv1YWzQBwdQjJpUYfsDEb+/+5Zgu
-X-Gm-Gg: AZFdTZdZ/k0L8u55DvBIs+PUhbrDuX+W5+pRWvqn/pwgVsAuJaj0gYYscoAKqV1KQSM
-	klOMRa2BuE0g8Si5dDiYf1hGZbTSWuq3TwUYoVh83jRidcu3ez8FGA+XLOfctf5reI4zJdrzX99
-	t9J+OEpYjt5x21oBi4jDblg7tVbr9DoQBkXbR3NvZW9a0Po89hAJhakCFiFQGg2nWjxwZ4EwD2S
-	mbf9pMaGJBmFVaFHL0SpNM0+iRxO4Xc1jK7X8I05f0M13qPmFuWYnCE5dby1uNHNKrN46CvaKol
-	NOZX36NMWz2t593YeSkiMLrNaVJKnjo92QYN0DGYE96R/OqTiyMhxCEUJ1/Z4TAN9uvkI+bPFo8
-	CgzwOCv/ByYLRXf6XXNkso9j/dP/Gi3SllhjrMyV4wfEKp7m27mbSICSD9i0C6TFj9r0n3DqXrf
-	bi24DJ+/Z215ysRepE18UO7D3AWdKV3CeLJNmW29WjsJR9ggi2crQ414bXVBdZYso6sB4botKmN
-	gxd/uLEREMt0lpG2UKJU/sUEfT8LuSd76Le0TysXYNzEfH3xxiK5Qb/aitKqjbc6R9TP+NtCyJW
-	CRW4I1lIFDlFAHmZUY0Qe/iUmcramw8+B0KapiTDXCCkie414faQ4LDHyzFAWsZmHe1O0g9RhmU
-	ToCn0wT8yafU6729vyzqjaLM7UsQpnI9U0Z5G4FTVrzXCoNfx9ZPa2jJC+0vC8ct/aZHH5slUfA
-	+SzoPgx4A1Pf3U7vhtKB1Pf9QFhUyx9S5jzD8eVGo0RTAyyRWDGMFyUPSRd3WnrQtT2B4C
-X-Received: by 2002:a05:620a:44c2:b0:949:8ee5:6faa with SMTP id af79cd13be357-95628c99974mr3358364685a.4.1798492081958;
-        Mon, 28 Dec 2026 13:08:01 -0800 (PST)
+        bh=YkXscul6J65QuBQXw4SLIVVb2Ow+rmMI1SX7QW3DOs0=;
+        b=HPDsZ/P207LSMSEn3K7w9LBwyHTb2n8ipQ/HCc99lRAU4Es5EK32S0wwJHJ55IDkQV
+         g1IqPga89QeigMApMsKGtBi6W8rMTCnwiSsHnmG6zjW5TD+N5JtiN47/QVm7RRC2hG0f
+         IV1IwgkWLhZmoiEs8MlBjzrOaHknMK2DEF+forlaHgGqH4yRuQAXVS8g0qRuXcs5QHzt
+         6zvXQeRHaBDZEa1mfKyryYu4ptXYaDVJcxJg0S93O3PZrVUSVcsat9f5XLaI7PCQGCax
+         XDwiIRiI/7m3yAEI3Ui8pgSe5ChtTfBpq/hM8DFuvTXNuzyw0Jd6wOz7+KPDDOTkQQKD
+         h8WQ==
+X-Gm-Message-State: AB4q+uFn8WqF19ocMyJ+DkP0nxsjZ2Dtk6Z/DbRLmFUdZoZfm9LJ/WFI
+	OspL3IxZKNtzSJKAFnXzYyEQoIET76MYny4rZ/mI1EFwc5yYsel04z3bRlBxoSFG
+X-Gm-Gg: AZFdTZeRRNHTVWDDh4DZq1sW+ewYba7rF1juqUOIJsC2Nc55r1ILcK2UI8+uv6aIuvH
+	6/XwAELPgv4zYgKbL6zhSyyPB7J4XxsuhIm3yiGMmZa3X7Badq4iMpw99V7WeH8OnD4Dyo6W/5U
+	2cI9yLBrLLGA73FzOSgmeRcYg5iV/PDDERfG2bIQgSG2myICzHWuXG5H0VJqmsHJuKC1X0Z6FaY
+	1reGXGBLEgzu1XLsmjJfyumYkEpGE5N9vd+LHKl3Eda92C+hAVgtnrs/R9+eDTyuv2ShqWrawYF
+	tGx+SgOvjWAojVBcvihO7FnEVT9ODfSSLxV6ZR+xR0yEJ3cvW3zTOoIy7dJqpREDl6Q1z1Wsnk3
+	lBF/Kqvsl9zaJOur29lzPQ1kz41STcoV5RaFPF3sAG8MA2zO7PsB5YWrIV5+9E9NN1wlRvD9zXT
+	ukf7p48FARNAJaj3agKkHTIhcN4VolnFol4jX8Wv1xqS/uq4k/XtqBJqVlrHKCnHij5hyntoZFh
+	GjZCZh174ufIZoSyTNAAxaVj/d/07bF8lpT+4+pxdp1j0wBAhQ16h7ki0WKvVNWmy6D75wZdiK3
+	gTuTgoF4xb3pSvoigRE5VVL2E7qPSetLkyHmkqMiYzdDj3GDEo94KVmvxyCISeKgM22m3ewpNtS
+	0Z09ZV6l4pbMXbsaW9bUMTgFJDwckRe8xTW/a/7sDJMT/MZ63k9tT6cRKf4sAqyY7jWMobmcCME
+	nKNtBt0pfU8aqQuwPOLEghriGV3dNdIq1gQ0h9G2aEbzmjn/OAQ26XNuVjRi++bvyNOaOk
+X-Received: by 2002:a05:620a:6544:b0:949:72f0:cc12 with SMTP id af79cd13be357-9562d184914mr3001669485a.64.1798492082653;
+        Mon, 28 Dec 2026 13:08:02 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.01
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:08:01 -0800 (PST)
+        Mon, 28 Dec 2026 13:08:02 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 089/423] libselinux: let the order of the entries count in the digest of a directory
-Date: Mon, 28 Dec 2026 16:00:40 -0500
-Message-ID: <20261228210648.3758819-89-stephen.smalley.work@gmail.com>
+Subject: [PATCH 090/423] libselinux: selabel_cmp: compare rule order across directory levels
+Date: Mon, 28 Dec 2026 16:00:41 -0500
+Message-ID: <20261228210648.3758819-90-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,389 +104,524 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-"restorecon -D" and "setfiles -D" skip a directory tree whose stored
-digest (security.sehash) matches the file context entries that apply
-to it.  A change in the order of two entries is not always noticed.
-With
+selabel_cmp() calls two file context files equal that give different
+labels.  With
 
-    /srv/vault/.*\.key   system_u:object_r:secret_t:s0
-    /srv/vault/app/.*    system_u:object_r:public_t:s0
+    /srv/www/.*       system_u:object_r:httpd_sys_content_t:s0
+    /srv/www/keys/.*  system_u:object_r:cert_t:s0
 
-/srv/vault/app/site.key is public_t, and secret_t when the two lines
-are the other way round, or when the first is moved to
-file_contexts.local.  The digest of /srv/vault is the same in all
-three cases, so the next run with -D says
+in one file and the same two lines in the other order in a second
+file, /srv/www/keys/tls.key is cert_t for the first file and
+httpd_sys_content_t for the second, and selabel_compare reports
 
-    Skipping restorecon on directory(/srv/vault)
+    spec www_then_keys is equal to spec keys_then_www
 
-and the file keeps its label.
+The two rules are in different nodes of the spec tree, the second in
+a child of the first.  A lookup takes the match of the child node
+unless an ancestor has a match that comes later in the input, while
+spec_node_cmp() only compares the order of the regular expressions
+inside one node.
 
-The digest is made from the list of the entries that partially match
-the directory, in the order of the list, which goes through the tree
-of the entries node by node.  A lookup takes, of the regular
-expressions of different nodes that match, the one that comes last in
-the input files.  Two entries of different nodes can change places in
-the input without changing places in the list.
+After that comparison, pair every regular expression of the smaller
+tree with one of the other tree, such that each pair has the same
+precedence over the pairs in the nodes above it, and return
+SELABEL_INCOMPARABLE when there is no such pairing.  The result can
+only change to SELABEL_INCOMPARABLE, also when the memory for the
+check cannot be allocated.
 
-Keep the input file and the line of an entry with a regular expression
-in the result of a lookup, and put the entries with regular
-expressions into the digest in the order of the input, after the
-literal ones, which a lookup prefers wherever they are.  The order
-goes into the digest and not the line numbers, so a line that is added
-somewhere else does not change it.
-
-When there is no memory for the sorted list, there is no digest, and
-the directory is relabeled.
-
-The digests that earlier releases stored for most directories no
-longer match, which costs one complete run.
-
-Reference: ANT-2026-T2MB0948
-Fixes: 92306daf5219 ("libselinux: rework selabel_file(5) database")
+Fixes: 08e0a3489b58 ("libselinux: restore previous regex spec ordering")
+Reference: ANT-2026-OP8V40TC
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libselinux/src/label_file.c               |  58 +++++++-
- libselinux/src/label_file.h               |   2 +
- libselinux/tests/.gitignore               |   1 +
- libselinux/tests/Makefile                 |   6 +
- libselinux/tests/test_digest_rule_order.c | 171 ++++++++++++++++++++++
- 5 files changed, 237 insertions(+), 1 deletion(-)
- create mode 100644 libselinux/tests/test_digest_rule_order.c
+ libselinux/src/label_file.c           | 163 +++++++++++++++-
+ libselinux/tests/.gitignore           |   1 +
+ libselinux/tests/Makefile             |   6 +
+ libselinux/tests/test_compare_order.c | 256 ++++++++++++++++++++++++++
+ 4 files changed, 425 insertions(+), 1 deletion(-)
+ create mode 100644 libselinux/tests/test_compare_order.c
 
 diff --git a/libselinux/src/label_file.c b/libselinux/src/label_file.c
-index b8695d58b860..ee1d38e6fdc6 100644
+index ee1d38e6fdc6..e6ad25523356 100644
 --- a/libselinux/src/label_file.c
 +++ b/libselinux/src/label_file.c
-@@ -2276,6 +2276,8 @@ static struct lookup_result *all_node_specs(struct spec_node *node,
- 
- 		*r = (struct lookup_result){
- 			.regex_str = rspec->regex_str,
-+			.lineno = rspec->lineno,
-+			.inputno = rspec->inputno,
- 			.prefix_len = rspec->prefix_len,
- 			.file_kind = rspec->file_kind,
- 			.lr = &rspec->lr,
-@@ -2499,6 +2501,8 @@ static struct lookup_result *lookup_check_node(struct spec_node *node,
- 
- 				*r = (struct lookup_result){
- 					.regex_str = rspec->regex_str,
-+					.lineno = rspec->lineno,
-+					.inputno = rspec->inputno,
- 					.prefix_len = rspec->prefix_len,
- 					.file_kind = rspec->file_kind,
- 					.lr = &rspec->lr,
-@@ -2845,6 +2849,22 @@ oom:
- 	return false;
+@@ -3470,10 +3470,162 @@ static enum selabel_cmp_result spec_node_cmp(const struct spec_node *node1,
+ 	return result;
  }
  
-+/* Order regex matches the way lookup prefers them: the last one wins */
-+static int compare_regex_result(const void *p1, const void *p2)
-+{
-+	const struct lookup_result *r1 =
-+		*(const struct lookup_result *const *)p1;
-+	const struct lookup_result *r2 =
-+		*(const struct lookup_result *const *)p2;
-+	int ret;
-+
-+	ret = spaceship_cmp(r1->inputno, r2->inputno);
-+	if (ret)
-+		return ret;
-+
-+	return spaceship_cmp(r1->lineno, r2->lineno);
-+}
-+
- static bool hash_all_partial_matches(struct selabel_handle *rec,
- 				     const char *key, uint8_t *digest)
- {
-@@ -2861,6 +2881,40 @@ static bool hash_all_partial_matches(struct selabel_handle *rec,
- 		return false;
- 	}
- 
-+	/*
-+	 * The matches are listed node by node, but lookup decides between
-+	 * regex specs of different nodes by their input order. Hash the regex
-+	 * matches in that order, after the literal ones which always take
-+	 * precedence, so that the digest changes whenever the precedence does.
-+	 */
-+	const struct lookup_result **ordered;
-+	size_t matches_num = 0, literals_num = 0, literal_idx, regex_idx;
-+
-+	for (const struct lookup_result *m = matches; m; m = m->next) {
-+		matches_num++;
-+		if (!m->has_meta_chars)
-+			literals_num++;
-+	}
-+
-+	/* without the list there is no digest, and the caller relabels */
-+	ordered = calloc(matches_num, sizeof(*ordered));
-+	if (!ordered) {
-+		free_lookup_result(matches);
-+		return false;
-+	}
-+
-+	literal_idx = 0;
-+	regex_idx = literals_num;
-+	for (const struct lookup_result *m = matches; m; m = m->next) {
-+		if (m->has_meta_chars)
-+			ordered[regex_idx++] = m;
-+		else
-+			ordered[literal_idx++] = m;
-+	}
-+
-+	qsort(ordered + literals_num, matches_num - literals_num,
-+	      sizeof(*ordered), compare_regex_result);
-+
- 	/*
- 	 * <<none>> entries override less specific ones, so they are part of
- 	 * the digest, but on their own they do not label anything.
-@@ -2869,7 +2923,8 @@ static bool hash_all_partial_matches(struct selabel_handle *rec,
- 	Sha1Context context;
- 	Sha1Initialise(&context);
- 
--	for (const struct lookup_result *m = matches; m; m = m->next) {
-+	for (size_t i = 0; i < matches_num; i++) {
-+		const struct lookup_result *m = ordered[i];
- 		const char *regex_str = m->regex_str;
- 		uint8_t file_kind = m->file_kind;
- 		const char *ctx_raw = m->lr->ctx_raw;
-@@ -2882,6 +2937,7 @@ static bool hash_all_partial_matches(struct selabel_handle *rec,
- 		Sha1Update(&context, ctx_raw, strlen(ctx_raw) + 1);
- 	}
- 
-+	free(ordered);
- 	free_lookup_result(matches);
- 
- 	if (!any_context) {
-diff --git a/libselinux/src/label_file.h b/libselinux/src/label_file.h
-index 70581d434119..418793671f44 100644
---- a/libselinux/src/label_file.h
-+++ b/libselinux/src/label_file.h
-@@ -53,7 +53,9 @@
- struct lookup_result {
- 	const char *regex_str;
- 	struct selabel_lookup_rec *lr;
-+	uint32_t lineno; /* only set for regex specs */
- 	uint16_t prefix_len;
-+	uint8_t inputno; /* only set for regex specs */
- 	uint8_t file_kind;
- 	bool has_meta_chars;
- 	struct lookup_result *next;
-diff --git a/libselinux/tests/.gitignore b/libselinux/tests/.gitignore
-index e1235f88f884..59ffd90823d8 100644
---- a/libselinux/tests/.gitignore
-+++ b/libselinux/tests/.gitignore
-@@ -42,4 +42,5 @@ test-restorecon-digest
- /test-restorecon-relabeled
- /test-literal-duplicates
- /test-digest-none
-+/test-digest-rule-order
- /test-restorecon-foreign-proc
-diff --git a/libselinux/tests/Makefile b/libselinux/tests/Makefile
-index 46b5db5f2ecd..f4bdbe379b27 100644
---- a/libselinux/tests/Makefile
-+++ b/libselinux/tests/Makefile
-@@ -72,6 +72,7 @@ test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-r
- 	./test-restorecon-relabeled
- 	./test-literal-duplicates ../utils/sefcontext_compile
- 	./test-digest-none
-+	./test-digest-rule-order
- 	./test-restorecon-foreign-proc
- 
- clean:
-@@ -108,6 +109,7 @@ clean:
- 	rm -f test-restorecon-relabeled
- 	rm -f test-literal-duplicates
- 	rm -f test-digest-none
-+	rm -f test-digest-rule-order
- 	rm -f test-restorecon-foreign-proc
- 
- test-restorecon-exclude: test_restorecon_exclude.c ../src/libselinux.a
-@@ -237,6 +239,10 @@ test: test-digest-none
- test-digest-none: test_digest_none.c ../src/libselinux.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=getfilecon_raw,--wrap=setfilecon_raw,--wrap=getxattr,--wrap=fsetxattr,--wrap=fremovexattr,--wrap=fstatfs,--wrap=fstatfs64 $(PCRE_LDLIBS) -ldl -pthread
- 
-+test: test-digest-rule-order
-+test-digest-rule-order: test_digest_rule_order.c ../src/libselinux.a
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(PCRE_LDLIBS) -ldl -pthread
-+
- test: test-restorecon-foreign-proc
- test-restorecon-foreign-proc: test_restorecon_foreign_proc.c ../src/libselinux.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(ERROR_WRAPS) statfs statfs64) $(PCRE_LDLIBS) -ldl -pthread
-diff --git a/libselinux/tests/test_digest_rule_order.c b/libselinux/tests/test_digest_rule_order.c
-new file mode 100644
-index 000000000000..646cbc152065
---- /dev/null
-+++ b/libselinux/tests/test_digest_rule_order.c
-@@ -0,0 +1,171 @@
-+/* SPDX-License-Identifier: CC0-1.0 */
-+#define _GNU_SOURCE
-+#undef NDEBUG
-+#include <assert.h>
-+#include <stdbool.h>
-+#include <stdio.h>
-+#include <stdint.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <unistd.h>
-+#include <selinux/label.h>
-+#include <selinux/selinux.h>
-+
-+#define DIGEST_LEN 20
-+#define CTX(type) " system_u:object_r:" type ":s0\n"
-+
-+/* Regex specs stored in the spec nodes srv/vault and srv/vault/app. */
-+#define KEY_RULE "/srv/vault/.*\\.key" CTX("secret_t")
-+#define APP_RULE "/srv/vault/app/.*" CTX("public_t")
-+/* A second regex spec stored in the same node as KEY_RULE. */
-+#define PEM_RULE "/srv/vault/.*\\.(key|pem)" CTX("public_t")
-+/* A literal spec, preferred over any regex spec regardless of the order. */
-+#define LITERAL_RULE "/srv/vault/app/site\\.key" CTX("literal_t")
-+#define OTHER_RULE "/opt/other(/.*)?" CTX("other_t")
-+
-+static const char file[] = "/srv/vault/app/site.key";
-+static const char *const dirs[] = { "/", "/srv", "/srv/vault",
-+				    "/srv/vault/app" };
-+#define DIRS_NUM (sizeof(dirs) / sizeof(dirs[0]))
-+
-+struct result {
-+	uint8_t digests[DIRS_NUM][DIGEST_LEN];
-+	char type[32];
++/* Maps the regex specs of one node onto those of its counterpart node */
++struct rspec_pairing {
++	const struct spec_node *sub, *super;
++	const struct rspec_pairing *parent;
++	/* per regex spec of sub: smallest index in super still eligible */
++	uint32_t *peers;
 +};
 +
-+static char fc[64], local[64];
-+
-+static void put(const char *path, const char *text)
++static size_t rspec_count(const struct spec_node *node)
 +{
-+	FILE *fp = fopen(path, "w");
-+	assert(fp && fputs(text, fp) >= 0 && fclose(fp) == 0);
-+}
++	size_t num = node->regex_specs_num;
 +
-+/*
-+ * Load the given file_contexts and file_contexts.local, and return the type
-+ * assigned to the file together with the digests of the directories above it.
-+ */
-+static struct result load(const char *base_rules, const char *local_rules)
-+{
-+	struct selinux_opt opts[] = { { SELABEL_OPT_PATH, fc } };
-+	struct selabel_handle *h;
-+	struct result res;
-+	char *context = NULL, *type, *end;
-+
-+	put(fc, base_rules);
-+	put(local, local_rules);
-+
-+	h = selabel_open(SELABEL_CTX_FILE, opts, 1);
-+	assert(h);
-+
-+	assert(selabel_lookup_raw(h, &context, file, 0) == 0);
-+	type = strstr(context, ":object_r:");
-+	assert(type);
-+	type += strlen(":object_r:");
-+	end = strchr(type, ':');
-+	assert(end && (size_t)(end - type) < sizeof(res.type));
-+	memcpy(res.type, type, end - type);
-+	res.type[end - type] = '\0';
-+	freecon(context);
-+
-+	for (size_t i = 0; i < DIRS_NUM; i++) {
-+		uint8_t *digest = res.digests[i];
-+
-+		assert(selabel_hash_all_partial_matches(h, dirs[i], digest));
-+	}
-+
-+	selabel_close(h);
-+	return res;
-+}
-+
-+/* Count the directories whose digest differs between the two results. */
-+static size_t changed_dirs(const struct result *r1, const struct result *r2)
-+{
-+	size_t num = 0;
-+
-+	for (size_t i = 0; i < DIRS_NUM; i++) {
-+		if (memcmp(r1->digests[i], r2->digests[i], DIGEST_LEN) != 0)
-+			num++;
-+	}
++	for (uint32_t i = 0; i < node->children_num; i++)
++		num += rspec_count(&node->children[i]);
 +
 +	return num;
 +}
 +
 +/*
-+ * A directory whose stored digest still matches is skipped by restorecon, so
-+ * the digest of every directory above the file has to change whenever the
-+ * label of the file does.
++ * Count the leading regex specs of an ancestor node that the backward scan of
++ * lookup_check_node() never reaches after rspec matched in a descendant.
 + */
-+static void check(const struct result *r1, const struct result *r2,
-+		  const char *type1, const char *type2)
++static uint32_t rspec_overridden_num(const struct spec_node *ancestor,
++				     const struct regex_spec *rspec)
 +{
-+	bool changed = strcmp(type1, type2) != 0;
++	uint32_t i;
 +
-+	assert(strcmp(r1->type, type1) == 0);
-+	assert(strcmp(r2->type, type2) == 0);
-+	assert(changed_dirs(r1, r2) == (changed ? DIRS_NUM : 0));
++	for (i = ancestor->regex_specs_num; i > 0; i--) {
++		const struct regex_spec *other = &ancestor->regex_specs[i - 1];
++
++		if (other->inputno < rspec->inputno ||
++		    (other->inputno == rspec->inputno &&
++		     other->lineno < rspec->lineno))
++			break;
++	}
++
++	return i;
 +}
 +
-+int main(void)
++/*
++ * Require rspec2 to override the peer of each ancestor spec that rspec1
++ * overrides; peers of specs it must not override are moved up past its reach.
++ */
++static bool rspec_order_match(const struct rspec_pairing *ancestor,
++			      const struct regex_spec *rspec1,
++			      const struct regex_spec *rspec2, bool *advanced)
 +{
-+	char tmp[] = "/tmp/digest-rule-order-XXXXXX";
-+	struct result r1, r2;
-+	unsigned cases = 0;
++	for (; ancestor; ancestor = ancestor->parent) {
++		uint32_t num1 = rspec_overridden_num(ancestor->sub, rspec1);
++		uint32_t num2 = rspec_overridden_num(ancestor->super, rspec2);
 +
-+	assert(mkdtemp(tmp));
-+	snprintf(fc, sizeof(fc), "%s/fc", tmp);
-+	snprintf(local, sizeof(local), "%s/fc.local", tmp);
++		if (num1 > 0 && ancestor->peers[num1 - 1] >= num2)
++			return false;
 +
-+	/* Two regex specs of different nodes swapped within one file. */
-+	r1 = load(KEY_RULE APP_RULE, "");
-+	r2 = load(APP_RULE KEY_RULE, "");
-+	check(&r1, &r2, "public_t", "secret_t");
-+	cases++;
++		if (num1 < ancestor->sub->regex_specs_num &&
++		    ancestor->peers[num1] < num2) {
++			ancestor->peers[num1] = num2;
++			*advanced = true;
++		}
++	}
 +
-+	/* The same swap in file_contexts.local. */
-+	r1 = load(OTHER_RULE, KEY_RULE APP_RULE);
-+	r2 = load(OTHER_RULE, APP_RULE KEY_RULE);
-+	check(&r1, &r2, "public_t", "secret_t");
-+	cases++;
++	return true;
++}
 +
-+	/* One of the two moved to the later file, and the other one. */
-+	r1 = load(KEY_RULE APP_RULE, "");
-+	r2 = load(APP_RULE, KEY_RULE);
-+	check(&r1, &r2, "public_t", "secret_t");
-+	r1 = load(KEY_RULE, APP_RULE);
-+	check(&r1, &r2, "public_t", "secret_t");
-+	cases += 2;
++static bool spec_node_pair(const struct spec_node *sub,
++			   const struct spec_node *super,
++			   const struct rspec_pairing *parent, uint32_t **peers,
++			   bool *advanced)
++{
++	const struct rspec_pairing pairing = { sub, super, parent, *peers };
 +
-+	/* Two regex specs of the same node swapped. */
-+	r1 = load(KEY_RULE PEM_RULE, "");
-+	r2 = load(PEM_RULE KEY_RULE, "");
-+	check(&r1, &r2, "public_t", "secret_t");
-+	cases++;
++	*peers += sub->regex_specs_num;
 +
-+	/* The same swap, which changes the label of /srv/vault/other.key. */
-+	r1 = load(KEY_RULE PEM_RULE APP_RULE, "");
-+	r2 = load(PEM_RULE KEY_RULE APP_RULE, "");
-+	assert(strcmp(r1.type, "public_t") == 0);
-+	assert(strcmp(r2.type, "public_t") == 0);
-+	assert(memcmp(r1.digests[2], r2.digests[2], DIGEST_LEN) != 0);
-+	cases++;
++	for (uint32_t i = 0, j = 0; i < sub->regex_specs_num; i++, j++) {
++		const struct regex_spec *rspec1 = &sub->regex_specs[i];
 +
-+	/* A literal spec wins wherever it is. */
-+	r1 = load(LITERAL_RULE KEY_RULE APP_RULE, "");
-+	r2 = load(KEY_RULE APP_RULE LITERAL_RULE, "");
-+	check(&r1, &r2, "literal_t", "literal_t");
-+	cases++;
++		if (j < pairing.peers[i])
++			j = pairing.peers[i];
 +
-+	/* Only the order counts, not the line numbers. */
-+	r1 = load(KEY_RULE APP_RULE, "");
-+	r2 = load("# comment\n\n" KEY_RULE "\n" APP_RULE, "");
-+	check(&r1, &r2, "public_t", "public_t");
-+	r1 = load(APP_RULE, KEY_RULE);
-+	r2 = load("\n" APP_RULE, "# comment\n" KEY_RULE);
-+	check(&r1, &r2, "secret_t", "secret_t");
-+	cases += 2;
++		for (; j < super->regex_specs_num; j++) {
++			const struct regex_spec *rspec2 =
++				&super->regex_specs[j];
 +
-+	assert(unlink(fc) == 0 && unlink(local) == 0 && rmdir(tmp) == 0);
-+	printf("Digest rule order: %u scenarios passed.\n", cases);
++			if (rspec1->file_kind == rspec2->file_kind &&
++			    strcmp(rspec1->regex_str, rspec2->regex_str) == 0 &&
++			    rspec_order_match(parent, rspec1, rspec2, advanced))
++				break;
++		}
++
++		if (j >= super->regex_specs_num) {
++			selinux_log(
++				SELINUX_INFO,
++				"selabel_cmp: mismatch regex order in stem %s entry %u: (%s, %s, %s)\n",
++				fmt_stem(sub->stem), i, rspec1->regex_str,
++				file_kind_to_string(rspec1->file_kind),
++				rspec1->lr.ctx_raw);
++			return false;
++		}
++
++		pairing.peers[i] = j;
++	}
++
++	for (uint32_t i = 0, j = 0; i < sub->children_num; i++, j++) {
++		const struct spec_node *child = &sub->children[i];
++
++		/* spec_node_cmp() has found every child of sub in super */
++		while (strcmp(child->stem, super->children[j].stem) != 0)
++			j++;
++
++		if (!spec_node_pair(child, &super->children[j], &pairing, peers,
++				    advanced))
++			return false;
++	}
++
++	return true;
++}
++
++/*
++ * lookup_check_node() picks between the regex matches of a node and of its
++ * ancestors by input position. Verify that every regex spec of the tree sub
++ * has a single peer in the tree super which keeps that precedence. A repeated
++ * entry may prove to be the wrong peer of an ancestor spec only once a
++ * descendant is visited, hence repeat the walk until no peer moves anymore.
++ */
++static bool spec_tree_order_contained(const struct spec_node *sub,
++				      const struct spec_node *super)
++{
++	size_t num = rspec_count(sub);
++	uint32_t *peers;
++	bool contained, advanced;
++
++	if (num == 0)
++		return true;
++
++	peers = calloc(num, sizeof(*peers));
++	if (!peers) {
++		selinux_log(SELINUX_ERROR, "selabel_cmp: Out of memory\n");
++		return false;
++	}
++
++	do {
++		uint32_t *next = peers;
++
++		advanced = false;
++		contained = spec_node_pair(sub, super, NULL, &next, &advanced);
++	} while (contained && advanced);
++
++	free(peers);
++	return contained;
++}
++
+ FUZZ_EXTERN enum selabel_cmp_result cmp(const struct selabel_handle *h1,
+ 					const struct selabel_handle *h2)
+ {
+ 	const struct saved_data *data1, *data2;
++	enum selabel_cmp_result result;
+ 
+ 	/* Ensured by selabel_cmp() */
+ 	assert(h1->backend == SELABEL_CTX_FILE &&
+@@ -3487,7 +3639,16 @@ FUZZ_EXTERN enum selabel_cmp_result cmp(const struct selabel_handle *h1,
+ 	if (data2->num_specs == 0)
+ 		return SELABEL_SUPERSET;
+ 
+-	return spec_node_cmp(data1->root, data2->root);
++	result = spec_node_cmp(data1->root, data2->root);
++	if (result == SELABEL_INCOMPARABLE)
++		return result;
++
++	if (result == SELABEL_SUPERSET ?
++		    !spec_tree_order_contained(data2->root, data1->root) :
++		    !spec_tree_order_contained(data1->root, data2->root))
++		return SELABEL_INCOMPARABLE;
++
++	return result;
+ }
+ 
+ int selabel_file_init(struct selabel_handle *rec,
+diff --git a/libselinux/tests/.gitignore b/libselinux/tests/.gitignore
+index 59ffd90823d8..f5b4e8bc7b5c 100644
+--- a/libselinux/tests/.gitignore
++++ b/libselinux/tests/.gitignore
+@@ -44,3 +44,4 @@ test-restorecon-digest
+ /test-digest-none
+ /test-digest-rule-order
+ /test-restorecon-foreign-proc
++/test-compare-order
+diff --git a/libselinux/tests/Makefile b/libselinux/tests/Makefile
+index f4bdbe379b27..eb7132b75219 100644
+--- a/libselinux/tests/Makefile
++++ b/libselinux/tests/Makefile
+@@ -74,6 +74,7 @@ test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-r
+ 	./test-digest-none
+ 	./test-digest-rule-order
+ 	./test-restorecon-foreign-proc
++	./test-compare-order ../utils/sefcontext_compile
+ 
+ clean:
+ 	rm -f test-context-level
+@@ -111,6 +112,7 @@ clean:
+ 	rm -f test-digest-none
+ 	rm -f test-digest-rule-order
+ 	rm -f test-restorecon-foreign-proc
++	rm -f test-compare-order
+ 
+ test-restorecon-exclude: test_restorecon_exclude.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(EXCLUDE_WRAPS)) $(PCRE_LDLIBS) -ldl -pthread
+@@ -246,3 +248,7 @@ test-digest-rule-order: test_digest_rule_order.c ../src/libselinux.a
+ test: test-restorecon-foreign-proc
+ test-restorecon-foreign-proc: test_restorecon_foreign_proc.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(ERROR_WRAPS) statfs statfs64) $(PCRE_LDLIBS) -ldl -pthread
++
++test: test-compare-order
++test-compare-order: test_compare_order.c ../src/libselinux.a
++	$(CC) $(CPPFLAGS) $(CFLAGS) -DUSE_PCRE2 -DPCRE2_CODE_UNIT_WIDTH=8 $(LDFLAGS) -o $@ $^ -Wl,--wrap=calloc $(PCRE_LDLIBS) -ldl -pthread
+diff --git a/libselinux/tests/test_compare_order.c b/libselinux/tests/test_compare_order.c
+new file mode 100644
+index 000000000000..ab28242e3f8f
+--- /dev/null
++++ b/libselinux/tests/test_compare_order.c
+@@ -0,0 +1,256 @@
++/* SPDX-License-Identifier: CC0-1.0 */
++#define _GNU_SOURCE
++#undef NDEBUG
++#include <assert.h>
++#include <errno.h>
++#include <stdbool.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/stat.h>
++#include <sys/wait.h>
++#include <unistd.h>
++#include <selinux/label.h>
++#include "label_file.h"
++
++/* One regex line each: for the root, a chain of nodes and a sibling node. */
++#define ROOT "/.* system_u:object_r:default_t:s0\n"
++#define SRV "/srv/.* system_u:object_r:var_t:s0\n"
++#define WWW "/srv/www/.* system_u:object_r:httpd_sys_content_t:s0\n"
++#define WWW_DIR "/srv/www/.* -d system_u:object_r:httpd_sys_content_t:s0\n"
++#define WWW_K "/srv/www/k.* system_u:object_r:cert_t:s0\n"
++#define WWW_LOG "/srv/www/log.* system_u:object_r:httpd_log_t:s0\n"
++#define KEYS "/srv/www/keys/.* system_u:object_r:cert_t:s0\n"
++#define KEYS_PUB "/srv/www/keys/pub.* system_u:object_r:usr_t:s0\n"
++#define FTP "/srv/ftp/.* system_u:object_r:public_content_t:s0\n"
++#define LITERAL "/srv/www/keys/README system_u:object_r:usr_t:s0\n"
++
++struct config {
++	const char *base, *local;
++	/* Give one entry another line number, as a compiled file may do. */
++	uint32_t old_lineno, new_lineno;
++};
++
++#define BASE(b) { b, NULL, 0, 0 }
++#define LOCAL(b, l) { b, l, 0, 0 }
++#define MOVED(b, old, new) { b, NULL, old, new }
++
++static const struct {
++	struct config first, second;
++	enum selabel_cmp_result expected;
++} tests[] = {
++	/* A node against its parent */
++	{ BASE(WWW KEYS), BASE(WWW KEYS), SELABEL_EQUAL },
++	{ BASE(WWW KEYS), BASE(KEYS WWW), SELABEL_INCOMPARABLE },
++	{ BASE(WWW KEYS WWW_K), BASE(WWW WWW_K KEYS), SELABEL_INCOMPARABLE },
++	{ BASE(KEYS WWW KEYS_PUB), BASE(KEYS KEYS_PUB WWW),
++	  SELABEL_INCOMPARABLE },
++	{ BASE(WWW_DIR KEYS WWW), BASE(KEYS WWW), SELABEL_SUPERSET },
++	{ BASE(WWW_DIR KEYS WWW), BASE(WWW KEYS), SELABEL_INCOMPARABLE },
++	/* A node against ancestors further up */
++	{ BASE(SRV KEYS), BASE(KEYS SRV), SELABEL_INCOMPARABLE },
++	{ BASE(ROOT KEYS), BASE(KEYS ROOT), SELABEL_INCOMPARABLE },
++	/* Entries of the same node */
++	{ BASE(WWW WWW_K), BASE(WWW_K WWW), SELABEL_INCOMPARABLE },
++	/* Siblings, literals and comments do not affect any lookup */
++	{ BASE(SRV WWW FTP), BASE(SRV FTP WWW), SELABEL_EQUAL },
++	{ BASE(LITERAL WWW), BASE(WWW LITERAL), SELABEL_EQUAL },
++	{ BASE(WWW KEYS), BASE("#\n" WWW "#\n#\n" KEYS), SELABEL_EQUAL },
++	/* Extra entries on one side */
++	{ BASE(WWW KEYS), BASE(ROOT WWW WWW_K KEYS SRV), SELABEL_SUBSET },
++	{ BASE(WWW KEYS), BASE(KEYS WWW FTP), SELABEL_INCOMPARABLE },
++	{ BASE(WWW KEYS), BASE(KEYS WWW_K WWW), SELABEL_INCOMPARABLE },
++	{ BASE(WWW KEYS), BASE(KEYS_PUB KEYS WWW), SELABEL_INCOMPARABLE },
++	{ BASE(WWW KEYS), BASE(KEYS WWW LITERAL), SELABEL_INCOMPARABLE },
++	/* Entries spread over two inputs */
++	{ BASE(WWW KEYS), LOCAL("#\n" WWW, KEYS), SELABEL_EQUAL },
++	{ BASE(WWW KEYS), LOCAL("#\n" KEYS, WWW), SELABEL_INCOMPARABLE },
++	{ LOCAL(WWW, KEYS), LOCAL(KEYS, WWW), SELABEL_INCOMPARABLE },
++	/* The second input repeats entries of the first */
++	{ BASE(WWW KEYS), LOCAL(WWW KEYS, WWW), SELABEL_SUBSET },
++	{ BASE(KEYS WWW), LOCAL(WWW KEYS, WWW), SELABEL_SUBSET },
++	{ BASE(WWW KEYS), LOCAL(KEYS WWW, KEYS), SELABEL_SUBSET },
++	{ BASE(WWW KEYS), LOCAL(KEYS WWW, WWW KEYS), SELABEL_SUBSET },
++	{ LOCAL(WWW KEYS, WWW), LOCAL(WWW, WWW KEYS), SELABEL_INCOMPARABLE },
++	{ LOCAL(KEYS WWW, KEYS), LOCAL(KEYS, KEYS WWW), SELABEL_INCOMPARABLE },
++	{ BASE(KEYS WWW SRV), LOCAL(SRV WWW KEYS, WWW SRV), SELABEL_SUBSET },
++	{ BASE(WWW SRV FTP), LOCAL(SRV WWW FTP, SRV FTP), SELABEL_SUBSET },
++	/* No single copy of the repeated entry suits all related entries */
++	{ BASE(ROOT SRV FTP), LOCAL(SRV ROOT FTP, SRV), SELABEL_INCOMPARABLE },
++	{ BASE(WWW SRV FTP), LOCAL(SRV WWW FTP, SRV), SELABEL_INCOMPARABLE },
++	{ BASE(WWW ROOT WWW_K), LOCAL(ROOT WWW WWW_K, ROOT),
++	  SELABEL_INCOMPARABLE },
++	{ BASE(KEYS WWW SRV), LOCAL(WWW KEYS SRV, WWW), SELABEL_INCOMPARABLE },
++	/* Descending line numbers in the parent node */
++	{ BASE(KEYS WWW_LOG WWW), MOVED("#\n" KEYS WWW_LOG WWW, 4, 1),
++	  SELABEL_INCOMPARABLE },
++	{ BASE(WWW_LOG WWW KEYS), MOVED("#\n" KEYS WWW_LOG WWW, 4, 1),
++	  SELABEL_EQUAL },
++	{ BASE(KEYS WWW), MOVED("#\n" KEYS WWW WWW_LOG, 4, 1),
++	  SELABEL_INCOMPARABLE },
++	{ BASE(WWW KEYS), MOVED("#\n" KEYS WWW WWW_LOG, 4, 1), SELABEL_SUBSET },
++	/* Descending line numbers in the child node */
++	{ BASE(WWW KEYS KEYS_PUB), MOVED("#\n" WWW KEYS KEYS_PUB, 4, 1),
++	  SELABEL_INCOMPARABLE },
++	{ BASE(KEYS KEYS_PUB WWW), MOVED(KEYS KEYS_PUB WWW, 1, 4),
++	  SELABEL_INCOMPARABLE },
++	/* On equal line numbers the ancestor takes precedence */
++	{ BASE(WWW KEYS), MOVED(WWW KEYS, 2, 1), SELABEL_INCOMPARABLE },
++	{ BASE(KEYS WWW), MOVED(WWW KEYS, 2, 1), SELABEL_EQUAL },
++};
++
++static const char *compiler;
++static bool fail_calloc;
++
++void *__real_calloc(size_t nmemb, size_t size);
++void *__wrap_calloc(size_t nmemb, size_t size);
++
++void *__wrap_calloc(size_t nmemb, size_t size)
++{
++	if (fail_calloc) {
++		errno = ENOMEM;
++		return NULL;
++	}
++	return __real_calloc(nmemb, size);
++}
++
++static void put(const char *path, const char *text, unsigned int binary)
++{
++	FILE *fp = fopen(path, "we");
++	assert(fp && fputs(text, fp) >= 0 && fclose(fp) == 0);
++	if (binary) {
++		pid_t pid = fork();
++		assert(pid >= 0);
++		if (!pid) {
++			execl(compiler, compiler, path, (char *)NULL);
++			_exit(127);
++		}
++		int status;
++		assert(waitpid(pid, &status, 0) == pid);
++		assert(WIFEXITED(status) && WEXITSTATUS(status) == 0);
++		/* Without the text only the compiled file can be loaded. */
++		assert(unlink(path) == 0);
++	}
++}
++
++static unsigned int renumber(struct spec_node *node, uint32_t old_lineno,
++			     uint32_t new_lineno)
++{
++	unsigned int found = 0;
++
++	for (uint32_t i = 0; i < node->regex_specs_num; i++) {
++		if (node->regex_specs[i].lineno == old_lineno) {
++			node->regex_specs[i].lineno = new_lineno;
++			found++;
++		}
++	}
++	for (uint32_t i = 0; i < node->children_num; i++)
++		found += renumber(&node->children[i], old_lineno, new_lineno);
++	return found;
++}
++
++static struct selabel_handle *load(const char *dir, const struct config *config,
++				   unsigned int binary)
++{
++	static const char *const suffixes[] = { "", ".bin", ".local",
++						".local.bin" };
++	char base[256], path[sizeof(base) + sizeof(".local.bin")];
++	struct selinux_opt opt = { SELABEL_OPT_PATH, base };
++	struct selabel_handle *h;
++
++	snprintf(base, sizeof(base), "%s/contexts", dir);
++	put(base, config->base, binary);
++	if (config->local) {
++		snprintf(path, sizeof(path), "%s.local", base);
++		put(path, config->local, binary);
++	}
++
++	h = selabel_open(SELABEL_CTX_FILE, &opt, 1);
++	assert(h);
++	if (config->old_lineno) {
++		struct saved_data *data = h->data;
++		assert(renumber(data->root, config->old_lineno,
++				config->new_lineno) == 1);
++	}
++
++	for (size_t i = 0; i < sizeof(suffixes) / sizeof(suffixes[0]); i++) {
++		snprintf(path, sizeof(path), "%s%s", base, suffixes[i]);
++		assert(unlink(path) == 0 || errno == ENOENT);
++	}
++	return h;
++}
++
++static void same_labels(struct selabel_handle *h1, struct selabel_handle *h2)
++{
++	static const char *const keys[] = { "/srv/www/log",
++					    "/srv/www/keys/tls.key",
++					    "/srv/www/keys/pub.key" };
++
++	for (size_t i = 0; i < sizeof(keys) / sizeof(keys[0]); i++) {
++		char *con1 = NULL, *con2 = NULL;
++		assert(selabel_lookup_raw(h1, &con1, keys[i], S_IFREG) == 0);
++		assert(selabel_lookup_raw(h2, &con2, keys[i], S_IFREG) == 0);
++		assert(!strcmp(con1, con2));
++		freecon(con1);
++		freecon(con2);
++	}
++}
++
++static enum selabel_cmp_result swapped(enum selabel_cmp_result result)
++{
++	if (result == SELABEL_SUBSET)
++		return SELABEL_SUPERSET;
++	if (result == SELABEL_SUPERSET)
++		return SELABEL_SUBSET;
++	return result;
++}
++
++static int quiet(int type, const char *fmt, ...)
++{
++	(void)type;
++	(void)fmt;
++	return 0;
++}
++
++int main(int argc, char **argv)
++{
++	char dir[] = "/tmp/selinux-compare-order-XXXXXX";
++	union selinux_callback cb = { .func_log = quiet };
++	unsigned int cases = 0;
++
++	assert(argc == 2);
++	compiler = argv[1];
++	assert(mkdtemp(dir));
++	selinux_set_callback(SELINUX_CB_LOG, cb);
++
++	for (size_t i = 0; i < sizeof(tests) / sizeof(tests[0]); i++) {
++		/* Bit 0: compile the first input, bit 1: the second */
++		for (unsigned int binary = 0; binary < 4; binary++) {
++			struct selabel_handle *h1 =
++				load(dir, &tests[i].first, binary & 1);
++			struct selabel_handle *h2 =
++				load(dir, &tests[i].second, binary & 2);
++
++			assert(selabel_cmp(h1, h1) == SELABEL_EQUAL);
++			assert(selabel_cmp(h2, h2) == SELABEL_EQUAL);
++			assert(selabel_cmp(h1, h2) == tests[i].expected);
++			assert(selabel_cmp(h2, h1) ==
++			       swapped(tests[i].expected));
++			if (tests[i].expected == SELABEL_EQUAL)
++				same_labels(h1, h2);
++
++			/* An order that cannot be checked is not accepted. */
++			fail_calloc = true;
++			assert(selabel_cmp(h1, h2) == SELABEL_INCOMPARABLE);
++			fail_calloc = false;
++
++			selabel_close(h2);
++			selabel_close(h1);
++			cases++;
++		}
++	}
++
++	assert(rmdir(dir) == 0);
++	printf("compare-order: %u cases passed\n", cases);
 +	return 0;
 +}
 -- 
