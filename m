@@ -1,80 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492085;
-	b=oPD0/OZJBYxLjeevN7fYiYuNGEtF7DxO2TJZK5YyS9KgR9xFstAUJiUduZ6B9OiDeJOB
-	 Yx5S+cM9FArU/+OHV9eUhAdzSOUE9/SyllyWG8hnEf/rb2rObjZ8zT5uqiyAofxJOdhcD
-	 f9SZXYREXyuU1CSjwcQAYX6+xrwcyRNGH1aGlskOSSxoduQIzK9wU9tA7D6cS+N/G8uCj
-	 I2h10H6OGqfxG7h0GuUoy/40qmHTp/Lutq5TtBgpKiXp9qxGWTQW/ignjmatlb4+f0w3G
-	 bm97tJ2kgptv7AkjZ4IAq+ypclTUtiu/VeQCEBLWYrDiceWOw5AB/pKwn2pp9hNWaSA==
+	t=1798492086;
+	b=Bn/7FterZoxs4CAKJ5Zp4IeQn0hD2vhEQ9VqWVvEz8FpDxAO9R6sgySzbzaSPYTyWqqn
+	 RyXFUXEbKg4FMgspSI57tGayXPb+vny3o2x+2H42lew8M1H3sBdajDNrMSmm7TMaPqlbH
+	 n/RVG6zQk5GqSNuSVP2RBarhlzzQBsKQJRFUt+DsWTdG92ptLC+X72ZP/dw4ozCdpCxoM
+	 EZP+iLXlDMVZvKiE07s9jam1eTzpIt7NX2e98XPFmE++BtF64aCWBCx/Wtwts+GGGPreE
+	 R/x7zZN1rpZP3iLnNd2ZiTkPmazVYgNuE6ie3de615GiYE3WbSefROdaiVjJeGzLFsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492085;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492086;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=IBtm9UFTlxUVHccIa/9SRzAX+/gTsnBP4TUDqB0VwW0=;
-	b=AA8wBQaygQy3QQSJBp6X+wobsVsAMIWygntJ7R0Kzm3Y+wrBnTDclM4NGQNAiAqlxh3G
-	 GqbyOWiNNZdSB11K7KQl2p4nZwqGGi5+XZ6zNJIJNsNfElTNisSaStGa7RlvcPRHb99Pd
-	 geFZAjAzfKsPmtwW2UDbUpUDGKSN0PCVLObxIKUWoMHg0Xhr77gPLDcCWSOHumKh1rlrb
-	 jxAKd9oRZrbbnS1hmfmpM+rTo1DKq/8vQT4AsYXXDHuVhrokcRAG/jsxx88rekyLetjd1
-	 b5WK5pxhA6+SCXtiPVjv/iTM9CguOuLH1//n/7Yp/zgXa16LjN0cC1wI/8Lkd1l2rSQ==
+	bh=SPxXnw/QsLDNd5fPbsQUQJdBeDBo0rrv+zX2QJ/SG+U=;
+	b=zgo6mAY0Tyc70b8NtfmbyhnuZS9LMoosyhsWpKxDWKzkZCMocl+hN6dUFgGdIYJud1Uh
+	 7Rk+67FqYv7s9rX8V7zMwzFQCeUssVd8MtuIWjoFoxW8Bl5RVzOyKl7gObnaqMcTD/b9H
+	 Cm0/z5z+qycO1p1E7yTunVf3g+KXk3skhRyOYMSW+eNLDK8zKrGUqjZAGJLoXoNbMA7R4
+	 FXr2xnDXulk7CtBmOG/hDJapb5qZqRZUrdZ1B+Mn3oB7NI9QMyfBNzexOVyZf82PEjmfV
+	 jjRnmiLaCjV95KA86ezVBj3BGD+JR9viYuR+24gk+JdgC6MbFAlhQ+uXa0FFxgM37Jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MGagfW7a;
-	arc=none smtp.remote-ip=209.85.222.177
-Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nJDyEWvt;
+	arc=none smtp.remote-ip=209.85.222.172
+Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75BC6606A69C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBC5C606A69D
 	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75BC6606A69C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBC5C606A69D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MGagfW7a
-Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-952e66f8555so694886185a.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nJDyEWvt
+Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-94f7bb4890dso930396885a.1
         for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492084; x=1799096884; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492085; x=1799096885; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IBtm9UFTlxUVHccIa/9SRzAX+/gTsnBP4TUDqB0VwW0=;
-        b=MGagfW7a7DBbTPVvU0xH3D8KogGAr5DsfY+/j3JZWPCAZr/+As9K+7AnwElCXlGpLo
-         XjcoCf5ivJ1w6OGcqsisItijMXVC6VvSQEnDpvrbHhacA/329fcEU6i6pFrLtZJtagTp
-         4hS5BkZTsrG6LQ5IJRAA06jeIaHAhWe+xmr+onNJCd55rccu7PsGWIvJMZ6VB7JXXnYq
-         Vx4gMz4a5OJutmwpDZPFB8QVsIVcOW/C7boHBRuXTYTUOdaDTYyX8tN+JMZjumu6+W16
-         GquSsm2qD4b9Lja1fmRldPZHYMdXqIi2ImZ9j8VzhN2whsgCMWoJJb3lIUUXd98G327b
-         brmw==
+        bh=SPxXnw/QsLDNd5fPbsQUQJdBeDBo0rrv+zX2QJ/SG+U=;
+        b=nJDyEWvt4/qDiAIwwPckX+Zy8W7B1oqjgmkoPV1MHbYr1Vg42PS/JltBF+l/qjheCR
+         Lf+5rmsLj8S3BG+PoA9M9EwMH3LymKy0NOukBkfyaYjroZUXKPHcQk7pcbUW9DzJq3aP
+         8W4U9uHb4hcIrRvFj0LiuQfaXB0e2E21t6qjZr3YeVgUTX7BxLBeQnoKqfyjfVQEkQp0
+         v09XLMXSsIlo954CDF5u0VQFlKQaoL0BCV8rwRDQMdbvuR1wOs4Qbq2EFWA9nwboRph6
+         rqgR7jLcGxB+fS/sIxCqx02jU3oyWvI433P0zWPGLG/jvMOshaKGMiJjk37psfK7ukPB
+         K24g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492084; x=1799096884;
+        d=1e100.net; s=20260707; t=1798492085; x=1799096885;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IBtm9UFTlxUVHccIa/9SRzAX+/gTsnBP4TUDqB0VwW0=;
-        b=yS3OVrr4RoS0goIkIJgH6OhaOkW9kQuhrym1CH+tdn6VXFjMUjz3Wu8xK/krMsLK6i
-         VNknze/gSTDWtBm9+zYA523vL2RdItbHXhQOlaSemaYxHGNZR5A+QpGH5ZY4/DghpbUb
-         aHeD45sJ/V99aTYbEoqJVMiQoVybvas2RmhqF/kzQZL+45TuhuJ+v21j0UHY6oTUtHA+
-         JPOFA4+rlCVymU+7VGMhW1G4IaiTXiwtTZeRepe9YrMbquAOhyeCU5TbJsEkeFohFCGs
-         AXbDYN1NkmOK6AynfeWXCs842e+Wd8OSXChdbgNgTqg4+6m5R7jIlRFTBZ7VbV3NYt5v
-         p+9A==
-X-Gm-Message-State: AB4q+uEUehjTFfj99DcWDRtI3JR4j4PWq1Q0A5wqfk4cKdOAqFUyzp8B
-	xrTgRt5cdJ6+9MAlBt0Tq3xCRN8m+uwBRVfEh40FSztHmiRuXhNVDZ6wm0T34o/U
-X-Gm-Gg: AZFdTZcXRzF+Gki3KssBlPepClQtWrMCB9UwLYT2klvmmgd9VACGpQ5OeKLW0vtcBLx
-	GZvXpowwbxdELF6fNxrQE1QdSicR/ruX0NP6qPPJ8/d1ozNLGbu3Ei0o2DKNdPGOQj6D29KdqAT
-	w/jgh3IXIjBoUPeGL2bkvhGEOIFOnCYD2XutecqVas6KcXWLAPZpnA6KqfEA8Q9sekAzW/x/g1h
-	0Bq9/WfyFwfgbf2X1bVTqhk/9j/yxT4lkyFdImUjeXDy0Nmh5MMBT8p1HvlMQh5QhJmCokjaq9L
-	w6mGFHB9OVuBFfYDymQWQfVqWe2WX+t/c/2CO8GNSJ0FAu12dQfF5zTnWuIyLtBaqogovX3DIVM
-	8nfMcDRid+pVYNSVqOc6IPZI32ypi0X08tOoz+zke7xoz+KHj6WxdX6aYh0zqaIzDUHtISrGv7Q
-	xQPFZpmsa2/IJbbqvKq/+ZQyCt3+j81cOjZi89QfyX8oWSSj0Vszc2bTCzRfPptYNdmC42FH9qI
-	W4LwrxGPmKh2EwtJoxW8eD1a8FqtuJUAxyPenL/R6IIFxIM6iUIYhmfMD+V1mraidYhc890Ykwx
-	XWXVEKM9XkmbjB0l457hNWe9FdnBRZJuM+IpqFWHAF5hI//A5c4cGgQEw9DKbQ7Gh7ekCWVv2md
-	JrwGJoddVWYXxSb9IWCpCPqmr+iUFv4G2fgw+gNINdnnV6kuK2eNwhwXowLSnXBnb/cYWreozeG
-	vRXYhXwkcAQX0fUccMH595zvqNV657r/xWcBZgNDnbqtApRy0te8fPFSlNw0d6tmBajrVe5qRAf
-	YTQOsTtGhyNGwlGVg==
-X-Received: by 2002:a05:620a:1a2a:b0:953:bac:6471 with SMTP id af79cd13be357-9562bf08591mr3366431085a.27.1798492084426;
+        bh=SPxXnw/QsLDNd5fPbsQUQJdBeDBo0rrv+zX2QJ/SG+U=;
+        b=lxMdh4c82vngGKCD8T22xtz99qR6JmlqGpRS/9ruXTmHhIxSAeI9IgJRAMTA8rYhma
+         fi5IEtfhhhUnyAJy/rRq3NvKz1wPYvbt+O8+5J0rcMlFOhePizvezTtImx55r/NVKTUq
+         FRzxq8FN/TxETTPmMic+P19YUUrH9ZEw0mgqq9otPd3J7kd4MFQZPwEgkmt3E2VxenBi
+         ypE2+gXtmy0EZnmUSvStLcMBltGABYpqiyRN/mIlYIxTtxWaYxMHsRc3z4KPXXV3QSmX
+         OKdMpkXpuyo4bwnBqkp7YpitMUzKor8ujqswkoma4DLfsCkPkX5r5vDE0/IiItvmJBFX
+         2Ifg==
+X-Gm-Message-State: AB4q+uGqgEQeiBUXIWmh1KEobeYrGil3lM0ChYY7MRnyjC4yhCpriO+J
+	NjRGDPA+++6dvYewa/8Es1VjgnI0rz+F8/1ybjme+FUaVWXTCA4krAjRg2nwCcfE
+X-Gm-Gg: AZFdTZfXei4wbSr+xuNa8kihD0aek5ISdli/LpGBb/423uX0QpTaSQnY8wi+5RmTSA6
+	DASITlSwvWVMXyDpG+XY2xarEycEUqcwpbK8QEVi6pOQXsgkjST0iIlg/hMcW6LBm94ljINuwJs
+	Q70689gM5PZUKTg2UdHfwUrNAmWuHVG0rrtqhrGnlaJXSpQqCTNNjPumeFnZsp6O7c8ZDOXlk2A
+	r66X6Tw5csNUpx8K00RHBUnTMmsnhlOFb2mjiftPnuXZRI7nE1RHGsGu1UF40TqEO6tsdoFyewl
+	/idnnseMjomdZBSdFNHScAY5WaxnRAHINlXd5lyMPKQMc288cXY0voBVEcnEAH1Df84DXZyu3Uy
+	sZJhUIbknHj31PMaX05VdQjM5JeqahYOo3mV1JhUldqATqwfSuJ4QuOKBhMLhpZ4wOItfrSjzp8
+	TuxGHHGOwfI0Bh1EESqBPvZhD5x4ejCwua2ZyPwxBdxPrCO9cMEDYDwHG4gp2wrFVjYTS3+Qk/c
+	iNlw5ygN3djGVgMtsCEM7uifj9rkTSjujN6dZrgmzk0YWrDCSrmXXAt419KF4zAuWiAGwwN7o+P
+	07FOhIxOmdAJjGp8jApZnU+6DJCa98rqFYh5nuonRxv3SPbIpcpDYdqf9rxn1bmYLYAOW2CQgcG
+	nW9iCnEssvybYrPEEMwo1/YR4smQc5jDB/7L1/RmbrsDSnY3oUqY7bhvDx/NmNrm7esKMZQzoSK
+	skQLVmExmwa71m8KNOYx2xHzmTEk121zITpmscLJhcIwKTXnrrT2dXT4rD9LjMvHPL2+pz
+X-Received: by 2002:a05:620a:290c:b0:93f:43a4:a47e with SMTP id af79cd13be357-9562af804b2mr4088308585a.43.1798492084980;
         Mon, 28 Dec 2026 13:08:04 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.04
@@ -88,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 093/423] libsepol: let an allowxperm outside a conditional satisfy neverallowxperm
-Date: Mon, 28 Dec 2026 16:00:44 -0500
-Message-ID: <20261228210648.3758819-93-stephen.smalley.work@gmail.com>
+Subject: [PATCH 094/423] sandbox/seunshare: mount only sockets for -W and -P
+Date: Mon, 28 Dec 2026 16:00:45 -0500
+Message-ID: <20261228210648.3758819-94-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -105,326 +104,217 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A policy with
+The name given with -W, and pipewire-0 for -P, is looked up in
+XDG_RUNTIME_DIR, which the caller sets and only has to own, and
+whatever is found there is bind-mounted in the sandbox. A directory is
+mounted without the mounts below it: with XDG_RUNTIME_DIR=$HOME,
+"-W projects" shows the command what a mount below ~/projects hides,
+and lets it write to what one makes read-only. "-W ." does the same for
+all of XDG_RUNTIME_DIR. Commit 1a53ab01 made the bind of the home
+directory recursive for this reason, but did not change this one.
 
-    allowxperm a_t b_t : file ioctl 0x1;
-    if (b) {
-        allow a_t b_t : file ioctl;
-    }
-    neverallowxperm a_t b_t : file ioctl 0x2;
+Refuse what is not a socket, before a mount point is made for it. A
+socket has nothing mounted below it, and nothing else is to be mounted
+here.
 
-is refused: the allow rule in the conditional is reported as a
-violation of the neverallowxperm rule.  It is not one.  An extended
-permission rule that is not in a conditional limits the permission
-whatever the booleans are, so ioctl 0x2 is not allowed here, and the
-same rules with the allow rule outside the conditional are accepted.
+The test is skipped where a process cannot drop its capabilities the
+way seunshare does, as in the user namespace of some containers: the
+mounts that the test needs work there, and seunshare still cannot run.
 
-The check for an allow rule in a conditional only looks for extended
-permission rules in the branches of that conditional.  Since the
-rules outside conditionals are looked at too, their result is not
-used for it.  Use it.
-
-Test 15 of the tests for neverallow rules in conditional policies has
-these rules and expected the failure; it now expects none.
-
-Fixes: 99fc177b5af4 ("Add neverallow support for ioctl extended permissions")
-Fixes: 438b16d17799 ("libsepol: add support for xperms in conditional policies")
-Reference: ANT-2026-PGQKDKD3
+Fixes: ec9e0c7bb0a3 ("seunshare: Add [ -P pipewiresocket ] [ -W waylandsocket ] options")
+Reference: ANT-2026-GIKYCEVX
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsepol/.gitignore                           |   1 +
- libsepol/src/assertion.c                      |   8 +-
- libsepol/tests/.gitignore                     |   1 +
- libsepol/tests/Makefile                       |  10 +-
- .../policies/test-neverallow/policy_cond.conf |  18 ++-
- .../regression/test_neverallowxperm_cond.c    | 144 ++++++++++++++++++
- libsepol/tests/test-neverallow.c              |   3 +-
- 7 files changed, 178 insertions(+), 7 deletions(-)
- create mode 100644 libsepol/tests/regression/test_neverallowxperm_cond.c
+ sandbox/Makefile                        |   1 +
+ sandbox/seunshare.c                     |  10 +-
+ sandbox/tests/test_seunshare_sockets.py | 138 ++++++++++++++++++++++++
+ 3 files changed, 148 insertions(+), 1 deletion(-)
+ create mode 100644 sandbox/tests/test_seunshare_sockets.py
 
-diff --git a/libsepol/.gitignore b/libsepol/.gitignore
-index 228480bc47ca..884a68e9a93b 100644
---- a/libsepol/.gitignore
-+++ b/libsepol/.gitignore
-@@ -9,3 +9,4 @@ tests/regression/test_conditional_count
- tests/regression/test_cil_context_cats
- tests/regression/test_cil_empty_allowx
- tests/regression/test_netifcon_order
-+tests/regression/test_neverallowxperm_cond
-diff --git a/libsepol/src/assertion.c b/libsepol/src/assertion.c
-index d3e04e5103e0..ec8f25da5a0c 100644
---- a/libsepol/src/assertion.c
-+++ b/libsepol/src/assertion.c
-@@ -359,7 +359,7 @@ static int report_assertion_extended_permissions(
- 			found_cond_conflict = true;
+diff --git a/sandbox/Makefile b/sandbox/Makefile
+index aff462d0d8b9..befc239eae1c 100644
+--- a/sandbox/Makefile
++++ b/sandbox/Makefile
+@@ -49,6 +49,7 @@ tests/fail_caps.so: tests/fail_caps.c
+ test: seunshare tests/fail_caps.so
+ 	@$(PYTHON) test_sandbox.py -v
+ 	@$(PYTHON) tests/test_o_path.py -v
++	@$(PYTHON) tests/test_seunshare_sockets.py -v
+ 	@$(PYTHON) tests/test_seunshare_user_name.py -v
+ 	@$(PYTHON) tests/test_empty_name.py -v
+ 	@$(PYTHON) tests/test_seunshare_ptrace.py -v
+diff --git a/sandbox/seunshare.c b/sandbox/seunshare.c
+index 9a2281193057..fbd4ccc627a2 100644
+--- a/sandbox/seunshare.c
++++ b/sandbox/seunshare.c
+@@ -453,7 +453,7 @@ static int seunshare_mount(const char *src, int src_fd, const char *dst,
+ }
+ 
+ /**
+- * Bind-mount a file named @src_name in directory @src_dirfd on
++ * Bind-mount a socket named @src_name in directory @src_dirfd on
+  * a file named @dst_name in directory @dst_dirfd, creating @dst_name
+  * if it doesn't already exist.
+  */
+@@ -479,6 +479,14 @@ static int seunshare_mount_file(uid_t uid, int src_dirfd, const char *src_name,
  	}
- 
--	if ((!found_xperm && !conditional) || found_cond_conflict) {
-+	if (!found_xperm && (!conditional || found_cond_conflict)) {
- 		/* failure on the regular permissions */
- 		char *permstr = sepol_av_to_string(p, curperm->tclass, perms);
- 
-@@ -640,7 +640,11 @@ static bool check_assertion_extended_permissions_avtab(
- 			found_cond_conflict = true;
- 	}
- 
--	return (!conditional && !found_xperm) || found_cond_conflict;
+ 	if (check_owner_uid(uid, src_name, &sb))
+ 		goto out;
 +	/*
-+	 * Extended permission rules that apply in every boolean state also
-+	 * restrict a base permission that is granted in a conditional branch.
++	 * A directory would be mounted without the mounts below it, and show
++	 * what those mounts hide or make read-only.
 +	 */
-+	return !found_xperm && (!conditional || found_cond_conflict);
- }
++	if (!S_ISSOCK(sb.st_mode)) {
++		fprintf(stderr, _("Error: %s is not a socket\n"), src_name);
++		goto out;
++	}
  
- /*
-diff --git a/libsepol/tests/.gitignore b/libsepol/tests/.gitignore
-index 19a2323649b4..fb2ed2884744 100644
---- a/libsepol/tests/.gitignore
-+++ b/libsepol/tests/.gitignore
-@@ -4,3 +4,4 @@ libsepol-tests
- /regression/test_cil_context_cats
- /regression/test_cil_empty_allowx
- /regression/test_netifcon_order
-+/regression/test_neverallowxperm_cond
-diff --git a/libsepol/tests/Makefile b/libsepol/tests/Makefile
-index f389a4aafd10..4a96e4b5d3a7 100644
---- a/libsepol/tests/Makefile
-+++ b/libsepol/tests/Makefile
-@@ -59,6 +59,7 @@ $(EXE): $(objs) $(parserobjs) $(LIBSEPOL)
- clean: 
- 	rm -f $(objs) $(EXE) regression/test_conditional_count
- 	rm -f regression/test_conditional_order
-+	rm -f regression/test_neverallowxperm_cond
- 	rm -f regression/test_cil_context_cats
- 	rm -f regression/test_cil_empty_allowx
- 	rm -f regression/test_netifcon_order
-@@ -82,6 +83,13 @@ regression/test_conditional_count: regression/test_conditional_count.c $(LIBSEPO
- test-conditional-count: regression/test_conditional_count
- 	./regression/test_conditional_count
- 
-+regression/test_neverallowxperm_cond: regression/test_neverallowxperm_cond.c $(LIBSEPOL)
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< $(LIBSEPOL)
-+
-+test: test-neverallowxperm-cond
-+test-neverallowxperm-cond: regression/test_neverallowxperm_cond
-+	./regression/test_neverallowxperm_cond
-+
- regression/test_conditional_order: regression/test_conditional_order.c $(LIBSEPOL)
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< $(LIBSEPOL)
- 
-@@ -106,4 +114,4 @@ regression/test_netifcon_order: regression/test_netifcon_order.c $(LIBSEPOL)
- test-netifcon-order: regression/test_netifcon_order
- 	./regression/test_netifcon_order
- 
--.PHONY: all policies clean test test-conditional-count test-conditional-order test-cil-context-cats test-cil-empty-allowx test-netifcon-order
-+.PHONY: all policies clean test test-conditional-count test-neverallowxperm-cond test-conditional-order test-cil-context-cats test-cil-empty-allowx test-netifcon-order
-diff --git a/libsepol/tests/policies/test-neverallow/policy_cond.conf b/libsepol/tests/policies/test-neverallow/policy_cond.conf
-index c81fc01d6c2e..7ee5f2a2456b 100644
---- a/libsepol/tests/policies/test-neverallow/policy_cond.conf
-+++ b/libsepol/tests/policies/test-neverallow/policy_cond.conf
-@@ -214,7 +214,7 @@ if boolean1 {
- neverallowxperm test14_t self : file ioctl 0x2;
- 
- 
--## Test 15 (xperm - base uncond in one branch - fail)
-+## Test 15 (xperm - uncond xperm restricts base in one branch - no failure)
- 
- type test15_t;
- allow test15_t self : file ioctl;
-@@ -224,7 +224,21 @@ if boolean1 {
- } else {
- 	allow test15_t self : file write;
- }
--neverallowxperm test15_t self : file ioctl 0x2;
-+neverallowxperm test15_t self : file ioctl 0x2;  # nofail
-+
-+
-+## Test 16 (xperm - xperm in both branches of another boolean - no failure)
-+
-+type test16_t;
-+if boolean1 {
-+	allow test16_t self : file ioctl;
-+}
-+if boolean2 {
-+	allowxperm test16_t self : file ioctl 0x1;
-+} else {
-+	allowxperm test16_t self : file ioctl 0x2;
-+}
-+neverallowxperm test16_t self : file ioctl 0x4;  # nofail
- 
- 
- ########################################
-diff --git a/libsepol/tests/regression/test_neverallowxperm_cond.c b/libsepol/tests/regression/test_neverallowxperm_cond.c
+ 	dst_fd = openat(dst_dirfd, dst_name, O_PATH | O_NOFOLLOW | O_CLOEXEC);
+ 	if (dst_fd < 0 && errno == ENOENT)
+diff --git a/sandbox/tests/test_seunshare_sockets.py b/sandbox/tests/test_seunshare_sockets.py
 new file mode 100644
-index 000000000000..6588c0bb3c8e
+index 000000000000..f5ece0c428a4
 --- /dev/null
-+++ b/libsepol/tests/regression/test_neverallowxperm_cond.c
-@@ -0,0 +1,144 @@
-+#include <assert.h>
-+#include <stdbool.h>
-+#include <stdio.h>
-+#include <string.h>
++++ b/sandbox/tests/test_seunshare_sockets.py
+@@ -0,0 +1,138 @@
++"""Check that seunshare -W and -P mount sockets only.
 +
-+#include <sepol/cil/cil.h>
-+#include <sepol/debug.h>
-+#include <sepol/handle.h>
-+#include <sepol/policydb/policydb.h>
++The name is looked up in XDG_RUNTIME_DIR, which the caller chooses. A
++directory there was mounted in the sandbox without the mounts below it, so
++that the command saw what those mounts hide.
 +
-+/*
-+ * Each entry is compiled to
-+ *
-+ *   allow <allow_src> dev_t:chr_file ioctl;
-+ *   allowxperm <allowx_src> dev_t:chr_file ioctl <xperm>;
-+ *
-+ * with the allow rule inside "if (flag) { }" when conditional is set and
-+ * without the allowxperm rule when allowx_src is NULL, and then checked against
-+ *
-+ *   neverallowxperm app_t dev_t:chr_file ioctl 0x5412;
-+ */
-+static const struct {
-+	bool conditional;
-+	const char *allow_src;
-+	const char *allowx_src;
-+	const char *xperm;
-+	bool violated;
-+} tests[] = {
-+	/* control: the unconditional form has always been accepted */
-+	{ false, "app_t", "app_t", "0x5401", false },
-+	/* an unconditional allowxperm also restricts a conditional allow */
-+	{ true, "app_t", "app_t", "0x5401", false },
-+	/* the same with either rule given on an attribute of app_t */
-+	{ true, "app_t", "app_a", "0x5401", false },
-+	{ true, "app_a", "app_t", "0x5401", false },
-+	/* nothing restricts the conditional allow */
-+	{ true, "app_t", NULL, NULL, true },
-+	/* the unconditional allowxperm grants the forbidden ioctl */
-+	{ true, "app_t", "app_t", "0x5412", true },
-+};
++seunshare has to be run by root, so everything here runs as uid 0 of a user
++namespace, with a mount namespace of its own.
++"""
++import os
++import pwd
++import socket
++import subprocess
++import sys
++import unittest
 +
-+static void check_rules(size_t idx)
-+{
-+	const char *base =
-+		"(handleunknown deny) (mls false) "
-+		"(sid kernel) (sidorder (kernel)) "
-+		"(sensitivity s0) (sensitivityorder (s0)) "
-+		"(user system_u) (role test_r) (type app_t) (type dev_t) "
-+		"(typeattribute app_a) (typeattributeset app_a (app_t)) "
-+		"(expandtypeattribute (app_a) false) "
-+		"(userrole system_u test_r) "
-+		"(roletype test_r app_t) (roletype test_r dev_t) "
-+		"(userlevel system_u (s0)) (userrange system_u ((s0) (s0))) "
-+		"(sidcontext kernel (system_u test_r app_t ((s0) (s0)))) "
-+		"(class chr_file (ioctl read)) (classorder (chr_file)) "
-+		"(allow app_t dev_t (chr_file (read))) "
-+		"(boolean flag false) ";
-+	static char source[] = "neverallowxperm-cond.cil";
-+	const bool conditional = tests[idx].conditional;
-+	const bool violated = tests[idx].violated;
-+	char text[2048];
-+	cil_db_t *db;
-+	sepol_policydb_t *compiled;
-+	sepol_handle_t *handle;
-+	policydb_t *p;
-+	const type_datum_t *app, *dev;
-+	const class_datum_t *chr_file;
-+	const perm_datum_t *ioctl;
-+	avrule_t rule;
-+	class_perm_node_t perms;
-+	av_extended_perms_t xperms;
-+	size_t used;
-+	int n, errors;
++UNSHARE = ["unshare", "--user", "--map-root-user", "--mount",
++           "--pid", "--fork", "--kill-child"]
++HOME = pwd.getpwuid(0).pw_dir
++TOP = "/tmp/seunshare-test"
++RUNTIME = TOP + "/runtime"
++RUNUSER = TOP + "/runuser"
 +
-+	n = snprintf(text, sizeof(text),
-+		     "%s%s(allow %s dev_t (chr_file (ioctl)))%s", base,
-+		     conditional ? "(booleanif flag (true " : "",
-+		     tests[idx].allow_src, conditional ? "))" : "");
-+	assert(n > 0 && (size_t)n < sizeof(text));
-+	used = n;
-+	if (tests[idx].allowx_src) {
-+		n = snprintf(text + used, sizeof(text) - used,
-+			     "(allowx %s dev_t (ioctl chr_file (%s)))",
-+			     tests[idx].allowx_src, tests[idx].xperm);
-+		assert(n > 0 && (size_t)n < sizeof(text) - used);
-+		used += n;
-+	}
-+	cil_db_init(&db);
-+	assert(cil_add_file(db, source, text, used) == 0);
-+	assert(cil_compile(db) == 0);
-+	assert(cil_build_policydb(db, &compiled) == 0);
-+	p = &compiled->p;
++# what the command finds at a name in its XDG_RUNTIME_DIR
++LOOK = """
++import os, stat, sys
 +
-+	app = hashtab_search(p->p_types.table, "app_t");
-+	dev = hashtab_search(p->p_types.table, "dev_t");
-+	chr_file = hashtab_search(p->p_classes.table, "chr_file");
-+	assert(app && dev && chr_file);
-+	ioctl = hashtab_search(chr_file->permissions.table, "ioctl");
-+	assert(ioctl);
++path = os.path.join(os.environ["XDG_RUNTIME_DIR"], sys.argv[1])
++if stat.S_ISSOCK(os.lstat(path).st_mode):
++    print("socket")
++for top, dirs, files in os.walk(path):
++    for name in files:
++        with open(os.path.join(top, name)) as f:
++            print(f.read())
++"""
 +
-+	class_perm_node_init(&perms);
-+	perms.tclass = chr_file->s.value;
-+	perms.data = UINT32_C(1) << (ioctl->s.value - 1);
-+	memset(&xperms, 0, sizeof(xperms));
-+	xperms.specified = AVRULE_XPERMS_IOCTLFUNCTION;
-+	xperms.driver = 0x54;
-+	xperm_set(0x12, xperms.perms);
-+	avrule_init(&rule);
-+	rule.specified = AVRULE_XPERMS_NEVERALLOW;
-+	assert(ebitmap_set_bit(&rule.stypes.types, app->s.value - 1, 1) == 0);
-+	assert(ebitmap_set_bit(&rule.ttypes.types, dev->s.value - 1, 1) == 0);
-+	rule.perms = &perms;
-+	rule.xperms = &xperms;
-+	rule.source_filename = source;
 +
-+	/* The reported failures are only counted, not printed. */
-+	handle = sepol_handle_create();
-+	assert(handle);
-+	sepol_msg_set_callback(handle, NULL, NULL);
++def seunshare(option, name):
++    "Return the exit status and the output of the command, and the messages"
++    cmd = ["./seunshare", "-h", HOME, "-r", RUNUSER, option, name,
++           "--", sys.executable, "-c", LOOK, name]
++    p = subprocess.run(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
++                       stderr=subprocess.PIPE, universal_newlines=True,
++                       env=dict(os.environ, XDG_RUNTIME_DIR=RUNTIME),
++                       timeout=60)
++    return p.returncode, p.stdout, p.stderr
 +
-+	errors = report_assertion_failures(handle, p, &rule);
-+	if ((check_assertion(p, &rule) != 0) != violated ||
-+	    (errors != 0) != violated) {
-+		fprintf(stderr, "neverallowxperm cond: rule set %zu: %s\n", idx,
-+			violated ? "violation not found" : "false violation");
-+		assert(0);
-+	}
 +
-+	sepol_handle_destroy(handle);
-+	ebitmap_destroy(&rule.stypes.types);
-+	ebitmap_destroy(&rule.ttypes.types);
-+	sepol_policydb_free(compiled);
-+	cil_db_destroy(&db);
-+}
++# The exit status of the probe below when the capabilities cannot be dropped:
++# not one that Python ends with for an error of the probe itself.
++NO_CAPABILITY_DROP = 77
 +
-+int main(void)
-+{
-+	const size_t count = sizeof(tests) / sizeof(tests[0]);
++# What seunshare does first, see drop_caps() there.
++CAPABILITY_DROP = """
++import ctypes, sys
++NO_CAPABILITY_DROP = %d
++capng = ctypes.CDLL("libcap-ng.so.0")
++CAPS = 16    # CAPNG_SELECT_CAPS
++if capng.capng_have_capabilities(CAPS) != 0:    # CAPNG_NONE
++    capng.capng_clear(CAPS)
++    if capng.capng_lock() == -1 or capng.capng_apply(CAPS) == -1:
++        sys.exit(NO_CAPABILITY_DROP)
++""" % NO_CAPABILITY_DROP
 +
-+	for (size_t i = 0; i < count; i++)
-+		check_rules(i);
-+	printf("neverallowxperm cond: %zu rule sets passed\n", count);
-+	return 0;
-+}
-diff --git a/libsepol/tests/test-neverallow.c b/libsepol/tests/test-neverallow.c
-index 885cc13ed5c5..2fba5a74bbc9 100644
---- a/libsepol/tests/test-neverallow.c
-+++ b/libsepol/tests/test-neverallow.c
-@@ -360,7 +360,7 @@ static void test_neverallow_cond(void)
- 	policydb_t basemod, base_expanded;
- 	sepol_handle_t *handle;
- 	static const char *const expected_messages[] = {
--		"16 neverallow failures occurred",
-+		"15 neverallow failures occurred",
- 		"neverallow on line 58 of policies/test-neverallow/policy_cond.conf.std (or line 58 of policies/test-neverallow/policy_cond.conf.std) violated by allow test1_t test1_t:file { read };",
- 		"neverallow on line 70 of policies/test-neverallow/policy_cond.conf.std (or line 70 of policies/test-neverallow/policy_cond.conf.std) violated by allow test2_1_t test2_1_t:file { write };",
- 		"neverallowxperm on line 81 of policies/test-neverallow/policy_cond.conf.std (or line 81 of policies/test-neverallow/policy_cond.conf.std) violated by\n  allow test3_t test3_t:file { ioctl };",
-@@ -376,7 +376,6 @@ static void test_neverallow_cond(void)
- 		"neverallowxperm on line 204 of policies/test-neverallow/policy_cond.conf.std (or line 204 of policies/test-neverallow/policy_cond.conf.std) violated by\n  allow test13_t test13_t:file { ioctl };",
- 		"neverallowxperm on line 204 of policies/test-neverallow/policy_cond.conf.std (or line 204 of policies/test-neverallow/policy_cond.conf.std) violated by\n  allowxperm test13_t test13_t:file ioctl { 0x1 };",
- 		"neverallowxperm on line 217 of policies/test-neverallow/policy_cond.conf.std (or line 217 of policies/test-neverallow/policy_cond.conf.std) violated by\n  allow test14_t test14_t:file { ioctl };",
--		"neverallowxperm on line 230 of policies/test-neverallow/policy_cond.conf.std (or line 230 of policies/test-neverallow/policy_cond.conf.std) violated by\n  allow test15_t test15_t:file { ioctl };",
- 	};
- 
- 	if (policydb_init(&base_expanded))
++
++def require_capability_drop():
++    """Skip where a process cannot drop its capabilities the way seunshare
++    does, as in the user namespace of some containers: the mounts work
++    there, and seunshare still cannot run."""
++    status = subprocess.call([sys.executable, "-c", CAPABILITY_DROP])
++    if status == NO_CAPABILITY_DROP:
++        raise unittest.SkipTest("capabilities cannot be dropped here")
++    if status != 0:
++        raise RuntimeError("the probe of the capability drop failed")
++
++
++class SeunshareSocketTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        require_capability_drop()
++        # seunshare refuses directories that its caller does not own
++        if os.stat(HOME).st_uid != 0:
++            if subprocess.call(["mount", "-t", "tmpfs", "tmpfs", HOME]):
++                raise unittest.SkipTest("mount does not work here")
++        # nothing is made in the /tmp of the system
++        if subprocess.call(["mount", "-t", "tmpfs", "-o", "mode=1777",
++                            "tmpfs", "/tmp"]):
++            raise unittest.SkipTest("mount does not work here")
++        os.makedirs(RUNTIME + "/projects/keys")
++        os.makedirs(RUNTIME + "/pipewire-0")
++        os.makedirs(RUNUSER + "/projects")
++        os.makedirs(RUNUSER + "/pipewire")
++        for name in ("file", "projects/keys/key", "pipewire-0/key"):
++            with open(os.path.join(RUNTIME, name), "w") as f:
++                f.write("hidden")
++        # mounts over the keys, as an administrator may have made them
++        for name in ("projects/keys", "pipewire-0"):
++            if subprocess.call(["mount", "-t", "tmpfs", "tmpfs",
++                                os.path.join(RUNTIME, name)]):
++                raise unittest.SkipTest("mount does not work here")
++        cls.socket = socket.socket(socket.AF_UNIX)
++        cls.socket.bind(RUNTIME + "/wayland-9")
++
++    def refused(self, option, name, source=None):
++        status, output, messages = seunshare(option, name)
++        self.assertEqual((status, output), (255, ""))
++        self.assertIn("%s is not a socket" % (source or name), messages)
++
++    def test_socket(self):
++        "Verify that a socket is mounted in the sandbox"
++        self.assertEqual(seunshare("-W", "wayland-9"), (0, "socket\n", ""))
++
++    def test_directory(self):
++        "Verify that a directory is not mounted without the mounts below it"
++        self.refused("-W", "projects")
++
++    def test_runtime_directory(self):
++        "Verify that XDG_RUNTIME_DIR itself is not mounted"
++        self.refused("-W", ".")
++
++    def test_pipewire_directory(self):
++        "Verify that a directory in the place of the PipeWire socket is not mounted"
++        self.refused("-P", "pipewire", "pipewire-0")
++
++    def test_file(self):
++        "Verify that a file is refused before a mount point is made for it"
++        self.refused("-W", "file")
++        self.assertFalse(os.path.lexists(RUNUSER + "/file"))
++
++
++if __name__ == "__main__":
++    if os.getpid() == 1:
++        os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
++        unittest.main()
++    elif subprocess.call(UNSHARE + ["true"]) == 0:
++        os.execvp(UNSHARE[0], UNSHARE + [sys.executable] + sys.argv)
++    else:
++        print("User namespaces are required for this test")
 -- 
 2.56.1
 
