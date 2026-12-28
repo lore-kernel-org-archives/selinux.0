@@ -1,80 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492122;
-	b=QcMYMbYcVhX7L8qeYRNo8JEUMQjFa9FJPmHJAVKddPj1ZZWfPXqXHZgFpiW7wVXxs9QK
-	 WQdyo5LDZxCpKMY/gw0FJ9zhf/kYMEpvoCQKEJhxC9xhuusn5xoiJ79xdRFwzQaOjtzjt
-	 JYjhilAOfRo3blUUklxvfGBKgzlclpizK+rWHI3qZUtbz+r40SHFTzVC/Qz4bZJkxPjTY
-	 fKoUh2HgdW/R19XnCl5B279XI5m2HJ3wSMlobeTeD3SLId/yrnwBWCbz6ILiuQoc5Zf6Z
-	 Nc/Flm2VSWlWjUYxf3LlNGhd+X9kAAPyVEOeUztnAOW5YN29/gtinplWzVm0ixy2/4g==
+	t=1798492123;
+	b=fTDnwLJgJDsVof1pI1bOZ9zd/MUzMRHdQQfG0ONjuQCgvd2vxpdESV8wKXNno02Sinzb
+	 UkL08M2QnN45yo7u+j9SIrS2JOQd597GQdJg4bGuAHSaiCNdVCU2RAKUa4f+QsTvBCAXS
+	 0CGBDcDBJ8E3hP41vLU9RMsoe/A9DwUK7C3sEkxn7EwCx32b2fAvNdf4SkrBLxRGgaCXu
+	 /1dpkxGK8t9Otabqsp13hFGzFE4hb9sX8zi5Xn5H5NLzu+Ev59fDIm6nNssDtw6TIfIgE
+	 wI4d7rxfjFWirCqujF9ealRcu4My38NjwnCOSegfFZ6fEuEjHOE7qPzzSOyoxJG958A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492122;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492123;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=yzsZkfqrndVvn9ckQdGGHLLxZ0NPBkrfxJkfifoH/aY=;
-	b=OtvLMCsVIXE9ieKUGHH47w0FKU+LaQ8em8/O6wXMbtjsIV4y4z+W+Tct7W6D6SieMKGr
-	 C1Qmi9QH7mFgq++rXtKlI4jsuqQ8SF39pB6ubsbzWcjOthCQcoBDrVJeel1GJBWN5UKv+
-	 4CRQWNa77vAyAV75OvomqBgkwpW7ij4bxxfHnXjbbAqm0Khh7cFVb5WWx4yHvBlakaPE3
-	 w7DE6MTVpZRO0mcfb7kzNwZy6WhnqBbxTTPXJPEqCNr/bPFxmv+E8x+vxxqEgqwyZR7la
-	 lN1cSHApl8CE2J/oK0ROuqc+5eACnxkQnTwvpKCdR0TqCagq9WoKWf3CoZxq40nYSzg==
+	bh=5iy2nPRdlzGTGIc7W84zfkom7UTmsj5zqknBytAEa4U=;
+	b=uj6E/qmBD3JLupGSe8q/buF1uwkab80xS6XfdQypl7en6+mqlY9yuzQPukreBzHtLOrn
+	 xUx330ah8hd4FsmQkD1h882IMv9qaK/9cxXvNQhwoLPUpqtsgv7J65eriEXmcF2A3BkYy
+	 5tuSdomfGZC5qlWQDKOmWASkL77h5tLDzz9hRGS+pVDJXBKiiW4Bxkx0D3huXeWSWoAR7
+	 H1udc4eHta/BklXu9uIdg1Uhrh3P/F6Lcoz6eiFfQlqm8/CpwPEJ1B6i55YQhhEZplff8
+	 4b0xXFJTsrkhFdfo9tnsFoGQw/xkp5Fu8g6GQnv+BJh+Xmkh2OJt/qboHrTDvzN/Xog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jbCunHQW;
-	arc=none smtp.remote-ip=209.85.222.170
-Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EJ5JSY9L;
+	arc=none smtp.remote-ip=209.85.222.182
+Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84E18606A68D
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84E18606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DC10606A68C
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DC10606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jbCunHQW
-Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-95157d59e0cso623445685a.2
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EJ5JSY9L
+Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-9524f0aecfdso711644185a.2
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492121; x=1799096921; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492122; x=1799096922; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yzsZkfqrndVvn9ckQdGGHLLxZ0NPBkrfxJkfifoH/aY=;
-        b=jbCunHQWZhTmcBQVkOWwEzwq9hizEeKsdf1T2SfO4aWyAlXcATo07AqaAg8WDQ+YV4
-         6StnEm3m3cENZuwhJ0rcoDcRtiTqIfpuKTnYWvcwGFauCX/CwF4+R7s8g/DT3vBYxiwM
-         VJN4L3T0UPXodb941e8Flw1JwSpTRUkoFtwUPiU078cfqFZlNws9JzzicKgJuvADuJL0
-         VWknS71naBSjsh007Hmz8t6RpfO3Bn8B5g0ldRZUdqn75bevdpMQIFOKxXSi9lEV+YKF
-         jL9u3DvDT63kn4qyKuZ/pevwhstc6zMOioYAjoyyu+sCRv+Mjw1924fWEx9k+XRgTjg4
-         vI3Q==
+        bh=5iy2nPRdlzGTGIc7W84zfkom7UTmsj5zqknBytAEa4U=;
+        b=EJ5JSY9LnzEHFQXjfLIe0Xe+aq1d/YOzkjKPdHnNvvP+D9m2Q7R5nwvX8W8y/fapGp
+         bPLly8a//pMu6EdfdQO9QboBm7m2OrFnYBXboLNZgqsS2ANh5CAPdGdOs9FuhDzX+b+2
+         ObtKp/iIKIUMjHt4XPqc5RQXdqd3rvRQZQ++pzAm1/nHadIbAVmiv0d7ZRPwdxTYZm9o
+         ECQwVyLt3otxbfnd9vX25rxJJMkj+fP6I5dBjU7/6bECLrjjJI749lTxcsL7Bw+ORtNJ
+         Bk8yBOvVx70del47tMsfBeiY59aqFQLxNDoi2nxdkHah/icHZHI1sDof+/nhlZobdWFd
+         qzUQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492121; x=1799096921;
+        d=1e100.net; s=20260707; t=1798492122; x=1799096922;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yzsZkfqrndVvn9ckQdGGHLLxZ0NPBkrfxJkfifoH/aY=;
-        b=Ty2drADPwrWnLEOdbqbnJj7HDxRCbHMKpZygzGNyUk2EissS+EVWdboFBQiBWiSr5a
-         bpquT/DjL/OhRYp1RMrwVQQ7Zowxcfq/eZerL8ROcvsuBYg5jsIQaZcpNnRjIEPM0xwc
-         F2xzrKRNAdhigFHRciiFKgSwDv6s117DYeVOwO9/fU0i1TdIosz3XtmyvN3NCck8tdMq
-         ZFMnAVruhRimGXwp2LESXViZ4iBNYgjqu+sh2uiwCHr0zA9PFsCyoSnYhBAdgdNMmOgx
-         nIy/Qb1jMDsJwOFTHNXJ5vp8HNH7U8FzL/dPzSYnuSlSEqXTFiHczEYgroZTvgp4YdZX
-         rdhw==
-X-Gm-Message-State: AB4q+uFfRUsIW4JUufhSiu8ELGmkdxMDz72o0n4Zj5CxHGWIfcHDBt1A
-	WqSj/nstvgAodu8Wap/tZ/eJHwcntS87EzyCYK2cyzzDRjkM4udWBczQY850s0mL
-X-Gm-Gg: AZFdTZcqqe6JngGA1Y3Y5tOuIyFWaZDNR4Sh0epKj/bKC2RFAhRa2mRYCaTM205BH3P
-	0TVUWRZtaofG2WnaVtLY0EAwP0E8RRH8ho3Ucq89BYYv7hqU98iFxch6Ukg7n9cPi/nRJViTO7z
-	dbrH1RgVcIMEZxTzVzpcgs63/L0K6fPKwtM5Sy5q8AcuWcmc46mf636PfGU/Vi9YaJECINkjrVz
-	JCe2Csm4ljiAcJ07UzYo+WdF5O4FE/7L48aMPjGsWsMKfPe+9d0NDLv58RtklQRwDoY2OdqKSSH
-	7uojLqBJqhLz+nccRmrDk+6jmaA+XayYNTFrVu1ZT1TQ5bHeBj/j0YTCoCHSQ6xgearZNi384Pv
-	hHCrfuFoGsmLwfd7/xq7AIwUy4b4eUNDG+U9Jomj/E0gwbUwhoThHQTYk8ptA/HqIxQZ7e8ivUT
-	NudUhiRCogLYWGrqx157RUBidgPahkzB7WciyFadfYc2WcdOfT0StX93KK7FJuFdmN+jPo0cxwn
-	rBD6B3kWeMC7IzBUXK/Qv2ALWazI1dBTx7WmuWwztGYz4jHohMirF45TXzwxX19hB9S0CtRoe7Y
-	BawYQtkoH3TfGHfufdTH/rOl27SaRV0Ey9Pi7prQJMWz7R0daLZ8VNoxeUZiRALOXTqLzHrBE/B
-	IaaU6sWi8LoBOV/Zf+sEwO9rjkEk/tKwoXxfF+Egvv6bbaHhXCvjQH0udckl4EiGTDDD0Vm2udT
-	SptTo8vu0acFvoSywHeI9XBBAfX8JFzUuaarO6RKWjKYTnD5GENhEvL7niaMaPziiXgtBL
-X-Received: by 2002:a05:620a:3708:b0:964:2580:4fa with SMTP id af79cd13be357-964258009b5mr817993785a.27.1798492121541;
-        Mon, 28 Dec 2026 13:08:41 -0800 (PST)
+        bh=5iy2nPRdlzGTGIc7W84zfkom7UTmsj5zqknBytAEa4U=;
+        b=krZpquK5TfrnqX6/FsgDobnJmjbXFD2YeE98W1jquhTuvmOQxf3Ik9MjdQmN75wXZ3
+         aCvUdFdCj0penVkv2C4/t9gxrIFntO1Q7IEEcpETAYsdK9+XJ6UfZsYx3p0sKUq8hubJ
+         8/UiA5zxOlnmCI1Owoc8eQNO4uOmTsRnzrPQrGtcCmJHQ4FBX6FdjjwIEqETtvZX2xSa
+         ZEessVTIMJguwMUwyTksChttUlUDoD6rw3NDLHMbDFT4Nv51fK06CKemHZYBEqGqLcja
+         byG7a9dEOesjKx/4W5X7XGw3X3OXm+BNQmbgrhTBPpVfig1fT6Z+vGfCnlpG/34tJ6mN
+         IBGA==
+X-Gm-Message-State: AB4q+uHLifwHKuD/fzess5npXrdXr6fmHzkNm5r0V3UacTgpxzpF95h6
+	ECgIuy6Uj2/xwSM0anwJVfKc3139ZumoYGvCIOHi7Qvoe/o/wG1z0wMc+63Is8QO
+X-Gm-Gg: AZFdTZcujaFL0VuVYNX4rNILIl7oWn225BKHEk+o81StrYzjKtQNdqOwU3O79zacGKg
+	VhQJ/hR4QxhR0TXHgVqayJDZZMXb5ufRnnyMdBnmrNwKg0MOPlmryx/ckqBdctDiq81OQFiNSk4
+	U5M5bfcH6YSzv6zqDPOxL+zy4VHL4PJTLaqVo6elSgxe4pzwyxim771z114aZDzLFI9dbpErHBJ
+	LgkouZrDVS9GFOA9+98hG0XTrA2HuX4FBITnJicxcp6MdaJ/daKQ7aUe57YEBFD0KojeTDhbyWa
+	KoZVfajXDDc21ocUXcuhsNrxtb2pnJeFumskJme1KRXeZKQ0M609Seum3lIzTlOfXIC8NJZ3hbo
+	lYwxJORUh5THTHqKz/j6RkzpHnpE3gcnR1zkhtx2iAAGow6YWm6+83nSfC/E4R0UrPHGDrikZpW
+	SEYhQU2t+KdWtdUWc5tJ/wZOcJ4cah59iW6XnYAZpw6bJUfTRUdYnHQeFXykpIZviV3kx3e0VXb
+	9jVIwQjHw12onWTSYTP7pYtd4EEW/fl+53KhEBAgyps/lqfF4NsXnufpQpkjjAP3GO4m9BTnnc8
+	e6Bzp7CZKq8mLA+MM1kAZyS9VJvUB2DPFCLRtMkV/9iH2YWo9Pao7d01t2wD26+yy2R5DDXwQx+
+	5qGdPGyw4S0MVxzByK/7tlxLMWBBXTVbQIwrKspxPhfwJtn4X5dVouvbvBcXTymAzkseIeg9vhh
+	wBFplzkLFbkpr+3FBetBLQy7ax5+AxIX8hiFaN34DOxD88mA3q90KUhghAthRzQsRai85DKCpYw
+	QxiXvAsRVOloPCb7g==
+X-Received: by 2002:a05:620a:4448:b0:953:1304:ad1f with SMTP id af79cd13be357-95628aaaf3fmr3768470685a.1.1798492122076;
+        Mon, 28 Dec 2026 13:08:42 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
@@ -87,9 +88,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 153/423] dbus: name the action in the polkit message for change_default_mode
-Date: Mon, 28 Dec 2026 16:01:44 -0500
-Message-ID: <20261228210648.3758819-153-stephen.smalley.work@gmail.com>
+Subject: [PATCH 154/423] gui: run semanage fcontext without a shell
+Date: Mon, 28 Dec 2026 16:01:45 -0500
+Message-ID: <20261228210648.3758819-154-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,80 +105,241 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a user is asked to authenticate for changing the default
-enforcing mode, the dialog says
+The File Labeling page of system-config-selinux put its semanage
+commands together as text for a shell, with the file specification
+between single quotes. Since commit 393bafd3 ("python/semanage: Enable
+listing file_contexts.homedirs") the page also lists the rules that
+genhomedircon writes for home directories, whose file specifications
+come from the home directories of accounts, and genhomedircon lets
+quotes, semicolons and the like through. For an account with the home
+directory
 
-    System policy prevents change_default_policy access to SELinux
+    /home/m';id>/tmp/x;'/mallory
 
-which is the message of another action.  Name change_default_mode.
+Delete, or Properties and OK, on one of its rows ran "id" as root, as
+the program is started through pkexec. Whoever maintains the account in
+a directory service chooses its home directory.
 
-Fixes: e103c5b2ee8d ("dbus: Fix name of polkit function")
-Reference: ANT-2026-JXD9KVNO
+Give semanage its arguments as a list.
+
+The other pages still put commands together for a shell, from names
+that root has typed or that are in the policy store.
+
+Reference: ANT-2026-V1B50XAL
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- dbus/Makefile                    |  1 +
- dbus/org.selinux.policy          |  2 +-
- dbus/tests/test_polkit_policy.py | 33 ++++++++++++++++++++++++++++++++
- 3 files changed, 35 insertions(+), 1 deletion(-)
- create mode 100644 dbus/tests/test_polkit_policy.py
+ gui/Makefile                    |   2 +
+ gui/fcontextPage.py             |  26 +++++--
+ gui/tests/test_fcontext_page.py | 128 ++++++++++++++++++++++++++++++++
+ 3 files changed, 149 insertions(+), 7 deletions(-)
+ create mode 100644 gui/tests/test_fcontext_page.py
 
-diff --git a/dbus/Makefile b/dbus/Makefile
-index 1733078453cd..27731135c81b 100644
---- a/dbus/Makefile
-+++ b/dbus/Makefile
-@@ -20,3 +20,4 @@ relabel:
+diff --git a/gui/Makefile b/gui/Makefile
+index 03d813de3f17..2b113428c406 100644
+--- a/gui/Makefile
++++ b/gui/Makefile
+@@ -1,3 +1,4 @@
++PYTHON ?= python3
+ # Installation directories.
+ LINGUAS ?=
+ PREFIX ?= /usr
+@@ -63,4 +64,5 @@ clean:
+ relabel:
+ 
  test:
- 	@$(PYTHON) tests/test_change_default_policy.py -v
- 	@$(PYTHON) tests/test_config_fallback.py -v
-+	@$(PYTHON) tests/test_polkit_policy.py -v
-diff --git a/dbus/org.selinux.policy b/dbus/org.selinux.policy
-index 9772127b1ef6..066a288814ce 100644
---- a/dbus/org.selinux.policy
-+++ b/dbus/org.selinux.policy
-@@ -72,7 +72,7 @@
-     </action>
-     <action id="org.selinux.change_default_mode">
-         <description>Change SELinux default enforcing mode</description>
--        <message>System policy prevents change_default_policy access to SELinux</message>
-+        <message>System policy prevents change_default_mode access to SELinux</message>
-         <defaults>
-           <allow_any>no</allow_any>
-           <allow_inactive>no</allow_inactive>
-diff --git a/dbus/tests/test_polkit_policy.py b/dbus/tests/test_polkit_policy.py
++	$(PYTHON) tests/test_fcontext_page.py -v
+ 	$(PYTHON) tests/test_config_fallback.py -v
+diff --git a/gui/fcontextPage.py b/gui/fcontextPage.py
+index c88df580400f..82c621ccd4e1 100644
+--- a/gui/fcontextPage.py
++++ b/gui/fcontextPage.py
+@@ -18,13 +18,25 @@
+ ## Author: Dan Walsh
+ from gi.repository import GObject, Gtk
+ import seobject
+-try:
+-    from subprocess import getstatusoutput
+-except ImportError:
+-    from commands import getstatusoutput
++import subprocess
+ 
+ from semanagePage import *
+ 
++
++def semanage_fcontext(*args):
++    """Run semanage fcontext and return its exit status and its output.
++
++    The rules for home directories are listed here as well, and their file
++    specifications come from the names and home directories of accounts:
++    give the arguments to semanage as they are, never through a shell."""
++    try:
++        p = subprocess.run(("semanage", "fcontext") + args,
++                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
++                           universal_newlines=True)
++    except OSError as e:
++        return (1, "semanage: %s" % e)
++    return (p.returncode, p.stdout.rstrip("\n"))
++
+ SPEC_COL = 0
+ TYPE_COL = 1
+ FTYPE_COL = 2
+@@ -186,7 +198,7 @@ class fcontextPage(semanagePage):
+             fspec = store.get_value(iter, SPEC_COL)
+             ftype = store.get_value(iter, FTYPE_COL)
+             self.wait()
+-            (rc, out) = getstatusoutput("semanage fcontext -d -f '%s' '%s'" % (seobject.file_type_str_to_option[ftype], fspec))
++            (rc, out) = semanage_fcontext("-d", "-f", seobject.file_type_str_to_option[ftype], "--", fspec)
+             self.ready()
+ 
+             if rc != 0:
+@@ -204,7 +216,7 @@ class fcontextPage(semanagePage):
+         it = self.fcontextFileTypeCombo.get_active_iter()
+         ftype = list_model.get_value(it, 0)
+         self.wait()
+-        (rc, out) = getstatusoutput("semanage fcontext -a -t %s -r %s -f '%s' '%s'" % (type, mls, seobject.file_type_str_to_option[ftype], fspec))
++        (rc, out) = semanage_fcontext("-a", "-t", type, "-r", mls, "-f", seobject.file_type_str_to_option[ftype], "--", fspec)
+         self.ready()
+         if rc != 0:
+             self.error(out)
+@@ -223,7 +235,7 @@ class fcontextPage(semanagePage):
+         iter = self.fcontextFileTypeCombo.get_active_iter()
+         ftype = list_model.get_value(iter, 0)
+         self.wait()
+-        (rc, out) = getstatusoutput("semanage fcontext -m -t %s -r %s -f '%s' '%s'" % (type, mls, seobject.file_type_str_to_option[ftype], fspec))
++        (rc, out) = semanage_fcontext("-m", "-t", type, "-r", mls, "-f", seobject.file_type_str_to_option[ftype], "--", fspec)
+         self.ready()
+         if rc != 0:
+             self.error(out)
+diff --git a/gui/tests/test_fcontext_page.py b/gui/tests/test_fcontext_page.py
 new file mode 100644
-index 000000000000..472f89b7a93c
+index 000000000000..14fc335d0e4c
 --- /dev/null
-+++ b/dbus/tests/test_polkit_policy.py
-@@ -0,0 +1,33 @@
++++ b/gui/tests/test_fcontext_page.py
+@@ -0,0 +1,128 @@
++"""Check that the File Labeling page gives file specifications to semanage
++as they are.
++
++The page also lists the rules that genhomedircon writes for home directories,
++so a file specification can hold what the home directory of an account holds.
++The commands were put together as text for a shell, between single quotes.
++
++Gtk, seobject and semanage itself are replaced, so the test needs none of
++them: semanage is a script that records its arguments.
++"""
++import json
 +import os
++import shutil
++import sys
++import tempfile
++import types
 +import unittest
-+import xml.etree.ElementTree as ET
++from unittest import mock
 +
-+POLICY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "org.selinux.policy")
++HERE = os.path.dirname(os.path.abspath(__file__))
++
++SEMANAGE = """#!%s
++import json, sys
++with open(%r, "w") as f:
++    json.dump(sys.argv[1:], f)
++"""
 +
 +
-+class PolkitPolicyTests(unittest.TestCase):
++def load_page():
++    "Import fcontextPage.py of this tree with stand-ins for what it imports"
++    sys.dont_write_bytecode = True
++    gi = types.ModuleType("gi")
++    gi.repository = types.ModuleType("gi.repository")
++    gi.repository.GObject = gi.repository.Gtk = mock.MagicMock()
++    seobject = types.ModuleType("seobject")
++    seobject.file_type_str_to_option = {"all files": "a", "regular file": "f"}
++    base = types.ModuleType("semanagePage")
++    base.semanagePage = object
++    base.__all__ = ["semanagePage"]
++    sys.modules.update({"gi": gi, "gi.repository": gi.repository,
++                        "seobject": seobject, "semanagePage": base})
++    sys.path.insert(0, os.path.join(HERE, ".."))
++    import fcontextPage
++    return fcontextPage
++
++
++class FcontextPageTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.module = load_page()
 +
 +    def setUp(self):
-+        # the <message> of an action is the text of polkit's authentication dialog
-+        self.messages = {action.get("id").rsplit(".", 1)[1]: action.findtext("message")
-+                         for action in ET.parse(POLICY).getroot().findall("action")}
++        self.dir = tempfile.mkdtemp()
++        self.log = os.path.join(self.dir, "log")
++        self.marker = os.path.join(self.dir, "marker")
++        # as genhomedircon writes it for a home directory with quotes in it
++        self.fspec = "/home/m';touch '%s';'/mallory/.+" % self.marker
++        semanage = os.path.join(self.dir, "semanage")
++        with open(semanage, "w") as f:
++            f.write(SEMANAGE % (sys.executable, self.log))
++        os.chmod(semanage, 0o755)
++        self.path = os.environ["PATH"]
++        os.environ["PATH"] = self.dir + os.pathsep + self.path
 +
-+    def test_change_default_mode_message(self):
-+        "Verify that the message of change_default_mode names that action"
-+        self.assertIn("change_default_mode", self.messages["change_default_mode"].split())
++    def tearDown(self):
++        os.environ["PATH"] = self.path
++        shutil.rmtree(self.dir)
 +
-+    def test_message_does_not_name_other_action(self):
-+        "Verify that the message of an action names no other action"
-+        for name, message in self.messages.items():
-+            for other in self.messages:
-+                if other != name:
-+                    self.assertNotIn(other, message.split(), "in the message of %s" % name)
++    def page(self):
++        "A page whose selected row and whose dialog hold the specification"
++        page = mock.MagicMock()
++        store = mock.MagicMock()
++        store.get_value.side_effect = lambda it, column: {
++            self.module.SPEC_COL: self.fspec,
++            self.module.FTYPE_COL: "all files"}[column]
++        page.view.get_selection().get_selected.return_value = (store, 0)
++        page.fcontextEntry.get_text.return_value = self.fspec
++        page.fcontextTypeEntry.get_text.return_value = "user_home_t"
++        page.fcontextMLSEntry.get_text.return_value = "s0"
++        page.fcontextFileTypeCombo.get_model().get_value.return_value = \
++            "regular file"
++        return page
 +
-+    def test_messages_are_unique(self):
-+        "Verify that each action has a message of its own"
-+        messages = list(self.messages.values())
-+        self.assertEqual(sorted(set(messages)), sorted(messages))
++    def arguments(self):
++        "Return the arguments that semanage was run with, once"
++        with open(self.log) as f:
++            arguments = json.load(f)
++        os.unlink(self.log)
++        self.assertFalse(os.path.exists(self.marker))
++        return arguments
++
++    def test_delete(self):
++        "Verify that Delete runs semanage with the specification of the row"
++        page = self.page()
++        self.module.fcontextPage.delete(page)
++        self.assertEqual(self.arguments(),
++                         ["fcontext", "-d", "-f", "a", "--", self.fspec])
++        page.error.assert_not_called()
++
++    def test_modify(self):
++        "Verify that Properties runs semanage with the specification of the dialog"
++        page = self.page()
++        self.module.fcontextPage.modify(page)
++        self.assertEqual(self.arguments(),
++                         ["fcontext", "-m", "-t", "user_home_t", "-r", "s0",
++                          "-f", "f", "--", self.fspec])
++        page.error.assert_not_called()
++
++    def test_add(self):
++        "Verify that Add runs semanage with the specification of the dialog"
++        page = self.page()
++        self.module.fcontextPage.add(page)
++        self.assertEqual(self.arguments(),
++                         ["fcontext", "-a", "-t", "user_home_t", "-r", "s0",
++                          "-f", "f", "--", self.fspec])
++        page.error.assert_not_called()
++
++    def test_failure(self):
++        "Verify that the messages of a failed semanage are shown"
++        with open(os.path.join(self.dir, "semanage"), "w") as f:
++            f.write("#!/bin/sh\necho 'ValueError: no such rule' >&2\nexit 1\n")
++        page = self.page()
++        self.module.fcontextPage.delete(page)
++        page.error.assert_called_once_with("ValueError: no such rule")
 +
 +
 +if __name__ == "__main__":
