@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492070;
-	b=PPApyCTOIg3qYE28vBEFfQmMdnC49RCWfNB4NTKcRemQyj9sFdzUOhoJ2UvhyU7yrO4A
-	 D4COwTCTYDLnahjsKdZrQlNDMMTwvpbPX9NUUxbExql+Z071fH/ZjNJDn9i1U2LmTd3Ib
-	 XJGhQDLBS/pSQxpWQ3IPyouGIj4LQ21C0DzIIT/KGJIhl64zZ+9X7bsaww+CSxDfnpKyo
-	 2FFoI4Bvl9xPxExGDIv4ev/cL4mlN78Pkw5HgwI+jTJerSbhyzxXyc9tJTxG07zkrNgWH
-	 Gtr12UQ/GnLfKbc4hX4eNhQpBP7YWTbU4k+GWqrz1Wyf0yU9epmv10QmwyzPf2SYnvw==
+	t=1798492071;
+	b=0nacQw6e+sdOl/unoOKXy3QmmmYLpkIeIlYq9ifijHvBlqfSjCVFbfugk7UOYTQRBqpJ
+	 eHOeuAhpZXLa9sPf+qUcOjNjaPbvNU9udKIWNTdnmtSjkyJ6vefgwxjj6sl4I6/t3mFPD
+	 TsOCKlhN6cm9btDeZ4Oaug4m34q/uHCvluXpsb1ESJ8Bya/4ePVaoD8hj0Q9aqMZISeXh
+	 WeR8lhB4a8PSSyFfoD6PCVmhRKnEIfGAYiaD1rrkXJc0UtxtoPV1sLymfcrMk4ZXmvssw
+	 cntr190rafDH2xEqaFiyHJ26+cB2EJgE2qOYxjhmIpGsOp6oX/60vbKFgObqARc0DGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492070;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492071;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=N27BPrrJmAThlGlxTSxEsngcZp3duXS1p2L+7G/r+A4=;
-	b=jR0xr/D96ozr3/Gq2orhas7vxGXpjslMfdylYbhry9z0Hzqv0UTyEdg9mXMV1gHoGx7c
-	 ttezMeXIF7lf65Fi39CoZK1P5WcqAogooQKNBU1LBFkYm4InN4l2Fq47eGdTW+Jv8pEVQ
-	 3az9AdoPrjrzIRJKTL9vtFE/L+DSMPv7Mo/tOwyQtXtyB/cNX/wbhbraZ8ugCgf/gNbHK
-	 bSski+11md0h9RSdk1Mc2Uobexy492ZvAorge3+Q46NlTvaXRQcq/6X/X6/rD4toiHZ1Z
-	 VP9MUe+Iba/FyPGWv1mOb0JlfQHJifN7ka5mUm/KccI9Jya29FwoNSvxXzPDJMA/xWw==
+	bh=1S8JFbXqUzOi7IPpCqeJnwnQ0FIm7U/VOzq4WKzRh18=;
+	b=dLYXKUTT5onu6Zg6dTc/0MUtWTHYQvBoK33HuTbed0lRI5UyGHvnx82eGVoK3GJsBhDz
+	 jCk4WY5CmoRgBGXSiBtW10N85lSptMNuIpoCT7GbmU01Sb/4L/wEhQU9fKqFRvLKXiL1s
+	 ajLiNXbDi360K4nnbMPood47AcXqIOgw+hNnNvwFoyd+5s+Q7gRijfzfRbwQkDHfckek8
+	 hTraYNg3clSa8pA+4num4OaF+iBZODyqvHU3bDqAQqeWc+VYtiWMOTEBE6jb5oOkDe0h1
+	 cjZluvocpRQFn+cubHa7xS1P094fGyk3ZWDRGGw1xd+Q3FTpbcMAbJxe9aE/TaDoadQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W0zNwnd4;
-	arc=none smtp.remote-ip=209.85.222.181
-Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yrQTdb+J;
+	arc=none smtp.remote-ip=209.85.222.177
+Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E663E606A693
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:07:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E663E606A693
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B06CE606A693
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:07:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B06CE606A693
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W0zNwnd4
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-952c36154ceso565325785a.0
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:07:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yrQTdb+J
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-94bc68130cfso584869985a.2
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:07:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492069; x=1799096869; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492070; x=1799096870; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=N27BPrrJmAThlGlxTSxEsngcZp3duXS1p2L+7G/r+A4=;
-        b=W0zNwnd467tl1TGIZ/mNAK1+A2zBRobGqdfHAJc/80xUTN1iSe6c+h5iJ8y83ITOxf
-         6Fydowwgw6HVKEoaQ8h60tBv2tTI4QNPmIHDDprgsh5LQxSKnLHXapuXEjesHQzaHWfq
-         arH1pmghYtqay7m+hUu8XY2hxCowkK8R8G7wUaMo78FoGvRx3Lwo7nmWMYPTPgCaKnr6
-         YURqzFU+ywfBGnyy6+PPxOxie4dytnbqlrw8VeWopnVh5D2EebwVPX2dcrLndplqwOTo
-         Qw94Y9fqGNeWtDZUdKMEx93JMJP9dcvZT8lhaN3ni5v7QPhTXhmtGweJQy2f2vbP3tDJ
-         HgcA==
+        bh=1S8JFbXqUzOi7IPpCqeJnwnQ0FIm7U/VOzq4WKzRh18=;
+        b=yrQTdb+JwzLD5RDkIR9NsA6/lcSmH+vehV+4ZENazlkU6OxY6gIdJd+3e4ktAbX9HL
+         6K28vp+PO1Tpr1PJyz7EqgRAmrXrO01vYHXdgcdh1QEJVFqt7W+QlWDfF1WBAj8RS6XS
+         plI/UTYWcFJwghsQdG8Lm+DfcvURmWAmyHmK7T/ry8K9BF6Tz0oMPtwCrd3tAda/CLU8
+         t25vbrOhkPF+Lir7gLXC8CHLMUDfSQMfHluwwJ1gfu+jpo7Xe6U3sWDvlgpR8qL6gUfQ
+         zH1N8V/MGQLMhHtySMWe/HQMPZGD0/978cakEb71zEYikJ1PM6+7DdJ9Oszq6Nuf7+GF
+         zYZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492069; x=1799096869;
+        d=1e100.net; s=20260707; t=1798492070; x=1799096870;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=N27BPrrJmAThlGlxTSxEsngcZp3duXS1p2L+7G/r+A4=;
-        b=fBrB3hx2qiP0URvk0ZeHLL9Dyo6zKQGMe845Wpu6rSVCXYoqWJysQ9/g1CEPfAjZfp
-         nGzU5rk6A9vdUS1QVWsthUhy5UIqrIP6r113M2WdYV1D7/MqMsGNrudSl3g8+tLwsBgU
-         2BrdpMhdZ9ARk8HkSeWDzal71V+711xI8iU0OZ5HUUfTHtTpcdVcPGsBOa8BxDWLbe1z
-         Pr9vUv8dqIFR5txCWsoa0CkFkuxFR7IPy2syu2cXjk5RpcNv0mTG35OqZ8gSIv7Ecdfb
-         1R/oWfEOdtlHZKLRWl3UQkTSCvrpmavqbYzLdQJRNBShgcmuEttuhxDH/tvoC7NrqQk5
-         SwJQ==
-X-Gm-Message-State: AB4q+uFyn6pXGk6XQScvFwb12oPXrnendOXUkNH+fTuoe0SxqN6Tnic8
-	ZldFBjrm8QKPV0TNpe/h3S5VniES4jxScpopBgU/dUV2/7Nm4umzaSfyaCYEuT9y
-X-Gm-Gg: AZFdTZcbAJyHQ8KrHXEF5kDq9q1PQobjQIOk86kXbuzzjHnKihTj261Gc+I8CYkqX/D
-	zTbGoZHQ3y2x8NZyfk5LKp3zL4QggSfeK/3vFsfBLSi3ObsO8Rr2GDYcc3Qx0aGKkYP9V0oj1l5
-	zLSh7eAjaUe64sZ/eIIODNnKC/L/IX+61g2+oO3gQAGeTKk74RMpUAcraYfSi7PTk/N8RYz13es
-	Mg1fsEVQta9r51nZM6aqhn0X7RY4D40714vwHHu/2tfQJBUGfrIQoBbBXqmmODbXSLTgJgFyP2f
-	g/ZZ9WMsw8MhRjF52iof3tFNGw+SZGAMb7MEtWeBZZpNIZwtl+hlWx37d15r0lITm9hLvk9JE7W
-	Nu+JeLil94kh76ccjuLtXokDFSAtyG+fE7MmD4vUuqsw7oyD/ve1SLMYbgREFbbbcqpywyddrFY
-	Lu1c+52chq7M0dj+IiEGH7qEyGItocL58O3fkcQ9jr1VV7FURfG0lq/AGm/gK7xVMMyfqJWTYeu
-	ZWBpqLX4zqXWlofggPeYrDwXSjLC3MCZOfWhFJI3/zsnmV8gjgYjfzxiauIu8CsDN5ZgJsObLOQ
-	nzBnz+l9D4+yGInijjOp1ZNyNfHXb+RKx7qGty8Z36ElEqIs0zPVWsTMeYyzldWaxj//RSFKF3W
-	P+Rp1eeJdq0Pu5XDf4b0jOPwWN7RYTUym7zk+1Y7K//9zhZiCIcsIhdZOHR6OKLurcXRLMz+gS9
-	vi4nXke9NHWfExXjGu7IsZMKZpZ6uyMdjsNu3cmBMEQbt5vzihh9i4aIhBdiu++tQy1hQqIg==
-X-Received: by 2002:a05:620a:468c:b0:952:7539:e426 with SMTP id af79cd13be357-9562c0030c2mr3893159185a.61.1798492068973;
-        Mon, 28 Dec 2026 13:07:48 -0800 (PST)
+        bh=1S8JFbXqUzOi7IPpCqeJnwnQ0FIm7U/VOzq4WKzRh18=;
+        b=j70+4kqj/OKYoREWQMyZWGUTaBzrbHnp2ozm4azt2HRqrodwebU0az6BeXU1fenI9C
+         ok0rr+DqzvdWsx0Y3KHf5K6m/BG6ja7jfza9PPl5Vqdk/0iXfZ7AIEYH+iQT011k5Czx
+         ZL39Bq1SkQb1EFC42UztHUuvwPy63DnaEzOHxSpl2Ilvftj66XkQRfot7lnQGmY4DKwX
+         EGwpMKBGs/ZIdZP8d5bfbUJrQi6DT3CdL2PgOInPeQQMjgb2AtYsmAUtvi7FauOnZuoe
+         d2a2LD953V09RPNCZqbUuJ1g96LS4Szd98ea/5qWzRLMthB5x01qg3nRRAv7yS1Lh3N3
+         E4kw==
+X-Gm-Message-State: AB4q+uEPJVRV33FlSsG+SV3pn4sgQ9KAGbJi467/5bSBlmIJ6k6HoNG8
+	x3T1dw0pLJ1RLrlucfsprFq5cS+NsXuD7UBCnEf4g7UAuV/7Z0qH7rtF+VQf61Sy
+X-Gm-Gg: AZFdTZdmt6l1YpiehDMLo8Gx5BkMRs0H0hlXWjOEDH8nS1sX5eJcwAYH2GWj633RWb4
+	ubDXZ2CnepFQ0nZ4ecdSQ0MREfMh+CEqfVvb+XW9cTAYjXLz4NMbU8QxLldHXItAut3bGEz0587
+	/Nri3DC1lFMQRS7Awt+m998kLjqMChGL26PgHe4deeNVXpRjUb/vL9BsWHkPAjfdYLCTFy1VTzC
+	C9YMsVvkLUX0cjxz2wDI+EdENpr4u/3HA410G9W5h/g9BKD5/F+69Mdk9RhxMHKHdUlOfBuTBOp
+	jEH0ewWtaQCQO6z2bzrMkiSxDrB/4KO2YXvQEUXhicf+osC74do1a08XnYxeZ6q2Zjp/ocgLrhO
+	aHl4k/B/7sj/agLexVKuQ3Qb15xrwGlaztwDy2duALFv5N/B6tDUpVRcnxmjwgmnGiNyK81VTz2
+	8kcif90BXrl+PvnILHbXFBnYtpWFRT6sFKk+2X0drpenxBR/vhKz1Lq0vRjrQxMMNe+sfCZDJWB
+	R0Fyw+ZD+/YwIeMpOxFMszPgih/HIYNzxFQWwRlwdqR63sbdsnpzw53x9GlQoprGMKxTo7cIEZq
+	GdHlZ5VQGLqOxYQ4N6LHI5owM9tv13YBNOrfeJ3OWEDLEC65K4ydnrBuMOr6Gut3Ueb2QGhjVy+
+	qllu9PIhxKGty9umWT+OChkrcqRnXfB+qbydCTwNjkqmxV8GJqHyLPnQq0gtduXiSJ4MobRQGyR
+	KkbB1YgmjNmG80WGUXZF0QeVOQlPs2H5lLXvr0nOcyVBFkKbjYBFD1nqyNQKTsftuJQY9fS1pe1
+	WIefC0LPEt6Fbynjg==
+X-Received: by 2002:a05:620a:6308:10b0:94e:5509:ea05 with SMTP id af79cd13be357-9562d74c00amr2489578185a.83.1798492069548;
+        Mon, 28 Dec 2026 13:07:49 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.48
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:07:48 -0800 (PST)
+        Mon, 28 Dec 2026 13:07:49 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +88,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 066/423] libsemanage: relabel the files of a store that is reached through a link
-Date: Mon, 28 Dec 2026 16:00:17 -0500
-Message-ID: <20261228210648.3758819-66-stephen.smalley.work@gmail.com>
+Subject: [PATCH 067/423] sestatus: print the value of a field on stdout when it cannot be read
+Date: Mon, 28 Dec 2026 16:00:18 -0500
+Message-ID: <20261228210648.3758819-67-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,244 +105,499 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-semodule, semanage and setsebool -P no longer relabel the files that
-they write where the policy store or /etc/selinux/<type> is reached
-through a symbolic link, as with /var/lib/selinux a link to a
-directory on another volume.  They say nothing of it and exit with
-status 0; the files keep the labels that they were created with.
+Where sestatus cannot get the value of a field, it prints the name of
+the field on stdout and what it has in place of the value on stderr.
+With stdout in a pipe or a file, a field is left without a value and
+without the end of its line, and the name of the next one follows on
+the same line:
 
-semanage_setfiles() calls selinux_restorecon(), mutes its messages and
-ignores its result.  Since commit 67bc978bfaf9 selinux_restorecon()
-does not follow a symbolic link in the directories of the path unless
-it is called with SELINUX_RESTORECON_REALPATH, as setfiles and
-restorecon call it, and fails with ELOOP.
+    $ sestatus -v 2>/dev/null
+    ...
+    Current context:                Init context:                   system_u:system_r:init_t:s0
 
-Pass SELINUX_RESTORECON_REALPATH.  The files are then labeled as
-restorecon labels them: by the path of the place where they are.
-Before 3.11 they were labeled by the path that they were written
-through, and the next relabel of the file system changed that.  A
-store that is moved in this way needs a file context equivalence for
-its place to keep the labels of the store, as it did before.
+"unknown (Permission denied)" and the like were printed with printf()
+until commit 1b726093bbfb ("policycoreutils: use stderr for error
+messages"), as the value of the field, on its line.
 
-Reference: ANT-2026-2R4SDMTU
-Fixes: 67bc978bfaf9 ("libselinux: restorecon: revisit pinning files to avoid TOCTOU issues")
+Print these 17 values on stdout again.
+
+Not changed: the two messages of load_checks() for a sestatus.conf
+that cannot be opened or has a line that is too long.  They belong to
+no field and stay on stderr.
+
+Add a test that builds sestatus.c with stand-ins for what it calls and
+lets each call fail in turn.
+
+Reference: ANT-2026-0OIN1I5E
+Fixes: 1b726093bbfb ("policycoreutils: use stderr for error messages")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsemanage/src/semanage_store.c              |   8 +-
- libsemanage/tests/.gitignore                  |   1 +
- libsemanage/tests/Makefile                    |   6 +
- .../tests/regression/test_setfiles_link.c     | 141 ++++++++++++++++++
- 4 files changed, 154 insertions(+), 2 deletions(-)
- create mode 100644 libsemanage/tests/regression/test_setfiles_link.c
+ policycoreutils/.gitignore                    |   1 +
+ policycoreutils/Makefile                      |   1 +
+ policycoreutils/sestatus/Makefile             |   9 +-
+ policycoreutils/sestatus/sestatus.c           |  43 ++-
+ .../sestatus/tests/test_sestatus_errors.c     | 247 ++++++++++++++++++
+ 5 files changed, 277 insertions(+), 24 deletions(-)
+ create mode 100644 policycoreutils/sestatus/tests/test_sestatus_errors.c
 
-diff --git a/libsemanage/src/semanage_store.c b/libsemanage/src/semanage_store.c
-index bc56bb847a9e..dc5a07da495d 100644
---- a/libsemanage/src/semanage_store.c
-+++ b/libsemanage/src/semanage_store.c
-@@ -3434,9 +3434,13 @@ void semanage_setfiles(semanage_handle_t *sh, const char *path)
- 	selinux_set_callback(SELINUX_CB_LOG, cb);
+diff --git a/policycoreutils/.gitignore b/policycoreutils/.gitignore
+index 7f15051a1a07..1c11db0af3d5 100644
+--- a/policycoreutils/.gitignore
++++ b/policycoreutils/.gitignore
+@@ -7,6 +7,7 @@ run_init/run_init
+ secon/secon
+ semodule/semodule
+ sestatus/sestatus
++sestatus/tests/test-sestatus-errors
+ setfiles/restorecon
+ setfiles/restorecon_xattr
+ setfiles/setfiles
+diff --git a/policycoreutils/Makefile b/policycoreutils/Makefile
+index ab08303bce8c..baec3afccc26 100644
+--- a/policycoreutils/Makefile
++++ b/policycoreutils/Makefile
+@@ -17,6 +17,7 @@ test:
+ 	(cd setfiles && $(MAKE) setfiles)
+ 	LD_LIBRARY_PATH="$(TEST_LD_LIBRARY_PATH)" bash ./tests/test_fixfiles_exclude.sh
+ 	LD_LIBRARY_PATH="$(TEST_LD_LIBRARY_PATH)" sh ./tests/test_setfiles_alt_root.sh
++	(cd sestatus && $(MAKE) test)
+ 	(cd newrole && LD_LIBRARY_PATH="$(TEST_LD_LIBRARY_PATH)" $(MAKE) test)
+ 	LD_LIBRARY_PATH="$(TEST_LD_LIBRARY_PATH)" bash ./tests/test_fixfiles_bind_mount_exclude.sh
+ 	sh ./tests/test_fixfiles_onboot.sh
+diff --git a/policycoreutils/sestatus/Makefile b/policycoreutils/sestatus/Makefile
+index 54082adc4c24..cd6efc5cff09 100644
+--- a/policycoreutils/sestatus/Makefile
++++ b/policycoreutils/sestatus/Makefile
+@@ -47,7 +47,14 @@ endif
+ 	-mkdir -p $(DESTDIR)$(ETCDIR)
+ 	install -m 644 sestatus.conf $(DESTDIR)$(ETCDIR)
  
- 	/* Fix the user and role portions of the context, ignore errors
--	 * since this is not a critical operation */
-+	 * since this is not a critical operation. A directory on the way to
-+	 * the store or to the policy can be a symbolic link, which libselinux
-+	 * follows only if it is asked to. The file is then labeled as
-+	 * restorecon labels it, by the path of the place where it is. */
- 	selinux_restorecon(path, SELINUX_RESTORECON_SET_SPECFILE_CTX |
--					 SELINUX_RESTORECON_IGNORE_NOENTRY);
-+					 SELINUX_RESTORECON_IGNORE_NOENTRY |
-+					 SELINUX_RESTORECON_REALPATH);
- 	/* restore log_logging */
- 	selinux_set_callback(SELINUX_CB_LOG, cb_orig);
- 	/* Make sure "path" is owned by root */
-diff --git a/libsemanage/tests/.gitignore b/libsemanage/tests/.gitignore
-index 911f6b63b4cd..c03568f587d9 100644
---- a/libsemanage/tests/.gitignore
-+++ b/libsemanage/tests/.gitignore
-@@ -16,5 +16,6 @@ test-genhomedircon-default-root
- /test-pending-user
- /test-ro-store-commit-num
- /test-port-legacy-range
-+/test-setfiles-link
- /test-hll-filter
- test-genhomedircon-conflict
-diff --git a/libsemanage/tests/Makefile b/libsemanage/tests/Makefile
-index dc22b95819c4..cd4b159ec216 100644
---- a/libsemanage/tests/Makefile
-+++ b/libsemanage/tests/Makefile
-@@ -37,6 +37,7 @@ clean distclean:
- 	rm -f test-port-legacy-range
- 	rm -f test-hll-filter
- 	rm -f test-ro-store-commit-num
-+	rm -f test-setfiles-link
- 	rm -f test-pending-user
- 
- test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-release test-install-stale-disabled test-ro-store-clear test-genhomedircon-user-home test-genhomedircon-default-root test-pending-user test-genhomedircon-conflict
-@@ -58,6 +59,7 @@ test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-releas
- 	./test-ro-store-records
- 	./test-ro-store-commit-num
- 	./test-port-legacy-range
-+	./test-setfiles-link
- 	./test-hll-filter
- 
- test-config-empty: regression/test_config_empty.c ../src/libsemanage.a
-@@ -126,6 +128,10 @@ test: test-port-legacy-range
- test-port-legacy-range: regression/test_port_legacy_range.c ../src/libsemanage.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
- 
-+test: test-setfiles-link
-+test-setfiles-link: regression/test_setfiles_link.c ../src/libsemanage.a
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
++# The test includes sestatus.c and stands in for what it calls.
++tests/test-sestatus-errors: tests/test_sestatus_errors.c sestatus.c
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $<
 +
- test: test-hll-filter
- test-hll-filter: regression/test_hll_filter.c ../src/libsemanage.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
-diff --git a/libsemanage/tests/regression/test_setfiles_link.c b/libsemanage/tests/regression/test_setfiles_link.c
++test: tests/test-sestatus-errors
++	./tests/test-sestatus-errors
++
+ clean:
+-	rm -f sestatus *.o
++	rm -f sestatus *.o tests/test-sestatus-errors
+ 
+ relabel:
+diff --git a/policycoreutils/sestatus/sestatus.c b/policycoreutils/sestatus/sestatus.c
+index 33f914f68c2c..d516fafd77e0 100644
+--- a/policycoreutils/sestatus/sestatus.c
++++ b/policycoreutils/sestatus/sestatus.c
+@@ -300,7 +300,7 @@ int main(int argc, char **argv)
+ 		return 0;
+ 		break;
+ 	default:
+-		fprintf(stderr, "unknown (%s)\n", strerror(errno));
++		printf("unknown (%s)\n", strerror(errno));
+ 		return 0;
+ 		break;
+ 	}
+@@ -317,13 +317,13 @@ int main(int argc, char **argv)
+ 	printf_tab("SELinux root directory:");
+ 	root_dir = selinux_path();
+ 	if (root_dir == NULL) {
+-		fprintf(stderr, "error (%s)\n", strerror(errno));
++		printf("error (%s)\n", strerror(errno));
+ 		return -1;
+ 	}
+ 	/* The path has a trailing '/' so duplicate to edit */
+ 	root_path = strdup(root_dir);
+ 	if (!root_path) {
+-		fprintf(stderr, "malloc error (%s)\n", strerror(errno));
++		printf("malloc error (%s)\n", strerror(errno));
+ 		return -1;
+ 	}
+ 	/* actually blank the '/' */
+@@ -339,7 +339,7 @@ int main(int argc, char **argv)
+ 		puts(pol_name);
+ 		free(pol_path);
+ 	} else {
+-		fprintf(stderr, "error (%s)\n", strerror(errno));
++		printf("error (%s)\n", strerror(errno));
+ 	}
+ 
+ 	printf_tab("Current mode:");
+@@ -352,7 +352,7 @@ int main(int argc, char **argv)
+ 		printf("permissive\n");
+ 		break;
+ 	default:
+-		fprintf(stderr, "unknown (%s)\n", strerror(errno));
++		printf("unknown (%s)\n", strerror(errno));
+ 		break;
+ 	}
+ 
+@@ -370,7 +370,7 @@ int main(int argc, char **argv)
+ 			break;
+ 		}
+ 	} else {
+-		fprintf(stderr, "error (%s)\n", strerror(errno));
++		printf("error (%s)\n", strerror(errno));
+ 	}
+ 
+ 	printf_tab("Policy MLS status:");
+@@ -383,7 +383,7 @@ int main(int argc, char **argv)
+ 		printf("enabled\n");
+ 		break;
+ 	default:
+-		fprintf(stderr, "error (%s)\n", strerror(errno));
++		printf("error (%s)\n", strerror(errno));
+ 		break;
+ 	}
+ 
+@@ -397,7 +397,7 @@ int main(int argc, char **argv)
+ 		printf("denied\n");
+ 		break;
+ 	default:
+-		fprintf(stderr, "error (%s)\n", strerror(errno));
++		printf("error (%s)\n", strerror(errno));
+ 		break;
+ 	}
+ 
+@@ -411,14 +411,14 @@ int main(int argc, char **argv)
+ 		printf("requested (insecure)\n");
+ 		break;
+ 	default:
+-		fprintf(stderr, "error (%s)\n", strerror(errno));
++		printf("error (%s)\n", strerror(errno));
+ 		break;
+ 	}
+ 
+ 	rc = security_policyvers();
+ 	printf_tab("Max kernel policy version:");
+ 	if (rc < 0)
+-		fprintf(stderr, "unknown (%s)\n", strerror(errno));
++		printf("unknown (%s)\n", strerror(errno));
+ 	else
+ 		printf("%d\n", rc);
+ 
+@@ -443,8 +443,7 @@ int main(int argc, char **argv)
+ 					printf("off");
+ 					break;
+ 				default:
+-					fprintf(stderr, "unknown (%s)",
+-						strerror(errno));
++					printf("unknown (%s)", strerror(errno));
+ 					break;
+ 				}
+ 				c = security_get_boolean_pending(bools[i]);
+@@ -457,9 +456,8 @@ int main(int argc, char **argv)
+ 						printf(" (inactivate pending)");
+ 						break;
+ 					default:
+-						fprintf(stderr,
+-							" (pending error: %s)",
+-							strerror(errno));
++						printf(" (pending error: %s)",
++						       strerror(errno));
+ 						break;
+ 					}
+ 				printf("\n");
+@@ -483,14 +481,14 @@ int main(int argc, char **argv)
+ 		printf("%s\n", context);
+ 		freecon(context);
+ 	} else
+-		fprintf(stderr, "unknown (%s)\n", strerror(errno));
++		printf("unknown (%s)\n", strerror(errno));
+ 
+ 	printf_tab("Init context:");
+ 	if (getpidcon(1, &context) >= 0) {
+ 		printf("%s\n", context);
+ 		freecon(context);
+ 	} else
+-		fprintf(stderr, "unknown (%s)\n", strerror(errno));
++		printf("unknown (%s)\n", strerror(errno));
+ 
+ 	for (i = 0; i < npc; i++) {
+ 		rc = pidof(pc[i]);
+@@ -513,7 +511,7 @@ int main(int argc, char **argv)
+ 		printf("%s\n", context);
+ 		freecon(context);
+ 	} else {
+-		fprintf(stderr, "unknown (%s)\n", strerror(errno));
++		printf("unknown (%s)\n", strerror(errno));
+ 	}
+ 
+ 	for (i = 0; i < nfc; i++) {
+@@ -522,9 +520,8 @@ int main(int argc, char **argv)
+ 
+ 			/* check if this is a symlink */
+ 			if (lstat(fc[i], &m)) {
+-				fprintf(stderr,
+-					"%s (could not check link status (%s)!)\n",
+-					context, strerror(errno));
++				printf("%s (could not check link status (%s)!)\n",
++				       context, strerror(errno));
+ 				freecon(context);
+ 				free(fc[i]);
+ 				continue;
+@@ -538,8 +535,8 @@ int main(int argc, char **argv)
+ 					printf("%s\n", context);
+ 					freecon(context);
+ 				} else {
+-					fprintf(stderr, "unknown (%s)\n",
+-						strerror(errno));
++					printf("unknown (%s)\n",
++					       strerror(errno));
+ 				}
+ 			} else {
+ 				printf("%s\n", context);
+diff --git a/policycoreutils/sestatus/tests/test_sestatus_errors.c b/policycoreutils/sestatus/tests/test_sestatus_errors.c
 new file mode 100644
-index 000000000000..0e18e5b6f5b6
+index 000000000000..56fcb9924cf8
 --- /dev/null
-+++ b/libsemanage/tests/regression/test_setfiles_link.c
-@@ -0,0 +1,141 @@
-+/* SPDX-License-Identifier: CC0-1.0 */
++++ b/policycoreutils/sestatus/tests/test_sestatus_errors.c
+@@ -0,0 +1,247 @@
++/*
++ * Build sestatus on top of stub libselinux calls and run "sestatus -vb" once
++ * per call that can fail. Every failure has to show up on stdout as the value
++ * of the field it belongs to, on that field's own line.
++ */
++#ifndef _GNU_SOURCE
 +#define _GNU_SOURCE
++#endif
 +#undef NDEBUG
-+#include <sys/stat.h>
-+#include <sys/types.h>
-+#include <sys/xattr.h>
 +#include <assert.h>
 +#include <errno.h>
-+#include <limits.h>
-+#include <string.h>
-+#include <stdlib.h>
 +#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/stat.h>
++#include <sys/wait.h>
 +#include <unistd.h>
-+#include <selinux/label.h>
-+#include <selinux/restorecon.h>
-+#include "handle.h"
-+#include "semanage_store.h"
++#include <selinux/selinux.h>
 +
-+#define STORE_CONTEXT "system_u:object_r:semanage_store_t:s0"
-+#define MOVED_CONTEXT "system_u:object_r:moved_store_t:s0"
++#define LINK "/test/link"
++#define LINK_CON "system_u:object_r:link_t:s0"
++#define ROOT_DIR "/test/selinux/"
++#define POLICY_ROOT ROOT_DIR "policy"
++#define ERR "Permission denied"
++#define UNKNOWN "unknown (" ERR ")"
++#define ERROR "error (" ERR ")"
 +
-+/*
-+ * The xattr calls of libselinux end up in the functions below. Every
-+ * file looks unlabeled, and instead of writing a label to a file the
-+ * most recent one is remembered here along with the inode it was for.
-+ */
-+static ino_t labeled;
-+static char label[sizeof(STORE_CONTEXT) + sizeof(MOVED_CONTEXT)];
++static const char *fault;
 +
-+ssize_t getxattr(const char *path, const char *name, void *value, size_t size)
++static int fails(const char *name)
 +{
-+	(void)path;
-+	(void)name;
-+	(void)value;
-+	(void)size;
-+	errno = ENODATA;
-+	return -1;
++	if (strcmp(name, fault))
++		return 0;
++	errno = EACCES;
++	return 1;
 +}
 +
-+ssize_t lgetxattr(const char *path, const char *name, void *value, size_t size)
++static int get_context(const char *name, const char *value, char **con)
 +{
-+	return getxattr(path, name, value, size);
-+}
-+
-+static int keep_label(const struct stat *sb, const void *context, size_t size)
-+{
-+	assert(size <= sizeof(label));
-+	memcpy(label, context, size);
-+	labeled = sb->st_ino;
++	if (fails(name))
++		return -1;
++	*con = strdup(value);
++	assert(*con);
 +	return 0;
 +}
 +
-+int setxattr(const char *path, const char *name, const void *context,
-+	     size_t size, int flags)
++static FILE *test_fopen(void)
 +{
-+	struct stat sb;
++	static char conf[] = "[files]\n" LINK "\n";
 +
++	return fmemopen(conf, strlen(conf), "r");
++}
++
++static int test_lstat(struct stat *st)
++{
++	if (fails("lstat"))
++		return -1;
++	st->st_mode = S_IFLNK;
++	return 0;
++}
++
++static char *test_strdup(const char *str)
++{
++	return fails(str) ? NULL : strdup(str);
++}
++
++int sestatus_main(int argc, char **argv);
++
++#undef VENDORDIR
++#undef strdup
++#define fopen(path, mode) test_fopen()
++#define lstat(path, st) test_lstat(st)
++#define strdup test_strdup
++#define main sestatus_main
++#include "../sestatus.c"
++#undef main
++#undef strdup
++
++static char mnt[] = "/test/selinuxfs";
++char *selinux_mnt = mnt;
++
++int is_selinux_enabled(void)
++{
++	return fails("is_selinux_enabled") ? -1 : 1;
++}
++
++int is_selinux_mls_enabled(void)
++{
++	return fails("is_selinux_mls_enabled") ? -1 : 1;
++}
++
++int security_getenforce(void)
++{
++	return fails("security_getenforce") ? -1 : 0;
++}
++
++int security_deny_unknown(void)
++{
++	return fails("security_deny_unknown") ? -1 : 0;
++}
++
++int security_get_checkreqprot(void)
++{
++	return fails("security_get_checkreqprot") ? -1 : 0;
++}
++
++int security_policyvers(void)
++{
++	return fails("security_policyvers") ? -1 : 33;
++}
++
++const char *selinux_path(void)
++{
++	return fails("selinux_path") ? NULL : ROOT_DIR;
++}
++
++const char *selinux_policy_root(void)
++{
++	return POLICY_ROOT;
++}
++
++int selinux_getenforcemode(int *enforce)
++{
++	if (fails("selinux_getenforcemode"))
++		return -1;
++	*enforce = 1;
++	return 0;
++}
++
++int security_get_boolean_names(char ***names, int *len)
++{
++	*names = malloc(sizeof(**names));
++	assert(*names);
++	**names = strdup("test_bool");
++	assert(**names);
++	*len = 1;
++	return 0;
++}
++
++int security_get_boolean_active(const char *name)
++{
 +	(void)name;
-+	(void)flags;
-+	assert(stat(path, &sb) == 0);
-+	return keep_label(&sb, context, size);
++	return fails("active") ? -1 : 1;
 +}
 +
-+int lsetxattr(const char *path, const char *name, const void *context,
-+	      size_t size, int flags)
++int security_get_boolean_pending(const char *name)
 +{
-+	struct stat sb;
-+
 +	(void)name;
-+	(void)flags;
-+	assert(lstat(path, &sb) == 0);
-+	return keep_label(&sb, context, size);
++	return fails("pending") ? -1 : 1;
 +}
 +
-+/* The last label set was @context, and it was set on @path. */
-+static void check_labeled(const char *path, const char *context)
++int getcon(char **con)
 +{
-+	struct stat sb;
-+
-+	assert(lstat(path, &sb) == 0);
-+	assert(labeled == sb.st_ino && !strcmp(label, context));
-+	labeled = 0;
++	return get_context("getcon", "user_u:user_r:user_t:s0", con);
 +}
++
++int getpidcon(pid_t pid, char **con)
++{
++	(void)pid;
++	return get_context("getpidcon", "system_u:system_r:init_t:s0", con);
++}
++
++int lgetfilecon(const char *path, char **con)
++{
++	if (path && !strcmp(path, LINK))
++		return get_context("link", LINK_CON, con);
++	return get_context("terminal", "user_u:object_r:tty_t:s0", con);
++}
++
++int getfilecon(const char *path, char **con)
++{
++	(void)path;
++	return get_context("getfilecon", "system_u:object_r:file_t:s0", con);
++}
++
++void freecon(char *con)
++{
++	free(con);
++}
++
++static const struct {
++	const char *fault, *label, *value;
++} cases[] = {
++	{ "none", "Current mode:", "permissive" },
++	{ "is_selinux_enabled", "SELinux status:", UNKNOWN },
++	{ "selinux_path", "SELinux root directory:", ERROR },
++	{ ROOT_DIR, "SELinux root directory:", "malloc " ERROR },
++	{ POLICY_ROOT, "Loaded policy name:", ERROR },
++	{ "security_getenforce", "Current mode:", UNKNOWN },
++	{ "selinux_getenforcemode", "Mode from config file:", ERROR },
++	{ "is_selinux_mls_enabled", "Policy MLS status:", ERROR },
++	{ "security_deny_unknown", "Policy deny_unknown status:", ERROR },
++	{ "security_get_checkreqprot", "Memory protection checking:", ERROR },
++	{ "security_policyvers", "Max kernel policy version:", UNKNOWN },
++	{ "active", "test_bool", UNKNOWN " (activate pending)" },
++	{ "pending", "test_bool", "on (pending error: " ERR ")" },
++	{ "getcon", "Current context:", UNKNOWN },
++	{ "getpidcon", "Init context:", UNKNOWN },
++	{ "terminal", "Controlling terminal:", UNKNOWN },
++	{ "lstat", LINK, LINK_CON " (could not check link status (" ERR ")!)" },
++	{ "getfilecon", LINK, LINK_CON " -> " UNKNOWN },
++};
 +
 +int main(void)
 +{
-+	char tmp[] = "/tmp/semanage-setfiles-link-XXXXXX";
-+	char root[PATH_MAX];
-+	char fc[PATH_MAX], store[PATH_MAX], moved[PATH_MAX], path[PATH_MAX];
-+	struct selinux_opt option = { SELABEL_OPT_PATH, fc };
-+	struct selabel_handle *handle;
-+	unsigned int setup = SELINUX_RESTORECON_IGNORE_MOUNTS |
-+			     SELINUX_RESTORECON_IGNORE_NOENTRY;
-+	semanage_handle_t sh = { 0 };
-+	FILE *fp;
++	char name[] = "sestatus", opts[] = "-vb";
++	char *argv[] = { name, opts, NULL };
++	char output[4096], expected[256];
++	unsigned int i, failed = 0;
++	size_t len;
++	int status;
++	FILE *out;
++	pid_t pid;
 +
-+	assert(mkdtemp(tmp) && realpath(tmp, root));
-+	assert(snprintf(fc, sizeof(fc), "%s/file_contexts", root) > 0);
-+	assert(snprintf(store, sizeof(store), "%s/store", root) > 0);
-+	assert(snprintf(moved, sizeof(moved), "%s/moved", root) > 0);
++	for (i = 0; i < sizeof(cases) / sizeof(cases[0]); i++) {
++		out = tmpfile();
++		assert(out);
 +
-+	/* The configured name of the store, and where it is moved to. */
-+	fp = fopen(fc, "w");
-+	assert(fp);
-+	assert(fprintf(fp, "%s(/.*)?\t%s\n", store, STORE_CONTEXT) > 0);
-+	assert(fprintf(fp, "%s(/.*)?\t%s\n", moved, MOVED_CONTEXT) > 0);
-+	assert(fclose(fp) == 0);
-+	handle = selabel_open(SELABEL_CTX_FILE, &option, 1);
-+	assert(handle);
-+	selinux_restorecon_set_sehandle(handle);
-+	/* First call: libselinux initializes with no mounts to exclude. */
-+	assert(selinux_restorecon(store, setup) == 0);
++		fflush(stdout);
++		pid = fork();
++		assert(pid >= 0);
++		if (pid == 0) {
++			fault = cases[i].fault;
++			assert(dup2(fileno(out), STDOUT_FILENO) >= 0);
++			exit(sestatus_main(2, argv));
++		}
++		assert(waitpid(pid, &status, 0) == pid && WIFEXITED(status));
 +
-+	/* Control: the store is a plain directory. */
-+	assert(semanage_mkdir(&sh, store) == 0);
-+	check_labeled(store, STORE_CONTEXT);
-+	assert(snprintf(path, sizeof(path), "%s/active", store) > 0);
-+	assert(semanage_mkdir(&sh, path) == 0);
-+	check_labeled(path, STORE_CONTEXT);
-+	assert(rmdir(path) == 0);
++		/* start with a newline so that the first label is found too */
++		output[0] = '\n';
++		rewind(out);
++		len = fread(output + 1, 1, sizeof(output) - 2, out);
++		output[len + 1] = '\0';
++		fclose(out);
 +
-+	/*
-+	 * Now the store is a symbolic link to where the directory went. Its
-+	 * files are labeled, with the labels of the place where they are, as
-+	 * restorecon labels them.
-+	 */
-+	assert(rename(store, moved) == 0);
-+	assert(symlink("moved", store) == 0);
-+	assert(semanage_mkdir(&sh, path) == 0);
-+	check_labeled(path, MOVED_CONTEXT);
-+	assert(snprintf(path, sizeof(path), "%s/active/commit_num", store) > 0);
-+	assert(semanage_copy_file(&sh, fc, path, 0600, false) == 0);
-+	check_labeled(path, MOVED_CONTEXT);
++		snprintf(expected, sizeof(expected), "\n%-*s%s\n", (int)COL,
++			 cases[i].label, cases[i].value);
++		if (!strstr(output, expected)) {
++			printf("FAIL %s: expected%sin%s\n", cases[i].fault,
++			       expected, output);
++			failed++;
++		}
++	}
 +
-+	selinux_restorecon_set_sehandle(NULL);
-+	assert(unlink(path) == 0 && unlink(fc) == 0 && unlink(store) == 0);
-+	assert(snprintf(path, sizeof(path), "%s/active", moved) > 0);
-+	assert(rmdir(path) == 0 && rmdir(moved) == 0 && rmdir(root) == 0);
-+	printf("Relabeling in a policy store that is a link: passed.\n");
-+	return 0;
++	printf("sestatus-errors: %u of %u cases failed\n", failed, i);
++	return failed ? EXIT_FAILURE : EXIT_SUCCESS;
 +}
 -- 
 2.56.1
