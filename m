@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798492065;
-	b=junC8GhLIwpV5gnUtfjsBLUruc4LaKEL4W+ftYM0Z9Qpa6A+sUhmeMQe6hP/me/LCMPw
-	 aDxUp6CSbl88QAlTyZZuuu2FWD6phuAhb1UPrIycQnHwSJRUFvUOBr84bs4luvCaa4WSG
-	 ZjkwJJ9hp3lbZ9XMJFNDLHDhMF3p4UbSPvQcTCLgHz8Pc4j5Iz7pN4Vfqn3Lu3+RB7Oba
-	 dcwoYwPtdyYhQQyPTH6W/TUUGN30qWixU1BKMqlBtOJju9fVURZgrTtlEvTaO5eujicx3
-	 froFEBBKGGf734IkPJ08rE8SFekM26ykqTLPz8ddepEm4LnpjHTAjg8UiyPC7DIojoQ==
+	b=om8clOc9OwIOsXeofGDWQ1rnam3pmVtMPo2eZm3cuyMH5WEuyin7/r4VfZFMS/Wb9Sq6
+	 QoyMVHRpcmWgYV4UAaGuWbkZAVgsjtTTFpZeZSk2SlureZmrhTCqMIzGF8WBcponCmqZX
+	 vaMixFKlyGom4hoZTN5parnPZNWw+avhh49VZOlyAN7QdNauCfYxSEtc8rvLF1Va1fdga
+	 B1FOtYvjP74/l4i2tb11RrUsoObSFMjAFgcaT3fM0OtZbpP/MYs4oOHmJ+WWv9Mr8/eEz
+	 ooq+p5bDgave87Cn2PyVbjn2O1LMXh+3B8i0xYwAKmH7J+1pR2CRiSA+Yp72BJYBdew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798492065;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=MGXpNwIs2kLEtw2S2agweRMzrrQNuUgTFvEhtSGe9QY=;
-	b=jUsi2sDsCIWrEt5+dkgtZYp92yuBwqmhXgnBOfVlctvfpo5Ncb9lpVUMzMDyuvxw3QHl
-	 InZu20/LW9WD0mdX4i2uxy9T3x70Hs0jGH/oA+K/ZISMZe+OeFnMXSp+QI4ll80PlkG23
-	 sFCcR1tq4aOhDWfldcUgtxwN1Qng595+s3J1lMB9rZPt7Z+tFQKR2ETRz8UQGs3jLN1On
-	 3SaWv66hy5VlBwv+tBjQPGdBPY80NxAW8oJQJDl1IdCnNJO32JeB3syMpN3LMrcsBAzmG
-	 chjN72o2aOMFD2IbWyJeJVmEWaCBHa0SQQumqRwDv1PNo93qxV3G11X/nSeeH7uRKPw==
+	bh=sg0ybDdLt7cS60IyVGmjYV216YZxJiXW52wJ1SGUCSU=;
+	b=d3it/WEBwCH885xzgR/CNWbAC085N80Lt9KrAcKU+Ow+Y2NRTrg4jZcvN77DhGOiwQZ2
+	 obBIOabRuU6a0NCJRHwdRDNbV7YrKUaPyhc3GHcpWlxDMrrtsmGGMzWynhEH3zDf8jYnN
+	 8eluyHmGEqqtXyC0y3zp2t/eDkfqaqDu7Ag1Cw/3HPXrgjHe6k1MEQfXfkuAByYNmk0cw
+	 6sZtK1g8IqiV4jA+tuj7RjC44sXb1r1BYNyg52E7Xa4BUtCZ09Vuzyi6UzpdDwabr2nnt
+	 kNfsDf6JRgx2mRTF61PQFu1LFmivJiD3GFKmHnfQ2KRIcbiDtaMt+M4Mus72jFbd3+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rrNDmK5O;
-	arc=none smtp.remote-ip=209.85.222.171
-Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UBKcD2li;
+	arc=none smtp.remote-ip=209.85.222.177
+Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A833A606A696
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BAB6606A692
 	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:07:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A833A606A696
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BAB6606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rrNDmK5O
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-952e8420bdbso584570185a.2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UBKcD2li
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-9525216ba0bso715759085a.1
         for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:07:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492064; x=1799096864; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492063; x=1799096863; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MGXpNwIs2kLEtw2S2agweRMzrrQNuUgTFvEhtSGe9QY=;
-        b=rrNDmK5OOrzdLtZd5p1BUnLKCUG87Ne2u0YOEufxOsRUOvOgydRgGD/LuQ/ZRw5sgp
-         NR17gSbrPxfaDabotkrrxJmN/FHioS7FAGmgLxTAfLqMCxww5b6u/QwdzIaHmdg6pjdp
-         oc79NveHmd0Qu0eFF/r+0uKCgLLOsR2SrseLrlpJHS0yt5b+vHrz4rGQV2hEjIxDrkyu
-         Qygw0sUNRQc2SODxM6birg2LQ8xuuZH5qjoqs0lzx+cQSq04CAoX3TmxifI/G/ZrzY2O
-         pDpXRRvw/yPagaQOBrQks4pAtQQnT0L1kCl+nQDIWg/FCCJ3xC1IpzZMdkjHt/A8HIf2
-         hGdQ==
+        bh=sg0ybDdLt7cS60IyVGmjYV216YZxJiXW52wJ1SGUCSU=;
+        b=UBKcD2lisQRbU0D2aIz40bjHoFGV8Dury1NtzQJ3sFODkbv4vO1xR2voDqDbby3p5M
+         gumFwWdGWVd8u5pQX6kZ2XPQFhRfHYe9IFnARjE8xfLPCnq6UCpXyBqnayv3YMqdMTeD
+         Iza0oxRjLGdhO4wowVXzjbjK/yhQU1RwaN35qQEfNQtZvSrH+lfhCa0VbZvSWtXO/XHl
+         EMG/BHkqOzdB3ZRH0dfjpdBX3HCu7txD0jz9xaY7NxGOch2fRv8mZK5jrDdhfh9T0qt0
+         sP/RefA6cWSSewrzAkGu714HTFALgZUnBDuVQeeyXKnX/8xU82rF173BD3vIRemNM+JG
+         eSIg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492064; x=1799096864;
+        d=1e100.net; s=20260707; t=1798492063; x=1799096863;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MGXpNwIs2kLEtw2S2agweRMzrrQNuUgTFvEhtSGe9QY=;
-        b=Kc8kNKoV89r+9ceNpqy8GTAHMK/N6T/TDCY1318D9DmVmybhG5w+46wDxJ4WuxLE1/
-         RlecrxIeXH3VP7DMpjUf4Y+RN58WHp+stZs8LXoDkxY05y4ABApgIPWPr98hs9lZG+/T
-         2MxIOq4SndLQU+x8I876/3Ia1i7aqK8HNFlnVcxiVv4z/Z8OfzfZ00igJPL2Q/0xlcjs
-         bzX2hKSeMJ5Yd68/3OYQ0jo7lrw3mn1z9xFKVoz5M2MxHajSlRlkuYiQ4CdxG7gmbifa
-         ugvXCEXUU18IlM+FHnqqKZoIbxAEh+oTG5l8WFHR4u8l50Z253kQUJgDZjsE51deuywG
-         8+gw==
-X-Gm-Message-State: AB4q+uFJ9fGAQkIRNJg6wRmURFC6IhddhcP7TaSKkwITIHudjQaXfs0d
-	keJn9pmgw8tvmmQkxefgL/MziClTuR2Ti/6B/Ti+lSP4KAlD6k+Sb86vVVN4M0+i
-X-Gm-Gg: AZFdTZeAlFF6aG3qfXRClQmkOgOuEx5yjM9IVs66nPPnzbayhKV0nZuERhSQlQFLNfv
-	IYJFqVz1ANs+oykIgMCcOTojKSvUNIGkmcfEaYTHAiFbEc/DFMaGatO80McS7IO9ITX+61N7Gby
-	5tG3DGVx/Yt+C6bPbD7c158j2BG80F9uADN2jZ0X3ZsIL01KRiPCCfIK2sFgDU247RN6ep8lhOq
-	Taoy6Ujk3HVDWHg8a9SUXGVUR7uCa1t+gdgZyfHCW+NyID698daar9ZxySEQZFq4MnX5nBW4SZB
-	KrByeqXDfDdroLjh30TJztX134r5QIONI4ijM0NwmXnliucD8Ogzh2n8Wf9mTDpA3HFF4IZkJz1
-	n/C5y40ZFpF+0PA0yE9EixEfxykBdXxA1j4XICuV5Vt59ONo8f/oVKSYUyxVqbd5Mf01PZmGeiF
-	15VIRTxyW5AOIce6Xj/d0P1gDYBgt5M1SEFeALnCJe9A9b6Uj1j8zLuYyGHectSM+O0SRjS76hJ
-	j/2uF6RQOEQnDsrU6rQeJZ4RFOitVVvLld6Dh3QupA+C/Af0naR3Uk2rlc4palfmYahoI7Vk8Rx
-	rXZ8iRBchHFMSBf+yjWLlIWgIcwA0LJCT8nBiiY9UjGAVMj1h4uinO3sh1yOVjBUVZPvhO2ywq8
-	0qrooN52CmS1PFNVv5KxNcLViymY6K+c5ydVPuHj4PkqLL7/Y2Xnv6lyqX7t89L69gd2j6SGo3y
-	3cowoBEweCPgeE13oi2eAOzuwaR3ivUVXFDBQhppVzianxRs0Lv4bsdexawz/6i+vXHjEc
-X-Received: by 2002:a05:620a:44c8:b0:94f:2cf:74f1 with SMTP id af79cd13be357-9562bf0c712mr3860893985a.25.1798492063685;
+        bh=sg0ybDdLt7cS60IyVGmjYV216YZxJiXW52wJ1SGUCSU=;
+        b=M1AI5jHhK2at+dv+8IzQiI4EgMKKU6N0Fi+7sWX/GihcUDx1LZZIFVF84vUpAwy+iA
+         eGgZucjdMPE8Fqx4e8XXBm/5zfiFZQM90L2GCO4PZS2nIg1sZ0pILV2koWjzfnFfZ9VZ
+         83HZ7YdDywf6jpLoeOXvX7nYPZbP83RJVsdtB1OjEMNfX5SiCOTsWQSsAB6HdZghaI47
+         jZN88m3bdoedvVuCjCFZ3vUAZ88EhwQTWYRDb44FJB9WUHxJlVHWBEGFaoYfAGmNg5b0
+         I2V6W3sRZ/QoEKXVhGN8U7fWY02KC1r5nAYz+xoTFTHmfjrZO1yubp8wV6kAS8dd5aPT
+         MJnA==
+X-Gm-Message-State: AB4q+uFce/0pTUVSx1lECagBloyb5cJaEdjpm68AWxnHPf/GDSesDTD5
+	kUFCOoJtYK4xrQiRDv98qxe5ySqAkOi3GIN//HWqG7/EE1yP/4T+gXganS51ZNr8
+X-Gm-Gg: AZFdTZcmtj+2k9odPxnCZAx52Nu8IJhC+2AtWlAfIL0hQ8LpPjmHldB8ej8Et/OV/xu
+	L3jWNwzpqAXG79UmY+IefjdAJN3lrV1cdg8oOxVuoZlmXctFI0vrD1HG8Dd19X5EBGd4w9MG7XQ
+	qBuFzKUHhX52Y34rSDpsuTyxh3h/jACgZlZQl9UO2F2mM18nOnihjUQu7gvVDflV6G1COk0ePhT
+	QQxJqEz2eEFWDdNuKL43lxX4FoBdjNRVu+umuOXS9NX6KZUsa0pgSBXW+G7p7AShPq3Vz5HxgwX
+	3UJ7RxViSIRUDaVbKCGxPSXRErHmhoYN99zB5+Zra+x9b0pRjUXB5j1ZkyWv434mJopfzaRI6i1
+	+C+TZswidaFaUE1ZzCqotcjSdpp+4Pymn8RBcNtf+Gxp4pd5U+EwGj0hLsUmmVHNMtJ4K6v833q
+	GC4F0Dyd4nXY5zRKHG6sRAtgIt/mr5+piGVb59SyQsX74bkHGKTpHg8CbFu9HeZRC66rL1YReVJ
+	amCZZL5wwSJ6V3iVFf/T1hdiLLIvjIpkP7mecx8G/Yvh75cWYqtWxrowtDuX3OLHPhhUN/SS6LZ
+	+GFAmqyn69+zycoYSkP8bWY7z/Wyq5M+GCuRXFnpj7SRmF9tQxqh5W90zGlcvetHqorOjv8+xhz
+	r/Y94XMX352h76oiWw9L2FsNZ4B8cH2uDBa+sW5h38ypKS5tb2/Wm4MK0G4MKkKeUfYpb7tUs41
+	liGepbtVkmF5bgKV47jk5uwq3jcARiRPijyUcAdYCOJmBAqbkKK9dJGY6Ss+vahYNMBplh
+X-Received: by 2002:a05:620a:f06:b0:952:eb7c:8b38 with SMTP id af79cd13be357-9562c4dab48mr3560852685a.32.1798492063025;
         Mon, 28 Dec 2026 13:07:43 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.43
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:07:43 -0800 (PST)
+        Mon, 28 Dec 2026 13:07:42 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 057/423] dbus: accept a hyphen in the name of a policy type
-Date: Mon, 28 Dec 2026 16:00:08 -0500
-Message-ID: <20261228210648.3758819-57-stephen.smalley.work@gmail.com>
+Subject: [PATCH 056/423] secilc: read CIL input to the end of the file
+Date: Mon, 28 Dec 2026 16:00:07 -0500
+Message-ID: <20261228210648.3758819-56-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,140 +104,242 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-change_default_policy() of the org.selinux service refuses a policy
-type with a hyphen in its name, such as refpolicy-arch, with
+secilc and secilcheck take the size of a CIL file from fstat() and skip
+a file of size 0.  That is the size of a pipe whatever is in it, so
 
-    ValueError: Invalid policy name: refpolicy-arch
+    $ secilcheck policy.bin <(m4 rules.cil.in)
 
-and leaves /etc/selinux/config as it is.  The sepolicy GUI, which
-calls the method, offers every directory of /etc/selinux as a policy
-type.
+never reads the neverallow rules, prints nothing and exits with status
+0, also when the policy violates them, and a module that secilc is
+given in this way is left out of the policy without a message.
 
-Commit 55f08a3b5315 ("dbus/selinux_server.py: validate policy config
-value") allows letters, digits, "_" and "." in the name.  Allow "-" as
-well.  A name with a slash, white space, a line break or a character
-that is special to the shell is refused as before; fixfiles reads the
-file as a shell script.
+Read each file until its end instead.  A pipe then gives the same
+result as a regular file with the same content, and a file without
+content is accepted as before.
 
-Add a test for the method, and a test target that runs it.
+Not changed: secil2conf and secil2tree, which say "Failure reading
+file" for such input.
 
-Reference: ANT-2026-DMLLJULF
-Fixes: 55f08a3b5315 ("dbus/selinux_server.py: validate policy config value")
+Reference: ANT-2026-GH6QJ6AJ
+Fixes: d1a34d3f1df5 ("secilc.c: Don't fail if input file is empty")
+Fixes: d8507429f15c ("secilc: Add program that checks CIL neverallows against a binary policy")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- dbus/Makefile                            |  2 +
- dbus/selinux_server.py                   |  2 +-
- dbus/tests/test_change_default_policy.py | 73 ++++++++++++++++++++++++
- 3 files changed, 76 insertions(+), 1 deletion(-)
- create mode 100644 dbus/tests/test_change_default_policy.py
+ secilc/Makefile                |  3 +-
+ secilc/secilc.c                | 43 ++++++++++--------------
+ secilc/secilcheck.c            | 34 +++++++++----------
+ secilc/test/test_pipe_input.sh | 60 ++++++++++++++++++++++++++++++++++
+ 4 files changed, 95 insertions(+), 45 deletions(-)
+ create mode 100644 secilc/test/test_pipe_input.sh
 
-diff --git a/dbus/Makefile b/dbus/Makefile
-index 55ffaf764576..1733078453cd 100644
---- a/dbus/Makefile
-+++ b/dbus/Makefile
-@@ -1,3 +1,4 @@
-+PYTHON ?= python3
- PREFIX ?= /usr
+diff --git a/secilc/Makefile b/secilc/Makefile
+index ebcc9d7ce7e0..3f0b662810f1 100644
+--- a/secilc/Makefile
++++ b/secilc/Makefile
+@@ -38,11 +38,12 @@ all: $(SECILC) $(SECIL2CONF) $(SECIL2TREE) $(SECILCHECK) man
+ $(SECILC): $(SECILC_OBJS)
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
  
- all:
-@@ -17,4 +18,5 @@ install:
- relabel:
+-test: $(SECILC)
++test: $(SECILC) $(SECILCHECK)
+ 	./$(SECILC) test/policy.cil
+ 	./$(SECILC) -c $(POL_VERS) -O -M 1 -f /dev/null -o opt-actual.bin test/opt-input.cil
+ 	$(CHECKPOLICY) -b -C -M -o opt-actual.cil opt-actual.bin >/dev/null
+ 	$(DIFF) test/opt-expected.cil opt-actual.cil
++	sh ./test/test_pipe_input.sh
  
- test:
-+	@$(PYTHON) tests/test_change_default_policy.py -v
- 	@$(PYTHON) tests/test_config_fallback.py -v
-diff --git a/dbus/selinux_server.py b/dbus/selinux_server.py
-index 1a7895d1fcde..37981d2c7f88 100644
---- a/dbus/selinux_server.py
-+++ b/dbus/selinux_server.py
-@@ -156,7 +156,7 @@ class selinux_server(dbus.service.Object):
-     def change_default_policy(self, value, sender):
-         if not self.is_authorized(sender, "org.selinux.change_default_policy"):
-             raise dbus.exceptions.DBusException("Not authorized")
--        if not re.fullmatch(r'[A-Za-z0-9_.]+', str(value)):
-+        if not re.fullmatch(r'[A-Za-z0-9_.-]+', str(value)):
-             raise ValueError("Invalid policy name: %s" % value)
-         path = selinux.selinux_path() + value
-         if any(os.path.isdir(confdir + value) for confdir in SELINUX_CONFDIRS):
-diff --git a/dbus/tests/test_change_default_policy.py b/dbus/tests/test_change_default_policy.py
+ $(SECIL2CONF): $(SECIL2CONF_OBJS)
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+diff --git a/secilc/secilc.c b/secilc/secilc.c
+index cc528432b569..36fafa4f850a 100644
+--- a/secilc/secilc.c
++++ b/secilc/secilc.c
+@@ -32,7 +32,6 @@
+ #include <stdint.h>
+ #include <string.h>
+ #include <getopt.h>
+-#include <sys/stat.h>
+ 
+ #ifdef ANDROID
+ #include <cil/cil.h>
+@@ -86,9 +85,8 @@ int main(int argc, char *argv[])
+ 	FILE *binary = NULL;
+ 	FILE *file_contexts;
+ 	FILE *file = NULL;
+-	char *buffer = NULL;
+-	struct stat filedata;
+-	size_t file_size;
++	char *buffer = NULL, *tmp;
++	size_t buffer_size, file_size;
+ 	char *output = NULL;
+ 	char *filecontexts = NULL;
+ 	struct cil_db *db = NULL;
+@@ -290,29 +288,24 @@ int main(int argc, char *argv[])
+ 			rc = SEPOL_ERR;
+ 			goto exit;
+ 		}
+-		rc = fstat(fileno(file), &filedata);
+-		if (rc == -1) {
+-			fprintf(stderr, "Could not stat file: %s\n", argv[i]);
+-			rc = SEPOL_ERR;
+-			goto exit;
+-		}
+-		file_size = filedata.st_size;
+-
+-		if (!file_size) {
+-			fclose(file);
+-			file = NULL;
+-			continue;
+-		}
+ 
+-		buffer = malloc(file_size);
+-		if (!buffer) {
+-			fprintf(stderr, "Out of memory\n");
+-			rc = SEPOL_ERR;
+-			goto exit;
+-		}
++		/* A pipe has no size to ask for: read until end of file */
++		buffer_size = BUFSIZ;
++		file_size = 0;
++		do {
++			buffer_size *= 2;
++			tmp = realloc(buffer, buffer_size);
++			if (!tmp) {
++				fprintf(stderr, "Out of memory\n");
++				rc = SEPOL_ERR;
++				goto exit;
++			}
++			buffer = tmp;
++			file_size += fread(buffer + file_size, 1,
++					   buffer_size - file_size, file);
++		} while (file_size == buffer_size);
+ 
+-		rc = fread(buffer, file_size, 1, file);
+-		if (rc != 1) {
++		if (ferror(file)) {
+ 			fprintf(stderr, "Failure reading file: %s\n", argv[i]);
+ 			rc = SEPOL_ERR;
+ 			goto exit;
+diff --git a/secilc/secilcheck.c b/secilc/secilcheck.c
+index b7c32bc6dbd4..d21a1fcd590a 100644
+--- a/secilc/secilcheck.c
++++ b/secilc/secilcheck.c
+@@ -138,9 +138,8 @@ exit:
+ static int add_cil_file(const char *filename, struct cil_db *cdb)
+ {
+ 	FILE *file;
+-	struct stat filedata;
+-	char *buffer = NULL;
+-	size_t file_size;
++	char *buffer = NULL, *tmp;
++	size_t buffer_size = BUFSIZ, file_size = 0;
+ 	int rc = -1;
+ 
+ 	file = fopen(filename, "r");
+@@ -148,24 +147,21 @@ static int add_cil_file(const char *filename, struct cil_db *cdb)
+ 		fprintf(stderr, "Could not open file: %s\n", filename);
+ 		goto exit;
+ 	}
+-	if (fstat(fileno(file), &filedata) < 0) {
+-		fprintf(stderr, "Could not stat file: %s\n", filename);
+-		goto exit;
+-	}
+-	file_size = filedata.st_size;
+-
+-	if (!file_size) {
+-		rc = 0;
+-		goto exit;
+-	}
+ 
+-	buffer = malloc(file_size);
+-	if (!buffer) {
+-		fprintf(stderr, "Out of memory\n");
+-		goto exit;
+-	}
++	/* A pipe has no size to ask for: read until end of file */
++	do {
++		buffer_size *= 2;
++		tmp = realloc(buffer, buffer_size);
++		if (!tmp) {
++			fprintf(stderr, "Out of memory\n");
++			goto exit;
++		}
++		buffer = tmp;
++		file_size += fread(buffer + file_size, 1,
++				   buffer_size - file_size, file);
++	} while (file_size == buffer_size);
+ 
+-	if (fread(buffer, file_size, 1, file) != 1) {
++	if (ferror(file)) {
+ 		fprintf(stderr, "Failure reading file: %s\n", filename);
+ 		goto exit;
+ 	}
+diff --git a/secilc/test/test_pipe_input.sh b/secilc/test/test_pipe_input.sh
 new file mode 100644
-index 000000000000..df4f81c3b4be
+index 000000000000..7a77082b15df
 --- /dev/null
-+++ b/dbus/tests/test_change_default_policy.py
-@@ -0,0 +1,73 @@
-+import os
-+from pathlib import Path
-+import sys
-+import tempfile
-+import unittest
-+from unittest import mock
++++ b/secilc/test/test_pipe_input.sh
+@@ -0,0 +1,60 @@
++#!/bin/sh
++#
++# fstat(2) gives a size of 0 for a pipe, however much data is waiting in it.
++# CIL input that arrives through a pipe has to be read like any other file
++# and must not be mistaken for an empty one.
++#
++set -eu
 +
-+# Load the service with stand-ins, so no bus, polkit or real policy is needed.
-+dbus = mock.MagicMock()
-+dbus.service.Object = object
-+dbus.service.method = lambda *args, **kwargs: lambda function: function
-+selinux = mock.MagicMock()
-+modules = {
-+    "dbus": dbus,
-+    "dbus.service": dbus.service,
-+    "dbus.mainloop": dbus.mainloop,
-+    "dbus.mainloop.glib": dbus.mainloop.glib,
-+    "gi": mock.MagicMock(),
-+    "gi.repository": mock.MagicMock(),
-+    "selinux": selinux,
++BASEDIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
++SECILC=${SECILC:-"${BASEDIR}/../secilc"}
++SECILCHECK=${SECILCHECK:-"${BASEDIR}/../secilcheck"}
++tmp=$(mktemp -d)
++trap 'rm -rf "$tmp"' EXIT HUP INT TERM
++
++compile() {
++    output=$1
++    shift
++    "$SECILC" -f /dev/null -o "$tmp/$output" "$BASEDIR/minimum.cil" "$@"
 +}
 +
-+sys.dont_write_bytecode = True
-+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-+with mock.patch.dict(sys.modules, modules):
-+    import selinux_server as server_module
-+    from selinux_server import selinux_server
++fail() {
++    echo "FAIL: $*" >&2
++    exit 1
++}
 +
-+CONFIG = "SELINUX=enforcing\nSELINUXTYPE=%s\n"
++# A module too big for the first read buffer and for what a pipe can hold
++seq -f '(type OTHER%g)' 10000 > "$tmp/module.cil"
++echo '(neverallow TYPE self (CLASS (PERM)))' > "$tmp/rules.cil"
++: > "$tmp/empty.cil"
 +
++compile policy.bin
 +
-+class ChangeDefaultPolicyTests(unittest.TestCase):
-+    def setUp(self):
-+        directory = tempfile.TemporaryDirectory()
-+        self.addCleanup(directory.cleanup)
-+        self.root = directory.name + "/"
-+        selinux.selinux_path.return_value = self.root
-+        patcher = mock.patch.object(server_module, "SELINUX_CONFDIRS",
-+                                    (self.root,))
-+        patcher.start()
-+        self.addCleanup(patcher.stop)
-+        self.config = Path(self.root, "config")
-+        self.server = selinux_server()
-+        self.server.is_authorized = lambda sender, action_id: True
++# Reference: a regular file on stdin changes the policy and trips the check.
++compile module.bin /dev/stdin < "$tmp/module.cil"
++if cmp -s "$tmp/policy.bin" "$tmp/module.bin"; then
++    fail 'secilc skipped a module in a regular file'
++fi
++if "$SECILCHECK" "$tmp/policy.bin" /dev/stdin < "$tmp/rules.cil" 2> "$tmp/error"; then
++    fail 'secilcheck missed a violation in a regular file'
++fi
++grep -qF 'There was a neverallow violation' "$tmp/error"
 +
-+    def change(self, name):
-+        self.config.write_text(CONFIG % "targeted")
-+        self.server.change_default_policy(name, sender=":1.42")
++# The same input through a pipe must behave in the same way.
++cat "$tmp/module.cil" | compile pipe.bin /dev/stdin
++if ! cmp -s "$tmp/module.bin" "$tmp/pipe.bin"; then
++    fail 'secilc skipped a module in a pipe'
++fi
++if cat "$tmp/rules.cil" | "$SECILCHECK" "$tmp/policy.bin" /dev/stdin 2> "$tmp/error"; then
++    fail 'secilcheck missed a violation in a pipe'
++fi
++grep -qF 'There was a neverallow violation' "$tmp/error"
 +
-+    def test_installed_policy(self):
-+        for name in ["mls", "refpolicy_arch", "refpolicy.2", "refpolicy-arch"]:
-+            with self.subTest(name=name):
-+                os.mkdir(self.root + name)
-+                self.change(name)
-+                self.assertEqual(self.config.read_text(), CONFIG % name)
++# Input without any data stays valid and leaves the policy alone.
++for empty in "$tmp/empty.cil" /dev/null /dev/stdin; do
++    : | compile empty.bin "$empty"
++    cmp "$tmp/policy.bin" "$tmp/empty.bin"
++    : | "$SECILCHECK" "$tmp/policy.bin" "$empty"
++done
 +
-+    def test_missing_policy(self):
-+        with self.assertRaisesRegex(ValueError, "does not exist"):
-+            self.change("refpolicy-arch")
-+        self.assertEqual(self.config.read_text(), CONFIG % "targeted")
-+
-+    def test_invalid_name(self):
-+        for name in ["", "a/b", "a\n", "a\nSELINUX=disabled", "a b", "a;b",
-+                     "$(a)"]:
-+            with self.subTest(name=name):
-+                os.makedirs(self.root + name, exist_ok=True)
-+                with self.assertRaisesRegex(ValueError, "Invalid policy name"):
-+                    self.change(name)
-+                self.assertEqual(self.config.read_text(), CONFIG % "targeted")
-+
-+
-+if __name__ == "__main__":
-+    unittest.main()
++echo 'PASS pipe input'
 -- 
 2.56.1
 
