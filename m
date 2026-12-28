@@ -1,85 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492066;
-	b=Fx/J4LZrRpEigFIbdfOU20IVBU7X+T09A1D8mrEbefKrUyMPev0gzk019+ztelB5w2wh
-	 I4qjJjOYztYWFKrqijkc3cUTkpgDlBMENk54+SrCdsWKCqURKlk0u5NTFtS/rr3u7kqX/
-	 aFbn8aGQk3C/Dd38wMz6HTh1gQ3dy0oxBMcK4hrZrA0R3EuAbugyUXyhXEG7/WaQ2Mlhx
-	 qrAePbR1hQIguj3q0wVRtmZWO6n8B0raAnQiyd4xe7CB1RUNy0Eh+dNxhR5v0NmweYdFC
-	 O3H85oRngg1aBxsHiILzJaPRCzOYIRz7XaPLGiwTWQgqLShYsr1+ngw2mj0sa+/zr6g==
+	t=1798492067;
+	b=KCQ5o3XU7K0H2KnnhC1O4PLZqeJP1f1eZ5TLG1ln5rlOe7Qqv/bdL7h7agVoGsOY4Hm4
+	 7bpPDaix1gpeBreqsR2pWWcDr0dUoI1QKiYfXaSAEn/F+6NABVjVVE4+nBOs2QRF0mMfq
+	 +sOyPp/cnGZv69NcYjOuoTujLRpGDG9jwS7sidZobmcpArwe9EEfD+V8kjVl0JUhic2al
+	 Itb90ZHD4jr6V6+MCOdzfJHyMk7ADIgTtwx4pIW6cBrERqIPQxMUz6wBhmjoIeqkynBBY
+	 sHSLlici+ryLc87KrLv2sBOlZOgyjJKeB+LPclkSfpd2oPwo+TPoil6lDFaALKSxGHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492066;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492067;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=tGczhs7XxcXR74PfTx6Z86ZL7t/GQ3Hkl0Q7eYQAwDQ=;
-	b=aryOrRo9xJJ0X8oojA+Q3Qd17e6B5XKOv7FhKhxZZMsp3a7b9ptPgLEBRO72veTe1m59
-	 OcmHiF41c6GjWcR2xOEDxY6dvexRLq3qoyMBBXZ3suH4FQucIJpazalwLJ4kOT+40D0mP
-	 L68bxWJ4EQYMBPIMWvA40RII70swDLjmHjUA7zmwGl2KY7/zauHx4CPRczDxDTXm4tBOL
-	 NVQmuwq7IjS0oXGkflj4SC7hDcN0hrOuEhBZOQPVgrlyXkflkVUEnEIOctdGcT5Pzm4Ge
-	 iztLmAFIdUUw/PC4sN+gGgvsEf8bZSp8ErDhHIBCSlXLLY9hFOhHSuodMGL9SX65yrA==
+	bh=bRX/5QkuUlAQX1Q3/s/Sdw/NR/FKEsDlKdUBHjM9Oxk=;
+	b=I3C9xLk2B/eMjQAMS40sJ3ASh4MgQuFT2fvVPmpPmoRqKgaXD29D2ha3K5SX1qZCwznt
+	 wXwno4M7fmcmueK75s0n4BU1eObcJsXNAl5AzB4F8lnsazaCwPbhEOzclJHrLnK21dtoV
+	 MwLgLrldZ4DTLVaZHL8xuFWrQ0bcLh9m6VdD6ozLEhChtmaVng+m8V5karY65WylwcpD4
+	 mvz8XsmAfBMy1lbqUIdHUxVui5vRDPv1D3IUsvOBrfcHx+SN8kjkjmWIjJvy6Jxx+E19i
+	 ipmRdbRn/sWq3U12Q2jWX3yfrwIsQyl1YHRd8CaEUoAZ/PW7GqhWKXlllJ7q75h9/bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="P+lOSj/z";
-	arc=none smtp.remote-ip=209.85.222.178
-Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qKQpal+6;
+	arc=none smtp.remote-ip=209.85.222.179
+Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com [209.85.222.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE339606A68B
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:07:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE339606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7B42606A68B
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:07:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7B42606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P+lOSj/z
-Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-9543c361cb3so691776285a.3
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:07:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qKQpal+6
+Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-94caa6bc4d1so767040285a.1
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:07:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492065; x=1799096865; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492066; x=1799096866; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tGczhs7XxcXR74PfTx6Z86ZL7t/GQ3Hkl0Q7eYQAwDQ=;
-        b=P+lOSj/zMcYF8ZKgJISo7ejYa/GKjPq2eyKLv3uJ0sR4DbYKn+tDCa1W+j8DL7GuAB
-         oQgbQywcdxd8x22vEnAzxqQ11RoRgnq0iz/UBGFMrkOBC0eU1Xe1VMsOu7JY0d5ZzVca
-         ZFR9/sXx7Lmz09++ihz/9lYgui0OvZIA4sG76pQrQw7x7u58Wv+nE96zJb9ZgwKaMsuJ
-         ScM9f3u4eUGwn/r3OUdDSOA6vs2D995KXF3sdcdLC4mBciRUuQBFsBQV6Fxahgjz1gYt
-         Us7PjMC7sxaw0ujASTrYxbeBU7odyLrHEO/stpawRJoI5e9PzawO186tctGmIfSyY9mg
-         FQUw==
+        bh=bRX/5QkuUlAQX1Q3/s/Sdw/NR/FKEsDlKdUBHjM9Oxk=;
+        b=qKQpal+67u3RyJSw9f3/rq0VuU29Q6/cTtuk4xLpxfsfgjpCvO5AEyNBhP+Q0TMiSJ
+         uAQr1BdwEdQAxsHu8sDOWXrIKQp+itqual9rZK582YN8wrgf6kuulWYhpIAMVhHBAiNN
+         Zvmf7jdj7H2RXKNSUp16ZvrnOClHj1HXl3Q1Rf4Kp9tLQcff+quGrQ6ZpqBBZbS2auIg
+         xrCp7qTX+p3p82XDypkWDYXighXwPsV54Jz61JTxjUQQzkQ4M2Ca/Ri8nYh7L1PrwRJJ
+         hX7uxechljFlvfRBSAqcCWi9/Fg0PHi578GpxRxwHTaIUs7CM7FcMq3x81G+WBvJmitI
+         qVRA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492065; x=1799096865;
+        d=1e100.net; s=20260707; t=1798492066; x=1799096866;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tGczhs7XxcXR74PfTx6Z86ZL7t/GQ3Hkl0Q7eYQAwDQ=;
-        b=kNWo4K8dSEgSmDz3iu2+Aw7zJrn2mtY+SMyO1ry36SMTRlgAirseC8tg7lo6li7jNQ
-         8mRi+4C2c5+T701iHYghTJDzQcive+nsGQ3D3O8CLkOOB7wwmEAKTD8k0afuYJf+hpUy
-         cU6g9y/GJBFMkQGsHxvxC/mOgrH4HPcgfVYlmqBxuh3PxGoW9JichdubwNA7lO9tIB8a
-         Sxai3+ZQ/s+6z8Rgohu2Chdt/RXh3mcrfkZMKs7pZeLB4FxLxHEhFOw3bBNlCq+vknM5
-         /T2sOfFg2nAsWt75J4pXHQdN8JCG37vglYtlfYdMHaqCpb39h1tljNAHtTsjXrovccFj
-         OnUQ==
-X-Gm-Message-State: AB4q+uHn82mwntAurFPieIxcTVtU3Hk0sD3jjd5cqrm8Zgigc/cMJLGw
-	Hqla032LAtkLLhJWoq0J9L40Aa76KpNqnowhtFZY3Xnrqhb9+r4I5NdaHG9lTRvm
-X-Gm-Gg: AZFdTZe6cDXIM9NCowxd6wBgL/hyPcIfEaW3JvUgjHpmtShzZN0EiIjAeIri0DNmepw
-	CPZ3HW9r7i20kIfaofwZ1p3cfJQ1miRM7XbJ7R7WVnf6jnHutJrqxR4pSH2qCy2i8Wq2AZDkDKK
-	iYGp9vq5jPKRcp2wfsyvRjCLcTiwO93eSG3k6UXfvZL/4VXkE7KrpWs8P9KBA3MBd/h4eqPicrT
-	zJKvjhm1j1/sMVbpT+aSDA40lcUZtZIC8x6HDsjumxJ344pRPI8A9kJisaSft79mp39tlo75KCs
-	h7ydqGyzKeHM1lBrBSy9riSuHjCE4JtvxvheTo7zxLVS6PcREyaCKc0b4/NYCSdDT3EDIHTn9RA
-	hTEx54t6EZslsj4WO9bTmZuJIqUCo5FrVQgt9aQF/4dpXBqRoeUxXf5UzEUr5cMFYeI4Dl+HcMK
-	rkzGEF/Bbl5+92JUadK4r0fzWyDlYn7MkkTIedvcm8PeEOJaQAOggSmqWlzrWjsUjIWJtKBDERe
-	JFYi1EGgr6z/fTwobXkcf0CcSUma4uH7fryR09N10RX3wwZhqBXuHj+Kza5M9fYV9Idt2lFiWf1
-	zjWyo46uToaDDvrWqmhiX2I5iVENIvVokzQGyOmoUu5qjfGlmAycQDXUBrKUnH0mshmzgUkSTlj
-	b1PS+5X4X+dNOBXjdQ0LZDfWQjfxM4rn+hDLtzjkVZO35C/wjkid9fgrsoC34N+Dczo2qet1s81
-	tmvg9VgL9DKIFUewFLMXYjeEI4s2EDSeduu7Z44drn6PDHHDOa4zCmGMGEP/QMU7zdO4dAxYPEP
-	3fXaSpMVZoEXjT7bg==
-X-Received: by 2002:a05:620a:690e:b0:94e:4830:40b3 with SMTP id af79cd13be357-9562cf91760mr3929551785a.66.1798492064768;
-        Mon, 28 Dec 2026 13:07:44 -0800 (PST)
+        bh=bRX/5QkuUlAQX1Q3/s/Sdw/NR/FKEsDlKdUBHjM9Oxk=;
+        b=uRKDwo5rULzszrOAOWD7Bve0NRrRq6VehyziY4MWniuGQswlDL/o+5QdOIqu8ZQ27d
+         uF/v2jKQgrt7xHLZlAeQxB7PTvsfeYiga+23KzyvgCvbxmWKXDRULCmBcJLZiqWquUpC
+         NfSPDpiLmPtEvd5HCL3R+uxUlQR4N2CbEPIEraKyLvr4hr98r5yiQE+rW/QdLFHfR9m+
+         ZL01tGwQfLaoBF6GfWOFFEAeto9AnFMG0MVdMTwIihNC7QBuMGZqNiKDosYar83cxyr8
+         MX8q9JhLV1pQJq4h8O5tQyFhcvqjir1dNt0pdZdRxaOrbSXS9xmxxAmeQaXuET/3tzHc
+         +evA==
+X-Gm-Message-State: AB4q+uGSgCHSI3V8K1kRDx7gX9ewwzdGkcj2Ux7lsbz/hGa3MQT9uWiO
+	xX4GRUuMB5irkxO/4G0C8CZYHoPAKaHXJaVN7hu8/BRn7minKciV++feop73TsA4
+X-Gm-Gg: AZFdTZdmTTsDNRg8eq1wmrutSXu4B7n9C8G6lcSNdvBwN5MEVR64Wp52AijoyKYlNhY
+	scg2c/F6xGaBgBYgS/q0RIe/KITVwXz0KFHLMzII6OamnCaewdrLdzJi/oIf4WBZ32Wcwc6BwNk
+	t6DlL/OG9hPUvSPT/oBama9629K+57XJvIIoZZx0X6Wn6e7q7GYvB801LG89lvxycI5XsQtB2Ym
+	+MMHRmqFr/r/8+swhxwzX7vvCU/Ndh8idMYhpyaHexexorCNecCgnSOOUmDXjRwKr30bzmH+qaB
+	NgRpyYghH0k1osBp8LygNURckggLmMpqWINNWC/+FsBTucxz/i87mzQmiL3pTlosJ4B6Ah9OwDx
+	H0BClFCjWdtuau9qq1b/Dbh9X5upeg78SVg0tgd7syfSU2JiggHtwgt1X923+Rm7w4DJi803tKQ
+	z4sjQAPGvXA072XkRWEzzvgK91NNRLzwxw5nASL/DLa6LVfangbhzxMohLW44K1SdyJhhYME+Ij
+	NpS4yKwYXaYsv0FGgaHNDQzDSjF2A+D1SxRzP/VtdsHRh3BY/uqFyFrnmsKjRAHCCIxD4cW0ORM
+	YP3i4+e8ytGUWoVjr0Tg1zr/xp+Jk9M2iGkdMh6ItYRKGrPqRfDIcUXjr4He9WmtipSBShBq1me
+	KgpXfJJ63l8TuBtl5a/YJvB188SZErDdkkbjazumx0m3LXD+zUH4OcRz/l7GjK+L7gW7oRxknEm
+	9b8mms3HEPPwH1JOIccs39+uZ5c1PDemtt5jPs7bKpC3dx2jMoHDTR8hovKk5NLysQ03FE
+X-Received: by 2002:a05:620a:3720:b0:95f:2249:9e7d with SMTP id af79cd13be357-95f22499f12mr1601944585a.24.1798492065470;
+        Mon, 28 Dec 2026 13:07:45 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:07:44 -0800 (PST)
+        Mon, 28 Dec 2026 13:07:45 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -88,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 059/423] mcstrans: close the oldest client when the client table is full
-Date: Mon, 28 Dec 2026 16:00:10 -0500
-Message-ID: <20261228210648.3758819-59-stephen.smalley.work@gmail.com>
+Subject: [PATCH 060/423] libselinux: let a <<none>> entry count in the digest of a directory
+Date: Mon, 28 Dec 2026 16:00:11 -0500
+Message-ID: <20261228210648.3758819-60-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -105,325 +104,522 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mcstransd keeps a connection for as long as the client leaves it open.
-Since commit 7bc1b61139e0 ("mcstrans: cap max clients") it holds at
-most 8160 of them, and closes any further connection as soon as it has
-accepted it.  A client that connects and never sends a request takes
-one of these places until it goes away, so while 8160 such connections
-are held, by one process or by several, no other program is answered.
-libselinux takes the closed connection for a context that has no
-translation and returns the context as it is: contexts are displayed
-raw and a label such as SystemHigh is not converted, as if mcstransd
-were not running.  Nobody gets an error, and the daemon logs nothing.
-Before that commit, the same connections took the daemon to its limit
-of open files, where accept() fails.
+"restorecon -D" and "setfiles -D" skip a directory tree whose stored
+digest (security.sehash) matches the file context entries that apply
+to it.  A change to a <<none>> entry is not noticed.  With
 
-Clients are not expected to stay.  libselinux opens a connection for
-each request and closes it after the reply.  When the table is full,
-close the oldest client instead of the new one.  The table holds the
-clients in the order in which they were accepted, and one connection is
-accepted in each turn of the poll loop, which also answers the requests
-that have arrived.  A client is therefore closed to make room only
-after 8160 others were accepted behind it, however many places one
-process holds.
+    /data(/.*)?      system_u:object_r:data_t:s0
+    /data/cache/.*   <<none>>
 
-The oldest client goes whether or not it has a request waiting.
-Preferring a client without one would let a process that keeps a
-request waiting on each of its connections have the newest client
-closed, the one that has not sent its request yet.
+"setfiles -D" stores a digest on /data.  When the second line is then
+removed, the next run says
 
-A program that keeps an idle connection to send requests later may now
-find it closed, and has to connect again.
+    Skipping restorecon on directory(/data)
 
-The new test runs process_events() with a table of four clients; for
-that, MAX_CLIENTS can be defined by whoever compiles mcstransd.c.
+and the files in /data/cache keep their labels, although a lookup now
+gives them data_t.  A run without -D, or with -I, relabels them.
 
-Not changed: an idle connection stays open without a time limit while
-there is room, there is no limit per user, and connections are still
-accepted one per turn, so a process that connects again and again
-makes the others wait for their turn.
+The digest is made from the list of all entries that partially match
+the directory.  lookup_check_node() leaves the <<none>> entries out of
+a partial match and all_node_specs() leaves them out always.  That is
+what selabel_partial_match() wants, which asks whether anything below
+gets a label.  For the digest it is wrong: a <<none>> entry takes the
+place of a less specific entry, so it changes the result of lookups
+like any other entry.
 
-Reference: ANT-2026-B0I9Q1XP
-Fixes: 7bc1b61139e0 ("mcstrans: cap max clients")
+Return the <<none>> entries when all entries are asked for, which
+only the digest and the two selabel_file fuzzers do.  The digest
+includes them.  When nothing but <<none>> entries match, there is
+still no digest, as before.  The checks of the fuzzers on the list are
+adapted.
+
+A directory whose stored digest was made without a <<none>> entry that
+applies to it is relabeled once.
+
+Directories of one or two path components were skipped in this way
+since 92306daf5219 ("libselinux: rework selabel_file(5) database"),
+where the digest missed all entries of child nodes; deeper ones since
+the commit below, which added those entries without the <<none>>
+ones.
+
+Reference: ANT-2026-MWXRR1GT
+Fixes: 33930961bad4 ("libselinux: correctly find partial matches")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- mcstrans/src/mcstransd.c           |  17 ++-
- mcstrans/tests/.gitignore          |   1 +
- mcstrans/tests/Makefile            |   9 +-
- mcstrans/tests/test_client_table.c | 192 +++++++++++++++++++++++++++++
- 4 files changed, 215 insertions(+), 4 deletions(-)
- create mode 100644 mcstrans/tests/test_client_table.c
+ .../fuzz/selabel_file_compiled-fuzzer.c       |   3 +-
+ libselinux/fuzz/selabel_file_text-fuzzer.c    |   7 +-
+ libselinux/src/label_file.c                   |  33 +-
+ libselinux/tests/.gitignore                   |   1 +
+ libselinux/tests/Makefile                     |   6 +
+ libselinux/tests/test_digest_none.c           | 289 ++++++++++++++++++
+ 6 files changed, 328 insertions(+), 11 deletions(-)
+ create mode 100644 libselinux/tests/test_digest_none.c
 
-diff --git a/mcstrans/src/mcstransd.c b/mcstrans/src/mcstransd.c
-index 3db58a17c915..4bde3bbbf465 100644
---- a/mcstrans/src/mcstransd.c
-+++ b/mcstrans/src/mcstransd.c
-@@ -39,7 +39,9 @@
- #define RAW_CONTEXT_TO_COLOR 4
- #define MAX_DATA_BUF 4096
- #define MAX_DESCRIPTORS 8192
-+#ifndef MAX_CLIENTS /* the tests set a small number */
- #define MAX_CLIENTS (MAX_DESCRIPTORS - 32)
-+#endif
+diff --git a/libselinux/fuzz/selabel_file_compiled-fuzzer.c b/libselinux/fuzz/selabel_file_compiled-fuzzer.c
+index ea9c10c6f931..b807b0b40772 100644
+--- a/libselinux/fuzz/selabel_file_compiled-fuzzer.c
++++ b/libselinux/fuzz/selabel_file_compiled-fuzzer.c
+@@ -275,7 +275,8 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+ 		assert(res->regex_str[0] != '\0');
+ 		assert(res->lr->ctx_raw);
+ 		assert(res->lr->ctx_raw[0] != '\0');
+-		assert(strcmp(res->lr->ctx_raw, "<<none>>") != 0);
++		/* <<none>> is only returned for find_all */
++		assert(find_all || strcmp(res->lr->ctx_raw, "<<none>>") != 0);
+ 		assert(!res->lr->ctx_trans);
+ 		assert(res->lr->validated);
+ 		assert(res->prefix_len <= strlen(res->regex_str));
+diff --git a/libselinux/fuzz/selabel_file_text-fuzzer.c b/libselinux/fuzz/selabel_file_text-fuzzer.c
+index 3c86b37e914f..7285db7b585e 100644
+--- a/libselinux/fuzz/selabel_file_text-fuzzer.c
++++ b/libselinux/fuzz/selabel_file_text-fuzzer.c
+@@ -236,9 +236,12 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+ 		assert(res->regex_str[0] != '\0');
+ 		assert(res->lr->ctx_raw);
+ 		assert(res->lr->ctx_raw[0] != '\0');
+-		assert(strcmp(res->lr->ctx_raw, "<<none>>") != 0);
++		if (strcmp(res->lr->ctx_raw, "<<none>>") == 0)
++			/* only returned for find_all, and never validated */
++			assert(find_all);
++		else
++			assert(res->lr->validated);
+ 		assert(!res->lr->ctx_trans);
+-		assert(res->lr->validated);
+ 		assert(res->prefix_len <= strlen(res->regex_str));
+ 	}
  
- #ifdef DEBUG
- //#define log_debug(fmt, ...) syslog(LOG_DEBUG, fmt, __VA_ARGS__)
-@@ -321,9 +323,20 @@ static int process_events(struct pollfd **ufds, int *nfds)
+diff --git a/libselinux/src/label_file.c b/libselinux/src/label_file.c
+index a7d227da516d..d5708532fd6d 100644
+--- a/libselinux/src/label_file.c
++++ b/libselinux/src/label_file.c
+@@ -2193,7 +2193,8 @@ FUZZ_EXTERN void free_lookup_result(struct lookup_result *result)
+  * all_node_specs() - Return all definitions in the given node and all transitive children.
+  * @node:      The top level node to return all definitions for.
+  * @file_kind: The kind of the file to look up (translated from file type into LABEL_FILE_KIND_*).
+- * @find_all:  Whether return all file context definitions or just any.
++ * @find_all:  Whether return all file context definitions, including <<none>> ones, or just any
++ *             that assigns a context.
+  * @buf:       A pre-allocated buffer for a potential result to avoid allocating it on the heap or
+  *             NULL. Mutual exclusive with @find_all.
+  *
+@@ -2219,7 +2220,7 @@ static struct lookup_result *all_node_specs(struct spec_node *node,
+ 		    lspec->file_kind != file_kind)
+ 			continue;
+ 
+-		if (strcmp(lspec->lr.ctx_raw, "<<none>>") == 0)
++		if (!find_all && strcmp(lspec->lr.ctx_raw, "<<none>>") == 0)
+ 			continue;
+ 
+ 		if (likely(!find_all && buf)) {
+@@ -2255,7 +2256,7 @@ static struct lookup_result *all_node_specs(struct spec_node *node,
+ 		    file_kind != rspec->file_kind)
+ 			continue;
+ 
+-		if (strcmp(rspec->lr.ctx_raw, "<<none>>") == 0)
++		if (!find_all && strcmp(rspec->lr.ctx_raw, "<<none>>") == 0)
+ 			continue;
+ 
+ 		if (likely(!find_all && buf)) {
+@@ -2322,7 +2323,8 @@ fail:
+  * @key:       The absolute file path to look up.
+  * @file_kind: The kind of the file to look up (translated from file type into LABEL_FILE_KIND_*).
+  * @partial:   Whether to partially match the given file path or completely.
+- * @find_all:  Whether to find all file context definitions or just the most specific.
++ * @find_all:  Whether to find all file context definitions, including <<none>> ones, or just
++ *             the most specific.
+  * @jit:       Whether to enable JIT compilation of regexes.
+  * @buf:       A pre-allocated buffer for a potential result to avoid allocating it on the heap or
+  *             NULL. Mutual exclusive with @find_all.
+@@ -2370,7 +2372,8 @@ static struct lookup_result *lookup_check_node(struct spec_node *node,
+ #error "Please use a compiler that supports __atomic builtins"
+ #endif
+ 
+-						if (strcmp(lspec->lr.ctx_raw,
++						if (!find_all &&
++						    strcmp(lspec->lr.ctx_raw,
+ 							   "<<none>>") == 0) {
+ 							errno = ENOENT;
+ 							if (partial) {
+@@ -2462,8 +2465,8 @@ static struct lookup_result *lookup_check_node(struct spec_node *node,
+ #endif
  				}
- 				last_accept_err = 0;
  
-+				/*
-+				 * A client is not expected to keep its
-+				 * connection open. When the table is full,
-+				 * make room instead of turning the new client
-+				 * away: the clients follow the listening
-+				 * socket in the order they were accepted, so
-+				 * close the oldest one.
-+				 */
- 				if (*nfds > MAX_CLIENTS) {
--					close(connfd);
--					continue;
-+					log_debug("Closing oldest fd (%d)\n",
-+						  (*ufds)[1].fd);
-+					close((*ufds)[1].fd);
-+					(*ufds)[1].fd = -1;
-+					adj_pollfds(ufds, nfds);
- 				}
+-				if (strcmp(rspec->lr.ctx_raw, "<<none>>") ==
+-				    0) {
++				if (!find_all && strcmp(rspec->lr.ctx_raw,
++							"<<none>>") == 0) {
+ 					errno = ENOENT;
+ 					if (partial)
+ 						continue;
+@@ -2851,6 +2854,11 @@ static bool hash_all_partial_matches(struct selabel_handle *rec,
+ 		return false;
+ 	}
  
- 				if (setsockopt(connfd, SOL_SOCKET, SO_RCVTIMEO,
-diff --git a/mcstrans/tests/.gitignore b/mcstrans/tests/.gitignore
-index 51fefda6fa2f..2c9cfccb05cf 100644
---- a/mcstrans/tests/.gitignore
-+++ b/mcstrans/tests/.gitignore
-@@ -1,3 +1,4 @@
- /test-color-range-error
- /test-include
- /test-read-back
-+/test-client-table
-diff --git a/mcstrans/tests/Makefile b/mcstrans/tests/Makefile
-index 93693cc5e113..ced06d7b4097 100644
---- a/mcstrans/tests/Makefile
-+++ b/mcstrans/tests/Makefile
-@@ -13,10 +13,11 @@ ifeq ($(LIBSEPOLA),)
- endif
++	/*
++	 * <<none>> entries override less specific ones, so they are part of
++	 * the digest, but on their own they do not label anything.
++	 */
++	bool any_context = false;
+ 	Sha1Context context;
+ 	Sha1Initialise(&context);
  
- .PHONY: test clean
--test: test-color-range-error test-include test-read-back
-+test: test-color-range-error test-include test-read-back test-client-table
- 	LD_LIBRARY_PATH="$(CURDIR)/../../libselinux/src$${LD_LIBRARY_PATH:+:$$LD_LIBRARY_PATH}" ./test-color-range-error
- 	LD_LIBRARY_PATH="$(CURDIR)/../../libselinux/src$${LD_LIBRARY_PATH:+:$$LD_LIBRARY_PATH}" ./test-include
- 	LD_LIBRARY_PATH="$(CURDIR)/../../libselinux/src$${LD_LIBRARY_PATH:+:$$LD_LIBRARY_PATH}" ./test-read-back
-+	./test-client-table
+@@ -2859,16 +2867,25 @@ static bool hash_all_partial_matches(struct selabel_handle *rec,
+ 		uint8_t file_kind = m->file_kind;
+ 		const char *ctx_raw = m->lr->ctx_raw;
  
- test-color-range-error: test_color_range_error.c ../src/mcscolor.c
- 	$(CC) $(CPPFLAGS) $(CFLAGS) -D_GNU_SOURCE $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(COLOR_WRAPS)) -lselinux
-@@ -27,5 +28,9 @@ test-include: test_include.c ../src/mcstrans.c ../src/mls_level.c $(LIBSEPOLA)
- test-read-back: test_read_back.c ../src/mcstrans.c ../src/mls_level.c $(LIBSEPOLA)
- 	$(CC) $(CPPFLAGS) $(CFLAGS) -D_GNU_SOURCE $(PCRE_CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=is_selinux_mls_enabled -lselinux $(PCRE_LDLIBS) $(LDLIBS_LIBSEPOLA)
- 
-+# mcstransd.c is compiled as a part of test_client_table.c
-+test-client-table: test_client_table.c ../src/mcstransd.c
-+	$(CC) $(CPPFLAGS) $(CFLAGS) -D_GNU_SOURCE $(LDFLAGS) -o $@ $< -lcap
++		if (strcmp(ctx_raw, "<<none>>") != 0)
++			any_context = true;
 +
+ 		Sha1Update(&context, regex_str, strlen(regex_str) + 1);
+ 		Sha1Update(&context, &file_kind, sizeof(file_kind));
+ 		Sha1Update(&context, ctx_raw, strlen(ctx_raw) + 1);
+ 	}
+ 
++	free_lookup_result(matches);
++
++	if (!any_context) {
++		errno = ENOENT;
++		return false;
++	}
++
+ 	SHA1_HASH sha1_hash;
+ 	Sha1Finalise(&context, &sha1_hash);
+ 	memcpy(digest, sha1_hash.bytes, SHA1_HASH_SIZE);
+ 
+-	free_lookup_result(matches);
+ 	return true;
+ }
+ 
+diff --git a/libselinux/tests/.gitignore b/libselinux/tests/.gitignore
+index 4820fa144ab4..4cfd89f9247d 100644
+--- a/libselinux/tests/.gitignore
++++ b/libselinux/tests/.gitignore
+@@ -37,3 +37,4 @@ test-restorecon-digest
+ /test-default-lookup-error
+ /test-restorecon-openat2
+ /test-mutex-init-missing
++/test-digest-none
+diff --git a/libselinux/tests/Makefile b/libselinux/tests/Makefile
+index 8df01086e5d4..89e8802e4e64 100644
+--- a/libselinux/tests/Makefile
++++ b/libselinux/tests/Makefile
+@@ -67,6 +67,7 @@ test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-r
+ 	./test-default-lookup-error ../utils/sefcontext_compile
+ 	./test-restorecon-openat2
+ 	./test-mutex-init-missing
++	./test-digest-none
+ 
  clean:
--	rm -f test-color-range-error test-include test-read-back
-+	rm -f test-color-range-error test-include test-read-back test-client-table
-diff --git a/mcstrans/tests/test_client_table.c b/mcstrans/tests/test_client_table.c
+ 	rm -f test-context-level
+@@ -97,6 +98,7 @@ clean:
+ 	rm -f test-label-read-error
+ 	rm -f test-restorecon-openat2
+ 	rm -f test-mutex-init-missing
++	rm -f test-digest-none
+ 
+ test-restorecon-exclude: test_restorecon_exclude.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(EXCLUDE_WRAPS)) $(PCRE_LDLIBS) -ldl -pthread
+@@ -208,3 +210,7 @@ test-restorecon-openat2: test_restorecon_openat2.c ../src/libselinux.a
+ 
+ test-mutex-init-missing: test_mutex_init_missing.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=malloc,--wrap=pthread_mutex_init,--wrap=pthread_mutex_lock,--wrap=security_getenforce,--wrap=selinux_status_open,--wrap=selinux_status_close,--wrap=getfilecon_raw,--wrap=lgetfilecon_raw $(PCRE_LDLIBS) -ldl -pthread
++
++test: test-digest-none
++test-digest-none: test_digest_none.c ../src/libselinux.a
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=getfilecon_raw,--wrap=setfilecon_raw,--wrap=getxattr,--wrap=fsetxattr,--wrap=fremovexattr,--wrap=fstatfs,--wrap=fstatfs64 $(PCRE_LDLIBS) -ldl -pthread
+diff --git a/libselinux/tests/test_digest_none.c b/libselinux/tests/test_digest_none.c
 new file mode 100644
-index 000000000000..d853e96f9bf4
+index 000000000000..2f7282e158f1
 --- /dev/null
-+++ b/mcstrans/tests/test_client_table.c
-@@ -0,0 +1,192 @@
-+/*
-+ * Runs process_events() of mcstransd the way process_connections() does, on
-+ * a listening socket of its own and with a client table of four entries.
-+ */
++++ b/libselinux/tests/test_digest_none.c
+@@ -0,0 +1,289 @@
++/* SPDX-License-Identifier: CC0-1.0 */
++#define _GNU_SOURCE
++#undef NDEBUG
 +#include <assert.h>
++#include <errno.h>
++#include <fcntl.h>
++#include <stdarg.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/stat.h>
++#include <sys/vfs.h>
++#include <unistd.h>
++#include <selinux/label.h>
++#include <selinux/restorecon.h>
++#include <selinux/selinux.h>
 +
-+#define MAX_CLIENTS 4
++#define BASE "/srv(/.*)? system_u:object_r:srv_t:s0\n"
++#define NONE "<<none>>"
++#define TMP "system_u:object_r:tmp_t:s0"
 +
-+int mcstransd_main(int argc, char *argv[]);
-+#define main mcstransd_main
-+#include "../src/mcstransd.c"
-+#undef main
++static struct entry {
++	ino_t ino;
++	int present;
++	unsigned char hash[20];
++} entries[16];
++static unsigned nentries, attempts;
++static ino_t target;
++static char last_context[128];
 +
-+#define RAW "u:r:t:s0"
-+#define TRANS "u:r:t:Low"
++int __wrap_fstatfs(int fd, struct statfs *buf);
++int __wrap_fstatfs64(int fd, struct statfs64 *buf);
++int __wrap_getfilecon_raw(const char *path, char **context);
++int __wrap_setfilecon_raw(const char *path, const char *context);
++ssize_t __wrap_getxattr(const char *path, const char *name, void *value,
++			size_t size);
++int __wrap_fsetxattr(int fd, const char *name, const void *value, size_t size,
++		     int flags);
++int __wrap_fremovexattr(int fd, const char *name);
 +
-+enum { IDLE, ANSWERED, DROPPED };
-+
-+static char root[] = "/tmp/mcstrans-clients-XXXXXX";
-+static struct pollfd *table;
-+static int ntable = 1;
-+
-+/* The daemon proper is not linked in. */
-+int init_translations(void)
++/* Directory digests are not used on tmpfs, where the test tree may live. */
++int __real_fstatfs(int fd, struct statfs *buf);
++int __wrap_fstatfs(int fd, struct statfs *buf)
 +{
++	int rc = __real_fstatfs(fd, buf);
++	if (!rc)
++		buf->f_type = 0xef53;
++	return rc;
++}
++int __real_fstatfs64(int fd, struct statfs64 *buf);
++int __wrap_fstatfs64(int fd, struct statfs64 *buf)
++{
++	int rc = __real_fstatfs64(fd, buf);
++	if (!rc)
++		buf->f_type = 0xef53;
++	return rc;
++}
++int __wrap_getfilecon_raw(const char *path, char **context)
++{
++	(void)path;
++	*context = NULL;
++	errno = ENODATA;
++	return -1;
++}
++int __wrap_setfilecon_raw(const char *path, const char *context)
++{
++	struct stat sb;
++	assert(stat(path, &sb) == 0);
++	if (sb.st_ino == target) {
++		attempts++;
++		assert(strlen(context) < sizeof(last_context));
++		strcpy(last_context, context);
++	}
++	return 0;
++}
++ssize_t __wrap_getxattr(const char *path, const char *name, void *value,
++			size_t size)
++{
++	struct stat sb;
++	assert(!strcmp(name, "security.sehash") && size >= 20);
++	assert(stat(path, &sb) == 0);
++	for (unsigned i = 0; i < nentries; i++) {
++		if (entries[i].ino == sb.st_ino && entries[i].present) {
++			memcpy(value, entries[i].hash, 20);
++			return 20;
++		}
++	}
++	errno = ENODATA;
++	return -1;
++}
++int __wrap_fremovexattr(int fd, const char *name)
++{
++	struct stat sb;
++	assert(!strcmp(name, "security.sehash"));
++	assert(fstat(fd, &sb) == 0);
++	for (unsigned i = 0; i < nentries; i++) {
++		if (entries[i].ino == sb.st_ino && entries[i].present) {
++			entries[i].present = 0;
++			return 0;
++		}
++	}
++	errno = ENODATA;
++	return -1;
++}
++int __wrap_fsetxattr(int fd, const char *name, const void *value, size_t size,
++		     int flags)
++{
++	struct stat sb;
++	unsigned i;
++	(void)flags;
++	assert(!strcmp(name, "security.sehash") && size == 20);
++	assert(fstat(fd, &sb) == 0);
++	for (i = 0; i < nentries && entries[i].ino != sb.st_ino; i++) {
++	}
++	if (i == nentries) {
++		assert(nentries < 16);
++		entries[nentries++].ino = sb.st_ino;
++	}
++	memcpy(entries[i].hash, value, 20);
++	entries[i].present = 1;
 +	return 0;
 +}
 +
-+void finish_context_translations(void)
++static struct selabel_handle *open_rules(const char *fc, const char *fmt, ...)
++	__attribute__((format(printf, 2, 3)));
++
++static struct selabel_handle *open_rules(const char *fc, const char *fmt, ...)
 +{
++	struct selinux_opt opts[] = { { SELABEL_OPT_PATH, fc },
++				      { SELABEL_OPT_BASEONLY, "1" },
++				      { SELABEL_OPT_DIGEST, "1" } };
++	va_list ap;
++	FILE *fp = fopen(fc, "we");
++	assert(fp);
++	va_start(ap, fmt);
++	assert(vfprintf(fp, fmt, ap) >= 0);
++	va_end(ap);
++	assert(fclose(fp) == 0);
++	struct selabel_handle *h = selabel_open(SELABEL_CTX_FILE, opts, 3);
++	assert(h);
++	return h;
 +}
 +
-+int trans_context(const char *incon, char **rcon)
++/*
++ * Checks the lookup of the regular file @file, which must give a context with
++ * @type or fail with ENOENT if @type is NULL, and returns in @digest the one
++ * of @dir.
++ */
++static void probe(struct selabel_handle *h, const char *dir, const char *file,
++		  const char *type, uint8_t digest[20])
 +{
-+	assert(!strcmp(incon, RAW));
-+	*rcon = strdup(TRANS);
-+	return *rcon ? 0 : -1;
++	char *context = NULL;
++
++	errno = 0;
++	if (type) {
++		assert(selabel_lookup_raw(h, &context, file, S_IFREG) == 0);
++		assert(strstr(context, type));
++		freecon(context);
++	} else {
++		assert(selabel_lookup_raw(h, &context, file, S_IFREG) < 0);
++		assert(errno == ENOENT && !context);
++	}
++	assert(selabel_partial_match(h, dir));
++	assert(selabel_hash_all_partial_matches(h, dir, digest));
++	selabel_close(h);
 +}
 +
-+int untrans_context(const char *incon, char **rcon)
++/*
++ * A <<none>> entry changes what lookups at and below a directory return, and
++ * so has to change the digest of that directory like any other entry.
++ */
++static unsigned check_hashes(const char *fc)
 +{
-+	(void)incon;
-+	*rcon = NULL;
-+	return -1;
++	static const struct {
++		const char *none; /* what the <<none>> entry is for */
++		const char *file; /* a file it applies to */
++		const char *dir; /* the directory to get the digest of */
++	} tests[] = {
++		/* literal and regex entries in nodes below the directory's */
++		{ "/srv/tmp/f", "/srv/tmp/f", "/srv" },
++		{ "/srv/tmp/f", "/srv/tmp/f", "/srv/tmp" },
++		{ "/srv/tmp/.*", "/srv/tmp/f", "/srv" },
++		{ "/srv/tmp/.*", "/srv/tmp/f", "/srv/t" },
++		/* the same in the directory's own node and in a parent node */
++		{ "/srv/tmp/a", "/srv/tmp/a", "/srv/tmp/a" },
++		{ "/srv/tmp/.*", "/srv/tmp/a/f", "/srv/tmp/a" },
++		{ "/srv/t[a-z]+/.*", "/srv/tmp/a/f", "/srv/tmp" },
++		{ "/srv/t[a-z]+/.*", "/srv/tmp/a/f", "/srv/tmp/a" },
++	};
++	unsigned cases = 0;
++
++	for (unsigned t = 0; t < sizeof(tests) / sizeof(tests[0]); t++) {
++		const char *none = tests[t].none, *file = tests[t].file;
++		const char *dir = tests[t].dir;
++		uint8_t plain[20], excluded[20], other[20], labeled[20],
++			typed[20], sentinel[20];
++		struct selabel_handle *h;
++
++		probe(open_rules(fc, BASE), dir, file, ":srv_t:", plain);
++		probe(open_rules(fc, BASE "%s " NONE "\n", none), dir, file,
++		      NULL, excluded);
++		probe(open_rules(fc, BASE "%s " NONE "\n/opt/.* " NONE "\n",
++				 none),
++		      dir, file, NULL, other);
++		probe(open_rules(fc, BASE "%s " TMP "\n", none), dir, file,
++		      ":tmp_t:", labeled);
++		probe(open_rules(fc, BASE "%s -b " NONE "\n", none), dir, file,
++		      ":srv_t:", typed);
++
++		/* adding, removing, replacing or narrowing the entry shows */
++		assert(memcmp(excluded, plain, 20) != 0);
++		assert(memcmp(excluded, labeled, 20) != 0);
++		assert(memcmp(excluded, typed, 20) != 0);
++		assert(memcmp(typed, plain, 20) != 0);
++		/* a <<none>> entry for another directory does not */
++		assert(memcmp(excluded, other, 20) == 0);
++
++		/* <<none>> entries alone label nothing: there is no digest */
++		h = open_rules(fc, "%s " NONE "\n/srv/t.* -b " NONE "\n", none);
++		memset(sentinel, 0xa5, 20);
++		memcpy(other, sentinel, 20);
++		errno = 0;
++		assert(!selabel_hash_all_partial_matches(h, dir, other));
++		assert(errno == ENOENT && !memcmp(other, sentinel, 20));
++		assert(!selabel_partial_match(h, dir));
++		selabel_close(h);
++		cases++;
++	}
++
++	return cases;
 +}
 +
-+int init_colors(void)
++/*
++ * A directory that was relabeled while an entry below it was <<none>> must
++ * not be skipped because of its digest once that entry is gone.
++ */
++static void check_restorecon(const char *tmp, const char *fc)
 +{
-+	return 0;
-+}
++	char root[128], cache[128], report[128];
++	unsigned flags = SELINUX_RESTORECON_RECURSE |
++			 SELINUX_RESTORECON_IGNORE_MOUNTS |
++			 SELINUX_RESTORECON_SET_SPECFILE_CTX;
++	struct selabel_handle *h;
++	struct stat sb;
 +
-+void finish_context_colors(void)
-+{
-+}
++	snprintf(root, sizeof(root), "%s/data", tmp);
++	snprintf(cache, sizeof(cache), "%s/data/cache", tmp);
++	snprintf(report, sizeof(report), "%s/data/cache/report", tmp);
++	assert(mkdir(root, 0700) == 0 && mkdir(cache, 0700) == 0);
++	int fd = open(report, O_CREAT | O_EXCL | O_WRONLY, 0600);
++	assert(fd >= 0 && close(fd) == 0);
++	assert(stat(report, &sb) == 0);
++	target = sb.st_ino;
 +
-+int raw_color(const char *raw, char **color_str)
-+{
-+	(void)raw;
-+	*color_str = NULL;
-+	return -1;
-+}
++	h = open_rules(fc,
++		       "%s/data(/.*)? system_u:object_r:data_t:s0\n"
++		       "%s/data/cache/.* " NONE "\n",
++		       tmp, tmp);
++	selinux_restorecon_set_sehandle(h);
++	assert(selinux_restorecon(root, flags) == 0);
++	assert(attempts == 0 && nentries == 2);
++	selinux_restorecon_set_sehandle(NULL);
 +
-+static int client_connect(void)
-+{
-+	struct sockaddr_un addr = { .sun_family = AF_UNIX,
-+				    .sun_path = "socket" };
-+	int fd = socket(PF_UNIX, SOCK_STREAM, 0);
++	h = open_rules(fc, "%s/data(/.*)? system_u:object_r:data_t:s0\n", tmp);
++	selinux_restorecon_set_sehandle(h);
++	assert(selinux_restorecon(root, flags) == 0);
++	assert(attempts == 1 && strstr(last_context, ":data_t:"));
++	/* unchanged entries still let the next run skip the tree */
++	assert(selinux_restorecon(root, flags) == 0);
++	assert(attempts == 1 && nentries == 2);
++	selinux_restorecon_set_sehandle(NULL);
 +
-+	assert(fd >= 0);
-+	assert(connect(fd, (struct sockaddr *)&addr, sizeof(addr)) == 0);
-+	return fd;
-+}
-+
-+/* What libselinux sends for selinux_raw_to_trans_context(). */
-+static void client_request(int fd)
-+{
-+	uint32_t hdr[3] = { RAW_TO_TRANS_CONTEXT, sizeof(RAW), 1 };
-+	struct iovec req[3] = { { hdr, sizeof(hdr) },
-+				{ (char *)RAW, sizeof(RAW) },
-+				{ (char *)"", 1 } };
-+
-+	assert(writev(fd, req, 3) == (ssize_t)(sizeof(hdr) + sizeof(RAW) + 1));
-+}
-+
-+/* What the daemon has done with this client since the last call. */
-+static int client_state(int fd)
-+{
-+	uint32_t hdr[3];
-+	char data[sizeof(TRANS)];
-+	struct iovec resp[2] = { { hdr, sizeof(hdr) }, { data, sizeof(data) } };
-+	struct msghdr msg = { .msg_iov = resp, .msg_iovlen = 2 };
-+	ssize_t count = recvmsg(fd, &msg, MSG_DONTWAIT);
-+
-+	if (count < 0 && errno == EAGAIN)
-+		return IDLE;
-+	if (count <= 0)
-+		return DROPPED;
-+	assert(count == (ssize_t)(sizeof(hdr) + sizeof(data)));
-+	assert(hdr[0] == RAW_TO_TRANS_CONTEXT);
-+	assert(hdr[1] == sizeof(TRANS) && hdr[2] == 0);
-+	assert(!memcmp(data, TRANS, sizeof(TRANS)));
-+	return ANSWERED;
-+}
-+
-+/* One turn of the loop in process_connections(): at most one accept(). */
-+static void daemon_turn(void)
-+{
-+	assert(poll(table, ntable, 0) >= 0);
-+	assert(process_events(&table, &ntable) == 0);
++	assert(unlink(report) == 0 && rmdir(cache) == 0 && rmdir(root) == 0);
 +}
 +
 +int main(void)
 +{
-+	struct sockaddr_un addr = { .sun_family = AF_UNIX,
-+				    .sun_path = "socket" };
-+	static int clients[MAX_CLIENTS];
-+	int i, newer, newest;
++	char tmp[] = "/tmp/selinux-digest-none-XXXXXX", fc[64];
++	unsigned cases;
 +
-+	assert(mkdtemp(root));
-+	assert(chdir(root) == 0);
-+	sockfd = socket(PF_UNIX, SOCK_STREAM, 0);
-+	assert(sockfd >= 0);
-+	assert(bind(sockfd, (struct sockaddr *)&addr, sizeof(addr)) == 0);
-+	assert(listen(sockfd, SOMAXCONN) == 0);
-+
-+	table = malloc(sizeof(struct pollfd));
-+	assert(table);
-+	table[0].fd = sockfd;
-+	table[0].events = POLLIN | POLLPRI;
-+	table[0].revents = 0;
-+
-+	/* Fill the table with clients that connect and send nothing. */
-+	for (i = 0; i < MAX_CLIENTS; i++) {
-+		clients[i] = client_connect();
-+		daemon_turn();
-+	}
-+	assert(ntable == MAX_CLIENTS + 1);
-+	for (i = 0; i < MAX_CLIENTS; i++)
-+		assert(client_state(clients[i]) == IDLE);
-+
-+	/* One more client is answered; the oldest one has made room. */
-+	newer = client_connect();
-+	client_request(newer);
-+	daemon_turn();
-+	daemon_turn();
-+	assert(client_state(newer) == ANSWERED);
-+	assert(client_state(clients[0]) == DROPPED);
-+	assert(client_state(clients[1]) == IDLE);
-+	assert(ntable == MAX_CLIENTS + 1);
-+
-+	/* Nobody is dropped for a client that fits. */
-+	close(newer);
-+	daemon_turn();
-+	assert(ntable == MAX_CLIENTS);
-+	newer = client_connect();
-+	daemon_turn();
-+	assert(ntable == MAX_CLIENTS + 1);
-+	assert(client_state(clients[1]) == IDLE);
-+
-+	/*
-+	 * It is the oldest client that goes, whatever the clients are doing:
-+	 * the last one that came in is still about to send its request, the
-+	 * others have theirs waiting.
-+	 */
-+	for (i = 1; i < MAX_CLIENTS; i++)
-+		client_request(clients[i]);
-+	newest = client_connect();
-+	daemon_turn();
-+	assert(client_state(clients[1]) == DROPPED);
-+	for (i = 2; i < MAX_CLIENTS; i++)
-+		assert(client_state(clients[i]) == ANSWERED);
-+	assert(client_state(newer) == IDLE);
-+	client_request(newer);
-+	client_request(newest);
-+	daemon_turn();
-+	assert(client_state(newer) == ANSWERED);
-+	assert(client_state(newest) == ANSWERED);
-+	assert(ntable == MAX_CLIENTS + 1);
-+
-+	for (i = 0; i < MAX_CLIENTS; i++)
-+		close(clients[i]);
-+	close(newer);
-+	close(newest);
-+	daemon_turn();
-+	assert(ntable == 1);
-+	free(table);
-+	close(sockfd);
-+	assert(unlink("socket") == 0);
-+	assert(rmdir(root) == 0);
-+	printf("PASS client table cases\n");
++	assert(mkdtemp(tmp));
++	snprintf(fc, sizeof(fc), "%s/file_contexts", tmp);
++	cases = check_hashes(fc);
++	check_restorecon(tmp, fc);
++	assert(unlink(fc) == 0 && rmdir(tmp) == 0);
++	printf("digest-none: %u scenarios passed\n", cases + 1);
 +	return 0;
 +}
 -- 
