@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492150;
-	b=H0CWXrt1miezagRj7mRPzeT+bVk85wDeRlyq3kwodyFhN7DlSRF+SsBYxvj4atNEfhdn
-	 ySSa+Fkvy9Xmx//y5xCnisbUKxjF3CxwcFIW8+XIkZkCdMltIjIRRy4nSeFUXrROIAJ08
-	 0AK0kZkKfPoRKIaIDY3QNg7fIcNGjojZwBqJ8FTNHOBfQvb1RcVhakL8+mpLXDxs2B3bu
-	 6I2mAqSfdTfbBcd3RiVDPRBuVb11oSwHO+TqQ4UdVnip2McwKZQ1pA2RLTt6DoSE5hIEl
-	 cRfE9ZoSbDeFjQL9KE+NvWJIEvM+dCpCb/uIRLZdAyPZfodgWYC53RymUn2kfVClBrg==
+	t=1798492151;
+	b=KTGNZGlLNmLv+V2FE7yfMz3ePeYmqsr+9oIYdRbCKTlRvJCnkmULPDdpRsy6KXRiEEf3
+	 LnUsWDvJTJxIZmc0Ro1yyKUEycKGg1ztubeRCfdyCVa4P3k1ZCpe3T6mad4tKUSi6yNr/
+	 yPRdOHSKFpGgaOb8pwktJzEg5x+LBRbAJQbKm/CgwAUAltxnpY0Cp5BXrRlgUzqeRDAff
+	 qsS270qZqZuJnhhl6P2mS0K1Dz3+k92dMdzWs7fk79ul+KQp/H7z9pRHwgyCj7KGGwdGE
+	 uUUXlnUcuJr3XcvKcKQGxMkWmfCfOwaioevPoxjFEQbE9y1i0Gi5eZOviFkku23s2Dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492150;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492151;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=zNePXPFQGhKGJCMMy6DRrsAGhVI75fxutBzxW9u6A4s=;
-	b=m/+FPp49QdHY11lPWrD+UINJ0NHd2ay0q2GlVYqhiPetlQobA01CC5VxtspEg2JeesC4
-	 ed6zmhj4MQvJwrtiIVoVJ8zqE8aYNgfjGFXHuD5Ip3Mg23VgHNf5hMdVaUleBt3mTZQEO
-	 ZIFPdujX20fv20dIk5eDY3o2Gp6A2mQCMtH+rKDOkGL7sBSJp6q7uwkeYs6vfU/jWOhlE
-	 J2OTamiHBM9egD+1mNNUoy2cCaB7YqG2Rhd5NCL3cjo2hyeBsbdWP/rXPtOjaIPAv04Iw
-	 oLoadbZdi1c282VW46p8xWkxs/EluidcU2n8LO2eO20LEuU/uIAtMl+6kYXN6V4Xhow==
+	bh=R1R6J6/23FirOtdTaYg4tjgXrLjYuMMOm3yl3KWRErk=;
+	b=nK9ZVsoVIY/Kt3OA80peA1oxRJ/5ICgtFGtNQx5SAXKtn/6tl2aWa8oavOuCjwoj+xlB
+	 gZgD9GdFaBDOCnhl/a96wXbL7pPEkHKXrr08C4TvbFZchLWBHSqpy5+QeZVUiIyMGnEpN
+	 Kzkf5gc8zf+x0nJVpVXpazgMGMoOOBIBxeEfsZmn9+HNCRcv9WQafiFUZEmXtRM6Z4v5d
+	 vtNsC7JU0WdVs5ToRYEvb4e5nUCSy5HOOpIaRiqoSAWmCSRuSleBRM/OQKd0iuPyQHb64
+	 A4wBjREgHdsRi0e8DxpHqs3H1u6HZRF8VCM9XrLKFJzpdThuqomSMpZDQzCyvEh7BeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rtf5htdY;
-	arc=none smtp.remote-ip=209.85.222.180
-Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q9vdMYbv;
+	arc=none smtp.remote-ip=209.85.219.49
+Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CEB6606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2B50606A68A
 	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CEB6606A68C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2B50606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rtf5htdY
-Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-953020da262so852609885a.2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q9vdMYbv
+Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-9266a65edb5so27785526d6.2
         for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492149; x=1799096949; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492150; x=1799096950; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zNePXPFQGhKGJCMMy6DRrsAGhVI75fxutBzxW9u6A4s=;
-        b=rtf5htdYLW5nMavupN7TOAM4Mu4n2trRkrEC4Zk8/85gmM4C0G4oKKpyq268MqybZ9
-         xRbrhS3C+FKfZsSurA5PrN/CLZUYBN4PyASErFhXns0QqPW2GCTHOjzKjFKRpzVuTj1a
-         ss8DPmuroqB9ZHDGbAk1aPxzds2xv9BKZOCvs8pfU9ZKIrfFrhhK2DsBDAfHcXQNsvVO
-         nCR22/A7Ns5MWYp0OR0CnTaNlQBDeB89pZIIl6n6f6NRTNaFrzHlq6h4ufWrs5uWYSgT
-         3I4PFnnLIcifAdfW72wRjDFmBZNS5KUAv4SterP00ITR4BpZTLgusxx6pK01SJPG/PJ0
-         2e9Q==
+        bh=R1R6J6/23FirOtdTaYg4tjgXrLjYuMMOm3yl3KWRErk=;
+        b=Q9vdMYbvW4n1o+TUy0K/eUMACak1VUdR2inTRyZmAk0EyRPqJrzWEJpq+4KIMtywIX
+         TAB/554fAhaJyPhzsn11t3I8WTo1ofn9gqCvtWuCcycYkSw/D/FfD/RAaH1hBjaJ6+tU
+         No63iP9B+BP3Wls6JgUfMYw8mTZ5z4s3MIsMkdJBFwZMlsQ8nC5eBQrpd1WZNyy81cYD
+         VU16SLA2pytTGzAq+DXlpxXUQx9GcLvTIi8VwMrdNkrt3Zx8x6iItUQzhTHFc6i0vY/+
+         VIZjjlCkZm28VdISVUH8E31Mud0oyely6AVJM9GKn+mhW9O+GT+TidVHyVRgFVLfDqKO
+         RXNw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492149; x=1799096949;
+        d=1e100.net; s=20260707; t=1798492150; x=1799096950;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zNePXPFQGhKGJCMMy6DRrsAGhVI75fxutBzxW9u6A4s=;
-        b=tfPJiiqdmneQNjCOwOk9QPNwsVL8ZQBg5muMxbHZwLz9z/7JsSoklsSsf83Du9q/jl
-         juPFjKCmI63g4bwdYLxQ21U0Pe3n7jg247zCKxK1FX7PI9UJ9dtBFMwvuErWahLAsaOh
-         N35HPX4xnKce5qSnHJ/SN46OmsHmfnvoy0kT5B9zkoXkEarZF+ygR9xbly5Rj9YU4J2u
-         XkAjYF5fg6pv6AvqU2DV44TDmpARktsZa+qlh5VHz2DNTBxNFVzoyTGQCzjHQfhJiXi4
-         7wSGpw+VmDBIbFJ4wGHjSy0UmGUE1WufQfCuoMd/kjOuJTXU42qGavc9fEW0yWHcVidg
-         RESA==
-X-Gm-Message-State: AB4q+uHQ8wVmjisySzV+SlB6x44Ot1uSVq1Doi4TIA3h5qHRQkWIzNuM
-	fedRu4Ot7MzxXkduFv+uMC1IE0UonXQsbyHAXGJmNFOpCBoPfRxIVRX23OUXreQO
-X-Gm-Gg: AZFdTZeb49HlIBfYyqv5bC9DuyPny7DEe0SzvQJXVwuq5HaqYeDm2pDdX1Rq9ebsNAa
-	WTjrCGyk2bbrz9zyjhRaAZhSssQNSLbqe/YALDLAkji5grE2N4CbT/8uPuaWzeGdd2l/9pE/XXo
-	20nyXjY5zjOLJVC8oWI7CyXSh74MejLL1OSv/LW1TdqbelLeAPdronlogKI9VQiwutzVMbWrbnN
-	QxMsESQ9+wKXEmTQn6MuR8JJbV6xh9mWXvjiAP/OfIjPuGWZz4B14HnZxk276kj5LDQzbvb9bza
-	mwp4EFKYC5F+2eFA3P4/wjqwNTlOa9fkHunbxDcmpcn+VIYQC7q0lNni0Om1bGlxJD3BNFPYeOj
-	90TddDPSWCShurYzZ4q2w6QHU1fuCSVvjcmq7XR1v2nNOPoyOL1SxJZQsZeS7FYzr67D2hes95E
-	uBYi2DRImHWgepOKecoKmYtTgDivfKhj8Z1lLqhZdmD889bXfhN/RPH7aoLsnSsRuCL1CCczXX/
-	tH9cUtdU7E6SIiclbqkISr58Ghavf1X2PIen44Cym0fB5WzcBrETTISbhmk2RXTJVHxoXlKGRMr
-	jWcieyDYx0dpyo0dLiPjzXZ7/x6yyobBoscymWlefwoWOWxm1/y8YjBVv2fYOsJCmU5F7zB67XB
-	sKGTV/rUALE/+ARSILWK/czmntVg3mqeEnZkjcFCpkEvrO7I1Y/tExjDGcEtJnlVJXkGBOkzHyg
-	QUruDH/efsrSLTAX5gL/fvqWS0ixTL6h5YK9g4QrweWy2N4XWO8IBAG8uJIEtpKrHBkBKz
-X-Received: by 2002:a05:620a:4109:b0:94c:919f:7867 with SMTP id af79cd13be357-95627c1ecbdmr3755260085a.1.1798492149123;
+        bh=R1R6J6/23FirOtdTaYg4tjgXrLjYuMMOm3yl3KWRErk=;
+        b=YKpy949/d7GdBs3rhh3phJxKSLiDxz0+OzHwD3FiS1yUx2ZqwJVw7vmRtmTtw7siRW
+         0OKycZYGsqjQQv7wNSRVrZXPFn+SHir+p1U/dHENwIjHefy/JBXgaCYvUGaPAFdMKHeA
+         kRP51o04x1WQS2fKckkrSoIu8NU2A9LDkC7dKrQboP2so4bfUToTP+Ipp21aF5pcMkG/
+         39Vybb/TMhluz+dWDQeqsa8kB7xzNcpEkTxfBszfDCEDqpdeganme5c8OtsOyjeQIzS3
+         L0M/76x1LnqPxCFJby/LXcxs2eAn4tZBnw8caHxP2EV9AmkX70LNCsRnukxDMRfE2iZ+
+         Aihg==
+X-Gm-Message-State: AB4q+uFyP/Hhiahx7j88ELEKSNI46P8F08QNJH9rgjJOTBRWD44absYL
+	LjFx6oqOdLWd5xJI6/j4RfkGI3zQXdghgv/WQbh0rGrMTpXB2PJwRL1Y1OOQ1FKQ
+X-Gm-Gg: AZFdTZcybOnpYauobzp9yoqaroXFv4IuN4JR6McnDMSGjQpJr53oku13QBNmOQbFSPX
+	qXiX8SjLBndS2BA0nVnWqmkxR6rlqXox8inoVuE0GJ6Niy6rmlaHe0V7/wq7AjW92q65hb1dQS0
+	g7xKVcQo9QiGjG3NkvbDaxKF93YJZa4g0WWGm3OwcJfXh6GG8QZMbpa63G9C97zMxoekHu3hQFe
+	wIuInwzzbL+s6KeYtgZSOlGdsHrHTTEQrmNGLfSBHbbtU2JI1q++eaeNwtDMNpE0/XABqL3n8Hn
+	QRz0on1UpRQf+tlKoafQee/nKBPvqnJQ1TG9+gtK3Xui+y96jYDu7eKlzPbNT9Blv0btC7YatSl
+	u2G6gBxKKNSAHrQRHM11ViPwjk2CV7anzrqrmQ1vUrDCp4oAta77OIvHHtedJs8kkSXqrN7YACv
+	ZnMxJSqpNAkW5WD+iD1oLD2T2cuFyip5pVglMc7DsJdJ5zLXTGVjxJ4AImZOXXuS81eeD6BryqK
+	FvolciWbzkPzsD9lqt1acuGJxhmYWCxnfkpNC/+ithkN/LXTY23Inw6s2tavqrpZXBh1th2xEE2
+	aaQXOfOUZzUM55HEzJ1+GM7YWuP6vjoOH5wQb9eLo/s55XeSCzNWLQHLqf9pRfRDj3DJE/2BoMH
+	gZE4vsG0Nc/rc5/1OAPvLIeSeGc78nbpWc9q74SGLBNT3DKmyZmK24AqD3R2tRfHNbisrkY6m+8
+	WOA2fVWCmH0UjIJegUmQeheZAcF2vU0PJPOqV4/jp2FLx4KFrlKIwVQDfxASZ5gwMOtTP+y9q9Y
+	2VjSDaf8WaQD/ScZA==
+X-Received: by 2002:a05:620a:4084:b0:94c:e7d6:dce6 with SMTP id af79cd13be357-9562ba3935cmr3764384785a.40.1798492149685;
         Mon, 28 Dec 2026 13:09:09 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.08
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:09:08 -0800 (PST)
+        Mon, 28 Dec 2026 13:09:09 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +88,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 200/423] python: sepolgen-ifgen: read the access of type attributes again
-Date: Mon, 28 Dec 2026 16:02:31 -0500
-Message-ID: <20261228210648.3758819-200-stephen.smalley.work@gmail.com>
+Subject: [PATCH 201/423] libsepol/cil: fail when a table for the binary policy cannot be made
+Date: Mon, 28 Dec 2026 16:02:32 -0500
+Message-ID: <20261228210648.3758819-201-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,240 +105,215 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With Python 3, sepolgen-ifgen writes no access that an interface grants
-by adding its argument to a type attribute.  The interface_info file is
-the same as with --no_attrs, there is no message, and the exit status
-is 0.  For
+When hashtab_create() fails for lack of memory while CIL writes the
+binary policy, cil_build_policydb() returns success.  secilc exits
+with 0 and semodule installs what was built: a policy without rules
+when it is one of the tables for the whole policy, or without the
+rules of a booleanif when it is one of the tables for its branches.
 
-    interface(`test_attr_domain',`
-        gen_require(`
-            attribute test_attr;
-        ')
-        typeattribute $1 test_attr;
-    ')
+The seven branches log the failure and go to the exit label with rc as
+the last successful call left it.
 
-and a policy that allows test_attr to read var_t files, the entry is
+Set rc to SEPOL_ERR in each of them.
 
-    [InterfaceVector test_attr_domain ]
+The test makes each hashtab_create() call of a build fail in turn.  It
+is left out of a build with -flto, where the calls inside libsepol.a
+are not wrapped.
 
-and audit2allow -R never suggests the interface.
-
-get_attrs() reads what sepolgen-ifgen-attr-helper writes through a
-temporary file that is open in binary mode, and AttributeSet.from_file()
-compares the first character of each line with "[", which no element of
-a bytes object equals.  Open the file in text mode.
-
-With the attributes read, from_interface() adds a shallow copy of each
-access vector of the attribute to the interface.  The copy shares the
-set of permissions with the attribute, so that a permission which is
-added to the vector of one interface later, as for a call of another
-interface, shows up in every interface that uses the attribute.  Give
-the copy a set of its own.
-
-Reference: ANT-2026-LBAYCYG3
+Reference: ANT-2026-2JFCOAPQ
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- python/audit2allow/Makefile                |  1 +
- python/audit2allow/sepolgen-ifgen          |  2 +-
- python/audit2allow/test_dummy_policy.cil   |  6 ++
- python/audit2allow/test_sepolgen_ifgen.py  | 50 +++++++++++++++++
- python/sepolgen/src/sepolgen/interfaces.py |  2 +
- python/sepolgen/tests/run-tests.py         |  1 +
- python/sepolgen/tests/test_attributes.py   | 64 ++++++++++++++++++++++
- 7 files changed, 125 insertions(+), 1 deletion(-)
- create mode 100644 python/audit2allow/test_sepolgen_ifgen.py
- create mode 100644 python/sepolgen/tests/test_attributes.py
+ libsepol/cil/src/cil_binary.c                 |  7 ++
+ libsepol/tests/.gitignore                     |  1 +
+ libsepol/tests/Makefile                       | 14 +++-
+ .../regression/test_cil_hashtab_failure.c     | 78 +++++++++++++++++++
+ 4 files changed, 99 insertions(+), 1 deletion(-)
+ create mode 100644 libsepol/tests/regression/test_cil_hashtab_failure.c
 
-diff --git a/python/audit2allow/Makefile b/python/audit2allow/Makefile
-index a3986d77eae4..7f7fedcb9879 100644
---- a/python/audit2allow/Makefile
-+++ b/python/audit2allow/Makefile
-@@ -29,6 +29,7 @@ audit2why:
- test: all test_dummy_policy
- 	@$(PYTHON) test_audit2allow.py -v
- 	@$(PYTHON) tests/test_policy_hint.py -v
-+	@$(PYTHON) test_sepolgen_ifgen.py -v
+diff --git a/libsepol/cil/src/cil_binary.c b/libsepol/cil/src/cil_binary.c
+index c5e99cf30c99..72114d6d84ec 100644
+--- a/libsepol/cil/src/cil_binary.c
++++ b/libsepol/cil/src/cil_binary.c
+@@ -2877,6 +2877,7 @@ int cil_booleanif_to_policydb(policydb_t *pdb, const struct cil_db *db,
+ 		if (!avrulex_ioctl_table) {
+ 			cil_log(CIL_INFO,
+ 				"Failure to create hashtab for avrulex\n");
++			rc = SEPOL_ERR;
+ 			goto exit;
+ 		}
  
- test_dummy_policy: test_dummy_policy.cil
- 	$(SECILC) -o $@ -f /dev/null $<
-diff --git a/python/audit2allow/sepolgen-ifgen b/python/audit2allow/sepolgen-ifgen
-index f2cc0c32f2b0..98616abb2117 100644
---- a/python/audit2allow/sepolgen-ifgen
-+++ b/python/audit2allow/sepolgen-ifgen
-@@ -66,7 +66,7 @@ def parse_options():
+@@ -2885,6 +2886,7 @@ int cil_booleanif_to_policydb(policydb_t *pdb, const struct cil_db *db,
+ 		if (!avrulex_nlmsg_table) {
+ 			cil_log(CIL_INFO,
+ 				"Failure to create hashtab for avrulex\n");
++			rc = SEPOL_ERR;
+ 			goto exit;
+ 		}
  
- def get_attrs(policy_path, attr_helper):
-     try:
--        outfile = tempfile.NamedTemporaryFile()
-+        outfile = tempfile.NamedTemporaryFile(mode="w+")
-     except IOError as e:
-         sys.stderr.write("could not open attribute output file\n")
-         return None
-diff --git a/python/audit2allow/test_dummy_policy.cil b/python/audit2allow/test_dummy_policy.cil
-index 795fedc3e746..e62c80bd1e2a 100644
---- a/python/audit2allow/test_dummy_policy.cil
-+++ b/python/audit2allow/test_dummy_policy.cil
-@@ -73,3 +73,9 @@
+@@ -2931,6 +2933,7 @@ int cil_booleanif_to_policydb(policydb_t *pdb, const struct cil_db *db,
+ 		if (!avrulex_ioctl_table) {
+ 			cil_log(CIL_INFO,
+ 				"Failure to create hashtab for avrulex\n");
++			rc = SEPOL_ERR;
+ 			goto exit;
+ 		}
  
- ; The policy compiler requires at least one rule
- (allow kernel_t default_t (file (open read write)))
+@@ -2939,6 +2942,7 @@ int cil_booleanif_to_policydb(policydb_t *pdb, const struct cil_db *db,
+ 		if (!avrulex_nlmsg_table) {
+ 			cil_log(CIL_INFO,
+ 				"Failure to create hashtab for avrulex\n");
++			rc = SEPOL_ERR;
+ 			goto exit;
+ 		}
+ 
+@@ -6149,6 +6153,7 @@ int cil_binary_create_allocated_pdb(const struct cil_db *db,
+ 					  ROLE_TRANS_TABLE_SIZE);
+ 	if (!role_trans_table) {
+ 		cil_log(CIL_INFO, "Failure to create hashtab for role_trans\n");
++		rc = SEPOL_ERR;
+ 		goto exit;
+ 	}
+ 
+@@ -6156,6 +6161,7 @@ int cil_binary_create_allocated_pdb(const struct cil_db *db,
+ 					     AVRULEX_TABLE_SIZE);
+ 	if (!avrulex_ioctl_table) {
+ 		cil_log(CIL_INFO, "Failure to create hashtab for avrulex\n");
++		rc = SEPOL_ERR;
+ 		goto exit;
+ 	}
+ 
+@@ -6163,6 +6169,7 @@ int cil_binary_create_allocated_pdb(const struct cil_db *db,
+ 					     AVRULEX_TABLE_SIZE);
+ 	if (!avrulex_nlmsg_table) {
+ 		cil_log(CIL_INFO, "Failure to create hashtab for avrulex\n");
++		rc = SEPOL_ERR;
+ 		goto exit;
+ 	}
+ 
+diff --git a/libsepol/tests/.gitignore b/libsepol/tests/.gitignore
+index 7337cdf3ebe3..bcd37a18a702 100644
+--- a/libsepol/tests/.gitignore
++++ b/libsepol/tests/.gitignore
+@@ -6,5 +6,6 @@ libsepol-tests
+ /regression/test_cil_empty_allowx
+ /regression/test_cil_permissionx_range
+ /regression/test_netifcon_order
++/regression/test_cil_hashtab_failure
+ /regression/test_neverallowxperm_cond
+ /regression/test_cil_deny_tail
+diff --git a/libsepol/tests/Makefile b/libsepol/tests/Makefile
+index 790637c73b4c..891e6791d9b7 100644
+--- a/libsepol/tests/Makefile
++++ b/libsepol/tests/Makefile
+@@ -66,6 +66,7 @@ clean:
+ 	rm -f regression/test_cil_empty_allowx
+ 	rm -f regression/test_cil_permissionx_range
+ 	rm -f regression/test_netifcon_order
++	rm -f regression/test_cil_hashtab_failure
+ 	rm -f $(policies)
+ 	rm -f policies/test-downgrade/policy.hi policies/test-downgrade/policy.lo
+ 
+@@ -137,4 +138,15 @@ regression/test_netifcon_order: regression/test_netifcon_order.c $(LIBSEPOL)
+ test-netifcon-order: regression/test_netifcon_order
+ 	./regression/test_netifcon_order
+ 
+-.PHONY: all policies clean test test-conditional-count test-typebounds-depth test-cil-deny-tail test-neverallowxperm-cond test-conditional-order test-cil-context-cats test-cil-empty-allowx test-cil-permissionx-range test-netifcon-order
++regression/test_cil_hashtab_failure: regression/test_cil_hashtab_failure.c $(LIBSEPOL)
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< -Wl,--wrap=hashtab_create $(LIBSEPOL)
 +
-+; Define an attribute with access of its own for the sepolgen-ifgen test
-+(typeattribute test_attr)
-+(typeattributeset test_attr (ftpd_t httpd_t))
-+(expandtypeattribute (test_attr) false)
-+(allow test_attr var_t (file (getattr read)))
-diff --git a/python/audit2allow/test_sepolgen_ifgen.py b/python/audit2allow/test_sepolgen_ifgen.py
++test-cil-hashtab-failure: regression/test_cil_hashtab_failure
++	./regression/test_cil_hashtab_failure
++
++# With link time optimization the calls inside libsepol.a are not wrapped.
++ifeq (,$(findstring -flto,$(CFLAGS) $(LDFLAGS)))
++test: test-cil-hashtab-failure
++endif
++
++.PHONY: all policies clean test test-conditional-count test-typebounds-depth test-cil-deny-tail test-neverallowxperm-cond test-conditional-order test-cil-context-cats test-cil-empty-allowx test-cil-permissionx-range test-netifcon-order test-cil-hashtab-failure
+diff --git a/libsepol/tests/regression/test_cil_hashtab_failure.c b/libsepol/tests/regression/test_cil_hashtab_failure.c
 new file mode 100644
-index 000000000000..412053e8e7a9
+index 000000000000..e0c8dcc2f4a0
 --- /dev/null
-+++ b/python/audit2allow/test_sepolgen_ifgen.py
-@@ -0,0 +1,50 @@
-+import unittest
-+import os
-+import os.path
-+import shutil
-+import sys
-+from tempfile import mkdtemp
-+from subprocess import Popen, PIPE
++++ b/libsepol/tests/regression/test_cil_hashtab_failure.c
+@@ -0,0 +1,78 @@
++#undef NDEBUG
++#include <assert.h>
++#include <stdio.h>
++#include <string.h>
 +
-+# test_dummy_policy.cil allows the attribute test_attr to read var_t files
-+test_interface = """## <summary>Test module.</summary>
++#include <sepol/cil/cil.h>
++#include <sepol/policydb.h>
++#include <sepol/policydb/hashtab.h>
 +
-+interface(`test_attr_domain',`
-+    gen_require(`
-+        attribute test_attr;
-+    ')
++typedef unsigned int (*hash_fn)(hashtab_t h, const_hashtab_key_t key);
++typedef int (*cmp_fn)(hashtab_t h, const_hashtab_key_t key1,
++		      const_hashtab_key_t key2);
 +
-+    typeattribute $1 test_attr;
-+')
-+"""
++static unsigned int calls;
++static unsigned int fail_at;
 +
++hashtab_t __real_hashtab_create(hash_fn hash, cmp_fn cmp, unsigned int size);
++hashtab_t __wrap_hashtab_create(hash_fn hash, cmp_fn cmp, unsigned int size);
 +
-+class SepolgenIfgenTests(unittest.TestCase):
++hashtab_t __wrap_hashtab_create(hash_fn hash, cmp_fn cmp, unsigned int size)
++{
++	if (++calls == fail_at)
++		return NULL;
++	return __real_hashtab_create(hash, cmp, size);
++}
 +
-+    def test_attribute_access(self):
-+        "Verify sepolgen-ifgen records the access granted through a type attribute"
-+        temp_directory = mkdtemp(suffix='sepolgen_ifgen_test')
-+        self.addCleanup(shutil.rmtree, temp_directory)
-+        headers = os.path.join(temp_directory, 'include')
-+        os.mkdir(headers)
-+        with open(os.path.join(headers, 'obj_perm_sets.spt'), 'w') as f:
-+            f.write("define(`read_file_perms',`{ getattr open read }')\n")
-+        with open(os.path.join(headers, 'test.if'), 'w') as f:
-+            f.write(test_interface)
-+        output_file = os.path.join(temp_directory, 'interface_info')
-+        p = Popen([
-+            sys.executable, './sepolgen-ifgen', '-p', 'test_dummy_policy', '-o', output_file,
-+            '--attr-helper', './sepolgen-ifgen-attr-helper', '-i', headers
-+            ], stdout=PIPE)
-+        out, err = p.communicate()
-+        if err:
-+            print(out, err)
-+        self.assertEqual(p.returncode, 0)
-+        with open(output_file) as f:
-+            interface_info = f.read()
-+        self.assertIn('[InterfaceVector test_attr_domain $1:source ]\n'
-+                      '$1,var_t,file,getattr,read\n', interface_info)
++static const char policy[] =
++	"(handleunknown deny) (mls false) "
++	"(sid kernel) (sidorder (kernel)) "
++	"(sensitivity s0) (sensitivityorder (s0)) "
++	"(user system_u) (role test_r) (type test_t) "
++	"(userrole system_u test_r) (roletype test_r test_t) "
++	"(userlevel system_u (s0)) (userrange system_u ((s0) (s0))) "
++	"(sidcontext kernel (system_u test_r test_t ((s0) (s0)))) "
++	"(class file (read write getattr)) (classorder (file)) "
++	"(allow test_t self (file (read))) "
++	"(boolean b false) "
++	"(booleanif b "
++	"  (true (allow test_t self (file (write)))) "
++	"  (false (allow test_t self (file (getattr)))))";
 +
++int main(void)
++{
++	cil_db_t *db;
++	sepol_policydb_t *pdb;
++	unsigned int first, last;
 +
-+if __name__ == "__main__":
-+    unittest.main()
-diff --git a/python/sepolgen/src/sepolgen/interfaces.py b/python/sepolgen/src/sepolgen/interfaces.py
-index eadf3a3cd6b1..5535f6f91e01 100644
---- a/python/sepolgen/src/sepolgen/interfaces.py
-+++ b/python/sepolgen/src/sepolgen/interfaces.py
-@@ -277,6 +277,8 @@ class InterfaceVector:
-                     attr_vec = attributes.attributes[attr]
-                     for a in attr_vec.access:
-                         av = copy.copy(a)
-+                        # Do not share the permission set with the attribute
-+                        av.perms = refpolicy.IdSet(a.perms)
-                         if av.src_type == attr_vec.name:
-                             av.src_type = typeattribute.type
-                         if av.tgt_type == attr_vec.name:
-diff --git a/python/sepolgen/tests/run-tests.py b/python/sepolgen/tests/run-tests.py
-index 6d92e4cc8c06..a87ea7965f9c 100644
---- a/python/sepolgen/tests/run-tests.py
-+++ b/python/sepolgen/tests/run-tests.py
-@@ -12,6 +12,7 @@ from test_policygen_hint import *
- from test_policygen_xperms import *
- from test_matching import *
- from test_interfaces import *
-+from test_attributes import *
- from test_objectmodel import *
- from test_module import *
- from test_shared_perms import *
-diff --git a/python/sepolgen/tests/test_attributes.py b/python/sepolgen/tests/test_attributes.py
-new file mode 100644
-index 000000000000..d20aefae219e
---- /dev/null
-+++ b/python/sepolgen/tests/test_attributes.py
-@@ -0,0 +1,64 @@
-+# SPDX-License-Identifier: GPL-2.0-only
++	cil_db_init(&db);
++	assert(cil_add_file(db, "hashtab-failure.cil", policy,
++			    strlen(policy)) == 0);
++	assert(cil_compile(db) == 0);
 +
-+import io
-+import unittest
-+import sepolgen.interfaces as interfaces
-+import sepolgen.refparser as refparser
++	/* Skip the tables a new policydb sets up before CIL fills it. */
++	calls = 0;
++	assert(sepol_policydb_create(&pdb) == 0);
++	first = calls + 1;
++	sepol_policydb_free(pdb);
 +
-+# In the format written by sepolgen-ifgen-attr-helper
-+attribute_info = """[Attribute attr]
-+attr,bar_t,file,read
-+"""
++	calls = 0;
++	assert(cil_build_policydb(db, &pdb) == 0);
++	last = calls;
++	sepol_policydb_free(pdb);
 +
-+attribute_interfaces = """
-+interface(`foo',`
-+    gen_require(`
-+        attribute attr;
-+    ')
-+    typeattribute $1 attr;
-+    bar($1)
-+')
++	/* Three policy-wide tables plus two per branch of the booleanif. */
++	assert(last - first + 1 >= 7);
 +
-+interface(`bar',`
-+    gen_require(`
-+        type bar_t;
-+    ')
-+    allow $1 bar_t:file write;
-+')
++	for (fail_at = first; fail_at <= last; fail_at++) {
++		calls = 0;
++		pdb = NULL;
++		assert(cil_build_policydb(db, &pdb) != 0);
++		assert(pdb == NULL);
++	}
 +
-+interface(`baz',`
-+    gen_require(`
-+        attribute attr;
-+    ')
-+    typeattribute $1 attr;
-+')
-+"""
-+
-+def access_list(avs):
-+    return sorted(av.to_list() for av in avs)
-+
-+class TestAttributeSet(unittest.TestCase):
-+    def test_from_file(self):
-+        attrs = interfaces.AttributeSet()
-+        attrs.from_file(io.StringIO(attribute_info))
-+
-+        self.assertEqual(list(attrs.attributes), ["attr"])
-+        self.assertEqual(access_list(attrs.attributes["attr"].access),
-+                         [["attr", "bar_t", "file", "read"]])
-+
-+    def test_typeattribute(self):
-+        attrs = interfaces.AttributeSet()
-+        attrs.from_file(io.StringIO(attribute_info))
-+
-+        h = refparser.parse(attribute_interfaces)
-+        i = interfaces.InterfaceSet()
-+        i.add_headers(h, attributes=attrs)
-+
-+        # The access of the attribute is part of the interface ...
-+        self.assertEqual(access_list(i.interfaces["foo"].access),
-+                         [["$1", "bar_t", "file", "read", "write"]])
-+        # ... and what the interface adds to it stays in that interface
-+        self.assertEqual(access_list(i.interfaces["baz"].access),
-+                         [["$1", "bar_t", "file", "read"]])
-+        self.assertEqual(access_list(attrs.attributes["attr"].access),
-+                         [["attr", "bar_t", "file", "read"]])
++	cil_db_destroy(&db);
++	printf("cil hashtab failure: %u failed allocations reported\n",
++	       last - first + 1);
++	return 0;
++}
 -- 
 2.56.1
 
