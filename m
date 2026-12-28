@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492048;
-	b=mu9QCoECYRfULjwlXI4x9g4o9WZCkx5TJgDTvi3NTVwm+djXrAdGFvJoYFnB6eviOfp7
-	 vWfTrsyANtAqt22RN8X+ml5uzK8cID04HZOr8LKxOHm0VAOmBqrSI7E1Ht/s3X6NJwv4Q
-	 z1efRCH/cJ78N+CLPmILaD6NNXel2OA+7H33sVnstll6ZY3+hOLK4joVUXmiOv82vBu0o
-	 aYY1ueXbo+zBp5C+RJXt6jqxXqnbBdRa42Uuhl0A/CzvKjXEYu468XiUUUguNHK62P2AA
-	 Uvl5nta2C1PMhgn0HaM3sCr+LdY8HnoVq8TaGoOcCVPTk3zcAszT9JhyRBifRmm3tkA==
+	t=1798492049;
+	b=XJ6zPcegz/JdxQCztEvd5RvjRBTAYV+uDx9IT9J5Xcro0cIB8eZ4NpVES0M8zyUUZOIX
+	 9KnFeWKcYEfO98TPo81sg2qK1Gb2EKB/61VWmkyvjaEjIg7ikzu2ToeMddiGcNyVHTrCk
+	 FM5R4ESQtTsL7H9JSUdHUPMGgJuH8BK81iyIO09AEMiHR284XUzaGWRS+64zpK0zAWzNC
+	 21BlM8jNmvBvI9hoHCEb53Z7cWVDsEE+aqXmvniLGStojzA1dZhcZ/n/NZ6AgFw9Lel3D
+	 I77Dl8lXfwMg+FjHCcGq7Dhhr9Xc6nYe4J6DOKBsB3m6grZfuQS81W79QsLnmFtsmag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492048;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492049;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=IC1XDeO0KxZQFCWgnQG8C9LKATTFq1iqsUHYgl2GXF4=;
-	b=aHHP/M0jAhsnBBqn367pwdG/sNdSfJEnW8OMDeObTXiFiwqsVhnHu/7b4AnWCWS5aICs
-	 QSxIDtItJe32HA0nClyHigo+pX2Q1/j5ltRaD8gDOhGsInu/iPA83XMB3cwqHVYJFJRMG
-	 aqHWSVj2ngLCUBskfWP59zI/h2iMzwtPb5MP2l7KVj+BmPversFHrDOjA+mTdm2cTOJR0
-	 ius1dhMCwOcPHyHDHPKz76nmZbZJIEJMp2zADvAv0tY3K6n/dV0wz0Yh3CO90RnWVuDjm
-	 rZLsfAs1sqecDjkhVtF9JNrZUsFAmylT28pLpqpZzXohj1coOZIJPO6VqHhvIU4aGWQ==
+	bh=DjEmYlscN7gLPdkt9ZLiDTDcGXflfGRHkl6+t/Y4CSs=;
+	b=HxY6V2kRhMdQ/So3Wruy3z0pHAE78Siy9ySbymp7cInEqkxWk5GAP3FdKOvnOfJBMLKu
+	 E9spVQXhP6kvldKUzxfVUDlaYHADDb5ey+GTYpDaweWyc6pCpge8ozjAy8dj66RTKQr3w
+	 aKvmocCZ5/rGMAwa0k7MOqfz1diBgXfhBmY0Vz5CixpDphy2/GI4qEciFl5Kyk8uIiq9L
+	 vL/gFcO4OLLpx5MZwBoeAVP0xukBLJpRibIFAcMxrwZT+wPkOC4TS6UEeNQhbWDnVPS3f
+	 u19vTMgdpidhnFPICZoSRqYaNHplqaJJd1IFdOLjELW9Gdv+AwkxZKtDG2koJImIiHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eDpORJWC;
-	arc=none smtp.remote-ip=209.85.222.175
-Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mTeMbS7t;
+	arc=none smtp.remote-ip=209.85.222.171
+Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23579606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1B9C606A68B
 	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:07:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23579606A684
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1B9C606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eDpORJWC
-Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-952e8420bdbso584553985a.2
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:07:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mTeMbS7t
+Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-94caa6bc4d1so767015085a.1
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:07:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492047; x=1799096847; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492048; x=1799096848; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IC1XDeO0KxZQFCWgnQG8C9LKATTFq1iqsUHYgl2GXF4=;
-        b=eDpORJWC5DaRIJWhy4oT8b44NqKEzbz0Y/1OwAMjmwMomcCqk3TDHIuFi5pIBqrEy5
-         kWA7UdlGavNEGJK6Mf7ne1mFGMvMMu8HhKOhxLzAIRF2H2wJ+ROYNB5rl/4jg/hLOrIK
-         cRIv8ob/VkIfgdMl249/S9jYsidHfzeEvcKoPiQ1sJKW9/jbqT3c55wxHl0t+7uyVz/V
-         8RkQTsMSlcw3NWAISev6ZBq8lDFPKnyXQa0FkQS6P3+q/VZlGuPDXC2ytaNiZtjIn1Q/
-         ySN1kFzjzeXVqcQnGGLlnOPVxEQe9r8dUSZGzq26t4Z0QId+OY3LaPsQvMxTsCO1l/2+
-         YpyQ==
+        bh=DjEmYlscN7gLPdkt9ZLiDTDcGXflfGRHkl6+t/Y4CSs=;
+        b=mTeMbS7tgk2n22tyOnJqLDvteSQeADrJQkhWK6FZ2NTcSGQZiw8vu+tX+7et/bTM4F
+         AObGW2L64zaNpHx8Ge6zWXIbmaiP2NyjRmjb335m0LWcvqV1tI7WauRkiUhv3pZzTK/y
+         NcbCZcXqWVpsbJ1g/RkRP9Lmns8TXnHtL3vUQ4VMKHW8wlwz5eTYCm2meNTbaY9rYrS4
+         MeE3RaOsR8CO5+aSOaLxqz0pOYJzKBfdvQRJLU783lo00CIaC7Vll31exUk8iHhIUZSt
+         ZI2rV1Jzmu2uVZXlK93Qoky/PX4kl0kpnjaVE3+CrxL84/NPkpD16GPzcKgvt+ahhoLm
+         c+kw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492047; x=1799096847;
+        d=1e100.net; s=20260707; t=1798492048; x=1799096848;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IC1XDeO0KxZQFCWgnQG8C9LKATTFq1iqsUHYgl2GXF4=;
-        b=USsmbmhJ4KZCej0PsRJHZ1ZnlAxHXSjFAI80n3Xe2Ke18O8xCsI5TZQkOhYyrF6dcG
-         GQFeKm1owzC4/p2XlEtafWqDtLZCC/Yi08ofZnDqCITN4dyc3lafCqvxOKV62Je1Tm2z
-         4PvSq5bet2RzwiV9jtCvOK9r9b2iJMilddMZZrECT2llz7+Y/p/WwX9y2vyRMdMff3+e
-         nlm+eHLyuEd1SiVKv6iJ4Y/xBBlvQuTbBUK/8jZvgoxfW62CUWCjTW7u/9LlOBMYEYsA
-         nsB+2XcT5uMhikK1GojgHyHPHuijn9dF4aB9RqcItRIcSL1zge9hBUTeiPg2WXUB9nKG
-         vawA==
-X-Gm-Message-State: AB4q+uEeY+yXfZNMlyKPDCe2icVgW0HcTPjlLqPAoRF4f96dCataXfLY
-	Og68rIC07nMNvTWGqAvNsez+bmh/t/dhBpNWr91aCijMsHgPyknrtRlmuTf9TAw9
-X-Gm-Gg: AZFdTZevV9N+O3WFki6VxfDjh5GXAxMzB2ATQWBZkmRKSck7cHPD7b9bTNNK47aYLSi
-	Z6GB39V4tjWl3ahIpZfZgPcMmvLR0IZWfXPyIIOBpkxdHkj/XK223bnjTfJgfRxWSnxwqLDBYQn
-	Iet10GL8z8GX59EIRKR2bzDz2sC661hgNxoEt7ddfgU/X9uH+ZyZYiUg9LBG+hQ874cLxnW+3qf
-	Py/1bnZ6vWlKUaSFVEG+Dsl/h7SU2qxd2kQSs3eIy3AnAKu7LMIkFALjYcMU70dj4Eb3oLkfg+c
-	MUGDFeuz5Jm89vaIzUVHA9iWEWIDMCBcgafDBZ0x5Ck+DgfDxxA/Hnoz8VUcfMCRx1SWRU1vC33
-	bUjjaP30qfViT8sCQatJcKYqKx3CRblQVDZw92XSzPCtgDo+9AYxDkjDD5GE2NIClUMEtZ5nX7Q
-	19wvMQmhUYNOzigiNfcz31nyTz48i1zA/denBb53abUanBf80Y6W0gMjNpW5Uz0/CJ6oz3Q0fNp
-	Poak/JlKLlWfNyA37G/DYmV3NEwNJGoDHMsSaWPGXfj3PMgZLDnp41LZYYy8U71rQgI9apj0f8h
-	Kr3NQy7ePeOnFyZJOFqj4bjYKSB3P54FtmvlVmZRDJSaaQiBBja3TEwXN/sKHbETPHHl6o22H4v
-	nD5TMJ8tTTeCFNC19w5JN4vD4tktg+Bzham+zqwN8F8paJ5j9lIX1VbsHawEOPJYDmotPCIkFRj
-	WLPRgRn8K7ZeTsEOuCc3d5ulb0PZnu3UIaOgdPQGoiPXl0LOZxr/q62r/RSl7nHdhvxFtfAg==
-X-Received: by 2002:a05:620a:690e:b0:94e:4830:40b3 with SMTP id af79cd13be357-9562cf91760mr3929382085a.66.1798492047140;
+        bh=DjEmYlscN7gLPdkt9ZLiDTDcGXflfGRHkl6+t/Y4CSs=;
+        b=GOSrPDD1P7YCtsUmSLHIF9oA8jxxFopZxksHQ8RCo+VLMtcjTbG+G/1Gu/D8FSIzoV
+         zDC6D63M48Dr9mi6MqWLP/FuOCrEsa3lAzcRmd3Sc1UWIXEPAclsIjjNn9F/FBJyspP0
+         b0bT3Lq3hzHoxge1FdhiLNiPKH6nlRev0HyTunSgdK/hHrtD5/kXWhJw5a3eAJGAd6s2
+         eYqX46tSYed7HqvseCz5hBZnGzYOoMgt5cFeLgj+PkYiumohL8DRx+azpnAwEjMEqUYX
+         VgNth9hyflBRBGfzYx8V8pMdVod+IZY3otnPVnMpBDprFfa6gTd2zgEltp1O50IQrv8t
+         IXgA==
+X-Gm-Message-State: AB4q+uFjWTSm+4hkDD5IwVKl5CCnQT+CYng7LkXXQbZ9GM8w2rVJTZQm
+	NLj7oY6bch5D4Q4hTYZgYjpb5Tne63RliF1jh9lR+rMC1XaPBfAu3cNxvI+pjO0J
+X-Gm-Gg: AZFdTZfbN/bqvRZYmg98dGU8DLrUF+o9c2VaDHSRQtopafW9pHdxpCbtbf5gUk6h8n+
+	qxoDzeirA4NWvQW59ZvgxqBn23yS26Tst3GJrLIyIj1Fjykvd/3mxX8EXjoieic9+nW1tBXwtIp
+	vwV1fWle4V1lD+ccgeiSopHRpcH/Yf9r+Mg5c781kezSL8h6U7KBC3qij0TPkcKZkNIR3OUD/CW
+	qB+nfVbFNadc/7wnPPuH/8v0F4ATWefhi2LMbJLQnvg0tuaRwbTIXTzcegLLNfXRZlJ2dIos/kn
+	vVWPYXFHm2/vaBWSTjwD2EAAUg6VOb8TygQjruxE3LKEXxdDvKIaWA1fqhGL4Y7A7p7Yl4jTmrV
+	h2+F4g4g+BKADdRWdA3fvOkKhOCsxttZ/Jr1y/nOhsoPVVfpNL+t4BLOHLJVLZDTu3F/a1dNHYk
+	QVtmBXDuqxNfT7k5n6RMpQ7MnCYdfWwqFNd3dwA0YuAC045LO0mEbxSsvlAMi6pZLiuPoFvr+ZL
+	P4Vy0ghtgxLMo5mnEDiqfRyFY9WgRr/2Ov6y5AokollIrzZBhUy17gzMGe+rCbB5vkEos5s9Rku
+	qOTRqCv3NSYGJvitNeABW3wKAH1sX2G08bEt2/nLnXZRtUp6cWUESZDIqqv810wz7ai2qvTYQfe
+	+NILIhRAs8toGuqK2QVG59Lq0gRlm5FPR/0eq5zokje8df+UWyxox752u1+0Tjbbm1zKJ4PEkaL
+	DBAILi+uiMM5f/LyQ+D/qPHcBkeaN6iW4kMK21gpVMFXWlt9pOd0pLTMxzo+URZ6yR6l3U
+X-Received: by 2002:a05:620a:454c:b0:953:de73:456d with SMTP id af79cd13be357-9562b55358bmr3841482285a.16.1798492047700;
         Mon, 28 Dec 2026 13:07:27 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.26
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:07:26 -0800 (PST)
+        Mon, 28 Dec 2026 13:07:27 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 029/423] libsemanage: tests: test-stale-linked: leave no store behind in /tmp
-Date: Mon, 28 Dec 2026 15:59:40 -0500
-Message-ID: <20261228210648.3758819-29-stephen.smalley.work@gmail.com>
+Subject: [PATCH 030/423] libsemanage: do not drop a read-only module that cannot be read
+Date: Mon, 28 Dec 2026 15:59:41 -0500
+Message-ID: <20261228210648.3758819-30-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,64 +104,385 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Each run of the test left a directory /tmp/semanage-stale-linked-XXXXXX
-with a policy store behind.
+With ro-store-root set, a rebuild compiles an HLL module of a read-only
+store and keeps the CIL in the writable store.  When the module is later
+withdrawn from the read-only store, orphan_cil_cache() recognises what
+is left in the writable store as a cache and leaves it out of the module
+list.
 
-The test makes a root for each of its four cases and removes it at the
-end of the case.  libsemanage works out the paths of the store once in
-a process, so the cases after the first one used the root of the first
-case again, which libsemanage made anew, and nothing removed it after
-the last case.  The cases with a read-only store root did not use the
-semanage.conf that was written for them either.
+To find out whether the module was withdrawn, it asks
+semanage_module_find_path() for the language file.  That function takes
+any failure of access(2) in a read-only root for "not in this root" and
+then returns the path in the writable root, where a cache never has a
+language file.  So a module that is still in its read-only root, but
+cannot be read there, is left out like one that was withdrawn: semodule
+-B says nothing about it, exits with status 0 and installs a policy
+without the module, and a module of the same name at a lower priority
+takes effect again.  This happens when the directory of the module
+cannot be searched, when its language file is missing beside the source,
+and when the directory was replaced by a file or by a link that leads
+nowhere.  Before the CIL is cached, the same rebuild fails and the
+installed policy stays.
 
-Run each case in a process of its own.
+Look at the directory of the module in each read-only root instead.  A
+root has the module if the directory holds a language or an HLL file;
+then semanage_direct_get_module_info() reads it, or reports what is
+wrong with it.  A root that cannot be examined, for any reason other
+than that the directory is not there, fails the call with a message that
+names the module and the root.
 
-Fixes: 31924a771553 ("libsemanage: do not restore seusers of removed modules from .linked files")
+A directory that holds neither file is still taken for what a commit on
+that root left there, the CIL compiled from the HLL module of another
+root, and not for a damaged module: nothing on disk tells the two apart.
+
+Reference: ANT-2026-8UKYL6OS
+Fixes: 2e995eba1307 ("libsemanage: tell the CIL cache of a read-only module from a local module")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- .../tests/regression/test_stale_linked.c      | 20 +++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+ libsemanage/src/direct_api.c                  |  19 +-
+ libsemanage/src/modules.c                     |  42 +++++
+ libsemanage/src/modules.h                     |  10 ++
+ libsemanage/tests/.gitignore                  |   1 +
+ libsemanage/tests/Makefile                    |   6 +
+ .../regression/test_ro_store_unreadable.c     | 170 ++++++++++++++++++
+ 6 files changed, 239 insertions(+), 9 deletions(-)
+ create mode 100644 libsemanage/tests/regression/test_ro_store_unreadable.c
 
-diff --git a/libsemanage/tests/regression/test_stale_linked.c b/libsemanage/tests/regression/test_stale_linked.c
-index 209374a2c7df..bd2b39cf4eec 100644
---- a/libsemanage/tests/regression/test_stale_linked.c
-+++ b/libsemanage/tests/regression/test_stale_linked.c
-@@ -8,6 +8,7 @@
- #include <stdlib.h>
- #include <string.h>
- #include <sys/stat.h>
-+#include <sys/wait.h>
- #include <unistd.h>
- #include <semanage/semanage.h>
+diff --git a/libsemanage/src/direct_api.c b/libsemanage/src/direct_api.c
+index e87c05dff672..eae5fc75f337 100644
+--- a/libsemanage/src/direct_api.c
++++ b/libsemanage/src/direct_api.c
+@@ -96,12 +96,16 @@ static int semanage_direct_get_module_info(semanage_handle_t *sh,
+ 					   semanage_module_info_t **modinfo);
  
-@@ -283,10 +284,25 @@ int main(void)
+ /* A vendor HLL cache has a regular writable CIL but no writable HLL
+- * or language file. Missing metadata alone does not identify a cache. */
++ * or language file. Missing metadata alone does not identify a cache.
++ * It is an orphan when no read-only root has the module any more; a root
++ * where that cannot be told fails the call, the module may still be there. */
+ static int orphan_cil_cache(semanage_handle_t *sh,
+ 			    const semanage_module_info_t *modinfo)
  {
- 	unsigned int cases = 0;
+ 	struct stat st;
+ 	char path[PATH_MAX];
++	unsigned int i;
++	int ret;
  
--	/* With and without a read-only store root; remove or disable. */
-+	/*
-+	 * With and without a read-only store root; remove or disable.
-+	 * libsemanage works out the paths of the store once in a process, so
-+	 * each case, which has a root of its own, runs in its own process.
-+	 */
- 	for (int layered = 0; layered < 2; layered++) {
- 		for (int disable = 0; disable < 2; disable++) {
--			run_case(layered, disable);
-+			int status;
-+			pid_t pid;
-+
-+			fflush(NULL);
-+			pid = fork();
-+			assert(pid >= 0);
-+			if (pid == 0) {
-+				run_case(layered, disable);
-+				exit(0);
-+			}
-+			assert(waitpid(pid, &status, 0) == pid);
-+			assert(WIFEXITED(status) && WEXITSTATUS(status) == 0);
- 			cases++;
- 		}
+ 	if (semanage_module_get_path(sh, modinfo, SEMANAGE_MODULE_PATH_LANG_EXT,
+ 				     path, sizeof(path)) < 0)
+@@ -122,14 +126,11 @@ static int orphan_cil_cache(semanage_handle_t *sh,
  	}
+ 	if (errno != ENOENT)
+ 		return -1;
+-	if (semanage_module_find_path(sh, modinfo,
+-				      SEMANAGE_MODULE_PATH_LANG_EXT, path,
+-				      sizeof(path)) < 0)
+-		return -1;
+-	if (lstat(path, &st) == 0)
+-		return 0;
+-	if (errno != ENOENT)
+-		return -1;
++	for (i = 0; i < semanage_ro_root_count(); i++) {
++		ret = semanage_module_in_ro_root(sh, i, modinfo);
++		if (ret != 0)
++			return ret < 0 ? -1 : 0;
++	}
+ 	if (semanage_module_get_path(sh, modinfo, SEMANAGE_MODULE_PATH_CIL,
+ 				     path, sizeof(path)) < 0)
+ 		return -1;
+diff --git a/libsemanage/src/modules.c b/libsemanage/src/modules.c
+index a8b70eb03032..bf6524d2cffe 100644
+--- a/libsemanage/src/modules.c
++++ b/libsemanage/src/modules.c
+@@ -609,6 +609,48 @@ int semanage_module_find_path(semanage_handle_t *sh,
+ 					  modinfo, type, path, len);
+ }
+ 
++int semanage_module_in_ro_root(semanage_handle_t *sh, unsigned int idx,
++			       const semanage_module_info_t *modinfo)
++{
++	static const enum semanage_module_path_type files[] = {
++		SEMANAGE_MODULE_PATH_LANG_EXT,
++		SEMANAGE_MODULE_PATH_HLL,
++	};
++	const char *root = semanage_ro_active_path(idx, SEMANAGE_MODULES);
++	char path[PATH_MAX];
++	struct stat st;
++	size_t i;
++
++	if (semanage_module_build_path(sh, root, modinfo,
++				       SEMANAGE_MODULE_PATH_NAME, path,
++				       sizeof(path)) != 0)
++		return -1;
++	if (lstat(path, &st) < 0) {
++		if (errno == ENOENT)
++			return 0;
++		goto err;
++	}
++	/* A link that leads nowhere is not the same as no module. */
++	if (stat(path, &st) < 0)
++		goto err;
++
++	for (i = 0; i < sizeof(files) / sizeof(files[0]); i++) {
++		if (semanage_module_build_path(sh, root, modinfo, files[i],
++					       path, sizeof(path)) != 0)
++			return -1;
++		if (lstat(path, &st) == 0)
++			return 1;
++		if (errno != ENOENT)
++			goto err;
++	}
++	return 0;
++
++err:
++	ERR(sh, "Unable to access module %s at priority %u in %s.",
++	    modinfo->name, modinfo->priority, root);
++	return -1;
++}
++
+ /*
+  * Unlike semanage_module_find_path(), tell a disabled file that does not exist
+  * from one that might: a module must not be enabled because the file that
+diff --git a/libsemanage/src/modules.h b/libsemanage/src/modules.h
+index 0461c56c3da6..4fd58094242f 100644
+--- a/libsemanage/src/modules.h
++++ b/libsemanage/src/modules.h
+@@ -110,6 +110,16 @@ int semanage_module_find_path(semanage_handle_t *sh,
+ 			      enum semanage_module_path_type type, char *path,
+ 			      size_t len);
+ 
++/*
++ * Tell whether the ro-store-root modules root @idx has the module: its
++ * directory there holds a language or an HLL file.
++ *
++ * Returns 1 if it has, 0 if it has no such directory or one with neither
++ * file, which is at most a CIL cache, and -1 if that could not be told.
++ */
++int semanage_module_in_ro_root(semanage_handle_t *sh, unsigned int idx,
++			       const semanage_module_info_t *modinfo);
++
+ /*
+  * Look for the disabled file of the module in the writable, unless @ro_only
+  * is set, and in any ro-store-root modules root.
+diff --git a/libsemanage/tests/.gitignore b/libsemanage/tests/.gitignore
+index 953ec7ed9a4b..8f0b3d122783 100644
+--- a/libsemanage/tests/.gitignore
++++ b/libsemanage/tests/.gitignore
+@@ -5,6 +5,7 @@ test-install-stale-disabled
+ /test-config-empty
+ test-ro-store-policydb
+ /test-ro-store-self
++/test-ro-store-unreadable
+ test-read-lock-release
+ /test-ro-store-clear
+ /test-stale-linked
+diff --git a/libsemanage/tests/Makefile b/libsemanage/tests/Makefile
+index fd305cd1d218..18ecd8ff18eb 100644
+--- a/libsemanage/tests/Makefile
++++ b/libsemanage/tests/Makefile
+@@ -31,6 +31,7 @@ clean distclean:
+ 	rm -f test-genhomedircon-user-home
+ 	rm -f test-genhomedircon-default-root
+ 	rm -f test-genhomedircon-conflict
++	rm -f test-ro-store-unreadable
+ 	rm -f test-pending-user
+ 
+ test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-release test-install-stale-disabled test-ro-store-clear test-genhomedircon-user-home test-genhomedircon-default-root test-pending-user test-genhomedircon-conflict
+@@ -47,6 +48,7 @@ test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-releas
+ 	./test-genhomedircon-default-root
+ 	./test-genhomedircon-conflict
+ 	./test-pending-user
++	./test-ro-store-unreadable
+ 
+ test-config-empty: regression/test_config_empty.c ../src/libsemanage.a
+ 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=strdup $(LDLIBS)
+@@ -74,6 +76,10 @@ test-install-stale-disabled: regression/test_install_stale_disabled.c ../src/lib
+ test-ro-store-clear: regression/test_ro_store_clear.c ../src/libsemanage.a
+ 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+ 
++test: test-ro-store-unreadable
++test-ro-store-unreadable: regression/test_ro_store_unreadable.c ../src/libsemanage.a
++	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
++
+ test: test-stale-linked
+ test-stale-linked: regression/test_stale_linked.c ../src/libsemanage.a
+ 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+diff --git a/libsemanage/tests/regression/test_ro_store_unreadable.c b/libsemanage/tests/regression/test_ro_store_unreadable.c
+new file mode 100644
+index 000000000000..c75867d317a7
+--- /dev/null
++++ b/libsemanage/tests/regression/test_ro_store_unreadable.c
+@@ -0,0 +1,170 @@
++/* SPDX-License-Identifier: CC0-1.0 */
++#define _GNU_SOURCE
++#undef NDEBUG
++#include <assert.h>
++#include <ftw.h>
++#include <limits.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <unistd.h>
++#include <sys/stat.h>
++#include <semanage/semanage.h>
++
++static char root[] = "/tmp/semanage-ro-unreadable-XXXXXX";
++
++#define MODULES "/targeted/active/modules"
++#define MODULE MODULES "/100/mod"
++
++/* Prefix @path with the temporary root of this test. */
++static const char *in_root(const char *path)
++{
++	static char buf[2][PATH_MAX];
++	static int n;
++
++	n = !n;
++	assert(snprintf(buf[n], sizeof(buf[n]), "%s%s", root, path) <
++	       (int)sizeof(buf[n]));
++	return buf[n];
++}
++
++static void make_dirs(const char *path)
++{
++	char buf[PATH_MAX], *p;
++
++	strcpy(buf, in_root(path));
++	for (p = buf + strlen(root) + 1; (p = strchr(p, '/')); p++) {
++		*p = '\0';
++		assert(mkdir(buf, 0700) == 0 || access(buf, F_OK) == 0);
++		*p = '/';
++	}
++	assert(mkdir(buf, 0700) == 0 || access(buf, F_OK) == 0);
++}
++
++static void write_file(const char *path, const char *text)
++{
++	FILE *fp = fopen(in_root(path), "w");
++
++	assert(fp);
++	assert(fputs(text, fp) >= 0);
++	assert(fclose(fp) == 0);
++}
++
++static void move(const char *from, const char *to)
++{
++	assert(rename(in_root(from), in_root(to)) == 0);
++}
++
++static void remove_path(const char *path)
++{
++	assert(remove(in_root(path)) == 0);
++}
++
++/* 1 when the module list has mod, 0 when not, -1 when listing fails. */
++static int listed(semanage_handle_t *sh)
++{
++	semanage_module_info_t *modinfos = NULL, *modinfo;
++	const char *modname;
++	int i, n = 0, found = 0;
++
++	if (semanage_module_list_all(sh, &modinfos, &n) != 0)
++		return -1;
++	for (i = 0; i < n; i++) {
++		modinfo = semanage_module_list_nth(modinfos, i);
++		assert(!semanage_module_info_get_name(sh, modinfo, &modname));
++		if (!strcmp(modname, "mod"))
++			found = 1;
++		semanage_module_info_destroy(sh, modinfo);
++	}
++	free(modinfos);
++	return found;
++}
++
++/* States of the module in /second in which nobody can tell whether it is
++ * still there: none of them is a module that was withdrawn. */
++static void check_damaged(semanage_handle_t *sh)
++{
++	if (geteuid() != 0) {
++		assert(chmod(in_root("/second" MODULE), 0) == 0);
++		assert(listed(sh) == -1);
++		assert(chmod(in_root("/second" MODULE), 0700) == 0);
++	}
++
++	/* the language file is gone, the source is not */
++	move("/second" MODULE "/lang_ext", "/saved");
++	assert(listed(sh) == -1);
++	move("/saved", "/second" MODULE "/lang_ext");
++
++	/* a link that leads nowhere, a link to itself, a file */
++	move("/second" MODULE, "/saved");
++	assert(symlink("gone", in_root("/second" MODULE)) == 0);
++	assert(listed(sh) == -1);
++	remove_path("/second" MODULE);
++	assert(symlink("mod", in_root("/second" MODULE)) == 0);
++	assert(listed(sh) == -1);
++	remove_path("/second" MODULE);
++	write_file("/second" MODULE, "");
++	assert(listed(sh) == -1);
++	remove_path("/second" MODULE);
++	move("/saved", "/second" MODULE);
++
++	assert(listed(sh) == 1);
++}
++
++static int remove_entry(const char *path,
++			__attribute__((unused)) const struct stat *sb,
++			__attribute__((unused)) int type,
++			__attribute__((unused)) struct FTW *ftw)
++{
++	return remove(path);
++}
++
++int main(void)
++{
++	semanage_handle_t *sh;
++
++	assert(mkdtemp(root));
++	make_dirs("/etc/selinux");
++	write_file("/etc/selinux/semanage.conf",
++		   "ro-store-root = /first:/second\n");
++	make_dirs("/writable" MODULES);
++	make_dirs("/first" MODULES);
++
++	/* mod is an HLL module of /second. */
++	make_dirs("/second" MODULE);
++	write_file("/second" MODULE "/hll", "source");
++	write_file("/second" MODULE "/lang_ext", "pp");
++
++	assert(semanage_set_root(root) == 0);
++	sh = semanage_handle_create();
++	assert(sh);
++	semanage_msg_set_callback(sh, NULL, NULL);
++	semanage_set_store_root(sh, "/writable");
++	semanage_select_store(sh, "targeted", SEMANAGE_CON_DIRECT);
++	assert(semanage_connect(sh) >= 0);
++
++	/* Nothing has compiled it yet. */
++	check_damaged(sh);
++
++	/* A rebuild has left its CIL in the writable store. */
++	make_dirs("/writable" MODULE);
++	write_file("/writable" MODULE "/cil", "cache");
++	check_damaged(sh);
++
++	/* So has a commit on /first. */
++	make_dirs("/first" MODULE);
++	write_file("/first" MODULE "/cil", "cache");
++	check_damaged(sh);
++
++	/* Only a module that no root has any more is left out. */
++	move("/second" MODULE, "/saved");
++	assert(listed(sh) == 0);
++	move("/saved", "/second" MODULE);
++	assert(listed(sh) == 1);
++
++	assert(semanage_disconnect(sh) >= 0);
++	semanage_handle_destroy(sh);
++	assert(nftw(root, remove_entry, 16, FTW_DEPTH | FTW_PHYS) == 0);
++	printf("Unreadable module of a read-only store root: passed.\n");
++	return 0;
++}
 -- 
 2.56.1
 
