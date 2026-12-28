@@ -1,81 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798492076;
-	b=i/fdIZIwjPLBiJhQChgj/68xjevOFnskYVgPoxZdmY48HWlKN1e/8wcyPsT/KdLDsjlz
-	 usjbkgz6hdcxF4QWbTdKwR5QugT8iOidTJyll9eBgHn325dcFYECvSjo5gfVbjjokqQTF
-	 xiU4LRooJmcWbrpdVe1z6+dd6TSVJIF4d4Ryo9yZzr8gUEZaGIWAakgHcs2tvci+srtQz
-	 mmnslQS78I9RmeLt0mAO6pp6ZuP4d5hj1Z44NPoEW9KhD+9ZfWSPIJ/wUvh6dR3UmvISF
-	 RQv8wZJm5P2Mu0MK9VdBMWCMh6nPqDIQ95vctfHxXgaN1laD3RYvp5RIm9Q0BKxCXpg==
+	b=U/gWr6o0UZ5VbP2uoco0fZ42qLV5BSLH4+KRE/Aogrwin+v/jxarjU0bbDr2e8NKFSi6
+	 5fPGz8FBvboZtjqKWcgx44/OQyQKAFh+Ge7IuwF46pQ5LRPRq4GpJFuxkqbVhDuCoCnom
+	 exOQQQjxne+Z3Wjq2WRBquT3oz8nJaOjMOStzCuUq/sRTkTruaAyD0fN0PCQ0EZtEucO0
+	 wZhT5itCmu3gdiefHnOHVHqNzWr0DP8MG6m31R9P1PSbaXzdpEyNnZ5K0J39Pz/MZ8PL+
+	 tftE8rFKnvXn4O0Dksx/pNIAHjE8do6rQ+ZjTKtfibPqZ2mz8ZDkCs3YtXBlVVcylxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798492076;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=pfpmTSNYmSYEpRWVMBTvPWzAJe6d5Nvoj5MJ5Aa56/M=;
-	b=Zan6gmxNIbwWSXEkL0n9O84AGOix3u5apGB34bnbk9hkLrsCx81bVmb1zo6BfP21SR3Z
-	 Q/95Cp0ZS3EJOuMKCqn1BKPkLPyk26PjEV9Cshq/u85YZfO0oRFgzVLGe7IQKhcH+wnow
-	 2f/1t55AMTkYej5coEdFWGVBdrjpXEv/9SgjVLEDU73GkRFGmqBPdaJaCenBaQD3FbFpD
-	 l3QaJWQJeQNG+CCOWFRH0u82pfnhsBzfBJwxZXpQQm5Lnk2sHDdXCpnTXrb+mr9miHlXi
-	 T8n9zJiUfsO0xJ++tme2hh7aws+ETgWZNKV+oYi9WHvId8OCXFGiNTCwW/HuCHtoWNA==
+	bh=62mcNPDSOSDETdk/OWF4Y+VyZJF6ON4dryXevHNFSgw=;
+	b=Ek0VDQ3FBplCuRnJ3/BPKLU3f8LAGyFQVjSNI1emJDohWcr71l8DBUwU6w3uPxpX/qRJ
+	 HHjS0siXJjzYfXrtppqOxSBKaozygDhF4L8Eco89TjG8SNAFu92HTrVWmB5ROKARwNw8H
+	 VpNHurOofaJu1wPDPIr1j2MTLId3Hb4Ii4BlkJ3NOAvIXng76wVWlaPNZsi6vq55ADfJz
+	 s8hskBzmWV7q5OaagnZUAT6TKtdBiotFGzJD4bHxtiLvEFmYbKMxWpJOnEjUJxun0lxr/
+	 AFYzSf5Zmqaf9M3nHzCv/PjdIJMSj0k8WsjrGveDmRv81EtjMSjmhmEVPcOjm66bU/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b2SAp+YT;
-	arc=none smtp.remote-ip=209.85.222.176
-Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iXehZ1yb;
+	arc=none smtp.remote-ip=209.85.222.175
+Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92E29606A69C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE8D1606A69B
 	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:07:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92E29606A69C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE8D1606A69B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b2SAp+YT
-Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-952863b7614so887672885a.2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iXehZ1yb
+Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-94f7bb4890dso930382085a.1
         for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:07:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492074; x=1799096874; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492075; x=1799096875; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pfpmTSNYmSYEpRWVMBTvPWzAJe6d5Nvoj5MJ5Aa56/M=;
-        b=b2SAp+YTcznvgNNGAIiTlKxWQB9TFuarJgHuvHIVqzB4dmY9DUmVBItIWzyE5PX0RW
-         P+RFluKw7fVtN6kvAuHvZkGDfQR2Wtxn7Qw1otYW6Aeq2tA7h/MyC8nYPbQbcI7Q8G89
-         DW2JZppmqsccLpTde3J1M6nM0bTM1OCU9VyvbdV/ws5utGReB083cqLri+s1cfGTCYyO
-         7zSrf34WOvm/GHlA4d5wC3Zm7QhmV8A6bcyuN7/c/cJ8cNvEWIEwCOnh7jJ5ft63i28L
-         cEy6DmaigKsfyGIXwn6FeIqdCIgCPDFXawNK7+dLMIZ5769ZmPcFGgutIKzwBagB57Jp
-         3cEg==
+        bh=62mcNPDSOSDETdk/OWF4Y+VyZJF6ON4dryXevHNFSgw=;
+        b=iXehZ1yb0cUh/p9xroeRCM+Duh6mXSuFE3OmJxjfUqZgblDVPHIockX7WPtVKqJxBR
+         dYeqI96f6saht+Pu4z22wpYZjnqVVC/duPjhtanMWDyEL4YnHgNeCSzeV84fOqhUfdeR
+         5/a5G6AVC46TTf7MZigWcI3NqbVNBr6ThzGwCLwoCaOkFZRAjZS6HKqiqZnd9AGhuObg
+         toilCITMt2XZQww3RBVBrQUhZieXjW2EdWfV3CSLTMPoDwCbjtJbP1Bmjy+NWdj9tTUR
+         xuINjvwI6V80c8ES/AFmU0SWjR5FSKns/6MChF3996yKc/PXAjZdqoqhVsk/HcuGDWre
+         fRrQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492074; x=1799096874;
+        d=1e100.net; s=20260707; t=1798492075; x=1799096875;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pfpmTSNYmSYEpRWVMBTvPWzAJe6d5Nvoj5MJ5Aa56/M=;
-        b=Vnsvn8IpRPW4eIYXxgJ0srJ0kTNUvgUFiY/IVFVCiFWx9l88v6vkyDr4RvEJ1vMAbw
-         rk6zX8grzFHOdpWxQeG2mPAwoRvBVihUhk3Ik+6hcpXV+G/Vvm8JAIuF040vtAPHh+XZ
-         nn8Pr+QytgkpBo41maGRfxyDWQWJ8pVVuep8NA4CXxzmYjyibvGtVjWQG6G1tC0l4iPv
-         93B6IHrMAxwosnf0Hg6L7Pbd/rPKdQiqQdwNO6B73CNjksYFlWDX61W10HyuzADa567s
-         6wDc1C5WpHAIZosJNr6OOQUIXSnVSVX+R8DbkSEaicDkj0xD3jeeo/BvmPULfGCVKsn5
-         215w==
-X-Gm-Message-State: AB4q+uG/Z3paTgg2eYz7t65h5Q/EiWNdAbWalz6URjL8XJq43C211VbN
-	N4VyFVbsOAaCqvC3qmolZCGvZdENYui8irhQT05qv0Y1E47Of0aRz+rGv/KGEnjm
-X-Gm-Gg: AZFdTZdh0rR9O43Ax0iJTGeDY8RH/t2C4DNI8hLjw6/Qp5ZoMI4fefxX76fRrv5sVwD
-	7W4joqDazVcgrvjt424ji/EkO4d2LKIz1Wol3V+KSTqnUvYPGaSjA++7wuoTrICA7ANNdmersIn
-	LKJHQshgIg0FS7SHIjCaVp/nxHiRL3LbimwxMuSXqKBeOM6570hoQFVWhjgtokUqL1N0CI3BGtD
-	iETF2dIjLVkdZfUbBvJZzGZQRpYk1X78pFv0XE6K1hepoMYug6/fmJ7AaF2+g9UYgXErI1eZN4Z
-	TfeyKYaKelK6j2NLb4b8ISrNDfxsYmK4uIkcD7/013lRWNMsQKZXSiMRK6nBnXaLhCpj9aY+BTD
-	2SThbDCgx/84q6m9fW10Qc8uxdAgnS1+XqNZ6BwJ/0UUFL/r5GLF2A6mAWGcgUbIACrm1E07+B1
-	4IwHrDSmncv2/ssfRlf859yawKgXNLpSKG35gAuj2ccnzOapDh7g6EaiVXmHz2cljymr8I9p2Oq
-	Out8Afb3OLOh95cCHXxR1x/lJsAMIYMRJ9gTcGDIwPb5D361RQXN5PEQypBurdq4kScKp3CCsCB
-	qvNxNhPeQbaT4oAns8JPcUbQrEROcL31VtBwH9YkoPFO7EBRiAi3ngCakMMaD5eNRsWmmbFZU0H
-	5x0oQL6NZkGU2OFytiClZMSiNb8cwK6cIdQOjnXl1mJ5mKTQcyLdyJIrMkYiNq8xxPUwVqKStJp
-	3jFfCvbfA0k4Ku5l3vJ/l8iWyJmM97ayNQjseNQl9b1b0cR/k75IgBNHkVKwA8bfbq9IOB6DBKx
-	qVngacksw6cTFSWkw==
-X-Received: by 2002:a05:620a:31a3:b0:954:f292:c4a4 with SMTP id af79cd13be357-9562c6cf904mr3875106985a.72.1798492074500;
-        Mon, 28 Dec 2026 13:07:54 -0800 (PST)
+        bh=62mcNPDSOSDETdk/OWF4Y+VyZJF6ON4dryXevHNFSgw=;
+        b=E2HY/nlWXSMoqqJRIhpE/gDR8k8jyJPb69phQl6WD94y68OKLpYWJkCI1IlpcuhMPI
+         4vJBsTxOAO4Fns08flGNO9KKECnOlp4g0cciCN7WJLG66qGIri048cgHeCxZUPWl0JJC
+         /Pyrl7W5/t12ZLXFPNhgBQ9/c8sq0oWCpeh05VfT98/NrdfZMQqCKoU6zqqWIjmzWMg1
+         TvxlNUcfnaUhaIy6SxUDcpGF/BLGW2GwJCMz6i6EzzcU2N03SYDn0ZzkSCQgVGNPy/dY
+         DIzQs2kouMLFZ6uuafZKnte5mAhs3R0Qg7AXK1iVShCrV/sCjS+pZqgbmI+t3W3RaKSQ
+         i+jA==
+X-Gm-Message-State: AB4q+uFwYMfisgl8jCa7++6/WKOQm+oVIaedlP9p1/WlZryfdz57kGh5
+	WRGRvk4KkpxmWOZLTF0L6LduLitoFmhWx5hXT7w/nrCIxNTn8kGIFQIhm5K/Oaoj
+X-Gm-Gg: AZFdTZcVGzlssZv7xvdtYkSK6Dup2oSWTh//S3H0qsP9vtlc4YwDWe9blvA+V9GKd/f
+	U9x1qrKfGChgF0JmSzds0WfOPWbteydQOdn2zQxOkZXUW/Q4Hqw50KjHb8P4UwfkC/ZzZvHJ4RL
+	GmaTv+GLzkP03gbaELjJptoqNYmFyCPwBrIBktHNUhulnKK7L1S6ZXkBUXRLmEPkhxgXl/Cy0IS
+	etOGbdxZ2MoNNvD898OHPU4KYzQBEkUInnFrbYyMFiRPP3FZn//M77avSwNont7yjBU6KCimmaI
+	6LRmGovXvPbziERjAcdC7oAOHlm3TGCPMTZixrIIEn0Vk2xjvgkPO6+uJq5XKR3fhdSzoM5JOjo
+	6cJsONPqVSYHuPGADpn5sRmSw9Hmi5MiBzywtZ5fAdehM/vPguC7gWe7aw3GiiVAg5ove32GqAK
+	rvfsBBueC8CipRW+WmAaLo44ivP3xqkoHZI0K5P3DEWiL/FYSm597bF8N6UD4S1G3Dx27mbjfv0
+	Hk35ibikON/5D6AMwP6H6o7cQx3NLsBOHEd/kG7SfolX5L2b9O9xHCusxrXqsQuenj0RE8E6fd6
+	rxfafyJDsTpAlP+BjRS5iJ2/ziabDA5Hf2b6EJ+j2l4ExG4j8mwivpd1loDkwI4L7H9bteUjPzR
+	R3oCVlfo5ubgbDAChvoISyOUUe44JalbHR1DwUFLo3Esg2G5DrCdY6RrUO/PXfXqKzzsSiO3U1u
+	FowEzGOPfIq17fqTuCARvbYwVo4K6UrcaTbcVzgvXVHi9V41+ZLCGFXQLT7wuEgTc8oPxj
+X-Received: by 2002:a05:620a:4109:b0:94c:919f:7867 with SMTP id af79cd13be357-95627c1ecbdmr3754634585a.1.1798492075031;
+        Mon, 28 Dec 2026 13:07:55 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
@@ -88,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 076/423] setfiles: restorecon -c: count the files of all pathnames
-Date: Mon, 28 Dec 2026 16:00:27 -0500
-Message-ID: <20261228210648.3758819-76-stephen.smalley.work@gmail.com>
+Subject: [PATCH 077/423] libsemanage: genhomedircon: ignore names and homes that libselinux does not load
+Date: Mon, 28 Dec 2026 16:00:28 -0500
+Message-ID: <20261228210648.3758819-77-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -105,286 +104,162 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With more than one pathname, a pattern or -f, restorecon -c reports the
-files of the last pathname only, and its exit status follows that
-count.  With a and b to relabel and c labeled correctly,
+genhomedircon ignores a login name or a home directory with white space
+or control characters, and writes any other to file_contexts.homedirs.
+libselinux refuses to load a file context file that has an entry which
+is not valid UTF-8, and does not compile an expression of 4096 bytes or
+more. One account with a home directory like /srv/caf\xe9/user (ISO
+8859-1), or with one that is long enough once each of its dots has a
+backslash in front of it, therefore makes the validation of the file
+fail, and with it every commit: semodule, semanage and setsebool -P do
+not work until the account is found and changed. Whoever maintains the
+account in a directory service chooses its home directory.
 
-    # restorecon -c a b c
-    Relabeled 0 files
+Ignore such names and home directories as well, with the warning that
+is there for the other ones. A name or a home directory may take up
+half of the length that libselinux accepts, after escaping; the rest is
+for the template that it is put into.
 
-and the exit status is 1, which stands for no file relabeled.
-
-main() prints selinux_restorecon_get_relabeled_files(), the count of
-the last call of selinux_restorecon_parallel(), and there is one call
-for each pathname.  The sum of the calls is kept in relabeled_files and
-not used.
-
-Print the sum and take the exit status from it.  Add the count of a
-call to it also when the call fails, so that the files that a walk
-relabeled before an error are reported as they are for one pathname.
-
-Reference: ANT-2026-6N3RE3WK
-Fixes: f6e525083877 ("restorecon: Add option to count relabeled files")
+Reference: ANT-2026-37AU8RJQ
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- policycoreutils/.gitignore                    |   1 +
- policycoreutils/Makefile                      |   1 +
- policycoreutils/setfiles/Makefile             |  13 +-
- policycoreutils/setfiles/restore.c            |   5 +-
- policycoreutils/setfiles/setfiles.c           |   6 +-
- .../setfiles/tests/test_restorecon_count.c    | 148 ++++++++++++++++++
- 6 files changed, 167 insertions(+), 7 deletions(-)
- create mode 100644 policycoreutils/setfiles/tests/test_restorecon_count.c
+ libsemanage/src/genhomedircon.c               | 56 +++++++++++++++++--
+ .../regression/test_genhomedircon_user_home.c | 32 +++++++++++
+ 2 files changed, 84 insertions(+), 4 deletions(-)
 
-diff --git a/policycoreutils/.gitignore b/policycoreutils/.gitignore
-index 1c11db0af3d5..978f8806a1e4 100644
---- a/policycoreutils/.gitignore
-+++ b/policycoreutils/.gitignore
-@@ -11,6 +11,7 @@ sestatus/tests/test-sestatus-errors
- setfiles/restorecon
- setfiles/restorecon_xattr
- setfiles/setfiles
-+setfiles/tests/test-restorecon-count
- setsebool/setsebool
- unsetfiles/unsetfiles
- hll/pp/pp
-diff --git a/policycoreutils/Makefile b/policycoreutils/Makefile
-index baec3afccc26..91ae96a92b25 100644
---- a/policycoreutils/Makefile
-+++ b/policycoreutils/Makefile
-@@ -17,6 +17,7 @@ test:
- 	(cd setfiles && $(MAKE) setfiles)
- 	LD_LIBRARY_PATH="$(TEST_LD_LIBRARY_PATH)" bash ./tests/test_fixfiles_exclude.sh
- 	LD_LIBRARY_PATH="$(TEST_LD_LIBRARY_PATH)" sh ./tests/test_setfiles_alt_root.sh
-+	(cd setfiles && LD_LIBRARY_PATH="$(TEST_LD_LIBRARY_PATH)" $(MAKE) test)
- 	(cd sestatus && $(MAKE) test)
- 	(cd newrole && LD_LIBRARY_PATH="$(TEST_LD_LIBRARY_PATH)" $(MAKE) test)
- 	LD_LIBRARY_PATH="$(TEST_LD_LIBRARY_PATH)" bash ./tests/test_fixfiles_bind_mount_exclude.sh
-diff --git a/policycoreutils/setfiles/Makefile b/policycoreutils/setfiles/Makefile
-index aa3e80fc11c7..af1efb11f2cf 100644
---- a/policycoreutils/setfiles/Makefile
-+++ b/policycoreutils/setfiles/Makefile
-@@ -24,6 +24,17 @@ restorecon: setfiles
- 
- restorecon_xattr: restorecon_xattr.o restore.o
- 
-+TEST_WRAPS = main is_selinux_enabled selabel_open selabel_close \
-+	selinux_restorecon_set_sehandle selinux_restorecon_parallel \
-+	selinux_restorecon_get_relabeled_files
-+COMMA := ,
-+
-+tests/test-restorecon-count: tests/test_restorecon_count.c setfiles.c restore.c
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(TEST_WRAPS)) $(LDLIBS)
-+
-+test: tests/test-restorecon-count
-+	./tests/test-restorecon-count
-+
- install: all
- 	[ -d $(DESTDIR)$(MANDIR)/man8 ] || mkdir -p $(DESTDIR)$(MANDIR)/man8
- 	-mkdir -p $(DESTDIR)$(SBINDIR)
-@@ -41,7 +52,7 @@ install: all
- 	done
- 
- clean:
--	rm -f setfiles restorecon restorecon_xattr *.o
-+	rm -f setfiles restorecon restorecon_xattr *.o tests/test-restorecon-count
- 
- relabel: install
- 	$(DESTDIR)$(SBINDIR)/restorecon $(DESTDIR)$(SBINDIR)/setfiles $(DESTDIR)$(SBINDIR)/restorecon_xattr
-diff --git a/policycoreutils/setfiles/restore.c b/policycoreutils/setfiles/restore.c
-index b014883e5a39..af92d9ed538d 100644
---- a/policycoreutils/setfiles/restore.c
-+++ b/policycoreutils/setfiles/restore.c
-@@ -81,13 +81,14 @@ int process_path(const char *path, struct restore_opts *opts, size_t nthreads,
- 
- 	rc = selinux_restorecon_parallel(path, opts->restorecon_flags,
- 					 nthreads);
-+	/* Files relabeled before a failure still count. */
-+	if (opts->restorecon_flags & SELINUX_RESTORECON_COUNT_RELABELED)
-+		*relabeled_files += selinux_restorecon_get_relabeled_files();
- 	if (rc < 0)
- 		return rc;
- 
- 	if (opts->restorecon_flags & SELINUX_RESTORECON_COUNT_ERRORS)
- 		*skipped_errors += selinux_restorecon_get_skipped_errors();
--	if (opts->restorecon_flags & SELINUX_RESTORECON_COUNT_RELABELED)
--		*relabeled_files += selinux_restorecon_get_relabeled_files();
- 
- 	return 0;
+diff --git a/libsemanage/src/genhomedircon.c b/libsemanage/src/genhomedircon.c
+index 54c8fa492e68..25d4aafdf9dc 100644
+--- a/libsemanage/src/genhomedircon.c
++++ b/libsemanage/src/genhomedircon.c
+@@ -357,18 +357,66 @@ out:
+ 	return rc;
  }
-diff --git a/policycoreutils/setfiles/setfiles.c b/policycoreutils/setfiles/setfiles.c
-index c505d9372671..93dbe4aec276 100644
---- a/policycoreutils/setfiles/setfiles.c
-+++ b/policycoreutils/setfiles/setfiles.c
-@@ -746,12 +746,10 @@ int main(int argc, char **argv)
  
- 	/* Output relabeled file count if requested */
- 	if (r_opts.count_relabeled) {
--		long unsigned relabeled_count =
--			selinux_restorecon_get_relabeled_files();
--		printf("Relabeled %lu files\n", relabeled_count);
-+		printf("Relabeled %lu files\n", relabeled_files);
- 
- 		/* Set exit code to 0 if at least one file was relabeled */
--		exit(errors ? -1 : relabeled_count ? 0 : 1);
-+		exit(errors ? -1 : relabeled_files ? 0 : 1);
- 	}
- 
- 	exit(errors ? -1 : skipped_errors ? 1 : 0);
-diff --git a/policycoreutils/setfiles/tests/test_restorecon_count.c b/policycoreutils/setfiles/tests/test_restorecon_count.c
-new file mode 100644
-index 000000000000..9b8e890a31d8
---- /dev/null
-+++ b/policycoreutils/setfiles/tests/test_restorecon_count.c
-@@ -0,0 +1,148 @@
-+/* SPDX-License-Identifier: CC0-1.0 */
++/* The characters that fc_regex_escape() puts a backslash before. */
++static const char fc_regex_meta[] = "\\^$.[]|()*+?{}";
++
 +/*
-+ * Run restorecon's main() against a stand-in for selinux_restorecon(3) and
-+ * check what -c reports for several pathnames.  Each pathname is the number
-+ * of files the stand-in relabels for it, and a trailing '!' makes that call
-+ * fail afterwards.
++ * libselinux does not compile an expression of 4096 bytes or more. Half of
++ * that is for the name or the home directory, the rest for the template
++ * that it is put into.
 + */
-+#define _GNU_SOURCE
-+#undef NDEBUG
-+#include <assert.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/wait.h>
-+#include <unistd.h>
-+#include <selinux/selinux.h>
-+#include <selinux/label.h>
-+#include <selinux/restorecon.h>
++#define FC_SAFE_MAX 2048
 +
-+#define MAX_ARGS 8
++#define UTF8_TAIL(x) ((x) >= 0x80 && (x) <= 0xBF)
 +
-+int __real_main(int argc, char **argv);
-+int __wrap_main(void);
-+int __wrap_is_selinux_enabled(void);
-+struct selabel_handle *__wrap_selabel_open(unsigned int backend,
-+					   const struct selinux_opt *opts,
-+					   unsigned nopts);
-+void __wrap_selabel_close(struct selabel_handle *handle);
-+void __wrap_selinux_restorecon_set_sehandle(struct selabel_handle *handle);
-+int __wrap_selinux_restorecon_parallel(const char *pathname,
-+				       unsigned int restorecon_flags,
-+				       size_t nthreads);
-+long unsigned __wrap_selinux_restorecon_get_relabeled_files(void);
-+
-+/* As in libselinux, the count of the most recent call only. */
-+static long unsigned relabeled_files;
-+
-+int __wrap_is_selinux_enabled(void)
++/*
++ * Return the length of the UTF-8 character (RFC 3629) at s, or 0 if there
++ * is none.
++ */
++static size_t utf8_char_len(const unsigned char *s)
 +{
-+	return 1;
++	if (s[0] < 0x80)
++		return s[0] != '\0';
++	if (s[0] < 0xC2 || !UTF8_TAIL(s[1]))
++		return 0;
++	if (s[0] <= 0xDF)
++		return 2;
++	if (!UTF8_TAIL(s[2]) || (s[0] == 0xE0 && s[1] < 0xA0) ||
++	    (s[0] == 0xED && s[1] > 0x9F))
++		return 0;
++	if (s[0] <= 0xEF)
++		return 3;
++	if (!UTF8_TAIL(s[3]) || s[0] > 0xF4 || (s[0] == 0xF0 && s[1] < 0x90) ||
++	    (s[0] == 0xF4 && s[1] > 0x8F))
++		return 0;
++	return 4;
 +}
 +
-+struct selabel_handle *__wrap_selabel_open(unsigned int backend,
-+					   const struct selinux_opt *opts,
-+					   unsigned nopts)
-+{
-+	static long handle;
++/*
++ * Return whether str can be part of an entry of a file context file: white
++ * space or a control character would end the entry or the line, and
++ * libselinux refuses to load a file with an entry that is not UTF-8 or
++ * that is too long, which makes the commit fail.
++ */
+ static bool is_fc_safe(const char *str)
+ {
+-	for (const unsigned char *p = (const unsigned char *)str; *p; p++) {
++	const unsigned char *p = (const unsigned char *)str;
++	size_t escaped = 0, len;
 +
-+	(void)backend;
-+	(void)opts;
-+	(void)nopts;
-+	return (void *)&handle;
-+}
++	while (*p) {
+ 		if (isspace(*p) || iscntrl(*p))
+ 			return false;
++		len = utf8_char_len(p);
++		if (!len)
++			return false;
++		escaped += len + (strchr(fc_regex_meta, *p) != NULL);
++		p += len;
+ 	}
+-	return true;
++	return escaped < FC_SAFE_MAX;
+ }
+ 
+ static char *fc_regex_escape(const char *s)
+ {
+-	static const char meta[] = "\\^$.[]|()*+?{}";
+ 	size_t len = strlen(s);
+ 	char *out = malloc(2 * len + 1);
+ 	char *p = out;
+@@ -376,7 +424,7 @@ static char *fc_regex_escape(const char *s)
+ 	if (!out)
+ 		return NULL;
+ 	for (; *s; s++) {
+-		if (strchr(meta, (unsigned char)*s))
++		if (strchr(fc_regex_meta, (unsigned char)*s))
+ 			*p++ = '\\';
+ 		*p++ = *s;
+ 	}
+diff --git a/libsemanage/tests/regression/test_genhomedircon_user_home.c b/libsemanage/tests/regression/test_genhomedircon_user_home.c
+index fd1587473212..e0f1bcc777a9 100644
+--- a/libsemanage/tests/regression/test_genhomedircon_user_home.c
++++ b/libsemanage/tests/regression/test_genhomedircon_user_home.c
+@@ -134,6 +134,17 @@ int main(void)
+ 		  "/root", NULL },
+ 		/* the substituted home is not an absolute path */
+ 		{ "/srv/alice", "", "/srv/alice relative\n", "", NULL },
++		/* UTF-8, and what libselinux does not load as such */
++		{ "/home/caf\xc3\xa9/alice", "", "", "",
++		  "/home/caf\xc3\xa9/alice" },
++		{ "/home/\xe2\x82\xac/\xf0\x9f\x8f\xa0", "", "", "",
++		  "/home/\xe2\x82\xac/\xf0\x9f\x8f\xa0" },
++		{ "/home/caf\xe9/alice", "", "", "", NULL },
++		{ "/home/alice\xc3", "", "", "", NULL },
++		{ "/home/\xc0\xaf/alice", "", "", "", NULL },
++		{ "/home/\xed\xa0\x80/alice", "", "", "", NULL },
++		{ "/home/\xf4\x90\x80\x80/alice", "", "", "", NULL },
++		{ "/home/\xe2\x82/alice", "", "", "", NULL },
+ 	};
+ 	const struct {
+ 		const char *home, *dist, *roots, *labeled;
+@@ -236,6 +247,27 @@ int main(void)
+ 		cases += check(&sh, user, rooted[i].home, "", rooted[i].dist,
+ 			       "", rooted[i].roots, rooted[i].labeled);
+ 
++	/*
++	 * A home directory whose expression is too long for libselinux
++	 * once its dots are escaped, and the longest one that is not.
++	 */
++	{
++		static char longhome[1100], escaped[2200];
++		const char *start = "/home/";
++		size_t dots = 1020;
 +
-+void __wrap_selabel_close(struct selabel_handle *handle)
-+{
-+	(void)handle;
-+}
++		strcpy(longhome, start);
++		memset(longhome + strlen(start), '.', dots + 1);
++		cases += check(&sh, user, longhome, "", "", "", "", NULL);
 +
-+void __wrap_selinux_restorecon_set_sehandle(struct selabel_handle *handle)
-+{
-+	(void)handle;
-+}
-+
-+int __wrap_selinux_restorecon_parallel(const char *pathname,
-+				       unsigned int restorecon_flags,
-+				       size_t nthreads)
-+{
-+	char *end;
-+
-+	(void)nthreads;
-+	assert(restorecon_flags & SELINUX_RESTORECON_COUNT_RELABELED);
-+	relabeled_files = strtoul(pathname, &end, 10);
-+	return *end == '!' ? -1 : 0;
-+}
-+
-+long unsigned __wrap_selinux_restorecon_get_relabeled_files(void)
-+{
-+	return relabeled_files;
-+}
-+
-+struct test_case {
-+	const char *argv[MAX_ARGS];
-+	const char *input;
-+	long unsigned relabeled;
-+	int status;
-+};
-+
-+static const struct test_case tests[] = {
-+	{ { "restorecon", "-c", "1", "1", "0" }, NULL, 2, 0 },
-+	{ { "restorecon", "-c", "0", "2", "3" }, NULL, 5, 0 },
-+	{ { "restorecon", "-c", "1" }, NULL, 1, 0 },
-+	{ { "restorecon", "-c", "0", "0" }, NULL, 0, 1 },
-+	{ { "restorecon", "-c", "1", "2!", "0" }, NULL, 3, 255 },
-+	{ { "restorecon", "-c", "-f", "-" }, "1\n1\n0\n", 2, 0 },
-+};
-+
-+static void run_case(const struct test_case *test)
-+{
-+	char output[64] = "", expected[64];
-+	size_t len = 0;
-+	ssize_t rc;
-+	int out[2], status;
-+	pid_t pid;
-+
-+	assert(pipe(out) == 0);
-+	pid = fork();
-+	assert(pid >= 0);
-+	if (!pid) {
-+		char *argv[MAX_ARGS + 1] = { NULL };
-+		int in[2], argc;
-+
-+		alarm(15);
-+		for (argc = 0; argc < MAX_ARGS && test->argv[argc]; argc++)
-+			assert((argv[argc] = strdup(test->argv[argc])));
-+		if (test->input) {
-+			len = strlen(test->input);
-+			assert(pipe(in) == 0);
-+			assert(write(in[1], test->input, len) == (ssize_t)len);
-+			assert(dup2(in[0], STDIN_FILENO) == STDIN_FILENO);
-+			assert(close(in[0]) == 0 && close(in[1]) == 0);
-+		}
-+		assert(dup2(out[1], STDOUT_FILENO) == STDOUT_FILENO);
-+		assert(close(out[0]) == 0 && close(out[1]) == 0);
-+		exit(__real_main(argc, argv));
++		longhome[strlen(start) + dots] = '\0';
++		strcpy(escaped, start);
++		for (size_t i = 0; i < dots; i++)
++			strcat(escaped, "\\.");
++		assert(strlen(escaped) == 2046);
++		cases += check(&sh, user, longhome, "", "", "", "", escaped);
 +	}
-+	assert(close(out[1]) == 0);
-+	while ((rc = read(out[0], output + len, sizeof(output) - 1 - len)) > 0)
-+		len += rc;
-+	assert(rc == 0 && close(out[0]) == 0);
-+	assert(waitpid(pid, &status, 0) == pid);
-+	assert(snprintf(expected, sizeof(expected), "Relabeled %lu files\n",
-+			test->relabeled) > 0);
-+	assert(strcmp(output, expected) == 0);
-+	assert(WIFEXITED(status) && WEXITSTATUS(status) == test->status);
-+}
 +
-+int __wrap_main(void)
-+{
-+	unsigned int cases = 0;
-+
-+	for (size_t i = 0; i < sizeof(tests) / sizeof(tests[0]); i++) {
-+		run_case(&tests[i]);
-+		cases++;
-+	}
-+	printf("Restorecon relabeled counts: %u cases passed.\n", cases);
-+	return 0;
-+}
+ 	semanage_user_free(user);
+ 	sepol_handle_destroy(sh.sepolh);
+ 	printf("genhomedircon user home: %u cases passed\n", cases);
 -- 
 2.56.1
 
