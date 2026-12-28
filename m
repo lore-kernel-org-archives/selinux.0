@@ -1,84 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492110;
-	b=KFSvrbOT5MEpPhJXZrSqyWa6AkaHwRUbsBrdaHP31g8qUVzW5JJ8S0wTKFN1oD7+9zQM
-	 vP77TcJ5Sx9nusNd5bWYTSiHNGeAC0ND4ObI2w9dQGQeBhiAqQozgUkLFgRU2DRqQN4Wq
-	 FXmDraIDZSde2w5bwDicaMr/f4Wyiw3cTLRFCaBlcCN9gtsD+RKvI9DzB4GXsAARPQDQG
-	 yWDxwIIbfvxpwRCPivd57IOwgMryQKmWJbHpI3qlJmuaPj5uX+541DVJ4hQ3ziGIe6r77
-	 RCDh/1FKFrRx+Acjp8jg/nSAO2VdQ37uJbUiWm5QaSnijyCw1GB0uF3mgrLiUkHpf6w==
+	t=1798492111;
+	b=JWeyI/Ql8TVOxDmNAtZaSo1Wa66rmbT4bEvFhkTri7KWtylZLHIHUIvAMGBX80jeY3+c
+	 5al8wFe3T8jO71/dVfy3FV6hFuKXPSc+fa38JnASpo18acK8wrbtOezfKcUcxRu5yDzAd
+	 EDNQE3XuM3jjYArjx5DKto/U3QKwwS0PqhlGuTHXpED+rmsgnH+QX41AbKlASL9kzMC34
+	 lSMDV5vd3qYGF6u/c03TNOlm3ZjdVIIO1CtNpHvdZIIRDZcZ7WqwImeYbBudq7Shj/ff/
+	 ypFvkdLVUFdLjcReBhw6jUleW07ZfRsM4b92lUQeJnZ/y/R/1jh2JUw6hR0MF464VFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492110;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492111;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=40Ivpk6zB3D/8+fJ7700nY64qNNisNzmQvZSNGPdTjQ=;
-	b=Hy8G4lZkrHgfzkbtdQk0/JFIBSPGO8yyADSlxLOCndb7X3oMQlJowqr3b/VGgadaj0MZ
-	 s4s5inBXRDtzHwnEIpSpg5M5guJEsWmW1PqmWXSOfl/xeAKc3AIka0IDf2xlTb+mcb3Uv
-	 98WDuH8gXSQXggZj8w8uDR6b5ql1cBaf5FzkW981UQbKa/yTH1iUkJHDHYtzc8CpQVfGS
-	 W2GH8pbmT9ECnYRfV4xLCnO6J8sv7MIwAhBL/wpsM5zd2Hb8xZWZzpSTeIVLGcLT1LG7w
-	 DQbtRbZKCOZXXDC0xE6ZevDkrjYzyvaxVHqbNgyCaVjf7qPT3sb7m5ZaW4N5N2SEEtQ==
+	bh=dEm827f3pMPVAn9DRXb4N1FULipVljs0EmCQRgeOd8I=;
+	b=xj2ihPojDcpU+vdqJVDn4YZG0jnKpaX05IIRTwZMSAXyRdq1Moie8e2LME+iAxLFE1aM
+	 PV92w/gO4+pwA+T8hjAv1eIXrGe3fDSuEfv9YApzMdtsRQI/5M/m90pj4dpNCnX075yWj
+	 xh9G5Fr17b4eQTKpFG4wJ3hWI3VnzYJxPqUE+AOpKSz+XzF6dBeNfsP8RyMafleDjDADY
+	 b1KuwTcF0FEJ+Tnu/ru4jDD6UFKDB3mTAdn5vVm75lbn6uWOjrC+xCcuBvcBCu04XkVYv
+	 tL3S7ww8msDXAbpp5v3FKyT/WGRcXZXpeCwV7qCnD7DS69yCwakUk2c3lQh1m2EOxHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YWTgSf88;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kPVYu7RD;
 	arc=none smtp.remote-ip=209.85.222.174
 Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21E2A606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3279606A683
 	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21E2A606A682
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3279606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YWTgSf88
-Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-954596b8e8cso609933685a.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kPVYu7RD
+Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-9525216ba0bso715799685a.1
         for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492109; x=1799096909; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492110; x=1799096910; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=40Ivpk6zB3D/8+fJ7700nY64qNNisNzmQvZSNGPdTjQ=;
-        b=YWTgSf88NN9zislwTALfzG8CJYzKjGuKvx8LKterpRNZCpvTyW/S3bklSplUZv3KFV
-         AJLi70liluyKoo8QHpNd+mkM1FAwJoGfzLq2NhfFtjgrAV4p5Cy7Ou3QZO3QfWgWjcJh
-         p269gHAVZwgKmsYPt+MscTsBE2bgovSDav1hbqq1R8LWnyfZVIw4HIClX1d/d7nncg78
-         Ob34LI8i+CGj8vXhDbqBJbJyQbPPViXbP0ksNfuhdKOcawETt1HMtXD8NRNyGdR1oaSD
-         xLnW6Stj0XDps1ZwsZg87jQhtYrREjNoB/kvYeq7/uFZmP7TNrF2XsMJLS3PCDED1cVY
-         otxg==
+        bh=dEm827f3pMPVAn9DRXb4N1FULipVljs0EmCQRgeOd8I=;
+        b=kPVYu7RDk+DbSAYGRK3Wh24CaVDrSVGbFGYJPYGGoNNoGBq8DPPlsTNXe62q75MnrB
+         jUWzb/bQl9o3Sz3YE9gSsozxfIxRaT8purpbUhRK2dlJpcFIoxHNG+fT9IQipAGm1Icp
+         0RVC7Bd0/+gfW01lrj7A0AUpoPXww2iUjn99/B2+S1Qa1qC4v5LAtMe05ufAZnfSbPWB
+         PsYAHGP6iphUf2oduwzm6rBUdHsUfEUulMoZl6tF4WFwlVNG+kNlbe6IXqj+T5K1gpRm
+         tmaOMxjXMkUSwOJbSV/Wn3LEYW5Hxq/aAu0/dGAtIR1Lri6blrEPkqWTLg86r5FdW294
+         OHDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492109; x=1799096909;
+        d=1e100.net; s=20260707; t=1798492110; x=1799096910;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=40Ivpk6zB3D/8+fJ7700nY64qNNisNzmQvZSNGPdTjQ=;
-        b=aMrkZu35D5qX+ZtgJzDa6+Y70uh7uVJ7E9fmegkMBbzFxrirZrn4cPurHTuOCVjMtj
-         G7aOYM+WVfYUiL1UoDj0/Wa5AZ+qMQxr3NNYNAa9+vOC9SNu5dS06PmbaVmrkIO22l05
-         RPxKdYUf4pmOclEUB9x5tsbIzSjiLh5pTgPNYriyPrIvGPoDZWF9pwp/bVnI1oLxk/hW
-         HBX+UdwVvTRdL8ez+cLh5UqHF8WgxqvJxMnjiEPDI6LepAKYwGAhUpMe119z5FQglQPP
-         yG1bDodQWbbAKEx9KXhZUMUVhukLn0ugQggpP2Q+Zh2eCHx9Kr1C50qnlhFDebC5YPJk
-         QwDg==
-X-Gm-Message-State: AB4q+uHvZvg/9q2nhKQ+y4zdeeXF20uRBg95snWBGBbq+dRIKZyLBf4c
-	j4OyyH8cw/2rVRUHNeljRUBzBlKsDOiI1141LYYBKemrzrS6pLz684WTHZ3MEuKO
-X-Gm-Gg: AZFdTZcK5ZY0cM0DSiB4kti5KxMoIuU5SSKpuwwe1ucznnMn3BqNSNDmjIiB8ic5oK8
-	keLlWIIDJ7d0Xj6Ud81daYoFF5SAX9Y92LRDnlL/igWswg5AgmKCSEDSnEAMb1A6I7UTG1DOCt9
-	YTdmEaJ6N5ao8c1Uyw98btetS6Xv4tMHcFSKLnJ9aXBXl6Z+1Dm+fLTsAcaGi7KCc+F/fAApdhI
-	Gowxj4L1aqzzGoeeHVCGe48barRMLyCPOWkmsPvWQQtA2fWrJe6+Fvwg5UPKYWk0ZknVxa/HUFp
-	PrO/XUKPhv1HGwlIUg+lBnw6EFytusipQzZ6P8IKwYxqCCD2W3MF5aXTb/b2qRiLj2LkvTiUlKP
-	ldtRTWBeeVGPFBVeKkmBAfOtdFEYzWCUim9oypRNXrEMfEkblbxsGonnQhBoTp9LVtKi+TO3JYO
-	UvX6xpECsF2VGJGDDOph5LJwOC7eGrUWCXJzaZeJOs37qq0gyQ3W5vIhpnA5QSh8cNEhC8N5ZQC
-	HWpsyzNDFOAqeq9Va14pd5mco3XTmoAVanVckJk8GId+Wwk1mzDynHK0u/lmLZmQHsW7r4Id7AZ
-	yh7twEe4KDOtz1K/ByHlzHWo+JHMwPMTsB1+vBwBz99n/sYVyxKvPkFvBgfivtmHUF6b9L84re/
-	x8UDsUZov+w/Gfok5WSCMlZTRTPupP0pWs9XebRSbgPMHs0E4iZs8e7zsZc1M40KoPkUBFtjXzq
-	rUApGrj62kqjX7qG50eY15O/w2sVi/pFgsOZitHHsHm3lzqOHw3MfeAXYgA7lJcISjdxAP
-X-Received: by 2002:a05:620a:170d:b0:94a:70bf:23a4 with SMTP id af79cd13be357-9562c9bdd74mr3869373185a.50.1798492109176;
+        bh=dEm827f3pMPVAn9DRXb4N1FULipVljs0EmCQRgeOd8I=;
+        b=jCvxrrwLCNKka/C3RrOOuE6/pOMzJ6t6qmdQ/ib+clhwOeTzHF/VacirNXUJ0tWkGp
+         o1fer9GOcdxzutrQ8SHSK/J2b1CVwx9s1bjN2dTsqYFY0PyX6ArbcyltLYJV9GIESfXD
+         73XWIVhTDgKBa2M4wPseHb2HYXUCcO0oQk3uJB4Tjm3lY94o6vOTb8iSretl8xf2TZ5b
+         qJ9JQTJy8NQkzQxCSA/6+dcGu6uPUN4TneUbBZ6KKEocHx+FHeS6loAhaUnLgYEmpZR0
+         sZHFbaw4Jkf+f4fG9EJ+neYcatyLT4z//QLZRUzXjYy5BrIxSvPFrqPZUOjSlPWIK3vp
+         460Q==
+X-Gm-Message-State: AB4q+uFAWzIqJ3J8SJAc6gdx8b5e9X9gVszVS719Zc1yB2fJOq/oCVg1
+	8sL3PL5jh/0+G4yVgiMPWlhOp8Oikrbuh5CfnPx5rpsxfhq14hjO90RYWp7u+EJu
+X-Gm-Gg: AZFdTZfVHhKwg7GFTaRHqTPDIXFSjO40TEnmhJH9L0suW3SRo+EMTAyiTfzbCMEhSTy
+	jECEWkFDKKF4fjA/VVG27LnJ+F4gsOhx2sDtbnUlngiCcL/NC56593u6q6YUOVrPR4ef5jYiC1I
+	DdkmAGNul9BnPWllr0we+GGj4/F42shRzwrZCabCuXcvWY6DGbX3QZnNeTQCgpLr+nraoYiQDg2
+	ZvuRo6ugj50TOKM44CTVImE2ZOOX+Wfhga4RgY9NLsM8zVv9WwbMttdtYNmtH9dpr520Wz4GmVJ
+	KLzqlsNGY2TdWUGKm1XOKYVAStTKLsDQ/YYEbJUK6oYcTxQlkdycHT6wruN89Nsg6ozInbO3Zol
+	xJSEHaF4DeUpnyn1mDpZOvPKGLy9CTfJY143g5iXNgscznSs6XVTdLPx/B9q9+6zDy7Nss0d/iu
+	f+4DH1zJ6AiBpW35Y7tgfuoL0D/vqhJYSBXnpPMnebPNWLXSlVrKG1bg/ppZan3iWyNXjAz53RS
+	TFOrx0VMTY/LbdW7OFv7iwJLgsV72vcrt5sX1rNR5cKOF2HXCK8zwPLzUx9nHYjSY1aTvVm4Y3p
+	BabqQGn8N7S88JbMOQ7jh1SejlUbvBi/Z13FopElYx0a16h3r2NgVgSYzCJu/vkxxmmw+HT6OSh
+	kYXQeOWgHQh9ih4GzLLu9Mw9vIATOIEghApEWSmx/k1k516LeSEycGcsbAqSzStDrw/vfkxvSP/
+	1wNLs+GlDB+2lGrx0ljDLshxIZLpV52nZ/dREsbrRsFtvlXrGCZXIvgr4v/ijsJrlxxYgB
+X-Received: by 2002:a05:620a:28d4:b0:953:d461:f2bd with SMTP id af79cd13be357-955a15b8954mr3800150185a.9.1798492109742;
         Mon, 28 Dec 2026 13:08:29 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.28
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:08:28 -0800 (PST)
+        Mon, 28 Dec 2026 13:08:29 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 132/423] libsepol/cil: close a resolved blockinherit once in the written AST
-Date: Mon, 28 Dec 2026 16:01:23 -0500
-Message-ID: <20261228210648.3758819-132-stephen.smalley.work@gmail.com>
+Subject: [PATCH 133/423] libsepol/cil: write glblub for a defaultrange in the AST
+Date: Mon, 28 Dec 2026 16:01:24 -0500
+Message-ID: <20261228210648.3758819-133-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,79 +104,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-secil2tree -A resolve and -A post write one closing parenthesis too
-many for a blockinherit of a block that has statements:
+secil2tree writes
 
-    (block web
-        (blockinherit template)
-            (type web.data_t)
-            )
-        )
+    (defaultrange db_table glblub)
 
-and the output cannot be read as CIL.  After resolution the copied
-statements are children of the blockinherit, which is closed when its
-last child has been written, and it was closed on its own line too.
+as
 
-Close it on its line only when it has no children, as the other
-statements that may have children.
+    (defaultrange db_table <?DEFAULT>)
+
+which cannot be read as CIL.  The writer knows the six source and
+target values of a default range, but not glblub.
+
+Write glblub.
 
 Fixes: 0b31424ac714 ("libsepol/cil: Create functions to write the CIL AST")
-Reference: ANT-2026-VYV4QRAZ
+Reference: ANT-2026-V357BRDT
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsepol/cil/src/cil_write_ast.c              |   5 +-
+ libsepol/cil/src/cil_write_ast.c              |   2 +
  libsepol/tests/libsepol-tests.c               |   2 +
- .../tests/test-cil-write-ast-blockinherit.c   | 160 ++++++++++++++++++
- .../tests/test-cil-write-ast-blockinherit.h   |  10 ++
- 4 files changed, 176 insertions(+), 1 deletion(-)
- create mode 100644 libsepol/tests/test-cil-write-ast-blockinherit.c
- create mode 100644 libsepol/tests/test-cil-write-ast-blockinherit.h
+ .../tests/test-cil-write-ast-defaultrange.c   | 122 ++++++++++++++++++
+ .../tests/test-cil-write-ast-defaultrange.h   |  10 ++
+ 4 files changed, 136 insertions(+)
+ create mode 100644 libsepol/tests/test-cil-write-ast-defaultrange.c
+ create mode 100644 libsepol/tests/test-cil-write-ast-defaultrange.h
 
 diff --git a/libsepol/cil/src/cil_write_ast.c b/libsepol/cil/src/cil_write_ast.c
-index fba9dec03085..f7afe0f511bf 100644
+index f7afe0f511bf..7496bdf3560f 100644
 --- a/libsepol/cil/src/cil_write_ast.c
 +++ b/libsepol/cil/src/cil_write_ast.c
-@@ -609,9 +609,12 @@ void cil_write_ast_node(FILE *out, struct cil_tree_node *node)
- 	}
- 	case CIL_BLOCKINHERIT: {
- 		struct cil_blockinherit *inherit = node->data;
--		fprintf(out, "(blockinherit %s)\n",
-+		fprintf(out, "(blockinherit %s",
- 			datum_or_str(DATUM(inherit->block),
- 				     inherit->block_str));
-+		if (!node->cl_head)
-+			fprintf(out, ")");
-+		fprintf(out, "\n");
- 		break;
- 	}
- 	case CIL_IN: {
+@@ -796,6 +796,8 @@ void cil_write_ast_node(FILE *out, struct cil_tree_node *node)
+ 			fprintf(out, " target high");
+ 		else if (def->object_range == CIL_DEFAULT_TARGET_LOW_HIGH)
+ 			fprintf(out, " target low-high");
++		else if (def->object_range == CIL_DEFAULT_GLBLUB)
++			fprintf(out, " glblub");
+ 		else
+ 			fprintf(out, " <?DEFAULT>");
+ 		fprintf(out, ")\n");
 diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
-index f9c361321ba3..e2c474cebcf8 100644
+index e2c474cebcf8..8f5b42cfa14b 100644
 --- a/libsepol/tests/libsepol-tests.c
 +++ b/libsepol/tests/libsepol-tests.c
-@@ -54,6 +54,7 @@
- #include "test-cil-write-ast-emptied.h"
+@@ -55,6 +55,7 @@
  #include "test-cil-in-macro.h"
  #include "test-cil-write-ast-classorder.h"
-+#include "test-cil-write-ast-blockinherit.h"
+ #include "test-cil-write-ast-blockinherit.h"
++#include "test-cil-write-ast-defaultrange.h"
  
  #include <CUnit/Basic.h>
  #include <CUnit/Console.h>
-@@ -132,6 +133,7 @@ static bool do_tests(int interactive, int verbose)
- 	DECLARE_SUITE(cil_write_ast_emptied);
+@@ -134,6 +135,7 @@ static bool do_tests(int interactive, int verbose)
  	DECLARE_SUITE(cil_in_macro);
  	DECLARE_SUITE(cil_write_ast_classorder);
-+	DECLARE_SUITE(cil_write_ast_blockinherit);
+ 	DECLARE_SUITE(cil_write_ast_blockinherit);
++	DECLARE_SUITE(cil_write_ast_defaultrange);
  
  	if (verbose)
  		CU_basic_set_mode(CU_BRM_VERBOSE);
-diff --git a/libsepol/tests/test-cil-write-ast-blockinherit.c b/libsepol/tests/test-cil-write-ast-blockinherit.c
+diff --git a/libsepol/tests/test-cil-write-ast-defaultrange.c b/libsepol/tests/test-cil-write-ast-defaultrange.c
 new file mode 100644
-index 000000000000..ad080a8539fa
+index 000000000000..18b173b888fe
 --- /dev/null
-+++ b/libsepol/tests/test-cil-write-ast-blockinherit.c
-@@ -0,0 +1,160 @@
-+#include "test-cil-write-ast-blockinherit.h"
++++ b/libsepol/tests/test-cil-write-ast-defaultrange.c
+@@ -0,0 +1,122 @@
++#include "test-cil-write-ast-defaultrange.h"
++
++#include "helpers.h"
 +
 +#include <sepol/cil/cil.h>
 +#include <sepol/errcodes.h>
@@ -185,171 +179,131 @@ index 000000000000..ad080a8539fa
 +#include <stdlib.h>
 +#include <string.h>
 +
-+#define POLICY_NAME "blockinherit.cil"
-+
-+static const char policy[] =
-+	"(class CLASS (PERM))\n"
-+	"(classorder (CLASS))\n"
-+	"(sid SID)\n"
-+	"(sidorder (SID))\n"
-+	"(user USER)\n"
-+	"(role ROLE)\n"
-+	"(type TYPE)\n"
-+	"(category CAT)\n"
-+	"(categoryorder (CAT))\n"
-+	"(sensitivity SENS)\n"
-+	"(sensitivityorder (SENS))\n"
-+	"(sensitivitycategory SENS (CAT))\n"
-+	"(allow TYPE self (CLASS (PERM)))\n"
-+	"(roletype ROLE TYPE)\n"
-+	"(userrole USER ROLE)\n"
-+	"(userlevel USER (SENS))\n"
-+	"(userrange USER ((SENS)(SENS (CAT))))\n"
-+	"(sidcontext SID (USER ROLE TYPE ((SENS)(SENS))))\n"
-+	"(block template\n"
-+	"    (type data_t))\n"
-+	"(block empty)\n"
-+	"(block web\n"
-+	"    (blockinherit template))\n"
-+	"(block mail\n"
-+	"    (blockinherit empty))\n";
-+
-+int cil_write_ast_blockinherit_test_init(void)
++int cil_write_ast_defaultrange_test_init(void)
 +{
 +	return 0;
 +}
 +
-+int cil_write_ast_blockinherit_test_cleanup(void)
++int cil_write_ast_defaultrange_test_cleanup(void)
 +{
 +	return 0;
 +}
 +
-+static char *write_ast(int (*write_fn)(FILE *out, cil_db_t *db),
-+		       const char *name, const char *data, size_t size)
++/* A minimal MLS policy with one defaultrange statement per accepted value. */
++static const char defaultrange_policy[] =
++	"(class c1 (p))\n"
++	"(class c2 (p))\n"
++	"(class c3 (p))\n"
++	"(class c4 (p))\n"
++	"(class c5 (p))\n"
++	"(class c6 (p))\n"
++	"(class c7 (p))\n"
++	"(classorder (c1 c2 c3 c4 c5 c6 c7))\n"
++	"(sid kernel)\n"
++	"(sidorder (kernel))\n"
++	"(user u)\n"
++	"(role r)\n"
++	"(type t)\n"
++	"(category c0)\n"
++	"(categoryorder (c0))\n"
++	"(sensitivity s0)\n"
++	"(sensitivityorder (s0))\n"
++	"(sensitivitycategory s0 (c0))\n"
++	"(mls true)\n"
++	"(allow t self (c1 (p)))\n"
++	"(roletype r t)\n"
++	"(userrole u r)\n"
++	"(userlevel u (s0))\n"
++	"(userrange u ((s0) (s0 (c0))))\n"
++	"(sidcontext kernel (u r t ((s0) (s0))))\n"
++	"(defaultrange c1 source low)\n"
++	"(defaultrange c2 source high)\n"
++	"(defaultrange c3 source low-high)\n"
++	"(defaultrange c4 target low)\n"
++	"(defaultrange c5 target high)\n"
++	"(defaultrange c6 target low-high)\n"
++	"(defaultrange c7 glblub)\n";
++
++static const char *const defaultrange_written[] = {
++	"(defaultrange (c1) source low)\n",
++	"(defaultrange (c2) source high)\n",
++	"(defaultrange (c3) source low-high)\n",
++	"(defaultrange (c4) target low)\n",
++	"(defaultrange (c5) target high)\n",
++	"(defaultrange (c6) target low-high)\n",
++	"(defaultrange (c7) glblub)\n",
++	NULL,
++};
++
++/*
++ * Every value cil_gen_defaultrange() accepts, including glblub, which has no
++ * low/high part, must be written back as valid CIL, so that the written AST
++ * can be compiled again.
++ */
++static void check_defaultrange(int (*write_ast)(FILE *out, cil_db_t *db))
 +{
 +	cil_db_t *db = NULL;
 +	char *buf = NULL;
 +	size_t len = 0;
++	size_t i;
 +	FILE *out;
++	int rc;
 +
 +	cil_db_init(&db);
-+	CU_ASSERT_FATAL(cil_add_file(db, name, data, size) == SEPOL_OK);
++	rc = cil_add_file(db, "policy.cil", defaultrange_policy,
++			  sizeof(defaultrange_policy) - 1);
++	CU_ASSERT_FATAL(rc == SEPOL_OK);
 +
 +	out = open_memstream(&buf, &len);
 +	CU_ASSERT_PTR_NOT_NULL_FATAL(out);
-+	CU_ASSERT(write_fn(out, db) == SEPOL_OK);
++	CU_ASSERT(write_ast(out, db) == SEPOL_OK);
 +	CU_ASSERT_FATAL(fclose(out) == 0);
 +	CU_ASSERT_PTR_NOT_NULL_FATAL(buf);
-+
 +	cil_db_destroy(&db);
 +
-+	return buf;
++	CU_ASSERT_PTR_NULL(strstr(buf, "<?DEFAULT>"));
++	for (i = 0; defaultrange_written[i]; i++)
++		CU_ASSERT_PTR_NOT_NULL(strstr(buf, defaultrange_written[i]));
++
++	cil_db_init(&db);
++	rc = cil_add_file(db, "written.cil", buf, len);
++	CU_ASSERT_FATAL(rc == SEPOL_OK);
++	CU_ASSERT(cil_compile(db) == SEPOL_OK);
++	cil_db_destroy(&db);
++
++	free(buf);
 +}
 +
-+static int paren_depth(const char *str)
++static void test_cil_write_ast_defaultrange(void)
 +{
-+	int depth = 0;
-+
-+	for (; *str; str++) {
-+		if (*str == '(') {
-+			depth++;
-+		} else if (*str == ')') {
-+			if (depth == 0)
-+				return -1;
-+			depth--;
-+		}
-+	}
-+
-+	return depth;
++	check_defaultrange(cil_write_build_ast);
++	check_defaultrange(cil_write_resolve_ast);
++	check_defaultrange(cil_write_post_ast);
 +}
 +
-+/*
-+ * The statements of an inherited block are copied below the blockinherit
-+ * node when it is resolved, so the writer must keep the blockinherit open
-+ * until they have been written, as it does for a call.
-+ */
-+static void check_blockinherit(int (*write_fn)(FILE *out, cil_db_t *db))
++int cil_write_ast_defaultrange_add_tests(CU_pSuite suite)
 +{
-+	char *ast, *parse;
-+
-+	ast = write_ast(write_fn, POLICY_NAME, policy, strlen(policy));
-+
-+	CU_ASSERT(paren_depth(ast) == 0);
-+	CU_ASSERT_PTR_NOT_NULL(strstr(ast, "(block web\n"
-+					   "    (blockinherit template\n"
-+					   "        (type web.data_t)\n"
-+					   "    )\n"
-+					   ")\n"));
-+	CU_ASSERT_PTR_NOT_NULL(strstr(ast, "(block mail\n"
-+					   "    (blockinherit empty)\n"
-+					   ")\n"));
-+
-+	/* what has been written must be readable by the CIL parser */
-+	parse = write_ast(cil_write_parse_ast, POLICY_NAME, ast, strlen(ast));
-+	CU_ASSERT(paren_depth(parse) == 0);
-+
-+	free(parse);
-+	free(ast);
-+}
-+
-+static void test_cil_write_ast_blockinherit_build(void)
-+{
-+	char *ast;
-+
-+	ast = write_ast(cil_write_build_ast, POLICY_NAME, policy,
-+			strlen(policy));
-+
-+	CU_ASSERT(paren_depth(ast) == 0);
-+	CU_ASSERT_PTR_NOT_NULL(strstr(ast, "(block web\n"
-+					   "    (blockinherit template)\n"
-+					   ")\n"));
-+
-+	free(ast);
-+}
-+
-+static void test_cil_write_ast_blockinherit_resolve(void)
-+{
-+	check_blockinherit(cil_write_resolve_ast);
-+}
-+
-+static void test_cil_write_ast_blockinherit_post(void)
-+{
-+	check_blockinherit(cil_write_post_ast);
-+}
-+
-+int cil_write_ast_blockinherit_add_tests(CU_pSuite suite)
-+{
-+	if (NULL == CU_add_test(suite, "cil_write_ast_blockinherit_build",
-+				test_cil_write_ast_blockinherit_build)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	if (NULL == CU_add_test(suite, "cil_write_ast_blockinherit_resolve",
-+				test_cil_write_ast_blockinherit_resolve)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	if (NULL == CU_add_test(suite, "cil_write_ast_blockinherit_post",
-+				test_cil_write_ast_blockinherit_post)) {
++	if (NULL == CU_add_test(suite, "cil_write_ast_defaultrange",
++				test_cil_write_ast_defaultrange)) {
 +		CU_cleanup_registry();
 +		return CU_get_error();
 +	}
 +	return 0;
 +}
-diff --git a/libsepol/tests/test-cil-write-ast-blockinherit.h b/libsepol/tests/test-cil-write-ast-blockinherit.h
+diff --git a/libsepol/tests/test-cil-write-ast-defaultrange.h b/libsepol/tests/test-cil-write-ast-defaultrange.h
 new file mode 100644
-index 000000000000..45f65fe6edaf
+index 000000000000..66d315ad74d1
 --- /dev/null
-+++ b/libsepol/tests/test-cil-write-ast-blockinherit.h
++++ b/libsepol/tests/test-cil-write-ast-defaultrange.h
 @@ -0,0 +1,10 @@
-+#ifndef TEST_CIL_WRITE_AST_BLOCKINHERIT_H__
-+#define TEST_CIL_WRITE_AST_BLOCKINHERIT_H__
++#ifndef TEST_CIL_WRITE_AST_DEFAULTRANGE_H__
++#define TEST_CIL_WRITE_AST_DEFAULTRANGE_H__
 +
 +#include <CUnit/Basic.h>
 +
-+int cil_write_ast_blockinherit_test_init(void);
-+int cil_write_ast_blockinherit_test_cleanup(void);
-+int cil_write_ast_blockinherit_add_tests(CU_pSuite suite);
++int cil_write_ast_defaultrange_test_init(void);
++int cil_write_ast_defaultrange_test_cleanup(void);
++int cil_write_ast_defaultrange_add_tests(CU_pSuite suite);
 +
 +#endif
 -- 
