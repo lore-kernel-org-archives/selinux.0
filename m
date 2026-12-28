@@ -1,84 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798492141;
-	b=FA2U9gAklQlx1tGz9QrCBIXfBVgLJSi0InrH7OXQUuK3XiwWat/BtUJsdVVAL7ujW7Ts
-	 R7zCHwFJk5wukwB4ezQzlcWSvPlAhhI4bvA23ttX2662es30Knf5h7UFT7Hqohkm9WNHs
-	 hxZz8UBVMGgLLMQ4UNZUBloLce3M/EU16azRfMh4t+cz1cnpclrbXvCqvExhGsYP6E8CJ
-	 8gw2YBc4Dpj/TOh54gKFeiDVEfKJQsw7YZsXZNB/+gC7k9QYnCeIGx2pANaQ3NqkAYtAi
-	 tAU/tfua2pUrb6fk8EhPGi9c58J6u8nSDOffIIND6pTDZ6OkAJ06PpDG1hjqHSoiNBg==
+	b=B3NI3raB7jw9rcettOq6Sdo12fjREQLo2ZYLB9kqgALT/lIG0jbJDZ2A5iHev/MZ4Bzc
+	 lXcryJV1ItIco0DXsAP/XGXmxqleYhUicTlpeWrCi2Ei2HnSTIBoyHBvfAPUzEzPQ0P4Y
+	 UiwwtwDMjRdclHM37kzxKqUi7YxQiMSMVcvQknJc41MQ+Ecseg+BcoRKi4tOnTm5p97yP
+	 pXFKFGH0agV6FEg+GGT0c2P/bfS+vMu4W8YW8LSP5EqTSanWpxUiuB4z16e3ZEa8KB69N
+	 7L42Fo1152+A/+kbYdIlrHqfVm9Cy0S8iU6vnl9ojwvKVxvZY/WMmZVThIqmYtzg4/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798492141;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=AQdtSIUq1P8PBvfi9W+/pkFOUb/tau1RDQca4VpkDes=;
-	b=Oniylvus3mdX30L5Ea/MCExUZ7lqeJYPL6PtVwB6gy6K1n+7xeaZjHju9lXwt7UmHuZ/
-	 vGvuyj4swpAKFSatKigpH9umzN9gt75X2eHDODLRWlU99KCWuVf+DudTxocd3Rodey+ne
-	 fIgva+Pv3Tjr0lm1weYC6EB8r8ClUgL3i7GHsynKHAtbKhePQd5FZ156/44f4NWn868Ih
-	 EUAkFpHjjWzTPE+Djx6sYhcIQ74zITEexviNMilIL9Aair8bLgt2jKuz+O1Rbbrerk4rc
-	 dKx5wdkltDiDaeRbphvPKiEmhFVbmYV9WR9hDz1VGNuPy445DuJAv+d267+OExmto9w==
+	bh=Xc951M+AYzCX12tCTtEPnJElokNW/9JKNQStawlB/TU=;
+	b=y8J50LRBvxMzHol2M4olLzabyTc7C+ksdvR0zFwRi6VzCFiNUPkBwAeBzKagVj4wybyg
+	 +YYq7csB69Giauwb66wx2tzZBTPSgKG7/n5nztSqfyWm6g3zzl1cesprAZaHZFlt3C4q8
+	 sO08rpy4ieudryvFgiANzPYkZkYCQXBG6yMBg0scPRqe5VoAO288hxoqG3f3vnuLvEZR/
+	 v4r2Ey/491SvvdR/FLokF8lMDZsjyy9NpmCXFPqSxSuot1bkjKGnroLV54rXUFS5q5ZAY
+	 xHeAtioGXqJWbdubnJ45rnwcqYktb5L6POiYAdEkBVc7RCFZk60rSSkKBm1ZjfAraxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WK5f0hrH;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PbN8sxEp;
 	arc=none smtp.remote-ip=209.85.222.169
 Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D650E606A68A
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D650E606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 615DF606A68C
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 615DF606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WK5f0hrH
-Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-95460a4e78cso689589385a.0
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PbN8sxEp
+Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-94c9138f7edso725190585a.1
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798492140; x=1799096940; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=AQdtSIUq1P8PBvfi9W+/pkFOUb/tau1RDQca4VpkDes=;
-        b=WK5f0hrHI2ABK7mUGNjZwitUz/90GdRCdN69YcrON9cx8g6pTKe20fWvHa1kD6J5dN
-         yRULx93LXvCjZyFZoUeGu/HPB2VUHwMoEI3yTXs+imfc6MNRKmnbTe+W8tboKWOshNeQ
-         RYHH+HnN0ftmFPrpKY0YXgHTiAJPTO0maSCw3rZUVGYbUz26HT1apZMc1SNpj942tZWM
-         crQKWIMhqbFac0bUHJRUSs9Ky006CR02qU9HxwkHravxyelwMsMlOUmKtqeow2qmdC5r
-         kUKVyQEaEHihNF/tNkJLPXViEk5E+XFOmObn0NNjIcAatacprS0GLppNkZiF8lZ3FtHI
-         Zy7A==
+        bh=Xc951M+AYzCX12tCTtEPnJElokNW/9JKNQStawlB/TU=;
+        b=PbN8sxEpR5GrxrxTYJrOjnsZt7Rtr/4fVY/NCIPL39AqQgkYUwUqwECp0zWS07wBq/
+         hzdNb2pK6sa+LLTvpJtm8VGHhkQwXFQLvYtLAfdy2CWbjsLbN3LjSVyv935gHiIGd7/9
+         5TeRwlgV/OtCleSm04BLbp9yaDP0e6t5Uu5USKrUWAGJnRSDevjiGFTBvQkD+u7yCPaD
+         o6k79ySv1DGOft4gbJD7FnsduXx7tNQsQFb0TIyL5KbLTNaHW8/IzVmLoY6TpZxj/h2b
+         eNPiolmiky4eHvBGbMvqX2oj/kNYE5I1e1ejWFGaC8SaiCufyh9K8TyD9MwTUrNy+SnY
+         0d3w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798492140; x=1799096940;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AQdtSIUq1P8PBvfi9W+/pkFOUb/tau1RDQca4VpkDes=;
-        b=Fxf/GR4hgMdB9pwL/LVEcztOX7kppTDbwJ0E1E4wmYwmG2rKUIgPIJ2jG8v+nGgGDA
-         IX3i/N4I2T2ZrHX0dBc71Va6m6FmQVa0Q6b9JqvLhp5GAzpUUYYe4btXnrKam5C1hvZE
-         s5Jv8ZzfIdmBbkagGELUFb7cjV+rwOpNH3xNHpG6+Uquc4ZjwnVCulX032CKXUouEZa5
-         LgmEWrYABL8nCYFOG6buVQbr3JYXOsCTRCvMmKMXnsBs7fm4uGQHRD5MLKb4X+SunBNr
-         WhjJDxN5F3fnlEKGIv+9x8qKpAs6LUca9KzdI0CuRHnV7Jnp6EqgT5DcH1/1xzQpFNXO
-         4PQw==
-X-Gm-Message-State: AB4q+uHU5+fArCQDu0+nwu81fwACHw4qddMe0gOg+msWBFK4WlW/6BcD
-	DkNI1DPUrdMJhU3sAgKh0xBfGrcZiZq4WkmhNwL15AVRUD3+VEoC3LiAhOouoLBO
-X-Gm-Gg: AZFdTZdyWJkHQrdYhPM5jc4ytmnjE/6JWZbF8wZrUuk4RlFGfTpX1Kq3kZZHUf/GT+/
-	O2J91LI2QIWPTw+lNhfs4eGLZGZzSVVO26DkaW4vkizYF6IUIqQhe29XHK+jnq4r4PtaC4Y2xN4
-	Kz02OJ7vQRu5FPzYaykaNZelGwFqrGsjHL6SDGvFvIyqO48LoWbJAOzndYikOG+0SxbtfWSLNd/
-	nUa/6XOX+UuR/elwuPFsovIQY2gHYJSbk3MdaRjeig9lP75usw7a78cJyKbKiHP0bsSXCEqm8iW
-	uqYthjUAaPrHFjpO/GfKexPgNp500/BawYiPRONEIgTjZl3TjlU+D/AWu7ui9UM3D7Jr8Hz12l8
-	XEEra9IBNYEdxiij3Y5puN4AUztOV0FxCXTQbKpTiDpuQ+f5dJxLTqKKBshiTArrj9BwKUw6Rwk
-	+Xdo2L88hYmH8Kj5/Ah1vx65/AAK/0gncyL+i2r40HlQQYmyAYWPnjPgki1tyIHaq3D8HFjIVl/
-	M3EYT3hX/We/KhN1DOw2hIibED92F4Dm4P+z+Do0W+gCPLGJ7zAuNXFI2IeiImyRXfP6/YY0RDj
-	cC13+B6o+x4wMMLvkmzqLuCbtEHbeGgYh6r8i1kDvr4gBascpVvvQjgt0rLt4slXtX7oVDPjuwI
-	FvkLUiy/NN3stxAxa1SySJC+3styd5Osy+Qy8xw37k5puA56VjSVd+UVQTbR4aSJtZr3Skh8yCM
-	Uvi4ByTES9IH4ZJ9JJqHS2UtNXGz0hBppY9fvmjLw1omu1S6otC9UJmmP6OFumzaKNsT6N
-X-Received: by 2002:a05:620a:630c:20b0:953:b1d3:8097 with SMTP id af79cd13be357-9562b2686f2mr2581238485a.25.1798492139856;
-        Mon, 28 Dec 2026 13:08:59 -0800 (PST)
+        bh=Xc951M+AYzCX12tCTtEPnJElokNW/9JKNQStawlB/TU=;
+        b=rP0tW/pnKfJBV56FHJgh2uFKCT8ByP7WGRcRpzMC+6w0JXFHrzlP2uaV9WXVBcdZIT
+         LhF2KO0UzlBC/+Gzj/NgEMIEVaGNrBOVKHMUuK+jY0S8Phtuk8FIRKQ5+vKt3ra95rv9
+         s/pWEmf9bpa/dN3k1zHlldP9E8B5VqfgzMtxXYq42iQwNurCed2Nj03FRoQGMxogQKk4
+         sra+So+91G9ZwzeJ71PU8SWKDvN7EEnlGbuRjRcAe4SVVKd8MN3fizPNqcixN4I04gHV
+         kgRQmoL/2lPwY2EnGuFslHCVZ0+Hs9CkJTiFyB/thpDkZWL3mYbG1LNtAYWovo+VKGcu
+         AgQw==
+X-Gm-Message-State: AB4q+uG6B+PpQBUmcv0Aohh5v6EWxiVPdaDUbIK+HyNUxZFRgp55B1lA
+	a0H5BXB6nKboxnGVKTWgizj8v9CB4iJ2BKzHlDXteYgUUCAymUJqHydzhWqbqZpC
+X-Gm-Gg: AZFdTZdjmOe0H/hU3pj8rpZGGS/MQrEUgx9oLpojSjVEShiFFIZ9GXfUF119K2F/e8c
+	2+wtTn9QUZZglGsNB7efI2SUvFGKFt2REkClpav80DwSSbaY5aC5HWqfB0X1/W7Gc3VkPR5QiX0
+	BUYHiAO32rw/BVC9xkRST3f4urEgQmr1yGKOJCyVN8NnQzRyDSlfNxwXnA9JZ3PgDkkmMXdNKQx
+	vvMZIjviMU3r9QKuEi5+Ew+aUEbZZAsBweuWDq4VY3F+o6VdJLDcrDFbRbNossEPV+f6P0d6we5
+	6URC0nKpzU5U8O+gzd9HAoe1Sy5JqV1kUw7MN41lKjDQwFsd5dGU90UrGQTWglDLsX/nqNWrbEu
+	ZErIR69qiA8KlCkQjj9YlN9bN5RiPCoUH11gQrcOJKrpBu/gKEK27hIZsqbDMIvDkoaEM9Hhwc3
+	WAohx6b+mrNX9E4G5Q+cPhPgPq8tBW42SBtf1VjxP84vCzlprkkVs9DMs1DV+DAnMptzCVu/e8Q
+	80i9BhzntOWBWl+8MIwQUkCfc2rw5dl1xg8ig9ZhOTRvpY4HNGn5nZf74VmO70hHJGw/hYjYl98
+	0gUoGpE4ytLsu0CVrEzGFk1Yi7RJDtmcFBXxTtF4kiouIVjg8auAHCGFoLHbgFDPwRsf0fvNtgh
+	R2WiTikJXUKNoinChWvyHqEm+o0o0EgTCAg8nQ2kVwO4iKbXbty5yMmqYRzYv+nLSgjRupKDtGB
+	cKlbRhCaDD0W9m/rP152CgHTntP+d+mibiHpix4h7v51foJ8Z6/lybLaX6XAWCxzGtiRLC
+X-Received: by 2002:a05:620a:408b:b0:94c:e893:69e3 with SMTP id af79cd13be357-9562c4d974bmr3763168185a.66.1798492140502;
+        Mon, 28 Dec 2026 13:09:00 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.59
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:08:59 -0800 (PST)
+        Mon, 28 Dec 2026 13:09:00 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 184/423] libsemanage: genhomedircon: skip a group member that the policy labels
-Date: Mon, 28 Dec 2026 16:02:15 -0500
-Message-ID: <20261228210648.3758819-184-stephen.smalley.work@gmail.com>
+Subject: [PATCH 185/423] libsemanage: name a policy package after its header whatever the case of .pp
+Date: Mon, 28 Dec 2026 16:02:16 -0500
+Message-ID: <20261228210648.3758819-185-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,443 +104,253 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A login mapping for a group makes genhomedircon write home directory
-contexts for every account that the group lists or that has it as its
-primary group.  That includes the accounts of services:
+"semodule -i APP.PP" installs the policy package as a module named
+APP, the name of the file.  A module app that is already installed is
+not replaced: both are in the store, and nothing says so.
 
-    # semanage login -a -s user_u %www-data
+A package is named after the name in its header only when the
+extension of the file is "pp" in lower case, while the compiler for
+the file is looked up with the extension in lower case, so that the
+file is still compiled as a policy package.
 
-With www-data (uid 33, /usr/sbin/nologin, home /var/www) having that
-group as its primary group, file_contexts.homedirs gets the home
-directory contexts of user_u for /var/www, a directory that the policy
-has file contexts of its own for.  Nothing is said about it.
+Compare the extension without regard to case.
 
-The home roots already have a safeguard for this: a directory that a
-file context of the policy matches is not used as one, with a warning.
-Do the same for the members of a group.  A member whose home directory
-has a file context in the policy gets no home directory contexts, and
-a warning names the user, the directory and the group.  The other
-members get theirs as before, whatever their UID and shell, since the
-mapping is used for them when they log in.  A login mapping for the
-account itself is used as it is: that names the account.
-
-The check compiles the expressions of the policy for every member, so
-leave out the ones that cannot match because the directory does not
-start with what the expression starts with.  This finds the same file
-contexts as before, also for the home roots.
-
-Reference: ANT-2026-Z2G48KMQ
-Fixes: 67b328a91c6f ("genhomedircon: add support for %group syntax")
+Reference: ANT-2026-ZTQ95T7X
+Fixes: 7a728e46a500 ("libsemanage: Use pp module name instead of filename")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsemanage/src/genhomedircon.c               |  47 +++++
- libsemanage/tests/Makefile                    |   4 +-
- .../regression/test_genhomedircon_group.c     | 198 +++++++++++++++++-
- .../regression/test_genhomedircon_user_home.c |  16 ++
- policycoreutils/semodule/genhomedircon.8      |   8 +
- 5 files changed, 266 insertions(+), 7 deletions(-)
+ libsemanage/src/direct_api.c                  |   2 +-
+ libsemanage/tests/.gitignore                  |   1 +
+ libsemanage/tests/Makefile                    |   6 +
+ .../tests/regression/test_install_file_ext.c  | 164 ++++++++++++++++++
+ 4 files changed, 172 insertions(+), 1 deletion(-)
+ create mode 100644 libsemanage/tests/regression/test_install_file_ext.c
 
-diff --git a/libsemanage/src/genhomedircon.c b/libsemanage/src/genhomedircon.c
-index f45b59c26b1c..bb315368d681 100644
---- a/libsemanage/src/genhomedircon.c
-+++ b/libsemanage/src/genhomedircon.c
-@@ -542,6 +542,24 @@ static int fcontext_matches(const semanage_fcontext_t *fcontext, void *varg)
- #undef rstrip_oexpr_len
- #undef rstrip_oexpr
- 
-+	/*
-+	 * The expression is matched from the start of dir, so what it has
-+	 * before its first special character has to be the start of dir,
-+	 * less a last character that is made optional.  Do not compile an
-+	 * expression that cannot match for that reason: this is done for
-+	 * every member of a group.  Alternatives have no common start.
-+	 */
-+	if (!memchr(oexpr, '|', len)) {
-+		size_t lit = strcspn(oexpr, ".[]()*+?{}|\\^$");
-+
-+		if (lit > len)
-+			lit = len;
-+		if (lit > 0 && lit < len && strchr("*?{", oexpr[lit]))
-+			lit--;
-+		if (strncmp(handp->dir, oexpr, lit) != 0)
-+			return 0;
-+	}
-+
- 	/* Anchor oexpr at the beginning and append pattern to eat up trailing slashes */
- 	if (asprintf(&expr, "^%.*s/*$", (int)len, oexpr) < 0)
- 		return -1;
-@@ -1707,6 +1725,35 @@ retry:
- 		}
+diff --git a/libsemanage/src/direct_api.c b/libsemanage/src/direct_api.c
+index 8c895bc86cc5..02954062bb25 100644
+--- a/libsemanage/src/direct_api.c
++++ b/libsemanage/src/direct_api.c
+@@ -2092,7 +2092,7 @@ static int semanage_direct_install_file(semanage_handle_t *sh,
+ 		lang_ext = separator + 1;
  	}
  
-+	if (selogin[0] == '%') {
-+		/*
-+		 * A group can hold accounts that are no users, such as the
-+		 * one of a service that has the group as its primary group.
-+		 * A directory that the policy labels does not become the
-+		 * home directory of a user on account of a group.
-+		 */
-+		fc_match_handle_t hand = { .dir = home, .matched = 0 };
-+
-+		if (semanage_fcontext_iterate(s->h_semanage, fcontext_matches,
-+					      &hand) == STATUS_ERR) {
-+			free(canonical_home);
-+			retval = STATUS_ERR;
-+			goto cleanup;
-+		}
-+		if (hand.matched) {
-+			WARN(s->h_semanage,
-+			     "The home directory %s of user %s, a member of"
-+			     " group %s, has a file context in the policy:"
-+			     " it is not labeled as a home directory."
-+			     " Add an explicit mapping for this user to"
-+			     " label it as one.",
-+			     hand.dir, name, selogin + 1);
-+			free(canonical_home);
-+			retval = STATUS_SUCCESS;
-+			goto cleanup;
-+		}
-+	}
-+
- 	retval = push_user_entry(head, true, name, uid, gid, sename, prefix,
- 				 home, level, selogin, homedir_role);
- 	free(canonical_home);
+-	if (strcmp(lang_ext, "pp") == 0) {
++	if (strcasecmp(lang_ext, "pp") == 0) {
+ 		retval = parse_module_headers(sh, contents.data, contents.len,
+ 					      &module_name, &version);
+ 		free(version);
+diff --git a/libsemanage/tests/.gitignore b/libsemanage/tests/.gitignore
+index 66e2fffd9f0e..c36dd14b9e3d 100644
+--- a/libsemanage/tests/.gitignore
++++ b/libsemanage/tests/.gitignore
+@@ -21,5 +21,6 @@ test-genhomedircon-default-root
+ /test-setfiles-link
+ /test-refresh-cil-checksum
+ /test-genhomedircon-group
++/test-install-file-ext
+ /test-hll-filter
+ test-genhomedircon-conflict
 diff --git a/libsemanage/tests/Makefile b/libsemanage/tests/Makefile
-index 80974c456526..73159076b735 100644
+index 73159076b735..357a87ec2669 100644
 --- a/libsemanage/tests/Makefile
 +++ b/libsemanage/tests/Makefile
-@@ -121,7 +121,7 @@ test-stale-linked: regression/test_stale_linked.c ../src/libsemanage.a
- 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+@@ -42,6 +42,7 @@ clean distclean:
+ 	rm -f test-setfiles-link
+ 	rm -f test-refresh-cil-checksum
+ 	rm -f test-genhomedircon-group
++	rm -f test-install-file-ext
+ 	rm -f test-pending-user
  
- test-genhomedircon-user-home: regression/test_genhomedircon_user_home.c ../src/genhomedircon.c ../src/libsemanage.a
--	$(CC) $(CPPFLAGS) $(CFLAGS) -D_GNU_SOURCE -ffunction-sections -fdata-sections $(LDFLAGS) -Wl,--gc-sections -o $@ $< ../src/libsemanage.a -Wl,--wrap=getpwnam_r $(LDLIBS)
-+	$(CC) $(CPPFLAGS) $(CFLAGS) -D_GNU_SOURCE -ffunction-sections -fdata-sections $(LDFLAGS) -Wl,--gc-sections -o $@ $< ../src/libsemanage.a -Wl,--wrap=getpwnam_r,--wrap=semanage_fcontext_iterate $(LDLIBS)
+ test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-release test-install-stale-disabled test-ro-store-clear test-genhomedircon-user-home test-genhomedircon-default-root test-pending-user test-genhomedircon-minuid test-genhomedircon-conflict
+@@ -68,6 +69,7 @@ test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-releas
+ 	./test-setfiles-link
+ 	./test-refresh-cil-checksum
+ 	./test-genhomedircon-group
++	./test-install-file-ext
+ 	./test-hll-filter
  
- test-genhomedircon-conflict: regression/test_genhomedircon_conflict.c ../src/genhomedircon.c ../src/libsemanage.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) -D_GNU_SOURCE -ffunction-sections -fdata-sections $(LDFLAGS) -Wl,--gc-sections -o $@ $< ../src/libsemanage.a $(LDLIBS)
-@@ -149,7 +149,7 @@ test-setfiles-link: regression/test_setfiles_link.c ../src/libsemanage.a
+ test-config-empty: regression/test_config_empty.c ../src/libsemanage.a
+@@ -148,6 +150,10 @@ test: test-setfiles-link
+ test-setfiles-link: regression/test_setfiles_link.c ../src/libsemanage.a
  	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
  
++test: test-install-file-ext
++test-install-file-ext: regression/test_install_file_ext.c ../src/libsemanage.a
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
++
  test: test-genhomedircon-group
--GROUP_WRAPS = getgrnam_r getpwnam_r getpwent setpwent endpwent semanage_path_subs_canonicalize
-+GROUP_WRAPS = getgrnam_r getpwnam_r getpwent setpwent endpwent semanage_path_subs_canonicalize semanage_fcontext_iterate
+ GROUP_WRAPS = getgrnam_r getpwnam_r getpwent setpwent endpwent semanage_path_subs_canonicalize semanage_fcontext_iterate
  test-genhomedircon-group: regression/test_genhomedircon_group.c ../src/genhomedircon.c ../src/libsemanage.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< ../src/libsemanage.a $(addprefix -Wl$(COMMA)--wrap=,$(GROUP_WRAPS)) $(LDLIBS)
- 
-diff --git a/libsemanage/tests/regression/test_genhomedircon_group.c b/libsemanage/tests/regression/test_genhomedircon_group.c
-index 8c2e145f28fe..79f5a7720456 100644
---- a/libsemanage/tests/regression/test_genhomedircon_group.c
-+++ b/libsemanage/tests/regression/test_genhomedircon_group.c
-@@ -4,6 +4,7 @@
- #endif
- #undef NDEBUG
- #include <assert.h>
-+#include <regex.h>
- #include <stdarg.h>
- #include "../../src/genhomedircon.c"
- 
-@@ -11,9 +12,11 @@
- 
- /* bob is a member of interns and of engineers; zed is a member of interns
-  * and has staff as its primary group; dave's primary group is contractors;
-- * doubles lists its member twice */
-+ * doubles lists its member twice; www is the account of a service, with
-+ * www-data as its primary group, listed in webteam, and with a home
-+ * directory that the policy labels */
- static char bob[] = "bob", carol[] = "carol", dave[] = "dave", zed[] = "zed";
--static char twice[] = "twice";
-+static char twice[] = "twice", www[] = "www", www_home[] = "/var/www";
- 
- static const struct passwd users[] = {
- 	{ .pw_name = bob, .pw_uid = 2001, .pw_gid = 2001 },
-@@ -21,6 +24,7 @@ static const struct passwd users[] = {
- 	{ .pw_name = dave, .pw_uid = 2003, .pw_gid = 2504 },
- 	{ .pw_name = zed, .pw_uid = 2004, .pw_gid = 2502 },
- 	{ .pw_name = twice, .pw_uid = 2005, .pw_gid = 2005 },
-+	{ .pw_name = www, .pw_uid = 33, .pw_gid = 33, .pw_dir = www_home },
- };
- 
- static struct {
-@@ -34,12 +38,29 @@ static struct {
- 	{ "admins", 2503, { carol, dave } },
- 	{ "contractors", 2504, { NULL } },
- 	{ "doubles", 2505, { twice, twice } },
-+	{ "www-data", 33, { NULL } },
-+	{ "webteam", 2506, { bob, www } },
-+};
+diff --git a/libsemanage/tests/regression/test_install_file_ext.c b/libsemanage/tests/regression/test_install_file_ext.c
+new file mode 100644
+index 000000000000..8f0454b293cf
+--- /dev/null
++++ b/libsemanage/tests/regression/test_install_file_ext.c
+@@ -0,0 +1,164 @@
++/* SPDX-License-Identifier: CC0-1.0 */
++#define _GNU_SOURCE
++#undef NDEBUG
++#include <assert.h>
++#include <endian.h>
++#include <ftw.h>
++#include <limits.h>
++#include <stdbool.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/stat.h>
++#include <unistd.h>
++#include <sepol/policydb/module.h>
++#include <sepol/policydb/policydb.h>
++#include <semanage/semanage.h>
 +
-+/* The file contexts of the policy */
-+static const struct {
-+	const char *expr;
-+	int type;
-+} contexts[] = {
-+	{ "/.*", SEMANAGE_FCONTEXT_ALL },
-+	{ "/home", SEMANAGE_FCONTEXT_DIR },
-+	{ "/home/lost\\+found(/.*)?", SEMANAGE_FCONTEXT_ALL },
-+	{ "/home/[^/]+", SEMANAGE_FCONTEXT_REG },
-+	{ "/var/www(/.*)?", SEMANAGE_FCONTEXT_ALL },
-+	{ "/var/www/cgi-bin(/.*)?", SEMANAGE_FCONTEXT_ALL },
-+	{ "/srv/([^/]*/)?www(/.*)?", SEMANAGE_FCONTEXT_ALL },
- };
- 
- static genhomedircon_settings_t s;
- static genhomedircon_user_entry_t *head;
- static semanage_user_t *user;
--static unsigned next_user, group_lookups, conflicts, missing_groups;
-+static unsigned next_user, group_lookups, conflicts, missing_groups, labeled;
-+static bool contexts_error;
- static int lookup_error;
- static const char *fail_user;
- 
-@@ -47,7 +68,9 @@ static void fill_passwd(struct passwd *pw, const struct passwd *entry,
- 			char *buf, size_t buflen)
- {
- 	static char shell[] = "/bin/bash";
--	int len = snprintf(buf, buflen, "/home/%s", entry->pw_name);
-+	int len = entry->pw_dir ?
-+			  snprintf(buf, buflen, "%s", entry->pw_dir) :
-+			  snprintf(buf, buflen, "/home/%s", entry->pw_name);
- 
- 	assert(len > 0 && (size_t)len < buflen);
- 	*pw = *entry;
-@@ -141,10 +164,145 @@ int __wrap_getgrnam_r(const char *name, struct group *gr, char *buf,
- 	return 0;
- }
- 
-+static semanage_fcontext_t *make_context(semanage_handle_t *sh,
-+					 const char *expr, int type)
++static char root[] = "/tmp/semanage-install-file-XXXXXX";
++static semanage_handle_t *sh;
++static unsigned cases;
++
++static void quiet(void *arg, semanage_handle_t *handle, const char *fmt, ...)
 +{
-+	semanage_fcontext_t *fcontext;
-+
-+	assert(semanage_fcontext_create(sh, &fcontext) == 0);
-+	assert(semanage_fcontext_set_expr(sh, fcontext, expr) == 0);
-+	semanage_fcontext_set_type(fcontext, type);
-+	return fcontext;
-+}
-+
-+int __wrap_semanage_fcontext_iterate(semanage_handle_t *sh,
-+				     int (*fn)(const semanage_fcontext_t *,
-+					       void *),
-+				     void *arg);
-+int __wrap_semanage_fcontext_iterate(semanage_handle_t *sh,
-+				     int (*fn)(const semanage_fcontext_t *,
-+					       void *),
-+				     void *arg)
-+{
-+	if (contexts_error)
-+		return STATUS_ERR;
-+	for (size_t i = 0; i < sizeof(contexts) / sizeof(contexts[0]); i++) {
-+		semanage_fcontext_t *fcontext =
-+			make_context(sh, contexts[i].expr, contexts[i].type);
-+		int rc = fn(fcontext, arg);
-+
-+		semanage_fcontext_free(fcontext);
-+		assert(rc == 0);
-+	}
-+	return STATUS_SUCCESS;
-+}
-+
-+/* What fcontext_matches() has to find: the expression, less what it may
-+ * end with, matches all of the directory.  An expression that ends in
-+ * "(/.*)?" keeps that, and so matches what is below its directory, too. */
-+static bool expected_match(const char *expr, const char *dir)
-+{
-+	static const char *const tails[] = { ".+", ".*", "/" };
-+	size_t len = strlen(expr);
-+	char pattern[128];
-+	regex_t re;
-+	bool matched;
-+
-+	for (size_t i = 0; i < sizeof(tails) / sizeof(tails[0]); i++) {
-+		size_t tlen = strlen(tails[i]);
-+
-+		if (len >= tlen && !strncmp(expr + len - tlen, tails[i], tlen))
-+			len -= tlen;
-+	}
-+	snprintf(pattern, sizeof(pattern), "^%.*s/*$", (int)len, expr);
-+	if (regcomp(&re, pattern, REG_EXTENDED) != 0)
-+		return false;
-+	matched = regexec(&re, dir, 0, NULL, 0) == 0;
-+	regfree(&re);
-+	return matched;
-+}
-+
-+/* The check for a file context of a directory finds the same ones with
-+ * and without looking at the start of the expression first. */
-+static void test_fcontext_matches(semanage_handle_t *sh)
-+{
-+	static const char *const exprs[] = {
-+		"/var/www(/.*)?",
-+		"/var/www/cgi-bin(/.*)?",
-+		"/var/www",
-+		"/var/www/",
-+		"/var/wwwx?",
-+		"/var/wwwx*",
-+		"/var/wwwx{0,1}",
-+		"/var/ww+",
-+		"/var/www+",
-+		"/var/wwww+",
-+		"/var/w.w",
-+		"/var/[a-z]+",
-+		"/var/(www|ftp)",
-+		"/srv/web|/var/www",
-+		"/var/www|/srv/web",
-+		"/srv/([^/]*/)?www(/.*)?",
-+		"/home/lost\\+found(/.*)?",
-+		"/var/lib\\.d/.*",
-+		"/.*",
-+		"/",
-+		"/var/.+",
-+		"/var/www.*",
-+		"(/var)?/www",
-+		"x?/var/www",
-+		"/v?ar/www",
-+		"",
-+	};
-+	static const char *const dirs[] = {
-+		"/var/www",
-+		"/var/www/",
-+		"/var/wwww",
-+		"/var/ww",
-+		"/var/wwwx",
-+		"/var/ftp",
-+		"/srv/web",
-+		"/srv/www",
-+		"/srv/a/www",
-+		"/home/bob",
-+		"/var",
-+		"/www",
-+		"/ar/www",
-+		"/var/lib.d",
-+		"/var/libxd",
-+		"/home/lost+found",
-+		"/var/www/cgi-bin",
-+	};
-+	unsigned matches = 0;
-+
-+	for (size_t i = 0; i < sizeof(exprs) / sizeof(exprs[0]); i++) {
-+		for (size_t j = 0; j < sizeof(dirs) / sizeof(dirs[0]); j++) {
-+			fc_match_handle_t hand = { .dir = dirs[j] };
-+			semanage_fcontext_t *fcontext = make_context(
-+				sh, exprs[i], SEMANAGE_FCONTEXT_ALL);
-+			bool expected = expected_match(exprs[i], dirs[j]);
-+
-+			assert(fcontext_matches(fcontext, &hand) == 0);
-+			if (!!hand.matched != expected) {
-+				fprintf(stderr, "%s on %s: %d, expected %d\n",
-+					exprs[i], dirs[j], hand.matched,
-+					expected);
-+				assert(0);
-+			}
-+			matches += expected;
-+			semanage_fcontext_free(fcontext);
-+		}
-+	}
-+	/* the table has both kinds */
-+	assert(matches > 20 && matches < 200);
-+}
-+
- static void count_msg(void *arg, semanage_handle_t *sh, const char *fmt, ...)
- {
- 	(void)arg;
- 	(void)sh;
-+	if (strstr(fmt, "has a file context in the policy"))
-+		labeled++;
- 	if (strstr(fmt, "is already mapped to"))
- 		conflicts++;
- 	if (strstr(fmt, "Can't find group named"))
-@@ -177,7 +335,7 @@ static void reset(void)
- {
- 	while (head)
- 		pop_user_entry(&head);
--	conflicts = missing_groups = group_lookups = 0;
-+	conflicts = missing_groups = group_lookups = labeled = 0;
- 	lookup_error = 0;
- }
- 
-@@ -277,6 +435,36 @@ int main(void)
- 	assert(!strcmp(login_of("dave"), "%admins"));
- 	reset();
- 
-+	/*
-+	 * A directory that the policy labels is not made a home directory
-+	 * through a group, whether its account has the group as its
-+	 * primary group or is listed in it: a message says so, and the
-+	 * other members get their entries.
-+	 */
-+	assert(map_group("user_u", "%www-data") == STATUS_SUCCESS);
-+	assert(labeled == 1 && count_users() == 0);
-+	assert(map_group("user_u", "%webteam") == STATUS_SUCCESS);
-+	assert(labeled == 2 && count_users() == 1);
-+	assert(!strcmp(login_of("bob"), "%webteam"));
-+	reset();
-+
-+	/* a mapping for the account itself is used as it is */
-+	assert(add_user(&s, &head, user, "www", "user_u", "www") ==
-+	       STATUS_SUCCESS);
-+	assert(labeled == 0 && count_users() == 1);
-+	assert(!strcmp(find_user(head, "www")->home, "/var/www"));
-+	assert(map_group("user_u", "%www-data") == STATUS_SUCCESS);
-+	assert(labeled == 0 && count_users() == 1);
-+	reset();
-+
-+	/* file contexts that cannot be read are an error */
-+	contexts_error = true;
-+	assert(map_group("intern_u", "%interns") != STATUS_SUCCESS);
-+	contexts_error = false;
-+	reset();
-+
-+	test_fcontext_matches(&sh);
-+
- 	semanage_user_free(user);
- 	sepol_handle_destroy(sh.sepolh);
- 	printf("genhomedircon group members: all cases passed\n");
-diff --git a/libsemanage/tests/regression/test_genhomedircon_user_home.c b/libsemanage/tests/regression/test_genhomedircon_user_home.c
-index e0f1bcc777a9..9977da91ae55 100644
---- a/libsemanage/tests/regression/test_genhomedircon_user_home.c
-+++ b/libsemanage/tests/regression/test_genhomedircon_user_home.c
-@@ -32,6 +32,22 @@ int __wrap_getpwnam_r(const char *name, struct passwd *pwd, char *buf,
- 	return 0;
- }
- 
-+/* The policy has no file context for any of the homes. */
-+int __wrap_semanage_fcontext_iterate(semanage_handle_t *sh,
-+				     int (*fn)(const semanage_fcontext_t *,
-+					       void *),
-+				     void *arg);
-+int __wrap_semanage_fcontext_iterate(semanage_handle_t *sh,
-+				     int (*fn)(const semanage_fcontext_t *,
-+					       void *),
-+				     void *arg)
-+{
-+	(void)sh;
-+	(void)fn;
 +	(void)arg;
-+	return STATUS_SUCCESS;
++	(void)handle;
++	(void)fmt;
 +}
 +
- static void load(semanage_handle_t *sh, const char *text,
- 		 semanage_path_subs_t **rules)
- {
-diff --git a/policycoreutils/semodule/genhomedircon.8 b/policycoreutils/semodule/genhomedircon.8
-index 0d7cdfa1a55c..4025c2b6e93a 100644
---- a/policycoreutils/semodule/genhomedircon.8
-+++ b/policycoreutils/semodule/genhomedircon.8
-@@ -22,6 +22,14 @@ Directories can be excluded from the list of home directories by the setting "ig
- in
- .IR {/etc,/usr/lib}/selinux/semanage.conf .
- 
-+A login mapping for a group, see
-+.BR semanage\-login (8),
-+gives the home directory of every user that is listed in the group or has it as its primary group
-+the contexts of the SELinux user of the mapping.
-+A member whose home directory has a file context in the policy, such as the account of a service,
-+is left out with a warning.
-+A login mapping for that account itself is used as it is.
++static int remove_entry(const char *path, const struct stat *sb, int type,
++			struct FTW *ftw)
++{
++	(void)sb;
++	(void)type;
++	(void)ftw;
++	return remove(path);
++}
 +
- .SH AUTHOR
- This manual page was written by
- .I Dan Walsh <dwalsh@redhat.com>
++static void put32(FILE *fp, uint32_t value)
++{
++	value = htole32(value);
++	assert(fwrite(&value, sizeof(value), 1, fp) == 1);
++}
++
++static void put_string(FILE *fp, const char *s)
++{
++	put32(fp, strlen(s));
++	assert(fputs(s, fp) >= 0);
++}
++
++/* Only the headers of a policy package are read when it is installed. */
++static void write_package(const char *path)
++{
++	FILE *fp = fopen(path, "w");
++	assert(fp);
++	put32(fp, SEPOL_MODULE_PACKAGE_MAGIC);
++	put32(fp, 1); /* package version */
++	put32(fp, 1); /* number of sections */
++	put32(fp, 4 * sizeof(uint32_t)); /* offset of the module section */
++	put32(fp, POLICYDB_MOD_MAGIC);
++	put_string(fp, POLICYDB_MOD_STRING);
++	put32(fp, POLICY_MOD);
++	put32(fp, MOD_POLICYDB_VERSION_MAX);
++	put32(fp, 0); /* config */
++	put32(fp, 0); /* symbol tables */
++	put32(fp, 0); /* object contexts */
++	put_string(fp, "header");
++	put_string(fp, "1.0");
++	assert(fclose(fp) == 0);
++}
++
++static void write_cil(const char *path)
++{
++	FILE *fp = fopen(path, "w");
++	assert(fp);
++	assert(fputs("(type header_t)\n", fp) >= 0);
++	assert(fclose(fp) == 0);
++}
++
++static bool installed(const char *name, const char *lang_ext)
++{
++	semanage_module_key_t *key = NULL;
++	semanage_module_info_t *info = NULL;
++	const char *ext = NULL;
++	bool found;
++
++	assert(semanage_module_key_create(sh, &key) == 0);
++	assert(semanage_module_key_set_name(sh, key, name) == 0);
++	found = semanage_module_get_module_info(sh, key, &info) == 0;
++	if (found) {
++		assert(semanage_module_info_get_lang_ext(sh, info, &ext) == 0);
++		assert(strcmp(ext, lang_ext) == 0);
++		semanage_module_info_destroy(sh, info);
++		free(info);
++	}
++	semanage_module_key_destroy(sh, key);
++	free(key);
++	return found;
++}
++
++/*
++ * Install filename.@lang_ext and check that the store knows it as @expected
++ * and not as @unexpected.
++ */
++static void check(const char *lang_ext, void (*write_module)(const char *path),
++		  char *expected, const char *unexpected)
++{
++	char path[PATH_MAX];
++
++	snprintf(path, sizeof(path), "%s/filename.%s", root, lang_ext);
++	write_module(path);
++	assert(semanage_module_install_file(sh, path) == 0);
++	assert(installed(expected, lang_ext));
++	assert(!installed(unexpected, lang_ext));
++	assert(semanage_module_remove(sh, expected) == 0);
++	assert(!installed(expected, lang_ext));
++	cases++;
++}
++
++int main(void)
++{
++	char header[] = "header", filename[] = "filename";
++	char path[PATH_MAX];
++	FILE *fp;
++
++	assert(mkdtemp(root));
++	snprintf(path, sizeof(path), "%s/etc", root);
++	assert(mkdir(path, 0700) == 0);
++	snprintf(path, sizeof(path), "%s/etc/selinux", root);
++	assert(mkdir(path, 0700) == 0);
++	snprintf(path, sizeof(path), "%s/etc/selinux/semanage.conf", root);
++	fp = fopen(path, "w");
++	assert(fp);
++	assert(fclose(fp) == 0);
++
++	assert(semanage_set_root(root) == 0);
++	sh = semanage_handle_create();
++	assert(sh);
++	semanage_msg_set_callback(sh, quiet, NULL);
++	semanage_set_create_store(sh, 1);
++	semanage_set_reload(sh, 0);
++	semanage_set_store_root(sh, "");
++	semanage_select_store(sh, "store", SEMANAGE_CON_DIRECT);
++	assert(semanage_connect(sh) >= 0);
++	assert(semanage_begin_transaction(sh) >= 0);
++
++	/*
++	 * A policy package is known by the name in its header, whatever the
++	 * case of its extension: the compiler lookup ignores it as well.
++	 */
++	check("pp", write_package, header, "filename");
++	check("PP", write_package, header, "filename");
++	check("Pp", write_package, header, "filename");
++	check("pP", write_package, header, "filename");
++	/* Other languages have no header and are named after the file. */
++	check("cil", write_cil, filename, "header");
++	check("CIL", write_cil, filename, "header");
++
++	assert(semanage_disconnect(sh) >= 0);
++	semanage_handle_destroy(sh);
++	assert(nftw(root, remove_entry, 16, FTW_DEPTH | FTW_PHYS) == 0);
++	printf("Module names of installed files: %u cases passed.\n", cases);
++	return 0;
++}
 -- 
 2.56.1
 
