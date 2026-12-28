@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492120;
-	b=nkgTLZt/2U/j/gv+9m10qy5s6QbjodKY3njtIzLuF594Mu1gL0vDx+iYYTnS2bLkzG9E
-	 XFXqpRJj2y2RnvNXalsKxpM0h33EJ1Bdmzg7VKA/kTZCW+DPKnVQ20HlknN2YgwDSvsdD
-	 O00Acjxzc/A6GKq3+UVufBLsjIi/2s1q7gqPokSEbhLsiEM8erNMmm2s3gK4oQeW9eszl
-	 /h6al4sCp9PiYfXqYd0e9BKDChSudQNR1fPlVpg/zHiyLXF5/63G6sBGzl6AJhqmHaBmT
-	 3ZP28NGybznMy1ajhNtn0mje+iGkoqhyPf5/sKWmjavxhA3DWAtLzX++jSKQkKbgszQ==
+	t=1798492121;
+	b=xrx539NzfbBSYtBgjUtU6Y24rFK26hjcZjq2LzCejUzyQA4YiPwOUPPqa2ulVMG7xsS6
+	 rrFgypt0PFXyjKypoQD0WllLcxjuRZz3VmIPQz9HMSI7rbYgBraPhWiz9CMKVeQKKTuL1
+	 aRlqbrP1LH8vU59i3Z9eIfY93aQ2p3CIV04FnpS/UGoTyrWMibW8MUvh5V04JbrOkrmCv
+	 icgXuVkIJrXubVS8J+EHW3FL6s+xDQagmMj9K5plDXxUfMuk397I0kGxZlIWYagv8YUiZ
+	 MHYb+WHhj8ze27B6EtXmiED2+pSRiRSDioYWoaQ0F+mmKzrSor15LHZ5S3i2QWPtSbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492120;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492121;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=6UgLGCUsEFAbHOQgf52X5w3SsJg9ZVGT/DizH/hzK5k=;
-	b=gerbsu1iGQHGA6zMRb1BnFRUYDifDH3OQa7o7kHKqs9+bxEOIJzeao21RXc5WqpxAPQH
-	 GbAWObIfsj5yWZMeJvekyfni0mg8Uyjk58xjRDvbXdAbSOAVnr4VAnW+DB7NhTwAj+2rp
-	 I29KmgPgpXFhH0QNbSRR8zz+GQ+D30zQI2sX85uLs1Q6oJBIl3yDnhhbd/RyFiIXjvq2s
-	 aBYAUXQZa/MUGdd8YzwigBBJN0jRkvUhXjBivJ8P00HPi+ELge3x52YMB/UWFmovxflBn
-	 0h25GYTjXSw4Wz56HkFGJoB+olOKWZp0Vdgw7Az0n3Vcza7Xp+TUvrw2REjps4FwTJg==
+	bh=PTbP/Zquon/S9qA7oJL1Z9LuJGVESjFDBWumQJjtGtk=;
+	b=bLRjBBppl9KGl5W9dA8aCu1JqbeW5QVhyvP2Y7b+1a3FPMES2krCd7cDu+XnvubZIgOw
+	 RxaZmJmvl2uC3xLtqO9Jm7BD8DvlnbKQlJNoJZcVBIZTJu+9HiIv0G7XsAamGQ2sWwWgJ
+	 Pb12PzA74rt1h6PEWIvpFPAndFJsssL2lbiG8gRvj/uB59UTa7YTrhEQN0ExktKLTOMxl
+	 doM5U32rN1LGZxbys8wmY8cecZp3de4QJuN7jSvdeexzp2370/Iz2cBCKy9Qmp8UciB/E
+	 OsJAGyNyt3wfMgHYqvIxxxsrnao9acQCbRq+ZiinDMrYBf1IB0tAmgh1e+Pi2n5JV9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="e6O/Hhgu";
-	arc=none smtp.remote-ip=209.85.222.182
-Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=doNXmTkQ;
+	arc=none smtp.remote-ip=209.85.222.169
+Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CFB6606A68D
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CFB6606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2125A606A68A
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2125A606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e6O/Hhgu
-Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-9543c361cb3so691841185a.3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=doNXmTkQ
+Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-9545d18b1bdso622584585a.0
         for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492119; x=1799096919; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492120; x=1799096920; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6UgLGCUsEFAbHOQgf52X5w3SsJg9ZVGT/DizH/hzK5k=;
-        b=e6O/HhgujuFlQGhQ3zQ3q+2zR6YbxQL/x4dUSklzGrYIFGx1iLGtMhAiANqewP53bC
-         xcqRThrgnFF7X0Nf9VmAFkGsqv4eupoHZ5+rs7g+9+4+QUFNNx/xLgVao9XtTD8fav5K
-         l0QvXWp0ozvboJYgINkMg87ixIwcYI9r1tap2sOhf+5SIeOspAh87i4NtcDZscIJl/xm
-         fo5ziHyLuEmEdc0OEawtiO9xybEYnyOcmGLXpDrV76msPtLi33Ibk2/XMa44SglFQSym
-         oazKDXE6gaXtj8ygRJjNCFtR+LSR63z42qg0cVB9NS4BujQ07upPG73nHpDJBxSLHHYh
-         Ki7A==
+        bh=PTbP/Zquon/S9qA7oJL1Z9LuJGVESjFDBWumQJjtGtk=;
+        b=doNXmTkQ4f34/nhmJLnmSccClAS6pcvuFXXd2tp5hc3+uF7SsdN4ZdEp7EhGeTCzvl
+         0Je2xaynW6C4j0TbJgb1Rmt2T9JnX5ptdejnYultfRy3FZtRStb7LQZbQCFF05CVOuQB
+         E6buuXsKJWEQYVMSSzHwLwgR/wfn0QwUe62KXsbVAK8qEraDTwVAhipbtMk/tLFMr8fL
+         iwfCdYiym6OqFQcG4NXIWTbCcL73D3eSRmwRGE9XV6vdmo4JHg3yAg20ODqDv/tTv+C8
+         SBMvwk519AyzyBabJ7ef1Alrn4llW3VjPK3G2PR4McOd7PluH5XlKJySNzS1I7MBhIij
+         y6bA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492119; x=1799096919;
+        d=1e100.net; s=20260707; t=1798492120; x=1799096920;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6UgLGCUsEFAbHOQgf52X5w3SsJg9ZVGT/DizH/hzK5k=;
-        b=cffx3MdQ7PNi1UfqLs9KSoSi6AkkjFhcJnqN+JOGa6ENdgXFYeA1BYODANf3dnNKIs
-         UOLTf87RDH93QzZSw0GTWq9REyux+78ny1KjOLIh7kptOplBb+gFeJD1ZT7jm+KH/vMJ
-         MqU3LvOYZVMLSwfxHyIEuC2ZRipynCtQlmVjGa3M79YXi+crwnXDe54t3d4LwvL/McqH
-         SrUiM1XjUdmHb91DXYIif/z0Jgyk3HCZG5X6g918xSGlbDMnjZrpxKEB/jA8pOw+8HHX
-         dVPacHI80Uq/QSsu+NpDQATwlLSdldO8vY2z95Qm4JM3Gr5S6/Bc0rou3lGxNkm2y/Eq
-         0bhg==
-X-Gm-Message-State: AB4q+uE46wNEFUjmSzse4z3YPz5CdtHacdkPQeR1WBwpn6LyTFFzDI/X
-	tRpEw9a3A4WKB8cXS7W8eIUxRWKodi/kLiafEVhCiGVlP+PDiQFIrQFpDLujJgHI
-X-Gm-Gg: AZFdTZdq36SXAgP3/DWaeSSF0SuXVeExLA+rIfjGkxYHg1DrXojNjfqvc40cpBukmvm
-	PMzHIUaom8ngA5sKqYfFkYggOyrAogftpbQWsRgFY3Y8uW4ge7zd/q7dZVyIh2DEs2T3fQFIsUJ
-	KbuFPpo3VDCUX9JTWJMGs0/QALzSBxMrgCTICoX4o8XlZeaOxZiHEUe7urV3Ues4/1cCbHME8Qq
-	+y2Oa9KUUKHty9+uJsHCQfuyuj74IK82kp/eg8Jy/5Kvlhyyj4TpgqYIjgYaps9tVEU+pU0NkMK
-	Tn14pR1FKQIAG2YGCLsMkU/ELyGhOkFQaqZ+jj1TSNQqy0NC3hiLt69omgO1bsM1DJa4RpdbKSl
-	xOAAw8gh4RVSmnPj9v88A1PFzF3y+TeHBfcjXEnBxVjR12lFVXzllinT1IfVMyAZn15Oa5/YNsa
-	whYUNJHk93OddHXNfDovk40io1k3kvMQ5VE55SMpo9QRGZk3Bf4yZXMbEYtIp8PNbdDDy8dVIRO
-	MjrnmJL1mg2gqPW/gB0ABqOls4UAQTg6lgfvfhaiwduvVx03W7SDnjyNyoiH/cqFazb1kSpqeTe
-	5q15sTyETWy/p8+bBZmsM0/2gXESKN29a6JpZk5qtOvhHU7dM5LpBBEU6tZgCUAMIKuM59XOuzG
-	dfmI8inU693N9Mb9e98DOzj6X+UWH+9qV8L86/vs8Gfnq9DihbEBDQSRA//j7an7g7z0caHbE92
-	Etp2fHq52xkbVyWXShRUHUjdKVmdp5HK7H7Aw4JO07GSKkP4YgzRllwPi3onosQjwWWgWr
-X-Received: by 2002:a05:620a:258f:b0:94c:9f1b:829e with SMTP id af79cd13be357-9562983dfbemr3678574285a.4.1798492119384;
+        bh=PTbP/Zquon/S9qA7oJL1Z9LuJGVESjFDBWumQJjtGtk=;
+        b=nFz9IBR9r/qiUcfV9+RcfQCSXYbz+eU2rpTxJU9GaftuocA63g4+usD3ByIiRtKseh
+         n5l7ZDxaXJ0rq7CBpQVVRh1OFhUZcPTMnV8mBtUvRNB0bMkkZ521i+L8vranJf/fGQA9
+         C/x/Tmg680o8iRn8Fi1YYCo/qL6qXdU32PtAeu9VTGt6Sv5A63XTdF9PfCfxxHgnL1Ze
+         T9L52vgdhc5SXwUYhAMoCjQpju/zvks6YAOG7OTc9YraFXkEhXhK9t8cRL6MSV15Yonm
+         SgBAxFRbZn3HNlfKEZ8sNw8i4vDRfVNUq4tqCNWKml1MANwX7A7oD5PYHPliWCkxl9G2
+         +U1Q==
+X-Gm-Message-State: AB4q+uG2huIds3sHNwnH3yHtu/Gw69QxkfFaOV6zsv5BGuxpaZIYxljr
+	jz3Nwnfv8yaAy25DF2xE4m2gdplGka/YSH2ZA645dGya3ohLAoRhf7qo+pf75s2s
+X-Gm-Gg: AZFdTZefXY8xvKk4JtHN7eWIWNQDIkhNvBCU3mP8pNS9BllippHJBM3QlqYWowyILOL
+	0mcg5G/D9r8UEZ4QInAjcBE7PH6WrCMwKk73rIp+Xy++asrQ702h4zs85x8f+8bbOmtzbfPiaYv
+	vZmWgAC+7xDoDdpvoTld8vEZcI24JYs3qBjJq/GBufP8jVYVBDX+AWFtFa2eZpQTlQBDN/3G9sQ
+	Mb9piYAEB3L/NAehGCI5Ok6Micbua5Br9zcyy5PHMRmrTyxXJ/QJ1GiswY5LXqQVnkSWcM+uyLn
+	nSRMTO3eQ9XGkH+6SeoIx47lvy86YFEePuWmXjOrpj9klZV7T7OZGgdVGGE96gAMGMA/1QKXiyi
+	SiMG8EAojCJvpcErIEVLDzdd/qP09s13+AHr/T5XAw7D9iCXmATCJABqNaKeM7FciWKFkMLSKvu
+	PVIXld/+Js1SJ8OJSCmFWYxUmYyQGL3u4uy8WG3s6HUxM42kjYuwdZgDxkaSJf7XDkL+/NX3Vj8
+	I8emPqR4g6xYUvNt0bjQzHCsGIs2T3hf9P80f0hRvCnIYib55OjWkaCDudeQ6gwwMDKtSuZ/zV8
+	cpFigjBe6NY4OCg41HhNWkHiJFjoAauxK0x+6xz1z8opJpkwMFprScwpSyo3qgDB9MSdcivUMyI
+	QI6IdePcMJqR2Ah4/JDME/hLrX6nYjPS68zkMN4Qgm8+jIq1c9lZvghOTt3WjxT4s4Ell8c9+OC
+	IqFYc6fdgpZ0W4n14VTNrzT1i+GGOjxVKpdBcRChuhuIYheHajbaaoQ06wyKY3wiqRrfXj
+X-Received: by 2002:a05:620a:2848:b0:955:3565:6e7 with SMTP id af79cd13be357-9562ac99be5mr3827939685a.36.1798492119923;
         Mon, 28 Dec 2026 13:08:39 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.38
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Mon, 28 Dec 2026 13:08:39 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 149/423] sepolicy: gui: read the login and user records of a policy without MLS
-Date: Mon, 28 Dec 2026 16:01:40 -0500
-Message-ID: <20261228210648.3758819-149-stephen.smalley.work@gmail.com>
+Subject: [PATCH 150/423] sepolgen: write no dontaudit rule for ioctl beside a dontauditxperm rule
+Date: Mon, 28 Dec 2026 16:01:41 -0500
+Message-ID: <20261228210648.3758819-150-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,181 +104,311 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-sepolicy gui reads the local customizations in the format of semanage
-export, and takes the fields of a login and of a user record from
-fixed positions.  For a policy without MLS the records have no level
-and no range,
+For a denied ioctl command, "audit2allow -D -x" writes
 
-    login -a -s staff_u root
-    user -a -R 'staff_r' web_u
+    dontaudit app_t tty_device_t:chr_file ioctl;
+    dontauditxperm app_t tty_device_t:chr_file ioctl 0x540b;
 
-and the window does not come up when one of them exists:
+The first rule stops the audit of every ioctl command of app_t on the
+device, and the second one changes nothing beside it.  Who loads the
+module to hide the one command no longer sees a denial of any other.
 
-    IndexError: list index out of range
+An allowxperm rule needs its allow rule, a dontauditxperm rule does
+not.  With -D -x, leave ioctl out of the dontaudit rule and write the
+dontauditxperm rule alone; the other permissions that were denied stay
+in the dontaudit rule.  When ioctl was also denied in a message
+without a command, no other rule can hide that, and the dontaudit rule
+for ioctl is written as before.
 
-With MLS the fields of a user record are mixed up: the level is kept
-as the range and the range as the roles.  The range of a login keeps
-its quotes, and a login name with a blank is cut at the blank.
+Since Linux 5.11 (commit 44141f58e143, "selinux: allow dontauditx and
+auditallowx rules to take effect without allowx") a dontauditxperm
+rule has an effect by itself.  Before that it needs an allowxperm rule
+for the same source type, target type and class in the policy, without
+which the denial is still logged.  Say so in a comment at the rule
+and in the manual page.
 
-Split these two kinds of records into words as semanage import does,
-with quotes, and take each field from behind its option.  A record
-without a range or a level has none in the window either: the Delete
-windows, which are what shows them, already allow for that.
+A dontauditxperm rule can now be the only rule of the module for its
+types and class, so collect the requirements of the module from the
+extended permission rules as well.
 
-Reference: ANT-2026-S0HR4R8Z
-Fixes: 16e3953a7641 ("python/semanage: do not show "None" levels when using a non-MLS policy")
+Not changed: the rules that are written without -x, and the allow
+rules.
+
+Reference: ANT-2026-VWOCKW28
+Fixes: 42b4a44b748c ("python: add xperms support to audit2allow")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- python/sepolicy/Makefile                     |  1 +
- python/sepolicy/sepolicy/gui.py              | 17 +++-
- python/sepolicy/tests/test_gui_customized.py | 88 ++++++++++++++++++++
- 3 files changed, 104 insertions(+), 2 deletions(-)
- create mode 100644 python/sepolicy/tests/test_gui_customized.py
+ python/audit2allow/audit2allow.1           |   8 +-
+ python/sepolgen/src/sepolgen/access.py     |   4 +
+ python/sepolgen/src/sepolgen/audit.py      |   3 +
+ python/sepolgen/src/sepolgen/policygen.py  |  40 +++++++-
+ python/sepolgen/tests/test_audit_xperms.py | 103 +++++++++++++++++++++
+ 5 files changed, 153 insertions(+), 5 deletions(-)
 
-diff --git a/python/sepolicy/Makefile b/python/sepolicy/Makefile
-index 540085d2022e..270bead9bb20 100644
---- a/python/sepolicy/Makefile
-+++ b/python/sepolicy/Makefile
-@@ -26,6 +26,7 @@ test:
- 	@$(PYTHON) test_sepolicy.py -v
- 	@$(PYTHON) tests/test_generate_initscript.py -v
- 	@$(PYTHON) tests/test_generate_symbols.py -v
-+	@$(PYTHON) tests/test_gui_customized.py -v
- 	@$(PYTHON) tests/test_generate_spec.py -v
+diff --git a/python/audit2allow/audit2allow.1 b/python/audit2allow/audit2allow.1
+index 8cd937001d83..3256174fc9d6 100644
+--- a/python/audit2allow/audit2allow.1
++++ b/python/audit2allow/audit2allow.1
+@@ -107,7 +107,13 @@ This attempts to match denials against interfaces and may be inaccurate.
+ Only process messages with a type that matches this regex
+ .TP
+ .B "\-x" | "\-\-xperms"
+-Generate extended permission access vector rules
++Generate extended permission access vector rules.
++With
++.BR \-D ,
++a denied ioctl command only gets a dontauditxperm rule: a dontaudit rule
++for ioctl would stop the audit of every command.
++Before Linux 5.11, a dontauditxperm rule only has an effect when the policy
++has an allowxperm rule for the same source type, target type and class.
+ .TP
+ .B "\-w" | "\-\-why"
+ Translates SELinux audit messages into a description of why the access was denied
+diff --git a/python/sepolgen/src/sepolgen/access.py b/python/sepolgen/src/sepolgen/access.py
+index 791b9e85bbba..be21751d31af 100644
+--- a/python/sepolgen/src/sepolgen/access.py
++++ b/python/sepolgen/src/sepolgen/access.py
+@@ -79,6 +79,7 @@ class AccessVector(util.Comparison):
+      .perms - The permissions allowed to the object class. [IdSet]
+      .audit_msgs - The audit messages that generated this access vector [List of strings]
+      .xperms - Extended permissions attached to the AV. [Dictionary {operation: xperm set}]
++     .no_xperms - Operations that were also denied without an extended permission. [Set of strings]
+     """
+     def __init__(self, init_list=None):
+         if init_list:
+@@ -93,6 +94,7 @@ class AccessVector(util.Comparison):
+         self.type = audit2why.TERULE
+         self.data = []
+         self.xperms = {}
++        self.no_xperms = set()
+         # when implementing __eq__ also __hash__ is needed on py2
+         # if object is muttable __hash__ should be None
+         self.__hash__ = None
+@@ -143,6 +145,8 @@ class AccessVector(util.Comparison):
+                 self.xperms[op] = refpolicy.XpermSet()
+             self.xperms[op].extend(av.xperms[op])
  
- install: python-build
-diff --git a/python/sepolicy/sepolicy/gui.py b/python/sepolicy/sepolicy/gui.py
-index 795b1654decc..79efabcc899b 100644
---- a/python/sepolicy/sepolicy/gui.py
-+++ b/python/sepolicy/sepolicy/gui.py
-@@ -39,6 +39,7 @@ import sepolicy.manpage
- import dbus
- import os
- import re
-+import shlex
- import unicodedata
++        self.no_xperms.update(av.no_xperms)
++
+     def __str__(self):
+         return self.to_string()
  
- PROGNAME = "selinux-python"
-@@ -1082,11 +1083,23 @@ class SELinuxGui():
-             if rec[0] == "boolean":
-                 self.cust_dict["boolean"][rec[-1]] = {"active": rec[2] == "-1"}
-             if rec[0] == "login":
--                self.cust_dict["login"][rec[-1]] = {"seuser": rec[3], "range": rec[5]}
-+                # -a -s SEUSER [-r 'RANGE'] NAME: the range is there for a
-+                # policy with MLS only, and a name with a blank is quoted.
-+                words = shlex.split(i)
-+                self.cust_dict["login"][words[-1]] = {"seuser": words[words.index("-s") + 1]}
-+                if "-r" in words[:-1]:
-+                    self.cust_dict["login"][words[-1]]["range"] = words[words.index("-r") + 1]
-             if rec[0] == "interface":
-                 self.cust_dict["interface"][rec[-1]] = {"type": rec[3]}
-             if rec[0] == "user":
--                self.cust_dict["user"][rec[-1]] = {"level": "s0", "range": rec[3], "role": rec[5]}
-+                # -a [-L LEVEL -r RANGE] -R 'ROLES' [-P PREFIX] NAME: the
-+                # level and the range are there for a policy with MLS only,
-+                # and the roles are one quoted word.
-+                words = shlex.split(i)
-+                self.cust_dict["user"][words[-1]] = {"role": words[words.index("-R") + 1]}
-+                for field, option in (("level", "-L"), ("range", "-r")):
-+                    if option in words[:-1]:
-+                        self.cust_dict["user"][words[-1]][field] = words[words.index(option) + 1]
-             if rec[0] == "port":
-                 self.cust_dict["port"][(rec[-1], rec[-2])] = {"type": rec[3]}
-             if rec[0] == "node":
-diff --git a/python/sepolicy/tests/test_gui_customized.py b/python/sepolicy/tests/test_gui_customized.py
-new file mode 100644
-index 000000000000..ad7732485902
---- /dev/null
-+++ b/python/sepolicy/tests/test_gui_customized.py
-@@ -0,0 +1,88 @@
-+# Check that sepolicy gui reads the login and user records of "semanage
-+# export", which it gets at startup and after each update. The records of a
-+# policy without MLS have no level and no range.
-+#
-+# Only the parser is run, on a placeholder for the window, so this needs
-+# neither a display, D-Bus, setools nor an SELinux enabled system.
+diff --git a/python/sepolgen/src/sepolgen/audit.py b/python/sepolgen/src/sepolgen/audit.py
+index f29206e65982..267a891edafa 100644
+--- a/python/sepolgen/src/sepolgen/audit.py
++++ b/python/sepolgen/src/sepolgen/audit.py
+@@ -565,6 +565,9 @@ class AuditParser:
+                     xperm_set = refpolicy.XpermSet()
+                     xperm_set.add(avc.ioctlcmd)
+                     av.xperms["ioctl"] = xperm_set
++                elif "ioctl" in avc.accesses:
++                    # ioctl was denied and the command is not known
++                    av.no_xperms.add("ioctl")
+ 
+                 av_set.add_av(av, audit_msg=avc)
+ 
+diff --git a/python/sepolgen/src/sepolgen/policygen.py b/python/sepolgen/src/sepolgen/policygen.py
+index 78350ab26e34..74c79382a171 100644
+--- a/python/sepolgen/src/sepolgen/policygen.py
++++ b/python/sepolgen/src/sepolgen/policygen.py
+@@ -186,8 +186,12 @@ class PolicyGenerator:
+         """Return the generated module"""
+         return self.module
+ 
+-    def __add_av_rule(self, av):
++    def __add_av_rule(self, av, xperm_ops=()):
+         """Add access vector rule.
 +
-+import importlib.util
-+import os
-+import sys
-+import types
-+import unittest
-+from unittest import mock
++        The permissions in xperm_ops are left to the extended permission
++        rules. When no other permission is denied, no rule is added and
++        its comment is returned for the extended permission rule.
+         """
+         rule = refpolicy.AVRule(av)
+ 
+@@ -257,10 +261,19 @@ class PolicyGenerator:
+                 # goes without the hint.
+                 pass
+ 
++        rule.perms.difference_update(xperm_ops)
++        if not rule.perms:
++            return rule.comment
 +
-+# Leave no __pycache__ directory behind in the sepolicy package
-+sys.dont_write_bytecode = True
+         self.module.children.append(rule)
++        return ""
+ 
+-    def __add_ext_av_rules(self, av):
++    def __add_ext_av_rules(self, av, xperm_ops=(), comment=""):
+         """Add extended permission access vector rules.
 +
-+GUI_PY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sepolicy", "gui.py")
++        The operations in xperm_ops have no access vector rule: the first
++        of their rules gets the comment of that rule, and each of them a
++        note on the kernels where it has no effect by itself.
+         """
+         for op in av.xperms.keys():
+             extrule = refpolicy.AVExtRule(av, op)
+@@ -268,6 +281,10 @@ class PolicyGenerator:
+             if self.dontaudit:
+                 extrule.rule_type = extrule.DONTAUDITXPERM
+ 
++            if op in xperm_ops:
++                extrule.comment = comment + "\n%s!!!! Before Linux 5.11 this rule only has an effect when the policy has an allowxperm rule for the same source type, target type and class." % self.comment_start
++                comment = ""
 +
+             self.module.children.append(extrule)
+ 
+     def add_access(self, av_set):
+@@ -291,9 +308,16 @@ class PolicyGenerator:
+ 
+         # Generate the raw allow rules from the filtered list
+         for av in raw_allow:
+-            self.__add_av_rule(av)
++            xperm_ops = ()
++            if self.dontaudit and self.xperms:
++                # A dontaudit rule for ioctl would stop the audit of every
++                # ioctl command, and a dontauditxperm rule beside it would
++                # change nothing. Only write the dontauditxperm rule, unless
++                # ioctl was also denied without a command.
++                xperm_ops = [op for op in av.xperms if op not in av.no_xperms]
++            comment = self.__add_av_rule(av, xperm_ops)
+             if self.xperms and av.xperms:
+-                self.__add_ext_av_rules(av)
++                self.__add_ext_av_rules(av, xperm_ops, comment)
+ 
+     def add_role_types(self, role_type_set):
+         for role_type in role_type_set:
+@@ -456,6 +480,14 @@ def gen_requires(module):
+             for obj in avrule.obj_classes:
+                 r.add_obj_class(obj, avrule.perms)
+ 
++        # An extended permission rule can be the only rule for a
++        # target type and class.
++        for avextrule in node.avextrules():
++            r.types.update(avextrule.src_types)
++            r.types.update(avextrule.tgt_types)
++            for obj in avextrule.obj_classes:
++                r.add_obj_class(obj, [avextrule.operation])
 +
-+def load_gui():
-+    # gui.py imports GTK, D-Bus, the selinux bindings and sepolicy (which
-+    # requires setools) at module level. The parser uses none of them, so
-+    # provide placeholders while the module is loaded.
-+    names = ["gi", "gi.repository", "dbus", "selinux",
-+             "sepolicy", "sepolicy.sedbus", "sepolicy.network", "sepolicy.manpage"]
-+    with mock.patch.dict(sys.modules, {name: mock.MagicMock() for name in names}):
-+        spec = importlib.util.spec_from_file_location("sepolicy_gui_under_test", GUI_PY)
-+        module = importlib.util.module_from_spec(spec)
-+        spec.loader.exec_module(module)
-+    return module
+         for ifcall in node.interface_calls():
+             for arg in ifcall.args:
+                 # FIXME - handle non-type arguments when we
+diff --git a/python/sepolgen/tests/test_audit_xperms.py b/python/sepolgen/tests/test_audit_xperms.py
+index 31c94d65c43c..cace5abc4ef3 100644
+--- a/python/sepolgen/tests/test_audit_xperms.py
++++ b/python/sepolgen/tests/test_audit_xperms.py
+@@ -27,6 +27,13 @@ type=AVC msg=audit(1516626657.910:4461): avc:  denied  { ioctl } for  pid=4310 c
+ xperms_none = """type=AVC msg=audit(1516626657.910:4461): avc:  denied  { ioctl } for  pid=4310 comm="test" path="/root/test" ino=8619937 scontext=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 tcontext=unconfined_u:object_r:test_file_t:s0 tclass=file permissive=0
+ """
+ 
++xperms_and_read = """type=AVC msg=audit(1516626657.910:4461): avc:  denied  { ioctl } for  pid=4310 comm="test" path="/root/test" ino=8619937 ioctlcmd=0x42 scontext=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 tcontext=unconfined_u:object_r:test_file_t:s0 tclass=file permissive=0
++type=AVC msg=audit(1516626657.910:4462): avc:  denied  { read } for  pid=4310 comm="test" path="/root/test" ino=8619937 scontext=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 tcontext=unconfined_u:object_r:test_file_t:s0 tclass=file permissive=0
++"""
++xperms_and_none = """type=AVC msg=audit(1516626657.910:4461): avc:  denied  { ioctl } for  pid=4310 comm="test" path="/root/test" ino=8619937 ioctlcmd=0x42 scontext=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 tcontext=unconfined_u:object_r:test_file_t:s0 tclass=file permissive=0
++type=AVC msg=audit(1516626657.910:4462): avc:  denied  { ioctl } for  pid=4310 comm="test" path="/root/test" ino=8619937 scontext=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 tcontext=unconfined_u:object_r:test_file_t:s0 tclass=file permissive=0
++"""
 +
+ class TestAuditParserXpermsZero(unittest.TestCase):
+     def test_parse_ioctlcmd_zero(self):
+         """ Test that the ioctlcmd field is parsed when its value is 0. """
+@@ -89,3 +96,99 @@ class TestGenerationXpermsZero(unittest.TestCase):
+         self.assertIsInstance(av_ext_rule, sepolgen.refpolicy.AVExtRule)
+         self.assertEqual(av_ext_rule.to_string(),
+             "allowxperm unconfined_t test_file_t:file ioctl 0x0;")
 +
-+gui = load_gui()
++class TestGenerationDontauditXperms(unittest.TestCase):
++    """ A dontaudit rule for ioctl stops the audit of every ioctl command,
++        whatever dontauditxperm rule stands beside it. """
 +
++    def generate(self, log, dontaudit=True, xperms=True, cil=False):
++        a = sepolgen.audit.AuditParser()
++        a.parse_string(log)
 +
-+class CustomizedTests(unittest.TestCase):
++        g = sepolgen.policygen.PolicyGenerator()
++        g.set_gen_dontaudit(dontaudit)
++        g.set_gen_xperms(xperms)
++        g.set_gen_cil(cil)
++        g.add_access(a.to_access())
++        return g.module.children
 +
-+    def parsed(self, record):
-+        # What the window keeps of this record of semanage export
-+        kind = record.split()[0]
-+        window = types.SimpleNamespace()
-+        gui.SELinuxGui.previously_modified_initialize(window, "%s -D\n%s\n" % (kind, record))
-+        return window.cust_dict[kind]
++    def test_command_only(self):
++        """ Test that only the extended permission rule is generated for
++            a denied ioctl command. """
++        rules = self.generate(xperms_zero_mixed)
 +
-+    def test_login_without_mls(self):
-+        self.assertEqual(self.parsed("login -a -s staff_u root"),
-+                         {"root": {"seuser": "staff_u"}})
++        self.assertEqual(len(rules), 1)
++        self.assertIsInstance(rules[0], sepolgen.refpolicy.AVExtRule)
++        self.assertEqual(rules[0].to_string(),
++            "dontauditxperm unconfined_t test_file_t:file ioctl { 0x0 0x42 };")
++        self.assertEqual(str(rules[0]).count("\n#!!!! Before Linux 5.11 "), 1)
 +
-+    def test_login_with_mls(self):
-+        self.assertEqual(self.parsed("login -a -s staff_u -r 's0-s0:c0.c1023' root"),
-+                         {"root": {"seuser": "staff_u", "range": "s0-s0:c0.c1023"}})
-+        self.assertEqual(self.parsed("login -a -s staff_u -r 's0' %wheel"),
-+                         {"%wheel": {"seuser": "staff_u", "range": "s0"}})
++    def test_command_only_requires(self):
++        """ Test that the types and the class of a rule that stands
++            alone are required. """
++        a = sepolgen.audit.AuditParser()
++        a.parse_string(xperms_zero_mixed)
 +
-+    def test_login_with_blank(self):
-+        self.assertEqual(self.parsed("login -a -s staff_u '%domain users'"),
-+                         {"%domain users": {"seuser": "staff_u"}})
++        g = sepolgen.policygen.PolicyGenerator()
++        g.set_gen_dontaudit(True)
++        g.set_gen_xperms(True)
++        g.set_gen_requires(True)
++        g.add_access(a.to_access())
 +
-+    def test_user_without_mls(self):
-+        self.assertEqual(self.parsed("user -a -R 'staff_r' web_u"),
-+                         {"web_u": {"role": "staff_r"}})
-+        self.assertEqual(self.parsed("user -a -R 'staff_r system_r' web_u"),
-+                         {"web_u": {"role": "staff_r system_r"}})
-+        self.assertEqual(self.parsed("user -a -R 'staff_r' -P staff web_u"),
-+                         {"web_u": {"role": "staff_r"}})
++        r = list(g.get_module().requires())[0]
++        self.assertEqual(r.types, {"unconfined_t", "test_file_t"})
++        self.assertEqual(r.obj_classes, {"file": {"ioctl"}})
 +
-+    def test_user_with_mls(self):
-+        expected = {"level": "s1", "range": "s0-s2", "role": "staff_r"}
-+        self.assertEqual(self.parsed("user -a -L s1 -r s0-s2 -R 'staff_r' web_u"),
-+                         {"web_u": expected})
-+        self.assertEqual(self.parsed("user -a -L s1 -r s0-s2 -R 'staff_r' -P staff web_u"),
-+                         {"web_u": expected})
-+        self.assertEqual(self.parsed("user -a -L s1 -r s0-s2 -R 'staff_r system_r' -P user web_u"),
-+                         {"web_u": dict(expected, role="staff_r system_r")})
++    def test_command_and_other_permission(self):
++        """ Test that the other denied permissions are in a dontaudit
++            rule without ioctl. """
++        rules = self.generate(xperms_and_read)
 +
-+    def test_other_records(self):
-+        # These are read as before
-+        self.assertEqual(self.parsed("boolean -m -1 httpd_can_sendmail"),
-+                         {"httpd_can_sendmail": {"active": True}})
-+        self.assertEqual(self.parsed("port -a -t http_port_t -r 's0' -p tcp 8089"),
-+                         {("8089", "tcp"): {"type": "http_port_t"}})
-+        self.assertEqual(self.parsed("interface -a -t netif_t -r 's0' eth9"),
-+                         {"eth9": {"type": "netif_t"}})
++        self.assertEqual([r.to_string() for r in rules],
++            ["dontaudit unconfined_t test_file_t:file read;",
++             "dontauditxperm unconfined_t test_file_t:file ioctl 0x42;"])
++        self.assertNotIn("5.11", str(rules[0]))
++        self.assertIn("\n#!!!! Before Linux 5.11 ", str(rules[1]))
 +
++    def test_command_and_no_command(self):
++        """ Test that the dontaudit rule has ioctl when it was also denied
++            without a command, which no other rule can express. """
++        rules = self.generate(xperms_and_none)
 +
-+if __name__ == "__main__":
-+    unittest.main()
++        self.assertEqual([r.to_string() for r in rules],
++            ["dontaudit unconfined_t test_file_t:file ioctl;",
++             "dontauditxperm unconfined_t test_file_t:file ioctl 0x42;"])
++        self.assertNotIn("5.11", str(rules[0]) + str(rules[1]))
++
++    def test_no_command(self):
++        rules = self.generate(xperms_none)
++
++        self.assertEqual([r.to_string() for r in rules],
++            ["dontaudit unconfined_t test_file_t:file ioctl;"])
++
++    def test_without_xperms(self):
++        """ Test that the rule is for ioctl when no extended permission
++            rules were asked for. """
++        rules = self.generate(xperms_zero_mixed, xperms=False)
++
++        self.assertEqual([r.to_string() for r in rules],
++            ["dontaudit unconfined_t test_file_t:file ioctl;"])
++
++    def test_allow(self):
++        """ Test that an allowxperm rule comes with its allow rule,
++            without which it allows nothing. """
++        rules = self.generate(xperms_and_read, dontaudit=False)
++
++        self.assertEqual([r.to_string() for r in rules],
++            ["allow unconfined_t test_file_t:file { ioctl read };",
++             "allowxperm unconfined_t test_file_t:file ioctl 0x42;"])
++        self.assertNotIn("5.11", str(rules[0]) + str(rules[1]))
++
++    def test_cil(self):
++        rules = self.generate(xperms_zero, cil=True)
++
++        self.assertEqual(len(rules), 1)
++        rules[0].set_gen_cil(True)
++        self.assertEqual(rules[0].to_string(),
++            "(dontauditx unconfined_t test_file_t (ioctl file (0x0)))")
++        self.assertIn("\n;!!!! Before Linux 5.11 ", str(rules[0]))
 -- 
 2.56.1
 
