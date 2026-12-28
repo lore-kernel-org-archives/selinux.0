@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798492161;
-	b=3MwSVxaAvxIjdG2icxGgpAz1Ospab6hj3onmgd36w8oDkJzudTi/Vu9jC4M80hUwnnxt
-	 jfbeylOiaSzfoEoIjCYeAVEamGifNjJBh11Yptf2oGaFn7puaoFi4blvzlBKmvQ2C0jPc
-	 8DcGC7DLiZlUdRmTJ4qvpFgcUzjBLd7U4Ql121PneZ/W84jBxavXpp6zi/t9UPJRQl/57
-	 iJf49nb2dNjzAB1JyJpFfzVnMQjUA+uuY/LgfjOfmwpfFl8Qz5GsDffE+qSLEXVdXwouT
-	 0/T0jWZuQ5HnVJMJULIG9mzo8X7WTf/VPDB1Pa+qGwUU+BdWzFu1V4HBgP6C3vmnl2g==
+	b=YmrwAKiUogZffq7vxiuNnwvgMkI6Y8CP4i0awQwGLSgB4L9ylDjxCp1PPW7U9JyOg98E
+	 pu6R4i353GjXxTWMNJ9BK1UMaXdvGpXhl7fTvvaZNIPhSdKFSQxZtCQEfuReOEgtPigaH
+	 sw0MflJZFA5x0AHutN84VZUESIasSTq5rO57fc5YGwrk4V25Mkqw69cMLc1OTtcyxsMkg
+	 O3RClndusF1nXdCFKP0V32RgDdxRD81mvJkgZvCh28xqfRMvsBnF4OvvbnSQ1JCwfV0gD
+	 AjQ4jmfSP8iqL+3+d341SvX9ifWjuEj/oD89H7b+9AC1XZpF943B+RTbKjRIziHixqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798492161;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=rnNESOGGRcDyg8fLR554sMdpD/DAR81yiOiNfWwT8y0=;
-	b=bqCDCRqdkV+MYTt9IiUJgv7xeL4fsefTeU0zeE0XhfjwWAj0cltEcsc2gQ/xzPC2h0aw
-	 PjZBCDwPpSbhhNI4JzCy9NXnKH5u7JWbEnV0HsUF4zr0G4UzDaKApjnHqbyO9MnJyGMwr
-	 rn421HF11lw5Y7VuPYKRmAU0BSRlvLKYYYpBxHLIasm2dIO6C4Sh5LspdutNkw0ejffLQ
-	 Dw6H5KocIjetmzsG79UF7XQXLM23idkHAVH6hQIUC3Qymqn3UCg6fIIOTIOkGIdvLh1D8
-	 pNEHqPWfmnkRfBJlqN5VL06dltI0ZT3V/N7Lbf7il0BsJYXtFvvR1tn8ycq/WhMnOSg==
+	bh=GYhSD8uipxf+TR5T/p8kezHGIt2irOU8V58QeNI2l5s=;
+	b=IM1mqsWIy86wGKiQ27Zr1FskqK9K7d3dhlsNdd5/Z6w0dgLL4e/+feHL9wK8wyN0N0S5
+	 7MyfLNboRKV8iLiKo0BXuTzyUPRrjrUDajeoeHKrw/adu0L1jDFK6E9ifnWUz4FbANN21
+	 K05fVUAj0oLJtNLn5Cs6OQLGgCx5q3Q5+SUV5TB22zwetOA81Sj7sd5crOaAW+/Sch8TK
+	 WJStkWYvnJCQB7LzJdrOZvvlgM5IvKKM6im6AHfBsLkwYogSdH0u96T+MWE1HhQnQcbRy
+	 DmbzcXbW1AxXhVJ3TTdwsDLYaTt6wW0+M/POCmgW8EPgsjhvXS5da7AQ71JBh/QBblg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OY+9fBiZ;
-	arc=none smtp.remote-ip=209.85.160.180
-Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="eyP48/Q7";
+	arc=none smtp.remote-ip=209.85.222.182
+Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C4FD606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8FE8606A68A
 	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C4FD606A68F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8FE8606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OY+9fBiZ
-Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-5602618c178so67124731cf.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eyP48/Q7
+Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-9528b562a48so671850185a.1
         for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492159; x=1799096959; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492160; x=1799096960; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rnNESOGGRcDyg8fLR554sMdpD/DAR81yiOiNfWwT8y0=;
-        b=OY+9fBiZTeGT54RUFSAYQPHGXO6Cn1wYLFFpoN7awlk6Xl/aEXjZH+bxJlvlbgttdv
-         WvF6wNgQ5CWkanaITv4vmKRwXowVJ4ZgxLEo3+tmRzNUJNKvm+jjUvEjLOdTIMBJhKdG
-         SjtzZaJALKe/MZB6h9fRZnVfG2bHBV8qR4citRPJXJe0j9kRL3Cs4yejWGqMxwSmCKAE
-         V7/sh8EHl8MVf6pX9vJPThZj1R1mBF/M4mV3f6HaLP7uFxJ8jVXHG0WWvQO27b3Upw7+
-         cSISATp4juVqZMCSVBCwDsKqyR9M4TsqJLb+Jv16QKjliNPdoHc2n6j8xuHsamIa0rQ0
-         JV2g==
+        bh=GYhSD8uipxf+TR5T/p8kezHGIt2irOU8V58QeNI2l5s=;
+        b=eyP48/Q7EbLhoy3ZjcypB/2ZUEYtRLKp/+VACBkR5ftED0IB2CxE9dlVIQGoGiuOZ4
+         DRNAmODxGQTd39HIVvpanZOvUmioetxZBB1pXHlpncE4UyrZ6Zu9VpnEUQdBE61L3gOx
+         dzUstBLd3HSgrV5mc/ioRvzeZXOeyB98JKbogTs6x7263sjU/Z7UnNCiPyTMAfkFnbzT
+         N1wPlWeT3p+kayNkpVg0yIo9ATnTNzrZi7xJpief5PICknFiwAU9+vqfzBuPCUSsizG6
+         w0t25bCBtmTlaGAmeEnHdq9dQcnxLoNb5oBiffruxIwLCpVSEZG4dgK5xZN53nZtKgw1
+         RVJw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492159; x=1799096959;
+        d=1e100.net; s=20260707; t=1798492160; x=1799096960;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rnNESOGGRcDyg8fLR554sMdpD/DAR81yiOiNfWwT8y0=;
-        b=jp91xsoM35LxOvxibUWYjSLHS9pQTQIeZQ/F7lHztj+JTTgg54+NB/Zc5odHmL+jrB
-         ae1w6bdfxSC8vtIA9uTYesAzzNhWQzcWr7II/mUeHxupbDjCrQixw8w6bbCdhiwmOHlb
-         Waf+CBmciq1PIjD7puU1BFWETGnK9Qi/68fpzlmoL92/cEc3wrTq4m3w5I1RSUXj82pN
-         jeq3F71qG9TQbtZ1K9ASMzJ7Vj45FqX/Z0y570eX8v/rSq87MIoY9qu9T8xYQmXJxbqM
-         VkXq4HXOAlRTV171xApTrRaoQqrHqRV+P5K68NL7V1Ccbu+3GNiloj+qCa07gyuYC9Xn
-         z7ng==
-X-Gm-Message-State: AB4q+uHf9nWE+qEbhncus+PPufD+Caem1DJ/ELs+rmFU2KbkkZTA/DOD
-	zcxiCeDn0Y30wSm7F0Yl+R7PNsrZjiKba3QayKDT1EJOwz7174/f5TN/xebG1F8w
-X-Gm-Gg: AZFdTZfPwN/P8NfWPCRRoRfJRwzLB/883d9fIX9FoHetPhx+amlKQUCklqaxHWTT/fA
-	GBtnSPB682spX19djYMialli/cmC/kWhSQRg30MLQdRIReIsLQ9Db9p1IsqEXrJrMtsaCLuVzCx
-	YK75AwvVqnn8OQqzh+u9h54JNfkjqkjoWtN/3sVw5YyMELn5lyg/uTvjE7VlNtGS5tlh78s5OwR
-	WDBvCbPIc4hm8Q/sY3uFi5dwaTGPjtF18rMiQ1oZa/lYTc2xjn73U0ZxEpbn2wPib5ns3eWwMtJ
-	eYK0We4w8N8E3itXHmkACYnRORM+Od4un/seM/sNqD1azjokVuCChc2wVevweyU+eOuexPZXVEf
-	qEOQNUhJkhn4x+SPXjJSv7j1DvYlafMww96zMJgZb3kzWywbKbzGYkh908UWR9oy8/8vLN0H92o
-	GeEgtpYBY9eommIx0Is+7Y64okr2gJGBT9+exCEk+0yUPVTd0tcW1UdP/hWVWCAqjsu8KXQhW+e
-	W0+mT+ZePk79e6UJH/oShPM7SUgHUVzeJ9nIYTJ2fMdVR03BKFzSxdvMTSfPQ8NH7liCyttqj5i
-	4VndTvxnXbSXfX1HkAqb8xiy/AZ5YFlJMhQVhUfmOztsLhl/rqQ+DQAFO60v/sSjub+uwpP5XLz
-	bjT/v/axf1LtIeBwfv2zlkzzREaZ9UpNXR4xX49FciPACI486mFko3/Bkl+l7DOnfVvUkRyQpk2
-	kG+rd1hzqBqtfa4DjYLowWk0U2loqCrgsvtaZmnc8n0Gc79eI5PuTtExhSE9ALMntZtunI
-X-Received: by 2002:a05:620a:46aa:b0:93f:1e3c:4a31 with SMTP id af79cd13be357-9562b5555c2mr4032056185a.61.1798492159454;
-        Mon, 28 Dec 2026 13:09:19 -0800 (PST)
+        bh=GYhSD8uipxf+TR5T/p8kezHGIt2irOU8V58QeNI2l5s=;
+        b=c89hOfFYivQ2XLdV+aVy1PxuSFRXbEI1Wr5x/OiALf6cCCIcqUyRj8B1kbS1SjXSp3
+         ZMNupMoGcWwqRHd2pZfNMr4ampgKIIR5wa3hfjhHNNxqLxs5/hWH6y6wTw+fxv79Gtlm
+         sV8P+pTv5zWavbHCCH2HUAZbeIv+EF5LuGLGBycopoZS9ba2xVuHRgRkRGnPh6FIglJ2
+         nfJyhSOYpSDMGjsPZ89we0CsNOjE6iq1cCrEuToKjEe6lAGSM+eUpv7KKQxLsgwpGR+P
+         orEcar4zo/2I8jjb8XVuN0RBR92qTC8z0mJqXq34dIHPqg18hVznJfe3cKkGDIEj+LH1
+         QK1A==
+X-Gm-Message-State: AB4q+uF4VAghTVD5m4P7V6XasDEQ0G7nKNGGsIRxqxd2Fy5eMIM08lyN
+	tk0iiN0bmbtL8q4DmdtjHHLdKWguKeVyeVfDvRuk6ymMOvCtgBe4SyqXq2BQiOYS
+X-Gm-Gg: AZFdTZcbVpnj/Sz3Q5skrT1WntxMLkKaMwDQvDvg0Ylq8xP5GcTQBSw832UqX+j2k1T
+	ql4HWSsEUrYoQEUhet03rMfBk7duDkf4mBqATVVhkV2z5RWul6EI76NpFZTrNLFqYV9BBQ9LfzW
+	y5cpB5HplnYhU/ept0kwL/X9NjobuOaeZa0MtOXEXERx7ttYHqsefP4sbJzLMJKbVZB7CiWhu3x
+	eunEtV4xKu/E40EPJ2A059W3c2A2l6G/uNxUObfItAuzFk5mLPxdXcsH/DxQM5AUA8K5f931jS7
+	G1IqRaEL85IurNgUq7O4h948hnsA5unfJVJM6BEwndFTP9zL5D/VjSwvZjVUAPq2qoa/6mtwXeB
+	i67kiL2Zy5yo5DpVb90uorihd7JM1m2FxFK5/sEQAfbESQBl8xm3YgVuQsufyQGOF6p6A8Xb2VC
+	3QXbRj8QvwJKxyaeOYR4Q1GD4Rd+6JxiKzjGYq2c0jXrxIkwBkanSID5odo/8pbmk1m0DXSTlgm
+	wWugYqcllrdfU13/XofNyPAyltaY0hCbgVjGrAnApkya9Oi9GBKJZjpbzdItYj4eWW2ZdmDKVLZ
+	PTy+Hvygv4akmYhDDBxbYTu+VgkqcCdoAzypkkxCZ3fPsFA23HhHF/ot5rp3Fw/remIR9vRRFUy
+	jM2C4j94xcDAJMyyQVn2DXDukxywB1t2MOMa1tj09SuRnXzJSOEblGoWsid7YyxmDE1NNvJ1z21
+	UQ+ClTvQvjET/4u7lBc8HZkx36eTy1hZr8CrYJlXt4fkM2PriFitXet6Ni6gXntNtXDEBE
+X-Received: by 2002:a05:620a:468e:b0:945:f28f:ce92 with SMTP id af79cd13be357-9562b93e382mr3875376985a.40.1798492158318;
+        Mon, 28 Dec 2026 13:09:18 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.19
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:09:19 -0800 (PST)
+        Mon, 28 Dec 2026 13:09:18 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 218/423] libsemanage: change the mapping of a login that the policy maps twice
-Date: Mon, 28 Dec 2026 16:02:49 -0500
-Message-ID: <20261228210648.3758819-218-stephen.smalley.work@gmail.com>
+Subject: [PATCH 216/423] libsepol/cil: keep the numbers of the permissions of a copied class
+Date: Mon, 28 Dec 2026 16:02:47 -0500
+Message-ID: <20261228210648.3758819-216-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,321 +104,334 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If the policy maps a login more than once, by selinuxuser statements
-in two CIL modules or two in one,
+A class, common or class map that is declared in a block that is
+inherited, in a macro, in a tunableif or by an in-statement gives
+wrong permissions for an expression with operators:
 
-    semanage login -m -s user_u alice
+    (block template
+        (blockabstract template)
+        (classmap ops (view edit run))
+        (classmapping ops view (file (read)))
+        (classmapping ops edit (file (write)))
+        (classmapping ops run (file (execute)))
+        (allow t data_t (ops (or (view) (edit)))))
+    (block app
+        (blockinherit template))
 
-succeeds and semanage login -l shows user_u, but alice still logs in
-with the user of one of the modules: seusers then has
+gives
 
-    alice:sysadm_u
-    alice:user_u
+    allow t data_t:file { read write execute };
 
-and getseuserbyname() takes the first line.  semanage_seuser_query()
-gives the record that is not used as well.
+without a message.  A plain list of permissions is not affected.
 
-The records of a file are kept in a list in reverse order.
-dbase_llist_cache_locate() searches it from the head and so finds the
-last record of the file with the key, and dbase_llist_modify() replaces
-that one only.
+cil_copy_perm() and cil_copy_class() do not copy the number of a
+permission and the count of the permissions of a class, and the
+expression is evaluated with these.  Copy both.
 
-Search the list from its tail, so that the record that is found is
-the first of the file, and replace every record with the key in
-dbase_llist_modify(), because what reads the file does not agree on
-which of them counts: semanage login -l shows the last.  This holds
-for all the databases that are kept in such a list; a key that is
-there once is handled as before.
-
-Reference: ANT-2026-N1MF4IRH
-Fixes: ddaa6e6ecac1 ("libsemanage: use libcil for compiling modules")
+Reference: ANT-2026-GIHB0T3W
+Fixes: b19eafb97feb ("Squashed 'libsepol/cil/' content from commit c13ce01")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsemanage/src/database_llist.c              |  22 +-
- libsemanage/tests/.gitignore                  |   1 +
- libsemanage/tests/Makefile                    |   6 +
- .../tests/regression/test_seuser_duplicate.c  | 189 ++++++++++++++++++
- 4 files changed, 212 insertions(+), 6 deletions(-)
- create mode 100644 libsemanage/tests/regression/test_seuser_duplicate.c
+ libsepol/cil/src/cil_copy_ast.c |  14 ++-
+ libsepol/tests/libsepol-tests.c |   2 +
+ libsepol/tests/test-cil-copy.c  | 210 ++++++++++++++++++++++++++++++++
+ libsepol/tests/test-cil-copy.h  |  10 ++
+ 4 files changed, 230 insertions(+), 6 deletions(-)
+ create mode 100644 libsepol/tests/test-cil-copy.c
+ create mode 100644 libsepol/tests/test-cil-copy.h
 
-diff --git a/libsemanage/src/database_llist.c b/libsemanage/src/database_llist.c
-index 67f3ead95984..8413ad1f2bb1 100644
---- a/libsemanage/src/database_llist.c
-+++ b/libsemanage/src/database_llist.c
-@@ -107,7 +107,10 @@ static int dbase_llist_cache_locate(semanage_handle_t *handle,
- 	if (dbase->dtable->cache(handle, dbase) < 0)
- 		goto err;
+diff --git a/libsepol/cil/src/cil_copy_ast.c b/libsepol/cil/src/cil_copy_ast.c
+index 8151f5a36627..56ffe1023939 100644
+--- a/libsepol/cil/src/cil_copy_ast.c
++++ b/libsepol/cil/src/cil_copy_ast.c
+@@ -194,13 +194,14 @@ static int cil_copy_policycap(__attribute__((unused)) struct cil_db *db,
+ 	return SEPOL_OK;
+ }
  
--	for (ptr = dbase->cache; ptr != NULL; ptr = ptr->next) {
-+	/* Records are prepended, so the cache is in reverse order. Search it
-+	 * from the tail: if the backing file has several records with the
-+	 * same key, its readers (e.g. getseuserbyname()) use the first one. */
-+	for (ptr = dbase->cache_tail; ptr != NULL; ptr = ptr->prev) {
- 		if (!dbase->rtable->compare(ptr->data, key)) {
- 			*entry = ptr;
- 			return STATUS_SUCCESS;
-@@ -199,11 +202,18 @@ int dbase_llist_modify(semanage_handle_t *handle, dbase_llist_t *dbase,
- 			goto err;
- 		dbase->cache->modified = 1;
- 	} else {
--		if (dbase->rtable->clone(handle, data, &replacement) < 0)
--			goto err;
--		dbase->rtable->free(entry->data);
--		entry->data = replacement;
--		entry->modified = 1;
-+		/* Replace every record with this key, so that readers of the
-+		 * backing file see the new value whichever of them they use */
-+		for (; entry != NULL; entry = entry->prev) {
-+			if (dbase->rtable->compare(entry->data, key))
-+				continue;
-+			if (dbase->rtable->clone(handle, data, &replacement) <
-+			    0)
-+				goto err;
-+			dbase->rtable->free(entry->data);
-+			entry->data = replacement;
-+			entry->modified = 1;
-+		}
- 	}
+-int cil_copy_perm(__attribute__((unused)) struct cil_db *db,
+-		  __attribute__((unused)) void *data, void **copy,
+-		  __attribute__((unused)) symtab_t *symtab)
++int cil_copy_perm(__attribute__((unused)) struct cil_db *db, void *data,
++		  void **copy, __attribute__((unused)) symtab_t *symtab)
+ {
++	struct cil_perm *orig = data;
+ 	struct cil_perm *new;
  
- 	dbase->modified = 1;
-diff --git a/libsemanage/tests/.gitignore b/libsemanage/tests/.gitignore
-index 03c5fc77be89..9906aedf6abf 100644
---- a/libsemanage/tests/.gitignore
-+++ b/libsemanage/tests/.gitignore
-@@ -25,6 +25,7 @@ test-genhomedircon-default-root
- /test-setfiles-link
- /test-refresh-cil-checksum
- /test-genhomedircon-group
-+/test-seuser-duplicate
- /test-install-file-ext
- /test-genhomedircon-null-user
- /test-genhomedircon-member-name
-diff --git a/libsemanage/tests/Makefile b/libsemanage/tests/Makefile
-index d8a0ec037647..dae0590c83f9 100644
---- a/libsemanage/tests/Makefile
-+++ b/libsemanage/tests/Makefile
-@@ -46,6 +46,7 @@ clean distclean:
- 	rm -f test-setfiles-link
- 	rm -f test-refresh-cil-checksum
- 	rm -f test-genhomedircon-group
-+	rm -f test-seuser-duplicate
- 	rm -f test-install-file-ext
- 	rm -f test-genhomedircon-null-user
- 	rm -f test-genhomedircon-member-name
-@@ -80,6 +81,7 @@ test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-releas
- 	./test-setfiles-link
- 	./test-refresh-cil-checksum
- 	./test-genhomedircon-group
-+	./test-seuser-duplicate
- 	./test-install-file-ext
- 	./test-genhomedircon-null-user
- 	./test-genhomedircon-member-name
-@@ -180,6 +182,10 @@ test: test-setfiles-link
- test-setfiles-link: regression/test_setfiles_link.c ../src/libsemanage.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+ 	cil_perm_init(&new);
++	new->value = orig->value;
+ 	*copy = new;
  
-+test: test-seuser-duplicate
-+test-seuser-duplicate: regression/test_seuser_duplicate.c ../src/libsemanage.a
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=audit_open $(LDLIBS)
-+
- test: test-install-file-ext
- test-install-file-ext: regression/test_install_file_ext.c ../src/libsemanage.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
-diff --git a/libsemanage/tests/regression/test_seuser_duplicate.c b/libsemanage/tests/regression/test_seuser_duplicate.c
+ 	return SEPOL_OK;
+@@ -263,13 +264,14 @@ int cil_copy_classmapping(__attribute__((unused)) struct cil_db *db, void *data,
+ 	return SEPOL_OK;
+ }
+ 
+-int cil_copy_class(__attribute__((unused)) struct cil_db *db,
+-		   __attribute__((unused)) void *data, void **copy,
+-		   __attribute__((unused)) symtab_t *symtab)
++int cil_copy_class(__attribute__((unused)) struct cil_db *db, void *data,
++		   void **copy, __attribute__((unused)) symtab_t *symtab)
+ {
++	struct cil_class *orig = data;
+ 	struct cil_class *new;
+ 
+ 	cil_class_init(&new);
++	new->num_perms = orig->num_perms;
+ 	*copy = new;
+ 
+ 	return SEPOL_OK;
+diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
+index 87167d4837a9..6ebd64625b08 100644
+--- a/libsepol/tests/libsepol-tests.c
++++ b/libsepol/tests/libsepol-tests.c
+@@ -50,6 +50,7 @@
+ #include "test-cil-resolve-name.h"
+ #include "test-cil-macro.h"
+ #include "test-cil-optional.h"
++#include "test-cil-copy.h"
+ #include "test-cil-constraint.h"
+ #include "test-permissive.h"
+ #include "test-mls-cats.h"
+@@ -155,6 +156,7 @@ static bool do_tests(int interactive, int verbose)
+ 	DECLARE_SUITE(cil_resolve_name);
+ 	DECLARE_SUITE(cil_macro);
+ 	DECLARE_SUITE(cil_optional);
++	DECLARE_SUITE(cil_copy);
+ 	DECLARE_SUITE(cil_constraint);
+ 	DECLARE_SUITE(permissive);
+ 	DECLARE_SUITE(mls_cats);
+diff --git a/libsepol/tests/test-cil-copy.c b/libsepol/tests/test-cil-copy.c
 new file mode 100644
-index 000000000000..754887285f00
+index 000000000000..a7ab7e18a6f9
 --- /dev/null
-+++ b/libsemanage/tests/regression/test_seuser_duplicate.c
-@@ -0,0 +1,189 @@
-+/* SPDX-License-Identifier: CC0-1.0 */
-+#ifndef _GNU_SOURCE
-+#define _GNU_SOURCE
-+#endif
-+#undef NDEBUG
-+#include <assert.h>
-+#include <errno.h>
-+#include <ftw.h>
-+#include <stdbool.h>
-+#include <stdio.h>
-+#include <stdlib.h>
++++ b/libsepol/tests/test-cil-copy.c
+@@ -0,0 +1,210 @@
++#include "test-cil-copy.h"
++
++#include "helpers.h"
++
++#include <sepol/cil/cil.h>
++#include <sepol/policydb.h>
++#include <sepol/policydb/avtab.h>
++#include <sepol/policydb/hashtab.h>
++
++#include <stdint.h>
 +#include <string.h>
-+#include <sys/stat.h>
-+#include <unistd.h>
-+#include <semanage/semanage.h>
 +
-+/* The base module maps the login alice to staff_u. */
-+static char base_cil[] =
-+	"(handleunknown deny) (mls false) "
-+	"(sid kernel) (sidorder (kernel)) "
-+	"(sensitivity s0) (sensitivityorder (s0)) "
-+	"(role test_r) (type test_t) (roletype test_r test_t) "
-+	"(user user_u) (userrole user_u test_r) "
-+	"(userlevel user_u (s0)) (userrange user_u ((s0) (s0))) "
-+	"(user staff_u) (userrole staff_u test_r) "
-+	"(userlevel staff_u (s0)) (userrange staff_u ((s0) (s0))) "
-+	"(user sysadm_u) (userrole sysadm_u test_r) "
-+	"(userlevel sysadm_u (s0)) (userrange sysadm_u ((s0) (s0))) "
-+	"(sidcontext kernel (user_u test_r test_t ((s0) (s0)))) "
-+	"(class file (read write)) (classorder (file)) "
-+	"(allow test_t self (file (read))) "
-+	"(selinuxuserdefault user_u ((s0) (s0))) "
-+	"(selinuxuser alice staff_u ((s0) (s0))) ";
++extern int mls;
 +
-+/* A second module maps the same login to sysadm_u. */
-+static char site_cil[] = "(selinuxuser alice sysadm_u ((s0) (s0)))";
++/* The smallest base policy the CIL compiler accepts, without any class. */
++static const char base_cil[] =
++	"(sid kernel)\n"
++	"(sidorder (kernel))\n"
++	"(category c0)\n"
++	"(categoryorder (c0))\n"
++	"(sensitivity s0)\n"
++	"(sensitivityorder (s0))\n"
++	"(sensitivitycategory s0 (c0))\n"
++	"(user u)\n"
++	"(role r)\n"
++	"(userrole u r)\n"
++	"(userlevel u (s0))\n"
++	"(userrange u ((s0) (s0)))\n"
++	"(type kernel_t)\n"
++	"(roletype r kernel_t)\n"
++	"(sidcontext kernel (u r kernel_t ((s0) (s0))))\n"
++	"(type data_t)\n";
 +
-+static const char conf[] = "disable-genhomedircon = true\n"
-+			   "relabel_store = false\n"
-+			   "[sefcontext_compile]\n"
-+			   "path = /bin/true\n"
-+			   "args = $@\n"
-+			   "[end]\n";
++/* A class map and rules using it that are copied by a blockinherit. */
++static const char classmap_cil[] =
++	"(class file (read write execute))\n"
++	"(classorder (file))\n"
++	"(block template\n"
++	"    (blockabstract template)\n"
++	"    (classmap ops (view edit run))\n"
++	"    (classmapping ops view (file (read)))\n"
++	"    (classmapping ops edit (file (write)))\n"
++	"    (classmapping ops run (file (execute)))\n"
++	"    (type or_t)\n"
++	"    (type and_t)\n"
++	"    (type not_t)\n"
++	"    (type all_t)\n"
++	"    (allow or_t data_t (ops (or (view) (edit))))\n"
++	"    (allow and_t data_t (ops (and (view) (view))))\n"
++	"    (allow not_t data_t (ops (not (view))))\n"
++	"    (allow all_t data_t (ops (all))))\n"
++	"(block inherited\n"
++	"    (blockinherit template))\n";
 +
-+static char root[] = "/tmp/semanage-seuser-XXXXXX";
++/* A class and its common that are copied out of a tunableif. */
++static const char class_cil[] =
++	"(tunable copy true)\n"
++	"(tunableif copy\n"
++	"    (true\n"
++	"        (common comm (ioctl getattr))\n"
++	"        (class file (read write execute))\n"
++	"        (classcommon file comm)))\n"
++	"(classorder (file))\n"
++	"(type or_t)\n"
++	"(type not_t)\n"
++	"(type all_t)\n"
++	"(allow or_t data_t (file (or (read) (ioctl))))\n"
++	"(allow not_t data_t (file (not (read ioctl))))\n"
++	"(allow all_t data_t (file (all)))\n";
 +
-+/* Keep semanage_seuser_modify_local() from sending audit records. */
-+int __wrap_audit_open(void);
-+
-+int __wrap_audit_open(void)
++int cil_copy_test_init(void)
 +{
-+	errno = EAFNOSUPPORT;
-+	return -1;
-+}
-+
-+static void quiet(void *varg, semanage_handle_t *handle, const char *fmt, ...)
-+{
-+	(void)varg;
-+	(void)handle;
-+	(void)fmt;
-+}
-+
-+static void make_dir(const char *name)
-+{
-+	char path[256];
-+
-+	snprintf(path, sizeof(path), "%s%s", root, name);
-+	assert(mkdir(path, 0700) == 0);
-+}
-+
-+static int remove_entry(const char *path, const struct stat *sb, int type,
-+			struct FTW *ftw)
-+{
-+	(void)sb;
-+	(void)type;
-+	(void)ftw;
-+	return remove(path);
-+}
-+
-+static semanage_handle_t *connect_store(void)
-+{
-+	semanage_handle_t *sh = semanage_handle_create();
-+
-+	assert(sh);
-+	semanage_msg_set_callback(sh, quiet, NULL);
-+	semanage_set_create_store(sh, 1);
-+	semanage_set_reload(sh, 0);
-+	semanage_set_check_contexts(sh, 0);
-+	semanage_select_store(sh, "store", SEMANAGE_CON_DIRECT);
-+	assert(semanage_connect(sh) >= 0);
-+	return sh;
-+}
-+
-+static void disconnect_store(semanage_handle_t *sh)
-+{
-+	assert(semanage_disconnect(sh) >= 0);
-+	semanage_handle_destroy(sh);
-+}
-+
-+/* Whether semanage_seuser_query() reports sename for alice. */
-+static bool queried(semanage_handle_t *sh, const char *sename)
-+{
-+	semanage_seuser_key_t *key;
-+	semanage_seuser_t *seuser;
-+	bool match;
-+
-+	assert(semanage_seuser_key_create(sh, "alice", &key) >= 0);
-+	assert(semanage_seuser_query(sh, key, &seuser) >= 0);
-+	match = !strcmp(semanage_seuser_get_sename(seuser), sename);
-+	semanage_seuser_free(seuser);
-+	semanage_seuser_key_free(key);
-+	return match;
-+}
-+
-+/* How many lines of the installed seusers file map alice to sename. */
-+static unsigned installed(const char *sename)
-+{
-+	char path[256], line[256], expected[256];
-+	unsigned count = 0;
-+	FILE *fp;
-+
-+	snprintf(path, sizeof(path), "%s/etc/selinux/store/seusers", root);
-+	snprintf(expected, sizeof(expected), "alice:%s\n", sename);
-+	fp = fopen(path, "r");
-+	assert(fp);
-+	while (fgets(line, sizeof(line), fp))
-+		count += !strcmp(line, expected);
-+	assert(fclose(fp) == 0);
-+	return count;
-+}
-+
-+int main(void)
-+{
-+	char path[256];
-+	semanage_seuser_key_t *key;
-+	semanage_seuser_t *seuser;
-+	semanage_handle_t *sh;
-+	FILE *fp;
-+
-+	assert(mkdtemp(root));
-+	make_dir("/etc");
-+	make_dir("/etc/selinux");
-+	make_dir("/var");
-+	make_dir("/var/lib");
-+	make_dir("/var/lib/selinux");
-+	snprintf(path, sizeof(path), "%s/etc/selinux/semanage.conf", root);
-+	fp = fopen(path, "w");
-+	assert(fp);
-+	assert(fputs(conf, fp) >= 0);
-+	assert(fclose(fp) == 0);
-+	assert(semanage_set_root(root) == 0);
-+
-+	/* Both modules contribute a line for alice. */
-+	sh = connect_store();
-+	assert(semanage_begin_transaction(sh) >= 0);
-+	assert(semanage_module_install(sh, base_cil, strlen(base_cil), "base",
-+				       "cil") >= 0);
-+	assert(semanage_module_install(sh, site_cil, strlen(site_cil), "site",
-+				       "cil") >= 0);
-+	assert(semanage_commit(sh) >= 0);
-+	disconnect_store(sh);
-+	assert(installed("sysadm_u") == 1 && installed("staff_u") == 1);
-+
-+	/* A query reports the first one, which is what logins use. */
-+	sh = connect_store();
-+	assert(queried(sh, "sysadm_u"));
-+
-+	/* A local change replaces both. */
-+	assert(semanage_begin_transaction(sh) >= 0);
-+	assert(semanage_seuser_key_create(sh, "alice", &key) >= 0);
-+	assert(semanage_seuser_create(sh, &seuser) >= 0);
-+	assert(semanage_seuser_set_name(sh, seuser, "alice") >= 0);
-+	assert(semanage_seuser_set_sename(sh, seuser, "user_u") >= 0);
-+	assert(semanage_seuser_modify_local(sh, key, seuser) >= 0);
-+	semanage_seuser_free(seuser);
-+	semanage_seuser_key_free(key);
-+	assert(semanage_commit(sh) >= 0);
-+	disconnect_store(sh);
-+	assert(installed("user_u") == 2);
-+	assert(installed("sysadm_u") == 0 && installed("staff_u") == 0);
-+
-+	sh = connect_store();
-+	assert(queried(sh, "user_u"));
-+	disconnect_store(sh);
-+
-+	assert(nftw(root, remove_entry, 16, FTW_DEPTH | FTW_PHYS) == 0);
-+	printf("Duplicate login mappings: local change replaces both.\n");
 +	return 0;
 +}
++
++int cil_copy_test_cleanup(void)
++{
++	return 0;
++}
++
++/* Compile the base policy together with the given policy. */
++static sepol_policydb_t *compile_cil(const char *policy)
++{
++	sepol_policydb_t *pdb = NULL;
++	cil_db_t *db = NULL;
++
++	cil_db_init(&db);
++	cil_set_mls(db, mls);
++
++	if (cil_add_file(db, "base.cil", base_cil, strlen(base_cil)) ||
++	    cil_add_file(db, "policy.cil", policy, strlen(policy)) ||
++	    cil_compile(db) || cil_build_policydb(db, &pdb)) {
++		sepol_policydb_free(pdb);
++		pdb = NULL;
++	}
++
++	cil_db_destroy(&db);
++
++	return pdb;
++}
++
++/* Return the access vector bit of a permission of class file. */
++static uint32_t file_perm(policydb_t *p, const char *name)
++{
++	class_datum_t *cls;
++	perm_datum_t *perm;
++
++	cls = hashtab_search(p->p_classes.table, "file");
++	CU_ASSERT_PTR_NOT_NULL_FATAL(cls);
++
++	perm = hashtab_search(cls->permissions.table, name);
++	if (perm == NULL && cls->comdatum != NULL)
++		perm = hashtab_search(cls->comdatum->permissions.table, name);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(perm);
++
++	return UINT32_C(1) << (perm->s.value - 1);
++}
++
++/* Return the permissions the source type is allowed on data_t:file. */
++static uint32_t file_allowed(policydb_t *p, const char *source)
++{
++	class_datum_t *cls;
++	type_datum_t *stype, *ttype;
++	avtab_datum_t *avd;
++	avtab_key_t key;
++
++	cls = hashtab_search(p->p_classes.table, "file");
++	CU_ASSERT_PTR_NOT_NULL_FATAL(cls);
++	stype = hashtab_search(p->p_types.table, source);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(stype);
++	ttype = hashtab_search(p->p_types.table, "data_t");
++	CU_ASSERT_PTR_NOT_NULL_FATAL(ttype);
++
++	key.source_type = stype->s.value;
++	key.target_type = ttype->s.value;
++	key.target_class = cls->s.value;
++	key.specified = AVTAB_ALLOWED;
++
++	avd = avtab_search(&p->te_avtab, &key);
++
++	return avd ? avd->data : 0;
++}
++
++/*
++ * The copy of a class map must keep the numbers of its permissions, otherwise
++ * a permission expression is evaluated with every permission on the same bit
++ * and e.g. "or" selects all permissions of the class map.
++ */
++static void test_cil_copy_classmap(void)
++{
++	sepol_policydb_t *pdb;
++	policydb_t *p;
++	uint32_t rd, wr, ex;
++
++	pdb = compile_cil(classmap_cil);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(pdb);
++	p = &pdb->p;
++
++	rd = file_perm(p, "read");
++	wr = file_perm(p, "write");
++	ex = file_perm(p, "execute");
++
++	CU_ASSERT_EQUAL(file_allowed(p, "inherited.or_t"), rd | wr);
++	CU_ASSERT_EQUAL(file_allowed(p, "inherited.and_t"), rd);
++	CU_ASSERT_EQUAL(file_allowed(p, "inherited.not_t"), wr | ex);
++	CU_ASSERT_EQUAL(file_allowed(p, "inherited.all_t"), rd | wr | ex);
++
++	sepol_policydb_free(pdb);
++}
++
++/*
++ * The copy of a class must keep the numbers and the count of its permissions,
++ * which are both adjusted when the class is associated with a common.
++ */
++static void test_cil_copy_class(void)
++{
++	sepol_policydb_t *pdb;
++	policydb_t *p;
++	uint32_t io, ga, rd, wr, ex;
++
++	pdb = compile_cil(class_cil);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(pdb);
++	p = &pdb->p;
++
++	io = file_perm(p, "ioctl");
++	ga = file_perm(p, "getattr");
++	rd = file_perm(p, "read");
++	wr = file_perm(p, "write");
++	ex = file_perm(p, "execute");
++
++	CU_ASSERT_EQUAL(file_allowed(p, "or_t"), io | rd);
++	CU_ASSERT_EQUAL(file_allowed(p, "not_t"), ga | wr | ex);
++	CU_ASSERT_EQUAL(file_allowed(p, "all_t"), io | ga | rd | wr | ex);
++
++	sepol_policydb_free(pdb);
++}
++
++int cil_copy_add_tests(CU_pSuite suite)
++{
++	if (NULL ==
++	    CU_add_test(suite, "cil_copy_classmap", test_cil_copy_classmap)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	if (NULL == CU_add_test(suite, "cil_copy_class", test_cil_copy_class)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	return 0;
++}
+diff --git a/libsepol/tests/test-cil-copy.h b/libsepol/tests/test-cil-copy.h
+new file mode 100644
+index 000000000000..710dc86c4842
+--- /dev/null
++++ b/libsepol/tests/test-cil-copy.h
+@@ -0,0 +1,10 @@
++#ifndef TEST_CIL_COPY_H__
++#define TEST_CIL_COPY_H__
++
++#include <CUnit/Basic.h>
++
++int cil_copy_test_init(void);
++int cil_copy_test_cleanup(void);
++int cil_copy_add_tests(CU_pSuite suite);
++
++#endif
 -- 
 2.56.1
 
