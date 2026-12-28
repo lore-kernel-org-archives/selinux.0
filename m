@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492134;
-	b=E8laI2Gim3J+LpJ16S3w88wU1KpsnGRAAOYnmb/r7QTZUjMAm8N1yvOOZ6bWCK68NhRg
-	 K7mu+bdSWJQq1nRXTCwvzOAThcw/Pvnli4bh/5E+sJR5KJaUDGODy4MaZfzHHlH1BYj4U
-	 FCi9H6OEiBGSoXEGWCYEMtIV20fKG92DK5P2p8hz1dQm9Q2Ldp9W6E268aEp6i9oM1cHz
-	 urSxn4DWKK/f8MRL02v8Lx6/IGT70Q4aBNGaVwEopHyLRVWTzRZNSNF9tJ9YXauw/ZcLS
-	 aJ3nCrDKmKeT1we0HTQ/bOjp7By8K5Et2YiIPgPBGhDo2iGM8tbzcEz2UdHb/a0lAlg==
+	t=1798492135;
+	b=YKorfIsXAhoz+7hO3jQgmX7TNuHmqfNZoEUUarTz0+wj6OuICTd3F1X4In21K59ACxLO
+	 8kP7gKiV77uoxWiRi31rDm+rFbZ9dhrWyST3af5MPWgpsRjWnuFLTLGJCPpeHOrcP9ETF
+	 2zt1hjX5ieI9gz+ezL9RUoGUnzznjNHqYFlDgG5Y0XmgcaOftCgVuBQh1OjMf14JNpFRp
+	 lWodZGtvNnvAWNIwjCjN95QbC1jsRcYHHl25jKVRCAohWl7oOY8krfeXyyUkxYrddfxEy
+	 1Z2y1mE2DrX7IRbkQdV+iyKhxL5Z83qZEXmBwYmm4VC9pDNffJ68CwmeLPRAz/86VFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492134;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492135;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=wHIlo8dtNoBE6BjkKcGAkhmP3+h6cK6OTqaTrH6hsok=;
-	b=vNuD3D047dMkE/i3zzUo2N8ZJDyZr8WeeLG9GZPhq+hqoxyQjz7cXucjxf0VfzfDbHC3
-	 v7hxaXSzCrLkTyofHlhv+xL0/ewzNN+ytZ0njTyeBElvVC158dvZTS77M7V4KcdVHA0ys
-	 SFFZ2CSRcO/8js48t5upUu6H5LYTphdNX5lKS3y/BcaqtkHM8yU9sAuvMefkX3F8NEIPu
-	 OlNFqHAHDTnaxWUdLG0THpea1wD8gPeCyVBefHps2NpRRP0Oov5oBWNZ/zojmqpwXwBZD
-	 +8LjBbXQWBut1a/aip6+Mx6tYBU9A/tHUmIvZGJXXYbhOWC3J7YbpDrvwk2oLeOMOsA==
+	bh=OAcl+yfmc3vOFTwwNtFoh/wGi1/ot6khf3usJUEVL50=;
+	b=bq2pUut08HZC598kOKiWob0ezfnvE0zfLjVtwuYIA5SkHlXFLmLhG0E/ArGV/L50Mox+
+	 eTh8wEWzPYeEfZjrzl5l7kNpmHiv/57eRb2pgLC93W26ZcAcYhSnGPuYAc1CjHzoWG27o
+	 o/PSUBSE8cyNNB07E2qmOGAcTADgf5XOicSEe1UIS7zHaKRmflCmpnFUXVweKq9w15k98
+	 swCpzneXjply9CWR9bDt44kQMTQwarWmhAiPrst7xyMFeRLbrIpjmxfZKrVePMixunO4K
+	 nw+EqDlUcqjcopGVBpZYEABYm9UkcnXUDIvXbNNCw1+qbPJ3zWL6favDkFYPNxUEXwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dcW8ypW+;
-	arc=none smtp.remote-ip=209.85.222.169
-Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="y/dsPmKw";
+	arc=none smtp.remote-ip=209.85.222.182
+Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46C0F606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0321606A68A
 	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46C0F606A68E
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0321606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dcW8ypW+
-Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-953020da262so852587785a.2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y/dsPmKw
+Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-95270c9b52eso632425585a.0
         for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492133; x=1799096933; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492134; x=1799096934; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wHIlo8dtNoBE6BjkKcGAkhmP3+h6cK6OTqaTrH6hsok=;
-        b=dcW8ypW+8l+28uO9iU+KSEfQHriwWshYBzMdyY8lX5MiYWWzJGSgCC2pG4ujGD0G2J
-         lAfa94dhijZFzhv5ZBdlPCoKSDaUCDsbvHDsWn4VuDdpICOKzPRiIPAPZbE2pMaKs7Yp
-         PxavM+r/QwH2Y3GcP3ANpC9K8TeuiO7KvG3QmiT4vevLvjDWYvRgv+mf8H+TxnCPDqqa
-         xcCZE7CD5vKI5fFabPZz6Gw8QAvPVytJT0maBjvm9UVUNGcaKLHsPJgP8lavhdntLTuN
-         JHxjEGItpsC/8yX3O5fHgrTc57m8IlwkDRRVerbEZ8eqC8ooBwRLrpJiFjHyef1ZqZD8
-         CRmA==
+        bh=OAcl+yfmc3vOFTwwNtFoh/wGi1/ot6khf3usJUEVL50=;
+        b=y/dsPmKwwJYbbc6nM82neuvN3+weRH4PxIxCFUKAB/kyintzDyij2L/jl7YPOeILHf
+         pptTY/V0d8TYXyhTMVo6XgU0pVXBom2BUL14TixxyyiD8h9fAX3vFYUTeI/henW5KvEy
+         iuHDrYYct/bDKH2agNseugc6tgUKJsUwPAkgaT/pqt4ZTbEXpRsh8kr0P4BMrslkKp0/
+         OreibQI7jIMgXHvN8JvUTWs63/tcOVZzebt15/NinK1ukoe93UhPnQGZMzvOdxBlz8Bc
+         qSYm9sO1WFM9CNR9iVG88ca8pQ0bOJbsXSx8mRgBz0ZfmZ049pRVibSfqf8zAAx4/DOT
+         ik7g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492133; x=1799096933;
+        d=1e100.net; s=20260707; t=1798492134; x=1799096934;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wHIlo8dtNoBE6BjkKcGAkhmP3+h6cK6OTqaTrH6hsok=;
-        b=VCGaMiO/ncwn7ANkSUhp1v+JmS8NVAjULnTBDBVqi5Bu4kMQIjoaxGkHnGxUTa3/Gs
-         dkSQ2/Sowx9lbkN9+c5TQ5VcRVfOFKAg45v7N8IzXpRFHR/0cmRMOl8CDdFa8PtN9gP5
-         CnJ0it/cAPj8xPvIt9KlPT+68CMUoMr8Eep8Yt3Kdu57ny+u0iBiXFWD7PuQdhOG2s3D
-         tFYQGVCU+cpqqW0PP6BOgiskfxudaReh4PgWt6gz7bXj9bV+PYPzAiBZhz5Rp8xHz0iO
-         2xLF7753BivOpeR3Z8PdP4OzdeTLbhERBMj7cLrLArQYcxyShaUpt5ujdCK6om/64E/Q
-         vKdw==
-X-Gm-Message-State: AB4q+uG7ASLx1KlslqepZxoRBUh5MbqGPjtQ2c3hxLfBIs8ahPoI0fVV
-	rC7PnRDZ8REsg/az8kCzWJi5KDNWfWjToAUz/b51c+jmc+MkEatRmhp98nrWCDze
-X-Gm-Gg: AZFdTZdYrLW3vIT1O5SA8t26XF+93dkiiHMGEnljD/qVI7J9pJnWaSs49Pcwv9Yq6y3
-	wkJY+AeH2WMLexvyGZ6op5Xh3g5NnAYE3tmPRzyTkMP/dpQ4nJdDpgvEyVbrGrWb6sEKURZZli/
-	IDiczMIPDZKdr8L7Zq9kXLfeXoHRM0X8XytgEsKxsNOEiXAFZiACzEhEaiyW9OBJgwrkNoWO3q8
-	8UkevwJU76gPIqKPePQxS+I/+1ZsevK1NxpUZLTBsOHn/w5GpM2NCE/mRHhq1cnvHb+h+FFVk1P
-	WKtxvs7cYZSyRUfSkip3jvbdrz4xfDh5IfigI5PtJxO66pDslTflXN+lLJUkIxb4N8/uA8KhrLv
-	XHB25XYFEP6G40u3c8ubZrUOvQBBSxHLDiB36zmrA8LbPhrgKLMamaV4hr7DGO4pOWrv7p7o5QS
-	KJB55pjtnMoflLb/xP7J6zIDXPStaHWp2MxOz+Qx70Fj7pAOQVxil/NigCde0Zbuw0Fl7l0Gmq+
-	lgt0sAvgJYggsCBmYsvvm/gSPQOIGCb2DoFP245mwZO9RSLFIsShXRAebxdhvcm3EcheAAXgUpM
-	6iMBiBEG3wbJH5i7M4rMCi2lmJ2JvEZ0scHPuGmc0C783n2V76cs3pBIf3A4fnzAtKlvAjsbxbM
-	j2eXn9wYa1/dzA3wQvTU5F2M0TmefboM9axvjDjZz9yzsafMeXYArdRoIYbqsrHdFFZppcJBiT1
-	JzY6qw4dqMeWPTm1MfIeB6V22s4tLhtwkE1YXLgWxV5O9KFeiSMbOC753xL3bQmxyEpJ7G
-X-Received: by 2002:a05:620a:45a3:b0:949:5e26:e92c with SMTP id af79cd13be357-9562ba389c9mr3871259385a.72.1798492133168;
+        bh=OAcl+yfmc3vOFTwwNtFoh/wGi1/ot6khf3usJUEVL50=;
+        b=ThONlhkzAhrHvKfsmoM7V8XIMycIfMLYWE+ixfDJaHRHK8fNexSUFpLJYO67LlnUw+
+         FCtreQF6A17vb7ntlnTXVUrZRk6mhZ5fY5PsRW4W9FcqLKMeoPkKu3Q0TLEc4SLsxbpn
+         Vkgrfee+i20c0FksHTzJUlF0BtjNWygXhXbVuMYKi+rdDfrelCwiPb2IMlEo/u9vwheW
+         26RK5Pb4ONDq/UELPWo/cBZL2KBZnky99pKeLKC6w1ARlGz2IZYTgm8XkT0slyptIwd4
+         WB6wMnhuAaL66iBQNhejgBTaMpoL3RsYxv9I7VF1qIjh8x4J+AxgoJge+j2kkV3R+lEt
+         mMEQ==
+X-Gm-Message-State: AB4q+uHZFUz2huVYpHD61HmjH+vI632/CsqvG1bR7lRVynnl0Jgjr/K4
+	2xKM6Jd4MwRTsUsZrvBpFYSXOQOF8f9a8JxarFJ7ipFeiOrgBpxw9guB44z3WrfI
+X-Gm-Gg: AZFdTZfq1/yL+SSAd/tg0298XjbDwdpeuqG5jwJhV4xRPojLsB1d+lSJjt9mZpOfXDv
+	1gkRCIubfbJnNeTsAxQnUay4/i/XvdDE+B/ha+HjDq7wNUhQjQzwdv9Mkr7fqPSdPVoEU0KBCtf
+	D1kBmqDu17Nzq2Y2OqPt05YqtO8tNuvz3RDzGbrIeAvxpHF+V7+DlP37uM54rYaMV6N1p6JLqp8
+	mIa2+kaxUppSppXAI5sHe/D2RQozwVLQ2Os9aur7/klMRF7V3qpY0SpnhCXxkj7YzhgoxWAwhyU
+	WxRxFrGpvyEPXUVlihmm1FjyR31uA6PePjY5bHcehgHcNgEI4zqyiIHSJeqF5o15qsHPlCUHoCl
+	NdWLXbOQPcvqtjbw9+hJ7DFwirWP71lg+l00QrMWkhHGso98tKtWzZ9sY2qqvFQA+v7w9nS7sQe
+	kedb9Zankddu/yigjXEy2MqALLBbQfc+Z6bPnsY8Vr91EWKVtj2dwZ9zgj7J7bYUt9n4O5+dZBc
+	pgeOIk5v2+GQIhYPkRkYaC2xVTczk0wLhkmzwCPbJkCJi2zYzsH9e7DsZKHaYUWt8C4wUGyG2oS
+	5r6i7IA65XP2/OtjaL4VtB2MWAaPEI2YYLv4ZUQPz1bFbNs/z680gxL/Yuq7O3QMpX0sD+//PV0
+	OPbtAzbHfHTcV+c0m5uCjC0CqinjFHNOqxMnizFXocZ0NpY2aytU0m2XCM5rYN8aZHd+hOwSZhr
+	t/ripdvokspMt7QrxB8ZdPwVCqWvpQndHUrhzA+51Y5hWIR0WmvhoisCyC5++YdClqB+Mm
+X-Received: by 2002:a05:620a:440f:b0:950:fc70:1b67 with SMTP id af79cd13be357-95627c1e8acmr3629412585a.4.1798492133663;
         Mon, 28 Dec 2026 13:08:53 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.52
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:08:52 -0800 (PST)
+        Mon, 28 Dec 2026 13:08:53 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 173/423] libsepol/cil: write one level statement per sensitivity to policy.conf
-Date: Mon, 28 Dec 2026 16:02:04 -0500
-Message-ID: <20261228210648.3758819-173-stephen.smalley.work@gmail.com>
+Subject: [PATCH 174/423] libsepol: write no booleanif without rules when converting to CIL
+Date: Mon, 28 Dec 2026 16:02:05 -0500
+Message-ID: <20261228210648.3758819-174-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,314 +104,218 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The categories of a sensitivity can be given in several statements:
+A kernel policy can hold a conditional without any rule, e.g. when
+the only rule of the conditional is for a set of types that turns out
+to be empty and the policy was built without optimization.
+"checkpolicy -C" on such a binary policy writes
 
-    (sensitivitycategory s0 (c0))
-    (sensitivitycategory s0 (c1))
+    (booleanif b
+    )
 
-secil2conf writes a level statement for each of them,
+and secilc refuses it, as a booleanif needs a true or a false block.
 
-    level s0:c0;
-    level s0:c1;
+Leave these conditionals out, as the converter for modules does.  The
+boolean is still declared.
 
-and checkpolicy refuses the second one.  secilc compiles the policy,
-as the binary writer merges the category sets into one level.
-
-Collect the categories of all the statements for a sensitivity and
-write them, in category order, in a single level statement.
-
-Fixes: 3fe4499f7d55 ("libsepol/cil: Add ability to write policy.conf file from CIL AST")
-Reference: ANT-2026-EAG0PO78
+Fixes: 70a480bfcd46 ("libsepol: Add ability to convert binary policy to CIL")
+Reference: ANT-2026-PJ6J61XQ
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsepol/cil/src/cil_policy.c    |  44 +++++++--
- libsepol/tests/libsepol-tests.c  |   2 +
- libsepol/tests/test-cil-levels.c | 162 +++++++++++++++++++++++++++++++
- libsepol/tests/test-cil-levels.h |  10 ++
- 4 files changed, 210 insertions(+), 8 deletions(-)
- create mode 100644 libsepol/tests/test-cil-levels.c
- create mode 100644 libsepol/tests/test-cil-levels.h
+ libsepol/src/kernel_to_cil.c                  |  5 ++
+ libsepol/tests/libsepol-tests.c               |  2 +
+ .../test-kernel-to-cil/empty-cond.conf        | 33 +++++++
+ libsepol/tests/test-kernel-to-cil-cond.c      | 90 +++++++++++++++++++
+ libsepol/tests/test-kernel-to-cil-cond.h      | 10 +++
+ 5 files changed, 140 insertions(+)
+ create mode 100644 libsepol/tests/policies/test-kernel-to-cil/empty-cond.conf
+ create mode 100644 libsepol/tests/test-kernel-to-cil-cond.c
+ create mode 100644 libsepol/tests/test-kernel-to-cil-cond.h
 
-diff --git a/libsepol/cil/src/cil_policy.c b/libsepol/cil/src/cil_policy.c
-index 25f73d265b00..e1c450c151fd 100644
---- a/libsepol/cil/src/cil_policy.c
-+++ b/libsepol/cil/src/cil_policy.c
-@@ -46,6 +46,7 @@
- #include "cil_policy.h"
- #include "cil_tree.h"
- #include "cil_list.h"
-+#include "cil_log.h"
- #include "cil_symtab.h"
+diff --git a/libsepol/src/kernel_to_cil.c b/libsepol/src/kernel_to_cil.c
+index 9c984cfeebdd..6bd4220d7ad5 100644
+--- a/libsepol/src/kernel_to_cil.c
++++ b/libsepol/src/kernel_to_cil.c
+@@ -2369,6 +2369,11 @@ static int write_cond_nodes_to_cil(FILE *out, struct policydb *pdb)
+ 		expr = cond_data[i].expr;
+ 		cond = cond_data[i].cond;
  
- enum cil_statement_list {
-@@ -973,22 +974,49 @@ static void cil_categories_to_policy(FILE *out, struct cil_list *catorder,
- 	}
- }
- 
--static void cil_levels_to_policy(FILE *out, struct cil_list *sensorder)
-+static void cil_levels_to_policy(FILE *out, struct cil_list *sensorder,
-+				 struct cil_list *catorder)
- {
--	struct cil_list_item *i1, *i2;
-+	struct cil_list_item *i1, *i2, *i3;
- 	struct cil_sens *sens;
-+	struct cil_cats *cats, all_cats;
-+	struct cil_cat *cat;
-+	ebitmap_t bitmap;
- 
- 	cil_list_for_each(i1, sensorder) {
- 		sens = i1->data;
-+		/* A sensitivity may only have a single level statement */
-+		ebitmap_init(&bitmap);
- 		if (sens->cats_list) {
- 			cil_list_for_each(i2, sens->cats_list) {
--				fprintf(out, "level %s:", sens->datum.fqn);
--				cil_cats_to_policy(out, i2->data);
--				fprintf(out, ";\n");
-+				cats = i2->data;
-+				cil_list_for_each(i3, cats->datum_expr) {
-+					cat = i3->data;
-+					if (ebitmap_set_bit(&bitmap, cat->value,
-+							    1)) {
-+						cil_log(CIL_ERR,
-+							"Failed to set cat bit\n");
-+						exit(1);
-+					}
-+				}
- 			}
--		} else {
--			fprintf(out, "level %s;\n", sens->datum.fqn);
- 		}
-+		fprintf(out, "level %s", sens->datum.fqn);
-+		if (!ebitmap_is_empty(&bitmap)) {
-+			cil_list_init(&all_cats.datum_expr, CIL_CAT);
-+			cil_list_for_each(i2, catorder) {
-+				cat = i2->data;
-+				if (ebitmap_get_bit(&bitmap, cat->value)) {
-+					cil_list_append(all_cats.datum_expr,
-+							CIL_DATUM, cat);
-+				}
-+			}
-+			fprintf(out, ":");
-+			cil_cats_to_policy(out, &all_cats);
-+			cil_list_destroy(&all_cats.datum_expr, CIL_FALSE);
++		/* CIL requires a booleanif to have a true or a false block */
++		if (cond->true_list == NULL && cond->false_list == NULL) {
++			continue;
 +		}
-+		fprintf(out, ";\n");
-+		ebitmap_destroy(&bitmap);
- 	}
- }
++
+ 		sepol_printf(out, "(booleanif %s\n", expr);
  
-@@ -2410,7 +2438,7 @@ int cil_gen_policy(FILE *out, struct cil_db *db)
- 		cil_dominance_to_policy(out, db->sensitivityorder);
- 		cil_categories_to_policy(out, db->catorder,
- 					 lists[CIL_LIST_CATALIAS]);
--		cil_levels_to_policy(out, db->sensitivityorder);
-+		cil_levels_to_policy(out, db->sensitivityorder, db->catorder);
- 		cil_mlsconstrains_to_policy(out, db,
- 					    lists[CIL_LIST_MLSCONSTRAIN]);
- 		cil_validatetrans_to_policy(out, db,
+ 		if (cond->true_list != NULL) {
 diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
-index 53764e948726..b69b670dda3d 100644
+index b69b670dda3d..a59ddece682c 100644
 --- a/libsepol/tests/libsepol-tests.c
 +++ b/libsepol/tests/libsepol-tests.c
-@@ -60,6 +60,7 @@
- #include "test-cil-write-ast-in.h"
+@@ -61,6 +61,7 @@
  #include "test-cil-write-ast-emptied.h"
  #include "test-cil-in-macro.h"
-+#include "test-cil-levels.h"
+ #include "test-cil-levels.h"
++#include "test-kernel-to-cil-cond.h"
  #include "test-cil-validatetrans.h"
  #include "test-cil-filecon-any.h"
  #include "test-cil-write-ast-classorder.h"
-@@ -151,6 +152,7 @@ static bool do_tests(int interactive, int verbose)
- 	DECLARE_SUITE(cil_write_ast_in);
+@@ -153,6 +154,7 @@ static bool do_tests(int interactive, int verbose)
  	DECLARE_SUITE(cil_write_ast_emptied);
  	DECLARE_SUITE(cil_in_macro);
-+	DECLARE_SUITE(cil_levels);
+ 	DECLARE_SUITE(cil_levels);
++	DECLARE_SUITE(kernel_to_cil_cond);
  	DECLARE_SUITE(cil_validatetrans);
  	DECLARE_SUITE(cil_filecon_any);
  	DECLARE_SUITE(cil_write_ast_classorder);
-diff --git a/libsepol/tests/test-cil-levels.c b/libsepol/tests/test-cil-levels.c
+diff --git a/libsepol/tests/policies/test-kernel-to-cil/empty-cond.conf b/libsepol/tests/policies/test-kernel-to-cil/empty-cond.conf
 new file mode 100644
-index 000000000000..c5c64a0e4dca
+index 000000000000..4a66c2eec979
 --- /dev/null
-+++ b/libsepol/tests/test-cil-levels.c
-@@ -0,0 +1,162 @@
-+#include "test-cil-levels.h"
++++ b/libsepol/tests/policies/test-kernel-to-cil/empty-cond.conf
+@@ -0,0 +1,33 @@
++class process
++class file
++
++sid kernel
++
++class process { transition }
++class file { read }
++
++ifdef(`enable_mls',`
++sensitivity s0;
++dominance { s0 }
++category c0;
++level s0:c0;
++
++mlsconstrain process { transition } ( h1 dom h2 );
++')
++
++type sys_isid;
++type cond_tgt_t;
++bool empty_cond_bool false;
++bool used_cond_bool false;
++allow sys_isid self : process transition;
++# the type set is empty, so this conditional is left without any rule
++if (empty_cond_bool) {
++	allow { sys_isid -sys_isid } cond_tgt_t : file read;
++}
++if (used_cond_bool) {
++	allow sys_isid cond_tgt_t : file read;
++}
++role sys_role;
++role sys_role types { sys_isid cond_tgt_t };
++gen_user(sys_user,, sys_role, s0, s0 - s0:c0)
++sid kernel gen_context(sys_user:sys_role:sys_isid, s0)
+diff --git a/libsepol/tests/test-kernel-to-cil-cond.c b/libsepol/tests/test-kernel-to-cil-cond.c
+new file mode 100644
+index 000000000000..0b569832b9d0
+--- /dev/null
++++ b/libsepol/tests/test-kernel-to-cil-cond.c
+@@ -0,0 +1,90 @@
++#include "test-kernel-to-cil-cond.h"
 +
 +#include "helpers.h"
 +
 +#include <sepol/cil/cil.h>
++#include <sepol/kernel_to_cil.h>
++#include <sepol/policydb/expand.h>
++#include <sepol/policydb/link.h>
 +
 +#include <stdio.h>
 +#include <stdlib.h>
 +#include <string.h>
 +
-+/* The categories are declared in the reverse of their categoryorder. */
-+static const char base[] = "(class file (read))\n"
-+			   "(classorder (file))\n"
-+			   "(sid kernel)\n"
-+			   "(sidorder (kernel))\n"
-+			   "(category c4)\n"
-+			   "(category c3)\n"
-+			   "(category c2)\n"
-+			   "(category c1)\n"
-+			   "(category c0)\n"
-+			   "(categoryorder (c0 c1 c2 c3 c4))\n"
-+			   "(categoryalias a3)\n"
-+			   "(categoryaliasactual a3 c3)\n"
-+			   "(categoryset middle (range c1 c3))\n"
-+			   "(sensitivity s0)\n"
-+			   "(sensitivity s1)\n"
-+			   "(sensitivityorder (s0 s1))\n"
-+			   "(sensitivityalias high)\n"
-+			   "(sensitivityaliasactual high s1)\n"
-+			   "(user u)\n"
-+			   "(role r)\n"
-+			   "(userrole u r)\n"
-+			   "(userlevel u (s0))\n"
-+			   "(userrange u ((s0) (s0)))\n"
-+			   "(type t)\n"
-+			   "(roletype r t)\n"
-+			   "(sidcontext kernel (u r t ((s0) (s0))))\n"
-+			   "(allow t self (file (read)))\n"
-+			   "(mlsconstrain (file (read)) (dom h1 l2))\n";
++extern int mls;
 +
-+int cil_levels_test_init(void)
++int kernel_to_cil_cond_test_init(void)
 +{
 +	return 0;
 +}
 +
-+int cil_levels_test_cleanup(void)
++int kernel_to_cil_cond_test_cleanup(void)
 +{
 +	return 0;
 +}
 +
 +/*
-+ * A policy.conf may hold a single level statement for each sensitivity,
-+ * however many sensitivitycategory statements give it categories. Compare
-+ * everything written between the category declarations and the MLS
-+ * constraints with the expected level statements, so that a surplus one is
-+ * noticed as well.
++ * A conditional whose only rule is on an empty type set is kept in the kernel
++ * policy without any rule. CIL has no syntax for a booleanif without a true
++ * or false block, so the CIL writer must leave such a conditional out; what
++ * it writes has to be accepted by the CIL compiler.
 + */
-+static void test_levels(const char *cil, const char *levels)
++static void test_kernel_to_cil_empty_cond(void)
 +{
-+	cil_db_t *db = NULL;
-+	char *buf = NULL, *start, *end;
++	policydb_t basemod, expanded;
++	cond_node_t *cond;
++	cil_db_t *db;
++	char *buf = NULL;
 +	size_t len = 0;
++	unsigned int empty = 0;
 +	FILE *out;
-+	int rc;
 +
-+	cil_db_init(&db);
-+	cil_set_mls(db, 1);
++	if (test_load_policy(&basemod, POLICY_BASE, mls, "test-kernel-to-cil",
++			     "empty-cond.conf"))
++		CU_FAIL_FATAL("Failed to load policy");
 +
-+	rc = cil_add_file(db, "base.cil", base, strlen(base));
-+	CU_ASSERT_FATAL(rc == SEPOL_OK);
-+	rc = cil_add_file(db, "levels.cil", cil, strlen(cil));
-+	CU_ASSERT_FATAL(rc == SEPOL_OK);
-+	rc = cil_compile(db);
-+	CU_ASSERT_FATAL(rc == SEPOL_OK);
++	if (link_modules(NULL, &basemod, NULL, 0, 0))
++		CU_FAIL_FATAL("Failed to link base module");
++
++	if (policydb_init(&expanded))
++		CU_FAIL_FATAL("Failed to initialize policy");
++
++	if (expand_module(NULL, &basemod, &expanded, 0, 0))
++		CU_FAIL_FATAL("Failed to expand policy");
++
++	for (cond = expanded.cond_list; cond != NULL; cond = cond->next) {
++		if (cond->true_list == NULL && cond->false_list == NULL)
++			empty++;
++	}
++	CU_ASSERT_EQUAL(empty, 1);
 +
 +	out = open_memstream(&buf, &len);
 +	CU_ASSERT_PTR_NOT_NULL_FATAL(out);
-+	cil_write_policy_conf(out, db);
++	CU_ASSERT(sepol_kernel_policydb_to_cil(out, &expanded) == 0);
 +	CU_ASSERT_FATAL(fclose(out) == 0);
 +	CU_ASSERT_PTR_NOT_NULL_FATAL(buf);
 +
-+	start = strstr(buf, "\nlevel ");
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(start);
-+	end = strstr(start, "\nmlsconstrain ");
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(end);
-+	*end = '\0';
-+	CU_ASSERT_STRING_EQUAL(start + 1, levels);
++	CU_ASSERT_PTR_NOT_NULL(
++		strstr(buf, "(boolean empty_cond_bool false)\n"));
++	CU_ASSERT_PTR_NULL(strstr(buf, "(booleanif empty_cond_bool"));
++	CU_ASSERT_PTR_NOT_NULL(strstr(buf, "(booleanif used_cond_bool\n"));
++
++	cil_db_init(&db);
++	CU_ASSERT(cil_add_file(db, "empty-cond.cil", buf, len) == 0);
++	CU_ASSERT(cil_compile(db) == 0);
++	cil_db_destroy(&db);
 +
 +	free(buf);
-+	cil_db_destroy(&db);
++	policydb_destroy(&basemod);
++	policydb_destroy(&expanded);
 +}
 +
-+static void test_cil_levels_single(void)
++int kernel_to_cil_cond_add_tests(CU_pSuite suite)
 +{
-+	test_levels("(sensitivitycategory s0 (c0 c1 c2 c4))\n",
-+		    "level s0:c0.c2,c4;\n"
-+		    "level s1;");
-+}
-+
-+/* Neighbouring categories from different statements are joined in a range. */
-+static void test_cil_levels_multiple(void)
-+{
-+	test_levels("(sensitivitycategory s0 (c2))\n"
-+		    "(sensitivitycategory s1 (c4 c2 c0))\n"
-+		    "(sensitivitycategory s0 (c0))\n"
-+		    "(sensitivitycategory high (c1 a3))\n"
-+		    "(sensitivitycategory s0 (c4))\n"
-+		    "(sensitivitycategory s0 (c1))\n",
-+		    "level s0:c0.c2,c4;\n"
-+		    "level s1:c0.c4;");
-+}
-+
-+/* A category associated several times is still written only once. */
-+static void test_cil_levels_overlap(void)
-+{
-+	test_levels("(macro assoc ((sensitivity s))\n"
-+		    "  (sensitivitycategory s (middle)))\n"
-+		    "(call assoc (s0))\n"
-+		    "(call assoc (s0))\n"
-+		    "(sensitivitycategory s0 (c3 c1 c3))\n"
-+		    "(call assoc (s1))\n"
-+		    "(sensitivitycategory s1 (range c2 c4))\n",
-+		    "level s0:c1.c3;\n"
-+		    "level s1:c1.c4;");
-+}
-+
-+/* An expression that selects no category adds no colon and no comma. */
-+static void test_cil_levels_empty(void)
-+{
-+	test_levels("(sensitivitycategory s0 (not (all)))\n"
-+		    "(sensitivitycategory s0 (c0))\n"
-+		    "(sensitivitycategory s0 (not (all)))\n"
-+		    "(sensitivitycategory s0 (c2))\n"
-+		    "(sensitivitycategory s1 (not (all)))\n",
-+		    "level s0:c0,c2;\n"
-+		    "level s1;");
-+}
-+
-+int cil_levels_add_tests(CU_pSuite suite)
-+{
-+	if (NULL ==
-+	    CU_add_test(suite, "cil_levels_single", test_cil_levels_single)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	if (NULL == CU_add_test(suite, "cil_levels_multiple",
-+				test_cil_levels_multiple)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	if (NULL ==
-+	    CU_add_test(suite, "cil_levels_overlap", test_cil_levels_overlap)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	if (NULL ==
-+	    CU_add_test(suite, "cil_levels_empty", test_cil_levels_empty)) {
++	if (NULL == CU_add_test(suite, "kernel_to_cil_empty_cond",
++				test_kernel_to_cil_empty_cond)) {
 +		CU_cleanup_registry();
 +		return CU_get_error();
 +	}
 +	return 0;
 +}
-diff --git a/libsepol/tests/test-cil-levels.h b/libsepol/tests/test-cil-levels.h
+diff --git a/libsepol/tests/test-kernel-to-cil-cond.h b/libsepol/tests/test-kernel-to-cil-cond.h
 new file mode 100644
-index 000000000000..48173216d758
+index 000000000000..edfc60718cb4
 --- /dev/null
-+++ b/libsepol/tests/test-cil-levels.h
++++ b/libsepol/tests/test-kernel-to-cil-cond.h
 @@ -0,0 +1,10 @@
-+#ifndef TEST_CIL_LEVELS_H__
-+#define TEST_CIL_LEVELS_H__
++#ifndef TEST_KERNEL_TO_CIL_COND_H__
++#define TEST_KERNEL_TO_CIL_COND_H__
 +
 +#include <CUnit/Basic.h>
 +
-+int cil_levels_test_init(void);
-+int cil_levels_test_cleanup(void);
-+int cil_levels_add_tests(CU_pSuite suite);
++int kernel_to_cil_cond_test_init(void);
++int kernel_to_cil_cond_test_cleanup(void);
++int kernel_to_cil_cond_add_tests(CU_pSuite suite);
 +
 +#endif
 -- 
