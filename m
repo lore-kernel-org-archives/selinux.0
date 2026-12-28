@@ -1,81 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492051;
-	b=FlIdztx4c+A6fmrLyGrXLCtjItkSMAF8hcCZnKYtIUAk3lQlwCQ0KFxnxc2PtTMAees7
-	 7TCm311LOVKrVa0AJrAvh1uRO/OTG4KxgKLNqomwbIUG4rIRKJRLe15BLKabkQaubfBXB
-	 NnrvHnDgN3aEDFCWmMJ7HdkXDK1/ddY+aEA6NSfjU1nUCBPk4c18J+5bxm7Olu3GpmZn1
-	 EPaeC0Jfi5n7iB/h5g2Uw+L48W714UNT5GDF99r95uOJop2zV/hLQ8Ysq+fre38HFgS4d
-	 rFZtZXGUHzBaVYt68sqHd+WK2iNVHFdf3TmooEjXWSlD2EQAfxSdr6bgpGgnjg+uvgw==
+	t=1798492052;
+	b=pNtA+D7JLNyppndMSrSGNpQGC8VUviQwrwlT1JRrv+L10VI1RyhkuN4eevjU+xbhqsDV
+	 LIMxHw74P70QywBVYErRm3kNACty7O/LFE2nrA10uYZtao4cuiVFP/JSlZsdMFpeVRl9p
+	 XaFWH/xZ+Mj2tdDeQ7p+Jd6y0JUHmF4Z/+LTS7/VhRK2XP03AjzNBn1DhxbgwMK0WST/r
+	 Ds8SSjvxAMivKWNsHyyVygjHpuvXDTvGpZwIFFLjNuH0FgSY8ZubHdVZ80pDxZClyt1ZB
+	 0psRbzQKNeR+ijyNTesbuZSpFb0Z6f9az/yF0piL80z1/RtzTd1dUmcRdyWHaMz7uVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492051;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492052;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=JnB1Ifm7iGa/jsRt1ACBFAMEfB6Iw6DBxp/wa0dI7ic=;
-	b=iJHzAy9aCoOYieGdTY1eTscsOS3ufsOZbswD8g7m4oiGkcwxSrhzxxZCMsalqNUL+qmE
-	 6Y0JN1sBlNPmNcbyApDvs7FxEfAwJJ5oqRuZOnc0DDanEVEtUQDYGbsoZP9q/h9VXjzDn
-	 PpMQiNmkI2XPt2/Yv1ea61QJdiWeu08zpX1GpKoGudzjkZxVb/6FcZX+HkYN39pZABphI
-	 IceCb8yyXuA+nlp7syG25b/jpI2zNkRsWz5HJBoZldcvIebO1MlkbcoExAZpL73Qj7gU0
-	 tqFPoGAjc4u2qR1ms4U23ZApQRqxcrrw053WUWvQ2DFm/scEIxvI0z+qcBsesheQBuw==
+	bh=N+FnNmnZTTRtznl40W8qpvNw5kXeImNjgiA1mQdhvWA=;
+	b=DR0WWAw3YoU4pYWhhEWZGF6Duc+Pq+O3TwnCUg7cSqHkOpVKgfy3shZ90hDCF639BZjD
+	 K1S8ecs9EOXVpL5x35wuZ59LnwA4KP5nHbFnUd4RSDNfvts4JSuWATRnZexCEhxemV3lb
+	 n6Wpob9/rCyrxgvwuJM61CcHFrN79BJtDfuMT0OrlsfdVWYn/Xs9e6EEORxSwYz3lfgy3
+	 RgseKxGI7JwEvURlgG/gIgEXytnVEnAiKg0ATu35y+6nS+XyF2vIqedc9oXPP+yJ+kP+d
+	 UFmWbkfUX1b0BRMv/bexB0zHmLMueHW4s4PhqSXMUYnlu5c3rH0ljqYQhtuAxdPt9OA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CG2xpArQ;
-	arc=none smtp.remote-ip=209.85.222.173
-Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wqp3ZEuQ;
+	arc=none smtp.remote-ip=209.85.222.170
+Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89E6C606A68B
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:07:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89E6C606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EBCB606A68D
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:07:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EBCB606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CG2xpArQ
-Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-94c3441515fso736598985a.0
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:07:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wqp3ZEuQ
+Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-94c649bfee7so428051085a.0
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:07:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492050; x=1799096850; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492051; x=1799096851; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JnB1Ifm7iGa/jsRt1ACBFAMEfB6Iw6DBxp/wa0dI7ic=;
-        b=CG2xpArQCf0zSItiUwd67jQBo2LZAjhkek7lLVFSgrcHzLq33GJ/10GwFlG1Z9JpLV
-         giXdvTXw5rG7FGb7yPhjc8d7DLRMEtl0ESAP1Dfbi3+VyuoLmt9nxvP1TV+zw5eZA/aL
-         XUnS/AkqzaiKETYR0rL3HhAjVxfrV8eUDiBJvJWV+x9R96bFrDzVPFINyfERQUU0Qnlj
-         GuFxQE/VhTZCTzzTf29DMs+5Kv4BfmFI4vWsSqDTbrcuv7bGGReOcS5cODu5GYnHipWo
-         PZCIXwdIAI5MgTqGWX+RAj8aw79dSLjxTmVGiwbuvVY8t5Idmd2tnU3SF5NpiEe1ZrI1
-         QQIA==
+        bh=N+FnNmnZTTRtznl40W8qpvNw5kXeImNjgiA1mQdhvWA=;
+        b=Wqp3ZEuQ5xDJFNc/dnzKY6fZ0AwTMSzD1UXNkF9upFIT8cnORsBfAO70pN7PtCRXPx
+         0rVsuj4EmVhX4k7B2S+Yf1a8Nrz3Jt1zuWrWHmEzmza3zzWQXW5+VQ7U2CuHmt8eAq6U
+         uySZo5aIWex/4NdQorg7lPMMyGyTKRc5Z2cOZ/m72blI+/HN4GX8AIew1vk4w86kMHnS
+         aCTEk1JQrRt8/nHHIglKquGRDaaxvNAvoMLhJGbobeuL+oFotsM5SMolw7/FC/uK69rq
+         POKaPE7SUROLsuf/4IKzv2ERWaeyCsolxKVXDdmsSO5bLtvZe3ejRJ2MG9YRd3yxuVRq
+         3vZg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492050; x=1799096850;
+        d=1e100.net; s=20260707; t=1798492051; x=1799096851;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JnB1Ifm7iGa/jsRt1ACBFAMEfB6Iw6DBxp/wa0dI7ic=;
-        b=OvaD5HDp/9SiBupJmDVFqkZpo/+6M/USdRjfrBjWagiXubUSM4r5ahRnq7q337gcWa
-         TXC1IU4CtZuC7q5oiVxzwemf8a3IsbZOjjZOecdDw2B5Jwz+K/62+daTDwmde8InZRa7
-         K7gDyyA81dPFj6r+5LngfiG7hFTq12RslRta08fLGYupT1A9wDaYkNsETMzGUb6xSJ1Z
-         Jup9UFqpfMEejTKGBm1dF4jU8aHDTZITyyZbpEJj7LI3DznGktpJFseoZ7uq1VGL1aAU
-         tQKv38aeP4P6IzYyw48H/L7iulEYWseqcGQBm+WXhEpfmI0YMFSrb8bpWB66XBOeK4Gi
-         0FcA==
-X-Gm-Message-State: AB4q+uGyGjbdrN9lF1c2MaWMIY8cey8Kf/wEEOt4HMb6/tHXReARZbve
-	AdWImdeoh0DahBFCYWvOIH8EGg+hRGq7u7nQEbgnTFWneg7j3DqqwiDtpePxx6Zn
-X-Gm-Gg: AZFdTZeN8uVt2lVnwwU/Vv7Ut2mv9nTthvmXX8cQkzHUlR3DmDNjnl4G62vRi8e2QSX
-	b4nz3+mU00rDnyLz8bZdLeKht/DhEadfsnJPJQMStYvEXPca4b0ytXya/QTDND3+HlnSys6C+Di
-	vqhhNGZA9hnyyl4EA8GTe3Iq3mGp8pUnGmFUdKG0ANbuD0Z0ZqUQxiHMdl7NOpeLs7GxyfwCsXJ
-	xM7mk2WZ1gT+ucNsKgTCebgzS+SjzeDBZ+m10lFvxnHxBDhm7vodz2PU1i5h0FK4HMDDbcq7lgG
-	jPf6tfh8ZsldFCC1f08He981iK/bZJ2LD7o+kGzPJYEpi0NVhaJ4Ap2m/wLJmrS0pMujJNvogtY
-	7tQcId0ijjXDmS7YFERQ7OAAW776MkaUHN1f7CurKrjGlLSzlxDZ/n1eaFgL+ETHmEK4ojv8BrG
-	jthotk3SLrukuSZx499dd87kbQrJtuoay7ea5z3pdF3Kw/PWohB5EAcxCg+2Xa5xfAaYLAlZskc
-	Hqag7Yql9AbsEKBnC0hRBgFNHNkqz7nvkCQ7KPD45EmMaLrZpC7gtH9MeiLuLS2a3Z+zjDoa10i
-	SezaIxLOGNO4ZKILBXfUeWGNQZBEd/Ri2c7G1f3p580CYj0baKyyAYVl6YlwH6sYCwHwaPlIC5r
-	5qNLv6KcFzo4IXp8GHYrdxHJuCi7I7CosbQDcDdysus9QDwrk0xI1Gxc54vB3ylXLKKjWf2oSxj
-	j1dGAhQwtuvd7tZuDBAhMSebggYVC8/7dqh3pNpzMunw08XeOcC9FIFTANAvlAEL7uyfvDkMRb6
-	oaBXegCCYTxKii/mA==
-X-Received: by 2002:a05:620a:471e:b0:953:d442:5efb with SMTP id af79cd13be357-9562bf08162mr3930300285a.25.1798492050503;
-        Mon, 28 Dec 2026 13:07:30 -0800 (PST)
+        bh=N+FnNmnZTTRtznl40W8qpvNw5kXeImNjgiA1mQdhvWA=;
+        b=zz2CVuzqfdRpE9gdij5+Z1MIMvWE5NvSCB4nt8ulni71XMl8fpxtgEWUgoX+WZdfev
+         ttgrOPg6iGjhGUfmUkzWN9+Iq/Nv41QTgVQLNiSNFc9mGmWM1Y27t+CY5IeZAqq+upqD
+         1zVYAU0psDllhg8fWE9maQD4KO7oDKbSLFX89z6puwKVLX33pvfejP3IYxqjUuOFRRpC
+         dytno8Z2TgLHUEO/r8WVoUXyNPfCd8NAxvD9ceLLXWp2n23+HBDH37Cu4RrlF2P43P+k
+         Fq8OwRc6ol+cDS5Z2SdIW6106ryNYpGUTXS3B+AI5BBHHAOFYWLzJ4favZ/+mK4bPORA
+         3C1w==
+X-Gm-Message-State: AB4q+uH/PYR/saHtChNeiBGY+uZNqPVw0iFMo6yl9WVOkeJ5fmkH0dDS
+	zUfGOe+MhtD122zzkzq31dfRitSW/e4KB3zBaNL7fFHM3eQG5EIcN0mcCZsZPf3T
+X-Gm-Gg: AZFdTZeaC6OvT7Kp1pWUKHG02tTlfX9oYalzuWca+S4uoOuqakAIEyqSwUoNCucy7zR
+	Mq9+TseRX07mXcfd9t7IcPFUiiFGiKHWVOW8eZIp9sJxKw9YmDTo5FCPrU0lxVyA+7aIpXvQQ3I
+	Y1uDbPzIroJFjIFzyoZuT9pM5PYlrTRRp0oj0mUb0dIAnxe5b/JZBN6CZ9sWW/oFVA6jvfkwLCn
+	tMt3Sh9jhMZSDVT6WxuI6YILYAs+Mc6QT0Tp7OPAHojSPVKWEHjKNipYd53+cx5B22BIFdZHBfG
+	uq4/O+1J821ekQwpsuvdn20TnqgZpI5rTbjio6CaWU11s6K+hZBqMOmK0WvRxOOXwiYADLr8rnA
+	tzj0ird4ZcG+z8+QHXQjsLjSMxm0oirFf/vhYFHs7nlG+INaCAdbghlA6nm7StF5rPXpL/aheoV
+	2RTjzoGn+4hbGxHuDBEoroT1FDlxaJ1zp+7z3tWuSMuuCyJuq1W3mvIHOwndSQcZ0wBR38Fp9SM
+	DG1KiZG00P+FVyVRUQ3O8ICRz/tjliyZpJ4WZK9+pMmln+RkYJCxRPZG/7AND+sBvmZENtmDre0
+	I8VY8i1JWAfhw1L/oXD+wgctsM92Yt+O6jhxedh4z1df7BJFYF7Q4UAB4zi8EZE8yd0hAi2+Ysz
+	mrCIrhO6NwS6Hp+VlK/mCaWU1wAXRys4Lc/nM/hf50D03Fre3tNru+Ngt9+sgBP1T1Vf5mrt9UE
+	7P+YjX+YMjdmEpgH014sJNwjQ39Kj8rtJKo/rU08e4ByVbhh5Ne1SrUlYHWimE7XbBLNuv
+X-Received: by 2002:a05:620a:44c8:b0:94c:993a:82dd with SMTP id af79cd13be357-9562d1841d1mr3770902785a.16.1798492051086;
+        Mon, 28 Dec 2026 13:07:31 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
@@ -88,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 035/423] newrole: do not ask the line discipline whether the tty was hung up
-Date: Mon, 28 Dec 2026 15:59:46 -0500
-Message-ID: <20261228210648.3758819-35-stephen.smalley.work@gmail.com>
+Subject: [PATCH 036/423] libsemanage: take a CIL module from the root that has its language file
+Date: Mon, 28 Dec 2026 15:59:47 -0500
+Message-ID: <20261228210648.3758819-36-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -105,218 +104,305 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since commit 257c7f47dfb3 ("newrole: verify that the fd refers to a
-tty"), restore_tty_label() leaves the terminal alone if isatty() fails
-on it, because a terminal that has been hung up may be someone else's
-by then. isatty() is the TCGETS ioctl, which is answered by the line
-discipline, and the command that newrole runs may select another one:
-with N_NULL, TCGETS fails on a terminal that has not been hung up. A
-command that does so before it exits, and has a process left behind
-select N_TTY again later, keeps the terminal at the label of the new
-context, and newrole exits with status 0 and without a message.
+A commit on a read-only store root (semodule -S) compiles the HLL
+modules that it finds in the other roots and keeps the CIL in the root
+that it commits, in the directory that a module of that name and
+priority would have there.  When a root listed later in ro-store-root
+then ships the module as a CIL module, semanage_module_find_path()
+still returns the "cil" file of the earlier root, the first one that it
+finds: semodule -B exits with status 0, semodule -lfull shows the module
+as cil, and the policy is built from the CIL of the old HLL module.
+Rules that the new module no longer has stay, and the ones that it adds
+are missing.  semodule -c -E extracts the old CIL as well.
 
-Ask for the window size instead. The terminal itself answers that,
-whatever the line discipline, and it fails after a hangup as well.
+Commit 2e995eba1307 ("libsemanage: tell the CIL cache of a read-only
+module from a local module") skips such a cache in the writable root,
+which has no language file beside it.  Do the same in every root: the
+CIL of a CIL module is the one in the first root, writable or read-only,
+that has the language file of the module.
 
-Fixes: 257c7f47dfb3 ("newrole: verify that the fd refers to a tty")
-Reference: ANT-2026-8V58PJCF
+A CIL module whose own root has lost the "cil" file is now an error,
+where the file of another root was used before.
+
+Not changed: once the later root drops the module altogether, what the
+earlier root kept is still listed as a module without a language file.
+Unless the writable root has a cache of the module as well, semodule
+fails until the directory is removed.
+
+Reference: ANT-2026-CN2WZ97S
+Fixes: fe595f540127 ("libsemanage: preserve read-only store overrides")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- policycoreutils/.gitignore                    |   1 +
- policycoreutils/newrole/Makefile              |   7 +-
- policycoreutils/newrole/newrole.c             |  10 +-
- .../newrole/tests/test_tty_label.c            | 118 ++++++++++++++++++
- 4 files changed, 133 insertions(+), 3 deletions(-)
- create mode 100644 policycoreutils/newrole/tests/test_tty_label.c
+ libsemanage/src/modules.c                     |  38 +++--
+ libsemanage/tests/.gitignore                  |   1 +
+ libsemanage/tests/Makefile                    |   6 +
+ .../regression/test_ro_store_cil_cache.c      | 155 ++++++++++++++++++
+ 4 files changed, 183 insertions(+), 17 deletions(-)
+ create mode 100644 libsemanage/tests/regression/test_ro_store_cil_cache.c
 
-diff --git a/policycoreutils/.gitignore b/policycoreutils/.gitignore
-index 8b9a30850e4f..7f15051a1a07 100644
---- a/policycoreutils/.gitignore
-+++ b/policycoreutils/.gitignore
-@@ -1,5 +1,6 @@
- load_policy/load_policy
- newrole/newrole
-+newrole/tests/test_tty_label
- newrole/tests/test_controlling_tty
- run_init/open_init_pty
- run_init/run_init
-diff --git a/policycoreutils/newrole/Makefile b/policycoreutils/newrole/Makefile
-index 9edd5f4b160a..e655d21c2b3b 100644
---- a/policycoreutils/newrole/Makefile
-+++ b/policycoreutils/newrole/Makefile
-@@ -84,16 +84,19 @@ else
- endif
- endif
- 
-+tests/test_tty_label: tests/test_tty_label.c newrole.c $(EXTRA_OBJS)
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< $(EXTRA_OBJS) $(LDLIBS)
-+
- tests/test_controlling_tty: tests/test_controlling_tty.c newrole.c $(EXTRA_OBJS)
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< $(EXTRA_OBJS) $(LDLIBS)
- 
--TESTS = tests/test_controlling_tty
-+TESTS = tests/test_tty_label tests/test_controlling_tty
- 
- test: $(TESTS)
- 	for t in $(TESTS) ; do ./$$t || exit 1 ; done
- 
- clean:
--	rm -f newrole *.o tests/test_controlling_tty
-+	rm -f newrole *.o tests/test_tty_label tests/test_controlling_tty
- 
- relabel: install
- 	/sbin/restorecon $(DESTDIR)$(BINDIR)/newrole
-diff --git a/policycoreutils/newrole/newrole.c b/policycoreutils/newrole/newrole.c
-index a9785ca8f5b1..a8168c83643f 100644
---- a/policycoreutils/newrole/newrole.c
-+++ b/policycoreutils/newrole/newrole.c
-@@ -848,6 +848,7 @@ static int restore_tty_label(int fd, const char *ttyn, const char *tty_context,
+diff --git a/libsemanage/src/modules.c b/libsemanage/src/modules.c
+index bf6524d2cffe..c86d3fbe53e7 100644
+--- a/libsemanage/src/modules.c
++++ b/libsemanage/src/modules.c
+@@ -564,34 +564,38 @@ int semanage_module_find_path(semanage_handle_t *sh,
+ 			      enum semanage_module_path_type type, char *path,
+ 			      size_t len)
  {
- 	int rc = 0;
- 	char *chk_tty_context = NULL;
-+	struct winsize ws;
+-	unsigned int i = 0, n = semanage_ro_root_count();
++	unsigned int i, n = semanage_ro_root_count();
+ 	const char *root;
+-	char hll_path[PATH_MAX];
+-	int ret;
++	char hll_path[PATH_MAX], lang_ext_path[PATH_MAX];
++	int cil_module, ret;
  
- 	if (!ttyn)
- 		goto skip_relabel;
-@@ -855,7 +856,14 @@ static int restore_tty_label(int fd, const char *ttyn, const char *tty_context,
- 	if (!new_tty_context)
- 		goto skip_relabel;
+ 	/*
+-	 * A CIL module of the writable root has lang_ext beside it. Without
+-	 * that, the root holds at most the cache compiled from a read-only
+-	 * HLL module, which is stale once that module has become a CIL one.
++	 * The root that holds a CIL module has lang_ext beside it. A root
++	 * without that, writable or read-only, holds at most the cache
++	 * compiled from the HLL module of another root, which is stale once
++	 * that module has become a CIL one.
+ 	 */
+-	if (n > 0 && type == SEMANAGE_MODULE_PATH_CIL &&
+-	    !strcasecmp(modinfo->lang_ext, "cil")) {
+-		ret = semanage_module_get_path(
+-			sh, modinfo, SEMANAGE_MODULE_PATH_LANG_EXT, path, len);
+-		if (ret != 0)
+-			return ret;
+-		if (access(path, F_OK) != 0)
+-			i = 1;
+-	}
++	cil_module = n > 0 && type == SEMANAGE_MODULE_PATH_CIL &&
++		     !strcasecmp(modinfo->lang_ext, "cil");
  
--	if (!isatty(fd))
-+	/*
-+	 * Leave a terminal that has been hung up alone, it may be someone
-+	 * else's by now. isatty() does not tell: it asks the line discipline,
-+	 * which the command was free to change, and so fails on a terminal
-+	 * that is still ours as well. The window size is kept by the terminal
-+	 * itself, whatever the line discipline.
-+	 */
-+	if (ioctl(fd, TIOCGWINSZ, &ws) < 0)
- 		goto skip_relabel;
+-	for (;; i++) {
++	for (i = 0;; i++) {
+ 		root = (i == 0) ?
+ 			       semanage_module_write_root(sh) :
+ 			       semanage_ro_active_path(i - 1, SEMANAGE_MODULES);
+ 		ret = semanage_module_build_path(sh, root, modinfo, type, path,
+ 						 len);
+-		if (ret != 0 || access(path, F_OK) == 0)
++		if (ret != 0)
+ 			return ret;
++		if (cil_module) {
++			ret = semanage_module_build_path(
++				sh, root, modinfo,
++				SEMANAGE_MODULE_PATH_LANG_EXT, lang_ext_path,
++				sizeof(lang_ext_path));
++			if (ret != 0 || access(lang_ext_path, F_OK) == 0)
++				return ret;
++		} else if (access(path, F_OK) == 0) {
++			return 0;
++		}
  
- 	/* Verify that the tty still has the context set by newrole. */
-diff --git a/policycoreutils/newrole/tests/test_tty_label.c b/policycoreutils/newrole/tests/test_tty_label.c
+ 		if (type == SEMANAGE_MODULE_PATH_CIL) {
+ 			ret = semanage_module_build_path(
+diff --git a/libsemanage/tests/.gitignore b/libsemanage/tests/.gitignore
+index df100e3c5d9b..7b543b01cdc6 100644
+--- a/libsemanage/tests/.gitignore
++++ b/libsemanage/tests/.gitignore
+@@ -4,6 +4,7 @@ test-genhomedircon-parent
+ test-install-stale-disabled
+ /test-config-empty
+ test-ro-store-policydb
++/test-ro-store-cil-cache
+ /test-ro-store-records
+ /test-ro-store-self
+ /test-ro-store-unreadable
+diff --git a/libsemanage/tests/Makefile b/libsemanage/tests/Makefile
+index e6e15c729440..02f795772e24 100644
+--- a/libsemanage/tests/Makefile
++++ b/libsemanage/tests/Makefile
+@@ -32,6 +32,7 @@ clean distclean:
+ 	rm -f test-genhomedircon-default-root
+ 	rm -f test-genhomedircon-conflict
+ 	rm -f test-ro-store-unreadable
++	rm -f test-ro-store-cil-cache
+ 	rm -f test-ro-store-records
+ 	rm -f test-pending-user
+ 
+@@ -50,6 +51,7 @@ test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-releas
+ 	./test-genhomedircon-conflict
+ 	./test-pending-user
+ 	./test-ro-store-unreadable
++	./test-ro-store-cil-cache
+ 	./test-ro-store-records
+ 
+ test-config-empty: regression/test_config_empty.c ../src/libsemanage.a
+@@ -78,6 +80,10 @@ test-install-stale-disabled: regression/test_install_stale_disabled.c ../src/lib
+ test-ro-store-clear: regression/test_ro_store_clear.c ../src/libsemanage.a
+ 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+ 
++test: test-ro-store-cil-cache
++test-ro-store-cil-cache: regression/test_ro_store_cil_cache.c ../src/libsemanage.a
++	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
++
+ test: test-ro-store-records
+ test-ro-store-records: regression/test_ro_store_records.c ../src/libsemanage.a
+ 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+diff --git a/libsemanage/tests/regression/test_ro_store_cil_cache.c b/libsemanage/tests/regression/test_ro_store_cil_cache.c
 new file mode 100644
-index 000000000000..7fd9f3afb223
+index 000000000000..179a979d4cbd
 --- /dev/null
-+++ b/policycoreutils/newrole/tests/test_tty_label.c
-@@ -0,0 +1,118 @@
-+/*
-+ * Check that newrole gives a terminal its label back when the command has
-+ * ended, unless the terminal has been hung up in the meantime.
-+ *
-+ * The command has the terminal and may select any line discipline for it.
-+ * With the null line discipline, isatty() fails on a terminal that has not
-+ * been hung up, and restore_tty_label() left the label of the new context on
-+ * it without a word.
-+ *
-+ * newrole.c is compiled into the test, with the calls that read and set the
-+ * label replaced, so that neither SELinux nor a privilege is needed.
-+ */
++++ b/libsemanage/tests/regression/test_ro_store_cil_cache.c
+@@ -0,0 +1,155 @@
++/* SPDX-License-Identifier: CC0-1.0 */
 +#define _GNU_SOURCE
-+#include <sys/ioctl.h>
-+#include <fcntl.h>
++#undef NDEBUG
++#include <assert.h>
++#include <ftw.h>
++#include <limits.h>
++#include <stdbool.h>
 +#include <stdio.h>
 +#include <stdlib.h>
 +#include <string.h>
 +#include <unistd.h>
++#include <sys/mman.h>
++#include <sys/stat.h>
++#include <semanage/semanage.h>
 +
-+/* main() of newrole.c is not used here */
-+int newrole_main(int argc, char *argv[]);
-+#define main newrole_main
-+#define fgetfilecon_raw test_fgetfilecon_raw
-+#define fsetfilecon_raw test_fsetfilecon_raw
-+#include "../newrole.c"
-+#undef main
++static char root[] = "/tmp/semanage-ro-cil-cache-XXXXXX";
 +
-+#ifndef N_NULL
-+#define N_NULL 27
-+#endif
++#define MODULES "/targeted/active/modules"
++#define MODULE MODULES "/100/vmod"
 +
-+#define OLD "user_u:object_r:user_devpts_t:s2"
-+#define NEW "user_u:object_r:user_devpts_t:s0"
-+
-+static char label[128];
-+
-+int test_fgetfilecon_raw(int fd __attribute__((unused)), char **con)
++/* Prefix @path with the temporary root of this test. */
++static const char *in_root(const char *path)
 +{
-+	*con = strdup(label);
-+	return *con ? (int)strlen(label) : -1;
++	static char buf[PATH_MAX];
++
++	assert(snprintf(buf, sizeof(buf), "%s%s", root, path) <
++	       (int)sizeof(buf));
++	return buf;
 +}
 +
-+int test_fsetfilecon_raw(int fd __attribute__((unused)), const char *con)
++static void make_dirs(const char *path)
 +{
-+	snprintf(label, sizeof(label), "%s", con);
-+	return 0;
-+}
++	char buf[PATH_MAX], *p;
 +
-+static int failures;
-+
-+static void check(const char *what, int ok)
-+{
-+	printf("%s: %s\n", ok ? "ok" : "FAIL", what);
-+	if (!ok)
-+		failures++;
-+}
-+
-+/* Open a pseudoterminal, which is not made the controlling terminal. */
-+static int open_pty(int *master)
-+{
-+	int fd;
-+
-+	*master = posix_openpt(O_RDWR | O_NOCTTY);
-+	if (*master < 0 || grantpt(*master) < 0 || unlockpt(*master) < 0) {
-+		perror("posix_openpt");
-+		exit(1);
++	strcpy(buf, in_root(path));
++	for (p = buf + strlen(root) + 1; (p = strchr(p, '/')); p++) {
++		*p = '\0';
++		assert(mkdir(buf, 0700) == 0 || access(buf, F_OK) == 0);
++		*p = '/';
 +	}
-+	fd = open(ptsname(*master), O_RDWR | O_NOCTTY);
-+	if (fd < 0) {
-+		perror(ptsname(*master));
-+		exit(1);
-+	}
-+	return fd;
++	assert(mkdir(buf, 0700) == 0 || access(buf, F_OK) == 0);
 +}
 +
-+/* Have newrole restore the label of a terminal that has the new one. */
-+static int restore(int fd)
++static void write_file(const char *path, const char *text)
 +{
-+	snprintf(label, sizeof(label), "%s", NEW);
-+	return restore_tty_label(fd, "the terminal", OLD, NEW);
++	FILE *fp = fopen(in_root(path), "w");
++
++	assert(fp);
++	assert(fputs(text, fp) >= 0);
++	assert(fclose(fp) == 0);
++}
++
++static void remove_file(const char *path)
++{
++	assert(unlink(in_root(path)) == 0);
++}
++
++/*
++ * True when extracting the CIL of vmod yields exactly @text or, with a
++ * NULL @text, when the extraction fails.
++ */
++static bool has_cil(semanage_handle_t *sh, const char *text)
++{
++	semanage_module_key_t *modkey = NULL;
++	semanage_module_info_t *modinfo = NULL;
++	void *data = NULL;
++	size_t len = 0;
++	bool match;
++
++	assert(!semanage_module_key_create(sh, &modkey));
++	assert(!semanage_module_key_set_name(sh, modkey, "vmod"));
++	assert(!semanage_module_key_set_priority(sh, modkey, 100));
++	if (semanage_module_extract(sh, modkey, 1, &data, &len, &modinfo)) {
++		match = !text;
++	} else {
++		match = text && len == strlen(text) && !memcmp(data, text, len);
++		assert(munmap(data, len) == 0);
++		semanage_module_info_destroy(sh, modinfo);
++		free(modinfo);
++	}
++	semanage_module_key_destroy(sh, modkey);
++	free(modkey);
++	return match;
++}
++
++static int remove_entry(const char *path,
++			__attribute__((unused)) const struct stat *sb,
++			__attribute__((unused)) int type,
++			__attribute__((unused)) struct FTW *ftw)
++{
++	return remove(path);
 +}
 +
 +int main(void)
 +{
-+	int fd, master, rc;
-+	int ldisc = N_NULL;
++	semanage_handle_t *sh;
 +
-+	fd = open_pty(&master);
-+	rc = restore(fd);
-+	check("the label of the terminal is restored",
-+	      rc == 0 && !strcmp(label, OLD));
++	assert(mkdtemp(root));
++	make_dirs("/etc/selinux");
++	write_file("/etc/selinux/semanage.conf",
++		   "ro-store-root = /first:/second\n");
++	make_dirs("/writable" MODULES);
 +
-+	if (ioctl(fd, TIOCSETD, &ldisc) < 0) {
-+		printf("skip: no null line discipline: %s\n", strerror(errno));
-+	} else {
-+		rc = restore(fd);
-+		check("the label is restored with the null line discipline",
-+		      rc == 0 && !strcmp(label, OLD));
-+	}
++	/*
++	 * vmod was an HLL module of /second when a commit on /first compiled
++	 * it and kept the result there. Since then /second ships vmod as a
++	 * CIL module.
++	 */
++	make_dirs("/first" MODULE);
++	write_file("/first" MODULE "/cil", "cache");
++	make_dirs("/second" MODULE);
++	write_file("/second" MODULE "/cil", "second");
++	write_file("/second" MODULE "/lang_ext", "cil");
 +
-+	/* the end of the master hangs the terminal up */
-+	close(master);
-+	rc = restore(fd);
-+	check("the label of a terminal that was hung up is left alone",
-+	      rc == 0 && !strcmp(label, NEW));
-+	close(fd);
++	assert(semanage_set_root(root) == 0);
++	sh = semanage_handle_create();
++	assert(sh);
++	semanage_msg_set_callback(sh, NULL, NULL);
++	semanage_set_store_root(sh, "/writable");
++	semanage_select_store(sh, "targeted", SEMANAGE_CON_DIRECT);
++	assert(semanage_connect(sh) >= 0);
 +
-+	fd = open_pty(&master);
-+	snprintf(label, sizeof(label), "%s", "user_u:object_r:other_t:s0");
-+	rc = restore_tty_label(fd, "the terminal", OLD, NEW);
-+	check("a label that newrole did not set is left alone",
-+	      rc != 0 && strcmp(label, OLD));
-+	close(fd);
-+	close(master);
++	/* A cache in /first, or in /writable too, does not hide the module. */
++	assert(has_cil(sh, "second"));
++	make_dirs("/writable" MODULE);
++	write_file("/writable" MODULE "/cil", "cache");
++	assert(has_cil(sh, "second"));
 +
-+	return failures ? 1 : 0;
++	/* A module that lost its CIL is not read from a cache instead. */
++	remove_file("/second" MODULE "/cil");
++	assert(has_cil(sh, NULL));
++	write_file("/second" MODULE "/cil", "second");
++
++	/* Inside a transaction the answer is the same. */
++	assert(semanage_begin_transaction(sh) >= 0);
++	assert(has_cil(sh, "second"));
++	assert(semanage_disconnect(sh) >= 0);
++	assert(semanage_connect(sh) >= 0);
++
++	/* A real module in the first root keeps its precedence. */
++	write_file("/first" MODULE "/lang_ext", "cil");
++	write_file("/first" MODULE "/cil", "first");
++	assert(has_cil(sh, "first"));
++
++	/* So does one in the writable root. */
++	write_file("/writable" MODULE "/lang_ext", "cil");
++	write_file("/writable" MODULE "/cil", "writable");
++	assert(has_cil(sh, "writable"));
++
++	assert(semanage_disconnect(sh) >= 0);
++	semanage_handle_destroy(sh);
++	assert(nftw(root, remove_entry, 16, FTW_DEPTH | FTW_PHYS) == 0);
++	printf("CIL cache in a read-only store root: passed.\n");
++	return 0;
 +}
 -- 
 2.56.1
