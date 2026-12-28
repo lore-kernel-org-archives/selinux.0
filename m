@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492037;
-	b=MwWkPQnccsv6vbRoIZgxq0KLceLLljbTtr/fjOGVD2B+HC2KOQO68mLrqyQNhXcwoPzt
-	 +5/2Xe7CrJl61Qvo5PAEE7xsY3ScsO26EaGUj9muzxMsd1Cex0JN2aqTxbC+hMUvpERHs
-	 uMhldsP18bqdLI0Sb8yU2TLQE2AjQ5w/VpEF8QyUr4TABKWdInPXjeQ7NjMmb46MU+t/z
-	 iThSnDSXWQ+HJoUuGZxW0B9IwiSulc095xNUKluqW8zCgKFEg6pr/J+S/keAFNuCpUP2m
-	 Vf13ao/7RKfu18OA0nsFl4WTLd71QvfYSuj6h6RvEjSjCvU4Zauh5XnVqBn1Bs8wOPw==
+	t=1798492038;
+	b=knlDbXlOWiopfrZUy68qtMOxutqKTjc2aVTHTIQHLQwB44VyefhbFNuZt/mA71j2XvOl
+	 QC1bh9LnsiaDmbzYpyZqwuWXpJZlRCBe1DcHk3OaEo7/bDkVg2pYkdcNOvVjr5ptuDxNr
+	 953EmfIo1ej6L+rf42k5XXm/LhCvvIGNmfL7tCTWpgaUt0lVAd1UqA33JuT3wrIQxvxn1
+	 Yp33+6nP1/rnt44uCLRp2jv/te4b5uWI/ru0kH+DKAvGyKrQ8rOP3/D6PrgTBWAmK7Tye
+	 b4JDWStAPGZRSeu+SMQs/wh+J5A+6YN34s2PilxUl3KaSobo80xUQ7CJ/z2rC1r7yPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492037;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492038;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=sxBZ6lqiH+DxSw51dBXsPD0H94j4hxZKdacaJspS9DI=;
-	b=OaJG8oGvfRZ2N0KIOEK2zmTREzGVxAcR1z+Mc/FH19TRltWqBDQLlQ2g7kRBjPtF6AxH
-	 kqTU5TGWsxNMRo6t1KFwkkbVfdTTScjU8KCe3TXwOUi5MVclok21nNPEYfhMzrBn9OZyf
-	 4173vzDHHL0fRLDnG/a+P1ag5tU5D5dSn2F/eeHuLpovuuDE63R6+/Sfg8ZsO2Il539zW
-	 /JwT7EdCypvibo4BFZ7PoMCk1momEQcOoDnfJ6RR3rADuczu6fWeH73aNy6BG5l++VrSw
-	 2VSJThD+on/QNMyQRrK3zcRK/j4cBpqw+zxCF4Ue+6NSyMpBly+wrs6xIiXPB3imMYw==
+	bh=/MwhvHDkpaDD/v6yvBPtXllq+Hnt+AimEavR56r5Vro=;
+	b=NrJ7kN8mPtmZR90aGOQaHebKiCw/Ber81FxoFIv1qE3cUVmSevkiXaJFiKa3JxazZvFx
+	 93M9Hn77dW3guLwrw4rK3sq3RHWNbqBsJFlUJm3jMkSNCGw4wq8ICZPF++EOABw+MM18W
+	 A8RCusSrz3vhwYC2OgojkvbYbFexSqyvDPQsc7ccFgIEbKXye5sR1mlWcS+uRjgDif33O
+	 PfVHtRkQ363ddH/2u0ATuuzgz/VwkmHtOBgu2iQnsKuCzU1JrFFWcxobdVsxO7D//G4QP
+	 N5mL46A59UtaIaYrceAGQHof/VrWsnaKjNK22DMdK7z7QIHIbDTm4QyNgoZtWtu6/jQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HAKP7FlA;
-	arc=none smtp.remote-ip=209.85.222.180
-Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=scOGx323;
+	arc=none smtp.remote-ip=209.85.222.181
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83B17606A684
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:07:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83B17606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A4DC606A687
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:07:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A4DC606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HAKP7FlA
-Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-94bc68130cfso584840685a.2
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:07:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=scOGx323
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-952968a0784so614888385a.1
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:07:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492036; x=1799096836; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492037; x=1799096837; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sxBZ6lqiH+DxSw51dBXsPD0H94j4hxZKdacaJspS9DI=;
-        b=HAKP7FlAirDaen39sldGZ7mu3adL8ibg7Rs6Ztyk5BXGcpSw/z7AnnCJBHq4E5lf2O
-         zAwc/c0921vgwEjweTs+NbKku78QErvsaTx2hQXUwDTAfZ8QqvG+0l8w4eDQBOaqC/YD
-         82OwwWOVRpDHVJMM89mwL0KMmneOwxT7D+HiQALYzO0Qb0ncHvLM3mm12PJpuAVRAG/I
-         a8ELxupzUGh43D7mfEU5aKvxsjj6HIOXxNUcyv7zr3SCoRwpTkxt8P8vowqNe6e6NrQT
-         NkN4MIAp/zEmfhi6MvoL4Ixd+K/+Ziaypw7YlWgOgMlqnjGLuLBmdryE9+2sq8w1GpRY
-         rRew==
+        bh=/MwhvHDkpaDD/v6yvBPtXllq+Hnt+AimEavR56r5Vro=;
+        b=scOGx323IO9JRs0X+mYrQlZPMUDvGUEIPPhdAyI1Hao0s6cMwTYdLZFP4ZTy+P2QmN
+         0k+TltWQXxtjBTRyKIFmMDpFhKGg6ziMOCi7SQASr6PW45Zk9S1gZZx/8ld+yA8R17ck
+         LpMNMElsYJxvBP1SPNaj2ygvZ5pfgQze0z2CAxcxC282vVlnIWP1vvKjVRNQKdwng3Mm
+         1Gx6lmExdCiq54x8AacQCS4Hekf/1oL2CTt0h9d288xCpV0IlQ1GRavylp3xPF+N/Z5G
+         J842zgzEGIBl9vsS83Di7VKkENF7GsIopJY9SoI4jac32UPhkCLkJ6VXqWxNCPqMmeJa
+         hNnA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492036; x=1799096836;
+        d=1e100.net; s=20260707; t=1798492037; x=1799096837;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sxBZ6lqiH+DxSw51dBXsPD0H94j4hxZKdacaJspS9DI=;
-        b=DDAHHrr+1P7AxS1l9QQbf6JlfkhSPTlLUT4RWVRwb0PNhIFRuTfL2FyyH2MInqft/5
-         LsZzYO6mIu6WVNve+vhsHG1hNdJS8gU/ekRZmyDj3Pa16U5cwneqLVW5pGpwZWBTZt3f
-         /+pdqUXafj2Uxl0p675YuBBGTo/Q/hcdC0aYpk1p0BdcOOJ+gN90EPwRc7tYcxtebOtG
-         3GA5p8IJaS8g9sPLxOUeTfi4GcwJEJHkXKiwa0K4vbKSo+/TRiRXWB2sv5uJukvJtMRB
-         ssuHsGwKU6hSBukSixtAkOcSlCWXLnkv3ac/HtTqBMwwS41HfTEgpbuW3gn8NQVG+GD7
-         tpXA==
-X-Gm-Message-State: AB4q+uFSgf3ujp+zxan5/LKLznYlJ4ukzNBb5AFaqp2TctXZTdXoSABa
-	8kFfgMlS0aU3Ol4RpYj0ToEJFLqualrOokgJ7yJYVC8hbDFY+h2NK+05Ps5jj67W
-X-Gm-Gg: AZFdTZe8+T7VSsUqyUMwS4zcXXn4w9QrTLM/+Jm4MrBO/Y+tKFYil6Obkjht82nf9Xd
-	kWmV9PpxdaSkHYVDrywNx1q87eA5MEwfq85ICgjqL2JrO3pwb4Ezu5u+3coXbVev0l34n+Y9evb
-	7oaHgfsmd4NbWuwrU5odc4mSkQsxsH3RZQyHTb4ht3Me+F7gwyCkoC95Yafmvp83802CoHpudz9
-	soZwaF09fbNGkd2zP+vPGb1sUardzl0Ulp8CEqVrwTzjxMmieGvzyfZJ0LZB9Sf2iC5+I8UgRRY
-	jsfQEPxynPbW2sn9StZYlZb1tsgp04ThGzsRsDQ+okJzd/tBhidQb2cr48qGE3jjz7Ywzge1mx2
-	EG415LSaQGmn/x5An3d/0syz7OmIuzp1ve9PFrEBM9VPW/fSGk9HnsBYGWqLboC/pa/zcttKrjJ
-	UGBXIjxA8HCxEFRg2fdv1DoDNT+AiYooAuEegLPy7SS8Sh69DEJ5gFd5/JlOWaeWJDPmgT/sEau
-	Gg9WF32rome1OTL1WwLLYQ1oXrXN/XiXMviQ5HlEjlAVrnC10em5IXnVaLH65weLN9SR22hLXh8
-	yBmTjvrE/lji/JqFixjWVQeSPTv29scxGS0XZXv6+KqBkh5U1IijP/SFxjrqKVPf2yURHi6uZjH
-	c7FLqQfH42d5Jp/L4T2gXmq4LzBdZm1KdeYRFyfkBXo+qA1/j0mHZEl/RjtgJWfpjF5YNMMQC90
-	B4C70nIzqlLbQ87TFLp+0BEoqp42t4ppBlxwg/R08HSxNbRweuUqIe1G/Pl4QEoNWthnsp
-X-Received: by 2002:a05:620a:4611:b0:952:7177:b893 with SMTP id af79cd13be357-9562c6ca6acmr3811184785a.43.1798492036488;
-        Mon, 28 Dec 2026 13:07:16 -0800 (PST)
+        bh=/MwhvHDkpaDD/v6yvBPtXllq+Hnt+AimEavR56r5Vro=;
+        b=y5Ng0LTbwwKAke6FFPbchdQdAZmyO9SQVVU7LcU/5M9dD8Kjx49ZfshUuMD75fVZQj
+         z+YX9kH/kBRbzL5K7RweXdLu9LdrVvrOhW7pSIZ5ejBCtQsolRj7KBf1+AWHiSF5c+ff
+         DCfaxwME12MYG6s6AVBhM/lc+U4hYN87eR3HZZpatwrBf4NSUnGvBb92ZRFHTko/qqWb
+         RdTn00K28zO6AvPv0zYEGMfzKRP7LUnxT1lELtXNJolAHj2B62zOhwNsF6cMi6hytKyy
+         dM5OMN5s71txej2TZnux3UpnIDjEwCs0sEuHy1WfXScQcKwZKz43VGI8KRJlJOwL5ipt
+         JJQQ==
+X-Gm-Message-State: AB4q+uFtojSpubQVMqG7H47XAvoL6RqU/Yr+qr9yNVGcJ5Y7qj2X+pxW
+	OL/N14zDHGVFgyJMZXcJELWNeVoChmEl6yGBQHGcVrWEGRBxN5theYnJvWnVWEej
+X-Gm-Gg: AZFdTZdem3PbwltHmow6E2IOVrS1EOF8bQbNBFQbQrNAqb/0aegF3vTJfWAvpWp9fpr
+	vSG/717EdgUaCH/qC+O49uCevIbZY1jdUN/Om5cQVSMAR7eRydOsLZbBzLubLEq7pXU2zi8lqNq
+	PJ8Gul1/cm+3mf9YYmO9eCh+8JarYBP75XelaBm0HFHB7l9uFyiVksK9VoFnb1gomm65Bdpwj3v
+	Qbwik1FaYBFgTeFGs7/u5uMzu30+foQLrsPSuWse4MZrKsutUdVruo/x7MbVYQf5oz3t7kwGOtQ
+	5uqNVSu/RA9Yw2PG9oFZPIlR7r93G8oBzVEg20hAe6T4C4VEOVJJWjwXUmXgm4OgKPkilCVRwy9
+	wc+GZnlXCB4heSV5XXVO/Uh4jgLnJREK0H7FmIZlxhG706iAkQDgoz5qxXriI5Uf9sT6Y6YRoXo
+	B85TqnTqpcm4xF9yec2XdQSjn5sPjMOxhuCt8ydc+aThFymRnZNejpSXRWwtqqas9AMyvTELdcw
+	/0QvZLOUV95r3MPdjiUWbaQd6XxFh8iX/en4/hNNvYk9mmZQCS1pFAlolBIyJjSMxXyPJ2pKd9Z
+	KsynpjpixnC59Fn2/H8CIaUJyL+Imo56quOGSL8lrUAvqq89YgfMkqvjX9g7OKBbuS/AuTcDvKq
+	kMeFTutSBzimsWXrhMg22PwQ+m1HUmUocdrdpTPlZHOt2uCPIm42ipZqQ1iBzwiJuN+JBTAxQig
+	pZKAz40vAp2nLyqmAZ1p7ZfXhNYBcjch+Y1fKgdatkE+LURTiirsrmrzIcENsi1+TGzRcI
+X-Received: by 2002:a05:620a:44c8:b0:949:6e15:e1d7 with SMTP id af79cd13be357-9562c2e8c39mr3848726085a.25.1798492037031;
+        Mon, 28 Dec 2026 13:07:17 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.15
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Mon, 28 Dec 2026 13:07:16 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 011/423] sandbox: have the user, not the program, answer the save question
-Date: Mon, 28 Dec 2026 15:59:22 -0500
-Message-ID: <20261228210648.3758819-11-stephen.smalley.work@gmail.com>
+Subject: [PATCH 012/423] sandbox: direct the clients of -X to the sandbox X server in a Wayland session
+Date: Mon, 28 Dec 2026 15:59:23 -0500
+Message-ID: <20261228210648.3758819-12-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,283 +104,209 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-After a -M session sandbox asks on the terminal whether a file that the
-program changed is to be copied over the original, and reads the answer
-with input().  The program had the same terminal, and the policy lets it
-change the settings of an inherited terminal.  With the line kill and
-end of line characters set to characters of the reply that a terminal
-emulator sends to a status query, it could leave a line that begins
-with "y" in the input; a "y" that the user typed for the program and
-that the program did not read served as well.  The original was then
-replaced, with the content and the mode that the program chose,
-although the user answered "n" or nothing at all.
+In a Wayland session the X server of sandbox -X is Xwayland, a client of
+the user's compositor.  seunshare therefore mounts the socket of the
+compositor in the sandbox and sets WAYLAND_DISPLAY, and sandboxX.sh
+passed that environment on to the sandboxed program.  A toolkit that
+prefers Wayland then connected to the compositor of the user and never
+used the sandbox X server, although sandbox.8 says that without -Y the
+applications get the sandbox X server.  Its windows were outside the
+sandbox window.
 
-Save the settings of the terminal before the program is started.
-Before the question, restart the output, put the settings back and
-discard the input.  A reply of the emulator that arrives later begins
-with an escape character and so does not make the answer a yes.
+Set XDG_SESSION_TYPE to x11 for the clients of the sandbox X server and
+make WAYLAND_DISPLAY name a socket that does not exist.  Unsetting the
+variable is not enough: Wayland libraries then look for wayland-0 in
+XDG_RUNTIME_DIR, which is the usual name of the socket.
 
-The program can also have the terminal send SIGINT to sandbox, as
-Ctrl-C does, and the question was then asked while the program was
-still running and could go on preparing answers.  Do not ask on the
-terminal when the wait for seunshare was interrupted: report that the
-changes were not saved and keep the edited copy, as is done when saving
-fails.
+Start Xwayland with -shm: its clients now use it, and it exits when one
+of them, such as firefox, sets up DRI3 in the sandbox.
 
-Fixes: 55ac74427884 ("sandbox/sandbox: fix saving file changes")
-Reference: ANT-2026-QETDP78V
+This only directs well-behaved programs to the sandbox X server.  It
+does not keep a hostile program from the compositor: the socket stays in
+the sandbox for Xwayland, which shares the mount namespace with its
+clients, and the Fedora policy lets the sandbox domains connect to a
+socket of the user's domain, as -Y requires.  A program that looks for
+the socket itself still becomes a Wayland client of the compositor.  Say
+in sandbox.8 what -X does and does not do here.
+
+The socket is not kept out of the sandbox here, because the plain way to
+do that does not work with the policy as it is shipped (checked with
+selinux-policy 45.24 of Fedora), so that -X would fail in every Wayland
+session until the policy is changed as well.  Without the socket,
+Xwayland has to be given a connection that is already made:
+- A connection made by sandbox or seunshare is a socket of the user's
+  domain or of the domain of seunshare.  The sandbox domains,
+  sandbox_x_t and the others in which sandboxX.sh runs, may connect to
+  a socket of the user's domain, but may not read or write a socket of
+  either, so the kernel replaces the descriptor with the null device
+  when sandboxX.sh is executed.
+- A connection made by sandboxX.sh is a socket of the sandbox domain,
+  which sandbox_xserver_t, the domain of Xwayland, may not read or
+  write.
+
+A later change could keep the socket out without a new permission.  It
+has not been tried.  seunshare would mount the socket in a directory of
+the sandbox that is not visible inside it, e.g. one next to its home and
+tmp directories, which the mount on /tmp hides, and leave sandboxX.sh a
+descriptor of that directory.  Xwayland, started with WAYLAND_DISPLAY set
+to /proc/self/fd/N/NAME (libwayland 1.26 connects through such a name),
+would connect by itself, as it does now, and sandboxX.sh would close the
+descriptor before it starts the clients.  Both domains may read a
+directory of sandbox_file_t.  No shell of sandboxX.sh may keep the
+descriptor meanwhile: the clients may read /proc/PID/fd of other
+processes of their domain, though not of Xwayland.  Even then nothing
+but the missing name would keep a client from the compositor, as the
+policy still allows the connection, and seunshare does not unshare the
+network namespace, so that abstract sockets of the user's domain remain
+within reach.
+
+Fixes: 157c7647e785 ("sandbox: drop wayland app test")
+Reference: ANT-2026-ENUFBIJZ
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- sandbox/Makefile                  |   1 +
- sandbox/sandbox                   |  45 +++++++++-
- sandbox/tests/test_save_prompt.py | 139 ++++++++++++++++++++++++++++++
- 3 files changed, 182 insertions(+), 3 deletions(-)
- create mode 100644 sandbox/tests/test_save_prompt.py
+ sandbox/Makefile         |  1 +
+ sandbox/sandbox.8        |  7 ++--
+ sandbox/sandboxX.sh      | 14 +++++++-
+ sandbox/test_sandboxX.py | 73 ++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 92 insertions(+), 3 deletions(-)
+ create mode 100644 sandbox/test_sandboxX.py
 
 diff --git a/sandbox/Makefile b/sandbox/Makefile
-index 348443f7984e..0b3b4f585c0b 100644
+index 0b3b4f585c0b..ccf83eb08a5e 100644
 --- a/sandbox/Makefile
 +++ b/sandbox/Makefile
 @@ -46,6 +46,7 @@ install: all
  test:
  	@$(PYTHON) test_sandbox.py -v
  	@$(PYTHON) tests/test_o_path.py -v
-+	@$(PYTHON) tests/test_save_prompt.py -v
++	@$(PYTHON) test_sandboxX.py -v
+ 	@$(PYTHON) tests/test_save_prompt.py -v
  
  clean:
- 	-rm -f seunshare *.o *~
-diff --git a/sandbox/sandbox b/sandbox/sandbox
-index 2f80d1d1b2d6..b5ce5e9ec312 100644
---- a/sandbox/sandbox
-+++ b/sandbox/sandbox
-@@ -33,6 +33,7 @@ import re
- import subprocess
- import selinux
- import signal
-+import termios
- from tempfile import mkdtemp
- import pwd
- import sepolicy
-@@ -317,7 +318,34 @@ def open_nofollow(path, flags):
-         os.close(dirfd)
- 
- 
--def savefile(new, orig, X_ind):
-+def terminal_settings():
-+    """Return the settings of the terminal on standard input, if it is one"""
-+    try:
-+        settings = termios.tcgetattr(0)
-+    except (termios.error, OSError):
-+        return None
-+    try:
-+        if os.tcgetpgrp(0) != os.getpgrp():
-+            # A background job sees the settings of the shell's line editor
-+            settings[0] |= termios.ICRNL
-+            settings[3] |= termios.ICANON | termios.ECHO | termios.ISIG
-+    except OSError:
-+        pass
-+    return settings
-+
-+
-+def reset_terminal(settings):
-+    """The sandboxed program had the terminal as well: put the settings
-+    back and drop the input, which may hold an answer that it prepared"""
-+    try:
-+        termios.tcflow(0, termios.TCOON)
-+        termios.tcsetattr(0, termios.TCSANOW, settings)
-+        termios.tcflush(0, termios.TCIFLUSH)
-+    except termios.error as e:
-+        raise OSError(*e.args)
-+
-+
-+def savefile(new, orig, X_ind, settings=None):
-     copy = False
-     if X_ind:
-         import gi
-@@ -334,6 +362,8 @@ def savefile(new, orig, X_ind):
-         if rc == Gtk.ResponseType.YES:
-             copy = True
-     else:
-+        if settings:
-+            reset_terminal(settings)
-         ans = input(_("Do you want to save changes to '%s' (y/N): ") % orig)
-         if re.match(_("[yY]"), ans):
-             copy = True
-@@ -780,6 +810,8 @@ sandbox [-h] [-l level ] [-[X|M] [-H homedir] [-T tempdir]] [-I includefile ] [-
-         selinux.setfscreatecon(None)
- 
-     def __execute(self):
-+        settings = None
-+        ended = False
-         try:
-             cmds = [SEUNSHARE, "-Z", self.__execcon]
-             if self.__options.usecaps:
-@@ -817,7 +849,10 @@ sandbox [-h] [-l level ] [-[X|M] [-H homedir] [-T tempdir]] [-I includefile ] [-
-                     cmds += ["--", SANDBOXSH, WN, self.__options.windowsize, dpi]
-                 else:
-                     cmds += ["--"] + self.__paths
--                return subprocess.Popen(cmds).wait()
-+                settings = terminal_settings()
-+                rc = subprocess.Popen(cmds).wait()
-+                ended = True
-+                return rc
- 
-             pid = os.fork()
-             if pid == 0:
-@@ -849,7 +884,11 @@ sandbox [-h] [-l level ] [-[X|M] [-H homedir] [-T tempdir]] [-I includefile ] [-
-                     try:
-                         st = os.fstat(fd)
-                         if stat.S_ISREG(st.st_mode) and st.st_mtime > mtime:
--                            savefile(fd, i, self.__options.X_ind)
-+                            if not ended and not self.__options.X_ind:
-+                                # The program may still run, and could
-+                                # answer on the terminal that it shares
-+                                raise OSError(_("the sandbox was interrupted"))
-+                            savefile(fd, i, self.__options.X_ind, settings)
-                     finally:
-                         os.close(fd)
-                 except OSError as e:
-diff --git a/sandbox/tests/test_save_prompt.py b/sandbox/tests/test_save_prompt.py
+diff --git a/sandbox/sandbox.8 b/sandbox/sandbox.8
+index 97e798e0abb5..5760acc242d1 100644
+--- a/sandbox/sandbox.8
++++ b/sandbox/sandbox.8
+@@ -99,8 +99,11 @@ $HOME and /tmp, secondary Xserver, defaults to sandbox_x_t
+ \fB\-Y\fR
+ Run a native Wayland application within the sandbox.  Together with
+ \-X, the application is given the Wayland session instead of the
+-sandbox X Server.  Without \-Y, applications under \-X get the
+-sandbox X Server even if they link against a Wayland library.
++sandbox X Server.  Without \-Y, applications under \-X are directed to
++the sandbox X Server even if they link against a Wayland library.
++In a Wayland session the sandbox X Server is itself a client of the
++compositor, whose socket therefore stays in the sandbox: \-X does not
++prevent a program from connecting to the compositor as a Wayland client.
+ .TP
+ \fB\-d\fR \fB\-\-dpi\fR
+ Set the DPI value for the sandbox X Server. Defaults to the current X Sever DPI.
+diff --git a/sandbox/sandboxX.sh b/sandbox/sandboxX.sh
+index adc3179fa33e..a82d10380952 100644
+--- a/sandbox/sandboxX.sh
++++ b/sandbox/sandboxX.sh
+@@ -29,13 +29,25 @@ if [ "$WAYLAND_NATIVE" == "no" ]; then
+     if [ -z "$WAYLAND_DISPLAY" ]; then
+         DISPLAY_COMMAND='/usr/bin/Xephyr -resizeable -title "$TITLE" -terminate -screen $SCREENSIZE -dpi $DPI -nolisten tcp -auth "$XAUTH" -displayfd 5 5>&1 2>/dev/null'
+     else
+-        DISPLAY_COMMAND='/usr/bin/Xwayland -terminate -dpi $DPI -retro -geometry $SCREENSIZE -decorate -auth "$XAUTH" -displayfd 5 5>&1 2>/dev/null'
++        # -shm: do not use the GPU. The policy keeps it from the clients, and
++        # without -shm Xwayland exits when one of them sets up DRI3.
++        DISPLAY_COMMAND='/usr/bin/Xwayland -shm -terminate -dpi $DPI -retro -geometry $SCREENSIZE -decorate -auth "$XAUTH" -displayfd 5 5>&1 2>/dev/null'
+     fi
+     eval $DISPLAY_COMMAND | while read D; do
+         export DISPLAY=:$D
+         # Only for the clients of the new server: the server is itself a
+         # client of the user's display and must not present this cookie there.
+         export XAUTHORITY=$XAUTH
++        # The clients are to use the new server, not the Wayland compositor
++        # of the user. The socket of the compositor is still in
++        # XDG_RUNTIME_DIR, since Xwayland needs it, and Wayland libraries
++        # look for wayland-0 there when WAYLAND_DISPLAY is not set, so name
++        # a socket that does not exist. A program can still look for the
++        # socket itself: this guides the clients, it does not confine them.
++        if [ -n "$WAYLAND_DISPLAY" ]; then
++            export WAYLAND_DISPLAY=sandbox-x11-only
++            export XDG_SESSION_TYPE=x11
++        fi
+         cat > ~/seremote << __EOF
+ #!/bin/bash -x
+ export DISPLAY=$DISPLAY
+diff --git a/sandbox/test_sandboxX.py b/sandbox/test_sandboxX.py
 new file mode 100644
-index 000000000000..5596c4018033
+index 000000000000..14d6af6e7457
 --- /dev/null
-+++ b/sandbox/tests/test_save_prompt.py
-@@ -0,0 +1,139 @@
-+"""Check that the answer to the save question comes from the user.
-+
-+The sandboxed program has the terminal of the user. Here a child process
-+stands for the program and then for sandbox: it changes the settings of a
-+pseudoterminal, has an answer left in its input, as the reply of a terminal
-+emulator to a query would be, and calls savefile(). The test types the
-+answer of the user.
-+"""
-+import importlib.machinery
-+import importlib.util
++++ b/sandbox/test_sandboxX.py
+@@ -0,0 +1,73 @@
 +import os
-+import pty
-+import select
 +import shutil
-+import sys
-+import tempfile
-+import termios
-+import types
++import subprocess
 +import unittest
++from tempfile import mkdtemp
 +
-+HERE = os.path.dirname(os.path.abspath(__file__))
-+QUESTION = b"(y/N): "
-+# With "$" to kill the line and ";" for end of file, this is a line "y"
-+# without a newline, followed by the end of the input.
-+REPLY = b"\x1b[?1$y;;"
++SANDBOXSH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sandboxX.sh")
 +
 +
-+def load_sandbox():
-+    try:
-+        import sepolicy  # noqa: F401
-+    except ImportError:
-+        # sandbox imports it for the names of the sandbox types, which
-+        # nothing here asks for, and it needs setools, which may be missing
-+        sys.modules["sepolicy"] = types.ModuleType("sepolicy")
-+    path = os.path.join(HERE, "..", "sandbox")
-+    loader = importlib.machinery.SourceFileLoader("sandbox_script", path)
-+    spec = importlib.util.spec_from_loader("sandbox_script", loader)
-+    module = importlib.util.module_from_spec(spec)
-+    sys.dont_write_bytecode = True
-+    loader.exec_module(module)
-+    return module
++class SandboxXWaylandTests(unittest.TestCase):
++    """Check which display sandboxX.sh gives the program in a Wayland session"""
 +
-+
-+def program():
-+    """What a sandboxed program can do to the terminal: have the line kill
-+    and end of file characters end a line of its choice without a newline"""
-+    settings = termios.tcgetattr(0)
-+    settings[6][termios.VKILL] = b"$"
-+    settings[6][termios.VEOF] = b";"
-+    termios.tcsetattr(0, termios.TCSANOW, settings)
-+
-+
-+class SavePromptTests(unittest.TestCase):
 +    def setUp(self):
-+        self.dir = tempfile.mkdtemp()
-+        self.orig = os.path.join(self.dir, "orig")
-+        self.copy = os.path.join(self.dir, "copy")
-+        with open(self.orig, "w") as f:
-+            f.write("original\n")
-+        with open(self.copy, "w") as f:
-+            f.write("changed\n")
++        self.dir = mkdtemp(prefix="sandboxX_test")
++        self.home = os.path.join(self.dir, "home")
++        os.mkdir(self.home)
++        with open(os.path.join(self.home, ".sandboxrc"), "w") as f:
++            f.write("#! /bin/sh\n#TITLE: test\n")
++
++        # Run a copy of the script that starts stand-ins for the X server,
++        # which only reports its display number, and for the start helper.
++        stubs = {"/usr/bin/Xwayland": 'echo "$WAYLAND_DISPLAY" "$@" > ~/xwayland; echo 1 >&5',
++                 "/usr/share/sandbox/start": 'printf "%s\\n" "$DISPLAY" "$WAYLAND_DISPLAY" "$XDG_SESSION_TYPE" > ~/client'}
++        with open(SANDBOXSH) as f:
++            script = f.read()
++        for path, body in stubs.items():
++            stub = os.path.join(self.dir, os.path.basename(path))
++            with open(stub, "w") as f:
++                f.write("#!/bin/sh\n%s\n" % body)
++            os.chmod(stub, 0o755)
++            self.assertIn(path, script)
++            script = script.replace(path, stub)
++        self.script = os.path.join(self.dir, "sandboxX.sh")
++        with open(self.script, "w") as f:
++            f.write(script)
 +
 +    def tearDown(self):
 +        shutil.rmtree(self.dir)
 +
-+    def ask(self, prepared, typed, hostile=True):
-+        """Return the original after the save question was asked on a terminal
-+        whose input held "prepared" and where the user then typed "typed"."""
-+        go_r, go_w = os.pipe()
-+        pid, master = pty.fork()
-+        if pid == 0:
-+            status = 1
-+            try:
-+                os.close(go_w)
-+                sandbox = load_sandbox()
-+                settings = sandbox.terminal_settings()
-+                if hostile:
-+                    program()
-+                # tell the test that the settings are in place, and wait
-+                # until the terminal has the prepared input
-+                os.write(1, b"ready\n")
-+                os.read(go_r, 1)
-+                fd = os.open(self.copy, os.O_RDONLY)
-+                sandbox.savefile(fd, self.orig, False, settings)
-+                status = 0
-+            except BaseException as e:
-+                sys.stderr.write("%r\n" % e)
-+            finally:
-+                os._exit(status)
-+        os.close(go_r)
-+        try:
-+            self.read_until(master, b"ready")
-+            os.write(master, prepared)
-+            os.close(go_w)
-+            self.read_until(master, QUESTION)
-+            os.write(master, typed)
-+            while True:
-+                try:
-+                    if not os.read(master, 4096):
-+                        break
-+                except OSError:
-+                    break
-+        finally:
-+            os.close(master)
-+            os.waitpid(pid, 0)
-+            try:
-+                os.close(go_w)
-+            except OSError:
-+                pass
-+        with open(self.orig) as f:
-+            return f.read()
++    def run_sandboxX(self, wayland_native):
++        env = dict(os.environ, HOME=self.home, WAYLAND_DISPLAY="wayland-0",
++                   XDG_SESSION_TYPE="wayland")
++        # The script ends with "kill -TERM 0": give it a process group of its own.
++        p = subprocess.Popen(["/bin/bash", self.script, wayland_native], env=env,
++                             stdout=subprocess.PIPE, stderr=subprocess.PIPE,
++                             start_new_session=True)
++        out, err = p.communicate()
++        self.assertEqual(p.returncode, 0, err)
 +
-+    def read_until(self, master, text):
-+        seen = b""
-+        while text not in seen:
-+            ready = select.select([master], [], [], 10)[0]
-+            self.assertTrue(ready, "no %r in %r" % (text, seen))
-+            seen += os.read(master, 4096)
++    def client_display(self):
++        "Return DISPLAY, WAYLAND_DISPLAY and XDG_SESSION_TYPE of the client"
++        with open(os.path.join(self.home, "client")) as f:
++            return f.read().splitlines()
 +
-+    def test_user_declines(self):
-+        self.assertEqual(self.ask(b"", b"n\n", hostile=False), "original\n")
++    def test_wayland_session(self):
++        "Verify that in a Wayland session the clients are sent to Xwayland"
++        self.run_sandboxX("no")
++        with open(os.path.join(self.home, "xwayland")) as f:
++            display, *args = f.read().split()
++        self.assertEqual(display, "wayland-0")
++        # Xwayland exits when a client sets up DRI3 without access to the GPU
++        self.assertIn("-shm", args)
++        self.assertEqual(self.client_display(), [":1", "sandbox-x11-only", "x11"])
 +
-+    def test_user_accepts(self):
-+        self.assertEqual(self.ask(b"", b"y\n", hostile=False), "changed\n")
-+
-+    def test_prepared_answer(self):
-+        """input that the settings of the program cut down to "y" and end"""
-+        self.assertEqual(self.ask(REPLY, b"n\n"), "original\n")
-+
-+    def test_prepared_line(self):
-+        """a "y" that the user typed for the program, which did not read it"""
-+        self.assertEqual(self.ask(b"y\n", b"n\n", hostile=False), "original\n")
-+
-+    def test_user_accepts_after_program(self):
-+        self.assertEqual(self.ask(REPLY, b"y\n"), "changed\n")
++    def test_wayland_native(self):
++        "Verify that with -Y the client gets the compositor and no X server"
++        self.run_sandboxX("yes")
++        self.assertFalse(os.path.exists(os.path.join(self.home, "xwayland")))
++        self.assertEqual(self.client_display()[1:], ["wayland-0", "wayland"])
 +
 +
 +if __name__ == "__main__":
