@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492067;
-	b=S1+BD8jDBkp04lkSeW1sI3k1T5s5oyJairnRia+U1aJm12WlPkeASmVFp2b07CKrJQUb
-	 ELaVmMzpBMaSp7gI/FtZ6qb1bom7AXXODpmxBAnryUOExUD0SIEQNWzSaETxGUDM4bPJ7
-	 z1mLxTa7rg09HuYNYpHSubb9exP00mw6qhCtRUhDc9oLVy1Y/nkqUAER8kkkIhae3SpQM
-	 yK9sh9kUXFBv5PfSXeEWMkKTDLAfGHdc4TZEp9jbWx0skt9IgYWgEK1Yn64+RkZzxPtR7
-	 G1bfLCKMysW4vFqe6go7mjloHU7CfAONfupkg4dSFE+fk3VbtrhdixOnwDbowxAcg5Q==
+	t=1798492068;
+	b=WjPatuYj9HAQ3KGeu6TP8v0YJKhl8M/j+5QP/xCQdgCxJ2RuB9VC1rU8uDkvG/7OFK04
+	 LgpBD/KfGTJPrhxIEwBhRc1jJftfPc4RqR9q0NVGNUux6UVoU1Yyv1Q+r8dXjRK7WT8uF
+	 wwmoMw1al/WCrWD76Uucb0P2u5ctpcLwT6Ta2l206hJFcCnyFpcFo3tP9KxMC4jgkk7dC
+	 X4fnWZ6VbiGv2mLreesaJxsPDcOVD88ak7h4nZDUfHm0ckDAW+NE6aaoGonfnlZeUxIDj
+	 TXoE3ssFW65w1OlLOl4hm2d3VlyDP2GB6hX8w9BFbEj2lIv8G2HAjnKjAVmX28gtHRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492067;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492068;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=WInud9upp3SdAwD+oaeOB1BG1fbM+W23JMb2NOYQB0M=;
-	b=FGnqVHnLXzC6tgJ8XMBZ5/U0rUMJNJwiCHIumzyafP2PzDtvgJcAADPX+CYi0CvoaMGJ
-	 WK34dGOuBm9m3vL9LWlQxEgg5ZRqTDCZ+eyLiWlXvOBXxBFNeFy4xIs62CFY8yiA209EJ
-	 eB5fKhk+9Jufmbpl2oGPlcdoNBCpGWdh6PonGMvqYnXxuH7vcr/t6TItki486WSeEYPNh
-	 hiVdtpuD7IWX2mrXyWriX6h9Kdikm65ubvuYnfr977DaP74hul1eHdYDWQNlOMs1VUOy1
-	 5rxJsZ/WhvI1zI74UpJYoEZQaYAaNhnr7pU/Y513dVSDWm7xzKGX4HZJ/FaFG+Bo8VA==
+	bh=x8F01mWzddW/38w2UMTt4KZphVIWz2UFEy2FouqR8JE=;
+	b=H6XjV6ggHYb3i+FacO9YPMctx31Yp4UhptxKbRz82ecRoMT3oXjEHsgc/1v8i92BYMei
+	 UBiSOVLprsDEOlz1sIHPxlwKu2USYpqKicfFuTy3xl+Tk5YLVQrEkOlMrFAX+J3TIZXwp
+	 pdvGr8Bd6Jyiz/wig8jfUt2tUnG0NyBcVCqVo5iciK5k+2CRubx8M4AUueU9GUwjOBKfC
+	 nairPvbXMwl9m0Du/+OsN0Z8pgLZE3HYth3m5CaRpLnBb+lM3wFBQ885wZp3RKDLpwdz9
+	 V5fDUAojSPJl3XNOQOAxJq4dNuRBkf+41RVuvcAP6pNj31FsgImzpTASvl4XnyfcFNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vMk0Ytby;
-	arc=none smtp.remote-ip=209.85.222.169
-Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pa14bF3+;
+	arc=none smtp.remote-ip=209.85.222.174
+Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80A92606A696
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 325C1606A692
 	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:07:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80A92606A696
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 325C1606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vMk0Ytby
-Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-9545d18b1bdso622511885a.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pa14bF3+
+Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-94c649bfeb0so631826885a.3
         for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:07:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798492066; x=1799096866; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WInud9upp3SdAwD+oaeOB1BG1fbM+W23JMb2NOYQB0M=;
-        b=vMk0YtbyoUDaF5DzL6cuRIeUdmnVMtJnOKOjUIUrng/eQxdqSEMzQftiRaB74HhiET
-         TncP/fFe2Sv62UcUwQz0sEctuLqT4ACNVPoyLsrIeC1S6Voi+yGNTd5hjbsD/18Ttaus
-         Y9Va2EBeghNYBmnsgTGQ10EElWt9lRpGZcMNyHrsdcECIBzTpqjbj1/qv6GtaEb2lLMs
-         LDZ+62JvSOXX09VuVcNSZvnRjOH8OkOi/BoBWdK6r8D2K9mEQSH/nm7xytjtYSzfsj9G
-         JZomJSvbyC/PeFULL6QKBrFGz2ExpShGtE9CZULVlVjBwq8Qu+/IQLfBq9jkvqkAR1SZ
-         D46g==
+        bh=x8F01mWzddW/38w2UMTt4KZphVIWz2UFEy2FouqR8JE=;
+        b=pa14bF3+ot92nYEKPjRNBWUGQXuBI9OA4ikCntdeGSQUArhwUwm0QYeiiOZG1IjvCi
+         D2BvBLHUWLUzvOJadislJABdeXsZxSoTJTG/B4bgnHiV2oB5rje/WcNHoJhjkddxfiYJ
+         okrtUwG0RrwIxCKzS3l7mjDEAzflKZlAZeehw9BBkq1xfv9ULdX9epGzkMjMlZ9DTB+8
+         EjlsDdUiLfQX1dTy8WTngN5y5LQoRPIopG79Ka+Lpy5YTP0rqcLQ8b2mg5obFvZW0uuP
+         /6XZgUWAvl6OaokwkeIyXC9z/Q/AT9t96GU42kug8PWqHiHx4XqLWAFONaAohL3/Dr8V
+         HLVA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798492066; x=1799096866;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WInud9upp3SdAwD+oaeOB1BG1fbM+W23JMb2NOYQB0M=;
-        b=z58tVXF5KZF/bGtKlC14t4S8V0NxNtxTDnB6qPIsNZuRMzqdUx7hoRRywqFJGwITE1
-         O3Z9w7TY2tziNFZJc1ojpSonFP+XAJMUDV8QwjixAoS12hhLRfUQkE6MOY2a65G0rj/J
-         +8P2U2wy+ONSPL2HCI4MjKriUFFu9QBf0lEgpmMTZwFnUASZC03vX3JDXboaXW5wf6eq
-         CNOutSOLLOhoFmWiSAMUg0xCoZBBMlr4Qma5iLleD4rH73pyVRtaJj87SIv5MgfNZqdM
-         u+pFn8P25CCzHzANkW+Ywq8XoLmu37t90UFp2ZdzsM/iGW2WYRwhMqM3Pf9vmoZx4/hb
-         NbBw==
-X-Gm-Message-State: AB4q+uE0+zTXbY967IUG/yGotVQNSkru36pO0b6/Ul1jQmQklaielY6v
-	BpvYiXLrmUtTnpHb/yc+qrltjlvhM+ilG75sezfPSu4ndxpzdxevzqjiRrqDpPO6
-X-Gm-Gg: AZFdTZc03lubHSsml+k2lxqs2C6WYfzNcuvenMPJLUz45lPL3QSlY7uzySS4n/lyk7S
-	uoFhOgjcXV3dixJ0g3s1BONrABRv5eFRoKUGTHUy71g6BsGP8BncbNRyy4sp6y637LtzEvDNGU+
-	GmdGcVGlZF1RbkUXftqMozasc9jCe+ic8gA+HyWXFsGQS+xnxuG+JGnwwL6AcCKnrhHmkPnpZML
-	ZiVbARVyQ9iRKPzZxaTAVdrlmSxzSsJnlYCFfRegVejuK/RI6APC8R8nR2vGNwe42Lko5Bs0MPZ
-	M0+mFFvNAKC+uFw6UPrCS3R24etCp1UkDbPTrrkuT9H4ucLzufGAVxltCLKsEdmz2xxMk2Q5tyB
-	xFZAjBcYbzJ0FRqVgNuj8JQ0Vv5+c22pZ2DPEHjfJpjLvnzNgYopsq1IiOaTmavbGzy8VUF0JYm
-	jY8Zo6HMd1ZQw+dUhbPwQ6MASGJ5PGxF9UbrqYJw5CN5tUQkyhEKnTO7C3YMVs+W/jYI/bRI5Vc
-	sITlJZ3hAy6iJbfcTV2SKJYeMywLiOEYZxdJBotjjbY5mKwmpjcdLVvOOZJ8y7ry3L1UbQUUMI2
-	NjrsmlEO0NkCU5OyYgTajk9i1UOXoIdANZKz14NOQQcXxhvvfruQ4WW1ZPrmyTNDYb6IDdygWte
-	p6hDOWk5ZMz0dpaOV/isG1WX068zppJul+NPtTyAOC7M9WmCGg0Dq9M+cnSo98tOItpt8qWVOgu
-	ZjM25+gSSETuK80OepbR39HyFz4CIS4P6+vuW3+MvBuhDluWvzs1qcAOGv1mnCmioJJe5K
-X-Received: by 2002:a05:620a:c41:b0:955:58a1:57e4 with SMTP id af79cd13be357-9562a6c5ffemr3513056985a.15.1798492066529;
+        bh=x8F01mWzddW/38w2UMTt4KZphVIWz2UFEy2FouqR8JE=;
+        b=szJio/8nJK2Kg9lxFlc8CwjOzSJiCfSjKWU3zPwxw08xeNV6cn6yiHTLk37cCQzoDZ
+         4k9A4lbcv9q/pQvOKctyyd/HI/+ilDDXxl40cH3Jn35SlWXYNIxCFWj2XcJfF37iMq1W
+         jVhs189awkjVol2ec6gJZiWlZ2KxdoK2FJKrP0SHWSPUhIoIqfKZunKp+T32QFuXl/Qv
+         qI1rja1ageUFJRPpesIUvcyZPcuOHLI4kRwl2H5+DR8spI2dz8UOn89xC6s4DdKNJqfe
+         vj9+PONdznELx0/14sdiB48F8wZMjzocqsucmj10az7l4dAfTuomu/9FTI1lXgfkhhYA
+         xVVw==
+X-Gm-Message-State: AB4q+uFy5mX7PVHt9IGbzTN+IXLpaD/0VKoMWPXf0azlJoe1Vjajsl2V
+	sxi41qBg3MfF8j2z1bP5rbs7pCYIdogyV0bcGck2sgBMFqlwj0gxPNW8sg8CTsPC
+X-Gm-Gg: AZFdTZeWYvNGuw+IHOv5+G69PMpTGPw4sGLoPLSdXOQLOpxftSX8ygbjB2SaD3VD+pB
+	ILWIoivZ0Nauc6NBMUd/MzKlZRcygcz9RNNKs7bWBPFhy5NDjXF4VMAKXo4idT+ycOvAdGvKzKS
+	kBvx8crb60GAuym+dTTbaFRDtgTmKIPLj2s9zRDm22sH9Va1U7/bF3WD3hDmaG2yLUAjSk52Jry
+	JzjmCPgN+zWa/DFxKJMCPwD5Z9qV0Mz/KS9Qcbpl6F7lUFe5nmYR3hATJ6De8idiVDmyF3VNCDs
+	fp40ow4asGndSrtVpmHhdAvjSlNaCm94Xqr5WQGpQ9AB8Q2LW2jRkFXph1A8fO8zJNeKYb156Y5
+	t4dFlT/8t4sf++UW73JiIFbHiG77DejWo2FfyfWk0IiitvIXp7JnzGrkDqSz/fvoBkAZ3DSSZ7u
+	1PUbAIpaaXsyTg+pXwticJ2TbmIjBCPVR/DOFvO0cCkRItDBi1w4oOlAhMr18DA+NA72b+RFksz
+	ZViGpsMWOczXu5MCUyTwqFOFqJAveWNsUJ1dXk6Xae304zAJ+wDPShkkmGLWHOqFflN4RrpUsUx
+	cWJ/U3kRqICVLYfF4pKy2dTDPVVocGjyP8O+ZRnZJXRd4t+SGykazRgOEdUg+mUjQHERH9uH1WC
+	E2BcDPjRM2ZQHavcrFhSNS8tfkK9qBfyy3Z3pe9P/VtLahzcmyw74o8l/ii8WYvv6wX6jRIdhsZ
+	S8dBqBNRPPz2elQOhteYtb1UJgO9f3wrtrCZFJeWZbhz7uci6oIw4Qs1f0sdT1qb0mo2dMQDRHW
+	D/BdAqibzRa8C5cag==
+X-Received: by 2002:a05:620a:a78d:b0:951:ff81:1d96 with SMTP id af79cd13be357-9562d089ecemr2580780685a.72.1798492066041;
         Mon, 28 Dec 2026 13:07:46 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.46
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:07:46 -0800 (PST)
+        Mon, 28 Dec 2026 13:07:45 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +88,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 062/423] restorecond: do not end the user instance when it is sent input
-Date: Mon, 28 Dec 2026 16:00:13 -0500
-Message-ID: <20261228210648.3758819-62-stephen.smalley.work@gmail.com>
+Subject: [PATCH 061/423] seunshare: let /var/tmp be a symbolic link that root has made
+Date: Mon, 28 Dec 2026 16:00:12 -0500
+Message-ID: <20261228210648.3758819-61-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,249 +105,372 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-"restorecond -u" that finds no session bus watches its standard input,
-to end when its terminal goes away.  It ends, with status 0, as soon as
-anything arrives there, such as a line that is typed in the terminal
-that it was started from, or a byte on a pipe.  Files in the watched
-directories are then no longer relabeled.
+On a system where /var/tmp is a symbolic link, for example to /tmp,
+to ../tmp or to volatile/tmp, "seunshare -t" stops before it runs the
+command:
 
-The callback of the watch reads until a read gives nothing, and takes
-that for the end of the input.  The input is not blocking, so after
-the last of the data the read says that there is no more for now
-(G_IO_STATUS_AGAIN), which gives nothing as well.
+    $ seunshare -t ~/sandbox-tmp -- /bin/true
+    Failed to open /var/tmp: Not a directory
 
-End only when the read says that the input is at its end or fails.
-Input is still read and dropped, the end of the input (Ctrl-D in a
-terminal) still ends restorecond, and so does a hangup.
+The sandbox command passes -t for the sandboxes that have a temporary
+directory of their own.  Up to 3.10 the mount on /var/tmp was made by
+its name and followed the link.
 
-Reference: ANT-2026-FNZKB6K4
-Fixes: 749a3d819d6e ("restorecond: create a separate io channel callback for stdin")
+-t mounts the directory on /tmp and on /var/tmp.  The second mount
+point is opened with O_NOFOLLOW, after the mount on /tmp.
+
+Walk the path of /var/tmp one name at a time, before any mount of the
+caller is made, and follow a link only as long as root alone decides
+where the path goes: once a name is looked up in a directory that
+another user can write to, with or without the sticky bit, no link and
+no ".." is followed, and seunshare stops with a message that names it.
+/var/tmp is then mounted from the mount that was made on /tmp, which
+gives it the same nodev, nosuid and noexec without a second lookup of
+the name.
+
+A /var/tmp that is a directory is handled as before.
+
+Reference: ANT-2026-8L7ZC2BS
+Fixes: 3a8d304c6d75 ("sandbox/seunshare: rewrite to pin directories before use")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- restorecond/.gitignore              |   1 +
- restorecond/Makefile                |   8 +-
- restorecond/tests/test_user_stdin.c | 141 ++++++++++++++++++++++++++++
- restorecond/user.c                  |  17 ++--
- 4 files changed, 159 insertions(+), 8 deletions(-)
- create mode 100644 restorecond/tests/test_user_stdin.c
+ sandbox/Makefile                        |   1 +
+ sandbox/seunshare.c                     | 100 ++++++++++++-
+ sandbox/tests/test_seunshare_var_tmp.sh | 186 ++++++++++++++++++++++++
+ 3 files changed, 280 insertions(+), 7 deletions(-)
+ create mode 100644 sandbox/tests/test_seunshare_var_tmp.sh
 
-diff --git a/restorecond/.gitignore b/restorecond/.gitignore
-index e4553747618b..2edddf869e3b 100644
---- a/restorecond/.gitignore
-+++ b/restorecond/.gitignore
-@@ -1,4 +1,5 @@
- restorecond
- tests/test_watch_dots
-+tests/test_user_stdin
- tests/test_log_escape
- tests/test_watch_openat2
-diff --git a/restorecond/Makefile b/restorecond/Makefile
-index f222c82472f5..066692be8acb 100644
---- a/restorecond/Makefile
-+++ b/restorecond/Makefile
-@@ -57,7 +57,7 @@ relabel: install
- 	/sbin/restorecon $(DESTDIR)$(SBINDIR)/restorecond 
+diff --git a/sandbox/Makefile b/sandbox/Makefile
+index d84c3b51b0b4..2ca9c0456a57 100644
+--- a/sandbox/Makefile
++++ b/sandbox/Makefile
+@@ -53,6 +53,7 @@ test: seunshare tests/fail_caps.so
+ 	@$(PYTHON) tests/test_empty_name.py -v
+ 	@$(PYTHON) tests/test_seunshare_ptrace.py -v
+ 	@$(PYTHON) test_sandboxX.py -v
++	sh ./tests/test_seunshare_var_tmp.sh
+ 	@$(PYTHON) tests/test_save_prompt.py -v
+ 	@$(PYTHON) tests/test_seunshare_signals.py -v
+ 	@$(PYTHON) tests/test_interrupt.py -v
+diff --git a/sandbox/seunshare.c b/sandbox/seunshare.c
+index de073a17a756..9a2281193057 100644
+--- a/sandbox/seunshare.c
++++ b/sandbox/seunshare.c
+@@ -312,6 +312,82 @@ static int pin_dir(const char *dir, struct stat *st_out)
+ 	return fd;
+ }
  
- clean:
--	-rm -f restorecond *.o *~ tests/test_watch_dots tests/test_log_escape tests/test_watch_openat2
-+	-rm -f restorecond *.o *~ tests/test_watch_dots tests/test_log_escape tests/test_user_stdin tests/test_watch_openat2
- 
- tests/test_watch_dots: tests/test_watch_dots.c watch.c stringslist.o restorecond.h
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< stringslist.o $(LDLIBS)
-@@ -65,10 +65,14 @@ tests/test_watch_dots: tests/test_watch_dots.c watch.c stringslist.o restorecond
- tests/test_log_escape: tests/test_log_escape.c watch.c stringslist.o restorecond.h
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< stringslist.o $(LDLIBS)
- 
-+tests/test_user_stdin: tests/test_user_stdin.c user.c restorecond.h
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< $(LDLIBS)
-+
- tests/test_watch_openat2: tests/test_watch_openat2.c watch.o stringslist.o utmpwatcher.o restorecond.h
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< watch.o stringslist.o utmpwatcher.o $(LDLIBS)
- 
--test: tests/test_watch_dots tests/test_log_escape tests/test_watch_openat2
-+test: tests/test_watch_dots tests/test_log_escape tests/test_user_stdin tests/test_watch_openat2
- 	./tests/test_watch_dots
- 	./tests/test_log_escape
-+	./tests/test_user_stdin
- 	./tests/test_watch_openat2
-diff --git a/restorecond/tests/test_user_stdin.c b/restorecond/tests/test_user_stdin.c
-new file mode 100644
-index 000000000000..572bacff024a
---- /dev/null
-+++ b/restorecond/tests/test_user_stdin.c
-@@ -0,0 +1,141 @@
-+/*
-+ * Check that the user instance of restorecond, which watches its standard
-+ * input to end with its terminal, does not end when it is sent input.
-+ *
-+ * user.c is compiled into the test. A child process has a pipe for its
-+ * standard input, set up as local_server() does it, and calls the callback
-+ * of the watch as the main loop would.
++/**
++ * Return an O_PATH fd for the /var/tmp mount point, which root may have made
++ * a symbolic link. The path is walked one name at a time, so that root alone
++ * decides where it ends: once a name is looked up in a directory that someone
++ * other than root can write to, with or without the sticky bit, no further
++ * link and no ".." is followed. Root owning a link found there means nothing,
++ * since moving a link only takes write access to the directories around it.
 + */
-+#define _GNU_SOURCE
-+#include <sys/wait.h>
-+#include <fcntl.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <unistd.h>
-+
-+#include "../user.c"
-+
-+int debug_mode = 0;
-+int run_as_user = 1;
-+int master_wd = -1;
-+const char *homedir = "/";
-+volatile sig_atomic_t terminate = 0;
-+
-+void exitApp(const char *msg)
++#define VAR_TMP_MAXLINKS 40
++static int pin_var_tmp(void)
 +{
-+	perror(msg);
-+	exit(2);
-+}
++	char first[] = "tmp", target[PATH_MAX];
++	char *path = NULL, *rest = first, *next_path;
++	const char *name;
++	struct stat sb;
++	bool trusted = true, up;
++	int fd, next_fd, links = 0;
++	ssize_t len;
 +
-+void read_config(int fd __attribute__((unused)),
-+		 const char *watch_file __attribute__((unused)))
-+{
-+}
++	fd = open("/var", O_PATH | O_DIRECTORY | O_CLOEXEC);
++	if (fd < 0)
++		goto err;
 +
-+int watch_list_find(int wd __attribute__((unused)),
-+		    const char *file __attribute__((unused)))
-+{
-+	return 0;
-+}
++	while ((name = strsep(&rest, "/")) != NULL) {
++		if (!name[0])
++			continue;
++		if (fstat(fd, &sb) < 0)
++			goto err;
 +
-+int watch_list_isempty(void)
-+{
-+	return 0;
-+}
++		up = !strcmp(name, "..");
++		if (!up &&
++		    (sb.st_uid != 0 || (sb.st_mode & (S_IWGRP | S_IWOTH))))
++			trusted = false;
 +
-+static int failures;
++		len = readlinkat(fd, name, target, sizeof(target) - 1);
++		if (!trusted && (up || len >= 0)) {
++			fprintf(stderr,
++				_("Error: /var/tmp goes through %s inside a directory that is writable by users other than root\n"),
++				name);
++			goto out;
++		}
++		if (len >= 0) {
++			if (++links > VAR_TMP_MAXLINKS) {
++				errno = ELOOP;
++				goto err;
++			}
++			target[len] = '\0';
++			if (asprintf(&next_path, "%s/%s", target,
++				     rest ? rest : "") == -1)
++				goto err;
++			free(path);
++			rest = path = next_path;
++			if (target[0] != '/')
++				continue;
++			name = "/";
++		}
 +
-+static void check(const char *what, int ok)
-+{
-+	printf("%s: %s\n", ok ? "ok" : "FAIL", what);
-+	if (!ok)
-+		failures++;
-+}
-+
-+/*
-+ * The child reports each call of the callback that returns with a byte on
-+ * @report and exits with 3 if the last one returns.
-+ */
-+static void __attribute__((__noreturn__)) child(int report, int close_input)
-+{
-+	GIOChannel *in;
-+	int input[2], out_fd;
-+
-+	/*
-+	 * The pipe is made here, and not before the fork: the input ends
-+	 * when no process has it open for writing any more.
-+	 */
-+	if (pipe(input) < 0 || dup2(input[0], 0) < 0)
-+		_exit(2);
-+	close(input[0]);
-+	out_fd = input[1];
-+	in = g_io_channel_unix_new(0);
-+	g_io_channel_set_encoding(in, NULL, NULL);
-+	g_io_channel_set_flags(
-+		in, g_io_channel_get_flags(in) | G_IO_FLAG_NONBLOCK, NULL);
-+
-+	/* a line that is typed, and nothing after it yet */
-+	if (write(out_fd, "ls\n", 3) != 3)
-+		_exit(2);
-+	if (!stdin_callback(in, G_IO_IN, NULL))
-+		_exit(2);
-+	if (write(report, "1", 1) != 1)
-+		_exit(2);
-+
-+	/* more than one read of the callback holds */
-+	for (int i = 0; i < 100; i++) {
-+		if (write(out_fd, "0123456789", 10) != 10)
-+			_exit(2);
++		next_fd = openat(fd, name,
++				 O_PATH | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
++		if (next_fd < 0)
++			goto err;
++		close(fd);
++		fd = next_fd;
 +	}
-+	if (!stdin_callback(in, G_IO_IN, NULL))
-+		_exit(2);
-+	if (write(report, "2", 1) != 1)
-+		_exit(2);
 +
-+	if (close_input) {
-+		/* the end of the input, with some input before it */
-+		if (write(out_fd, "x", 1) != 1)
-+			_exit(2);
-+		close(out_fd);
-+		stdin_callback(in, G_IO_IN, NULL);
-+	} else {
-+		/* the terminal goes away */
-+		stdin_callback(in, G_IO_HUP, NULL);
-+	}
-+	_exit(3);
++	free(path);
++	return fd;
++err:
++	perror(_("Failed to open /var/tmp"));
++out:
++	if (fd >= 0)
++		close(fd);
++	free(path);
++	return -1;
 +}
 +
-+static void run(const char *what, int close_input)
-+{
-+	int report[2], status;
-+	char seen[8] = "";
-+	pid_t pid;
-+
-+	if (pipe(report) < 0)
-+		exitApp("pipe");
-+	fflush(stdout);
-+	pid = fork();
-+	if (pid < 0)
-+		exitApp("fork");
-+	if (pid == 0) {
-+		close(report[0]);
-+		child(report[1], close_input);
-+	}
-+	close(report[1]);
-+	if (waitpid(pid, &status, 0) != pid)
-+		exitApp("waitpid");
-+	if (read(report[0], seen, sizeof(seen) - 1) < 0)
-+		exitApp("read");
-+	close(report[0]);
-+
-+	check("input does not end restorecond", !strcmp(seen, "12"));
-+	check(what, WIFEXITED(status) && WEXITSTATUS(status) == 0);
-+}
-+
-+int main(void)
-+{
-+	run("the end of the input ends it", 1);
-+	run("a hangup of the terminal ends it", 0);
-+	return failures ? 1 : 0;
-+}
-diff --git a/restorecond/user.c b/restorecond/user.c
-index b84f1c504827..30236784ed10 100644
---- a/restorecond/user.c
-+++ b/restorecond/user.c
-@@ -171,15 +171,20 @@ static gboolean stdin_callback(GIOChannel *source, GIOCondition condition,
- {
- 	char buffer[256];
- 	gsize bytes_read;
-+	GIOStatus status;
- 
- 	if (condition & G_IO_IN) {
- 		/* Data is available. */
--		while (g_io_channel_read_chars(source, buffer, sizeof(buffer),
--					       &bytes_read,
--					       NULL) == G_IO_STATUS_NORMAL &&
--		       bytes_read > 0)
--			;
--		if (bytes_read == 0)
-+		do {
-+			status = g_io_channel_read_chars(source, buffer,
-+							 sizeof(buffer),
-+							 &bytes_read, NULL);
-+		} while (status == G_IO_STATUS_NORMAL && bytes_read > 0);
-+		/*
-+		 * The input is not blocking: that there is no more of it for
-+		 * now (G_IO_STATUS_AGAIN) is not its end.
-+		 */
-+		if (status == G_IO_STATUS_EOF || status == G_IO_STATUS_ERROR)
- 			exit(0);
+ /**
+  * This function checks to see if the shell is known in /etc/shells.
+  * If so, it returns true. On error or illegal shell, it returns false.
+@@ -1208,6 +1284,13 @@ static int sandbox_init(void *arg)
+ 			goto childerr;
  	}
  
++	/* Pin /var/tmp ahead of every mount, it may point into /tmp */
++	if (tmpdir_s) {
++		fd_var_tmp = pin_var_tmp();
++		if (fd_var_tmp < 0)
++			goto childerr;
++	}
++
+ 	if ((XDG_SESSION_TYPE = getenv("XDG_SESSION_TYPE")) != NULL) {
+ 		if ((XDG_SESSION_TYPE = strdup(XDG_SESSION_TYPE)) == NULL) {
+ 			perror(_("Out of memory"));
+@@ -1254,15 +1337,18 @@ static int sandbox_init(void *arg)
+ 				    MS_NODEV | MS_NOSUID | MS_NOEXEC) < 0)
+ 			goto childerr;
+ 
+-		fd_var_tmp = open("/var/tmp", O_RDONLY | O_DIRECTORY |
+-						      O_NOFOLLOW | O_CLOEXEC);
+-		if (fd_var_tmp < 0) {
+-			perror(_("Failed to open /var/tmp"));
++		/*
++		 * Reopen /tmp to get the mount just made and bind that one:
++		 * nodev, nosuid and noexec are inherited from it, whereas a
++		 * remount would have to resolve the name /var/tmp once more.
++		 */
++		close(fd_tmp);
++		fd_tmp = pin_dir("/tmp", NULL);
++		if (fd_tmp < 0)
+ 			goto childerr;
+-		}
+ 
+-		if (seunshare_mount("/tmp", fd_tmpdir_r, "/var/tmp", fd_var_tmp,
+-				    0, MS_NODEV | MS_NOSUID | MS_NOEXEC) < 0)
++		if (seunshare_mount("/tmp", fd_tmp, "/var/tmp", fd_var_tmp, 0,
++				    0) < 0)
+ 			goto childerr;
+ 	}
+ 
+diff --git a/sandbox/tests/test_seunshare_var_tmp.sh b/sandbox/tests/test_seunshare_var_tmp.sh
+new file mode 100644
+index 000000000000..0d55440fff06
+--- /dev/null
++++ b/sandbox/tests/test_seunshare_var_tmp.sh
+@@ -0,0 +1,186 @@
++#!/bin/sh
++# Regression test for seunshare -t on systems where /var/tmp is a symbolic
++# link: which links are followed, which are refused, and where the sandbox
++# /var/tmp ends up. Everything happens in a scratch root directory inside a
++# private mount (and, unless run by root, user) namespace, so neither
++# privilege nor an SELinux kernel is required.
++set -eu
++
++SEUNSHARE=${SEUNSHARE:-./seunshare}
++PATH=$PATH:/usr/sbin:/sbin
++
++skip() {
++    echo "SKIP: $0: $1"
++    exit 0
++}
++
++# bind_all FROM TO NAME...: give TO an entry NAME for each FROM/NAME, binding
++# directories and copying symbolic links as they are
++bind_all() {
++    from=$1 to=$2
++    shift 2
++    for name; do
++        if [ -L "$from/$name" ]; then
++            cp -P "$from/$name" "$to"
++        elif [ -d "$from/$name" ]; then
++            mkdir "$to/$name"
++            mount --rbind "$from/$name" "$to/$name"
++        fi
++    done
++}
++
++case ${1:-} in
++'')
++    userns=--map-root-user
++    [ "$(id -u)" != 0 ] || userns=
++    unshare $userns --mount true 2> /dev/null || skip 'cannot unshare'
++    root=$(mktemp -d)
++    trap 'rmdir "$root"' EXIT
++    unshare $userns --mount sh "$0" --setup "$root"
++    exit
++    ;;
++--setup)
++    root=$2
++    trap "skip 'cannot set up the root directory'" EXIT
++    mount -t tmpfs -o mode=755 tmpfs "$root"
++    mkdir "$root/usr" "$root/root"
++    bind_all '' "$root" bin dev etc lib lib32 lib64 proc sbin
++    bind_all /usr "$root/usr" bin lib lib32 lib64 libexec sbin
++
++    # seunshare calls /usr/bin/rsync, which may not be installed. Put a
++    # stand-in there that copies the -t directory in and does nothing else.
++    mkdir "$root/usr/.bin"
++    mount --rbind /usr/bin "$root/usr/.bin"
++    mount -t tmpfs -o mode=755 tmpfs "$root/usr/bin"
++    (cd "$root/usr/bin" && ln -s ../.bin/* .)
++    rm -f "$root/usr/bin/rsync"
++    cat > "$root/usr/bin/rsync" <<'RSYNC'
++#!/bin/sh
++[ "$1" = -trlHDq ] || exit 0
++shift
++exec cp -PR "$@"
++RSYNC
++    chmod 755 "$root/usr/bin/rsync"
++
++    cp "$0" "$root/root/test.sh"
++    cp "$SEUNSHARE" "$root/root/seunshare"
++    cp "$(ldd "$SEUNSHARE" | awk '/libselinux/ { print $3 }')" "$root/root"
++    exec chroot "$root" /bin/sh /root/test.sh --run
++    ;;
++esac
++
++export LD_LIBRARY_PATH=/root
++# the leak check needs to fork, which fails after the sandbox's PID namespace
++# has lost its init
++export ASAN_OPTIONS="${ASAN_OPTIONS:+$ASAN_OPTIONS:}detect_leaks=0"
++umask 022
++failed=0
++
++mkdir -m 1777 /tmp /tmp/dir
++mkdir -m 777 /open
++mkdir /var /var/tmp /srv /srv/dir /open/dir /open/sub /victim /root/t
++touch /tmp/host /tmp/dir/host /srv/dir/host /open/dir/host /victim/host
++touch /root/t/sandbox
++ln -s /victim /root/t/dir
++
++out=$(/root/seunshare -t /root/t -- /bin/true 2>&1) || case $out in
++    */var/tmp*) ;;
++    *) skip "seunshare does not work here: $out" ;;
++esac
++
++# check ok|refused TARGET COMMAND: make /var/tmp a symbolic link to TARGET, or
++# a directory if TARGET is empty, and run COMMAND in the sandbox
++check() {
++    rm -rf /var/tmp
++    if [ -n "$2" ]; then
++        ln -s "$2" /var/tmp
++    else
++        mkdir /var/tmp
++        touch /var/tmp/host
++    fi
++
++    result=ok
++    out=$(/root/seunshare -t /root/t -- /bin/sh -c "echo ran; $3" 2>&1) ||
++        result=refused
++    case $result:$out in
++        refused:*ran*) result='command failed' ;;
++    esac
++    if [ "$result" = "$1" ]; then
++        echo "PASS: /var/tmp -> ${2:-directory}: $result"
++    else
++        echo "FAIL: /var/tmp -> ${2:-directory}: expected $1, got $result: $out"
++        failed=1
++    fi
++}
++
++# covered DIR: a command that succeeds if /tmp, /var/tmp and DIR all hold the
++# content of the -t directory instead of the host's, and the topmost mount on
++# /tmp and on DIR is nosuid,nodev,noexec
++covered() {
++    echo "for d in /tmp /var/tmp $1; do
++        test -e \$d/sandbox && test ! -e \$d/host || exit 1
++    done
++    for d in /tmp $1; do
++        grep \" \$d \" /proc/self/mountinfo | tail -n 1 |
++            grep -q nosuid,nodev,noexec || exit 1
++    done"
++}
++
++check ok '' "$(covered /var/tmp)"
++check ok ../tmp "$(covered /tmp)"
++check ok /srv/dir/ "$(covered /srv/dir)"
++check ok /open/dir "$(covered /open/dir)"
++
++# whatever the mode of the directory the link leads to
++for mode in 1777 1770 775 755 700; do
++    chmod $mode /tmp /srv/dir
++    check ok /tmp "$(covered /tmp)"
++    check ok /srv/dir "$(covered /srv/dir)"
++done
++chmod 1777 /tmp
++
++# further links in directories that only root can write to, as the last
++# name and on the way
++ln -s dir /srv/link
++ln -s ../srv /srv/self
++check ok /srv/link "$(covered /srv/dir)"
++check ok /srv/self/link "$(covered /srv/dir)"
++check ok /open/../srv/link "$(covered /srv/dir)"
++
++# the -t directory has a link called "dir": the mount must not follow it
++check ok /tmp/dir 'test -e /tmp/sandbox && test -e /victim/host'
++
++# nor a link or ".." below a directory that others can write to
++ln -s /victim /open/link
++ln -s /victim /open/sub/link
++for mode in 777 1777 775 1775 757; do
++    chmod $mode /open
++    check refused /open/link true
++    check refused /open/link/. true
++    check refused /open/sub/link true
++    check refused /open/sub/../dir true
++done
++chmod 755 /open
++check ok /open/link "$(covered /victim)"
++# a user namespace of one user has no other owner to give the directory to
++if chown 1 /open 2> /dev/null; then
++    check refused /open/link true
++fi
++
++check refused /srv/missing true
++check refused /srv/dir/host true
++check refused tmp true
++
++# in a group-writable /var a directory is still fine, a link no longer is
++chmod 775 /var
++check ok '' "$(covered /var/tmp)"
++check refused /srv/dir true
++chmod 755 /var
++
++# /var can be a symbolic link as well
++mv /var /srv/var
++ln -s srv/var /var
++check ok '' "$(covered /srv/var/tmp)"
++check ok ../dir "$(covered /srv/dir)"
++
++exit $failed
 -- 
 2.56.1
 
