@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492080;
-	b=IdgzQBHKOX4ZbU2PYllGEEsArrvoIx/8PsdE30PXxXQ6n01yaiOLoKRtl1ZQjjYEYZF8
-	 pEoXLw348/h/Bn5ORkdz70r3jHbbvEBWTqFMGI2FVUYiOMkohuU6TJbWfh4PVqThRnixt
-	 j7pb0oj2bh74rrZhWoJVOQ5DY1eh20w0o4h2Xtxjvr1ldTyoLkhAOpd5Wkgq11Nfbvxmh
-	 4gEeIVIU1NAt7Mkgtf6ocLotvYkUkH+XeB27btu0MWnaS6o+nXs7cgntAqMc1VhD5eIsG
-	 44H3Fu9s/MJg3nmhA4IwMuQuxcnMH0hm7utCD6w6zKofhhKw5QSgETMILU/u60d5HtQ==
+	t=1798492081;
+	b=QOHdePEzRdxGUP8uoy/QQI4zmYZlkNuemW6kSln6SDxT4MdREGENPceOb/8LSjYyVtaZ
+	 ZdZMQqQ0T0NjJ0fIB6rFgoeDTgNx0uV8KTQuqhzYk8gz3rUEzIVb789wMI/2e3RDs50Vr
+	 KtyF6tzGZapOd21G8mglFbZziUF41ZY0cHLV+IYRAuK+u5B4PasYZsF5HnJM/SbdNdCIn
+	 VyemcHBdia7KBIInrI47p0lae7246mLL6/wyM2qX+saCVfpM8NmWFIBKydk1JJOKKDdaB
+	 Ieb9jli8ZC1Lho+mBk1FCqZEhtUuX6YLEQYVPl7gdrU0/7SB7NnH7NjFY/8ajdldPpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492080;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492081;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Fe1u3T9p0ffCQK7uTeIsA5EdbOMP/VFya37QVn97Hig=;
-	b=tIjr2KD1JQBIeEqNeMxuYcacksVYZke3AIGOQXZfnNO63cXafEfTOIpYflk07tzcLpgk
-	 cG90JU4iIryGKbs+f9UZoTioMFNERnKJZvyv+mC004ipoUbUnlsZeArnuVMoG1ZhV3wiu
-	 Q+ytnrLCopuYDXEVACUQ64ASmxTT8S8CTzULE8mi/DNgG3Jz4Xj08mI9QhNJggNcM3Yge
-	 1biI1nWGpJa74q/LHE5kLc18nGfvoBcLIiKHx676Khjrujh6qqHqvjzGc6I83gSFvbTut
-	 fXc/mL/HrK3KeEGQuO6z2OFSOP2oKkKF7mUQCWMpmrjnewSfTFa8DC5YGPR+8sKQ/Zw==
+	bh=6zNYICY8H1b1nyFKZWxT/s9O5NVBwQNqRSdDseyBTEQ=;
+	b=B8cro8tboB/+/CkERtDubuqR17o+hQORdKhlprHJpUbPIHjN9NB+YrdsGVkG/69leXrP
+	 YddvV7n4nuCKQE2xh819ATGHT6GS7aOZgg3LIfJ2ENs/cTq1m33WjG/kXmYFTyBU1xf+W
+	 DtfeFbwsbRCvPVKzbVPj7UaEx3EmomdZzRQ3NcFvmF9/O3JE47fHVWlsXhYGd/se9kQ61
+	 y/PFTj1XPJyk3m+Nfg3W77NXiNjkXTqYE7/TONJA9bDa9XMX90qzb4/QhnToXkWT/HPTZ
+	 ICwvUJ21q3z/e3X5tSaXzwa2aMQ7p/MapY201aXU0CDvYBA4T/TIRhcGdyiHtv9ydSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ejs2nOfk;
-	arc=none smtp.remote-ip=209.85.219.45
-Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com [209.85.219.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RZLe75Bg;
+	arc=none smtp.remote-ip=209.85.160.175
+Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E15AD606A69F
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:07:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E15AD606A69F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD512606A69B
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD512606A69B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ejs2nOfk
-Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-92489d5040fso49346846d6.0
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:07:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RZLe75Bg
+Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-5608e3fb864so65797531cf.3
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492079; x=1799096879; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492080; x=1799096880; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Fe1u3T9p0ffCQK7uTeIsA5EdbOMP/VFya37QVn97Hig=;
-        b=ejs2nOfk6urYhfdY3od3KAMPqu8ASeiWavbpZt1vWzfYFJorx2Nqk5ma/+9lT8cO1P
-         l+CqkxX377GE1QxIwIRjUiB6NHjoWIDwz9Ms1/ZE/6a7nz1zX1ein96ZAGD6KuzrvWzX
-         ixIvfqmygdTFS5RyDrkElT2XQXVX9zz2tvbDbWb5QvRaru06eoQxWmmCfQkquU2VR8tN
-         D2Nv01UytJmrLieoDCHzuybY6o0mkXr8k2ovScxex1kDKVggAHUc970Tw1Tyi+bHJB2f
-         Tq35/v5G+3t8RpS9N04Z0qI1QM5ANlcQ1v4BlN6yRG/mgNxpdFryzd0YcYi3FwF625uj
-         +TxQ==
+        bh=6zNYICY8H1b1nyFKZWxT/s9O5NVBwQNqRSdDseyBTEQ=;
+        b=RZLe75BgHVA7RijsEISxFULoY9c6PgD1XmVHMT9cyFBfL2U8ocT9mWJ2NOeuO0AewO
+         enFy3gOpfa7WcT6RyJiLWMl0Qkiq/6BgawvxxneI221Xo0VHCWcE9GGpYV3VtiHC8AUQ
+         W28jQ2qnPxb9V4FJKkve/FW/o5c4K/NgBCPLvqmPqNs/sbT8LgUlWX5gXXaaTbHcnvXP
+         7oGBX1HzGY5VhgiC3PQPueMBzO8+OC2sS+h0xC7xPH9fky9PBNIWSrPwaH6dLKo73tF7
+         Gpkt2k+lBy2IooHXHSP1c/OUihmlAX5AJas0rz5Tr1+ROmskMcABPlFuFM2z+Zg9ez+D
+         YDWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492079; x=1799096879;
+        d=1e100.net; s=20260707; t=1798492080; x=1799096880;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Fe1u3T9p0ffCQK7uTeIsA5EdbOMP/VFya37QVn97Hig=;
-        b=fw8WrBHWkpXwSrGl72/9HnHIYUEStNPoiwoVvdub7cJIK1DPbrncCpaSTLLY5fn6qe
-         UVj0Y1VFyJm7+N0hztszjYm++sT4Nbdll7gNc+e+Hia+i1GbyOlaZaHLvvqbVazupeRD
-         WnMy88QDy9743cfcS7CVLXKxhZiboTS84PN6dyTzhJaFffLAeuf3I9qfRCwgMDC2SEgx
-         DrH53MpnKzOW4ohifqw6LFlei4AWrzPZ2UdL+yXj6yzjvACPVyhCiqD2pGdiWUo2gLJk
-         gQU8M2sVpTsgJJ55SxJtHIM1pKfZc8uSN/gHrUlyvyyv3owWGZY0+IxLrLh6OXi7Tcle
-         O7rQ==
-X-Gm-Message-State: AB4q+uGfQnc7yOZfcoKFIopIBzXOY5kKAO1xUhKRBgrtW8tgJ/d8X0NH
-	GRJheKbrt080etxu7aXj4PK7kRS4Jj4aiuthMup7CNigd6bkF7uRUSrTk4FeysCU
-X-Gm-Gg: AZFdTZcCPrwonatoRbAJTiYuCDnp7g3nO9HtZgvX5lwhp0Z4oP5WkiZxZVI/W8PZ0zs
-	u5o5KjLF+MNWQdkcWEXfFSHS0OgjpH8lIEsbR4aH0aByQaG8GtJklr33YtfJrltPRBwuT3uNWZi
-	Rmm55CB93FqrIRJdDIcFmNhJiS4DbOw9E6tzX6CGCT2fj0KEBRcGpnTYISE7EoW13R1+VH54EFO
-	GLctWvfVzn9oySEGqh9NgTawWLenWQDOkcuBo0wu+KLZI4L+tneLxlLJSKnvAZ7gc22YB0kcYwI
-	Aq3xQvBashRJpV8P5c2BvLuUoAoP6HQOwWugt6tnkMs5KCQBTXqfjSrHqrJekID2GUcrQf3n/jo
-	Z20zJNJss7jK7GdtVLVIo84oZ3e7/uW4/UyBmdzQBkJ76sQqHhxyMazlUe4j+lNSl+Yl0Dlt98U
-	ub2xJFaIdIW3nuczBnKldsNcIIhc9xmBURszVrzAKWzeh0quqB0m/I8UswSiLlBMgcdDSTyMXmI
-	TEn8scbfPPzZYMe3aP9pAO+DIo8Yp7Uo8TvEY7xXhn2iAZrJIh9bR+pf3mk+yR7dcUYImFhOwmZ
-	DIC6rB4MRnZfSbQuUFKKDI/Pupo0D8NPZ+rctIN8UGfNi+oJJYkrgDPlj4H8OLnmrbRmt3rl3aP
-	xkYt1dGIy9sOaXPDYznyflc0OtS+BigwWteolL33qCmDfmneAlO7PQ5lyY+0LwK53zWC9fmuIEV
-	sV2PXthsJX9r9lWAYXc7tCKJK3LKRbzq0HZX1XlI1sO/SuxZA3D86bNTK97CQq++iF7Gx9
-X-Received: by 2002:a05:620a:28d3:b0:951:df61:9d27 with SMTP id af79cd13be357-9562c6c9f83mr3817850185a.40.1798492079018;
+        bh=6zNYICY8H1b1nyFKZWxT/s9O5NVBwQNqRSdDseyBTEQ=;
+        b=PgIQjSRdSl+u1ueoz0DsJHSDDIfK578IrCmUIZcHdpA4QGtM3fAZZSaxwQVfOxmAUO
+         1NzHI0+olnCRYCgf0mjBfJpHpezopp2KIC1Cn7zXvs0BDNFsMMY+A1bRrflDmSUYl1eW
+         6otqzHIclweY/ar/ZTeVUUQu1CmGpkd/TtsRE3FTrsgO1AnWt4xlvYQ4HZhG4al5pcqi
+         f9Jl7OjHjs5SXaT9ozI2nQ49PspjBZeS9a1TSHtd8vbkAgoNhCnij/ZvgQSox3H8hh4j
+         yiZ8oU3Xw7wmk2KAwcNPnjABz0eGTBVid8/R5iI13gfNdbSif6b0jdOKsYdAKCEyhXCU
+         +Y2g==
+X-Gm-Message-State: AB4q+uE8PB+h1zzqqj5AzSFsO/uQzfPJHkQyY9U3866zAB1GlfErI7lt
+	R1cKNdeP7ID0BbdujKND0aiZdk0DRwZDkx64xu/xJj/SQ4AaMuhkjExvGac0+Xjf
+X-Gm-Gg: AZFdTZfV3FlN+GZ6yS7DsaGLKanGatG1+nOJ1CyPPBxW8uWgVi3W4K+yKGVpDz7MZ4e
+	wEUdoDZ5q4iDFxmOEjIYTcz9r1TgrSHLA1fLRb4bDBnagKENaAy49BuEWKCywi+dGJiMkN+Fx4D
+	SNDTFvpPQf8YgeWxyPFBr6je/OIdLjfvFwaGWAXCoMF1LgZZYvn/3eSH2lThTFOamB7yYwy0/hb
+	SG2VpZAJm8NWKy5MdolEFTQyYVJyIQHPBAIGv1cqcZvtP2WEwBhYKTvuNqYcVzIBwZx2+IFZ7vr
+	LXzRE7ZJtHE9rM5KkI5niKDEG4jfwoZ60OeNVdDBLz1VHHhZWX6nvAPGwXkf0UPxwDyEl9cS937
+	sxwlnhEzaAp4K5QthoXHMbO38xlHTQxxfR5+CwY6YHYF4n9B5d/HUVF8qCzMzkQjcQYKcK/nFNe
+	KbTBH2hZBicBCtW5+Lt0qGWUf+b6SGBHZv3ZEsyQmuo7FiA3tflX2WCdhpYf3xrgu7lqp7zcPV/
+	cKUg2DzmQpcIlTOQuX18dqVNZcuKivhE7E1hiaS5BBHYhz0lCOsss0Q8zaCO5vAUIHAsEx5Myqm
+	lVDRS7jqg623QRqvFSgyC9VDAIGxzyNLKOkn5ggNPyvw3VKmKJNC0n8mgCzRfW8+Ow+7lcdMqEv
+	nIGUEf3geVjUSjJAVRg3r6XIpzxb5BdBWb98yjFzGxXkOyMN7Aeyktcdu08OWhjwJ0ibr05P24m
+	2QSuO9BV6Ofnr60iDSAwOYWitL4JWhnRnPzrO2rG1+WujglGopkg1W9sYn1DX4y1UozAm/
+X-Received: by 2002:a05:620a:2986:b0:94c:9c7d:6615 with SMTP id af79cd13be357-9562c2ecc5cmr3782350085a.24.1798492079485;
         Mon, 28 Dec 2026 13:07:59 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.58
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:07:58 -0800 (PST)
+        Mon, 28 Dec 2026 13:07:59 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 084/423] libsepol: keep the order of genfscon patterns when writing policy.conf
-Date: Mon, 28 Dec 2026 16:00:35 -0500
-Message-ID: <20261228210648.3758819-84-stephen.smalley.work@gmail.com>
+Subject: [PATCH 085/423] libsepol/cil: fail for a wildcard-only netifcon with an inline context
+Date: Mon, 28 Dec 2026 16:00:36 -0500
+Message-ID: <20261228210648.3758819-85-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,181 +104,184 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With the genfs_seclabel_wildcard policy capability the paths of the
-genfscon statements are patterns, and of the entries of one file
-system whose patterns have the same length the first that matches a
-path gives its label.  checkpolicy keeps such statements in the order
-in which they are written.  For a policy built from
+A netifcon statement for the interface name "*" or "?" is reported
+as invalid, but the policy is built all the same when one of its two
+contexts is written in place:
 
-    genfscon debugfs "/usb/xhci" system_u:object_r:xhci_debugfs_t
-    genfscon debugfs "/usb/?hci" system_u:object_r:usb_debugfs_t
+    (netifcon * (u r t ((s0) (s0))) (u r t ((s0) (s0))))
 
-"checkpolicy -b -F" writes the /usb/?hci statement first, because
-sepol_kernel_policydb_to_conf() sorts the lines that it writes, and
-compiling its output gives, without any diagnostic, a policy in which
-/usb/xhci and what is below it are usb_debugfs_t.
+"Invalid netifcon" is logged, cil_compile() returns success and the
+statement is in the policy.  With two named contexts the compilation
+fails as intended.
 
-Write the statements in the order of the policy when it has the
-capability.  The file systems are in the order of their names there,
-and the entries of each from the longest pattern to the shortest.
+__cil_verify_netifcon() jumps to its error label without setting the
+return value, which is still that of the last context check, and
+only named contexts are not checked there.  Set it.
 
-Not changed: without the capability the lines are sorted as before;
-the order has no effect there.  "checkpolicy -b -C" writes the
-statements sorted, and secilc orders them itself.
-
-Reference: ANT-2026-OQLM4H2L
-Reference: ANT-2026-B55Z3PV5
-Fixes: c007eb2d1684 ("libsepol: Support genfs_seclabel_wildcard")
+Fixes: b98552bab19c ("libsepol/cil: reject wildcard only network interface names")
+Reference: ANT-2026-LV4SXDU3
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsepol/src/kernel_to_conf.c                 | 11 +++-
- .../test-kernel-to-conf/genfs-wildcard.conf   | 39 +++++++++++++
- libsepol/tests/test-kernel-to-conf.c          | 57 +++++++++++++++++++
- 3 files changed, 106 insertions(+), 1 deletion(-)
- create mode 100644 libsepol/tests/policies/test-kernel-to-conf/genfs-wildcard.conf
+ libsepol/cil/src/cil_verify.c      |  1 +
+ libsepol/tests/libsepol-tests.c    |  2 +
+ libsepol/tests/test-cil-netifcon.c | 98 ++++++++++++++++++++++++++++++
+ libsepol/tests/test-cil-netifcon.h | 10 +++
+ 4 files changed, 111 insertions(+)
+ create mode 100644 libsepol/tests/test-cil-netifcon.c
+ create mode 100644 libsepol/tests/test-cil-netifcon.h
 
-diff --git a/libsepol/src/kernel_to_conf.c b/libsepol/src/kernel_to_conf.c
-index 9a0d06368f15..525b04fef36a 100644
---- a/libsepol/src/kernel_to_conf.c
-+++ b/libsepol/src/kernel_to_conf.c
-@@ -2843,7 +2843,16 @@ static int write_genfscon_rules_to_conf(FILE *out, struct policydb *pdb)
- 		}
+diff --git a/libsepol/cil/src/cil_verify.c b/libsepol/cil/src/cil_verify.c
+index c14d6e2ae21a..a721facf0046 100644
+--- a/libsepol/cil/src/cil_verify.c
++++ b/libsepol/cil/src/cil_verify.c
+@@ -1406,6 +1406,7 @@ static int __cil_verify_netifcon(struct cil_db *db, struct cil_tree_node *node)
+ 
+ 	if (strcmp(netif->interface_str, "?") == 0 ||
+ 	    strcmp(netif->interface_str, "*") == 0) {
++		rc = SEPOL_ERR;
+ 		goto exit;
  	}
  
--	strs_sort(strs);
-+	/*
-+	 * With genfs_seclabel_wildcard the paths are patterns, and of the
-+	 * entries of a file system whose patterns have the same length the
-+	 * first one that matches is used: checkpolicy keeps such statements
-+	 * in the order in which they are written, so write them in the order
-+	 * of the policy.
-+	 */
-+	if (!wildcard) {
-+		strs_sort(strs);
-+	}
- 	strs_write_each(strs, out);
- 
- exit:
-diff --git a/libsepol/tests/policies/test-kernel-to-conf/genfs-wildcard.conf b/libsepol/tests/policies/test-kernel-to-conf/genfs-wildcard.conf
+diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
+index 786bea6e61d3..40699683e307 100644
+--- a/libsepol/tests/libsepol-tests.c
++++ b/libsepol/tests/libsepol-tests.c
+@@ -22,6 +22,7 @@
+ #include "test-cond-normalize.h"
+ #include "test-ebitmap.h"
+ #include "test-linker.h"
++#include "test-cil-netifcon.h"
+ #include "test-expander.h"
+ #include "test-expander-xperms.h"
+ #include "test-deps.h"
+@@ -86,6 +87,7 @@ static bool do_tests(int interactive, int verbose)
+ 	DECLARE_SUITE(cond);
+ 	DECLARE_SUITE(cond_normalize);
+ 	DECLARE_SUITE(linker);
++	DECLARE_SUITE(cil_netifcon);
+ 	DECLARE_SUITE(expander);
+ 	DECLARE_SUITE(expander_xperms);
+ 	DECLARE_SUITE(deps);
+diff --git a/libsepol/tests/test-cil-netifcon.c b/libsepol/tests/test-cil-netifcon.c
 new file mode 100644
-index 000000000000..5399d133117d
+index 000000000000..60df5f329c75
 --- /dev/null
-+++ b/libsepol/tests/policies/test-kernel-to-conf/genfs-wildcard.conf
-@@ -0,0 +1,39 @@
-+class process
-+class file
-+class dir
++++ b/libsepol/tests/test-cil-netifcon.c
+@@ -0,0 +1,98 @@
++#include "test-cil-netifcon.h"
 +
-+sid kernel
++#include <sepol/cil/cil.h>
++#include <sepol/errcodes.h>
 +
-+class process { transition }
-+class file { read }
-+class dir { search }
++#include <stdio.h>
++#include <string.h>
 +
-+ifdef(`enable_mls',`
-+sensitivity s0;
-+dominance { s0 }
-+category c0;
-+level s0:c0;
++extern int mls;
 +
-+mlsconstrain process { transition } ( h1 dom h2 );
-+')
++#define NAMED "c"
++#define ANON "(u r t ((s0) (s0)))"
 +
-+policycap genfs_seclabel_wildcard;
++static const char base_policy[] = "(class file (read))\n"
++				  "(classorder (file))\n"
++				  "(sid kernel)\n"
++				  "(sidorder (kernel))\n"
++				  "(sensitivity s0)\n"
++				  "(sensitivityorder (s0))\n"
++				  "(user u)\n"
++				  "(role r)\n"
++				  "(type t)\n"
++				  "(roletype r t)\n"
++				  "(userrole u r)\n"
++				  "(userlevel u (s0))\n"
++				  "(userrange u ((s0) (s0)))\n"
++				  "(context c " ANON ")\n"
++				  "(sidcontext kernel c)\n"
++				  "(allow t self (file (read)))\n";
 +
-+type sys_isid;
-+type wide_t;
-+type narrow_t;
-+allow sys_isid self : process transition;
-+role sys_role;
-+role sys_role types { sys_isid wide_t narrow_t };
-+gen_user(sys_user,, sys_role, s0, s0 - s0:c0)
-+sid kernel gen_context(sys_user:sys_role:sys_isid, s0)
-+
-+# Of the patterns of one length the first that matches is used: /usb/xhci
-+# and what is below it belong to narrow_t, and so do the directories below
-+# /sys/fs.
-+genfscon debugfs "/usb/xhci" gen_context(sys_user:sys_role:narrow_t, s0)
-+genfscon debugfs "/usb/?hci" gen_context(sys_user:sys_role:wide_t, s0)
-+genfscon debugfs "/usb" gen_context(sys_user:sys_role:wide_t, s0)
-+
-+genfscon proc "/sys/fs" -d gen_context(sys_user:sys_role:narrow_t, s0)
-+genfscon proc "/sys/*s" gen_context(sys_user:sys_role:wide_t, s0)
-diff --git a/libsepol/tests/test-kernel-to-conf.c b/libsepol/tests/test-kernel-to-conf.c
-index 6081f5296faf..f8bea316a805 100644
---- a/libsepol/tests/test-kernel-to-conf.c
-+++ b/libsepol/tests/test-kernel-to-conf.c
-@@ -198,6 +198,58 @@ static void test_kernel_to_conf_hidden_ocontext(void)
- 	policydb_destroy(&again);
- }
- 
-+/* The entries of a file system in their order, separated by spaces */
-+static void genfs_names(const policydb_t *p, const char *fstype, char *names,
-+			size_t size)
++int cil_netifcon_test_init(void)
 +{
-+	const genfs_t *genfs;
-+	const ocontext_t *c;
++	return 0;
++}
 +
-+	names[0] = '\0';
-+	for (genfs = p->genfs; genfs; genfs = genfs->next) {
-+		if (strcmp(genfs->fstype, fstype) != 0)
-+			continue;
-+		for (c = genfs->head; c; c = c->next) {
-+			if (names[0])
-+				strncat(names, " ", size - strlen(names) - 1);
-+			strncat(names, c->u.name, size - strlen(names) - 1);
-+		}
-+	}
++int cil_netifcon_test_cleanup(void)
++{
++	return 0;
++}
++
++static int compile_netifcon(const char *name, const char *if_ctx,
++			    const char *pkt_ctx)
++{
++	cil_db_t *db = NULL;
++	char buf[128];
++	int rc;
++
++	rc = snprintf(buf, sizeof(buf), "(netifcon %s %s %s)\n", name, if_ctx,
++		      pkt_ctx);
++	CU_ASSERT_FATAL(rc > 0 && (size_t)rc < sizeof(buf));
++
++	cil_db_init(&db);
++	cil_set_mls(db, mls);
++
++	rc = cil_add_file(db, "base.cil", base_policy, strlen(base_policy));
++	CU_ASSERT_EQUAL_FATAL(rc, SEPOL_OK);
++
++	rc = cil_add_file(db, "netifcon.cil", buf, strlen(buf));
++	CU_ASSERT_EQUAL_FATAL(rc, SEPOL_OK);
++
++	rc = cil_compile(db);
++
++	cil_db_destroy(&db);
++
++	return rc;
 +}
 +
 +/*
-+ * With genfs_seclabel_wildcard the first of the patterns of one length that
-+ * matches a path is used, and checkpolicy keeps the statements in the order
-+ * in which they are written: the policy.conf writer must not reorder them.
++ * An interface name that consists only of a wildcard is invalid, no matter
++ * whether the contexts of the statement are named or anonymous.
 + */
-+static void test_kernel_to_conf_genfs_wildcard_order(void)
++static void test_cil_netifcon_wildcard_only(void)
 +{
-+	static const char debugfs[] = "/usb/xhci* /usb/?hci* /usb*";
-+	static const char proc[] = "/sys/fs* /sys/*s*";
-+	policydb_t base, kern, again;
-+	char names[128];
++	CU_ASSERT_EQUAL(compile_netifcon("eth0", NAMED, NAMED), SEPOL_OK);
++	CU_ASSERT_EQUAL(compile_netifcon("eth0", ANON, ANON), SEPOL_OK);
++	CU_ASSERT_EQUAL(compile_netifcon("eth*", NAMED, NAMED), SEPOL_OK);
++	CU_ASSERT_EQUAL(compile_netifcon("eth?", ANON, ANON), SEPOL_OK);
 +
-+	if (test_load_policy(&base, POLICY_BASE, mls, TEST_NAME,
-+			     "genfs-wildcard.conf"))
-+		CU_FAIL_FATAL("Failed to load policy");
-+	expand_policy(&base, &kern);
++	CU_ASSERT_EQUAL(compile_netifcon("*", NAMED, NAMED), SEPOL_ERR);
++	CU_ASSERT_EQUAL(compile_netifcon("*", ANON, NAMED), SEPOL_ERR);
++	CU_ASSERT_EQUAL(compile_netifcon("*", NAMED, ANON), SEPOL_ERR);
++	CU_ASSERT_EQUAL(compile_netifcon("*", ANON, ANON), SEPOL_ERR);
 +
-+	genfs_names(&kern, "debugfs", names, sizeof(names));
-+	CU_ASSERT_STRING_EQUAL(names, debugfs);
-+	genfs_names(&kern, "proc", names, sizeof(names));
-+	CU_ASSERT_STRING_EQUAL(names, proc);
-+
-+	roundtrip_policy(&kern, &again);
-+
-+	genfs_names(&again, "debugfs", names, sizeof(names));
-+	CU_ASSERT_STRING_EQUAL(names, debugfs);
-+	genfs_names(&again, "proc", names, sizeof(names));
-+	CU_ASSERT_STRING_EQUAL(names, proc);
-+
-+	policydb_destroy(&kern);
-+	policydb_destroy(&again);
++	CU_ASSERT_EQUAL(compile_netifcon("?", NAMED, NAMED), SEPOL_ERR);
++	CU_ASSERT_EQUAL(compile_netifcon("?", ANON, NAMED), SEPOL_ERR);
++	CU_ASSERT_EQUAL(compile_netifcon("?", NAMED, ANON), SEPOL_ERR);
++	CU_ASSERT_EQUAL(compile_netifcon("?", ANON, ANON), SEPOL_ERR);
 +}
 +
- int kernel_to_conf_add_tests(CU_pSuite suite)
- {
- 	if (NULL == CU_add_test(suite, "kernel_to_conf_ocontext_order",
-@@ -205,6 +257,11 @@ int kernel_to_conf_add_tests(CU_pSuite suite)
- 		CU_cleanup_registry();
- 		return CU_get_error();
- 	}
-+	if (NULL == CU_add_test(suite, "kernel_to_conf_genfs_wildcard_order",
-+				test_kernel_to_conf_genfs_wildcard_order)) {
++int cil_netifcon_add_tests(CU_pSuite suite)
++{
++	if (NULL == CU_add_test(suite, "cil_netifcon_wildcard_only",
++				test_cil_netifcon_wildcard_only)) {
 +		CU_cleanup_registry();
 +		return CU_get_error();
 +	}
- 	if (NULL == CU_add_test(suite, "kernel_to_conf_hidden_ocontext",
- 				test_kernel_to_conf_hidden_ocontext)) {
- 		CU_cleanup_registry();
++	return 0;
++}
+diff --git a/libsepol/tests/test-cil-netifcon.h b/libsepol/tests/test-cil-netifcon.h
+new file mode 100644
+index 000000000000..a007177409ff
+--- /dev/null
++++ b/libsepol/tests/test-cil-netifcon.h
+@@ -0,0 +1,10 @@
++#ifndef TEST_CIL_NETIFCON_H__
++#define TEST_CIL_NETIFCON_H__
++
++#include <CUnit/Basic.h>
++
++int cil_netifcon_test_init(void);
++int cil_netifcon_test_cleanup(void);
++int cil_netifcon_add_tests(CU_pSuite suite);
++
++#endif
 -- 
 2.56.1
 
