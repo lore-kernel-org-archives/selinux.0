@@ -1,82 +1,82 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798492075;
-	b=0nSuRYEwbI6Gq7NObLOszxop5g8EcnLcG8zG7fw7svmD6NkOBBMmClAcv0Dn44/KWDGX
-	 uDowskvR550CnWX2YTFBMivYEn0TokvUzW6z56n88QaK6EolILxmwag0TjF2UiBrj/ByK
-	 AHOY03DH195jsQyQ4PburPq0Eidtu7uoxOr122faP/e1yAN7nkjg3ebmQdquX1P6IaBaX
-	 LIsXza5KP3Gr82983VxwqPt3DOLxBVpjXEySxJTeKx2KNbQIsPE0ZimZVm7RaBF5Ey2Oa
-	 htVgGz8QR7N72sIsCIDLaXnoaDu1466+wkZbys/656CGK0c2sam6Yb5/WfyWwRgk+8A==
+	b=BFCFvkXTcY9rL8sfTuTfNfAi5rbzzDa8n6xG5XHRP/hfLwt6WQZDoqaXWAO1eQgtif0n
+	 Jb7+u1Xaa03yXlunl4hoNC7X1xp/l4m2XmJ1RvfMKqbAXeFoi2nJgVHVXfAUABPdN976z
+	 LpreCaqwIq9qsK/g2L2r0Yd9Py4DwkqVfiD8UqTY1KtTQHR0ipUY7LxYzZYUg55i9LuDb
+	 WVplkh+ZOE0smPvn62O+XfYOsOH8A66SyPx1byT9TWonB22fNPgiBrIIHbBi+v017KCYm
+	 V4AAdvdcRL/DT6NyxS6/VhcTst53rfsn8ls5FVuuUfPrF2rhFYwMxTclQF9MO6ACk9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798492075;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=7weR3i5q5XaSDtjkxF05tb4Rdj0TKXKgh+Q/n8HxZ+4=;
-	b=lLGLBLbrYRiFfWV4g8eZo771xK/+HVmzkA0+DdnDzMDOIU3GByskteu+Bjb/099RLzYL
-	 B1d4BNIIZqe1i6I/Ohfnr3ngsshfhC5u+oGZ0n6lDawu/iDCKFFiVcFf3y8u0+xyKBdne
-	 q3N8qbc/fe6Av+frb/alUFL77zLRfq77ZLoplKEXOWkL29J3TmlRk1i4K/b0wOuAljlmI
-	 S6OEaRns8rfZm0pbOEmPQ06JLypNhyZu4Ht0IwjHpENoqvXMMyGXhvne+RgUiEcru/lRb
-	 lUIbomKL/0LT9gFyCXmXiOo1V+F9ZCtOZPbQ9cVcG48X354ckeSube7KDTpFBamOkKA==
+	bh=weqJ9W12ZxEtU1QkmX3k2kxr2AJB17zZWmU5eOA3qAw=;
+	b=Yq2SuHuKxmMRb4OZfOPdUCxkVmgXjoCSiIrqm/+Dx3D2rmojs/wSjEpBp+C0OTX2oO9T
+	 TFOw3NiXoFd2nFne4ENyNEupsphSi+Sj4cDjwsD+rt6my4YxponfvsoatMS7pSmZ8GKLH
+	 ZKKqE/iXK6xcaGviCP+X7pWjsnNaoqNwwFQ+CRIBop+4IaIABTAQCpGyBqVpb4LMun6us
+	 Fuc1KWhOtM1JbHJXKZlhGP/rOemmPxFgorbitt+zCy8WX1PspqnPYmtEHK26NbvN+aB1r
+	 iWJm5bNwrNawoubWwIOs/GlB0p23GVnJyW/LHqeBN/P3XAG0CHk8DD17/1byVjDf7ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="WP/CgEuR";
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rM+xJWZC;
 	arc=none smtp.remote-ip=209.85.222.172
 Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 844FF606A693
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F05D1606A69B
 	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:07:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 844FF606A693
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F05D1606A69B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WP/CgEuR
-Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-951589aea94so579412885a.3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rM+xJWZC
+Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-952863b7614so887672385a.2
         for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:07:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492073; x=1799096873; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492074; x=1799096874; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7weR3i5q5XaSDtjkxF05tb4Rdj0TKXKgh+Q/n8HxZ+4=;
-        b=WP/CgEuRjIrMuluupoXv85bLrrnFVaOBB53Pn5yAe/YrPkHS++FBzZW2QjlJ7xObRK
-         Bhp+7xnZr8Mk8igg0Lhm+13mXkxgfVe4KUC19QJ6KjW+/d+8CofJzzoh/jdkB2boMt+c
-         ZJ3QNa3ALtaG781ZJIYtTRMzrquJgW16uYDKwrrXE8nSiidh0gPO54XRniXc5xlxH8kJ
-         Puq0eYqeSk/Dwq1sq3HNiUarceZe58Lr0TxYlE35HHdloFK4Hmevywa5GyxNgtXhbOkg
-         WPD2NmU9NW29oFEGtcH6aeIrOUtX/1+6bi/kCtR5z2BgDr/SkUzmWj1fEOLTGEEHrsrc
-         O0IA==
+        bh=weqJ9W12ZxEtU1QkmX3k2kxr2AJB17zZWmU5eOA3qAw=;
+        b=rM+xJWZCmseAoI8xQjKaZjAzPr911TDoTGIhTVUmtIhcRpzEFMqH0bd7kfR4sbV9lG
+         VVQYjrVE6XhZrXPVhUc9bQp9zhFhNpWX8iMTjz3VTKkBWfEXjhHIaMEBfJ8O5e3sASzs
+         0xadm7JuTkpuwu/pSifewRoUGBBVNV4P8pLmh9HQ/9s80QEZl53bOD19hlfzVoELRn50
+         hiNfVyqIZ2JAP1Wr/j/rQ0PptrhzHREp/rNtPjHYfbMWI3wcL1cJ4yy0235gFW8TVaNJ
+         Gc2q11Z5HUYL/VqvH7z9/YKch60bNhXj8kxD2Zsy/ywRuuSOZgbRsEfEkxTy/fmoHWCX
+         NgyQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492073; x=1799096873;
+        d=1e100.net; s=20260707; t=1798492074; x=1799096874;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7weR3i5q5XaSDtjkxF05tb4Rdj0TKXKgh+Q/n8HxZ+4=;
-        b=OHVQg4FxodjVUw4DSi6Opn7UfKa4v6pmqnURmpukUenH1uEFbOC+9S46oGbQE7YIO3
-         P3gFmNRDv6TxCTyhh+GWIam2XyqI9s3nCcTSbIu9Ue/vtC3WriJbCB3Q7d8QKS8BtmcP
-         z0RLkqdjz31xfvPCs0pFtcKTp6NXUXIQgLHNy7YI9wO38ZTyoUOPiTrHXvjgKBek4E7Z
-         aDhRKy+qVgnWMipsNwjDjRp/5AOrWyesXcw9F9ikZr1JJYudEDlTFOu3iCXudnDUnPV1
-         D7IXsa6jjID3kmvpQt88TWid5labxZbqewdZeBO97B2wCQimCm05wF24pyfCCBfAxenU
-         rhoA==
-X-Gm-Message-State: AB4q+uF3584Q0I1qiSzfDvOaX7CGLgiWyb2p07MijdGtnU45JID/Xeo5
-	rtNbt3TTZMZWILNUbaLezMAuwnMDE2m9MNY/HrhkxYEZoj4rGci8f9aXD+0cNMwA
-X-Gm-Gg: AZFdTZcDCCawYdvpnBGimmkvlLP+07czwY7rXeqmBZtI+7z+aovHv3dwkLtXoxeZO/r
-	/Y1kzrc8V+jdJQm/7A+MYnNQQwWcaPxYGMdfAto6ZTlPoXOeFNwUpaTBY8wySV3B/vrnLwh4phC
-	zF4f5g2RGlhGHm1ZOcic7Wyvxp1qWvC2CiFvzks97swK4BeM7zwpn/46Fadv7A9bIxwZDy6TzvC
-	EEf8n+jKI+/wpezoQB0LP7c9eyKyGUCEvSta60SWBbW4ilI/NAJqPIiUmR6Ck3da8vbrsBZm0r0
-	kpmXM5P7Vzq8E6MAZs8mFx1CCtyc6StA7iF2H/ANCUy4Y9xs8bZshNNW0Idq0/BQoboWi8Rg64e
-	0gWhrDwgm1fMrdfujzcHQxH8Rfcb44CvTbzx3/MtuZr7zAQiNf/81lF59r19cEMDUWhGjP2tS8/
-	vpx6Dl+rqr4OxqVC+PghlcF/XH2XVR2YkcQra8yujKy1J7sGvGz2XGwu2XjbZ58k+l7yghtgES9
-	4+by+/EfLVIQM23gr5qWUEI/Z1DpznCQi43kh22/Mtfo+FHKkzh80tO1P7RpZ44PmQ7OyNYmwyC
-	EuZhG9t3QogLOjvnb5FpjbCCB5Wfu0FDGcrYfr+VFwOFxCetjKVUQipdkHi8e5Nd+ZFPbyXShoH
-	UoH0aw/0EmWlpSyEY3B7HycGj5C/JhXD6AW6Knaj3EAQqTa3wb4rYXkFUW0L5mBUCnu28S2F7M1
-	qDRFlmcdeH3niVxmlT5cX8AmadfSYrcbIfpogu6eaIheArzi0eTmeMNWclkaSr9kPmkMtF
-X-Received: by 2002:a05:620a:2946:b0:94b:37b:1b63 with SMTP id af79cd13be357-9562c2ecae1mr3663328185a.15.1798492073461;
-        Mon, 28 Dec 2026 13:07:53 -0800 (PST)
+        bh=weqJ9W12ZxEtU1QkmX3k2kxr2AJB17zZWmU5eOA3qAw=;
+        b=Klpy/rU1yOkrd09Fnh8EXck2uiE8GTCzl9d23/eR66SwVnaCG4CkTOLpJfv0wUQQsG
+         3mBSDbH5+0Fs85w+M+WXJyZ5/0yScjK9OI+/salCR8kWwyBcZGVRzspiObrNuMCAGb9a
+         J1kwmsu3L5heUPGsuvCmgvmYwFEpWbcgxOob7cqKY8UniJKhnAYoUgIRVXon2d9odx0o
+         5uQUmyG1MTkipgLoKkqwDUe2HGc24+zgFJ8RLBLKSefCoMCouZ4RLQFYKz/pMLMyMkaq
+         x6urtq6kG9pmnWLiSBl8e/TrIVkRgsVmyKJ+D6B5UZOhury6sIcG3aJ3dCu1uhfdXTxW
+         EF4A==
+X-Gm-Message-State: AB4q+uGFnBj+vi5unJ/3Jx8G7DT7sJ6Ka/zJsfErBzEVnV3HTNpp6zEk
+	FqHmjq+1HLh8OOImw9uQq7MReojVqUmERYyTSe7EwAcAQvp6DL/wlIgUnCIgM8Ui
+X-Gm-Gg: AZFdTZetFaeGuYxdo3OO/lFGxRw8IwRZt8IDA05upzbsVYlYr1bhRiOy3S9fz/Icd+0
+	+pp2dhqz+YD6hqcdtklk3/fNs36iOHMVswreQS93XAlk0wlWhhXELAXalV+Zwfeg3LXLTSAuUYW
+	AjCq5+FeOuCKYHgM/H3fP8JRZucElTDigMyoa00qs/9yPwN0ST9Ui18/Bby62Hb1Vy+HQE7Ef/C
+	bI0zOdU2T5iIFx+myyXUxBIfLHF4l4DL18ZkYjmGxpjLF9jmiObyas6MYKDZqnyMesTvt2iu0R4
+	nsMS7nWh1QQKI1d8tl7XZflPM20uHtcTI+SnZWQ8FmomslFeujA2gpMwahkG8+3X7lxtrcGj9r+
+	7Tvg86SAzw0AJa9EnQ767b3g1VA7URYFi5j1mLXyBqOj+SA6ycv5nFn8cRqg95U3N90InJO9aAC
+	dVYkueqFVGBLZWdBRAkPncWyfL2nTquGP98qyBaSkTmQBTIWW6Qv2eYu1Hpl2QjQBPaGMv4dgps
+	h11fabjlyd5g1mxPwhfrJu2/oHTkQ3vdx0binXzvcJjozIaOEdWia+fHKqx+7UYolErxM5zPgKV
+	fLWDmaxIHuEQLyQPQoxyXJPpUuGhUFu57npaA52EDU8Erymw93l9woHu48EXCVyE2st4G9AMm8x
+	BFDIPhbj2fCl4RSdEDmeD0NfZu4y4xONS/KRn/RwRLip/v4GKbuIlYLUZDlNXfaoRw9rDgipLXx
+	6iGGjFVPBLNQsN36UNYbJ12oJpWj6xYxji7pNae1INmrbUdtPI+AlNeWszGRl+7REYcOuE
+X-Received: by 2002:a05:620a:460a:b0:949:721a:184e with SMTP id af79cd13be357-9562ba39291mr4002308785a.36.1798492074010;
+        Mon, 28 Dec 2026 13:07:54 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.52
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Mon, 28 Dec 2026 13:07:53 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 074/423] semanage: boolean -S: leave the booleans of the running policy alone
-Date: Mon, 28 Dec 2026 16:00:25 -0500
-Message-ID: <20261228210648.3758819-74-stephen.smalley.work@gmail.com>
+Subject: [PATCH 075/423] libselinux: selinux_restorecon: reset the count of relabeled files
+Date: Mon, 28 Dec 2026 16:00:26 -0500
+Message-ID: <20261228210648.3758819-75-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,320 +104,235 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-semanage boolean -m and -D with -S for a store other than the one of
-the running policy change the values in the kernel:
+selinux_restorecon_get_relabeled_files() returns the count of the call
+before the last one when the last call returned early, as it does for a
+path that does not exist with SELINUX_RESTORECON_IGNORE_NOENTRY: the
+count is stored at the end of a call only.
 
-    # semanage boolean -S minimum -D
+Reset it at the start of a call, where the count of skipped errors is
+reset since commit d7d0eda44264 ("libselinux: publish restorecon error
+counts on every successful call").
 
-sets the booleans of the running targeted policy that the minimum
-store has customized back to the values of the minimum policy.  The
-command prints nothing and exits with status 0.
-
-booleanRecords is meant to change the active value only when the store
-is the one of the running policy.  It finds that out by comparing the
-store with selinux_getpolicytype(), after semanageRecords has called
-selinux_set_policy_root() for the store, which makes
-selinux_getpolicytype() return the store.  And __reset_value(), which
--D calls for each boolean that it deletes, does not look at the
-result, nor at whether the kernel has the boolean.
-
-Remember the policy type from before the first call of
-selinux_set_policy_root() and compare with that.  Give __reset_value()
-the condition that __mod() has.
-
-Reference: ANT-2026-WJW00EDZ
-Fixes: 2d825c616d3d ("python/semanage: Load a store policy and set the store SELinux policy root")
-Fixes: c4093826ade4 ("semanage: Reset active value when deleting boolean customizations")
+Reference: ANT-2026-6N3RE3WK
+Fixes: f6e525083877 ("restorecon: Add option to count relabeled files")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- python/semanage/Makefile              |   1 +
- python/semanage/seobject.py           |  13 +-
- python/semanage/test-boolean-store.py | 216 ++++++++++++++++++++++++++
- 3 files changed, 227 insertions(+), 3 deletions(-)
- create mode 100755 python/semanage/test-boolean-store.py
+ libselinux/src/selinux_restorecon.c          |   1 +
+ libselinux/tests/.gitignore                  |   1 +
+ libselinux/tests/Makefile                    |   7 +-
+ libselinux/tests/test_restorecon_relabeled.c | 141 +++++++++++++++++++
+ 4 files changed, 149 insertions(+), 1 deletion(-)
+ create mode 100644 libselinux/tests/test_restorecon_relabeled.c
 
-diff --git a/python/semanage/Makefile b/python/semanage/Makefile
-index 37bf630d4d61..2944f51af238 100644
---- a/python/semanage/Makefile
-+++ b/python/semanage/Makefile
-@@ -35,6 +35,7 @@ test:
- 	@$(PYTHON) test-permissive-store.py
- 	@$(PYTHON) test-login-import.py
- 	@$(PYTHON) test-boolean-import.py
-+	@$(PYTHON) test-boolean-store.py
- 	@$(PYTHON) test-port-zero.py
- 	@$(PYTHON) test-semanage.py -a
- clean:
-diff --git a/python/semanage/seobject.py b/python/semanage/seobject.py
-index 6ad2771dcbfa..afa3e73a396e 100644
---- a/python/semanage/seobject.py
-+++ b/python/semanage/seobject.py
-@@ -245,6 +245,7 @@ class semanageRecords:
-     handle = None
-     store = None
-     args = None
-+    localstore = None
+diff --git a/libselinux/src/selinux_restorecon.c b/libselinux/src/selinux_restorecon.c
+index d4165ddd0d66..8b24ffb67f64 100644
+--- a/libselinux/src/selinux_restorecon.c
++++ b/libselinux/src/selinux_restorecon.c
+@@ -1705,6 +1705,7 @@ static int selinux_restorecon_common(const char *pathname_orig,
+ 	fc_count = 0;
+ 	progress_total = 0;
+ 	skipped_errors = 0;
++	relabeled_files = 0;
  
-     def __init__(self, args = None):
-         if args:
-@@ -260,6 +261,10 @@ class semanageRecords:
-         self.sh = self.get_handle(self.store)
+ 	if (state.flags.verbose && state.flags.progress)
+ 		state.flags.verbose = false;
+diff --git a/libselinux/tests/.gitignore b/libselinux/tests/.gitignore
+index cf7e6426b4da..7ac937f9f2cd 100644
+--- a/libselinux/tests/.gitignore
++++ b/libselinux/tests/.gitignore
+@@ -37,5 +37,6 @@ test-restorecon-digest
+ /test-default-lookup-error
+ /test-restorecon-openat2
+ /test-mutex-init-missing
++/test-restorecon-relabeled
+ /test-digest-none
+ /test-restorecon-foreign-proc
+diff --git a/libselinux/tests/Makefile b/libselinux/tests/Makefile
+index bfd22ac53184..b2b4823cfd63 100644
+--- a/libselinux/tests/Makefile
++++ b/libselinux/tests/Makefile
+@@ -26,7 +26,7 @@ test: test-context-level
+ test-context-level: test_context_level.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=getcon,--wrap=security_check_context,--wrap=context_new,--wrap=context_range_set,--wrap=context_to_str $(PCRE_LDLIBS) -ldl -pthread
  
-         rc, localstore = selinux.selinux_getpolicytype()
-+        # selinux_set_policy_root() below changes what selinux_getpolicytype()
-+        # returns, so only the first answer is the type of the running policy
-+        if semanageRecords.localstore is None:
-+            semanageRecords.localstore = localstore
-         if self.store == "" or self.store == localstore:
-             self.mylog = logger()
-         else:
-@@ -2772,12 +2777,10 @@ class booleanRecords(semanageRecords):
+-test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-restorecon-exclude test-restorecon-xdev test-label-init-oom test-label-merge test-substitution-hash test-substitution-restorecon test-readable-fallback test-digest-inputs test-load-policy-version test-auxiliary-duplicates test-android-specfiles test-regex-tls test-policy-root-boundary test-match-limit test-avc-lock-failure test-descendant-oom test-regex-context-lifetime test-avc-stale-locks test-check-access-unknown test-regex-context-exit test-precompiled-regex-anchoring test-class-lookup-failure test-restorecon-customizable test-seuser-group-lookup test-none-precedence test-regex-stems test-label-read-error test-restorecon-openat2 test-mutex-init-missing
++test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-restorecon-exclude test-restorecon-xdev test-label-init-oom test-label-merge test-substitution-hash test-substitution-restorecon test-readable-fallback test-digest-inputs test-load-policy-version test-auxiliary-duplicates test-android-specfiles test-regex-tls test-policy-root-boundary test-match-limit test-avc-lock-failure test-descendant-oom test-regex-context-lifetime test-avc-stale-locks test-check-access-unknown test-regex-context-exit test-precompiled-regex-anchoring test-class-lookup-failure test-restorecon-customizable test-seuser-group-lookup test-none-precedence test-regex-stems test-label-read-error test-restorecon-openat2 test-mutex-init-missing test-restorecon-relabeled
+ 	./test-restorecon-digest
+ 	./test-restorecon-stale-digest
+ 	./test-restorecon-errors
+@@ -67,6 +67,7 @@ test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-r
+ 	./test-default-lookup-error ../utils/sefcontext_compile
+ 	./test-restorecon-openat2
+ 	./test-mutex-init-missing
++	./test-restorecon-relabeled
+ 	./test-digest-none
+ 	./test-restorecon-foreign-proc
  
-         try:
-             rc, self.current_booleans = selinux.security_get_boolean_names()
--            rc, ptype = selinux.selinux_getpolicytype()
-         except:
-             self.current_booleans = []
--            ptype = None
+@@ -99,6 +100,7 @@ clean:
+ 	rm -f test-label-read-error
+ 	rm -f test-restorecon-openat2
+ 	rm -f test-mutex-init-missing
++	rm -f test-restorecon-relabeled
+ 	rm -f test-digest-none
+ 	rm -f test-restorecon-foreign-proc
  
--        if self.store == "" or self.store == ptype:
-+        if self.store == "" or self.store == self.localstore:
-             self.modify_local = True
-         else:
-             self.modify_local = False
-@@ -2918,6 +2921,10 @@ class booleanRecords(semanageRecords):
-     def __reset_value(self, name):
-         name = selinux.selinux_boolean_sub(name)
+@@ -213,6 +215,9 @@ test-restorecon-openat2: test_restorecon_openat2.c ../src/libselinux.a
+ test-mutex-init-missing: test_mutex_init_missing.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=malloc,--wrap=pthread_mutex_init,--wrap=pthread_mutex_lock,--wrap=security_getenforce,--wrap=selinux_status_open,--wrap=selinux_status_close,--wrap=getfilecon_raw,--wrap=lgetfilecon_raw $(PCRE_LDLIBS) -ldl -pthread
  
-+        # As in __mod(), only the running policy has an active value
-+        if not self.modify_local or name not in self.current_booleans:
-+            return
++test-restorecon-relabeled: test_restorecon_relabeled.c ../src/libselinux.a
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(ERROR_WRAPS)) $(PCRE_LDLIBS) -ldl -pthread
 +
-         (rc, k) = semanage_bool_key_create(self.sh, name)
-         if rc < 0:
-             raise ValueError(_("Could not create a key for %s") % name)
-diff --git a/python/semanage/test-boolean-store.py b/python/semanage/test-boolean-store.py
-new file mode 100755
-index 000000000000..00cace8c6541
+ test: test-digest-none
+ test-digest-none: test_digest_none.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=getfilecon_raw,--wrap=setfilecon_raw,--wrap=getxattr,--wrap=fsetxattr,--wrap=fremovexattr,--wrap=fstatfs,--wrap=fstatfs64 $(PCRE_LDLIBS) -ldl -pthread
+diff --git a/libselinux/tests/test_restorecon_relabeled.c b/libselinux/tests/test_restorecon_relabeled.c
+new file mode 100644
+index 000000000000..684f48ba07df
 --- /dev/null
-+++ b/python/semanage/test-boolean-store.py
-@@ -0,0 +1,216 @@
-+#!/usr/bin/python3
-+#
-+# Exercise seobject.booleanRecords against a private, throw-away policy
-+# store and check when it asks libsemanage to change the active value of
-+# a boolean, i.e. the value in the running kernel: only when the store it
-+# manages is the one of the running policy and that policy has the boolean.
-+# This needs neither root nor an SELinux enabled system, only the selinux
-+# and semanage bindings: the questions seobject asks libselinux about the
-+# running system are answered by the test.
++++ b/libselinux/tests/test_restorecon_relabeled.c
+@@ -0,0 +1,141 @@
++/* SPDX-License-Identifier: CC0-1.0 */
++#define _GNU_SOURCE
++#undef NDEBUG
++#include <assert.h>
++#include <errno.h>
++#include <fcntl.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <sys/wait.h>
++#include <unistd.h>
++#include <selinux/label.h>
++#include <selinux/restorecon.h>
 +
-+import os
-+import shutil
-+import sys
-+import tempfile
-+import types
-+import unittest
-+from unittest import mock
++int __wrap_getfilecon_raw(const char *path, char **context);
++int __wrap_lgetfilecon_raw(const char *path, char **context);
++int __wrap_setfilecon_raw(const char *path, const char *context);
++int __wrap_lsetfilecon_raw(const char *path, const char *context);
 +
-+import semanage
++/* Every file is unlabeled, so every file visited is relabeled. */
++int __wrap_getfilecon_raw(const char *path, char **context)
++{
++	(void)path;
++	*context = NULL;
++	errno = ENODATA;
++	return -1;
++}
 +
-+# seobject imports sepolicy (which requires setools) at module level, but
-+# the boolean record operations exercised here never use it. Provide an
-+# empty placeholder when setools is not available, e.g. in CI, so that
-+# seobject itself is still exercised.
-+try:
-+    import sepolicy  # noqa: F401
-+except ImportError:
-+    sys.modules["sepolicy"] = types.ModuleType("sepolicy")
++int __wrap_lgetfilecon_raw(const char *path, char **context)
++{
++	return __wrap_getfilecon_raw(path, context);
++}
 +
-+try:
-+    import setools  # noqa: F401
-+except ImportError:
-+    setools = types.ModuleType("setools")
-+    setools.policyrep = types.ModuleType("setools.policyrep")
-+    setools.policyrep.SELinuxPolicy = type("SELinuxPolicy", (), {})
-+    setools.typequery = types.ModuleType("setools.typequery")
-+    setools.typequery.TypeQuery = type("TypeQuery", (), {})
-+    sys.modules["setools"] = setools
-+    sys.modules["setools.policyrep"] = setools.policyrep
-+    sys.modules["setools.typequery"] = setools.typequery
++int __wrap_setfilecon_raw(const char *path, const char *context)
++{
++	(void)path;
++	(void)context;
++	return 0;
++}
 +
-+# Test the seobject next to this directory, not an installed one.
-+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++int __wrap_lsetfilecon_raw(const char *path, const char *context)
++{
++	return __wrap_setfilecon_raw(path, context);
++}
 +
-+import seobject
++enum test_case {
++	SUCCESSIVE_FILE,
++	RECURSIVE_DIRECTORY,
++	MISSING_FILE,
++	MISSING_REALPATH_FILE,
++	MISSING_REALPATH_PARENT,
++	CASE_COUNT
++};
 +
-+BASE_CIL = b"""
-+(typeattribute cil_gen_require)
-+(roleattribute cil_gen_require)
-+(handleunknown allow)
-+(mls true)
-+(sid security)
-+(sidorder (security))
-+(sensitivity s0)
-+(sensitivityorder (s0))
-+(user system_u)
-+(userrole system_u object_r)
-+(userlevel system_u (s0))
-+(userrange system_u ((s0) (s0)))
-+(role object_r)
-+(roletype object_r test_t)
-+(type test_t)
-+(sidcontext security (system_u object_r test_t ((s0) (s0))))
-+(class test_class (test_perm test_bool_perm))
-+(classorder (test_class))
-+(allow test_t self (test_class (test_perm)))
-+(boolean test_bool false)
-+(booleanif test_bool
-+    (true (allow test_t self (test_class (test_bool_perm)))))
-+"""
++static void run_case(size_t threads, enum test_case test)
++{
++	char root[] = "/tmp/restorecon-relabeled-XXXXXX";
++	char file[256], fc[256], missing[256], missing_parent[256];
++	unsigned int flags = SELINUX_RESTORECON_IGNORE_MOUNTS |
++			     SELINUX_RESTORECON_SET_SPECFILE_CTX |
++			     SELINUX_RESTORECON_SKIP_DIGEST |
++			     SELINUX_RESTORECON_COUNT_RELABELED;
++	unsigned long expected = 0;
++	const char *path = file;
 +
-+STORE = "store"
++	alarm(15);
++	assert(mkdtemp(root));
++	assert(snprintf(file, sizeof(file), "%s/child", root) > 0);
++	assert(snprintf(fc, sizeof(fc), "%s.fc", root) > 0);
++	assert(snprintf(missing, sizeof(missing), "%s/missing", root) > 0);
++	assert(snprintf(missing_parent, sizeof(missing_parent),
++			"%s/missing/child", root) > 0);
++	int fd = open(file, O_CREAT | O_EXCL | O_WRONLY, 0600);
++	assert(fd >= 0 && close(fd) == 0);
++	FILE *fp = fopen(fc, "w");
++	assert(fp);
++	assert(fprintf(fp, "%s(/.*)? system_u:object_r:test_t:s0\n", root) > 0);
++	assert(fclose(fp) == 0);
++	struct selinux_opt option = { SELABEL_OPT_PATH, fc };
++	struct selabel_handle *handle =
++		selabel_open(SELABEL_CTX_FILE, &option, 1);
++	assert(handle);
++	selinux_restorecon_set_sehandle(handle);
 +
++	/* Seed a nonzero count that the call under test must not keep. */
++	assert(selinux_restorecon(file, flags) == 0);
++	assert(selinux_restorecon_get_relabeled_files() == 1);
 +
-+class BooleanStoreTests(unittest.TestCase):
++	switch (test) {
++	case SUCCESSIVE_FILE:
++		expected = 1;
++		break;
++	case RECURSIVE_DIRECTORY:
++		path = root;
++		flags |= SELINUX_RESTORECON_RECURSE;
++		expected = 2;
++		break;
++	case MISSING_REALPATH_PARENT:
++		path = missing_parent;
++		flags |= SELINUX_RESTORECON_REALPATH;
++		flags |= SELINUX_RESTORECON_IGNORE_NOENTRY;
++		break;
++	case MISSING_REALPATH_FILE:
++		flags |= SELINUX_RESTORECON_REALPATH;
++		/* fall through */
++	case MISSING_FILE:
++		path = missing;
++		flags |= SELINUX_RESTORECON_IGNORE_NOENTRY;
++		break;
++	case CASE_COUNT:
++		abort();
++	}
++	int rc = threads == 1 ?
++			 selinux_restorecon(path, flags) :
++			 selinux_restorecon_parallel(path, flags, threads);
++	assert(rc == 0);
++	assert(selinux_restorecon_get_relabeled_files() == expected);
++	assert(unlink(file) == 0 && rmdir(root) == 0 && unlink(fc) == 0);
++	selinux_restorecon_set_sehandle(NULL);
++}
 +
-+    # libsemanage sets up the paths of a store once per process, so all
-+    # tests share one store.
-+    @classmethod
-+    def setUpClass(cls):
-+        cls.root = tempfile.mkdtemp(prefix="semanage-boolean-test-")
-+        os.makedirs(os.path.join(cls.root, "etc", "selinux"))
-+        with open(os.path.join(cls.root, "etc", "selinux", "semanage.conf"), "w") as f:
-+            f.write("disable-genhomedircon = true\n")
-+            f.write("[sefcontext_compile]\n")
-+            f.write("path = /bin/true\n")
-+            f.write("args = $@\n")
-+            f.write("[end]\n")
-+        base = os.path.join(cls.root, STORE, "active", "modules", "100", "base")
-+        os.makedirs(base)
-+        with open(os.path.join(base, "cil"), "wb") as f:
-+            f.write(BASE_CIL)
-+        with open(os.path.join(base, "lang_ext"), "w") as f:
-+            f.write("cil")
-+
-+        semanage.semanage_set_root(cls.root)
-+        cls.sh = semanage.semanage_handle_create()
-+        semanage.semanage_set_create_store(cls.sh, 1)
-+        semanage.semanage_set_reload(cls.sh, 0)
-+        # Do not spawn setfiles to validate file contexts: the test policy
-+        # defines none, and the host setfiles may not match the libsepol
-+        # this test was built against (or may not exist at all).
-+        semanage.semanage_set_check_contexts(cls.sh, 0)
-+        semanage.semanage_set_store_root(cls.sh, "")
-+        semanage.semanage_select_store(cls.sh, STORE, semanage.SEMANAGE_CON_DIRECT)
-+        semanage.semanage_connect(cls.sh)
-+        # Build the policy: the booleans are read from it.
-+        semanage.semanage_begin_transaction(cls.sh)
-+        semanage.semanage_set_rebuild(cls.sh, 1)
-+        semanage.semanage_commit(cls.sh)
-+
-+    @classmethod
-+    def tearDownClass(cls):
-+        semanage.semanage_disconnect(cls.sh)
-+        semanage.semanage_handle_destroy(cls.sh)
-+        semanage.semanage_set_root("/")
-+        shutil.rmtree(cls.root)
-+
-+    def setUp(self):
-+        # What libselinux would tell seobject about the running system:
-+        # its policy type, which selinux_set_policy_root() replaces, and
-+        # the booleans of the kernel.
-+        self.policytype = STORE
-+        self.kernel = {"test_bool": 0}
-+        self.set_active = mock.Mock(side_effect=self.kernel_set_active)
-+        patches = [
-+            mock.patch.object(seobject.selinux, "selinux_getpolicytype",
-+                              lambda: [0, self.policytype]),
-+            mock.patch.object(seobject.selinux, "selinux_set_policy_root",
-+                              self.set_policy_root),
-+            mock.patch.object(seobject.selinux, "security_get_boolean_names",
-+                              lambda: [0, list(self.kernel)]),
-+            mock.patch.object(seobject.selinux, "security_get_boolean_pending",
-+                              lambda name: self.kernel[name]),
-+            mock.patch.object(seobject.selinux, "security_get_boolean_active",
-+                              lambda name: self.kernel[name]),
-+            mock.patch.object(seobject.selinux, "selinux_boolean_sub",
-+                              lambda name: name),
-+            mock.patch.object(seobject.sepolicy, "load_store_policy",
-+                              lambda store: None, create=True),
-+            mock.patch.object(seobject, "logger", seobject.nulllogger),
-+            # libsemanage would write the active value to the kernel.
-+            mock.patch.object(seobject, "semanage_bool_set_active",
-+                              self.set_active),
-+            # Hand seobject the connection to the private store, and have
-+            # it look at the running system anew in every test.
-+            mock.patch.object(seobject.semanageRecords, "handle", self.sh),
-+            mock.patch.object(seobject.semanageRecords, "store", None),
-+            mock.patch.object(seobject.semanageRecords, "localstore", None,
-+                              create=True),
-+        ]
-+        for p in patches:
-+            p.start()
-+            self.addCleanup(p.stop)
-+
-+    def set_policy_root(self, path):
-+        self.policytype = os.path.basename(path)
-+        return 0
-+
-+    def kernel_set_active(self, sh, key, boolean):
-+        name = semanage.semanage_bool_get_name(boolean)
-+        if name not in self.kernel:
-+            return -1
-+        self.kernel[name] = semanage.semanage_bool_get_value(boolean)
-+        return 0
-+
-+    def customize(self, records):
-+        """Set test_bool, off in the policy, to on in the store."""
-+        records.modify("test_bool", "on")
-+        self.assertEqual(records.get_all(True)["test_bool"][0], 1)
-+
-+    def deleteall(self, records):
-+        """Drop the customization: the store is back at off."""
-+        records.deleteall()
-+        self.assertEqual(records.get_all(True), {})
-+        self.assertEqual(records.get_all()["test_bool"][0], 0)
-+
-+    def test_running_store(self):
-+        records = seobject.booleanRecords(STORE)
-+        self.customize(records)
-+        self.assertEqual(self.kernel, {"test_bool": 1})
-+        self.deleteall(records)
-+        self.assertEqual(self.kernel, {"test_bool": 0})
-+
-+    def test_running_store_boolean_not_in_kernel(self):
-+        self.kernel = {}
-+        records = seobject.booleanRecords(STORE)
-+        self.customize(records)
-+        self.deleteall(records)
-+        self.set_active.assert_not_called()
-+
-+    def test_other_store(self):
-+        self.policytype = "running"
-+        self.kernel = {"test_bool": 1}
-+        records = seobject.booleanRecords(STORE)
-+        self.customize(records)
-+        self.deleteall(records)
-+        self.set_active.assert_not_called()
-+        self.assertEqual(self.kernel, {"test_bool": 1})
-+
-+    def test_other_store_later_object(self):
-+        # As in "semanage import -S STORE": an earlier record object has
-+        # already pointed libselinux at the store.
-+        self.policytype = "running"
-+        self.kernel = {"test_bool": 1}
-+        seobject.semanageRecords(STORE)
-+        self.assertEqual(self.policytype, STORE)
-+        records = seobject.booleanRecords(STORE)
-+        self.customize(records)
-+        self.deleteall(records)
-+        self.set_active.assert_not_called()
-+        self.assertEqual(self.kernel, {"test_bool": 1})
-+
-+
-+if __name__ == "__main__":
-+    unittest.main()
++int main(void)
++{
++	const size_t threads[] = { 1, 2 };
++	unsigned int cases = 0;
++	for (size_t i = 0; i < sizeof(threads) / sizeof(threads[0]); i++) {
++		for (int test = 0; test < CASE_COUNT; test++) {
++			pid_t pid = fork();
++			int status;
++			assert(pid >= 0);
++			if (!pid) {
++				run_case(threads[i], test);
++				_exit(0);
++			}
++			assert(waitpid(pid, &status, 0) == pid);
++			assert(WIFEXITED(status) && WEXITSTATUS(status) == 0);
++			cases++;
++		}
++	}
++	printf("Restorecon relabeled counts: %u cases passed.\n", cases);
++	return 0;
++}
 -- 
 2.56.1
 
