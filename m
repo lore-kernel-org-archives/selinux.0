@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798492131;
-	b=h2rLDUzP0t21RhSTXmAjLBN0EO2Sl2ZO0F1fGI1/XMkn+/7KVNM9B7+4v4TBKaVJol0z
-	 7pj3kP/Un7/d+7RXCX8rMTnoqR8Sf/bEti+q2ZCyY7n/PpWxSyTa/y6aiA/9cfazv/hhB
-	 7VFxDc7MSTRR/SxoTVTylejXI7Gt8p7Gr2+qRkix8XIFgSquoUkjbAJp58xS80eUWV2Z3
-	 T4D5i5axCefgBjzKTylo/HDNQSW5EzabD//5OrDnSzQkEKYhaLNRO/6YeiKZvQHWj9Owi
-	 90bugRVnXYDpouMxuzSrhe0NynmuD+Zxwe/ciNqiXDHq/fhuEVU7sxhSv9BEicAImAA==
+	b=dOr/cYkoLx6rZJKhWeKwyO1S4+nNOvHR2eiG8/KN2E+aSDk49narnv+TARPhc8hKNtQ3
+	 dKgF9x2ecrL0luY+tcwI6pU+KIoKjCHf+yZK/d9upobJ+4bynQAfvPzDmyzlNNcfxR4RK
+	 srCzEi1e9RskAIhDQjBgc8oqopBQQTNEMhuIiCqDpdWXMNYt8lOs6Quok0555ql5eiFKl
+	 QLwGjBS8YWaL8pEDK28VXPLK5lNr/aHtijd3W8gAoUb4rMp7n6FK/LPxnPAJmJHefBVYm
+	 yqGTW7pYsm2/oDJShrR0lXeFd+Mpf4IjP8pCF5DEdq3mLnYkLFRa/nas3mGW5vLtiFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798492131;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=HDHbA/LrhUDxbdiKLO1OXx1MXukSH7XKqp8BYMoGPTg=;
-	b=c3zr4dy6BqXsPaYIfcJQm/08tGUSK5zAf4lm3QxIbR91rJBwF7Wf8SCcz6wbWcSS7JE3
-	 mgluwWX9Tg9zY1UMy9rvO8GCVXOq2aFuuHI1ng9pd0oNsqPdyFprW083TUaq/yKMg+mhC
-	 FcD3g5RPqFJpa0V6W71mCf0yplkX1SDm0IzvFr95Zkw+TmHBPc7sTIZCHb5R6SbI148uu
-	 cNFyT+Y8CY38vg0TelY228TZ540gb4SM36SnR7wRiPRfszLZQPQFLklP5GcEHOl1cUUKB
-	 boagVbefJO0Bf0QIXZAF1woSOr//WrRXzEYyCYGK+fA8oq2yXGHwCzOypSSOzUwLfRw==
+	bh=6sx01Iw6f9ChkzDOf24/cKbFw/9Eygqf2zFV58HJfk4=;
+	b=cV5ARg93aAWfXfTjzMB/NLajNciDPNv37xMWWQKwz8GMbw6a6zIXmNG4JK2qlnenULm3
+	 aADJkFJuvc6gkiveCHiyYcAvtxkkCg59M3uos9fc/eEsak4Yyr2QqTyR7uTInIOZh3ZmO
+	 pTGu5V2Kh2l7Jq13ssz/M92pzyirWj5R/0jMETKpmFCL8/cirZdTXKtjrVmsfbtSrLVrb
+	 PjjMzHiERIVmdollysTor1Ac2mPqBkxmfi1g6jugIqBcyiB6NarnpDNEGc69Dh/o67BXK
+	 TUfnQJOV492R0GZIorn74SWk37FlSCyF0QJYGIXtPlQcsH4gYzmRMrxolgY+/hZm38g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qjR66gGF;
-	arc=none smtp.remote-ip=209.85.222.169
-Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ah2pO/J2";
+	arc=none smtp.remote-ip=209.85.222.176
+Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9163C606A68C
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9163C606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D695606A68D
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D695606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qjR66gGF
-Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-94c71ef500aso457395085a.2
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ah2pO/J2
+Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-94c71ef500aso457396085a.2
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492129; x=1799096929; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492130; x=1799096930; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HDHbA/LrhUDxbdiKLO1OXx1MXukSH7XKqp8BYMoGPTg=;
-        b=qjR66gGFTlzP27I1/2XDw2fMR+85acO5P+azu06OQUgdKPQHm6NjK125xk9wmycfG0
-         x0nNuzdf2h2ybMWgkTbb7dxGOiovT7Ik7dYDkttx3VZvllnEBQ/va+0XQOXHvNJUS0gR
-         xwNwsmwJcvbkGwMBXmzz+laglgR9FTV1BS9qvdH64Zq+7064YTc2sg/EV9/frcDwoEY9
-         V/+fmuPhZhXFNH0Vyemmnd5KKnlUpYFOkYzGJDmGkZYMZy++ZtbqhDVvJw32n4yp8EXq
-         eHmfzdHAzpgKnvzCuHfZdMDqlRnEOH+r+XDct+H3SZW5dp/knVS3RU4UYa682GEjUgHs
-         f8TQ==
+        bh=6sx01Iw6f9ChkzDOf24/cKbFw/9Eygqf2zFV58HJfk4=;
+        b=ah2pO/J2UC7t+THk5rajglmeRNof+lSL7yFezNlTzQSQsBmPKPecAA3og2oTvNpgqV
+         qtz4YH0EOZutiBFKeHyfB1gNAmBR+bPHGJfWADfCMv8INAPaTy0JEulKrPfnJOub+Dr4
+         XGPzEPpobwUfjaCH+cKU+q/3tmo50XX0QHmC93VdIC2+JkQcZES0dIl9pzoA2IYCIuzk
+         3ofpQdi7PWYEEj6NpzGdFwJi+bFd1TjPHtB090sFpAgDn/YqOWEv9bTH2UX6GS2jtk5S
+         0FPPABJ3Z433GmgbSJdI5agzPjIjv2LA6WEviJZp5Xd4Si4ffxBbVD3uVo3lsGF+XovW
+         bFTw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492129; x=1799096929;
+        d=1e100.net; s=20260707; t=1798492130; x=1799096930;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HDHbA/LrhUDxbdiKLO1OXx1MXukSH7XKqp8BYMoGPTg=;
-        b=CKN8cCaXrZr3joQcB1bXMHRDnLO1EMikCq1SNS80BT1HOaYaBe0chc/lEFaShhQJN3
-         dIz8cEFAOi9+awvzDyRrqWr7eIt8v2yKXrTIkDDFRuwh0T7Hq/sWyryNUAXZsgvBAQP8
-         ZUMz9FAo6/RnVjVy9jPouk2yjdhS6lJfVOzXJddIzpB1jz5E0+/OEGi/EzCFE1SEl7vQ
-         nqDzKzxrSFnCgBDTnmHX4edeEK7/iCxs50CGOF0ljqmq6SOJ0l6RLZ8QTy6SxFRbFz8T
-         m+wHngIFYr/Td7jEPgFVfyPKl+Xw/90CWgqHiBaYwUstZSIXrwfrcSh9ocuUz6hfHve5
-         Pttw==
-X-Gm-Message-State: AB4q+uGh65PfBzWRrmsGW8ORw6toXITzgPS8vNHIxcu2dBthnVzeh9q6
-	NI7iUqYX6iCHnxuQNOIwPX5WsJdJW6FRb8XVMOCWftm/ncbJwo0esBzWl1lmq01A
-X-Gm-Gg: AZFdTZcVeyByDvjiSQp8854bx83NJ3gW1VuVNovwjRPJX/phHan6vI9ZSqNQGUvAk8l
-	6wkAm/8LQaH7sv8j2s63wnichkw/WTM95t+cIRlJfWikw66lYGOPRgdS97JyeDydlY1ey3tqma8
-	rI0jmLNcJsIF5bDN4UGBI75S/hDiKR3zsONzG94OEwsHr03sfqRpzpZj55jhrNDWcujAi/sNwlZ
-	FrrYOLpMpGM8jsp5roXThfnny7uHm636xeCGsz2wsrNq7pQkEbpMOw3jEQV5PII+jUHoeiJMYxr
-	sovvqzpR0+cNKUfudSMb2+5pTwJuD2bNZAYics7J0Y9lpQOsZ/xhdZ4Wl9lMccSumJBdCEmT38S
-	l2qmFzRiNFiyOvQ4mBfRNcHb9gQE0wadcPG9gdyqzHHmul7LWySxj7EUbDgrSDeoeCFY+JbK1l5
-	ngCJAC6X/GiOiXDDkBzurWyUPMJFtMfc0rGTCJ5pT35GQT69s/1OWTdbNLdQe0c8RuHkQzlkH9D
-	6UfRnOl4xGm/sfd3m8QzW/ar4xZRAZTa0CfVayyBovOxPKNf+fp8ncKVGJhh1QbRtNhgMZ35B9+
-	9xxnh77cQdqm64eP7n4YFtOeM3p1Rmjt6V4YidB9lgygNHUlJaWw67NjLiMVG6+viDlzDCADXsE
-	v8oGdTje3S8ExDj1Mglz+mg8evUCq9Gotw8V+tShkIxuS1syVCXwczzF6NIeQ4vQnd2Vq0ToXVy
-	CJZmjuPiVIbaa0mIaaF6/dpd8zUn0CWk7GV/cui1RZDsrVcamKzRYfKxxapPv4KUNUSNo4ryQSN
-	FjWG+NT5vOW2rWviw==
-X-Received: by 2002:a05:620a:408c:b0:955:2c49:d487 with SMTP id af79cd13be357-9562e6c48bfmr3811940485a.66.1798492129511;
-        Mon, 28 Dec 2026 13:08:49 -0800 (PST)
+        bh=6sx01Iw6f9ChkzDOf24/cKbFw/9Eygqf2zFV58HJfk4=;
+        b=LbLmgeGcJkxOe6nRjUNK3WMaxxGZXA04FRlOMqkR+VXMuurOo7kEmt3L0jbWRHmMNG
+         WkkPOwYrPJouSeLgZ6lKdYrQy2/0zoJ7RXRbcvtL5VuZlMFRlgPAg3iENd2E2f0bmtu2
+         cDC0VMiE9u86IdYOuRrhG5aSBpQ4BaRoF4rOtWYyZEjkbHp3tIYxN1gm3IcoK10Tj4mi
+         nr2GkRYjWZn0geBIu3S3sURQVtvKQkPHsgdPWli6DlrV01H2DD6ehacbxwHwZFWmATrk
+         qJPM0Mnz+ukus4sPlZx0d2gr2PPqNvNsQthQNYXQa2oGkDubMabJNUNrh1u6WOzpPtNx
+         11rg==
+X-Gm-Message-State: AB4q+uEl32Z+hRqxQC5W6xjXBBh0TOSV/MAtmSk3rT8RUOFTEaIKUsVJ
+	1ajeCD6X57A2sqvL+j5OD6OUYNlLeJ3IvsRd9Fgnx8re5H/pzbvMAO4z4l8Vtim+
+X-Gm-Gg: AZFdTZc7RKbRkiUvtJwUSaaz6VX7CFSrrTYMkpbARjW7T8r9ClGRCLRenNNOc9Febly
+	YhXrMiDMSNJtOjLq41ru9LZcb+Yu+rpGrHxOuGytrhBkdDjM6ctUakUNySEX005Pq1/kDF9ma4C
+	M6aWFeGChjWbzsgbdDZmLA92MW2yDMddj9l2vpYuAYzP3+jh+prmfjAlQFW+ahsgIQoXLr90fO8
+	h3f7ZsBbs7F4XBA5v+QCFitU0ZVfkcANKyGFoHOi0uWjgN4bYStP+rW/5kNPncg1SPOTY0U/NE9
+	d/KvIHMWLLRn8fczrv05uu190sNAlrDb/pUJ6B+0fnQWOBBNxNVfeQ7deUKgfZ8le/9HD0vEld6
+	5HArGrGrS6LRCKaaZW9Edp9JATj1aWjBaF9haiNCeqmZOUxr3d0tPcOALqyb8wHGDq61vzhlWVs
+	QVeSWn1TU/CTwQRgM0D6kqY6gVA8NACPXmIuJx7yTAWXNLX2elaIndJ/DbSTzZqXmlDGqGVFuRd
+	+r8E4Dd89OLcVHdvqSIzyMPdwUTa4ZwvGf3v/L0Talc9gfy0W8pcFHPNekD6drU+DUvQjHC+TfQ
+	8Nbi6AROUaeo0x/i8p3dfyoxfRWOBVY7mRlHj1mNvSiLSA6tcJPd6Quqi2JFEr0ehTQNmJy1EsZ
+	ek59zCRJBSvoIEnhgOX8IrGpWYUGRa9rfawKqGCsLLf9oYOsuYrQAMoiSbYpoRHITUPDAGW3tgt
+	+hOzl/SdcExxBHBI8rmNUz5jcjTNlJkYmZSHnntqZ/oyVVxDaghdtkTrBfojEMfgRT/DwYT8Jmi
+	fL1q9gf2p+EPHX+8Q==
+X-Received: by 2002:a05:620a:440c:b0:94c:96be:5ae7 with SMTP id af79cd13be357-9562d278eaemr3691995885a.15.1798492130230;
+        Mon, 28 Dec 2026 13:08:50 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.48
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Mon, 28 Dec 2026 13:08:49 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
@@ -88,9 +88,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 167/423] libsepol: write the types of a constraint on an attribute that is expanded
-Date: Mon, 28 Dec 2026 16:01:58 -0500
-Message-ID: <20261228210648.3758819-167-stephen.smalley.work@gmail.com>
+Subject: [PATCH 168/423] libsepol/cil: check the bounds of roles and users before writing policy.conf
+Date: Mon, 28 Dec 2026 16:01:59 -0500
+Message-ID: <20261228210648.3758819-168-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -105,310 +105,226 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A binary policy made by checkpolicy has no types for an attribute with
-"expandattribute ... true": its rules are for the types.  A constraint
-has the types as well, and beside them the names as they were written,
-which the conversion to CIL and to policy.conf use.  For
+policy.conf has a typebounds statement, and none for the bounds of a
+role or of a user.  secil2conf leaves these bounds out without a word,
+so that a policy that breaks them, which secilc refuses,
 
-    attribute exp_attr;
-    expandattribute exp_attr true;
-    type exp_a, exp_attr;
-    type exp_b, exp_attr;
-    constrain file { write } ( t1 != exp_attr );
+    $ secilc base.cil role.cil
+    libsepol.bounds_check_role_callback: Role bounds violation, guest_r exceeds user_r
 
-"checkpolicy -b -C" writes
+is converted, and checkpolicy builds a policy from the policy.conf in
+which the role has the type that its bounds do not allow.
 
-    (typeattribute exp_attr)
-    (constrain (file (write)) (neq t1 exp_attr))
+Nothing after the conversion can know of the bounds, so check them
+before the policy.conf is written: the types of a bounded role have
+to be types of its parent, and the roles of a bounded user, other than
+object_r, roles of its parent.  The messages are those of the binary
+policy, and as there the check is not made when neverallow checking is
+turned off.  Bounds that are kept are logged as a warning, because
+they still are not in the policy.conf.
 
-without the types of the attribute, and "checkpolicy -b -F" does the
-same.  In a policy that is built from this text the constraint is for
-no type: exp_a and exp_b may write.
+cil_write_policy_conf() returns nothing, and that is not changed, for
+the programs that were built with it: when a check fails, it logs the
+error and writes nothing.  secil2conf has it write to memory first, and
+fails, without touching the output file, when nothing was written.  A
+secil2conf that was built before this change writes an empty file and
+succeeds.
 
-Write the names of a constraint only when their types in the policy
-are the types of the constraint, and the types otherwise:
-
-    (constrain (file (write)) (neq t1 (exp_a exp_b)))
-
-The expected output of the checkpolicy tests had the attribute in its
-validatetrans rule in this way.
-
-Reference: ANT-2026-O0KYH09T
-Fixes: f9ae34a40440 ("libsepol: Expand attributes with TYPE_FLAGS_EXPAND_ATTR_TRUE set")
+Reference: ANT-2026-ENZOZEHL
+Fixes: 3fe4499f7d55 ("libsepol/cil: Add ability to write policy.conf file from CIL AST")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- .../tests/policy_allonce.expected.conf        |   2 +-
- .../tests/policy_allonce.expected_opt.conf    |   2 +-
- .../tests/policy_allonce_mls.expected.conf    |   2 +-
- .../policy_allonce_mls.expected_opt.conf      |   2 +-
- .../tests/policy_allonce_xen.expected.conf    |   2 +-
- .../policy_allonce_xen.expected_opt.conf      |   2 +-
- libsepol/src/kernel_to_cil.c                  |   6 +-
- libsepol/src/kernel_to_common.c               |  38 +++++
- libsepol/src/kernel_to_common.h               |   2 +
- libsepol/src/kernel_to_conf.c                 |   6 +-
- libsepol/tests/libsepol-tests.c               |   2 +
- .../test-constraint-names/expandattr.conf     |  39 ++++++
- libsepol/tests/test-constraint-names.c        | 130 ++++++++++++++++++
- libsepol/tests/test-constraint-names.h        |  10 ++
- 14 files changed, 231 insertions(+), 14 deletions(-)
- create mode 100644 libsepol/tests/policies/test-constraint-names/expandattr.conf
- create mode 100644 libsepol/tests/test-constraint-names.c
- create mode 100644 libsepol/tests/test-constraint-names.h
+ libsepol/cil/src/cil.c                  |   8 +-
+ libsepol/cil/src/cil_policy.c           |  95 ++++++++++-
+ libsepol/cil/src/cil_policy.h           |   2 +-
+ libsepol/tests/libsepol-tests.c         |   2 +
+ libsepol/tests/test-cil-policy-bounds.c | 211 ++++++++++++++++++++++++
+ libsepol/tests/test-cil-policy-bounds.h |  10 ++
+ secilc/secil2conf.c                     |  36 +++-
+ 7 files changed, 358 insertions(+), 6 deletions(-)
+ create mode 100644 libsepol/tests/test-cil-policy-bounds.c
+ create mode 100644 libsepol/tests/test-cil-policy-bounds.h
 
-diff --git a/checkpolicy/tests/policy_allonce.expected.conf b/checkpolicy/tests/policy_allonce.expected.conf
-index c11009924e86..9ecb2ccc8c5f 100644
---- a/checkpolicy/tests/policy_allonce.expected.conf
-+++ b/checkpolicy/tests/policy_allonce.expected.conf
-@@ -76,7 +76,7 @@ role_transition ROLE1 TYPE1:process ROLE2;
- allow ROLE1 ROLE2;
- user USER1 roles ROLE1;
- constrain CLASS1 { PERM1 } (u1 == u2 or (r1 == r2 and t1 == t2));
--validatetrans CLASS2 (u1 == u2 and t3 == ATTR1);
-+validatetrans CLASS2 (u1 == u2 and t3 == { TYPE1 TYPE2 });
- sid kernel USER1:ROLE1:TYPE1
- sid unlabeled USER1:ROLE1:TYPE1
- fs_use_xattr btrfs USER1:ROLE1:TYPE1;
-diff --git a/checkpolicy/tests/policy_allonce.expected_opt.conf b/checkpolicy/tests/policy_allonce.expected_opt.conf
-index 2510c91ac180..1520eb01fa12 100644
---- a/checkpolicy/tests/policy_allonce.expected_opt.conf
-+++ b/checkpolicy/tests/policy_allonce.expected_opt.conf
-@@ -76,7 +76,7 @@ role_transition ROLE1 TYPE1:process ROLE2;
- allow ROLE1 ROLE2;
- user USER1 roles ROLE1;
- constrain CLASS1 { PERM1 } (u1 == u2 or (r1 == r2 and t1 == t2));
--validatetrans CLASS2 (u1 == u2 and t3 == ATTR1);
-+validatetrans CLASS2 (u1 == u2 and t3 == { TYPE1 TYPE2 });
- sid kernel USER1:ROLE1:TYPE1
- sid unlabeled USER1:ROLE1:TYPE1
- fs_use_xattr btrfs USER1:ROLE1:TYPE1;
-diff --git a/checkpolicy/tests/policy_allonce_mls.expected.conf b/checkpolicy/tests/policy_allonce_mls.expected.conf
-index 693a5b7f1a2f..2ee54b2faecc 100644
---- a/checkpolicy/tests/policy_allonce_mls.expected.conf
-+++ b/checkpolicy/tests/policy_allonce_mls.expected.conf
-@@ -70,7 +70,7 @@ role_transition ROLE1 TYPE1:process ROLE2;
- allow ROLE1 ROLE2;
- user USER1 roles ROLE1 level s0 range s0 - s1:c0,c1;
- constrain CLASS1 { PERM1 } (u1 == u2 or (r1 == r2 and t1 == t2));
--validatetrans CLASS2 (u1 == u2 and t3 == ATTR1);
-+validatetrans CLASS2 (u1 == u2 and t3 == { TYPE1 TYPE2 });
- sid kernel USER1:ROLE1:TYPE1:s0 - s1:c0,c1
- fs_use_xattr btrfs USER1:ROLE1:TYPE1:s0 - s1:c0,c1;
- fs_use_trans devpts USER1:ROLE1:TYPE1:s0 - s0;
-diff --git a/checkpolicy/tests/policy_allonce_mls.expected_opt.conf b/checkpolicy/tests/policy_allonce_mls.expected_opt.conf
-index b738f12b20a9..486aa8859fbb 100644
---- a/checkpolicy/tests/policy_allonce_mls.expected_opt.conf
-+++ b/checkpolicy/tests/policy_allonce_mls.expected_opt.conf
-@@ -70,7 +70,7 @@ role_transition ROLE1 TYPE1:process ROLE2;
- allow ROLE1 ROLE2;
- user USER1 roles ROLE1 level s0 range s0 - s1:c0,c1;
- constrain CLASS1 { PERM1 } (u1 == u2 or (r1 == r2 and t1 == t2));
--validatetrans CLASS2 (u1 == u2 and t3 == ATTR1);
-+validatetrans CLASS2 (u1 == u2 and t3 == { TYPE1 TYPE2 });
- sid kernel USER1:ROLE1:TYPE1:s0 - s1:c0,c1
- fs_use_xattr btrfs USER1:ROLE1:TYPE1:s0 - s1:c0,c1;
- fs_use_trans devpts USER1:ROLE1:TYPE1:s0 - s0;
-diff --git a/checkpolicy/tests/policy_allonce_xen.expected.conf b/checkpolicy/tests/policy_allonce_xen.expected.conf
-index e72517f4f59b..a93612d22af9 100644
---- a/checkpolicy/tests/policy_allonce_xen.expected.conf
-+++ b/checkpolicy/tests/policy_allonce_xen.expected.conf
-@@ -56,7 +56,7 @@ role_transition ROLE1 TYPE1:process ROLE2;
- allow ROLE1 ROLE2;
- user USER1 roles ROLE1;
- constrain CLASS1 { PERM1 } (u1 == u2 or (r1 == r2 and t1 == t2));
--validatetrans CLASS2 (u1 == u2 and t3 == ATTR1);
-+validatetrans CLASS2 (u1 == u2 and t3 == { TYPE1 TYPE2 });
- sid xen USER1:ROLE1:TYPE1
- sid domio USER1:ROLE1:TYPE1
- pirqcon 13 USER1:ROLE1:TYPE1
-diff --git a/checkpolicy/tests/policy_allonce_xen.expected_opt.conf b/checkpolicy/tests/policy_allonce_xen.expected_opt.conf
-index 932ff1f81a1f..9b381cc87a9e 100644
---- a/checkpolicy/tests/policy_allonce_xen.expected_opt.conf
-+++ b/checkpolicy/tests/policy_allonce_xen.expected_opt.conf
-@@ -52,7 +52,7 @@ role_transition ROLE1 TYPE1:process ROLE2;
- allow ROLE1 ROLE2;
- user USER1 roles ROLE1;
- constrain CLASS1 { PERM1 } (u1 == u2 or (r1 == r2 and t1 == t2));
--validatetrans CLASS2 (u1 == u2 and t3 == ATTR1);
-+validatetrans CLASS2 (u1 == u2 and t3 == { TYPE1 TYPE2 });
- sid xen USER1:ROLE1:TYPE1
- sid domio USER1:ROLE1:TYPE1
- pirqcon 13 USER1:ROLE1:TYPE1
-diff --git a/libsepol/src/kernel_to_cil.c b/libsepol/src/kernel_to_cil.c
-index e67a28508e8c..9c984cfeebdd 100644
---- a/libsepol/src/kernel_to_cil.c
-+++ b/libsepol/src/kernel_to_cil.c
-@@ -254,10 +254,8 @@ static char *constraint_expr_to_str(struct policydb *pdb,
- 			} else {
- 				char *names = NULL;
- 				if (curr->attr & CEXPR_TYPE) {
--					struct type_set *ts = curr->type_names;
--					names = ebitmap_to_str(
--						&ts->types,
--						pdb->p_type_val_to_name, 1);
-+					names = constraint_expr_types_to_str(
-+						pdb, curr);
- 				} else if (curr->attr & CEXPR_USER) {
- 					names = ebitmap_to_str(
- 						&curr->names,
-diff --git a/libsepol/src/kernel_to_common.c b/libsepol/src/kernel_to_common.c
-index 0f93169dbeaf..820184d6ed0d 100644
---- a/libsepol/src/kernel_to_common.c
-+++ b/libsepol/src/kernel_to_common.c
-@@ -368,6 +368,44 @@ exit:
- 	return str;
+diff --git a/libsepol/cil/src/cil.c b/libsepol/cil/src/cil.c
+index 7da583b52ba7..a98b62ed1553 100644
+--- a/libsepol/cil/src/cil.c
++++ b/libsepol/cil/src/cil.c
+@@ -777,10 +777,16 @@ exit:
+ 	return rc;
  }
  
 +/*
-+ * A constraint expression stores its types twice: names holds the types
-+ * that are enforced, type_names the types and attributes as they were named
-+ * in the policy source. An attribute named there does not need to have kept
-+ * its types in the kernel policy (e.g. "expandattribute ... true"), so only
-+ * write type_names if it still denotes the enforced types.
++ * This function returns nothing, and a program that was built with it has to
++ * keep working, so a failure is logged and nothing at all is written.
 + */
-+char *constraint_expr_types_to_str(const struct policydb *pdb,
-+				   const struct constraint_expr *expr)
+ void cil_write_policy_conf(FILE *out, struct cil_db *db)
+ {
+ 	cil_log(CIL_INFO, "Writing policy.conf file\n");
+-	cil_gen_policy(out, db);
++	if (cil_gen_policy(out, db) != SEPOL_OK) {
++		cil_log(CIL_ERR, "Failed to write policy.conf file\n");
++	}
+ }
+ 
+ void cil_destroy_data(void **data, enum cil_flavor flavor)
+diff --git a/libsepol/cil/src/cil_policy.c b/libsepol/cil/src/cil_policy.c
+index 782e4680b4b5..3846827a4f16 100644
+--- a/libsepol/cil/src/cil_policy.c
++++ b/libsepol/cil/src/cil_policy.c
+@@ -2166,11 +2166,102 @@ static void cil_devicetreecons_to_policy(FILE *out,
+ 	}
+ }
+ 
+-void cil_gen_policy(FILE *out, struct cil_db *db)
++/*
++ * A policy.conf can only express the bounds of a type, so the bounds of roles
++ * and users cannot be left to be checked when the policy.conf is compiled.
++ * Check them here like bounds_check_roles() and bounds_check_users() do when
++ * a binary policy is created.
++ */
++static int cil_check_role_bounds(struct cil_db *db)
 +{
-+	const struct ebitmap *map = &expr->type_names->types;
-+	struct ebitmap_node *node;
-+	struct ebitmap types;
-+	uint32_t i;
-+	int rc = 0;
++	int i;
++	struct cil_role *child;
++	struct cil_role *parent;
++	int rc = SEPOL_OK;
 +
-+	ebitmap_init(&types);
-+
-+	ebitmap_for_each_positive_bit(map, node, i) {
-+		if (i >= pdb->p_types.nprim) {
-+			rc = -1;
-+			break;
++	for (i = 0; i < db->num_roles; i++) {
++		child = db->val_to_role[i];
++		parent = child->bounds;
++		if (parent == NULL) {
++			continue;
 +		}
-+		rc = ebitmap_union(&types, &pdb->attr_type_map[i]);
-+		if (rc != 0) {
-+			break;
++		if (child->types != NULL && !ebitmap_is_empty(child->types) &&
++		    (parent->types == NULL ||
++		     !ebitmap_contains(parent->types, child->types))) {
++			cil_log(CIL_ERR,
++				"Role bounds violation, %s exceeds %s\n",
++				child->datum.fqn, parent->datum.fqn);
++			rc = SEPOL_ERR;
++			continue;
 +		}
++		cil_log(CIL_WARN,
++			"Cannot write bounds of role %s by %s to policy.conf\n",
++			child->datum.fqn, parent->datum.fqn);
 +	}
 +
-+	if (rc != 0 || !ebitmap_cmp(&types, &expr->names)) {
-+		map = &expr->names;
-+	}
-+
-+	ebitmap_destroy(&types);
-+
-+	return ebitmap_to_str(map, pdb->p_type_val_to_name, 1);
++	return rc;
 +}
 +
- int strs_stack_init(struct strs **stack)
++static int cil_check_user_bounds(struct cil_db *db)
++{
++	int i;
++	unsigned int j;
++	struct cil_user *child;
++	struct cil_user *parent;
++	ebitmap_node_t *rnode;
++	int exceeds;
++	int rc = SEPOL_OK;
++
++	for (i = 0; i < db->num_users; i++) {
++		child = db->val_to_user[i];
++		parent = child->bounds;
++		if (parent == NULL) {
++			continue;
++		}
++		exceeds = CIL_FALSE;
++		if (child->roles != NULL) {
++			ebitmap_for_each_positive_bit(child->roles, rnode, j) {
++				/* object_r is implicit for all users */
++				if (strcmp(db->val_to_role[j]->datum.fqn,
++					   "object_r") == 0) {
++					continue;
++				}
++				if (parent->roles == NULL ||
++				    !ebitmap_get_bit(parent->roles, j)) {
++					exceeds = CIL_TRUE;
++					break;
++				}
++			}
++		}
++		if (exceeds) {
++			cil_log(CIL_ERR,
++				"User bounds violation, %s exceeds %s\n",
++				child->datum.fqn, parent->datum.fqn);
++			rc = SEPOL_ERR;
++			continue;
++		}
++		cil_log(CIL_WARN,
++			"Cannot write bounds of user %s by %s to policy.conf\n",
++			child->datum.fqn, parent->datum.fqn);
++	}
++
++	return rc;
++}
++
++int cil_gen_policy(FILE *out, struct cil_db *db)
  {
- 	return strs_init(stack, STACK_SIZE);
-diff --git a/libsepol/src/kernel_to_common.h b/libsepol/src/kernel_to_common.h
-index 2811fbb7c759..20d07ebdd9d8 100644
---- a/libsepol/src/kernel_to_common.h
-+++ b/libsepol/src/kernel_to_common.h
-@@ -81,6 +81,8 @@ int hashtab_ordered_to_strs(char *key, void *data, void *args);
- int ebitmap_to_strs(const struct ebitmap *map, struct strs *strs,
- 		    char **val_to_name);
- char *ebitmap_to_str(const struct ebitmap *map, char **val_to_name, int sort);
-+char *constraint_expr_types_to_str(const struct policydb *pdb,
-+				   const struct constraint_expr *expr);
+ 	unsigned i;
+ 	struct cil_tree_node *head = db->ast->root;
+ 	struct cil_list *lists[CIL_LIST_NUM_LISTS];
++	int rc_role, rc_user;
++
++	if (db->disable_neverallow != CIL_TRUE) {
++		rc_role = cil_check_role_bounds(db);
++		rc_user = cil_check_user_bounds(db);
++		if (rc_role != SEPOL_OK || rc_user != SEPOL_OK) {
++			return SEPOL_ERR;
++		}
++	}
  
- int strs_stack_init(struct strs **stack);
- void strs_stack_destroy(struct strs **stack);
-diff --git a/libsepol/src/kernel_to_conf.c b/libsepol/src/kernel_to_conf.c
-index 525b04fef36a..bfe35a6fa73b 100644
---- a/libsepol/src/kernel_to_conf.c
-+++ b/libsepol/src/kernel_to_conf.c
-@@ -253,10 +253,8 @@ static char *constraint_expr_to_str(struct policydb *pdb,
- 			} else {
- 				char *names = NULL;
- 				if (curr->attr & CEXPR_TYPE) {
--					struct type_set *ts = curr->type_names;
--					names = ebitmap_to_str(
--						&ts->types,
--						pdb->p_type_val_to_name, 1);
-+					names = constraint_expr_types_to_str(
-+						pdb, curr);
- 				} else if (curr->attr & CEXPR_USER) {
- 					names = ebitmap_to_str(
- 						&curr->names,
+ 	for (i = 0; i < CIL_LIST_NUM_LISTS; i++) {
+ 		cil_list_init(&lists[i], CIL_LIST);
+@@ -2258,4 +2349,6 @@ void cil_gen_policy(FILE *out, struct cil_db *db)
+ 	for (i = 0; i < CIL_LIST_NUM_LISTS; i++) {
+ 		cil_list_destroy(&lists[i], CIL_FALSE);
+ 	}
++
++	return SEPOL_OK;
+ }
+diff --git a/libsepol/cil/src/cil_policy.h b/libsepol/cil/src/cil_policy.h
+index d9c0a4b5371d..563281de5946 100644
+--- a/libsepol/cil/src/cil_policy.h
++++ b/libsepol/cil/src/cil_policy.h
+@@ -32,6 +32,6 @@
+ 
+ #include "cil_internal.h"
+ 
+-void cil_gen_policy(FILE *out, struct cil_db *db);
++int cil_gen_policy(FILE *out, struct cil_db *db);
+ 
+ #endif
 diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
-index 9c3416696898..df0402a6d38c 100644
+index df0402a6d38c..85adcb8eab35 100644
 --- a/libsepol/tests/libsepol-tests.c
 +++ b/libsepol/tests/libsepol-tests.c
-@@ -19,6 +19,7 @@
-  */
- 
- #include "test-cond.h"
-+#include "test-constraint-names.h"
- #include "test-constraint-to-cil.h"
- #include "test-cond-normalize.h"
- #include "test-ebitmap.h"
-@@ -107,6 +108,7 @@ static bool do_tests(int interactive, int verbose)
- 
- 	DECLARE_SUITE(ebitmap);
- 	DECLARE_SUITE(cond);
-+	DECLARE_SUITE(constraint_names);
- 	DECLARE_SUITE(constraint_to_cil);
- 	DECLARE_SUITE(cond_normalize);
- 	DECLARE_SUITE(linker);
-diff --git a/libsepol/tests/policies/test-constraint-names/expandattr.conf b/libsepol/tests/policies/test-constraint-names/expandattr.conf
+@@ -55,6 +55,7 @@
+ #include "test-cil-genfscon.h"
+ #include "test-cil-write-ast.h"
+ #include "test-cil-policy.h"
++#include "test-cil-policy-bounds.h"
+ #include "test-cil-write-ast-in.h"
+ #include "test-cil-write-ast-emptied.h"
+ #include "test-cil-in-macro.h"
+@@ -143,6 +144,7 @@ static bool do_tests(int interactive, int verbose)
+ 	DECLARE_SUITE(cil_genfscon);
+ 	DECLARE_SUITE(cil_write_ast);
+ 	DECLARE_SUITE(cil_policy);
++	DECLARE_SUITE(cil_policy_bounds);
+ 	DECLARE_SUITE(cil_write_ast_in);
+ 	DECLARE_SUITE(cil_write_ast_emptied);
+ 	DECLARE_SUITE(cil_in_macro);
+diff --git a/libsepol/tests/test-cil-policy-bounds.c b/libsepol/tests/test-cil-policy-bounds.c
 new file mode 100644
-index 000000000000..61032de96428
+index 000000000000..bed4a381ff08
 --- /dev/null
-+++ b/libsepol/tests/policies/test-constraint-names/expandattr.conf
-@@ -0,0 +1,39 @@
-+class file
++++ b/libsepol/tests/test-cil-policy-bounds.c
+@@ -0,0 +1,211 @@
++#include "test-cil-policy-bounds.h"
 +
-+sid kernel
-+
-+class file { read write }
-+
-+ifdef(`enable_mls',`
-+sensitivity s0;
-+dominance { s0 }
-+category c0;
-+level s0:c0;
-+
-+mlsconstrain file { read } ( l1 eq l2 or t2 != exp_attr );
-+mlsvalidatetrans file ( l1 eq l2 or t1 == exp_attr );
-+')
-+
-+attribute exp_attr;
-+attribute empty_attr;
-+attribute kept_attr;
-+expandattribute exp_attr true;
-+expandattribute empty_attr true;
-+expandattribute kept_attr false;
-+
-+type sys_isid;
-+type exp_a, exp_attr;
-+type exp_b, exp_attr;
-+type kept_a, kept_attr;
-+
-+allow { exp_a exp_b kept_a } sys_isid : file { read write };
-+
-+role sys_role;
-+role sys_role types { sys_isid exp_a exp_b kept_a };
-+gen_user(sys_user,, sys_role, s0, s0 - s0:c0)
-+
-+constrain file { write } ( t1 != exp_attr );
-+constrain file { read } ( t1 == kept_attr or t2 == empty_attr );
-+validatetrans file ( t3 == exp_attr );
-+
-+sid kernel gen_context(sys_user:sys_role:sys_isid, s0)
-diff --git a/libsepol/tests/test-constraint-names.c b/libsepol/tests/test-constraint-names.c
-new file mode 100644
-index 000000000000..4b0d554df6df
---- /dev/null
-+++ b/libsepol/tests/test-constraint-names.c
-@@ -0,0 +1,130 @@
-+#include "test-constraint-names.h"
-+
-+#include "helpers.h"
-+
-+#include <sepol/kernel_to_cil.h>
-+#include <sepol/kernel_to_conf.h>
-+#include <sepol/policydb/expand.h>
-+#include <sepol/policydb/link.h>
++#include <sepol/cil/cil.h>
++#include <sepol/errcodes.h>
++#include <sepol/policydb.h>
 +
 +#include <stdio.h>
 +#include <stdlib.h>
@@ -416,137 +332,277 @@ index 000000000000..4b0d554df6df
 +
 +extern int mls;
 +
-+static policydb_t basemod, expanded;
++/* guest_r is bounded by user_r and guest_u by user_u; both stay within. */
++static const char base_policy[] =
++	"(class file (read write))\n"
++	"(classorder (file))\n"
++	"(sid kernel)\n"
++	"(sidorder (kernel))\n"
++	"(sensitivity s0)\n"
++	"(sensitivityorder (s0))\n"
++	"(type user_t)\n"
++	"(type guest_t)\n"
++	"(type sysadm_t)\n"
++	"(allow sysadm_t self (file (read write)))\n"
++	"(role object_r)\n"
++	"(role user_r)\n"
++	"(role guest_r)\n"
++	"(role sysadm_r)\n"
++	"(roletype user_r user_t)\n"
++	"(roletype user_r guest_t)\n"
++	"(roletype guest_r guest_t)\n"
++	"(roletype sysadm_r sysadm_t)\n"
++	"(user user_u)\n"
++	"(user guest_u)\n"
++	"(user root)\n"
++	"(userrole user_u user_r)\n"
++	"(userrole user_u guest_r)\n"
++	"(userrole guest_u guest_r)\n"
++	"(userrole root sysadm_r)\n"
++	"(userlevel user_u (s0))\n"
++	"(userrange user_u ((s0) (s0)))\n"
++	"(userlevel guest_u (s0))\n"
++	"(userrange guest_u ((s0) (s0)))\n"
++	"(userlevel root (s0))\n"
++	"(userrange root ((s0) (s0)))\n"
++	"(sidcontext kernel (root sysadm_r sysadm_t ((s0) (s0))))\n"
++	"(rolebounds user_r guest_r)\n"
++	"(userbounds user_u guest_u)\n";
 +
-+int constraint_names_test_init(void)
++#define ROLE_VIOLATION "Role bounds violation, guest_r exceeds user_r\n"
++#define USER_VIOLATION "User bounds violation, guest_u exceeds user_u\n"
++
++static char errors[1024];
++
++static void log_handler(__attribute__((unused)) int lvl, const char *msg)
 +{
-+	if (test_load_policy(&basemod, POLICY_BASE, mls,
-+			     "test-constraint-names", "expandattr.conf"))
-+		return -1;
-+
-+	if (link_modules(NULL, &basemod, NULL, 0, 0)) {
-+		fprintf(stderr, "link modules failed\n");
-+		goto err_base;
-+	}
-+
-+	if (policydb_init(&expanded)) {
-+		fprintf(stderr, "out of memory!\n");
-+		goto err_base;
-+	}
-+
-+	if (expand_module(NULL, &basemod, &expanded, 0, 0)) {
-+		fprintf(stderr, "expand modules failed\n");
-+		policydb_destroy(&expanded);
-+		goto err_base;
-+	}
-+
-+	return 0;
-+
-+err_base:
-+	policydb_destroy(&basemod);
-+	return -1;
++	strncat(errors, msg, sizeof(errors) - strlen(errors) - 1);
 +}
 +
-+int constraint_names_test_cleanup(void)
++int cil_policy_bounds_test_init(void)
 +{
-+	policydb_destroy(&basemod);
-+	policydb_destroy(&expanded);
++	cil_set_log_handler(log_handler);
 +	return 0;
++}
++
++/* What the suites after this one get, as before this one */
++static void stderr_log_handler(__attribute__((unused)) int lvl, const char *msg)
++{
++	fprintf(stderr, "%s", msg);
++}
++
++int cil_policy_bounds_test_cleanup(void)
++{
++	cil_set_log_handler(stderr_log_handler);
++	return 0;
++}
++
++static cil_db_t *compile(const char *extra, int disable_neverallow)
++{
++	cil_db_t *db;
++
++	cil_db_init(&db);
++	cil_set_mls(db, mls);
++	cil_set_disable_neverallow(db, disable_neverallow);
++
++	CU_ASSERT_EQUAL_FATAL(cil_add_file(db, "base.cil", base_policy,
++					   strlen(base_policy)),
++			      SEPOL_OK);
++	CU_ASSERT_EQUAL_FATAL(
++		cil_add_file(db, "extra.cil", extra, strlen(extra)), SEPOL_OK);
++	CU_ASSERT_EQUAL_FATAL(cil_compile(db), SEPOL_OK);
++
++	return db;
 +}
 +
 +/*
-+ * An attribute marked "expandattribute ... true" has no types left in the
-+ * kernel policy, so a constraint naming it has to be written with the types
-+ * that are enforced. Writing the attribute would constrain an empty set once
-+ * the output is compiled again.
++ * policy.conf has no statement for the bounds of a role or of a user, so
++ * that the policy.conf of a policy that breaks them would be compiled
++ * without a message. It is written exactly when the binary policy can be
++ * built from the same CIL.
 + */
-+static void test_constraint_names_to_cil(void)
++static void check(const char *extra, int disable_neverallow, int expect_ok,
++		  const char *expect_error)
 +{
-+	char *buf = NULL;
++	cil_db_t *db;
++	sepol_policydb_t *pdb = NULL;
++	char *conf = NULL;
 +	size_t len = 0;
 +	FILE *out;
++	int rc;
 +
-+	out = open_memstream(&buf, &len);
++	db = compile(extra, disable_neverallow);
++	errors[0] = '\0';
++	rc = cil_build_policydb(db, &pdb);
++	CU_ASSERT_EQUAL(rc == SEPOL_OK, expect_ok);
++	sepol_policydb_free(pdb);
++	cil_db_destroy(&db);
++
++	db = compile(extra, disable_neverallow);
++	out = open_memstream(&conf, &len);
 +	CU_ASSERT_PTR_NOT_NULL_FATAL(out);
-+	CU_ASSERT(sepol_kernel_policydb_to_cil(out, &expanded) == 0);
-+	CU_ASSERT_FATAL(fclose(out) == 0);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(buf);
-+
-+	CU_ASSERT_PTR_NULL(strstr(buf, "(typeattributeset exp_attr "));
-+	CU_ASSERT_PTR_NULL(strstr(buf, "t1 exp_attr"));
-+	CU_ASSERT_PTR_NULL(strstr(buf, "t3 exp_attr"));
-+	CU_ASSERT_PTR_NOT_NULL(strstr(buf, "(neq t1 (exp_a exp_b))"));
-+	CU_ASSERT_PTR_NOT_NULL(strstr(buf, "(eq t3 (exp_a exp_b))"));
-+	if (mls) {
-+		CU_ASSERT_PTR_NOT_NULL(strstr(buf, "(neq t2 (exp_a exp_b))"));
-+		CU_ASSERT_PTR_NOT_NULL(strstr(buf, "(eq t1 (exp_a exp_b))"));
++	errors[0] = '\0';
++	cil_write_policy_conf(out, db);
++	CU_ASSERT_EQUAL_FATAL(fclose(out), 0);
++	if (expect_ok) {
++		CU_ASSERT_PTR_NOT_NULL(
++			strstr(conf, "role guest_r types { guest_t"));
++		CU_ASSERT_PTR_NOT_NULL(strstr(conf, "user guest_u roles"));
++	} else {
++		/* refused before anything was written */
++		CU_ASSERT_EQUAL(len, 0);
++		CU_ASSERT_PTR_NOT_NULL(strstr(errors, expect_error));
 +	}
-+
-+	/* attributes that still denote the enforced types keep their name */
-+	CU_ASSERT_PTR_NOT_NULL(strstr(buf, "(eq t1 kept_attr)"));
-+	CU_ASSERT_PTR_NOT_NULL(strstr(buf, "(eq t2 empty_attr)"));
-+
-+	free(buf);
++	free(conf);
++	cil_db_destroy(&db);
 +}
 +
-+static void test_constraint_names_to_conf(void)
++static void test_cil_policy_bounds_kept(void)
 +{
-+	char *buf = NULL;
-+	size_t len = 0;
-+	FILE *out;
-+
-+	out = open_memstream(&buf, &len);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(out);
-+	CU_ASSERT(sepol_kernel_policydb_to_conf(out, &expanded) == 0);
-+	CU_ASSERT_FATAL(fclose(out) == 0);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(buf);
-+
-+	CU_ASSERT_PTR_NULL(strstr(buf, "typeattribute exp_a "));
-+	CU_ASSERT_PTR_NULL(strstr(buf, "= exp_attr"));
-+	CU_ASSERT_PTR_NOT_NULL(strstr(buf, "t1 != { exp_a exp_b }"));
-+	CU_ASSERT_PTR_NOT_NULL(strstr(buf, "t3 == { exp_a exp_b }"));
-+	if (mls) {
-+		CU_ASSERT_PTR_NOT_NULL(strstr(buf, "t2 != { exp_a exp_b }"));
-+		CU_ASSERT_PTR_NOT_NULL(strstr(buf, "t1 == { exp_a exp_b }"));
-+	}
-+
-+	/* attributes that still denote the enforced types keep their name */
-+	CU_ASSERT_PTR_NOT_NULL(strstr(buf, "t1 == kept_attr"));
-+	CU_ASSERT_PTR_NOT_NULL(strstr(buf, "t2 == empty_attr"));
-+
-+	free(buf);
++	check("", 0, 1, NULL);
++	/* every user has object_r */
++	check("(userrole guest_u object_r)", 0, 1, NULL);
++	/* the parent has the type or the role as well */
++	check("(roletype user_r sysadm_t) (roletype guest_r sysadm_t)", 0, 1,
++	      NULL);
++	check("(userrole user_u sysadm_r) (userrole guest_u sysadm_r)", 0, 1,
++	      NULL);
 +}
 +
-+int constraint_names_add_tests(CU_pSuite suite)
++static void test_cil_policy_bounds_role(void)
 +{
-+	if (NULL == CU_add_test(suite, "constraint_names_to_cil",
-+				test_constraint_names_to_cil)) {
++	check("(roletype guest_r sysadm_t)", 0, 0, ROLE_VIOLATION);
++	check("(typeattribute a) (typeattributeset a (sysadm_t))"
++	      "(roletype guest_r a)",
++	      0, 0, ROLE_VIOLATION);
++	/* a parent without a type */
++	check("(role none_r) (role some_r) (roletype some_r guest_t)"
++	      "(rolebounds none_r some_r)",
++	      0, 0, "Role bounds violation, some_r exceeds none_r\n");
++}
++
++static void test_cil_policy_bounds_user(void)
++{
++	check("(userrole guest_u sysadm_r)", 0, 0, USER_VIOLATION);
++	check("(roleattribute a) (roleattributeset a (sysadm_r))"
++	      "(userrole guest_u a)",
++	      0, 0, USER_VIOLATION);
++}
++
++static void test_cil_policy_bounds_both(void)
++{
++	check("(roletype guest_r sysadm_t) (userrole guest_u sysadm_r)", 0, 0,
++	      ROLE_VIOLATION USER_VIOLATION);
++}
++
++/* As for a binary policy, the checks can be turned off. */
++static void test_cil_policy_bounds_not_checked(void)
++{
++	check("(roletype guest_r sysadm_t) (userrole guest_u sysadm_r)", 1, 1,
++	      NULL);
++}
++
++int cil_policy_bounds_add_tests(CU_pSuite suite)
++{
++	if (NULL == CU_add_test(suite, "cil_policy_bounds_kept",
++				test_cil_policy_bounds_kept)) {
 +		CU_cleanup_registry();
 +		return CU_get_error();
 +	}
-+	if (NULL == CU_add_test(suite, "constraint_names_to_conf",
-+				test_constraint_names_to_conf)) {
++	if (NULL == CU_add_test(suite, "cil_policy_bounds_role",
++				test_cil_policy_bounds_role)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	if (NULL == CU_add_test(suite, "cil_policy_bounds_user",
++				test_cil_policy_bounds_user)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	if (NULL == CU_add_test(suite, "cil_policy_bounds_both",
++				test_cil_policy_bounds_both)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	if (NULL == CU_add_test(suite, "cil_policy_bounds_not_checked",
++				test_cil_policy_bounds_not_checked)) {
 +		CU_cleanup_registry();
 +		return CU_get_error();
 +	}
 +	return 0;
 +}
-diff --git a/libsepol/tests/test-constraint-names.h b/libsepol/tests/test-constraint-names.h
+diff --git a/libsepol/tests/test-cil-policy-bounds.h b/libsepol/tests/test-cil-policy-bounds.h
 new file mode 100644
-index 000000000000..1e732ac1ff0b
+index 000000000000..8c38ba90c31e
 --- /dev/null
-+++ b/libsepol/tests/test-constraint-names.h
++++ b/libsepol/tests/test-cil-policy-bounds.h
 @@ -0,0 +1,10 @@
-+#ifndef TEST_CONSTRAINT_NAMES_H__
-+#define TEST_CONSTRAINT_NAMES_H__
++#ifndef TEST_CIL_POLICY_BOUNDS_H__
++#define TEST_CIL_POLICY_BOUNDS_H__
 +
 +#include <CUnit/Basic.h>
 +
-+int constraint_names_test_init(void);
-+int constraint_names_test_cleanup(void);
-+int constraint_names_add_tests(CU_pSuite suite);
++int cil_policy_bounds_test_init(void);
++int cil_policy_bounds_test_cleanup(void);
++int cil_policy_bounds_add_tests(CU_pSuite suite);
 +
 +#endif
+diff --git a/secilc/secil2conf.c b/secilc/secil2conf.c
+index 08e3e03e03e4..8155a4e50861 100644
+--- a/secilc/secil2conf.c
++++ b/secilc/secil2conf.c
+@@ -186,6 +186,28 @@ int main(int argc, char *argv[])
+ 		goto exit;
+ 	}
+ 
++	/*
++	 * cil_write_policy_conf() returns nothing: when it fails, it writes
++	 * nothing.  Have it write to memory, so that a failure is seen, and
++	 * seen before the output file is opened and emptied.
++	 */
++	file = open_memstream(&buffer, &file_size);
++	if (file == NULL) {
++		fprintf(stderr, "Failure allocating the policy.conf\n");
++		rc = SEPOL_ERR;
++		goto exit;
++	}
++
++	cil_write_policy_conf(file, db);
++
++	rc = fclose(file);
++	file = NULL;
++	if (rc != 0 || file_size == 0) {
++		fprintf(stderr, "Failed to write policy.conf\n");
++		rc = SEPOL_ERR;
++		goto exit;
++	}
++
+ 	if (output == NULL) {
+ 		file = fopen("policy.conf", "w");
+ 	} else {
+@@ -198,11 +220,19 @@ int main(int argc, char *argv[])
+ 		goto exit;
+ 	}
+ 
+-	cil_write_policy_conf(file, db);
++	if (fwrite(buffer, file_size, 1, file) != 1) {
++		fprintf(stderr, "Failure writing policy.conf file\n");
++		rc = SEPOL_ERR;
++		goto exit;
++	}
+ 
+-	fclose(file);
++	rc = fclose(file);
+ 	file = NULL;
+-	rc = SEPOL_OK;
++	if (rc != 0) {
++		fprintf(stderr, "Failure writing policy.conf file\n");
++		rc = SEPOL_ERR;
++		goto exit;
++	}
+ 
+ exit:
+ 	if (file != NULL) {
 -- 
 2.56.1
 
