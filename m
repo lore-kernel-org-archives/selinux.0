@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798492078;
-	b=PJVQTaQdzpJhP/TtmB/91c5TAWgtk1f0vAxk/qX6Z4a0FWhFxpfM/Mw1Gfe+MMHzMGyt
-	 BIxPEGUwgHllP+JQuNQ5laUC6kMw+XaEpY3/Q+2Q4ykPNM0AvrfghZYkROK7mCAcftJTd
-	 pcrKPCxsgh/ygbNNHrN8gnFXn7vP2NFmEIf1LkM9FQLF8itgjXJICcYZS7knPrfcd3Tl/
-	 t+4uHezl32u6HLjV/7MJUQDLV7Nf0FTSVM8I0hSDk7NBScoiBUPNIgR/JslUSzHW0yQ3A
-	 nAN0hOZcqwX2IEyTHVy8IHwPzp+bjfjC8C/bpgoFjhMnDLTrq0DKA0IEo50BPxMj9hA==
+	b=lccPm0zRJmnBSnPOuOvDni08kFoVYYK91dGWJhJ2U7bhbU83v20XOQH3NaqX/KyN3fuX
+	 bMwkotmXOdHCWBs898hZnnxAGyDc42aF4bFDI9pbcnJ1dz6e7kWQFSw/WprLX3WQ9zKTv
+	 obyYevZL+evl36qenxU8ejoRQYxEXf8fggmbR0p8KeA2tt7QZoJIG3PgOUXghM3GdRjb4
+	 Eil3WvZs5Ac/zRYgOCMA7/IjxSwPTOZofiFz8Qqds/qs7w/+DnANzaID77u1bueysU5f6
+	 g0fU2C9n/JY7kEYw+/LmEwCLfE9HMnIyD5v2kjmpRq+fjr5ZmpuWUSSt0x4rJDPLUnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798492078;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=jQpnhrgUSxDms8pnYYCCi3cnFyuV6NYHjW2bRH4lDO8=;
-	b=u9ZU+ybK+Rzvj9TThuetWq2SS5Up8UF3tClJbWLqsSxjq3LGS9nFstbDL8ec36/cikoX
-	 TcV8UOLB+tOqtv4+66E5QjpWa7fg6GNMChYQRygbfey69OMuBXy00iP4ZnVT0hVppiUUU
-	 oAOHhAa2QrjVQZxDq7XMoXQ4UvQBNnTBX1d+I3sseTdAdV+rxu8e5BlpSQ/cKh7qE9CgL
-	 +V8DxrCnJG2+Ng8kQmUJLmqxOwk3y4RAOxxHGztjKtZp1C0aELpciS90kCMc8st2b0PIb
-	 mIBOQJvjhYPFGqbqREqfU+JYYlAY1iVNovrkpzdbGG12ncBuKznz7+aZlIgH9y7MpLA==
+	bh=rc4fB3eNtra5PUtZyAWkL+8gvzfa5l2gaIfyClvpIoE=;
+	b=DiycoA6xE7czPZEH128ZNHasRY+bnGFh0wfZxmeRBa2RIlJraiOI7nuUDwhGqu7iwztp
+	 qBbkPuijEIzs05PJcvqL2xNzn26Sjwj4agsdz5ywf+X9nPjx94yFzQ3dtGKDgUai6bXvQ
+	 EipI95J/nrOhfiZi4Wuxq3yizTmvRnyKzBzDfF8SGknnzIYHIHvjWfj9yOtxzjV9A+PMs
+	 YYfpyY+IIoe3gytdQimOJ6XWV8OV+UvG6bG6k34YpuoNl1saNnO0jlShhPuuugMlxq6sh
+	 IQfl4o+fig2MgTyqHR2w/8UZvV2JBTtv60r1Hgg09FBF3dZkR4nWcwLx9t58/NYv3gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nz4PZh0H;
-	arc=none smtp.remote-ip=209.85.222.169
-Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sG8bK2kE;
+	arc=none smtp.remote-ip=209.85.222.179
+Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com [209.85.222.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A196C606A69B
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:07:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A196C606A69B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 545A3606A69E
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:07:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 545A3606A69E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nz4PZh0H
-Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-94caa6bc4d1so767059685a.1
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:07:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sG8bK2kE
+Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-94b0803169eso573608285a.3
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:07:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798492077; x=1799096877; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jQpnhrgUSxDms8pnYYCCi3cnFyuV6NYHjW2bRH4lDO8=;
-        b=nz4PZh0HitOVO/lOZEj23KhhRomJragVR5Bn+C595FYOTrwH9RjT1CefY+voWofyRE
-         mURpwEhV3/VJCw9qaaodwQuRPPffKeN1gR98fw6EXy+9EuDASAMefQb6LxXIpWLFIW7O
-         gRhPh/Z+oWO1SNHh6wC/iO8lhqWcil2HdNAe2q/vqBla2a5pYkXxl8RmU/Vof0IfD5IQ
-         XmMMFV48Zgifq+KkoDGZKj0dGjZt3FN2sdbcpisqFSa32BkjTKvWlTvPwF9aRz6RAPET
-         G2BpGrMZtB8tOFbm2iDICOlKJwwQM6zhde2kNcmNjXuqcqCvNqCXxvh04B9FdfcCQBsp
-         EsPg==
+        bh=rc4fB3eNtra5PUtZyAWkL+8gvzfa5l2gaIfyClvpIoE=;
+        b=sG8bK2kE88+VgQW6EywKBsuG+1UW9Hin+vT7cGIcq1eaR06qIAkOR3okeLDUkDB3jq
+         6nos116uXc5gPO4XzmBudyRWeGYKGc4t6q1mjR9pb7cGpbOOSx6AvDRKjm9MKYDpLe3W
+         nGsdZZvFFMOYm/JEOQMNNUpLGTt3J+2yvkuw91nayTo35ZvFeXglwp2q3No81AbirVzG
+         II/u7q+IUeZO6O8/SlmFanwQtllfnJzSoqluAZq8jErILHuW34n7aJl8aRSwE3aj8E2S
+         8dBEcjXtmCyPeCKyCPHtk6zhPDbMIERwsf+uYTzy9H0v9mEGbXDzrx/8HApSE6/C6dH6
+         ecnA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798492077; x=1799096877;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jQpnhrgUSxDms8pnYYCCi3cnFyuV6NYHjW2bRH4lDO8=;
-        b=AdkXIyHDBDYw1kFtjfd9rPtVsOkLLdIoZm0ucUVTP+eQX/voRtwIlb0uFzBgfmtJ3F
-         rrGtrDqgCqOSYrUUnxHl7bO+Y10ZbCfNMOBwNm3fjI7bvmbC/BbZx55xy/ZuUjlAe4JA
-         1cX0TlcMVIw/vYP3uTObf443ZiHfksEeU7NdPY77OnsO5iAbULua9CK6X587Dz/QlAN9
-         2BDgh6zxIDwtC4vLcMOLMMt9U+t7g2DLUIZRIBusdiEx6vv/CHZRhXrLaLebXt/Cs3on
-         C62F/BZsiJ+AsjLwumew8+O7GD0hzJdKZrMwcX/kxeFkT6RHxBQXAOkFACcI+1MNi4if
-         Pfyg==
-X-Gm-Message-State: AB4q+uFi0j3AQB+tg4SY9g3jNRBEFL940rQ7VmbOSi0bsrWPEli+ZIBU
-	dPnA3e2whbs2cWdiz7VOSDf+obLZyh2gAx8v63u9tcoF8pfiThmiQfARGV0hgk+P
-X-Gm-Gg: AZFdTZeyauvi2g+2gM+AuUE19UjEY9A7JdGuKdhWVtBuO74z8MB39e3H8dGg8x0hOyc
-	om+74WnNttHlDYrMg5i8yAO3051dKcY3/90I72nj6ellTRjs4FwKfkweaYL+n4iJx+QknXeKHj4
-	Xb5qbX/2NogNEoLZI0E7b73u0iY0Us5lggrekCGuj7lc/ASRfF/Nt78PDbArQrvkAiJXfTDHnG5
-	2OvoFRYZg1fMcwFeSZwx+yqO9gt70J+8RHjQ1zjGQdW1GcklCqux63cXHBTw/AB0TnRD62tSRn8
-	9aq20/jMDZvClMXWHOT1dFMiDOpfudygr1uEVfzzO45FY7PQ3SeZEf+R6R+UXeZVoQjRCl3bxcF
-	9UE1IbgLIKDTVu1F60bnh0pWX8/JU1XAWVEUrf/fU0gwEdWPFbQh+wzqZ+GfDiPmrX+Xj60TlRV
-	5dhFiU6SI7hs7Ek/ymJW2acwHIoMjmzux171GAScladUxk0oFJG4+NOXJhBeAgwPEt1lgLlF+9b
-	zw0Vf/r/znVXXyTtXNMvYCq5hsGwCUSwuP4yU/1p7YwVlv701pgZghRWezvRpjrHbI7r5A/y4Xf
-	VjNQBb726b1wZjiwENV3GnLIeoXRHz2uwrfV3wuJVlpkAaqULA/0cVAAfArvmpOeDHnFTUnyzQX
-	xTXmGrmm5cZF9buPFsEVH3NYxBkP9TMlv7GT+OiMUi5ZOK8OrUPkAWp/Zp5L978SkjmAYN9I5PD
-	Ugb1zqw76q1Lw7CyquK5VybZMzLVl5E7phMPTnGVroETMwVqYFHh2tUNmpJd+ifE3UErSZ
-X-Received: by 2002:a05:620a:5405:10b0:93f:5519:5e87 with SMTP id af79cd13be357-95629264339mr2735277585a.4.1798492076667;
-        Mon, 28 Dec 2026 13:07:56 -0800 (PST)
+        bh=rc4fB3eNtra5PUtZyAWkL+8gvzfa5l2gaIfyClvpIoE=;
+        b=bkzZzvOKyIpmD12bt5qJf3OapmJxUNOnBY1dFWDe6t9qTinwTCWrq1Oc0CvK/iY3dL
+         yJsfmDkmvhe0wkjj4Q6CH6wmBOpAkgvwAdNdZ6hr0W4rOviY3RbBCbiGMeoWSfZHGtxJ
+         6qI4lq44nYc1VEcONJjipOddhsc/TQyUNbBZYy1b6fNOnRUITC86pcOrVDfpnt5UDaRg
+         wOIFIvgm4QLhGvtgn2hAxOeJC57A+npAAIM/sYpGE1hg0olGKTqssEW3EVi2GZ0y4IfT
+         DlY53JWALPfmAiwwvO+dNzlAyq5tZQH4kdFFi9rVMgaOzapx9/Pmec9madCsLZhElhrx
+         tcyw==
+X-Gm-Message-State: AB4q+uEViV0772dI8+FxQhrTgPzPuLXrFEKzWOb3SgSeX6xEwbSST2B6
+	K2cxradKPtTP6pguzBtMi63fO2cdHrXc77mfwIt+EtBg86n3uzeGTaNydYyNZeUw
+X-Gm-Gg: AZFdTZd6K04/ljMkFRQxuYV2hi6aluX9X/yAUc5/jawaud1mRicjkcemEyBXl6vGAqa
+	jamJ0LleD1ahduPtRGTKLga4CQgSjWDXpvbnEz2tqY0/3CbLv0+Jb5+hsAU7Wj60kVtAcE1/3xo
+	eUs1vZWRhkOuxjJw+fyPqflnYB6AAfteA/GsxlqjkiUB1jx6UhmX81+Z8xsOO9j5MpMfw18NuOg
+	NtTOmhvh8R5bcMla6PRejhjFWJws1UTPhXrsTfPZeZ/Zx7PUHOQRfv+PtCvQhgYLrBndvyd3US7
+	C6UpaRxkacaw4ZxQuIDDZeALKmpEzzWpC8Je43pS8pgVvXprSwrKkuN3Zau4dZj9R4ipMH/2xWl
+	M8ehaY778S/ObeQjg/AQy1ExNP9UobWUyEt2/atbWPuyhWe2o360XIEcNKteZ9mM3rFxG5RP79r
+	vKsx4KkL8Da/7NPZ6K/gYVNXnkmLKt1/W3amefPpxoT7D4eB8Q0mdtlXGO5yzBI4ak1tNO8393U
+	iMYmp0Sk0wl5tNhY3WGvWX5yS3qK/NELusM1WsUmDiEnw54ErtQlJLWj6OKm9SIKP9tElwtEgLN
+	2taFg1XojrLGvRhoeIgs0v36rmyGN1bpZObbpMcNI2jln315n+cwWdXiqa8LJ5dC6n8ELdmOiS9
+	0OYzLBhkua6q5/0Qm9d5xAOZvKajGO3WgWDHgi0wi27oKRU+DHz82oC7LOkl/UWX5mQGa/VpAS0
+	g4R8SwIqzstx0rtCy8q6CEduvO/RLAlWmXDQofYHiy/hN/q+MYwLLRtZA/Hi9lfylbNEW3Bw==
+X-Received: by 2002:a05:620a:44c7:b0:945:f099:8776 with SMTP id af79cd13be357-9562774dfaemr3813546985a.4.1798492077280;
+        Mon, 28 Dec 2026 13:07:57 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:07:56 -0800 (PST)
+        Mon, 28 Dec 2026 13:07:57 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 080/423] libselinux: find duplicate literal entries that are not next to each other
-Date: Mon, 28 Dec 2026 16:00:31 -0500
-Message-ID: <20261228210648.3758819-80-stephen.smalley.work@gmail.com>
+Subject: [PATCH 081/423] libsepol: sepol_iface_modify(): keep the interface entries in their order
+Date: Mon, 28 Dec 2026 16:00:32 -0500
+Message-ID: <20261228210648.3758819-81-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,233 +104,347 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A file contexts file with two entries for one path and file type is
-refused when it is validated, as by setfiles and setfiles -c.  It is
-accepted when an entry for another file type of the same path stands
-between the two:
+With the netif_wildcard policy capability the first entry that matches
+the name of an interface gives its label.  After
 
-    /a  -d  system_u:object_r:first_t:s0
-    /a  -l  system_u:object_r:first_t:s0
-    /a  -d  system_u:object_r:second_t:s0
+    semanage interface -a -t wan_netif_t eth0
+    semanage interface -a -t lan_netif_t 'eth*'
 
-setfiles -c exits with status 0 and no message, and a lookup uses one
-of the two contexts for the directory.
+the policy has the entry for eth* before the one for eth0, and eth0
+is labeled lan_netif_t, while "semanage interface -l" shows it with
+wan_netif_t.  With the two commands in the other order, or with the
+two entries in a CIL module, eth0 is wan_netif_t.
 
-nodups_spec_node() compares each literal entry with the next one of
-the sorted array.  That found every pair while the entries of a path
-were sorted by file type.  Since commit 981101939158 ("libselinux:
-prioritize local literal fcontext definitions") they are sorted by
-input file and no longer by file type, so that two entries of one type
-can have others between them.
+sepol_iface_modify() puts a new entry at the head of the list, and the
+list is written as it is.  The compilers order the entries, names
+before patterns and a pattern before the patterns that cover it.
 
-Compare each entry with all the later entries for the same path.
+Insert a new entry at its place in that order, with the comparison
+that the sort of the entries uses.  An entry for a name that is there
+already is changed where it is, as before.  A local pattern therefore
+no longer comes before an entry of the policy for a name that it
+matches.
 
-Reference: ANT-2026-1HINZ0YM
-Fixes: 981101939158 ("libselinux: prioritize local literal fcontext definitions")
+Not changed: checkpolicy puts the netifcon statements of a policy.conf
+into the policy in reverse order unless it is run with -S.
+
+Reference: ANT-2026-9G723WUD
+Fixes: f61c3d4285c9 ("libsepol: add netif_wildcard polcap")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libselinux/src/label_file.c                |   9 +-
- libselinux/tests/.gitignore                |   1 +
- libselinux/tests/Makefile                  |   7 +-
- libselinux/tests/test_literal_duplicates.c | 113 +++++++++++++++++++++
- 4 files changed, 125 insertions(+), 5 deletions(-)
- create mode 100644 libselinux/tests/test_literal_duplicates.c
+ libsepol/src/interfaces.c                     |  21 ++-
+ libsepol/src/kernel_to_common.c               |   2 +-
+ libsepol/src/kernel_to_common.h               |   1 +
+ libsepol/tests/libsepol-tests.c               |   2 +
+ .../policies/test-iface/netifcon-order.conf   |  31 ++++
+ libsepol/tests/test-iface.c                   | 159 ++++++++++++++++++
+ libsepol/tests/test-iface.h                   |  10 ++
+ 7 files changed, 222 insertions(+), 4 deletions(-)
+ create mode 100644 libsepol/tests/policies/test-iface/netifcon-order.conf
+ create mode 100644 libsepol/tests/test-iface.c
+ create mode 100644 libsepol/tests/test-iface.h
 
-diff --git a/libselinux/src/label_file.c b/libselinux/src/label_file.c
-index 2b0fe4b41bf9..3021057e8e08 100644
---- a/libselinux/src/label_file.c
-+++ b/libselinux/src/label_file.c
-@@ -111,16 +111,17 @@ static int nodups_spec_node(const struct selabel_handle *rec,
- {
- 	int rc = 0;
+diff --git a/libsepol/src/interfaces.c b/libsepol/src/interfaces.c
+index 074281864d86..5130d28c422b 100644
+--- a/libsepol/src/interfaces.c
++++ b/libsepol/src/interfaces.c
+@@ -7,6 +7,7 @@
+ #include <sepol/policydb/policydb.h>
+ #include <sepol/interfaces.h>
+ #include "iface_internal.h"
++#include "kernel_to_common.h"
  
--	if (node->literal_specs_num > 1) {
--		for (uint32_t i = 0; i < node->literal_specs_num - 1; i++) {
-+	for (uint32_t i = 0; i < node->literal_specs_num; i++) {
-+		for (uint32_t j = i + 1; j < node->literal_specs_num; j++) {
- 			const struct literal_spec *node1 =
- 				&node->literal_specs[i];
- 			const struct literal_spec *node2 =
--				&node->literal_specs[i + 1];
-+				&node->literal_specs[j];
+ /* Create a low level structure from record */
+ static int iface_from_record(sepol_handle_t *handle, const policydb_t *policydb,
+@@ -185,9 +186,23 @@ int sepol_iface_modify(sepol_handle_t *handle, sepol_policydb_t *p,
+ 		prev = c;
+ 	}
  
-+			/* Equal paths are contiguous, equal kinds are not */
- 			if (strcmp(node1->literal_match,
- 				   node2->literal_match) != 0)
--				continue;
-+				break;
- 
- 			if (node1->file_kind != LABEL_FILE_KIND_ALL &&
- 			    node2->file_kind != LABEL_FILE_KIND_ALL &&
-diff --git a/libselinux/tests/.gitignore b/libselinux/tests/.gitignore
-index 9775cb81d5b7..bae0240cb7b4 100644
---- a/libselinux/tests/.gitignore
-+++ b/libselinux/tests/.gitignore
-@@ -39,5 +39,6 @@ test-restorecon-digest
- /test-restorecon-openat2
- /test-mutex-init-missing
- /test-restorecon-relabeled
-+/test-literal-duplicates
- /test-digest-none
- /test-restorecon-foreign-proc
-diff --git a/libselinux/tests/Makefile b/libselinux/tests/Makefile
-index 72d1024f55fd..c887b1641c85 100644
---- a/libselinux/tests/Makefile
-+++ b/libselinux/tests/Makefile
-@@ -26,7 +26,7 @@ test: test-context-level
- test-context-level: test_context_level.c ../src/libselinux.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=getcon,--wrap=security_check_context,--wrap=context_new,--wrap=context_range_set,--wrap=context_to_str $(PCRE_LDLIBS) -ldl -pthread
- 
--test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-restorecon-exclude test-restorecon-xdev test-label-init-oom test-label-merge test-substitution-hash test-substitution-restorecon test-readable-fallback test-digest-inputs test-load-policy-version test-auxiliary-duplicates test-android-specfiles test-regex-tls test-policy-root-boundary test-match-limit test-avc-lock-failure test-descendant-oom test-regex-context-lifetime test-avc-stale-locks test-check-access-unknown test-regex-context-exit test-precompiled-regex-anchoring test-class-lookup-failure test-restorecon-customizable test-seuser-group-lookup test-none-precedence test-regex-stems test-label-read-error test-literal-order test-restorecon-openat2 test-mutex-init-missing test-restorecon-relabeled
-+test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-restorecon-exclude test-restorecon-xdev test-label-init-oom test-label-merge test-substitution-hash test-substitution-restorecon test-readable-fallback test-digest-inputs test-load-policy-version test-auxiliary-duplicates test-android-specfiles test-regex-tls test-policy-root-boundary test-match-limit test-avc-lock-failure test-descendant-oom test-regex-context-lifetime test-avc-stale-locks test-check-access-unknown test-regex-context-exit test-precompiled-regex-anchoring test-class-lookup-failure test-restorecon-customizable test-seuser-group-lookup test-none-precedence test-regex-stems test-label-read-error test-literal-order test-restorecon-openat2 test-mutex-init-missing test-restorecon-relabeled test-literal-duplicates
- 	./test-restorecon-digest
- 	./test-restorecon-stale-digest
- 	./test-restorecon-errors
-@@ -69,6 +69,7 @@ test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-r
- 	./test-restorecon-openat2
- 	./test-mutex-init-missing
- 	./test-restorecon-relabeled
-+	./test-literal-duplicates ../utils/sefcontext_compile
- 	./test-digest-none
- 	./test-restorecon-foreign-proc
- 
-@@ -103,6 +104,7 @@ clean:
- 	rm -f test-restorecon-openat2
- 	rm -f test-mutex-init-missing
- 	rm -f test-restorecon-relabeled
-+	rm -f test-literal-duplicates
- 	rm -f test-digest-none
- 	rm -f test-restorecon-foreign-proc
- 
-@@ -223,6 +225,9 @@ test-mutex-init-missing: test_mutex_init_missing.c ../src/libselinux.a
- test-restorecon-relabeled: test_restorecon_relabeled.c ../src/libselinux.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(ERROR_WRAPS)) $(PCRE_LDLIBS) -ldl -pthread
- 
-+test-literal-duplicates: test_literal_duplicates.c ../src/libselinux.a
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(PCRE_LDLIBS) -ldl -pthread
-+
- test: test-digest-none
- test-digest-none: test_digest_none.c ../src/libselinux.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=getfilecon_raw,--wrap=setfilecon_raw,--wrap=getxattr,--wrap=fsetxattr,--wrap=fremovexattr,--wrap=fstatfs,--wrap=fstatfs64 $(PCRE_LDLIBS) -ldl -pthread
-diff --git a/libselinux/tests/test_literal_duplicates.c b/libselinux/tests/test_literal_duplicates.c
-new file mode 100644
-index 000000000000..632edbeabbd4
---- /dev/null
-+++ b/libselinux/tests/test_literal_duplicates.c
-@@ -0,0 +1,113 @@
-+#define _GNU_SOURCE
-+#include <assert.h>
-+#include <errno.h>
-+#include <selinux/label.h>
-+#include <selinux/selinux.h>
-+#include <stdbool.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <sys/wait.h>
-+#include <unistd.h>
-+
-+#define FIRST " system_u:object_r:first_t:s0\n"
-+#define SECOND " system_u:object_r:second_t:s0\n"
-+
-+static const struct {
-+	const char *input[2];
-+	bool reject;
-+} cases[] = {
-+	/* One path and kind twice, next to each other or with others between */
-+	{ { "/a -d" FIRST "/a -d" SECOND "/a -l" FIRST }, true },
-+	{ { "/a -d" FIRST "/a -l" FIRST "/a -d" SECOND }, true },
-+	{ { "/a -d" FIRST "/a -l" FIRST "/a -d" FIRST }, true },
-+	{ { "/a -d" FIRST "/a -l" FIRST "/a --" FIRST "/a -d" SECOND }, true },
-+	{ { "/a --" FIRST "/a -d" FIRST "/a -l" FIRST "/a -d" SECOND }, true },
-+	{ { "/a -d" FIRST "/b -d" FIRST "/a -l" FIRST "/a -d" SECOND }, true },
-+	{ { "/x/a -d" FIRST "/x/a -l" FIRST "/x/a -d" SECOND }, true },
-+	{ { "/a-b -d" FIRST "/a-b -l" FIRST "/a\\-b -d" SECOND }, true },
-+	/* Two inputs, one of which conflicts with itself */
-+	{ { "/a -d" FIRST "/a -l" FIRST "/a -d" SECOND, "/a -d" FIRST }, true },
-+	{ { "/a -d" FIRST, "/a -d" FIRST "/a -l" FIRST "/a -d" SECOND }, true },
-+	/* Different kinds, different paths, and a later input overriding */
-+	{ { "/a -d" FIRST "/a -l" SECOND "/a --" FIRST }, false },
-+	{ { "/a -d" FIRST "/a -l" FIRST "/b -d" SECOND }, false },
-+	{ { "/a -d" FIRST "/a -l" FIRST, "/a -d" SECOND "/a -l" SECOND },
-+	  false },
-+};
-+
-+static const char *compiler;
-+static char paths[2][256], bins[2][256];
-+
-+static int validate(char **ctx)
-+{
-+	assert(ctx && *ctx);
-+	return 0;
-+}
-+
-+static void put(const char *path, const char *text, bool binary)
-+{
-+	FILE *fp = fopen(path, "we");
-+	assert(fp && fputs(text, fp) >= 0 && fclose(fp) == 0);
-+	if (binary) {
-+		pid_t pid = fork();
-+		assert(pid >= 0);
-+		if (!pid) {
-+			execl(compiler, compiler, path, NULL);
-+			_exit(127);
-+		}
-+		int status;
-+		assert(waitpid(pid, &status, 0) == pid);
-+		assert(WIFEXITED(status) && WEXITSTATUS(status) == 0);
-+		/* Leave only the compiled file to be loaded */
-+		assert(unlink(path) == 0);
+-	/* Attach to context list */
+-	iface->next = policydb->ocontexts[OCON_NETIF];
+-	policydb->ocontexts[OCON_NETIF] = iface;
++	/*
++	 * Attach to context list. With the netif_wildcard policy capability
++	 * the first matching entry applies, so keep the order of the policy
++	 * compilers (literal names first, then from the most to the least
++	 * specific pattern) whatever the order in which records are loaded.
++	 */
++	prev = NULL;
++	for (c = head; c; c = c->next) {
++		if (netif_data_cmp(&iface, &c) < 0)
++			break;
++		prev = c;
 +	}
-+}
-+
-+static void check(unsigned n, bool binary)
-+{
-+	const char *const *input = cases[n].input;
-+	struct selinux_opt opts[] = {
-+		{ SELABEL_OPT_PATH, paths[0] },
-+		{ SELABEL_OPT_PATH, input[1] ? paths[1] : NULL },
-+		{ SELABEL_OPT_VALIDATE, "1" },
-+	};
-+
-+	for (unsigned i = 0; i < 2 && input[i]; i++)
-+		put(paths[i], input[i], binary);
-+
-+	errno = 0;
-+	struct selabel_handle *h = selabel_open(SELABEL_CTX_FILE, opts, 3);
-+	assert(!h == cases[n].reject);
-+	if (h)
-+		selabel_close(h);
++	iface->next = c;
++	if (prev == NULL)
++		policydb->ocontexts[OCON_NETIF] = iface;
 +	else
-+		assert(errno == EINVAL);
++		prev->next = iface;
+ 	return STATUS_SUCCESS;
+ 
+ err:
+diff --git a/libsepol/src/kernel_to_common.c b/libsepol/src/kernel_to_common.c
+index ac4f04faeb1c..0121dd17b446 100644
+--- a/libsepol/src/kernel_to_common.c
++++ b/libsepol/src/kernel_to_common.c
+@@ -499,7 +499,7 @@ static int portcon_data_cmp(const void *a, const void *b)
+ 	return rc;
+ }
+ 
+-static int netif_data_cmp(const void *a, const void *b)
++int netif_data_cmp(const void *a, const void *b)
+ {
+ 	/* keep in sync with cil_post.c:cil_post_netifcon_compare() */
+ 	const struct ocontext *const *aa = a;
+diff --git a/libsepol/src/kernel_to_common.h b/libsepol/src/kernel_to_common.h
+index 6c17ca234225..30c13eff0bb8 100644
+--- a/libsepol/src/kernel_to_common.h
++++ b/libsepol/src/kernel_to_common.h
+@@ -91,5 +91,6 @@ int strs_stack_empty(const struct strs *stack);
+ struct strs *isids_to_strs(const char *const *sid_to_str, unsigned num_sids,
+ 			   struct ocontext *isids);
+ int sort_ocontexts(struct policydb *pdb, int keep_range_order);
++int netif_data_cmp(const void *a, const void *b);
+ 
+ int check_for_supported_policy(struct policydb *pdb);
+diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
+index b69b53db9848..c7be6383c8c0 100644
+--- a/libsepol/tests/libsepol-tests.c
++++ b/libsepol/tests/libsepol-tests.c
+@@ -31,6 +31,7 @@
+ #include "test-module-to-cil.h"
+ #include "test-kernel-to-conf.h"
+ #include "test-ocontext.h"
++#include "test-iface.h"
+ #include "test-cil-blockabstract.h"
+ #include "test-cil.h"
+ #include "test-cil-ast-size.h"
+@@ -93,6 +94,7 @@ static bool do_tests(int interactive, int verbose)
+ 	DECLARE_SUITE(module_to_cil);
+ 	DECLARE_SUITE(kernel_to_conf);
+ 	DECLARE_SUITE(ocontext);
++	DECLARE_SUITE(iface);
+ 	DECLARE_SUITE(cil_blockabstract);
+ 	DECLARE_SUITE(cil);
+ 	DECLARE_SUITE(cil_ast_size);
+diff --git a/libsepol/tests/policies/test-iface/netifcon-order.conf b/libsepol/tests/policies/test-iface/netifcon-order.conf
+new file mode 100644
+index 000000000000..107cc7d449a8
+--- /dev/null
++++ b/libsepol/tests/policies/test-iface/netifcon-order.conf
+@@ -0,0 +1,31 @@
++class process
 +
-+	for (unsigned i = 0; i < 2 && input[i]; i++)
-+		assert(unlink(binary ? bins[i] : paths[i]) == 0);
-+}
++sid kernel
 +
-+int main(int argc, char **argv)
++class process { transition }
++
++ifdef(`enable_mls',`
++sensitivity s0;
++dominance { s0 }
++category c0;
++level s0:c0;
++
++mlsconstrain process { transition } ( h1 dom h2 );
++')
++
++# With this capability the kernel labels an interface with the first netifcon
++# entry whose name, possibly a pattern, matches it.
++policycap netif_wildcard;
++
++type sys_isid;
++type netif_policy_t;
++type netif_local_t;
++allow sys_isid self : process transition;
++role sys_role;
++role sys_role types { sys_isid netif_policy_t netif_local_t };
++gen_user(sys_user,, sys_role, s0, s0 - s0:c0)
++sid kernel gen_context(sys_user:sys_role:sys_isid, s0)
++
++# The local interface records of the test are added around this entry.
++netifcon eth9 gen_context(sys_user:sys_role:netif_policy_t, s0)
++	gen_context(sys_user:sys_role:netif_policy_t, s0)
+diff --git a/libsepol/tests/test-iface.c b/libsepol/tests/test-iface.c
+new file mode 100644
+index 000000000000..0fcaa8d9aabb
+--- /dev/null
++++ b/libsepol/tests/test-iface.c
+@@ -0,0 +1,159 @@
++#include "test-iface.h"
++
++#include "helpers.h"
++
++#include <sepol/context.h>
++#include <sepol/interfaces.h>
++#include <sepol/policydb/expand.h>
++#include <sepol/policydb/link.h>
++
++#include <fnmatch.h>
++#include <stdio.h>
++
++extern int mls;
++
++#define ARRAY_SIZE(a) (sizeof(a) / sizeof((a)[0]))
++
++int iface_test_init(void)
 +{
-+	const unsigned count = sizeof(cases) / sizeof(cases[0]);
-+	char dir[] = "/tmp/selinux-literal-dups-XXXXXX";
-+	union selinux_callback cb = { .func_validate = validate };
-+
-+	assert(argc == 2);
-+	compiler = argv[1];
-+	assert(mkdtemp(dir));
-+	for (unsigned i = 0; i < 2; i++) {
-+		snprintf(paths[i], sizeof(paths[i]), "%s/fc%u", dir, i);
-+		snprintf(bins[i], sizeof(bins[i]), "%s/fc%u.bin", dir, i);
-+	}
-+	selinux_set_callback(SELINUX_CB_VALIDATE, cb);
-+
-+	for (unsigned n = 0; n < count; n++) {
-+		check(n, false);
-+		check(n, true);
-+	}
-+
-+	assert(rmdir(dir) == 0);
-+	printf("literal-duplicates: %u cases passed\n", 2 * count);
 +	return 0;
 +}
++
++int iface_test_cleanup(void)
++{
++	return 0;
++}
++
++static void load_policy(sepol_policydb_t *policy)
++{
++	policydb_t basemod;
++
++	if (test_load_policy(&basemod, POLICY_BASE, mls, "test-iface",
++			     "netifcon-order.conf"))
++		CU_FAIL_FATAL("Failed to load policy");
++
++	if (link_modules(NULL, &basemod, NULL, 0, 0))
++		CU_FAIL_FATAL("Failed to link base module");
++
++	if (policydb_init(&policy->p))
++		CU_FAIL_FATAL("Failed to initialize policy");
++
++	if (expand_module(NULL, &basemod, &policy->p, 0, 0))
++		CU_FAIL_FATAL("Failed to expand policy");
++
++	policydb_destroy(&basemod);
++}
++
++static void modify_iface(sepol_policydb_t *policy, const char *name,
++			 const char *type)
++{
++	char context[64];
++	sepol_context_t *con = NULL;
++	sepol_iface_t *iface = NULL;
++	sepol_iface_key_t *key = NULL;
++
++	snprintf(context, sizeof(context), "sys_user:sys_role:%s%s", type,
++		 mls ? ":s0" : "");
++	CU_ASSERT_FATAL(sepol_context_from_string(NULL, context, &con) == 0);
++	CU_ASSERT_FATAL(sepol_iface_create(NULL, &iface) == 0);
++	CU_ASSERT_FATAL(sepol_iface_set_name(NULL, iface, name) == 0);
++	CU_ASSERT_FATAL(sepol_iface_set_ifcon(NULL, iface, con) == 0);
++	CU_ASSERT_FATAL(sepol_iface_set_msgcon(NULL, iface, con) == 0);
++	CU_ASSERT_FATAL(sepol_iface_key_extract(NULL, iface, &key) == 0);
++	CU_ASSERT(sepol_iface_modify(NULL, policy, key, iface) == 0);
++
++	sepol_iface_key_free(key);
++	sepol_iface_free(iface);
++	sepol_context_free(con);
++}
++
++/* The netifcon entry the kernel uses for an interface: the first match. */
++static const ocontext_t *first_match(const sepol_policydb_t *policy,
++				     const char *ifname)
++{
++	const ocontext_t *c;
++
++	for (c = policy->p.ocontexts[OCON_NETIF]; c; c = c->next) {
++		if (fnmatch(c->u.name, ifname, 0) == 0)
++			break;
++	}
++	return c;
++}
++
++static void check_order(const sepol_policydb_t *policy)
++{
++	/*
++	 * The expected entries, literal names first and then from the most
++	 * to the least specific pattern, each with an interface it labels.
++	 */
++	static const struct {
++		const char *name;
++		const char *ifname;
++	} order[] = {
++		{ "eth0", "eth0" },   { "eth9", "eth9" }, { "wlan0", "wlan0" },
++		{ "eth1*", "eth12" }, { "eth?", "eth5" }, { "eth*", "eth55" },
++		{ "e*", "eno1" },
++	};
++	const ocontext_t *c = policy->p.ocontexts[OCON_NETIF];
++	unsigned int i;
++
++	for (i = 0; i < ARRAY_SIZE(order); i++) {
++		CU_ASSERT_PTR_NOT_NULL_FATAL(c);
++		CU_ASSERT_STRING_EQUAL(c->u.name, order[i].name);
++		CU_ASSERT_PTR_EQUAL(first_match(policy, order[i].ifname), c);
++		c = c->next;
++	}
++	CU_ASSERT_PTR_NULL(c);
++}
++
++/*
++ * With the netif_wildcard policy capability the first matching netifcon entry
++ * labels an interface. sepol_iface_modify() must therefore keep a more
++ * specific name ahead of a less specific one, as the policy compilers do, in
++ * whatever order the records are added. The entry for eth9 is in the policy.
++ */
++static void test_iface_modify_order(void)
++{
++	static const char *const names[][6] = {
++		{ "eth0", "wlan0", "eth1*", "eth?", "eth*", "e*" },
++		{ "e*", "eth*", "eth?", "eth1*", "wlan0", "eth0" },
++		{ "eth*", "eth0", "e*", "eth1*", "wlan0", "eth?" },
++	};
++	sepol_policydb_t policy;
++	const ocontext_t *c;
++	uint32_t local_type;
++	unsigned int i, j;
++
++	for (i = 0; i < ARRAY_SIZE(names); i++) {
++		load_policy(&policy);
++
++		for (j = 0; j < ARRAY_SIZE(names[i]); j++)
++			modify_iface(&policy, names[i][j], "netif_local_t");
++		check_order(&policy);
++
++		/* an existing name is replaced where it is */
++		c = first_match(&policy, "eth0");
++		CU_ASSERT_PTR_NOT_NULL_FATAL(c);
++		local_type = c->context[0].type;
++		c = first_match(&policy, "eth9");
++		CU_ASSERT_PTR_NOT_NULL_FATAL(c);
++		CU_ASSERT_NOT_EQUAL(c->context[0].type, local_type);
++		modify_iface(&policy, "eth9", "netif_local_t");
++		check_order(&policy);
++		c = first_match(&policy, "eth9");
++		CU_ASSERT_PTR_NOT_NULL_FATAL(c);
++		CU_ASSERT_EQUAL(c->context[0].type, local_type);
++
++		policydb_destroy(&policy.p);
++	}
++}
++
++int iface_add_tests(CU_pSuite suite)
++{
++	if (NULL ==
++	    CU_add_test(suite, "iface_modify_order", test_iface_modify_order)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	return 0;
++}
+diff --git a/libsepol/tests/test-iface.h b/libsepol/tests/test-iface.h
+new file mode 100644
+index 000000000000..28e39c6a3ec7
+--- /dev/null
++++ b/libsepol/tests/test-iface.h
+@@ -0,0 +1,10 @@
++#ifndef TEST_IFACE_H__
++#define TEST_IFACE_H__
++
++#include <CUnit/Basic.h>
++
++int iface_test_init(void);
++int iface_test_cleanup(void);
++int iface_add_tests(CU_pSuite suite);
++
++#endif
 -- 
 2.56.1
 
