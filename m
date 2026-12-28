@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492100;
-	b=oH+tetFx3C6boJOYGsHOAvKg/6oz+4rNDIczd2j+mQ+mW5zz1N8gSzi88xLf6Kq5q3Xv
-	 FuDqe1GI50FJsRvGUzXjIQSKivev9N/V0OUhA5Yu4aEC3Vc3DfJO2jR/y4X/LGLZKrtb6
-	 HP5zFZy0rDXfKhNHQS5695U3Ok1JPZPVyvbNEA7nj44M2y0ICpc+qpQck0sGZMmzlAkHM
-	 5nURQ/rKZ8Hmz7NAfYOEwnGo/cXff1KCxNqtakg5VgHK8oC3ZdO9Rm5bM3YFFm9ehRwIC
-	 r8yuxSVrqXMQAETjuCEXzsD7gIYRu7QMd73z/q5zHViXiPNRbsrd9Q4tXfzNcDcaPJA==
+	t=1798492101;
+	b=AKdFGxGkeV4OWrdLoeOahDlz7bXzHCrV6yYtbY+PE1qAgdpN/XhtOe/4JGb3wIdNkPWE
+	 yPQLogNRjXdesgYDAO/mHZvC60NV0j6OLfAyOzosb28CagJooCFVkGz1OVgf0/+IyVksw
+	 auM9LsuUxumxljXceXDT4sYa+mHFmQ/x0ZFc6JFXDrYc/7Gukg8OYBeN7j6mXtnko8KiM
+	 eSXEC6f4n3OwydecEZugv5B7zdaV/fiJv9JPevHLrwzf65bkCiVXf8EmORCfKFzIZYpXf
+	 MVHKfkvrjpEelfLmVZuqm4kyc1vN5qpX3PuZn99jvzO3V8B3XDO1T+z04o5ssXEeiEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492100;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492101;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=HHayIITmUvRBXc09Suh5677DvFs6MuhhYsbr4baF0pE=;
-	b=PlIsJnp9NX39bWBZ3FOa28qJA8JhCsx7xN6MlzYAmbjRnrAzZUe7WjAibTPqRqqFAF3s
-	 XknnGjXXynksXcdR4gDL4Gx9337h/QFwc+7LI4jTbhL0kw9XLdhWqU23N3dpVIbktB7qs
-	 9MTpV+/soJBczuaInSzQsssV+zO/IUzFoocvZBVVqjjXMHJtGcdQw/wXUbJrpOrOm+x9t
-	 hCb7Ra+yoyDvIvxrXo8rgPsxK76TS7r0Tkk/d6wIy2g4C93KFyCzNEbdQvzeXewafuAS+
-	 rG5moJnZHBhGuMgGqksQiLYyDW5D3CVi6wvrFgWaYfJyJXsU3Z87wy7MSS7ZBz+SDeQ==
+	bh=+KNqszuzboyUTbeddM1UOiQ+gPdJSJCjD/4lkW9PCBw=;
+	b=YbKOSoqGRgkz/JmbeQZurtFzqESeN3Civtkc5sK/cnq/F4v62B0mbVjaTSeK21zmazl2
+	 tBiiLlRzeSMotkKa1VVlrTBnisoZl7xfNKnoIVUPxkaaAYeRBOZrktkE/kOEN57VA750g
+	 HHyVXVyAc2hwKmeziKWRVmH6Ig1QOPogMRxcGA8UixG9phmimXi+AYdwtlOHwA7Sn8e9F
+	 6FKUGlZPOQ3L64ez2TUpCPEt3V0XADVYCpBz/6uf1OORIqHZcgXlLG/nbg5a2tSUFriji
+	 gccVJ05mE5BFAdGdsHbMm0SZvhhZY1wjFWiQ7oD0zSrE+E1Exkrjhwtbv4iJyvAjoIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A1LC52fW;
-	arc=none smtp.remote-ip=209.85.222.182
-Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IDBLStP4;
+	arc=none smtp.remote-ip=209.85.222.173
+Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 625E7606A69E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03634606A686
 	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 625E7606A69E
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03634606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A1LC52fW
-Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-96409406075so169538985a.3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IDBLStP4
+Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-94caa6bc4d1so767084885a.1
         for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492099; x=1799096899; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492100; x=1799096900; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HHayIITmUvRBXc09Suh5677DvFs6MuhhYsbr4baF0pE=;
-        b=A1LC52fWj8pOidR821Ai6k4vYhxKvvi3b0InHfxetpV/RadvlJRWtgblQHoS3PUhL1
-         BCwIrbjp6OHpOiXsPdkT41cyXHnW1sEovvqzDuNcRJkJMN0WdulyN1Xdtg/fH7s0oGK/
-         d2jtYQa0oz27+P7YZqT8KYhluHKvzee+hTdKzV+EvauG7zqRF0MlTQDzJ9cxxAgcMeEj
-         obmutRBCiXJKNLtagXbttZAsUVvJMIOMJpNXDTTS/B3yXONFxVpGaR7WStVU5A8SY3To
-         aWPDgq1/jSEfDJT7dckgUKKHTv2zk6R48/iQGjM2xwJJE59WHGo3kzERk5XKJkaYphGb
-         uYrA==
+        bh=+KNqszuzboyUTbeddM1UOiQ+gPdJSJCjD/4lkW9PCBw=;
+        b=IDBLStP43/LsDJqep0ys1FWQgo+2ZLJT0H71FqKgJA4XyEqtDcU552HUui4F0WbC/3
+         Ze+crn3Kqh6vmFImlqzH9k5szWON2rSXmxba56UGLJDlBwdEv8gMzlH4UXS4nKBuCA/S
+         Ok9E9GwSSeKzbeUhhvd/5/JoX1ZNTaNuEIfK4tquzAzMn5B6v72Px6zsCGcnNWlf/TFf
+         QF6E5793mueq2ze6ruZLZdR4a3qWt5SA+rcGf37hrBYjoRh0bp5HQo4G0d0S4LzHmCyH
+         DqC7OaK2VCUejeIub504CSkU0WNPFdwQJqpAo5ma7NmbxJpr1skURmeo2UEYpV2LlKQK
+         TI5g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492099; x=1799096899;
+        d=1e100.net; s=20260707; t=1798492100; x=1799096900;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HHayIITmUvRBXc09Suh5677DvFs6MuhhYsbr4baF0pE=;
-        b=fOtZBAMz7sYzR2iGLQ/ye7YapFzZIOv4kXemOdvu8e2F3m87IO8UH7C51A7o+xRcsA
-         pGZPtSK4SXMBIpBS/5dsT2IsSQveonNl9KF6yYTxc7MN3GfMwRPztuTJsZSrFJz0sz6n
-         lA1WgsntNuH8x0uE8mqBKWWDT4BgZ8FjYVQ2/ASH1Pxx/n8OhCfmfihTgvjGUnbV4AQ7
-         RCUwcpW8vKaY2jXoFm3R+J1xWMYbsn0K9U70m/BlV5MSK2wPCVIrDqCargnCLOl8MsQh
-         0vG47da7aGlbl2gXoafPHAa1HlgDH1Sxr2vqqsO+xXkrD7dx7ye2hUiO4H+lja1E1HYv
-         fwmQ==
-X-Gm-Message-State: AB4q+uHwmKUNAp75kZjzlcyvR6S0kNRQ0CTL7h3/tkEh7vuwu8RPO5oo
-	qJOAf+fNMZXN7Z2gZWnSQWMkI33XA3GUlpHNmQB1ytwsND60KN13qaQYLKePpNft
-X-Gm-Gg: AZFdTZdwa8VBLNpjuHRBEBPHZsYzR5Hc8+nVRSd6NKABQ+PPiWb02tHx+i7PRQy39WZ
-	HwNLYUbxHNLuhg9XiIUNayZXjS4gdn5BQ6kgrpX63EMfrDfri8pvanP0R+4QLME5qa3WUx6wb8S
-	MjblsC9TDFBVK4bHUk6pMnD6GsJgSmD29gQd0r41hGqladVyGRoZ1Byg/FX2I3DzzMQTPsqULyR
-	UZhJW/dr3tebcte82JAFxm+9gHNRjLsDRkomR4UYxmP7aTn6uAe3HgbnaAS9xuAhhW/VFnJ/m3I
-	gUFUA88MfRRFc+skXKySPTdj2NzkiG4J+h6uRDK5nTTBQ1jv5cE8uLInGFN4RD1ZKhyP5Ha2/aC
-	hshm9+2CamOG+qIFG5yRDugaP4bon5Y9OM2g5rDnIiWuorcgnGoqnfakdH0YQ2f+QvzvbzeCXQs
-	Usc1rrl9X9OqGWyLlc1FltCyE+pg7STwhW37A9eW6LxPXY4ImmT96S9VFBYSJLui2IOC0Q85mZ1
-	/RFJ0vl0+SdSlYyRecasz4JIzA4IQLXUpgtbUxlJnu7XeYvUMbfYUolv7tItwIhYBPIWJV/Xb2a
-	hIbhl9vJJ5oPnAeHK+ddjdxQRJk7+CqDrLQrreLB+Oe3NVWoLBH1MZj/K1sp9jqzaJnU34E9dmW
-	XcRqT+nH52dZ+MVXk7u86EgoOVmgO0NGQHsQ0vbYqRoDcnJMsSZ189d7e9vo/62YY+ScUqXrCm8
-	ZFup0gdxPY8Dt7z2ZnsZVrEZFoYGwX8zar6pyLtq7yubergaSCRMRtIDCPUAU06/u6cyuJ
-X-Received: by 2002:a05:620a:4409:b0:949:70ec:7e98 with SMTP id af79cd13be357-9562ad92145mr3720906685a.40.1798492099458;
+        bh=+KNqszuzboyUTbeddM1UOiQ+gPdJSJCjD/4lkW9PCBw=;
+        b=r/+4IapQWlJTERcrOlDT4+R2a129eRUu9+dh/tGAzHljP3Fjo9XZ0ucmuZPH/xi9e4
+         mE3L6KNJuhBej8JJXVShdSFQwjd7arxKlOvqxh3ShFHu9NM0hzR/4paqGR9ib5zLPTwl
+         sp6Qagwcqy4sl+BCWoOb3ANuEztzqeP7PEFCcJbJZPgC57QPQBEH2qOujytNd8oNUyZi
+         qMFXPrHWBJXnkYY240YRYScm2xHBNr84wIRcXVv+sFguo+KbeIyZANEPa4+DL0/pJ82U
+         0F1M9mF/T8wggnhhhAeO2naelDpE1f2+8DA4llJcmLmXuCE3PYFmuKVD9c0uDE2xWYI+
+         QpIw==
+X-Gm-Message-State: AB4q+uFX1Et1LJ0xiq2fs9wmfgQ1OyOJ7ucfWcdpx/1v1pdi5nbSSws5
+	95GhIXb5+8yG1O64T7qo/HrgdutKaBwlDReZ4E2rjX8nLpvUoFn6wGex1kgb1zqM
+X-Gm-Gg: AZFdTZf/F34AwKB5TgjCtg33asK1+F2483rkHzCz7SNCFYjoMF4Tbh37e3dTcKa/zeP
+	RbSkkyYBYwZPD7NEHG0W3qK3RZOKJd0cSuX6/upEcKYtVCxrJNHcfbalHCAWp1iscJR778r4dk6
+	uf6eKyJ0wLR+sbg3UbIhdLHOmWgI6DuyzQtKTHOkk32jMf3OBug9Cz5BWMw+/RWV9bNldSQEeVQ
+	Ds9ruUad33oaCr1Cd9h0IT2SU1FQILWF3/OjUfN3uvnezvYAd4XQ0AvtzjqIaKLhVHTDHa9/1/x
+	A9+Q3OeUmYg+3jUDymzCmudzjgSpNjzw9NDdg1kpfQxZ+7psrTQOWt2Y+MKHoeX1V7Drq7iEWAF
+	KfSQTFB3p037+YLF1m4mTRzrP1/HzixDKH4Rom6BFD7oC9ADpxtP1vjcUDrr5WkwHJ87qywFxm9
+	GG1dMCiKoOI0IZXBtKleSq7Z3Z97NCmmYu/flr2bEfj3cs48gdcfL7U7DA1jRbZ9OrLjfhoLq76
+	9E0ApEkRZgbx8kAt7OlMkT9e0ZZBClkkEbZ7+VTtCohHhPXZQplGIwGfVyIbxLwxsBWp+kdoU06
+	BbwFj9qRCronClPmTHzWQi4iPFuNsLXMEl6CG8YYTXy6edmwV/8SNI/EThQH3xywKN//yo8X07T
+	/ZSIARpKyHvzMrj67aLb9j1LlUvWyn0KeJfxf/Awvh9ut06TAPsiAezqAeqkgXzdITj/XF0EBxJ
+	vavwt9t16AV2YGAoYUdDWUuWQ1OqL8270ktyegUn42WGTtqgCSOiSYKpCzaMVL5l+3Vepj
+X-Received: by 2002:a05:620a:3720:b0:95f:2249:9e7d with SMTP id af79cd13be357-95f22499f12mr1602265885a.24.1798492099972;
         Mon, 28 Dec 2026 13:08:19 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.18
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Mon, 28 Dec 2026 13:08:19 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 116/423] libsepol: do not generate the same CIL names for different modules
-Date: Mon, 28 Dec 2026 16:01:07 -0500
-Message-ID: <20261228210648.3758819-116-stephen.smalley.work@gmail.com>
+Subject: [PATCH 117/423] libsepol: do not lose the name of a base policy that is written as CIL
+Date: Mon, 28 Dec 2026 16:01:08 -0500
+Message-ID: <20261228210648.3758819-117-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,337 +104,179 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The names that the conversion of a module to CIL generates start with
-the name of the module: <module>_typeattr_<n> for the attribute that
-stands for a type set with "-", "*" or "~", and in the same way the
-role attributes, the optional blocks and what stands for the
-requirements of an optional block.  hll/pp converts one module in a
-run and numbers from 1, so the names of two modules differ only in the
-module name.  fix_module_name() replaced every character of it that is
-not a letter or a digit by "_", so the modules site-keys, site.keys and
-site_keys, which are three modules to semodule, generated the same
-names.  With
+"checkpolicy -C" on a source policy does not free the name of the
+policy, which a build with the address sanitizer reports when
+checkpolicy exits:
 
-    allow { domain -browser_t } bank_key_t:file read;
+    $ checkpolicy -C -o policy.cil policy.conf
+    ERROR: LeakSanitizer: detected memory leaks
+    Direct leak of 41 byte(s) in 1 object(s) allocated from:
+        #0 ... in strdup
+        #1 ... in read_source_policy checkpolicy/parse_util.c:54
+        #2 ... in main checkpolicy/checkpolicy.c:653
 
-in the module site-keys and
+With the sanitizers this makes "make test" fail in checkpolicy, at the
+first test that writes a source policy as CIL.
 
-    allow { domain -mail_t } mail_spool_t:file read;
+read_source_policy() names the policy after the file that it is read
+from.  sepol_module_policydb_to_cil() wants the names that it makes up
+for a base policy to begin with "base", and for that it put a copy of
+"base" in the place of the name without freeing what was there.  The
+caller was also left with a policy that is called "base".
 
-in the module site_keys, each module declares site_keys_typeattr_1.
-CIL accepts the second declaration since commit 4b5abdcd3179
-("libsemanage: Optionally allow duplicate declarations"), unless
-semanage.conf has multiple-decls = false, and the attribute gets the
-types of both sets.  semodule installs the two modules without a
-message, and the policy allows browser_t to read bank_key_t files and
-mail_t to read mail_spool_t files.  With multiple-decls = false the
-second module is refused as a re-declaration of the type attribute,
-and with either setting when both modules require a boolean in an
-optional block, as a re-declaration of the macro
-<module>_cil_gen_require.
+Make the name for the CIL from "base" without changing the policy, and
+give the policy the name that it came with back when the CIL is
+written, as is done for a module.
 
-Convert the name one-to-one: keep letters, digits and "_", and write
-any other character as "-" and its two hexadecimal digits.  "-" is
-valid in a CIL name and is converted as well, since it could not be
-told from the one that starts such a pair.  site-keys now generates
-site-2Dkeys_typeattr_1 and site.keys site-2Ekeys_typeattr_1.  For a
-module name of letters, digits and "_" the generated names stay as
-they are.
+The tests of the conversion removed the name of a base policy before
+they converted it.  They no longer do, and check that the policy has
+the same name afterwards.
 
-The converted name replaced the name in the policydb of the caller.
-The new one would be converted again by a second call, so the policydb
-has its own name back when sepol_module_policydb_to_cil() returns.
-
-The generated attributes are kept in the kernel policy.  A policy with
-site-2Dkeys_typeattr_1 was written out by checkpolicy -F and by
-checkpolicy -C and built again from both.
-
-libsemanage keeps the CIL of a module until the module is installed
-again or semodule is run with -C.  A store that had site-keys before
-this change therefore still has the old names for it: where it holds
-site_keys as well, or gets it later, the two sets stay merged until
-
-    semodule -B -C
-
-has converted the modules again.  The change does not make two modules
-share a name that did not before: a name that changes gets a "-", and
-the old names have none.
-
-Not changed: a base module has no name and generates its names with
-"base", as does a module that is called base.
-
-Reference: ANT-2026-KI8L0YF0
-Fixes: 893851c0a146 ("policycoreutils: add a HLL compiler to convert policy packages (.pp) to CIL")
+Fixes: c900816e93e4 ("libsepol: Populate and use policy name")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsepol/src/module_to_cil.c                  | 44 +++++++--
- .../policies/test-module-to-cil/name-dot.conf | 15 ++++
- .../test-module-to-cil/name-hyphen.conf       | 15 ++++
- .../test-module-to-cil/name-underscore.conf   | 15 ++++
- libsepol/tests/test-module-to-cil.c           | 89 +++++++++++++++++++
- 5 files changed, 171 insertions(+), 7 deletions(-)
- create mode 100644 libsepol/tests/policies/test-module-to-cil/name-dot.conf
- create mode 100644 libsepol/tests/policies/test-module-to-cil/name-hyphen.conf
- create mode 100644 libsepol/tests/policies/test-module-to-cil/name-underscore.conf
+ libsepol/src/module_to_cil.c        | 25 +++++++++++--------------
+ libsepol/tests/test-module-to-cil.c | 22 ++++++----------------
+ 2 files changed, 17 insertions(+), 30 deletions(-)
 
 diff --git a/libsepol/src/module_to_cil.c b/libsepol/src/module_to_cil.c
-index ef50f3fef830..98c203b5ef7c 100644
+index 98c203b5ef7c..cfcd52430a8b 100644
 --- a/libsepol/src/module_to_cil.c
 +++ b/libsepol/src/module_to_cil.c
-@@ -4573,9 +4573,11 @@ static int generate_gen_require_attribute(void)
- 	return 0;
- }
- 
--static int fix_module_name(struct policydb *pdb)
-+static int fix_module_name(struct policydb *pdb, char **module_name)
+@@ -4576,7 +4576,7 @@ static int generate_gen_require_attribute(void)
+ static int fix_module_name(struct policydb *pdb, char **module_name)
  {
--	char *letter;
-+	static const char hex[] = "0123456789ABCDEF";
-+	const char *letter;
-+	char *name, *out;
+ 	static const char hex[] = "0123456789ABCDEF";
+-	const char *letter;
++	const char *module, *letter;
+ 	char *name, *out;
  	int rc = -1;
  
- 	// The base module doesn't have its name set, but we use that for some
-@@ -4592,15 +4594,37 @@ static int fix_module_name(struct policydb *pdb)
- 		}
+@@ -4584,22 +4584,16 @@ static int fix_module_name(struct policydb *pdb, char **module_name)
+ 	// autogenerated names, like optionals and attributes, to prevent naming
+ 	// collisions. However, they sometimes need to be fixed up.
+ 
+-	// the base module isn't given a name, so just call it "base"
+-	if (pdb->policy_type == POLICY_BASE) {
+-		pdb->name = strdup("base");
+-		if (pdb->name == NULL) {
+-			ERR(NULL, "Out of memory");
+-			rc = -1;
+-			goto exit;
+-		}
+-	}
++	// the base module isn't given a name, or has the one of the file that
++	// checkpolicy read it from, so just call it "base"
++	module = pdb->policy_type == POLICY_BASE ? "base" : pdb->name;
+ 
+ 	// CIL is more restrictive in module names than checkmodule, and the
+ 	// autogenerated names of two modules differ only where the names of
+ 	// the modules do. Keep letters, digits and underscores and write any
+ 	// other character, '-' included, as '-' and its two hex digits, so
+ 	// that different module names stay different.
+-	name = malloc(3 * strlen(pdb->name) + 1);
++	name = malloc(3 * strlen(module) + 1);
+ 	if (name == NULL) {
+ 		ERR(NULL, "Out of memory");
+ 		rc = -1;
+@@ -4607,7 +4601,7 @@ static int fix_module_name(struct policydb *pdb, char **module_name)
  	}
  
--	// CIL is more restrictive in module names than checkmodule. Convert bad
--	// characters to underscores
-+	// CIL is more restrictive in module names than checkmodule, and the
-+	// autogenerated names of two modules differ only where the names of
-+	// the modules do. Keep letters, digits and underscores and write any
-+	// other character, '-' included, as '-' and its two hex digits, so
-+	// that different module names stay different.
-+	name = malloc(3 * strlen(pdb->name) + 1);
-+	if (name == NULL) {
-+		ERR(NULL, "Out of memory");
-+		rc = -1;
-+		goto exit;
-+	}
-+
-+	out = name;
- 	for (letter = pdb->name; *letter != '\0'; letter++) {
--		if (isalnum((unsigned char)*letter)) {
-+		unsigned char c = *letter;
-+
-+		if (isalnum(c) || c == '_') {
-+			*out++ = c;
- 			continue;
- 		}
+ 	out = name;
+-	for (letter = pdb->name; *letter != '\0'; letter++) {
++	for (letter = module; *letter != '\0'; letter++) {
+ 		unsigned char c = *letter;
  
--		*letter = '_';
-+		*out++ = '-';
-+		*out++ = hex[c >> 4];
-+		*out++ = hex[c & 0xf];
- 	}
-+	*out = '\0';
-+
-+	// Only the CIL gets the converted name, which would be converted to
-+	// yet another name the next time. The caller gets the module name back.
-+	*module_name = pdb->name;
-+	pdb->name = name;
+ 		if (isalnum(c) || c == '_') {
+@@ -4622,7 +4616,8 @@ static int fix_module_name(struct policydb *pdb, char **module_name)
+ 	*out = '\0';
  
- 	return 0;
- exit:
-@@ -4609,6 +4633,7 @@ exit:
+ 	// Only the CIL gets the converted name, which would be converted to
+-	// yet another name the next time. The caller gets the module name back.
++	// yet another name the next time. The caller gets the name that the
++	// policy came with back, which for a base may be none.
+ 	*module_name = pdb->name;
+ 	pdb->name = name;
  
+@@ -4634,6 +4629,7 @@ exit:
  int sepol_module_policydb_to_cil(FILE *fp, struct policydb *pdb, int linked)
  {
-+	char *module_name = NULL;
+ 	char *module_name = NULL;
++	int renamed = 0;
  	int rc = -1;
  
  	out_file = fp;
-@@ -4626,7 +4651,7 @@ int sepol_module_policydb_to_cil(FILE *fp, struct policydb *pdb, int linked)
- 		goto exit;
- 	}
- 
--	rc = fix_module_name(pdb);
-+	rc = fix_module_name(pdb, &module_name);
+@@ -4655,6 +4651,7 @@ int sepol_module_policydb_to_cil(FILE *fp, struct policydb *pdb, int linked)
  	if (rc != 0) {
  		goto exit;
  	}
-@@ -4715,6 +4740,11 @@ exit:
++	renamed = 1;
+ 
+ 	if (pdb->policy_type == SEPOL_POLICY_BASE && !pdb->mls) {
+ 		// If this is a base non-mls policy, we need to define a default level
+@@ -4740,7 +4737,7 @@ exit:
  	role_list_destroy();
  	typealias_list_destroy();
  
-+	if (module_name != NULL) {
-+		free(pdb->name);
-+		pdb->name = module_name;
-+	}
-+
- 	return rc;
- }
- 
-diff --git a/libsepol/tests/policies/test-module-to-cil/name-dot.conf b/libsepol/tests/policies/test-module-to-cil/name-dot.conf
-new file mode 100644
-index 000000000000..7905db61f7ab
---- /dev/null
-+++ b/libsepol/tests/policies/test-module-to-cil/name-dot.conf
-@@ -0,0 +1,15 @@
-+module site.keys 1.0;
-+
-+require {
-+	class file { read write };
-+}
-+
-+attribute dot_a;
-+
-+type dot_pos_t, dot_a;
-+type dot_neg_t, dot_a;
-+type dot_obj_t;
-+
-+# A type set with an excluded type is converted to an attribute with a
-+# generated name that starts with the name of the module.
-+allow { dot_a -dot_neg_t } dot_obj_t : file write;
-diff --git a/libsepol/tests/policies/test-module-to-cil/name-hyphen.conf b/libsepol/tests/policies/test-module-to-cil/name-hyphen.conf
-new file mode 100644
-index 000000000000..3a917b1e3320
---- /dev/null
-+++ b/libsepol/tests/policies/test-module-to-cil/name-hyphen.conf
-@@ -0,0 +1,15 @@
-+module site-keys 1.0;
-+
-+require {
-+	class file { read write };
-+}
-+
-+attribute hyphen_a;
-+
-+type hyphen_pos_t, hyphen_a;
-+type hyphen_neg_t, hyphen_a;
-+type hyphen_obj_t;
-+
-+# A type set with an excluded type is converted to an attribute with a
-+# generated name that starts with the name of the module.
-+allow { hyphen_a -hyphen_neg_t } hyphen_obj_t : file write;
-diff --git a/libsepol/tests/policies/test-module-to-cil/name-underscore.conf b/libsepol/tests/policies/test-module-to-cil/name-underscore.conf
-new file mode 100644
-index 000000000000..2ad03db9de5e
---- /dev/null
-+++ b/libsepol/tests/policies/test-module-to-cil/name-underscore.conf
-@@ -0,0 +1,15 @@
-+module site_keys 1.0;
-+
-+require {
-+	class file { read write };
-+}
-+
-+attribute under_a;
-+
-+type under_pos_t, under_a;
-+type under_neg_t, under_a;
-+type under_obj_t;
-+
-+# A type set with an excluded type is converted to an attribute with a
-+# generated name that starts with the name of the module.
-+allow { under_a -under_neg_t } under_obj_t : file write;
+-	if (module_name != NULL) {
++	if (renamed) {
+ 		free(pdb->name);
+ 		pdb->name = module_name;
+ 	}
 diff --git a/libsepol/tests/test-module-to-cil.c b/libsepol/tests/test-module-to-cil.c
-index 709cd1918f7f..7c9262884499 100644
+index 7c9262884499..fabf48d7e022 100644
 --- a/libsepol/tests/test-module-to-cil.c
 +++ b/libsepol/tests/test-module-to-cil.c
-@@ -490,6 +490,89 @@ static void test_module_to_cil_typeset_negset_comp(void)
- 	free(buf);
- }
- 
-+/* What stands for the module in the name of a generated type attribute */
-+static char *typeattr_prefix(const char *cil)
-+{
-+	const char *end = strstr(cil, "_typeattr_");
-+	const char *start = end;
-+
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(end);
-+	while (start > cil && start[-1] != ' ' && start[-1] != '(')
-+		start--;
-+
-+	return strndup(start, end - start);
-+}
-+
-+/*
-+ * The generated names start with the name of the module and are numbered
-+ * from 1 in each module that hll/pp converts. They must not start the same
-+ * for module names that differ only in characters that a CIL name cannot
-+ * have, since CIL can merge two type attributes of the same name. In this
-+ * program the numbers go on from one conversion to the next, so the test
-+ * looks at the start of the names.
-+ */
-+static void test_module_to_cil_module_names(void)
-+{
-+	static const struct {
-+		const char *policy;
-+		const char *name;
-+		const char *prefix;
-+	} mods[] = {
-+		/* a name of letters, digits and '_' is used as it is */
-+		{ "name-underscore.conf", "site_keys", "site_keys" },
-+		{ "name-hyphen.conf", "site-keys", "site-2Dkeys" },
-+		{ "name-dot.conf", "site.keys", "site-2Ekeys" },
-+	};
-+	char *base_cil, *cil, *prefix;
-+	size_t base_len, len;
-+	sepol_policydb_t *pdb = NULL;
-+	cil_db_t *db = NULL;
-+	policydb_t mod;
-+	FILE *out;
-+	unsigned int i;
-+
-+	base_cil = policy_to_cil(POLICY_BASE, "base-metreq.conf", &base_len);
-+
-+	cil_db_init(&db);
-+	cil_set_mls(db, mls);
-+	CU_ASSERT_FATAL(cil_add_file(db, "base", base_cil, base_len) ==
-+			SEPOL_OK);
-+
-+	for (i = 0; i < sizeof(mods) / sizeof(mods[0]); i++) {
-+		if (test_load_policy(&mod, POLICY_MOD, mls,
-+				     "test-module-to-cil", mods[i].policy))
-+			CU_FAIL_FATAL("Failed to load policy");
-+
-+		cil = NULL;
-+		out = open_memstream(&cil, &len);
-+		CU_ASSERT_PTR_NOT_NULL_FATAL(out);
-+		CU_ASSERT(sepol_module_policydb_to_cil(out, &mod, 0) == 0);
-+		CU_ASSERT_FATAL(fclose(out) == 0);
-+		CU_ASSERT_PTR_NOT_NULL_FATAL(cil);
-+
-+		/* the module itself keeps its name */
-+		CU_ASSERT_STRING_EQUAL(mod.name, mods[i].name);
-+		policydb_destroy(&mod);
-+
-+		prefix = typeattr_prefix(cil);
-+		CU_ASSERT_PTR_NOT_NULL_FATAL(prefix);
-+		CU_ASSERT_STRING_EQUAL(prefix, mods[i].prefix);
-+		free(prefix);
-+
-+		CU_ASSERT_FATAL(cil_add_file(db, mods[i].policy, cil, len) ==
-+				SEPOL_OK);
-+		free(cil);
-+	}
-+
-+	/* the generated names are valid in CIL */
-+	CU_ASSERT(cil_compile(db) == SEPOL_OK);
-+	CU_ASSERT(cil_build_policydb(db, &pdb) == SEPOL_OK);
-+
-+	sepol_policydb_free(pdb);
-+	cil_db_destroy(&db);
-+	free(base_cil);
-+}
-+
- int module_to_cil_add_tests(CU_pSuite suite)
+@@ -68,19 +68,19 @@ static int compile_cil_buf(const char *buf, size_t len, const char *extra_cil,
+ static char *module_to_cil_buf(policydb_t *pdb, size_t *len)
  {
- 	if (NULL == CU_add_test(suite, "module_to_cil_negset_without_positive",
-@@ -528,5 +611,11 @@ int module_to_cil_add_tests(CU_pSuite suite)
- 		CU_cleanup_registry();
- 		return CU_get_error();
- 	}
-+	if (NULL == CU_add_test(suite, "module_to_cil_module_names",
-+				test_module_to_cil_module_names)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
+ 	char *buf = NULL;
++	char *name = pdb->name;
+ 	FILE *out;
+ 
+-	/*
+-	 * sepol_module_policydb_to_cil() overwrites pdb->name for POLICY_BASE
+-	 * without freeing any existing name set by read_source_policy().
+-	 */
+-	free(pdb->name);
+-	pdb->name = NULL;
++	/* a base policy that is read from source has the name of its file */
++	CU_ASSERT_PTR_NOT_NULL(name);
+ 
+ 	out = open_memstream(&buf, len);
+ 	CU_ASSERT_PTR_NOT_NULL_FATAL(out);
+ 	CU_ASSERT(sepol_module_policydb_to_cil(out, pdb, 1) == 0);
+ 	CU_ASSERT_FATAL(fclose(out) == 0);
 +
- 	return 0;
- }
++	/* which it keeps, while the CIL calls it "base" */
++	CU_ASSERT_PTR_EQUAL(pdb->name, name);
+ 	CU_ASSERT_PTR_NOT_NULL_FATAL(buf);
+ 
+ 	return buf;
+@@ -258,12 +258,6 @@ static char *policy_to_cil(int policy_type, const char *policy, size_t *len)
+ 			     policy))
+ 		CU_FAIL_FATAL("Failed to load policy");
+ 
+-	/* the conversion names a base module itself */
+-	if (policy_type == POLICY_BASE) {
+-		free(p.name);
+-		p.name = NULL;
+-	}
+-
+ 	out = open_memstream(&buf, len);
+ 	CU_ASSERT_PTR_NOT_NULL_FATAL(out);
+ 	CU_ASSERT(sepol_module_policydb_to_cil(out, &p, 0) == 0);
+@@ -359,10 +353,6 @@ static void source_policy_to_cil(const char *policy_name, char **buf,
+ 	if (load_policy_quiet(&basemod, policy_name))
+ 		CU_FAIL_FATAL("Failed to load policy");
+ 
+-	/* a base module has no name, the converter gives it one */
+-	free(basemod.name);
+-	basemod.name = NULL;
+-
+ 	out = open_memstream(buf, len);
+ 	CU_ASSERT_PTR_NOT_NULL_FATAL(out);
+ 	CU_ASSERT(sepol_module_policydb_to_cil(out, &basemod, 0) == 0);
 -- 
 2.56.1
 
