@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798492168;
-	b=A1UFuDrlnWSo73ztCnWj2ubUP5e/UK3MiK2/vXdV1OziWza6UtesWspDVT2eAOAUU8yX
-	 xzTy1mZN5x5aH4MxdqlMf5SRPFG1XbLReF5fTzt6uyqm4tWrDw0y2pRbroJ4BnlPwpn2U
-	 uQiwp3dM1kKc4zyy/MPuolKYbcXM4ADb7smyXyFq76tMWKvvHldUi0NhfV8+bryvOMT0D
-	 1+s+xecK5GfZF+XFaTgtIJzZdAx3zx+N1xXSoW5HeVFXLCwQBfTe5/5Fd6+0A74DnwKPf
-	 4j+HqE54DOBneaLnUGKIvt0hghxCA3x2Oh6hMv3AQDigudUTgSyXxZm/uNWBmoy2mJg==
+	b=cA749t/OxQKPfgKTQgBZOloHSR6LgRuItHIem3B2cuJDPQtjlHPPoN6GiaRZ+URuCMcU
+	 CYcWHIY61hWl5ETWZbFN9xIP4Vn0ImWFjw+5wigZVylm58euhyZFhJ9Hg7gjReeM6W4GA
+	 fCaohSYyY2SOn6JfRZy9kjarPSM5CGoqfD0F1ybcq+yDAMVP7aryaaOQpiKiZxXM2U1JE
+	 WJpQH43HO/pr6oQ4NeYyJRZDFmnWGaTOXdd1Ya7/8uDs2AgxbakiX4eIhpSvOs+hDGkVk
+	 hsk73yQkJHb8Sdf/Eq1PjexvEgMrTTrrjb8lY78sda6+n5MZvOJE+ndFT6t2Ok5CrKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798492168;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=xMBvXf6S1SvYlW53JjG+oydYATXDh6A11WNGRb16NvY=;
-	b=3f11nb2wLFqUudhdUxn/UYMYbASMs6L/AsZ9o62CIpixS41h9Zs2+vse+75XojHbXox1
-	 7UDi+arsegrlosqAeR1Be7MMqB9mdQA+Hgw3WQ8ElVU8phiaJTNBQexbyCh/AoE1QODim
-	 aKNTh1+1OHdjtyj0tTNchjl8Vf6u9NRGGj6HJBxa73FTdpjKQkR+Ofo+3Wd5L8mLj4e7C
-	 IR9EC2NVIkkijXVjihK98IW/LDYpHlKQcB7PNuLfYJOnOjuqWRzTjkwXU31JGT7wyOyNa
-	 fiumAybZYT5HyBa9DNFC2cCCFDlyi/WWPGIoaYbJAe2ltNpF3P/CeOpJbnn5DHXYb0Q==
+	bh=3yg5SKaB6jjzvmlkX/W6xh4u1Y+BLHepMMfyF0bb8IY=;
+	b=LcGvf9R+JJeZSXFquqLo5jaG9Qcbvo8uwR2dCrivGnXM5PDrvqK1fmZ3hDmsc3bkAuVA
+	 nnu3nROV/CIIsyTk3V6VV8jpP6SypbWSCdOrNw7Wbxh3l6VzMS01ueNx+0y6cj5bSWeqm
+	 oWsnE70YOPiTocpoVZ6QsIm/VJ61jjajuu+SfANg5lGSnMRdK5o13JHx/p3eg+b004vxc
+	 Z2VtDFc/bnHrSPuiMDU1HNl5dVJ6fzBuanCkXLEjU2eSjwq7/QMIS9x1aJrZJJYeNGbxq
+	 zGNuA0Mpo4+pQAnBYAVCkmwek9Zo1bS6GAPTixkcBaHqFK9o7yPoFuUu+w466T3BZdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UcaIjV2F;
-	arc=none smtp.remote-ip=209.85.222.182
-Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dRuDhfeP;
+	arc=none smtp.remote-ip=209.85.222.170
+Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 082A3606A6A1
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 082A3606A6A1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC5B606A6A6
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DC5B606A6A6
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UcaIjV2F
-Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-953020da262so852634785a.2
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dRuDhfeP
+Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-94b098d8ce5so448443485a.3
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798492167; x=1799096967; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xMBvXf6S1SvYlW53JjG+oydYATXDh6A11WNGRb16NvY=;
-        b=UcaIjV2FB4PUn5OiVwNHnGxbOwcXZVM9pwpXj3/L7XZRCusTmqzn3AghYLFrMhacRP
-         yndOdjJT6GwX50kj1KJ/RNd7UYmqIPaJT71TW0L9aUmDW3f47RLx66mu5TSrluIyLuue
-         8f432Xh0GaG/waLyMookuf5YQ5rcYsSLuq9aZ264Of4R+hVJseqUcplU2egjb6aJOs68
-         oyHO7/EutaM0M3ITDEdxOCRu/uMPUCgd8KYNcZnxUPNQvcnOHXoc6vhHVBA/idR3OiRw
-         RjVZezcpu4qoOP3mtLf/c3goK6uEguiSBFZTLd25bQbZV0nqqMry1BuGjcyyc0KNx4Vk
-         I/cA==
+        bh=3yg5SKaB6jjzvmlkX/W6xh4u1Y+BLHepMMfyF0bb8IY=;
+        b=dRuDhfePrnLB6K7xlFDvK5MdDkW+nZHFkCGmisSg5SoNKorMOXuQ+gnEKz+fuDj8OJ
+         Q1un7kRxbQNp7aRo90dA0AtZWp3tySO6vHFbMIgwyQkUbUGDHhIri8t/Wqod4UNYL6m6
+         etKyQkARttSY1xaNkTHo5rTZBcpD6KGtqEzJroQQovC/5Faeh7eWl14PgYLWqIXHob5Z
+         KyDhgHuDkpXvS+O0fHN7QZJJtriw24+tXA/A7xZtO6+kVzJIwuWsFALpA1NNOJmsGIaT
+         Rq++ct+ARRyPwyfpi0BClKoIVpdz3eLUfzYx/BOhVnI7L9HsPfd7qwANZeZdMkDxU7Dy
+         pe0w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798492167; x=1799096967;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xMBvXf6S1SvYlW53JjG+oydYATXDh6A11WNGRb16NvY=;
-        b=R7Qfv+1tvRWsA9iEIDzltb2R8Rt89EC3z71thSO90na9Dbf/TiFHjRZE8/ayF0lolv
-         OWOc151EVIDuF0wInrNYsxeLQWL6Ytwl3o0+zI5XYLx7zm6zFR549KYKTCMkPGcMmiPQ
-         8uhwk18PAEYpoQyBkBM0m0hFYETrwRpN5WQQSe60Jh9FZwYyrNtsZUnhlCY0Lhfdtgim
-         jy8N3DbIKW5a5bbxlKsZMKmG+Tuej/+j9YtgAbu0hEnXv/ueb+aTNpB0ii8uz90u2U+v
-         9inCNMKw83EpA8VTcey9ue+MCyGzGPP9BD/gVaBl1DvtUYL+k9yFXJYR/OF9GTIcjdEb
-         ZA/A==
-X-Gm-Message-State: AB4q+uFyBi4kvmpmQpkgXSdVAqXl4zTL0Krqs4OvmnF7uRH/Zo/OCI74
-	ZU+s5A4b9VUPbH7sbbcScDNy1MdPWtAiIOCeDxTiCeDOhvM1TLcJ7BMvPuD3SoXR
-X-Gm-Gg: AZFdTZedsy2f1pjQ406Yr6Lp/Ua3HzbdkEOysZ1rDEujqfPjBJRWVJ2iYtL3DbLSWke
-	FbKoYudK5IqX0SOL7Ze+u5E/Om2Js0BeFportmsTTtysuMoRWi9PZ2WUMA2Nl3Xsxt5eyLI6FOl
-	wEegCN9RaraQiUMQvzNPV983VldqcWpEpHsW7t1ku3YSZS8Hylmsj+wzpokezO199rUZB/JQRI4
-	kWvo28NvUQ9fQhzO0oR/oNesZb04iTnPLYCPJ3Il6yAELqljLeeh1Bvgyuv7Aw9THbx8chSOMcm
-	i6nsVPQBm3ArwjP3/b7VsXqhPW8vCnaSiI5yoymDDJS9EyEz/H9NZEGGVKBBUZheP+3KsgfX6dy
-	vEa4+yoKAdSNUyiiMECHAqElQU6QHAW2hw8c5NDfKoAcDgfezikBNoJwCyvfmMrVXaIW8Ug4Lje
-	sqibdq5B7p6E5v9sIfL2bEA/uVMBWojSyUN8EF8QMGQYLiAiEFwTK9bArk6FMX+OQR2p/vS94+7
-	B+fog0qGuDeDFfQ4OR3vB+ECSrv5QDm9AfSb5G5ODG5/AQIoRkfJjL3oHASwo0zBoCYfssuhwcb
-	TbiK48txQNRKOBLTPIa2uSw6l9GRBwFMwRYGRzJw0CKQ3nydo6sxFX+aaKZG2KHqu32yza5CjEg
-	tT6RI6sMdY1ESY6zNz8iR6mdJCHbomCN1j3MTCadsCfEMTp5cW409F9CYxicsxfpcgejH7pUm2J
-	K2/hC+uK/2F1Sj7tJtnsBAhr+zFE05xHXGY3oX8A4PkPcu4kWuovf+IdzpIAMv8B6UkoWw
-X-Received: by 2002:a05:620a:45a3:b0:949:5e26:e92c with SMTP id af79cd13be357-9562ba389c9mr3871569585a.72.1798492167031;
+        bh=3yg5SKaB6jjzvmlkX/W6xh4u1Y+BLHepMMfyF0bb8IY=;
+        b=iTxItcU8Avj2KXqd6ew05yyrsRJjNDmY8mp1tgZWk+JzyDGVRjj980MlkyEJpa4IgK
+         NXlss9W0pxh3bE1UBc5dHPruUSpOX3NsuHEcfnEMwucqe53DSs6sf15Xww8PJ8/y+dSJ
+         tzjQ/FGWec7tH3V0lHIi4Fq37v/LfDOEY9HH56WI7/LegodYImA8HVbPdCobWw3CLyxu
+         h6RQbUPI0rokd1htKocDEi+rVMnIDJRN1zG81o9eC42/bT1e+/zMmbIGKxcJd8xEIOfT
+         s07FbxkIvFMHrFcAak/0W0d2KS2vOH12Ik+HKUupWuruvf54g1ms6mP9N77mw0LB3m7d
+         xvvA==
+X-Gm-Message-State: AB4q+uHDOmjmXrG/lO36ivha+vFhG/ktHxs8N2dUhuAK2iEAGPH+W/Qx
+	Z08n5RDjUSk44T47UdLrFSWzk9uzAQadmtiT48FxoSW8WIqPmX+76krOIH7hT0zk
+X-Gm-Gg: AZFdTZcfoLzKWnJHyGltYhcg5DYOkDca1KsOI94O6kAqvUgovJ0vSvSzGLmHZYj3xpi
+	v/EK3oiPDh9uBUCbWH2Qw4kwowuXAOPX/iZhh3/p23jqu/6XLUaNJSZphY/hgOXkJH/XPV5bfiN
+	/5e2rnOI6i+BTVdMRPdqIlOO6ZNBh1j7FmH1yLRNF4wM4RIXUYODWC7FLxUwRPfWROWObYz7znp
+	YrMuePzJWqLzJuG/GBE/qH3YDo3QDoSNJpV4M9QiKMfsFJBtEA2KOYPdkFwyToKAN7pqr+cd2Mk
+	XbvlUrKmg+yhT1DDbSKQBNCDcIygd0e0pT3wl9QCbx8TCtfAzwrfHi67y9Cp/P+YToihjz8ygVc
+	jhXXjU5jl+I31GqL/uPd1T8WGSs3cF5jtkHdvrjrfagpi6zJHibBipQYhvbYcOspJkh0pByE/MG
+	4De0IJN3+MS22m03P+m2jH3wICMSTIdceaf9QGGqbuIplmE/HoN2YvJ+a8/+2eek0/co6HXyTAP
+	aAaK0MJNCkKMERqHjYS5C0xXpwjPADbXVGNDXrhei8cEa+tBBvs42Umnlh8UL/vfea8uQGwah7o
+	JSMNgSlDhnddh4RKGSXCgMxK49vuEYH0bmQ9QfVzpBPCXlGX7DxDmz/HYY/mhVP/p/YYpqiHPRm
+	Jzmcxrg/SJiK8yzXihnXyDWKdui+ao71dTpiOkLITpH2xJFpNSauCnyr2fLnHg2Ngc07qCqqBcz
+	5nOKfwGfTJucOV4qm0o1FxhKfkmnFbtEpSs9cJRvjNGIS+MFrpdd2PgOLyPoHJMu0hA8QQ
+X-Received: by 2002:a05:620a:a19b:10b0:94c:945c:9a10 with SMTP id af79cd13be357-9562e0f6432mr2547338085a.50.1798492167508;
         Mon, 28 Dec 2026 13:09:27 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.26
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:09:26 -0800 (PST)
+        Mon, 28 Dec 2026 13:09:27 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 231/423] libsemanage: do not free the strings of a module record in the bindings
-Date: Mon, 28 Dec 2026 16:03:02 -0500
-Message-ID: <20261228210648.3758819-231-stephen.smalley.work@gmail.com>
+Subject: [PATCH 232/423] libsepol/cil: write a plain list of categories in category order
+Date: Mon, 28 Dec 2026 16:03:03 -0500
+Message-ID: <20261228210648.3758819-232-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,185 +104,192 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A script that reads the name of a module record through the Python
-or Ruby binding and then destroys the record,
+A level whose categories are given as a plain list is written to the
+file contexts and to seusers as the list stands in the source:
 
-    rc, info = semanage.semanage_module_info_create(handle)
-    semanage.semanage_module_info_set_name(handle, info, "mymodule")
-    semanage.semanage_module_info_get_name(handle, info)
-    semanage.semanage_module_info_destroy(handle, info)
+    (filecon "/reversed" any (u r t ((s0 (c1 c0)) (s0 (c1 c0)))))
 
-is aborted by the C library:
+    /reversed	u:r:t:s0:c1,c0
 
-    free(): double free detected in tcache 2
+The policy has s0:c0,c1 for the same level, so restorecon -F and
+setfiles -F, which compare the whole context, find the files in need
+of a new label.  A category that is listed twice is written twice.
 
-semanage_module_info_get_name(), semanage_module_info_get_lang_ext()
-and semanage_module_key_get_name() return a string that belongs to
-the record through a const char ** argument.  The typemap for the
-char ** results, which the caller owns, is used for these arguments
-too, and it frees the string after copying it.
+Category expressions are evaluated into a bitmap and rebuilt in the
+order of the categories, but a plain list is left as it is.  Evaluate
+it like the others.
 
-Add a typemap for const char ** that only copies the string.
-
-The test needs SWIG and the Python headers and is run by hand, with
-"make -C libsemanage/tests test-python-module-strings".
-
-Fixes: 1875c85d5baf ("libsemanage: add functions to public api")
-Reference: ANT-2026-VBDSMKEJ
+Fixes: b19eafb97feb ("Squashed 'libsepol/cil/' content from commit c13ce01")
+Reference: ANT-2026-4UNL9O6L
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsemanage/src/semanageswig_python.i         |  5 ++
- libsemanage/src/semanageswig_ruby.i           |  5 ++
- libsemanage/tests/Makefile                    |  5 +-
- .../tests/regression/test_module_strings.py   | 88 +++++++++++++++++++
- 4 files changed, 102 insertions(+), 1 deletion(-)
- create mode 100644 libsemanage/tests/regression/test_module_strings.py
+ libsepol/cil/src/cil_post.c     |   4 --
+ libsepol/tests/libsepol-tests.c |   2 +
+ libsepol/tests/test-cil-cats.c  | 102 ++++++++++++++++++++++++++++++++
+ libsepol/tests/test-cil-cats.h  |  10 ++++
+ 4 files changed, 114 insertions(+), 4 deletions(-)
+ create mode 100644 libsepol/tests/test-cil-cats.c
+ create mode 100644 libsepol/tests/test-cil-cats.h
 
-diff --git a/libsemanage/src/semanageswig_python.i b/libsemanage/src/semanageswig_python.i
-index 797709e15a32..516d69d02634 100644
---- a/libsemanage/src/semanageswig_python.i
-+++ b/libsemanage/src/semanageswig_python.i
-@@ -151,6 +151,11 @@
- 	free(*$1);
- }
+diff --git a/libsepol/cil/src/cil_post.c b/libsepol/cil/src/cil_post.c
+index 476a7c184d60..5a45dce125fe 100644
+--- a/libsepol/cil/src/cil_post.c
++++ b/libsepol/cil/src/cil_post.c
+@@ -1371,10 +1371,6 @@ static int __evaluate_cat_expression(struct cil_cats *cats, struct cil_db *db)
+ 		return SEPOL_OK;
+ 	}
  
-+/* const char ** results still belong to the record they were read from */
-+%typemap(argout) const char** {
-+	$result = SWIG_AppendOutput($result, SWIG_FromCharPtr(*$1));
-+}
-+
- %typemap(in, numinputs=0) char ***(char **temp=NULL) {
- 	$1 = &temp;
- }
-diff --git a/libsemanage/src/semanageswig_ruby.i b/libsemanage/src/semanageswig_ruby.i
-index 18ea6841a7a1..ec2deb46ddfc 100644
---- a/libsemanage/src/semanageswig_ruby.i
-+++ b/libsemanage/src/semanageswig_ruby.i
-@@ -27,6 +27,11 @@
-         free(*$1);
- }
- 
-+/* const char ** results still belong to the record they were read from */
-+%typemap(argout) const char** {
-+        %append_output(SWIG_FromCharPtr(*$1));
-+}
-+
- %typemap(in, numinputs=0) char ***(char **temp=NULL) {
-         $1 = &temp;
- }
-diff --git a/libsemanage/tests/Makefile b/libsemanage/tests/Makefile
-index 57cf67e9bbae..75f8e85136ab 100644
---- a/libsemanage/tests/Makefile
-+++ b/libsemanage/tests/Makefile
-@@ -174,10 +174,13 @@ test-genhomedircon-minuid: regression/test_genhomedircon_minuid.c ../src/genhome
- 
- # Requires SWIG, Python development headers and the built shared library.
- PYTHON ?= python3
--.PHONY: test-python-module-buffer
-+.PHONY: test-python-module-buffer test-python-module-strings
- test-python-module-buffer:
- 	$(PYTHON) regression/test_module_buffer.py
- 
-+test-python-module-strings:
-+	$(PYTHON) regression/test_module_strings.py
-+
- test: test-port-legacy-range
- test-port-legacy-range: regression/test_port_legacy_range.c ../src/libsemanage.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
-diff --git a/libsemanage/tests/regression/test_module_strings.py b/libsemanage/tests/regression/test_module_strings.py
+-	if (cil_verify_is_list(cats->datum_expr, CIL_CAT)) {
+-		return SEPOL_OK;
+-	}
+-
+ 	ebitmap_init(&bitmap);
+ 	rc = __cil_expr_to_bitmap(cats->datum_expr, &bitmap, db->num_cats, db);
+ 	if (rc != SEPOL_OK) {
+diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
+index e91b49b3edc9..b27e07ea717f 100644
+--- a/libsepol/tests/libsepol-tests.c
++++ b/libsepol/tests/libsepol-tests.c
+@@ -79,6 +79,7 @@
+ #include "test-cil-neverallowx.h"
+ #include "test-cil-sidcontext.h"
+ #include "test-module-to-cil-xen.h"
++#include "test-cil-cats.h"
+ #include "test-cil-validatetrans.h"
+ #include "test-cil-filecon-any.h"
+ #include "test-bounds-cond.h"
+@@ -191,6 +192,7 @@ static bool do_tests(int interactive, int verbose)
+ 	DECLARE_SUITE(cil_neverallowx);
+ 	DECLARE_SUITE(cil_sidcontext);
+ 	DECLARE_SUITE(module_to_cil_xen);
++	DECLARE_SUITE(cil_cats);
+ 	DECLARE_SUITE(cil_validatetrans);
+ 	DECLARE_SUITE(cil_filecon_any);
+ 	DECLARE_SUITE(bounds_cond);
+diff --git a/libsepol/tests/test-cil-cats.c b/libsepol/tests/test-cil-cats.c
 new file mode 100644
-index 000000000000..8509d7bd6396
+index 000000000000..f5f99942c6c0
 --- /dev/null
-+++ b/libsemanage/tests/regression/test_module_strings.py
-@@ -0,0 +1,88 @@
-+#!/usr/bin/env python3
-+"""Generate the real bindings; strings read from module records stay with the record."""
-+import argparse
-+import importlib
-+import os
-+from pathlib import Path
-+import shlex
-+import subprocess
-+import sys
-+import sysconfig
-+import tempfile
++++ b/libsepol/tests/test-cil-cats.c
+@@ -0,0 +1,102 @@
++#include "test-cil-cats.h"
 +
-+# getter -> (record type, setter suffix, value); modules.h: "Caller should not free"
-+BORROWED = {
-+    'semanage_module_info_get_name': ('info', 'set_name', 'regression-module'),
-+    'semanage_module_info_get_lang_ext': ('info', 'set_lang_ext', 'cil'),
-+    'semanage_module_key_get_name': ('key', 'set_name', 'regression-module'),
++#include <sepol/cil/cil.h>
++
++#include <stdlib.h>
++#include <string.h>
++
++/*
++ * Every filecon and selinuxuser below lists its categories as a plain list,
++ * i.e. without an operator, a range or a named category set.
++ */
++static const char cil_cats_policy[] =
++	"(class file (read))\n"
++	"(classorder (file))\n"
++	"(sid kernel)\n"
++	"(sidorder (kernel))\n"
++	"(user u)\n"
++	"(role r)\n"
++	"(type t)\n"
++	"(category c0)\n"
++	"(category c1)\n"
++	"(category c2)\n"
++	"(categoryorder (c0 c1 c2))\n"
++	"(sensitivity s0)\n"
++	"(sensitivityorder (s0))\n"
++	"(sensitivitycategory s0 (range c0 c2))\n"
++	"(mls true)\n"
++	"(allow t self (file (read)))\n"
++	"(roletype r t)\n"
++	"(userrole u r)\n"
++	"(userlevel u (s0))\n"
++	"(userrange u ((s0) (s0 (range c0 c2))))\n"
++	"(sidcontext kernel (u r t ((s0) (s0))))\n"
++	"(filecon \"/ordered\" any (u r t ((s0 (c0 c1)) (s0 (c0 c1)))))\n"
++	"(filecon \"/reversed\" any (u r t ((s0 (c1 c0)) (s0 (c1 c0)))))\n"
++	"(filecon \"/repeat\" any (u r t ((s0 (c0 c0 c1)) (s0 (c1 c0 c1)))))\n"
++	"(filecon \"/range\" any (u r t ((s0 (c1 c0)) (s0 (c2 c0 c1 c2)))))\n"
++	"(selinuxuser ordered u ((s0) (s0 (c0 c1))))\n"
++	"(selinuxuser reversed u ((s0 (c1 c1)) (s0 (c1 c0))))\n";
++
++int cil_cats_test_init(void)
++{
++	return 0;
 +}
-+# A getter whose result is allocated for the caller: the wrapper must still free it.
-+OWNED = 'semanage_context_to_string'
 +
++int cil_cats_test_cleanup(void)
++{
++	return 0;
++}
 +
-+def wrapper_body(source, api):
-+    start = source.index('_wrap_' + api + '(')
-+    return source[start:source.index('\n}\n', start)]
++/*
++ * A category list names a set: the policy and the kernel print s0:c0,c1 for
++ * (s0 (c1 c0)) and for (s0 (c0 c0 c1)). file_contexts and seusers must be
++ * written the same way, in categoryorder and without repetitions, because
++ * their consumers compare these labels with the kernel's as strings.
++ */
++static void test_cil_cats_plain_list_canonical(void)
++{
++	cil_db_t *db = NULL;
++	char *fc = NULL, *seusers = NULL;
++	size_t fc_len = 0, seusers_len = 0;
 +
++	cil_db_init(&db);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(db);
 +
-+def exercise(case):
-+    semanage = importlib.import_module('semanage')
-+    record, setter, value = BORROWED[case]
-+    prefix = 'semanage_module_' + record + '_'
-+    handle = semanage.semanage_handle_create()
-+    assert handle
-+    for _ in range(100):
-+        status, item = getattr(semanage, prefix + 'create')(handle)
-+        assert status == 0
-+        assert getattr(semanage, prefix + setter)(handle, item, value) == 0
-+        # A wrapper that frees the record's string returns garbage the next time.
-+        for _ in range(3):
-+            status, result = getattr(semanage, case)(handle, item)
-+            assert status == 0 and result == value, result
-+        # modules.h asks for this; it frees the strings the getters handed out.
-+        assert getattr(semanage, prefix + 'destroy')(handle, item) == 0
-+    semanage.semanage_handle_destroy(handle)
++	if (cil_add_file(db, "test-cil-cats.cil", cil_cats_policy,
++			 strlen(cil_cats_policy)))
++		CU_FAIL_FATAL("Failed to parse policy");
 +
++	if (cil_compile(db))
++		CU_FAIL_FATAL("Failed to compile policy");
 +
-+def main():
-+    parser = argparse.ArgumentParser()
-+    parser.add_argument('--library', type=Path)
-+    parser.add_argument('--case', choices=tuple(BORROWED))
-+    args = parser.parse_args()
-+    if args.case:
-+        exercise(args.case)
-+        return
++	if (cil_filecons_to_string(db, &fc, &fc_len))
++		CU_FAIL_FATAL("Failed to write file contexts");
++	CU_ASSERT_PTR_NOT_NULL_FATAL(fc);
 +
-+    component = Path(__file__).resolve().parents[2]
-+    library = (args.library or component / 'src/libsemanage.so.2').resolve()
-+    assert library.is_file(), library
-+    with tempfile.TemporaryDirectory(prefix='semanage-strings-') as tmp:
-+        temp = Path(tmp)
-+        wrapper = temp / 'wrapper.c'
-+        # Inspect both bindings: an allocator may not notice the second free.
-+        for language in ('ruby', 'python'):
-+            subprocess.run(shlex.split(os.environ.get('SWIG', 'swig')) + [
-+                '-' + language, '-I' + str(component / 'include'),
-+                '-I' + str(component / 'src'), '-outdir', tmp, '-o', str(wrapper),
-+                str(component / 'src' / ('semanageswig_' + language + '.i'))], check=True)
-+            source = wrapper.read_text()
-+            for api in BORROWED:
-+                assert 'free(' not in wrapper_body(source, api), \
-+                    language + ': ' + api + ' must not free the record\'s string'
-+            assert 'free(*arg' in wrapper_body(source, OWNED), \
-+                language + ': ' + OWNED + ' must free the caller\'s string'
-+        output = temp / ('_semanage' + sysconfig.get_config_var('EXT_SUFFIX'))
-+        subprocess.run(shlex.split(os.environ.get('CC', 'cc')) + [
-+            '-shared', '-fPIC', '-O2', '-g', '-I' + sysconfig.get_path('include'),
-+            '-I' + str(component / 'include'), str(wrapper), str(library),
-+            '-Wl,-rpath,' + str(library.parent), '-o', str(output)], check=True)
-+        # Make freed memory unmistakable where the C library supports it.
-+        env = dict(os.environ, PYTHONPATH=tmp, MALLOC_PERTURB_='85')
-+        for case in BORROWED:
-+            subprocess.run([sys.executable, str(Path(__file__).resolve()), '--case', case],
-+                           env=env, cwd=tmp, check=True, timeout=30)
-+        print('module-strings: 3 getters, 900 calls passed')
++	CU_ASSERT_PTR_NOT_NULL(strstr(fc, "/ordered\tu:r:t:s0:c0,c1\n"));
++	CU_ASSERT_PTR_NOT_NULL(strstr(fc, "/reversed\tu:r:t:s0:c0,c1\n"));
++	CU_ASSERT_PTR_NOT_NULL(strstr(fc, "/repeat\tu:r:t:s0:c0,c1\n"));
++	CU_ASSERT_PTR_NOT_NULL(strstr(fc, "/range\tu:r:t:s0:c0,c1-s0:c0.c2\n"));
 +
++	if (cil_selinuxusers_to_string(db, &seusers, &seusers_len))
++		CU_FAIL_FATAL("Failed to write seusers");
++	CU_ASSERT_PTR_NOT_NULL_FATAL(seusers);
 +
-+if __name__ == '__main__':
-+    main()
++	CU_ASSERT_PTR_NOT_NULL(strstr(seusers, "ordered:u:s0-s0:c0,c1\n"));
++	CU_ASSERT_PTR_NOT_NULL(strstr(seusers, "reversed:u:s0:c1-s0:c0,c1\n"));
++
++	free(fc);
++	free(seusers);
++	cil_db_destroy(&db);
++}
++
++int cil_cats_add_tests(CU_pSuite suite)
++{
++	if (NULL == CU_add_test(suite, "cil_cats_plain_list_canonical",
++				test_cil_cats_plain_list_canonical)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	return 0;
++}
+diff --git a/libsepol/tests/test-cil-cats.h b/libsepol/tests/test-cil-cats.h
+new file mode 100644
+index 000000000000..c983b3af5e15
+--- /dev/null
++++ b/libsepol/tests/test-cil-cats.h
+@@ -0,0 +1,10 @@
++#ifndef TEST_CIL_CATS_H__
++#define TEST_CIL_CATS_H__
++
++#include <CUnit/Basic.h>
++
++int cil_cats_test_init(void);
++int cil_cats_test_cleanup(void);
++int cil_cats_add_tests(CU_pSuite suite);
++
++#endif
 -- 
 2.56.1
 
