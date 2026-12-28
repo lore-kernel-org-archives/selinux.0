@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492113;
-	b=oWsTTMsJo2TO78SFT16jyTF6cNM8V0quEzUmzWcSbLpoaytigilV2CsG5XpToMHM7l4+
-	 Q9bRnXckkDSwajn700JaL+yuVLYtktJUcpW584KgYV3tRC9zOyO5EmdVOdZpfDC9vEWvy
-	 7RMCHMaBi6fje1bGM0iRxbzdXAQy8LdH+zzmCVxS1Au/7L3LJZj78EQN0I39dC7+PaVW6
-	 oEiKSc0ZSdXQX7jOhFtsufpjZtt9P6BZeOwN8UXByo6hpdQ29K1j15fwc2gFxSkSCVDmN
-	 qU4AJ2zLRmYeKBoGdRzhdVp2d5mXIa9BFKwKenIM4Qp+MDzK0GxOT/inJI9POpy9dhA==
+	t=1798492114;
+	b=giVeuddTjEa/xBMf8WlWgT3NHycTsYcSmugZ0N5rLIHWK4itUnGBqgafIGOc5Nh+Pt3v
+	 1iYcvcOsdZpz7gxOa6dmZ4dQiNH1m/iwQez/Dk9Rs8zQoLFQdED+TxjbxoetXC0KsyFEv
+	 uGN+/vLQiIyagRaCcYNUHID1Y27Eg2hwvgNlfjDivCoh2XJHuZaCHxC373pZMKCyGXM/E
+	 8UzNuWkvTtptAlUO96Ii+OspTILIcxv1TdPhycrmEJbBKVTGDHk3Qe4S3fPgjPDY/MzvF
+	 xx/deluBKbUc1ZA3KmrybFLhOddRqb51I0EtMdbXrLY0fIwopwpxzgoqapzikfwt3LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492113;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492114;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Cq5YkZljOPxQfH8zHYgutKSu+3kGwFLKl3W5yoVp21w=;
-	b=pOxS34ZRvQxJC1DWX2JOHJzZaGDGExtTn1KQSpZPhBpYUWah9esjqzLQJZcW7ax96iGk
-	 4cSPxmTs6URLx6fCaKemouUorXRA5AQ/Ge+XdJ9FEr5AvWATWvl2J8FM68EdeFP4dDz57
-	 ds4hGImFzF+8+jdgvJHpKywzxJ3mxOAT27eGvyh0vTAY3l9Pc9Tlb1ikLZ+3x7d+cpYde
-	 6O84S0UN39il/mKCjPdA1VaT0Fj42Q2sPQOsWYFc1fEP4JVOhXYGWnSlY4VkJvKlh+H3L
-	 R0sjVAnU7MCT8hETY23ML1z011bWoF4uNBXNlph4rMPidzLuWtluDqsv4dQQYnyOp0g==
+	bh=U5wlsBwQLYgwsnAyoY2HrzqunGNDKz24lMuqcH5SgAA=;
+	b=k8P6FmUp/Z0KR+5SJ2KWkZ2pIVoZdTcnu9Y9F0CSe7CXoFfB1ZBGCvBbOnU5/aGkjAcs
+	 4BHMZdc0J+4HjVjB9Ii5/CIIGTnTy7tTNOsd+SZtLM0s7MoWnekWhnQBQDv0jBrCasek5
+	 A25OWYLUhDU7rfeib7D1Px1UKEq5KGxXyfiXxWqhrVMrAo+D/lPe5EkIQ2hc61i7FlmOD
+	 nrVaMBVdXGnEXecP6PYMiKmgZGRliuZ4ZEXIef1w4KZ93oKLQOjQK05TsZL7G36RPymYE
+	 aWdeCS/JmWmugDurgkM33KiNpdW5YAPYB7N/bWxkpOFQMohxeQaFU/FVBn5K+ZsJveg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WNX3AwdU;
-	arc=none smtp.remote-ip=209.85.222.172
-Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=We9QPayS;
+	arc=none smtp.remote-ip=209.85.222.177
+Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34A1D606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1B75606A684
 	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34A1D606A31F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1B75606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WNX3AwdU
-Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-94b098d8ce5so448401685a.3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=We9QPayS
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-952643d2dffso734683485a.3
         for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492112; x=1799096912; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492113; x=1799096913; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Cq5YkZljOPxQfH8zHYgutKSu+3kGwFLKl3W5yoVp21w=;
-        b=WNX3AwdU4gONr7Z2101/HXBYs4Z1RftjccBOn1ef+mgem5Keqi+NFgnDgoaTtNc1MF
-         Asn4vgp/y9UKFbzcvpv4ta8u+iQy2moG6dz8bcX0Q1+RrwHSniF/PoRKRK5TJk8rFac3
-         tFbX8zZ+E4fqqYZfJydTwkpQmehupEgX/MaFzwRqgD9Vwj7pphtd1vZb/rNxv+8C5giO
-         RM0uZZQ8lBkmhffMlsBQa3UenzkFM11Qv7RwZa/ugPMfIvIYTs/tkIT/fjLbkegGVOpe
-         Qdt/sBW9lj/BqW/YoQZ4xIe2aLXypVXgbjITy8FIfN3ljPMd29tB0laXWt5Q6MnZiEzY
-         /XAg==
+        bh=U5wlsBwQLYgwsnAyoY2HrzqunGNDKz24lMuqcH5SgAA=;
+        b=We9QPayS16RpHW5q3oSr2SnLoM/kwXPUsnwdCef4KrOJNrLuo+QTeukiVK+gOEQImV
+         xjneyPjQN6oPdi7YYOLje1QH9NLVpIPjO2jejl/KxSEtDmXdnHBdwA/fgh40HXz7F7Fo
+         H8rFQ04n6cQZEh2R1cMIRjP6m9jRCWMIf7wBG7tIw0U9qC5VYcPqL4D+r3QI6v4T7FYF
+         yi3sVH38URBgKMicHildx2BPQenNj7wq+46Us8Nf2zWw4TxzI8XGNVS+ROhoCrZ4QeBB
+         NcP/SUmPIGQs/W01Rd38l7Aanhw1xI1pLrkLGBRKy/mV2jVgYf/8gYxMC/E8Fl5O/FNI
+         +ywA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492112; x=1799096912;
+        d=1e100.net; s=20260707; t=1798492113; x=1799096913;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Cq5YkZljOPxQfH8zHYgutKSu+3kGwFLKl3W5yoVp21w=;
-        b=BHz7dozAB2uTAcFmbzajyC+gEAJQoNQeMKHz9uzairlw5OFWwk1l8kaz0FLOZvuEUw
-         36Na6j8THXYmScGQLEl0C7N32c4cavcBSuM1p86QOtYfH+CBjsvvviraJS0R51q6LyJ+
-         LfJLddjjx0yIUtImImbl2jq8QqIlotdMYl3SRXsFtrA19ATPUCeX3liMRyz+Nr+BFZuU
-         uYkJ4TurcMiYZ9cVI3DlphrzZ6E1A/t+SkJFQPtIR5UpGbOx5M1T8Vx6/KbJZ9yN7i87
-         lf63KmV4QA578FfA9gOW/Zx7h/5dpPBLxTrFEtEh8VrCQHjsb9JAyTHBfIfr3vJcOA+m
-         +bwQ==
-X-Gm-Message-State: AB4q+uHyRI3JQOIURNzqeSbdoYXefQg/KI7Uh1lAUkboCt8G3bbfk3XF
-	MD3x75ymzQa40lMSsiek2sCuP7tIKOrR0WpuGuBe5mk5uNTCO17pMyi7APDW7Om6
-X-Gm-Gg: AZFdTZeFCLL9cmqTjECfQBjSUjqM6A02TzyEKpyjqD5E0LVnSdy9an6JnQjNzNqxtHA
-	jbd3DCn3ZPPgsoxGd3pe7sfs7OoJK0jgXkBkNGbu9vcUCfzhasOcbx4x1EC/uLmOaI908QOmTvI
-	zyehwDRHrRAmi7sw+V9lQM0MumgOZmfuc5XjJ8MWh8y4oZNt6LF/fnuF6AZRH/qB7MZMY82tccq
-	itcVFwZFRKJEW5SWRXrvt6MOgeGRMfuigLc1Bj6w86iSLUW12JU7RLA3Q3WTVqMHiBgBI/LBUP0
-	jUry76WelccmxCNjraouiE4V4O8zcre9Ao+Xbs1TxVX3EA0RfPLF5g01uIp5pnRq6/3+mNFt/XS
-	ZTYbuazPq4NWs1tXF59ytJeFrbuQEGmf3M9BX1+bEJTJ8hoV6ZB+nc7LVONXKfBtTWXwI3bsSQ7
-	SWk4VAmvN2e9eqaDYP76WoZqhfYBYCerKPqgS6HCL2uA79WayahAfY+R/lXgvGB0QOPmuobSB3D
-	Z0mn5Jq1DkQKslbiA4S4wg9K50B7E1S9PSioBpEPxM4a7OcAXRnPAGRkxEf45nWtOeEpCXMrUkz
-	h/yBJ1DMX1ofYm7rhsvRVSGyyPJStjN65lYlg1y42goNhO71z8EqlnL6To4BU0u/prOQIoOIry/
-	FSbPhfVDq2LNxLDEowP74RtMjbfLJ/GY3kzXAWYKXGRiuHnuFBd+KzSX7WRE/7Fm6PT1nLlvpHX
-	zx0DKPLl24lK3X0s9SAvTU/h0b9Y44NsMfS6JqKWMFSFdixae12zr77n8ym3fvZ0K3GzNa
-X-Received: by 2002:a05:620a:172a:b0:94c:b888:fdb7 with SMTP id af79cd13be357-9562e5cf490mr3967177785a.61.1798492112074;
+        bh=U5wlsBwQLYgwsnAyoY2HrzqunGNDKz24lMuqcH5SgAA=;
+        b=Ik4ANov7DZnA0ho34sqWUnQT/4njdI1yOE/ZQmyQfsTCClwY/3y8eFqHklH22RXiAC
+         etJ6ENkBgJA8wjneQMQN4Pca+kcuiCkCkDv4gpd0TlxlgSDs8qi/16FCi6lxZReWU05z
+         Q+FfJqcC/xX+jaXGEhDugZJ6cJuj7Zj3iYA7eC+P4dsAWQauWZlKd09TUJ2bWvPyXL8M
+         rLZH+M/eT146sv/Vb+aEgVyRHtfL45kagmhj34U39/TYBZ7wOPF3kksO0v88uIv6cEoz
+         YExb3V+n/wxtOzTFmNFiMV5IbcGtbVpMdWa2cPpw2U19zrID8gtxblDPFTahhIxkquC0
+         MpXQ==
+X-Gm-Message-State: AB4q+uGleCjGeCbG1P1jetTqO337GSxQ0zVUUiyiyL9cp82aaQccoOgD
+	liwUzeH0OZm9YbP29SonJZdttlqCr4zcny1KWsJKUdv3Pjvgstt1jXEMv1/Vr3Yv
+X-Gm-Gg: AZFdTZf6/j+sG01uUscNpLh09tdpWyFLx9BMYvS9THsqkp3v0QBm8uOF0+gQLHeoHDg
+	FBLOKzss+q9+/cxQpMMeBXsqA1BU+KVZJNrVxu8MOjeWl1LV/WCbCZASQt0U/deXEIRc17elOlC
+	LUnuaGcLs2rqRs4gq6Z7KyXimPEE7efHcZwo5Q7galpx1FCR2z8+TKHwzmjGWYLZymrskLvoSUK
+	KbyQQN865W5tbULHpLaGVu1ze955p4QVlxifdDf+PxuCUnNJXR0u+9R+0braanCrxT3AnMIUOgl
+	rBE1Nj50955XhKvKp8MxEt/4olgAVg7sYwZO1FVIBkAVbfMFhBZgjNSq3NYeM1yUe3xXiRwhu0E
+	sxxR0NdlsBFAOYnX07aKwMUyg9r4YYZpsxr1tloT3Aj6TfMMW3jShgmkMwEYrJJ4BKigmtISvG9
+	aU0CCj3+PjpEaTLdIvyQGG3bAexhGabh0JYeAdHYaF7jY+y2at9NePWJsSLce+0FSRFhYMcuz1L
+	dHLx31rz/uy3419llhlB9GBhNRdCl3oDPukhugf2T6M7cNRqd1wDdwVal80DYx88EVqeMTxG5ZY
+	EpoOHn5PDEhtFGblRZk1rPnWtAthVTbBcVtLSP7hycFx2JE5i/iSm612Qrhq+PbNp1cizcXqpI/
+	WpBqYGr1q35wUticUewIejPeOe7mbHPr76PH015yqpUb5y6lP3qYhhPRCjDxHDyZI8kYqSTWSSi
+	Qt7PQHA09hgbp5UAIp/JvF1W05DkpunkHy9byc0weCangNkj4XM8pbLYcpHZz1D2heWSvpnkoUQ
+	Am4dKXgDUxMc4SKrw==
+X-Received: by 2002:a05:620a:46a7:b0:949:733e:dde5 with SMTP id af79cd13be357-9562c6cc5e3mr4129503885a.66.1798492112673;
         Mon, 28 Dec 2026 13:08:32 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.31
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:08:31 -0800 (PST)
+        Mon, 28 Dec 2026 13:08:32 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +88,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 137/423] libselinux: avc_open(): do not undo a setenforce handled meanwhile
-Date: Mon, 28 Dec 2026 16:01:28 -0500
-Message-ID: <20261228210648.3758819-137-stephen.smalley.work@gmail.com>
+Subject: [PATCH 138/423] libsepol: find a conflicting name type transition in any rule order
+Date: Mon, 28 Dec 2026 16:01:29 -0500
+Message-ID: <20261228210648.3758819-138-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,292 +105,222 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The AVC of a process can stay permissive after the system was switched
-to enforcing, until the next setenforce or policy load: its
-selinux_check_access() and avc_has_perm() allow what the policy
-denies.
+Two type transitions with the same source, target, class and name and
+different new types conflict.  secilc accepts them in this order:
 
-This takes a program with threads that has opened the status page, and
-a switch to enforcing at the time avc_open() runs.  avc_open() reads
-the mode from the kernel and stores it in avc_enforcing afterwards.
-If the mode is switched in between and another thread calls
-selinux_status_updated(), or handles the netlink message, that thread
-sets avc_enforcing for the event, and avc_open() then stores the older
-mode over it.  The event is not reported a second time.
+    (typetransition install_t etc_t file "shadow" conf_t)
+    (typetransition useradd_t etc_t file "shadow" shadow_t)
+    (typetransition useradd_t etc_t file "shadow" conf_t)
 
-Mark the mode as unknown before it is read, and store the mode that
-was read only if it is still unknown then.
+With "secilc -c 32" the policy has the conf_t rule for useradd_t and
+not the shadow_t one; with the default version the policy is written
+and checkpolicy -b fails to read it.  The last two rules alone, and
+the other orders of the three, are refused with "Conflicting name type
+transition rules".
 
-Reference: ANT-2026-B79IYZTY
-Fixes: 05bdc03130d7 ("libselinux: use kernel status page by default")
+For a target, class and name, policydb_filetrans_insert() keeps a list
+with one entry for each new type, which has the set of the source
+types.  It looks for the source type in the entries up to the one of
+the new type of the rule, and stops there: an entry after it that has
+the source type is not seen.
+
+Go through the whole list before adding the source type to the entry
+of its new type.
+
+Reference: ANT-2026-ISF8Q5Z4
+Fixes: 42ae834a7428 ("libsepol,checkpolicy: optimize storage of filename transitions")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libselinux/src/avc.c                        |  14 +-
- libselinux/tests/.gitignore                 |   1 +
- libselinux/tests/Makefile                   |   6 +
- libselinux/tests/test_avc_open_setenforce.c | 180 ++++++++++++++++++++
- 4 files changed, 200 insertions(+), 1 deletion(-)
- create mode 100644 libselinux/tests/test_avc_open_setenforce.c
+ libsepol/src/policydb.c              |  10 ++-
+ libsepol/tests/libsepol-tests.c      |   2 +
+ libsepol/tests/test-filename-trans.c | 103 +++++++++++++++++++++++++++
+ libsepol/tests/test-filename-trans.h |  10 +++
+ 4 files changed, 123 insertions(+), 2 deletions(-)
+ create mode 100644 libsepol/tests/test-filename-trans.c
+ create mode 100644 libsepol/tests/test-filename-trans.h
 
-diff --git a/libselinux/src/avc.c b/libselinux/src/avc.c
-index 1b18792c0c59..b9ecdce652c3 100644
---- a/libselinux/src/avc.c
-+++ b/libselinux/src/avc.c
-@@ -223,6 +223,15 @@ static int avc_init_internal(const char *prefix,
- 	}
+diff --git a/libsepol/src/policydb.c b/libsepol/src/policydb.c
+index 1c15ad4671a4..36900bd43e38 100644
+--- a/libsepol/src/policydb.c
++++ b/libsepol/src/policydb.c
+@@ -2308,13 +2308,18 @@ int policydb_filetrans_insert(policydb_t *p, uint32_t stype, uint32_t ttype,
+ 			      uint32_t *present_otype)
+ {
+ 	filename_trans_key_t *ft, key;
+-	filename_trans_datum_t *datum, *last;
++	filename_trans_datum_t *datum, *last, *match;
  
- 	if (!avc_setenforce) {
-+		int unknown = -1;
-+
-+		/*
-+		 * Another thread may handle a setenforce event after the mode
-+		 * is read and before it is stored. Mark the mode as unknown
-+		 * first: selinux_status_updated() then cannot take the event
-+		 * for one already applied, and a mode set meanwhile is kept.
-+		 */
-+		__atomic_store_n(&avc_enforcing, unknown, __ATOMIC_SEQ_CST);
- 		enforcing = security_getenforce();
- 		if (enforcing < 0) {
- 			avc_log(SELINUX_ERROR,
-@@ -231,7 +240,10 @@ static int avc_init_internal(const char *prefix,
- 			rc = -1;
- 			goto err_status;
+ 	key.ttype = ttype;
+ 	key.tclass = tclass;
+ 	key.name = (char *)name;
+ 
++	/*
++	 * Walk the whole list: stype may already be present in a datum
++	 * that comes after the one for otype.
++	 */
+ 	last = NULL;
++	match = NULL;
+ 	datum = hashtab_search(p->filename_trans, (hashtab_key_t)&key);
+ 	while (datum) {
+ 		if (ebitmap_get_bit(&datum->stypes, stype - 1)) {
+@@ -2323,10 +2328,11 @@ int policydb_filetrans_insert(policydb_t *p, uint32_t stype, uint32_t ttype,
+ 			return SEPOL_EEXIST;
  		}
--		avc_enforcing = enforcing;
-+		(void)__atomic_compare_exchange_n(&avc_enforcing, &unknown,
-+						  enforcing, 0,
-+						  __ATOMIC_SEQ_CST,
-+						  __ATOMIC_SEQ_CST);
+ 		if (datum->otype == otype)
+-			break;
++			match = datum;
+ 		last = datum;
+ 		datum = datum->next;
  	}
- 	avc_running = 1;
- 	return rc;
-diff --git a/libselinux/tests/.gitignore b/libselinux/tests/.gitignore
-index e9ab6804f144..afc5e81ee145 100644
---- a/libselinux/tests/.gitignore
-+++ b/libselinux/tests/.gitignore
-@@ -45,6 +45,7 @@ test-restorecon-digest
- /test-digest-none
- /test-digest-rule-order
- /test-restorecon-foreign-proc
-+/test-avc-open-setenforce
- /test-label-init-failure
- /test-compare-order
- /test-validate-lifetime
-diff --git a/libselinux/tests/Makefile b/libselinux/tests/Makefile
-index 442ff5d12bfc..b0ffab6db300 100644
---- a/libselinux/tests/Makefile
-+++ b/libselinux/tests/Makefile
-@@ -75,11 +75,13 @@ test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-r
- 	./test-digest-none
- 	./test-digest-rule-order
- 	./test-restorecon-foreign-proc
-+	./test-avc-open-setenforce
- 	./test-label-init-failure
- 	./test-compare-order ../utils/sefcontext_compile
- 	./test-validate-lifetime
- 
- clean:
-+	rm -f test-avc-open-setenforce
- 	rm -f test-context-level
- 	rm -f test-restorecon-digest test-restorecon-errors test-restorecon-errno test-restorecon-exclude test-restorecon-xdev test-label-init-oom test-label-merge test-substitution-hash test-substitution-restorecon test-readable-fallback test-digest-inputs
- 	rm -f test-restorecon-stale-digest
-@@ -254,6 +256,10 @@ test: test-digest-rule-order
- test-digest-rule-order: test_digest_rule_order.c ../src/libselinux.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(PCRE_LDLIBS) -ldl -pthread
- 
-+test: test-avc-open-setenforce
-+test-avc-open-setenforce: test_avc_open_setenforce.c ../src/libselinux.a
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=security_getenforce,--wrap=security_compute_av_flags_raw $(PCRE_LDLIBS) -ldl -pthread
-+
- test: test-label-init-failure
- test-label-init-failure: test_label_init_failure.c android-label.o android-backend.o ../src/libselinux.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=calloc $(PCRE_LDLIBS) -ldl -pthread
-diff --git a/libselinux/tests/test_avc_open_setenforce.c b/libselinux/tests/test_avc_open_setenforce.c
++	datum = match;
+ 	if (!datum) {
+ 		datum = malloc(sizeof(*datum));
+ 		if (!datum)
+diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
+index b0c617d57be2..7c2aea9afd3d 100644
+--- a/libsepol/tests/libsepol-tests.c
++++ b/libsepol/tests/libsepol-tests.c
+@@ -23,6 +23,7 @@
+ #include "test-ebitmap.h"
+ #include "test-linker.h"
+ #include "test-linker-bounds.h"
++#include "test-filename-trans.h"
+ #include "test-cil-netifcon.h"
+ #include "test-cil-policy-conf.h"
+ #include "test-cil-order.h"
+@@ -104,6 +105,7 @@ static bool do_tests(int interactive, int verbose)
+ 	DECLARE_SUITE(cond_normalize);
+ 	DECLARE_SUITE(linker);
+ 	DECLARE_SUITE(linker_bounds);
++	DECLARE_SUITE(filename_trans);
+ 	DECLARE_SUITE(cil_netifcon);
+ 	DECLARE_SUITE(cil_policy_conf);
+ 	DECLARE_SUITE(cil_order);
+diff --git a/libsepol/tests/test-filename-trans.c b/libsepol/tests/test-filename-trans.c
 new file mode 100644
-index 000000000000..7f1d7a7508cf
+index 000000000000..d82895bb8261
 --- /dev/null
-+++ b/libselinux/tests/test_avc_open_setenforce.c
-@@ -0,0 +1,180 @@
++++ b/libsepol/tests/test-filename-trans.c
+@@ -0,0 +1,103 @@
++#include "test-filename-trans.h"
++
++#include <sepol/errcodes.h>
++#include <sepol/policydb/policydb.h>
++
++/* type and class values, only used as indices by policydb_filetrans_insert() */
++#define INSTALL_T 1
++#define USERADD_T 2
++#define PASSWD_T 3
++#define ETC_T 4
++#define CONF_T 5
++#define SHADOW_T 6
++#define FILE_CLASS 1
++
++int filename_trans_test_init(void)
++{
++	return 0;
++}
++
++int filename_trans_test_cleanup(void)
++{
++	return 0;
++}
++
 +/*
-+ * avc_open() asks the kernel for the enforcing mode and stores the answer
-+ * afterwards. If another thread handles a setenforce event in between, seen
-+ * on the status page or over netlink, the older answer must not replace it.
++ * A name-based type transition is stored as one datum per result type, each
++ * holding the set of source types.  A source type that already has a result
++ * must be found whatever the position of its datum, also when the datum of
++ * the new result comes first:
++ *
++ *     type_transition install_t etc_t:file conf_t "shadow";
++ *     type_transition useradd_t etc_t:file shadow_t "shadow";
++ *     type_transition useradd_t etc_t:file conf_t "shadow";
 + */
-+#define _GNU_SOURCE
-+#include <assert.h>
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <selinux/avc.h>
-+#include <selinux/selinux.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <unistd.h>
-+#include "avc_internal.h"
-+
-+/* struct selinux_status_t as exported by the kernel */
-+static struct {
-+	uint32_t version;
-+	uint32_t sequence;
-+	uint32_t enforcing;
-+	uint32_t policyload;
-+	uint32_t deny_unknown;
-+} status = { 1, 2, 0, 1, 1 };
-+
-+static char mnt[] = "/tmp/selinux-avc-open-setenforce-XXXXXX";
-+static char path[sizeof(mnt) + 16];
-+static int status_fd = -1;
-+
-+/* the part of the other thread, run while avc_open() reads the mode */
-+static void (*meanwhile)(void);
-+static unsigned callbacks;
-+
-+int __wrap_security_getenforce(void);
-+int __wrap_security_compute_av_flags_raw(const char *scon, const char *tcon,
-+					 security_class_t tclass,
-+					 access_vector_t requested,
-+					 struct av_decision *avd);
-+
-+/* Update the status page the way the kernel does on setenforce. */
-+static void setenforce(uint32_t enforcing)
++static void test_filename_trans_insert_conflict(void)
 +{
-+	status.sequence += 2;
-+	status.enforcing = enforcing;
-+	assert(pwrite(status_fd, &status, sizeof(status), 0) ==
-+	       (ssize_t)sizeof(status));
-+}
-+
-+/* The mode is read, then it changes, and only then is the old one returned. */
-+int __wrap_security_getenforce(void)
-+{
-+	int enforcing = status.enforcing;
-+
-+	if (meanwhile) {
-+		setenforce(!enforcing);
-+		meanwhile();
-+	}
-+	return enforcing;
-+}
-+
-+/* Every permission is decided and none is allowed. */
-+int __wrap_security_compute_av_flags_raw(const char *scon, const char *tcon,
-+					 security_class_t tclass,
-+					 access_vector_t requested,
-+					 struct av_decision *avd)
-+{
-+	(void)scon;
-+	(void)tcon;
-+	(void)tclass;
-+	(void)requested;
-+	memset(avd, 0, sizeof(*avd));
-+	avd->decided = ~0U;
-+	return 0;
-+}
-+
-+static void do_nothing(void)
-+{
-+}
-+
-+static void poll_status_page(void)
-+{
-+	assert(selinux_status_updated() == 1);
-+}
-+
-+/* As avc_netlink_check_nb() handles a SELNL_MSG_SETENFORCE message. */
-+static void drain_netlink(void)
-+{
-+	assert(avc_process_setenforce(status.enforcing) == 0);
-+}
-+
-+static int setenforce_cb(int enforcing)
-+{
-+	assert(enforcing == (int)status.enforcing);
-+	callbacks++;
-+	return 0;
-+}
-+
-+static int quiet_log(int type, const char *fmt, ...)
-+{
-+	(void)type;
-+	(void)fmt;
-+	return 0;
-+}
-+
-+static void check_mode(void)
-+{
-+	security_id_t sid;
++	policydb_t p;
++	filename_trans_key_t key;
++	const filename_trans_datum_t *datum;
++	uint32_t otype;
++	char name[] = "shadow";
 +	int rc;
 +
-+	assert(avc_context_to_sid_raw("u:r:t:s0", &sid) == 0);
-+	errno = 0;
-+	rc = avc_has_perm_noaudit(sid, sid, 1, 1, NULL, NULL);
-+	if (status.enforcing)
-+		assert(rc == -1 && errno == EACCES);
-+	else
-+		assert(rc == 0);
++	CU_ASSERT_FATAL(policydb_init(&p) == 0);
++
++	rc = policydb_filetrans_insert(&p, INSTALL_T, ETC_T, FILE_CLASS, name,
++				       NULL, CONF_T, NULL);
++	CU_ASSERT_EQUAL(rc, SEPOL_OK);
++	rc = policydb_filetrans_insert(&p, USERADD_T, ETC_T, FILE_CLASS, name,
++				       NULL, SHADOW_T, NULL);
++	CU_ASSERT_EQUAL(rc, SEPOL_OK);
++
++	/* conflict with the second datum, the first one has the new result */
++	otype = 0;
++	rc = policydb_filetrans_insert(&p, USERADD_T, ETC_T, FILE_CLASS, name,
++				       NULL, CONF_T, &otype);
++	CU_ASSERT_EQUAL(rc, SEPOL_EEXIST);
++	CU_ASSERT_EQUAL(otype, SHADOW_T);
++
++	/* duplicate of the rule in the second datum */
++	otype = 0;
++	rc = policydb_filetrans_insert(&p, USERADD_T, ETC_T, FILE_CLASS, name,
++				       NULL, SHADOW_T, &otype);
++	CU_ASSERT_EQUAL(rc, SEPOL_EEXIST);
++	CU_ASSERT_EQUAL(otype, SHADOW_T);
++
++	/* a new source type is still added to the datum of its result */
++	rc = policydb_filetrans_insert(&p, PASSWD_T, ETC_T, FILE_CLASS, name,
++				       NULL, SHADOW_T, NULL);
++	CU_ASSERT_EQUAL(rc, SEPOL_OK);
++
++	CU_ASSERT_EQUAL(p.filename_trans_count, 3);
++
++	key.ttype = ETC_T;
++	key.tclass = FILE_CLASS;
++	key.name = name;
++	datum = hashtab_search(p.filename_trans, (hashtab_key_t)&key);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(datum);
++	CU_ASSERT_EQUAL(datum->otype, CONF_T);
++	CU_ASSERT_EQUAL(ebitmap_cardinality(&datum->stypes), 1);
++	CU_ASSERT_TRUE(ebitmap_get_bit(&datum->stypes, INSTALL_T - 1));
++
++	datum = datum->next;
++	CU_ASSERT_PTR_NOT_NULL_FATAL(datum);
++	CU_ASSERT_EQUAL(datum->otype, SHADOW_T);
++	CU_ASSERT_EQUAL(ebitmap_cardinality(&datum->stypes), 2);
++	CU_ASSERT_TRUE(ebitmap_get_bit(&datum->stypes, USERADD_T - 1));
++	CU_ASSERT_TRUE(ebitmap_get_bit(&datum->stypes, PASSWD_T - 1));
++
++	CU_ASSERT_PTR_NULL(datum->next);
++
++	policydb_destroy(&p);
 +}
 +
-+/*
-+ * Open the AVC while the system is in mode `from' and avc_enforcing still
-+ * holds `stale', its initializer or what an earlier AVC left there.
-+ */
-+static void check_open(int from, int stale, void (*action)(void))
++int filename_trans_add_tests(CU_pSuite suite)
 +{
-+	setenforce(from);
-+	avc_enforcing = stale;
-+	callbacks = 0;
-+
-+	/* an application maps the status page before starting its threads */
-+	assert(selinux_status_open(0) == 0);
-+
-+	meanwhile = action;
-+	assert(avc_open(NULL, 0) == 0);
-+	meanwhile = NULL;
-+
-+	check_mode();
-+	assert(callbacks == (action ? 1 : 0));
-+
-+	avc_destroy();
-+}
-+
-+int main(void)
-+{
-+	union selinux_callback cb = { .func_log = quiet_log };
-+	long pagesize = sysconf(_SC_PAGESIZE);
-+
-+	selinux_set_callback(SELINUX_CB_LOG, cb);
-+	cb.func_setenforce = setenforce_cb;
-+	selinux_set_callback(SELINUX_CB_SETENFORCE, cb);
-+
-+	/* a plain directory with a status file stands in for selinuxfs */
-+	assert(pagesize > 0);
-+	assert(mkdtemp(mnt));
-+	snprintf(path, sizeof(path), "%s/status", mnt);
-+	status_fd = open(path, O_RDWR | O_CREAT | O_EXCL | O_CLOEXEC, 0600);
-+	assert(status_fd >= 0);
-+	assert(ftruncate(status_fd, pagesize) == 0);
-+	set_selinuxmnt(mnt);
-+
-+	for (int from = 0; from <= 1; from++) {
-+		for (int stale = 0; stale <= 1; stale++) {
-+			check_open(from, stale, NULL);
-+			check_open(from, stale, do_nothing);
-+			check_open(from, stale, poll_status_page);
-+
-+			/* the state avc_netlink_acquire_fd() leaves */
-+			avc_app_main_loop = 1;
-+			check_open(from, stale, drain_netlink);
-+			avc_app_main_loop = 0;
-+		}
++	if (NULL == CU_add_test(suite, "filename_trans_insert_conflict",
++				test_filename_trans_insert_conflict)) {
++		CU_cleanup_registry();
++		return CU_get_error();
 +	}
-+
-+	close(status_fd);
-+	assert(unlink(path) == 0);
-+	assert(rmdir(mnt) == 0);
-+	puts("AVC open setenforce: setenforce during avc_open() passed");
 +	return 0;
 +}
+diff --git a/libsepol/tests/test-filename-trans.h b/libsepol/tests/test-filename-trans.h
+new file mode 100644
+index 000000000000..62271aab38d0
+--- /dev/null
++++ b/libsepol/tests/test-filename-trans.h
+@@ -0,0 +1,10 @@
++#ifndef TEST_FILENAME_TRANS_H__
++#define TEST_FILENAME_TRANS_H__
++
++#include <CUnit/Basic.h>
++
++int filename_trans_test_init(void);
++int filename_trans_test_cleanup(void);
++int filename_trans_add_tests(CU_pSuite suite);
++
++#endif
 -- 
 2.56.1
 
