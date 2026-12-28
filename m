@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492175;
-	b=47OYCSwjK54P3ZxPRGHXR5w/Ogq2m6EdiVoAx0bRE0kAPOSrj1kg8wYuw+HJ9D3wCNhl
-	 6OMOIjnVAdk/qZ5LokpBVXEzryHxo1LofycCyLP6sJ3edHoAoqX7t1JnHzZRbBmEiNJ+N
-	 JGKOd8qMP/U5xo49BRWjRNNXxqCXbIQRYxtCCK0k5iwOIWeCwbDBOhYNKuZMgnXq64/fQ
-	 F4FWK1cjMc7yToJdiW41geG264NtayWuC86FynO/+14nFqH7BLZEMVrDtUcmuDRenRZej
-	 smG62/01C3IIpSIWfqFCgRuYngMUqIP/E8mLsiWW9RJ/wpzwFlMNRGtkppy8mkn/G2w==
+	t=1798492176;
+	b=OOsALmOysKD0GNEd49PjvMsjKwVAJJ8x73ER40GZucg4X+OzGURsdTk9oE+XKDtppdz/
+	 JARQrDWa+JhjPxNFyH6sGKQuBfiw+BC0C7kJZYk9BJu1v00veTlz+e3mzVdFGfxggrfMz
+	 2ejf1z/6JgmyYQOhPYfSiDUCtx+3q/LNtqoE4WqQf07JAkx2kTXjanuf9Lyeg1BXQc8CY
+	 uuzEYJRPqfAkWodm8Ov25J69fWotkvJ5rOKNSc4Cc9G+lDse6trdIcesOzboojsEq3omt
+	 3N/ZLQtrfMupMkkF6yFLzH59TTlXnVWc67zgRrKmzBFd9GA/CPpa7W4zfVv8NGfehyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492175;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492176;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=IB6d2Kn9ccOxX54vm5xfkIMfEWvMWAObHOb3e40kFLk=;
-	b=wwJt4VNT3BlYM2ML6Vo5I7QjVdAK5zU6F13r+8TGC4zj/OBWrbQKtp4L1f2Yn5bus5DJ
-	 pygDcKt9Yhf/Va78+NjY9u7PPyD88NyaUCzNLM08l/BboFAcBo4HZuOY3yg94XHTrugmF
-	 7hwLGivPz1+4aR4735KBGbOEYTDjrWycqHHPgGw07OTJ3ivuX8kLndb0J2FWRbpqOp9r5
-	 6NsqoFXfcGH8Rp9rM7K/u2MDDpenYjoDbVCcd8S9IXYSloMenhrCUX5G87pPBhmwWF4vh
-	 WuaG8V/IueRnP5byC7z7/M7lmmibBDxPdOMAUF2AqSFG1PCeVLgL87F1ltydnfeW09w==
+	bh=MmKG2nDDd5X7oA1TFLuqLG8vhRbgCQv+4OzvxloHwjg=;
+	b=gOVW3OgtB3xl6j6BAgs8BFiSyDTULbU/iCJsiZS5pE4Zgq83A3CD9F0eELoS+wi88jF7
+	 3cmDHoDPImb5hrY7yWDSiX2GnBXnLCEFUOMBZ8UA0M9S9jPG1THI4HdGAtYNyWnxe9t7F
+	 LylMVmVr56KQPeAuBROvb6wIXi2eF0p4N1HhsUzn51kq4FWkXNh34npKDbXgWIDNBtAKn
+	 y9ylTK+Dv6+hP4J3j99OYXd+xlu0ejejVCeck+z6NPMyZcZHN6XhJyzDkLlbPKyD3PbU3
+	 TZmxfEYAluS/dQvuGvBvLk0C3SmySR2uxkTKHhRt34UJaLaU+InTNr5ijVaZTLtf//Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aAxd8LVh;
-	arc=none smtp.remote-ip=209.85.222.177
-Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aR9u0gwF;
+	arc=none smtp.remote-ip=209.85.222.172
+Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 776D5606A695
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 776D5606A695
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 425D4606A68A
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 425D4606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aAxd8LVh
-Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-95460a4e78cso689628885a.0
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aR9u0gwF
+Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-951589aea94so579526685a.3
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492174; x=1799096974; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492175; x=1799096975; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IB6d2Kn9ccOxX54vm5xfkIMfEWvMWAObHOb3e40kFLk=;
-        b=aAxd8LVh++1EQasBQfuAiF+U0Bk10TCz5gKgWgij/TfKB373ezf/ehcEbiCON+KETu
-         WEWmEmKyTc7kCT77jDWyv3OyLJmkx1ZAeXTn3ZwJRPEEe+EseMnmeQWliMs7s+yhsK8c
-         36RGfd4oAN9p/KYGjJp4aC/ZuRzHlmjEj7Sf1rrY8sb5E6QaIcuKSmYpbIp8n74WJRlu
-         P6+BNnAW/wjY5yxQA7cb1mcxC2Sw7vffb4fCqtOu1ziNhZ7AB1M8AcWMdQz8k/y8s7ft
-         yGV1TmeMfNF4KF6DJUgmlJ1ShayMKRzetuiXupcQHbOBhPeXPZUH0jRt8942YvAjWIbO
-         kOTQ==
+        bh=MmKG2nDDd5X7oA1TFLuqLG8vhRbgCQv+4OzvxloHwjg=;
+        b=aR9u0gwF4ez46GSHzdPhi72GMS5KR2zdt9O2ibPPwkMnyITnZ6WwhOnHh1W49Wvmu7
+         3ox1wYSKRLDjOg1qleyJrGvWJcIg5tQAv/DxvdMoka2aYu307qKQ7SBB5MNlffX0q7zh
+         ejF6Uc1sAFSKIWuPJk+g2E0+JSm0N3YFryqqvVynTEa0tzN8HVl7dE7yUPFgogLcc4Qp
+         NaLLKLJS/6lZfDE0h50747T+TJojprYwEa6nK/8i7qxx5c76p5krj5XUqAYzGcHTSwH+
+         f0Yms+Qe/1yED7VLMbSUCVtOP31ZskAF95N0sRr+V8KTfHzipcRjpJ/xww2jvIMlFLbc
+         U+qw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492174; x=1799096974;
+        d=1e100.net; s=20260707; t=1798492175; x=1799096975;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IB6d2Kn9ccOxX54vm5xfkIMfEWvMWAObHOb3e40kFLk=;
-        b=HGBpdVv/H3z4WN2n6fI92tvzveJMOuoIy4lUOKm1Ogv4hWUB6YVOUbp/qkaQ902vFV
-         FnvmiGajq+uttbdwj2fs3kbeCWvNsuQ1ja7RD0on30kPSIZPPNw6g3+4KKU9WtT2ko49
-         4536+txmMng/yRzRxzcOpMdDZ+zJN/x9bm/4M/QzPJrERrMk93WjIZ8+t/3DEhKjPVZ6
-         pb1hXct0mRlpkPE+KcofiSzZbXqYkpW+5lJwvzlyhO3nH1K0+/fod6tL+77DGyGHG62N
-         aBwSqUM1xeAVzqGgoGzZmkRVxhTIMEXH13phPxdP0iaN8+Sa2teTuhGdSIIzI+Dx/ocG
-         zUlA==
-X-Gm-Message-State: AB4q+uFjazXtPw5D+b3iGaitK6DxNOi/C4FmtSZPfecct4yhacWXysQy
-	UNpkLy4XiwDUgBnvSXQTCYS06i+lYTLs16jajvqc5awamf4tDqy/VSCXt6FfX1Jz
-X-Gm-Gg: AZFdTZchT3oMqeOUo8PphLr6dCSpQyqqAP6wbVIm5q1M3BEM6wUHwpsfDY8AOHoSV3N
-	JoPQyZ1OlpP6f7czv2es14hCvOgPlHDpMlXj0+aVmlHgH1QhuLNasFpeeOG2jPZ+2CuGA7D4+I7
-	x9Si0utO/TyO0N1HIrw46z59IYWEJkbxzm1UD4P8QewZHZMWhVlekJ7S2lJ/bohH06NAUDLHvGW
-	bY8v7dhdPU4XXu9BFFngtftGeU44ZS2mbwlW6ktu2Jqlz0a8osh+z/tvpHYnN8i4XKomFjXx0s6
-	uoDRQzO/qacZtdIFXR6pJIngSv/erAeg6lMiS4ZC26308/bEENEncTkFeZfixvA2e8EmH1LLkcf
-	ukS9g113X9BkzjLZuVtJr6xx6cl7hnVFtlVUbdMcErOUZamEY8xHGfUiHjP2QqCnSRV7jFezerX
-	dh+ybtN2jO3Wp1RwUPPZcY6koaULWsjQxz/Rc8J78ZnW7kueHYcItC9WOYFnVrhYLjj//1sIr5I
-	9G+1Wrh2Tv5KmzIzk4grzUB/Jvo5NzfGbS+JKwxjqbrOZt2Terp2/K6LXSoQLpWs7KpX+E7u9+y
-	lS1Gmw0OuS1xpzOzjRpYXLZ+g0vWPNSnnuF4BqxHO/FRrbg/HFg0kAgqFQ+HYNOCQWshrmvJ06/
-	3qlnKYVU6MqXKFUZW4TPCFrzR5RoToNOq3K1m2uIMx1FsTMxow/Sp98UFLQY/UgOp8gcUFb5PwZ
-	C2sxAgkHhpobeI13inhW+BvVCNTWEuAGMgB67EwASOfWhMHLRizlMkAXH3nD/tbnkM4oF0
-X-Received: by 2002:a05:620a:408c:b0:94e:c1dc:dfb8 with SMTP id af79cd13be357-9562c2eca82mr3698755585a.61.1798492174480;
-        Mon, 28 Dec 2026 13:09:34 -0800 (PST)
+        bh=MmKG2nDDd5X7oA1TFLuqLG8vhRbgCQv+4OzvxloHwjg=;
+        b=DPoQHbduu9mo/RZbND3ACfXp/Fh1j9pzN0RQYPWgGzfrPpEpm3aAdrxRRCQKxgcAer
+         fLTwt0MPc0pCX26D/M9u8418PiJluiW0MMYKXo3gH7S79POqnWWQz0iDXex1JqLJj1va
+         o6O6uYMpCeszQq/nv4Dwk7EO3sG2o+s+m0XER9pBQGXfT1gH+p8EHyI/Kqt4tPkvAHCF
+         7oxLBiyGFhE5+bOmwMrw7BdUrIzTKZOVqmwCg95vHUduNNPPONR6vqcr99T+5hYBFzwq
+         Gz/+yqBeskzytKbERnhnw6aZn9r8XCqMqxIJHLJGgVrPgn1BHBrvW5n67uWV+pGeaBex
+         qSFA==
+X-Gm-Message-State: AB4q+uFRdKDgbnxe/L1mjcH8cL2ip5VvddWJbsr6ZyS+BSCERqKvLFHq
+	jpRy0Bh1G0t9JWpaFKk8ZuGMYN+DqpIDuvKHQo/2JErN7ZrOMwd28mp+Ly2XQF03
+X-Gm-Gg: AZFdTZdyFJBDf1q9EU1F5sRqkXlSQiGjfOamVCg9VG9LVBaMF/PpdPnzTpiEuewpQCC
+	DQSub9gJayOzwzWiErZvFXZ9IM0MUOWfiW3kQriDh8uE6+QlBey1KCs3Va9nWXKFJnVawixMKHa
+	7eQF8RqhIXcJmcNJxAKOBpKqGoHdqgXF3EK8cjER9CB08jntIer1YhAikmU+4FM5dX1UvUtXckK
+	HzIQRfJbvYexaQC3/gh4xyy0+ZZTAZeZzOZjKGbkZd+8PkjRFxXF1tbZ81ibs7qIKvJaMsHVjYi
+	+KCS/OKVLGl+5qWZVWTyqmYZy+4cgF7MHhREV18A0o3JZBThp8c4V4KcXHCexagTex1/wU3YoMX
+	bO97xtj2vT+Qxp1NcDwL0YyqfJ3lQkGCHvhmWkbtnuz7GBcqLR9/Baj7M+WZc/X2U10M93dPHlP
+	jjOEBTaYr9L7zBzeCSc83ARLcmC0gcCwWIjSvTT1eWKHtarFNg7HoCIgNRUcBYLtXWLD12wcjCi
+	o5wT2PF7mY9mbFsk7GX0ESfAs4PhvlLFSdHcr0/0ak/71ezGxAobAw8TKvVBNXpD1UuwtlCfxgt
+	IrFQ19xFoqStmjIDQh9n8uYU/hq4tcxj5APTtCotAXbMDcc1FNWB+Ybur0v/R7/TZEY0wHBsO/W
+	EEtsjhGZPdOqX/e3bpq06AQvcLTVE+FUeMGtWqNXS+HEU6z1R5ku+3czBr+wxVaxl4ENabojSpk
+	ZcRmKMc84trhwlznpIgtTCy2tyXc9Aug2iJOVjymU4jUhxYLPxSIzOjzVjpmCcEWGDtRvE
+X-Received: by 2002:a05:620a:4449:b0:949:7bb1:ac5a with SMTP id af79cd13be357-9562c2ecd2amr3787595685a.16.1798492175157;
+        Mon, 28 Dec 2026 13:09:35 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.33
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Mon, 28 Dec 2026 13:09:34 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 244/423] libsepol/cil: do not free uninitialized type attribute maps after a failure
-Date: Mon, 28 Dec 2026 16:03:15 -0500
-Message-ID: <20261228210648.3758819-244-stephen.smalley.work@gmail.com>
+Subject: [PATCH 245/423] libselinux: setexecfilecon(): compare the raw contexts
+Date: Mon, 28 Dec 2026 16:03:16 -0500
+Message-ID: <20261228210648.3758819-245-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,191 +104,309 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When memory runs out while the maps between types and attributes of
-a binary policy are filled in, the policy is destroyed with the
-entries that were not reached yet holding what malloc() returned, and
-freeing those as bitmaps ends with a segmentation fault.
+If one request to mcstransd fails during setexecfilecon(), the
+function can leave out the fallback type without an error: it returns
+0 and the context for the program is that of the caller.  dpkg then
+runs a maintainer script in dpkg_t and not in dpkg_script_t.
 
-Each entry was initialized just before it was filled in.  Allocate
-the two arrays zeroed, which is an empty bitmap, so that every entry
-is valid from the start.
+Whether the policy has a transition for the file is decided by
+comparing the context of the caller with the computed one, and both
+are translated, each by a request of its own.  A request that fails
+gives the raw context back, so the same context can be s0-s2 in one
+and SystemLow-Secret in the other, and they are no longer equal.
 
-Fixes: b19eafb97feb ("Squashed 'libsepol/cil/' content from commit c13ce01")
-Reference: ANT-2026-Z4UQ1XPP
+Use the raw functions for the four calls.  The contexts are only
+compared and given back to the kernel, and mcstransd is no longer
+asked.
+
+Reference: ANT-2026-ERNGBI5S
+Fixes: a2737333c795 ("libselinux: Refactor rpm_execcon() into a new setexecfilecon()")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsepol/.gitignore                           |  1 +
- libsepol/cil/src/cil_binary.c                 |  6 +-
- libsepol/tests/.gitignore                     |  1 +
- libsepol/tests/Makefile                       | 10 +-
- .../tests/regression/test_cil_typeattr_oom.c  | 91 +++++++++++++++++++
- 5 files changed, 104 insertions(+), 5 deletions(-)
- create mode 100644 libsepol/tests/regression/test_cil_typeattr_oom.c
+ libselinux/src/setexecfilecon.c        |  14 +-
+ libselinux/tests/.gitignore            |   1 +
+ libselinux/tests/Makefile              |   7 +
+ libselinux/tests/test_setexecfilecon.c | 191 +++++++++++++++++++++++++
+ 4 files changed, 209 insertions(+), 4 deletions(-)
+ create mode 100644 libselinux/tests/test_setexecfilecon.c
 
-diff --git a/libsepol/.gitignore b/libsepol/.gitignore
-index afee05969f4b..eb0ea6de7098 100644
---- a/libsepol/.gitignore
-+++ b/libsepol/.gitignore
-@@ -13,3 +13,4 @@ tests/regression/test_cil_permissionx_range
- tests/regression/test_netifcon_order
- tests/regression/test_neverallowxperm_cond
- tests/regression/test_cil_deny_tail
-+tests/regression/test_cil_typeattr_oom
-diff --git a/libsepol/cil/src/cil_binary.c b/libsepol/cil/src/cil_binary.c
-index 5a158c1c6d23..a5fec6feadc8 100644
---- a/libsepol/cil/src/cil_binary.c
-+++ b/libsepol/cil/src/cil_binary.c
-@@ -700,12 +700,10 @@ static int __cil_typeattr_bitmap_init(policydb_t *pdb)
- 	int rc = SEPOL_ERR;
- 	uint32_t i;
+diff --git a/libselinux/src/setexecfilecon.c b/libselinux/src/setexecfilecon.c
+index e0d6f3b7de4e..6b3550e5c94a 100644
+--- a/libselinux/src/setexecfilecon.c
++++ b/libselinux/src/setexecfilecon.c
+@@ -13,15 +13,21 @@ int setexecfilecon(const char *filename, const char *fallback_type)
+ 	if (is_selinux_enabled() < 1)
+ 		return 0;
  
--	pdb->type_attr_map = cil_malloc(pdb->p_types.nprim * sizeof(ebitmap_t));
--	pdb->attr_type_map = cil_malloc(pdb->p_types.nprim * sizeof(ebitmap_t));
-+	pdb->type_attr_map = cil_calloc(pdb->p_types.nprim, sizeof(ebitmap_t));
-+	pdb->attr_type_map = cil_calloc(pdb->p_types.nprim, sizeof(ebitmap_t));
+-	rc = getcon(&mycon);
++	/*
++	 * Use raw contexts throughout: they are only compared with each
++	 * other and handed back to the kernel. Translated contexts are
++	 * not canonical, since each translation request may independently
++	 * fall back to the raw context.
++	 */
++	rc = getcon_raw(&mycon);
+ 	if (rc < 0)
+ 		goto out;
  
- 	for (i = 0; i < pdb->p_types.nprim; i++) {
--		ebitmap_init(&pdb->type_attr_map[i]);
--		ebitmap_init(&pdb->attr_type_map[i]);
- 		if (ebitmap_set_bit(&pdb->type_attr_map[i], i, 1)) {
- 			rc = SEPOL_ERR;
- 			goto exit;
-diff --git a/libsepol/tests/.gitignore b/libsepol/tests/.gitignore
-index ac53817c1efc..24b73d814e1b 100644
---- a/libsepol/tests/.gitignore
-+++ b/libsepol/tests/.gitignore
-@@ -10,3 +10,4 @@ libsepol-tests
- /regression/test_cil_rangetransition
- /regression/test_neverallowxperm_cond
- /regression/test_cil_deny_tail
-+/regression/test_cil_typeattr_oom
-diff --git a/libsepol/tests/Makefile b/libsepol/tests/Makefile
-index 5d30ffc49bcf..d411290e247a 100644
---- a/libsepol/tests/Makefile
-+++ b/libsepol/tests/Makefile
-@@ -62,6 +62,7 @@ clean:
- 	rm -f regression/test_typebounds_depth
- 	rm -f regression/test_neverallowxperm_cond
- 	rm -f regression/test_cil_deny_tail
-+	rm -f regression/test_cil_typeattr_oom
- 	rm -f regression/test_cil_context_cats
- 	rm -f regression/test_cil_empty_allowx
- 	rm -f regression/test_cil_permissionx_range
-@@ -109,6 +110,13 @@ test: test-cil-deny-tail
- test-cil-deny-tail: regression/test_cil_deny_tail
- 	./regression/test_cil_deny_tail
+-	rc = getfilecon(filename, &fcon);
++	rc = getfilecon_raw(filename, &fcon);
+ 	if (rc < 0)
+ 		goto out;
  
-+regression/test_cil_typeattr_oom: regression/test_cil_typeattr_oom.c $(LIBSEPOL)
-+	$(CC) $(CPPFLAGS) -I../cil/include $(CFLAGS) $(LDFLAGS) -o $@ $< $(LIBSEPOL) -Wl,--wrap=malloc
+-	rc = security_compute_create(
++	rc = security_compute_create_raw(
+ 		mycon, fcon, string_to_security_class("process"), &newcon);
+ 	if (rc < 0)
+ 		goto out;
+@@ -40,7 +46,7 @@ int setexecfilecon(const char *filename, const char *fallback_type)
+ 			goto out;
+ 	}
+ 
+-	rc = setexeccon(newcon);
++	rc = setexeccon_raw(newcon);
+ out:
+ 
+ 	if (rc < 0 && security_getenforce() == 0)
+diff --git a/libselinux/tests/.gitignore b/libselinux/tests/.gitignore
+index 700fa204d712..b13c90629f15 100644
+--- a/libselinux/tests/.gitignore
++++ b/libselinux/tests/.gitignore
+@@ -50,6 +50,7 @@ test-restorecon-digest
+ /test-avc-open-setenforce
+ /test-context-check-failure
+ /test-restorecon-xattr-symlink
++/test-setexecfilecon
+ /test-label-init-failure
+ /test-compare-order
+ /test-validate-lifetime
+diff --git a/libselinux/tests/Makefile b/libselinux/tests/Makefile
+index 5a859fd19196..06cd9ca8a0c9 100644
+--- a/libselinux/tests/Makefile
++++ b/libselinux/tests/Makefile
+@@ -80,6 +80,7 @@ test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-r
+ 	./test-avc-open-setenforce
+ 	./test-context-check-failure
+ 	./test-restorecon-xattr-symlink
++	./test-setexecfilecon
+ 	./test-label-init-failure
+ 	./test-compare-order ../utils/sefcontext_compile
+ 	./test-validate-lifetime
+@@ -88,6 +89,7 @@ test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-r
+ 	./test-class-cache-flush
+ 
+ clean:
++	rm -f test-setexecfilecon
+ 	rm -f test-restorecon-xattr-symlink
+ 	rm -f test-avc-open-setenforce
+ 	rm -f test-context-check-failure
+@@ -283,6 +285,11 @@ test: test-avc-open-setenforce
+ test-avc-open-setenforce: test_avc_open_setenforce.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=security_getenforce,--wrap=security_compute_av_flags_raw $(PCRE_LDLIBS) -ldl -pthread
+ 
++SETEXECFILECON_WRAPS = is_selinux_enabled security_getenforce string_to_security_class getcon getcon_raw getfilecon getfilecon_raw security_compute_create security_compute_create_raw setexeccon setexeccon_raw
++test: test-setexecfilecon
++test-setexecfilecon: test_setexecfilecon.c ../src/libselinux.a
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(SETEXECFILECON_WRAPS)) $(PCRE_LDLIBS) -ldl -pthread
 +
-+test: test-cil-typeattr-oom
-+test-cil-typeattr-oom: regression/test_cil_typeattr_oom
-+	./regression/test_cil_typeattr_oom
-+
- regression/test_conditional_order: regression/test_conditional_order.c $(LIBSEPOL)
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< $(LIBSEPOL)
- 
-@@ -158,4 +166,4 @@ ifeq (,$(findstring -flto,$(CFLAGS) $(LDFLAGS)))
- test: test-cil-hashtab-failure
- endif
- 
--.PHONY: all policies clean test test-conditional-count test-typebounds-depth test-cil-deny-tail test-neverallowxperm-cond test-conditional-order test-cil-context-cats test-cil-empty-allowx test-cil-permissionx-range test-netifcon-order test-cil-hashtab-failure test-cil-rangetransition
-+.PHONY: all policies clean test test-conditional-count test-cil-typeattr-oom test-typebounds-depth test-cil-deny-tail test-neverallowxperm-cond test-conditional-order test-cil-context-cats test-cil-empty-allowx test-cil-permissionx-range test-netifcon-order test-cil-hashtab-failure test-cil-rangetransition
-diff --git a/libsepol/tests/regression/test_cil_typeattr_oom.c b/libsepol/tests/regression/test_cil_typeattr_oom.c
+ XATTR_WRAPS = getxattr fgetxattr removexattr fremovexattr statfs statfs64
+ test: test-restorecon-xattr-symlink
+ test-restorecon-xattr-symlink: test_restorecon_xattr_symlink.c ../src/libselinux.a
+diff --git a/libselinux/tests/test_setexecfilecon.c b/libselinux/tests/test_setexecfilecon.c
 new file mode 100644
-index 000000000000..51170128f0f8
+index 000000000000..7f2d3b415d50
 --- /dev/null
-+++ b/libsepol/tests/regression/test_cil_typeattr_oom.c
-@@ -0,0 +1,91 @@
-+#undef NDEBUG
++++ b/libselinux/tests/test_setexecfilecon.c
+@@ -0,0 +1,191 @@
++#define _GNU_SOURCE
 +#include <assert.h>
 +#include <errno.h>
 +#include <stdio.h>
 +#include <stdlib.h>
 +#include <string.h>
++#include <selinux/selinux.h>
 +
-+#include <sepol/policydb.h>
++/*
++ * setexecfilecon() must reach the same exec context whether or not the
++ * context translation daemon answers, including when it answers only
++ * some of the requests made during one call.
++ *
++ * The kernel interfaces are replaced by the *_raw wrappers below. The
++ * translating variants are modelled on top of them in the way libselinux
++ * layers them, with a translation daemon that can be told to refuse one
++ * request, in which case the context is passed through unchanged.
++ */
 +
-+#include "../../cil/src/cil_binary.h"
++#define RAW_RANGE ":s0-s2"
++#define TRANS_RANGE ":SystemLow-Secret"
++#define CURRENT_CONTEXT "root:sysadm_r:dpkg_t" RAW_RANGE
++#define FALLBACK_CONTEXT "root:sysadm_r:dpkg_script_t" RAW_RANGE
++#define TRANSITION_CONTEXT "root:sysadm_r:hello_t" RAW_RANGE
++#define FILE_CONTEXT "system_u:object_r:dpkg_var_lib_t:s0"
++#define MAX_REQUESTS 8
 +
-+static const char base[] =
-+	"(handleunknown deny) (mls false) "
-+	"(sid kernel) (sidorder (kernel)) "
-+	"(sensitivity s0) (sensitivityorder (s0)) "
-+	"(user system_u) (role test_r) (type test_t) (type a_t) (type b_t) "
-+	"(userrole system_u test_r) (roletype test_r test_t) "
-+	"(userlevel system_u (s0)) (userrange system_u ((s0) (s0))) "
-+	"(sidcontext kernel (system_u test_r test_t ((s0) (s0)))) "
-+	"(class file (read)) (classorder (file)) "
-+	"(allow test_t self (file (read))) ";
++int __wrap_is_selinux_enabled(void);
++int __wrap_security_getenforce(void);
++security_class_t __wrap_string_to_security_class(const char *name);
++int __wrap_getcon_raw(char **con);
++int __wrap_getcon(char **con);
++int __wrap_getfilecon_raw(const char *path, char **con);
++int __wrap_getfilecon(const char *path, char **con);
++int __wrap_security_compute_create_raw(const char *scon, const char *tcon,
++				       security_class_t tclass, char **newcon);
++int __wrap_security_compute_create(const char *scon, const char *tcon,
++				   security_class_t tclass, char **newcon);
++int __wrap_setexeccon_raw(const char *con);
++int __wrap_setexeccon(const char *con);
 +
-+/* Used in a rule and not empty, so it is kept and pass 2 sets up the maps. */
-+static const char attr[] = "(typeattribute attr) "
-+			   "(typeattributeset attr (a_t b_t)) "
-+			   "(allow test_t attr (file (read))) ";
++static int has_transition;
++static unsigned int request, refused, cases;
++static char exec_context[128];
 +
-+static sepol_policydb_t *pdb;
-+static unsigned int calls, fail_at;
-+
-+void *__real_malloc(size_t size);
-+void *__wrap_malloc(size_t size);
-+
-+void *__wrap_malloc(size_t size)
++static int translate(const char *in, char **out, const char *from,
++		     const char *to)
 +{
-+	void *ptr;
++	size_t len = strlen(in), from_len = strlen(from);
 +
-+	/* Count from the moment both maps exist: next come their nodes. */
-+	if (pdb && pdb->p.attr_type_map && ++calls == fail_at) {
-+		errno = ENOMEM;
-+		return NULL;
++	if (++request != refused && len > from_len &&
++	    !strcmp(in + len - from_len, from)) {
++		if (asprintf(out, "%.*s%s", (int)(len - from_len), in, to) < 0)
++			*out = NULL;
++	} else {
++		*out = strdup(in);
 +	}
-+
-+	/* Poison the block so that an unset pointer in it is a bad one. */
-+	ptr = __real_malloc(size);
-+	if (ptr)
-+		memset(ptr, 0xa5, size);
-+	return ptr;
++	return *out ? 0 : -1;
 +}
 +
-+static int build(cil_db_t *db, unsigned int n)
++int __wrap_is_selinux_enabled(void)
 +{
++	return 1;
++}
++
++int __wrap_security_getenforce(void)
++{
++	return 1;
++}
++
++security_class_t __wrap_string_to_security_class(const char *name)
++{
++	assert(!strcmp(name, "process"));
++	return 2;
++}
++
++int __wrap_getcon_raw(char **con)
++{
++	*con = strdup(CURRENT_CONTEXT);
++	return *con ? 0 : -1;
++}
++
++int __wrap_getcon(char **con)
++{
++	char *raw;
 +	int rc;
 +
-+	calls = 0;
-+	fail_at = n;
-+	assert(sepol_policydb_create(&pdb) == 0);
-+	assert(sepol_policydb_set_typevers(pdb, POLICY_KERN) == 0);
-+	rc = cil_binary_create_allocated_pdb(db, pdb);
-+	sepol_policydb_free(pdb);
-+	pdb = NULL;
++	if (__wrap_getcon_raw(&raw) < 0)
++		return -1;
++	rc = translate(raw, con, RAW_RANGE, TRANS_RANGE);
++	free(raw);
 +	return rc;
 +}
 +
-+static void check(const char *extra, unsigned int nodes)
++int __wrap_getfilecon_raw(const char *path, char **con)
 +{
-+	cil_db_t *db;
-+	unsigned int n;
++	assert(!strcmp(path, "/postinst"));
++	*con = strdup(FILE_CONTEXT);
++	return *con ? (int)strlen(*con) + 1 : -1;
++}
 +
-+	cil_db_init(&db);
-+	assert(cil_add_file(db, "base.cil", base, strlen(base)) == 0);
-+	if (extra)
-+		assert(cil_add_file(db, "extra.cil", extra, strlen(extra)) ==
-+		       0);
-+	assert(cil_compile(db) == 0);
++int __wrap_getfilecon(const char *path, char **con)
++{
++	char *raw;
++	int rc;
 +
-+	assert(build(db, 0) == SEPOL_OK);
-+	for (n = 1; n <= nodes; n++)
-+		assert(build(db, n) == SEPOL_ERR);
++	if (__wrap_getfilecon_raw(path, &raw) < 0)
++		return -1;
++	rc = translate(raw, con, RAW_RANGE, TRANS_RANGE);
++	free(raw);
++	return rc ? rc : (int)strlen(*con) + 1;
++}
 +
-+	cil_db_destroy(&db);
++int __wrap_security_compute_create_raw(const char *scon, const char *tcon,
++				       security_class_t tclass, char **newcon)
++{
++	assert(tclass == 2);
++	/* The kernel only knows raw contexts. */
++	if (strcmp(scon, CURRENT_CONTEXT) || strcmp(tcon, FILE_CONTEXT)) {
++		errno = EINVAL;
++		return -1;
++	}
++	*newcon = strdup(has_transition ? TRANSITION_CONTEXT : CURRENT_CONTEXT);
++	return *newcon ? 0 : -1;
++}
++
++int __wrap_security_compute_create(const char *scon, const char *tcon,
++				   security_class_t tclass, char **newcon)
++{
++	char *rscon, *rtcon, *rnewcon;
++	int rc;
++
++	if (translate(scon, &rscon, TRANS_RANGE, RAW_RANGE) < 0)
++		return -1;
++	if (translate(tcon, &rtcon, TRANS_RANGE, RAW_RANGE) < 0) {
++		free(rscon);
++		return -1;
++	}
++	rc = __wrap_security_compute_create_raw(rscon, rtcon, tclass, &rnewcon);
++	free(rscon);
++	free(rtcon);
++	if (!rc) {
++		rc = translate(rnewcon, newcon, RAW_RANGE, TRANS_RANGE);
++		free(rnewcon);
++	}
++	return rc;
++}
++
++int __wrap_setexeccon_raw(const char *con)
++{
++	assert(strlen(con) < sizeof(exec_context));
++	strcpy(exec_context, con);
++	return 0;
++}
++
++int __wrap_setexeccon(const char *con)
++{
++	char *raw;
++	int rc;
++
++	if (translate(con, &raw, TRANS_RANGE, RAW_RANGE) < 0)
++		return -1;
++	rc = __wrap_setexeccon_raw(raw);
++	free(raw);
++	return rc;
++}
++
++static void run_cases(const char *expected)
++{
++	/* 0: every translation request is answered. */
++	for (refused = 0; refused <= MAX_REQUESTS; refused++) {
++		request = 0;
++		exec_context[0] = '\0';
++		assert(setexecfilecon("/postinst", "dpkg_script_t") == 0);
++		/* Each request made had its turn at being refused. */
++		assert(request < MAX_REQUESTS);
++		assert(!strcmp(exec_context, expected));
++		cases++;
++	}
 +}
 +
 +int main(void)
 +{
-+	/* A type takes a node in each of the two maps, an attribute in one. */
-+	check(NULL, 6);
-+	check(attr, 7);
-+	puts("CIL type/attribute map out of memory: 13 cases passed");
++	has_transition = 0;
++	run_cases(FALLBACK_CONTEXT);
++	has_transition = 1;
++	run_cases(TRANSITION_CONTEXT);
++
++	printf("PASS %u setexecfilecon cases\n", cases);
 +	return 0;
 +}
 -- 
