@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798492136;
-	b=LN0a9AFq0RksXcTQdcQnd1fFDLLkkFYh+onkhG1q8pNZSfvKlkhBvowQ70+HxCiojiuz
-	 bJjMVnZ4QR0zuZd4lxhAkWGl6EnQnox58UaiHzSCoVTyyLcSpge9+WqPTBAkjr8vzMYVG
-	 9aqauAPFsOcosnIfrQW92nqa3Kv7jHne7tePsTayAryrEP91DQbFAGRetlD7F6uZCG568
-	 B32EypUuMydrfwmpiUrsEKLS5SfL3Y806wn2dABt/Qc/3nIx5WxtqxFjVdk6+OxcJAfn2
-	 UpP0Rd1E5Fsn5VyxjADEjr34opM3XFZz4mJL5YOjA2vIZPuCF+Jb8+m0c1XYqlr/o4g==
+	b=Fle6cA+FMwXH1pW7n6e+SwpBZimAHjDopDE5dg2PB3apSphFBHBsFkYYxFmpvYWY015c
+	 6ToNMldXadnBn+karNluJXdYGV/HEFm1ZvVjdMlqbvnKJwWMt06RLjlmfmxY+3N1bkDC9
+	 Ip/BTvgXbvbuycR7znXj1+jOsB8qtdFQdQX6fj8GQZrfnScO98Oq+u0GAdCHSehxOIqU0
+	 TnRVXx52iwOBgv+FklIBTEJ0cjjIr/aC9aVjoDhjZaNQk9dpvxEpvxWE7oCPRM3e4TV8Y
+	 I0pAwa+VqNmlrOTWcGeca/XCGcUinqjT+w31gqpdQ+01kIRtEhrye1R/J6NwHJQ46Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798492136;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=X1WS1zyQLKrW5v7aifLUV0fEBLF5MFdZV2ZPjFX1kRU=;
-	b=gaoZ+QQjPXhtGwS46DvqGWZXCU3VRLCsFNHa1ZR59gzZ/+6opXn92BU4dBrCKrXAQq2g
-	 7+FS76cpYwHX/xrfO1Gip/eNS5hNvHDqPZacLHgj8sXkY0byqOpgJyGsZot1k+eAInG68
-	 vIuZKawUfzdobzh8MLXQVJMNAHbUByQYJmXdnrXkvyY8GUE7ReMmyFWeC/YF1bKhOrgmP
-	 m645/dgWFg92AFgpGT9Krtj/TrmBRofBjPRFUbxzbvEXMR9YLe5sodELcS4bYplPsr4CC
-	 i3zm17RBO4F2xP6b+M9vP/zNLZh+gw8HvZMLSDNnUYC/yFwcb6iTQ9Z34HuIYD8wAvQ==
+	bh=l5Uo7F0mn/L/h0BQwpjdhZMeVrzezATTQk4cqDbHJys=;
+	b=IgbzaSHd4lnnug3/ee0kSE7ZwYwLPDYclWEKSuEFsvPn0490bzNWsinH2a55TLY6mRfd
+	 PrZHJXIT9tXcAfNC019KrY4yaD+JLPDXRgTmvBGl3cs+NifJ18uTtoelFsPO1U1ik2mhh
+	 fJv6QCetvB0GyCkHKy2G5SnBTy0MJHYh1y+JmmzB4oFa5ZCjUL48Ss6Iin0pRj9VXgyRR
+	 73OqoV4onzNEsMk2eeSs6D7vlKKo8hqKpzaGaxSLlFmYPyGIt1edpUkXMSKLe7v3zo8hm
+	 DM+AOfBT8vfW2CTURZyIT2Bsn4WulTWF7vdw1XTvBuLZt7Ckzxgd68e16W3sSh+0ggg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0MsxCpU9;
-	arc=none smtp.remote-ip=209.85.222.171
-Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jJDf35uD;
+	arc=none smtp.remote-ip=209.85.222.172
+Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEE8B606A68C
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEE8B606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C253606A68E
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C253606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0MsxCpU9
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-94b098d8ce5so448420085a.3
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jJDf35uD
+Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-96409406075so169594285a.3
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798492135; x=1799096935; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=X1WS1zyQLKrW5v7aifLUV0fEBLF5MFdZV2ZPjFX1kRU=;
-        b=0MsxCpU9GdmOGoPuTV8TNroZNtGZbNYEtFiEG/80L/+/NFLvFDVrnFB8TErTVHD3D0
-         XkyQGZ3aqu81BR6bsBbshiZing21eyFIH4x8Q9WKO90Zi7sf1J3pElefzHhqZJ+JZwxP
-         b/3MHYtw65kXsPpq3Xt1WiBnodxAlKdDQ0D/JjFackRV8NEe9n0Nja5G69JTeeqxD+je
-         1dzAvv2FZ8NjS1FMOF7ZYPzEfdo6AxqfFvc7qrEMNnMUnnkJdh9bm/iAYr7NmElE6+uT
-         DlTjxofLs1ypPdEC2uQH+zyQD7shrvVrzFS9sEV2c6iF1Gqc5Tsr8eppG2LdXLKU2BYy
-         L1Tg==
+        bh=l5Uo7F0mn/L/h0BQwpjdhZMeVrzezATTQk4cqDbHJys=;
+        b=jJDf35uDiKIpR8oRiyNBnhhtgmOo8R12Pjiz6bYKo446/oF2MhnGwsbYVAynAYRx6s
+         9rmz1otf30xiX9dEcwLVJMsjBzUUokLuROUgYSle5pwRTdOXMC/Dbd3ao41in8fQW4ZV
+         YiuArOsxAEyq/tn6KkPM2h6yDUi9aqMsHpQ8a/QTF4GeR0l+TsngB9Ttq2a2Nb/3Sc+f
+         sVhuMBsbwivremscCj8x7ZNCSpZj8lgg2KJ3S4H7pPWJEyGcsSQ5sKEor6JfaifOMCDS
+         qkKmhRQJpPd9QVYEPhBbng3Qv7WuXXZ2TihZi3sszIMPYK/M+isR46pQX2V5uN/KBpRX
+         WKKg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798492135; x=1799096935;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=X1WS1zyQLKrW5v7aifLUV0fEBLF5MFdZV2ZPjFX1kRU=;
-        b=EJlW6SjiSl2oKLryqC62KFRKoGo5AT0ircuhjfa4nYHxpzOfo6KU5mCR8Kl4lqUysK
-         RufcUBft85HfnfuxIvEA096cJ2VwzEpqs253QEhvZTqWYrpi0R6PFXB+4q9I5awwE7ey
-         JCnIxZbMsT3wqM2fF8YEGd/srmo38nkN7XygXkxDs8LiyjNOo/e5A4CK8s4XVyWQBGuK
-         WZahxxR1Ti5Y3ro22hT88sal5Fovly08R17iJ6xPVt5WAYnnAS1KPXemwtp/Z3NqC54U
-         AdzdpubfNVu5tswJF5G3FfRs5WNqhLQB2PGx+5z3uE9YDUXP40AFb5BkAJiFS1A/zVe4
-         RvdQ==
-X-Gm-Message-State: AB4q+uG1xvi6Jm3cAYCI5/HcpvJXuoo09dPjCbMXFwKGTBtujJThu9F/
-	wtyo+Wmd9rEYkGGGLtOWSjWkLU3d+Ww9EG64rtA+unmvCOY8tHVlgGauIHq9CzIQ
-X-Gm-Gg: AZFdTZe3ymE7sBw31BWBdM/Yv2jK7W56JMeVCxLAcYiBg7lHcnWh2pT82gWsyMEsRq/
-	9l+dohsBygYuxsfO9WvyU+a0ZEGzccvlldjZDFyFWzd/MrfRtMo+/ileyv0AaSBjKOUCjv7n4Wk
-	yucbYrIvpQDjk+0syvpCboNUFYnDkyG7c4PfW4YyDBcRw0U3SSKMbcaaoVSowmMFWqoPKDD0Mlx
-	p0UCtk1Rro9poNAlzshbTHoCEJORC+DR0g8A8PL4tiAlpJELzg7oMJuDAvULHJ1+NzP6pSX5yek
-	yfEdlbcwSrmUQZk2T8JNaRgZMaMdZOdrp5SA5Wi4xRsY4tz8E+jntmL79HD6GpvOPcQ+dD1Dj8/
-	tvObnEo6F3SoOXOsAmabMUSeh1yZJ3xSZDIXnIR2uDUQG6boO3y2MzTz5x/5oJ/fBbkt1f+Db9D
-	mHlQeC5FxnasQoP/jfGIGMD5QSKMLhLbfrBwqkRaC8USXP3E3T0ZgB10g50fSPaF/P+aaK6H7xv
-	isR7AzScnARsMJ9aXtfMbCIACYvyXFpZSvb1YhReoqNV6kYXbGFOBPV3qZlSt0/N1Y/26uTQv64
-	DJOtRQYWiccEHRdlBYMYtT+HLBKL3Mm5Sgc43tQF56jg9oL6tlTuAe+KjcQYmKsNq55f7ItUWS6
-	kXK4iMgD2Wf+k9zZIiCGydDLFZ9f3vJnx17VEHrsvSwSQwnAID7n9tKigvED+XPctQeyjYyOZ/p
-	P7qdxfQa1cfEC3ziRtyuz+eBYgyvimhQwd6x2OAXSQEDrCAveTheHqR1scKoZtg1T171yW
-X-Received: by 2002:a05:620a:c41:b0:949:3066:5551 with SMTP id af79cd13be357-9562ec8de23mr3561631585a.79.1798492134763;
-        Mon, 28 Dec 2026 13:08:54 -0800 (PST)
+        bh=l5Uo7F0mn/L/h0BQwpjdhZMeVrzezATTQk4cqDbHJys=;
+        b=CY7OAc+XXqGYFRRlZWZa8JOcyBUT+UVFhnGE5gvp1tUhQKr0Mvvr3jfD34lgBeQwfo
+         XpccV4Qd1m9OrrRDE3LCYbfEdElWkp1GAEf+uI8u/uM/knyWDzE/jpDhnOpQXShuBzLd
+         rJtOa75O3Q5ZkUzanh61HLcXUnU9JevxSE+ME4znMG9LCJgKbeKyUhXFMjG1zKxmbCuy
+         1cx8knktdAl0ry4ON/XK3b1y/85nh7CoNk+9zMwIIpAz5GDLFoVZ6sMnDzQfvUaKhWlu
+         4OtmzVKHAoZl5Sbk17kVBj05BQrJfFy4dits7j7B7y686NC1nvQbW4/WndQxOSufjhze
+         gW4w==
+X-Gm-Message-State: AB4q+uHkjV264i9R67DOKRN0VqsOkjjaDySMH7d3ckZJpPq5URkU6nx0
+	8aEQp0/dDwMcxcJG0w+8SYBBQz2eTDiXF5zJMasKGCexR/85vrei3JKuH8P2NFa6
+X-Gm-Gg: AZFdTZdWTlw8SdqPqC+4xPi3kIfxWfIVz77Wo+V4skxKUmHcz67iKst3WgRFkfWf+Q2
+	bzbDdBnha9ZZA7TB/5k3cMO8VGToAw+J4T24pkQrsL7cgZcz3UI9rCwRkuAHxQjoPQYYuv3u8JV
+	IKBi55O7LWy9z4+swBovsLmFnKWRtfajuYBg2biIFRpfayvWgNl4Fi7QHLVgQJLmh8cBs9Zmdtp
+	afy0ttQAVCOuUJTiczYRFQrIUNAXkq3wTkhrd7lSdDxiJqAFyRMYDF9ObyC7YxdAphIpBIEbz/F
+	4o6D1+AEqZZKQYmpFJe6UVf+nr8bygw+N89AYP8wb6vLr9U2h9cHwy77atbekEHNNTCrRajt5gw
+	LgcFSha5/RXEsf7d+rOI4zkVCXUCc1dXIWRWYIf/WbnQsdwF620m5iVubCJIpnR2Fkd5uODt4SD
+	mapCNIKSd2qKDFMc/cABhPLRg8ZTB7LTf/6F+7Z8jzI+gB1fCnvFycmOld/sdSq7pw3o1It5vXs
+	xOkoTQ7RthluHcmVj04SbKd/UfkHYmf87tWqgSeMozdXau3wr07Lf243/xQYvMFHx7SijGnPiuv
+	93lN++1riqfexiz3FlAyQdF14qkvMt96CSvFoGoIl0a0NSABHHVza7CbNpl9PBnJVz8pgJ8LCWr
+	+5pr4fOu2MYG+5Du2y921su1ILobuyl09zilS03QuF2AK77JdXVD0rBTDQidefPQ/AWdwdOBRvt
+	Auz8/2onHSxiWEktJPSS6zySPj8m+zt07lWIl2OIlep+OwT0EsZl6e/c0Qv1DxRGY5lQG/
+X-Received: by 2002:a05:620a:454f:b0:94a:d25c:ac3e with SMTP id af79cd13be357-9562c0041d4mr3723442685a.83.1798492135425;
+        Mon, 28 Dec 2026 13:08:55 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:08:54 -0800 (PST)
+        Mon, 28 Dec 2026 13:08:55 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 176/423] libsepol/cil: write an extended permission rule once per mapped class
-Date: Mon, 28 Dec 2026 16:02:07 -0500
-Message-ID: <20261228210648.3758819-176-stephen.smalley.work@gmail.com>
+Subject: [PATCH 177/423] libsepol/cil: check the values of ibpkeycon, ibendportcon and Xen ranges
+Date: Mon, 28 Dec 2026 16:02:08 -0500
+Message-ID: <20261228210648.3758819-177-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,252 +104,375 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-For an extended permission rule on a classmap,
+secilc compiles statements with values that the binary policy cannot
+hold, without a message:
 
-    (classmap dev_files (io))
-    (classmapping dev_files io (chr_file (ioctl)))
-    (classmapping dev_files io (blk_file (ioctl)))
-    (allowx app_t dev_t (ioctl dev_files (0x5401)))
+    (ibpkeycon fe80:: 65537 CTX)       is stored as pkey 1
+    (ibendportcon mlx5_0 257 CTX)      is stored as port 1
 
-secil2conf writes the name of the classmap as the class,
+and others to a policy that libsepol refuses to read, with "Invalid
+ocontext" and no word about the statement:
 
-    allowxperm app_t dev_t : dev_files ioctl { 0x5401 };
+    (ibpkeycon fe80:: (5 4) CTX)
+    (ibendportcon mlx5_0 0 CTX)
+    (iomemcon (0xfebff 0xfebe0) CTX)
+    (ioportcon (0x3ff 0x3f8) CTX)
 
-which checkpolicy does not know.  secilc compiles the rule for each
-class that the classmap stands for.
+The pkey and the port are read as 32 bit numbers and stored in 16 and
+8 bits, and none of the four statements has its values checked, as
+those of portcon and pirqcon are.
 
-Write the rule once for each of these classes, as is done for the
-type rules.
+Refuse a pkey above 0xffff, a port outside of 1-255, and a range
+whose end is below its start, as checkpolicy does.
 
-Fixes: 3fe4499f7d55 ("libsepol/cil: Add ability to write policy.conf file from CIL AST")
-Reference: ANT-2026-BEB4M3BO
+Fixes: e564f7b5bd51 ("libsepol: Add Infiniband Pkey handling to CIL")
+Fixes: 28663ff13555 ("libsepol: Add IB end port handling to CIL")
+Reference: ANT-2026-TD35ZAGW
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsepol/cil/src/cil_policy.c            |  32 ++++---
- libsepol/tests/libsepol-tests.c          |   2 +
- libsepol/tests/test-cil-permx-classmap.c | 116 +++++++++++++++++++++++
- libsepol/tests/test-cil-permx-classmap.h |  10 ++
- 4 files changed, 149 insertions(+), 11 deletions(-)
- create mode 100644 libsepol/tests/test-cil-permx-classmap.c
- create mode 100644 libsepol/tests/test-cil-permx-classmap.h
+ libsepol/cil/src/cil_build_ast.c     |  31 ++++
+ libsepol/tests/libsepol-tests.c      |   2 +
+ libsepol/tests/test-cil-ocon-range.c | 225 +++++++++++++++++++++++++++
+ libsepol/tests/test-cil-ocon-range.h |  10 ++
+ 4 files changed, 268 insertions(+)
+ create mode 100644 libsepol/tests/test-cil-ocon-range.c
+ create mode 100644 libsepol/tests/test-cil-ocon-range.h
 
-diff --git a/libsepol/cil/src/cil_policy.c b/libsepol/cil/src/cil_policy.c
-index 88fb0b96c306..4ef2364c036d 100644
---- a/libsepol/cil/src/cil_policy.c
-+++ b/libsepol/cil/src/cil_policy.c
-@@ -1185,7 +1185,7 @@ static void cil_xperms_to_policy(FILE *out, struct cil_permissionx *permx)
- 		kind = "???";
+diff --git a/libsepol/cil/src/cil_build_ast.c b/libsepol/cil/src/cil_build_ast.c
+index 945b6e98a2a6..c7c42c076068 100644
+--- a/libsepol/cil/src/cil_build_ast.c
++++ b/libsepol/cil/src/cil_build_ast.c
+@@ -28,6 +28,7 @@
+  */
+ 
+ #include <stdlib.h>
++#include <inttypes.h>
+ #include <stdio.h>
+ #include <string.h>
+ #include <ctype.h>
+@@ -4366,6 +4367,14 @@ int cil_gen_ibpkeycon(__attribute__((unused)) struct cil_db *db,
+ 		ibpkeycon->pkey_high = ibpkeycon->pkey_low;
  	}
  
--	fprintf(out, "%s %s {", DATUM(permx->obj)->fqn, kind);
-+	fprintf(out, "%s {", kind);
- 
- 	ebitmap_for_each_positive_bit(permx->perms, node, i) {
- 		if (need_first == CIL_TRUE) {
-@@ -1279,6 +1279,9 @@ static void cil_av_rulex_to_policy(FILE *out, struct cil_db *db,
- {
- 	const char *kind;
- 	struct cil_symtab_datum *src, *tgt;
-+	struct cil_list *class_list;
-+	struct cil_list_item *i1;
-+	const char *class;
- 	unsigned int s;
- 
- 	src = rule->src;
-@@ -1302,20 +1305,27 @@ static void cil_av_rulex_to_policy(FILE *out, struct cil_db *db,
- 		break;
- 	}
- 
--	if (tgt->fqn != CIL_KEY_NOTSELF && tgt->fqn != CIL_KEY_OTHER) {
--		fprintf(out, "%s %s %s : ", kind, src->fqn, tgt->fqn);
--		cil_xperms_to_policy(out, rule->perms.x.permx);
--		fprintf(out, ";\n");
--		return;
--	}
--
--	for (s = 0; s < (unsigned int)db->num_types; s++) {
--		if (cil_notself_other_to_policy(out, db, kind, rule, s)) {
--			fprintf(out, " : ");
-+	class_list = cil_expand_class(rule->perms.x.permx->obj);
-+	cil_list_for_each(i1, class_list) {
-+		class = DATUM(i1->data)->fqn;
-+		if (tgt->fqn != CIL_KEY_NOTSELF && tgt->fqn != CIL_KEY_OTHER) {
-+			fprintf(out, "%s %s %s : %s ", kind, src->fqn, tgt->fqn,
-+				class);
- 			cil_xperms_to_policy(out, rule->perms.x.permx);
- 			fprintf(out, ";\n");
-+			continue;
-+		}
++	if (ibpkeycon->pkey_low > ibpkeycon->pkey_high ||
++	    ibpkeycon->pkey_high > 0xffff) {
++		cil_log(CIL_ERR, "Invalid ibpkey range %u-%u\n",
++			ibpkeycon->pkey_low, ibpkeycon->pkey_high);
++		rc = SEPOL_ERR;
++		goto exit;
++	}
 +
-+		for (s = 0; s < (unsigned int)db->num_types; s++) {
-+			if (cil_notself_other_to_policy(out, db, kind, rule,
-+							s)) {
-+				fprintf(out, " : %s ", class);
-+				cil_xperms_to_policy(out, rule->perms.x.permx);
-+				fprintf(out, ";\n");
-+			}
- 		}
+ 	if (!parse_current->next->next->next->cl_head) {
+ 		ibpkeycon->context_str = parse_current->next->next->next->data;
+ 	} else {
+@@ -4854,6 +4863,13 @@ int cil_gen_ibendportcon(__attribute__((unused)) struct cil_db *db,
+ 		goto exit;
  	}
-+	cil_list_destroy(&class_list, CIL_FALSE);
- }
  
- static void cil_av_rule_to_policy(FILE *out, struct cil_db *db,
++	if (ibendportcon->port == 0 || ibendportcon->port > 0xff) {
++		cil_log(CIL_ERR, "Invalid ibendport port %u\n",
++			ibendportcon->port);
++		rc = SEPOL_ERR;
++		goto exit;
++	}
++
+ 	if (!parse_current->next->next->next->cl_head) {
+ 		ibendportcon->context_str =
+ 			parse_current->next->next->next->data;
+@@ -5009,6 +5025,14 @@ int cil_gen_iomemcon(struct cil_db *db, struct cil_tree_node *parse_current,
+ 		iomemcon->iomem_high = iomemcon->iomem_low;
+ 	}
+ 
++	if (iomemcon->iomem_low > iomemcon->iomem_high) {
++		cil_log(CIL_ERR,
++			"Invalid iomem range 0x%" PRIx64 "-0x%" PRIx64 "\n",
++			iomemcon->iomem_low, iomemcon->iomem_high);
++		rc = SEPOL_ERR;
++		goto exit;
++	}
++
+ 	if (parse_current->next->next->cl_head == NULL) {
+ 		iomemcon->context_str = parse_current->next->next->data;
+ 	} else {
+@@ -5098,6 +5122,13 @@ int cil_gen_ioportcon(struct cil_db *db, struct cil_tree_node *parse_current,
+ 		ioportcon->ioport_high = ioportcon->ioport_low;
+ 	}
+ 
++	if (ioportcon->ioport_low > ioportcon->ioport_high) {
++		cil_log(CIL_ERR, "Invalid ioport range 0x%x-0x%x\n",
++			ioportcon->ioport_low, ioportcon->ioport_high);
++		rc = SEPOL_ERR;
++		goto exit;
++	}
++
+ 	if (parse_current->next->next->cl_head == NULL) {
+ 		ioportcon->context_str = parse_current->next->next->data;
+ 	} else {
 diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
-index f48620d05e36..70b23aa29fed 100644
+index 70b23aa29fed..a1b1a1b5c4ab 100644
 --- a/libsepol/tests/libsepol-tests.c
 +++ b/libsepol/tests/libsepol-tests.c
-@@ -63,6 +63,7 @@
- #include "test-cil-levels.h"
+@@ -64,6 +64,7 @@
  #include "test-kernel-to-cil-cond.h"
  #include "test-cil-empty-cats.h"
-+#include "test-cil-permx-classmap.h"
+ #include "test-cil-permx-classmap.h"
++#include "test-cil-ocon-range.h"
  #include "test-cil-validatetrans.h"
  #include "test-cil-filecon-any.h"
  #include "test-cil-write-ast-classorder.h"
-@@ -157,6 +158,7 @@ static bool do_tests(int interactive, int verbose)
- 	DECLARE_SUITE(cil_levels);
+@@ -159,6 +160,7 @@ static bool do_tests(int interactive, int verbose)
  	DECLARE_SUITE(kernel_to_cil_cond);
  	DECLARE_SUITE(cil_empty_cats);
-+	DECLARE_SUITE(cil_permx_classmap);
+ 	DECLARE_SUITE(cil_permx_classmap);
++	DECLARE_SUITE(cil_ocon_range);
  	DECLARE_SUITE(cil_validatetrans);
  	DECLARE_SUITE(cil_filecon_any);
  	DECLARE_SUITE(cil_write_ast_classorder);
-diff --git a/libsepol/tests/test-cil-permx-classmap.c b/libsepol/tests/test-cil-permx-classmap.c
+diff --git a/libsepol/tests/test-cil-ocon-range.c b/libsepol/tests/test-cil-ocon-range.c
 new file mode 100644
-index 000000000000..d5845748fa0f
+index 000000000000..4b9511a80e1d
 --- /dev/null
-+++ b/libsepol/tests/test-cil-permx-classmap.c
-@@ -0,0 +1,116 @@
-+#include "test-cil-permx-classmap.h"
-+
-+#include "helpers.h"
++++ b/libsepol/tests/test-cil-ocon-range.c
+@@ -0,0 +1,225 @@
++#include "test-cil-ocon-range.h"
 +
 +#include <sepol/cil/cil.h>
++#include <sepol/errcodes.h>
++#include <sepol/policydb/policydb.h>
 +
 +#include <stdio.h>
-+#include <stdlib.h>
 +#include <string.h>
 +
 +extern int mls;
 +
-+static const char policy[] =
-+	"(class chr_file (ioctl))\n"
-+	"(class blk_file (ioctl))\n"
-+	"(classorder (chr_file blk_file))\n"
-+	"(sid kernel)\n"
-+	"(sidorder (kernel))\n"
-+	"(category c0)\n"
-+	"(categoryorder (c0))\n"
-+	"(sensitivity s0)\n"
-+	"(sensitivityorder (s0))\n"
-+	"(user u)\n"
-+	"(role r)\n"
-+	"(userrole u r)\n"
-+	"(userlevel u (s0))\n"
-+	"(userrange u ((s0) (s0)))\n"
-+	"(type app_t)\n"
-+	"(roletype r app_t)\n"
-+	"(sidcontext kernel (u r app_t ((s0) (s0))))\n"
-+	"(type dev_t)\n"
-+	"(boolean b true)\n"
-+	"(classmap dev_files (use))\n"
-+	"(classmapping dev_files use (chr_file (ioctl)))\n"
-+	"(classmapping dev_files use (blk_file (ioctl)))\n"
-+	"(permissionx named (ioctl dev_files (0x5)))\n"
-+	"(allow app_t dev_t (dev_files (use)))\n"
-+	"(allowx app_t dev_t (ioctl dev_files (0x1)))\n"
-+	"(auditallowx app_t dev_t (ioctl dev_files (0x2)))\n"
-+	"(dontauditx app_t dev_t (ioctl dev_files (0x3)))\n"
-+	"(neverallowx app_t dev_t (ioctl dev_files (0x4)))\n"
-+	"(allowx app_t dev_t named)\n"
-+	"(booleanif b (true (allowx app_t dev_t (ioctl dev_files (0x6)))))\n"
-+	"(allowx app_t dev_t (ioctl chr_file (0x7)))\n";
++static const char *const base_policy =
++	"(class file (read)) (classorder (file)) "
++	"(sid kernel) (sidorder (kernel)) "
++	"(category c0) (categoryorder (c0)) "
++	"(sensitivity s0) (sensitivityorder (s0)) "
++	"(sensitivitycategory s0 (c0)) "
++	"(user u) (role r) (type t) "
++	"(userrole u r) (roletype r t) "
++	"(userlevel u (s0)) (userrange u ((s0) (s0))) "
++	"(sidcontext kernel (u r t ((s0) (s0)))) "
++	"(allow t self (file (read))) ";
 +
-+static const char *const expected[] = {
-+	"\nallowxperm app_t dev_t : chr_file ioctl { 0x1 };\n",
-+	"\nallowxperm app_t dev_t : blk_file ioctl { 0x1 };\n",
-+	"\nauditallowxperm app_t dev_t : chr_file ioctl { 0x2 };\n",
-+	"\nauditallowxperm app_t dev_t : blk_file ioctl { 0x2 };\n",
-+	"\ndontauditxperm app_t dev_t : chr_file ioctl { 0x3 };\n",
-+	"\ndontauditxperm app_t dev_t : blk_file ioctl { 0x3 };\n",
-+	"\nneverallowxperm app_t dev_t : chr_file ioctl { 0x4 };\n",
-+	"\nneverallowxperm app_t dev_t : blk_file ioctl { 0x4 };\n",
-+	"\nallowxperm app_t dev_t : chr_file ioctl { 0x5 };\n",
-+	"\nallowxperm app_t dev_t : blk_file ioctl { 0x5 };\n",
-+	"\nallowxperm app_t dev_t : chr_file ioctl { 0x6 };\n",
-+	"\nallowxperm app_t dev_t : blk_file ioctl { 0x6 };\n",
-+	"\nallowxperm app_t dev_t : chr_file ioctl { 0x7 };\n",
-+};
++static char messages[1024];
++static int capture;
++static int xen;
 +
-+int cil_permx_classmap_test_init(void)
++/* Collect the compiler messages of this suite, pass on all others. */
++static void log_handler(__attribute__((unused)) int lvl, const char *msg)
 +{
++	size_t len = strlen(messages);
++
++	if (!capture) {
++		fprintf(stderr, "%s", msg);
++		return;
++	}
++
++	snprintf(messages + len, sizeof(messages) - len, "%s", msg);
++}
++
++int cil_ocon_range_test_init(void)
++{
++	cil_set_log_handler(log_handler);
 +	return 0;
 +}
 +
-+int cil_permx_classmap_test_cleanup(void)
++int cil_ocon_range_test_cleanup(void)
 +{
 +	return 0;
 +}
 +
 +/*
-+ * policy.conf has no notion of a classmap: an extended permission rule whose
-+ * permissionx names one has to come out as one rule per class it maps to.
++ * Compile the base policy plus one "(<rule> <value> <context>)" statement.
++ * Returns the binary policy, or NULL if the statement was refused.
 + */
-+static void test_cil_permx_classmap_policy_conf(void)
++static sepol_policydb_t *compile_policy(const char *rule, const char *value)
 +{
-+	cil_db_t *db = NULL;
-+	char *buf = NULL;
-+	size_t len = 0, i;
-+	FILE *out;
-+	int rc;
++	char text[1024];
++	cil_db_t *db;
++	sepol_policydb_t *pdb = NULL;
++	int n;
 +
++	n = snprintf(text, sizeof(text), "%s(%s %s (u r t ((s0) (s0))))",
++		     base_policy, rule, value);
++	CU_ASSERT_FATAL(n > 0 && (size_t)n < sizeof(text));
++
++	messages[0] = '\0';
++	capture = 1;
 +	cil_db_init(&db);
 +	cil_set_mls(db, mls);
-+
-+	rc = cil_add_file(db, "policy.cil", policy, strlen(policy));
-+	CU_ASSERT_FATAL(rc == SEPOL_OK);
-+	rc = cil_compile(db);
-+	CU_ASSERT_FATAL(rc == SEPOL_OK);
-+
-+	out = open_memstream(&buf, &len);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(out);
-+	cil_write_policy_conf(out, db);
-+	CU_ASSERT_FATAL(fclose(out) == 0);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(buf);
-+
-+	CU_ASSERT_PTR_NULL(strstr(buf, "dev_files"));
-+	for (i = 0; i < sizeof(expected) / sizeof(*expected); i++) {
-+		CU_ASSERT_PTR_NOT_NULL(strstr(buf, expected[i]));
-+	}
-+	CU_ASSERT_PTR_NULL(strstr(buf, "blk_file ioctl { 0x7 }"));
-+
-+	free(buf);
++	if (xen)
++		cil_set_target_platform(db, SEPOL_TARGET_XEN);
++	if (cil_add_file(db, "test.cil", text, (size_t)n) != SEPOL_OK ||
++	    cil_compile(db) != SEPOL_OK ||
++	    cil_build_policydb(db, &pdb) != SEPOL_OK)
++		pdb = NULL;
 +	cil_db_destroy(&db);
++	capture = 0;
++
++	return pdb;
 +}
 +
-+int cil_permx_classmap_add_tests(CU_pSuite suite)
++static void check_rejected(const char *rule, const char *value,
++			   const char *message)
 +{
-+	if (NULL == CU_add_test(suite, "cil_permx_classmap_policy_conf",
-+				test_cil_permx_classmap_policy_conf)) {
++	sepol_policydb_t *pdb = compile_policy(rule, value);
++
++	CU_ASSERT_PTR_NULL(pdb);
++	CU_ASSERT_PTR_NOT_NULL(strstr(messages, message));
++	sepol_policydb_free(pdb);
++}
++
++/*
++ * The binary policy stores a pkey in 16 bits: a larger value must be refused
++ * instead of being truncated to another pkey, and so must a reversed range,
++ * which libsepol does not read back.
++ */
++static void test_cil_ibpkeycon_range(void)
++{
++	static const char *const rule = "ibpkeycon fe80::";
++	sepol_policydb_t *pdb;
++	const ocontext_t *c;
++
++	check_rejected(rule, "65536", "Invalid ibpkey range 65536-65536");
++	check_rejected(rule, "65537", "Invalid ibpkey range 65537-65537");
++	check_rejected(rule, "0x10001", "Invalid ibpkey range 65537-65537");
++	check_rejected(rule, "(1 65536)", "Invalid ibpkey range 1-65536");
++	check_rejected(rule, "(65537 131071)",
++		       "Invalid ibpkey range 65537-131071");
++	check_rejected(rule, "(5 4)", "Invalid ibpkey range 5-4");
++
++	pdb = compile_policy(rule, "0xffff");
++	CU_ASSERT_PTR_NOT_NULL_FATAL(pdb);
++	c = pdb->p.ocontexts[OCON_IBPKEY];
++	CU_ASSERT_PTR_NOT_NULL_FATAL(c);
++	CU_ASSERT_EQUAL(c->u.ibpkey.low_pkey, 0xffff);
++	CU_ASSERT_EQUAL(c->u.ibpkey.high_pkey, 0xffff);
++	CU_ASSERT_PTR_NULL(c->next);
++	sepol_policydb_free(pdb);
++
++	pdb = compile_policy(rule, "(0 65535)");
++	CU_ASSERT_PTR_NOT_NULL_FATAL(pdb);
++	c = pdb->p.ocontexts[OCON_IBPKEY];
++	CU_ASSERT_PTR_NOT_NULL_FATAL(c);
++	CU_ASSERT_EQUAL(c->u.ibpkey.low_pkey, 0);
++	CU_ASSERT_EQUAL(c->u.ibpkey.high_pkey, 0xffff);
++	CU_ASSERT_PTR_NULL(c->next);
++	sepol_policydb_free(pdb);
++}
++
++/*
++ * The binary policy stores an end port number in 8 bits and port 0 is not
++ * valid: anything outside of 1-255 must be refused instead of being truncated
++ * to another port or written to a policy that libsepol does not read back.
++ */
++static void test_cil_ibendportcon_port(void)
++{
++	static const char *const rule = "ibendportcon mlx5_0";
++	sepol_policydb_t *pdb;
++	const ocontext_t *c;
++
++	check_rejected(rule, "0", "Invalid ibendport port 0");
++	check_rejected(rule, "256", "Invalid ibendport port 256");
++	check_rejected(rule, "257", "Invalid ibendport port 257");
++
++	pdb = compile_policy(rule, "1");
++	CU_ASSERT_PTR_NOT_NULL_FATAL(pdb);
++	c = pdb->p.ocontexts[OCON_IBENDPORT];
++	CU_ASSERT_PTR_NOT_NULL_FATAL(c);
++	CU_ASSERT_EQUAL(c->u.ibendport.port, 1);
++	CU_ASSERT_PTR_NULL(c->next);
++	sepol_policydb_free(pdb);
++
++	pdb = compile_policy(rule, "255");
++	CU_ASSERT_PTR_NOT_NULL_FATAL(pdb);
++	c = pdb->p.ocontexts[OCON_IBENDPORT];
++	CU_ASSERT_PTR_NOT_NULL_FATAL(c);
++	CU_ASSERT_EQUAL(c->u.ibendport.port, 255);
++	CU_ASSERT_PTR_NULL(c->next);
++	sepol_policydb_free(pdb);
++}
++
++/*
++ * libsepol does not read a policy back that has a Xen I/O memory or I/O port
++ * range whose end is below its start, so such a range must be refused.
++ */
++static void test_cil_xen_ranges(void)
++{
++	sepol_policydb_t *pdb;
++	const ocontext_t *c;
++
++	xen = 1;
++
++	check_rejected("iomemcon", "(0xfebff 0xfebe0)",
++		       "Invalid iomem range 0xfebff-0xfebe0");
++	check_rejected("ioportcon", "(0x3ff 0x3f8)",
++		       "Invalid ioport range 0x3ff-0x3f8");
++
++	pdb = compile_policy("iomemcon", "(0xfebe0 0xfebff)");
++	CU_ASSERT_PTR_NOT_NULL_FATAL(pdb);
++	c = pdb->p.ocontexts[OCON_XEN_IOMEM];
++	CU_ASSERT_PTR_NOT_NULL_FATAL(c);
++	CU_ASSERT_EQUAL(c->u.iomem.low_iomem, 0xfebe0);
++	CU_ASSERT_EQUAL(c->u.iomem.high_iomem, 0xfebff);
++	CU_ASSERT_PTR_NULL(c->next);
++	sepol_policydb_free(pdb);
++
++	pdb = compile_policy("iomemcon", "0xfebe0");
++	CU_ASSERT_PTR_NOT_NULL(pdb);
++	sepol_policydb_free(pdb);
++
++	pdb = compile_policy("ioportcon", "(0x3f8 0x3ff)");
++	CU_ASSERT_PTR_NOT_NULL_FATAL(pdb);
++	c = pdb->p.ocontexts[OCON_XEN_IOPORT];
++	CU_ASSERT_PTR_NOT_NULL_FATAL(c);
++	CU_ASSERT_EQUAL(c->u.ioport.low_ioport, 0x3f8);
++	CU_ASSERT_EQUAL(c->u.ioport.high_ioport, 0x3ff);
++	CU_ASSERT_PTR_NULL(c->next);
++	sepol_policydb_free(pdb);
++
++	pdb = compile_policy("ioportcon", "0x3f8");
++	CU_ASSERT_PTR_NOT_NULL(pdb);
++	sepol_policydb_free(pdb);
++
++	xen = 0;
++}
++
++int cil_ocon_range_add_tests(CU_pSuite suite)
++{
++	if (NULL == CU_add_test(suite, "cil_ibpkeycon_range",
++				test_cil_ibpkeycon_range)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	if (NULL == CU_add_test(suite, "cil_ibendportcon_port",
++				test_cil_ibendportcon_port)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	if (NULL == CU_add_test(suite, "cil_xen_ranges", test_cil_xen_ranges)) {
 +		CU_cleanup_registry();
 +		return CU_get_error();
 +	}
 +	return 0;
 +}
-diff --git a/libsepol/tests/test-cil-permx-classmap.h b/libsepol/tests/test-cil-permx-classmap.h
+diff --git a/libsepol/tests/test-cil-ocon-range.h b/libsepol/tests/test-cil-ocon-range.h
 new file mode 100644
-index 000000000000..5c798807c3f6
+index 000000000000..45cddf77d17f
 --- /dev/null
-+++ b/libsepol/tests/test-cil-permx-classmap.h
++++ b/libsepol/tests/test-cil-ocon-range.h
 @@ -0,0 +1,10 @@
-+#ifndef TEST_CIL_PERMX_CLASSMAP_H__
-+#define TEST_CIL_PERMX_CLASSMAP_H__
++#ifndef TEST_CIL_OCON_RANGE_H__
++#define TEST_CIL_OCON_RANGE_H__
 +
 +#include <CUnit/Basic.h>
 +
-+int cil_permx_classmap_test_init(void);
-+int cil_permx_classmap_test_cleanup(void);
-+int cil_permx_classmap_add_tests(CU_pSuite suite);
++int cil_ocon_range_test_init(void);
++int cil_ocon_range_test_cleanup(void);
++int cil_ocon_range_add_tests(CU_pSuite suite);
 +
 +#endif
 -- 
