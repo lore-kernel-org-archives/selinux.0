@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798492037;
-	b=ul1gx2taHMFaES05CsQ9XznW3H5B0zeKpaL/IDbGx5kVxiInviV93ShAsSFAbYnA0CNR
-	 8wrqshgVL+wglfjSB8ie55dmmQgQG0PWLbcBwZkZsVZvSqTCOPLe01MRAqX7TtZbiivpU
-	 Fje83q1U5fIbHJZLyv7Mhdi+v8DKmcLVHt8roLNV/CAAI3LEyQprYS/dT9kV7HvgRB9wT
-	 umuP+UA63RbODfrth6gDQ2tB83HU7F9gOD0IaBpK0B6kwy8OSQTv7ShoAfCuKR23e5kS5
-	 a98CIo/OYvjqlmI1qsoPfqLekD1wzdFtcNG+vWixQjycW8PvMC3Y4i5ARElCmS7X5BA==
+	b=MwWkPQnccsv6vbRoIZgxq0KLceLLljbTtr/fjOGVD2B+HC2KOQO68mLrqyQNhXcwoPzt
+	 +5/2Xe7CrJl61Qvo5PAEE7xsY3ScsO26EaGUj9muzxMsd1Cex0JN2aqTxbC+hMUvpERHs
+	 uMhldsP18bqdLI0Sb8yU2TLQE2AjQ5w/VpEF8QyUr4TABKWdInPXjeQ7NjMmb46MU+t/z
+	 iThSnDSXWQ+HJoUuGZxW0B9IwiSulc095xNUKluqW8zCgKFEg6pr/J+S/keAFNuCpUP2m
+	 Vf13ao/7RKfu18OA0nsFl4WTLd71QvfYSuj6h6RvEjSjCvU4Zauh5XnVqBn1Bs8wOPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798492037;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=/zW0UFNLfLADmoJ11mzgpI9b893EHxIe/twuTBm8rWw=;
-	b=RscPUDwDkFkKHf3Q1csXfeAn8BpI2h0O+byCCjqG0J7nibTqaN0ULVKHBZe+/6W8eSE7
-	 UFPcVS2Z/1Ssb7Xjas26uGjY/OS5EY5NGTz/XgoKDii2VJ+i0zymtNu21j8rLxAJhAXt5
-	 e9+JbOBXjUZ9fVtDbUEHyHdyQCJ9HhI07/wzYaHQe3bJj3P5/GmT+nqwQSAftkL9POcGm
-	 EMxxR5ey3rRK0IUeBFqnJW2uzjxvepRI1zuUxb8dXUleHKlwM05ve7Z5q2mkxV0odPcVD
-	 sN4wOMA52R5lgkQqvR/vpIr0PGqb4KlA8dIijUmLX07RSjF1b/JU88arWLMOhgo2xcw==
+	bh=sxBZ6lqiH+DxSw51dBXsPD0H94j4hxZKdacaJspS9DI=;
+	b=OaJG8oGvfRZ2N0KIOEK2zmTREzGVxAcR1z+Mc/FH19TRltWqBDQLlQ2g7kRBjPtF6AxH
+	 kqTU5TGWsxNMRo6t1KFwkkbVfdTTScjU8KCe3TXwOUi5MVclok21nNPEYfhMzrBn9OZyf
+	 4173vzDHHL0fRLDnG/a+P1ag5tU5D5dSn2F/eeHuLpovuuDE63R6+/Sfg8ZsO2Il539zW
+	 /JwT7EdCypvibo4BFZ7PoMCk1momEQcOoDnfJ6RR3rADuczu6fWeH73aNy6BG5l++VrSw
+	 2VSJThD+on/QNMyQRrK3zcRK/j4cBpqw+zxCF4Ue+6NSyMpBly+wrs6xIiXPB3imMYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yxWTgxao;
-	arc=none smtp.remote-ip=209.85.222.176
-Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HAKP7FlA;
+	arc=none smtp.remote-ip=209.85.222.180
+Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B247D606A335
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:07:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B247D606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83B17606A684
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:07:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83B17606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yxWTgxao
-Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-9524f0aecfdso711557585a.2
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:07:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HAKP7FlA
+Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-94bc68130cfso584840685a.2
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:07:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492035; x=1799096835; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492036; x=1799096836; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/zW0UFNLfLADmoJ11mzgpI9b893EHxIe/twuTBm8rWw=;
-        b=yxWTgxaoZcgXUfsilILYx+UXbSgrkype/H/fQmy3lfRfCBMrAnP2QCMHc0fJeizPrZ
-         eiPY6tpfY6gQGl4phCAhJrt370aH578rmjsNlXkNQXOv1af2p9MkmZqUIjNqRqVTAmro
-         gZbc8tanVKHgXKgckMO9yNJLyRuNuayfW7UHpVKgdlGcc60/CPFbIG0EpBj6rw+bIsWN
-         hNuBQhozlBkd3OVV5zYDXIHl9g2kRvjl3o0/vl8JBDJ5wF4m+XC4ArH+Jht23ZB88qfC
-         VK8jmz0oSOss186lWR10RgMvlr3QdFQROHcYxXqvoZLTiYXBnoyuTzopNKFeNwQAWy0P
-         fT9Q==
+        bh=sxBZ6lqiH+DxSw51dBXsPD0H94j4hxZKdacaJspS9DI=;
+        b=HAKP7FlAirDaen39sldGZ7mu3adL8ibg7Rs6Ztyk5BXGcpSw/z7AnnCJBHq4E5lf2O
+         zAwc/c0921vgwEjweTs+NbKku78QErvsaTx2hQXUwDTAfZ8QqvG+0l8w4eDQBOaqC/YD
+         82OwwWOVRpDHVJMM89mwL0KMmneOwxT7D+HiQALYzO0Qb0ncHvLM3mm12PJpuAVRAG/I
+         a8ELxupzUGh43D7mfEU5aKvxsjj6HIOXxNUcyv7zr3SCoRwpTkxt8P8vowqNe6e6NrQT
+         NkN4MIAp/zEmfhi6MvoL4Ixd+K/+Ziaypw7YlWgOgMlqnjGLuLBmdryE9+2sq8w1GpRY
+         rRew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492035; x=1799096835;
+        d=1e100.net; s=20260707; t=1798492036; x=1799096836;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/zW0UFNLfLADmoJ11mzgpI9b893EHxIe/twuTBm8rWw=;
-        b=db07kQyRS9B/xgCX9y572xzILhS+DX6BMns50TM0oKJdS4Hd7FDilCkZwzdM6Cj9gw
-         qh0iM/yor0VEkJRkiprchFdct0VIByOzqkjFZze37tKIkzFuVPc0tfBNQUcN/Hdv6DqQ
-         Z9hV1wh4wSwlP6LNo23FFzzAywsimjo3DDcMC9JT3c/SfXyzTZQSrczWagHeUMkXT5zb
-         eDdFQ0QoxGcuZhXI5F9emvVJiQLL3nTGmOtpNtgp7fW+eK/UGJXQ+xcGnSPt30jwah1a
-         DrwoTrQQaKTLaem9Gx2mfyBnO9J3iMyYJApreSiTa2RwHYn1xAmbF2l5kv2uZEAW3rXn
-         4aYw==
-X-Gm-Message-State: AB4q+uHO2aMbhMTLNR3ndWKgHZTwcrxuVBEzvTo7DXXfmo0+TVrEF/89
-	fEAb97tTImYDKDpg0UFJmngmhEbqshES3A/WPcDis39F9VsGqWvDMzz/JbivVisf
-X-Gm-Gg: AZFdTZeAA3xpmBqGSbzO5LQuQwf8oFnPSC9snZfqDAxJOvxvah2aS4R7fYlooXwSOTR
-	jdB08ufLdXQxf6DaELUDUVMaAmKEBjp/d+1bq7U7+s57KpMAyPIyYPyn3fqD2m1XYfWlf9vTGFp
-	MkzjWsRdd1x9yFPKGDN92HbtMcawdUBR+GdWeJin/6YXYB1iWo5BVK9DZ5krih2NMfDGK6QM3gm
-	ZNT5EGnflI8ANvGSPiReK277HS8mA1LdqMZsuEUU6ng5NOrIvdt3rtMqA4ji9JYWAgSCknLzhjy
-	s3Ti67xBFKbr/LRlDcDH9pG67sQq9Ma2DzCYCPLTeP2YtaQPrHspeioV0LY2sDpShlpk8hHdQSq
-	49uW77fJQrezbzxanasBae5fMnMJoTkcJj8j/3PGqnomd86/MDlv2SB/7CCQCKxEU00/bPma/VD
-	uyaIBoPSp8nFd92RCiWBVMt74FXQBpfX8gxAzPFowzYSM2HQk8GHpfF8QDLS2neoYc26IfODU5J
-	WpUNLKZiwA1Rwe/t8oUxJL5HtS2geRy9KwcXZGeKmOCl6ZffKAzajuNZtTFr9xtvSp/0M1jo+ai
-	+WnVNNKDEPNMg3TPR0FDH5sU3b3XUxUBrhPPXd3aQ6iFyQu2FtmERrNmP3Dyg7vVfQBnpRW1zid
-	pOHZfbvyejF3/7cI/78zhQLstq/9zaVuGT1dmweWzJ9+pVsP1iji5R3b/x1i0eJYd4hMSJriWo+
-	ZqJNbbqdlsGynkE6Yw0254Ib9g7LKVLyCcSgBhm7IaWVCIzndFmtuIUNCFL3SRwru0aKUW
-X-Received: by 2002:a05:620a:1a28:b0:949:3ec9:9d6 with SMTP id af79cd13be357-9562c8bc995mr4121380885a.43.1798492035334;
-        Mon, 28 Dec 2026 13:07:15 -0800 (PST)
+        bh=sxBZ6lqiH+DxSw51dBXsPD0H94j4hxZKdacaJspS9DI=;
+        b=DDAHHrr+1P7AxS1l9QQbf6JlfkhSPTlLUT4RWVRwb0PNhIFRuTfL2FyyH2MInqft/5
+         LsZzYO6mIu6WVNve+vhsHG1hNdJS8gU/ekRZmyDj3Pa16U5cwneqLVW5pGpwZWBTZt3f
+         /+pdqUXafj2Uxl0p675YuBBGTo/Q/hcdC0aYpk1p0BdcOOJ+gN90EPwRc7tYcxtebOtG
+         3GA5p8IJaS8g9sPLxOUeTfi4GcwJEJHkXKiwa0K4vbKSo+/TRiRXWB2sv5uJukvJtMRB
+         ssuHsGwKU6hSBukSixtAkOcSlCWXLnkv3ac/HtTqBMwwS41HfTEgpbuW3gn8NQVG+GD7
+         tpXA==
+X-Gm-Message-State: AB4q+uFSgf3ujp+zxan5/LKLznYlJ4ukzNBb5AFaqp2TctXZTdXoSABa
+	8kFfgMlS0aU3Ol4RpYj0ToEJFLqualrOokgJ7yJYVC8hbDFY+h2NK+05Ps5jj67W
+X-Gm-Gg: AZFdTZe8+T7VSsUqyUMwS4zcXXn4w9QrTLM/+Jm4MrBO/Y+tKFYil6Obkjht82nf9Xd
+	kWmV9PpxdaSkHYVDrywNx1q87eA5MEwfq85ICgjqL2JrO3pwb4Ezu5u+3coXbVev0l34n+Y9evb
+	7oaHgfsmd4NbWuwrU5odc4mSkQsxsH3RZQyHTb4ht3Me+F7gwyCkoC95Yafmvp83802CoHpudz9
+	soZwaF09fbNGkd2zP+vPGb1sUardzl0Ulp8CEqVrwTzjxMmieGvzyfZJ0LZB9Sf2iC5+I8UgRRY
+	jsfQEPxynPbW2sn9StZYlZb1tsgp04ThGzsRsDQ+okJzd/tBhidQb2cr48qGE3jjz7Ywzge1mx2
+	EG415LSaQGmn/x5An3d/0syz7OmIuzp1ve9PFrEBM9VPW/fSGk9HnsBYGWqLboC/pa/zcttKrjJ
+	UGBXIjxA8HCxEFRg2fdv1DoDNT+AiYooAuEegLPy7SS8Sh69DEJ5gFd5/JlOWaeWJDPmgT/sEau
+	Gg9WF32rome1OTL1WwLLYQ1oXrXN/XiXMviQ5HlEjlAVrnC10em5IXnVaLH65weLN9SR22hLXh8
+	yBmTjvrE/lji/JqFixjWVQeSPTv29scxGS0XZXv6+KqBkh5U1IijP/SFxjrqKVPf2yURHi6uZjH
+	c7FLqQfH42d5Jp/L4T2gXmq4LzBdZm1KdeYRFyfkBXo+qA1/j0mHZEl/RjtgJWfpjF5YNMMQC90
+	B4C70nIzqlLbQ87TFLp+0BEoqp42t4ppBlxwg/R08HSxNbRweuUqIe1G/Pl4QEoNWthnsp
+X-Received: by 2002:a05:620a:4611:b0:952:7177:b893 with SMTP id af79cd13be357-9562c6ca6acmr3811184785a.43.1798492036488;
+        Mon, 28 Dec 2026 13:07:16 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.14
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:07:14 -0800 (PST)
+        Mon, 28 Dec 2026 13:07:16 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 009/423] sandbox: do not follow a link out of a -H, -T or -R directory
-Date: Mon, 28 Dec 2026 15:59:20 -0500
-Message-ID: <20261228210648.3758819-9-stephen.smalley.work@gmail.com>
+Subject: [PATCH 011/423] sandbox: have the user, not the program, answer the save question
+Date: Mon, 28 Dec 2026 15:59:22 -0500
+Message-ID: <20261228210648.3758819-11-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,643 +104,287 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-sandbox resolves each file name it is given, as an argument of the
-command or with -i or -I, with realpath() and copies the result into the
-sandbox when it is below the home directory, /tmp or /var/tmp.
+After a -M session sandbox asks on the terminal whether a file that the
+program changed is to be copied over the original, and reads the answer
+with input().  The program had the same terminal, and the policy lets it
+change the settings of an inherited terminal.  With the line kill and
+end of line characters set to characters of the reply that a terminal
+emulator sends to a status query, it could leave a line that begins
+with "y" in the input; a "y" that the user typed for the program and
+that the program did not read served as well.  The original was then
+replaced, with the content and the mode that the program chose,
+although the user answered "n" or nothing at all.
 
-A directory given with -H, -T or -R is writable for the sandboxed
-program, which can leave a symbolic link there to a file outside that it
-cannot read, such as a private key in the home directory of the user.
-When the user later named that link, or a path through it, to a sandbox
-with the same directory, the file was copied into the sandbox and the
-program could read it.  The earlier fixes for links, commits 1ecbd7b1e741
-("sandbox: do not follow symlinks when copying files into the sandbox")
-and ce0255c38845 ("sandbox: copy symbolic links in included directories as
-links"), cover the destination of the copy and the links inside an included
-directory, not the name that the user gives.
+Save the settings of the terminal before the program is started.
+Before the question, restart the output, put the settings back and
+discard the input.  A reply of the emulator that arrives later begins
+with an escape character and so does not make the answer a yes.
 
-Fail when resolving such a name follows a symbolic link that lies in one
-of the -H, -T or -R directories of this run and ends at a file outside
-of that directory which would be copied.  A link elsewhere is the
-user's own, and a link that stays inside the directory leads to nothing
-that the sandbox does not have.
+The program can also have the terminal send SIGINT to sandbox, as
+Ctrl-C does, and the question was then asked while the program was
+still running and could go on preparing answers.  Do not ask on the
+terminal when the wait for seunshare was interrupted: report that the
+changes were not saved and keep the edited copy, as is done when saving
+fails.
 
-The program of a sandbox that still runs with the same directory runs as
-the same user and can replace the link at any time, also between a check
-of the name and its use.  A check that looks for the links in a second
-walk, after realpath() has resolved the name, is such a race: with an
-ordinary file put in place of the link between the two walks, the check
-finds no link, and the outside file that realpath() had found is copied.
-So resolve each name in one walk, in sandbox itself: open every
-component relative to the descriptor of its directory without following
-a link, resolve the links by hand, and tell by the descriptors on the
-way whether a directory was left.  The walk returns the pathname and a
-descriptor of the file, and the file is copied from that descriptor.  No
-pathname is resolved a second time to open what a walk has found and
-checked.
-
-The names are resolved when the options have been parsed, so that a
-name is refused before a level is reserved or a directory created, and
-the files are copied later.  Keeping the descriptors in between would
-take one for every name, also for a name that is given more than once,
-and a list for -I can have more names than a process may have open
-files.  So close the descriptor of that first walk at once, note each
-file to copy once, and walk each name again when its turn to be copied
-has come: that walk checks the name as the first one did, the file is
-copied from its descriptor, and the descriptor is closed before the
-next name.  It has to end at the pathname that the first walk found,
-which is the one that the command is given, or sandbox fails.  The
-descriptors are closed as well when a walk or a copy fails.
-
-A name that cannot be resolved for another reason than that it leads
-nowhere, such as a lack of descriptors, is reported with that error
-instead of as "not found".
-
-Only the directories named in the same run are known to be sandbox
-directories.  A link in the directory of another run, named without the
-matching -H, -T or -R option, is still followed.
-
-The walk opens every component with O_PATH.  PyPy has no os.O_PATH, so
-take the flag from the constant that sandbox has for this, and have
-the test of that constant resolve a name as well.
-
-Reference: ANT-2026-S4TR8U38
+Fixes: 55ac74427884 ("sandbox/sandbox: fix saving file changes")
+Reference: ANT-2026-QETDP78V
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- sandbox/sandbox              | 229 +++++++++++++++++++++++++++++++----
- sandbox/sandbox.8            |   5 +
- sandbox/test_sandbox.py      | 193 +++++++++++++++++++++++++++++
- sandbox/tests/test_o_path.py |  23 +++-
- 4 files changed, 425 insertions(+), 25 deletions(-)
+ sandbox/Makefile                  |   1 +
+ sandbox/sandbox                   |  45 +++++++++-
+ sandbox/tests/test_save_prompt.py | 139 ++++++++++++++++++++++++++++++
+ 3 files changed, 182 insertions(+), 3 deletions(-)
+ create mode 100644 sandbox/tests/test_save_prompt.py
 
+diff --git a/sandbox/Makefile b/sandbox/Makefile
+index 348443f7984e..0b3b4f585c0b 100644
+--- a/sandbox/Makefile
++++ b/sandbox/Makefile
+@@ -46,6 +46,7 @@ install: all
+ test:
+ 	@$(PYTHON) test_sandbox.py -v
+ 	@$(PYTHON) tests/test_o_path.py -v
++	@$(PYTHON) tests/test_save_prompt.py -v
+ 
+ clean:
+ 	-rm -f seunshare *.o *~
 diff --git a/sandbox/sandbox b/sandbox/sandbox
-index 2b618a117612..cee353c506df 100644
+index 2f80d1d1b2d6..b5ce5e9ec312 100644
 --- a/sandbox/sandbox
 +++ b/sandbox/sandbox
-@@ -89,10 +89,112 @@ def error_exit(msg):
-     sys.exit(1)
+@@ -33,6 +33,7 @@ import re
+ import subprocess
+ import selinux
+ import signal
++import termios
+ from tempfile import mkdtemp
+ import pwd
+ import sepolicy
+@@ -317,7 +318,34 @@ def open_nofollow(path, flags):
+         os.close(dirfd)
  
  
--def copyfile(file, srcdir, dest):
-+def below(path, directory):
-+    directory = directory.rstrip("/")
-+    return path == directory or path.startswith(directory + "/")
-+
-+
-+class LeadsOut(Exception):
-+    """Resolving a name left a directory through a symbolic link in it."""
-+    def __init__(self, directory, path):
-+        Exception.__init__(self)
-+        self.directory = directory
-+        self.path = path
-+
-+
-+def open_resolved(name, kept):
-+    """Resolve name the way realpath() does and return the resulting
-+    pathname and an O_PATH descriptor of the file that it names.
-+
-+    Every component is opened relative to the descriptor of its directory
-+    and without following a symbolic link, and the links are resolved
-+    here. So the descriptor is the file that this one walk has found and
-+    checked, whatever happens to the names afterwards.
-+
-+    kept maps the (st_dev, st_ino) of the directories to check to their
-+    names: once a symbolic link in one of them was followed, the file has
-+    to be in that directory, or LeadsOut is raised.
-+    """
-+    flags = O_PATH | os.O_NOFOLLOW | os.O_CLOEXEC
-+    names = []
-+    # fds[i] is the directory "/" + "/".join(names[:i])
-+    fds = [os.open("/", flags | os.O_DIRECTORY)]
-+    ids = [None]
-+    required = set()
-+    links = 0
-+    todo = os.path.join(os.getcwd(), name).split("/")[::-1]
+-def savefile(new, orig, X_ind):
++def terminal_settings():
++    """Return the settings of the terminal on standard input, if it is one"""
 +    try:
-+        fd = None
-+        while todo:
-+            part = todo.pop()
-+            if part in ("", os.curdir):
-+                continue
-+            if part == os.pardir:
-+                if names:
-+                    names.pop()
-+                    ids.pop()
-+                    os.close(fds.pop())
-+                continue
-+
-+            fd = os.open(part, flags, dir_fd=fds[-1])
-+            st = os.fstat(fd)
-+            if stat.S_ISLNK(st.st_mode):
-+                target = os.readlink("", dir_fd=fd)
-+                os.close(fd)
-+                fd = None
-+                links += 1
-+                if links > 40:
-+                    raise OSError(errno.ELOOP, os.strerror(errno.ELOOP), name)
-+                if not target:
-+                    raise OSError(errno.ENOENT, os.strerror(errno.ENOENT), name)
-+                # What the link leads to has to be in the directories to
-+                # check that the link is in.
-+                required.update(i for i in ids if i in kept)
-+                if target.startswith("/"):
-+                    while names:
-+                        names.pop()
-+                        ids.pop()
-+                        os.close(fds.pop())
-+                todo += target.split("/")[::-1]
-+                continue
-+
-+            names.append(part)
-+            if stat.S_ISDIR(st.st_mode):
-+                fds.append(fd)
-+                ids.append((st.st_dev, st.st_ino))
-+                fd = None
-+                continue
-+            # Only a directory can have names after it.
-+            if any(part not in ("", os.curdir) for part in todo):
-+                raise OSError(errno.ENOTDIR, os.strerror(errno.ENOTDIR), name)
-+            break
-+
-+        if fd is None:
-+            fd = fds.pop()
-+        path = "/" + "/".join(names)
-+        for i in required:
-+            if i not in ids:
-+                os.close(fd)
-+                fd = None
-+                raise LeadsOut(kept[i], path)
-+        return path, fd
-+    except BaseException:
-+        if fd is not None:
-+            os.close(fd)
-+        raise
-+    finally:
-+        for dirfd in fds:
-+            os.close(dirfd)
++        settings = termios.tcgetattr(0)
++    except (termios.error, OSError):
++        return None
++    try:
++        if os.tcgetpgrp(0) != os.getpgrp():
++            # A background job sees the settings of the shell's line editor
++            settings[0] |= termios.ICRNL
++            settings[3] |= termios.ICANON | termios.ECHO | termios.ISIG
++    except OSError:
++        pass
++    return settings
 +
 +
-+def copyfile(file, pathfd, srcdir, dest):
-     # Only copy what is below srcdir: compare whole path components.
-+    # pathfd is the O_PATH descriptor that open_resolved() returned with
-+    # file, or None if it found nothing there.
-     srcdir = srcdir.rstrip("/")
-     if file.startswith(srcdir + "/"):
-+        if pathfd is None:
-+            raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), file)
-         # open_nofollow() accepts no symbolic link in the path of the copy
-         dest = os.path.realpath(dest)
-         dname = os.path.dirname(file)
-@@ -110,9 +212,10 @@ def copyfile(file, srcdir, dest):
-         # out of it.  Reach the copy through directory file descriptors,
-         # never following a symlink below dest, and create it anew rather
-         # than write to what already has its name.
--        # Read the source through descriptors as well: acquire the
--        # selected name once, then reach everything below it relative
--        # to that descriptor, never following a symbolic link.
-+        # Read the source through descriptors as well: open what
-+        # open_resolved() has found and checked, not its name once more,
-+        # then reach everything below it relative to that descriptor,
-+        # never following a symbolic link.
-         def copy(sfd, src, name, dirfd):
-             st = os.fstat(sfd)
-             if stat.S_ISDIR(st.st_mode):
-@@ -176,7 +279,10 @@ def copyfile(file, srcdir, dest):
-                 os.close(dirfd)
-                 dirfd = fd
-             dest = "/".join([dest] + subdirs + [bname])
--            sfd = os.open(file, os.O_RDONLY | os.O_NONBLOCK)
-+            try:
-+                sfd = os.open("/proc/self/fd/%d" % pathfd, os.O_RDONLY | os.O_NONBLOCK)
-+            except OSError as e:
-+                raise OSError(e.errno, e.strerror, file)
-             try:
-                 copy(sfd, file, bname, dirfd)
-             finally:
-@@ -313,8 +419,10 @@ class Sandbox:
-         self.setype = DEFAULT_TYPE
-         self.__options = None
-         self.__cmds = None
--        self.__init_files = []
-+        self.__includes = []
-         self.__paths = []
-+        self.__copies = []
-+        self.__kept = {}
-         self.__mount = False
-         self.__level = None
-         self.__reservation = None
-@@ -355,12 +463,12 @@ class Sandbox:
-         self.__mount = True
++def reset_terminal(settings):
++    """The sandboxed program had the terminal as well: put the settings
++    back and drop the input, which may hold an answer that it prepared"""
++    try:
++        termios.tcflow(0, termios.TCOON)
++        termios.tcsetattr(0, termios.TCSANOW, settings)
++        termios.tcflush(0, termios.TCIFLUSH)
++    except termios.error as e:
++        raise OSError(*e.args)
++
++
++def savefile(new, orig, X_ind, settings=None):
+     copy = False
+     if X_ind:
+         import gi
+@@ -334,6 +362,8 @@ def savefile(new, orig, X_ind):
+         if rc == Gtk.ResponseType.YES:
+             copy = True
+     else:
++        if settings:
++            reset_terminal(settings)
+         ans = input(_("Do you want to save changes to '%s' (y/N): ") % orig)
+         if re.match(_("[yY]"), ans):
+             copy = True
+@@ -780,6 +810,8 @@ sandbox [-h] [-l level ] [-[X|M] [-H homedir] [-T tempdir]] [-I includefile ] [-
+         selinux.setfscreatecon(None)
  
-     def __include(self, option, opt, value, parser):
--        rp = os.path.realpath(os.path.expanduser(value))
--        if not os.path.exists(rp):
-+        name = os.path.expanduser(value)
-+        if not os.path.exists(name):
-             raise IOError(value + " not found")
+     def __execute(self):
++        settings = None
++        ended = False
+         try:
+             cmds = [SEUNSHARE, "-Z", self.__execcon]
+             if self.__options.usecaps:
+@@ -817,7 +849,10 @@ sandbox [-h] [-l level ] [-[X|M] [-H homedir] [-T tempdir]] [-I includefile ] [-
+                     cmds += ["--", SANDBOXSH, WN, self.__options.windowsize, dpi]
+                 else:
+                     cmds += ["--"] + self.__paths
+-                return subprocess.Popen(cmds).wait()
++                settings = terminal_settings()
++                rc = subprocess.Popen(cmds).wait()
++                ended = True
++                return rc
  
--        if rp not in self.__init_files:
--            self.__init_files.append(rp)
-+        # Resolved by __resolve_names() once all the options are known
-+        self.__includes.append(name)
- 
-     def __includefile(self, option, opt, value, parser):
-         fd = open(value, "r")
-@@ -373,13 +481,97 @@ class Sandbox:
-                 sys.stderr.write(str(e))
-         fd.close()
- 
-+    def __resolve(self, name):
-+        """Return the resolved name and the descriptor to copy it from,
-+        which is None if the name is no file. The caller closes it."""
-+        if not self.__mount:
-+            # Nothing is copied.
-+            rp = os.path.realpath(name)
-+            return (rp if os.path.exists(rp) else None), None
+             pid = os.fork()
+             if pid == 0:
+@@ -849,7 +884,11 @@ sandbox [-h] [-l level ] [-[X|M] [-H homedir] [-T tempdir]] [-I includefile ] [-
+                     try:
+                         st = os.fstat(fd)
+                         if stat.S_ISREG(st.st_mode) and st.st_mtime > mtime:
+-                            savefile(fd, i, self.__options.X_ind)
++                            if not ended and not self.__options.X_ind:
++                                # The program may still run, and could
++                                # answer on the terminal that it shares
++                                raise OSError(_("the sandbox was interrupted"))
++                            savefile(fd, i, self.__options.X_ind, settings)
+                     finally:
+                         os.close(fd)
+                 except OSError as e:
+diff --git a/sandbox/tests/test_save_prompt.py b/sandbox/tests/test_save_prompt.py
+new file mode 100644
+index 000000000000..5596c4018033
+--- /dev/null
++++ b/sandbox/tests/test_save_prompt.py
+@@ -0,0 +1,139 @@
++"""Check that the answer to the save question comes from the user.
 +
-+        # A directory given with -H, -T or -R was writable for the programs
-+        # of earlier sandboxes, and may be for those of a running one, which
-+        # can leave a symbolic link in it to a file outside. Naming that link
-+        # must not copy the file into the sandbox. A link elsewhere is the
-+        # user's own, and one that stays inside the directory leads to
-+        # nothing new.
-+        # The link can be replaced at any time, so the file is copied from
-+        # the descriptor of the walk that checked this, see __copyfiles().
-+        try:
-+            return open_resolved(name, self.__kept)
-+        except LeadsOut as e:
-+            homedir = pwd.getpwuid(os.getuid()).pw_dir
-+            if any(below(e.path, d) for d in (homedir, "/tmp", "/var/tmp")):
-+                raise ValueError(_("%s leads out of the sandbox directory %s through a symbolic link, to %s") % (name, e.directory, e.path))
-+            # Not a file to copy
-+            return e.path, None
-+        except OSError as e:
-+            # Only a name that leads nowhere is one that is not found, not
-+            # one that could not be looked at, e.g. for lack of descriptors.
-+            if e.errno in (errno.ENOENT, errno.ENOTDIR, errno.ELOOP,
-+                           errno.ENAMETOOLONG, errno.EACCES):
-+                return None, None
-+            raise OSError(e.errno, os.strerror(e.errno), name)
-+
-+    def __resolve_names(self, cmds):
-+        """Resolve the names given with -i and -I and the arguments of the
-+        command, and note the files to copy, each of them once.
-+
-+        This refuses a name before anything is created for the sandbox.
-+        No descriptor is kept until the files are copied: there can be more
-+        names than descriptors. __copyfiles() resolves each name again."""
-+        for d in (self.__options.homedir, self.__options.tmpdir, self.__options.runuserdir):
-+            if d:
-+                st = os.stat(d)
-+                self.__kept[(st.st_dev, st.st_ino)] = d
-+
-+        seen = set()
-+
-+        def resolve(name):
-+            rp, fd = self.__resolve(name)
-+            if fd is not None:
-+                os.close(fd)
-+                if rp not in seen:
-+                    seen.add(rp)
-+                    self.__copies.append((name, rp))
-+            return rp
-+
-+        for name in self.__includes:
-+            if resolve(name) is None:
-+                raise IOError(name + " not found")
-+
-+        for f in cmds:
-+            rp = resolve(f)
-+            if rp is None:
-+                self.__paths.append(f)
-+                # Fails if this is a name of a file to copy.
-+                self.__copies.append((f, None))
-+            else:
-+                self.__paths.append(rp)
-+
-     def __copyfiles(self):
--        files = self.__init_files + self.__paths
-         homedir = pwd.getpwuid(os.getuid()).pw_dir
--        for f in files:
--            copyfile(f, homedir, self.__homedir)
--            copyfile(f, "/tmp", self.__tmpdir)
--            copyfile(f, "/var/tmp", self.__tmpdir)
-+        for name, rp in self.__copies:
-+            fd = None
-+            try:
-+                if rp is None:
-+                    f = name
-+                else:
-+                    # One file at a time: resolve the name, copy the file
-+                    # from the descriptor of this walk, which has checked
-+                    # it, and close the descriptor. The walk has to end
-+                    # where the first one did, at the name that the
-+                    # command is given.
-+                    f, fd = self.__resolve(name)
-+                    if f != rp or fd is None:
-+                        raise ValueError(_("%s was changed while the sandbox was set up") % name)
-+                copyfile(f, fd, homedir, self.__homedir)
-+                copyfile(f, fd, "/tmp", self.__tmpdir)
-+                copyfile(f, fd, "/var/tmp", self.__tmpdir)
-+            finally:
-+                if fd is not None:
-+                    os.close(fd)
-+        self.__copies = []
- 
-     def __setup_sandboxrc(self, wm="/usr/bin/openbox"):
-         execfile = self.__homedir + "/.sandboxrc"
-@@ -535,12 +727,7 @@ sandbox [-h] [-l level ] [-[X|M] [-H homedir] [-T tempdir]] [-I includefile ] [-
- 
-             self.__cmds = cmds
- 
--        for f in cmds:
--            rp = os.path.realpath(f)
--            if os.path.exists(rp):
--                self.__paths.append(rp)
--            else:
--                self.__paths.append(f)
-+        self.__resolve_names(cmds)
- 
-     def __gen_context(self):
-         if self.__options.level:
-diff --git a/sandbox/sandbox.8 b/sandbox/sandbox.8
-index b65efbdca61c..2f4778c6aae0 100644
---- a/sandbox/sandbox.8
-+++ b/sandbox/sandbox.8
-@@ -31,6 +31,11 @@ display usage message
- .TP
- \fB\-H\ \fB\-\-homedir\fR
- Use alternate homedir to mount over your home directory.  Defaults to temporary. Requires \-X or \-M.
-+The programs of earlier sandboxes could write to a directory given with \-H, \-T or \-R,
-+and can have left symbolic links there.
-+.B sandbox
-+refuses a file name, given as an argument of the command or with \-i or \-I, that leads through
-+a symbolic link in such a directory to a file outside of it which would be copied into the sandbox.
- .TP
- \fB\-i\fR \fB\-\-include\fR
- Copy this file into the appropriate temporary sandbox directory. Command can be repeated.
-diff --git a/sandbox/test_sandbox.py b/sandbox/test_sandbox.py
-index ba849a08141d..fd327b770760 100644
---- a/sandbox/test_sandbox.py
-+++ b/sandbox/test_sandbox.py
-@@ -1,7 +1,12 @@
- import unittest
++The sandboxed program has the terminal of the user. Here a child process
++stands for the program and then for sandbox: it changes the settings of a
++pseudoterminal, has an answer left in its input, as the reply of a terminal
++emulator to a query would be, and calls savefile(). The test types the
++answer of the user.
++"""
 +import importlib.machinery
 +import importlib.util
- import os
-+import resource
- import shutil
- import sys
-+import time
++import os
++import pty
++import select
++import shutil
++import sys
++import tempfile
++import termios
 +import types
- from tempfile import mkdtemp
- from subprocess import Popen, PIPE
- 
-@@ -104,6 +109,194 @@ class SandboxTests(unittest.TestCase):
-         out, err = p.communicate()
-         self.assertSuccess(p.returncode, err)
- 
-+    def test_link_out_of_homedir(self):
-+        "Verify that a link in the homedir to a file outside is not followed"
-+        homedir = mkdtemp(dir="/tmp", prefix=".sandbox_test")
-+        outside = mkdtemp(dir="/tmp", prefix=".sandbox_test")
-+        try:
-+            with open(outside + "/private", "w") as fd:
-+                fd.write("private text\n")
-+            with open(homedir + "/own", "w") as fd:
-+                fd.write("own text\n")
-+            os.symlink(outside + "/private", homedir + "/file")
-+            os.symlink(outside, homedir + "/dir")
-+            os.symlink("own", homedir + "/inside")
-+            os.symlink(homedir + "/own", homedir + "/absolute")
-+            os.symlink("/bin/cat", homedir + "/cat")
-+            for name in ("/file", "/dir/private"):
-+                for args in (['/bin/cat'], ['-i', homedir + name, '/bin/true']):
-+                    p = Popen([sys.executable, 'sandbox', '-H', homedir, '-M'] + args + [homedir + name],
-+                              stdout=PIPE, stderr=PIPE)
-+                    out, err = p.communicate()
-+                    self.assertFailure(p.returncode)
-+                    self.assertTrue(b'leads out of the sandbox directory' in err, err)
-+                    self.assertFalse(b'private text' in out)
-+            # A link that stays inside, and one to a file that is not copied
-+            for cat, name in (("/bin/cat", "/inside"), ("/bin/cat", "/absolute"),
-+                              (homedir + "/cat", "/inside")):
-+                p = Popen([sys.executable, 'sandbox', '-H', homedir, '-M', cat, homedir + name],
-+                          stdout=PIPE, stderr=PIPE)
-+                out, err = p.communicate()
-+                self.assertSuccess(p.returncode, err)
-+                self.assertTrue(b'own text' in out)
-+        finally:
-+            shutil.rmtree(homedir)
-+            shutil.rmtree(outside)
++import unittest
 +
-+    def test_link_replaced_after_check(self):
-+        "Verify that a file is copied from where the check has found it"
-+        homedir = mkdtemp(dir="/tmp", prefix=".sandbox_test")
-+        outside = mkdtemp(dir="/tmp", prefix=".sandbox_test")
++HERE = os.path.dirname(os.path.abspath(__file__))
++QUESTION = b"(y/N): "
++# With "$" to kill the line and ";" for end of file, this is a line "y"
++# without a newline, followed by the end of the input.
++REPLY = b"\x1b[?1$y;;"
++
++
++def load_sandbox():
++    try:
++        import sepolicy  # noqa: F401
++    except ImportError:
++        # sandbox imports it for the names of the sandbox types, which
++        # nothing here asks for, and it needs setools, which may be missing
++        sys.modules["sepolicy"] = types.ModuleType("sepolicy")
++    path = os.path.join(HERE, "..", "sandbox")
++    loader = importlib.machinery.SourceFileLoader("sandbox_script", path)
++    spec = importlib.util.spec_from_loader("sandbox_script", loader)
++    module = importlib.util.module_from_spec(spec)
++    sys.dont_write_bytecode = True
++    loader.exec_module(module)
++    return module
++
++
++def program():
++    """What a sandboxed program can do to the terminal: have the line kill
++    and end of file characters end a line of its choice without a newline"""
++    settings = termios.tcgetattr(0)
++    settings[6][termios.VKILL] = b"$"
++    settings[6][termios.VEOF] = b";"
++    termios.tcsetattr(0, termios.TCSANOW, settings)
++
++
++class SavePromptTests(unittest.TestCase):
++    def setUp(self):
++        self.dir = tempfile.mkdtemp()
++        self.orig = os.path.join(self.dir, "orig")
++        self.copy = os.path.join(self.dir, "copy")
++        with open(self.orig, "w") as f:
++            f.write("original\n")
++        with open(self.copy, "w") as f:
++            f.write("changed\n")
++
++    def tearDown(self):
++        shutil.rmtree(self.dir)
++
++    def ask(self, prepared, typed, hostile=True):
++        """Return the original after the save question was asked on a terminal
++        whose input held "prepared" and where the user then typed "typed"."""
++        go_r, go_w = os.pipe()
++        pid, master = pty.fork()
++        if pid == 0:
++            status = 1
++            try:
++                os.close(go_w)
++                sandbox = load_sandbox()
++                settings = sandbox.terminal_settings()
++                if hostile:
++                    program()
++                # tell the test that the settings are in place, and wait
++                # until the terminal has the prepared input
++                os.write(1, b"ready\n")
++                os.read(go_r, 1)
++                fd = os.open(self.copy, os.O_RDONLY)
++                sandbox.savefile(fd, self.orig, False, settings)
++                status = 0
++            except BaseException as e:
++                sys.stderr.write("%r\n" % e)
++            finally:
++                os._exit(status)
++        os.close(go_r)
 +        try:
-+            with open(outside + "/private", "w") as fd:
-+                fd.write("private text\n")
-+            os.symlink(outside + "/private", homedir + "/file")
-+            os.mkfifo(outside + "/list")
-+            # sandbox looks at the options in turn, and waits at -I until
-+            # the list is opened for writing. Meanwhile a program with the
-+            # same homedir replaces the link by a file of its own. sandbox
-+            # then has to take the file, or fail, but not copy what the
-+            # link led to: that would be /tmp/.../private in the sandbox.
-+            p = Popen([sys.executable, 'sandbox', '-H', homedir, '-M', '-i', homedir + "/file",
-+                       '-I', outside + "/list", '/bin/sh', '-c',
-+                       'cat %s/file %s/private' % (homedir, outside)],
-+                      stdout=PIPE, stderr=PIPE)
-+            fd = -1
-+            for _ in range(600):
++            self.read_until(master, b"ready")
++            os.write(master, prepared)
++            os.close(go_w)
++            self.read_until(master, QUESTION)
++            os.write(master, typed)
++            while True:
 +                try:
-+                    fd = os.open(outside + "/list", os.O_WRONLY | os.O_NONBLOCK)
-+                    break
-+                except OSError:
-+                    if p.poll() is not None:
++                    if not os.read(master, 4096):
 +                        break
-+                    time.sleep(0.1)
-+            self.assertTrue(fd >= 0, "sandbox did not read the list")
-+            os.unlink(homedir + "/file")
-+            with open(homedir + "/file", "w") as own:
-+                own.write("own text\n")
-+            os.close(fd)
-+            out, err = p.communicate()
-+            self.assertFalse(b'private text' in out, out)
++                except OSError:
++                    break
 +        finally:
-+            shutil.rmtree(homedir)
-+            shutil.rmtree(outside)
++            os.close(master)
++            os.waitpid(pid, 0)
++            try:
++                os.close(go_w)
++            except OSError:
++                pass
++        with open(self.orig) as f:
++            return f.read()
 +
-+    def test_link_replaced_before_copy(self):
-+        "Verify that a name is checked again by the walk that the file is copied from"
-+        loader = importlib.machinery.SourceFileLoader("sandbox_script", "sandbox")
-+        script = importlib.util.module_from_spec(importlib.util.spec_from_loader("sandbox_script", loader))
-+        loader.exec_module(script)
++    def read_until(self, master, text):
++        seen = b""
++        while text not in seen:
++            ready = select.select([master], [], [], 10)[0]
++            self.assertTrue(ready, "no %r in %r" % (text, seen))
++            seen += os.read(master, 4096)
 +
-+        def descriptors():
-+            return len(os.listdir("/proc/self/fd"))
++    def test_user_declines(self):
++        self.assertEqual(self.ask(b"", b"n\n", hostile=False), "original\n")
 +
-+        homedir = mkdtemp(dir="/tmp", prefix=".sandbox_test")
-+        outside = mkdtemp(dir="/tmp", prefix=".sandbox_test")
-+        dest = mkdtemp(dir="/tmp", prefix=".sandbox_test")
-+        try:
-+            for name in (outside + "/private", outside + "/own", homedir + "/own"):
-+                with open(name, "w") as fd:
-+                    fd.write("%s text\n" % os.path.basename(name))
-+            os.mkdir(dest + "/home")
-+            os.mkdir(dest + "/tmp")
++    def test_user_accepts(self):
++        self.assertEqual(self.ask(b"", b"y\n", hostile=False), "changed\n")
 +
-+            def sandbox(names):
-+                sb = script.Sandbox()
-+                sb._Sandbox__mount = True
-+                sb._Sandbox__options = types.SimpleNamespace(homedir=homedir, tmpdir=None, runuserdir=None)
-+                sb._Sandbox__includes = names
-+                sb._Sandbox__homedir = dest + "/home"
-+                sb._Sandbox__tmpdir = dest + "/tmp"
-+                return sb
++    def test_prepared_answer(self):
++        """input that the settings of the program cut down to "y" and end"""
++        self.assertEqual(self.ask(REPLY, b"n\n"), "original\n")
 +
-+            def copied():
-+                return sorted(os.path.join(d, f)[len(dest):] for d, _, files in os.walk(dest) for f in files)
++    def test_prepared_line(self):
++        """a "y" that the user typed for the program, which did not read it"""
++        self.assertEqual(self.ask(b"y\n", b"n\n", hostile=False), "original\n")
 +
-+            before = descriptors()
-+            # Nothing happens to the names: each file is copied once.
-+            sb = sandbox([homedir + "/own", outside + "/own", homedir + "/own"])
-+            sb._Sandbox__resolve_names([])
-+            self.assertEqual(descriptors(), before)
-+            sb._Sandbox__copyfiles()
-+            self.assertEqual(copied(), sorted(["/tmp" + homedir[4:] + "/own", "/tmp" + outside[4:] + "/own"]))
-+            self.assertEqual(descriptors(), before)
-+            shutil.rmtree(dest + "/tmp")
-+            os.mkdir(dest + "/tmp")
++    def test_user_accepts_after_program(self):
++        self.assertEqual(self.ask(REPLY, b"y\n"), "changed\n")
 +
-+            # The program of a sandbox with the same homedir puts a link
-+            # to a file outside in place of a file after the first walk.
-+            sb = sandbox([homedir + "/own"])
-+            sb._Sandbox__resolve_names([])
-+            os.unlink(homedir + "/own")
-+            os.symlink(outside + "/private", homedir + "/own")
-+            with self.assertRaises(ValueError) as raised:
-+                sb._Sandbox__copyfiles()
-+            self.assertIn("leads out of the sandbox directory", raised.exception.args[0])
-+            self.assertEqual(copied(), [])
-+            self.assertEqual(descriptors(), before)
 +
-+            # The same with a name of the user's own: the command would
-+            # be given a name that the copy is not at.
-+            sb = sandbox([outside + "/own"])
-+            sb._Sandbox__resolve_names([])
-+            os.unlink(outside + "/own")
-+            os.symlink("private", outside + "/own")
-+            with self.assertRaises(ValueError) as raised:
-+                sb._Sandbox__copyfiles()
-+            self.assertIn("was changed while the sandbox was set up", raised.exception.args[0])
-+            self.assertEqual(copied(), [])
-+            self.assertEqual(descriptors(), before)
-+        finally:
-+            shutil.rmtree(homedir)
-+            shutil.rmtree(outside)
-+            shutil.rmtree(dest)
-+
-+    def test_many_names(self):
-+        "Verify that there can be more names to copy than descriptors"
-+        def limited():
-+            resource.setrlimit(resource.RLIMIT_NOFILE,
-+                               (64, resource.getrlimit(resource.RLIMIT_NOFILE)[1]))
-+
-+        workdir = mkdtemp(dir="/tmp", prefix=".sandbox_test")
-+        try:
-+            names = []
-+            for i in range(80):
-+                names.append("%s/file%d" % (workdir, i))
-+                with open(names[-1], "w") as fd:
-+                    fd.write("text %d\n" % i)
-+            deep = workdir + "/d" * 70
-+            os.makedirs(deep)
-+            with open(deep + "/file", "w") as fd:
-+                fd.write("deep text\n")
-+
-+            # the same file many times, and many files
-+            for listed in ([names[0]] * 80, names):
-+                with open(workdir + "/list", "w") as fd:
-+                    fd.write("".join(name + "\n" for name in listed))
-+                p = Popen([sys.executable, 'sandbox', '-M', '-I', workdir + "/list",
-+                           '/bin/cat', listed[0], listed[-1]],
-+                          stdout=PIPE, stderr=PIPE, preexec_fn=limited)
-+                out, err = p.communicate()
-+                self.assertSuccess(p.returncode, err)
-+                self.assertEqual(out, b"text 0\n" + ("text %d\n" % names.index(listed[-1])).encode())
-+
-+            # A name that takes more descriptors than there are is not
-+            # one that does not exist.
-+            for args in (['-i', deep + "/file", '/bin/true'], ['/bin/cat', deep + "/file"]):
-+                p = Popen([sys.executable, 'sandbox', '-M'] + args,
-+                          stdout=PIPE, stderr=PIPE, preexec_fn=limited)
-+                out, err = p.communicate()
-+                self.assertFailure(p.returncode)
-+                self.assertIn(b'Too many open files', err)
-+                self.assertNotIn(b'not found', err)
-+            p = Popen([sys.executable, 'sandbox', '-M', '/bin/cat', deep + "/file"],
-+                      stdout=PIPE, stderr=PIPE)
-+            out, err = p.communicate()
-+            self.assertSuccess(p.returncode, err)
-+            self.assertEqual(out, b"deep text\n")
-+        finally:
-+            shutil.rmtree(workdir)
-+
- 
- if __name__ == "__main__":
-     import selinux
-diff --git a/sandbox/tests/test_o_path.py b/sandbox/tests/test_o_path.py
-index 7d251a1ab3f0..e27699255000 100644
---- a/sandbox/tests/test_o_path.py
-+++ b/sandbox/tests/test_o_path.py
-@@ -1,8 +1,9 @@
- """Check that sandbox works with a Python that has no os.O_PATH.
- 
- PyPy has none. sandbox opens the files that it saves through O_PATH
--descriptors of their directories, and takes the value of the flag from the
--selinux module where os does not have it.
-+descriptors of their directories, resolves the name of a file that is to be
-+copied into the sandbox the same way, and takes the value of the flag from
-+the selinux module where os does not have it.
- """
- import importlib.machinery
- import importlib.util
-@@ -48,9 +49,20 @@ class OPathTests(unittest.TestCase):
-         with open(sandbox.open_nofollow(self.file, os.O_RDONLY)) as f:
-             return f.read()
- 
-+    def resolve(self, sandbox):
-+        path, fd = sandbox.open_resolved(self.file, {})
-+        try:
-+            with open("/proc/self/fd/%d" % fd) as f:
-+                return path, f.read()
-+        finally:
-+            os.close(fd)
-+
-     def test_with_o_path(self):
-         "Verify that a file is opened through its directories"
--        self.assertEqual(self.read(load_sandbox()), "text\n")
-+        sandbox = load_sandbox()
-+        self.assertEqual(self.read(sandbox), "text\n")
-+        self.assertEqual(self.resolve(sandbox),
-+                         (os.path.realpath(self.file), "text\n"))
- 
-     def test_without_o_path(self):
-         "Verify that the same works when os has no O_PATH"
-@@ -60,7 +72,10 @@ class OPathTests(unittest.TestCase):
-             self.assertEqual(selinux._O_PATH, os.O_PATH)
-             self.addCleanup(setattr, os, "O_PATH", os.O_PATH)
-             del os.O_PATH
--        self.assertEqual(self.read(load_sandbox()), "text\n")
-+        sandbox = load_sandbox()
-+        self.assertEqual(self.read(sandbox), "text\n")
-+        self.assertEqual(self.resolve(sandbox),
-+                         (os.path.realpath(self.file), "text\n"))
- 
- 
- if __name__ == "__main__":
++if __name__ == "__main__":
++    unittest.main()
 -- 
 2.56.1
 
