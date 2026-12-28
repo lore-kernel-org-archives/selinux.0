@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798492097;
-	b=TV6gtbbVtcxnNoAJH2GezvmoOg01tjRX+FF1dKKnktLlPltiPst0eA1+N7lG6zizA6B5
-	 4pZzre3r3cc6+hw2QJ9iUSB2QbZ2pDVu/bOZkV8esaHY670A0yjtOSZZkwAshKFLBf8FU
-	 v2NuKGooUXuwQUjIYvJ54O+PMum9Nk5ceDyNJxKEyXGXwXyhw6kz2qz+i/kvp+2KtaEnE
-	 vBYn3PSWxULwOfdOTpXWIEzb0b5wXicC++7mUUg0TrHbxZijNKUoDQ51pROkJTS+ai+Zq
-	 OAragQwiG+t5VbBQNIKXUDuJRxymeFFE00C0cE4YyYYBcL2o6goUhcopGSEkLpCYE1Q==
+	b=c1JoFqBfmp7nNF0SRBJ0J8KAkrfj1RcW5X7Z+sKisESC+8g+ZTYmK3v92EBSCytJF79R
+	 bgYCtAJnB/+lpky8ONs/utfWhNC36falD3uomqD7hFUuBFMYK9uVNXN5pRv+9YXw4oGZM
+	 8M8wgFh1V42eSevc+HqCT2qFPVZnrmJIP6aA9x59qr20ukJDLdxm5OlPSthlJyEPNmG9K
+	 +uulAPpBjk5vrt0MHDbJ1RL3fI9j9w8ik69I1goBa+imzL1PFjizTtiQCWDLPXFKI4S5t
+	 jx1FYZsCHGnbTA1ScZdvAOA/UyoK3SG/7Mgctd8TIC3qUcfsQr054spHL5aawoX5eRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798492097;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=GXtcIPpJVTVlqyf4pSi0mG6Dn5O/ikK4URM3vQXybOg=;
-	b=t6Iyx/vjHYRWsnaEWcBt1L8iYbuy6QtT6ECGxmBXv5P5tdr/9cySKbJ74DNkEZNSjrV/
-	 f8kKm+Q6ixnmXstupkEnvgUUre7BkhtSE+JAJBiu4/YcQR9+zEIlE0Wnmd3eyoe/k8EhN
-	 h31V7NaEPETvBj7UdVzJEHz/Esd1SGQEiEgxk6q6VCNZB1H1gcYVWhUdhd9rMAMuM0nlo
-	 +jJmx0tirncXmWtJ8CFlZXMPFIfnosNcFTN1+7jSx1nvPirpIVQFHDoQM9ZcT4jXyuJsj
-	 7+kHMSFrZaKVdOZACqSMLcsPBSZX5vXUZEi1e7MQ04FHELpf80PU2vEdyDH8sn2iwZA==
+	bh=QPrp6QC06xLcxRobnKAPOzRrPQLEiMfjeFH1THtgfJM=;
+	b=v+cXrtcxREkn07MWmwV/h9z7w6vIjt1wrJ7xTC9vQsBs4b195SisVrR8CWSPrOnmZHcP
+	 6rp54LJbQmbEU5BwIIZGPNdMgg7PJFer4ouHn9eYQbtggzQu1yDt6QCTh+SCFqXzSdFqL
+	 BjHixiUwWFgFv17XQit01hScs0nwWxjdj3AvjreC9fH8o/Wc08iMQAze5DWyberge2Tr5
+	 ftvODaPBNMwlZlzWgobt7YLDrEaoOfTskuRQBS1RdNJ+Ltqjuk0qm+RFAxHxAs4vaVnFU
+	 v0rn8nQP8xklexLN2g178xfl7ZLsbDgv1WVsakC2fVfLshiM83TegKpBENdIzOAoykg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W4T0FMRX;
-	arc=none smtp.remote-ip=209.85.222.182
-Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="A4R/TugU";
+	arc=none smtp.remote-ip=209.85.222.175
+Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A73F606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18C74606A686
 	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A73F606A682
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18C74606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W4T0FMRX
-Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-9528b562a48so671783085a.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A4R/TugU
+Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-95284f2cf2aso575139785a.1
         for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492095; x=1799096895; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492096; x=1799096896; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GXtcIPpJVTVlqyf4pSi0mG6Dn5O/ikK4URM3vQXybOg=;
-        b=W4T0FMRXSLTQWCBLPzDX7y8Rl9t3xx42QZ32IBHBNu3OuAfJovMK6tigVEx02TZviJ
-         3AEfTedGaeALs9f0dk10pS5ZqfZTpSYfogo9SFOXWHsRFSK2BNzP8NKxJ8vlQC06jD1I
-         d3dHsPNduG/5qDsvIZw2+R4xyFnpE8teLQSpru2t8K+896VasZ0/tCm6xn6EcyDbK5Io
-         nfJhdahKUOkTjC6ck1Ud0lcMedbGsF59/N5ivMTDgbjoW3/LAmqmYg8TqYtfjNuepM3u
-         IHR8JICP2etRzcfqvKzCuoOmYaNRMb56ukm2+uMLDA+vMhc7cbzIvwiF5t7H11BA89r4
-         qBew==
+        bh=QPrp6QC06xLcxRobnKAPOzRrPQLEiMfjeFH1THtgfJM=;
+        b=A4R/TugUNyFpugLB1Afb1coF9sueR4WDjgZDKzexSYiU42cwOSJjFqIJTVOv2e0cdh
+         8VkE3pUVfhOLaZhb2wY/r+8AdpOJFe0hYzpsVh/1SfkzqLtG654lTgE47Qvqw0Liyy0/
+         9sr6+WU4R/ZF2kdNqdJBSTjB0KlREyYIoqUwzFKdlokNCiaWfHuf8eBAqjD/D+WTdO8c
+         /vfm/tzdQxsqmU2yiepAJ0rckAg7M295yKULZX4IU6f8wn0YYAoI0TzK1MuOj9cr4Avn
+         91Zllwqp2JdkHJ+4OMA6iJGMMBbZ2iS+7cRdrdKoWz7p1H/rCkn9aZAvSSoE80zJyHUS
+         8Pag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492095; x=1799096895;
+        d=1e100.net; s=20260707; t=1798492096; x=1799096896;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GXtcIPpJVTVlqyf4pSi0mG6Dn5O/ikK4URM3vQXybOg=;
-        b=Hf0C4YDXZeoE5nUk8gxe24gxmm4Jt6XFgl5H+m61KwZGM9XsjRZPC/rJez0ezbIvvP
-         uV3fhFSwhPZhJcn3rp7B4B0hRNnYi4r3oheCjT6WUSI+ImSFPN+RaLUX/NCRLBAjJ7Jf
-         9R1YOZj69rgmF/DlY0SMkhbuWth0Xxhxe46jULxLx4zFcuU8LBZ79sVHWR1uNqLefsol
-         sP49jrKPdmNqFxGTeY/K0A/s3lDrtMfqf3lDnekSiwo1GN+NaLpA+7JHJSirrL62RuU7
-         c5I7t+9VnVC3U0NIC9+I/Nf9ByOlmlmc+xjPCYTrWBM/asXeAsKr7jVQLB6C/P/ciYW7
-         UMTg==
-X-Gm-Message-State: AB4q+uH6s1y1ZvllD4QOWe530bKzGmNRVh19epjz/Z3vO7nArrcHxrhn
-	c+dOYvbUn/MaSfxbFpc3NjpNU3oYAUSWmhH1+htGntJGlza24mcdNiUrv1DUcGnY
-X-Gm-Gg: AZFdTZcVu9pKtKtKvafoaXsIqBzykNjR4kPrBmu2AtHVULqhJTeF7yz6ws7J18OdvNX
-	n3nWaYx1g5Ni5GWH+aN8IyPBW6no3GKssNRyDIphC6+Dgx9WnXLJ8Er8pPwYrOAWfcExoxbcYOI
-	w42Nc5/BmSdWpBjaV5cFN6+axkp1nWALjFDKH/3x9/J3dcLlqhrZ8J3amglmahvvrV6KbIB+MMo
-	ZMRML/t6WXOrsmHx1/Awoe/r85zrvmMbHZyaRZF8mZO0HGFbVh/i6Qsi077VAAshWgPpVHNZ4mm
-	N7KpSFz15PkLlM1KCtCSawpNRDFJGkLP45CDao0F597QYWJjdthhtZdWUG8R7rsH6fYPB8bNFzH
-	6xgN9+ENkcmwAflFARBQ+UXE8HVaU6w0HU+ad3gPW4VSolbUJpLWjb/eSZBVMOoY0wwL7UaSk2b
-	PeV6KG50Kn7HF9rfk6rB80eD0Lw6E59La92UYERjmCRqhXoR27QQxIRv7x2G6/zL7zfOflJsLB/
-	TgFcLHkaC0n0cbSD9BakU2iRC1ChJKkgN1Yrv9BUH480yMhvHdW8vPdvhLzt71aXCFvSjQBMt1h
-	nNetPtM9LS5afRvwZC9yEK7f6Kiuh6kGO+LLPX7VjmO8umvAk70AbiZWHHpjLjtHFgRU/WpYINe
-	/WNweAxg+gypQpLqGkc5h16ytzPoWPP7m5TcBNage3qU6uiIAZns11139xk9oaROJ70+hgAqXBZ
-	MNKHgGjzYYEzJvGlzUUAqFrFyD9SHR8fgrM4vWjkFCUFIHbXxoQB2KLqv2eX7LkO1CpL1Z
-X-Received: by 2002:a05:620a:408b:b0:949:7bb1:ac5d with SMTP id af79cd13be357-9562b93e290mr3871872985a.38.1798492095320;
+        bh=QPrp6QC06xLcxRobnKAPOzRrPQLEiMfjeFH1THtgfJM=;
+        b=LhlYtGfcx4qx4Qg0poNqc9CjiYQIRBMfMIbmmbe8/p4614oV3oGfg2C7kQPfLnYFlz
+         ZdKGa1Z9z78Fiie3Yr5sU7rAf1L3LcrHz/lBsNOcFj+a3TMzNiTKoDEYCE7W9yh8PfIN
+         9+qOywSLWZ40cwhDJGIZR79Z6NzQwPV5y1lrk1VT6280zNYsU4tE4GIFGnvD7E68I0IF
+         giMviuewoP0elX0R2cSx8RukZQOL3h2rmEWcJRrt0vUuRFQ2szY0mJ5r30fVUB5fwMju
+         +9CrvvG5wEela/OqPBRO7+TD2zQYkWoj6BZgFuookomjDnh02SRVLFAG2EDC2hplKk/H
+         un2A==
+X-Gm-Message-State: AB4q+uHDj7nSod//P2itafBd3L7AgT4EOfURGSvt1JhvpTj9DbM+LWul
+	g7akl1gnmQOGKzZz6pitq7S38zZzM3DnUEGPk99j8AdXONUx6rZWOiqXwvgh+2ro
+X-Gm-Gg: AZFdTZc0PnALaJt3UyYjJUC92TfmqEdr+oWsXsStGpkbHh1cbBQtgfS4cS4FnzbQTaA
+	sgwv+t2SCJcL8Moel0N9rhKuCe0mmOD2J5S8VSgBP7UPoRMlnPrl3VNUMwep5BKN+PnaFZ3BJ/1
+	KRj6lgqbWqSJFc41UXrWDtczt5+5zg5JQ5jVhF/e7nham7IrkAhTA9SJs1pBJiiTWlMDy1WnTzL
+	IurxnkSsBgOxQG3J/Poay/NpJRv4HzPHLLcKsK1Uaw+4ZdzM/7KRh9jDi/uFfxwqwi12WEs8ivq
+	55Ur2c0T2EVrkQjM81keL7cV2CuPHgL99TLVxs9OqRGATjEHObMkTx+Xn78v0HH8YRZI7EyjXoQ
+	OkxJX45Fk6Sk3hO2ZKNoe2Wi2uzgvVpqFu3z54yPhCzbMmm8gaX4osoeS0GtE8yta2EdcfztLox
+	3e+nL0tzKvsh0Wl4E+NW/TlVgxCmEypWw2IoZtiVj7FfaG3QSSxJ3sV9DgHuFVvI5k0SMYkyzL3
+	2hF0UHqQQB0BZJcOL/gw4RJuSWgXM0VKEoAne4r2jZQUVs7qdCBdLJn6JZLeB9V8Y76yD4O97cw
+	GdCjAcbfiEb4MTdnA8jnjTyv+baL4lBH+pNHzLmaxuGZ/sj8GyRaa1IihFBh+Bb0KwYwyWpVzVg
+	iiLOzSsCvHAv1sqlWHotvtIhEedX8J98IPSResaOmcXyPKL5yFJ3g6boSNhzuHKeNpB6wwTH3cn
+	YsbybcE/8t1OQHNEwpkoGXmqH9OWlps9UV0vwoH4H+5wh+7aeM84+4illRn1T5WB/sDNaZBVizM
+	srveJYOJ49BFcp3Ixo=
+X-Received: by 2002:a05:620a:258f:b0:94c:9f1b:829e with SMTP id af79cd13be357-9562983dfbemr3678350985a.4.1798492095900;
         Mon, 28 Dec 2026 13:08:15 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.14
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Mon, 28 Dec 2026 13:08:15 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
@@ -87,9 +88,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 109/423] semanage: import: put back what was deleted when the import fails
-Date: Mon, 28 Dec 2026 16:01:00 -0500
-Message-ID: <20261228210648.3758819-109-stephen.smalley.work@gmail.com>
+Subject: [PATCH 110/423] semanage: modify the local record when there is one
+Date: Mon, 28 Dec 2026 16:01:01 -0500
+Message-ID: <20261228210648.3758819-110-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,417 +105,375 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When "semanage import" fails at one of its lines, the local
-customizations that the file told it to delete stay deleted.  The
-output of "semanage export" starts with a -D line for every kind of
-record, so one line that fails or cannot be parsed, as in
+To modify a record, semanage reads the record that the policy has,
+changes what the options name and stores the result as the local
+record.  The local record, which is the one in effect, is only read
+for a file context that the policy does not have.  What was set
+locally before and is not named again is lost:
 
-    login -D
-    user -D
-    port -D
-    login -a -s staff_u -r 's0' admin
-    port -a -t nosuch_t -p tcp 8090
+- For a file context rule that the policy has as well, the range and
+  the SELinux user of the local rule are replaced with the ones of the
+  policy:
 
-ends with exit status 1 and no local logins, users and ports any
-more; the logins get the default mapping of the policy.
+    # semanage fcontext -a -t tenant_t -r s0:c1 '/srv/tenants(/.*)?'
+    # semanage fcontext -m -t archive_t '/srv/tenants(/.*)?'
 
-Since commit abaf812c3877 ("python: Split "semanage import" into two
-transactions") the lines that delete are committed before the others
-are applied, and the first of those that fails ends the program.
-Going back to one transaction is not what this does: within a
-transaction the records are still looked up as they were committed,
-which is what that commit was for.
+  leaves archive_t with the range of the policy's rule.
+- For the other records the committed local records are part of what
+  is read, so separate commands work, but the second of two changes to
+  a login, user, port, ibpkey, ibendport, node or interface record in
+  one transaction, as made by "semanage import", starts from the record
+  as it was before the first one:
 
-Parse every line before anything is changed, so that a line that
-cannot be parsed, or that selects a store, ends the import while the
-store is as it was.  Then take what "semanage export" would write for
-the kinds of records that have a deletion among the lines, and if the
-import fails later, give up its transaction and add again, in a new
-one, the lines that are no longer there.  A line that cannot be added
-is tried again as long as others can be, and what is left is listed:
+    user -m -R 'staff_r' test_u
+    user -m -r s0 test_u
 
-    The import failed: restoring the local customizations that it has deleted
-    These local customizations could not be restored:
-    login -a -s staff_u -r 's0' admin
+  leaves test_u with the roles that the first line took away.
+- A record that an import adds cannot be modified by a later line of
+  the same import: it "is not defined".
 
-The exit status is that of the failure.  An import that is
-interrupted from the keyboard is treated in the same way and still
-ends with 0.
+Read the local record when there is one, and the record of the policy
+otherwise.  For a file context rule whose local record is <<none>>,
+which has no context to keep, the rule of the policy is still what is
+modified, as before.
 
-A file context equivalence is written when its line is run and not
-with the transaction; one that a failed import removed is put back as
-well, also when the first transaction is the one that fails.
-
-The changes of the transaction that is given up are logged as failed.
-The manual pages said that the file is applied in a single
-transaction; they now say what is done.
-
-Not changed: the deletions are still committed first, so the store is
-without the deleted customizations until the rest is committed or
-they are put back.  A line whose options do not fit its action is
-only refused when it is run.  Nothing is put back when the program is
-killed.
-
-Reference: ANT-2026-49H34DDB
-Fixes: abaf812c3877 ("python: Split "semanage import" into two transactions")
+Reference: ANT-2026-S1N0IDAF
+Fixes: 7238ad32a317 ("python: Do not query the local database if the fcontext is non-local")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- python/semanage/semanage                 |  99 ++++++++++++++++----
- python/semanage/semanage-export.8        |   2 +-
- python/semanage/semanage-import.8        |   4 +-
- python/semanage/seobject.py              |  10 ++
- python/semanage/test-boolean-import.py   |  12 +++
- python/semanage/test-import-deletions.py | 113 ++++++++++++++++++++++-
- 6 files changed, 220 insertions(+), 20 deletions(-)
+ python/semanage/seobject.py              | 118 +++++++++++++++++------
+ python/semanage/test-import-deletions.py |  98 ++++++++++++++++++-
+ 2 files changed, 186 insertions(+), 30 deletions(-)
 
-diff --git a/python/semanage/semanage b/python/semanage/semanage
-index 47964f7b20ed..243db272fb84 100644
---- a/python/semanage/semanage
-+++ b/python/semanage/semanage
-@@ -24,6 +24,8 @@
- #
- 
- import argparse
-+import contextlib
-+import io
- import os
- import re
- import seobject
-@@ -771,14 +773,24 @@ def setupDontauditParser(subparsers):
-     dontauditParser.set_defaults(func=handleDontaudit)
- 
- 
-+manageditems = ["boolean", "login", "interface", "user", "port", "node", "fcontext", "module", "ibendport", "ibpkey", "permissive"]
-+
-+
-+def customizations(args, items=manageditems):
-+    # The lines of semanage export that add the local customizations
-+    lines = []
-+    for i in items:
-+        OBJECT = object_dict[i](args)
-+        for c in OBJECT.customized():
-+            lines.append("%s %s" % (i, str(c)))
-+    return lines
-+
-+
- def handleExport(args):
--    manageditems = ["boolean", "login", "interface", "user", "port", "node", "fcontext", "module", "ibendport", "ibpkey", "permissive"]
-     for i in manageditems:
-         print("%s -D" % i)
--    for i in manageditems:
--        OBJECT = object_dict[i](args)
--        for c in OBJECT.customized():
--            print("%s %s" % (i, str(c)))
-+    for l in customizations(args):
-+        print(l)
- 
-     sys.exit(0)
- 
-@@ -843,7 +855,6 @@ def mkargv(line):
- 
- def handleImport(args):
-     trans = seobject.semanageRecords(args)
--    trans.start()
- 
-     deleteCommands = []
-     commands = []
-@@ -853,19 +864,32 @@ def handleImport(args):
-     for l in sys.stdin.readlines():
-         if len(l.strip()) == 0:
-             continue
--        deletion = False
--        if "-d" in l or "-D" in l:
--            # The text can also be a part of a name or of a path, as in
--            # '/srv/pg-data(/.*)?': only the parsed command tells whether
--            # it is the option (-d is --disable for a module).
--            cmd = commandParser.parse_args(mkargv(l))
--            deletion = cmd.action in ("delete", "deleteall") or getattr(cmd, "action_disable", None)
--        if deletion:
-+        # Every line is parsed before anything is changed: one that cannot
-+        # be parsed ends the import here. Only the parsed command tells
-+        # whether "-d" or "-D" is the option, as the text can also be a
-+        # part of a name or of a path, as in '/srv/pg-data(/.*)?' (and -d
-+        # is --disable for a module).
-+        cmd = commandParser.parse_args(mkargv(l))
-+        if hasattr(cmd, "store"):
-+            commandParser.error(_("Select the policy store on the import command, not in an import record"))
-+        if getattr(cmd, "action", None) in ("delete", "deleteall") or getattr(cmd, "action_disable", None):
-             deleteCommands.append(l)
-         else:
-             commands.append(l)
- 
--    if deleteCommands:
-+    trans.start()
-+
-+    if not deleteCommands:
-+        importHelper(commands)
-+        trans.finish()
-+        return
-+
-+    # The deletions are committed before the rest is applied. If the
-+    # import fails after that, what they removed is put back: take the
-+    # customizations of the kinds of records that have a deletion.
-+    kinds = [i for i in manageditems if any(mkargv(l)[0] == i for l in deleteCommands)]
-+    before = customizations(args, kinds)
-+    try:
-         importHelper(deleteCommands)
-         trans.finish()
-         trans.start()
-@@ -875,8 +899,49 @@ def handleImport(args):
-         if seobject.booleanRecords.reset_pending:
-             seobject.booleanRecords(args).reset_deleted()
- 
--    importHelper(commands)
--    trans.finish()
-+        importHelper(commands)
-+        trans.finish()
-+    except (SystemExit, ValueError, OSError, KeyboardInterrupt):
-+        restoreDeleted(trans, args, kinds, before)
-+        raise
-+
-+
-+def restoreDeleted(trans, args, kinds, before):
-+    # Add the customizations again that a failed import has removed
-+    if seobject.semanageRecords.transaction:
-+        trans.abort()
-+    seobject.booleanRecords.reset_pending = []
-+    left = set(customizations(args, kinds))
-+    lines = [l for l in before if l not in left]
-+    if not lines:
-+        return
-+    sys.stderr.write(_("The import failed: restoring the local customizations that it has deleted\n"))
-+
-+    # A line can need what another one adds, so the lines that fail are
-+    # tried again as long as others succeed.
-+    while lines:
-+        failed = []
-+        trans.start()
-+        # The messages of the commands are those of the restoring
-+        with contextlib.redirect_stdout(io.StringIO()):
-+            for l in lines:
-+                try:
-+                    cmd = createCommandParser(importing=True).parse_args(mkargv(l))
-+                    cmd.func(cmd)
-+                except (ValueError, OSError, SystemExit):
-+                    failed.append(l)
-+        try:
-+            trans.finish()
-+        except (ValueError, OSError):
-+            failed = lines
-+        if len(failed) == len(lines):
-+            break
-+        lines = failed
-+
-+    if lines:
-+        sys.stderr.write(_("These local customizations could not be restored:\n"))
-+        for l in lines:
-+            sys.stderr.write(l + "\n")
- 
- 
- def importHelper(commands):
-diff --git a/python/semanage/semanage-export.8 b/python/semanage/semanage-export.8
-index 5198479306df..4f0b1b444f23 100644
---- a/python/semanage/semanage-export.8
-+++ b/python/semanage/semanage-export.8
-@@ -15,7 +15,7 @@ can be used to extract the SELinux modifications from one machine and apply them
- .B semanage export
- start with
- .I <command> -D
--for all semanage sub-commands. You can put a whole group of semanage commands within a file and apply them to a machine in a single transaction.
-+for all semanage sub-commands. You can put a whole group of semanage commands within a file and apply them to a machine with one command.
- 
- .SH "OPTIONS"
- .TP
-diff --git a/python/semanage/semanage-import.8 b/python/semanage/semanage-import.8
-index 041e9ab052fb..ebcc1dc78313 100644
---- a/python/semanage/semanage-import.8
-+++ b/python/semanage/semanage-import.8
-@@ -15,7 +15,9 @@ can be used to extract the SELinux modifications from one machine and apply them
- .B semanage export
- start with
- .I <command> -D
--for all semanage sub-commands. You can put a whole group of semanage commands within a file and apply them to a machine in a single transaction.
-+for all semanage sub-commands. You can put a whole group of semanage commands within a file and apply them to a machine with one command.
-+
-+Every line of the file is parsed before anything is changed. The lines that delete are then applied in a first transaction and the other lines in a second one. If the import fails after the first transaction, the local customizations that it has deleted are added again, and those that cannot be added again are listed.
- 
- .SH "OPTIONS"
- .TP
 diff --git a/python/semanage/seobject.py b/python/semanage/seobject.py
-index c7f3b5aeed52..96f59969dc9b 100644
+index 96f59969dc9b..269f611cd905 100644
 --- a/python/semanage/seobject.py
 +++ b/python/semanage/seobject.py
-@@ -348,6 +348,16 @@ class semanageRecords:
-         semanageRecords.transaction = False
-         self.commit()
+@@ -632,10 +632,18 @@ class loginRecords(semanageRecords):
+         (rc, exists) = semanage_seuser_exists(self.sh, k)
+         if rc < 0:
+             raise ValueError(_("Could not check if login mapping for %s is defined") % name)
+-        if not exists:
++        (rc, exists_local) = semanage_seuser_exists_local(self.sh, k)
++        if rc < 0:
++            raise ValueError(_("Could not check if login mapping for %s is defined") % name)
++        if not exists and not exists_local:
+             raise ValueError(_("Login mapping for %s is not defined") % name)
  
-+    # Give up the transaction in progress: nothing of it is committed.
-+    def abort(self):
-+        if not semanageRecords.transaction:
-+            raise ValueError(_("Semanage transaction not in progress"))
-+        semanageRecords.transaction = False
-+        self.mylog.commit(0)
-+        # libsemanage drops the transaction of a handle that disconnects
-+        if semanage_disconnect(self.sh) < 0 or semanage_connect(self.sh) < 0:
-+            raise ValueError(_("Could not abandon semanage transaction"))
+-        (rc, u) = semanage_seuser_query(self.sh, k)
++        # The local record is the one in effect, and the only one that has
++        # what was changed earlier in this transaction.
++        if exists_local:
++            (rc, u) = semanage_seuser_query_local(self.sh, k)
++        else:
++            (rc, u) = semanage_seuser_query(self.sh, k)
+         if rc < 0:
+             raise ValueError(_("Could not query seuser for %s") % name)
+ 
+@@ -889,10 +897,18 @@ class seluserRecords(semanageRecords):
+         (rc, exists) = semanage_user_exists(self.sh, k)
+         if rc < 0:
+             raise ValueError(_("Could not check if SELinux user %s is defined") % name)
+-        if not exists:
++        (rc, exists_local) = semanage_user_exists_local(self.sh, k)
++        if rc < 0:
++            raise ValueError(_("Could not check if SELinux user %s is defined") % name)
++        if not exists and not exists_local:
+             raise ValueError(_("SELinux user %s is not defined") % name)
+ 
+-        (rc, u) = semanage_user_query(self.sh, k)
++        # The local record is the one in effect, and the only one that has
++        # what was changed earlier in this transaction.
++        if exists_local:
++            (rc, u) = semanage_user_query_local(self.sh, k)
++        else:
++            (rc, u) = semanage_user_query(self.sh, k)
+         if rc < 0:
+             raise ValueError(_("Could not query user for %s") % name)
+ 
+@@ -1183,10 +1199,18 @@ class portRecords(semanageRecords):
+         (rc, exists) = semanage_port_exists(self.sh, k)
+         if rc < 0:
+             raise ValueError(_("Could not check if port {proto}/{port} is defined").format(proto=proto, port=port))
+-        if not exists:
++        (rc, exists_local) = semanage_port_exists_local(self.sh, k)
++        if rc < 0:
++            raise ValueError(_("Could not check if port {proto}/{port} is defined").format(proto=proto, port=port))
++        if not exists and not exists_local:
+             raise ValueError(_("Port {proto}/{port} is not defined").format(proto=proto, port=port))
+ 
+-        (rc, p) = semanage_port_query(self.sh, k)
++        # The local record is the one in effect, and the only one that has
++        # what was changed earlier in this transaction.
++        if exists_local:
++            (rc, p) = semanage_port_query_local(self.sh, k)
++        else:
++            (rc, p) = semanage_port_query(self.sh, k)
+         if rc < 0:
+             raise ValueError(_("Could not query port {proto}/{port}").format(proto=proto, port=port))
+ 
+@@ -1465,10 +1489,18 @@ class ibpkeyRecords(semanageRecords):
+         (rc, exists) = semanage_ibpkey_exists(self.sh, k)
+         if rc < 0:
+             raise ValueError(_("Could not check if ibpkey {subnet_prefix}/{pkey} is defined").format(subnet_prefix=subnet_prefix, pkey=pkey))
+-        if not exists:
++        (rc, exists_local) = semanage_ibpkey_exists_local(self.sh, k)
++        if rc < 0:
++            raise ValueError(_("Could not check if ibpkey {subnet_prefix}/{pkey} is defined").format(subnet_prefix=subnet_prefix, pkey=pkey))
++        if not exists and not exists_local:
+             raise ValueError(_("ibpkey {subnet_prefix}/{pkey} is not defined").format(subnet_prefix=subnet_prefix, pkey=pkey))
+ 
+-        (rc, p) = semanage_ibpkey_query(self.sh, k)
++        # The local record is the one in effect, and the only one that has
++        # what was changed earlier in this transaction.
++        if exists_local:
++            (rc, p) = semanage_ibpkey_query_local(self.sh, k)
++        else:
++            (rc, p) = semanage_ibpkey_query(self.sh, k)
+         if rc < 0:
+             raise ValueError(_("Could not query ibpkey {subnet_prefix}/{pkey}").format(subnet_prefix=subnet_prefix, pkey=pkey))
+ 
+@@ -1727,10 +1759,18 @@ class ibendportRecords(semanageRecords):
+         (rc, exists) = semanage_ibendport_exists(self.sh, k)
+         if rc < 0:
+             raise ValueError(_("Could not check if ibendport {ibdev_name}/{ibendport} is defined").format(ibdev_name=ibdev_name, ibendport=ibendport))
+-        if not exists:
++        (rc, exists_local) = semanage_ibendport_exists_local(self.sh, k)
++        if rc < 0:
++            raise ValueError(_("Could not check if ibendport {ibdev_name}/{ibendport} is defined").format(ibdev_name=ibdev_name, ibendport=ibendport))
++        if not exists and not exists_local:
+             raise ValueError(_("ibendport {ibdev_name}/{ibendport} is not defined").format(ibdev_name=ibdev_name, ibendport=ibendport))
+ 
+-        (rc, p) = semanage_ibendport_query(self.sh, k)
++        # The local record is the one in effect, and the only one that has
++        # what was changed earlier in this transaction.
++        if exists_local:
++            (rc, p) = semanage_ibendport_query_local(self.sh, k)
++        else:
++            (rc, p) = semanage_ibendport_query(self.sh, k)
+         if rc < 0:
+             raise ValueError(_("Could not query ibendport {ibdev_name}/{ibendport}").format(ibdev_name=ibdev_name, ibendport=ibendport))
+ 
+@@ -2017,10 +2057,18 @@ class nodeRecords(semanageRecords):
+         (rc, exists) = semanage_node_exists(self.sh, k)
+         if rc < 0:
+             raise ValueError(_("Could not check if addr %s is defined") % addr)
+-        if not exists:
++        (rc, exists_local) = semanage_node_exists_local(self.sh, k)
++        if rc < 0:
++            raise ValueError(_("Could not check if addr %s is defined") % addr)
++        if not exists and not exists_local:
+             raise ValueError(_("Addr %s is not defined") % addr)
+ 
+-        (rc, node) = semanage_node_query(self.sh, k)
++        # The local record is the one in effect, and the only one that has
++        # what was changed earlier in this transaction.
++        if exists_local:
++            (rc, node) = semanage_node_query_local(self.sh, k)
++        else:
++            (rc, node) = semanage_node_query(self.sh, k)
+         if rc < 0:
+             raise ValueError(_("Could not query addr %s") % addr)
+ 
+@@ -2228,10 +2276,18 @@ class interfaceRecords(semanageRecords):
+         (rc, exists) = semanage_iface_exists(self.sh, k)
+         if rc < 0:
+             raise ValueError(_("Could not check if interface %s is defined") % interface)
+-        if not exists:
++        (rc, exists_local) = semanage_iface_exists_local(self.sh, k)
++        if rc < 0:
++            raise ValueError(_("Could not check if interface %s is defined") % interface)
++        if not exists and not exists_local:
+             raise ValueError(_("Interface %s is not defined") % interface)
+ 
+-        (rc, iface) = semanage_iface_query(self.sh, k)
++        # The local record is the one in effect, and the only one that has
++        # what was changed earlier in this transaction.
++        if exists_local:
++            (rc, iface) = semanage_iface_query_local(self.sh, k)
++        else:
++            (rc, iface) = semanage_iface_query(self.sh, k)
+         if rc < 0:
+             raise ValueError(_("Could not query interface %s") % interface)
+ 
+@@ -2570,21 +2626,27 @@ class fcontextRecords(semanageRecords):
+         (rc, exists) = semanage_fcontext_exists(self.sh, k)
+         if rc < 0:
+             raise ValueError(_("Could not check if file context for %s is defined") % target)
+-        if exists:
+-            try:
+-                (rc, fcontext) = semanage_fcontext_query(self.sh, k)
+-            except OSError:
+-                raise ValueError(_("Could not query file context for %s") % target)
+-        else:
+-            (rc, exists) = semanage_fcontext_exists_local(self.sh, k)
+-            if rc < 0:
+-                raise ValueError(_("Could not check if file context for %s is defined") % target)
+-            if not exists:
+-                raise ValueError(_("File context for %s is not defined") % target)
+-            try:
++        (rc, exists_local) = semanage_fcontext_exists_local(self.sh, k)
++        if rc < 0:
++            raise ValueError(_("Could not check if file context for %s is defined") % target)
++        if not exists and not exists_local:
++            raise ValueError(_("File context for %s is not defined") % target)
 +
++        # The local record is the one in effect, and the only one that has
++        # what was changed earlier in this transaction.  Start from the one
++        # of the policy only if there is no local one, or if the local one
++        # is <<none>> and so has no context to keep.
++        try:
++            fcontext = None
++            if exists_local:
+                 (rc, fcontext) = semanage_fcontext_query_local(self.sh, k)
+-            except OSError:
+-                raise ValueError(_("Could not query file context for %s") % target)
++                if exists and semanage_fcontext_get_con(fcontext) is None:
++                    semanage_fcontext_free(fcontext)
++                    fcontext = None
++            if fcontext is None:
++                (rc, fcontext) = semanage_fcontext_query(self.sh, k)
++        except OSError:
++            raise ValueError(_("Could not query file context for %s") % target)
  
- class moduleRecords(semanageRecords):
- 
-diff --git a/python/semanage/test-boolean-import.py b/python/semanage/test-boolean-import.py
-index 0e9fd6be32e8..c3b2443570d0 100755
---- a/python/semanage/test-boolean-import.py
-+++ b/python/semanage/test-boolean-import.py
-@@ -251,6 +251,18 @@ class BooleanImportTests(unittest.TestCase):
-         self.assertEqual(self.customized(), {"test_on": 0})
-         self.assertEqual([values["test_on"] for values in seen], [0, 0])
- 
-+    def test_import_fails(self):
-+        # The customization that the import has removed is there again
-+        self.customize("test_off", "on")
-+        with mock.patch.object(sys, "stderr", io.StringIO()) as stderr, \
-+                self.assertRaises(SystemExit) as cm:
-+            self.do_import("boolean -D\nboolean -m -1 test_other\nboolean -m -1 nosuch_bool\n")
-+        self.assertEqual(cm.exception.code, 1)
-+        self.assertIn("restoring the local customizations", stderr.getvalue())
-+        self.assertEqual(self.customized(), {"test_off": 1})
-+        self.assertEqual(self.active("test_off"), 1)
-+        self.assertDefault("test_other")
-+
-     def test_import_other(self):
-         self.customize("test_off", "on")
-         self.do_import("boolean -D\nboolean -m -1 test_other\n")
+         if setype != "<<none>>":
+             con = semanage_fcontext_get_con(fcontext)
 diff --git a/python/semanage/test-import-deletions.py b/python/semanage/test-import-deletions.py
-index 0c1643ea06ec..a8a8cae4a39f 100755
+index a8a8cae4a39f..8a1615955504 100755
 --- a/python/semanage/test-import-deletions.py
 +++ b/python/semanage/test-import-deletions.py
-@@ -2,7 +2,8 @@
- #
- # Run semanage import against a private, throw-away policy store and check
- # which lines it applies first, in a transaction of their own: the lines
--# that delete, and not a line that only has "-d" in a path or in a name.
-+# that delete, and not a line that only has "-d" in a path or in a name;
-+# and that an import which fails leaves the customizations as they were.
- # This needs neither root nor an SELinux enabled system, only the semanage
- # bindings and seobject importable.
+@@ -60,13 +60,18 @@ BASE_CIL = b"""
+ (sidorder (security))
+ (sensitivity s0)
+ (sensitivityorder (s0))
++(category c0)
++(categoryorder (c0))
++(sensitivitycategory s0 (c0))
+ (user system_u)
+ (userrole system_u object_r)
+ (userlevel system_u (s0))
+-(userrange system_u ((s0) (s0)))
++(userrange system_u ((s0) (s0 (c0))))
+ (role object_r)
+ (role user_r)
++(role staff_r)
+ (roletype user_r test_t)
++(roletype staff_r test_t)
+ (roletype object_r test_t)
+ (roletype object_r test_data_t)
+ (type test_t)
+@@ -75,6 +80,7 @@ BASE_CIL = b"""
+ (class test_class (test_perm))
+ (classorder (test_class))
+ (allow test_t self (test_class (test_perm)))
++(filecon "/srv/tenants(/.*)?" any (system_u object_r test_t ((s0 (c0)) (s0 (c0)))))
+ """
  
-@@ -210,6 +211,116 @@ class ImportDeletionsTests(unittest.TestCase):
-             command.handleImport(args)
-         return seen
+ MODULE_CIL = b"""
+@@ -172,7 +178,10 @@ class ImportDeletionsTests(unittest.TestCase):
+                 (seobject.sepolicy, "ATTRIBUTE", "attribute"),
+                 (seobject.sepolicy, "info", lambda setype, name: iter(types_of)),
+                 (seobject.sepolicy, "get_real_type_name", lambda name: name),
+-                (seobject.sepolicy, "get_all_roles", lambda: ["user_r"]),
++                (seobject.sepolicy, "get_all_roles", lambda: ["user_r", "staff_r"]),
++                (seobject, "TypeQuery", mock.Mock(side_effect=OSError)),
++                (seobject.ibpkeyRecords, "valid_types", ["test_t", "test_data_t"]),
++                (seobject.ibendportRecords, "valid_types", ["test_t", "test_data_t"]),
+                 (seobject.selinux, "selinux_file_context_subs_path",
+                  lambda: os.path.join(subs, "file_contexts.subs")),
+                 (seobject.selinux, "selinux_file_context_subs_dist_path",
+@@ -352,6 +361,91 @@ class ImportDeletionsTests(unittest.TestCase):
+         seen = self.do_import(OPT + "fcontext --delete -f a '/opt(/.*)?'\n", self.specs)
+         self.assertEqual(seen, [["/srv(/.*)?"], ["/srv(/.*)?", "/opt(/.*)?"]])
  
-+    def fail_import(self, lines):
-+        # Returns the commits of an import that fails, its exit status and
-+        # what it writes to standard error
-+        commits = []
-+        finish = seobject.semanageRecords.finish
++    def fcontext(self, *arguments):
++        # Run "semanage fcontext" with these arguments
++        args = command.createCommandParser().parse_args(("fcontext", "-N") + arguments)
++        with mock.patch.object(sys, "stdout", io.StringIO()), \
++                mock.patch.object(sys, "stderr", io.StringIO()):
++            args.func(args)
 +
-+        def finish_and_count(records):
-+            finish(records)
-+            commits.append(1)
++    def customized(self):
++        # The local records of the kinds that are modified below, as
++        # "semanage export" writes them
++        return {kind: records().customized() for kind, records in (
++            ("login", seobject.loginRecords), ("user", seobject.seluserRecords),
++            ("port", seobject.portRecords), ("ibpkey", seobject.ibpkeyRecords),
++            ("ibendport", seobject.ibendportRecords), ("node", seobject.nodeRecords),
++            ("interface", seobject.interfaceRecords), ("fcontext", seobject.fcontextRecords))}
 +
-+        args = types.SimpleNamespace(noreload=True)
-+        stderr = io.StringIO()
-+        with mock.patch.object(sys, "stdin", io.StringIO(lines)), \
-+                mock.patch.object(sys, "stderr", stderr), \
-+                mock.patch.object(sys, "stdout", io.StringIO()), \
-+                mock.patch.object(seobject.semanageRecords, "finish", finish_and_count), \
-+                self.assertRaises(SystemExit) as cm:
-+            command.handleImport(args)
-+        return len(commits), cm.exception.code, stderr.getvalue()
++    def test_modify_twice(self):
++        # Two changes of one record in one import: the second one is made
++        # to the record as the first one left it, not as it was before.
++        self.do_import(
++            "user -a -L s0 -r s0-s0:c0 -R 'user_r staff_r' test_u\n"
++            "login -a -s system_u -r 's0-s0:c0' alice\n"
++            "port -a -t test_t -r 's0' -p tcp 8089\n"
++            "ibpkey -a -t test_t -r 's0' -x fe80:: 0x10\n"
++            "ibendport -a -t test_t -r 's0' -z mlx5_0 2\n"
++            "node -a -M 255.255.255.0 -p ipv4 -t test_t -r 's0' 10.0.0.0\n"
++            "interface -a -t test_t -r 's0' eth9\n"
++            "fcontext -a -f a -t test_t -r 's0' '/opt(/.*)?'\n", lambda: None)
++        self.do_import(
++            "user -m -R 'staff_r' test_u\n"
++            "user -m -r s0 test_u\n"
++            "login -m -s test_u alice\n"
++            "login -m -r 's0' alice\n"
++            "port -m -t test_data_t -p tcp 8089\n"
++            "port -m -t test_data_t -r 's0:c0' -p tcp 8089\n"
++            "ibpkey -m -t test_data_t -x fe80:: 0x10\n"
++            "ibpkey -m -t test_data_t -r 's0:c0' -x fe80:: 0x10\n"
++            "ibendport -m -t test_data_t -z mlx5_0 2\n"
++            "ibendport -m -t test_data_t -r 's0:c0' -z mlx5_0 2\n"
++            "node -m -M 255.255.255.0 -p ipv4 -t test_data_t 10.0.0.0\n"
++            "node -m -M 255.255.255.0 -p ipv4 -t test_data_t -r 's0:c0' 10.0.0.0\n"
++            "interface -m -t test_t -r 's0:c0' eth9\n"
++            "interface -m -t test_data_t eth9\n"
++            "fcontext -m -f a -t test_t -r 's0:c0' '/opt(/.*)?'\n"
++            "fcontext -m -f a -t test_data_t '/opt(/.*)?'\n", lambda: None)
++        self.assertEqual(self.customized(), {
++            "user": ["-a -L s0 -r s0 -R 'staff_r' test_u"],
++            "login": ["-a -s test_u -r 's0' alice"],
++            "port": ["-a -t test_data_t -r 's0:c0' -p tcp 8089"],
++            "ibpkey": ["-a -t test_data_t -r 's0:c0' -x fe80:: 16"],
++            "ibendport": ["-a -t test_data_t -r 's0:c0' -z mlx5_0 2"],
++            "node": ["-a -M 255.255.255.0 -p ipv4 -t test_data_t -r 's0:c0' 10.0.0.0"],
++            "interface": ["-a -t test_data_t -r 's0:c0' eth9"],
++            "fcontext": ["-a -f a -t test_data_t -r 's0:c0' '/opt(/.*)?'"]})
 +
-+    def customize(self):
-+        # Customizations of several kinds, and what semanage export writes
-+        lines = (SRV + OPT +
-+                 "fcontext -a -e /srv /mnt/srv\n"
-+                 "login -a -s test_u -r 's0' www-data\n"
-+                 "user -a -L s0 -r s0 -R 'user_r' test_u\n"
-+                 "port -a -t test_t -r 's0' -p tcp 8088\n"
-+                 "module -d %s\n" % MODULE)
-+        self.do_import(lines, self.specs)
-+        exported = command.customizations(types.SimpleNamespace(noreload=True))
-+        self.assertEqual(len(exported), 7)
-+        return exported
++    def test_add_and_modify(self):
++        # A record that is added by an import can be modified by it
++        self.do_import(
++            "port -a -t test_t -r 's0' -p tcp 8090\n"
++            "port -m -t test_t -r 's0:c0' -p tcp 8090\n", lambda: None)
++        self.assertEqual(seobject.portRecords().customized(),
++                         ["-a -t test_t -r 's0:c0' -p tcp 8090"])
 +
-+    def test_failed_import_restores(self):
-+        exported = self.customize()
-+        args = types.SimpleNamespace(noreload=True)
-+        deleteall = "".join("%s -D\n" % kind for kind in command.manageditems)
++    def test_modify_fcontext_of_policy(self):
++        # The policy has a rule for this path, with the range s0:c0. A
++        # local rule for it keeps what is not modified ...
++        tenants = "/srv/tenants(/.*)?"
++        local = seobject.fcontextRecords().customized
++        self.fcontext("-a", "-f", "a", "-t", "test_t", "-r", "s0", tenants)
++        self.assertEqual(local(), ["-a -f a -t test_t -r 's0' '%s'" % tenants])
++        self.fcontext("-m", "-f", "a", "-t", "test_data_t", tenants)
++        self.assertEqual(local(), ["-a -f a -t test_data_t -r 's0' '%s'" % tenants])
 +
-+        # A line of the second transaction fails, after lines that work
-+        lines = deleteall + OPT + "port -a -t test_t -r 's0' -p tcp 8089\n" + \
-+            "port -a -t nosuch_t -r 's0' -p tcp 8090\n" + SRV
-+        commits, code, stderr = self.fail_import(lines)
-+        self.assertEqual(code, 1)
-+        self.assertIn("nosuch_t", stderr)
-+        self.assertIn("restoring the local customizations", stderr)
-+        self.assertNotIn("could not be restored", stderr)
-+        # the deletions, and what puts back all that they removed
-+        self.assertEqual(commits, 2)
-+        self.assertEqual(sorted(command.customizations(args)), sorted(exported))
-+        self.assertEqual(self.logins(), {"www-data": "test_u"})
-+        self.assertEqual(self.disabled(), [MODULE])
++        # ... also when it is modified twice by one import
++        self.do_import(
++            "fcontext -m -f a -t test_t -r 's0-s0:c0' '%s'\n"
++            "fcontext -m -f a -t test_data_t '%s'\n" % (tenants, tenants), lambda: None)
++        self.assertEqual(local(), ["-a -f a -t test_data_t -r 's0-s0:c0' '%s'" % tenants])
 +
-+        # Only what was removed is added again, behind what was kept
-+        commits, code, stderr = self.fail_import(
-+            "fcontext -d -f a '/srv(/.*)?'\nport -D\nport -a -t nosuch_t -r 's0' -p tcp 8090\n")
-+        self.assertEqual((commits, code), (2, 1))
-+        self.assertEqual(self.specs(), ["/opt(/.*)?", "/srv(/.*)?"])
-+        self.assertEqual(sorted(command.customizations(args)), sorted(exported))
++        # Without a local rule the one of the policy is modified
++        self.fcontext("-d", "-f", "a", tenants)
++        self.assertEqual(local(), [])
++        self.fcontext("-m", "-f", "a", "-t", "test_data_t", tenants)
++        self.assertEqual(local(), ["-a -f a -t test_data_t -r 's0:c0' '%s'" % tenants])
 +
-+        # A line that lacks an option is only refused when it is run
-+        commits, code, stderr = self.fail_import(
-+            "login -D\nuser -D\n" + OPT + "port -a -t test_t -p tcp\n")
-+        self.assertEqual((commits, code), (2, 2))
-+        self.assertEqual(sorted(command.customizations(args)), sorted(exported))
-+        self.assertEqual(self.logins(), {"www-data": "test_u"})
-+
-+        # An import that is interrupted, at the first port that it adds
-+        add = seobject.portRecords.add
-+        calls = []
-+
-+        def interrupted_add(records, *arguments):
-+            calls.append(arguments)
-+            if len(calls) == 1:
-+                raise KeyboardInterrupt
-+            return add(records, *arguments)
-+
-+        with mock.patch.object(seobject.portRecords, "add", interrupted_add):
-+            commits, code, stderr = self.fail_import(
-+                deleteall + OPT + "port -a -t test_t -r 's0' -p tcp 8089\n")
-+        self.assertEqual((commits, code), (2, 0))
-+        self.assertEqual(sorted(command.customizations(args)), sorted(exported))
-+
-+        # The import of what was exported still works afterwards
-+        seen = self.do_import(deleteall + "".join(line + "\n" for line in exported), self.logins)
-+        self.assertEqual(seen, [{}, {"www-data": "test_u"}])
-+        self.assertEqual(sorted(command.customizations(args)), sorted(exported))
-+
-+    def test_failed_deletion_changes_nothing(self):
-+        exported = self.customize()
-+        args = types.SimpleNamespace(noreload=True)
-+        # The first transaction fails: nothing is committed, and the
-+        # equivalence, which is not part of the transaction, is put back
-+        commits, code, stderr = self.fail_import(
-+            "fcontext -D\nport -d -p tcp 8089\n" + OPT)
-+        self.assertEqual((commits, code), (1, 1))
-+        self.assertIn("restoring the local customizations", stderr)
-+        self.assertEqual(sorted(command.customizations(args)), sorted(exported))
-+
-+    def test_line_that_cannot_be_parsed(self):
-+        exported = self.customize()
-+        args = types.SimpleNamespace(noreload=True)
-+        for line in ("fcontext --nosuchoption\n", "nosuchobject -a x\n",
-+                     "port -a -t test_t -p tcp 8089 -S other\n"):
-+            with self.subTest(line=line):
-+                commits, code, stderr = self.fail_import(
-+                    "fcontext -D\nlogin -D\n" + OPT + line + SRV)
-+                self.assertEqual((commits, code), (0, 2))
-+                self.assertNotIn("restoring", stderr)
-+                self.assertEqual(sorted(command.customizations(args)), sorted(exported))
-+
-     def test_path_with_option_text(self):
-         # "-d" and "-D" are parts of these paths, nothing is deleted
-         seen = self.do_import(SRV + SRV_DATA + SRV_UPPER + OPT, self.specs)
+     def test_deleteall(self):
+         self.assertEqual(self.do_import(SRV, self.specs), [["/srv(/.*)?"]])
+         seen = self.do_import(OPT + "fcontext -D\n", self.specs)
 -- 
 2.56.1
 
