@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492173;
-	b=c3gXc5cHDc77aEYeAQRBjmNu/gDQrQUirqyanFNmpU9gaUgPTRp8qwb9jEuAqeWQgLbY
-	 j+lVuSQ2a9k7yf6+OZRj5hjcGbNymkjcjgqB4WAgiuFbQc7VqIh0MQN91SLbiLLIfJ7j8
-	 Qbkae5X1Cy0BDqADg9s8LnBlEaPJCGu8MVG/Jv7ulWwqYeCM7Eva6j3YWj2yNMo5PVlL9
-	 mPy2knpV1NHsGpbnsrriQnfO/nHoHT7yUfKY64ZycZMtx+CpI8SxVoy5ElzAx19TdPWxz
-	 Jqf/9bp10fpzL11QVkxll5OANR1PJT4+FkClAXeKaJFNaan3zNTelelx67xpfup/C8g==
+	t=1798492174;
+	b=M3pUoXvHNuZ+loh+uXDumLZ4DvfNhgmZ0rdiqWT85xHtQcWFvR9OC7kmMSWB0jHgiq8/
+	 fypvE2kijj12ryD4yToffNt27AkTTnpFkxb4Dq9QwcMxQC42u1u+nJ8ktGRxHux/bImb+
+	 vHjXueoN/AIzn46LRcKwOn7Jf1pqh0F81PUJFlnXLd7IBBWfQz0We41nL3hk4TVMyyRQl
+	 0ICj0Hb/RxhqO5uDzVYJnHHuKgC6UtMatq/Y/bcMCfLDLcXWBaP6+vKFKyXgn4EPqaihy
+	 +NZI4kUEmEGE47BFyb/dTNaUrpsqAJUKCtqmSOAZ/0mhcxN9vAUFh4aoJNi9wgHuIwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492173;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492174;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=LAlTebRud4Z0g4sIIIZseFpbl4EzKCiVxEumcJwMb6w=;
-	b=Qr9L8xPrB9C19UnBt5Lg0nns49ZUJ/FbnXp0chBDYyYD0RV4b+qvqQBvF2XmWOjsSBCd
-	 70xmy+6eYnWIvxyeZsfyey+5aTcBGE6zxv8+U5Pco++Wnnhmr+7VGfzG6dKT/t3NS9vWM
-	 w3wN4MaaQ9CKA4Buu2Bdm1NPMFz6zme0C671J4W//awgV5NNVUY6UR4Z/gETZTXNz5mIJ
-	 TrKFl7tQuBsrC82iqjxH4/XDr+g1kiw0YyWffrlHOut/7c/GBY9WlRVa8gOn+68AWNd0i
-	 V50YZZw9yg516bfaxJF7NSAz1+F5hgURdFHyGSzCn3ecgFnRPOocdwJd9MCqU/dcNqw==
+	bh=jcShv4rikkqYAL/Xoz5ILX3MQFCs+rP7H+FijfuROxg=;
+	b=425x8d1pVCSA9aiIV1xjiZewSgRxhZyooyvcyObvldM+dEYfPRZD5LLpT72/R9QnLf/v
+	 2HMTe9wB9sOEWnVobrDQv9UlutsykqrnpBbfkeweDdY8JXsBfVY2X6Knr2XMSC94tDRfm
+	 XuoDJjgD4yzo+drTBfuDdYsKVHAHDOmef1NfMltuo60/4u86fTKKP0P9RSkx2AzyoXJWa
+	 jG6X7W3Yrhf/LY+wi2zBcbJqMZvdE/iCHqLv1XfSmAtZSd1nqT9UOmuoiQAQFH0Tlezij
+	 6J7leBvK2SbQjhph7ZuHaCKkf91qYiVHq3CwI15D+/OZlr6prxZ2nBV00QIuu07dVAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NEurFvta;
-	arc=none smtp.remote-ip=209.85.222.182
-Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="xUJv7/xV";
+	arc=none smtp.remote-ip=209.85.222.169
+Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB6CE606A69A
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB6CE606A69A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6EE7606A692
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6EE7606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NEurFvta
-Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-9528b562a48so671864585a.1
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xUJv7/xV
+Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-95302c86c24so715312685a.0
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492172; x=1799096972; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492173; x=1799096973; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LAlTebRud4Z0g4sIIIZseFpbl4EzKCiVxEumcJwMb6w=;
-        b=NEurFvta1aPwmojp4DIaB2aTkSeS8g+mSbZFKNbrSSOog8U48aR1rhWRqDcQJxtTxU
-         CPygg+RQLRaQbRad8Ch3JP9y4mfEti5rPR/rcLx8QenQhG6eGwBrVk4D6PX6i3wof5ON
-         xn3QJtnexFN24+99VpXJkLvLy0q4wXt1qtQ/dO9nC7pUnMafPpBvrjULOugoDbjr5YYO
-         MzqC1kHCirWzfqEyVj0a/i80h/i1k7Kd4FP03DTIys1Byu7FnNKr9+Ka4liH6DB3CUTp
-         kkC3buewLSFz3pU/eECKsioNGXwyHwP+QEJtiCmcKcyRVsNNMoN+VRZ2+4AdDfdZRehZ
-         Nvfg==
+        bh=jcShv4rikkqYAL/Xoz5ILX3MQFCs+rP7H+FijfuROxg=;
+        b=xUJv7/xVfdunpK4VneCn9ktDrdb8QlmD6KahF73M2nF5vJZtWu0pGfLUNitlaScRPA
+         DeEO3FG3KVPd1hcf0sFZhWxc0UMNQUOkP28xKUhVZ2FOXCxuLZy8aXdjUnPIB5cPEUqH
+         69zEAP/1Itz+0qnYJrDTGWHRK07ux67XhT2+hNNEXiehcY0epA8jkMp9y4UhJWGSErc9
+         NnSNVzyiiNpfDOxv9iQAWJTzvC/WLl2Res6Qkn2JbzPhPU5omSPziDU6VozHtOjBWt1X
+         gu3wIEJpbjxeB/iJGJZ+yYlegUDhhKtYfNyY5Nte0qZXRiVEticev8HGr1+qp/FrMIgY
+         Hh8A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492172; x=1799096972;
+        d=1e100.net; s=20260707; t=1798492173; x=1799096973;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LAlTebRud4Z0g4sIIIZseFpbl4EzKCiVxEumcJwMb6w=;
-        b=I+CtOLN7/cYoUY15XrknAXG/z4IamAafKtKzEBk1YrWID+64OV/x4ne655hqfJqcj4
-         ev3jBL55/8f6KcE0yUdudZWgGuymtNnW5PNntsowwTMBYxV/0z3ByH0F9WGafM1vO9ty
-         hnVwIKfAZ+9tNmkcc+UzJn5pEv2O/CHgI4TLJPv/Jkb8M6msC55ZflDkP/opVipxU10U
-         3J2Hyo8hUHJCWaKkn8TPkWnfEJVNCMvsfHlzdZx4WftUTBqzhPCri3+XcPX998QdEGkw
-         AHkxGpvg4h0PruH6B8355xFTtrjWyoFRkkj30nsOJCMjBLvHh/HwRuh9DG9t1LIaPjf2
-         NaFw==
-X-Gm-Message-State: AB4q+uGp+wV4CO9G32DUCDwtfd15pqjln5U+5EjlLpDKhXz5fdsTSxOZ
-	JbgaF8ewaNwXAPL3DNkWjsrWrKM/6zwEht/f0AgjxXXZzKqk00sHGT9+PRedSQqI
-X-Gm-Gg: AZFdTZffQom5VPQjgaUQjby2nx8FMy5UvT8L4eG75GHaaybiG/uUX9UpvI9t4E37vll
-	RV0HsVbKypyo2bDIRPMezoxvyX02ksl5ixG1SypnLhFtOuzWZeMWJPlmfevUvLbgmrI9vjbpk4l
-	QykKty/eex8fiFbfPzoJ/pHkmpir0RzyzM8mEYYv6c0dCfPy2tVeozaKztwb11v1HeDAYODS0pn
-	TWxaqEVyurpeHdja7rhYZaMteGeUZ43a6vu/YyUAH9qazGHXl7pgqiURJRsiTgoVnLZ60M6JNcm
-	SEjxCn6xo79l7NkOiJ/+coFY/OcYqhutYO5YJftW8Upyn1VhTDc15n8LohrDpIBpR8BNLumRjk8
-	lZOrqeRYpS1MTllkmw1a1iq3EmHY/yQYczYy0cR71Uljk57O2GOp9unvE0Mcq2B8Np0VkbbN+51
-	/HdMVAOFf36h7Gh444FM1AWGR2dMeH4mKSVFfNxpmHgoH7D1hArUNDNlnVgyrci/C5r7F63enMr
-	UFmcRSUPNEMwQPPfSIwHyQJahaBfINP24AeuobubQgckMwMLEzr5qSh198MJtMO7f0gQovmjWD6
-	xj7/1+IFeNmcjv7C5RyFaLKn0vgQs+IJh/kT2mk5txc6QCKW/9Wpw0Blp0mlyxFC6NMwQqXlt4u
-	KhNub+4ar9ASTMIUijr44/JHi44yKorRuFMaJULqKpEQQSFScfDY1z09Ktus8iNbyYTNzZWIhnG
-	tOckWzEW+Zb7I834uZP/VcLk7lB8FsTSyIH7Cp7U0V996NH+VmKPFQYkoKX/lHJAtbC+DA
-X-Received: by 2002:a05:620a:4091:b0:94c:8fef:6d5b with SMTP id af79cd13be357-9562b93e29cmr4498296785a.36.1798492172087;
+        bh=jcShv4rikkqYAL/Xoz5ILX3MQFCs+rP7H+FijfuROxg=;
+        b=xZ7XEublvzHfevtJuV6jq+PsGFe4mEHIsPwsClXoAvP38415/IOf2GDWrQdpD9Y06b
+         hd05CKFvqr9wNEceT6K6tL0OoiALIHKYJvJbIDtWKoK+uUslFd33lSO28zTzcaul2Avn
+         cBpnIrT6PjqOYHiazGIcnIsXpwM49syrSRYUFTUxeu/vHlr1qcxA4JZ/VK4JI3MpHdgO
+         F/AH8MpcCwH/veS9NL43wk5+LeTF66aLoB7Wg6TEFDXVNwiup2HNUhd2mtE3g8rzsvGh
+         QDzIFR/9vc8kfhKeEtaymcmJLQEd8exifDK+3SrJszdAPjW6cMu+u/qZNyY6KWDcQk9x
+         4ICg==
+X-Gm-Message-State: AB4q+uHxOQbRtaIcweNvrCBJPuQgUvuM3QtMmsPKrXgd1QjGUyGD1Rat
+	6ktIQcUo67QONOmYDmwXJmrv/BqaGk++YeOnjH+YxaujfIveuBiLnLPZFwxqs4S3
+X-Gm-Gg: AZFdTZcGxpSqsLjnlCb1/AgD204DKhGNRlwsULj9PwW1Zi8mC5Q4XDV9ledkt/udGnt
+	35R4wUnbuc16pwcn40mrdb1Uuutxlo2GCzA/0FWaFpeXLfHySqxgwdxyHQzIfzfPxja9HzdMfkc
+	mwA+MNjALegCmDRwb9CQaGvtn3+JzoqkjQuKROJ211dncuwfAYjv/yaut7FxA7jTLKFrN3ldbFm
+	zq8aUDpujtEi0jGwg+djZuLOgiGs2gSECVDFxghG66brXYIgF7u6C/O9FC3d+B8TIx3FIdON9Rd
+	yIDGSmNa6CtNVGQJtzVs6zVapTE5vs9fwlU2QUOMNMSmNqE6wfeB9NMGBmgaAtYxUIajcHS3fFo
+	G9UUo1tznYg8Ga+CdKDciVoQStudQVTGF57A0gNp4P0knzZQ/1ytHoj8hrQJzcHF5FQcpttncMf
+	+61q5mtFkqfTq47szrgerKjsNHdHu2X/PdAIvoVjIclm94oBX2/HTK5u+D0iWuA3toyJEQ+tnYA
+	P44gaSzUrgwSedSrRXT/GloswnzE6v90Dtm2iMsxtdD72/seUstD+qcERhHrR8366mrSzqjS4jp
+	1aK9uZpQX/jh2uMGsYc00upG2qhosCOkGEd+gMr2VKZvVAil9jh9bRrZCkdR8Gjh/Zm+uBzv0gI
+	QVaE0BeCCCRAEr5W2cKsTgEQwkWL0Lz7VBXssVcIOzfuzxIlW+I3Lc176SedPozikvHstPvy7uI
+	YPQ5CMKYz0+pXMxubY5iIUJLhRJ8WhZCkwzVfPxjyxV6GWfu7q4TOVuBFxrmauG4QC4Ula
+X-Received: by 2002:a05:620a:c41:b0:952:c6c7:7309 with SMTP id af79cd13be357-9562cda2218mr3899412885a.61.1798492172665;
         Mon, 28 Dec 2026 13:09:32 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.31
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:09:31 -0800 (PST)
+        Mon, 28 Dec 2026 13:09:32 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 240/423] libsepol/cil: check the categories of a context against the user's range
-Date: Mon, 28 Dec 2026 16:03:11 -0500
-Message-ID: <20261228210648.3758819-240-stephen.smalley.work@gmail.com>
+Subject: [PATCH 241/423] libsepol/cil: refuse the same type rule under two conditionals
+Date: Mon, 28 Dec 2026 16:03:12 -0500
+Message-ID: <20261228210648.3758819-241-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,272 +104,303 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-secilc compiles a context whose range has a category that the range
-of its user does not have:
+secilc compiles
 
-    (userrange u ((s0) (s0 (c0))))
-    (portcon tcp 22 (u r t ((s0) (s0 (c0 c1)))))
+    (booleanif b1
+        (true (typetransition a_t b_t file c_t)))
+    (booleanif b2
+        (true (typetransition a_t b_t file c_t)))
 
 and libsepol refuses to read the policy that is written:
 
-    libsepol.context_read_and_validate: invalid security context
+    libsepol.cond_insertf: security: conflicting type rules when adding type rule for true.
 
-The range of a context is compared with the range of its user by
-the sensitivities alone.  Compare the categories as well: the low
-level of the context needs all categories of the user's low level,
-and its high level may have none but those of the user's high level.
-As in libsepol, a context with the role object_r may have other
-categories.
+A policy can hold the type rules for one source, target and class
+in one conditional only, once for each of its branches.  A rule
+that is already in another conditional is refused when it gives
+another type, and added a second time when it gives the same.  Make
+that an error too:
+
+    Duplicate type rule in different conditionals (scontext=a_t tcontext=b_t tclass=file result=c_t)
 
 Fixes: b19eafb97feb ("Squashed 'libsepol/cil/' content from commit c13ce01")
-Reference: ANT-2026-DF4E9X8E
+Reference: ANT-2026-21MTK0AS
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsepol/cil/src/cil_verify.c     |  33 +++++++
- libsepol/tests/libsepol-tests.c   |   2 +
- libsepol/tests/test-cil-context.c | 153 ++++++++++++++++++++++++++++++
- libsepol/tests/test-cil-context.h |  10 ++
- 4 files changed, 198 insertions(+)
- create mode 100644 libsepol/tests/test-cil-context.c
- create mode 100644 libsepol/tests/test-cil-context.h
+ libsepol/cil/src/cil_binary.c           |  36 +++--
+ libsepol/tests/libsepol-tests.c         |   2 +
+ libsepol/tests/test-cil-cond-typerule.c | 172 ++++++++++++++++++++++++
+ libsepol/tests/test-cil-cond-typerule.h |  10 ++
+ 4 files changed, 209 insertions(+), 11 deletions(-)
+ create mode 100644 libsepol/tests/test-cil-cond-typerule.c
+ create mode 100644 libsepol/tests/test-cil-cond-typerule.h
 
-diff --git a/libsepol/cil/src/cil_verify.c b/libsepol/cil/src/cil_verify.c
-index 8d1ff9177bce..662458e4fc93 100644
---- a/libsepol/cil/src/cil_verify.c
-+++ b/libsepol/cil/src/cil_verify.c
-@@ -1222,6 +1222,39 @@ static int __cil_verify_context(struct cil_db *db, struct cil_context *ctx)
- 		}
- 	}
- 
-+	/*
-+	 * The categories have to be within the user's range as well: the low
-+	 * level needs every category of the user's low level and the high
-+	 * level may only have categories of the user's high level. As in
-+	 * mls_context_isvalid(), this does not apply to object_r.
-+	 */
-+	if (role->datum.fqn != CIL_KEY_OBJECT_R && user_low->cats != NULL) {
-+		cil_list_for_each(curr, user_low->cats->datum_expr) {
-+			if (ctx_low->cats == NULL ||
-+			    !__cil_is_cat_in_cats(curr->data, ctx_low->cats)) {
-+				cil_log(CIL_ERR,
-+					"Range %s is invalid for user %s\n",
-+					range_name, ctx->user_str);
-+				rc = SEPOL_ERR;
-+				goto exit;
-+			}
-+		}
-+	}
-+
-+	if (role->datum.fqn != CIL_KEY_OBJECT_R && ctx_high->cats != NULL) {
-+		cil_list_for_each(curr, ctx_high->cats->datum_expr) {
-+			if (user_high->cats == NULL ||
-+			    !__cil_is_cat_in_cats(curr->data,
-+						  user_high->cats)) {
-+				cil_log(CIL_ERR,
-+					"Range %s is invalid for user %s\n",
-+					range_name, ctx->user_str);
-+				rc = SEPOL_ERR;
-+				goto exit;
-+			}
-+		}
-+	}
-+
- 	return SEPOL_OK;
- exit:
- 	cil_log(CIL_ERR, "Invalid context\n");
+diff --git a/libsepol/cil/src/cil_binary.c b/libsepol/cil/src/cil_binary.c
+index d07a8480c73f..5c3cceaf9ecf 100644
+--- a/libsepol/cil/src/cil_binary.c
++++ b/libsepol/cil/src/cil_binary.c
+@@ -1182,8 +1182,9 @@ static int __cil_insert_type_rule(policydb_t *pdb, uint32_t kind, uint32_t src,
+ 			/* A rule using the same key in this branch is either a
+ 			 * duplicate or a conflict, whatever the other branch
+ 			 * holds. Without one, the rule may differ from a rule
+-			 * in the other branch of this conditional, but not
+-			 * from a rule in another conditional.
++			 * in the other branch of this conditional. A key that
++			 * is in neither branch is used by another conditional,
++			 * and a key can only be used by one.
+ 			 */
+ 			search_datum =
+ 				cil_cond_av_list_search(&avtab_key, this_list);
+@@ -1194,15 +1195,28 @@ static int __cil_insert_type_rule(policydb_t *pdb, uint32_t kind, uint32_t src,
+ 			    !cil_cond_av_list_search(&avtab_key, other_list)) {
+ 				search_datum = &existing->datum;
+ 			}
+-			if (search_datum && search_datum->data != res) {
+-				cil_log(CIL_ERR,
+-					"Conflicting type rules (scontext=%s tcontext=%s tclass=%s result=%s), existing=%s\n",
+-					pdb->p_type_val_to_name[src - 1],
+-					pdb->p_type_val_to_name[tgt - 1],
+-					pdb->p_class_val_to_name[obj - 1],
+-					pdb->p_type_val_to_name[res - 1],
+-					pdb->p_type_val_to_name
+-						[search_datum->data - 1]);
++			if (search_datum) {
++				if (search_datum->data != res) {
++					cil_log(CIL_ERR,
++						"Conflicting type rules (scontext=%s tcontext=%s tclass=%s result=%s), existing=%s\n",
++						pdb->p_type_val_to_name[src - 1],
++						pdb->p_type_val_to_name[tgt - 1],
++						pdb->p_class_val_to_name[obj -
++									 1],
++						pdb->p_type_val_to_name[res - 1],
++						pdb->p_type_val_to_name
++							[search_datum->data -
++							 1]);
++				} else {
++					cil_log(CIL_ERR,
++						"Duplicate type rule in different conditionals (scontext=%s tcontext=%s tclass=%s result=%s)\n",
++						pdb->p_type_val_to_name[src - 1],
++						pdb->p_type_val_to_name[tgt - 1],
++						pdb->p_class_val_to_name[obj -
++									 1],
++						pdb->p_type_val_to_name[res -
++									1]);
++				}
+ 				cil_log(CIL_ERR,
+ 					"Expanded from type rule (scontext=%s tcontext=%s tclass=%s result=%s)\n",
+ 					cil_rule->src_str, cil_rule->tgt_str,
 diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
-index 6b843297458d..2393b5caaf0d 100644
+index 2393b5caaf0d..7b381d5f093f 100644
 --- a/libsepol/tests/libsepol-tests.c
 +++ b/libsepol/tests/libsepol-tests.c
-@@ -86,6 +86,7 @@
- #include "test-cil-tunableif.h"
+@@ -87,6 +87,7 @@
  #include "test-cil-userlevel-range.h"
  #include "test-cil-template.h"
-+#include "test-cil-context.h"
+ #include "test-cil-context.h"
++#include "test-cil-cond-typerule.h"
  #include "test-bounds-cond.h"
  #include "test-cil-write-ast-classorder.h"
  #include "test-cil-write-ast-blockinherit.h"
-@@ -203,6 +204,7 @@ static bool do_tests(int interactive, int verbose)
- 	DECLARE_SUITE(cil_tunableif);
+@@ -205,6 +206,7 @@ static bool do_tests(int interactive, int verbose)
  	DECLARE_SUITE(cil_userlevel_range);
  	DECLARE_SUITE(cil_template);
-+	DECLARE_SUITE(cil_context);
+ 	DECLARE_SUITE(cil_context);
++	DECLARE_SUITE(cil_cond_typerule);
  	DECLARE_SUITE(bounds_cond);
  	DECLARE_SUITE(cil_write_ast_classorder);
  	DECLARE_SUITE(cil_write_ast_blockinherit);
-diff --git a/libsepol/tests/test-cil-context.c b/libsepol/tests/test-cil-context.c
+diff --git a/libsepol/tests/test-cil-cond-typerule.c b/libsepol/tests/test-cil-cond-typerule.c
 new file mode 100644
-index 000000000000..4aae229ccf63
+index 000000000000..20ec5806924d
 --- /dev/null
-+++ b/libsepol/tests/test-cil-context.c
-@@ -0,0 +1,153 @@
-+#include "test-cil-context.h"
++++ b/libsepol/tests/test-cil-cond-typerule.c
+@@ -0,0 +1,172 @@
++#include "test-cil-cond-typerule.h"
++
++#include "helpers.h"
 +
 +#include <sepol/cil/cil.h>
 +#include <sepol/policydb.h>
++#include <sepol/policydb/avtab.h>
 +
 +#include <stdio.h>
 +#include <stdlib.h>
 +#include <string.h>
 +
-+/*
-+ * staff may use s0 - s0:c0 and secadm s0:c0 - s0:c0,c1, both with the roles r
-+ * and object_r.
-+ */
-+static const char base_policy[] =
-+	"(mls true)\n"
-+	"(class file (read))\n"
-+	"(classorder (file))\n"
-+	"(sensitivity s0)\n"
-+	"(sensitivityorder (s0))\n"
-+	"(category c0)\n"
-+	"(category c1)\n"
-+	"(categoryorder (c0 c1))\n"
-+	"(sensitivitycategory s0 (c0 c1))\n"
-+	"(type t)\n"
-+	"(role r)\n"
-+	"(role object_r)\n"
-+	"(roletype r t)\n"
-+	"(roletype object_r t)\n"
-+	"(allow t self (file (read)))\n"
-+	"(user staff)\n"
-+	"(userrole staff r)\n"
-+	"(userrole staff object_r)\n"
-+	"(userlevel staff (s0))\n"
-+	"(userrange staff ((s0) (s0 (c0))))\n"
-+	"(user secadm)\n"
-+	"(userrole secadm r)\n"
-+	"(userrole secadm object_r)\n"
-+	"(userlevel secadm (s0 (c0)))\n"
-+	"(userrange secadm ((s0 (c0)) (s0 (c0 c1))))\n"
-+	"(sid kernel)\n"
-+	"(sidorder (kernel))\n"
-+	"(sidcontext kernel (staff r t ((s0) (s0))))\n";
++extern int mls;
 +
-+static void quiet_log_handler(__attribute__((unused)) int lvl,
-+			      __attribute__((unused)) const char *msg)
-+{
-+}
++#define REJECTED (-1)
 +
-+int cil_context_test_init(void)
++static const char base[] = "(class file (read))\n"
++			   "(classorder (file))\n"
++			   "(sid kernel)\n"
++			   "(sidorder (kernel))\n"
++			   "(category c0)\n"
++			   "(categoryorder (c0))\n"
++			   "(sensitivity s0)\n"
++			   "(sensitivityorder (s0))\n"
++			   "(user u)\n"
++			   "(role r)\n"
++			   "(userrole u r)\n"
++			   "(userlevel u (s0))\n"
++			   "(userrange u ((s0) (s0)))\n"
++			   "(type a_t)\n"
++			   "(roletype r a_t)\n"
++			   "(sidcontext kernel (u r a_t ((s0) (s0))))\n"
++			   "(allow a_t self (file (read)))\n"
++			   "(type x_t)\n"
++			   "(type y_t)\n"
++			   "(type z_t)\n"
++			   "(boolean b1 false)\n"
++			   "(boolean b2 false)\n";
++
++static const char *const kinds[] = { "typetransition", "typechange",
++				     "typemember" };
++
++int cil_cond_typerule_test_init(void)
 +{
-+	cil_set_log_handler(quiet_log_handler);
 +	return 0;
 +}
 +
-+int cil_context_test_cleanup(void)
++int cil_cond_typerule_test_cleanup(void)
 +{
 +	return 0;
 +}
 +
 +/*
-+ * Compile the base policy together with the given statements. What compiles
-+ * must also make a binary policy that libsepol reads: sepol_policydb_to_image()
-+ * writes the policy and reads it back.
++ * Build the policy in cil once per kind of type rule. The macros x, y and z
++ * expand to type rules that share a key and differ only in their result.
++ * The build either has to fail, or it has to leave nrules conditional rules
++ * in a policy that libsepol accepts when reading it again.
 + */
-+static int compile_with(const char *statements)
++static void test_rules(const char *cil, int nrules)
 +{
-+	struct cil_db *db = NULL;
-+	sepol_policydb_t *pdb = NULL;
-+	void *image = NULL;
-+	size_t len = 0;
-+	int rc;
++	size_t i;
 +
-+	cil_db_init(&db);
++	for (i = 0; i < sizeof(kinds) / sizeof(kinds[0]); i++) {
++		cil_db_t *db = NULL;
++		sepol_policydb_t *sepol_db = NULL;
++		char macros[256];
++		void *image = NULL;
++		size_t len = 0;
++		int rc;
 +
-+	CU_ASSERT_FATAL(cil_add_file(db, "base", base_policy,
-+				     strlen(base_policy)) == SEPOL_OK);
-+	CU_ASSERT_FATAL(cil_add_file(db, "statements", statements,
-+				     strlen(statements)) == SEPOL_OK);
++		snprintf(macros, sizeof(macros),
++			 "(macro x () (%s a_t a_t file x_t))\n"
++			 "(macro y () (%s a_t a_t file y_t))\n"
++			 "(macro z () (%s a_t a_t file z_t))\n",
++			 kinds[i], kinds[i], kinds[i]);
 +
-+	rc = cil_compile(db);
-+	if (rc == SEPOL_OK) {
-+		CU_ASSERT_FATAL(cil_build_policydb(db, &pdb) == SEPOL_OK);
-+		CU_ASSERT(sepol_policydb_to_image(NULL, pdb, &image, &len) ==
-+			  0);
++		cil_db_init(&db);
++		cil_set_mls(db, mls);
++
++		rc = cil_add_file(db, "base.cil", base, strlen(base));
++		CU_ASSERT_FATAL(rc == SEPOL_OK);
++		rc = cil_add_file(db, "macros.cil", macros, strlen(macros));
++		CU_ASSERT_FATAL(rc == SEPOL_OK);
++		rc = cil_add_file(db, "rules.cil", cil, strlen(cil));
++		CU_ASSERT_FATAL(rc == SEPOL_OK);
++		rc = cil_compile(db);
++		CU_ASSERT_FATAL(rc == SEPOL_OK);
++		rc = cil_build_policydb(db, &sepol_db);
++
++		if (nrules == REJECTED) {
++			CU_ASSERT_EQUAL(rc, SEPOL_ERR);
++		} else {
++			CU_ASSERT_FATAL(rc == SEPOL_OK);
++			CU_ASSERT_EQUAL(sepol_db->p.te_cond_avtab.nel,
++					(uint32_t)nrules);
++			/* Writing the image also reads it back. */
++			rc = sepol_policydb_to_image(NULL, sepol_db, &image,
++						     &len);
++			CU_ASSERT_EQUAL(rc, 0);
++			free(image);
++		}
++
++		sepol_policydb_free(sepol_db);
++		cil_db_destroy(&db);
 +	}
-+
-+	free(image);
-+	sepol_policydb_free(pdb);
-+	cil_db_destroy(&db);
-+
-+	return rc;
 +}
 +
-+/* Whether a portcon statement with the given context compiles. */
-+static int valid(const char *user, const char *role, const char *low,
-+		 const char *high)
++/* Two conditionals cannot share a key, with equal or different results. */
++static void test_cil_cond_typerule_other_cond(void)
 +{
-+	char statement[128];
-+
-+	snprintf(statement, sizeof(statement),
-+		 "(portcon tcp 1 (%s %s t (%s %s)))", user, role, low, high);
-+
-+	return compile_with(statement) == SEPOL_OK;
++	test_rules("(booleanif b1 (true (call x)))\n"
++		   "(booleanif b2 (true (call x)))\n",
++		   REJECTED);
++	test_rules("(booleanif b1 (false (call x)))\n"
++		   "(booleanif b2 (false (call x)))\n",
++		   REJECTED);
++	test_rules("(booleanif b1 (true (call x)))\n"
++		   "(booleanif b2 (false (call x)))\n",
++		   REJECTED);
++	test_rules("(booleanif b1 (false (call x)))\n"
++		   "(booleanif b2 (true (call x)))\n",
++		   REJECTED);
++	test_rules("(booleanif b1 (true (call x)) (false (call y)))\n"
++		   "(booleanif b2 (true (call x)))\n",
++		   REJECTED);
++	test_rules("(booleanif b1 (true (call x)) (false (call y)))\n"
++		   "(booleanif b2 (true (call y)))\n",
++		   REJECTED);
++	test_rules("(booleanif b1 (true (call x)))\n"
++		   "(booleanif b2 (true (call y)))\n",
++		   REJECTED);
 +}
 +
-+/*
-+ * The range of a context has to be within the range of its user, which
-+ * includes the categories: the low level needs the categories of the user's
-+ * low level and the high level may not have any but those of the user's high
-+ * level. libsepol refuses to read a policy with any other context, unless its
-+ * role is object_r.
-+ */
-+static void test_cil_context_user_range_categories(void)
++/* Within one conditional, each branch takes a single rule for a key. */
++static void test_cil_cond_typerule_same_cond(void)
 +{
-+	/* within the user's range */
-+	CU_ASSERT_TRUE(valid("staff", "r", "(s0)", "(s0)"));
-+	CU_ASSERT_TRUE(valid("staff", "r", "(s0)", "(s0 (c0))"));
-+	CU_ASSERT_TRUE(valid("secadm", "r", "(s0 (c0))", "(s0 (c0))"));
-+	CU_ASSERT_TRUE(valid("secadm", "r", "(s0 (c0 c1))", "(s0 (c0 c1))"));
-+
-+	/* high level with a category that the user's high level lacks */
-+	CU_ASSERT_FALSE(valid("staff", "r", "(s0)", "(s0 (c1))"));
-+	CU_ASSERT_FALSE(valid("staff", "r", "(s0)", "(s0 (range c0 c1))"));
-+
-+	/* low level without a category of the user's low level */
-+	CU_ASSERT_FALSE(valid("secadm", "r", "(s0)", "(s0 (c0))"));
-+	CU_ASSERT_FALSE(valid("secadm", "r", "(s0 (c1))", "(s0 (c0 c1))"));
-+
-+	/* object_r contexts are not held to the user's range */
-+	CU_ASSERT_TRUE(valid("staff", "object_r", "(s0)", "(s0 (c1))"));
-+	CU_ASSERT_TRUE(valid("secadm", "object_r", "(s0)", "(s0)"));
-+
-+	/* named ranges and contexts */
-+	CU_ASSERT(compile_with("(levelrange lr ((s0) (s0 (c1))))\n"
-+			       "(context ctx (staff r t lr))\n"
-+			       "(portcon tcp 1 ctx)\n") != SEPOL_OK);
-+
-+	/* another labeling statement */
-+	CU_ASSERT(compile_with("(sid unlabeled)\n"
-+			       "(sidorder (kernel unlabeled))\n"
-+			       "(sidcontext unlabeled\n"
-+			       " (staff r t ((s0) (s0 (c1)))))\n") != SEPOL_OK);
++	test_rules("(booleanif b1 (true (call x)) (false (call x)))\n", 2);
++	test_rules("(booleanif b1 (true (call x)) (false (call y)))\n", 2);
++	test_rules("(booleanif b1 (true (call x) (call x)))\n", 1);
++	test_rules("(booleanif b1 (true (call x)))\n"
++		   "(booleanif b1 (true (call x)))\n",
++		   1);
++	test_rules("(booleanif b1 (false (call x)))\n"
++		   "(booleanif (not b1) (false (call y)))\n",
++		   2);
++	test_rules("(booleanif b1 (true (call x)) (false (call y) (call y)))\n",
++		   2);
++	test_rules("(booleanif b1 (true (call x)) (false (call y)))\n"
++		   "(booleanif b1 (true (call x)) (false (call y)))\n",
++		   2);
++	test_rules("(booleanif b1 (true (call x) (call y)))\n", REJECTED);
++	test_rules("(booleanif b1 (true (call x)) (false (call y) (call z)))\n",
++		   REJECTED);
++	test_rules("(booleanif b1 (true (call x)) (false (call y)))\n"
++		   "(booleanif b1 (true (call y)))\n",
++		   REJECTED);
 +}
 +
-+int cil_context_add_tests(CU_pSuite suite)
++int cil_cond_typerule_add_tests(CU_pSuite suite)
 +{
-+	if (NULL == CU_add_test(suite, "cil_context_user_range_categories",
-+				test_cil_context_user_range_categories)) {
++	if (NULL == CU_add_test(suite, "cil_cond_typerule_other_cond",
++				test_cil_cond_typerule_other_cond)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	if (NULL == CU_add_test(suite, "cil_cond_typerule_same_cond",
++				test_cil_cond_typerule_same_cond)) {
 +		CU_cleanup_registry();
 +		return CU_get_error();
 +	}
 +	return 0;
 +}
-diff --git a/libsepol/tests/test-cil-context.h b/libsepol/tests/test-cil-context.h
+diff --git a/libsepol/tests/test-cil-cond-typerule.h b/libsepol/tests/test-cil-cond-typerule.h
 new file mode 100644
-index 000000000000..2d72cde6dfd4
+index 000000000000..4ab000fa97e7
 --- /dev/null
-+++ b/libsepol/tests/test-cil-context.h
++++ b/libsepol/tests/test-cil-cond-typerule.h
 @@ -0,0 +1,10 @@
-+#ifndef TEST_CIL_CONTEXT_H__
-+#define TEST_CIL_CONTEXT_H__
++#ifndef TEST_CIL_COND_TYPERULE_H__
++#define TEST_CIL_COND_TYPERULE_H__
 +
 +#include <CUnit/Basic.h>
 +
-+int cil_context_test_init(void);
-+int cil_context_test_cleanup(void);
-+int cil_context_add_tests(CU_pSuite suite);
++int cil_cond_typerule_test_init(void);
++int cil_cond_typerule_test_cleanup(void);
++int cil_cond_typerule_add_tests(CU_pSuite suite);
 +
 +#endif
 -- 
