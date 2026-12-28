@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492118;
-	b=vZLXFgKd7DpAJ97Rt8XA3j/t2y/HvJGQ8puWKqYiBXzDJ/2vG43fhjG0H+dRAq73QgD+
-	 x/KXI56yt0R9gFhcSCUboMZmzylSIGweAd5m2JUvFTj/IyjQg3OopLHz6l9Eez0I8gCMK
-	 MOVvc8kG5PPLilO/r2La5jMUAiBYB8NFPc0U/4dkQtC9UebPH1z4e7+0BiEL3jpO5phGD
-	 +OdBwNM90M9pJjT0G16CSbkeHUUwAphSS6UnZ6tD1hMIOdvUHR9e8F0jP4wTFjC8R7jY8
-	 SSZedoQ0g/RpcrFEzZtj4jcu0As1V+kXOxNM2/pRS5XYzWPcTVWxM/EcexnU5nv7ZaQ==
+	t=1798492119;
+	b=kiPM1WyzoARj3Iz8oLGGB2+zJUzW2BmiAZpLrZiuopZNzSfrV4SbzUyOmkaJ4J8Fm9Yp
+	 LLftSgM73NhnGkuc7qw8PDRJkhjtoeyl6rx7aAQYlFgaowpsORSC7KX+ZeLvRlH5Pt020
+	 QQgtHHMrXISjG13hCxJkMYIIfzU5oHr2Kb+j7sNNiGJlolZ5n773O2FpeBeHZ3NKCJdLp
+	 LqAFKK8jeoWdHGwhRB7Rzh4oyG63Vs2LfLKIaHMtapQOfOyJ85bdTXMkFWedtz4LTt8Zo
+	 smn9ZVzYCPYT/ZEOxLXqR6tXI1chyV5aErEfzMBSyeU/7e2s/b/9RIOusUgMh8xBKuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492118;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492119;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=/2IpHcCpftihH5lJCpBZ0cLF3J6GYMzCZkxXAyMwXGc=;
-	b=42b9f7oY2ygwu2BwFUQfr46ROWTmWf4WDdO+RQIQrdaDgEQo1fy3Hk8RSdwR0fxFuB4m
-	 Ye2zpPptudUiRd5DUSIp5BvN5yvEvJb9du3mHMv6LxZFKTtVXF/DgrsMFxWwOPQ2p8CZK
-	 980l5w2urAg7iyxwvrYlnw3GXWeJNKuiZKbyDdtE+geD0KC3Yibwmq/1lj74uUeZQbrDa
-	 6ZCfuZBIXBj5IIurzH4bmsYsgUhE3C/2VIbLZj8bITMivDt2tHjA++dFdLr7isD4CrHmR
-	 VNMzSOKHQXjlXYgTcGYdkacZpSuVLJITi3UDe8ztTLTnGW6rYTJpQqEzq+HCHcYztYQ==
+	bh=i1BXU/E5X/VIW1jiH0iaaEzf8TukbjozYgofTJMe+Xw=;
+	b=HJLg/WZg/OI3ijPO2xOO2qWKgLmadUeekFZAbPpfelzOFDmq6V3RA4oYn1Nb550jp0NA
+	 Wxr//3pkq0a0FMz1DCPq/3M+iKCKVG3KG6hRK8Xr1oVPksLcb/jXSLINj+O2s/0GJu5rY
+	 pudxqOyNwC9aeS5c5PiDNJ+4qx5Qp/tpBB1J6/GJEBiaPQSclcC9p287z4ejl/zpw3r1L
+	 MesbVQXP8AJ+TblceW05XWym5RG1tkjUIA3tVlnMyqUMYNDE8DX2n45m8mkwJKsjIYnzI
+	 FzVl3vQqxrUjN0Vf6/SiWvMGzYiEICoxZY9Kj0ahkHqvGaGCV9RGDk2XRwvCBXBGZZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="GmUuvQ/C";
-	arc=none smtp.remote-ip=209.85.222.171
-Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=chkNHVu2;
+	arc=none smtp.remote-ip=209.85.222.173
+Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFD1D606A684
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFD1D606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA58D606A31F
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA58D606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GmUuvQ/C
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-94c9138f7edso725163785a.1
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=chkNHVu2
+Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-94b098d8ce5so448405285a.3
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492117; x=1799096917; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492118; x=1799096918; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/2IpHcCpftihH5lJCpBZ0cLF3J6GYMzCZkxXAyMwXGc=;
-        b=GmUuvQ/C2wXYCMk3ZHBGgfL1LmlkqpWlKEK0QowiZwSjEP9IJmSd1O8l/5YM7Hr59V
-         5iKnRIUw9MbLfyiXYi5lBlQWmQJ9aQOkoXyPwKrQuSyp2bizigN0U4wQNxAACl5Y4PbJ
-         Kcoq9okHhScW1winKYmdbCGMC3qJg3uH4PNMuW5py4uy1XV4TMlraLnYAPwdDhkL7E2X
-         KNfjLwSM7uEdbsEyOEykWbWC/E9lQLWUXDbzdjQmVeq/UbSPHBG1UtRNod+vUEddA+VD
-         ZSg2A4l/WQpSHaQKh85/jeo5PwNEjSlggZrlIcTEUAAWmZy9Ve2pNk0iTyB+LWPemDoR
-         5/KA==
+        bh=i1BXU/E5X/VIW1jiH0iaaEzf8TukbjozYgofTJMe+Xw=;
+        b=chkNHVu2TGq97Bw4/9Pkg95e73lxdxN7m7cFxqm5ga4pAJ+Xe8o2SYWx8/V//fKL7X
+         mDQQuxcLgfYVAMUghkjjl0NPcT+NXU3J53FTFtjT6njHqKOdTtaP5Kcqjfnb2sYUmtGs
+         K0tqbjZLpm8uJmaCMRK/0Net9O4fFR7umr16hlw5/f/8poIaGE0aTbACjov5UJG1zoAg
+         duj7f4R3y3WUZS0rnDgKDcc9TffnwwpSWnNrAkCCY9sauiUaFAO4WcnzBCPi2q6XbGdP
+         7/7iekQVGzOVj4mBGb6u1W4YThi+4+GSJ/LN7rPoRt+J86zoujRMW30q03XmNhNlvSli
+         iEjA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492117; x=1799096917;
+        d=1e100.net; s=20260707; t=1798492118; x=1799096918;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/2IpHcCpftihH5lJCpBZ0cLF3J6GYMzCZkxXAyMwXGc=;
-        b=XEOhR+U3vcDIX+OeUZph0WZuMCZyE+LzuYJ/Tlsam95JkmY8k0HtgPKsxN+wo03PjU
-         iSo7EUCHkLmS2NDBXXjNDofAtKPdniHy8DaXalPozlm9NBTurUsQrtRUUnn1zpKecaRF
-         5l6FOV1/vdNivBB7BoGZ1wj8/oc2xdSNJHorGHm+hFlxdfYkzEpHMv7q5QDO+ZiBTXhx
-         0q1poDhyfpyXBB5n5bZfuvwRaErOQpkhZd5e81sJQeIYVMOIam2H3jm9JkG0kJkH54yD
-         nurzCgEwwfF0DHzsfJQw84BnlmIs6C67h82gVsR41As7vf9QZ8NAH651NO+xIUDRlADu
-         bN7A==
-X-Gm-Message-State: AB4q+uGJ7VTNiooKrzvuCmtNQh1o0JtxoXtTC+EERJzFTJMEG8aO6cRA
-	zE0tzwBCZ3HJGD1DAPS50Wbrlr7l1cb7ENcW5J+ib9UB1k9rj7sB+cT9UJbui5nP
-X-Gm-Gg: AZFdTZemHCSy1pnW5ja9hNmBgyNWAfvrEIC3ZTAHCDaDLqaTRBLUk6t2ZH6gSijP4C2
-	abbT0ud/2g46niibyzdxvdK8InGtuNUpODVC70QElCE0dArW4C6VcotIjyF6303jrYPSiWVQfSJ
-	KYMWYeg+9OR/SjYZlfi7hLpltUbsr0NSZlOY4h6UPFA0l1ZqtsF5m4kKXmmpFSEohrfll80LqHZ
-	nx0dBnSvfPUejzC8ihe2XSeyYm/ay02bUw0kxPhoQWGTxAhjb7syQ9xSIwEArDuBETyZUrbBn4p
-	+T0RghXrO+/fDGgFEXkdHn06ecj8kWXdv+kWFwZzvC/5uxPdG/HlJwmbJejK2Has0V1XMFE/+LK
-	I9oSoo7VMUPth/Art/iMEN2ilTQ2BCYoEvwnfSjXvLiL/ykMLMTeZo3Ty6cnevc5wXyYJA591Bf
-	+6y2FXeYvgS1xm2Yac6RJMustbS0fRiBL9J3vkp5OHdGXs4s1QIpIL7QvWK/h9Bu2gDoSWLECYE
-	MO6dXomZkV4Bzf5Q+MRs9AyJSTJyFCji45Wu/fG5ATjHBW7YzG9gror+V7fOexNrCcX2E4ZAgRN
-	NJVWRNCv+evQ41bhD2XMObaHxWKlKcRD3LrbH52lbXElba8OCJySNc8DiJWGPUUTbvFUZeCqMTt
-	pbny+4YTKsQ7xnhxuRV1x8gg2r9Y10npYKmXj2ANK8z4bMJqHsTSJlPdudXID/7By5GI33sBzfv
-	55WV7hWoLJsmbj/GVFg8SceiDrSiD2wVw1tqbNH5Zib0S5XAi+iTG1Ii0Hm2NAg1IRYrWb
-X-Received: by 2002:a05:620a:aa01:b0:956:2dd1:848e with SMTP id af79cd13be357-9562de0c77fmr2765507885a.79.1798492116927;
-        Mon, 28 Dec 2026 13:08:36 -0800 (PST)
+        bh=i1BXU/E5X/VIW1jiH0iaaEzf8TukbjozYgofTJMe+Xw=;
+        b=KuWWgIJjPo2Fv+f2uaYtQW3/KP42EswUS8+RJuyILRGSKeyGJbO4yw4y6YBeAPfutW
+         JtZEa2L/WL/hMbmx5cee/S8y+ashosQArOUSW7cqVywJbyIG7JAMihYFP0kJNOmEDMxX
+         GGw8d0ZZkOh7oI3oNY/8nIaiPzvOnK0zR9zPunVGY1wQ3XyYkj8XmVRX/v17blxVKAXX
+         sl3bT+EDdjoPzEj368QxUcwongT+XhhwKxWUXKbBvJ5wIoKRUxbH0w6iYI4a6pK7MgBb
+         gDaSP/TvPdouzdW31h5eU9Lwtq1YPtM6l41MgM1pNZdBCBd5mZ6oCkZjDoqq4Wllc/ZA
+         gKgw==
+X-Gm-Message-State: AB4q+uEzTgXuOHD64Y1dWCnysPlMcdkPMys66jSImQJYYpvawPc5S9JR
+	T+18DwJbDTZlrq2too/mQVyJ1bsVmkGSOaHMku9eCJOQSrFeAfWj/xSQMXwcV5kY
+X-Gm-Gg: AZFdTZfEo1sDHjE3cV8UMUmnf+ivMWvjWljB//sv5zHAy5ZEIXtq/YQjuW3YnLniBWS
+	9N2LYfmWIrzHe63G06Traf5pT08iWN0XZ6L0HA9trz6P+Injs4VzScUQm6Gy5/4yF2mnU0dp0vS
+	Oly53oTuVk3WAY8F5tmBlgqckaL/tGj+1BaJ7tRsmeHg0hWbkYeM1qeMw58GpC8gX0oZdm04TSk
+	I2BQYuqyVRWN8Cqub8MltZPeBOG9YmTi4JBD/rFZtIsMc6GJpVnMLW2hfJK5iU7TNizYrnkatGg
+	lglZOAwHTmN7iNQuWX8d1ZJYnlHgdPXnOhv3GlH9sZ5IXv27CEpHJuRIakKlQ5RuDtvLYnzZ59l
+	QiWcLdNqhwZFSVs+uZq0rBUBH9qqjzs9GhQMRBqTkuGWu7y3jM44zW5RQgdlypDXaUsS96fsxtf
+	5ePX1Z3CS/8hT8RlZQs7lIezKL0oli7ttSQSRE7x7sKyxtHigB9mN+IKlig6OR/sol66Lz79qO8
+	mxm0OjxstlSnvUhd1JpjhdATdn1wr0j/YdM0SiQTm8Nch7msJQio+GbPxwEhxgUp8nCY6YS9F/Z
+	bVQSYIaUcGZ64mjJ82D57nupKml1+eh8aHP4ggHsmT1oKV9wlfELuAzQlTp4Jq3JwmhW5C093V0
+	fUBFlEWa26+O3LY5BjHG6Qh3fiUbNa9swyS0y/R1vw86eddvbjMbpt7Xoij6L/V0S853+k5dgRN
+	nf8w0DAKsWC8Tq00BafIJDfhqCWSG/KLjukWRF+TtUwThA9acwHB8b0C3uxv6VkqtKaw3z
+X-Received: by 2002:a05:620a:2683:b0:95c:5f1f:88bc with SMTP id af79cd13be357-95c5f1f897dmr2239590385a.72.1798492117607;
+        Mon, 28 Dec 2026 13:08:37 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.36
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:08:36 -0800 (PST)
+        Mon, 28 Dec 2026 13:08:37 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 145/423] libselinux: name a class by its value after the class cache is flushed
-Date: Mon, 28 Dec 2026 16:01:36 -0500
-Message-ID: <20261228210648.3758819-145-stephen.smalley.work@gmail.com>
+Subject: [PATCH 146/423] libselinux: restorecon: digest the path without the alternate root
+Date: Mon, 28 Dec 2026 16:01:37 -0500
+Message-ID: <20261228210648.3758819-146-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,346 +104,583 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The first denial that avc_has_perm() logs after a policy load has no
-class and permission names:
+With an alternate root, "setfiles -D -r ROOT" can skip a tree whose
+labels have to change.  When ROOT/srv was labeled var_t by a run with
+-D, and the file contexts then say usr_t for /srv, the next run says
 
-    avc:  denied  { 0x2 } for ... tclass=(null)
+    Skipping restorecon on directory(ROOT)
 
-avc_has_perm_noaudit() processes the pending policy load, which
-flushes the class cache, and the entry that the caller had just
-filled with string_to_security_class() is retired.
-security_class_to_string() and security_av_perm_to_string() only look
-in the cache, which stays empty until a class is looked up by name
-again.
+and leaves all the labels as they were.  The same run without -D
+relabels ROOT/srv.  "fixfiles -D -M" is affected as well, since it
+relabels each file system through a temporary root in /run.
 
-Let these two functions fall back to the retired entries, the most
-recently retired first, for a value that has no entry in the cache.
-The names of a retired entry are never freed.  Lookups by name do not
-use the retired entries, as their values may be outdated.
+Labels are looked up for the path without the alternate root.  The
+digest that is stored on a directory (security.sehash) was made from
+the entries that match the path as it is on disk, with the root.  For
+ROOT=/var/tmp/image that is not much more than the entries for /.*,
+and so the digest does not change when the entries for the tree do.
 
-A class value that a new policy has dropped or renumbered is thus
-named as before the load until it is looked up by name again; the
-manual page says so.
+Make the digest from the path that the lookup uses, and read the
+stored digest from the directory on disk.  This is done for
+selinux_restorecon() and for selinux_restorecon_xattr(), which has to
+agree with it.  selinux_restorecon_xattr() now fails with EINVAL for a
+directory that is not in the alternate root, as selinux_restorecon()
+does.
 
-Fixes: 7bece3768b8c ("libselinux: export flush_class_cache(), call it on policyload")
-Reference: ANT-2026-TX7NYHNF
+A directory whose digest cannot be read is relabeled as before, and
+nothing changes without an alternate root.  The digests that earlier
+runs with an alternate root stored mostly no longer match, which costs
+one complete run.
+
+Not changed: the check for sysfs in the walk still uses the path on
+disk.
+
+Reference: ANT-2026-5MOYZB7Z
+Fixes: e016502c0a26 ("libselinux: Save digest of all partial matches for directory")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- .../man/man3/security_class_to_string.3       |   5 +
- libselinux/src/stringrep.c                    |  32 ++-
+ libselinux/src/selinux_restorecon.c           |  96 +++--
  libselinux/tests/.gitignore                   |   1 +
- libselinux/tests/Makefile                     |   6 +
- libselinux/tests/test_class_cache_flush.c     | 190 ++++++++++++++++++
- 5 files changed, 232 insertions(+), 2 deletions(-)
- create mode 100644 libselinux/tests/test_class_cache_flush.c
+ libselinux/tests/Makefile                     |   7 +
+ .../tests/test_restorecon_alt_rootpath.c      | 335 ++++++++++++++++++
+ 4 files changed, 402 insertions(+), 37 deletions(-)
+ create mode 100644 libselinux/tests/test_restorecon_alt_rootpath.c
 
-diff --git a/libselinux/man/man3/security_class_to_string.3 b/libselinux/man/man3/security_class_to_string.3
-index 05004d9ee08b..8aac74ebcb81 100644
---- a/libselinux/man/man3/security_class_to_string.3
-+++ b/libselinux/man/man3/security_class_to_string.3
-@@ -38,6 +38,11 @@ of class
- .IR tclass ,
- or NULL if either argument is invalid.  The returned string must not be modified or freed.
- 
-+A class value that has not been looked up by name since the last
-+.BR selinux_flush_class_cache (3),
-+which is also called when a policy load is processed, is translated by these
-+two functions using the names it had before the flush.
-+
- .BR security_av_string ()
- computes a full access vector string representation using
- .I tclass
-diff --git a/libselinux/src/stringrep.c b/libselinux/src/stringrep.c
-index a709e267b894..715e1dc27cb1 100644
---- a/libselinux/src/stringrep.c
-+++ b/libselinux/src/stringrep.c
-@@ -53,6 +53,34 @@ get_class_cache_entry_value(security_class_t c)
- 	return node;
+diff --git a/libselinux/src/selinux_restorecon.c b/libselinux/src/selinux_restorecon.c
+index 8b24ffb67f64..572875cd2716 100644
+--- a/libselinux/src/selinux_restorecon.c
++++ b/libselinux/src/selinux_restorecon.c
+@@ -390,43 +390,69 @@ static uint64_t exclude_non_seclabel_mounts(void)
+ 	return nfile * 1.05;
  }
  
 +/*
-+ * Look up the entry that names class value c and its permissions.
-+ *
-+ * A class value outlives selinux_flush_class_cache(): avc_has_perm()
-+ * processes a pending policy load, which flushes the cache, before it
-+ * audits the check it was called with, and only a lookup by name
-+ * refills the cache. A value without a current entry is thus one the
-+ * caller obtained before the flush, so name it from the retired
-+ * entries, most recently retired first. Do not use this to translate
-+ * names to values; the values in a retired entry may be outdated.
-+ *
-+ * Caller must hold discover_class_lock.
++ * Returns the path whose specfile entries the digest of the directory
++ * @pathname has to cover. This is the path looked up by restorecon_sb(),
++ * i.e. @pathname without the alternate rootpath if one is set. Returns NULL
++ * if @pathname is not located in the alternate rootpath.
 + */
-+static struct discover_class_node *
-+get_class_names_entry_value(security_class_t c)
++static const char *digest_lookup_path(const char *pathname)
 +{
-+	struct discover_class_node *node = get_class_cache_entry_value(c);
++	if (!rootpath)
++		return pathname;
 +
-+	if (node != NULL)
-+		return node;
++	if (strncmp(rootpath, pathname, rootpathlen) != 0)
++		return NULL;
 +
-+	node = discover_class_retired;
-+	for (; node != NULL && c != node->value; node = node->next)
-+		;
++	pathname += rootpathlen;
 +
-+	return node;
++	/* An empty path is actually the root dir of the alt root. */
++	return pathname[0] == '\0' ? "/" : pathname;
 +}
 +
- /*
-  * A policy load builds the directories of all classes anew aside, exchanges
-  * the new "class" directory with the one in place, and then removes the old
-@@ -519,7 +547,7 @@ const char *security_class_to_string(security_class_t tclass)
- 	tclass = unmap_class(tclass);
+ /* Called by selinux_restorecon_xattr(3) to build a linked list of entries. */
+ static int add_xattr_entry(const char *directory, bool delete_nonmatch,
+ 			   bool delete_all)
+ {
+ 	char *sha1_buf = NULL;
+-	size_t i, digest_len = 0;
++	size_t i;
+ 	int rc;
+ 	enum digest_result digest_result;
+ 	bool match;
+ 	struct dir_xattr *new_entry;
+-	uint8_t *xattr_digest = NULL;
+-	uint8_t *calculated_digest = NULL;
++	uint8_t xattr_digest[SHA1_HASH_SIZE];
++	uint8_t calculated_digest[SHA1_HASH_SIZE];
++	const char *lookup_path;
  
- 	__pthread_mutex_lock(&discover_class_lock);
--	node = get_class_cache_entry_value(tclass);
-+	node = get_class_names_entry_value(tclass);
- 	name = node ? node->name : NULL;
- 	__pthread_mutex_unlock(&discover_class_lock);
+ 	if (!directory) {
+ 		errno = EINVAL;
+ 		return -1;
+ 	}
  
-@@ -537,7 +565,7 @@ const char *security_av_perm_to_string(security_class_t tclass,
- 	tclass = unmap_class(tclass);
+-	match = selabel_get_digests_all_partial_matches(fc_sehandle, directory,
+-							&calculated_digest,
+-							&xattr_digest,
+-							&digest_len);
++	lookup_path = digest_lookup_path(directory);
++	if (!lookup_path) {
++		selinux_log(SELINUX_ERROR,
++			    "%s is not located in alt_rootpath %s\n", directory,
++			    rootpath);
++		errno = EINVAL;
++		return -1;
++	}
  
- 	__pthread_mutex_lock(&discover_class_lock);
--	node = get_class_cache_entry_value(tclass);
-+	node = get_class_names_entry_value(tclass);
- 	if (av && node)
- 		for (i = 0; i < MAXVECTORS; i++)
- 			if ((UINT32_C(1) << i) & av) {
+-	if (!xattr_digest || !digest_len) {
+-		free(calculated_digest);
++	/* The digest is stored on the directory but covers the lookup path. */
++	if (getxattr(directory, RESTORECON_PARTIAL_MATCH_DIGEST, xattr_digest,
++		     SHA1_HASH_SIZE) != SHA1_HASH_SIZE)
+ 		return 1;
+-	}
++
++	match = selabel_hash_all_partial_matches(fc_sehandle, lookup_path,
++						 calculated_digest) &&
++		memcmp(xattr_digest, calculated_digest, SHA1_HASH_SIZE) == 0;
+ 
+ 	/* Convert entry to a hex encoded string. */
+-	sha1_buf = malloc(digest_len * 2 + 1);
+-	if (!sha1_buf) {
+-		free(xattr_digest);
+-		free(calculated_digest);
++	sha1_buf = malloc(SHA1_HASH_SIZE * 2 + 1);
++	if (!sha1_buf)
+ 		goto oom;
+-	}
+ 
+-	for (i = 0; i < digest_len; i++)
++	for (i = 0; i < SHA1_HASH_SIZE; i++)
+ 		sprintf((&sha1_buf[i * 2]), "%02x", xattr_digest[i]);
+ 
+ 	digest_result = match ? MATCH : NOMATCH;
+@@ -442,8 +468,6 @@ static int add_xattr_entry(const char *directory, bool delete_nonmatch,
+ 			digest_result = ERROR;
+ 		}
+ 	}
+-	free(xattr_digest);
+-	free(calculated_digest);
+ 
+ 	/* Now add entries to link list. */
+ 	new_entry = malloc(sizeof(struct dir_xattr));
+@@ -943,35 +967,33 @@ static bool check_context_match_for_dir(const char *pathname,
+ 					uint8_t digest_out[SHA1_HASH_SIZE],
+ 					bool *have_digest, bool *stale_digest)
+ {
+-	bool status;
+-	size_t digest_len = 0;
+-	uint8_t *read_digest = NULL;
+-	uint8_t *calculated_digest = NULL;
++	uint8_t read_digest[SHA1_HASH_SIZE];
++	const char *lookup_path;
++	bool have_read;
+ 
+ 	*have_digest = false;
+ 	*stale_digest = false;
+ 
+-	/* status = true if digests match, false otherwise. */
+-	status = selabel_get_digests_all_partial_matches(fc_sehandle, pathname,
+-							 &calculated_digest,
+-							 &read_digest,
+-							 &digest_len);
+-	if (status)
+-		goto free;
++	/* restorecon_sb() reports a path outside of the alternate rootpath. */
++	lookup_path = digest_lookup_path(pathname);
++	if (!lookup_path)
++		return false;
+ 
+-	*stale_digest = read_digest != NULL;
++	/* The digest is stored on the directory but covers the lookup path. */
++	have_read = getxattr(pathname, RESTORECON_PARTIAL_MATCH_DIGEST,
++			     read_digest, SHA1_HASH_SIZE) == SHA1_HASH_SIZE;
+ 
+ 	/* Save digest of all matched contexts for the current directory. */
+-	if (calculated_digest) {
+-		assert(digest_len == SHA1_HASH_SIZE);
+-		memcpy(digest_out, calculated_digest, SHA1_HASH_SIZE);
++	if (selabel_hash_all_partial_matches(fc_sehandle, lookup_path,
++					     digest_out)) {
++		if (have_read &&
++		    memcmp(read_digest, digest_out, SHA1_HASH_SIZE) == 0)
++			return true;
+ 		*have_digest = true;
+ 	}
+ 
+-free:
+-	free(calculated_digest);
+-	free(read_digest);
+-	return status;
++	*stale_digest = have_read;
++	return false;
+ }
+ 
+ struct walk_level {
 diff --git a/libselinux/tests/.gitignore b/libselinux/tests/.gitignore
-index e3d5767adea1..c1cb553b6d6a 100644
+index c1cb553b6d6a..a2600a9d5522 100644
 --- a/libselinux/tests/.gitignore
 +++ b/libselinux/tests/.gitignore
-@@ -51,3 +51,4 @@ test-restorecon-digest
- /test-compare-order
- /test-validate-lifetime
- /test-matchpathcon-verify
-+/test-class-cache-flush
+@@ -44,6 +44,7 @@ test-restorecon-digest
+ /test-avc-netlink-handover
+ /test-digest-none
+ /test-digest-rule-order
++/test-restorecon-alt-rootpath
+ /test-restorecon-foreign-proc
+ /test-avc-open-setenforce
+ /test-context-check-failure
 diff --git a/libselinux/tests/Makefile b/libselinux/tests/Makefile
-index 79434067fb36..5d62ade70b12 100644
+index 5d62ade70b12..66e0e1a78f45 100644
 --- a/libselinux/tests/Makefile
 +++ b/libselinux/tests/Makefile
-@@ -81,6 +81,7 @@ test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-r
- 	./test-compare-order ../utils/sefcontext_compile
- 	./test-validate-lifetime
- 	./test-matchpathcon-verify
-+	./test-class-cache-flush
- 
- clean:
- 	rm -f test-avc-open-setenforce
-@@ -124,6 +125,7 @@ clean:
+@@ -74,6 +74,7 @@ test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-r
+ 	./test-avc-netlink-handover
+ 	./test-digest-none
+ 	./test-digest-rule-order
++	./test-restorecon-alt-rootpath
+ 	./test-restorecon-foreign-proc
+ 	./test-avc-open-setenforce
+ 	./test-context-check-failure
+@@ -121,6 +122,7 @@ clean:
+ 	rm -f test-avc-netlink-handover
+ 	rm -f test-digest-none
+ 	rm -f test-digest-rule-order
++	rm -f test-restorecon-alt-rootpath
+ 	rm -f test-restorecon-foreign-proc
  	rm -f test-compare-order
  	rm -f test-validate-lifetime
- 	rm -f test-matchpathcon-verify
-+	rm -f test-class-cache-flush
- 	rm -f test-label-init-failure
- 
- test-restorecon-exclude: test_restorecon_exclude.c ../src/libselinux.a
-@@ -284,6 +286,10 @@ test: test-validate-lifetime
- test-validate-lifetime: test_validate_lifetime.c ../src/libselinux.a
+@@ -262,6 +264,11 @@ test: test-digest-rule-order
+ test-digest-rule-order: test_digest_rule_order.c ../src/libselinux.a
  	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(PCRE_LDLIBS) -ldl -pthread
  
-+test: test-class-cache-flush
-+test-class-cache-flush: test_class_cache_flush.c ../src/libselinux.a
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=security_compute_av_flags_raw $(PCRE_LDLIBS) -ldl -pthread
++ALT_ROOTPATH_WRAPS = $(ERROR_WRAPS) getxattr fsetxattr fremovexattr statfs statfs64 fstatfs fstatfs64
++test: test-restorecon-alt-rootpath
++test-restorecon-alt-rootpath: test_restorecon_alt_rootpath.c ../src/libselinux.a
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(ALT_ROOTPATH_WRAPS)) $(PCRE_LDLIBS) -ldl -pthread
 +
- test: test-matchpathcon-verify
- test-matchpathcon-verify: test_matchpathcon_verify.c ../utils/matchpathcon.c ../src/libselinux.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< ../src/libselinux.a -Wl,--wrap=lgetxattr,--wrap=security_canonicalize_context_raw $(PCRE_LDLIBS) -ldl -pthread
-diff --git a/libselinux/tests/test_class_cache_flush.c b/libselinux/tests/test_class_cache_flush.c
+ test: test-avc-open-setenforce
+ test-avc-open-setenforce: test_avc_open_setenforce.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=security_getenforce,--wrap=security_compute_av_flags_raw $(PCRE_LDLIBS) -ldl -pthread
+diff --git a/libselinux/tests/test_restorecon_alt_rootpath.c b/libselinux/tests/test_restorecon_alt_rootpath.c
 new file mode 100644
-index 000000000000..f6c644c41915
+index 000000000000..bd372334745d
 --- /dev/null
-+++ b/libselinux/tests/test_class_cache_flush.c
-@@ -0,0 +1,190 @@
++++ b/libselinux/tests/test_restorecon_alt_rootpath.c
+@@ -0,0 +1,335 @@
++/* SPDX-License-Identifier: CC0-1.0 */
 +#define _GNU_SOURCE
++#undef NDEBUG
 +#include <assert.h>
 +#include <errno.h>
 +#include <fcntl.h>
-+#include <selinux/avc.h>
-+#include <selinux/selinux.h>
-+#include <stdarg.h>
-+#include <stdint.h>
++#include <pthread.h>
++#include <stdbool.h>
 +#include <stdio.h>
++#include <stdlib.h>
 +#include <string.h>
 +#include <sys/stat.h>
++#include <sys/vfs.h>
++#include <sys/wait.h>
 +#include <unistd.h>
++#include <linux/magic.h>
++#include <selinux/label.h>
++#include <selinux/restorecon.h>
 +
-+static char root[] = "/tmp/selinux-class-cache-XXXXXX";
-+static char record[1024];
-+static uint32_t policyload;
-+static security_id_t ssid, tsid;
++#define DIGEST_LEN 20
 +
-+int __wrap_security_compute_av_flags_raw(const char *scon, const char *tcon,
-+					 security_class_t tclass,
-+					 access_vector_t requested,
-+					 struct av_decision *avd);
++static struct entry {
++	ino_t ino;
++	char context[64];
++	unsigned char hash[DIGEST_LEN];
++	bool labeled, hashed;
++} entries[16];
++static unsigned nentries, lookups;
++static pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
 +
-+/* The policy denies and audits everything. */
-+int __wrap_security_compute_av_flags_raw(const char *scon, const char *tcon,
-+					 security_class_t tclass,
-+					 access_vector_t requested,
-+					 struct av_decision *avd)
++int __wrap_statfs(const char *path, struct statfs *buf);
++int __wrap_statfs64(const char *path, struct statfs64 *buf);
++int __wrap_fstatfs(int fd, struct statfs *buf);
++int __wrap_fstatfs64(int fd, struct statfs64 *buf);
++int __wrap_getfilecon_raw(const char *path, char **context);
++int __wrap_lgetfilecon_raw(const char *path, char **context);
++int __wrap_setfilecon_raw(const char *path, const char *context);
++int __wrap_lsetfilecon_raw(const char *path, const char *context);
++ssize_t __wrap_getxattr(const char *path, const char *name, void *value,
++			size_t size);
++int __wrap_fsetxattr(int fd, const char *name, const void *value, size_t size,
++		     int flags);
++int __wrap_fremovexattr(int fd, const char *name);
++
++/* Keep digest coverage even when the temporary directory is on tmpfs. */
++static bool is_tmpfs(unsigned long type)
 +{
-+	(void)scon;
-+	(void)tcon;
-+	(void)tclass;
-+	(void)requested;
-+	avd->allowed = 0;
-+	avd->decided = ~0U;
-+	avd->auditallow = 0;
-+	avd->auditdeny = ~0U;
-+	avd->seqno = policyload;
-+	avd->flags = 0;
-+	return 0;
++	return type == TMPFS_MAGIC || type == RAMFS_MAGIC;
 +}
 +
-+static int __attribute__((format(printf, 2, 3)))
-+log_record(int type, const char *fmt, ...)
++int __real_statfs(const char *path, struct statfs *buf);
++int __wrap_statfs(const char *path, struct statfs *buf)
 +{
-+	va_list ap;
-+
-+	if (type != SELINUX_AVC)
-+		return 0;
-+	va_start(ap, fmt);
-+	vsnprintf(record, sizeof(record), fmt, ap);
-+	va_end(ap);
-+	return 0;
++	int rc = __real_statfs(path, buf);
++	if (!rc && is_tmpfs(buf->f_type))
++		buf->f_type = EXT4_SUPER_MAGIC;
++	return rc;
++}
++int __real_statfs64(const char *path, struct statfs64 *buf);
++int __wrap_statfs64(const char *path, struct statfs64 *buf)
++{
++	int rc = __real_statfs64(path, buf);
++	if (!rc && is_tmpfs(buf->f_type))
++		buf->f_type = EXT4_SUPER_MAGIC;
++	return rc;
++}
++int __real_fstatfs(int fd, struct statfs *buf);
++int __wrap_fstatfs(int fd, struct statfs *buf)
++{
++	int rc = __real_fstatfs(fd, buf);
++	if (!rc && is_tmpfs(buf->f_type))
++		buf->f_type = EXT4_SUPER_MAGIC;
++	return rc;
++}
++int __real_fstatfs64(int fd, struct statfs64 *buf);
++int __wrap_fstatfs64(int fd, struct statfs64 *buf)
++{
++	int rc = __real_fstatfs64(fd, buf);
++	if (!rc && is_tmpfs(buf->f_type))
++		buf->f_type = EXT4_SUPER_MAGIC;
++	return rc;
 +}
 +
-+static void put(const char *path, const char *data, size_t len)
++/* Labels and digests are kept per inode; the caller holds the lock. */
++static struct entry *find_entry(ino_t ino, bool create)
 +{
-+	int fd = open(path, O_CREAT | O_WRONLY | O_CLOEXEC, 0600);
-+
-+	assert(fd >= 0);
-+	assert(pwrite(fd, data, len, 0) == (ssize_t)len);
-+	assert(close(fd) == 0);
-+}
-+
-+/* Create or remove a selinuxfs class with the permissions first=1, second=2. */
-+static void class_dir(const char *name, const char *index, const char *first,
-+		      const char *second, int create)
-+{
-+	char dir[128], perms[160], path[3][256];
-+
-+	snprintf(dir, sizeof(dir), "%s/class/%s", root, name);
-+	snprintf(perms, sizeof(perms), "%s/perms", dir);
-+	snprintf(path[0], sizeof(path[0]), "%s/index", dir);
-+	snprintf(path[1], sizeof(path[1]), "%s/%s", perms, first);
-+	snprintf(path[2], sizeof(path[2]), "%s/%s", perms, second);
-+	if (create) {
-+		assert(mkdir(dir, 0700) == 0 && mkdir(perms, 0700) == 0);
-+		put(path[0], index, strlen(index));
-+		put(path[1], "1", 1);
-+		put(path[2], "2", 1);
-+	} else {
-+		assert(unlink(path[0]) == 0 && unlink(path[1]) == 0);
-+		assert(unlink(path[2]) == 0);
-+		assert(rmdir(perms) == 0 && rmdir(dir) == 0);
++	for (unsigned i = 0; i < nentries; i++) {
++		if (entries[i].ino == ino)
++			return &entries[i];
 +	}
++	if (!create)
++		return NULL;
++	assert(nentries < sizeof(entries) / sizeof(entries[0]));
++	entries[nentries].ino = ino;
++	return &entries[nentries++];
 +}
 +
-+/* Update the kernel status page in place, as a policy load does. */
-+static void load_policy(void)
++static ino_t path_ino(const char *path, bool follow)
 +{
-+	char path[64], page[65536] = { 0 };
-+	long pagesize = sysconf(_SC_PAGESIZE);
-+	uint32_t status[5];
-+
-+	policyload++;
-+	status[0] = 1; /* version */
-+	status[1] = 2 * policyload; /* sequence */
-+	status[2] = 1; /* enforcing */
-+	status[3] = policyload;
-+	status[4] = 0; /* deny_unknown */
-+	assert(pagesize > 0 && (size_t)pagesize <= sizeof(page));
-+	memcpy(page, status, sizeof(status));
-+	snprintf(path, sizeof(path), "%s/status", root);
-+	put(path, page, policyload == 1 ? (size_t)pagesize : sizeof(status));
++	struct stat sb;
++	assert((follow ? stat(path, &sb) : lstat(path, &sb)) == 0);
++	return sb.st_ino;
 +}
 +
-+/*
-+ * An object manager's check: look the values up by name, as avc_has_perm(3)
-+ * asks, and audit the denial with the names that were asked for.
-+ */
-+static void check_stop(void)
++static int get_label(const char *path, bool follow, char **context)
 +{
-+	security_class_t tclass = string_to_security_class("service");
-+	access_vector_t stop = string_to_av_perm(tclass, "stop");
++	ino_t ino = path_ino(path, follow);
++	struct entry *e;
++	assert(pthread_mutex_lock(&lock) == 0);
++	lookups++;
++	e = find_entry(ino, false);
++	*context = e && e->labeled ? strdup(e->context) : NULL;
++	assert(!e || !e->labeled || *context);
++	assert(pthread_mutex_unlock(&lock) == 0);
++	if (*context)
++		return strlen(*context) + 1;
++	errno = ENODATA;
++	return -1;
++}
 +
-+	assert(tclass == 70 && stop == 2);
-+	record[0] = '\0';
++static int set_label(const char *path, bool follow, const char *context)
++{
++	ino_t ino = path_ino(path, follow);
++	struct entry *e;
++	assert(pthread_mutex_lock(&lock) == 0);
++	e = find_entry(ino, true);
++	assert(strlen(context) < sizeof(e->context));
++	strcpy(e->context, context);
++	e->labeled = true;
++	assert(pthread_mutex_unlock(&lock) == 0);
++	return 0;
++}
++
++int __wrap_getfilecon_raw(const char *path, char **context)
++{
++	return get_label(path, true, context);
++}
++int __wrap_lgetfilecon_raw(const char *path, char **context)
++{
++	return get_label(path, false, context);
++}
++int __wrap_setfilecon_raw(const char *path, const char *context)
++{
++	return set_label(path, true, context);
++}
++int __wrap_lsetfilecon_raw(const char *path, const char *context)
++{
++	return set_label(path, false, context);
++}
++
++ssize_t __wrap_getxattr(const char *path, const char *name, void *value,
++			size_t size)
++{
++	ino_t ino = path_ino(path, true);
++	struct entry *e;
++	bool found;
++	assert(!strcmp(name, "security.sehash") && size >= DIGEST_LEN);
++	assert(pthread_mutex_lock(&lock) == 0);
++	e = find_entry(ino, false);
++	found = e && e->hashed;
++	if (found)
++		memcpy(value, e->hash, DIGEST_LEN);
++	assert(pthread_mutex_unlock(&lock) == 0);
++	if (found)
++		return DIGEST_LEN;
++	errno = ENODATA;
++	return -1;
++}
++
++int __wrap_fsetxattr(int fd, const char *name, const void *value, size_t size,
++		     int flags)
++{
++	struct stat sb;
++	struct entry *e;
++	(void)flags;
++	assert(!strcmp(name, "security.sehash") && size == DIGEST_LEN);
++	assert(fstat(fd, &sb) == 0);
++	assert(pthread_mutex_lock(&lock) == 0);
++	e = find_entry(sb.st_ino, true);
++	memcpy(e->hash, value, DIGEST_LEN);
++	e->hashed = true;
++	assert(pthread_mutex_unlock(&lock) == 0);
++	return 0;
++}
++
++int __wrap_fremovexattr(int fd, const char *name)
++{
++	struct stat sb;
++	struct entry *e;
++	bool found;
++	assert(!strcmp(name, "security.sehash"));
++	assert(fstat(fd, &sb) == 0);
++	assert(pthread_mutex_lock(&lock) == 0);
++	e = find_entry(sb.st_ino, false);
++	found = e && e->hashed;
++	if (found)
++		e->hashed = false;
++	assert(pthread_mutex_unlock(&lock) == 0);
++	if (found)
++		return 0;
++	errno = ENODATA;
++	return -1;
++}
++
++static bool has_label(const char *path, const char *type)
++{
++	struct entry *e = find_entry(path_ino(path, false), false);
++	return e && e->labeled && strstr(e->context, type);
++}
++
++/* The stored digest must be the one of the path looked up for the label. */
++static bool has_digest(struct selabel_handle *h, const char *path,
++		       const char *lookup_path)
++{
++	struct entry *e = find_entry(path_ino(path, false), false);
++	uint8_t expected[DIGEST_LEN];
++	assert(selabel_hash_all_partial_matches(h, lookup_path, expected));
++	return e && e->hashed && !memcmp(e->hash, expected, DIGEST_LEN);
++}
++
++static struct selabel_handle *set_spec(const char *fc, const char *srv_type)
++{
++	struct selinux_opt opts[] = { { SELABEL_OPT_PATH, fc },
++				      { SELABEL_OPT_DIGEST, "1" } };
++	struct selabel_handle *h;
++	FILE *fp = fopen(fc, "we");
++	assert(fp);
++	fprintf(fp, "/.* system_u:object_r:default_t:s0\n");
++	fprintf(fp, "/srv(/.*)? system_u:object_r:%s:s0\n", srv_type);
++	assert(fclose(fp) == 0);
++	h = selabel_open(SELABEL_CTX_FILE, opts, 2);
++	assert(h);
++	/* selinux_restorecon_set_sehandle() closes the previous handle. */
++	selinux_restorecon_set_sehandle(h);
++	return h;
++}
++
++static void run(size_t threads)
++{
++	char tmp[] = "/tmp/restorecon-alt-rootpath-XXXXXX", image[512],
++	     srv[512], file[512], outside[512], fc[512];
++	unsigned flags = SELINUX_RESTORECON_RECURSE |
++			 SELINUX_RESTORECON_IGNORE_MOUNTS |
++			 SELINUX_RESTORECON_SET_SPECFILE_CTX;
++	unsigned xattr_flags = SELINUX_RESTORECON_XATTR_RECURSE |
++			       SELINUX_RESTORECON_XATTR_IGNORE_MOUNTS;
++	struct dir_xattr **xattr_list, *xattr, *next;
++	struct selabel_handle *h;
++	unsigned before, matches;
++	int fd;
++
++	assert(mkdtemp(tmp));
++	snprintf(image, sizeof(image), "%s/image", tmp);
++	snprintf(srv, sizeof(srv), "%s/image/srv", tmp);
++	snprintf(file, sizeof(file), "%s/image/srv/file", tmp);
++	snprintf(outside, sizeof(outside), "%s/o", tmp);
++	snprintf(fc, sizeof(fc), "%s/file_contexts", tmp);
++	assert(mkdir(image, 0700) == 0 && mkdir(srv, 0700) == 0);
++	assert(mkdir(outside, 0700) == 0);
++	fd = open(file, O_CREAT | O_EXCL | O_WRONLY, 0600);
++	assert(fd >= 0 && close(fd) == 0);
++	assert(selinux_restorecon_set_alt_rootpath(image) == 0);
++
++	/* Labels and digests are those of the paths below the alt root. */
++	h = set_spec(fc, "old_t");
++	assert(selinux_restorecon_parallel(image, flags, threads) == 0);
++	assert(has_label(image, ":default_t:"));
++	assert(has_label(srv, ":old_t:") && has_label(file, ":old_t:"));
++	assert(has_digest(h, image, "/") && has_digest(h, srv, "/srv"));
++
++	/* An unchanged specification still skips the tree ... */
++	before = lookups;
++	assert(selinux_restorecon_parallel(image, flags, threads) == 0);
++	assert(lookups == before);
++
++	/* ... and selinux_restorecon_xattr(3) agrees on the digests. */
++	xattr_list = NULL;
++	assert(selinux_restorecon_xattr(image, xattr_flags, &xattr_list) == 0);
++	assert(xattr_list);
++	matches = 0;
++	for (xattr = *xattr_list; xattr; xattr = next) {
++		next = xattr->next;
++		assert(!strcmp(xattr->directory, image) ||
++		       !strcmp(xattr->directory, srv));
++		assert(xattr->result == MATCH);
++		matches++;
++		free(xattr->directory);
++		free(xattr->digest);
++		free(xattr);
++	}
++	assert(matches == 2);
++
++	/* A changed entry below the alt root must relabel the tree. */
++	h = set_spec(fc, "new_t");
++	assert(selinux_restorecon_parallel(image, flags, threads) == 0);
++	assert(has_label(image, ":default_t:"));
++	assert(has_label(srv, ":new_t:") && has_label(file, ":new_t:"));
++	assert(has_digest(h, image, "/") && has_digest(h, srv, "/srv"));
++
++	/* A directory outside of the alt root is rejected without a digest. */
++	assert(selinux_restorecon_parallel(outside, flags, threads) == -1);
++	assert(!find_entry(path_ino(outside, false), false));
++	xattr_list = NULL;
 +	errno = 0;
-+	assert(avc_has_perm(ssid, tsid, tclass, stop, NULL, NULL) == -1);
-+	assert(errno == EACCES);
-+	assert(strstr(record, "denied  { stop } for "));
-+	assert(strstr(record, " tclass=service "));
++	assert(selinux_restorecon_xattr(outside, xattr_flags, &xattr_list) ==
++	       -1);
++	assert(errno == EINVAL && !xattr_list);
++
++	selinux_restorecon_set_sehandle(NULL);
++	assert(unlink(file) == 0 && rmdir(srv) == 0 && rmdir(image) == 0);
++	assert(rmdir(outside) == 0 && unlink(fc) == 0 && rmdir(tmp) == 0);
 +}
 +
 +int main(void)
 +{
-+	union selinux_callback cb = { .func_log = log_record };
-+	security_class_t tclass;
-+	access_vector_t stop;
-+	char path[256];
-+
-+	assert(mkdtemp(root));
-+	snprintf(path, sizeof(path), "%s/class", root);
-+	assert(mkdir(path, 0700) == 0);
-+	snprintf(path, sizeof(path), "%s/enforce", root);
-+	put(path, "1", 1);
-+	class_dir("service", "70", "start", "stop", 1);
-+	load_policy();
-+	fini_selinuxmnt();
-+	set_selinuxmnt(root);
-+	selinux_set_callback(SELINUX_CB_LOG, cb);
-+	assert(avc_open(NULL, 0) == 0);
-+	assert(avc_context_to_sid_raw("user_u:user_r:user_t:s0", &ssid) == 0);
-+	assert(avc_context_to_sid_raw("system_u:system_r:init_t:s0", &tsid) ==
-+	       0);
-+
-+	/*
-+	 * avc_has_perm() processes a pending policy load, which flushes the
-+	 * class cache, before it audits the check it was called with.
-+	 */
-+	check_stop();
-+	load_policy();
-+	check_stop();
-+	check_stop();
-+
-+	/* The same without the AVC; only value to name survives a flush. */
-+	tclass = string_to_security_class("service");
-+	stop = string_to_av_perm(tclass, "stop");
-+	selinux_flush_class_cache();
-+	assert(!strcmp(security_class_to_string(tclass), "service"));
-+	assert(!strcmp(security_av_perm_to_string(tclass, stop), "stop"));
-+	assert(!security_class_to_string(tclass + 1));
-+	assert(!security_av_perm_to_string(tclass + 1, stop));
-+	assert(!security_av_perm_to_string(tclass, stop << 1));
-+	errno = 0;
-+	assert(string_to_av_perm(tclass, "stop") == 0 && errno == EINVAL);
-+
-+	/* The names of the loaded policy win once the value is looked up... */
-+	class_dir("service", "70", "start", "stop", 0);
-+	class_dir("unit", "70", "reload", "halt", 1);
-+	assert(string_to_security_class("unit") == tclass);
-+	assert(!strcmp(security_class_to_string(tclass), "unit"));
-+	assert(!strcmp(security_av_perm_to_string(tclass, stop), "halt"));
-+	/* ...and of the retired entries, the most recent one does. */
-+	selinux_flush_class_cache();
-+	assert(!strcmp(security_class_to_string(tclass), "unit"));
-+	assert(!strcmp(security_av_perm_to_string(tclass, stop), "halt"));
-+
-+	avc_destroy();
-+	fini_selinuxmnt();
-+	class_dir("unit", "70", "reload", "halt", 0);
-+	snprintf(path, sizeof(path), "%s/class", root);
-+	assert(rmdir(path) == 0);
-+	snprintf(path, sizeof(path), "%s/enforce", root);
-+	assert(unlink(path) == 0);
-+	snprintf(path, sizeof(path), "%s/status", root);
-+	assert(unlink(path) == 0 && rmdir(root) == 0);
-+	puts("class cache flush: 3 AVC records and 11 name lookups passed");
++	const size_t threads[] = { 1, 2, 8 };
++	unsigned cases = 0;
++	for (unsigned t = 0; t < sizeof(threads) / sizeof(threads[0]); t++) {
++		pid_t pid;
++		int status;
++		fflush(NULL);
++		pid = fork();
++		assert(pid >= 0);
++		if (!pid) {
++			alarm(20);
++			run(threads[t]);
++			_exit(0);
++		}
++		assert(waitpid(pid, &status, 0) == pid);
++		assert(WIFEXITED(status) && WEXITSTATUS(status) == 0);
++		cases++;
++	}
++	printf("restorecon-alt-rootpath: %u cases passed\n", cases);
 +	return 0;
 +}
 -- 
