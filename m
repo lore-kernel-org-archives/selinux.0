@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798492188;
-	b=BnXhRI4SS7u5YbgRITIqus7LY8LYlSMrzR/mVk/XTcIxI5tcuOGEZfcPeIC9goeZE3h2
-	 IQghmxGCecRIzlgKLxjy4DWIkTHYbfJ1fLoT3qgV+YUdB8FecJOYe/tMt1aSJ+5iFSC4e
-	 y+Zh1tNrUOThSB8nzCVJAoQKU+OEq8x73mWlc62O4YDa9z0qM3DAipHzmQKWMEvL3F9+N
-	 7kW783eTGIhv4EZOfN7R43ZmTZD5+2PYhsUR62HcW/SUcR3u2iOBs4GkdCaZ/qYfx/MSI
-	 2XVXFh2laqEMyy/PJBJq7DPoVX7gKEsxwbLYiG73Ek/r5kyJgFqZGSqsmpy8YeITt4g==
+	b=l2u3qDn4Hz7bQN+HuDRW77u1RofLPPrYpKO9Id0IQMTn4mTI+FxCYvG6UEJkJ/WC/ghk
+	 hzDhGJ36Ng1qQs1DmpB00JvilwhhDXwdYGydMng2dJwY30ZZVhQL6w+ntEb+wBAmxUfUR
+	 uwx70O0Fp9IXBCiWFQSvsW+0EDry023+zH3YLorT3ME+AkOMQ3FCl52ZfLJEV9tA3CfCy
+	 /aFJw2Wd1UDV1sAjGSXXejdLPDqRvkEmDW1HPhILKSymjUvj27ysej+sbZ8fzGfk9wC2K
+	 SvXtU+RSEHtBlR4b4f7GC9omaDrPHdJcjghXcTxVLGg6yqF+CJrBCDopDiqa38O6bJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798492188;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=XRmFkO20/DUSX2J+NINfoeZG4TwzdxmwUJgqo+M05LU=;
-	b=1GtLsM0KX07mu60foDTQwWEjfno1rklCUoQp6f2hTnC1lGbb+yk5q+eNC/rne5sqXMmp
-	 qJI8d8ghSn3ieJNx5AxHE/BGd8mG5avJtwhrb2xAlGwa7R/TI1vt6xfYf9l6LeT48tIi1
-	 ijdmWMYW64e36Y6TZ8dtx2zeVO+NIYoqG3hDSr5WoYd7Q9loNjCMclNqy3U4pxy3xBFOB
-	 UX8BfSv4Pr0xZC16IY060ye6Z78MmhtxOVNMq0bSTfEqPlH9TUNzF9dYUBfG1jZuDZ90K
-	 /zzW3p6LHCTyoCujTaE6wwpRjX3QAN7t3t4b6dP6rsFd4dG2QikgsYijbTb6ojS1tJA==
+	bh=ZVTMYcx2GzyvYzg0pu+3KJezI4D1YqXtXmEO83puzNw=;
+	b=IVo5u1zDp7jVVrc/cNblMGLjh8ZgfLZIOBR+uojBKGQpodylCJh7SGIFvalMSILHfx3x
+	 uqjXtKI0gBQKJBGWOEIgCzkwmOKpf7zHnjszAOuXvu508K1dcBw51khCbXIvjzmtjVn2T
+	 /1M23TGCyAxUx4zfoqu1/VvmQ+CLpWSQmqFzqWQVT3olVn7EzRGLiBXLZh0Veb5UaG2Mm
+	 JeoBb3CE2oKxPVVivORH6Ou+jufr8nnPKSUrDWqCVigJup6iWihl8Lbw8tVhkIt9UkKSM
+	 Tkz2LGiuyasSugyAIj9tw4H4XVy8Fn3WovmD3S/BgO44MeXa6Y43DywKs15MHuw0e8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dV7r0hzt;
-	arc=none smtp.remote-ip=209.85.222.176
-Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nVuYLG9i;
+	arc=none smtp.remote-ip=209.85.222.170
+Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D33FD606A6A2
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D33FD606A6A2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FE96606A695
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FE96606A695
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dV7r0hzt
-Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-95302c86c24so715327585a.0
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nVuYLG9i
+Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-9528b562a48so671880485a.1
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798492187; x=1799096987; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XRmFkO20/DUSX2J+NINfoeZG4TwzdxmwUJgqo+M05LU=;
-        b=dV7r0hztKHyJqBCpHWlegmOa2BG7rCYZiFcx6NOWtnhizUCCVwypwJGpU6I+s7rIpX
-         hZxaFrly5E2Gp1ArwoWOuhVae0nfRIhbyjvjYmov7p7TJQnXkHOt1UlY0MExtrhZuT5n
-         F8JatNfwGliW9kiDzhaJ4k6tSELZI7oihf41rni5KidXvJIZUDrAthJrAkbyEP+jhhtk
-         K3S8iUG4R2tvQUSzCsvMNz9zHDf8Q1XRpg1GRYV+zGZsoG/O12f9EkDZUc9wMAD6DiXY
-         wAGCa8oSTxAUFUnCpKY3ncZAnVeawc9ubf7VAAoTjtu8MmmhqfRujuCS80n8uRoOl6wK
-         QNIQ==
+        bh=ZVTMYcx2GzyvYzg0pu+3KJezI4D1YqXtXmEO83puzNw=;
+        b=nVuYLG9iOIuJ7iPP52BDpIiiSvwlUxsQJtddK39gYgq7XZI2RKH8LiWs/4uXNz55H9
+         nskpnGrlHEUP1zzgqBR8n9xxDgFqHNxVU5q1Qcl84mwUYZUvwjLvelOJ6lOLQfKDH5m5
+         1E/F58MLn8njLnysgUa0PKPn2VlF9pgr0kmdqHIOwE9ADQtfcCPTIubpjRPTvusrbZ0X
+         yMVZ+AszUpeGVpjrQC8YuNSB0z26Lju2VSoV2gSgHWMi4H0uxIlIQ4tLdZmH032cmTBV
+         axFzwxo4h4nADL/6HTPKT8dpIrF9cvc4jQvTfJ1+w8/1OP5ooysAHF8Iey8y0KqpcItJ
+         hcww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798492187; x=1799096987;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XRmFkO20/DUSX2J+NINfoeZG4TwzdxmwUJgqo+M05LU=;
-        b=mW3AdP7xmmj39Mh6IlttMtLOCX0q4a6eQHKzby+jK6KOnmLnSlxdjTBhWprOHELm4c
-         5Dl6V3VEg6Jkgpw43CCu6s/i3RCndpQZAToQBMNH+yruPZFXDTWix6Cfd1eSPLMQ4Jk7
-         ssLsLBPpSD1frwaKcw1M6stU9Pi7eX4BazcZ3t+gagNsJu91zogDoYld+87K3fVSyq50
-         5UyHSq7qIduTldyXiC/s2GstVgCeAxVEQ9Q591FNDXA9CVsCDrQPEhCgW26Ct/JKoBQS
-         h9eAKF6ACtKsKLIfCk2btLjXbdVo412J5bJelv3z/JTdDHq2Gzle40PVNSpU1DaK0WJt
-         jgUQ==
-X-Gm-Message-State: AB4q+uHJfUAbBdPs+lPydIKLgYNpO40dYB0csa7nMNHljfrQIsclvAzc
-	x2599Yyt/hu4Bg0PoBfZvddzl9+SZnWAQ3rBzwI1wMWo2HhuchS5lUjyeYG6/ivn
-X-Gm-Gg: AZFdTZdL5dOr8aZrmMcMG/IA3ov7MZhZm0198S4cd7y9a0MRrFondIsi9KMEZltr4Vu
-	RvFSpa8S+qcAOPV4OkU/mTWy8kxleS/xUx/f+n8GJAUWdYTcrPntuaNO6qHIqd4kxrvR6dgSf+1
-	4oJkmZ04UApv9q6DlnTGqC7rZmaZoUHRmo2SZ51pep4JAFckWFk60v/cPXhav2iSffEVcPTK5YR
-	IVzTqdNR4IcGt5s/aGXcWa1kmyYLFys/7wakC0g866QpzzuLAEYntTgb9GFl3u15K5R56t/W8Tq
-	UtXvzmOTF3vort+cR1ybQos54/o0XByoqteFdd4nnlALMcdqfmoi7RnVXfRiD1b4cVyW0tAQFdM
-	ZIuxiLvly3EPddRNHqRhjRaSLof0/qBsGKkFbKDOQEfIRIinvizQxS2iIzvAcJdFa0AYlbLZVOl
-	KO772/a075YTsSHsOLBvdhsgn7sbwrNcjykMSyx2Ftx3iqgXXcfo4hndC6x/ceJi8g8vXRu5cNX
-	y0gTM67+MzOgJ1Z0lvqR8RQIkReKyXx30fbp1/DKK1qi8M97t9fyJCPilbmYWBTz1gwnCy/cCCW
-	f89Wp/tCwW+lRI0Hei6zcfZnwD48RuY/SZY18boSfQUjxnxWwKkyAjr08RgVefqn8lHLs7up5vx
-	fiTeqcNNmcRzxyrRuN1s3OZhDgfCw7wGKF1GM0HKd91hzQaj79tx4oJoaUsupOQFJW6EWa/r6BB
-	PB5nIA2PWLqH+lATxLB4LRVJ5g2bmuiI2EVofjOrcbxGC2UwOj4vY+/sV4MRT9WsKb3LM2
-X-Received: by 2002:a05:620a:a016:b0:955:5da4:5ece with SMTP id af79cd13be357-9562c002b2emr2948205885a.27.1798492186877;
-        Mon, 28 Dec 2026 13:09:46 -0800 (PST)
+        bh=ZVTMYcx2GzyvYzg0pu+3KJezI4D1YqXtXmEO83puzNw=;
+        b=WkNyzRED7ezxdqUrvom1vijT2vx/d31RAtaJiqLqYzJbG5nxwwFlB8xSWdJLt2zXAp
+         RelHGsHx8PpPmC+0XAsWR9JfiULk1F/Xs1YvzTF0WbzVOoxWsoOGsR3oALP8p8mUvz+Y
+         EO+pM3rYg12BKRb5xVFjVwv8Slsqth5Cb290zS8d0kYsYs6ehkrL1tYoIAPai/0w5hjF
+         5ISpo7fjMNG13D3QGLNJCRszDMTvf3d5uxYGkmLbaARGbx8qmmJ104ZQcJt896+iEOD5
+         Dm7A2g/T16vsJtyEBBMGmRok63Cyo1LtR9FXl7N7cADngGlLpp1vtbgT4f3H14tcnCd5
+         AzoA==
+X-Gm-Message-State: AB4q+uFfoMVo8En6xYOeK5TFcjEacvHjoQkCKYjxh/f1ptvFKcQTV3V0
+	Nz0D75z8RJ02y36Wuxvi1GSXJQQJpI915se31izQRLfw5Fj8JOSOEd7bLF9AjZtS
+X-Gm-Gg: AZFdTZfSI348Lo9Fd4vl1ysV8Mr0WI1tOkD8eSiQMh1BOzh0zebXBRfZW55Mp3MO0bS
+	dM4nsLNxGPQIl31EVoJoRvN1anc9uFFF/kar2xzGJ/y5CmQmh5YhYNOQkRoKR8qIG7pOoO+2Tiu
+	ibvO9d/d4LgXpFLUJYAIRRjI5y+Rct/2KXok+GhOInR5qErgGDM0qSdvEbN/uo9x9riZLKSIGI9
+	j2DzvhijCEV69DUFrkCJcvTJo2kjXgMB49lzpkc1tmBr7/oEO0y+uR0vIFDwodjUly0MSGeeba1
+	3Zy+38gsgW6xh5rFmRJ7h0lDBUJi1mmlDvoSIO9eIsXv8JLphSYPR7yP27sAQ/1BTQfCPfv19eZ
+	5bU6wt/SiPSHbKa8W1Mi+o2GrtkzR4dt+//qRaWbfVfF8KZNDRU2ROHIdwal4nByCTslP3JwQlA
+	DvQTSQmumYNLeVH6Gy6bSrbJ5+QgNNawVSipwDYA1p4PeytaWd5Ie/2LTVQ29BAf0AvREh1nBKG
+	taFb3QD+LODNIe6fH5Y+xxEfgKfnqt8pg5pGPfyyZLXBCYw1Gi7fLM//KNubXM10qE/nNlg3q3d
+	xBlDTlxoZtLmObWyTlnTwWdlSA3YnBJPNB+Z3Jk9PoPOgjkN1H/f3MekrmlKF9lD7qqAZFlFJ6c
+	dskDSEtnEjWWeEqAse7i6ZdtCv/haaFiHDnaQisN4BTnJ60qI8agcJmj66nvrZP5K6lDkbHD/1m
+	USKLT9HrFQhbTr1mIJNEKOZ7U2casB29syic1TboUAoBObdbuSHW9Emv/z9BVAuHoU1Ih8
+X-Received: by 2002:a05:620a:4809:b0:93e:942f:b8b1 with SMTP id af79cd13be357-9562c5d0e9cmr3931454685a.64.1798492187381;
+        Mon, 28 Dec 2026 13:09:47 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:09:46 -0800 (PST)
+        Mon, 28 Dec 2026 13:09:47 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 266/423] sepolicy: gui: show a file context rule that is to be added for review
-Date: Mon, 28 Dec 2026 16:03:37 -0500
-Message-ID: <20261228210648.3758819-266-stephen.smalley.work@gmail.com>
+Subject: [PATCH 267/423] sepolgen: comment every violated constraint in the generated policy
+Date: Mon, 28 Dec 2026 16:03:38 -0500
+Message-ID: <20261228210648.3758819-267-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,66 +104,103 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The window that lists the pending changes looks up the name of the file
-class of each queued file context rule by the letter of the class.  A
-deletion is queued with the letter, but a rule that is added is queued
-with the name, as the class is chosen in the dialog, so that the window
-fails with
+For a denial that a constraint causes, audit2allow writes the
+constraint as a comment above the rule.  The text that it gets for
+this has one line for each constraint that the access violates, and
+only the first of them is made a comment:
 
-    KeyError: 'directory'
+    #Constraint rule:
+    #	mlsconstrain file { write } ((h1 domby h2 -Fail-) ); Constraint DENIED
+    mlsconstrain file { read } ((h1 dom h2 -Fail-) ); Constraint DENIED
 
-when a new rule is among the changes.
+so a module for an access that violates two constraints does not
+compile.  Put the comment sign before each line.
 
-Show a class that is not a letter as it is.
-
-Fixes: e6a1298e5421 ("These are massive changes involved in building new GUI.")
+Fixes: cde05f3b6115 ("Have sepolgen return additional constraint information")
+Reference: ANT-2026-BXZDFG27
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- python/sepolicy/sepolicy/gui.py          |  4 +++-
- python/sepolicy/tests/test_gui_review.py | 15 +++++++++++++++
- 2 files changed, 18 insertions(+), 1 deletion(-)
+ python/sepolgen/src/sepolgen/policygen.py     |  4 +-
+ python/sepolgen/tests/run-tests.py            |  1 +
+ .../tests/test_policygen_constraint.py        | 42 +++++++++++++++++++
+ 3 files changed, 46 insertions(+), 1 deletion(-)
+ create mode 100644 python/sepolgen/tests/test_policygen_constraint.py
 
-diff --git a/python/sepolicy/sepolicy/gui.py b/python/sepolicy/sepolicy/gui.py
-index f8915368348d..03951885ecfd 100644
---- a/python/sepolicy/sepolicy/gui.py
-+++ b/python/sepolicy/sepolicy/gui.py
-@@ -2228,7 +2228,9 @@ class SELinuxGui():
-             self.update_treestore.set_value(niter, 1, (_("File path: %s")) % path)
-             niter = self.update_treestore.append(iter)
-             self.update_treestore.set_value(niter, 3, False)
--            self.update_treestore.set_value(niter, 1, (_("File class: %s")) % sepolicy.file_type_str[tclass])
-+            # A deletion is queued with the letter of the file class, an
-+            # addition with its name
-+            self.update_treestore.set_value(niter, 1, (_("File class: %s")) % sepolicy.file_type_str.get(tclass, tclass))
-             niter = self.update_treestore.append(iter)
-             self.update_treestore.set_value(niter, 3, False)
-             self.update_treestore.set_value(niter, 1, (_("SELinux file type: %s")) % setype)
-diff --git a/python/sepolicy/tests/test_gui_review.py b/python/sepolicy/tests/test_gui_review.py
-index 07a17f49e3cc..eda7eddb549a 100644
---- a/python/sepolicy/tests/test_gui_review.py
-+++ b/python/sepolicy/tests/test_gui_review.py
-@@ -115,6 +115,21 @@ class ReviewWindowTests(unittest.TestCase):
-     def expected(self, *dropped):
-         return sorted((change for change in CHANGES if change not in dropped), key=repr)
- 
-+    def test_file_class_of_addition(self):
-+        """update_to_files() queues a rule with the name of the file class,
-+        on_save_delete_clicked() with its letter: both are shown by name"""
-+        window = gui.SELinuxGui.__new__(gui.SELinuxGui)
-+        window.application = "httpd_t"
-+        window.update_window = mock.Mock()
-+        window.update_treestore = TreeStore()
-+        window.init_cur()
-+        directory = gui.sepolicy.file_type_str["d"]
-+        window.cur_dict["fcontext"][("/srv/app(/.*)?", directory)] = {"action": "-a", "type": "httpd_sys_content_t"}
-+        window.cur_dict["fcontext"][("/srv/old(/.*)?", "d")] = {"action": "-d", "type": "httpd_sys_content_t"}
-+        window.update_gui()
-+        shown = sorted(row.children[1][1] for row in window.update_treestore)
-+        self.assertEqual(shown, ["File class: %s" % directory] * 2)
+diff --git a/python/sepolgen/src/sepolgen/policygen.py b/python/sepolgen/src/sepolgen/policygen.py
+index b004e74035e2..080e28ce7ab9 100644
+--- a/python/sepolgen/src/sepolgen/policygen.py
++++ b/python/sepolgen/src/sepolgen/policygen.py
+@@ -221,7 +221,9 @@ class PolicyGenerator:
+         if av.type == audit2why.CONSTRAINT:
+             rule.comment += "\n%s!!!! This avc is a constraint violation.  You would need to modify the attributes of either the source or target types to allow this access." % self.comment_start
+             rule.comment += "\n%sConstraint rule: " % self.comment_start
+-            rule.comment += "\n%s\t" % self.comment_start + av.data[0]
++            # There is a line for each violated constraint: comment them all
++            for line in av.data[0].splitlines():
++                rule.comment += "\n%s\t%s" % (self.comment_start, line)
+             for reason in av.data[1:]:
+                 rule.comment += "\n%s" % self.comment_start
+                 rule.comment += "\tPossible cause is the source %s and target %s are different." % reason
+diff --git a/python/sepolgen/tests/run-tests.py b/python/sepolgen/tests/run-tests.py
+index a87ea7965f9c..018a2ceba1da 100644
+--- a/python/sepolgen/tests/run-tests.py
++++ b/python/sepolgen/tests/run-tests.py
+@@ -9,6 +9,7 @@ from test_refpolicy import *
+ from test_refparser import *
+ from test_policygen import *
+ from test_policygen_hint import *
++from test_policygen_constraint import *
+ from test_policygen_xperms import *
+ from test_matching import *
+ from test_interfaces import *
+diff --git a/python/sepolgen/tests/test_policygen_constraint.py b/python/sepolgen/tests/test_policygen_constraint.py
+new file mode 100644
+index 000000000000..f60f84e8bbba
+--- /dev/null
++++ b/python/sepolgen/tests/test_policygen_constraint.py
+@@ -0,0 +1,42 @@
++import unittest
++import selinux.audit2why as audit2why
++import sepolgen.policygen as policygen
++import sepolgen.access as access
 +
-     def test_one_row_per_change(self):
-         window = self.review()
-         self.assertEqual(len(window.update_treestore), len(PENDING))
++# A constraint denial is explained with a line, newline included, per violated constraint
++constraints = [
++    "mlsconstrain file { write } ((h1 domby h2 -Fail-) ); Constraint DENIED",
++    "mlsconstrain file { read } ((h1 dom h2 -Fail-) ); Constraint DENIED",
++    "constrain file { create } ((u1 == u2 -Fail-) ); Constraint DENIED",
++]
++
++class TestPolicyGeneratorConstraint(unittest.TestCase):
++    def check_commented(self, gen_cil, comment_start):
++        for count in range(1, len(constraints) + 1):
++            av = access.AccessVector(["test_src_t", "test_tgt_t", "file", "read"])
++            av.type = audit2why.CONSTRAINT
++            av.data = ["".join(c + "\n" for c in constraints[:count]),
++                       ("level (s0:c0)", "level (s0:c1)")]
++            avs = access.AccessVectorSet()
++            avs.add_av(av)
++
++            g = policygen.PolicyGenerator()
++            g.set_gen_cil(gen_cil)
++            g.add_access(avs)
++
++            self.assertEqual(len(g.module.children), 1)
++            lines = g.module.children[0].comment.split("\n")
++            for line in lines:
++                if line:
++                    self.assertTrue(line.startswith(comment_start), line)
++            for c in constraints[:count]:
++                self.assertIn(comment_start + "\t" + c, lines)
++
++    def test_constraints_commented(self):
++        """ Test that every violated constraint is printed as a comment. """
++        self.check_commented(False, "#")
++
++    def test_constraints_commented_cil(self):
++        """ Test that every violated constraint is printed as a CIL
++            comment. """
++        self.check_commented(True, ";")
 -- 
 2.56.1
 
