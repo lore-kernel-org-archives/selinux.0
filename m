@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492116;
-	b=PkBprLMuYWQ1Dc4yI3pvKo48fDH5LZbvQu3ZZ6hTou5NQGA+HEFPzTVHBrVx/oZa8Ycx
-	 cztZnIXq0ONIHjp4thlfRxNhvqNF0twRV9UZ2RARceiF5oZuD2DUWfFR7CtgdYlp+YAkc
-	 AknYTzGeTrfP5p+5CAM5AzGQq8ENUVgMjhPg44AzyLKcXHBVcOx49LC/umeG8eCxxRIoR
-	 ojIyoBA17l5OOTLhpkO6W9r2mL8KVrG1oF6ssAtXDlmEGepkL/COL15ldxqsKK7zt3kCm
-	 0P1MARGZ+UvDDNRgqFVMtE/PmkGBhfZ+tXXYl3AQ08bmIovpDkQH5Ah9DmjrRmnhHOg==
+	t=1798492117;
+	b=oMZqxOVdiRowVUX9xlsjLBdWUfKbOawc0rAtEdjlt9xlwa35ntNtr/sJQTcJ4CLRUVSx
+	 fEJyJhpmkFx1ozefkOzIFvJDqY/fVvqC40CxnFPN8UfsXN0RDVdRJKoaoogAZ7RKGHaix
+	 qPdfT1HRKqf+7w9v2BYrOC0hylBkslfeX5tRVpNx6OmDeQYVO9MBMpDQ+y9CW/akIbqw5
+	 ijdXUVm9uChSuCrjyytGv7Wzs3kAKNv4Pq1JFtd4f8sNlzS/dRjuC1SKOLSaAmMJq3Ef8
+	 n3loAvN1q9p85TdHDUTqI62ja1cRmEvDyZRztQDF6ORqEsBRB2RIDJ7kLnpGckgAHzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492116;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492117;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=7oRvjLkfxHOXP+a7z9Uw2JPYu2ZGrIprIeInYNFCnQM=;
-	b=xuSDZit6XwOXJVGAJ5/Y8Pv2An4syy2W8cVCdjq+TdsqNuI59bRJ+1Z7tk/TNa7r0OXy
-	 VkiqVJQgAqQJWWTY8h2zw4EOYIlWz74ZflZxc5lfX/T5dQEv83zRd+9vSCJ3z2BR2Idce
-	 2shDuA6bO8U4aZ/P2Qp/ecPEsHuDVIx5QY9V3pU+tC8E1jaUVZx5SoQJU5h3nJz88KQf+
-	 8u7AaRewaxZm/K42UoqI+i6+s0ysS6HuzrfeHxXikSisjaQI81iYr7dz1JHnrArWVxRtW
-	 q0rcFLFo0QsIHHE8p+py1gV4ESBLBLw0AlhAQjzhhLP727rnssKV/+5Ysu2ixCVVRcQ==
+	bh=HBCcg6IrpzRahlsPBeGK+MQq/0GUhkiSsnaNN9ZTDms=;
+	b=CYjBlz5yQBGOaUBQCKjXD/sYXOygUienfmKRoAtDFJra1tEiI3DQwXCQxsSC+7Fg4b3l
+	 Z1vEeRMru86txhtqTJqZ6ORxEQr3jajF46k7eGHTbyMh6p6SIsANM+hbQQd+VDcGdZ+JD
+	 sck/wTs1cWg9vBCcXBDPTgHjamRefFTMVg+NC/ceU+t+d4Z2qbFLxgQt5DMpJZQvp9OMk
+	 92ijpmjVoUrRD+4xutpIJ0ygFwGyZtQfn6yyMT4wXD82J4Kej429uvPcXyKXFzz5WPMcJ
+	 8Da4uHHawWw0hVmJYhYd7+vji+XjlqakXUxPhwKpMQ8FRy5VSH6NqlYLL8l21axUf8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I0X3ut8z;
-	arc=none smtp.remote-ip=209.85.222.180
-Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QFSrKnq7;
+	arc=none smtp.remote-ip=209.85.222.177
+Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D848606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AACE6606A684
 	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D848606A31F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AACE6606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I0X3ut8z
-Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-95460a4e78cso689563785a.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QFSrKnq7
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-9524f0aecfdso711638785a.2
         for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492115; x=1799096915; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492116; x=1799096916; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7oRvjLkfxHOXP+a7z9Uw2JPYu2ZGrIprIeInYNFCnQM=;
-        b=I0X3ut8zjok2/aa4gW5Afe6W+gm/EWrL52NxWq2lMnjz47QRzQbgjJ5u07GzQQ/NbP
-         kbQluY2mLghb+jqBJxTgiStFANFJ5/dgNixLOvor10QmwkcgGJE8dZljLS0iATcuqC2U
-         7CCzvBBQwjsHqaWgdJWJ5PyMLKMFPBJCNk/Tq1AUpF+EQygiLkqiNuS54rurZDzwN8Wl
-         vy3VuBKrKKObeQmH+MTO9JhY3zCimST1Q3udeMIej+JAIRXd2Whx8kqPZ/2By2ZTNHmS
-         HevMiHASoZa4bZ6seOpUaRDDDQJkQlxcR4erupDCiC3XjO9u3w0tZGDu/q5RT/BJzuKZ
-         OaaQ==
+        bh=HBCcg6IrpzRahlsPBeGK+MQq/0GUhkiSsnaNN9ZTDms=;
+        b=QFSrKnq7H2ClGBvHFdVP/GHtIyGQXWXz3JWE3SFCvnFxnn7i4Vfjc1Eh6GFm/70/Zn
+         GjuhkzxDlwG4g/6iZEEr2peg0Qs0HyHlE8GAjAcBCy5+AhzqAlqJSkZi39OICqimUUhE
+         ydLo7F1yUvc6df6zi13PNf5HzzM+wK58FGyPn9qCR3poQ8nmC0N2BC4Fbu9MbbmbEhgx
+         wKW5OM8RIzcQK8jOLI1MtpepmZ0Ccg6J8kpD2eqHK5y9sZ8X7B9p0smdUoB8rVbB+xyE
+         T9Vj9Z+mg53r2TGBpm0n07OE9zZLDD3bgFJT+viPivb6jCS3JMHPnGE+KylNb2erpeq0
+         QDTQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492115; x=1799096915;
+        d=1e100.net; s=20260707; t=1798492116; x=1799096916;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7oRvjLkfxHOXP+a7z9Uw2JPYu2ZGrIprIeInYNFCnQM=;
-        b=R2IwA/R072p56hVoUwft+f8zZAj5/M/+zPh7fUQ+xpcv0x12g5Zm5Zf6N4PkT97Ouf
-         +eDUlX2er/EvUxRZ+IyCuvu4xMIhyw5C5IpNOC+u5vQac4uIsCLaYIynRTEvHotoQZcQ
-         gsDU4GEqf68RZ/35wYnfC6qLg/1jvnsEM4RTM/I5w4y0EAuXE6J0kq/SO1hTdjgZXETP
-         ennQvLHxOdINVvvFYKdPapJdw2PRgqRA4WyIRbEBHmIoukYzuZMnWleg6e932Zb9zuyI
-         qgfjdX+EKfsPCHia5ibJMuTPV/06El/6l7ipqHlFlhd33WjMXUGGyxxT4auYTwg4EWHl
-         BH2Q==
-X-Gm-Message-State: AB4q+uFvW434IJVRq4DMTkBoUneaxFPREP+MazEdoxfXHz0hhDyrFGJU
-	LA5FeBIRYFjuUWO3snlc4LNJrQYOrf6e7oVX320huhqX1XI4nEvvaYG7ZfV/Id0t
-X-Gm-Gg: AZFdTZc+QrPm4aC4tQ22zNpJliFuTfm6IXNvdKl5vIWZ0dg+IJd4sEObniVqf1JrMG2
-	afu2BGzUvLoRk1IteVSuc1J+v46Jmr36sMAf3nqcL4YMcYx6lX23b/WkatfOIbqnftYcFnPNyuq
-	H9m1SBPkd6ZxGGf0Z/vUuFLdUYhVcRr9GH3kx93hFUccNfJSBRRBFcQ7EoEXmuYImu7T5qIR42s
-	1whn/mr3/Q8Ey9jDDnLmw+M7rEG7gaOwg9vrIvmIonZJJBQO3LdgToGybvhQceGbyZlrnK3+qvt
-	JVfqfjoftCgDoQw79/OPWpfMStbH88sG6Q9XeoKrdNTokm53eUmw2tDIeZhH22fJn5EVFy49Qf/
-	uuoao0mAXPVosKW0DIUtun/g9oN1rxKBQ6F/WXXvJkZEHgJhjDJi7xTiJDfj02NUiDcCT3RmrYw
-	LYQw1MPWsWwk79UbWKhNvWqxR1fIGYYILbXcXUuV3vhGiFjGCr84WvxXDbtYhEW+8lRaPhw6Dot
-	AFpdTdYokHJgAe68DGKGhKbzTKvmwu9dCjXLgZA7uPPyw3pOD5fMnLL0lpmOAq9zxt/qSo8I/j5
-	2AIZCKV6wTzBqwZ6SkSySyGOdnCTj9QDWs1VOeh3pisHEgYTRjbBLfXxcBNPHSFcGsz2MFbcSfd
-	5jYc1FTFM44tdBnZchXzfssvfKjeAj0Xv93gDiZFSRdohb4IQLCafBr/quBIxXQhfvafEpFMDrc
-	sOsZQKbnWf8S1rZ4WDlO6f1xgpVV9unBPRtisbdXR7HJotrgC3i1hsznkoUyTPR8wnhOSN
-X-Received: by 2002:a05:620a:258f:b0:944:941:c060 with SMTP id af79cd13be357-9562b2684e2mr3873760185a.15.1798492115193;
+        bh=HBCcg6IrpzRahlsPBeGK+MQq/0GUhkiSsnaNN9ZTDms=;
+        b=grsgtGe4BsRxD465EnZvyymgNzEQsw/GdQw7PWAQPgCXEyJC36BqIb3fwn3vDkah93
+         J0ux51Y2z9kH44rqWDGvKNtn6MpFTYvq1BhStwS6QN4Htl+pPujkDpFkX3Ij08kz/aWs
+         sR8Yz+8Hxj8U3t1iLgTzhonSQbSWHCcoy+R1XSQ48ksjbQTGwAYQguO2uENxM8TwxkhG
+         PTpiD+ADoia9T3KooBfhAKIUmRF/qRu79a0ZA6b/V7Exw+80bqj+toVXBIMepTTY2vQo
+         kpERmYk7M34WRxZmRT7XcwDunsuAhvr66OjNwqYEFWBjxqBFe9B2x5lPb3y+3K4m07W8
+         HSNQ==
+X-Gm-Message-State: AB4q+uFJKeVWI1Af5zwj8WQKtLN6lgyA6HLlGCztrgF6llpEZ8zQEMQS
+	K9/RK4kttj14p4HamsPrtZ/locYc5z9M1G+tYyKRPXNen6IjC4fmL8ee/uYTJobO
+X-Gm-Gg: AZFdTZeddM44iQXCJU5Wqmyt78p/8OLMEYByw97EXFPX20tWKq8xqZs2T6OVhDhhYmR
+	a6loGyMgyspENwHMGgiFFKbGHQrj1a3V37Y+8/vY9w02HeLL8neSwLJHU+Wru94XbvNHjLqesbl
+	R3vXj7QxP2YS4gw1BsRxQTvwI3MRqcaLqbzb9lWHPQ/z1a0A/RjY6iFZXLEqD1joKafGYqa65j4
+	IVJbRyfe2kbetdJh4bYnWNLtNue/CX/Jl0g5mnK0s6j+Ef6FkDoYOxLPXE+ujbf+/Y2kWvLKcRz
+	owdNp9vZ0e+SWKtxHANrK3zDgfkijsy0DVUkk7OwRKAwNCQMqd55Yzx1hY0ednyYJ4EO2hUdG9U
+	MVMo/lLdNm9BZ9ESRZt6jCLCWrhoM3Aq50PyEpzpKzQeuymSZRs5A0XJvf+qxEBs6hkY+oe6Q48
+	us0HteZvZ/wzccno2+ueffJJxInvusH9ouSvo22fbBZf7e/ZqNo6ZKPHH7oWb/HvnKHmM33hwZD
+	WdJBIb96VsTBzT2TxUizpbpCPTU7822qZs3aQABU/muIRpCMelYWYe62CGOZOeXhQZPnIy1IEIc
+	5+IGOdAmehQc29bWX/f7cLUDF/fSsR28fRT2TR6lhMI9V1gWlVvoG930fH1Z/PCG+OJTFt+7DXY
+	xoY2R6p2jTy5Hyjy1o7Tkk1Bm5QVqJDT5rNiD6QOr+UVzKlP6zQRrnHJ3nxsLvCKBiKib/wasib
+	3zvv+c0Dbbwrv8vArYZen2q6mha5+J0hJ4WXn5V4qCYj7yH1Z7aL/HCMtGbXChOXeOhVFh
+X-Received: by 2002:a05:620a:690d:b0:93f:362a:a893 with SMTP id af79cd13be357-9562cca3b91mr3863366085a.50.1798492115749;
         Mon, 28 Dec 2026 13:08:35 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.34
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:08:34 -0800 (PST)
+        Mon, 28 Dec 2026 13:08:35 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 142/423] libsepol/cil: check the depth of validatetrans expressions
-Date: Mon, 28 Dec 2026 16:01:33 -0500
-Message-ID: <20261228210648.3758819-142-stephen.smalley.work@gmail.com>
+Subject: [PATCH 143/423] sepolgen: see what an interface does inside a conditional block
+Date: Mon, 28 Dec 2026 16:01:34 -0500
+Message-ID: <20261228210648.3758819-143-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,230 +104,240 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-secilc compiles a validatetrans or mlsvalidatetrans statement whose
-expression needs more than CEXPR_MAXDEPTH entries on the evaluation
-stack, e.g. six comparisons nested to the right, without a message.
-libsepol does not read the policy that is written, and no tool that
-fails on it names the statement.
+audit2allow -R chooses an interface by what it allows.  What an
+interface allows inside optional_policy, tunable_policy, ifelse, an
+if block, ifdef or ifndef is not counted, so an interface that puts
+its rules or its calls of other interfaces into such a block seems
+to allow less than it does, and another one is suggested.
 
-The expression of a constrain statement is validated before it is
-added to the binary policy, the one of a validatetrans statement is
-not.  Validate it as well.
+The statements of these blocks are kept with the branch that they are
+in, and walktree() did not look into such a pair.  The statements of
+an ifdef were not kept in it at all: its rule collected "statements",
+which adds each statement to the module and has no value.
 
-Fixes: 685f577aa01e ("libsepol/cil: Validate constraint expressions before adding to binary policy")
-Reference: ANT-2026-7JOWZ1UE
+Look at the statement of a pair in walktree(), and give ifdef a list
+of statements of its own.  A file-level ifdef is now a node of the
+module, and the statements in it are found as before.
+
+Fixes: 13cd4c896068 ("initial import from svn trunk revision 2950")
+Fixes: e12f71e82f52 ("python/sepolgen: allow any policy statement in if(n)def")
+Reference: ANT-2026-GFGUD1W7
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsepol/cil/src/cil_binary.c           |   8 ++
- libsepol/tests/libsepol-tests.c         |   2 +
- libsepol/tests/test-cil-validatetrans.c | 141 ++++++++++++++++++++++++
- libsepol/tests/test-cil-validatetrans.h |  10 ++
- 4 files changed, 161 insertions(+)
- create mode 100644 libsepol/tests/test-cil-validatetrans.c
- create mode 100644 libsepol/tests/test-cil-validatetrans.h
+ python/sepolgen/src/sepolgen/refparser.py |  34 +++++--
+ python/sepolgen/src/sepolgen/refpolicy.py |  10 +-
+ python/sepolgen/tests/run-tests.py        |   1 +
+ python/sepolgen/tests/test_conditional.py | 115 ++++++++++++++++++++++
+ 4 files changed, 151 insertions(+), 9 deletions(-)
+ create mode 100644 python/sepolgen/tests/test_conditional.py
 
-diff --git a/libsepol/cil/src/cil_binary.c b/libsepol/cil/src/cil_binary.c
-index 48ae1eeb715b..4a32d27c6b6e 100644
---- a/libsepol/cil/src/cil_binary.c
-+++ b/libsepol/cil/src/cil_binary.c
-@@ -3688,6 +3688,14 @@ cil_validatetrans_to_policydb(policydb_t *pdb, const struct cil_db *db,
- 			free(sepol_validatetrans);
- 			goto exit;
- 		}
-+
-+		rc = __cil_validate_constrain_expr(sepol_expr);
-+		if (rc != SEPOL_OK) {
-+			constraint_expr_destroy(sepol_expr);
-+			free(sepol_validatetrans);
-+			goto exit;
-+		}
-+
- 		sepol_validatetrans->expr = sepol_expr;
+diff --git a/python/sepolgen/src/sepolgen/refparser.py b/python/sepolgen/src/sepolgen/refparser.py
+index 01a322ca172e..9a41d6bcfd0d 100644
+--- a/python/sepolgen/src/sepolgen/refparser.py
++++ b/python/sepolgen/src/sepolgen/refparser.py
+@@ -325,10 +325,12 @@ def p_statements(p):
+                   | statements statement
+                   | empty
+     '''
+-    if len(p) == 2 and p[1]:
+-        m.children.append(p[1])
+-    elif len(p) > 2 and p[2]:
+-        m.children.append(p[2])
++    # policy is already a list of statements (or None)
++    s = p[len(p) - 1]
++    if isinstance(s, list):
++        m.children.extend(s)
++    elif s:
++        m.children.append(s)
  
- 		sepol_validatetrans->next = sepol_class->validatetrans;
-diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
-index 7c2aea9afd3d..7f2c1a10d177 100644
---- a/libsepol/tests/libsepol-tests.c
-+++ b/libsepol/tests/libsepol-tests.c
-@@ -54,6 +54,7 @@
- #include "test-cil-write-ast-in.h"
- #include "test-cil-write-ast-emptied.h"
- #include "test-cil-in-macro.h"
-+#include "test-cil-validatetrans.h"
- #include "test-cil-write-ast-classorder.h"
- #include "test-cil-write-ast-blockinherit.h"
- #include "test-cil-write-ast-defaultrange.h"
-@@ -136,6 +137,7 @@ static bool do_tests(int interactive, int verbose)
- 	DECLARE_SUITE(cil_write_ast_in);
- 	DECLARE_SUITE(cil_write_ast_emptied);
- 	DECLARE_SUITE(cil_in_macro);
-+	DECLARE_SUITE(cil_validatetrans);
- 	DECLARE_SUITE(cil_write_ast_classorder);
- 	DECLARE_SUITE(cil_write_ast_blockinherit);
- 	DECLARE_SUITE(cil_write_ast_defaultrange);
-diff --git a/libsepol/tests/test-cil-validatetrans.c b/libsepol/tests/test-cil-validatetrans.c
+ def p_statement(p):
+     '''statement : interface
+@@ -454,10 +456,28 @@ def p_ifelse(p):
+     collect(p[6], x, val=False)
+     p[0] = [x]
+ 
++# Any statement is allowed in an ifdef, but unlike the top-level statements
++# these are not added to the module: they are returned for the ifdef.
++def p_ifdef_stmts(p):
++    '''ifdef_stmts : statement
++                   | ifdef_stmts statement
++                   | empty
++    '''
++    if len(p) == 2:
++        p[0] = []
++    else:
++        p[0] = p[1]
++    # policy is already a list of statements (or None)
++    s = p[len(p) - 1]
++    if isinstance(s, list):
++        p[0].extend(s)
++    elif s:
++        p[0].append(s)
++
+ def p_ifdef(p):
+-    '''ifdef : IFDEF OPAREN TICK IDENTIFIER SQUOTE COMMA TICK statements SQUOTE CPAREN optional_semi
+-             | IFNDEF OPAREN TICK IDENTIFIER SQUOTE COMMA TICK statements SQUOTE CPAREN optional_semi
+-             | IFDEF OPAREN TICK IDENTIFIER SQUOTE COMMA TICK statements SQUOTE COMMA TICK statements SQUOTE CPAREN optional_semi
++    '''ifdef : IFDEF OPAREN TICK IDENTIFIER SQUOTE COMMA TICK ifdef_stmts SQUOTE CPAREN optional_semi
++             | IFNDEF OPAREN TICK IDENTIFIER SQUOTE COMMA TICK ifdef_stmts SQUOTE CPAREN optional_semi
++             | IFDEF OPAREN TICK IDENTIFIER SQUOTE COMMA TICK ifdef_stmts SQUOTE COMMA TICK ifdef_stmts SQUOTE CPAREN optional_semi
+     '''
+     x = refpolicy.IfDef(p[4])
+     if p[1] == 'ifdef':
+diff --git a/python/sepolgen/src/sepolgen/refpolicy.py b/python/sepolgen/src/sepolgen/refpolicy.py
+index 78725397d537..8c79ce6394b8 100644
+--- a/python/sepolgen/src/sepolgen/refpolicy.py
++++ b/python/sepolgen/src/sepolgen/refpolicy.py
+@@ -208,8 +208,14 @@ def walktree(node, depthfirst=True, showdepth=False, type=None):
+             items = []
+             i = len(cur.children) - 1
+             while i >= 0:
+-                if type is None or isinstance(cur.children[i], type):
+-                    items.append((cur.children[i], depth + 1))
++                child = cur.children[i]
++                # The children of conditional blocks (optional_policy,
++                # tunable_policy, ifdef, ...) are stored together with
++                # the branch that they are in: (branch, child).
++                if isinstance(child, tuple):
++                    child = child[1]
++                if type is None or isinstance(child, type):
++                    items.append((child, depth + 1))
+                 i -= 1
+ 
+             stack.extend(items)
+diff --git a/python/sepolgen/tests/run-tests.py b/python/sepolgen/tests/run-tests.py
+index b19a95e211b8..cc8dddf027be 100644
+--- a/python/sepolgen/tests/run-tests.py
++++ b/python/sepolgen/tests/run-tests.py
+@@ -12,6 +12,7 @@ from test_matching import *
+ from test_interfaces import *
+ from test_objectmodel import *
+ from test_module import *
++from test_conditional import *
+ 
+ if __name__ == "__main__":
+     unittest.main()
+diff --git a/python/sepolgen/tests/test_conditional.py b/python/sepolgen/tests/test_conditional.py
 new file mode 100644
-index 000000000000..fa30289f1c41
+index 000000000000..6783315744a2
 --- /dev/null
-+++ b/libsepol/tests/test-cil-validatetrans.c
-@@ -0,0 +1,141 @@
-+#include "test-cil-validatetrans.h"
++++ b/python/sepolgen/tests/test_conditional.py
+@@ -0,0 +1,115 @@
++# This program is free software; you can redistribute it and/or
++# modify it under the terms of the GNU General Public License as
++# published by the Free Software Foundation; version 2 only
++#
++# This program is distributed in the hope that it will be useful,
++# but WITHOUT ANY WARRANTY; without even the implied warranty of
++# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++# GNU General Public License for more details.
++#
++# You should have received a copy of the GNU General Public License
++# along with this program; if not, write to the Free Software
++# Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
++#
 +
-+#include "helpers.h"
++import unittest
++import sepolgen.access as access
++import sepolgen.interfaces as interfaces
++import sepolgen.refparser as refparser
++import sepolgen.refpolicy as refpolicy
 +
-+#include <sepol/cil/cil.h>
-+#include <sepol/policydb.h>
++ifdef_interface = """
++interface(`foo',`
++	gen_require(`
++		type usr_t;
++	')
 +
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
++	allow $1 usr_t:file read;
 +
-+extern int mls;
++	ifdef(`init_systemd',`
++		gen_require(`
++			type shadow_t;
++		')
 +
-+static const char base[] = "(class file (read))\n"
-+			   "(class dir (read))\n"
-+			   "(classorder (file dir))\n"
-+			   "(classmap files (read))\n"
-+			   "(classmapping files read (file (read)))\n"
-+			   "(classmapping files read (dir (read)))\n"
-+			   "(sid kernel)\n"
-+			   "(sidorder (kernel))\n"
-+			   "(category c0)\n"
-+			   "(categoryorder (c0))\n"
-+			   "(sensitivity s0)\n"
-+			   "(sensitivityorder (s0))\n"
-+			   "(user u)\n"
-+			   "(role r)\n"
-+			   "(userrole u r)\n"
-+			   "(userlevel u (s0))\n"
-+			   "(userrange u ((s0) (s0)))\n"
-+			   "(type t)\n"
-+			   "(roletype r t)\n"
-+			   "(sidcontext kernel (u r t ((s0) (s0))))\n"
-+			   "(allow t self (file (read)))\n";
++		allow $1 shadow_t:file read;
++	')
++')
++"""
 +
-+/* Right-nested, five operands: the stack grows to exactly CEXPR_MAXDEPTH. */
-+static const char max_depth[] = "(or (eq u1 u2) (or (eq r1 r2) (or (eq t1 t2)\n"
-+				"  (or (eq u1 u) (eq t3 t)))))";
++conditional_interfaces = """
++interface(`foo',`
++	allow $1 usr_t:file read;
 +
-+/* Left-nested, six operands: the stack never holds more than two entries. */
-+static const char left_nested[] = "(or (or (or (or (or (eq u1 u2) (eq r1 r2))\n"
-+				  "  (eq t1 t2)) (eq u1 u)) (eq r1 r))\n"
-+				  "  (eq t3 t))";
++	ifdef(`distro_redhat',`
++		allow $1 shadow_t:file read;
++		bar($1)
++	',`
++		allow $1 etc_t:file read;
++	')
 +
-+/* Right-nested, six operands: one stack entry more than CEXPR_MAXDEPTH. */
-+static const char too_deep[] = "(or (eq u1 u2) (or (eq r1 r2) (or (eq t1 t2)\n"
-+			       "  (or (eq u1 u) (or (eq r1 r) (eq t3 t))))))";
++	ifndef(`distro_debian',`
++		allow $1 var_t:file read;
++	')
 +
-+int cil_validatetrans_test_init(void)
-+{
-+	return 0;
-+}
++	optional_policy(`
++		allow $1 tmp_t:file read;
++	')
 +
-+int cil_validatetrans_test_cleanup(void)
-+{
-+	return 0;
-+}
++	tunable_policy(`allow_foo',`
++		allow $1 home_t:file read;
++	')
++')
 +
-+/*
-+ * Compile the base policy with one rule. When valid is set, the binary policy
-+ * must be generated and readable again; otherwise generating it must fail.
-+ */
-+static void test_rule(const char *keyword, const char *class, const char *expr,
-+		      int valid)
-+{
-+	cil_db_t *db = NULL;
-+	sepol_policydb_t *sepol_db = NULL;
-+	char cil[256];
-+	void *data = NULL;
-+	size_t len;
-+	int rc;
++ifndef(`bar',`
++	interface(`bar',`
++		allow $1 bin_t:file execute;
++	')
++')
++"""
 +
-+	rc = snprintf(cil, sizeof(cil), "(%s %s %s)\n", keyword, class, expr);
-+	CU_ASSERT_FATAL(rc > 0 && (size_t)rc < sizeof(cil));
++def interface_access(text):
++    h = refparser.parse(text)
++    i = interfaces.InterfaceSet()
++    i.add_headers(h)
++    return dict((name, sorted(ifv.access.to_list())) for name, ifv in i.interfaces.items())
 +
-+	cil_db_init(&db);
-+	cil_set_mls(db, mls);
++class TestConditional(unittest.TestCase):
++    def test_ifdef_parsing(self):
++        # The statements of an ifdef in an interface belong to the
++        # ifdef, and with it to the interface, not to the module.
++        h = refparser.parse(ifdef_interface)
++        self.assertEqual(len(h.children), 1)
++        foo = h.children[0]
++        self.assertTrue(isinstance(foo, refpolicy.Interface))
 +
-+	rc = cil_add_file(db, "base.cil", base, strlen(base));
-+	CU_ASSERT_FATAL(rc == SEPOL_OK);
-+	rc = cil_add_file(db, "rule.cil", cil, strlen(cil));
-+	CU_ASSERT_FATAL(rc == SEPOL_OK);
-+	rc = cil_compile(db);
-+	CU_ASSERT_FATAL(rc == SEPOL_OK);
++        ifdefs = [x for x in foo.children if isinstance(x, refpolicy.IfDef)]
++        self.assertEqual(len(ifdefs), 1)
++        self.assertEqual(len(ifdefs[0].children), 1)
++        branch, rule = ifdefs[0].children[0]
++        self.assertEqual(branch, True)
++        self.assertTrue(isinstance(rule, refpolicy.AVRule))
++        self.assertEqual(rule.parent, ifdefs[0])
 +
-+	rc = cil_build_policydb(db, &sepol_db);
-+	if (valid) {
-+		CU_ASSERT_FATAL(rc == SEPOL_OK);
-+		/* Writing the image also parses it again as a check. */
-+		rc = sepol_policydb_to_image(NULL, sepol_db, &data, &len);
-+		CU_ASSERT(rc == 0);
-+	} else {
-+		CU_ASSERT(rc != SEPOL_OK);
-+	}
++        targets = sorted(access.avrule_to_access_vectors(x)[0].tgt_type for x in foo.avrules())
++        self.assertEqual(targets, ["shadow_t", "usr_t"])
 +
-+	free(data);
-+	sepol_policydb_free(sepol_db);
-+	cil_db_destroy(&db);
-+}
++    def test_ifdef_access(self):
++        # Access that an interface allows within an ifdef is access
++        # of the interface.
++        self.assertEqual(interface_access(ifdef_interface),
++                         {"foo": [["$1", "shadow_t", "file", "read"],
++                                  ["$1", "usr_t", "file", "read"]]})
 +
-+static void test_cil_validatetrans_depth(void)
-+{
-+	test_rule("validatetrans", "file", max_depth, 1);
-+	test_rule("validatetrans", "file", left_nested, 1);
-+	test_rule("validatetrans", "file", too_deep, 0);
-+}
-+
-+static void test_cil_validatetrans_classmap_depth(void)
-+{
-+	test_rule("validatetrans", "files", max_depth, 1);
-+	test_rule("validatetrans", "files", left_nested, 1);
-+	test_rule("validatetrans", "files", too_deep, 0);
-+}
-+
-+static void test_cil_mlsvalidatetrans_depth(void)
-+{
-+	test_rule("mlsvalidatetrans", "file", max_depth, 1);
-+	test_rule("mlsvalidatetrans", "file", left_nested, 1);
-+	/* Without MLS the statement is left out of the binary policy. */
-+	test_rule("mlsvalidatetrans", "file", too_deep, !mls);
-+}
-+
-+int cil_validatetrans_add_tests(CU_pSuite suite)
-+{
-+	if (NULL == CU_add_test(suite, "cil_validatetrans_depth",
-+				test_cil_validatetrans_depth)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	if (NULL == CU_add_test(suite, "cil_validatetrans_classmap_depth",
-+				test_cil_validatetrans_classmap_depth)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	if (NULL == CU_add_test(suite, "cil_mlsvalidatetrans_depth",
-+				test_cil_mlsvalidatetrans_depth)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	return 0;
-+}
-diff --git a/libsepol/tests/test-cil-validatetrans.h b/libsepol/tests/test-cil-validatetrans.h
-new file mode 100644
-index 000000000000..3b1e445eaab0
---- /dev/null
-+++ b/libsepol/tests/test-cil-validatetrans.h
-@@ -0,0 +1,10 @@
-+#ifndef TEST_CIL_VALIDATETRANS_H__
-+#define TEST_CIL_VALIDATETRANS_H__
-+
-+#include <CUnit/Basic.h>
-+
-+int cil_validatetrans_test_init(void);
-+int cil_validatetrans_test_cleanup(void);
-+int cil_validatetrans_add_tests(CU_pSuite suite);
-+
-+#endif
++    def test_conditional_access(self):
++        # Both branches of ifdef, ifndef, optional_policy and
++        # tunable_policy are recorded, interface calls in them are
++        # expanded and interfaces can be defined within an ifdef.
++        self.assertEqual(interface_access(conditional_interfaces),
++                         {"foo": [["$1", "bin_t", "file", "execute"],
++                                  ["$1", "etc_t", "file", "read"],
++                                  ["$1", "home_t", "file", "read"],
++                                  ["$1", "shadow_t", "file", "read"],
++                                  ["$1", "tmp_t", "file", "read"],
++                                  ["$1", "usr_t", "file", "read"],
++                                  ["$1", "var_t", "file", "read"]],
++                          "bar": [["$1", "bin_t", "file", "execute"]]})
 -- 
 2.56.1
 
