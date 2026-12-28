@@ -1,81 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798492042;
-	b=vL/WHnBL7IB+r4N7iYOoYinoI6VyStN3vtoJaTP+uYYC0SUosFhSo1VjX/6SuSrYBh+4
-	 lA6x5JPgCr484gBTn/f40G7xRu/I51pnZS2KD7K48D3LbXtj4GZfVAX6uhzpWTJT5ck7T
-	 wGxbd3vOwoXNBScBSK3XjwEeyKnCY/DQXDBSC9h5Aq4QPjXIN9XgEG1/JpFSb7mkD8Cvh
-	 UuvWV2okPDbkBxtZP9Sw/nIKCjhKJNkaD9bGS/BN07hY7zmQQ5ZHu/OeF0oDUW6S+T0m8
-	 vfhB9mLGVX9CeMtzW3YHUrAJ7XnWPPIuG1pLhRCmMr0F/UM2CK8F5UZWeclip+50Nww==
+	b=KUYaO80lbXElSCatKtlmVlUu8bpenpNs+y4k4RhlkNJXv2GsCkUqOGDiZZgaeQmt2kxF
+	 SWPuQ6xugEIVkMN1dXL6gdARZgeVKdSQUc3PELrcMOTkDp8l+bMMXSPkyAw/BLl0n8r2N
+	 4DCD+Qe/sbEz953EGCsjYljHV+B2gT3cARqb0G8nVMn+qpn4tuC+deCWBGzYSH94Mydhm
+	 3klz+jC5UtWZfs+SND831YFSwRuZLVCrT5PX6f/GJ9M6Y8mJZfD6QRGvuz1fQFnNYJcVs
+	 yW5ZIjpgwxGMISJSN5oYo5Ehz9cFyAoFXMCwDKYqKgyHO9HSAi+mNweGUlALqCk2u4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798492042;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=lbW+S3qtjfxUv9GxYw81EaD6P0LX9J0dx3CkLdcRKP8=;
-	b=kkshG69Sx94YSIPSAMKhuaxInSasMpeb52hPlL/p0pJzXmqqYP+59KAFzJtwprAAVxpT
-	 XM0FwBgadfQXLSf9pHQyvXQjQvkT6GOfLRGYiKZlz4dUHVpdrxiCBoXkIIgZ18KVnaCxo
-	 qShF6gaT/kAd3NTlAsQYUYY42jbcEZwNxZQX7niT43bUCvI3FCuGvCpv1IHnJf3ZDeT0s
-	 ksOiyW63sAb1M/dj7pQ/7dXTaGL4uzXhia+Ug5NYTHX91H+B3W01MuscFJxiYShAM2Er9
-	 M3IGoOH3NfhFOGM1u3gPeWPNoibxiVqRh7E1JNcDSnc51fCyOWHg+P4/sVWJGJ396og==
+	bh=z/RUyOcICRSyefSx9SuwGDoY0wGOJVVZ6rSJuBWdNl0=;
+	b=X2oRmI9TLL7hgPC566O0i4Ebrw08PjPlIfCnI1f8x6rSk66PD2uNhO1/OZ3xRqb7ZEC9
+	 eF+Woop7LQ4UYtrD3rMB+lYrMOsmnv08wVcR1CggFAAXB+qFX9ugMcpF+9PhWAQotup7v
+	 ot/mLm7BYgbDCQmdLiZbY033T4nS/7Bx129ILSoZERXaFJ6vlM8tkauKxHu+8ZANvF+Ff
+	 BQYA7z6ecY8PF/PhhUsUzteEyYg6jDGrBGdjfh4pRczZZxoR9/3mq6fFHI4tUv236sAb4
+	 Pe2paS6RSCi9GnKHtYxLLsuIQbT6qwv9GeG5ZTYKG00q1YpIuakBku5m25uNAsivBag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oqHK5NDi;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sV4Jmx1m;
 	arc=none smtp.remote-ip=209.85.222.176
 Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADBCF606A31F
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:07:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADBCF606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 793E2606A683
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:07:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 793E2606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oqHK5NDi
-Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-953d77ea9dcso658785285a.1
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:07:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sV4Jmx1m
+Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-94b0361b7cfso551572485a.3
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:07:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798492041; x=1799096841; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lbW+S3qtjfxUv9GxYw81EaD6P0LX9J0dx3CkLdcRKP8=;
-        b=oqHK5NDiYA6+9eWkHCjIXh1Un/os76s0gAmzkmpybX8sYShVOAjzm7jwlXBk7jZePj
-         jiBjN4Bnm0Q0HYUNsLz4YGR51SNjNXMlln/CTSNY6jnm1fCYnwOreox0b8ZBRXaHVf0U
-         g5PO/YJ0iXgv1RuQmBFu2diXmUlkYXZ2+7binLi3C3wI1s6YrAMAYrYNRFlATqI4Pkjd
-         n/hqcatb5KvsJCPowOmptafzRQEIPz+QzNj4q460+v7wH8O2d25myqdHzBSENy/YRJHH
-         Rls7/MphJ4ecGF45XBTbIipnpg4XQXXt6dkp1eb8PyvdPHY5rsh3R0G5NEWpuUhVzhYX
-         WDEQ==
+        bh=z/RUyOcICRSyefSx9SuwGDoY0wGOJVVZ6rSJuBWdNl0=;
+        b=sV4Jmx1mSYvMGBCGGqT7i3gsFQq7yJ14bjF65Y2ut0fg8X2oosQlgD2oFaN+X6eXe5
+         E3AVwVXn1E4MB6braaAhVTOAuTcgfNSKE6zSp4XZbwd3ck1X4Qxm35j07SBhIiMhUAV7
+         Gi5F/55oU75B4ZRc3FP3/qzMFTAkwItV90gO4f/ytJ6jY6vZ6H0Lsdqwb2yKtVFCIbwT
+         z6iorwHK390aNjJ291Lj6SLh796zzNczbhK7WFKaOAk+xMHC5ZWCTgfc1oNb0IywAioR
+         ctvUzEwkpjVuAeBUhLUZJPSv1DNNyM/ZqJ20/1eBuHr6C18QPVG6fExueiANC+f0LJL/
+         W7cA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798492041; x=1799096841;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lbW+S3qtjfxUv9GxYw81EaD6P0LX9J0dx3CkLdcRKP8=;
-        b=L4rSUlPlSrbbfNdVihKN4n5nI/pw5YkkUcBx80M9oK+Q+W42M+pcvdW/6sFq+YJ+Pl
-         32nXjwQmIs2GbjHx0s70qkm+2P1Aa4QTtF752OuHJ+lPOrHeKWv/bsNa9KUam9Mr6lZE
-         1gDuVlf9/VOGiTRyi+UT+H3qb383NSByBojYVYrnOlVIbdyCAXhSz7yl2bm5qnzuhofH
-         36uXrVtfS8ZY0cJ0C0xGJeWnGRi2TxX7S2JpWZDw2vepAJ44eGV3akYu5toTbYDO5mcU
-         zP2r4KNuwERNO2HFRI58x6goIEo+wwKvigPZNBzT0THUNLtb8CAlAK0d5PU2kzE25q3w
-         FK1Q==
-X-Gm-Message-State: AB4q+uEemFZZ1U2rCj3XZi8KOUCIj1dxKd+gTfDbO21PRcyK33RYIf5Q
-	dzJjhYzEmUwj5PFEZG/RCqbb/1jo9Wqx9nAhIK93qpGuvz5095NQFOtrjqvVLB1S
-X-Gm-Gg: AZFdTZdtbIV/DyQa10IKDVxplNLErUo+f9BGEhuuZJua8aPkkqegkMLKAjsLWSqKRt9
-	SbKkVKQbOFbldE/YYMoUBW1jwiOxtqr2fIcj/IC8nUJp/pIbNDiaUYYEqXyXZ4Y3ID1nMtGyxhj
-	VVJnig7D70L812f3aoMjIfl7mdq5JmPqEhfHgQyJhngvmWm+uQb+bsTDTW5iGcQY3zG9whCWIOK
-	yneSPobvpQ0BMUtrCI6OLqUD977ros+oCHJEhuLFQ9MVB5MdDIP/50XlnyE3yZDXNUS9nByvUa5
-	sXiBUHSYJTZPvexg2Z+4RaTiKmdjLUVGcNYIS05MHxfVeIQMH/ZRTGY1wtPdFqcOJ1a+EdVK63o
-	UCFzzeBXTbiHSulbjRCMLWP3c5DaN7EJD0HBa9c49UkaEYmuJhXOE/ydsf/23HCiJ2OVGM06HLw
-	cgO4tL/uzfqXez/Us1N+GGT6NhOLTSN0S1oLx2a6hqWodchOZYIzaTYu91NO+H8csVKLI2u+0Ss
-	JQWheQWmikH8DNtXcT2aTif4GGLgNlhvABVsSW9K9LbgOnwPdGOmJAim2xk0+wjp4OgSWhcuVk9
-	wgyHOOok7xuOJ/1c25gYsL/rugTW415M1S+wLPZNw0JP/eJxgHN6UYiYFMbZjGjc90AqWvhXmhC
-	yJ5BOl75/llZeux26Nbo6/+lCwoP1LofqzgwQUJg/bT7HrJYKP1NWnR5dJ6BkzaRvUszk5gr7a7
-	NVbAJkX2escvahJdlAxpXSO4IMXkuEz997PwfK/cuzAaATBbPly2aT1hL3l8Z8hj1SZWpan3KZD
-	Tox/GUbZUuWJ/t11A==
-X-Received: by 2002:a05:620a:28d3:b0:951:df61:9d27 with SMTP id af79cd13be357-9562c6c9f83mr3817473285a.40.1798492040657;
-        Mon, 28 Dec 2026 13:07:20 -0800 (PST)
+        bh=z/RUyOcICRSyefSx9SuwGDoY0wGOJVVZ6rSJuBWdNl0=;
+        b=CMw3dCqt0/olFvRZuR5W40GMPbvnNfgolDtimjDWWhpVsA8nS7g0Z/I1YoQluutaEF
+         5xH5CGjR5tBGGZS/rPX5rJaTI8s1Ui2WctrHur92DU9WsfJB8ONPS6FhuampeDCP6ND7
+         5NbkJoj3rH7zEYtBHxubf7MmPzbqUxOEjBlnda462KSYCWGQ0wXWlwOJ7JMyfz+KXBFE
+         JzdN3ySfThdGy8BK/msUOy8MJUdYCNmIUbO6eDb29RLQIij9qkNBfsZTaLAyCHKZO6A4
+         Kyb7jumwp09x0SeXUBEVw7Kz+lT5T52HK7HLRpWyAXnBHOQe3w3H5GnJVwoIe/cjq6zq
+         kPgg==
+X-Gm-Message-State: AB4q+uFDXNd1fx0CzHlEbDZocpzfZWvxg0ChEfPiZY9ZOH7PwvZmlGKB
+	q92CU8OK8ft+mlg75TDgm3Z/ATVAArBaZqt05zXfZ9BBNOTEwAHIFVDH5a5Flu7C
+X-Gm-Gg: AZFdTZd5h7E273HoXvftWHVhK8lHwNmhqXOXucQKgZRAGQ7p+4Df+v9VIp9bi+MRxEl
+	3Y+SVOq26SRWPF+AkEglNj69RHwzEE02QMmS4EwZUuXaOa35MwrFXCQdo/33mNgKfc0VFlJ04ou
+	RC84OrBHpL9ne7psNYs5UoIguHgZFc3of3PaEVhEka3J2HTsMQSmPWufEXZSh016lcqULtZRpbC
+	fItAuLX+J82L1v5H+E7+6yU66KwxnQWZPV1gXTSVgPknf/Tz/gD5cDhgcq+5Vs2rzvH4EEG5/9F
+	Ye8Xfis0I+hqHhNkK4VsYGwBp5eFb6rttXiICBsZAF5H22CyB/TBp1MEU0q86Q/0Xt/6VKME4qj
+	TonL5y/aqAmwsnsYv3YiOx68g9k7de3X9hEDP2cze9WFWKfwgpdqO8s0Qj4OG5EAMPKBe7gBlsl
+	QCcgqLiwHOx4yh4Za6zgMhHHcReRy+XA/i/+A8vOOJkpuYxf77bUB75jU6Y2KBsV0QFE7+XBDBW
+	eyCyMJHvpulFE1YQuV6+SV+2qCx49ieL28FYyEpQ4CDwVQO84Qr+JnZq3uaQ2ubNkg2+6iglpiU
+	3pgW2UBvL9sUs/RGjAN/t8SHxU/O7qO2p1doJD3TnZEP90pacIOE3VhrTn3gkDDZ4w3rBfZ+itV
+	VEvpnrJjFsP6Wscq6c+g/xCpbV/Q6vNfz5X79WU9YAURrVGBjuCPavGtGp0r6L72T1WDPaEijWU
+	tFby2jZUtcqzKmXrjZo+Y0VPAkcCg1wmSaAMT39GwJ0flgS+tkeHaXPTtG7S8HXOKPmmpJ
+X-Received: by 2002:a05:620a:4628:b0:94c:b7c7:dba7 with SMTP id af79cd13be357-9562b365ddbmr3583760385a.55.1798492041243;
+        Mon, 28 Dec 2026 13:07:21 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
@@ -88,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 018/423] sandbox/seunshare: end the sandbox on SIGTERM, SIGQUIT and SIGHUP
-Date: Mon, 28 Dec 2026 15:59:29 -0500
-Message-ID: <20261228210648.3758819-18-stephen.smalley.work@gmail.com>
+Subject: [PATCH 019/423] sandbox: end the sandbox and wait for seunshare after an interrupt
+Date: Mon, 28 Dec 2026 15:59:30 -0500
+Message-ID: <20261228210648.3758819-19-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -105,234 +104,354 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-seunshare passes SIGINT on to the process group of the sandbox, and
-dies of SIGTERM, SIGQUIT and SIGHUP. The sandbox is in a session of its
-own and sees none of the three: it keeps running with the terminal it
-was given, and the runtime copy of the -t directory stays in /tmp.
+On Ctrl-C, sandbox -M or -X stopped waiting for seunshare, removed the
+directories of the sandbox and exited with status 0. seunshare only
+passes the interrupt on, and the program in the sandbox need not end on
+it. The program then ran on behind the next prompt of the shell, with
+the terminal of the user, where it could take what the user typed.
+SIGTERM, SIGQUIT and SIGHUP had the same result.
 
-Passing these signals on would not do. The command need not end on a
-signal, and the policy need not let seunshare signal its domain: the
-Fedora policy lets the seunshare domains of confined users signal the X
-sandbox domains, but not sandbox_t.
+After an interrupt, send SIGTERM to seunshare, which now kills the
+sandbox on it, and wait until seunshare has exited before cleaning up.
+Further signals do not cut the wait short.
 
-So kill the init of the PID namespace with SIGKILL on these three
-signals. It is a process of seunshare, in the domain of seunshare, and
-the kernel kills the rest of the namespace when it goes. seunshare
-keeps waiting for it and then cleans up as it does after any other end
-of the sandbox. A signal that comes before the sandbox exists is acted
-on once it does, and one that comes while seunshare cleans up has no
-effect.
+A signal that comes while seunshare is being started, after it exists
+but before sandbox has it to end and to wait for, would leave it
+running in the same way. Block the signals around the start; seunshare
+empties the signal mask that it inherits.
 
-SIGINT is still only passed on, so that a shell under seunshare keeps
-its Ctrl-C.
+If the SIGTERM cannot be sent, say so and wait for seunshare all the
+same. Should sandbox ever not know that seunshare is gone, it leaves
+the files and the directories of the sandbox alone and fails.
 
-Reference: ANT-2026-7E4KB7OP
+Reference: ANT-2026-JEIOPY62
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- sandbox/seunshare.8                     |  5 ++
- sandbox/seunshare.c                     | 41 +++++++++++++---
- sandbox/tests/test_seunshare_signals.py | 64 +++++++++++++++++++++++++
- 3 files changed, 103 insertions(+), 7 deletions(-)
+ sandbox/Makefile                |   1 +
+ sandbox/sandbox                 |  59 +++++++++-
+ sandbox/sandbox.8               |   8 ++
+ sandbox/tests/test_interrupt.py | 183 ++++++++++++++++++++++++++++++++
+ 4 files changed, 248 insertions(+), 3 deletions(-)
+ create mode 100644 sandbox/tests/test_interrupt.py
 
-diff --git a/sandbox/seunshare.8 b/sandbox/seunshare.8
-index 9123ca2269e8..e355b314c1e4 100644
---- a/sandbox/seunshare.8
-+++ b/sandbox/seunshare.8
-@@ -24,6 +24,11 @@ exits, every process that is left in the namespace is killed.
- .B seunshare
- passes SIGINT on to the process group of the
- .IR executable .
-+On SIGTERM, SIGQUIT or SIGHUP,
-+.B seunshare
-+kills all processes of the namespace. In either case it exits once the
-+namespace is empty and it has cleaned up; a signal that arrives while it
-+cleans up has no effect.
+diff --git a/sandbox/Makefile b/sandbox/Makefile
+index 51b1731d03c6..6f0eb5d738e3 100644
+--- a/sandbox/Makefile
++++ b/sandbox/Makefile
+@@ -55,6 +55,7 @@ test: seunshare tests/fail_caps.so
+ 	@$(PYTHON) test_sandboxX.py -v
+ 	@$(PYTHON) tests/test_save_prompt.py -v
+ 	@$(PYTHON) tests/test_seunshare_signals.py -v
++	@$(PYTHON) tests/test_interrupt.py -v
  
- .TP
- \fB\-h homedir\fR
-diff --git a/sandbox/seunshare.c b/sandbox/seunshare.c
-index 3d45d37259e8..520a04be16bb 100644
---- a/sandbox/seunshare.c
-+++ b/sandbox/seunshare.c
-@@ -77,6 +77,7 @@
+ clean:
+ 	-rm -f seunshare *.o *~ tests/*.so
+diff --git a/sandbox/sandbox b/sandbox/sandbox
+index 4fe7a0086f0d..7ba25a0d3a2a 100644
+--- a/sandbox/sandbox
++++ b/sandbox/sandbox
+@@ -77,6 +77,37 @@ def sighandler(signum, frame):
+     raise KeyboardInterrupt
  
- static int verbose = 0;
- static volatile sig_atomic_t child = 0;
-+static volatile sig_atomic_t ending = 0;
  
- static capng_select_t cap_set = CAPNG_SELECT_CAPS;
- 
-@@ -108,12 +109,26 @@ static int drop_privs(uid_t uid)
- }
- 
- /**
-- * If the user sends a siginto to seunshare, kill the child's session
-+ * Pass an interrupt on to the process group of the sandbox, and end the
-+ * sandbox on the signals that are to end seunshare. The command need not end
-+ * on a signal, and the policy need not let seunshare signal its domain. The
-+ * init of the PID namespace is a process of seunshare, though, and SIGKILL
-+ * for it has the kernel kill all of the namespace.
-  */
- static void handler(int sig)
- {
--	if (child > 0)
--		kill(-(pid_t)child, sig);
-+	int saved_errno = errno;
-+	pid_t pid = child;
++# The signals that end sandbox, see sighandler()
++INTERRUPTS = (signal.SIGINT, signal.SIGHUP, signal.SIGQUIT, signal.SIGTERM)
 +
-+	if (sig != SIGINT)
-+		ending = 1;
-+	if (pid > 0) {
-+		if (sig == SIGINT)
-+			kill(-pid, sig);
-+		else
-+			kill(pid, SIGKILL);
-+	}
-+	errno = saved_errno;
- }
- 
- /**
-@@ -131,9 +146,14 @@ static int set_signal_handles(void)
- 
- 	(void)sigprocmask(SIG_SETMASK, &empty, NULL);
- 
--	/* Terminate on SIGHUP */
--	if (signal(SIGHUP, SIG_DFL) == SIG_ERR) {
--		perror(_("Unable to set SIGHUP handler"));
-+	/*
-+	 * End the sandbox on these, also when the caller ignores them, and
-+	 * stay to clean up after it.
-+	 */
-+	if (signal(SIGHUP, handler) == SIG_ERR ||
-+	    signal(SIGTERM, handler) == SIG_ERR ||
-+	    signal(SIGQUIT, handler) == SIG_ERR) {
-+		perror(_("Unable to set signal handlers"));
- 		return -1;
- 	}
- 
-@@ -985,11 +1005,14 @@ static int sandbox_init(void *arg)
- 	pid_t cmd_pid = -1;
- 
- 	/*
--	 * PID 1 of the new namespace. The handler of seunshare is not for
-+	 * PID 1 of the new namespace. The handlers of seunshare are not for
- 	 * this process nor for the command. It handles no signal, so that
- 	 * nothing in the namespace can end it.
- 	 */
- 	signal(SIGINT, SIG_DFL);
-+	signal(SIGTERM, SIG_DFL);
-+	signal(SIGQUIT, SIG_DFL);
-+	signal(SIGHUP, SIG_DFL);
- 
- 	/*
- 	 * Take a new session, so that the terminal signals seunshare alone
-@@ -1506,6 +1529,10 @@ int main(int argc, char **argv)
- 	/* The sandbox runs on a copy of it. */
- 	munmap(stack, 2 * SANDBOX_STACK_SIZE);
- 
-+	/* A signal that came before child was set found nothing to end. */
-+	if (ending)
-+		kill(child, SIGKILL);
 +
- 	if (drop_caps() == -1) {
- 		/*
- 		 * The sandbox is running, and the caller is told that it
-diff --git a/sandbox/tests/test_seunshare_signals.py b/sandbox/tests/test_seunshare_signals.py
-index bbc40b88e5c1..048ed421cfa0 100644
---- a/sandbox/tests/test_seunshare_signals.py
-+++ b/sandbox/tests/test_seunshare_signals.py
-@@ -14,6 +14,7 @@ import pwd
- import signal
- import subprocess
- import sys
-+import time
- import unittest
++def end_sandbox(seunshare):
++    """End the sandbox after an interrupt and wait until seunshare, which
++    cleans up after it, is gone. Return whether it is."""
++    # seunshare only passes an interrupt on, and the program need not end on
++    # it. On SIGTERM it kills what is left of the sandbox.
++    signal.signal(signal.SIGINT, signal.SIG_IGN)
++    reported = False
++    while True:
++        try:
++            try:
++                seunshare.send_signal(signal.SIGTERM)
++            except OSError as e:
++                # The sandbox goes on, and so does the wait for it.
++                if not reported:
++                    sys.stderr.write(_("Could not end the sandbox: %s; waiting for it to end\n") % e)
++                    reported = True
++            seunshare.wait()
++            return True
++        except KeyboardInterrupt:
++            # one of the signals of setup_sighandlers(), each of which
++            # comes through once
++            pass
++        except OSError as e:
++            sys.stderr.write(_("Could not wait for the sandbox: %s\n") % e)
++            return False
++
++
+ def setup_sighandlers():
+     signal.signal(signal.SIGHUP, sighandler)
+     signal.signal(signal.SIGQUIT, sighandler)
+@@ -824,6 +855,7 @@ sandbox [-h] [-l level ] [-[X|M] [-H homedir] [-T tempdir]] [-I includefile ] [-
+     def __execute(self):
+         settings = None
+         ended = False
++        running = False
+         try:
+             cmds = [SEUNSHARE, "-Z", self.__execcon]
+             if self.__options.usecaps:
+@@ -862,7 +894,22 @@ sandbox [-h] [-l level ] [-[X|M] [-H homedir] [-T tempdir]] [-I includefile ] [-
+                 else:
+                     cmds += ["--"] + self.__paths
+                 settings = terminal_settings()
+-                rc = subprocess.Popen(cmds).wait()
++                # A signal that came while seunshare is started would be
++                # raised with a seunshare that nothing ends or waits for.
++                # Hold the signals back until that is taken care of.
++                # seunshare empties the signal mask that it inherits.
++                mask = signal.pthread_sigmask(signal.SIG_BLOCK, INTERRUPTS)
++                try:
++                    seunshare = subprocess.Popen(cmds)
++                except BaseException:
++                    signal.pthread_sigmask(signal.SIG_SETMASK, mask)
++                    raise
++                try:
++                    signal.pthread_sigmask(signal.SIG_SETMASK, mask)
++                    rc = seunshare.wait()
++                except KeyboardInterrupt:
++                    running = not end_sandbox(seunshare)
++                    raise
+                 ended = True
+                 return rc
  
- UNSHARE = ["unshare", "--user", "--map-root-user", "--mount",
-@@ -21,6 +22,7 @@ UNSHARE = ["unshare", "--user", "--map-root-user", "--mount",
- HOME = pwd.getpwuid(0).pw_dir
- TMPDIR = "/tmp/seunshare-test"
- KILLED = 128 + signal.SIGKILL
-+ENDING = (signal.SIGTERM, signal.SIGQUIT, signal.SIGHUP)
+@@ -877,6 +924,11 @@ sandbox [-h] [-l level ] [-[X|M] [-H homedir] [-T tempdir]] [-I includefile ] [-
+             return os.WEXITSTATUS(rc[1])
  
- PROLOGUE = """
- import os, signal, sys, time
-@@ -41,6 +43,7 @@ def interrupted(sig, frame):
-     os._exit(5)
- """
- DEFAULT = "dispositions(signal.SIG_DFL)"
-+IGNORE = "dispositions(signal.SIG_IGN)"
- # a descendant in a session of its own, which no signal for the process group
- # of the sandbox reaches; the command goes on once it is ready
- DAEMON = """
-@@ -241,6 +244,67 @@ class SeunshareSignalTests(unittest.TestCase):
          finally:
-             with open(limit, "w") as fd:
-                 fd.write(saved)
-+    def test_ending_signals(self):
-+        "Verify that SIGTERM, SIGQUIT and SIGHUP end a command which does not handle them"
-+        for sig in ENDING:
-+            with self.subTest(sig=sig):
-+                box = Seunshare(DEFAULT, "ready()")
-+                box.send(sig)
-+                self.assertEqual(box.result(), (KILLED, b""))
++            if running:
++                # Its program may still use the files and the terminal.
++                sys.stderr.write(_("The sandbox may still be running: its directories are kept\n"))
++                return 1
 +
-+    def test_ending_signals_ignored(self):
-+        "Verify that SIGTERM, SIGQUIT and SIGHUP end a command which ignores them"
-+        for sig in ENDING:
-+            with self.subTest(sig=sig):
-+                box = Seunshare(IGNORE, "ready()")
-+                box.send(sig)
-+                self.assertEqual(box.result(), (KILLED, b""))
-+
-+    def test_ending_signals_reach_other_sessions(self):
-+        "Verify that nothing of the sandbox is left in a session of its own"
-+        for sig in ENDING:
-+            with self.subTest(sig=sig):
-+                box = Seunshare(IGNORE, DAEMON, "ready()")
-+                box.send(sig)
-+                self.assertEqual(box.result(), (KILLED, b""))
-+
-+    def test_interrupt_does_not_end(self):
-+        "Verify that seunshare waits for a command which ignores SIGINT"
-+        box = Seunshare(IGNORE, "ready()")
-+        box.send(signal.SIGINT)
-+        self.assertTrue(box.running(1))
-+        box.send(signal.SIGTERM)
-+        self.assertEqual(box.result(), (KILLED, b""))
-+
-+    def test_repeated_signal(self):
-+        "Verify that seunshare still cleans up when the signal comes twice"
-+        box = Seunshare(IGNORE, "ready()", tmpdir=True)
-+        box.send(signal.SIGQUIT)
-+        box.send(signal.SIGQUIT)
-+        self.assertEqual(box.result(), (KILLED, b""))
-+        self.assertEqual(glob.glob("/tmp/.sandbox-*"), [])
-+
-+    def test_early_signal(self):
-+        "Verify that a signal during the start of seunshare leaves nothing behind"
-+        for delay in range(0, 60, 2):
-+            with self.subTest(delay=delay):
-+                box = Seunshare(IGNORE, "ready()", tmpdir=True, wait=False)
-+                time.sleep(delay / 1000)
-+                box.send(signal.SIGTERM)
-+                status, output = box.result()
-+                # seunshare dies of the signal until it has its handlers
-+                self.assertIn(status, (-signal.SIGTERM, KILLED))
-+                self.assertIn(output, (b"", b"ready\n"))
-+                self.assertEqual(glob.glob("/tmp/.sandbox-*"), [])
-+
-+    def test_cleanup(self):
-+        "Verify that the -t directory is copied back and the runtime copy removed"
-+        box = Seunshare("open('/tmp/made', 'w').close()", IGNORE, "ready()",
-+                        tmpdir=True)
-+        self.assertNotEqual(glob.glob("/tmp/.sandbox-*"), [])
-+        box.send(signal.SIGTERM)
-+        self.assertEqual(box.result(), (KILLED, b""))
-+        self.assertTrue(os.path.exists(os.path.join(TMPDIR, "made")))
-         self.assertEqual(glob.glob("/tmp/.sandbox-*"), [])
+             save_failed = False
+             for i in self.__paths:
+                 if i not in SAVE_FILES:
+@@ -897,8 +949,9 @@ sandbox [-h] [-l level ] [-[X|M] [-H homedir] [-T tempdir]] [-I includefile ] [-
+                         st = os.fstat(fd)
+                         if stat.S_ISREG(st.st_mode) and st.st_mtime > mtime:
+                             if not ended and not self.__options.X_ind:
+-                                # The program may still run, and could
+-                                # answer on the terminal that it shares
++                                # Behind a seunshare which does not end the
++                                # sandbox, the program may still run, and
++                                # could answer on the terminal that it shares
+                                 raise OSError(_("the sandbox was interrupted"))
+                             savefile(fd, i, self.__options.X_ind, settings)
+                     finally:
+diff --git a/sandbox/sandbox.8 b/sandbox/sandbox.8
+index fb1666bdedee..dae50ef26b31 100644
+--- a/sandbox/sandbox.8
++++ b/sandbox/sandbox.8
+@@ -16,6 +16,14 @@ Run the
+ application within a tightly confined SELinux domain.  The default sandbox domain only allows applications the ability to read and write stdin, stdout and any other file descriptors handed to it. It is not allowed to open any other files.  The \-M option will mount an alternate homedir and tmpdir to be used by the sandbox.
+ .PP
+ Without \-M or \-X, processes started by the application may keep running, and keep using the terminal, after sandbox exits. Use \-M when running untrusted applications from a terminal.
++.PP
++When
++.BR seunshare (8)
++starts the application, an interrupt from the terminal, SIGTERM, SIGQUIT or SIGHUP ends the sandbox:
++.B sandbox
++has
++.BR seunshare (8)
++kill all its processes and waits for that before it cleans up and exits. Without \-X, files that the application changed are then not copied back, and the edited copies are kept.
  
- if __name__ == "__main__":
+ If you have the
+ .I policycoreutils-sandbox
+diff --git a/sandbox/tests/test_interrupt.py b/sandbox/tests/test_interrupt.py
+new file mode 100644
+index 000000000000..a873c0625c0b
+--- /dev/null
++++ b/sandbox/tests/test_interrupt.py
+@@ -0,0 +1,183 @@
++"""Check that an interrupted sandbox ends the sandbox and waits for seunshare.
++
++A stand-in takes the place of seunshare. Like seunshare, it does not end on
++SIGINT, and on SIGTERM it takes a moment to end the sandbox before it exits.
++"""
++import importlib.machinery
++import importlib.util
++import os
++import shutil
++import signal
++import sys
++import tempfile
++import time
++import unittest
++
++import selinux
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++
++STAND_IN = """#!%s
++import os, signal, sys, time
++
++log = %r
++homedir = sys.argv[sys.argv.index("-h") + 1]
++
++def end(sig, frame):
++    time.sleep(1)
++    with open(log, "a") as f:
++        f.write("ended %%s\\n" %% os.path.isdir(homedir))
++    os._exit(137)
++
++signal.signal(signal.SIGINT, lambda sig, frame: None)
++for sig in (signal.SIGTERM, signal.SIGQUIT, signal.SIGHUP):
++    signal.signal(sig, end)
++# sandbox starts seunshare with its signals blocked
++signal.pthread_sigmask(signal.SIG_SETMASK, [])
++with open(log, "a") as f:
++    f.write("started %%s\\n" %% homedir)
++while True:
++    time.sleep(60)
++"""
++
++
++def load_sandbox():
++    path = os.path.join(HERE, "..", "sandbox")
++    loader = importlib.machinery.SourceFileLoader("sandbox_script", path)
++    spec = importlib.util.spec_from_loader("sandbox_script", loader)
++    module = importlib.util.module_from_spec(spec)
++    sys.dont_write_bytecode = True
++    loader.exec_module(module)
++    return module
++
++
++@unittest.skipUnless(selinux.is_selinux_enabled() == 1, "SELinux is required")
++class InterruptTests(unittest.TestCase):
++    def setUp(self):
++        self.dir = tempfile.mkdtemp()
++        self.log = os.path.join(self.dir, "log")
++        self.stand_in = os.path.join(self.dir, "seunshare")
++        with open(self.stand_in, "w") as f:
++            f.write(STAND_IN % (sys.executable, self.log))
++        os.chmod(self.stand_in, 0o755)
++
++    def tearDown(self):
++        shutil.rmtree(self.dir)
++
++    def read_log(self):
++        try:
++            with open(self.log) as f:
++                return f.read().splitlines()
++        except FileNotFoundError:
++            return []
++
++    def interrupt(self, then=None, at_start=False, deaf=False):
++        """Run sandbox -M in a process group of its own, send SIGINT to the
++        group as a terminal does, and then the signal "then" to sandbox.
++        With at_start, the SIGINT comes to sandbox while it starts seunshare
++        instead. With deaf, sandbox cannot send a signal to seunshare.
++        Return its exit status, what the stand-in logged up to its exit, and
++        whether the directories of the sandbox are left."""
++        pid = os.fork()
++        if pid == 0:
++            status = 1
++            try:
++                os.setpgid(0, 0)
++                sandbox = load_sandbox()
++                sandbox.SEUNSHARE = self.stand_in
++                popen = sandbox.subprocess.Popen
++
++                def interrupted_popen(args, **kwargs):
++                    p = popen(args, **kwargs)
++                    if args[0] == self.stand_in:
++                        while not self.read_log():
++                            time.sleep(0.05)
++                        os.kill(os.getpid(), signal.SIGINT)
++                        # its handler runs before this returns, if at all
++                        time.sleep(0.2)
++                    return p
++
++                def no_signal(self, sig):
++                    raise PermissionError(1, "Operation not permitted")
++
++                if at_start:
++                    sandbox.subprocess.Popen = interrupted_popen
++                if deaf:
++                    popen.send_signal = no_signal
++                sys.argv = ["sandbox", "-M", "/bin/true"]
++                sandbox.setup_sighandlers()
++                try:
++                    status = sandbox.Sandbox().main()
++                except SystemExit as e:
++                    status = e.code
++                except KeyboardInterrupt:
++                    status = 0
++            except BaseException as e:
++                sys.stderr.write("%r\n" % e)
++            finally:
++                os._exit(status)
++        group = pid
++        try:
++            deadline = time.time() + 30
++            while not self.read_log():
++                if os.waitpid(pid, os.WNOHANG)[0]:
++                    pid = 0
++                    self.skipTest("sandbox -M does not work here")
++                self.assertLess(time.time(), deadline)
++                time.sleep(0.05)
++            if not at_start:
++                os.killpg(pid, signal.SIGINT)
++            if then:
++                time.sleep(0.5)
++                os.kill(pid, then)
++            status = os.waitpid(pid, 0)[1]
++            pid = 0
++        finally:
++            if pid:
++                os.killpg(pid, signal.SIGKILL)
++                os.waitpid(pid, 0)
++        log = self.read_log()
++        try:
++            # a stand-in that sandbox has not waited for
++            os.killpg(group, signal.SIGKILL)
++        except OSError:
++            pass
++        os.unlink(self.log)
++        homedir = log[0].split(" ", 1)[1]
++        left = os.path.exists(homedir)
++        if left:
++            # the directories of a run may be in one made for the run
++            top = os.path.dirname(homedir)
++            if os.path.basename(top).startswith(".sandbox_"):
++                shutil.rmtree(top)
++            else:
++                shutil.rmtree(homedir)
++        return status, log[1:], left
++
++    def test_interrupt(self):
++        "Verify that sandbox has seunshare end the sandbox, waits, and then cleans up"
++        self.assertEqual(self.interrupt(), (0, ["ended True"], False))
++
++    def test_second_signal(self):
++        "Verify that another signal does not cut the wait short"
++        for sig in (signal.SIGTERM, signal.SIGHUP, signal.SIGQUIT):
++            with self.subTest(sig=sig):
++                self.assertEqual(self.interrupt(sig),
++                                 (0, ["ended True"], False))
++
++
++    def test_interrupt_at_start(self):
++        "Verify that an interrupt while seunshare is started still ends the sandbox"
++        self.assertEqual(self.interrupt(at_start=True),
++                         (0, ["ended True"], False))
++
++    def test_signal_not_sent(self):
++        "Verify that sandbox waits for a seunshare which it cannot signal"
++        # The SIGTERM, which sandbox passes on to its process group, ends
++        # the stand-in. The directories are there until then.
++        self.assertEqual(self.interrupt(signal.SIGTERM, deaf=True),
++                         (0, ["ended True"], False))
++
++
++if __name__ == "__main__":
++    unittest.main()
 -- 
 2.56.1
 
