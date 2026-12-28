@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492060;
-	b=ffjFhPdB/Lf+2i32SgUGwFLZscKw+3idG/MErj2LGXdPXAMcDOGpT8TfPomAx0tqzCBP
-	 MRP97JHS2JN5Wk8A/C6RhH7WmaaylYMLnurqkj1VjKQ8lJ9mVzQLVvIrsrTBqKApqIs1U
-	 rG6QIiJZxl76q+2nenqnCS9Cq8jvQLDKoD47+/NJLkultKNuUFABiscETu9ZVWpuHAuvf
-	 mohK0ZXclDNMwgI5c7K4Q3KAX9ehoznbTFWhAgxA/i1uS3XBFlZh2CpmxC9MpcQnq+25S
-	 Ke+AxvGEfdTuNku8z0TsnPaZ5SCH/J0nZuhYwHG54ZgjTNjc64jlMkWekGDrWN9hO/g==
+	t=1798492061;
+	b=3KIr1wGop1d7Dlu0vNuN74AyoCTIRoCde723Oc3PHi/DKTfPX54rPpUQJj+OWs5Rua1b
+	 1Sx/wupofnujZQNDZWGXM7lLRVAIEd+OrHuxVvyyRvHzqQRVvk54UGErsuoxbiboJ/rbV
+	 jHtONMMGTssSgnLRW2HmP+UmQl4vK4SadQH6ZdTZ+EUEZsPPsdfHWUGSf7RcxGtxgF4M8
+	 gMb4Tfhj4UWSNX4cKyoKx4jmijU8S2dkEJTcByX5pHwosdJHCFLTfz5MSBBMKe+yoxMgJ
+	 mL9e6lu/GhKta45ufGa8mUVg8rgsZyOXlEwbkE6XEboyMtG7qEn+67DdQylQjEwbSbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492060;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492061;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=YUbPBU3RhwhRRxLf7m1TvXQCc5vy6eR9OJwmudlNK5E=;
-	b=qZ8qtVeNWK5hE4rpy6mSm9Wg5pHIDuGH5K9VkPEnAzxmYb7IQa8wE57tIWHTst77V4hs
-	 kqRl0moLe3oaS2vEpUx8+8facnbhvK1U/0ebltAX3T0bM2moHMdfmohA5mIRUOwI50RfJ
-	 K3b4PU7yQJmOSRh1+mY71hhMIw48FcpPDf9AXDpCzra99rso8AAhWv5OVSm7Hf9v5R0nq
-	 OsBDKENY7Rt5Ki/PM6mouOGgwwRPhi28imCA0ZIi3w/6u/Zi5QMW7mIPNtHjrtVnxaaMA
-	 jbp2TPZaMDJtb3Bd7zSefpXcn5fNNUxibSiBiod96v92GPPLswfW5ypmpxuZ2/9NFyw==
+	bh=TfBVjIo6KkxMIOEHS2jMWg2AU3kaCOmrah/terov1MA=;
+	b=0ybOG0mUZg2St0UkEgRqifBgoy9nE2heb7Z4eegU+ykuuR7aIw27BJ+I3N1fefxMe/OH
+	 wQyvYkgMjVpObYL9ZTW+GAEhOxtjpbS69AnaXJ3dt6gk1edMChGUX4ubQGPn+Yog4YIKo
+	 BK5jsKjRz6KamLg2QO1Y7iVbpXOLT0oyvsUrDe7R5pJIDSY37p6AzCjbcUGT0lw06A/wf
+	 Dzyjt8TMxYL+ftL+nZWIJVNdsZ3QJGkLzsUKWiFct/uf+AaEvt+CTY6B1ViICYYbp6uom
+	 f7fBm1TtfngIxIZ56wfZxj5YntKSEhSanITIE5jclWLg/WnNTG9HAEt6YTN3vdmUI5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rhv4d2R9;
-	arc=none smtp.remote-ip=209.85.222.176
-Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lUieZqqu;
+	arc=none smtp.remote-ip=209.85.222.181
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18D50606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B99B1606A696
 	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:07:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18D50606A692
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B99B1606A696
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rhv4d2R9
-Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-94bc68130cfso584860085a.2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lUieZqqu
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-94f7bb4890dso930358085a.1
         for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:07:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492059; x=1799096859; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492060; x=1799096860; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YUbPBU3RhwhRRxLf7m1TvXQCc5vy6eR9OJwmudlNK5E=;
-        b=rhv4d2R9pp8JTwi9oIlKIADrNu8QlPUabgw6GRelgm89578u/nMCivI6own17T42lr
-         aZTnJd4V2mlLXJltqNKX7XKYZJALUK0j9LvqgZwTfXwmGj8skfjt23LfGlZtd3CifhWA
-         Pv6A1iHvO65U7LUyd2kVRAggl89HqZuBED8PjwVFP96rOTIPA+1jps/Yz0Pf2tJAdRz5
-         /5urV63/x4LP9nUakWqhTAmx/j3RmwQeEBZXtzt9K6SFPT/LAIzc7SuCpXd2fIfmmRTi
-         EHZ0X/zD5kJo2bnFnr4NcZlqsP7123uwLu8GvTUS2X0zS4+AyLxIfvjOdWGiQVb34Gg6
-         E8eA==
+        bh=TfBVjIo6KkxMIOEHS2jMWg2AU3kaCOmrah/terov1MA=;
+        b=lUieZqquSkIyAnwCBnKrbc2KxXtdJbaUhxS06RhUOtZymr0dTCypVyeXRn6xNATeG4
+         CIaQBp61lZTQ5QnT0USf+H9LgNt/86TVUFQjz/g/jsjGz4hVM4FH0SEy6UampzX+ytXr
+         yrlt58ANcaITbm2vANHNK3/ZCzRQLnazEVYdwy1wtks3acnK18iWUiExL0AEMc0Qv8WE
+         Etc8C7PZnCx7IC9KVChxQjBB/+wBFE19hBWTDC8Phke+LvxXbeErp/wtx01G4n3HUFoF
+         Re34q/WdyqJsiCTCW4V8fQBLs8Ei9rlxXFrgdLppwC+8pYqcCrFtaBv5iJRgOD0peSMO
+         Bsbw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492059; x=1799096859;
+        d=1e100.net; s=20260707; t=1798492060; x=1799096860;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YUbPBU3RhwhRRxLf7m1TvXQCc5vy6eR9OJwmudlNK5E=;
-        b=Q5ptEZZ+jvVG34E/TE6Nw81PXf4R9zX6rwzjJrG+Pk9CF5KcSYhMgbemb3tSnXMQu1
-         nKVpZRbugA3UPl0GqOsEIq50hliHa4LSygofdIBz+tRlyJYGqWSL6Kakw7LZwWWu0qAd
-         EHgh7agXMIzXR6SFzeNyT78+/8E0JQv1GUAB/v33CFDePe0w+9nKPGgk+irkbnTbZptM
-         iF1HgaICpoQ9WoZY9EjcYwCzdH0+rK0bA96Qsqnqkm6k83o2dkl0CALkhheryaGQcAUP
-         z/u3ydpl0PlgZJcnU4kTDrDrf84DXahBiY453mEvSw/b24sbFNR8ra4ZSUHkj6BxrP5U
-         bR+w==
-X-Gm-Message-State: AB4q+uEDDDXiwxxxO6NPw5FNM2SILyidqCN+3Sl4klmPRauzoBQ4VSzj
-	LwcusXy/Agea1cUSQDTLNXGu643dAwkNd4j4w4W01Vs2MXtW91O8GgVMSFNeBCfH
-X-Gm-Gg: AZFdTZc6KRXhk5MJLuSzA3E5iBkg6od4Gf2Y5vHpzLkTd889jr21oAEpxUTvgi63Bzj
-	iFe27Cvpc9IFYLw79F7TgzEFn5SasGzFfJfUPWB+mOZZP3JBnFWKA4SNTtTtUuntsOccE2tNWQi
-	5f+QHdrEP/ax1lYXkTnfjJvYftFCEW3vMtTmEoloEJy76KBhNGwrhn/rj+iojp9e6xjxZRcyIRT
-	LklmgIPaI5Zfl9q/MJG/EE2l0SMJcnlA0t4hYGhlQHypK5/iqHSZ0128mMATeisCG9ZOpdLc9iz
-	tlYWC+u7M+7kD6VgGQIEV5odxFPMVdMB0elAQJcJlKVu7q4GfFOg3TztosYWdIJ424G2HRN1Zvd
-	CAbnVr23vlGP362/HYKdp9zlcyjh/lwpHQCoAWXvwlr+5DpQShlEHX7g51OMTMn7xnUKQapLEx9
-	NFsQUccowV0tdM/OaPKALwYWO8jPkVFLjbt1+VFARLppcTUp6nfcTCLTQkp+pu5t97LiqWtVQ+m
-	LuCIC4yO4xgNvweb152IQgKyDJpAoSA1d5Hp3akahzFyt8rCuYWseD2bgUUJHHRxnnZah/DZbTe
-	qw6Xs0Vpw8IwXH6sLj2sLs5hU4a2stbHDmD6ti5acd195C1b1ADUbO00gqFx4Bj8K9SH0k4pKUm
-	5rx+tdHv/sdNdHXchmI71dMzt6+nlyvICOSjXxIbdSzi0xrXD2EaxzV/bewAu0l5Fs5II87TdWW
-	NyYKBbd4DfPcg8WgSS1nprFXTju8Zd7IdPUzX57BoRZudbQ9ClRkpKqv+n2f8Gix+9cT9K
-X-Received: by 2002:a05:620a:ab17:b0:94e:49e3:9fdb with SMTP id af79cd13be357-9562d085f02mr2847887585a.64.1798492059112;
+        bh=TfBVjIo6KkxMIOEHS2jMWg2AU3kaCOmrah/terov1MA=;
+        b=Q5Tlyx2aZdDc5krj7AZL9znMvvdT8nDyl3gYpoHQ4tSK0E4B0KVa2gPJ9cD145/0Cv
+         Hr4V8qcDtwQTaLQhIvitRROhfC1OyMaP5icxfxp9PJpY4IkFUOqG2oo3Lnh1UjyoQp9k
+         djVzCMHmn/Sne3mMT+Ek4hLR46lYb5Ag+9xaDUNssApDH4xIl/ZPGXm5S13EYeJyp1Sy
+         Ubq31+VmXcOWqXZH7KAVS3I31vhvNFeZM0ZfnRYs+oJxImEAn9w7obCsnY1oRqu9vYEI
+         PvF3TW8vbSTKNi3eRILOkvEVBI8C+6ZkzMRZujdLHA1I2gGeFCj4AcA91qyvAjWCBD/x
+         rs6A==
+X-Gm-Message-State: AB4q+uHz1ZV8qP3dTKs+VVDat3vY1qVTBSFMpupvdWmc8/8bsDGvahoi
+	aAB39NncmR1fBkayp/hPM6HWua5lUB4hpQU75MwTyKOXZXEHiYmJwp5H3/bdZtwH
+X-Gm-Gg: AZFdTZezBaZCl3FbpgXzSUUBJhQVoTnCZDYXNUv417vCbxoLa1NU/TErfUIPodLcgeh
+	vaBHHByKBk29kxiut5uPHdhMIpjbA3pI8PbDjFD63YWpGdomQmjyVpuZIPyVRABFsfslyHz6+GJ
+	X3LKk/bCW+mCYB2aIePWLYhpkFEOvZYV+RSr9p3now39bZ0wJ+ZL6dom6BgYpot/oGUMrno+MCC
+	Ib2qWxxAKCoDXL8kdfPqQB14zs9UmK+kTPDTVCrroeytsXxjmk4rQvcfYufknlv6wHH2WpXwXvz
+	yKW0412E9rpsHZ0DvgWQV8/EIBVI1nLkXDc07CyqA1hCwAWcZaAdka4A0vzdHBa+3e89JxAgcjW
+	Y+ETbOMe3ZgFe5xe8lc8trsdQf3vu3cCtbGZs6VLBzTa0PhcWqj6DWjm888++r9CU+SRweWpNst
+	YAQUVp1NTJe/Ou4MdT8nCBPB/XwkwiHGgEraWoJigQedzArSXmZzfv9HC0rNv7+ZTJm/cXpXgmQ
+	Jk1urbcibnV0l4TcfbH/Q+MWQkOSq+MLZX2wW1KLFv6MMu/pS36fmm7cKsyDT4eOb7rBHquDtmZ
+	iWkx7OKSvfZyx2iAEYVWRTSUHg3sTb/bGxAj0rK6bxIKKfnYxZdk9raArjZ272E1Se7HjhEpeFX
+	ARk3+rYJihOl4/WS00lf/1Rvu2hr8VQO17zSLwQR5PieMPiN9tev8D6iwIaq59CYTYVVA4JZ4P4
+	mp3FRE1di/qn0Q9lILcbyiFnZhqFRBvjKES76B8N0C5NTz0wSfulhsQ3Jofbb8gpd5J9RZ
+X-Received: by 2002:a05:620a:690d:b0:954:1230:ead3 with SMTP id af79cd13be357-9562a7bddf4mr3952192985a.27.1798492059681;
         Mon, 28 Dec 2026 13:07:39 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.38
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:07:38 -0800 (PST)
+        Mon, 28 Dec 2026 13:07:39 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 050/423] libsemanage: number the first commit after the one of the read-only store
-Date: Mon, 28 Dec 2026 16:00:01 -0500
-Message-ID: <20261228210648.3758819-50-stephen.smalley.work@gmail.com>
+Subject: [PATCH 051/423] semodule: let a signal end the wait for the lock of the store
+Date: Mon, 28 Dec 2026 16:00:02 -0500
+Message-ID: <20261228210648.3758819-51-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,314 +104,229 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With ro-store-root, a connection that is open while the first commit
-is made to the writable store can miss that commit: its lists and
-queries go on to return the records from before, until a later commit
-changes the commit number.  The store on disk is correct.
+A semodule that waits for the lock of the policy store, while another
+transaction holds it, cannot be given up:
 
-A connection drops its cached records when the commit number
-changes.  Outside of a transaction the number is read through the
-list of stores, so it is the number N of the read-only store while
-the writable store has none.  In a transaction it is read from the
-sandbox, the copy of the writable store, where it is missing and
-counts as 0, and the commit writes 1.  For a read-only store that was
-built in one transaction N is 1, and the number does not change.
+    # semodule -B
+    libsemanage.semanage_get_lock: Waiting for semanage transaction
+    lock at /var/lib/selinux/targeted/semanage.trans.LOCK (held by
+    another process).
+    ^C^C
 
-Where the sandbox has no commit number, take the one that the readers
-get, so that the first commit writes N + 1.  Without ro-store-root
-this is 0 as before.
+It goes on waiting after SIGINT, SIGQUIT and SIGTERM, and when the
+lock is free it runs its command, which the user had given up.
 
-Reference: ANT-2026-SYKPP2HG
-Fixes: e49d07bfb5e9 ("libsemanage: read the active store through the fallback list")
+semodule sets handlers that do nothing for the three signals at its
+start, so that a transaction is not ended halfway.  Since commit
+dbbc21d20129 ("libsemanage: block on store lock by default") the wait
+for the lock has no limit; before it, it ended with an error after
+five seconds.
+
+Set the handlers when the transaction has begun.  Until then a signal
+ends semodule as it ends any other program, and nothing is changed in
+the store.  A signal during the transaction is still held back.
+
+Not changed: libsemanage and its other users, which wait as before,
+and the wait for the read lock within a commit.
+
+Reference: ANT-2026-TAHK50QS
+Fixes: dbbc21d20129 ("libsemanage: block on store lock by default")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsemanage/src/semanage_store.c              |  10 +
- libsemanage/tests/.gitignore                  |   1 +
- libsemanage/tests/Makefile                    |   6 +
- .../regression/test_ro_store_commit_num.c     | 210 ++++++++++++++++++
- 4 files changed, 227 insertions(+)
- create mode 100644 libsemanage/tests/regression/test_ro_store_commit_num.c
+ policycoreutils/Makefile                      |   2 +
+ policycoreutils/semodule/semodule.c           |   3 +-
+ .../tests/test_semodule_lock_wait.sh          | 151 ++++++++++++++++++
+ 3 files changed, 155 insertions(+), 1 deletion(-)
+ create mode 100644 policycoreutils/tests/test_semodule_lock_wait.sh
 
-diff --git a/libsemanage/src/semanage_store.c b/libsemanage/src/semanage_store.c
-index 044e03a5f918..bc56bb847a9e 100644
---- a/libsemanage/src/semanage_store.c
-+++ b/libsemanage/src/semanage_store.c
-@@ -2411,6 +2411,16 @@ int semanage_direct_get_serial(semanage_handle_t *sh)
- 	if (sh->is_in_transaction) {
- 		commit_filename =
- 			semanage_path(SEMANAGE_TMP, SEMANAGE_COMMIT_NUM_FILE);
-+		/*
-+		 * The sandbox is a copy of the writable store, which has
-+		 * no commit number file before its first commit. Continue
-+		 * from the number that readers get from a read-only store
-+		 * rather than from 0, so that the first commit does not
-+		 * reuse a number they may have cached records under.
-+		 */
-+		if (access(commit_filename, F_OK) != 0 && errno == ENOENT)
-+			commit_filename = semanage_path_read(
-+				SEMANAGE_ACTIVE, SEMANAGE_COMMIT_NUM_FILE);
- 	} else {
- 		commit_filename = semanage_path_read(SEMANAGE_ACTIVE,
- 						     SEMANAGE_COMMIT_NUM_FILE);
-diff --git a/libsemanage/tests/.gitignore b/libsemanage/tests/.gitignore
-index e4286bfc3f4a..911f6b63b4cd 100644
---- a/libsemanage/tests/.gitignore
-+++ b/libsemanage/tests/.gitignore
-@@ -14,6 +14,7 @@ test-read-lock-release
- test-genhomedircon-user-home
- test-genhomedircon-default-root
- /test-pending-user
-+/test-ro-store-commit-num
- /test-port-legacy-range
- /test-hll-filter
- test-genhomedircon-conflict
-diff --git a/libsemanage/tests/Makefile b/libsemanage/tests/Makefile
-index 52db6b6831be..dc22b95819c4 100644
---- a/libsemanage/tests/Makefile
-+++ b/libsemanage/tests/Makefile
-@@ -36,6 +36,7 @@ clean distclean:
- 	rm -f test-ro-store-records
- 	rm -f test-port-legacy-range
- 	rm -f test-hll-filter
-+	rm -f test-ro-store-commit-num
- 	rm -f test-pending-user
+diff --git a/policycoreutils/Makefile b/policycoreutils/Makefile
+index 9bbe625a08d5..ab08303bce8c 100644
+--- a/policycoreutils/Makefile
++++ b/policycoreutils/Makefile
+@@ -21,3 +21,5 @@ test:
+ 	LD_LIBRARY_PATH="$(TEST_LD_LIBRARY_PATH)" bash ./tests/test_fixfiles_bind_mount_exclude.sh
+ 	sh ./tests/test_fixfiles_onboot.sh
+ 	LD_LIBRARY_PATH="$(TEST_LD_LIBRARY_PATH)" bash ./tests/test_fixfiles_spec_file.sh
++	(cd semodule && $(MAKE) semodule)
++	LD_LIBRARY_PATH="$(CURDIR)/../libsemanage/src:$(TEST_LD_LIBRARY_PATH)" sh ./tests/test_semodule_lock_wait.sh
+diff --git a/policycoreutils/semodule/semodule.c b/policycoreutils/semodule/semodule.c
+index 14e2f201f555..ac22f6016d71 100644
+--- a/policycoreutils/semodule/semodule.c
++++ b/policycoreutils/semodule/semodule.c
+@@ -434,7 +434,6 @@ int main(int argc, char *argv[])
+ 	int result;
+ 	int status = EXIT_FAILURE;
+ 	const char *genhomedirconargv[] = { "genhomedircon", "-B", "-n" };
+-	create_signal_handlers();
+ 	if (strcmp(basename(argv[0]), "genhomedircon") == 0) {
+ 		argc = 3;
+ 		argv = (char **)genhomedirconargv;
+@@ -492,6 +491,8 @@ int main(int argc, char *argv[])
+ 				argv[0], errno ? strerror(errno) : "");
+ 			goto cleanup;
+ 		}
++		/* The transaction is ours now: do not let a signal end it halfway. */
++		create_signal_handlers();
+ 	}
  
- test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-release test-install-stale-disabled test-ro-store-clear test-genhomedircon-user-home test-genhomedircon-default-root test-pending-user test-genhomedircon-conflict
-@@ -55,6 +56,7 @@ test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-releas
- 	./test-ro-store-unreadable
- 	./test-ro-store-cil-cache
- 	./test-ro-store-records
-+	./test-ro-store-commit-num
- 	./test-port-legacy-range
- 	./test-hll-filter
- 
-@@ -88,6 +90,10 @@ test: test-ro-store-cil-cache
- test-ro-store-cil-cache: regression/test_ro_store_cil_cache.c ../src/libsemanage.a
- 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
- 
-+test: test-ro-store-commit-num
-+test-ro-store-commit-num: regression/test_ro_store_commit_num.c ../src/libsemanage.a
-+	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
-+
- test: test-ro-store-records
- test-ro-store-records: regression/test_ro_store_records.c ../src/libsemanage.a
- 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
-diff --git a/libsemanage/tests/regression/test_ro_store_commit_num.c b/libsemanage/tests/regression/test_ro_store_commit_num.c
+ 	if ((result = semanage_set_default_priority(sh, priority)) != 0) {
+diff --git a/policycoreutils/tests/test_semodule_lock_wait.sh b/policycoreutils/tests/test_semodule_lock_wait.sh
 new file mode 100644
-index 000000000000..f7bc11639965
+index 000000000000..c1b9bd8a8cb3
 --- /dev/null
-+++ b/libsemanage/tests/regression/test_ro_store_commit_num.c
-@@ -0,0 +1,210 @@
-+/* SPDX-License-Identifier: CC0-1.0 */
-+/*
-+ * A connected client compares commit numbers to decide whether the records
-+ * it has cached are still current. With ro-store-root, the commits to the
-+ * writable store therefore have to continue from the commit number of the
-+ * read-only store instead of starting again at 1.
-+ */
-+#define _GNU_SOURCE
-+#undef NDEBUG
-+#include <assert.h>
-+#include <errno.h>
-+#include <ftw.h>
-+#include <limits.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <unistd.h>
-+#include <sys/stat.h>
-+#include <sys/wait.h>
-+#include <semanage/semanage.h>
++++ b/policycoreutils/tests/test_semodule_lock_wait.sh
+@@ -0,0 +1,151 @@
++#!/bin/sh
++# A semodule that waits for the lock of the policy store, which another
++# transaction holds, has to end when it is sent SIGINT, SIGQUIT or SIGTERM,
++# and must not run its command once the lock is free.
++#
++# The store is a private one, so this needs neither root nor SELinux.
++set -u
 +
-+#define RO_STORE_ROOT "/usr/lib/selinux"
++SEMODULE=${SEMODULE:-./semodule/semodule}
 +
-+/* The policy has no file contexts, so there is nothing to compile. */
-+static const char conf[] = "module-store = direct\n"
-+			   "relabel_store = false\n"
-+			   "disable-genhomedircon = true\n"
-+			   "[sefcontext_compile]\n"
-+			   "path = /bin/true\n"
-+			   "[end]\n";
-+
-+static char policy[] =
-+	"(handleunknown allow)\n"
-+	"(mls true)\n"
-+	"(sid security)\n"
-+	"(sidorder (security))\n"
-+	"(sensitivity s0)\n"
-+	"(sensitivityorder (s0))\n"
-+	"(user system_u)\n"
-+	"(userrole system_u object_r)\n"
-+	"(userlevel system_u (s0))\n"
-+	"(userrange system_u ((s0) (s0)))\n"
-+	"(role object_r)\n"
-+	"(roletype object_r test_t)\n"
-+	"(type test_t)\n"
-+	"(sidcontext security (system_u object_r test_t ((s0) (s0))))\n"
-+	"(class test_class (test_perm))\n"
-+	"(classorder (test_class))\n"
-+	"(allow test_t self (test_class (test_perm)))\n"
-+	"(boolean test_bool false)\n";
-+
-+static char root[] = "/tmp/semanage-ro-store-XXXXXX";
-+
-+static void write_conf(const char *ro_store_root)
-+{
-+	char path[PATH_MAX];
-+	FILE *fp;
-+
-+	snprintf(path, sizeof(path), "%s/etc", root);
-+	assert(mkdir(path, 0700) == 0 || errno == EEXIST);
-+	snprintf(path, sizeof(path), "%s/etc/selinux", root);
-+	assert(mkdir(path, 0700) == 0 || errno == EEXIST);
-+	snprintf(path, sizeof(path), "%s/etc/selinux/semanage.conf", root);
-+	fp = fopen(path, "w");
-+	assert(fp);
-+	assert(fputs(conf, fp) >= 0);
-+	if (ro_store_root)
-+		assert(fprintf(fp, "ro-store-root = %s\n", ro_store_root) > 0);
-+	assert(fclose(fp) == 0);
++skip() {
++    echo "SKIP: $0: $1"
++    exit 0
 +}
 +
-+static int remove_entry(const char *path,
-+			__attribute__((unused)) const struct stat *sb,
-+			__attribute__((unused)) int type,
-+			__attribute__((unused)) struct FTW *ftw)
-+{
-+	return remove(path);
++command -v flock > /dev/null || skip 'no flock program'
++# SIGQUIT is to leave no core file
++ulimit -c 0 2> /dev/null
++[ -d /proc/self/fd ] || skip 'no /proc'
++
++tmp=$(mktemp -d) || exit 2
++trap 'rm -rf "$tmp"' EXIT HUP INT TERM
++store=$tmp/var/lib/selinux/test
++lock=semanage.trans.LOCK
++
++mkdir -p "$tmp/etc/selinux"
++cat > "$tmp/etc/selinux/semanage.conf" << EOT
++module-store = direct
++disable-genhomedircon = true
++[setfiles]
++path = /bin/true
++args =
++[end]
++[sefcontext_compile]
++path = /bin/true
++args =
++[end]
++EOT
++cat > "$tmp/base.cil" << 'EOT'
++(class file (read))
++(classorder (file))
++(sid kernel)
++(sidorder (kernel))
++(sensitivity s0)
++(sensitivityorder (s0))
++(level low (s0))
++(user user_u)
++(role role_r)
++(type type_t)
++(userrole user_u role_r)
++(roletype role_r type_t)
++(userlevel user_u low)
++(userrange user_u (low low))
++(sidcontext kernel (user_u role_r type_t (low low)))
++(allow type_t self (file (read)))
++(filecon "/" any (user_u role_r type_t (low low)))
++EOT
++if ! "$SEMODULE" -p "$tmp" -s test -n -i "$tmp/base.cil" > "$tmp/log" 2>&1; then
++    cat "$tmp/log"
++    echo "FAIL: could not set up the store"
++    exit 1
++fi
++
++commit_num() {
++    od -An -tu4 "$store/active/commit_num"
 +}
 +
-+static semanage_handle_t *connect_store(const char *store_root)
-+{
-+	semanage_handle_t *sh = semanage_handle_create();
++failed=0
++count=0
 +
-+	assert(sh);
-+	/* Without privileges, libsemanage complains about file ownership. */
-+	semanage_msg_set_callback(sh, NULL, NULL);
-+	semanage_select_store(sh, "test", SEMANAGE_CON_DIRECT);
-+	if (store_root)
-+		semanage_set_store_root(sh, store_root);
-+	semanage_set_create_store(sh, 1);
-+	semanage_set_reload(sh, 0);
-+	semanage_set_check_contexts(sh, 0);
-+	assert(semanage_connect(sh) >= 0);
-+	return sh;
++# wait_signal SIGNAL STATUS: semodule -B waits for the lock, is sent SIGNAL
++# and has to end with STATUS without a commit.
++wait_signal() {
++    sig=$1 want=$2
++    before=$(commit_num)
++
++    # hold the lock as a transaction of another process does
++    exec 9> "$store/$lock"
++    flock -n 9 || { echo "FAIL: could not take the lock"; exit 1; }
++
++    # A shell without job control starts a background command with SIGINT
++    # and SIGQUIT ignored: env puts them back.
++    ( exec $default "$SEMODULE" -p "$tmp" -s test -n -B ) 9>&- > "$tmp/log" 2>&1 &
++    pid=$!
++
++    n=0
++    until ls -l /proc/$pid/fd 2> /dev/null | grep -q "$lock"; do
++        n=$((n + 1))
++        if [ $n -ge 100 ] || ! kill -0 $pid 2> /dev/null; then
++            exec 9>&-
++            wait $pid
++            cat "$tmp/log"
++            echo "FAIL: SIG$sig: semodule did not wait for the lock"
++            failed=1
++            return
++        fi
++        sleep 0.1
++    done
++    # let it block in the wait
++    sleep 0.3
++
++    kill -$sig $pid
++    n=0
++    while kill -0 $pid 2> /dev/null && [ $n -lt 50 ]; do
++        n=$((n + 1))
++        sleep 0.1
++    done
++    if kill -0 $pid 2> /dev/null; then
++        ended=no
++    else
++        ended=yes
++    fi
++
++    # the other transaction ends
++    exec 9>&-
++    wait $pid
++    status=$?
++    after=$(commit_num)
++
++    count=$((count + 1))
++    if [ $ended = yes ] && [ $status = $want ] && [ "$before" = "$after" ]; then
++        echo "ok: SIG$sig ends a semodule that waits for the lock"
++    else
++        cat "$tmp/log"
++        echo "FAIL: SIG$sig: ended=$ended, status $status (expected $want)," \
++            "commit number$before ->$after"
++        failed=1
++    fi
 +}
 +
-+static void disconnect_store(semanage_handle_t *sh)
-+{
-+	assert(semanage_disconnect(sh) >= 0);
-+	semanage_handle_destroy(sh);
-+}
++default=
++wait_signal TERM 143
++if env --default-signal=INT,QUIT true 2> /dev/null; then
++    default='env --default-signal=INT,QUIT'
++    wait_signal INT 130
++    wait_signal QUIT 131
++fi
 +
-+/* The store paths are set once per process, so every client is a process. */
-+static void run_client(void (*client)(int), int arg)
-+{
-+	int status;
-+	pid_t pid = fork();
++# and a semodule that is not disturbed still commits
++before=$(commit_num)
++if "$SEMODULE" -p "$tmp" -s test -n -B > "$tmp/log" 2>&1 &&
++    [ "$before" != "$(commit_num)" ]; then
++    echo "ok: semodule -B commits when the lock is free"
++else
++    cat "$tmp/log"
++    echo "FAIL: semodule -B with a free lock"
++    failed=1
++fi
 +
-+	assert(pid >= 0);
-+	if (pid == 0) {
-+		client(arg);
-+		_exit(0);
-+	}
-+	assert(waitpid(pid, &status, 0) == pid);
-+	assert(WIFEXITED(status) && WEXITSTATUS(status) == 0);
-+}
-+
-+/* The vendor: one commit to the store that becomes the read-only one. */
-+static void commit_vendor_store(__attribute__((unused)) int arg)
-+{
-+	semanage_handle_t *sh = connect_store(RO_STORE_ROOT);
-+	int rc;
-+
-+	assert(semanage_begin_transaction(sh) >= 0);
-+	rc = semanage_module_install(sh, policy, strlen(policy), "base", "cil");
-+	assert(rc >= 0);
-+	assert(semanage_commit(sh) >= 0);
-+	disconnect_store(sh);
-+}
-+
-+/* The administrator: one commit to the writable store. */
-+static void commit_local_boolean(int value)
-+{
-+	semanage_handle_t *sh = connect_store(NULL);
-+	semanage_bool_t *boolean;
-+	semanage_bool_key_t *key;
-+
-+	assert(semanage_begin_transaction(sh) >= 0);
-+	assert(semanage_bool_create(sh, &boolean) >= 0);
-+	assert(semanage_bool_set_name(sh, boolean, "test_bool") >= 0);
-+	semanage_bool_set_value(boolean, value);
-+	assert(semanage_bool_key_extract(sh, boolean, &key) >= 0);
-+	assert(semanage_bool_modify_local(sh, key, boolean) >= 0);
-+	semanage_bool_key_free(key);
-+	semanage_bool_free(boolean);
-+	assert(semanage_commit(sh) >= 0);
-+	disconnect_store(sh);
-+}
-+
-+/* Returns the commit number and the value of test_bool, -1 if not set. */
-+static int list_local_boolean(semanage_handle_t *sh, int *value)
-+{
-+	semanage_bool_t **booleans;
-+	unsigned int i, count;
-+	int commit_number = semanage_bool_list_local(sh, &booleans, &count);
-+
-+	assert(commit_number >= 0);
-+	assert(count <= 1);
-+	*value = -1;
-+	for (i = 0; i < count; i++) {
-+		*value = semanage_bool_get_value(booleans[i]);
-+		semanage_bool_free(booleans[i]);
-+	}
-+	free(booleans);
-+	return commit_number;
-+}
-+
-+/*
-+ * A client stays connected while the writable store receives as many
-+ * commits as the read-only store has had: numbered from 1, the last of
-+ * them would get the number under which the client cached its records.
-+ */
-+static void test_open_connection(int commits)
-+{
-+	semanage_handle_t *sh;
-+	int i, before, after, value;
-+
-+	assert(mkdtemp(root));
-+	assert(semanage_set_root(root) == 0);
-+
-+	write_conf(NULL);
-+	for (i = 0; i < commits; i++)
-+		run_client(commit_vendor_store, i);
-+
-+	write_conf(RO_STORE_ROOT);
-+	sh = connect_store(NULL);
-+	before = list_local_boolean(sh, &value);
-+	assert(before == commits);
-+	assert(value == -1);
-+
-+	for (i = 0; i < commits; i++)
-+		run_client(commit_local_boolean, i == commits - 1);
-+
-+	after = list_local_boolean(sh, &value);
-+	assert(after > before);
-+	assert(value == 1);
-+	disconnect_store(sh);
-+
-+	assert(nftw(root, remove_entry, 16, FTW_DEPTH | FTW_PHYS) == 0);
-+}
-+
-+int main(void)
-+{
-+	int commits;
-+
-+	for (commits = 1; commits <= 2; commits++)
-+		run_client(test_open_connection, commits);
-+	printf("ro-store-root commit numbers: %d cases passed.\n", commits - 1);
-+	return 0;
-+}
++[ $failed = 0 ] || exit 1
++echo "PASS: semodule lock wait ($count signals)"
 -- 
 2.56.1
 
