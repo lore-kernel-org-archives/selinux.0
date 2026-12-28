@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492182;
-	b=WMjqSGVtf42W4yV7Bp2+5pDaj+qcGa+BDz9fBLnbAulK6bs+/EYJDQJUb1ac2JEoe3My
-	 yew6GheMukkMWkWJf7xBs3RxVfStQ3srdCBh7SF6x3CT6rJQlD4nRkXOl1zuN2mk4JCNc
-	 DUySZvOxbWb7Emox/BfObfZZSWe9OPsRiyqI18PpSgHENHWoBN+XcbtMZlcK+fH1dd/Cj
-	 QFvYV0wsEETKrJg+fkEvPgD9fvlOT08AnYeUypzd2WhLUSdoTwXL36f9q85W89DqcXWbw
-	 I+hlQizzoT19c1Q/3L22109TcswO9i1ZFAj7QAFytmE92KQYSCK30yNegQFEVJs+/UQ==
+	t=1798492183;
+	b=r+2DkzGaTMz2NQgb6upTJLwpy0KXk5IRxZxxwcWKXbW6k7mzto/dYSN9HNssx6Bh/qNw
+	 5jpQzkqWkzjnKunh0DeLf3DnXmSRCpYSi1bhbfswazlgkFslgmjHwbPNfe7FBnN3H7y45
+	 J6TVig+OjQHzoN2wlQYJCptiiDLdtHEhV5fqm3C9dfSoppktqEH5jbgEy5ODwvovlIKtM
+	 Ae6ZmcHTUsT6XiDeCO3yCvXuhp/IZmCEjUr9LoX9CBX/jnS8UVvUlAecpJ+Nz5SGarhzH
+	 wQvSlF5VDx0bSE7kFOKce5M/qfFzcvaOE+xejUU7bIdjkFdf6B6aVa45chuPw7o4qMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492182;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492183;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=TAhClvM1pF7V3l6Olzhyea27Tzgm+EpRg0SNwOzHNso=;
-	b=VpVBuVFETPcaRhWZvaZLZYfgIJyLJvBj0uPcWX/cp9FkfJyIwbtd3lE9kwBJu/y/ONOl
-	 Fga2q+ffDEXH6OPNDpXkRBfzi+Ce1T9rg4if/SG7cAPw76qEXjAJuBt8WTMMpwO48IQq2
-	 qyAjkJPM6tN7i+jMYlsZcA4r8TZ79js4t8dRo9ZDBdZgsvPRNA4BCHfuDTOhCixiM+Ozo
-	 Hhmi+QQ8KptbYRrFxLd2xWL6zC4O0MJOHhilCZsikQrxIpn6nvDkf6jpH/TaydI6wQuXT
-	 Aip9sWXZeuRxbHvVWiMaT51lDL2QsQXzez7WOLGaI3ShpQ+tBoVvySgeGJShnEIHe3w==
+	bh=6lIkkUDJHPj3yQRFLnKyt5HLh0NqbQa1wnAhyVuxxKo=;
+	b=d/aemT8I2hzNBMNt9PoY9OBtR64B2S/4rza3elrvgf6Ysx0J3qeEo9EqH5/ZC2hOzLYE
+	 yfSpExEs8sxLuvWoJUoW92vINaq7EQE9Aol7nm7/ECuIyopuyAFQD+NPBb/NC3MYoLMy5
+	 DvWG6v56LYFxALlLP0sP2Yhd0qnq+/u8IRo3tObaX8/ndDVddUyMPfGpCoDAoRYJ3d73f
+	 RZIqb1gxc/YeByjNANIP4PWZtGE/2xJtTOVvi9ieBgHPj0BMCJl5T7oixWCxo/F16bigI
+	 f+l5VbR14gBkg4TrJfrRfh+vHv16F5oceXFaAqewlU82cA2E2bQgMb6IvrHteIqe0GQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XGNOc8Rd;
-	arc=none smtp.remote-ip=209.85.222.178
-Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KKjdwBfC;
+	arc=none smtp.remote-ip=209.85.160.180
+Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D647606A69F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1B52606A699
 	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D647606A69F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1B52606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XGNOc8Rd
-Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-9524f0aecfdso711699785a.2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KKjdwBfC
+Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-56076c6532dso63017481cf.0
         for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492181; x=1799096981; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492182; x=1799096982; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TAhClvM1pF7V3l6Olzhyea27Tzgm+EpRg0SNwOzHNso=;
-        b=XGNOc8RdWVLVe3TmLekvfRsKCj3nSLJjHRM7ilRyxDUNCIfIG0e/Cr87aGMuE1QoMQ
-         JgI70ZIW9YGkelg/ZDoad3fWrM2D2W7JMW8nlGmGz/r/NMl6mNtCdKCVuTXlrUXL/cNw
-         bo2WeIFr5Zs/8NTGSiN7keGxQVayLyQnYfi4iC06+gUZ0tnouiI2Sk0FTYis827yK0Yf
-         k6bgDCcL5HBUZ+p5Lr+MlDlEzf3qJDYKcCKUAs0ONA3unU3X5RsIaloy+lGjFnbCq1Gl
-         YQA9Zaxhgk4zhqLuFwIaABCxHdpnK5WeC9Y94fpw04uaCf4gRmAshutnebKY7ekfiH9w
-         QBnA==
+        bh=6lIkkUDJHPj3yQRFLnKyt5HLh0NqbQa1wnAhyVuxxKo=;
+        b=KKjdwBfCFtmvNgl4M4XjaGIVQ5gQ1ZJIWuCNRjNkH3tUBy2PL2vIc3puSzKR6RiSYA
+         9sQKbZOo+yAJkXLvo7FSC39di0KVm7Cq005hG+ZRytjG5hLwnJVcPinC8KVRgD1oP+XJ
+         B7V7Mdln++5bdv+RltNzyc+gnVErB+E00AebbYe27PtsOlPdHuqBhHWF26Wf7eBVNOo4
+         QNkamM63usPO6l/2n0xjIfNYDhVCm/Tnloytgk8hS8PMsQsXlSeP5eziTygdTDvyJSWm
+         gdxh7IoEXg2T9cvDtkNnkt05lvy0voOzEfL81C0MpNIcWlgrF2vZeB67emB1Fr+umc9l
+         P/GQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492181; x=1799096981;
+        d=1e100.net; s=20260707; t=1798492182; x=1799096982;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TAhClvM1pF7V3l6Olzhyea27Tzgm+EpRg0SNwOzHNso=;
-        b=wqAMXjZD+nNlU9tfIouDCRjFIviFtfWLGKxcsxJ4FbRgJ0NxHqL8WqrrhGFhXC1Ydw
-         apOnfX2rE+xLvXN6GtwBRbKMbHM89Up9D8/I4CD48KzeWuulZHK/GJpZT7W2WiC+TvV/
-         6AKEvd72FrEiAFj9RGpOnkdWaAgnOXDBlhZL4C1C44RFdcNeM27ZeLzSRyjPShniGfkj
-         NpQiouSCrKuLpwXv9oGy9bWMsoFMzkt3njmhzPZnROIIKGavOkIO0eKkpQecYAhztQRG
-         kTEDfJ5zXv1oHs1Oc4Ub6DnIZJY9Xkd2LrPlSBqMFSQFgE0wwVod1HXZvltsnba5eoM8
-         LoAA==
-X-Gm-Message-State: AB4q+uGHwcsO/fz7CdIpA4mE2KmJWEk/f9p8MBkvmsmB6tp7J3BnLCvb
-	tDL1FWIO1znubF0VILMD3q/yrM16U2EN1QZPXMetV0nwzUxGw0s5sKLS8oW2LeAS
-X-Gm-Gg: AZFdTZc5YdhRbr7FsjryIBfpfUVeUBlgwNDWtkRExcEvRZn2l0jZnBU/i/tbT/K1nf6
-	kbvKS/G0fBbDlGEmun5qDp6z8kgMLDaUUv7xXXcJW4iTRFmD3c5XBHM1ZagxAmKFvhzs5ti/Gql
-	mNx4qv8I/zj3SDcQJxVojCp4vdKZBbYK/1Jm72p4vRL2Y1+F4OqfXaBXKIs2pBpHugAqNv6EWSY
-	cimHPbJpbIjNG5JMmSeOfg4B2y56oV1MRwoy4R676dW3Tm+yQ+k6L3lcyXa8dVnF6TYz7taL1DR
-	iA4+KSYxPXKC/ZYBis4q+Qbc0PMONaSaiPNtYhtiOkwU6ulPiLvn9tkyHaArVfIzjMXh3pXlzvf
-	wbyhk67UWhOv1DRIXKJLqh5PfWvWYkGyb6h+4QcTYjFVQYPf0Xu7ke54c3Aq53X1tE1cUpOe/3k
-	G7wAj20CXkDaBUVPy7aDwNPMENMhdK6cl9Pw+d848Zx0Rh+xMTfL6bBDE6RbWfCbV5KPeDcMf+p
-	B0MiU9j6yJT/Eac+vqNOjDWBfkSxw38dHxQjqiX0k1YDDG1v2QxT6h81Pslbep8tTXKkUzuUFjy
-	+J+tmGOk2/Xe9mqd2uMeRxR7v5vH/O36bfFN4rYvBRVimSwmix7xzLKgeaBr5oXODsj2DEguJGU
-	sOPuIReI4M6qjRy0MavyagAAEutGNz15C9EslTU+H2qLQSwhDV9qVIPPPEhO2ua2GV8QmoallfD
-	lcF3xpHRSqxMa0GUzmU1UT6s4Uz7yYss0fijZ0D00TGVp6MXD2aDKeinh9IXGV3U3wbEO4
-X-Received: by 2002:a05:620a:44c8:b0:949:6e15:e1d7 with SMTP id af79cd13be357-9562c2e8c39mr3850082385a.25.1798492181240;
+        bh=6lIkkUDJHPj3yQRFLnKyt5HLh0NqbQa1wnAhyVuxxKo=;
+        b=KP3gQm71wvTHmef8lryQhMKuX8SWrA9vAxIZi0MyAynd+xs8KYu1DnIsUJZWBTC9Jn
+         L+piOdSzNS+9UCIt433wwnK48QTlS5xdVDRqFuALc+n3noC0NRDuJxkr50seuyXrugKv
+         n3/9q98y5N72i1mWO7Spp1ev7SZBKwXvtKcrBo8bnQ1bNDYobdY3zxyVa7BLGg5kUAYv
+         2lYSbe0/7npJR8JhCD7p829MNIE1vTFf14zWZGKZEHNsT7QWx1ov5EpNyHitSS6zZmyi
+         2VBJ0BUD4Buz+hWNUzV+mJFHFC4R+6iNl9OHU9z77fIyV2Nb3C2vi6axy9MJNkq6Lnph
+         JZkA==
+X-Gm-Message-State: AB4q+uGiDq46dwYqyjDlzkc1CCgv7mNzmszwA23PUDOq1u+qO2QzKOQz
+	26kXoMj6vczBfGra/nM8bgpfIKlpiWqcHE9RK9ZnYx2O7gPKIi6/Awu8NysgmCWl
+X-Gm-Gg: AZFdTZdWCFu4xZTTHAtxiYclkz42JyfvLwsrogOYVD6uISmzb/MU9CJwi/Pv4UjmqD/
+	b/v0tfvMwJsbFhaCqjMWJRIDEu4AwkGv2ZbF3VG4+wtxkvjvop8aewcHGvkGTiGWn9GVWMrvUwO
+	gI3l852L0xzFoqy3sgLUjBBnaCLIsn7ecoT35yOcvJF1yJ/+GiyOkLCPwggaUMZAHwrejAGjLba
+	4cSVkMSiLTucHJ8AKezLd0n5rokgyqkz9Z8X57Nc20sZfHErbuC9+o47z7CAzN3gKzrmlCAGJUh
+	hFNWW3VoCf8o91gifNP4rTtprwBwqeLwFPdgCOt5/n2JE11+OLgePGUHepl4uWpkqJlNbqFs0nR
+	yS5XBBoJDR09WvDpxN2MoSkFl/YDx7+7wksIdgSo7oaylB102GQzqFJyglOzFPmrzOc5dC02TH1
+	8zGbsSyLxoo2Zar0h8FTVq5t95fvvGs0dOFYIjphOKl0Nd7lwmqXb/05hYNI9yHg56/h/mUhXj2
+	jhF04WgqmR7VZiSF58LU3Gx+OmoTt9R/4E5AeQl26gFbj7fsBYZjuVRu4TydHK3LqTgkk8M4Syl
+	7YepGYMPaUULhzs9HNj6RN76Yu2v97lheJNhxc8XQnkc9vrITaLp+fdN+d3U2ZVl0xki+ioqaac
+	BC6ErU8C1XDV5Shdb1cZXPRLuj+/PzJjnigoL+sRH4uAgwlRrVAaWTR6LP5/TPM8JZRng39GCiA
+	ozXJh7Qe23xSiFFgRPfhBUP4dhDgL++GrUTmZ9amXpsNil2A12ao2py04ylRABw4u4NbnZWH46X
+	m7vzoCmsOqY4WSksw==
+X-Received: by 2002:a05:620a:2848:b0:955:3565:6e7 with SMTP id af79cd13be357-9562ac99be5mr3828468085a.36.1798492181759;
         Mon, 28 Dec 2026 13:09:41 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.40
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Mon, 28 Dec 2026 13:09:41 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
@@ -87,9 +88,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 256/423] sepolicy: gui: send the queued file context rules and ports to semanage
-Date: Mon, 28 Dec 2026 16:03:27 -0500
-Message-ID: <20261228210648.3758819-256-stephen.smalley.work@gmail.com>
+Subject: [PATCH 257/423] sepolicy: gui: do not change the policy type without a relabel
+Date: Mon, 28 Dec 2026 16:03:28 -0500
+Message-ID: <20261228210648.3758819-257-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,130 +105,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The changes that are made in the dialogs of sepolicy gui are queued
-and turned into semanage commands when "Update" is used.  For a file
-context rule or a port that fails with an exception, so the queued
-changes are not applied:
+A change of the policy type in the system page makes two calls to the
+D-Bus service, each with an authorization of its own: one writes the
+new type to the configuration, the other asks for a relabel at the
+next boot.  When the second one is refused, say because its password
+prompt is dismissed, the type is changed and no relabel is asked for,
+with no message, since the exception is not caught.  The page goes on
+with the type from before as the one in use: selecting it again to
+undo the change does nothing, and the system starts the next time
+with the new policy on files that are not labeled for it.
 
-- The kind of a queued change is compared with 'in', which is a
-  substring test on a string, so a file context rule is also taken for
-  a file equivalence and fails with KeyError: 'src'.
-- File context rules are kept by path and file class, but the command
-  is made of the pair as if it were the path, and of a "class" value
-  that is not stored.
-- The command for a port that is added or modified takes its action
-  and type from the entry of the last file context rule, or fails with
-  UnboundLocalError when there was none.
+Ask for the relabel first, and change the type only after that.  When
+either call fails, show the error and put the type that is configured
+back in the list.  A relabel may then be asked for with no change of
+type, which is the safe side.
 
-Compare the kinds for equality, take the path and the file class from
-the key of a file context rule, give semanage the letter of the file
-class whether the name (as queued when adding) or the letter (as
-queued when deleting) is kept, name the file class when deleting a
-rule, and take the action and type of a port from its own entry.
-
-Not changed: the other handlers of the file and port dialogs.
-
+Reference: ANT-2026-SLMF05ZR
+Fixes: e6a1298e5421 ("These are massive changes involved in building new GUI.")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
  python/sepolicy/Makefile                      |   1 +
- python/sepolicy/sepolicy/gui.py               |  28 ++---
- .../sepolicy/tests/test_gui_format_update.py  | 100 ++++++++++++++++++
- 3 files changed, 117 insertions(+), 12 deletions(-)
- create mode 100644 python/sepolicy/tests/test_gui_format_update.py
+ python/sepolicy/sepolicy/gui.py               |  12 +-
+ python/sepolicy/tests/test_gui_policy_type.py | 134 ++++++++++++++++++
+ 3 files changed, 145 insertions(+), 2 deletions(-)
+ create mode 100644 python/sepolicy/tests/test_gui_policy_type.py
 
 diff --git a/python/sepolicy/Makefile b/python/sepolicy/Makefile
-index b7cf79157957..d594fb690bcf 100644
+index d594fb690bcf..f475fac04ff6 100644
 --- a/python/sepolicy/Makefile
 +++ b/python/sepolicy/Makefile
-@@ -30,6 +30,7 @@ test:
- 	@$(PYTHON) tests/test_gui_update.py -v
- 	@$(PYTHON) tests/test_generate_spec.py -v
- 	@$(PYTHON) tests/test_gui_file_equiv.py -v
-+	@$(PYTHON) tests/test_gui_format_update.py -v
+@@ -33,6 +33,7 @@ test:
+ 	@$(PYTHON) tests/test_gui_format_update.py -v
  	@$(PYTHON) tests/test_gui_review.py -v
  	@$(PYTHON) tests/test_gui_refused_update.py -v
++	@$(PYTHON) tests/test_gui_policy_type.py -v
  
+ install: python-build
+ 	$(PYTHON) -m pip install --no-build-isolation --force-reinstall --prefix=$(PREFIX) `test -n "$(DESTDIR)" && echo --root $(DESTDIR) --ignore-installed --no-deps` dist/*.whl
 diff --git a/python/sepolicy/sepolicy/gui.py b/python/sepolicy/sepolicy/gui.py
-index e56c5b1cf6d0..92a6d1ed4256 100644
+index 92a6d1ed4256..90818bd2af98 100644
 --- a/python/sepolicy/sepolicy/gui.py
 +++ b/python/sepolicy/sepolicy/gui.py
-@@ -2491,10 +2491,10 @@ class SELinuxGui():
-         self.revert_data()
-         update_buffer = ""
-         for k in self.cur_dict:
--            if k in "boolean":
-+            if k == "boolean":
-                 for b in self.cur_dict[k]:
-                     update_buffer += "boolean -m -%d %s\n" % (self.cur_dict[k][b]["active"], b)
--            if k in "login":
-+            if k == "login":
-                 for l in self.cur_dict[k]:
-                     if self.cur_dict[k][l]["action"] == "-d":
-                         update_buffer += "login -d %s\n" % l
-@@ -2502,7 +2502,7 @@ class SELinuxGui():
-                         update_buffer += "login %s -s %s -r %s %s\n" % (self.cur_dict[k][l]["action"], self.cur_dict[k][l]["seuser"], self.cur_dict[k][l]["range"], l)
-                     else:
-                         update_buffer += "login %s -s %s %s\n" % (self.cur_dict[k][l]["action"], self.cur_dict[k][l]["seuser"], l)
--            if k in "user":
-+            if k == "user":
-                 for u in self.cur_dict[k]:
-                     if self.cur_dict[k][u]["action"] == "-d":
-                         update_buffer += "user -d %s\n" % u
-@@ -2511,26 +2511,30 @@ class SELinuxGui():
-                     else:
-                         update_buffer += "user %s -R %s %s\n" % (self.cur_dict[k][u]["action"], self.cur_dict[k][u]["role"], u)
+@@ -2657,8 +2657,16 @@ class SELinuxGui():
+             self.system_policy_type_combobox.set_active(self.typeHistory)
+             return None
  
--            if k in "fcontext-equiv":
-+            if k == "fcontext-equiv":
-                 for f in self.cur_dict[k]:
-                     if self.cur_dict[k][f]["action"] == "-d":
-                         update_buffer += "fcontext -d %s\n" % f
-                     else:
-                         update_buffer += "fcontext %s -e %s %s\n" % (self.cur_dict[k][f]["action"], self.cur_dict[k][f]["src"], f)
+-        self.dbus.change_default_policy(self.combo_get_active_text(self.system_policy_type_combobox))
+-        self.dbus.relabel_on_boot(True)
++        # Both calls are authorized separately and each may fail. Request the
++        # relabel before the policy type is rewritten, so that a new type can
++        # never be configured without a relabel pending.
++        try:
++            self.dbus.relabel_on_boot(True)
++            self.dbus.change_default_policy(self.combo_get_active_text(self.system_policy_type_combobox))
++        except dbus.exceptions.DBusException as e:
++            self.system_policy_type_combobox.set_active(self.typeHistory)
++            self.error(e)
++            return None
+         self.typeHistory = self.system_policy_type_combobox.get_active()
  
--            if k in "fcontext":
--                for f in self.cur_dict[k]:
--                    if self.cur_dict[k][f]["action"] == "-d":
--                        update_buffer += "fcontext -d %s\n" % f
-+            if k == "fcontext":
-+                for path, tclass in self.cur_dict[k]:
-+                    entry = self.cur_dict[k][(path, tclass)]
-+                    # the dialog gives the name of the file class, semanage takes its letter
-+                    ftype = reverse_file_type_str.get(tclass, tclass)
-+                    if entry["action"] == "-d":
-+                        update_buffer += "fcontext -d -f %s %s\n" % (ftype, path)
-                     else:
--                        update_buffer += "fcontext %s -t %s -f %s %s\n" % (self.cur_dict[k][f]["action"], self.cur_dict[k][f]["type"], self.cur_dict[k][f]["class"], f)
-+                        update_buffer += "fcontext %s -t %s -f %s %s\n" % (entry["action"], entry["type"], ftype, path)
- 
--            if k in "port":
-+            if k == "port":
-                 for port, protocol in self.cur_dict[k]:
--                    if self.cur_dict[k][(port, protocol)]["action"] == "-d":
-+                    entry = self.cur_dict[k][(port, protocol)]
-+                    if entry["action"] == "-d":
-                         update_buffer += "port -d -p %s %s\n" % (protocol, port)
-                     else:
--                        update_buffer += "port %s -t %s -p %s %s\n" % (self.cur_dict[k][f]["action"], self.cur_dict[k][f]["type"], protocol, port)
-+                        update_buffer += "port %s -t %s -p %s %s\n" % (entry["action"], entry["type"], protocol, port)
- 
-         return update_buffer
- 
-diff --git a/python/sepolicy/tests/test_gui_format_update.py b/python/sepolicy/tests/test_gui_format_update.py
+     def change_default_mode(self, button):
+diff --git a/python/sepolicy/tests/test_gui_policy_type.py b/python/sepolicy/tests/test_gui_policy_type.py
 new file mode 100644
-index 000000000000..5a8bf79a7f6d
+index 000000000000..634da384abda
 --- /dev/null
-+++ b/python/sepolicy/tests/test_gui_format_update.py
-@@ -0,0 +1,100 @@
-+# Check the semanage commands that sepolicy gui makes of the changes that
-+# were queued in its dialogs, for the kinds of records whose commands are
-+# not covered by the tests of a single dialog: file context rules, which
-+# are kept by path and file class, and ports, which are kept by port and
-+# protocol.
++++ b/python/sepolicy/tests/test_gui_policy_type.py
+@@ -0,0 +1,134 @@
++#!/usr/bin/python3
 +#
-+# Only format_update() is run, on a SELinuxGui object whose __init__() was
-+# bypassed, so this needs neither a display, D-Bus, setools nor an SELinux
-+# enabled system.
++# Exercise the handler behind the policy type combo box of "sepolicy gui":
++# the policy type must never be changed unless a relabel has been scheduled,
++# and when either of the two D-Bus calls is refused the combo box must go
++# back to the configured type. GTK, D-Bus and the policy are all replaced by
++# stand-ins, so this needs neither a display, root nor an SELinux enabled
++# system.
 +
 +import importlib.util
 +import os
@@ -235,86 +186,121 @@ index 000000000000..5a8bf79a7f6d
 +import unittest
 +from unittest import mock
 +
-+# Leave no __pycache__ directory behind in the sepolicy package
-+sys.dont_write_bytecode = True
++GUI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sepolicy", "gui.py")
++TYPES = ["mls", "targeted"]
 +
-+GUI_PY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sepolicy", "gui.py")
++
++class DBusException(Exception):
++    pass
 +
 +
 +def load_gui():
-+    # gui.py imports GTK, D-Bus, the selinux bindings and sepolicy (which
-+    # requires setools) at module level. format_update() uses none of them,
-+    # so provide placeholders while the module is loaded.
-+    names = ["gi", "gi.repository", "dbus", "selinux",
-+             "sepolicy", "sepolicy.sedbus", "sepolicy.network", "sepolicy.manpage"]
-+    with mock.patch.dict(sys.modules, {name: mock.MagicMock() for name in names}):
-+        spec = importlib.util.spec_from_file_location("sepolicy_gui_under_test", GUI_PY)
-+        module = importlib.util.module_from_spec(spec)
-+        spec.loader.exec_module(module)
-+    return module
++    modules = {name: mock.MagicMock() for name in (
++        "dbus", "gi", "gi.repository", "selinux", "sepolicy",
++        "sepolicy.manpage", "sepolicy.network", "sepolicy.sedbus")}
++    modules["dbus"].exceptions.DBusException = DBusException
++    spec = importlib.util.spec_from_file_location("gui", GUI)
++    gui = importlib.util.module_from_spec(spec)
++    sys.dont_write_bytecode = True
++    with mock.patch.dict(sys.modules, modules):
++        spec.loader.exec_module(gui)
++    return gui
 +
 +
-+gui = load_gui()
-+# The names that the dialogs show for the file classes, as sepolicy has them
-+gui.reverse_file_type_str = {"all files": "a", "regular file": "f", "directory": "d"}
++class Service:
++    """Stand-in for the org.selinux service; methods named in self.refused are denied by polkit."""
++
++    def __init__(self):
++        self.policy = "targeted"
++        self.relabel = False
++        self.refused = set()
++
++    def authorize(self, method):
++        if method in self.refused:
++            raise DBusException("Not authorized")
++
++    def change_default_policy(self, value):
++        self.authorize("change_default_policy")
++        self.policy = value
++
++    def relabel_on_boot(self, value):
++        self.authorize("relabel_on_boot")
++        self.relabel = value
 +
 +
-+class FormatUpdateTests(unittest.TestCase):
++class ComboBox:
++
++    def __init__(self, active, changed):
++        self.active = active
++        self.changed = changed
++
++    def get_active(self):
++        return self.active
++
++    def set_active(self, index):
++        if index != self.active:
++            self.active = index
++            self.changed(self)
++
++
++class PolicyTypeTests(unittest.TestCase):
++
++    @classmethod
++    def setUpClass(cls):
++        cls.module = load_gui()
++        cls.gui_class = cls.module.SELinuxGui
 +
 +    def setUp(self):
-+        self.gui = object.__new__(gui.SELinuxGui)
-+        self.gui.update_treestore = []
-+        self.gui.cur_dict = {"boolean": {}, "login": {}, "user": {},
-+                             "fcontext-equiv": {}, "fcontext": {}, "port": {}}
++        # SELinuxGui.__init__() would build the whole window, so skip it and
++        # provide only what the handler uses.
++        self.gui = object.__new__(self.gui_class)
++        self.gui.dbus = self.service = Service()
++        self.gui.typeHistory = TYPES.index(self.service.policy)
++        self.gui.system_policy_type_combobox = self.combobox = ComboBox(
++            self.gui.typeHistory, self.gui.change_default_policy)
++        self.gui.combo_get_active_text = lambda combobox: TYPES[combobox.get_active()]
++        # the question about the relabel is answered with Yes
++        self.gui.verify = mock.Mock(return_value=self.module.Gtk.ResponseType.YES)
++        self.gui.error = mock.Mock()
 +
-+    def test_fcontext_add(self):
-+        "The dialog queues the name of the file class, semanage gets its letter"
-+        self.gui.cur_dict["fcontext"][("/srv/www(/.*)?", "regular file")] = {
-+            "action": "-a", "type": "httpd_sys_content_t"}
-+        self.assertEqual(self.gui.format_update(),
-+                         "fcontext -a -t httpd_sys_content_t -f f /srv/www(/.*)?\n")
++    def choose(self, policy):
++        self.combobox.set_active(TYPES.index(policy))
 +
-+    def test_fcontext_modify(self):
-+        self.gui.cur_dict["fcontext"][("/srv/www(/.*)?", "all files")] = {
-+            "action": "-m", "type": "httpd_sys_content_t", "oldtype": "var_t",
-+            "oldpath": "/srv/www(/.*)?", "oldclass": "all files"}
-+        self.assertEqual(self.gui.format_update(),
-+                         "fcontext -m -t httpd_sys_content_t -f a /srv/www(/.*)?\n")
++    def shown(self):
++        return TYPES[self.combobox.get_active()]
 +
-+    def test_fcontext_delete(self):
-+        "A deletion is queued with the letter of the file class and names it"
-+        self.gui.cur_dict["fcontext"][("/srv/www(/.*)?", "d")] = {
-+            "action": "-d", "type": "httpd_sys_content_t"}
-+        self.assertEqual(self.gui.format_update(),
-+                         "fcontext -d -f d /srv/www(/.*)?\n")
++    def test_change(self):
++        "Verify the policy type is changed and a relabel is scheduled"
++        self.choose("mls")
++        self.assertEqual(self.service.policy, "mls")
++        self.assertTrue(self.service.relabel)
++        self.assertEqual(self.shown(), "mls")
++        self.gui.error.assert_not_called()
 +
-+    def test_fcontext_is_no_equivalence(self):
-+        "A file context rule is not taken for an equivalence, nor the reverse"
-+        self.gui.cur_dict["fcontext"][("/srv/www", "all files")] = {
-+            "action": "-a", "type": "httpd_sys_content_t"}
-+        self.gui.cur_dict["fcontext-equiv"]["/srv/web"] = {"action": "-a", "src": "/var/www"}
-+        self.assertEqual(sorted(self.gui.format_update().splitlines()),
-+                         ["fcontext -a -e /var/www /srv/web",
-+                          "fcontext -a -t httpd_sys_content_t -f a /srv/www"])
++        self.choose("targeted")
++        self.assertEqual(self.service.policy, "targeted")
++        self.assertEqual(self.shown(), "targeted")
 +
-+    def test_port_add(self):
-+        self.gui.cur_dict["port"][("8081", "tcp")] = {
-+            "action": "-a", "type": "http_port_t", "mls": "s0"}
-+        self.assertEqual(self.gui.format_update(),
-+                         "port -a -t http_port_t -p tcp 8081\n")
++    def assertRefused(self, method):
++        self.service.refused.add(method)
++        self.choose("mls")
++        self.assertEqual(self.service.policy, "targeted")
++        self.assertEqual(self.shown(), "targeted")
++        self.gui.error.assert_called_once()
 +
-+    def test_port_modify_after_fcontext(self):
-+        "A port takes its own type, not the one of the last file context rule"
-+        self.gui.cur_dict["fcontext"][("/srv/www", "all files")] = {
-+            "action": "-a", "type": "httpd_sys_content_t"}
-+        self.gui.cur_dict["port"][("8081", "tcp")] = {
-+            "action": "-m", "type": "http_port_t", "mls": "s0"}
-+        self.assertEqual(self.gui.format_update().splitlines()[-1],
-+                         "port -m -t http_port_t -p tcp 8081")
++        self.service.refused.clear()
++        self.choose("mls")
++        self.assertEqual(self.service.policy, "mls")
++        self.assertTrue(self.service.relabel)
++        self.assertEqual(self.shown(), "mls")
 +
-+    def test_port_delete(self):
-+        self.gui.cur_dict["port"][("8081", "tcp")] = {"action": "-d", "type": "http_port_t"}
-+        self.assertEqual(self.gui.format_update(), "port -d -p tcp 8081\n")
++    def test_relabel_refused(self):
++        "Verify the policy type is left alone when scheduling the relabel is refused"
++        self.assertRefused("relabel_on_boot")
++
++    def test_change_refused(self):
++        "Verify the configured policy type is shown again when changing it is refused"
++        self.assertRefused("change_default_policy")
 +
 +
 +if __name__ == "__main__":
