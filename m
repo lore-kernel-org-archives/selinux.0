@@ -1,84 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492191;
-	b=gJ8ZSPIEPhXEZoZlbbim2kAgT6mO4H/JEANJwzUgkbZ9zANCq1rD9VWWBkS/Eqsy8vWF
-	 WO4H6URKzsJdYUGsWSpm+vqhdrU2wwgMFF+MvOqkPNTyZCxk2fSGDXz92nyUVfA035OPu
-	 2LyghgJMwS+O2+eZpCOPRWs7XqMcJrVfBffrBrym/49ar2cNBC3kcp9WzZ0msykvrEObl
-	 vbkMLuvYGr9nI7QDztzIQ9zhEYkt0SwfxxUceh029ZE10Aky9iXTLdUSxkuLVyB15GrM1
-	 feOKeHamxn6bwAt7TtIpDfmVp4H5+GBeFjLq+1aPR2CNt1Xv5eghoAcOUIW4dQcMpCQ==
+	t=1798492192;
+	b=Mw55S1gP1Z/4pfOe9+EQl3ujPfHFyafcOG4/biyKbdFJeLQPnrhKLmFcBL3O4ZEwhUN8
+	 OGVl+mYsC74CaGkLUOEwB15e8gZB/0ZclyXxc6zUFGJclrD3OK2X+F4E9IEKxMNhczntp
+	 5B+3EYiNSSioxkaUuV2K1COAEQGo0SK3L7c0YmFNXD4m9T9qUgVAYXcGwpZF5D+XHHQ+u
+	 G2Nqh37x9IoaejFD6/CXqRm8AxKNLXSwFbbcO184Q2N2q1F5HSAeHABpdgPI55htBEhNO
+	 AIZ07HMvYcyQtYCVcyirA9kNn9zOSGxs8cYH+cuLX10u+3dPGNdwfNyoAEHtMLfW4lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492191;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492192;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=zm5Fy73+WSOhxtOwfbwSBEorVI67z3fywqYORrTftx4=;
-	b=wBlvlDIsBpYco8nJYKMXAzSoH2pgF7R7Qa/o9Cyrs0xLxvmrUDkrJ5H+MAsh5JaqRJCZ
-	 NiUFF52nWGphuEDXqKfNA51gZujbTMdUwVmmoBgFStr/dQH4bBx0Up7Cbqt43EJutnqGW
-	 fLVvPKLDuvhPPAfQGRc7keVK0b5gAIu1+pXnZPKLxLn7bEJ1mMmRL0EOQuhJucY1x893P
-	 d0eIx4nsw3LOflGIcCLqp87udBKGlZI3D6LvI3/jN9Kku1D0+gGmclIPKieUninAVccLt
-	 /nZNXhxfsbiZRaLuiELSfPaaJWdxF7/4w2GavSTW1D8jQYwfBl6c1Wvkybf6nzijujw==
+	bh=SLf0HfKYQAamVx4CD6FFb9FAf9yHf9wWx6/mTPeVvo0=;
+	b=xtWkCjsYGl8wnBYG2bNePo7Qn/SKWyuBKfddaF58MjpfBOlqGzdSXouRNovIvqihnWvu
+	 03WJgiDLk3rTOoZ5HyQTXXdImDFe7/94pMMWMJThZCc3Jl2tr+M54htoFjI/ic1ZwdYY1
+	 /Krujv475g5bjlOuVrFP7F2XPzwM4mM2/p6PPVQOzTfFW9gG+cMIh+TKkk6oGMEeenEYn
+	 5J9K4mSPM3lBfFS0150h9VIx9khOY8EN1JagjsBirhprUk0wewilGqkuvREX4LbLTnIb/
+	 zgRpEkwwlzSB5tLqBg3+BsYZuWT+ulMtx7muW8huoEb91OgL8okabsd6ykm2G9HgY8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lm6gsraA;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lwiThqYG;
 	arc=none smtp.remote-ip=209.85.222.179
 Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com [209.85.222.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AD96606A695
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AD96606A695
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93E8B606A69A
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93E8B606A69A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lm6gsraA
-Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-9545d18b1bdso622652785a.0
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lwiThqYG
+Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-94c91e29ebaso753174185a.0
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492190; x=1799096990; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492191; x=1799096991; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zm5Fy73+WSOhxtOwfbwSBEorVI67z3fywqYORrTftx4=;
-        b=lm6gsraANFQdbgyUDTEyOtHQW4BxYpfxmDExlmTpRHJ31UJXukBjnBf5ILpNsqXwkJ
-         ZLTyh4r3rMR9cMhO/SDy/g5OBM+0jHhPgoP4NdjI/1XElL/qsXFe5dVek83mn6udm+Ys
-         9PmVHeIFk7D5V9EqagwlBp4iKk2R/fOXrR8vcGL/gVmmapXwHHTFpC0M++KtWJeQBMKo
-         G4cN4NZRcE7u1xnl/wAQWRBIN9SwBK0SYB0QR7ODTh4TmjRblh3pfW0qtk8kJQwjjXf4
-         isC6wxptzucrSne+aG+XgWTuIbg8YLSIwkUB1JSqCqJo0+GFi6L7xlpy8f2Nc6vwWDdm
-         Uotw==
+        bh=SLf0HfKYQAamVx4CD6FFb9FAf9yHf9wWx6/mTPeVvo0=;
+        b=lwiThqYGWepGdGjfTmGClhPampo/SL15JHCaBBNOWQcjuSslrpvFlz8JLx8zgv4Xcv
+         BoIexnE806vaCIUbXLOxfZSi2tzxF8oLv3cH1VnmdG1xepJzJ0Vg8MnabcE7ZyiioZ3r
+         EVwZojM7KmG6LUG4jG0l5t8BitegjN06CqUE1mRiLQQG+NT3r5hb2W8N6mPjvolSKEjY
+         GwIFeFLKt+iw9TaKbc4HMorq5OshgX25r5ZnHtHe2IkNhslP7VQ8UcWM3vBOf7ZhcWFK
+         fl2WLgR+bP1IR+RKBDteLd6GWd0zVhWXB0JBhe6GE/M9OD/6uknH5YQbWgs0cl/WUzbU
+         66jw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492190; x=1799096990;
+        d=1e100.net; s=20260707; t=1798492191; x=1799096991;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zm5Fy73+WSOhxtOwfbwSBEorVI67z3fywqYORrTftx4=;
-        b=McrV/4HvtVpyWPo0f8XXc/L7k6yNyEI3s3EgdtAukUDPruFWTskHYuKDr/BBXFcyrT
-         lOjMsqYX+aK6BIvaXzo1uQjDVHCxPUcKbgshb3zfK54uPvuX4bgB4w8TdVSb0axMVfmD
-         7s7UZNrPY0G7mDH/+nC9xXDX6xurtLirfoEqu7MZItZZMI4E8MTBgcqVMFlBqDPoIo9k
-         cPV4IsiE9iLQ9c8pDzzUACiD/Y6OHsRyQEQCH9LSZW0uMUtUynH1vq0EPDTpwXGD6Pd4
-         UI83LVNRKhrGet2TSy+GfxvIRuLDDdA7q0NRZhQGIAulbD9tSgYPbmiTJDfc+AmKGlFK
-         TrPg==
-X-Gm-Message-State: AB4q+uEOfHVnZTKDmkf1qrwMxQMbxSEtU+PIGeZOaKI9VC5Yf5sVJ+3i
-	7KQ3iSA3y/pG58mIDeJYyIQ/KiOaXK9nQwKJa2sl6TS326gFvWo9VbozUicP/W4d
-X-Gm-Gg: AZFdTZcP5xYgCRyLlneDTpCgni24O1JF2VBnpwpN1rJW8ducul/UZwR2Zqq2IHgIWXZ
-	sRNwhc+RvYVqOVMsoYH2XocmuHYDbexXDFtD2L0JEmrymf1VbtvdWDMCL0mMcVbZIbXPtXQidjB
-	0ctUOoWpSUgUY3jSiikQHLRVat6wAUgQZDRJw+OYyw6vVJYfQspyISJYJLTau1+Alr8actgT884
-	Xc9lLehsjlWXKW8+iQ+DzTC1+Y9t7IJhPT1Gsftj/u3dYjBhO/h3dfn8NGlKGbizn/SGYKUM92f
-	EtXs1gq3fiqsT1//SE7GQQpsIZD8bwpR7Rzu6JlTTMVslj8NI5xxNQbCCK6LPFXacILHkUaXEop
-	L1CDYlX+Ti7+83oBQcgPF5uEa4neUtj9uUjORha7EPZNwKiiU+ZYVu9NKGEMcHvI+BdEJdo/Ax7
-	m6ZFazO2QBPFf9nW3/vLaClkRDGjaCBiXum2UykS4eIZ6M0vm9RRcznE6DoW630yccUVCu3f2iV
-	kbotkDda9/OuNNfx9A/WWxbDtM54gbvnSleKO3MYHL8sPHs+aHLxT+UWogqrKg1z4rlIRj1VbUr
-	tPF+B4JnjnXV/5DIjfWghdC0FD5jXJs8kGriBuNgRK64SD5anIU6F/QZpNQa/FzhYg+kr2w7Hlm
-	7QoKm9XgmqzdySdTPRFwJcHHSPyFECjy/iHuCB5yZpZrCNbd8rEjqchyj6rcU7SUBwptX4hOJ9P
-	BE+D2kxndh6gbPAkxGOAumEolcWqDAeEFzoM9rr/k4ZIZtjjX/5RMKY8HHGgBAiX9iF+Ek
-X-Received: by 2002:a05:620a:440c:b0:940:7e5c:7424 with SMTP id af79cd13be357-9562b93e340mr3859284485a.66.1798492189938;
-        Mon, 28 Dec 2026 13:09:49 -0800 (PST)
+        bh=SLf0HfKYQAamVx4CD6FFb9FAf9yHf9wWx6/mTPeVvo0=;
+        b=ZLR89Xy9fP4111rR3C7ws19l9w8j2+zAPDNNX/d8YINCNu7GEdeBSAS5TC4FwUMozS
+         9P/PbTImSw2a/quV4zF9s0oAgazdcjK2K9FRay3UoA5bz0GV+dNzdJ4EQ7IdbnHfLkEG
+         u4bjVeL3YLnstNK+XaQnOjTsZZppilMqMyWgPHjqmhDlAb8rK2lt0pFAHoc5RM+5kBA/
+         pwITviLmlbvRtp7fAfw8+IZ2f0JGkYIh6gEZkrtqglZ2zKOdlYB9yGQ4SoeqTH+ISTde
+         UYm8Qs5TRrvEbyp/8eHIbWuu1e2LhCCFnQ4Rk3D9scuFQzUe4Ark5/PU20iD8f0OPBYC
+         620A==
+X-Gm-Message-State: AB4q+uFPcObDgfjQ5nhvAq286VW/1WYL8wWS4oB6936H+EJxA4ie6lPQ
+	IqcVIUnE0AOpTLPIhoWMJjS42abAlsCrbZFkSBPvQ7RCRv9RgoridT8lMcHUwewX
+X-Gm-Gg: AZFdTZcO4AcVR3xL4LoCGev4q4GhkJjDS3YfUcH9pR2TaNfQhgF3H2+3+fpePMskv3j
+	tHXqsTOyEvDIn36KeuXu/r+XK9eqEvz6Kilm/MPX6bwjdyqeHvW5EM2xzhk0ien+yV10RKdryAy
+	PoMNqCm3Kbrl9Sv/6RaRcEXGke1F8O4eZwQrNJHuHVnAbgQJsdcZl7R4h4H3QEnp7eYJPBpcJgj
+	GOef1TlI3BzCct53K2xuIXGMCuAK3NsO69clQmwbsrC2UP0bPx1r1XnOpj2sg3san2GcQUtdjS7
+	IGY7NwHki27dkQdRuZ4amUqnM80RZ4TqUP3OhfRxrOW1A6Wt/qGVJGLgYDy/cjpVAWUur+OT1j4
+	4gOJ7rWJ1auYlxrcbSkLlsH6Pw6Jq7S22foWdPs/hbQVISvfTL8h5YsbscKsXNSxF4Cg6XPWoBQ
+	cQICz4/v+e4FWETdItvqRBWtG5HxNsWPrZYozExAEJxP9XmDsUqYQeS6MmaaTqpzTVdzeGbMBnz
+	KGHGcSr7TKMWqZepiQoYpDqxEgflp9N3j8xNIif/XwHdxx69NwobRX9e/mq5NVC4qmm7pLtiHdc
+	R5sAwmH/n+VqymHd3ODy1S3nov9kvIVq9rlNG//s/KVo5QCC6XeEaduHCb8nyKWodZvwKxLZtYt
+	qh0XvsWLlrIpk4c1Shr8kBK1XNf32pTSS337KQOSSUaSIThbFi19tH6tkMD8UxE1NXY88QBoaar
+	pYc8xskHSMvn764acgnNq2+A+5AKqAE62qX3YabAH0spJrsawrgJSS2+MRuvYPXPjVy6EH
+X-Received: by 2002:a05:620a:f10:b0:964:2580:4f3 with SMTP id af79cd13be357-96425800987mr771181285a.79.1798492190567;
+        Mon, 28 Dec 2026 13:09:50 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.49
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:09:49 -0800 (PST)
+        Mon, 28 Dec 2026 13:09:50 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 271/423] python/sepolicy: quote the paths of a generated .fc file for m4
-Date: Mon, 28 Dec 2026 16:03:42 -0500
-Message-ID: <20261228210648.3758819-271-stephen.smalley.work@gmail.com>
+Subject: [PATCH 272/423] restorecond: reread the watch list of the user instance after a queue overflow
+Date: Mon, 28 Dec 2026 16:03:43 -0500
+Message-ID: <20261228210648.3758819-272-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,173 +104,231 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-sepolicy generate writes the paths of the program, the init script and
-the -w files and directories to NAME.fc as regular expressions.
-NAME.sh then builds the module with the refpolicy Makefile, which runs
-m4 over that file, and re.escape() leaves words and the quote
-characters of m4 as they are. A word of a path that is the name of an
-m4 builtin or of a refpolicy macro is expanded: "-w /srv/app/shift"
-gives an entry for "/srv/app/?", and a path with a macro that expands
-to a newline adds an entry with a path and a context of its own, for
-example where the program to confine is a symbolic link to a file with
-such a name. With "-w DIR/*", directory names like "changecom" and
-"patsubst" can be put together to a macro call that runs a command
-when the module is built.
+All directories that restorecond watches share one queue of inotify
+events. When the queue is full, the kernel drops events and queues one
+with IN_Q_OVERFLOW in their place. The system daemon rereads its watch
+list then, which relabels every file on it, but the event loop of the
+user instance (-u) only looks at events with a name and passes that one
+over. Another user who may create and rename files in one watched
+directory, such as a group-writable ~/public_html, can keep the queue
+full, and the files that the owner creates or moves in any watched
+directory meanwhile keep the label they had.
 
-Put each path in m4 quotes. The quote characters themselves cannot be
-escaped for m4, so write them as \xhh, which only the regular
-expression gives a meaning to. Do the same for white space, which ends
-the pattern of an entry and is not helped by the backslash that
-re.escape() puts in front of it, and for a double quote, which ends the
-string that the pattern becomes in the module.
+Reread the watch list in the user instance as well.
 
-The entry of a path without these characters is the same as before
-once m4 has taken the quotes off.
-
-Reference: ANT-2026-VG7H2WYD
+Reference: ANT-2026-IJXB1C38
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- python/sepolicy/Makefile                  |  1 +
- python/sepolicy/sepolicy/generate.py      | 10 ++-
- python/sepolicy/tests/test_generate_fc.py | 96 +++++++++++++++++++++++
- 3 files changed, 106 insertions(+), 1 deletion(-)
- create mode 100644 python/sepolicy/tests/test_generate_fc.py
+ restorecond/.gitignore                 |   1 +
+ restorecond/Makefile                   |   8 +-
+ restorecond/tests/test_user_overflow.c | 112 +++++++++++++++++++++++++
+ restorecond/user.c                     |  17 +++-
+ 4 files changed, 134 insertions(+), 4 deletions(-)
+ create mode 100644 restorecond/tests/test_user_overflow.c
 
-diff --git a/python/sepolicy/Makefile b/python/sepolicy/Makefile
-index e53b9dfd0ce9..dda7e229c48e 100644
---- a/python/sepolicy/Makefile
-+++ b/python/sepolicy/Makefile
-@@ -24,6 +24,7 @@ sepolgen:
+diff --git a/restorecond/.gitignore b/restorecond/.gitignore
+index 6e49ab0602a7..8682c7a57b02 100644
+--- a/restorecond/.gitignore
++++ b/restorecond/.gitignore
+@@ -1,5 +1,6 @@
+ restorecond
+ tests/test_watch_dots
++tests/test_user_overflow
+ tests/test_user_stdin
+ tests/test_log_escape
+ tests/test_linked_home
+diff --git a/restorecond/Makefile b/restorecond/Makefile
+index 32508753f8bd..9a322a0680e3 100644
+--- a/restorecond/Makefile
++++ b/restorecond/Makefile
+@@ -57,11 +57,14 @@ relabel: install
+ 	/sbin/restorecon $(DESTDIR)$(SBINDIR)/restorecond 
  
- test:
- 	@$(PYTHON) test_sepolicy.py -v
-+	@$(PYTHON) tests/test_generate_fc.py -v
- 	@$(PYTHON) tests/test_generate_initscript.py -v
- 	@$(PYTHON) tests/test_generate_symbols.py -v
- 	@$(PYTHON) tests/test_gui_customized.py -v
-diff --git a/python/sepolicy/sepolicy/generate.py b/python/sepolicy/sepolicy/generate.py
-index 89d4f5264661..ebdc42fc76ae 100644
---- a/python/sepolicy/sepolicy/generate.py
-+++ b/python/sepolicy/sepolicy/generate.py
-@@ -1088,7 +1088,15 @@ allow %s_t %s_t:%s_socket name_%s;
+ clean:
+-	-rm -f restorecond *.o *~ tests/test_watch_dots tests/test_log_escape tests/test_linked_home tests/test_user_stdin tests/test_watch_openat2
++	-rm -f restorecond *.o *~ tests/test_watch_dots tests/test_user_overflow tests/test_log_escape tests/test_linked_home tests/test_user_stdin tests/test_watch_openat2
  
-     def generate_fc(self):
-         def render(template, path):
--            pattern = re.escape(path)
-+            # The file is expanded by m4 when the module is built: quote the
-+            # pattern, so that no word in it is taken for a macro.  The quote
-+            # characters of m4 cannot be escaped for it, white space would
-+            # end the pattern, and a double quote would end the string that
-+            # the pattern becomes in the module: write those in a form that
-+            # only the regular expression gives a meaning to.
-+            pattern = "`%s'" % "".join(
-+                r"\x%02x" % ord(c) if c in "`'\" \t\n\v\f\r" else re.escape(c)
-+                for c in path)
-             return re.sub(r"TEMPLATETYPE|FILENAME|EXECUTABLE",
-                           lambda m: self.name if m[0] == "TEMPLATETYPE" else pattern,
-                           template)
-diff --git a/python/sepolicy/tests/test_generate_fc.py b/python/sepolicy/tests/test_generate_fc.py
+ tests/test_watch_dots: tests/test_watch_dots.c watch.c stringslist.o restorecond.h
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< stringslist.o $(LDLIBS)
+ 
++tests/test_user_overflow: tests/test_user_overflow.c user.c restorecond.h
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< $(LDLIBS)
++
+ tests/test_log_escape: tests/test_log_escape.c watch.c stringslist.o restorecond.h
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< stringslist.o $(LDLIBS)
+ 
+@@ -74,8 +77,9 @@ tests/test_user_stdin: tests/test_user_stdin.c user.c restorecond.h
+ tests/test_watch_openat2: tests/test_watch_openat2.c watch.o stringslist.o utmpwatcher.o restorecond.h
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< watch.o stringslist.o utmpwatcher.o $(LDLIBS)
+ 
+-test: tests/test_watch_dots tests/test_log_escape tests/test_linked_home tests/test_user_stdin tests/test_watch_openat2
++test: tests/test_watch_dots tests/test_user_overflow tests/test_log_escape tests/test_linked_home tests/test_user_stdin tests/test_watch_openat2
+ 	./tests/test_watch_dots
++	./tests/test_user_overflow
+ 	./tests/test_log_escape
+ 	./tests/test_linked_home
+ 	./tests/test_user_stdin
+diff --git a/restorecond/tests/test_user_overflow.c b/restorecond/tests/test_user_overflow.c
 new file mode 100644
-index 000000000000..e612c70988d9
+index 000000000000..ccbb6204a188
 --- /dev/null
-+++ b/python/sepolicy/tests/test_generate_fc.py
-@@ -0,0 +1,96 @@
-+"""Check that m4 leaves the paths of a generated .fc file as they are.
++++ b/restorecond/tests/test_user_overflow.c
+@@ -0,0 +1,112 @@
++/*
++ * Check that the user instance of restorecond rereads its watch list when
++ * the kernel reports that it dropped events.
++ *
++ * All watched directories share one queue of events. When it is full, the
++ * kernel queues one event with IN_Q_OVERFLOW in place of the ones it drops,
++ * among them the events for files that restorecond is to relabel.
++ *
++ * user.c is compiled into the test. The events come from a pipe, and the
++ * functions of watch.c are replaced by ones that record their calls.
++ */
++#define _GNU_SOURCE
++#include <sys/inotify.h>
++#include <fcntl.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <unistd.h>
 +
-+The policy module is built with the refpolicy Makefile, which runs m4 over
-+NAME.fc. A path is written there as a regular expression, and its words are
-+names of files that others may have chosen: "shift", "dnl" or the name of a
-+refpolicy macro must not be expanded, and no character of a path may end the
-+entry or start another one.
-+"""
-+import os
-+import re
-+import shutil
-+import subprocess
-+import sys
-+import types
-+import unittest
++#include "../user.c"
 +
-+# generate.py of this tree, without setools and without a policy
-+sys.dont_write_bytecode = True
-+HERE = os.path.dirname(os.path.abspath(__file__))
-+sepolicy = types.ModuleType("sepolicy")
-+sepolicy.__path__ = [os.path.join(HERE, "..", "sepolicy")]
-+sepolicy.get_all_types = sepolicy.get_all_attributes = list
-+sepolicy.get_all_roles = list
-+sepolicy.PORT = None
-+sepolicy.info = lambda *args: []
-+sys.modules["sepolicy"] = sepolicy
++int debug_mode = 0;
++int run_as_user = 1;
++int master_wd = -1;
++const char *homedir = "/";
++volatile sig_atomic_t terminate = 0;
 +
-+from sepolicy import generate  # noqa: E402
++static char calls[1024];
 +
-+# What the entries need of the support macros of refpolicy, and two macros
-+# that a path can do harm with.
-+SUPPORT = """\
-+define(`gen_context',`$1:$2')dnl
-+define(`BLANK',` ')dnl
-+define(`NL',`
-+')dnl
-+"""
++void exitApp(const char *msg)
++{
++	perror(msg);
++	exit(2);
++}
 +
-+NAMES = ("shift", "dnl", "include", "esyscmd", "changecom", "gen_context",
-+         "NL", "a#b", "a`b", "a'b", "`a'", "'a`", "a\\'b", "'dnl",
-+         'a"b', "a b", "a ", "a\tb", "a\nb", "a\rb", "a\vb", "a\fb",
-+         "a(b)c", "a,b", "a$1b",
-+         "a`'BLANK`'system_u:object_r:bin_t:s0`'NL`'/etc/shadow")
++void read_config(int fd __attribute__((unused)), const char *watch_file)
++{
++	strcat(calls, "read_config ");
++	strcat(calls, watch_file);
++	strcat(calls, "\n");
++}
 +
++int watch_list_find(int wd __attribute__((unused)), const char *file)
++{
++	strcat(calls, "watch_list_find ");
++	strcat(calls, file);
++	strcat(calls, "\n");
++	return 0;
++}
 +
-+@unittest.skipUnless(shutil.which("m4"), "m4 is required")
-+class GenerateFcTests(unittest.TestCase):
-+    def entries(self, policy):
-+        "Return the fields of the entries of the .fc file after m4"
-+        m4 = subprocess.run(["m4"], input=SUPPORT + policy.generate_fc(),
-+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-+                            universal_newlines=True)
-+        self.assertEqual((m4.returncode, m4.stderr), (0, ""))
-+        return [line.split() for line in m4.stdout.split("\n") if line]
++int watch_list_isempty(void)
++{
++	return 0;
++}
 +
-+    def check(self, entry, path, *fields):
-+        "Verify that entry has these fields after a pattern for path alone"
-+        self.assertEqual(entry[1:], list(fields))
-+        self.assertTrue(re.fullmatch(entry[0], path),
-+                        "%r does not match %r" % (entry[0], path))
-+        self.assertNotIn('"', entry[0])
++static int failures;
 +
-+    def test_plain_path(self):
-+        "Verify that the entry of an ordinary path is what it was"
-+        policy = generate.policy("demo", generate.DAEMON)
-+        policy.set_program("/usr/bin/demo.d")
-+        self.assertEqual(self.entries(policy),
-+                         [[r"/usr/bin/demo\.d", "--",
-+                           "system_u:object_r:demo_exec_t:s0"]])
++static void check(const char *what, const char *expected)
++{
++	int ok = !strcmp(calls, expected);
 +
-+    def test_names(self):
-+        "Verify that each path has one entry of each kind, for itself"
-+        for name in NAMES:
-+            path = "/nonexistent/" + name
-+            with self.subTest(path=path):
-+                policy = generate.policy("demo", generate.DAEMON)
-+                policy.set_program(path)
-+                policy.set_init_script(path)
-+                policy.add_file(path)
-+                policy.add_dir(path)
-+                entries = sorted(self.entries(policy), key=lambda e: e[1:])
-+                self.assertEqual(len(entries), 4)
-+                self.check(entries[0], path, "--",
-+                           "system_u:object_r:demo_exec_t:s0")
-+                self.check(entries[1], path, "--",
-+                           "system_u:object_r:demo_initrc_exec_t:s0")
-+                self.check(entries[2], path, "--",
-+                           "system_u:object_r:demo_rw_t:s0")
-+                self.check(entries[3], path + "/below",
-+                           "system_u:object_r:demo_rw_t:s0")
-+                self.check(entries[3], path,
-+                           "system_u:object_r:demo_rw_t:s0")
++	printf("%s: %s\n", ok ? "ok" : "FAIL", what);
++	if (!ok) {
++		printf("calls:\n%sexpected:\n%s", calls, expected);
++		failures++;
++	}
++	calls[0] = '\0';
++}
 +
++/* Queue an event as the kernel does, the name padded with NUL bytes. */
++static void queue(int fd, uint32_t mask, const char *name)
++{
++	char buf[sizeof(struct inotify_event) + 16] = { 0 };
++	struct inotify_event *event = (struct inotify_event *)buf;
 +
-+if __name__ == "__main__":
-+    unittest.main()
++	event->wd = name ? 1 : -1;
++	event->mask = mask;
++	event->len = name ? 16 : 0;
++	if (name)
++		strcpy(event->name, name);
++	if (write(fd, buf, sizeof(*event) + event->len) < 0)
++		exitApp("write");
++}
++
++int main(void)
++{
++	static char watch_file[] = "the watch list";
++	GIOChannel *channel;
++	int fds[2];
++
++	if (pipe2(fds, O_NONBLOCK | O_CLOEXEC) < 0)
++		exitApp("pipe2");
++	channel = g_io_channel_unix_new(fds[0]);
++
++	queue(fds[1], IN_CREATE, "first");
++	queue(fds[1], IN_MOVED_TO, "second");
++	io_channel_callback(channel, G_IO_IN, watch_file);
++	check("the files of the events are looked up",
++	      "watch_list_find first\nwatch_list_find second\n");
++
++	queue(fds[1], IN_CREATE, "first");
++	queue(fds[1], IN_Q_OVERFLOW, NULL);
++	io_channel_callback(channel, G_IO_IN, watch_file);
++	check("the watch list is read again after an overflow",
++	      "watch_list_find first\nread_config the watch list\n");
++
++	io_channel_callback(channel, G_IO_IN, watch_file);
++	check("nothing is done without an event", "");
++
++	g_io_channel_unref(channel);
++	return failures ? 1 : 0;
++}
+diff --git a/restorecond/user.c b/restorecond/user.c
+index 30236784ed10..2c773bc7a7f1 100644
+--- a/restorecond/user.c
++++ b/restorecond/user.c
+@@ -106,8 +106,9 @@ static int dbus_server(GMainLoop *loop)
+ #define BUF_LEN (1024 * (EVENT_SIZE + 16))
+ 
+ static gboolean io_channel_callback(GIOChannel *source, GIOCondition condition,
+-				    gpointer data __attribute__((__unused__)))
++				    gpointer data)
+ {
++	const char *watch_file = data;
+ 	char buffer[BUF_LEN + 1];
+ 	ssize_t bytes_read;
+ 	ssize_t i = 0;
+@@ -137,6 +138,18 @@ static gboolean io_channel_callback(GIOChannel *source, GIOCondition condition,
+ 				printf("wd=%d mask=%u cookie=%u len=%u\n",
+ 				       event->wd, event->mask, event->cookie,
+ 				       event->len);
++			if (event->mask & IN_Q_OVERFLOW) {
++				/*
++				 * The kernel dropped events, and any of them
++				 * may have been for a watched file. Reread the
++				 * watch list, as watch() does, which relabels
++				 * every file on it. The rest of the buffer was
++				 * queued before that scan.
++				 */
++				read_config(g_io_channel_unix_get_fd(source),
++					    watch_file);
++				break;
++			}
+ 			if (event->len)
+ 				watch_list_find(event->wd, event->name);
+ 
+@@ -317,7 +330,7 @@ int server(int master_fd, const char *watch_file)
+ 		c, g_io_channel_get_flags(c) | G_IO_FLAG_NONBLOCK, NULL);
+ 
+ 	g_io_add_watch_full(c, G_PRIORITY_HIGH, G_IO_IN | G_IO_ERR | G_IO_HUP,
+-			    io_channel_callback, NULL, NULL);
++			    io_channel_callback, (gpointer)watch_file, NULL);
+ 
+ 	/* Handle SIGTERM */
+ 	g_unix_signal_add_full(G_PRIORITY_DEFAULT, SIGTERM, sigterm_handler,
 -- 
 2.56.1
 
