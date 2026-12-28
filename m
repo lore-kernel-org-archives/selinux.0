@@ -1,80 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798492102;
-	b=grt7YIKspQNfkTbA/ZS4td768dyLYbiJIxvPOfk7j8+5qFoKR7Xs/KemJnYA3Id0Nqiw
-	 ZnH7NtFgsA3ZlnCCteBbREuS0GCYE+NeotfzM4y6AWIohI4pZUGo/F3PxQkeak/6Dd0Vk
-	 abrgewv98wk5jwXQdRf0J608BGJuBeiL+MvJGWOiGtyMG0OI1IYe40VU90Y4k9KgvMPUN
-	 XAxjTPBoyPoj/t8lq1sGBhy5iMsY021GN45oR53KSn665iaJ6ppQOEkP0r0sxo0+/5iGT
-	 1mzA0tZ1hjJSjq03cYetsL0xMmBSRKWc8rte7bAqPa65eoofqZcsK+UIx3YIkaZ+jeg==
+	b=SI683uC411t51DhrJW4VtRkV4tVQ9X0Qs3odzJEyDdGyabvG8XjZZB37hTilyxFwCX2W
+	 qUm7jVw5o/SK8bsI+anavnImUTu56lo3h/Fy+zOYF9zYqUoFTuIGtMC85dK188utGLNOW
+	 dvRfuXNEnXLXfN/rllebiyeoawiiSHGyH7NLhi5EoUxFnbLqLhh1o3DeHnKlgHW1OXfa6
+	 oa/g9SqEGTzoa9yACCCAA5bEOjkYXcZbl6FFsSkBJpYQZ/b9+WvE53fw6uje0FzXAyhxl
+	 HG5kJtrq1ToiJviHuQnNZsX8DXA8H/Qo5SwsmroX5GRSM/yQryOG2ZYYfD0z9Aeyhfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798492102;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=BW9i062cbuWe3ap3ry3ic6DWvtCQMJuItrTNrZEVltA=;
-	b=U1ArCA7F5QNoVoLApEtjjfu0AzXB8BdtwD3+Ntb/ffXnThEZJmrw1GM/kOFBDovSuFc3
-	 V21/cdZf0MlRh92aM90b+kcJKVf9y7gwgugxG0SVS6MJ4waLpGIgzRfIFJDpawihb0fhK
-	 WTc/2y2tvr0wFYWVzwjdj0XBuw6sVyoRWiOvM2cOQDUbeXbfC038MgK9SoTorclsvJzDA
-	 Yrf+muRMuaAzkrG/ZMZYnKewvAH0/Zm3PRs9WaqpC00hmEC7y7rz7o0ePpRDQ2V7Qq6Yj
-	 DdnsiWTwXskE4MFPtmTOduRawGbbjEifaAmC/5fdsrNJQBR8uPMUxU2PUtWeuCRuUUw==
+	bh=V43PPX+agOXaHbTJhzv03R9tua8zD0/qKfHwlupi7YM=;
+	b=aKBngKz+U+j1+l3nuSucr6HRCKu6/ZbVVimtMk197M5Njr9rL/+1xjX/ssUpooqJ2Llf
+	 sKVEVjpDx/U+nbL80PwEtVRTRMZft40UTnoaKlxdeG7J7uVkeoR4PVSWjR/XrHHxJP03z
+	 yuo37LI9q8TXAvVc+ivkGQKxteaib1rcbL5ld/NwKPceFWG9E9zXvM1HvO6Adtvm16ygn
+	 YYWJ7A45vCtsiN3HIrskH6GLyMj+LjM7z8+i5ZiQWYoFlGy3m4kphdrAAJ+miTE5BzJIq
+	 TWahgSX4TQUwhlrXFPdTedpAMEIAwT/OghQaZ7NSy7BIqK6Mju9bf5LpTb2J4Nri5OQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sjciX4uR;
-	arc=none smtp.remote-ip=209.85.222.169
-Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F33BSLvV;
+	arc=none smtp.remote-ip=209.85.222.173
+Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BE00606A69D
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BE00606A69D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31264606A686
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31264606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sjciX4uR
-Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-94c71ef500aso457374385a.2
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F33BSLvV
+Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-952863b7614so887709485a.2
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798492101; x=1799096901; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BW9i062cbuWe3ap3ry3ic6DWvtCQMJuItrTNrZEVltA=;
-        b=sjciX4uRNcJBcq+9epgPM1JlVLLowv50/4n/efQ3yl8zJYiY0QP+ShHXvyHxta73fh
-         3L4JyxsjeTHP1FdVQ1csaWhY7DaUip1BL0K2Bv3Vr5Fg+Udkc+jod/43lAeXBR8XWrLW
-         wbDT3vWlkW43uL8w5IasiV7yfHC/Z8O8fZ7LsiFQh8+AkAxSOzsYN7nEFAzz1J3y/3zz
-         YUoOm9No1yX1kYBDh0BNqsvadfRPX+cDTllbFnU3ePIZquk1wpdUdaKIooFQ0g3XproV
-         SvJ0hQPT8YZ5fkSLAASz/K3dQKztFBlUVhWTXCz6H8yvc0h/nfO3tl6sqFJiJsziB2ou
-         8JFw==
+        bh=V43PPX+agOXaHbTJhzv03R9tua8zD0/qKfHwlupi7YM=;
+        b=F33BSLvVG31RbxvAzwSH5NUIz5C/coBh974MscYIyfD8kUJWfRvZ6T29eAhuI3RPl9
+         re1gj+TYJEKnI9YQLokafPVcgTRl7xJ+LJGuogNXNNkpvbDW4id0qbb727GxF35OP84w
+         PF46F2IoBd09AHI1BCo75DNPG0EdPvW7VnTc8oGlSH1pk3ySb/oJeCor3pmmhgyIkh//
+         FdwxBEMZM9hPbyQ39c7KMqZFey535iKhIbShyW0w1xZu0U1aSMy0clrP6R/ZLZ10Px3z
+         Bt9PSYMQp7+FZLWLZKb8YhM5sTDs+3wA89WWv4pLyKSaAuJkz8xg/CpTJlFHF0kmEksL
+         IOHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798492101; x=1799096901;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BW9i062cbuWe3ap3ry3ic6DWvtCQMJuItrTNrZEVltA=;
-        b=TkJv8CKoKyWKRy392r8+oAEitd5VJlf8JbZ+WDClgAATsSMSRrLTljB0DpKLrGE7a5
-         mbJpzSTvJnkzFzd8VGt3qx//iz1uRjnDBug7HQZwZKG9KSY+kBZrg7Xbc+RFFCWnFNAS
-         cke1GINVq925HHpmh7vfZu5yU6O3qlZVnGmwkSMB54buWW7zIMeX4j1TkyR9bk6cjyQW
-         40qv8tRdQEWJjClCHYn6g2n3OXHVGd+jfRr6vhX58NS6tkGp9zwQCSdMKZzRh196/XYm
-         ftPMeXpBB5yb+GYg34SK3JURdpiAjscJf7RzxDEYoQDLmH70n/0ynb59LIHXS+xX8Efb
-         g3qQ==
-X-Gm-Message-State: AB4q+uFvGxvgXoRZIzKh0Dl9unze9wUFFED9I/qYrLIZ/7MDA6t0+WYx
-	K++pbbKBEx0+UgiLd59aWUr0FPOdfNm5dXXkIzde/VS5p08b8siw+sLmGr9tH4kr
-X-Gm-Gg: AZFdTZd4IJRtFhnIT77O0lTTFIsFljxkYq2vtNA3ZGbQFc8yrhFm8PwXpvWG0uSayjN
-	1w/Sg1c9AaBwt60zmE4hQHQuPuA5/kCcOYTx0sK8JbHo0OjiO1/ojPpMgAi9URqunT12AXNamxj
-	VbjcbEoxr78Jq91WW+j9IaFhPeSeKLmj9IZh7JtGxuLlPAPoALBaTB+m4qt7hL6pCmKH/qKC0ZV
-	W40f8RRTxEfzmSpDjePBW+oyQNarYjnT7K6BJ7uQFcG5wH/siwZFHnOPfP2uXD5NHGEn3nxMkxl
-	jvfwipbmUhO0rTpsmRV0w+EFJMXZhltwpOe5wxYrEBRx4a8tOFCfUEpOgFD8W0i68/CKME+GSp5
-	rPkVF8hKqHeMFKI8tZpVvbwB/IAzDzQBA+cfViT3alyrthV42y4Q+RKnFe20ReHu2RxrjF0AdLK
-	KfS8iQ2kosu9I11wdflAeyfRBoKovFGfIdZWmG4mVyU0KGyW6UgzLecFuYm3djoAGvqfqkwYFlW
-	NfJrC5zwfjU1QWNPdCKvLuOB5ernHUkTQnfOeiqo2x71caNWJiYAp4nOdKiUbytJ87zudcYsMG+
-	ALM/Cg9EqmEB1nTIx0x3SskLX8ke4+SlULtiMeCdRFHtXQNvwKSgbrnFhiwro7wz0ZWdWyMN3pW
-	orvh67VMO9UmRltEKCuApXOXC5DtnITKM2Qq56WVytodS7KuywJaoHnm2ziZ9Sr4KRxjRl7L03Y
-	ZiOMZl/Qv6mZ06FlAdC+BctyA/0fyHg0b9RUUydtjwUyoUfcoXuHcc9zk0qjtcVdHABlaH
-X-Received: by 2002:a05:620a:440c:b0:94c:96be:5ae7 with SMTP id af79cd13be357-9562d278eaemr3691735485a.15.1798492100621;
-        Mon, 28 Dec 2026 13:08:20 -0800 (PST)
+        bh=V43PPX+agOXaHbTJhzv03R9tua8zD0/qKfHwlupi7YM=;
+        b=Kuko3rB48cLHQgIQ6J0YxqQsiughjLakRutzHWel9eaTeZdUZe4u7wgGHa2gWScrU2
+         CEmj9q6fSuLFzKCAEjGlb0k3CF/x4WkHgAfgDkQ2H+fjN5AhSs586VqHXjdibE3A73PI
+         8KwpqtGa8bhHTxb4BAmQWDbON97F0bxqfnf4fWcKhmLI9ZR1qZsYPGX54yO8O/74kcRp
+         TKWKkDShd6dZ4S0CtyZsiarKwF2tjC6Cf/QBmGQnQp1lUH3pACnMx4oWA0CODFs7brJm
+         rBIJDx0DfUl+J7xuBnD05B2nqVI+L8JAjgP++yF9DwSUrPzgFTz8W6gMfmiYPQnXmld0
+         vVGQ==
+X-Gm-Message-State: AB4q+uHFGN3+XhPIpJvnOdVpL53B4U1Ji6c+VebV9mFMMR6mc/XoHDia
+	ARjXEVawQtAeCmOccdyc5Lqky5PTium5ZlI2FYCmGhA3Fa3MWoe6H01I5OsLlqnC
+X-Gm-Gg: AZFdTZd/xgHRXEnGpmTIEUMtisl80Mj/fo08zfMMtM5H4DmKkk9C2e36zYBfFnEHNi7
+	qauqmzhQd6PimpUmb6Jv06eRge1hoyFfxGcjpynSNxjleLC1PeGCAyjtGr6fLLwf8F1YN7nWopK
+	4VjKJbmsXp1EY9KcsPb+NbfyKr4V1gkY519FmLMJXSnFCrm+XL7y2oY84bwK7zaPVJvziVmSt0U
+	buAGxsiyrA9SULtVm7oNJuSpP60uE1r9TQIqd/PItW4J7itsUZZTH02lV1nYLuwY35CkIU4x0GF
+	MgJVi/rUnaxkSbvTSk31X/fJo8rpaPuvnNpBXbD7hKO8Eob2n1jO7ojyUFtKHFOVkBGD5aG4bxW
+	aaWpBdm3NUfRbJggb5S1OSD7gwfVWwpUTsLxpTeQz+r3zgcBLSj8OuCL3x4uvkDPUmRBG+cJgv0
+	85Ko7LavREJJKdXIAfLhg2Q3kvTCXawjuh5I9sadM49B79STlzbVz+mHxt9WukIUQXvr0s3VBSu
+	y8opYr8yvPxzzcqgfWb5rII1EGr1Gg4VA0nCaus0F47+YkrKS43VBP/n80djWD0Chk1CZuohES+
+	iJBbNXM6nUfre29iJe6dHCrt0otU2fvSE2nVwclvGDiKzfIHihe22KB6JqHmyVzpKv1KuPNiHjo
+	zf6GR3wM5Omj+vm7i8CxdTgVkEksX3bWsw2pRVaP1b1WRuM1n2oFwgLI3/uYepzoK71S0ABlr0k
+	whDzb7NVJeAJbyxAAQ88vkcZz+Vp+neQ55AVT4eHSWZZmAS2fonLC4UbKsUUTf9dy2P0qI
+X-Received: by 2002:a05:620a:f04:b0:949:64c2:1630 with SMTP id af79cd13be357-9562c0f88cbmr3941481285a.47.1798492101208;
+        Mon, 28 Dec 2026 13:08:21 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 118/423] checkpolicy: accept a named transition for self and the source type
-Date: Mon, 28 Dec 2026 16:01:09 -0500
-Message-ID: <20261228210648.3758819-118-stephen.smalley.work@gmail.com>
+Subject: [PATCH 119/423] setfiles: -C: record a mass relabel that skipped files as failed
+Date: Mon, 28 Dec 2026 16:01:10 -0500
+Message-ID: <20261228210648.3758819-119-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,156 +104,282 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A type_transition rule with a file name is refused as a duplicate of
-itself when its targets hold self and also the source type, by name
-or through an attribute:
+With -C, setfiles counts the files that it could not label and goes
+on, and exits with status 1 when there were any.  The audit record of
+a mass relabel still says res=success then:
 
-    type user_t, userdomain;
-    type_transition user_t { self userdomain }:dir user_tmp_t "scratch";
+    # setfiles -C file_contexts /
+    setfiles: Path name too long under ..., skipping.
+    # echo $?
+    1
 
-    duplicate filename transition for: filename_trans scratch
-    user_t user_t:dir
+    type=FS_RELABEL ... op=mass relabel ... res=success
 
-The rule is accepted without the file name, and with self alone.
+Without -C the same walk is recorded as res=failed.  The result is
+taken from the return value of the walk alone, which is 0 for counted
+errors.  Take the count into account as the exit status does.
 
-define_filename_trans() inserts the transition for each target type
-and then once more for self, which is the same pair when the source
-type is one of the targets.  Skip the insertion for self then.  A
-pair that a second rule repeats is still reported.
-
-Fixes: 9e096e6ef0a8 ("libsepol,checkpolicy: add support for self keyword in type transitions")
-Reference: ANT-2026-ZNN8W0PE
+Fixes: 2b6f7e969cf6 ("setfiles: introduce the -C option for distinguishing file tree walk errors")
+Reference: ANT-2026-WZLSL5WB
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- checkpolicy/Makefile                          |  1 +
- checkpolicy/policy_define.c                   |  3 +-
- checkpolicy/tests/test_filename_trans_self.sh | 91 +++++++++++++++++++
- 3 files changed, 94 insertions(+), 1 deletion(-)
- create mode 100644 checkpolicy/tests/test_filename_trans_self.sh
+ policycoreutils/.gitignore                    |   1 +
+ policycoreutils/setfiles/Makefile             |  18 +-
+ policycoreutils/setfiles/setfiles.c           |   2 +-
+ .../setfiles/tests/test_setfiles_audit.c      | 180 ++++++++++++++++++
+ 4 files changed, 199 insertions(+), 2 deletions(-)
+ create mode 100644 policycoreutils/setfiles/tests/test_setfiles_audit.c
 
-diff --git a/checkpolicy/Makefile b/checkpolicy/Makefile
-index b64e07b80278..444bf7b57cfc 100644
---- a/checkpolicy/Makefile
-+++ b/checkpolicy/Makefile
-@@ -68,6 +68,7 @@ test: checkpolicy checkmodule tests/test-type-enabled
- 	sh ./tests/test_typebounds_alias.sh
- 	sh ./tests/test_nested_attributes.sh
- 	sh ./tests/test_user_optional_range.sh
-+	sh ./tests/test_filename_trans_self.sh
+diff --git a/policycoreutils/.gitignore b/policycoreutils/.gitignore
+index 978f8806a1e4..93a67ffd303d 100644
+--- a/policycoreutils/.gitignore
++++ b/policycoreutils/.gitignore
+@@ -12,6 +12,7 @@ setfiles/restorecon
+ setfiles/restorecon_xattr
+ setfiles/setfiles
+ setfiles/tests/test-restorecon-count
++setfiles/tests/test-setfiles-audit
+ setsebool/setsebool
+ unsetfiles/unsetfiles
+ hll/pp/pp
+diff --git a/policycoreutils/setfiles/Makefile b/policycoreutils/setfiles/Makefile
+index af1efb11f2cf..a88876a90baf 100644
+--- a/policycoreutils/setfiles/Makefile
++++ b/policycoreutils/setfiles/Makefile
+@@ -32,9 +32,25 @@ COMMA := ,
+ tests/test-restorecon-count: tests/test_restorecon_count.c setfiles.c restore.c
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(TEST_WRAPS)) $(LDLIBS)
  
- tests/test-type-enabled: tests/test_type_enabled.c $(LIBSEPOLA)
- 	$(CC) $(CPPFLAGS) $(CFLAGS) -o $@ $^ $(LDFLAGS) $(LDLIBS_LIBSEPOLA)
-diff --git a/checkpolicy/policy_define.c b/checkpolicy/policy_define.c
-index 416b95c79923..0b99a17d217b 100644
---- a/checkpolicy/policy_define.c
-+++ b/checkpolicy/policy_define.c
-@@ -3770,7 +3770,8 @@ int define_filename_trans(void)
- 					goto bad;
- 				}
- 			}
--			if (self) {
-+			/* self may repeat a pair already covered by ttypes */
-+			if (self && !ebitmap_get_bit(&e_ttypes, s)) {
- 				rc = policydb_filetrans_insert(policydbp, s + 1,
- 							       s + 1, c + 1,
- 							       name, NULL,
-diff --git a/checkpolicy/tests/test_filename_trans_self.sh b/checkpolicy/tests/test_filename_trans_self.sh
++AUDIT_TEST_WRAPS = main is_selinux_enabled selabel_open selabel_close \
++	selinux_restorecon_set_sehandle selinux_restorecon_parallel \
++	selinux_restorecon_get_skipped_errors \
++	audit_open audit_close audit_log_user_message
++
++tests/test-setfiles-audit: tests/test_setfiles_audit.c setfiles.c restore.c
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(AUDIT_TEST_WRAPS)) $(LDLIBS)
++
+ test: tests/test-restorecon-count
+ 	./tests/test-restorecon-count
+ 
++# The audit record is only sent in a build with libaudit.
++ifeq ($(AUDITH), y)
++test: test-setfiles-audit
++.PHONY: test-setfiles-audit
++test-setfiles-audit: tests/test-setfiles-audit
++	./tests/test-setfiles-audit
++endif
++
+ install: all
+ 	[ -d $(DESTDIR)$(MANDIR)/man8 ] || mkdir -p $(DESTDIR)$(MANDIR)/man8
+ 	-mkdir -p $(DESTDIR)$(SBINDIR)
+@@ -52,7 +68,7 @@ install: all
+ 	done
+ 
+ clean:
+-	rm -f setfiles restorecon restorecon_xattr *.o tests/test-restorecon-count
++	rm -f setfiles restorecon restorecon_xattr *.o tests/test-restorecon-count tests/test-setfiles-audit
+ 
+ relabel: install
+ 	$(DESTDIR)$(SBINDIR)/restorecon $(DESTDIR)$(SBINDIR)/setfiles $(DESTDIR)$(SBINDIR)/restorecon_xattr
+diff --git a/policycoreutils/setfiles/setfiles.c b/policycoreutils/setfiles/setfiles.c
+index 93dbe4aec276..d14a681647ab 100644
+--- a/policycoreutils/setfiles/setfiles.c
++++ b/policycoreutils/setfiles/setfiles.c
+@@ -733,7 +733,7 @@ int main(int argc, char **argv)
+ 	}
+ 
+ 	if (r_opts.mass_relabel && !r_opts.nochange)
+-		audit_mass_relabel(errors);
++		audit_mass_relabel(errors || skipped_errors);
+ 
+ 	if (warn_no_match)
+ 		selabel_stats(r_opts.hnd);
+diff --git a/policycoreutils/setfiles/tests/test_setfiles_audit.c b/policycoreutils/setfiles/tests/test_setfiles_audit.c
 new file mode 100644
-index 000000000000..82a1058ed27f
+index 000000000000..518e6df4edcf
 --- /dev/null
-+++ b/checkpolicy/tests/test_filename_trans_self.sh
-@@ -0,0 +1,91 @@
-+#!/bin/sh
-+#
-+# Named type_transition rules whose target set holds self together with
-+# the source type, directly or through an attribute.
-+#
-+set -eu
++++ b/policycoreutils/setfiles/tests/test_setfiles_audit.c
+@@ -0,0 +1,180 @@
++/* SPDX-License-Identifier: CC0-1.0 */
++/*
++ * Run setfiles' main() on "/" against stand-ins for selinux_restorecon(3)
++ * and libaudit, and check the result of the audit record for the mass
++ * relabel.  With -C a file that cannot be labeled is counted and the walk
++ * goes on, and the record must still say that the relabel failed.
++ */
++#define _GNU_SOURCE
++#undef NDEBUG
++#include <assert.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/wait.h>
++#include <unistd.h>
++#include <libaudit.h>
++#include <selinux/selinux.h>
++#include <selinux/label.h>
++#include <selinux/restorecon.h>
 +
-+BASEDIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-+CHECKPOLICY=${CHECKPOLICY:-"${BASEDIR}/../checkpolicy"}
-+CHECKMODULE=${CHECKMODULE:-"${BASEDIR}/../checkmodule"}
-+OUTDIR=$(mktemp -d "${TMPDIR:-/tmp}/filename-trans-self.XXXXXX")
-+trap 'rm -rf "$OUTDIR"' EXIT HUP INT TERM
++#define MAX_ARGS 6
 +
-+# write_conf FILE RULE...
-+write_conf() {
-+    conf=$1
-+    shift
-+    {
-+        printf '%s\n' 'class dir' 'sid kernel' 'class dir { read add_name }' \
-+            'attribute userdomain;' \
-+            'type user_t, userdomain;' \
-+            'type staff_t, userdomain;' \
-+            'type user_tmp_t;' \
-+            'type staff_tmp_t;' \
-+            'allow userdomain self:dir { read add_name };'
-+        printf '%s\n' "$@"
-+        printf '%s\n' 'role r;' \
-+            'role r types { user_t staff_t user_tmp_t staff_tmp_t };' \
-+            'user u roles r;' 'sid kernel u:r:user_t'
-+    } > "$conf"
++int __real_main(int argc, char **argv);
++int __wrap_main(void);
++int __wrap_is_selinux_enabled(void);
++struct selabel_handle *__wrap_selabel_open(unsigned int backend,
++					   const struct selinux_opt *opts,
++					   unsigned nopts);
++void __wrap_selabel_close(struct selabel_handle *handle);
++void __wrap_selinux_restorecon_set_sehandle(struct selabel_handle *handle);
++int __wrap_selinux_restorecon_parallel(const char *pathname,
++				       unsigned int restorecon_flags,
++				       size_t nthreads);
++long unsigned __wrap_selinux_restorecon_get_skipped_errors(void);
++int __wrap_audit_open(void);
++void __wrap_audit_close(int fd);
++int __wrap_audit_log_user_message(int audit_fd, int type, const char *message,
++				  const char *hostname, const char *addr,
++				  const char *tty, int result);
++
++struct test_case {
++	const char *argv[MAX_ARGS];
++	/* what the walk returns, and the files that it could not label */
++	int walk_rc;
++	long unsigned skipped;
++	/* "S" for a record of success, "F" for one of failure, "" for none */
++	const char *records;
++	int status;
++};
++
++static const struct test_case *current;
++static int record_fd = -1;
++
++int __wrap_is_selinux_enabled(void)
++{
++	return 1;
 +}
 +
-+count=0
++struct selabel_handle *__wrap_selabel_open(unsigned int backend,
++					   const struct selinux_opt *opts,
++					   unsigned nopts)
++{
++	static long handle;
 +
-+# Each pair holds a rule using self and the same rule with self expanded
-+# by hand; both must compile to the same kernel policy.
-+while IFS='|' read -r with_self expanded; do
-+    write_conf "$OUTDIR/self.conf" "$with_self"
-+    write_conf "$OUTDIR/expanded.conf" "$expanded"
-+    "$CHECKPOLICY" -o "$OUTDIR/self.bin" "$OUTDIR/self.conf"
-+    "$CHECKPOLICY" -o "$OUTDIR/expanded.bin" "$OUTDIR/expanded.conf"
-+    "$CHECKPOLICY" -b -F -o "$OUTDIR/self.out" "$OUTDIR/self.bin"
-+    "$CHECKPOLICY" -b -F -o "$OUTDIR/expanded.out" "$OUTDIR/expanded.bin"
-+    diff -u "$OUTDIR/expanded.out" "$OUTDIR/self.out"
-+    grep -q '^type_transition user_t user_t:dir user_tmp_t "scratch";$' "$OUTDIR/self.out"
-+    count=$((count + 1))
-+done <<'EOF'
-+type_transition user_t self:dir user_tmp_t "scratch";|type_transition user_t user_t:dir user_tmp_t "scratch";
-+type_transition user_t { self user_t }:dir user_tmp_t "scratch";|type_transition user_t user_t:dir user_tmp_t "scratch";
-+type_transition user_t { user_t self }:dir user_tmp_t "scratch";|type_transition user_t user_t:dir user_tmp_t "scratch";
-+type_transition user_t { self staff_t }:dir user_tmp_t "scratch";|type_transition user_t { user_t staff_t }:dir user_tmp_t "scratch";
-+type_transition user_t { self userdomain }:dir user_tmp_t "scratch";|type_transition user_t userdomain:dir user_tmp_t "scratch";
-+type_transition userdomain { self userdomain }:dir user_tmp_t "scratch";|type_transition userdomain userdomain:dir user_tmp_t "scratch";
-+type_transition userdomain { self user_t }:dir user_tmp_t "scratch";|type_transition user_t user_t:dir user_tmp_t "scratch"; type_transition staff_t { user_t staff_t }:dir user_tmp_t "scratch";
-+EOF
++	(void)backend;
++	(void)opts;
++	(void)nopts;
++	return (void *)&handle;
++}
 +
-+# The module compiler runs the same check.
-+cat > "$OUTDIR/self_mod.te" <<'EOF'
-+module self_mod 1.0;
-+require { class dir { read add_name }; }
-+attribute userdomain;
-+type user_t, userdomain;
-+type staff_t, userdomain;
-+type user_tmp_t;
-+type_transition user_t { self userdomain }:dir user_tmp_t "scratch";
-+EOF
-+"$CHECKMODULE" -m -o "$OUTDIR/self_mod.mod" "$OUTDIR/self_mod.te"
-+count=$((count + 1))
++void __wrap_selabel_close(struct selabel_handle *handle)
++{
++	(void)handle;
++}
 +
-+# A pair that a second rule repeats is still a duplicate, whichever of
-+# the two rules reaches it through self.
-+while IFS='|' read -r first second; do
-+    write_conf "$OUTDIR/dup.conf" "$first" "$second"
-+    if "$CHECKPOLICY" -o "$OUTDIR/dup.bin" "$OUTDIR/dup.conf" 2> "$OUTDIR/dup.err"; then
-+        echo "unexpected duplicate filename transition acceptance: $first $second" >&2
-+        exit 1
-+    fi
-+    if ! grep -q 'duplicate filename transition for: filename_trans scratch user_t user_t:dir' "$OUTDIR/dup.err"; then
-+        echo "unexpected error for: $first $second" >&2
-+        cat "$OUTDIR/dup.err" >&2
-+        exit 1
-+    fi
-+    count=$((count + 1))
-+done <<'EOF'
-+type_transition user_t { self userdomain }:dir user_tmp_t "scratch";|type_transition user_t user_t:dir user_tmp_t "scratch";
-+type_transition user_t { self userdomain }:dir user_tmp_t "scratch";|type_transition user_t self:dir staff_tmp_t "scratch";
-+type_transition user_t user_t:dir user_tmp_t "scratch";|type_transition user_t { self userdomain }:dir user_tmp_t "scratch";
-+type_transition user_t self:dir user_tmp_t "scratch";|type_transition userdomain { self staff_t }:dir user_tmp_t "scratch";
-+EOF
++void __wrap_selinux_restorecon_set_sehandle(struct selabel_handle *handle)
++{
++	(void)handle;
++}
 +
-+printf 'PASS %s filename transition self cases\n' "$count"
++int __wrap_selinux_restorecon_parallel(const char *pathname,
++				       unsigned int restorecon_flags,
++				       size_t nthreads)
++{
++	(void)nthreads;
++	assert(strcmp(pathname, "/") == 0);
++	assert(restorecon_flags & SELINUX_RESTORECON_MASS_RELABEL);
++	/* files are only skipped and counted when the caller asks for it */
++	if (current->skipped)
++		assert(restorecon_flags & SELINUX_RESTORECON_COUNT_ERRORS);
++	return current->walk_rc;
++}
++
++long unsigned __wrap_selinux_restorecon_get_skipped_errors(void)
++{
++	return current->skipped;
++}
++
++int __wrap_audit_open(void)
++{
++	return record_fd;
++}
++
++void __wrap_audit_close(int fd)
++{
++	assert(fd == record_fd);
++}
++
++int __wrap_audit_log_user_message(int audit_fd, int type, const char *message,
++				  const char *hostname, const char *addr,
++				  const char *tty, int result)
++{
++	(void)hostname;
++	(void)addr;
++	(void)tty;
++	assert(audit_fd == record_fd);
++	assert(type == 2309); /* AUDIT_FS_RELABEL */
++	assert(strcmp(message, "op=mass relabel") == 0);
++	assert(write(record_fd, result ? "S" : "F", 1) == 1);
++	return 1;
++}
++
++/* The spec file is not read by the stand-ins, but has to be a file. */
++#define SPEC "/proc/self/exe"
++
++static const struct test_case tests[] = {
++	{ { "setfiles", SPEC, "/" }, 0, 0, "S", 0 },
++	{ { "setfiles", SPEC, "/" }, -1, 0, "F", 255 },
++	{ { "setfiles", "-C", SPEC, "/" }, 0, 0, "S", 0 },
++	{ { "setfiles", "-C", SPEC, "/" }, 0, 2, "F", 1 },
++	{ { "setfiles", "-C", SPEC, "/" }, -1, 2, "F", 255 },
++	/* nothing is relabeled with -n, and nothing is recorded */
++	{ { "setfiles", "-n", SPEC, "/" }, 0, 0, "", 0 },
++};
++
++static void run_case(const struct test_case *test)
++{
++	char records[8] = "";
++	size_t len = 0;
++	ssize_t rc;
++	int out[2], status;
++	pid_t pid;
++
++	assert(pipe(out) == 0);
++	pid = fork();
++	assert(pid >= 0);
++	if (!pid) {
++		char *argv[MAX_ARGS + 1] = { NULL };
++		int argc;
++
++		alarm(15);
++		for (argc = 0; argc < MAX_ARGS && test->argv[argc]; argc++)
++			assert((argv[argc] = strdup(test->argv[argc])));
++		assert(close(out[0]) == 0);
++		current = test;
++		record_fd = out[1];
++		exit(__real_main(argc, argv));
++	}
++	assert(close(out[1]) == 0);
++	while ((rc = read(out[0], records + len, sizeof(records) - 1 - len)) >
++	       0)
++		len += rc;
++	assert(rc == 0 && close(out[0]) == 0);
++	assert(waitpid(pid, &status, 0) == pid);
++	assert(strcmp(records, test->records) == 0);
++	assert(WIFEXITED(status) && WEXITSTATUS(status) == test->status);
++}
++
++int __wrap_main(void)
++{
++	unsigned int cases = 0;
++
++	for (size_t i = 0; i < sizeof(tests) / sizeof(tests[0]); i++) {
++		run_case(&tests[i]);
++		cases++;
++	}
++	printf("setfiles mass relabel audit records: %u cases passed.\n",
++	       cases);
++	return 0;
++}
 -- 
 2.56.1
 
