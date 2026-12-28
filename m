@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492038;
-	b=knlDbXlOWiopfrZUy68qtMOxutqKTjc2aVTHTIQHLQwB44VyefhbFNuZt/mA71j2XvOl
-	 QC1bh9LnsiaDmbzYpyZqwuWXpJZlRCBe1DcHk3OaEo7/bDkVg2pYkdcNOvVjr5ptuDxNr
-	 953EmfIo1ej6L+rf42k5XXm/LhCvvIGNmfL7tCTWpgaUt0lVAd1UqA33JuT3wrIQxvxn1
-	 Yp33+6nP1/rnt44uCLRp2jv/te4b5uWI/ru0kH+DKAvGyKrQ8rOP3/D6PrgTBWAmK7Tye
-	 b4JDWStAPGZRSeu+SMQs/wh+J5A+6YN34s2PilxUl3KaSobo80xUQ7CJ/z2rC1r7yPQ==
+	t=1798492039;
+	b=CcQ2DKZ8sFgS1krTZ3MNm1VNxl9RK/gImDFkDjX5Vikwo/6XFB/+flWj1Aw1rPXWKCvd
+	 xm5PfoKqzFZ8T4BrZs0uwZyYx9B0Ii2SAbUDswepPyVtrJdpjZgMALtxDooNO7fNO6f3q
+	 64D0hF6m58/Tcbie1+FYzg8YamIww4o9WKAKzbCzteKT0Ep4g4AGLiArmLWO8sv60inQH
+	 qc+cfLTPhhq5QS/LL3/zxEq9BUZM662TqoHkTVfjq/b3PXx7rVmd49D/977x2mmVsJ+gN
+	 +5bDQTO7qEAy2ssVeIk0uGgqjB+G46gahIe/TEuZkvLn7U7qlJ7CD4S6Bcy/gQcbzyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492038;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492039;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=/MwhvHDkpaDD/v6yvBPtXllq+Hnt+AimEavR56r5Vro=;
-	b=NrJ7kN8mPtmZR90aGOQaHebKiCw/Ber81FxoFIv1qE3cUVmSevkiXaJFiKa3JxazZvFx
-	 93M9Hn77dW3guLwrw4rK3sq3RHWNbqBsJFlUJm3jMkSNCGw4wq8ICZPF++EOABw+MM18W
-	 A8RCusSrz3vhwYC2OgojkvbYbFexSqyvDPQsc7ccFgIEbKXye5sR1mlWcS+uRjgDif33O
-	 PfVHtRkQ363ddH/2u0ATuuzgz/VwkmHtOBgu2iQnsKuCzU1JrFFWcxobdVsxO7D//G4QP
-	 N5mL46A59UtaIaYrceAGQHof/VrWsnaKjNK22DMdK7z7QIHIbDTm4QyNgoZtWtu6/jQ==
+	bh=1xDQcxuPCmFdkYS1+WJWraS9DJd74c76wcLi97mKQuY=;
+	b=nUAb+qBKhu5pzNFD3X9mbEi2GBUhYfg6QkSP7xUvTaN6to8789G1LrGI/b2fzE+QsNtF
+	 R+tdm283/Qhr0+dV1rnuk5du6AFUAmTAJxndqnIT9VYllBgHs1BYKnPwwRwjK1/eycgl8
+	 WSERzWPfiRYQr8f6hc7UhbOZMUzHQH2IQlw+3iOfqpOldXbfFzonf4RD0SUMtS+x/y19W
+	 tQ47Kj7ZC3XXDSMJO1j276CFtjozOjxbfFKTL9IH4/BsQqIS1lGG2IwXX0ieqQw9JD/nP
+	 szLSkqMZqHsoqNHDSxJb4BWpgawAS7J4JAox6vJijhfdYRIz+HzgIjXWQKz852rLNAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=scOGx323;
-	arc=none smtp.remote-ip=209.85.222.181
-Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oni2rV7O;
+	arc=none smtp.remote-ip=209.85.222.170
+Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A4DC606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99446606A31F
 	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:07:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A4DC606A687
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99446606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=scOGx323
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-952968a0784so614888385a.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oni2rV7O
+Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-953020da262so852461085a.2
         for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:07:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492037; x=1799096837; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492038; x=1799096838; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/MwhvHDkpaDD/v6yvBPtXllq+Hnt+AimEavR56r5Vro=;
-        b=scOGx323IO9JRs0X+mYrQlZPMUDvGUEIPPhdAyI1Hao0s6cMwTYdLZFP4ZTy+P2QmN
-         0k+TltWQXxtjBTRyKIFmMDpFhKGg6ziMOCi7SQASr6PW45Zk9S1gZZx/8ld+yA8R17ck
-         LpMNMElsYJxvBP1SPNaj2ygvZ5pfgQze0z2CAxcxC282vVlnIWP1vvKjVRNQKdwng3Mm
-         1Gx6lmExdCiq54x8AacQCS4Hekf/1oL2CTt0h9d288xCpV0IlQ1GRavylp3xPF+N/Z5G
-         J842zgzEGIBl9vsS83Di7VKkENF7GsIopJY9SoI4jac32UPhkCLkJ6VXqWxNCPqMmeJa
-         hNnA==
+        bh=1xDQcxuPCmFdkYS1+WJWraS9DJd74c76wcLi97mKQuY=;
+        b=Oni2rV7OwOcjQMik9nA1AGMEWXowNC4zPp0tYAUPnhTsLkh9vISkx7LUDz7CuEJKrm
+         RHmPEvHa787rJmdLehaQBxIV2Q3Fi5zT8ELOnOHm2bPmmV3HkGrStXHFW2z2G9IB77Ki
+         MkdZ/UxdzcdjuFvC4pPPppY8Pw9lsSv2F3mX2V3Xvlg8DTY3CD8EBOULfJ3rwuu5FrZM
+         gCShpcdCf4MVB36sMGRCHNta0IFLiEeDiXd24MP+eknQYF5dTp+XMojxUO9HQNFs80kF
+         dY+UB1v1FM0mQ8FuMrAF6p+QbOQKXM/Du3QdA8BuUBKQCh/wYPhAlEDILQFw5EzWSIy7
+         G1yA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492037; x=1799096837;
+        d=1e100.net; s=20260707; t=1798492038; x=1799096838;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/MwhvHDkpaDD/v6yvBPtXllq+Hnt+AimEavR56r5Vro=;
-        b=y5Ng0LTbwwKAke6FFPbchdQdAZmyO9SQVVU7LcU/5M9dD8Kjx49ZfshUuMD75fVZQj
-         z+YX9kH/kBRbzL5K7RweXdLu9LdrVvrOhW7pSIZ5ejBCtQsolRj7KBf1+AWHiSF5c+ff
-         DCfaxwME12MYG6s6AVBhM/lc+U4hYN87eR3HZZpatwrBf4NSUnGvBb92ZRFHTko/qqWb
-         RdTn00K28zO6AvPv0zYEGMfzKRP7LUnxT1lELtXNJolAHj2B62zOhwNsF6cMi6hytKyy
-         dM5OMN5s71txej2TZnux3UpnIDjEwCs0sEuHy1WfXScQcKwZKz43VGI8KRJlJOwL5ipt
-         JJQQ==
-X-Gm-Message-State: AB4q+uFtojSpubQVMqG7H47XAvoL6RqU/Yr+qr9yNVGcJ5Y7qj2X+pxW
-	OL/N14zDHGVFgyJMZXcJELWNeVoChmEl6yGBQHGcVrWEGRBxN5theYnJvWnVWEej
-X-Gm-Gg: AZFdTZdem3PbwltHmow6E2IOVrS1EOF8bQbNBFQbQrNAqb/0aegF3vTJfWAvpWp9fpr
-	vSG/717EdgUaCH/qC+O49uCevIbZY1jdUN/Om5cQVSMAR7eRydOsLZbBzLubLEq7pXU2zi8lqNq
-	PJ8Gul1/cm+3mf9YYmO9eCh+8JarYBP75XelaBm0HFHB7l9uFyiVksK9VoFnb1gomm65Bdpwj3v
-	Qbwik1FaYBFgTeFGs7/u5uMzu30+foQLrsPSuWse4MZrKsutUdVruo/x7MbVYQf5oz3t7kwGOtQ
-	5uqNVSu/RA9Yw2PG9oFZPIlR7r93G8oBzVEg20hAe6T4C4VEOVJJWjwXUmXgm4OgKPkilCVRwy9
-	wc+GZnlXCB4heSV5XXVO/Uh4jgLnJREK0H7FmIZlxhG706iAkQDgoz5qxXriI5Uf9sT6Y6YRoXo
-	B85TqnTqpcm4xF9yec2XdQSjn5sPjMOxhuCt8ydc+aThFymRnZNejpSXRWwtqqas9AMyvTELdcw
-	/0QvZLOUV95r3MPdjiUWbaQd6XxFh8iX/en4/hNNvYk9mmZQCS1pFAlolBIyJjSMxXyPJ2pKd9Z
-	KsynpjpixnC59Fn2/H8CIaUJyL+Imo56quOGSL8lrUAvqq89YgfMkqvjX9g7OKBbuS/AuTcDvKq
-	kMeFTutSBzimsWXrhMg22PwQ+m1HUmUocdrdpTPlZHOt2uCPIm42ipZqQ1iBzwiJuN+JBTAxQig
-	pZKAz40vAp2nLyqmAZ1p7ZfXhNYBcjch+Y1fKgdatkE+LURTiirsrmrzIcENsi1+TGzRcI
-X-Received: by 2002:a05:620a:44c8:b0:949:6e15:e1d7 with SMTP id af79cd13be357-9562c2e8c39mr3848726085a.25.1798492037031;
+        bh=1xDQcxuPCmFdkYS1+WJWraS9DJd74c76wcLi97mKQuY=;
+        b=aw4Bcn6o4OUIE83vcpNuLSJJA9Sz+j8DyVfKUGZZScplq9IKyMxx6u1JHoNKfQcoxz
+         wUWdzoaZ8iSwdh0qHHpOjRacJKmZdSBOKA8wBybZhi61v5tEc5o7GS70pLSKPg40IfD3
+         lqr2ompeMxbzFW+mU5q53FU4p3bhhq//C8QpiKPU/siBvLx6voWE2s7xCf1wJ/xC5UDL
+         qvi/1jNR20JxKfC/YZoF9gGqAUBVprrULWO/eDEMWVXdahmwOyzLGKA7yVcSwR0fYlbN
+         0tav+PNwREIpOb2JMlszCu2tvFAfQqiNAEl8RGvB/o7bKPeLnh9iOhTcPJNCPZLUwSTq
+         1Q0w==
+X-Gm-Message-State: AB4q+uHOGi0GN6FuVDaySTKpQyXAndyK/F4beeknrP9FMeiNXnA9QavU
+	AFdDVcGnYfTnpi7B3tRzeWzsoKCu1baOsm1ngzDrmveq3/Us36bWJ/DjLK/IX/tB
+X-Gm-Gg: AZFdTZeBPtz4UmBlrGy+rVR+54vjN9Svfw8sklApD03YhRFuVAGsc9DF5th2rfDNMeq
+	6752pkCB6kiS2YDxue4RefHt7kqs5JSH8bzebpmSnbrVi5IgZTSYURbsHo+by1IUUCkQdosS+/4
+	F4oq/vA+7lMKeZ98sZ52eZZF/ZY5FJIw7N33TFAOFpvlnIPzBwvfmmSd3tFQMYm1XoxklVrx0xp
+	W77So2KeFggFMkIlUtdcKqdlkFvACbUCZc9PDKgvvzSMiwhapeShQNmCRvPnAU4IaxdNuuTofpO
+	a2Ub1XwaBQVL308SSU4YFSsD9t0YhM21+egcpnYxGHLy31P1xA6OFqtk4YlBsoyu3fTejy0kEVt
+	8QmG4HAYbXL9Hh7Au+FGOPSKdXa0NywIRzCw4IlbeYnvMFn3CdLJ/5fw9ZFTYRwbWR0rIH3bBdf
+	xSAoUTfDpngfrMwleSLrhmgQ6MuhyairXnXlRUx+Aa7IspAKU79CIdvWSyKQ7xR5X5VWVk5ozUD
+	c3sIlfPpitL4lPJ5E/ksVNBb+N2r9wM4eCOKO77vAqUgEPmx/IoLe7s1geNqr+u1ijipxary7iZ
+	DqbZhQVusP7fioCsxSntDGt2k5V00oMHb9Ol+WP2aFZE4vk4mItdnQHffFonVKqZHnYtVxO4a5M
+	4MhdBkC0nMByvDxt+kgd6IuZY7VpGTdEzkc9x3kCpqFL/DUps20GcsnQDTPgixu5yg9wtD9fuW/
+	z29GeceXg1LsNlExAOzA9nnLHLkSnAQQv22Sxx4+cGQz3mbSfiQQ1LBb1SQ2IJrEPFCX1x
+X-Received: by 2002:a05:620a:290c:b0:93f:43a4:a47e with SMTP id af79cd13be357-9562af804b2mr4087749185a.43.1798492037545;
         Mon, 28 Dec 2026 13:07:17 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.16
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:07:16 -0800 (PST)
+        Mon, 28 Dec 2026 13:07:17 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 012/423] sandbox: direct the clients of -X to the sandbox X server in a Wayland session
-Date: Mon, 28 Dec 2026 15:59:23 -0500
-Message-ID: <20261228210648.3758819-12-stephen.smalley.work@gmail.com>
+Subject: [PATCH 013/423] sandbox/seunshare: wait for the sandbox to exit, not for a ptrace stop
+Date: Mon, 28 Dec 2026 15:59:24 -0500
+Message-ID: <20261228210648.3758819-13-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,213 +104,232 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In a Wayland session the X server of sandbox -X is Xwayland, a client of
-the user's compositor.  seunshare therefore mounts the socket of the
-compositor in the sandbox and sets WAYLAND_DISPLAY, and sandboxX.sh
-passed that environment on to the sandboxed program.  A toolkit that
-prefers Wayland then connected to the compositor of the user and never
-used the sandbox X server, although sandbox.8 says that without -Y the
-applications get the sandbox X server.  Its windows were outside the
-sandbox window.
+Since commit 717463e8d514 ("sandbox/seunshare: run the sandbox in its
+own PID namespace"), an intermediate process waits for the sandboxed
+command, which is PID 1 of the new PID namespace, and relays its exit
+status.  It called waitpid() once and took whatever was reported for
+the exit of the command.
 
-Set XDG_SESSION_TYPE to x11 for the clients of the sandbox X server and
-make WAYLAND_DISPLAY name a socket that does not exist.  Unsetting the
-variable is not enough: Wayland libraries then look for wayland-0 in
-XDG_RUNTIME_DIR, which is the usual name of the socket.
+A command that calls ptrace(PTRACE_TRACEME) makes that process, its
+parent, its tracer, and waitpid() reports the stops of a tracee as
+well.  On the first signal or execve() of such a command the
+intermediate process exited with status 255, which detached the command
+and let it run on.  seunshare then returned, and with -t it removed the
+runtime temporary directory, while the command was still running with
+the caller's terminal as its stdin.
 
-Start Xwayland with -shm: its clients now use it, and it exits when one
-of them, such as firefox, sets up DRI3 in the sandbox.
+Wait until the sandbox has really exited.  Nobody would ever resume a
+stopped tracee, so kill the sandbox when a stop is reported.  Wait for
+any child, with __WALL: when a thread other than the leader called
+PTRACE_TRACEME, its tracer has to reap that thread before the exit of
+the leader is reported.
 
-This only directs well-behaved programs to the sandbox X server.  It
-does not keep a hostile program from the compositor: the socket stays in
-the sandbox for Xwayland, which shares the mount namespace with its
-clients, and the Fedora policy lets the sandbox domains connect to a
-socket of the user's domain, as -Y requires.  A program that looks for
-the socket itself still becomes a Wayland client of the compositor.  Say
-in sandbox.8 what -X does and does not do here.
+The policy has to allow the domain of seunshare to ptrace the sandbox
+domain for PTRACE_TRACEME to succeed.  The Fedora policy allows this to
+unconfined_t, which runs seunshare without a domain transition, and not
+to the seunshare domains of the confined users.
 
-The socket is not kept out of the sandbox here, because the plain way to
-do that does not work with the policy as it is shipped (checked with
-selinux-policy 45.24 of Fedora), so that -X would fail in every Wayland
-session until the policy is changed as well.  Without the socket,
-Xwayland has to be given a connection that is already made:
-- A connection made by sandbox or seunshare is a socket of the user's
-  domain or of the domain of seunshare.  The sandbox domains,
-  sandbox_x_t and the others in which sandboxX.sh runs, may connect to
-  a socket of the user's domain, but may not read or write a socket of
-  either, so the kernel replaces the descriptor with the null device
-  when sandboxX.sh is executed.
-- A connection made by sandboxX.sh is a socket of the sandbox domain,
-  which sandbox_xserver_t, the domain of Xwayland, may not read or
-  write.
+The new test runs seunshare in a user namespace and is skipped where
+unprivileged user namespaces are not available.
 
-A later change could keep the socket out without a new permission.  It
-has not been tried.  seunshare would mount the socket in a directory of
-the sandbox that is not visible inside it, e.g. one next to its home and
-tmp directories, which the mount on /tmp hides, and leave sandboxX.sh a
-descriptor of that directory.  Xwayland, started with WAYLAND_DISPLAY set
-to /proc/self/fd/N/NAME (libwayland 1.26 connects through such a name),
-would connect by itself, as it does now, and sandboxX.sh would close the
-descriptor before it starts the clients.  Both domains may read a
-directory of sandbox_file_t.  No shell of sandboxX.sh may keep the
-descriptor meanwhile: the clients may read /proc/PID/fd of other
-processes of their domain, though not of Xwayland.  Even then nothing
-but the missing name would keep a client from the compositor, as the
-policy still allows the connection, and seunshare does not unshare the
-network namespace, so that abstract sockets of the user's domain remain
-within reach.
+The test is skipped where a process cannot drop its capabilities the
+way seunshare does, as in the user namespace of some containers: the
+mounts that the test needs work there, and seunshare still cannot run.
 
-Fixes: 157c7647e785 ("sandbox: drop wayland app test")
-Reference: ANT-2026-ENUFBIJZ
+Fixes: 717463e8d514 ("sandbox/seunshare: run the sandbox in its own PID namespace")
+Reference: ANT-2026-SG3ZD2ZV
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- sandbox/Makefile         |  1 +
- sandbox/sandbox.8        |  7 ++--
- sandbox/sandboxX.sh      | 14 +++++++-
- sandbox/test_sandboxX.py | 73 ++++++++++++++++++++++++++++++++++++++++
- 4 files changed, 92 insertions(+), 3 deletions(-)
- create mode 100644 sandbox/test_sandboxX.py
+ sandbox/Makefile                       |   3 +-
+ sandbox/seunshare.c                    |  21 ++++-
+ sandbox/tests/test_seunshare_ptrace.py | 123 +++++++++++++++++++++++++
+ 3 files changed, 144 insertions(+), 3 deletions(-)
+ create mode 100644 sandbox/tests/test_seunshare_ptrace.py
 
 diff --git a/sandbox/Makefile b/sandbox/Makefile
-index 0b3b4f585c0b..ccf83eb08a5e 100644
+index ccf83eb08a5e..ed5147edb0dd 100644
 --- a/sandbox/Makefile
 +++ b/sandbox/Makefile
-@@ -46,6 +46,7 @@ install: all
- test:
+@@ -43,9 +43,10 @@ install: all
+ 	install -m 644 sandbox.conf $(DESTDIR)$(SYSCONFDIR)/sandbox
+ 	(cd po && $(MAKE) $@)
+ 
+-test:
++test: seunshare
  	@$(PYTHON) test_sandbox.py -v
  	@$(PYTHON) tests/test_o_path.py -v
-+	@$(PYTHON) test_sandboxX.py -v
++	@$(PYTHON) tests/test_seunshare_ptrace.py -v
+ 	@$(PYTHON) test_sandboxX.py -v
  	@$(PYTHON) tests/test_save_prompt.py -v
  
- clean:
-diff --git a/sandbox/sandbox.8 b/sandbox/sandbox.8
-index 97e798e0abb5..5760acc242d1 100644
---- a/sandbox/sandbox.8
-+++ b/sandbox/sandbox.8
-@@ -99,8 +99,11 @@ $HOME and /tmp, secondary Xserver, defaults to sandbox_x_t
- \fB\-Y\fR
- Run a native Wayland application within the sandbox.  Together with
- \-X, the application is given the Wayland session instead of the
--sandbox X Server.  Without \-Y, applications under \-X get the
--sandbox X Server even if they link against a Wayland library.
-+sandbox X Server.  Without \-Y, applications under \-X are directed to
-+the sandbox X Server even if they link against a Wayland library.
-+In a Wayland session the sandbox X Server is itself a client of the
-+compositor, whose socket therefore stays in the sandbox: \-X does not
-+prevent a program from connecting to the compositor as a Wayland client.
- .TP
- \fB\-d\fR \fB\-\-dpi\fR
- Set the DPI value for the sandbox X Server. Defaults to the current X Sever DPI.
-diff --git a/sandbox/sandboxX.sh b/sandbox/sandboxX.sh
-index adc3179fa33e..a82d10380952 100644
---- a/sandbox/sandboxX.sh
-+++ b/sandbox/sandboxX.sh
-@@ -29,13 +29,25 @@ if [ "$WAYLAND_NATIVE" == "no" ]; then
-     if [ -z "$WAYLAND_DISPLAY" ]; then
-         DISPLAY_COMMAND='/usr/bin/Xephyr -resizeable -title "$TITLE" -terminate -screen $SCREENSIZE -dpi $DPI -nolisten tcp -auth "$XAUTH" -displayfd 5 5>&1 2>/dev/null'
-     else
--        DISPLAY_COMMAND='/usr/bin/Xwayland -terminate -dpi $DPI -retro -geometry $SCREENSIZE -decorate -auth "$XAUTH" -displayfd 5 5>&1 2>/dev/null'
-+        # -shm: do not use the GPU. The policy keeps it from the clients, and
-+        # without -shm Xwayland exits when one of them sets up DRI3.
-+        DISPLAY_COMMAND='/usr/bin/Xwayland -shm -terminate -dpi $DPI -retro -geometry $SCREENSIZE -decorate -auth "$XAUTH" -displayfd 5 5>&1 2>/dev/null'
-     fi
-     eval $DISPLAY_COMMAND | while read D; do
-         export DISPLAY=:$D
-         # Only for the clients of the new server: the server is itself a
-         # client of the user's display and must not present this cookie there.
-         export XAUTHORITY=$XAUTH
-+        # The clients are to use the new server, not the Wayland compositor
-+        # of the user. The socket of the compositor is still in
-+        # XDG_RUNTIME_DIR, since Xwayland needs it, and Wayland libraries
-+        # look for wayland-0 there when WAYLAND_DISPLAY is not set, so name
-+        # a socket that does not exist. A program can still look for the
-+        # socket itself: this guides the clients, it does not confine them.
-+        if [ -n "$WAYLAND_DISPLAY" ]; then
-+            export WAYLAND_DISPLAY=sandbox-x11-only
-+            export XDG_SESSION_TYPE=x11
-+        fi
-         cat > ~/seremote << __EOF
- #!/bin/bash -x
- export DISPLAY=$DISPLAY
-diff --git a/sandbox/test_sandboxX.py b/sandbox/test_sandboxX.py
+diff --git a/sandbox/seunshare.c b/sandbox/seunshare.c
+index a1ffa6706b0a..3fd06436d551 100644
+--- a/sandbox/seunshare.c
++++ b/sandbox/seunshare.c
+@@ -1123,6 +1123,7 @@ int main(int argc, char **argv)
+ 			exit(-1);
+ 		}
+ 		if (sandbox > 0) {
++			pid_t pid;
+ 			int st;
+ 
+ 			/*
+@@ -1136,8 +1137,24 @@ int main(int argc, char **argv)
+ 			signal(SIGTERM, SIG_IGN);
+ 			signal(SIGQUIT, SIG_IGN);
+ 
+-			if (waitpid(sandbox, &st, 0) < 0)
+-				exit(-1);
++			/*
++			 * Only the exit of the sandbox ends the wait. Any
++			 * thread of the sandbox can make this process its
++			 * tracer with PTRACE_TRACEME: waitpid() then also
++			 * returns for the stops of that thread, and the exit
++			 * of the sandbox is not reported until the thread has
++			 * been reaped, so wait for any child. Nobody would
++			 * resume a stopped tracee, so kill the sandbox.
++			 */
++			do {
++				pid = waitpid(-1, &st, __WALL);
++				if (pid < 0 && errno == EINTR)
++					continue;
++				if (pid < 0)
++					exit(-1);
++				if (WIFSTOPPED(st))
++					kill(sandbox, SIGKILL);
++			} while (pid != sandbox || WIFSTOPPED(st));
+ 			status_to_retval(st, st);
+ 			exit(st);
+ 		}
+diff --git a/sandbox/tests/test_seunshare_ptrace.py b/sandbox/tests/test_seunshare_ptrace.py
 new file mode 100644
-index 000000000000..14d6af6e7457
+index 000000000000..d83892b52a69
 --- /dev/null
-+++ b/sandbox/test_sandboxX.py
-@@ -0,0 +1,73 @@
++++ b/sandbox/tests/test_seunshare_ptrace.py
+@@ -0,0 +1,123 @@
++"""Check that seunshare does not return before a PTRACE_TRACEME command is gone.
++
++seunshare has to be run by root, so everything here runs as uid 0 of a user
++namespace. It is also a PID namespace, so that a process which a failing test
++lets escape is killed when the test run ends.
++"""
 +import os
-+import shutil
++import pwd
++import signal
 +import subprocess
++import sys
 +import unittest
-+from tempfile import mkdtemp
 +
-+SANDBOXSH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sandboxX.sh")
++UNSHARE = ["unshare", "--user", "--map-root-user", "--mount",
++           "--pid", "--fork", "--kill-child"]
++HOME = pwd.getpwuid(0).pw_dir
++NO_PTRACE = 77
++
++PROLOGUE = """
++import ctypes, os, signal, sys, threading
++
++def traceme():
++    if ctypes.CDLL(None).ptrace(0, 0, 0, 0) != 0:
++        os._exit(%d)
++
++def traceme_in_thread():
++    thread = threading.Thread(target=traceme)
++    thread.start()
++    thread.join()
++""" % NO_PTRACE
++# SIGURG does nothing to an untraced process, yet it stops a traced one
++STOP = "signal.raise_signal(signal.SIGURG)"
++ECHO = "print(input())"
 +
 +
-+class SandboxXWaylandTests(unittest.TestCase):
-+    """Check which display sandboxX.sh gives the program in a Wayland session"""
++def seunshare(*code):
++    """Return the exit status and what the command echoed once seunshare was gone."""
++    p = subprocess.Popen(["./seunshare", "-h", HOME, "--", sys.executable,
++                          "-c", "\n".join((PROLOGUE,) + code)],
++                         stdin=subprocess.PIPE, stdout=subprocess.PIPE)
++    status = p.wait(timeout=30)
++    if status == NO_PTRACE:
++        raise unittest.SkipTest("PTRACE_TRACEME is not permitted")
++    return status, p.communicate(b"typed later\n", timeout=30)[0]
 +
-+    def setUp(self):
-+        self.dir = mkdtemp(prefix="sandboxX_test")
-+        self.home = os.path.join(self.dir, "home")
-+        os.mkdir(self.home)
-+        with open(os.path.join(self.home, ".sandboxrc"), "w") as f:
-+            f.write("#! /bin/sh\n#TITLE: test\n")
 +
-+        # Run a copy of the script that starts stand-ins for the X server,
-+        # which only reports its display number, and for the start helper.
-+        stubs = {"/usr/bin/Xwayland": 'echo "$WAYLAND_DISPLAY" "$@" > ~/xwayland; echo 1 >&5',
-+                 "/usr/share/sandbox/start": 'printf "%s\\n" "$DISPLAY" "$WAYLAND_DISPLAY" "$XDG_SESSION_TYPE" > ~/client'}
-+        with open(SANDBOXSH) as f:
-+            script = f.read()
-+        for path, body in stubs.items():
-+            stub = os.path.join(self.dir, os.path.basename(path))
-+            with open(stub, "w") as f:
-+                f.write("#!/bin/sh\n%s\n" % body)
-+            os.chmod(stub, 0o755)
-+            self.assertIn(path, script)
-+            script = script.replace(path, stub)
-+        self.script = os.path.join(self.dir, "sandboxX.sh")
-+        with open(self.script, "w") as f:
-+            f.write(script)
++# The exit status of the probe below when the capabilities cannot be dropped:
++# not one that Python ends with for an error of the probe itself.
++NO_CAPABILITY_DROP = 77
 +
-+    def tearDown(self):
-+        shutil.rmtree(self.dir)
++# What seunshare does first, see drop_caps() there.
++CAPABILITY_DROP = """
++import ctypes, sys
++NO_CAPABILITY_DROP = %d
++capng = ctypes.CDLL("libcap-ng.so.0")
++CAPS = 16    # CAPNG_SELECT_CAPS
++if capng.capng_have_capabilities(CAPS) != 0:    # CAPNG_NONE
++    capng.capng_clear(CAPS)
++    if capng.capng_lock() == -1 or capng.capng_apply(CAPS) == -1:
++        sys.exit(NO_CAPABILITY_DROP)
++""" % NO_CAPABILITY_DROP
 +
-+    def run_sandboxX(self, wayland_native):
-+        env = dict(os.environ, HOME=self.home, WAYLAND_DISPLAY="wayland-0",
-+                   XDG_SESSION_TYPE="wayland")
-+        # The script ends with "kill -TERM 0": give it a process group of its own.
-+        p = subprocess.Popen(["/bin/bash", self.script, wayland_native], env=env,
-+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-+                             start_new_session=True)
-+        out, err = p.communicate()
-+        self.assertEqual(p.returncode, 0, err)
 +
-+    def client_display(self):
-+        "Return DISPLAY, WAYLAND_DISPLAY and XDG_SESSION_TYPE of the client"
-+        with open(os.path.join(self.home, "client")) as f:
-+            return f.read().splitlines()
++def require_capability_drop():
++    """Skip where a process cannot drop its capabilities the way seunshare
++    does, as in the user namespace of some containers: the mounts work
++    there, and seunshare still cannot run."""
++    status = subprocess.call([sys.executable, "-c", CAPABILITY_DROP])
++    if status == NO_CAPABILITY_DROP:
++        raise unittest.SkipTest("capabilities cannot be dropped here")
++    if status != 0:
++        raise RuntimeError("the probe of the capability drop failed")
 +
-+    def test_wayland_session(self):
-+        "Verify that in a Wayland session the clients are sent to Xwayland"
-+        self.run_sandboxX("no")
-+        with open(os.path.join(self.home, "xwayland")) as f:
-+            display, *args = f.read().split()
-+        self.assertEqual(display, "wayland-0")
-+        # Xwayland exits when a client sets up DRI3 without access to the GPU
-+        self.assertIn("-shm", args)
-+        self.assertEqual(self.client_display(), [":1", "sandbox-x11-only", "x11"])
 +
-+    def test_wayland_native(self):
-+        "Verify that with -Y the client gets the compositor and no X server"
-+        self.run_sandboxX("yes")
-+        self.assertFalse(os.path.exists(os.path.join(self.home, "xwayland")))
-+        self.assertEqual(self.client_display()[1:], ["wayland-0", "wayland"])
++class SeunsharePtraceTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        require_capability_drop()
++        # seunshare refuses a home directory that its caller does not own
++        if os.stat(HOME).st_uid != 0:
++            if subprocess.call(["mount", "-t", "tmpfs", "tmpfs", HOME]):
++                raise unittest.SkipTest("mount does not work here")
++
++    def assertKilled(self, result):
++        self.assertEqual(result, (128 + signal.SIGKILL, b""))
++
++    def test_untraced(self):
++        "Verify that a command which is not traced keeps its exit status"
++        self.assertEqual(seunshare("sys.exit(3)"), (3, b""))
++
++    def test_exit(self):
++        "Verify that a traced command which never stops keeps its exit status"
++        self.assertEqual(seunshare("traceme()", "sys.exit(3)"), (3, b""))
++
++    def test_signal_stop(self):
++        "Verify that a signal stop does not pass for the exit of the command"
++        self.assertKilled(seunshare("traceme()", STOP, ECHO))
++
++    def test_exec_stop(self):
++        "Verify that the stop on execve() does not pass for the exit of the command"
++        self.assertKilled(seunshare(
++            "traceme()",
++            "os.execl(sys.executable, sys.executable, '-c', %r)" % ECHO))
++
++    def test_thread_exit(self):
++        "Verify that the exit is still seen when a traced thread has ended"
++        self.assertEqual(seunshare("traceme_in_thread()", "sys.exit(3)"),
++                         (3, b""))
++
++    def test_thread_and_signal_stop(self):
++        "Verify that the kill is still seen when a traced thread has ended"
++        self.assertKilled(seunshare("traceme_in_thread()", "traceme()",
++                                    STOP, ECHO))
 +
 +
 +if __name__ == "__main__":
-+    unittest.main()
++    if os.getpid() == 1:
++        os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
++        unittest.main()
++    elif subprocess.call(UNSHARE + ["true"]) == 0:
++        os.execvp(UNSHARE[0], UNSHARE + [sys.executable] + sys.argv)
++    else:
++        print("User namespaces are required for this test")
 -- 
 2.56.1
 
