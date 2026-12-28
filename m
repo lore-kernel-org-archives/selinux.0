@@ -1,85 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798492182;
-	b=GESI2c91Kn12pB10DkT7Ma2ydNXgs36AJrwIejEi0RZPyKAJ6wOhAmi/sYqYf9DFngDD
-	 M44S0blju3645y50iUHPg+ccshcqlrsVY307PD8KJAng72ymQxiKGYqqyE4W3IexGYZrh
-	 hgXoB/+TlXekrmgWIcHBKlCdhZ7su6XdlmJLB4qBNFdBD98ItNGHyhbNv/omfoGNrMbRL
-	 +1iH10ZB6rxyvAzLsxLRFPN5VcwSu6JRu0KFBJV49UqtdAgidgoXzAaZw736DeCH7/Ym6
-	 otE84jXciVp+sxs6GoIOTnR+Xd0HsoA9AO/UWgZDcTIOEH1bCwkhpSDYpLm6iLdimaw==
+	b=WMjqSGVtf42W4yV7Bp2+5pDaj+qcGa+BDz9fBLnbAulK6bs+/EYJDQJUb1ac2JEoe3My
+	 yew6GheMukkMWkWJf7xBs3RxVfStQ3srdCBh7SF6x3CT6rJQlD4nRkXOl1zuN2mk4JCNc
+	 DUySZvOxbWb7Emox/BfObfZZSWe9OPsRiyqI18PpSgHENHWoBN+XcbtMZlcK+fH1dd/Cj
+	 QFvYV0wsEETKrJg+fkEvPgD9fvlOT08AnYeUypzd2WhLUSdoTwXL36f9q85W89DqcXWbw
+	 I+hlQizzoT19c1Q/3L22109TcswO9i1ZFAj7QAFytmE92KQYSCK30yNegQFEVJs+/UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798492182;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=X2HKJd3swETBhXXNinehXEJGwNK5Kw5AAmFSzGBxhHE=;
-	b=zW/Jyyro6tO1sD1i18JLKzokxfGsSKW2op5YoBAdP2xkiia/qkO1As5iBkNXbet8iNa4
-	 zlzqF1gakxjkHAZGGP53wHcCyNfDEpt3cbi+ngRpmQeDMSdzNmXkxDgE/TgTNdnXSkmpU
-	 ozncUSL80JGXnFqR1Ag8s5Peebk/24HsahY/Fb5BJ8amF/v+hjnEZLo/rCFBymeNoMuDZ
-	 lyv9cPVwUhRxuEB0/ygSPbld5uvMw7vdQUQA6Qcu4XKtwIH4NZt4a0CxbxeuZc3OUwHSm
-	 +HiXQ7PMmK1g7fbARIkzHlNJESL21Dpbj4nlbnTKJbi7w9rl9NqwPE4mxGgzsvEZ5zA==
+	bh=TAhClvM1pF7V3l6Olzhyea27Tzgm+EpRg0SNwOzHNso=;
+	b=VpVBuVFETPcaRhWZvaZLZYfgIJyLJvBj0uPcWX/cp9FkfJyIwbtd3lE9kwBJu/y/ONOl
+	 Fga2q+ffDEXH6OPNDpXkRBfzi+Ce1T9rg4if/SG7cAPw76qEXjAJuBt8WTMMpwO48IQq2
+	 qyAjkJPM6tN7i+jMYlsZcA4r8TZ79js4t8dRo9ZDBdZgsvPRNA4BCHfuDTOhCixiM+Ozo
+	 Hhmi+QQ8KptbYRrFxLd2xWL6zC4O0MJOHhilCZsikQrxIpn6nvDkf6jpH/TaydI6wQuXT
+	 Aip9sWXZeuRxbHvVWiMaT51lDL2QsQXzez7WOLGaI3ShpQ+tBoVvySgeGJShnEIHe3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LWM7CJpE;
-	arc=none smtp.remote-ip=209.85.222.171
-Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XGNOc8Rd;
+	arc=none smtp.remote-ip=209.85.222.178
+Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7335606A695
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7335606A695
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D647606A69F
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D647606A69F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LWM7CJpE
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-95275a6db79so579535685a.0
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XGNOc8Rd
+Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-9524f0aecfdso711699785a.2
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798492181; x=1799096981; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=X2HKJd3swETBhXXNinehXEJGwNK5Kw5AAmFSzGBxhHE=;
-        b=LWM7CJpET7ed3hf/cDez62zRm3VLD4tffHaqzRuqcskWg1Bw5x0cDNzS5LMVmsEhfX
-         Z2SiR7UL7zzbOoOaZmTdM71q1Tv7tzUH6Nbb3hZBzeXelY/62CyiOBsIzOJBNXfTjmWy
-         sUyNDfb+F6M38QbKmkuorr/Qzn1oMbFWwMhMNJkynxB3+8d5TtsllGR4th0hpHsGw/LW
-         7jJEv854gLL1mIBtVd7OK7Dq79MJFEasJmVHnaE5j0wb8Z6vs+A/YQMrMF6vi8y1J/Ep
-         8i0ILAz8LN9zR/Lba7UBCIFxkj5mntZIov/cUwFCt+qmWJq4Q+8bvZi5S7vM3k8qZlLV
-         kAKA==
+        bh=TAhClvM1pF7V3l6Olzhyea27Tzgm+EpRg0SNwOzHNso=;
+        b=XGNOc8RdWVLVe3TmLekvfRsKCj3nSLJjHRM7ilRyxDUNCIfIG0e/Cr87aGMuE1QoMQ
+         JgI70ZIW9YGkelg/ZDoad3fWrM2D2W7JMW8nlGmGz/r/NMl6mNtCdKCVuTXlrUXL/cNw
+         bo2WeIFr5Zs/8NTGSiN7keGxQVayLyQnYfi4iC06+gUZ0tnouiI2Sk0FTYis827yK0Yf
+         k6bgDCcL5HBUZ+p5Lr+MlDlEzf3qJDYKcCKUAs0ONA3unU3X5RsIaloy+lGjFnbCq1Gl
+         YQA9Zaxhgk4zhqLuFwIaABCxHdpnK5WeC9Y94fpw04uaCf4gRmAshutnebKY7ekfiH9w
+         QBnA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798492181; x=1799096981;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=X2HKJd3swETBhXXNinehXEJGwNK5Kw5AAmFSzGBxhHE=;
-        b=EWJMkqE37fkaCpFC4diNzgNzfjghG8iozxgOsdk79M4BG0w6LOMZKWz2DAcHyy+gyE
-         84VQinm6H1PsIbAD74uloc2Vo7DCU0GpJqqyBo90Evpay86vYNfuNX5cweg7L0Rbr1/i
-         2PyoxNDDF/caHyPMQcPsU2CiFGOLOrV5cfjEwhXjSqCURPSd2R+hjMvFEpmSbZeEZwep
-         qPY/nbOkP/McK/Cdw6c5PqyhQUTNTeJxyNMbVkytuuaT3ogruUQghyk6Ad2n7IP5d0fk
-         gefbnhsuxdOEmt6w2UO+7iVwqNzrkXnlHkqOawZYnbeU6KEbetMTWJZoYDwCmM5F4waV
-         iiSw==
-X-Gm-Message-State: AB4q+uE2sqmZ4Mgq41E25G4ov6YvsEvnBwKQrerQhXk0Rf0dUarphjBZ
-	OV0aDqItYdKjqHtnIIvGxV4eT3KiyVezEHHNH54UHEgajGm7cSL68EEkx6S6FcE6
-X-Gm-Gg: AZFdTZcJIiQge9rwrMZ11HfO/opivMh6zwCABsQTUkwiPrLJYGNAhqYW9cbwZjUedvK
-	u101oJcXt/wSueLEKoqCK+4Q4yx0pbD+ZCfRTP/iN29BduklLIz5m7IlbZ2TlERxMBlSiQ2/Eyc
-	w4RhY1rDahAu9sAwEJlvt5kNEMCk1qQsppD8gF4hgaRnGqudufgJ2dPf+XyoCO699rIURm4Bkv+
-	zJ5ELSVPo3jFMSXStPEvoRrO0lLpXYv/n7tTYMht65m7AbqlNqNzRRKFMdj3+G93X/ySLF7mBvN
-	GU86UV1AjAZFT2m+kfXMmKX7BjgTDLqbx6piZfXksceU74iNM6HBoaFsGkmxAQhBTAKCe3QUsFr
-	G5nniSOqZ5OEI0uiccWsnBU2jfYp2F6JKv223UpVi8ZLN4NFwvyg4031eGxQA8E5PJgEXV45QOO
-	AIUcHdwyc4o8cUB3zBteWyUYwo2uSRbSo1UolEyVW4Fn3f0rA9YjOjF/JCD/kvbE8V8tWuRltX9
-	A023mpXkkV2RKhJweVVVe1GBZFoLtILNw9nUyINpx1CSGaW3sMau1ygvmEqONQ8Ul2vHTc0nWex
-	ShFCoRbRrMICczLP5ZBT6HFuFNLvwbvrN9arWlDJQdq9q6vTT8c1T5DxhOQQiUsm9XB1wSSVzMn
-	xmNYb+rWlEHV9zkBuMvwGAhf45/bMMo45z9qaY1qFovN472wOJCn9tZTKIYOzCTGohemIHzKOQv
-	dI6CxzaQuOb6YRUBP21u/CLnv9EpUhQi9Jh96W0vN0ulLusPRNOf+iakNE1OflcYvL40+qSnjah
-	IW2/zANckJ6DxNHAPg=
-X-Received: by 2002:a05:620a:1a28:b0:949:3ec9:9d6 with SMTP id af79cd13be357-9562c8bc995mr4122983885a.43.1798492180729;
-        Mon, 28 Dec 2026 13:09:40 -0800 (PST)
+        bh=TAhClvM1pF7V3l6Olzhyea27Tzgm+EpRg0SNwOzHNso=;
+        b=wqAMXjZD+nNlU9tfIouDCRjFIviFtfWLGKxcsxJ4FbRgJ0NxHqL8WqrrhGFhXC1Ydw
+         apOnfX2rE+xLvXN6GtwBRbKMbHM89Up9D8/I4CD48KzeWuulZHK/GJpZT7W2WiC+TvV/
+         6AKEvd72FrEiAFj9RGpOnkdWaAgnOXDBlhZL4C1C44RFdcNeM27ZeLzSRyjPShniGfkj
+         NpQiouSCrKuLpwXv9oGy9bWMsoFMzkt3njmhzPZnROIIKGavOkIO0eKkpQecYAhztQRG
+         kTEDfJ5zXv1oHs1Oc4Ub6DnIZJY9Xkd2LrPlSBqMFSQFgE0wwVod1HXZvltsnba5eoM8
+         LoAA==
+X-Gm-Message-State: AB4q+uGHwcsO/fz7CdIpA4mE2KmJWEk/f9p8MBkvmsmB6tp7J3BnLCvb
+	tDL1FWIO1znubF0VILMD3q/yrM16U2EN1QZPXMetV0nwzUxGw0s5sKLS8oW2LeAS
+X-Gm-Gg: AZFdTZc5YdhRbr7FsjryIBfpfUVeUBlgwNDWtkRExcEvRZn2l0jZnBU/i/tbT/K1nf6
+	kbvKS/G0fBbDlGEmun5qDp6z8kgMLDaUUv7xXXcJW4iTRFmD3c5XBHM1ZagxAmKFvhzs5ti/Gql
+	mNx4qv8I/zj3SDcQJxVojCp4vdKZBbYK/1Jm72p4vRL2Y1+F4OqfXaBXKIs2pBpHugAqNv6EWSY
+	cimHPbJpbIjNG5JMmSeOfg4B2y56oV1MRwoy4R676dW3Tm+yQ+k6L3lcyXa8dVnF6TYz7taL1DR
+	iA4+KSYxPXKC/ZYBis4q+Qbc0PMONaSaiPNtYhtiOkwU6ulPiLvn9tkyHaArVfIzjMXh3pXlzvf
+	wbyhk67UWhOv1DRIXKJLqh5PfWvWYkGyb6h+4QcTYjFVQYPf0Xu7ke54c3Aq53X1tE1cUpOe/3k
+	G7wAj20CXkDaBUVPy7aDwNPMENMhdK6cl9Pw+d848Zx0Rh+xMTfL6bBDE6RbWfCbV5KPeDcMf+p
+	B0MiU9j6yJT/Eac+vqNOjDWBfkSxw38dHxQjqiX0k1YDDG1v2QxT6h81Pslbep8tTXKkUzuUFjy
+	+J+tmGOk2/Xe9mqd2uMeRxR7v5vH/O36bfFN4rYvBRVimSwmix7xzLKgeaBr5oXODsj2DEguJGU
+	sOPuIReI4M6qjRy0MavyagAAEutGNz15C9EslTU+H2qLQSwhDV9qVIPPPEhO2ua2GV8QmoallfD
+	lcF3xpHRSqxMa0GUzmU1UT6s4Uz7yYss0fijZ0D00TGVp6MXD2aDKeinh9IXGV3U3wbEO4
+X-Received: by 2002:a05:620a:44c8:b0:949:6e15:e1d7 with SMTP id af79cd13be357-9562c2e8c39mr3850082385a.25.1798492181240;
+        Mon, 28 Dec 2026 13:09:41 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:09:40 -0800 (PST)
+        Mon, 28 Dec 2026 13:09:41 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -88,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 255/423] semanage: fcontext -m -e: refuse a substitute that ends with a slash
-Date: Mon, 28 Dec 2026 16:03:26 -0500
-Message-ID: <20261228210648.3758819-255-stephen.smalley.work@gmail.com>
+Subject: [PATCH 256/423] sepolicy: gui: send the queued file context rules and ports to semanage
+Date: Mon, 28 Dec 2026 16:03:27 -0500
+Message-ID: <20261228210648.3758819-256-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -105,215 +104,217 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-"semanage fcontext -a -e /etc/ /srv/chroot/etc" is refused, because
-the path that stands for another one must not end with '/'.  The same
-with -m, for an equivalence that is there already, is accepted:
+The changes that are made in the dialogs of sepolicy gui are queued
+and turned into semanage commands when "Update" is used.  For a file
+context rule or a port that fails with an exception, so the queued
+changes are not applied:
 
-    # semanage fcontext -m -e /etc/ /srv/chroot/etc
+- The kind of a queued change is compared with 'in', which is a
+  substring test on a string, so a file context rule is also taken for
+  a file equivalence and fails with KeyError: 'src'.
+- File context rules are kept by path and file class, but the command
+  is made of the pair as if it were the path, and of a "class" value
+  that is not stored.
+- The command for a port that is added or modified takes its action
+  and type from the entry of the last file context rule, or fails with
+  UnboundLocalError when there was none.
 
-libselinux then looks /srv/chroot/etc/shadow up as /etc//shadow, which
-does not match the entry for /etc/shadow, and the file gets the label
-of the files of /etc in general at the next relabel.
+Compare the kinds for equality, take the path and the file class from
+the key of a file context rule, give semanage the letter of the file
+class whether the name (as queued when adding) or the letter (as
+queued when deleting) is kept, name the file class when deleting a
+rule, and take the action and type of a port from its own entry.
 
-modify_equal() never got the check that add_equal() makes.  Make it
-there as well, with the same message.  As for -a, "/" stays valid.
+Not changed: the other handlers of the file and port dialogs.
 
-Reference: ANT-2026-FZEKQE0A
-Fixes: 6f24fe24f697 ("Make sure file equivalance target and source do not end with a /")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- python/semanage/Makefile               |   1 +
- python/semanage/seobject.py            |   3 +
- python/semanage/test-fcontext-equiv.py | 158 +++++++++++++++++++++++++
- 3 files changed, 162 insertions(+)
- create mode 100755 python/semanage/test-fcontext-equiv.py
+ python/sepolicy/Makefile                      |   1 +
+ python/sepolicy/sepolicy/gui.py               |  28 ++---
+ .../sepolicy/tests/test_gui_format_update.py  | 100 ++++++++++++++++++
+ 3 files changed, 117 insertions(+), 12 deletions(-)
+ create mode 100644 python/sepolicy/tests/test_gui_format_update.py
 
-diff --git a/python/semanage/Makefile b/python/semanage/Makefile
-index 6524d43b857c..121a06da26ce 100644
---- a/python/semanage/Makefile
-+++ b/python/semanage/Makefile
-@@ -41,6 +41,7 @@ test:
- 	@$(PYTHON) test-modify-without-type.py
- 	@$(PYTHON) test-user-modify.py
- 	@$(PYTHON) test-import-deletions.py
-+	@$(PYTHON) test-fcontext-equiv.py
- 	@$(PYTHON) test-fcontext-no-audit.py
- 	@$(PYTHON) test-port-zero.py
- 	@$(PYTHON) test-audit-records.py
-diff --git a/python/semanage/seobject.py b/python/semanage/seobject.py
-index 1846488701fe..8f9d1902299e 100644
---- a/python/semanage/seobject.py
-+++ b/python/semanage/seobject.py
-@@ -2526,6 +2526,9 @@ class fcontextRecords(semanageRecords):
+diff --git a/python/sepolicy/Makefile b/python/sepolicy/Makefile
+index b7cf79157957..d594fb690bcf 100644
+--- a/python/sepolicy/Makefile
++++ b/python/sepolicy/Makefile
+@@ -30,6 +30,7 @@ test:
+ 	@$(PYTHON) tests/test_gui_update.py -v
+ 	@$(PYTHON) tests/test_generate_spec.py -v
+ 	@$(PYTHON) tests/test_gui_file_equiv.py -v
++	@$(PYTHON) tests/test_gui_format_update.py -v
+ 	@$(PYTHON) tests/test_gui_review.py -v
+ 	@$(PYTHON) tests/test_gui_refused_update.py -v
  
-     def modify_equal(self, target, substitute):
-         self.begin()
-+        if substitute != "/" and substitute[-1] == "/":
-+            raise ValueError(_("Substitute %s is not valid. Substitute is not allowed to end with '/'") % substitute)
-+
-         if target not in self.equiv.keys():
-             raise ValueError(_("Equivalence class for %s does not exist") % target)
-         self.equiv[target] = substitute
-diff --git a/python/semanage/test-fcontext-equiv.py b/python/semanage/test-fcontext-equiv.py
-new file mode 100755
-index 000000000000..0d82adb932d0
+diff --git a/python/sepolicy/sepolicy/gui.py b/python/sepolicy/sepolicy/gui.py
+index e56c5b1cf6d0..92a6d1ed4256 100644
+--- a/python/sepolicy/sepolicy/gui.py
++++ b/python/sepolicy/sepolicy/gui.py
+@@ -2491,10 +2491,10 @@ class SELinuxGui():
+         self.revert_data()
+         update_buffer = ""
+         for k in self.cur_dict:
+-            if k in "boolean":
++            if k == "boolean":
+                 for b in self.cur_dict[k]:
+                     update_buffer += "boolean -m -%d %s\n" % (self.cur_dict[k][b]["active"], b)
+-            if k in "login":
++            if k == "login":
+                 for l in self.cur_dict[k]:
+                     if self.cur_dict[k][l]["action"] == "-d":
+                         update_buffer += "login -d %s\n" % l
+@@ -2502,7 +2502,7 @@ class SELinuxGui():
+                         update_buffer += "login %s -s %s -r %s %s\n" % (self.cur_dict[k][l]["action"], self.cur_dict[k][l]["seuser"], self.cur_dict[k][l]["range"], l)
+                     else:
+                         update_buffer += "login %s -s %s %s\n" % (self.cur_dict[k][l]["action"], self.cur_dict[k][l]["seuser"], l)
+-            if k in "user":
++            if k == "user":
+                 for u in self.cur_dict[k]:
+                     if self.cur_dict[k][u]["action"] == "-d":
+                         update_buffer += "user -d %s\n" % u
+@@ -2511,26 +2511,30 @@ class SELinuxGui():
+                     else:
+                         update_buffer += "user %s -R %s %s\n" % (self.cur_dict[k][u]["action"], self.cur_dict[k][u]["role"], u)
+ 
+-            if k in "fcontext-equiv":
++            if k == "fcontext-equiv":
+                 for f in self.cur_dict[k]:
+                     if self.cur_dict[k][f]["action"] == "-d":
+                         update_buffer += "fcontext -d %s\n" % f
+                     else:
+                         update_buffer += "fcontext %s -e %s %s\n" % (self.cur_dict[k][f]["action"], self.cur_dict[k][f]["src"], f)
+ 
+-            if k in "fcontext":
+-                for f in self.cur_dict[k]:
+-                    if self.cur_dict[k][f]["action"] == "-d":
+-                        update_buffer += "fcontext -d %s\n" % f
++            if k == "fcontext":
++                for path, tclass in self.cur_dict[k]:
++                    entry = self.cur_dict[k][(path, tclass)]
++                    # the dialog gives the name of the file class, semanage takes its letter
++                    ftype = reverse_file_type_str.get(tclass, tclass)
++                    if entry["action"] == "-d":
++                        update_buffer += "fcontext -d -f %s %s\n" % (ftype, path)
+                     else:
+-                        update_buffer += "fcontext %s -t %s -f %s %s\n" % (self.cur_dict[k][f]["action"], self.cur_dict[k][f]["type"], self.cur_dict[k][f]["class"], f)
++                        update_buffer += "fcontext %s -t %s -f %s %s\n" % (entry["action"], entry["type"], ftype, path)
+ 
+-            if k in "port":
++            if k == "port":
+                 for port, protocol in self.cur_dict[k]:
+-                    if self.cur_dict[k][(port, protocol)]["action"] == "-d":
++                    entry = self.cur_dict[k][(port, protocol)]
++                    if entry["action"] == "-d":
+                         update_buffer += "port -d -p %s %s\n" % (protocol, port)
+                     else:
+-                        update_buffer += "port %s -t %s -p %s %s\n" % (self.cur_dict[k][f]["action"], self.cur_dict[k][f]["type"], protocol, port)
++                        update_buffer += "port %s -t %s -p %s %s\n" % (entry["action"], entry["type"], protocol, port)
+ 
+         return update_buffer
+ 
+diff --git a/python/sepolicy/tests/test_gui_format_update.py b/python/sepolicy/tests/test_gui_format_update.py
+new file mode 100644
+index 000000000000..5a8bf79a7f6d
 --- /dev/null
-+++ b/python/semanage/test-fcontext-equiv.py
-@@ -0,0 +1,158 @@
-+#!/usr/bin/python3
++++ b/python/sepolicy/tests/test_gui_format_update.py
+@@ -0,0 +1,100 @@
++# Check the semanage commands that sepolicy gui makes of the changes that
++# were queued in its dialogs, for the kinds of records whose commands are
++# not covered by the tests of a single dialog: file context rules, which
++# are kept by path and file class, and ports, which are kept by port and
++# protocol.
 +#
-+# Exercise the checks seobject.fcontextRecords makes of a path equivalence
-+# (file_contexts.subs), using a private, throw-away policy store. This needs
-+# neither root nor an SELinux enabled system, only the semanage bindings and
-+# seobject importable.
++# Only format_update() is run, on a SELinuxGui object whose __init__() was
++# bypassed, so this needs neither a display, D-Bus, setools nor an SELinux
++# enabled system.
 +
++import importlib.util
 +import os
-+import shutil
 +import sys
-+import tempfile
-+import types
 +import unittest
++from unittest import mock
 +
-+import semanage
++# Leave no __pycache__ directory behind in the sepolicy package
++sys.dont_write_bytecode = True
 +
-+# seobject imports sepolicy (which requires setools) at module level, but
-+# the file context operations exercised here never use it. Provide an
-+# empty placeholder when setools is not available, e.g. in CI.
-+try:
-+    import sepolicy  # noqa: F401
-+except ImportError:
-+    sys.modules["sepolicy"] = types.ModuleType("sepolicy")
-+
-+try:
-+    import setools  # noqa: F401
-+except ImportError:
-+    setools = types.ModuleType("setools")
-+    setools.policyrep = types.ModuleType("setools.policyrep")
-+    setools.policyrep.SELinuxPolicy = type("SELinuxPolicy", (), {})
-+    setools.typequery = types.ModuleType("setools.typequery")
-+    setools.typequery.TypeQuery = type("TypeQuery", (), {})
-+    sys.modules["setools"] = setools
-+    sys.modules["setools.policyrep"] = setools.policyrep
-+    sys.modules["setools.typequery"] = setools.typequery
-+
-+import seobject
-+
-+# fcontextRecords formats its log messages with the audit bindings even
-+# when nothing is logged. Provide the one helper it needs when they are
-+# not available.
-+if not hasattr(seobject, "audit"):
-+    seobject.audit = types.ModuleType("audit")
-+    seobject.audit.audit_encode_nv_string = lambda name, value, length: "%s=%s" % (name, value)
-+
-+BASE_CIL = b"""
-+(typeattribute cil_gen_require)
-+(roleattribute cil_gen_require)
-+(handleunknown allow)
-+(mls true)
-+(sid security)
-+(sidorder (security))
-+(sensitivity s0)
-+(sensitivityorder (s0))
-+(user system_u)
-+(userrole system_u object_r)
-+(userlevel system_u (s0))
-+(userrange system_u ((s0) (s0)))
-+(role object_r)
-+(roletype object_r test_t)
-+(type test_t)
-+(sidcontext security (system_u object_r test_t ((s0) (s0))))
-+(class test_class (test_perm))
-+(classorder (test_class))
-+(allow test_t self (test_class (test_perm)))
-+"""
-+
-+STORE = "store"
++GUI_PY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sepolicy", "gui.py")
 +
 +
-+class FcontextEquivTests(unittest.TestCase):
++def load_gui():
++    # gui.py imports GTK, D-Bus, the selinux bindings and sepolicy (which
++    # requires setools) at module level. format_update() uses none of them,
++    # so provide placeholders while the module is loaded.
++    names = ["gi", "gi.repository", "dbus", "selinux",
++             "sepolicy", "sepolicy.sedbus", "sepolicy.network", "sepolicy.manpage"]
++    with mock.patch.dict(sys.modules, {name: mock.MagicMock() for name in names}):
++        spec = importlib.util.spec_from_file_location("sepolicy_gui_under_test", GUI_PY)
++        module = importlib.util.module_from_spec(spec)
++        spec.loader.exec_module(module)
++    return module
 +
-+    @classmethod
-+    def setUpClass(cls):
-+        # libsemanage works out the paths of the store once in a process,
-+        # so all tests have to use the same root.
-+        cls.root = tempfile.mkdtemp(prefix="semanage-fcontext-test-")
-+        semanage.semanage_set_root(cls.root)
 +
-+    @classmethod
-+    def tearDownClass(cls):
-+        semanage.semanage_set_root("/")
-+        shutil.rmtree(cls.root)
++gui = load_gui()
++# The names that the dialogs show for the file classes, as sepolicy has them
++gui.reverse_file_type_str = {"all files": "a", "regular file": "f", "directory": "d"}
++
++
++class FormatUpdateTests(unittest.TestCase):
 +
 +    def setUp(self):
-+        # a new store for each test
-+        for name in os.listdir(self.root):
-+            shutil.rmtree(os.path.join(self.root, name))
-+        os.makedirs(os.path.join(self.root, "etc", "selinux"))
-+        with open(os.path.join(self.root, "etc", "selinux", "semanage.conf"), "w") as f:
-+            f.write("disable-genhomedircon = true\n")
-+            f.write("[sefcontext_compile]\n")
-+            f.write("path = /bin/true\n")
-+            f.write("args = $@\n")
-+            f.write("[end]\n")
-+        base = os.path.join(self.root, STORE, "active", "modules", "100", "base")
-+        os.makedirs(base)
-+        with open(os.path.join(base, "cil"), "wb") as f:
-+            f.write(BASE_CIL)
-+        with open(os.path.join(base, "lang_ext"), "w") as f:
-+            f.write("cil")
++        self.gui = object.__new__(gui.SELinuxGui)
++        self.gui.update_treestore = []
++        self.gui.cur_dict = {"boolean": {}, "login": {}, "user": {},
++                             "fcontext-equiv": {}, "fcontext": {}, "port": {}}
 +
-+        self.sh = semanage.semanage_handle_create()
-+        self.assertIsNotNone(self.sh)
-+        semanage.semanage_set_create_store(self.sh, 1)
-+        semanage.semanage_set_reload(self.sh, 0)
-+        # Do not spawn setfiles to validate file contexts: the host setfiles
-+        # may not match the libsepol this test was built against (or may
-+        # not exist at all).
-+        semanage.semanage_set_check_contexts(self.sh, 0)
-+        semanage.semanage_set_store_root(self.sh, "")
-+        semanage.semanage_select_store(self.sh, STORE, semanage.SEMANAGE_CON_DIRECT)
-+        self.assertGreaterEqual(semanage.semanage_connect(self.sh), 0)
++    def test_fcontext_add(self):
++        "The dialog queues the name of the file class, semanage gets its letter"
++        self.gui.cur_dict["fcontext"][("/srv/www(/.*)?", "regular file")] = {
++            "action": "-a", "type": "httpd_sys_content_t"}
++        self.assertEqual(self.gui.format_update(),
++                         "fcontext -a -t httpd_sys_content_t -f f /srv/www(/.*)?\n")
 +
-+        # Bypass fcontextRecords.__init__(), which consults the policy
-+        # configuration and the path equivalences of the running system.
-+        seobject.is_mls_enabled = 1
-+        self.records = object.__new__(seobject.fcontextRecords)
-+        self.records.sh = self.sh
-+        self.records.noreload = True
-+        self.records.mylog = seobject.nulllogger()
-+        self.records.equiv = {}
-+        self.records.equiv_dist = {}
-+        self.records.equal_ind = False
-+        # fcontextRecords.commit() writes the equivalences to the
-+        # file_contexts.subs of the running system: never let it.
-+        self.records.commit = self.commit
++    def test_fcontext_modify(self):
++        self.gui.cur_dict["fcontext"][("/srv/www(/.*)?", "all files")] = {
++            "action": "-m", "type": "httpd_sys_content_t", "oldtype": "var_t",
++            "oldpath": "/srv/www(/.*)?", "oldclass": "all files"}
++        self.assertEqual(self.gui.format_update(),
++                         "fcontext -m -t httpd_sys_content_t -f a /srv/www(/.*)?\n")
 +
-+    def tearDown(self):
-+        semanage.semanage_disconnect(self.sh)
-+        semanage.semanage_handle_destroy(self.sh)
++    def test_fcontext_delete(self):
++        "A deletion is queued with the letter of the file class and names it"
++        self.gui.cur_dict["fcontext"][("/srv/www(/.*)?", "d")] = {
++            "action": "-d", "type": "httpd_sys_content_t"}
++        self.assertEqual(self.gui.format_update(),
++                         "fcontext -d -f d /srv/www(/.*)?\n")
 +
-+    def commit(self):
-+        self.records.equal_ind = False
-+        seobject.semanageRecords.commit(self.records)
++    def test_fcontext_is_no_equivalence(self):
++        "A file context rule is not taken for an equivalence, nor the reverse"
++        self.gui.cur_dict["fcontext"][("/srv/www", "all files")] = {
++            "action": "-a", "type": "httpd_sys_content_t"}
++        self.gui.cur_dict["fcontext-equiv"]["/srv/web"] = {"action": "-a", "src": "/var/www"}
++        self.assertEqual(sorted(self.gui.format_update().splitlines()),
++                         ["fcontext -a -e /var/www /srv/web",
++                          "fcontext -a -t httpd_sys_content_t -f a /srv/www"])
 +
-+    def test_modify_equal(self):
-+        # As when it is added, an equivalence must not get a substitute
-+        # that ends with '/': libselinux would look "/srv/chroot/etc/shadow"
-+        # up as "/etc//shadow", which only the entries for all of /etc match.
-+        self.records.equiv = {"/srv/chroot/etc": "/etc", "/srv/chroot": "/mnt"}
-+        for substitute in ("/etc/", "/usr/etc/", "//"):
-+            with self.assertRaises(ValueError, msg=substitute) as cm:
-+                self.records.modify_equal("/srv/chroot/etc", substitute)
-+            self.assertIn("not allowed to end with '/'", str(cm.exception))
-+            self.assertEqual(self.records.equiv["/srv/chroot/etc"], "/etc")
-+            self.assertFalse(self.records.equal_ind)
++    def test_port_add(self):
++        self.gui.cur_dict["port"][("8081", "tcp")] = {
++            "action": "-a", "type": "http_port_t", "mls": "s0"}
++        self.assertEqual(self.gui.format_update(),
++                         "port -a -t http_port_t -p tcp 8081\n")
 +
-+        self.records.modify_equal("/srv/chroot/etc", "/usr/etc")
-+        self.assertEqual(self.records.equiv["/srv/chroot/etc"], "/usr/etc")
-+        # the root directory stays a valid substitute
-+        self.records.modify_equal("/srv/chroot", "/")
-+        self.assertEqual(self.records.equiv["/srv/chroot"], "/")
++    def test_port_modify_after_fcontext(self):
++        "A port takes its own type, not the one of the last file context rule"
++        self.gui.cur_dict["fcontext"][("/srv/www", "all files")] = {
++            "action": "-a", "type": "httpd_sys_content_t"}
++        self.gui.cur_dict["port"][("8081", "tcp")] = {
++            "action": "-m", "type": "http_port_t", "mls": "s0"}
++        self.assertEqual(self.gui.format_update().splitlines()[-1],
++                         "port -m -t http_port_t -p tcp 8081")
 +
++    def test_port_delete(self):
++        self.gui.cur_dict["port"][("8081", "tcp")] = {"action": "-d", "type": "http_port_t"}
++        self.assertEqual(self.gui.format_update(), "port -d -p tcp 8081\n")
 +
 +
 +if __name__ == "__main__":
