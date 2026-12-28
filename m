@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492069;
-	b=vvVrAMmZv2rEnljWHdE7TUPRsVzoqhZaMAK6M06hG+u6bKt+avVVCi7Ss7o/NsPnT+9z
-	 RkQz7PBLDFafFMwMGC3faJU3Gl5ht4ha/L9D1HDv+bEvFP5vAb87wuzm0ktfsO30J7UJh
-	 uC0+o4X+SiZ/q4I6GEWkjwMUSZ/hcXtMfHLBMLkrQ7xgklrerbdQcFnyxz/lEM98ruywA
-	 6OP2LPOokHcQ1vnBhV275Cz/x7cXVTAwMyaQ3CBFl1e5qRLk3BxNA8xB+fcnlMpIZ28g3
-	 CQCj8QmBpEOZKQN2skmKw5Ad29cEqhhAtC9eTJTvoOKJ9omHxOulMP4qUodJ3x/4Wwg==
+	t=1798492070;
+	b=PPApyCTOIg3qYE28vBEFfQmMdnC49RCWfNB4NTKcRemQyj9sFdzUOhoJ2UvhyU7yrO4A
+	 D4COwTCTYDLnahjsKdZrQlNDMMTwvpbPX9NUUxbExql+Z071fH/ZjNJDn9i1U2LmTd3Ib
+	 XJGhQDLBS/pSQxpWQ3IPyouGIj4LQ21C0DzIIT/KGJIhl64zZ+9X7bsaww+CSxDfnpKyo
+	 2FFoI4Bvl9xPxExGDIv4ev/cL4mlN78Pkw5HgwI+jTJerSbhyzxXyc9tJTxG07zkrNgWH
+	 Gtr12UQ/GnLfKbc4hX4eNhQpBP7YWTbU4k+GWqrz1Wyf0yU9epmv10QmwyzPf2SYnvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492069;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492070;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=/Wh5FJzuRMu1NS5GJXY8S9LBCXvjDT/n3G3lXRwB9qw=;
-	b=15bq0d+uVlKmz2Cb3l9l3wEbFt7v6SB1l2AeoCEGS5I6JvVHfcajpRs20Tao3PXD09f7
-	 FaNPYtf7Ra4BVOat4VNv4SeI6+8N7BvHjPa8uJb8hU/zetT29D098ssJqUVAFx8YFd4tq
-	 p01p8zfYu+K1nT7Y78oTvd+pOh4oYwHbAEwGrNWES+k6ltTUxbZP9KkOs0FgbY5yXTTEp
-	 BfGbT56oPBaF16NGm1V9P9JJj0BAZo1VdAdmUP4vxDUFQrbjw0Kvwti6i8YCX4Sh6fViB
-	 Cs5LVyAhz/YAb7kn9ZdWVS5XKH687JGjw+qRcqjnib5dTWojY3JvHdfS1G5a1W2DE0Q==
+	bh=N27BPrrJmAThlGlxTSxEsngcZp3duXS1p2L+7G/r+A4=;
+	b=jR0xr/D96ozr3/Gq2orhas7vxGXpjslMfdylYbhry9z0Hzqv0UTyEdg9mXMV1gHoGx7c
+	 ttezMeXIF7lf65Fi39CoZK1P5WcqAogooQKNBU1LBFkYm4InN4l2Fq47eGdTW+Jv8pEVQ
+	 3az9AdoPrjrzIRJKTL9vtFE/L+DSMPv7Mo/tOwyQtXtyB/cNX/wbhbraZ8ugCgf/gNbHK
+	 bSski+11md0h9RSdk1Mc2Uobexy492ZvAorge3+Q46NlTvaXRQcq/6X/X6/rD4toiHZ1Z
+	 VP9MUe+Iba/FyPGWv1mOb0JlfQHJifN7ka5mUm/KccI9Jya29FwoNSvxXzPDJMA/xWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=APhK8qC4;
-	arc=none smtp.remote-ip=209.85.222.173
-Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W0zNwnd4;
+	arc=none smtp.remote-ip=209.85.222.181
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82921606A696
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E663E606A693
 	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:07:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82921606A696
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E663E606A693
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=APhK8qC4
-Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-94b0361b7cfso551593985a.3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W0zNwnd4
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-952c36154ceso565325785a.0
         for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:07:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492068; x=1799096868; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492069; x=1799096869; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/Wh5FJzuRMu1NS5GJXY8S9LBCXvjDT/n3G3lXRwB9qw=;
-        b=APhK8qC4i36V0TOo48lWJa2WFikxpOPJ9y433qJFplaWUuviYYE5X34jNLVI+KQrsL
-         +tV5+8T4r0iz8QMSztxDHw9f3AwqIOCBz91Iol//qHRP9PP5njV1tMQMc6srCPjrb5tB
-         JJddaNymDX4nLd+B39knsCgJXCcbx5N9dDnzh3ZS31emCQqVdufm3odbbWivqFLM0J8f
-         DxvpcRbdM5DhIGhq51LR216GWgYHhLg8nPJ6VQsYVMCh+ZRSHRhR77sgPjIO1U/yDRvr
-         qAtfs6ThZVZaf4Pyt5SOgF0VG+G3RCjpDjSAtKOidJySVBKckXRLHiFkZTKf/yCOw3UE
-         99Zw==
+        bh=N27BPrrJmAThlGlxTSxEsngcZp3duXS1p2L+7G/r+A4=;
+        b=W0zNwnd467tl1TGIZ/mNAK1+A2zBRobGqdfHAJc/80xUTN1iSe6c+h5iJ8y83ITOxf
+         6Fydowwgw6HVKEoaQ8h60tBv2tTI4QNPmIHDDprgsh5LQxSKnLHXapuXEjesHQzaHWfq
+         arH1pmghYtqay7m+hUu8XY2hxCowkK8R8G7wUaMo78FoGvRx3Lwo7nmWMYPTPgCaKnr6
+         YURqzFU+ywfBGnyy6+PPxOxie4dytnbqlrw8VeWopnVh5D2EebwVPX2dcrLndplqwOTo
+         Qw94Y9fqGNeWtDZUdKMEx93JMJP9dcvZT8lhaN3ni5v7QPhTXhmtGweJQy2f2vbP3tDJ
+         HgcA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492068; x=1799096868;
+        d=1e100.net; s=20260707; t=1798492069; x=1799096869;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/Wh5FJzuRMu1NS5GJXY8S9LBCXvjDT/n3G3lXRwB9qw=;
-        b=BM23m23gmg/1UflQhY9tUKvbyTTRWZrk/bDT4y8dJ0XOUB/Rk+cjQ7wttY9xvdf6Xf
-         +WzGaNjD0b6JH5RtLdho4+mCSOBEfIjXruZ2PUBpPbQp7v2ICw2Y0ZfLnyfznm88UkVe
-         HyulGBb/d+iAhoClkTMOnx0gUB9i836B5Low15IZCqwuDIy7d5GUeoenOwyQOkXyyHsO
-         5j/48cF4jRN4583UD8iFLevMpyFmN1N4JuaNnRg5v4DzIFEkGu0qrTclHlsfTV6b+ni8
-         72ksFYXFkcGY7wNWllnIKnLJtkdGuuDBpQPJRxm5yy+ha2wkzx7hEaUXPMsP+sV4hhIv
-         s9Rg==
-X-Gm-Message-State: AB4q+uHoHCljVlIP/35godSM3qlqNk3eBPr14/ZK11XNBJ0bjWGIkaOi
-	ZaIINU+JzuN895fWpesKHOVrD1zyFz1WjaBvCQ8m1T0uLbchI7QqgXkjWMo2I7uK
-X-Gm-Gg: AZFdTZcB9dIGU1nJ8gfUnXezoFEK2pzqR1XaEFu6PJ9yMAFdP7GLPCSELi/sXdWJmxQ
-	13qfsTh8R2RntMhfL95gWds9k8yvkTx7jekKlKQD8Cys2K7RI47yxuHxpBtsdnwJ9lW1h0uP/To
-	+Le40EAoYSnObkREch6wy5S9UpTLK5hepEVgqyUgYuMIUwqUJtZCZY1t9gyUzF1y5JckUsb4EFQ
-	1OFuyH/bZzqOn3vyDwyAm1YB8YWdaDxNemKfZEtw1U6RV+epWe9b0huTGJZsL9GBSSS2cR78SDe
-	cICnD5lkj5sU20Y5tf3Qe/tfGfkXCWxxJdWkeOrnSaxJaKZMsj5EH4MNKzgFquX26Ojs/mkELfY
-	fJh3BlzEKIC7J1ZXev1K07mKlyTF4ReZQwuDIXGiL3RYMW/Svv8J9O498mL8xSovOMnlSKkmqio
-	9n4mj4RBX7MXu0Iic3HFNKYUlxSD8oKxEkzvqrWq119fJC5nMRVPBHTeN9jm6hM4LVsWr4XqNKl
-	q0mwymaLeH22LN9axpiu2sEb9TLxwIbPN8fybD+JvoPveDcEGqS2qcyhng7ypU5qIKUY1oPWktL
-	M7OpsLVcxmYg1JEbUOHR/+tIblxcV+d8/hrFT0QgX1ijBml0L+t9mBY6BVGVLoQMArPu7JhKtyh
-	NLmIBYlv8kYCWle75mHRkpdUv46IOmkSGey+0b9DHRjkmk23IiZT5bwkE2OJkwyb6HIKbcoW7IJ
-	Y+vhW4bgeIGk8nSzwoJB4rDQLrhzdrU9YGMeY2ob0NlEXliDW96szFSMv776f7KiM1KpH/
-X-Received: by 2002:a05:620a:2a0c:b0:94b:1065:7478 with SMTP id af79cd13be357-9562ad8df8fmr3934179185a.38.1798492068476;
+        bh=N27BPrrJmAThlGlxTSxEsngcZp3duXS1p2L+7G/r+A4=;
+        b=fBrB3hx2qiP0URvk0ZeHLL9Dyo6zKQGMe845Wpu6rSVCXYoqWJysQ9/g1CEPfAjZfp
+         nGzU5rk6A9vdUS1QVWsthUhy5UIqrIP6r113M2WdYV1D7/MqMsGNrudSl3g8+tLwsBgU
+         2BrdpMhdZ9ARk8HkSeWDzal71V+711xI8iU0OZ5HUUfTHtTpcdVcPGsBOa8BxDWLbe1z
+         Pr9vUv8dqIFR5txCWsoa0CkFkuxFR7IPy2syu2cXjk5RpcNv0mTG35OqZ8gSIv7Ecdfb
+         1R/oWfEOdtlHZKLRWl3UQkTSCvrpmavqbYzLdQJRNBShgcmuEttuhxDH/tvoC7NrqQk5
+         SwJQ==
+X-Gm-Message-State: AB4q+uFyn6pXGk6XQScvFwb12oPXrnendOXUkNH+fTuoe0SxqN6Tnic8
+	ZldFBjrm8QKPV0TNpe/h3S5VniES4jxScpopBgU/dUV2/7Nm4umzaSfyaCYEuT9y
+X-Gm-Gg: AZFdTZcbAJyHQ8KrHXEF5kDq9q1PQobjQIOk86kXbuzzjHnKihTj261Gc+I8CYkqX/D
+	zTbGoZHQ3y2x8NZyfk5LKp3zL4QggSfeK/3vFsfBLSi3ObsO8Rr2GDYcc3Qx0aGKkYP9V0oj1l5
+	zLSh7eAjaUe64sZ/eIIODNnKC/L/IX+61g2+oO3gQAGeTKk74RMpUAcraYfSi7PTk/N8RYz13es
+	Mg1fsEVQta9r51nZM6aqhn0X7RY4D40714vwHHu/2tfQJBUGfrIQoBbBXqmmODbXSLTgJgFyP2f
+	g/ZZ9WMsw8MhRjF52iof3tFNGw+SZGAMb7MEtWeBZZpNIZwtl+hlWx37d15r0lITm9hLvk9JE7W
+	Nu+JeLil94kh76ccjuLtXokDFSAtyG+fE7MmD4vUuqsw7oyD/ve1SLMYbgREFbbbcqpywyddrFY
+	Lu1c+52chq7M0dj+IiEGH7qEyGItocL58O3fkcQ9jr1VV7FURfG0lq/AGm/gK7xVMMyfqJWTYeu
+	ZWBpqLX4zqXWlofggPeYrDwXSjLC3MCZOfWhFJI3/zsnmV8gjgYjfzxiauIu8CsDN5ZgJsObLOQ
+	nzBnz+l9D4+yGInijjOp1ZNyNfHXb+RKx7qGty8Z36ElEqIs0zPVWsTMeYyzldWaxj//RSFKF3W
+	P+Rp1eeJdq0Pu5XDf4b0jOPwWN7RYTUym7zk+1Y7K//9zhZiCIcsIhdZOHR6OKLurcXRLMz+gS9
+	vi4nXke9NHWfExXjGu7IsZMKZpZ6uyMdjsNu3cmBMEQbt5vzihh9i4aIhBdiu++tQy1hQqIg==
+X-Received: by 2002:a05:620a:468c:b0:952:7539:e426 with SMTP id af79cd13be357-9562c0030c2mr3893159185a.61.1798492068973;
         Mon, 28 Dec 2026 13:07:48 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.47
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Mon, 28 Dec 2026 13:07:48 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 065/423] libselinux: selinux_restorecon: do not use a /proc that lacks this process
-Date: Mon, 28 Dec 2026 16:00:16 -0500
-Message-ID: <20261228210648.3758819-65-stephen.smalley.work@gmail.com>
+Subject: [PATCH 066/423] libsemanage: relabel the files of a store that is reached through a link
+Date: Mon, 28 Dec 2026 16:00:17 -0500
+Message-ID: <20261228210648.3758819-66-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,319 +104,243 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-setfiles and every other user of selinux_restorecon() label nothing
-where /proc is the procfs of a PID namespace that the caller is not
-in.  Root is there after entering the mount namespace of a container
-alone, or after a chroot to /proc/PID/root:
+semodule, semanage and setsebool -P no longer relabel the files that
+they write where the policy store or /etc/selinux/<type> is reached
+through a symbolic link, as with /var/lib/selinux a link to a
+directory on another volume.  They say nothing of it and exit with
+status 0; the files keep the labels that they were created with.
 
-    # nsenter --mount --target PID setfiles -r tree file_contexts tree
-    Could not set context for tree/etc/passwd:  No such file or directory
+semanage_setfiles() calls selinux_restorecon(), mutes its messages and
+ignores its result.  Since commit 67bc978bfaf9 selinux_restorecon()
+does not follow a symbolic link in the directories of the path unless
+it is called with SELINUX_RESTORECON_REALPATH, as setfiles and
+restorecon call it, and fails with ELOOP.
 
-That is said of each file, and the exit status is 255.  With -i
-nothing is said and the status is 0.
+Pass SELINUX_RESTORECON_REALPATH.  The files are then labeled as
+restorecon labels them: by the path of the place where they are.
+Before 3.11 they were labeled by the path that they were written
+through, and the next relabel of the file system changed that.  A
+store that is moved in this way needs a file context equivalence for
+its place to keep the labels of the store, as it did before.
 
-The labels are read and set through /proc/self/fd where /proc is a
-procfs, and by path where it is not.  Such a /proc is a procfs, but
-has no /proc/self.  Whether /proc can be used is also found out once
-for the process, at the first call, and a process can have another
-root directory at a later one.
-
-Ask for /proc/self/fd itself, and ask at each call of
-selinux_restorecon().  The answer is kept with the state of the call,
-so that calls in other threads do not change it.
-
-Reference: ANT-2026-21TU75CF
+Reference: ANT-2026-2R4SDMTU
 Fixes: 67bc978bfaf9 ("libselinux: restorecon: revisit pinning files to avoid TOCTOU issues")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libselinux/src/selinux_restorecon.c           |  26 ++-
- libselinux/tests/.gitignore                   |   1 +
- libselinux/tests/Makefile                     |   6 +
- .../tests/test_restorecon_foreign_proc.c      | 156 ++++++++++++++++++
- 4 files changed, 180 insertions(+), 9 deletions(-)
- create mode 100644 libselinux/tests/test_restorecon_foreign_proc.c
+ libsemanage/src/semanage_store.c              |   8 +-
+ libsemanage/tests/.gitignore                  |   1 +
+ libsemanage/tests/Makefile                    |   6 +
+ .../tests/regression/test_setfiles_link.c     | 141 ++++++++++++++++++
+ 4 files changed, 154 insertions(+), 2 deletions(-)
+ create mode 100644 libsemanage/tests/regression/test_setfiles_link.c
 
-diff --git a/libselinux/src/selinux_restorecon.c b/libselinux/src/selinux_restorecon.c
-index 2a72e5ac4235..d4165ddd0d66 100644
---- a/libselinux/src/selinux_restorecon.c
-+++ b/libselinux/src/selinux_restorecon.c
-@@ -97,22 +97,29 @@ struct rest_flags {
- 	bool count_errors;
- 	bool count_relabeled;
- 	bool skip_multilink;
-+	bool have_proc;
- };
+diff --git a/libsemanage/src/semanage_store.c b/libsemanage/src/semanage_store.c
+index bc56bb847a9e..dc5a07da495d 100644
+--- a/libsemanage/src/semanage_store.c
++++ b/libsemanage/src/semanage_store.c
+@@ -3434,9 +3434,13 @@ void semanage_setfiles(semanage_handle_t *sh, const char *path)
+ 	selinux_set_callback(SELINUX_CB_LOG, cb);
  
--static bool have_proc;
--
-+/*
-+ * Whether /proc/self/fd names the files that this process has open. A procfs
-+ * alone does not say so: the one of a PID namespace that the caller is not
-+ * in, as in the mount namespace of a container that was entered by itself,
-+ * has no /proc/self. The answer is for one call: the caller can have another
-+ * root directory or mount namespace at the next.
-+ */
- static bool probe_proc(void)
- {
- 	struct statfs sb;
+ 	/* Fix the user and role portions of the context, ignore errors
+-	 * since this is not a critical operation */
++	 * since this is not a critical operation. A directory on the way to
++	 * the store or to the policy can be a symbolic link, which libselinux
++	 * follows only if it is asked to. The file is then labeled as
++	 * restorecon labels it, by the path of the place where it is. */
+ 	selinux_restorecon(path, SELINUX_RESTORECON_SET_SPECFILE_CTX |
+-					 SELINUX_RESTORECON_IGNORE_NOENTRY);
++					 SELINUX_RESTORECON_IGNORE_NOENTRY |
++					 SELINUX_RESTORECON_REALPATH);
+ 	/* restore log_logging */
+ 	selinux_set_callback(SELINUX_CB_LOG, cb_orig);
+ 	/* Make sure "path" is owned by root */
+diff --git a/libsemanage/tests/.gitignore b/libsemanage/tests/.gitignore
+index 911f6b63b4cd..c03568f587d9 100644
+--- a/libsemanage/tests/.gitignore
++++ b/libsemanage/tests/.gitignore
+@@ -16,5 +16,6 @@ test-genhomedircon-default-root
+ /test-pending-user
+ /test-ro-store-commit-num
+ /test-port-legacy-range
++/test-setfiles-link
+ /test-hll-filter
+ test-genhomedircon-conflict
+diff --git a/libsemanage/tests/Makefile b/libsemanage/tests/Makefile
+index dc22b95819c4..cd4b159ec216 100644
+--- a/libsemanage/tests/Makefile
++++ b/libsemanage/tests/Makefile
+@@ -37,6 +37,7 @@ clean distclean:
+ 	rm -f test-port-legacy-range
+ 	rm -f test-hll-filter
+ 	rm -f test-ro-store-commit-num
++	rm -f test-setfiles-link
+ 	rm -f test-pending-user
  
--	if (statfs("/proc", &sb) < 0)
-+	if (statfs("/proc/self/fd", &sb) < 0)
- 		return false;
- 	if (sb.f_type != PROC_SUPER_MAGIC)
- 		return false;
- 	return true;
- }
+ test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-release test-install-stale-disabled test-ro-store-clear test-genhomedircon-user-home test-genhomedircon-default-root test-pending-user test-genhomedircon-conflict
+@@ -58,6 +59,7 @@ test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-releas
+ 	./test-ro-store-records
+ 	./test-ro-store-commit-num
+ 	./test-port-legacy-range
++	./test-setfiles-link
+ 	./test-hll-filter
  
--static int fd_path_getfilecon(int fd, const char *pathname, char **con)
-+static int fd_path_getfilecon(int fd, const char *pathname, char **con,
-+			      bool have_proc)
- {
- 	char proc_path[32];
- 	int rc;
-@@ -128,7 +135,8 @@ static int fd_path_getfilecon(int fd, const char *pathname, char **con)
- 	return lgetfilecon_raw(pathname, con);
- }
+ test-config-empty: regression/test_config_empty.c ../src/libsemanage.a
+@@ -126,6 +128,10 @@ test: test-port-legacy-range
+ test-port-legacy-range: regression/test_port_legacy_range.c ../src/libsemanage.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
  
--static int fd_path_setfilecon(int fd, const char *pathname, char *con)
-+static int fd_path_setfilecon(int fd, const char *pathname, char *con,
-+			      bool have_proc)
- {
- 	char proc_path[32];
- 	int rc;
-@@ -156,8 +164,6 @@ static void restorecon_init(void)
- 	efile_count = 0;
- 	if (!ignore_mounts)
- 		efile_count = exclude_non_seclabel_mounts();
--
--	have_proc = probe_proc();
- }
- 
- static pthread_once_t fc_once = PTHREAD_ONCE_INIT;
-@@ -827,7 +833,7 @@ static int restorecon_sb(int fd, const char *pathname, const struct stat *sb,
- 		selinux_log(SELINUX_INFO, "%s matched by %s\n", pathname,
- 			    newcon);
- 
--	if (fd_path_getfilecon(fd, pathname, &curcon) < 0) {
-+	if (fd_path_getfilecon(fd, pathname, &curcon, flags->have_proc) < 0) {
- 		/* Ignore files removed during relabeling if ignore_noent is set */
- 		if (flags->ignore_noent && errno == ENOENT)
- 			goto out;
-@@ -871,7 +877,8 @@ static int restorecon_sb(int fd, const char *pathname, const struct stat *sb,
- 		}
- 
- 		if (!flags->nochange) {
--			if (fd_path_setfilecon(fd, pathname, newcon) < 0) {
-+			if (fd_path_setfilecon(fd, pathname, newcon,
-+					       flags->have_proc) < 0) {
- 				/* Ignore files removed during relabeling if ignore_noent is set */
- 				if (flags->ignore_noent && errno == ENOENT) {
- 					goto out;
-@@ -1659,6 +1666,7 @@ static int selinux_restorecon_common(const char *pathname_orig,
- 		(restorecon_flags & SELINUX_RESTORECON_IGNORE_NOENTRY) ? true :
- 									 false;
- 	state.flags.warnonnomatch = true;
-+	state.flags.have_proc = probe_proc();
- 	state.flags.conflicterror =
- 		(restorecon_flags & SELINUX_RESTORECON_CONFLICT_ERROR) ? true :
- 									 false;
-diff --git a/libselinux/tests/.gitignore b/libselinux/tests/.gitignore
-index 4cfd89f9247d..cf7e6426b4da 100644
---- a/libselinux/tests/.gitignore
-+++ b/libselinux/tests/.gitignore
-@@ -38,3 +38,4 @@ test-restorecon-digest
- /test-restorecon-openat2
- /test-mutex-init-missing
- /test-digest-none
-+/test-restorecon-foreign-proc
-diff --git a/libselinux/tests/Makefile b/libselinux/tests/Makefile
-index 89e8802e4e64..bfd22ac53184 100644
---- a/libselinux/tests/Makefile
-+++ b/libselinux/tests/Makefile
-@@ -68,6 +68,7 @@ test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-r
- 	./test-restorecon-openat2
- 	./test-mutex-init-missing
- 	./test-digest-none
-+	./test-restorecon-foreign-proc
- 
- clean:
- 	rm -f test-context-level
-@@ -99,6 +100,7 @@ clean:
- 	rm -f test-restorecon-openat2
- 	rm -f test-mutex-init-missing
- 	rm -f test-digest-none
-+	rm -f test-restorecon-foreign-proc
- 
- test-restorecon-exclude: test_restorecon_exclude.c ../src/libselinux.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(EXCLUDE_WRAPS)) $(PCRE_LDLIBS) -ldl -pthread
-@@ -214,3 +216,7 @@ test-mutex-init-missing: test_mutex_init_missing.c ../src/libselinux.a
- test: test-digest-none
- test-digest-none: test_digest_none.c ../src/libselinux.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=getfilecon_raw,--wrap=setfilecon_raw,--wrap=getxattr,--wrap=fsetxattr,--wrap=fremovexattr,--wrap=fstatfs,--wrap=fstatfs64 $(PCRE_LDLIBS) -ldl -pthread
++test: test-setfiles-link
++test-setfiles-link: regression/test_setfiles_link.c ../src/libsemanage.a
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
 +
-+test: test-restorecon-foreign-proc
-+test-restorecon-foreign-proc: test_restorecon_foreign_proc.c ../src/libselinux.a
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(ERROR_WRAPS) statfs statfs64) $(PCRE_LDLIBS) -ldl -pthread
-diff --git a/libselinux/tests/test_restorecon_foreign_proc.c b/libselinux/tests/test_restorecon_foreign_proc.c
+ test: test-hll-filter
+ test-hll-filter: regression/test_hll_filter.c ../src/libsemanage.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+diff --git a/libsemanage/tests/regression/test_setfiles_link.c b/libsemanage/tests/regression/test_setfiles_link.c
 new file mode 100644
-index 000000000000..244fecb88136
+index 000000000000..0e18e5b6f5b6
 --- /dev/null
-+++ b/libselinux/tests/test_restorecon_foreign_proc.c
-@@ -0,0 +1,156 @@
++++ b/libsemanage/tests/regression/test_setfiles_link.c
+@@ -0,0 +1,141 @@
 +/* SPDX-License-Identifier: CC0-1.0 */
 +#define _GNU_SOURCE
 +#undef NDEBUG
++#include <sys/stat.h>
++#include <sys/types.h>
++#include <sys/xattr.h>
 +#include <assert.h>
 +#include <errno.h>
-+#include <fcntl.h>
-+#include <stdbool.h>
-+#include <stdio.h>
-+#include <stdlib.h>
++#include <limits.h>
 +#include <string.h>
-+#include <sys/vfs.h>
-+#include <sys/wait.h>
++#include <stdlib.h>
++#include <stdio.h>
 +#include <unistd.h>
-+#include <linux/magic.h>
 +#include <selinux/label.h>
 +#include <selinux/restorecon.h>
++#include "handle.h"
++#include "semanage_store.h"
 +
-+/* The /proc that the wrappers below present to the library. */
-+enum proc_kind {
-+	OWN_PROC, /* a procfs that has the calling process in it */
-+	FOREIGN_PROC, /* a procfs of a PID namespace the caller is not in */
-+	NO_PROC, /* something other than a procfs */
-+	PROC_KINDS
-+};
++#define STORE_CONTEXT "system_u:object_r:semanage_store_t:s0"
++#define MOVED_CONTEXT "system_u:object_r:moved_store_t:s0"
 +
-+static enum proc_kind proc_kind;
-+static unsigned int labeled_by_fd, labeled_by_path;
++/*
++ * The xattr calls of libselinux end up in the functions below. Every
++ * file looks unlabeled, and instead of writing a label to a file the
++ * most recent one is remembered here along with the inode it was for.
++ */
++static ino_t labeled;
++static char label[sizeof(STORE_CONTEXT) + sizeof(MOVED_CONTEXT)];
 +
-+static bool missing(const char *path)
++ssize_t getxattr(const char *path, const char *name, void *value, size_t size)
 +{
-+	if (proc_kind == OWN_PROC || strncmp(path, "/proc/self", 10) != 0)
-+		return false;
-+	errno = ENOENT;
-+	return true;
-+}
-+
-+#define WRAP_STATFS(name, type)                          \
-+	int __real_##name(const char *path, type *buf);  \
-+	int __wrap_##name(const char *path, type *buf);  \
-+	int __wrap_##name(const char *path, type *buf)   \
-+	{                                                \
-+		if (strncmp(path, "/proc", 5) != 0)      \
-+			return __real_##name(path, buf); \
-+		if (missing(path))                       \
-+			return -1;                       \
-+		memset(buf, 0, sizeof(*buf));            \
-+		if (proc_kind != NO_PROC)                \
-+			buf->f_type = PROC_SUPER_MAGIC;  \
-+		return 0;                                \
-+	}
-+WRAP_STATFS(statfs, struct statfs)
-+WRAP_STATFS(statfs64, struct statfs64)
-+
-+int __wrap_getfilecon_raw(const char *path, char **context);
-+int __wrap_lgetfilecon_raw(const char *path, char **context);
-+int __wrap_setfilecon_raw(const char *path, const char *context);
-+int __wrap_lsetfilecon_raw(const char *path, const char *context);
-+
-+int __wrap_getfilecon_raw(const char *path, char **context)
-+{
-+	*context = NULL;
-+	if (!missing(path))
-+		errno = ENODATA;
++	(void)path;
++	(void)name;
++	(void)value;
++	(void)size;
++	errno = ENODATA;
 +	return -1;
 +}
 +
-+int __wrap_lgetfilecon_raw(const char *path, char **context)
++ssize_t lgetxattr(const char *path, const char *name, void *value, size_t size)
 +{
-+	return __wrap_getfilecon_raw(path, context);
++	return getxattr(path, name, value, size);
 +}
 +
-+int __wrap_setfilecon_raw(const char *path, const char *context)
++static int keep_label(const struct stat *sb, const void *context, size_t size)
 +{
-+	(void)context;
-+	if (missing(path))
-+		return -1;
-+	__atomic_add_fetch(&labeled_by_fd, 1, __ATOMIC_RELAXED);
++	assert(size <= sizeof(label));
++	memcpy(label, context, size);
++	labeled = sb->st_ino;
 +	return 0;
 +}
 +
-+int __wrap_lsetfilecon_raw(const char *path, const char *context)
++int setxattr(const char *path, const char *name, const void *context,
++	     size_t size, int flags)
 +{
-+	(void)path;
-+	(void)context;
-+	__atomic_add_fetch(&labeled_by_path, 1, __ATOMIC_RELAXED);
-+	return 0;
++	struct stat sb;
++
++	(void)name;
++	(void)flags;
++	assert(stat(path, &sb) == 0);
++	return keep_label(&sb, context, size);
 +}
 +
-+/*
-+ * Relabel a tree with the /proc of @before, then with the one of @kind: a
-+ * process can have another root directory at its second call.
-+ */
-+static void run_case(enum proc_kind before, enum proc_kind kind,
-+		     unsigned int mode, size_t threads)
++int lsetxattr(const char *path, const char *name, const void *context,
++	      size_t size, int flags)
 +{
-+	char root[] = "/tmp/restorecon-foreign-proc-XXXXXX";
-+	char file[256], fc[256];
++	struct stat sb;
 +
-+	alarm(15);
-+	assert(mkdtemp(root));
-+	assert(snprintf(file, sizeof(file), "%s/child", root) > 0);
-+	assert(snprintf(fc, sizeof(fc), "%s.fc", root) > 0);
-+	int fd = open(file, O_CREAT | O_EXCL | O_WRONLY, 0600);
-+	assert(fd >= 0 && close(fd) == 0);
-+	FILE *fp = fopen(fc, "w");
-+	assert(fp);
-+	assert(fprintf(fp, "%s(/.*)? system_u:object_r:test_t:s0\n", root) > 0);
-+	assert(fclose(fp) == 0);
-+	struct selinux_opt option = { SELABEL_OPT_PATH, fc };
-+	struct selabel_handle *handle =
-+		selabel_open(SELABEL_CTX_FILE, &option, 1);
-+	assert(handle);
-+	selinux_restorecon_set_sehandle(handle);
++	(void)name;
++	(void)flags;
++	assert(lstat(path, &sb) == 0);
++	return keep_label(&sb, context, size);
++}
 +
-+	unsigned int flags = SELINUX_RESTORECON_RECURSE |
-+			     SELINUX_RESTORECON_IGNORE_MOUNTS | mode;
-+	proc_kind = before;
-+	assert(selinux_restorecon_parallel(root, flags, threads) == 0);
-+	labeled_by_fd = 0;
-+	labeled_by_path = 0;
-+	proc_kind = kind;
-+	int rc = selinux_restorecon_parallel(root, flags, threads);
-+	assert(unlink(file) == 0 && rmdir(root) == 0 && unlink(fc) == 0);
-+	assert(rc == 0);
-+	/* Only a /proc/self/fd that resolves may be used to reach an object. */
-+	assert(labeled_by_fd == (kind == OWN_PROC ? 2 : 0));
-+	assert(labeled_by_path == (kind == OWN_PROC ? 0 : 2));
-+	selinux_restorecon_set_sehandle(NULL);
++/* The last label set was @context, and it was set on @path. */
++static void check_labeled(const char *path, const char *context)
++{
++	struct stat sb;
++
++	assert(lstat(path, &sb) == 0);
++	assert(labeled == sb.st_ino && !strcmp(label, context));
++	labeled = 0;
 +}
 +
 +int main(void)
 +{
-+	const size_t threads[] = { 1, 2, 8 };
-+	const unsigned int modes[] = { 0, SELINUX_RESTORECON_IGNORE_NOENTRY };
-+	unsigned int cases = 0;
++	char tmp[] = "/tmp/semanage-setfiles-link-XXXXXX";
++	char root[PATH_MAX];
++	char fc[PATH_MAX], store[PATH_MAX], moved[PATH_MAX], path[PATH_MAX];
++	struct selinux_opt option = { SELABEL_OPT_PATH, fc };
++	struct selabel_handle *handle;
++	unsigned int setup = SELINUX_RESTORECON_IGNORE_MOUNTS |
++			     SELINUX_RESTORECON_IGNORE_NOENTRY;
++	semanage_handle_t sh = { 0 };
++	FILE *fp;
 +
-+	for (int before = 0; before < PROC_KINDS; before++)
-+		for (int kind = 0; kind < PROC_KINDS; kind++)
-+			for (size_t m = 0; m < 2; m++)
-+				for (size_t t = 0; t < 3; t++) {
-+					pid_t pid = fork();
-+					int status;
-+					assert(pid >= 0);
-+					if (!pid) {
-+						run_case(before, kind, modes[m],
-+							 threads[t]);
-+						_exit(0);
-+					}
-+					assert(waitpid(pid, &status, 0) == pid);
-+					assert(WIFEXITED(status) &&
-+					       WEXITSTATUS(status) == 0);
-+					cases++;
-+				}
-+	printf("Restorecon with a foreign /proc: %u cases passed.\n", cases);
++	assert(mkdtemp(tmp) && realpath(tmp, root));
++	assert(snprintf(fc, sizeof(fc), "%s/file_contexts", root) > 0);
++	assert(snprintf(store, sizeof(store), "%s/store", root) > 0);
++	assert(snprintf(moved, sizeof(moved), "%s/moved", root) > 0);
++
++	/* The configured name of the store, and where it is moved to. */
++	fp = fopen(fc, "w");
++	assert(fp);
++	assert(fprintf(fp, "%s(/.*)?\t%s\n", store, STORE_CONTEXT) > 0);
++	assert(fprintf(fp, "%s(/.*)?\t%s\n", moved, MOVED_CONTEXT) > 0);
++	assert(fclose(fp) == 0);
++	handle = selabel_open(SELABEL_CTX_FILE, &option, 1);
++	assert(handle);
++	selinux_restorecon_set_sehandle(handle);
++	/* First call: libselinux initializes with no mounts to exclude. */
++	assert(selinux_restorecon(store, setup) == 0);
++
++	/* Control: the store is a plain directory. */
++	assert(semanage_mkdir(&sh, store) == 0);
++	check_labeled(store, STORE_CONTEXT);
++	assert(snprintf(path, sizeof(path), "%s/active", store) > 0);
++	assert(semanage_mkdir(&sh, path) == 0);
++	check_labeled(path, STORE_CONTEXT);
++	assert(rmdir(path) == 0);
++
++	/*
++	 * Now the store is a symbolic link to where the directory went. Its
++	 * files are labeled, with the labels of the place where they are, as
++	 * restorecon labels them.
++	 */
++	assert(rename(store, moved) == 0);
++	assert(symlink("moved", store) == 0);
++	assert(semanage_mkdir(&sh, path) == 0);
++	check_labeled(path, MOVED_CONTEXT);
++	assert(snprintf(path, sizeof(path), "%s/active/commit_num", store) > 0);
++	assert(semanage_copy_file(&sh, fc, path, 0600, false) == 0);
++	check_labeled(path, MOVED_CONTEXT);
++
++	selinux_restorecon_set_sehandle(NULL);
++	assert(unlink(path) == 0 && unlink(fc) == 0 && unlink(store) == 0);
++	assert(snprintf(path, sizeof(path), "%s/active", moved) > 0);
++	assert(rmdir(path) == 0 && rmdir(moved) == 0 && rmdir(root) == 0);
++	printf("Relabeling in a policy store that is a link: passed.\n");
 +	return 0;
 +}
 -- 
