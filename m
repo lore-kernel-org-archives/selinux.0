@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492190;
-	b=pWtTSq8uTEeTBMSC0x3elbh6iok3DgAwLH+VmqFYIrVwmVUnRVZj8dgJelwnIYmM4dEx
-	 bNC9iJM0PgvB0yyGcGxqqoZyL1SF/ukdWXO1hH+hR16/DGhrwl8EC25sB4kLK+A4qd64m
-	 FYRrlcm1JzPBVxmQyheX3fdLG8ReTmqXFtg++SCmMh65G8sg+/YxB02Yoxvvy48NoSDiz
-	 mtIIH6LOqa2M6zG5qF72XIeb8RgVCTNzI2FZ4HA3xHssaLYhNV3R3DAESWfsMTMpyPUSt
-	 P30QZ20PxaHbqbBdK886zgzGUd11wm5kIdGymym3OvRtKb6AymBuaALDzdoy/ktwBvw==
+	t=1798492191;
+	b=gJ8ZSPIEPhXEZoZlbbim2kAgT6mO4H/JEANJwzUgkbZ9zANCq1rD9VWWBkS/Eqsy8vWF
+	 WO4H6URKzsJdYUGsWSpm+vqhdrU2wwgMFF+MvOqkPNTyZCxk2fSGDXz92nyUVfA035OPu
+	 2LyghgJMwS+O2+eZpCOPRWs7XqMcJrVfBffrBrym/49ar2cNBC3kcp9WzZ0msykvrEObl
+	 vbkMLuvYGr9nI7QDztzIQ9zhEYkt0SwfxxUceh029ZE10Aky9iXTLdUSxkuLVyB15GrM1
+	 feOKeHamxn6bwAt7TtIpDfmVp4H5+GBeFjLq+1aPR2CNt1Xv5eghoAcOUIW4dQcMpCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492190;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492191;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=RxHfOf2oDRRTlyLD1qoNKCeBSRrZkCRdFhWtPTTa+/o=;
-	b=py1YD9Mhsy+7mmA/zxOjYUsiJJdsNr2FQif41jRpq9K7whQawocV6QrJIZUyfGOOwUta
-	 tc8//bEyPglNbPVmVXomJjl0X1A2aV82+aum6maSEjzyTkN4toSpyWxRuQvByL/S54tfF
-	 wEFg+uQQaVlttWK9LHKGYu33tfYigfxWnzmG7z9H7pFDke9ZSITTGNzt/UMJNsKV9Ekb4
-	 3bQNevMQyJQKS04MG6ubY2x+OwnBokM5Mg29kD3sp9lpHKJdzup8RS109mDOFPA05JGMw
-	 d858O1dK5ZJDpftwgd2afaLWY7b+liyukQ+oCh/fzjbVLVk2oPhlhE4bbL5vvCCp9+g==
+	bh=zm5Fy73+WSOhxtOwfbwSBEorVI67z3fywqYORrTftx4=;
+	b=wBlvlDIsBpYco8nJYKMXAzSoH2pgF7R7Qa/o9Cyrs0xLxvmrUDkrJ5H+MAsh5JaqRJCZ
+	 NiUFF52nWGphuEDXqKfNA51gZujbTMdUwVmmoBgFStr/dQH4bBx0Up7Cbqt43EJutnqGW
+	 fLVvPKLDuvhPPAfQGRc7keVK0b5gAIu1+pXnZPKLxLn7bEJ1mMmRL0EOQuhJucY1x893P
+	 d0eIx4nsw3LOflGIcCLqp87udBKGlZI3D6LvI3/jN9Kku1D0+gGmclIPKieUninAVccLt
+	 /nZNXhxfsbiZRaLuiELSfPaaJWdxF7/4w2GavSTW1D8jQYwfBl6c1Wvkybf6nzijujw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CrF1BPt4;
-	arc=none smtp.remote-ip=209.85.222.180
-Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lm6gsraA;
+	arc=none smtp.remote-ip=209.85.222.179
+Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com [209.85.222.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FD0B606A6A2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AD96606A695
 	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FD0B606A6A2
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AD96606A695
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CrF1BPt4
-Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-953020da262so852665885a.2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lm6gsraA
+Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-9545d18b1bdso622652785a.0
         for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492189; x=1799096989; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492190; x=1799096990; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RxHfOf2oDRRTlyLD1qoNKCeBSRrZkCRdFhWtPTTa+/o=;
-        b=CrF1BPt4J7Z+oGZW/BX3g3rnOpZmJ6qYiKsgvMP2iPXmTc89pxxwLYlKMivS7T/oZ0
-         xpHJizB0tnpqOhTB07+VOqESTwFZmxQYOA45ZKNAYi9+4Mmt2o6e3B1gG6Ahu/iIhhlF
-         v7nCfI027vspPO0kUAK2G+NzcyZxFy4NyheeSM2HHRiRmX6GVh32T8/l7vSgKfkbpBXD
-         l26a/vzwyhXdKc3cNaySNtrvlCYte9qkog5CpXsOGJWf9WvqSslR9eKyZ/AE+A2jn5go
-         D4ccMpk4ZFg+eh+eQyfABPmDYp4SqKwR15jxjzvXr754mgd2AzE1GPWyVcmwS0DNNaDT
-         aqyQ==
+        bh=zm5Fy73+WSOhxtOwfbwSBEorVI67z3fywqYORrTftx4=;
+        b=lm6gsraANFQdbgyUDTEyOtHQW4BxYpfxmDExlmTpRHJ31UJXukBjnBf5ILpNsqXwkJ
+         ZLTyh4r3rMR9cMhO/SDy/g5OBM+0jHhPgoP4NdjI/1XElL/qsXFe5dVek83mn6udm+Ys
+         9PmVHeIFk7D5V9EqagwlBp4iKk2R/fOXrR8vcGL/gVmmapXwHHTFpC0M++KtWJeQBMKo
+         G4cN4NZRcE7u1xnl/wAQWRBIN9SwBK0SYB0QR7ODTh4TmjRblh3pfW0qtk8kJQwjjXf4
+         isC6wxptzucrSne+aG+XgWTuIbg8YLSIwkUB1JSqCqJo0+GFi6L7xlpy8f2Nc6vwWDdm
+         Uotw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492189; x=1799096989;
+        d=1e100.net; s=20260707; t=1798492190; x=1799096990;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RxHfOf2oDRRTlyLD1qoNKCeBSRrZkCRdFhWtPTTa+/o=;
-        b=RoCnEfT5Q1pm24yNOcHOz5YAeUMvmXfVtgZ3egOSjiqmALQhE7iq4nH06k4cMvLQFy
-         vUqRBGcQCdutx8ruQJYEhRiVKcfMqvj01bzSxfjLUgnVeWvl4P9t5PaLu6ykkwdpWQRF
-         oaLkld58Uo2Q/6PFfp+UeCtnm9ru9+4nhAus3juU2eXCvzkS5AJRyxQPG/VbarjPvuux
-         WiTZANcKcw7IaZ1DODHkoJTKQxm37ACjdwWQtdTlsvADr3U4g/lds3JXRAdpnBbURxfb
-         s9Vsy9tj8CnC+gUrL9BlflHFXCKFtYK8EsGMoC1FIWzLIWB2GBuUf+qK8bf+7+Pxx0xo
-         q8fA==
-X-Gm-Message-State: AB4q+uFnF1k2TF69Dd28mUzohmwzQOd8JNn8AW8NEnORP6FrkZYDBJjY
-	CIISmNI0hlWcQ9/vGu+27led+OnBLWyLZHSWYa7w8k+OnTUnefJ+skFwFXW+QJUB
-X-Gm-Gg: AZFdTZdFz6po34jfYOIB8Pg/Q/PNy63aJmVDLG7AwjopDK05LGGjJT+CssJ8E342k5p
-	uIFfsCu/M+pS+aZKrDRnxI9jL0KqIw/T3vrGZQpt3xJIdZ/sA90wAiynDD+r+uTmYFK9z1qgS3s
-	gvuXcJ10rN7Sh4gzetIKBWvyN3HFLz+zWjqNo60O9FlK38m++AGB/OX3UvAWYSFPU2m04Xjj37r
-	fzQdWY8jYZ40+5OwCix5t+ckpb2P7E13jkY5NwihwOSQ1EgLiOmqu2WtmQV8l4bTGXLQcGBqYyF
-	hc7rqvFHc2loISJL5W1eFVZGROa1sqFkRkHVjSQas7uqCfnktg+xa8mx1RfNEZougP6ep47bojK
-	D62MmCN7QK6gZ70CpYBg0v+Xc+O1LelogBp5EdFKBrs/8RKpTmKPYrRLO3FPFRz4a4MfxpSaENv
-	2B/VgEQXYMwL7fS9kk0JKk1j+NoP93dJdTF7PoEhJUb3Qwv4XoJo3Vy68r1QRN3yPpkxcUJG5DQ
-	DX8pOJO0st8gSYHI+CFCrKZZjk/orDjFP0MidNPb2Ec1URhpV2kn4MTRkT0HEkwxXsT++zBX5DA
-	Jazjq3CJ8n2u7sYJtKXLhZFsVotQDUv14dYcOsyN75wM5BwEuMm9lB8mSfslXhFthbSAyuNYZ1C
-	eIU5GDPFUWfHWRjiiSNJzClf6gTTwbyVdDGR84nAL+AhFoekp0+7Takou2bZ8syCSasYgViLtq/
-	3ztC8EGEy6Y/CJTTHZ9hIYFDEaC8T4vq8I36LMc80Cqy7MC4EunvDSVegm9g3912g+aGai
-X-Received: by 2002:a05:620a:19a1:b0:953:c101:87ba with SMTP id af79cd13be357-9562b45e8a1mr4155090385a.55.1798492189295;
+        bh=zm5Fy73+WSOhxtOwfbwSBEorVI67z3fywqYORrTftx4=;
+        b=McrV/4HvtVpyWPo0f8XXc/L7k6yNyEI3s3EgdtAukUDPruFWTskHYuKDr/BBXFcyrT
+         lOjMsqYX+aK6BIvaXzo1uQjDVHCxPUcKbgshb3zfK54uPvuX4bgB4w8TdVSb0axMVfmD
+         7s7UZNrPY0G7mDH/+nC9xXDX6xurtLirfoEqu7MZItZZMI4E8MTBgcqVMFlBqDPoIo9k
+         cPV4IsiE9iLQ9c8pDzzUACiD/Y6OHsRyQEQCH9LSZW0uMUtUynH1vq0EPDTpwXGD6Pd4
+         UI83LVNRKhrGet2TSy+GfxvIRuLDDdA7q0NRZhQGIAulbD9tSgYPbmiTJDfc+AmKGlFK
+         TrPg==
+X-Gm-Message-State: AB4q+uEOfHVnZTKDmkf1qrwMxQMbxSEtU+PIGeZOaKI9VC5Yf5sVJ+3i
+	7KQ3iSA3y/pG58mIDeJYyIQ/KiOaXK9nQwKJa2sl6TS326gFvWo9VbozUicP/W4d
+X-Gm-Gg: AZFdTZcP5xYgCRyLlneDTpCgni24O1JF2VBnpwpN1rJW8ducul/UZwR2Zqq2IHgIWXZ
+	sRNwhc+RvYVqOVMsoYH2XocmuHYDbexXDFtD2L0JEmrymf1VbtvdWDMCL0mMcVbZIbXPtXQidjB
+	0ctUOoWpSUgUY3jSiikQHLRVat6wAUgQZDRJw+OYyw6vVJYfQspyISJYJLTau1+Alr8actgT884
+	Xc9lLehsjlWXKW8+iQ+DzTC1+Y9t7IJhPT1Gsftj/u3dYjBhO/h3dfn8NGlKGbizn/SGYKUM92f
+	EtXs1gq3fiqsT1//SE7GQQpsIZD8bwpR7Rzu6JlTTMVslj8NI5xxNQbCCK6LPFXacILHkUaXEop
+	L1CDYlX+Ti7+83oBQcgPF5uEa4neUtj9uUjORha7EPZNwKiiU+ZYVu9NKGEMcHvI+BdEJdo/Ax7
+	m6ZFazO2QBPFf9nW3/vLaClkRDGjaCBiXum2UykS4eIZ6M0vm9RRcznE6DoW630yccUVCu3f2iV
+	kbotkDda9/OuNNfx9A/WWxbDtM54gbvnSleKO3MYHL8sPHs+aHLxT+UWogqrKg1z4rlIRj1VbUr
+	tPF+B4JnjnXV/5DIjfWghdC0FD5jXJs8kGriBuNgRK64SD5anIU6F/QZpNQa/FzhYg+kr2w7Hlm
+	7QoKm9XgmqzdySdTPRFwJcHHSPyFECjy/iHuCB5yZpZrCNbd8rEjqchyj6rcU7SUBwptX4hOJ9P
+	BE+D2kxndh6gbPAkxGOAumEolcWqDAeEFzoM9rr/k4ZIZtjjX/5RMKY8HHGgBAiX9iF+Ek
+X-Received: by 2002:a05:620a:440c:b0:940:7e5c:7424 with SMTP id af79cd13be357-9562b93e340mr3859284485a.66.1798492189938;
         Mon, 28 Dec 2026 13:09:49 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.48
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Mon, 28 Dec 2026 13:09:49 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 270/423] sandbox: do not write seremote and rc.xml through a symbolic link
-Date: Mon, 28 Dec 2026 16:03:41 -0500
-Message-ID: <20261228210648.3758819-270-stephen.smalley.work@gmail.com>
+Subject: [PATCH 271/423] python/sepolicy: quote the paths of a generated .fc file for m4
+Date: Mon, 28 Dec 2026 16:03:42 -0500
+Message-ID: <20261228210648.3758819-271-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,251 +104,169 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-At every start sandboxX.sh writes ~/seremote and
-~/.config/openbox/rc.xml by their names.  In a home directory that is
-kept with sandbox -H, a program of an earlier sandbox can leave a
-symbolic link at one of the names, and the next start then writes
-its text to the file that the link names, in the directories of the
-new sandbox.
+sepolicy generate writes the paths of the program, the init script and
+the -w files and directories to NAME.fc as regular expressions.
+NAME.sh then builds the module with the refpolicy Makefile, which runs
+m4 over that file, and re.escape() leaves words and the quote
+characters of m4 as they are. A word of a path that is the name of an
+m4 builtin or of a refpolicy macro is expanded: "-w /srv/app/shift"
+gives an entry for "/srv/app/?", and a path with a macro that expands
+to a newline adds an entry with a path and a context of its own, for
+example where the program to confine is a symbolic link to a file with
+such a name. With "-w DIR/*", directory names like "changecom" and
+"patsubst" can be put together to a macro call that runs a command
+when the module is built.
 
-Write each file under a new name and move it into place, which
-replaces a link and does not follow it.  The files get the modes
-that they had.  A ~/.config or ~/.config/openbox that is a link to a
-directory is used as before.
+Put each path in m4 quotes. The quote characters themselves cannot be
+escaped for m4, so write them as \xhh, which only the regular
+expression gives a meaning to. Do the same for white space, which ends
+the pattern of an entry and is not helped by the backslash that
+re.escape() puts in front of it, and for a double quote, which ends the
+string that the pattern becomes in the module.
 
-Fixes: d7258412392f ("policycoreutils: sandbox: allow users specify sandbox window size")
-Fixes: 9e0c737307e1 ("Swith to using openbox for window manager rather then matchbox")
-Reference: ANT-2026-VRZHAJSN
+The entry of a path without these characters is the same as before
+once m4 has taken the quotes off.
+
+Reference: ANT-2026-VG7H2WYD
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- sandbox/Makefile               |   1 +
- sandbox/sandboxX.sh            |  18 +++-
- sandbox/tests/test_sandboxX.py | 165 +++++++++++++++++++++++++++++++++
- 3 files changed, 181 insertions(+), 3 deletions(-)
- create mode 100644 sandbox/tests/test_sandboxX.py
+ python/sepolicy/Makefile                  |  1 +
+ python/sepolicy/sepolicy/generate.py      | 10 ++-
+ python/sepolicy/tests/test_generate_fc.py | 96 +++++++++++++++++++++++
+ 3 files changed, 106 insertions(+), 1 deletion(-)
+ create mode 100644 python/sepolicy/tests/test_generate_fc.py
 
-diff --git a/sandbox/Makefile b/sandbox/Makefile
-index 8de6fab1c067..e910d3490dbf 100644
---- a/sandbox/Makefile
-+++ b/sandbox/Makefile
-@@ -56,6 +56,7 @@ test: seunshare tests/fail_caps.so
- 	@$(PYTHON) tests/test_default_type.py -v
- 	@$(PYTHON) tests/test_savefile.py -v
- 	@$(PYTHON) tests/test_exit_status.py -v
-+	@$(PYTHON) tests/test_sandboxX.py -v
- 	@$(PYTHON) test_sandboxX.py -v
- 	sh ./tests/test_seunshare_var_tmp.sh
- 	@$(PYTHON) tests/test_save_prompt.py -v
-diff --git a/sandbox/sandboxX.sh b/sandbox/sandboxX.sh
-index a82d10380952..b972a3ace5d5 100644
---- a/sandbox/sandboxX.sh
-+++ b/sandbox/sandboxX.sh
-@@ -7,8 +7,21 @@ export TITLE="Sandbox $context -- `grep ^#TITLE: ~/.sandboxrc | /usr/bin/cut -b8
- [ -z "$3" ] && export DPI="96" || export DPI="$3"
- trap "exit 0" HUP
+diff --git a/python/sepolicy/Makefile b/python/sepolicy/Makefile
+index e53b9dfd0ce9..dda7e229c48e 100644
+--- a/python/sepolicy/Makefile
++++ b/python/sepolicy/Makefile
+@@ -24,6 +24,7 @@ sepolgen:
  
-+# Write the standard input to the file $2 with the mode $1, less the umask.
-+# The file is written under a new name and moved into place, so that a
-+# symbolic link at its name, which a program of an earlier sandbox with this
-+# home directory may have left there, is replaced and not followed.
-+write_file() {
-+    local mode tmp
-+    mode=`printf %o $(( $1 & ~0$(umask) ))`
-+    tmp=`mktemp "$2.XXXXXX"` || return 1
-+    cat > "$tmp" && chmod "$mode" "$tmp" && mv -fT "$tmp" "$2" && return 0
-+    rm -f "$tmp"
-+    return 1
-+}
-+
- mkdir -p ~/.config/openbox
--cat > ~/.config/openbox/rc.xml << EOF
-+write_file 0666 ~/.config/openbox/rc.xml << EOF
- <openbox_config xmlns="http://openbox.org/3.4/rc"
- 		xmlns:xi="http://www.w3.org/2001/XInclude">
- <applications>
-@@ -48,14 +61,13 @@ if [ "$WAYLAND_NATIVE" == "no" ]; then
-             export WAYLAND_DISPLAY=sandbox-x11-only
-             export XDG_SESSION_TYPE=x11
-         fi
--        cat > ~/seremote << __EOF
-+        write_file 0777 ~/seremote << __EOF
- #!/bin/bash -x
- export DISPLAY=$DISPLAY
- export XAUTHORITY="$XAUTHORITY"
- export WAYLAND_DISPLAY=$WAYLAND_DISPLAY
- "\$@"
- __EOF
--        chmod +x ~/seremote
-         /usr/share/sandbox/start $HOME/.sandboxrc
-         export EXITCODE=$?
-         kill -TERM 0
-diff --git a/sandbox/tests/test_sandboxX.py b/sandbox/tests/test_sandboxX.py
+ test:
+ 	@$(PYTHON) test_sepolicy.py -v
++	@$(PYTHON) tests/test_generate_fc.py -v
+ 	@$(PYTHON) tests/test_generate_initscript.py -v
+ 	@$(PYTHON) tests/test_generate_symbols.py -v
+ 	@$(PYTHON) tests/test_gui_customized.py -v
+diff --git a/python/sepolicy/sepolicy/generate.py b/python/sepolicy/sepolicy/generate.py
+index 89d4f5264661..ebdc42fc76ae 100644
+--- a/python/sepolicy/sepolicy/generate.py
++++ b/python/sepolicy/sepolicy/generate.py
+@@ -1088,7 +1088,15 @@ allow %s_t %s_t:%s_socket name_%s;
+ 
+     def generate_fc(self):
+         def render(template, path):
+-            pattern = re.escape(path)
++            # The file is expanded by m4 when the module is built: quote the
++            # pattern, so that no word in it is taken for a macro.  The quote
++            # characters of m4 cannot be escaped for it, white space would
++            # end the pattern, and a double quote would end the string that
++            # the pattern becomes in the module: write those in a form that
++            # only the regular expression gives a meaning to.
++            pattern = "`%s'" % "".join(
++                r"\x%02x" % ord(c) if c in "`'\" \t\n\v\f\r" else re.escape(c)
++                for c in path)
+             return re.sub(r"TEMPLATETYPE|FILENAME|EXECUTABLE",
+                           lambda m: self.name if m[0] == "TEMPLATETYPE" else pattern,
+                           template)
+diff --git a/python/sepolicy/tests/test_generate_fc.py b/python/sepolicy/tests/test_generate_fc.py
 new file mode 100644
-index 000000000000..31cb39bae7ad
+index 000000000000..e612c70988d9
 --- /dev/null
-+++ b/sandbox/tests/test_sandboxX.py
-@@ -0,0 +1,165 @@
++++ b/python/sepolicy/tests/test_generate_fc.py
+@@ -0,0 +1,96 @@
++"""Check that m4 leaves the paths of a generated .fc file as they are.
++
++The policy module is built with the refpolicy Makefile, which runs m4 over
++NAME.fc. A path is written there as a regular expression, and its words are
++names of files that others may have chosen: "shift", "dnl" or the name of a
++refpolicy macro must not be expanded, and no character of a path may end the
++entry or start another one.
++"""
 +import os
++import re
 +import shutil
-+import stat
 +import subprocess
++import sys
++import types
 +import unittest
-+from tempfile import mkdtemp
 +
-+SANDBOXSH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sandboxX.sh")
++# generate.py of this tree, without setools and without a policy
++sys.dont_write_bytecode = True
++HERE = os.path.dirname(os.path.abspath(__file__))
++sepolicy = types.ModuleType("sepolicy")
++sepolicy.__path__ = [os.path.join(HERE, "..", "sepolicy")]
++sepolicy.get_all_types = sepolicy.get_all_attributes = list
++sepolicy.get_all_roles = list
++sepolicy.PORT = None
++sepolicy.info = lambda *args: []
++sys.modules["sepolicy"] = sepolicy
++
++from sepolicy import generate  # noqa: E402
++
++# What the entries need of the support macros of refpolicy, and two macros
++# that a path can do harm with.
++SUPPORT = """\
++define(`gen_context',`$1:$2')dnl
++define(`BLANK',` ')dnl
++define(`NL',`
++')dnl
++"""
++
++NAMES = ("shift", "dnl", "include", "esyscmd", "changecom", "gen_context",
++         "NL", "a#b", "a`b", "a'b", "`a'", "'a`", "a\\'b", "'dnl",
++         'a"b', "a b", "a ", "a\tb", "a\nb", "a\rb", "a\vb", "a\fb",
++         "a(b)c", "a,b", "a$1b",
++         "a`'BLANK`'system_u:object_r:bin_t:s0`'NL`'/etc/shadow")
 +
 +
-+class SandboxXTests(unittest.TestCase):
-+    """sandboxX.sh runs in a home directory that the programs of earlier
-+    sandboxes may have written to (sandbox -H): it must not write its own
-+    files through the symlinks it finds there."""
++@unittest.skipUnless(shutil.which("m4"), "m4 is required")
++class GenerateFcTests(unittest.TestCase):
++    def entries(self, policy):
++        "Return the fields of the entries of the .fc file after m4"
++        m4 = subprocess.run(["m4"], input=SUPPORT + policy.generate_fc(),
++                            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
++                            universal_newlines=True)
++        self.assertEqual((m4.returncode, m4.stderr), (0, ""))
++        return [line.split() for line in m4.stdout.split("\n") if line]
 +
-+    def setUp(self):
-+        self.dir = mkdtemp(prefix="sandboxX_test")
-+        self.home = os.path.join(self.dir, "home")
-+        self.outside = os.path.join(self.dir, "outside")
-+        os.mkdir(self.home)
-+        os.mkdir(self.outside)
-+        self.victim = os.path.join(self.outside, "victim")
-+        with open(self.victim, "w") as f:
-+            f.write("victim\n")
-+        os.chmod(self.victim, 0o600)
-+        with open(os.path.join(self.home, ".sandboxrc"), "w") as f:
-+            f.write("#! /bin/sh\n#TITLE: test\n")
++    def check(self, entry, path, *fields):
++        "Verify that entry has these fields after a pattern for path alone"
++        self.assertEqual(entry[1:], list(fields))
++        self.assertTrue(re.fullmatch(entry[0], path),
++                        "%r does not match %r" % (entry[0], path))
++        self.assertNotIn('"', entry[0])
 +
-+        # Run a copy of the script that starts stand-ins for the X server,
-+        # which only reports its display number, and for the start helper.
-+        stubs = {"/usr/bin/Xephyr": "echo 1 >&5", "/usr/share/sandbox/start": "exit 0"}
-+        with open(SANDBOXSH) as f:
-+            script = f.read()
-+        for path, body in stubs.items():
-+            stub = os.path.join(self.dir, os.path.basename(path))
-+            with open(stub, "w") as f:
-+                f.write("#!/bin/sh\n%s\n" % body)
-+            os.chmod(stub, 0o755)
-+            self.assertIn(path, script)
-+            script = script.replace(path, stub)
-+        self.script = os.path.join(self.dir, "sandboxX.sh")
-+        with open(self.script, "w") as f:
-+            f.write(script)
++    def test_plain_path(self):
++        "Verify that the entry of an ordinary path is what it was"
++        policy = generate.policy("demo", generate.DAEMON)
++        policy.set_program("/usr/bin/demo.d")
++        self.assertEqual(self.entries(policy),
++                         [[r"/usr/bin/demo\.d", "--",
++                           "system_u:object_r:demo_exec_t:s0"]])
 +
-+    def tearDown(self):
-+        shutil.rmtree(self.dir)
-+
-+    def run_sandboxX(self, wayland_native="no"):
-+        env = dict(os.environ, HOME=self.home)
-+        env.pop("WAYLAND_DISPLAY", None)
-+        # The script ends with "kill -TERM 0": give it a process group of its own.
-+        p = subprocess.Popen(["/bin/bash", self.script, wayland_native], env=env,
-+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-+                             start_new_session=True)
-+        out, err = p.communicate()
-+        self.assertEqual(p.returncode, 0, err)
-+
-+    def assertVictimUntouched(self):
-+        with open(self.victim) as f:
-+            self.assertEqual(f.read(), "victim\n")
-+        self.assertEqual(stat.S_IMODE(os.stat(self.victim).st_mode), 0o600)
-+        self.assertEqual(os.listdir(self.outside), ["victim"])
-+
-+    def assertInstalled(self, path, text, executable):
-+        self.assertFalse(os.path.islink(path), "%s is still a symlink" % path)
-+        with open(path) as f:
-+            self.assertIn(text, f.read())
-+        self.assertEqual(os.access(path, os.X_OK), executable)
-+        self.assertFalse([name for name in os.listdir(os.path.dirname(path))
-+                          if name.startswith(os.path.basename(path) + ".")],
-+                         "temporary file left behind")
-+
-+    def assertSeremoteInstalled(self):
-+        self.assertInstalled(os.path.join(self.home, "seremote"), "export DISPLAY=:1\n", True)
-+
-+    def assertRcXmlInstalled(self):
-+        self.assertInstalled(os.path.join(self.home, ".config", "openbox", "rc.xml"),
-+                             "</openbox_config>\n", False)
-+
-+    def test_empty_home(self):
-+        "Verify that seremote and rc.xml are written to an empty home"
-+        self.run_sandboxX()
-+        self.assertSeremoteInstalled()
-+        self.assertRcXmlInstalled()
-+
-+    def test_rewrite(self):
-+        "Verify that seremote and rc.xml of an earlier run are replaced"
-+        self.run_sandboxX()
-+        for name in ["seremote", ".config/openbox/rc.xml"]:
-+            with open(os.path.join(self.home, name), "w") as f:
-+                f.write("old\n")
-+        self.run_sandboxX()
-+        self.assertSeremoteInstalled()
-+        self.assertRcXmlInstalled()
-+
-+    def test_seremote_symlink(self):
-+        "Verify that seremote is not written through a symlink"
-+        os.symlink(self.victim, os.path.join(self.home, "seremote"))
-+        self.run_sandboxX()
-+        self.assertVictimUntouched()
-+        self.assertSeremoteInstalled()
-+
-+    def test_seremote_symlink_to_directory(self):
-+        "Verify that seremote is not created in a symlinked directory"
-+        os.symlink(self.outside, os.path.join(self.home, "seremote"))
-+        self.run_sandboxX()
-+        self.assertVictimUntouched()
-+        self.assertSeremoteInstalled()
-+
-+    def test_rc_xml_symlink(self):
-+        "Verify that rc.xml is not written through a symlink"
-+        os.makedirs(os.path.join(self.home, ".config", "openbox"))
-+        os.symlink(self.victim, os.path.join(self.home, ".config", "openbox", "rc.xml"))
-+        self.run_sandboxX("yes")
-+        self.assertVictimUntouched()
-+        self.assertRcXmlInstalled()
-+
-+    def test_rc_xml_dangling_symlink(self):
-+        "Verify that rc.xml is not created through a dangling symlink"
-+        os.makedirs(os.path.join(self.home, ".config", "openbox"))
-+        os.symlink(os.path.join(self.outside, "new"), os.path.join(self.home, ".config", "openbox", "rc.xml"))
-+        self.run_sandboxX("yes")
-+        self.assertVictimUntouched()
-+        self.assertRcXmlInstalled()
-+
-+    def test_openbox_symlink(self):
-+        "Verify that a symlinked ~/.config/openbox is used, but not a symlink in it"
-+        os.mkdir(os.path.join(self.home, ".config"))
-+        linked = os.path.join(self.dir, "openbox")
-+        os.mkdir(linked)
-+        os.symlink(linked, os.path.join(self.home, ".config", "openbox"))
-+        os.symlink(self.victim, os.path.join(linked, "rc.xml"))
-+        self.run_sandboxX("yes")
-+        self.assertVictimUntouched()
-+        self.assertTrue(os.path.islink(os.path.join(self.home, ".config", "openbox")))
-+        self.assertRcXmlInstalled()
-+        self.assertEqual(os.listdir(linked), ["rc.xml"])
-+
-+    def test_config_symlink(self):
-+        "Verify that a symlinked ~/.config is used"
-+        linked = os.path.join(self.dir, "config")
-+        os.mkdir(linked)
-+        os.symlink(linked, os.path.join(self.home, ".config"))
-+        self.run_sandboxX("yes")
-+        self.assertTrue(os.path.islink(os.path.join(self.home, ".config")))
-+        self.assertRcXmlInstalled()
-+        self.assertEqual(os.listdir(linked), ["openbox"])
-+
-+    def test_umask(self):
-+        "Verify that the files get the modes that the umask leaves them"
-+        for umask, seremote, rc_xml in ((0o022, 0o755, 0o644), (0o077, 0o700, 0o600)):
-+            with self.subTest(umask=oct(umask)):
-+                old = os.umask(umask)
-+                try:
-+                    self.run_sandboxX()
-+                finally:
-+                    os.umask(old)
-+                for name, mode in (("seremote", seremote), (".config/openbox/rc.xml", rc_xml)):
-+                    path = os.path.join(self.home, name)
-+                    self.assertEqual(stat.S_IMODE(os.stat(path).st_mode), mode, name)
-+                    os.unlink(path)
++    def test_names(self):
++        "Verify that each path has one entry of each kind, for itself"
++        for name in NAMES:
++            path = "/nonexistent/" + name
++            with self.subTest(path=path):
++                policy = generate.policy("demo", generate.DAEMON)
++                policy.set_program(path)
++                policy.set_init_script(path)
++                policy.add_file(path)
++                policy.add_dir(path)
++                entries = sorted(self.entries(policy), key=lambda e: e[1:])
++                self.assertEqual(len(entries), 4)
++                self.check(entries[0], path, "--",
++                           "system_u:object_r:demo_exec_t:s0")
++                self.check(entries[1], path, "--",
++                           "system_u:object_r:demo_initrc_exec_t:s0")
++                self.check(entries[2], path, "--",
++                           "system_u:object_r:demo_rw_t:s0")
++                self.check(entries[3], path + "/below",
++                           "system_u:object_r:demo_rw_t:s0")
++                self.check(entries[3], path,
++                           "system_u:object_r:demo_rw_t:s0")
 +
 +
 +if __name__ == "__main__":
