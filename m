@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492188;
-	b=l2u3qDn4Hz7bQN+HuDRW77u1RofLPPrYpKO9Id0IQMTn4mTI+FxCYvG6UEJkJ/WC/ghk
-	 hzDhGJ36Ng1qQs1DmpB00JvilwhhDXwdYGydMng2dJwY30ZZVhQL6w+ntEb+wBAmxUfUR
-	 uwx70O0Fp9IXBCiWFQSvsW+0EDry023+zH3YLorT3ME+AkOMQ3FCl52ZfLJEV9tA3CfCy
-	 /aFJw2Wd1UDV1sAjGSXXejdLPDqRvkEmDW1HPhILKSymjUvj27ysej+sbZ8fzGfk9wC2K
-	 SvXtU+RSEHtBlR4b4f7GC9omaDrPHdJcjghXcTxVLGg6yqF+CJrBCDopDiqa38O6bJQ==
+	t=1798492189;
+	b=LT+xw+4iIVQ4llqYIz3eqpLrzCXTx4aapjDSAGO8kCyFPHfA4M/ZvRvcMSVshQWQSszs
+	 ny/+vOm6C9rfRM3E4yOpcrc4gHNmrAjqzCGorZQrUYFh39rOaeVNNFFY17N0vTlgA9LuM
+	 /rvOBM9o/tLgHQMqPOK0N2zc8Ag2QYojS433bXFECdaVYRFTChqt0szD6v6gb+5v71Dzj
+	 zhhHVTFSiqRs8hrkCIzEvtT7yOAZApBcrvMcGINxuLq0hmRJkATVgNDCcmjjYhnkicjPW
+	 uDIEMLq534jTb/HsSaVXomeSdt6fxzpJEocatP9Q5wvxKul4oGMVEOSDhmuVzyxNRhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492188;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492189;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ZVTMYcx2GzyvYzg0pu+3KJezI4D1YqXtXmEO83puzNw=;
-	b=IVo5u1zDp7jVVrc/cNblMGLjh8ZgfLZIOBR+uojBKGQpodylCJh7SGIFvalMSILHfx3x
-	 uqjXtKI0gBQKJBGWOEIgCzkwmOKpf7zHnjszAOuXvu508K1dcBw51khCbXIvjzmtjVn2T
-	 /1M23TGCyAxUx4zfoqu1/VvmQ+CLpWSQmqFzqWQVT3olVn7EzRGLiBXLZh0Veb5UaG2Mm
-	 JeoBb3CE2oKxPVVivORH6Ou+jufr8nnPKSUrDWqCVigJup6iWihl8Lbw8tVhkIt9UkKSM
-	 Tkz2LGiuyasSugyAIj9tw4H4XVy8Fn3WovmD3S/BgO44MeXa6Y43DywKs15MHuw0e8Q==
+	bh=FbBLS81NoYhjpGdtG8rnpghUpJ88c5PX5NMnAGbq0Dg=;
+	b=SwNNzsFMecYaFVR8VB3ledmIwku1qwktkDzeayZ7HYW/3vvxltb5FElHrS08XE71jhv6
+	 BW5Xn+enXsUUHVpMnmTq0x1jDlVSEC0Mscp9ybscpE3If+9OtnlZEkf32jnbVNmB95xFl
+	 p64l5QDlcm/yJplUOadsjD28xy2hzfGTGo9BOJUYla4fNXB//r/78e4FAQz6CYzIoqZmY
+	 xivgm1x+3xnAlfykBbwCaDAZCP/HXliIXKd4nwATOW4x8LC6uBhjU+acB+rTVd+m5nGnT
+	 4C92mpeYEB+0lTNpn9dh1l2c76OpIq0wTlPiCzXuJ4HYirM9bvyPgp9tS03UJHWg59w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nVuYLG9i;
-	arc=none smtp.remote-ip=209.85.222.170
-Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eZL3tstt;
+	arc=none smtp.remote-ip=209.85.222.174
+Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FE96606A695
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FE96606A695
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C53D606A695
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C53D606A695
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nVuYLG9i
-Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-9528b562a48so671880485a.1
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eZL3tstt
+Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-95460a4e78cso689642585a.0
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492187; x=1799096987; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492188; x=1799096988; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ZVTMYcx2GzyvYzg0pu+3KJezI4D1YqXtXmEO83puzNw=;
-        b=nVuYLG9iOIuJ7iPP52BDpIiiSvwlUxsQJtddK39gYgq7XZI2RKH8LiWs/4uXNz55H9
-         nskpnGrlHEUP1zzgqBR8n9xxDgFqHNxVU5q1Qcl84mwUYZUvwjLvelOJ6lOLQfKDH5m5
-         1E/F58MLn8njLnysgUa0PKPn2VlF9pgr0kmdqHIOwE9ADQtfcCPTIubpjRPTvusrbZ0X
-         yMVZ+AszUpeGVpjrQC8YuNSB0z26Lju2VSoV2gSgHWMi4H0uxIlIQ4tLdZmH032cmTBV
-         axFzwxo4h4nADL/6HTPKT8dpIrF9cvc4jQvTfJ1+w8/1OP5ooysAHF8Iey8y0KqpcItJ
-         hcww==
+        bh=FbBLS81NoYhjpGdtG8rnpghUpJ88c5PX5NMnAGbq0Dg=;
+        b=eZL3tstt1mPodQYPCX9g9Cgwaa0gWoad8awvwgqhJHlwc0fY7k67x59ThtMpfqdxwR
+         5QUREdrVr1uJOug8o8ZzlUnzrlUNHqVr2SI+OIM8A2oIfpgPtN7Du+CFgK4bA7tN0nHI
+         1IpzLQXTW+ThDFXj0uEOejEIqwBsDmm8rDF8x2Bhj3L6H0x239lwE4Z5AQMIlsuh3NPq
+         mMd2y4mdK+GdKj2mrCLDjCLcNL3yn/F70ccCEARy0LrkDqpDQQYPAzWvCn78vIXv8XcU
+         IF5XngQVlI+xx2TDhw+XpzUH1U6P+UEBfVqZ886Scj9VSf+K/LOtMfjV8B2gSg2TKkAy
+         zgUQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492187; x=1799096987;
+        d=1e100.net; s=20260707; t=1798492188; x=1799096988;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZVTMYcx2GzyvYzg0pu+3KJezI4D1YqXtXmEO83puzNw=;
-        b=WkNyzRED7ezxdqUrvom1vijT2vx/d31RAtaJiqLqYzJbG5nxwwFlB8xSWdJLt2zXAp
-         RelHGsHx8PpPmC+0XAsWR9JfiULk1F/Xs1YvzTF0WbzVOoxWsoOGsR3oALP8p8mUvz+Y
-         EO+pM3rYg12BKRb5xVFjVwv8Slsqth5Cb290zS8d0kYsYs6ehkrL1tYoIAPai/0w5hjF
-         5ISpo7fjMNG13D3QGLNJCRszDMTvf3d5uxYGkmLbaARGbx8qmmJ104ZQcJt896+iEOD5
-         Dm7A2g/T16vsJtyEBBMGmRok63Cyo1LtR9FXl7N7cADngGlLpp1vtbgT4f3H14tcnCd5
-         AzoA==
-X-Gm-Message-State: AB4q+uFfoMVo8En6xYOeK5TFcjEacvHjoQkCKYjxh/f1ptvFKcQTV3V0
-	Nz0D75z8RJ02y36Wuxvi1GSXJQQJpI915se31izQRLfw5Fj8JOSOEd7bLF9AjZtS
-X-Gm-Gg: AZFdTZfSI348Lo9Fd4vl1ysV8Mr0WI1tOkD8eSiQMh1BOzh0zebXBRfZW55Mp3MO0bS
-	dM4nsLNxGPQIl31EVoJoRvN1anc9uFFF/kar2xzGJ/y5CmQmh5YhYNOQkRoKR8qIG7pOoO+2Tiu
-	ibvO9d/d4LgXpFLUJYAIRRjI5y+Rct/2KXok+GhOInR5qErgGDM0qSdvEbN/uo9x9riZLKSIGI9
-	j2DzvhijCEV69DUFrkCJcvTJo2kjXgMB49lzpkc1tmBr7/oEO0y+uR0vIFDwodjUly0MSGeeba1
-	3Zy+38gsgW6xh5rFmRJ7h0lDBUJi1mmlDvoSIO9eIsXv8JLphSYPR7yP27sAQ/1BTQfCPfv19eZ
-	5bU6wt/SiPSHbKa8W1Mi+o2GrtkzR4dt+//qRaWbfVfF8KZNDRU2ROHIdwal4nByCTslP3JwQlA
-	DvQTSQmumYNLeVH6Gy6bSrbJ5+QgNNawVSipwDYA1p4PeytaWd5Ie/2LTVQ29BAf0AvREh1nBKG
-	taFb3QD+LODNIe6fH5Y+xxEfgKfnqt8pg5pGPfyyZLXBCYw1Gi7fLM//KNubXM10qE/nNlg3q3d
-	xBlDTlxoZtLmObWyTlnTwWdlSA3YnBJPNB+Z3Jk9PoPOgjkN1H/f3MekrmlKF9lD7qqAZFlFJ6c
-	dskDSEtnEjWWeEqAse7i6ZdtCv/haaFiHDnaQisN4BTnJ60qI8agcJmj66nvrZP5K6lDkbHD/1m
-	USKLT9HrFQhbTr1mIJNEKOZ7U2casB29syic1TboUAoBObdbuSHW9Emv/z9BVAuHoU1Ih8
-X-Received: by 2002:a05:620a:4809:b0:93e:942f:b8b1 with SMTP id af79cd13be357-9562c5d0e9cmr3931454685a.64.1798492187381;
-        Mon, 28 Dec 2026 13:09:47 -0800 (PST)
+        bh=FbBLS81NoYhjpGdtG8rnpghUpJ88c5PX5NMnAGbq0Dg=;
+        b=bILv0z+CsiuhHzUkRzzUSLQ2QYAQd2AN2zyiqLBN4usn58tw/DtubWDSu6Bqm3SV+B
+         xLf6wzWTGnLlIzsk+HoUt8aN0GkDOVtTQuIu1GwxIrPXEG2NJjTM81uAZfuOwHwO6qhW
+         W/2QRrTtLnv5TaU0ZVma38WNamPbcermcLoaTASkWPf3u/V0/UaIuFg3NO3wIT/oQJSG
+         K34igZOYnxlTJU4m2rOY4vaabpXRQ+QadGqXP2teDftrjL2sFvJ158I41t2KHQ0LNGvx
+         15xqTNb0berVihsPsxv2RA7W2cPrgnRHAgF+0PdVp3DMKgKuRf5nKuWl46dgpfee6S+K
+         dEIg==
+X-Gm-Message-State: AB4q+uGkFwd3vSzy4YFPakVEvBDQs79sW2WQpCozkaTc117gwi6dv7QF
+	sz89UmiD0NQ9JJ1dlL5f6WFpXbJR3+0nUYSElEOS9pmJrnVjWu515CHrbpe2fifh
+X-Gm-Gg: AZFdTZcKlpecn7CknE/3LEFVJgFRth9v4HA6RSCZrTCRtWwDZTS/Mz3NDALVJHlv+PX
+	wrJtQ09iFiMJnGHrTSLpnISgT5gi2XR6lcHFovr+drYa1lQhArSSnBoi3vf5c5R4aJpcGWwYdJF
+	m27ewkZfCTDzNqsvu7Z1qFCjftBPC5le4XiCN617vw3Kf/XkwBrw9t7n5GxaIGl3AVbefzhJOaT
+	SMgQqvfzFSZ8J//1BzMsfcEQbbKbz7/+ebPpXpSbtkxaPJUf3fbGDI8dT33O3lym+EVc49Cp3FV
+	t7IcqdxAWgulHu/wnNsYgBXQVTsTGm6ROLiybj5AOKgJFmhfsTjOaGKtEgLkOpuUi4FtXpQcemy
+	5DmPDw2gxsPAcYpzTppgsYZJAQPQDQOVuPN7Mkn+MfUVQbsmdRyWbmbeJ9IB2VQui4UlQ7KNLbq
+	o/t1QcGOdE1DOTX9RTAj9YhTSrKeDhjDPvHDIwtUb5cfHmAkghVdZGQR/6eI1TV/+WRUnRs5cG/
+	vCsyG97GnFxoHHVFAZkYbmcSqzmDmlX5EA0a6lOi5sU7YmUpBWcb97/Ra5lFaumD4zIhpmE77uB
+	V7taTIMIdzyjAUL/QNY/1sqbdO3OL8cOLkj8Fas2v5PgGZOvm/4G1zJPc0ECBFmGamJLTZfCkYv
+	P/eJxmSAJrQdGlBjoHqdHPZiC5aSCt5dFIDEgmSUB6NDufKHlitRtYK0xi4N5P7bsCmv3efI+gS
+	upcEpZ1F8L64K9BNl/F+vF2/Ot+P6spQBORePLrlMDRpIzjGTTq86f9B3pcO+2l61YWG14
+X-Received: by 2002:a05:620a:448f:b0:949:70ec:7e76 with SMTP id af79cd13be357-9562784233fmr3557236785a.1.1798492188066;
+        Mon, 28 Dec 2026 13:09:48 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.46
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Mon, 28 Dec 2026 13:09:47 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 267/423] sepolgen: comment every violated constraint in the generated policy
-Date: Mon, 28 Dec 2026 16:03:38 -0500
-Message-ID: <20261228210648.3758819-267-stephen.smalley.work@gmail.com>
+Subject: [PATCH 268/423] libselinux: audit2why: free the constraint text when it is not returned
+Date: Mon, 28 Dec 2026 16:03:39 -0500
+Message-ID: <20261228210648.3758819-268-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,103 +104,315 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-For a denial that a constraint causes, audit2allow writes the
-constraint as a comment above the rule.  The text that it gets for
-this has one line for each constraint that the access violates, and
-only the first of them is made a comment:
+analyze() gets the text of the violated constraints in a buffer and
+frees it when the answer is that a constraint denied the access.
+The buffer may also be filled when the answer is another one, that
+the access is allowed or that a role or a type bound denied it, and
+then it was leaked.  A program that analyzes many denials, as
+audit2allow, grows with each of them.
 
-    #Constraint rule:
-    #	mlsconstrain file { write } ((h1 domby h2 -Fail-) ); Constraint DENIED
-    mlsconstrain file { read } ((h1 dom h2 -Fail-) ); Constraint DENIED
+Free the buffer on these answers too.
 
-so a module for an access that violates two constraints does not
-compile.  Put the comment sign before each line.
-
-Fixes: cde05f3b6115 ("Have sepolgen return additional constraint information")
-Reference: ANT-2026-BXZDFG27
+Fixes: 6d0f11142172 ("Change audit2why to return constraint information on denial.")
+Reference: ANT-2026-E8WQEBUY
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- python/sepolgen/src/sepolgen/policygen.py     |  4 +-
- python/sepolgen/tests/run-tests.py            |  1 +
- .../tests/test_policygen_constraint.py        | 42 +++++++++++++++++++
- 3 files changed, 46 insertions(+), 1 deletion(-)
- create mode 100644 python/sepolgen/tests/test_policygen_constraint.py
+ libselinux/src/audit2why.c                   |   6 +-
+ libselinux/tests/.gitignore                  |   1 +
+ libselinux/tests/Makefile                    |   6 +
+ libselinux/tests/python-stub/Python.h        |  48 ++++++
+ libselinux/tests/test_audit2why_reason_buf.c | 162 +++++++++++++++++++
+ 5 files changed, 222 insertions(+), 1 deletion(-)
+ create mode 100644 libselinux/tests/python-stub/Python.h
+ create mode 100644 libselinux/tests/test_audit2why_reason_buf.c
 
-diff --git a/python/sepolgen/src/sepolgen/policygen.py b/python/sepolgen/src/sepolgen/policygen.py
-index b004e74035e2..080e28ce7ab9 100644
---- a/python/sepolgen/src/sepolgen/policygen.py
-+++ b/python/sepolgen/src/sepolgen/policygen.py
-@@ -221,7 +221,9 @@ class PolicyGenerator:
-         if av.type == audit2why.CONSTRAINT:
-             rule.comment += "\n%s!!!! This avc is a constraint violation.  You would need to modify the attributes of either the source or target types to allow this access." % self.comment_start
-             rule.comment += "\n%sConstraint rule: " % self.comment_start
--            rule.comment += "\n%s\t" % self.comment_start + av.data[0]
-+            # There is a line for each violated constraint: comment them all
-+            for line in av.data[0].splitlines():
-+                rule.comment += "\n%s\t%s" % (self.comment_start, line)
-             for reason in av.data[1:]:
-                 rule.comment += "\n%s" % self.comment_start
-                 rule.comment += "\tPossible cause is the source %s and target %s are different." % reason
-diff --git a/python/sepolgen/tests/run-tests.py b/python/sepolgen/tests/run-tests.py
-index a87ea7965f9c..018a2ceba1da 100644
---- a/python/sepolgen/tests/run-tests.py
-+++ b/python/sepolgen/tests/run-tests.py
-@@ -9,6 +9,7 @@ from test_refpolicy import *
- from test_refparser import *
- from test_policygen import *
- from test_policygen_hint import *
-+from test_policygen_constraint import *
- from test_policygen_xperms import *
- from test_matching import *
- from test_interfaces import *
-diff --git a/python/sepolgen/tests/test_policygen_constraint.py b/python/sepolgen/tests/test_policygen_constraint.py
+diff --git a/libselinux/src/audit2why.c b/libselinux/src/audit2why.c
+index 0552f690b63d..098e700b6cce 100644
+--- a/libselinux/src/audit2why.c
++++ b/libselinux/src/audit2why.c
+@@ -426,8 +426,10 @@ static PyObject *analyze(PyObject *self __attribute__((unused)), PyObject *args)
+ 	if (rc < 0)
+ 		RETURN(BADCOMPUTE)
+ 
+-	if (!reason)
++	if (!reason) {
++		free(reason_buf);
+ 		RETURN(ALLOW)
++	}
+ 
+ 	if (reason & SEPOL_COMPUTEAV_TE) {
+ 		avc->ssid = ssid;
+@@ -492,6 +494,8 @@ static PyObject *analyze(PyObject *self __attribute__((unused)), PyObject *args)
+ 		RETURN(CONSTRAINT)
+ 	}
+ 
++	free(reason_buf);
++
+ 	if (reason & SEPOL_COMPUTEAV_RBAC)
+ 		RETURN(RBAC)
+ 
+diff --git a/libselinux/tests/.gitignore b/libselinux/tests/.gitignore
+index b13c90629f15..a649e8f8ccbd 100644
+--- a/libselinux/tests/.gitignore
++++ b/libselinux/tests/.gitignore
+@@ -57,3 +57,4 @@ test-restorecon-digest
+ /test-matchpathcon-verify
+ /test-class-cache-flush
+ /test-restorecon-mounts
++/test-audit2why-reason-buf
+diff --git a/libselinux/tests/Makefile b/libselinux/tests/Makefile
+index 06cd9ca8a0c9..78535e182d91 100644
+--- a/libselinux/tests/Makefile
++++ b/libselinux/tests/Makefile
+@@ -77,6 +77,7 @@ test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-r
+ 	./test-digest-rule-order
+ 	./test-restorecon-alt-rootpath
+ 	./test-restorecon-foreign-proc
++	./test-audit2why-reason-buf
+ 	./test-avc-open-setenforce
+ 	./test-context-check-failure
+ 	./test-restorecon-xattr-symlink
+@@ -135,6 +136,7 @@ clean:
+ 	rm -f test-validate-lifetime
+ 	rm -f test-matchpathcon-verify
+ 	rm -f test-restorecon-mounts
++	rm -f test-audit2why-reason-buf
+ 	rm -f test-class-cache-flush
+ 	rm -f test-label-init-failure
+ 
+@@ -324,6 +326,10 @@ test: test-restorecon-mounts
+ test-restorecon-mounts: test_restorecon_mounts.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(MOUNTS_WRAPS)) $(PCRE_LDLIBS) -ldl -pthread
+ 
++test: test-audit2why-reason-buf
++test-audit2why-reason-buf: test_audit2why_reason_buf.c python-stub/Python.h ../src/audit2why.c ../src/libselinux.a ../../libsepol/src/libsepol.a
++	$(CC) -Ipython-stub $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< ../src/libselinux.a ../../libsepol/src/libsepol.a -Wl,--wrap=sepol_compute_av_reason_buffer,--wrap=free $(PCRE_LDLIBS) -ldl -pthread
++
+ test: test-matchpathcon-verify
+ test-matchpathcon-verify: test_matchpathcon_verify.c ../utils/matchpathcon.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< ../src/libselinux.a -Wl,--wrap=lgetxattr,--wrap=security_canonicalize_context_raw $(PCRE_LDLIBS) -ldl -pthread
+diff --git a/libselinux/tests/python-stub/Python.h b/libselinux/tests/python-stub/Python.h
 new file mode 100644
-index 000000000000..f60f84e8bbba
+index 000000000000..0be970332d05
 --- /dev/null
-+++ b/python/sepolgen/tests/test_policygen_constraint.py
-@@ -0,0 +1,42 @@
-+import unittest
-+import selinux.audit2why as audit2why
-+import sepolgen.policygen as policygen
-+import sepolgen.access as access
++++ b/libselinux/tests/python-stub/Python.h
+@@ -0,0 +1,48 @@
++/*
++ * Stand-in for the Python C API: lets audit2why.c build with no interpreter.
++ * A list doubles as its only element; the test supplies PyObject and the rest.
++ */
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/types.h>
 +
-+# A constraint denial is explained with a line, newline included, per violated constraint
-+constraints = [
-+    "mlsconstrain file { write } ((h1 domby h2 -Fail-) ); Constraint DENIED",
-+    "mlsconstrain file { read } ((h1 dom h2 -Fail-) ); Constraint DENIED",
-+    "constrain file { create } ((u1 == u2 -Fail-) ); Constraint DENIED",
-+]
++typedef struct PyObject PyObject;
++typedef ssize_t Py_ssize_t;
 +
-+class TestPolicyGeneratorConstraint(unittest.TestCase):
-+    def check_commented(self, gen_cil, comment_start):
-+        for count in range(1, len(constraints) + 1):
-+            av = access.AccessVector(["test_src_t", "test_tgt_t", "file", "read"])
-+            av.type = audit2why.CONSTRAINT
-+            av.data = ["".join(c + "\n" for c in constraints[:count]),
-+                       ("level (s0:c0)", "level (s0:c1)")]
-+            avs = access.AccessVectorSet()
-+            avs.add_av(av)
++typedef struct {
++	const char *name;
++	PyObject *(*meth)(PyObject *self, PyObject *args);
++	int flags;
++	const char *doc;
++} PyMethodDef;
 +
-+            g = policygen.PolicyGenerator()
-+            g.set_gen_cil(gen_cil)
-+            g.add_access(avs)
++struct PyModuleDef {
++	int base;
++	const char *name;
++	const char *doc;
++	Py_ssize_t size;
++	PyMethodDef *methods;
++	void *slots, *traverse, *clear, *free;
++};
 +
-+            self.assertEqual(len(g.module.children), 1)
-+            lines = g.module.children[0].comment.split("\n")
-+            for line in lines:
-+                if line:
-+                    self.assertTrue(line.startswith(comment_start), line)
-+            for c in constraints[:count]:
-+                self.assertIn(comment_start + "\t" + c, lines)
++#define METH_VARARGS 1
++#define PyMODINIT_FUNC PyObject *
++#define PyModuleDef_HEAD_INIT 0
++#define PyModule_Create(def) ((void)(def), Py_None)
++#define PyModule_AddIntConstant(module, name, value) ((void)(value))
++#define Py_None ((PyObject *)NULL)
++#define Py_RETURN_NONE return Py_None
++#define Py_DECREF(op) ((void)(op))
++#define PyErr_Occurred() 0
++#define PyErr_SetString(type, message) ((void)(message), abort())
++#define PyList_New(len) ((void)(len), Py_None)
++#define PyList_Size(list) 1
++#define PyList_GetItem(list, index) (list)
++#define PyList_SetItem(list, index, item) ((void)(index))
 +
-+    def test_constraints_commented(self):
-+        """ Test that every violated constraint is printed as a comment. """
-+        self.check_commented(False, "#")
++extern int PyList_Type;
 +
-+    def test_constraints_commented_cil(self):
-+        """ Test that every violated constraint is printed as a CIL
-+            comment. """
-+        self.check_commented(True, ";")
++int PyArg_ParseTuple(PyObject *args, const char *format, ...);
++PyObject *Py_BuildValue(const char *format, ...);
++const char *PyUnicode_AsUTF8(PyObject *unicode);
+diff --git a/libselinux/tests/test_audit2why_reason_buf.c b/libselinux/tests/test_audit2why_reason_buf.c
+new file mode 100644
+index 000000000000..ebfa79d8202a
+--- /dev/null
++++ b/libselinux/tests/test_audit2why_reason_buf.c
+@@ -0,0 +1,162 @@
++#define _GNU_SOURCE
++#include <assert.h>
++#include <stdarg.h>
++#include <sepol/cil/cil.h>
++
++#include "../src/audit2why.c"
++
++/* One analyze() call: its arguments, the one permission, the answer code. */
++struct PyObject {
++	const char *scon, *tcon, *tclass, *perm;
++	int answer;
++};
++
++static int answer;
++static unsigned buffers;
++static char *pending;
++
++int PyList_Type;
++
++int PyArg_ParseTuple(PyObject *args, const char *format, ...)
++{
++	va_list ap;
++
++	if (strcmp(format, ":finish") == 0)
++		return 1;
++	va_start(ap, format);
++	*va_arg(ap, const char **) = args->scon;
++	*va_arg(ap, const char **) = args->tcon;
++	*va_arg(ap, const char **) = args->tclass;
++	(void)va_arg(ap, int *);
++	*va_arg(ap, PyObject **) = args;
++	va_end(ap);
++	return 1;
++}
++
++PyObject *Py_BuildValue(const char *format, ...)
++{
++	va_list ap;
++
++	assert(format[0] == 'i');
++	va_start(ap, format);
++	answer = va_arg(ap, int);
++	va_end(ap);
++	return Py_None;
++}
++
++const char *PyUnicode_AsUTF8(PyObject *unicode)
++{
++	return unicode->perm;
++}
++
++int __real_sepol_compute_av_reason_buffer(
++	sepol_security_id_t ssid, sepol_security_id_t tsid,
++	sepol_security_class_t tclass, sepol_access_vector_t requested,
++	struct sepol_av_decision *avd, unsigned int *reason, char **reason_buf,
++	unsigned int flags);
++int __wrap_sepol_compute_av_reason_buffer(
++	sepol_security_id_t ssid, sepol_security_id_t tsid,
++	sepol_security_class_t tclass, sepol_access_vector_t requested,
++	struct sepol_av_decision *avd, unsigned int *reason, char **reason_buf,
++	unsigned int flags);
++int __wrap_sepol_compute_av_reason_buffer(sepol_security_id_t ssid,
++					  sepol_security_id_t tsid,
++					  sepol_security_class_t tclass,
++					  sepol_access_vector_t requested,
++					  struct sepol_av_decision *avd,
++					  unsigned int *reason,
++					  char **reason_buf, unsigned int flags)
++{
++	int rc = __real_sepol_compute_av_reason_buffer(
++		ssid, tsid, tclass, requested, avd, reason, reason_buf, flags);
++
++	pending = *reason_buf;
++	if (pending)
++		buffers++;
++	return rc;
++}
++
++void __real_free(void *ptr);
++void __wrap_free(void *ptr);
++void __wrap_free(void *ptr)
++{
++	if (ptr == pending)
++		pending = NULL;
++	__real_free(ptr);
++}
++
++int main(void)
++{
++	/* Writing a file and signalling a process both need the same user. */
++	const char cil[] =
++		"(class file (read write getattr unlink)) "
++		"(class process (transition signal)) "
++		"(classorder (file process)) (sid kernel) (sidorder (kernel)) "
++		"(type app_t) (type child_t) (type etc_t) "
++		"(typebounds app_t child_t) "
++		"(role r1) (role r2) (roletype r1 app_t) (roletype r1 child_t) "
++		"(roletype r1 etc_t) (roletype r2 app_t) "
++		"(user u1) (userrole u1 r1) (user u2) (userrole u2 r1) "
++		"(userrole u2 r2) (sensitivity s0) (sensitivityorder (s0)) "
++		"(userlevel u1 (s0)) (userrange u1 ((s0)(s0))) "
++		"(userlevel u2 (s0)) (userrange u2 ((s0)(s0))) "
++		"(sidcontext kernel (u1 r1 app_t ((s0)(s0)))) "
++		"(allow app_t etc_t (file (read write getattr))) "
++		"(allow child_t etc_t (file (read write getattr))) "
++		"(allow app_t self (process (transition signal))) "
++		"(constrain (file (write)) (eq u1 u2)) "
++		"(constrain (process (signal)) (eq u1 u2)) "
++		"(constrain (file (getattr)) (neq t1 app_t))";
++	PyObject cases[] = {
++		{ "u1:r1:app_t", "u2:r1:etc_t", "file", "read", ALLOW },
++		{ "u1:r1:app_t", "u2:r1:etc_t", "file", "unlink", TERULE },
++		{ "u1:r1:app_t", "u2:r1:etc_t", "file", "write", CONSTRAINT },
++		{ "u1:r1:app_t", "u2:r2:app_t", "process", "transition", RBAC },
++		{ "u1:r1:child_t", "u2:r1:etc_t", "file", "getattr", BOUNDS },
++	};
++	const unsigned count = sizeof(cases) / sizeof(cases[0]);
++	unsigned leaks = 0;
++	cil_db_t *db;
++	sepol_policydb_t *p;
++	void *image;
++	size_t size;
++
++	cil_db_init(&db);
++	assert(db);
++	assert(cil_add_file(db, "test.cil", cil, sizeof(cil) - 1) == 0);
++	assert(cil_compile(db) == 0);
++	assert(cil_build_policydb(db, &p) == 0);
++	cil_db_destroy(&db);
++	assert(sepol_policydb_to_image(NULL, p, &image, &size) == 0);
++	sepol_policydb_free(p);
++
++	avc = calloc(1, sizeof(*avc));
++	assert(avc);
++	avc->handle = sepol_handle_create();
++	assert(avc->handle);
++	assert(sepol_policydb_create(&avc->policydb) == 0);
++	assert(sepol_policydb_from_image(avc->handle, image, size,
++					 avc->policydb) == 0);
++	free(image);
++	sepol_set_policydb(&avc->policydb->p);
++	assert(sepol_sidtab_init(&sidtab) == 0);
++	sepol_set_sidtab(&sidtab);
++
++	for (unsigned i = 0; i < count; i++) {
++		answer = UNKNOWN;
++		analyze(NULL, &cases[i]);
++		assert(answer == cases[i].answer);
++		/* A constraint is violated each time, asked about or not. */
++		assert(buffers == i + 1);
++		if (pending) {
++			fprintf(stderr, "reason buffer leaked for answer %d\n",
++				answer);
++			leaks++;
++		}
++	}
++
++	finish(NULL, NULL);
++	assert(leaks == 0);
++	printf("audit2why-reason-buf: %u cases passed\n", count);
++	return 0;
++}
 -- 
 2.56.1
 
