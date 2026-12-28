@@ -1,80 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798492196;
-	b=d57OZCNKgjINDcj53LjQU4it5LWCDbyYzmbEgbFNpqkm1mBX31mWa705nqnbv56AmASZ
-	 MPifFJ2JQ6/aWccJybrSsnTGOZCVtSvW9Q23yC16UN781LnTPxasrfZdR2AOHrucTxczN
-	 mpGm/9kBP8fsJ1ARl66JopFn229CMH1rNWL/y+1W9HHoCcY82LzWYT+EOYM6DT0c7MLOl
-	 Bk7zgy0qE77ggWMzb8nwA2pfoMmzogbYlgOyxJ8WhZXycF9iKNBHCO1Mg3TcmPSPeGF8A
-	 jE57mJNY5AwhpsGP4wy6KfVOvEO0UUteeVi1VQhfdcWNAX/LNBx7odY2nLjHBGwRq0g==
+	b=kzmYra9P941SWaKjYMsIxgJss/sCmjRbQaBhn3h/+wmzvhqwzf1q1RbxZ5lTu5zUZ6SJ
+	 ZFdc4pA7uUAdmlfy0VJyhjaoTUeqZpSceeXpm3zKJCsfyABWA+l601EW6xyj6iVLVfTL2
+	 JbYDB+6e0LvtS1LNWRc48RplMiSB16bgeulXb7OfMCLLUV/Orod1wL2fkoKofRHZJnQJ5
+	 X/eXJJEOnQc1FIw90RJUDlfUhqTzS9+hshrgVjCwL5wNBPCEh3H67nzq4Ej85zSgbHjTk
+	 pKRmkqrmWuey0A1KJxHNf58OVMCRqCN/8gncnXa9smUF3asw3qXNhp3ponbOTt08nrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798492196;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=NuPN6F/liSs0UP0LfVnwkhGZlTTCbAU0je8xRpJc/6U=;
-	b=vmUpeAu9M2MsI0xtNZWbsuB6jBOhSgCIUeRonNctbyTS4N5ZauRlosnsWilg+lET81nO
-	 O9Syp8rboqKJE2UqYhPic1IkZMJHV+Q2VLgyUA4izE0a4zfgQj0KrAYmmX3CnXmX/fEeV
-	 sh+aZsDiMmOb972GAMGxsgvEzRH9YbykRd9514CuD7FPqyCOETD73ecgR+RtZ0IqkyGBQ
-	 UbQMT4uJdZfilZJ8nAApi9E764fqLmBXsrRq4+c3MVVfPPQOAGAhZ6fpj3GKd7tw0TZtT
-	 7TZ6UwVDGpevWZtyU+X8uxGOITEgL1whf2ttQBlh8ezMAIgpA5YrsgXuzLDgDNg8W3Q==
+	bh=0sJFJLIfGTypcEA6t6MBuNHtkgvplOEhhx8ygSm48AA=;
+	b=unwiB5Nyffsi4GzcgYjoRRyE0YmMykzfBfhDS2MLW2k9j0G4obQ3E72wPUh0UYa4eDxz
+	 rsqEg6d7+I5vU2rrXKm8bfFQX29x0aUHL7OklWPOGXcmpyeC/Q1LHPKV9jqkFItXSfyUW
+	 Yijk9KARcpIfReZFLwrWq+kpzXl++e4CFMQgbAPnj7UoKbtQmBHERwMS32MI0LC+RRtDR
+	 b+5kaKGL0D45xgIsIzWRVe3qgdvpFoiwBTesD6g5FQMkN+j7EwteTEfI98aqLJM6U2zAi
+	 FE8UoyieToW5vuKgVijhK5yvHZlO/7HmwDpH2juVZIHBCWrTBF9wd/vXi/URRcSWCpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZYQndKg8;
-	arc=none smtp.remote-ip=209.85.222.172
-Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yFZ9bIh0;
+	arc=none smtp.remote-ip=209.85.222.180
+Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 801BE606A699
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05F82606A695
 	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 801BE606A699
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05F82606A695
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZYQndKg8
-Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-95270c9b52eso632493085a.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yFZ9bIh0
+Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-952863b7614so887843285a.2
         for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492194; x=1799096994; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492195; x=1799096995; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NuPN6F/liSs0UP0LfVnwkhGZlTTCbAU0je8xRpJc/6U=;
-        b=ZYQndKg8JF69QoV9IV6ln3ngLXSOxv06wQqbn2eOmvKCef882I7u5xWaZuXFrHJ1Sl
-         H2q0lXO7J8ZynvcQa+AbXukaO4TSm0XOh0+y9lFusdnSUQVmI01wORxCdEDjZAg8yCYI
-         WS+5FjQx1tkPWm5zCpfQXxe4A04MvhwJUV2aBkqi6dw7RLpSrJcOuBkLI+VxSaeGI2O5
-         jEEBbfx6MXblt/5CTV8EdhAFUnZ7qQrMXvyHCthuPkhZCrfyCD8xGPKmDlo3lCQe3yF1
-         0FFhF0r2xOYkihqAYQM5YEa1dKcQVojWPFsf4PFEyw4bzuq8eXTXoKuhsYG4L7aFKJ9c
-         iwZw==
+        bh=0sJFJLIfGTypcEA6t6MBuNHtkgvplOEhhx8ygSm48AA=;
+        b=yFZ9bIh084Lt4z4sotUx1X+ZfitO8rCVkRyvlAysKin+6pVqnfHZs5MJ1zW5fPRAH1
+         HH+Uh8DPOXwNl2htIT73qq9pkTlI8pNA1c51dJbDxI60YilRsfwUF95hBolEK87/HPJd
+         izGN94X4LVu2bD8A6HEX3MB0b3SS0IaiuzrN/mMMZw1+oTD9Q89Ed2j/BJPfKX3UNjIJ
+         Lw83YQQnE7m9GiZMNb7uhqwjfjhl9sGPwmv169vtfYMuY8bU1pZzSoTIAnIgqOnt5b29
+         4gPQ7sIQvKOkhUyet6cDK2qo7M/gvJSbzo5EXko1QaTfevC/+/uFW2eUmCuA4Fgq9lU4
+         rX3A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492194; x=1799096994;
+        d=1e100.net; s=20260707; t=1798492195; x=1799096995;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NuPN6F/liSs0UP0LfVnwkhGZlTTCbAU0je8xRpJc/6U=;
-        b=WT93CbgLzU2tIOB5Hx//eFZ9quWpARl8BJI0eUiQm/Lblk8heDVl9D8eI5Jcz7Myyl
-         JZoO8i2PGrtHRkDwcbvLZJB1Uowwir15GYqL1ts1AcpPQp3zYmuUXsWWWAmQwsiAWWnZ
-         QMR9M1OWUvoShu1Tsn2DfYFqqCfWe5eOz5JnzgcHD+nUafvuSIYQVTwcHQqpm5uL5lsQ
-         6o/ViRhjvcUReDSO8nXy5kpPuvW9BwrHVNqqEoCoSQ0CtezwJq2Xyap0+HUCb1ECWz4F
-         m+2BhCpc8eduCe07V8RFy4YFrpQMPWO250zPV9S8KdR4XX8n2ud5nyGZFMQgK8XgyGfV
-         Dokw==
-X-Gm-Message-State: AB4q+uHynLb9aNCYK7vLhUE1ow9QJY5TDbcFcV961wgR4tlFkvzkRHgj
-	UCBkjnS7e5ofuxMUjIKrbhJ3vTuPd1TcQih+C+RfD604R4QbGmNSXEB032IF/cEz
-X-Gm-Gg: AZFdTZexuuWqtog+to/D9prrBPBJUl0ZjPnp4nrg3WPsMxkgGnwgv7K4rUOXqI5nS30
-	5HoZhGmXlWA/PVrHxlUyejK8Wdc3PDDrikSo5U5wiH1nutJURl2c8kDH0UiwYkTmuYu+1oWZemS
-	u/CzKCB9nzolKTOXngwU74T1ReMljXZxTW+XELXiHr48H20GOEpqo2yB/TXVHMV2paqaTX2Ngrl
-	U6CXI8rCc1vrGvPKdB8McQg7+iw43sjKBN//glOwWhXsPWBIdDb0NGlC3FgZ39ZH5ObvHNk9YjI
-	E6EJN1FGTwjWDcZOxc418NfG9bXSsAbJSdZ3g/ghoDJzZR+0vUdDSjT5pMCIqVPldvtMOT9PaV+
-	id2AgTuI3X98z8AW2yGq/5VObJsyddOm0YOLmxNacbMfZq0KL7I+qP0F8QPTa0l3OnOX5F3mMXx
-	Tm324gUrCMMzJ/c5Bwcvyd6TovK3ARYXcWbjqcbR3VWcsc7NnesItqvyh4TAEq93WPJnKL22/8Q
-	8+vpYmEyfDJCtpwjUl1YtokL5k5LZZ3U7zC5lt2S0Ncm7RI/G2nv7x2P+FQPC9jJYA8db3TWj/5
-	CCRAWso+0ALuvwreMBsVuyDgudfmnD1nbyap5UlQ32UhTbVJ7Rhb14dsN2Iu0UAsKCcLbttBwih
-	c+YpGfkv+qTlebfurBDAmK02dwd9J4YNfYCFQxAJJ9eW30UJ8jOPSR9u1WUdH8GO3JJ37TbX2I5
-	Zar6jMYow051QMUBtvULDjP/XXgNaeJaULkljobdUei7La8Zl/t0xsXUCJhXVZkO0ckvTL
-X-Received: by 2002:a05:620a:408c:b0:949:57b4:387a with SMTP id af79cd13be357-9562ad920bcmr3857416785a.36.1798492194543;
-        Mon, 28 Dec 2026 13:09:54 -0800 (PST)
+        bh=0sJFJLIfGTypcEA6t6MBuNHtkgvplOEhhx8ygSm48AA=;
+        b=a4IpCEAWWYIvikCSJ0a9lEV9bLXZUakmCeUZaM6DorWn6idYE3LBxXRj58oDg1UlG8
+         XZmefpa8hqQRfSEwY1YYpnNVg9MgdAPXYsvatNBrT+Z4ZxEDBv8buqxglXAvicY2F1aG
+         NEiSoS7qK63SDUn81lp7440PlnQp1mzOeER/f2TjqgISOF4dtOG119x3Ba7g2MGcUdlB
+         v+9SFv7Ofrp0FdLSB/RCmD7WHZtHrQewrPlHfyNNtOJK0ffms5oOKj35cyD9PWmNds3V
+         hPHBoAMj4V8YnEdoTv7B7jRtszIgKy9/W3tgl2pPrbSPSO7IuZgzGZ1eqc2orpLwQPxl
+         tUoQ==
+X-Gm-Message-State: AB4q+uHDsXPXo/gKsXQJ/FSKrOxZi2om4ORUyKtqIeMF0kc7qqDeKOoT
+	3DfTQk0Ilqv3u7U8VK20g1JEtIzbg/ls5SYDKzlQwUds6fwPBueiB7huVanvVals
+X-Gm-Gg: AZFdTZdG5oMHIgyOFfhuiKMzO599lVIm5/O6BJDxFx+VvwKvVD3T8Dzrnz8BI6OaxiH
+	QpW41EolpHLS6Ch/OTmKsjV/WdVj8Vh/U8MBOnB5P/cXjxmDJbXfBwA7e83zvfvFrGaa1jFOLvu
+	DQvA4cZ2ksCB2Z2WYbLViweIeATzkVOQzH8M4E7uU/ui4ifxiT9+OWVdDSMwtocL6n8Oe6jtff3
+	mm1UT6gRwNYO5XVEUoUuIxrb+aR5vtxN5h0T9aXHAh64TFKsEtGH2bx8scsrm1ULoiY8HZxe2Vf
+	pggrruFtEjH/Kce8odk3OxNPynIP2ptvFtcK23YFtD64DemnrVCpQiyzazanOqZY/B1IINd0XiV
+	KQzHacVjhqBvgrzO98Dey8LTZNDnulR1w2ISezw/5RFHbUiHBIT8iYRspRd0R9stbE4tL0DGLRg
+	FEU9TgB596DljUVCLNUAeNLsjXKLqrkhI7XPLJ/a7b7C+F82OwQKpIMRHCBMx5W0w0dBS8v95Gb
+	PfB95SDRbhBD5s7+EA0DLKsFTOAeR8VcLnxmsJEU2DPW2osiHXej/2E4bS5t+X7sfG0pu1MAGLm
+	kmLEFuWngeN4c2Jx6GKbBbvJo8jfMQ3g8EglwylRj3RXn7f2nlzfLImtD1NkAd/7kncK8N3quSX
+	T9NPnfLk66Y3iz0Cyr9mvSxraMXGnhKkpQmYKy69047z0MY4oWXFWPPNZ3u+Lu1BFeBhG+5evyZ
+	r2hCFSMFf7ipf7m/0WXXirPwRqdUqmFg9+4MoGpqQ06A8KHbQQMXzJRJSv6nWY4pRJnff/
+X-Received: by 2002:a05:620a:2986:b0:949:6b50:417e with SMTP id af79cd13be357-9562b5548f1mr4139057985a.27.1798492195064;
+        Mon, 28 Dec 2026 13:09:55 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 279/423] python/semanage: write the records of an import when it is committed
-Date: Mon, 28 Dec 2026 16:03:50 -0500
-Message-ID: <20261228210648.3758819-279-stephen.smalley.work@gmail.com>
+Subject: [PATCH 280/423] gui: ask before SELinux is disabled, and relabel when it is enabled as enforcing
+Date: Mon, 28 Dec 2026 16:03:51 -0500
+Message-ID: <20261228210648.3758819-280-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,310 +104,245 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-semanage writes an audit record, or a line to syslog where the audit
-bindings are missing, for every change of an SELinux user, a port, a
-node, an interface or a file context.  The same change made by semanage
-import is committed without one:
+On the Status page of system-config-selinux, with SELINUX=disabled in
+the configuration, the choice of Enforcing as the default mode is saved
+without the question about the relabel and without /.autorelabel.  The
+choice of Permissive asks and schedules the relabel.  In the other
+direction, the choice of Disabled on an enabled system is saved without
+the question that the code has for it.
 
-    # semanage user -a -R staff_r one_u
-    # echo 'user -a -R staff_r two_u' | semanage import
+enabled_changed() compares the number of the selected row with the
+constants for the modes.  The rows are Disabled, Permissive and
+Enforcing, 0 to 2, and the modes are -1 to 1.  No row is DISABLED, and
+"enabled < 2" is true for Disabled and Permissive.  After a No, the row
+is set back with a mode for its number.
 
-adds both users, with a ROLE_ASSIGN record for one_u only.  The semanage
-method of the org.selinux D-Bus service, which the sepolicy GUI uses to
-apply its changes, runs semanage import.
+Take the mode from the row at the start of the function and use it
+throughout.  Setting the row back calls the function again: return at
+once when the mode is the one that is saved.
 
-seobject queues the records of a change in the logger of the object
-that made it and writes them in commit(), once semanage_commit() has
-returned.  In a transaction opened with start(), commit() returns early
-and leaves the work to finish(), which writes the queue of the object
-that it is called on.  semanage import makes a new object for every
-line and calls finish() on the one that started the transaction, whose
-queue is empty.  The queues with the records are dropped.
-
-Give an object that is created during a transaction the logger of the
-object that started it, so that finish() writes the records of all the
-lines after the commit.  When there are lines that delete, semanage
-import commits those first and starts a second transaction on the same
-object.  The audit logger empties its queue when it has written it; the
-syslog logger kept it and would write the records of the deletions a
-second time, so empty it there as well.
-
-If seobject rejects a line that changes an SELinux user, the records of
-the lines before it are now written as failed: seluserRecords writes
-the queue with that result on an error, and nothing of that import is
-committed.
-
-The new test changes SELinux users and an interface in a private policy
-store, in the transactions that an import makes, and looks at what is
-handed to audit or to syslog.
-
-Not changed: a rejected line of another kind writes no records, and
-neither does a transaction that fails in semanage_commit(), which
-raises OSError in the python bindings.  A single command writes nothing
-in these two cases either.  Login mappings are not concerned, their
-records are written by libsemanage.
-
-Reference: ANT-2026-74AZRQYI
-Fixes: a0e538c208e5 ("policycoreutils: semanage: proper auditting of user changes for LSPP")
+Reference: ANT-2026-LRRI8U2C
+Fixes: 514af85b89ff ("policycoreutils: gui: system-config-selinux gui")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- python/semanage/Makefile             |   1 +
- python/semanage/seobject.py          |   8 ++
- python/semanage/test-import-audit.py | 197 +++++++++++++++++++++++++++
- 3 files changed, 206 insertions(+)
- create mode 100644 python/semanage/test-import-audit.py
+ gui/Makefile                  |   1 +
+ gui/statusPage.py             |  14 +--
+ gui/tests/test_status_page.py | 163 ++++++++++++++++++++++++++++++++++
+ 3 files changed, 173 insertions(+), 5 deletions(-)
+ create mode 100644 gui/tests/test_status_page.py
 
-diff --git a/python/semanage/Makefile b/python/semanage/Makefile
-index a82fdce36df4..79cdc7d8b3c3 100644
---- a/python/semanage/Makefile
-+++ b/python/semanage/Makefile
-@@ -33,6 +33,7 @@ install: all
- 
+diff --git a/gui/Makefile b/gui/Makefile
+index cd856db287ba..cdbf428bf28f 100644
+--- a/gui/Makefile
++++ b/gui/Makefile
+@@ -66,6 +66,7 @@ relabel:
  test:
- 	@$(PYTHON) test-permissive-store.py
-+	@$(PYTHON) test-import-audit.py
- 	@$(PYTHON) test-ibendport-store.py
- 	@$(PYTHON) test-login-import.py
- 	@$(PYTHON) test-boolean-import.py
-diff --git a/python/semanage/seobject.py b/python/semanage/seobject.py
-index 2671b167e7df..f86f87101ecf 100644
---- a/python/semanage/seobject.py
-+++ b/python/semanage/seobject.py
-@@ -186,6 +186,8 @@ except (OSError, ImportError):
-             for l in self.log_list:
-                 syslog.syslog(syslog.LOG_INFO, message + l)
+ 	$(PYTHON) tests/test_fcontext_page.py -v
+ 	$(PYTHON) tests/test_booleans_page.py -v
++	$(PYTHON) tests/test_status_page.py -v
+ 	$(PYTHON) tests/test_config_fallback.py -v
+ 	$(PYTHON) tests/test_write_config.py -v
+ 	$(PYTHON) tests/test_modules_page.py -v
+diff --git a/gui/statusPage.py b/gui/statusPage.py
+index 214e65da5597..e756e540e804 100644
+--- a/gui/statusPage.py
++++ b/gui/statusPage.py
+@@ -150,21 +150,25 @@ class statusPage:
+         self.typeHistory = menu.get_active()
  
-+            self.log_list = []
-+
+     def enabled_changed(self, combo):
+-        enabled = combo.get_active()
++        # Rows are in modearray order: the active row is the mode plus one
++        enabled = combo.get_active() - 1
++        # Restoring the row after a "No" fires "changed" a second time
++        if enabled == self.enabled:
++            return None
+         type = self.get_type()
  
- class nulllogger:
+         if self.initEnabled != DISABLED and enabled == DISABLED:
+             if self.verify(_("Changing to SELinux disabled requires a reboot.  It is not recommended.  If you later decide to turn SELinux back on, the system will be required to relabel.  If you just want to see if SELinux is causing a problem on your system, you can go to permissive mode which will only log errors and not enforce SELinux policy.  Permissive mode does not require a reboot    Do you wish to continue?")) == Gtk.ResponseType.NO:
+-                combo.set_active(self.enabled)
++                combo.set_active(self.enabled + 1)
+                 return None
  
-@@ -248,6 +250,7 @@ def untranslate(trans, prepend=1):
+-        if self.initEnabled == DISABLED and enabled < 2:
++        if self.initEnabled == DISABLED and enabled != DISABLED:
+             if self.verify(_("Changing to SELinux enabled will cause a relabel of the entire file system on the next boot. Relabeling takes a long time depending on the size of the file system.  Do you wish to continue?")) == Gtk.ResponseType.NO:
+-                combo.set_active(self.enabled)
++                combo.set_active(self.enabled + 1)
+                 return None
+             self.relabel_checkbutton.set_active(True)
  
- class semanageRecords:
-     transaction = False
-+    transaction_log = None
-     handle = None
-     store = None
-     args = None
-@@ -278,6 +281,10 @@ class semanageRecords:
-             selinux.selinux_set_policy_root("%s%s" % (selinux.selinux_path(), self.store))
-             self.mylog = nulllogger()
+-        self.write_selinux_config(modearray[enabled], type)
++        self.write_selinux_config(modearray[enabled + 1], type)
+         self.enabled = enabled
  
-+        if semanageRecords.transaction:
-+            # finish() commits the transaction and writes its records
-+            self.mylog = semanageRecords.transaction_log
-+
-     def set_reload(self, load):
-         self.noreload = not load
- 
-@@ -325,6 +332,7 @@ class semanageRecords:
-             raise ValueError(_("Semanage transaction already in progress"))
-         self.begin()
-         semanageRecords.transaction = True
-+        semanageRecords.transaction_log = self.mylog
- 
-     def begin(self):
-         if semanageRecords.transaction:
-diff --git a/python/semanage/test-import-audit.py b/python/semanage/test-import-audit.py
+     def write_selinux_config(self, enforcing, type):
+diff --git a/gui/tests/test_status_page.py b/gui/tests/test_status_page.py
 new file mode 100644
-index 000000000000..07b5784eb9a6
+index 000000000000..c2c787f7c2af
 --- /dev/null
-+++ b/python/semanage/test-import-audit.py
-@@ -0,0 +1,197 @@
++++ b/gui/tests/test_status_page.py
+@@ -0,0 +1,163 @@
 +#!/usr/bin/python3
 +#
-+# Change SELinux users and an interface in transactions, as semanage import
-+# does, against a private, throw-away policy store, and check the records
-+# that seobject hands to audit or, without the audit bindings, to syslog.
-+# This needs neither root nor an SELinux enabled system, only the semanage
-+# bindings and seobject importable.
++# Regression test for the "System Default Enforcing Mode" menu on the Status
++# page.  Stand-ins take the place of GTK and of the selinux bindings, and
++# every file lives in a temporary directory, so that no root privileges, no
++# display and no SELinux enabled system are required.
 +
 +import os
-+import shutil
 +import sys
 +import tempfile
-+import types
 +import unittest
 +from unittest import mock
++from xml.etree import ElementTree
 +
-+import semanage
++GUIDIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++# Do not leave a __pycache__ directory behind in gui/
++sys.dont_write_bytecode = True
++sys.path.insert(0, GUIDIR)
 +
-+# seobject imports sepolicy (which requires setools) at module level, but
-+# the user and interface record operations exercised here never use it.
-+# Provide an empty placeholder when setools is not available, e.g. in CI,
-+# so that the bindings themselves are still exercised.
-+try:
-+    import sepolicy  # noqa: F401
-+except ImportError:
-+    sys.modules["sepolicy"] = types.ModuleType("sepolicy")
++YES = -8
++NO = -9
 +
-+try:
-+    import setools  # noqa: F401
-+except ImportError:
-+    setools = types.ModuleType("setools")
-+    setools.policyrep = types.ModuleType("setools.policyrep")
-+    setools.policyrep.SELinuxPolicy = type("SELinuxPolicy", (), {})
-+    setools.typequery = types.ModuleType("setools.typequery")
-+    setools.typequery.TypeQuery = type("TypeQuery", (), {})
-+    sys.modules["setools"] = setools
-+    sys.modules["setools.policyrep"] = setools.policyrep
-+    sys.modules["setools.typequery"] = setools.typequery
++gi = mock.MagicMock()
++gi.repository.Gtk.ResponseType.YES = YES
++gi.repository.Gtk.ResponseType.NO = NO
++selinux = mock.MagicMock()
++with mock.patch.dict(sys.modules, {"gi": gi, "gi.repository": gi.repository,
++                                   "selinux": selinux}):
++    import statusPage
 +
-+import seobject
++# Keep the messages untranslated whatever catalogues are installed
++statusPage._ = str
 +
-+BASE_CIL = b"""
-+(typeattribute cil_gen_require)
-+(roleattribute cil_gen_require)
-+(handleunknown allow)
-+(mls true)
-+(sid security)
-+(sidorder (security))
-+(sensitivity s0)
-+(sensitivityorder (s0))
-+(user system_u)
-+(userrole system_u object_r)
-+(userlevel system_u (s0))
-+(userrange system_u ((s0) (s0)))
-+(role object_r)
-+(role user_r)
-+(roletype user_r test_t)
-+(roletype object_r test_t)
-+(type test_t)
-+(sidcontext security (system_u object_r test_t ((s0) (s0))))
-+(class test_class (test_perm))
-+(classorder (test_class))
-+(allow test_t self (test_class (test_perm)))
-+"""
-+
-+STORE = "store"
++# What selinux_getenforcemode() reports for each SELINUX= setting
++MODES = {"disabled": -1, "permissive": 0, "enforcing": 1}
 +
 +
-+class ImportAuditTests(unittest.TestCase):
++def mode_menu_rows():
++    ui = ElementTree.parse(os.path.join(GUIDIR, "system-config-selinux.ui"))
++    model = ui.findtext(".//object[@id='enabledOptionMenu']/property[@name='model']")
++    return [col.text.lower() for col in
++            ui.findall(".//object[@id='%s']/data/row/col" % model)]
 +
-+    # libsemanage computes its paths once per process, so all tests share a
-+    # store and use different names.
-+    @classmethod
-+    def setUpClass(cls):
-+        cls.root = tempfile.mkdtemp(prefix="semanage-audit-test-")
-+        os.makedirs(os.path.join(cls.root, "etc", "selinux"))
-+        with open(os.path.join(cls.root, "etc", "selinux", "semanage.conf"), "w") as f:
-+            f.write("disable-genhomedircon = true\n")
-+            f.write("[sefcontext_compile]\n")
-+            f.write("path = /bin/true\n")
-+            f.write("args = $@\n")
-+            f.write("[end]\n")
-+        base = os.path.join(cls.root, STORE, "active", "modules", "100", "base")
-+        os.makedirs(base)
-+        with open(os.path.join(base, "cil"), "wb") as f:
-+            f.write(BASE_CIL)
-+        with open(os.path.join(base, "lang_ext"), "w") as f:
-+            f.write("cil")
-+        semanage.semanage_set_root(cls.root)
 +
-+    @classmethod
-+    def tearDownClass(cls):
-+        semanage.semanage_set_root("/")
-+        shutil.rmtree(cls.root)
++class Widget(mock.MagicMock):
++    """Stands in for a combo box or a check button.  Like GTK, set_active()
++    runs the connected handler before it returns if the value changed."""
 +
-+    def setUp(self):
-+        sh = semanage.semanage_handle_create()
-+        self.assertIsNotNone(sh)
-+        self.addCleanup(semanage.semanage_handle_destroy, sh)
-+        semanage.semanage_set_create_store(sh, 1)
-+        semanage.semanage_set_reload(sh, 0)
-+        semanage.semanage_set_check_contexts(sh, 0)
-+        semanage.semanage_set_store_root(sh, "")
-+        semanage.semanage_select_store(sh, STORE, semanage.SEMANAGE_CON_DIRECT)
-+        self.assertGreaterEqual(semanage.semanage_connect(sh), 0)
-+        self.addCleanup(semanage.semanage_disconnect, sh)
++    active = None
++    handler = None
 +
-+        # Build the policy of the new store
-+        self.assertGreaterEqual(semanage.semanage_begin_transaction(sh), 0)
-+        semanage.semanage_set_rebuild(sh, 1)
-+        self.assertGreaterEqual(semanage.semanage_commit(sh), 0)
++    def connect(self, signal, handler):
++        self.handler = handler
 +
-+        # semanageRecords.__init__() takes the handle that is there. Collect
-+        # the records where they would leave the process.
-+        self.records = []
-+        patches = [
-+            mock.patch.object(seobject.semanageRecords, "handle", sh),
-+            mock.patch.object(seobject, "is_mls_enabled", 1, create=True),
-+            mock.patch.object(seobject, "untranslate", lambda level: level),
-+            mock.patch.object(seobject.syslog, "syslog", self.syslog)]
-+        if hasattr(seobject, "audit"):
-+            patches += [
-+                mock.patch.object(seobject.audit, function, self.audit)
-+                for function in ("audit_log_semanage_message",
-+                                 "audit_log_user_comm_message")]
-+        for patch in patches:
-+            patch.start()
-+            self.addCleanup(patch.stop)
++    def get_active(self):
++        return self.active
 +
-+        self.trans = seobject.semanageRecords()
-+        self.addCleanup(setattr, seobject.semanageRecords, "transaction", False)
++    def set_active(self, active):
++        if active != self.active:
++            self.active = active
++            if self.handler:
++                self.handler(self)
 +
-+    def audit(self, *args):
-+        self.records.append((args[-1], " ".join(str(arg) for arg in args[2:-1])))
 +
-+    def syslog(self, priority, message):
-+        result, text = message.split(": ", 1)
-+        self.records.append((int(result == "Successful"), text))
++class DefaultModeTests(unittest.TestCase):
 +
-+    def results(self, name):
-+        return [success for success, text in self.records if name in text]
++    def start(self, mode):
++        directory = tempfile.TemporaryDirectory()
++        self.addCleanup(directory.cleanup)
++        root = directory.name + "/"
++        self.config = root + "config"
++        self.relabel = root + ".autorelabel"
++        os.makedirs(root + "targeted/policy")
++        with open(self.config, "w") as f:
++            f.write("SELINUX=%s\nSELINUXTYPE=targeted\n" % mode)
 +
-+    # semanage import makes a new object for every line
-+    def add_user(self, name, role="user_r"):
-+        seobject.seluserRecords().add(name, [role], "s0", "s0", "user")
++        selinux.is_selinux_enabled.return_value = mode != "disabled"
++        selinux.security_getenforce.return_value = MODES[mode]
++        selinux.selinux_getenforcemode.return_value = [0, MODES[mode]]
++        selinux.selinux_getpolicytype.return_value = [0, "targeted"]
++        selinux.selinux_path.return_value = root
++        statusPage.SELINUX_CONFDIRS = (root,)
++        statusPage.RELABELFILE = self.relabel
 +
-+    def delete_user(self, name):
-+        seobject.seluserRecords().delete(name)
++        widgets = {}
++        xml = mock.MagicMock()
++        xml.get_object = lambda name: widgets.setdefault(name, Widget())
++        self.page = statusPage.statusPage(xml)
++        self.menu = widgets["enabledOptionMenu"]
++        self.rows = mode_menu_rows()
 +
-+    def test_command(self):
-+        self.add_user("command_u")
-+        self.assertEqual(self.results("command_u"), [1])
++    def choose(self, mode, answer):
++        """Select mode in the menu, reply answer; return the questions asked"""
++        # Only one answer is on offer: asking twice raises StopIteration
++        self.page.verify = mock.Mock(side_effect=[answer])
++        self.menu.set_active(self.rows.index(mode))
++        return [call[0][0] for call in self.page.verify.call_args_list]
 +
-+    def test_import(self):
-+        self.trans.start()
-+        self.add_user("first_u")
-+        seobject.interfaceRecords().add("first0", "s0", "test_t")
-+        self.assertEqual(self.records, [])
-+        self.trans.finish()
-+        self.assertEqual(self.results("first_u"), [1])
-+        self.assertEqual(self.results("first0"), [1])
-+        self.assertEqual(len(self.records), 2)
++    def check(self, mode, relabel):
++        with open(self.config) as f:
++            self.assertEqual(f.read(), "SELINUX=%s\nSELINUXTYPE=targeted\n" % mode)
++        self.assertEqual(self.menu.get_active(), self.rows.index(mode))
++        self.assertEqual(os.path.exists(self.relabel), relabel)
 +
-+    def test_import_delete(self):
-+        self.add_user("second_u")
-+        self.records.clear()
-+        # The lines that delete are committed first, and the others in a
-+        # second transaction of the same object.
-+        self.trans.start()
-+        self.delete_user("second_u")
-+        self.trans.finish()
-+        self.assertEqual(self.results("second_u"), [1])
-+        self.trans.start()
-+        self.add_user("third_u")
-+        self.trans.finish()
-+        self.assertEqual(self.results("second_u"), [1])
-+        self.assertEqual(self.results("third_u"), [1])
-+        self.assertEqual(len(self.records), 2)
++    def test_enable_asks_and_relabels(self):
++        for mode in ("permissive", "enforcing"):
++            with self.subTest(mode=mode):
++                self.start("disabled")
++                questions = self.choose(mode, YES)
++                self.assertEqual(len(questions), 1)
++                self.assertIn("SELinux enabled", questions[0])
++                self.check(mode, True)
 +
-+    def test_import_rejected_line(self):
-+        self.trans.start()
-+        self.add_user("fourth_u")
-+        with self.assertRaises(ValueError):
-+            self.delete_user("missing_u")
-+        self.assertEqual(self.results("fourth_u"), [0])
-+        self.assertEqual(len(self.records), 1)
++    def test_enable_declined(self):
++        for mode in ("permissive", "enforcing"):
++            with self.subTest(mode=mode):
++                self.start("disabled")
++                self.assertEqual(len(self.choose(mode, NO)), 1)
++                self.check("disabled", False)
 +
-+    def test_import_failed_commit(self):
-+        self.trans.start()
-+        self.add_user("fifth_u", "missing_r")
-+        with self.assertRaises((OSError, ValueError)):
-+            self.trans.finish()
-+        self.assertNotIn(1, self.results("fifth_u"))
++    def test_disable_asks(self):
++        for mode in ("permissive", "enforcing"):
++            with self.subTest(mode=mode):
++                self.start(mode)
++                questions = self.choose("disabled", YES)
++                self.assertEqual(len(questions), 1)
++                self.assertIn("SELinux disabled", questions[0])
++                self.check("disabled", False)
++
++    def test_disable_declined(self):
++        for mode in ("permissive", "enforcing"):
++            with self.subTest(mode=mode):
++                self.start(mode)
++                self.assertEqual(len(self.choose("disabled", NO)), 1)
++                self.check(mode, False)
++
++    def test_no_question_while_enabled(self):
++        self.start("enforcing")
++        self.assertEqual(self.choose("permissive", NO), [])
++        self.check("permissive", False)
++        self.assertEqual(self.choose("enforcing", NO), [])
++        self.check("enforcing", False)
++
++    def test_declined_after_accepted(self):
++        self.start("disabled")
++        self.choose("permissive", YES)
++        self.assertEqual(len(self.choose("enforcing", NO)), 1)
++        self.check("permissive", True)
++
++        self.start("enforcing")
++        self.choose("permissive", YES)
++        self.assertEqual(len(self.choose("disabled", NO)), 1)
++        self.check("permissive", False)
++
++    def test_back_to_disabled(self):
++        self.start("disabled")
++        self.choose("permissive", YES)
++        self.assertEqual(self.choose("disabled", NO), [])
++        self.check("disabled", True)
 +
 +
 +if __name__ == "__main__":
