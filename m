@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798492172;
-	b=H9HSPMzMl0rKDHH+4wemNrMDycm+0akEIDNbvnx8JXz7ESFijgbkr5iaL7Ks/KN8QnL1
-	 J1AJRd+d3sk8iUzRyWeI+XLZtMsO+hvdi+gmGfhGTwpxmqaNvflYFD/6wTs/qpTkIug+L
-	 RHrQvd/nRIgm5UN0+QYmvXixSlLoSm2tYkqUJf5TWSLHa5JOhRjTJlEDC7Mc1a6Qt63uO
-	 /5K9RZCEAQCBJ+PdvjWTVYp1Wgsxw9OWQi+BTXfAy3kASbhI24kBpL9NM7hwJBlL8uJ9q
-	 SZKTnjOGV1uURw1CTDXkilEirBXvtNBW7zgpsAW7kXRjMwItlLcoA1rx/kFfaYQo+Tw==
+	b=xewNtLvI9wxQ50NZLbR9FLqT+SiKbbHFvsjN0Bgm58PTMrCa3ikY+XlwmByWiQA1tPoB
+	 dlfhgcn5bQNbx9LXEEkDG2joR7uAsK7urLFfJtOCtVKLGxZ/5Vp5e+n2sMvJGoaxwd7Y3
+	 GQeDNtTtROMLnb8qWk1P7SVTC2FmVYg8R2G3sqEBs4WtnK/71A8GBaMOMEXEga4vQ6xOl
+	 cQjvn4yZPowPbivKQ3Qtc02ngXccD+7t0ubb2FGG3iPqqv3WN5X1uhG/RLd7ysILmhdn8
+	 IKojPAXslS2+OfuYLAlZ2LXO7ZhsCSmCpB8+aTAWoa7IPPkJIuzREBSOyAmbfYuKdDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798492172;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=pX5V9SmwQXjvkqYMGM7jPbCCRmYBpd866yhcsd8pPhI=;
-	b=wXd/mQ8FiJMXPncdFdbcmcwCxAatDY1qhbIIS0klouTvE3momwyPp8mMwsu/jLt8LR9L
-	 Bfda0YNtHCL4H7zV/feM6bVjiuVzJQQ7QMljun6B+aLk/3TQzkq7Fx5752Bjlo29Vw/Re
-	 b+rA4PH5BuYeVX+ZN8Kre507Mkh1skSt3Z79Dqq/BMNHjO+IGWq5CPfdzSWuLtZCVz3/b
-	 /ERqDhcEyWJf6g3D5WA8Ap90s9n51KY3sGskBjFuwNFXEaWrNxKQjI5R/KR/Q7pjv3TkY
-	 cpYI+/UlQTP8cBcVHoA+ox8xGOAGvz6yrJK9hwp60wddqzNtlGrL75gtV8z/31CZZVg==
+	bh=vB28ZfcSAi3yHypQKCv698slLj5ZuNJuBxtLvkZBV8g=;
+	b=qptvvwd0G1wadpA7eExkAhB47hmKz/bzLdRR2z2S80wzN0r8WT4pc6t9nXT1uCawpwbi
+	 Z+ZqOQeSXmQW9nh2eRU8z6AZxg6gqqqWsrk7pCF6fsqvymcsQ3qAtaPZi6vouVQbiVL47
+	 vLBA8r1fA0pLFpjEgOUxQytmFXI7E9mtl1D1BY4p9LE3YsPMNlrt5ZVDYc+UZbdwfO0M4
+	 kk2FZK9yhhCaRpkN/PWhDtIK1aayLg2NiqGzyqBHSQrshjtOG62/pXTfGI+zVsPPY0jLh
+	 Vtxg4NK53dW3j57mjtxf2raRgpQLuv3+gHKT6Llu+g1EZUCbJuSgec1zS/3dy+1UjgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L6B58nOf;
-	arc=none smtp.remote-ip=209.85.222.171
-Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T46UdX8K;
+	arc=none smtp.remote-ip=209.85.222.173
+Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8185606A692
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8185606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DF63606A6A1
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DF63606A6A1
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L6B58nOf
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-95284f2cf2aso575207985a.1
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T46UdX8K
+Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-94bc68130cfso584946685a.2
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798492171; x=1799096971; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pX5V9SmwQXjvkqYMGM7jPbCCRmYBpd866yhcsd8pPhI=;
-        b=L6B58nOfv7CKGe/enHs8J0xPd2falxMeqLGAkpi707zRKTIxFKyh95ymLkpyw+Hxyd
-         6QVmKuQkxiAiN05LNs5YDJLB/nGYPjbjGRMwmvKlUEc0YoFbAgz/9NBJbRGZEkWnBde1
-         U8ImiATCDmZHxbQeTmqH5npYucbLity9qNDRr2HrGTWBDydtO4IbMG6pdkzuk2TPZj80
-         mIBV65lsSKJ7942udDkXjUootTJEnen/2t+ZLwcA0xj7gqZeTBImf3EQVa4zH/fRp0CK
-         jLWWVtrO/4jQ8GVJY1cj3x9bE3xtxxRvinjwcqE/sEpiPFW9lrGs8TzLtrzIMP9AMfp6
-         OGCA==
+        bh=vB28ZfcSAi3yHypQKCv698slLj5ZuNJuBxtLvkZBV8g=;
+        b=T46UdX8K3ec4rOjmogCVRUv+jiGzOYrf12sE4pTYSPkK3IObvzlndkgck48rrZHc+n
+         CvPgWuJoF5cpauSxrZMEc92JICnfRjLGKjgaumtCa5PrjVFkTN4wagrZTkk8jnUrOyet
+         YxzzV1gDZAunQOtxV3mAzWynK/Fhbr8dtX1f9RtXDVjFysl/G8B6DGMUZXUUmRUqjwsR
+         IjK+wLtBRLANTkK4DdsT2QwNkSwQSBi+92GoOr8vama2+E72C6JR/UwDx6SKJo5GLvAJ
+         pl/eE7L7Ofifdyt5PIla38BsbUfPU68WICq7uUbxjg+AiME6fkUiZ4iODCmCU0GF4Vp0
+         LjjA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798492171; x=1799096971;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pX5V9SmwQXjvkqYMGM7jPbCCRmYBpd866yhcsd8pPhI=;
-        b=rtzMkvGbZ8rS0GCZCcrMEMK0rWsgjM5jDasu38jSZFDJL1qHSkSPIydu7TaJGPtcY1
-         0S5OZ3vNYebK+yjZ/rhgcU7TcevNjl53SO5R6VSBzM31nKDVft5KSvQIyjEaTdY47Qk0
-         gh6ywcEnsCF3ZW43kMXvo0N03UlNPGHz+jKbni4Hl5IGfwdzOm0vM1gcPrq7d+QSzXS/
-         4WgbSCafwU3F44yfT3CM48R7k5zvyIWsBtcIJ+a7W02le3vR8qzg5BGDamndoHQyKPPB
-         eKbpeNKetqx8zzdJwKUHX3QfiFYroEm93QyHddj8lswm3DdzvlEkgLGA+wvbCFhcerrp
-         odhg==
-X-Gm-Message-State: AB4q+uH3y+EM8NG4GW02WLOjrWp2gtPE1SH70NkFZoiob06EjLBWbSXU
-	aLs6Mh96HwYYf3Z22QfseM0w2qVmLjUBLo8FkjiXvecZFY5TG7tHCdfuMlCh0/2l
-X-Gm-Gg: AZFdTZerThsKvVikMRQut1TaY9SvHPsFHSFixB773Zqfj3GNWBls05LLwa5KH3BgS5Z
-	cwwXt49Si+rBFWW+aZMySN8iPxXE9SQv49RSzXwwWeR17s0Fy06HyEkAArhZojoDTiHwD8NK9Ay
-	p0P8e3HlEt8TqOjpLXskhfwexhW1pagiGL7d63Eba+ZoP4C9E5S0WRjDNEAruey9B+6TN9iAhAR
-	FTRg3uoXrwpSsn5oy2Tzx0zd0lKmaXFyBDMg6m0YzPsGnsglWTpvtcmqVyLKZdPqFArciYxOWGr
-	HBSopPUk5ES8jgHGah7GOmjpSabD2pgmx0+fCiSJzIVqxavfHnZJ5fTSrgRVXAPVAQ8TJYywMDR
-	Q9KcBDjbjS5wDzBnjVC1bWhlWoT41OuctbXigB1MPik3aIUkZA7S+UizJtlV4rGBB8Hkwj6hlyz
-	/rNL5ScKdlEie+wL2TnKymPIdcivCYPz1WBfcPQ+gogJVgEuMVOmJ6cCv0cgDyNGccnNcoeMyY0
-	ogG+opy9Bg2Wzk7touO8WJlZcXZFJg9Yg+1Zv8tRLmawePdmG3nr2LTCViUr+fP7m22F6iZu5aC
-	ZJKD4XZImq06j4f+tSRjn3v+A/40UcxogH3NIjmFA5OGFqU43yHRq8z+y9JNBWOnYg9mr3p5kiV
-	ER696ppP0qNBRIADUCVpQCeiGsWGQYAaqKnEysyzH31WHY0TedzvgiLQUcmdR1WO0Z0FJW93/Oi
-	CH63u69Lxdtu1voBnNUKnXTPYzS1U3zZbcYX+RYsl9Z5+KZfU0dImUMOxit7XLaZJ0edRV
-X-Received: by 2002:a05:620a:258b:b0:953:2649:e496 with SMTP id af79cd13be357-9562ce9a2b6mr4032592785a.64.1798492170894;
-        Mon, 28 Dec 2026 13:09:30 -0800 (PST)
+        bh=vB28ZfcSAi3yHypQKCv698slLj5ZuNJuBxtLvkZBV8g=;
+        b=lq3jd9Iz46GWp5KQLVsIbXtqCrow+R7zTdQNKZl1IblGyQ37DY52v0nIZm4kEp4Frd
+         5D9sZCCkFbXzKgQ8d3gSCLg+lnR9UbHHMPX672xZBytVswdNn54T7v6sX5OjAlePZWn9
+         S/IIhq1w36gOocj5BwYZ5WqmOPgLt3BRsu8THlMNYtkzYvdwuHwFCnTM+8dYjzX+rnFZ
+         kP5SVaLYZ3bqPOf3dFEGDGz3bRlWibGaJXi2TvMc1TxWCQZmX3zCq+ax7G4Kqz8hH5vx
+         dk8huQ7P8Hrcc/DsIIrkRGdoPICFlz4Uz7TLme09UWd/Di/J7hzaSB4TcpvETmkp4kkS
+         UTRQ==
+X-Gm-Message-State: AB4q+uG/2I7/8d8kF5a8Jo+CiW0mb/LHp7HkcQNtrjXq67TprOgMKVuO
+	Ntq8OdgiYlAaeDKkcKSzCo5G7tr7LNeoDH9M88dUKXleRSLTSdRUDCX13GrBMevc
+X-Gm-Gg: AZFdTZeOiQzd7/Tly0h9g7qIpA/ghpZj2jxd3p+Za+2uwxbn1vaUtnbUMqsv2v4LSjw
+	P6XdUtGLFpCpnQkFLWxvIZH2H7tYA/hn4eHOBncG1LDjIvgReLzz+B9yzTiHWf+ZvuKbKVWO57B
+	yu1xm7JvjlEK4Y63KQBGtiBnaWaR0sVUIyJHYi2IKP6mh04Copy+l7Twt9FUAEZvbtQ4tcgUntf
+	3mmrnmaF/SlNOvfOIjRrFz43WSUT/vk4dF+AlqnBin6xx8Db32cETgm4JdtolDSUuaEUn5kSBv+
+	XCzcEVI6tdu5BHREQ2jnyT/oAHFgik8dTb9jEnOz6kQOLVm+Plu24kBup7dVhzSyGF8383p3BBF
+	u7o5Afd8jLZleozME2TeZ/AMZ3imRfszHZKADGZSYFAZycTQsSdh5ILip87XojWV+++O/EiTkzd
+	utoUnVpXKGxfoYgNKN2HVKA4C4QRVd5XLxu1doL4yyMSdJO3DHRJO62IgYF0eVrDGKlZdSp65vS
+	bnNysD4Wh5KQthYjOfniUNUnmu74wKdgokujLTpXejj9mG2HALgkcCL9/Uu8V0HGFJllYnsnGSa
+	clG9JCABYTHbNV+YtdRbGkEUnZCfF/iG6jsPv9f5Q0KwVNT5i9BlHlQl3qhsSTmsuHawj0C0Fl7
+	J4JirL606UEKUPc97nxuwwDICv2N1y+xbX53rWSN/tVs1f7m9Pd8IL3xWPLGC4GY5h5FeCQO1/j
+	6EKtAEo5+Ta7q78mQOddn6hlYHmMhKHyz7kXQHR8b9mGWyFVbupJtjS2Aax35Ztc6lXOrr
+X-Received: by 2002:a05:620a:d95:b0:964:8e23:9aa3 with SMTP id af79cd13be357-9648e23a0d9mr752131685a.16.1798492171435;
+        Mon, 28 Dec 2026 13:09:31 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:09:30 -0800 (PST)
+        Mon, 28 Dec 2026 13:09:31 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 238/423] semodule: refuse a priority that is not a number from 1 to 999
-Date: Mon, 28 Dec 2026 16:03:09 -0500
-Message-ID: <20261228210648.3758819-238-stephen.smalley.work@gmail.com>
+Subject: [PATCH 239/423] libsepol/cil: do not check the order of declarations in templates
+Date: Mon, 28 Dec 2026 16:03:10 -0500
+Message-ID: <20261228210648.3758819-239-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,168 +104,368 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-semodule takes the number that -X is given modulo 65536 and ignores
-what follows the digits:
+A class that is declared in an abstract block cannot be used:
 
-    semodule -X 65636 -i mymodule.cil
+    (block tmpl
+        (blockabstract tmpl)
+        (class x (use))
+        (classorder (unordered x)))
+    (block a
+        (blockinherit tmpl))
 
-installs the module at priority 100, as -X -65436 does, and "4O0",
-with a letter in the middle, is taken for 4.
+    Class x not in classorder statement at test.cil:3
 
-The argument is converted by strtoul() and the result is cast to
-uint16_t, without a look at where the conversion stopped, so the
-check of the range in libsemanage sees a value that passes.  Refuse
-an argument that is not a whole decimal number or does not fit:
+The same goes for a class in a macro, and for sids, categories and
+sensitivities.  The statements in a macro or an abstract block are
+not resolved, only their copies where the macro is called or the
+block is inherited are, so the declaration in the template is never
+marked as ordered, and the check that every declaration is in an
+order statement looks at it all the same.
 
-    semodule: Invalid priority 65636 (needs to be between 1 and 999)
+Skip macros and abstract blocks in that check.  The copies are checked
+as before.
 
-Fixes: 031ee84821a2 ("semodule: add priority, enabled, and extended listing")
-Reference: ANT-2026-VL7KGNJZ
+Fixes: b19eafb97feb ("Squashed 'libsepol/cil/' content from commit c13ce01")
+Reference: ANT-2026-KRFABB1N
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- policycoreutils/Makefile                      |  1 +
- policycoreutils/semodule/semodule.c           | 14 ++-
- .../tests/test_semodule_priority.sh           | 94 +++++++++++++++++++
- 3 files changed, 108 insertions(+), 1 deletion(-)
- create mode 100755 policycoreutils/tests/test_semodule_priority.sh
+ libsepol/cil/src/cil_verify.c      |  12 +-
+ libsepol/tests/libsepol-tests.c    |   2 +
+ libsepol/tests/test-cil-template.c | 260 +++++++++++++++++++++++++++++
+ libsepol/tests/test-cil-template.h |  10 ++
+ 4 files changed, 281 insertions(+), 3 deletions(-)
+ create mode 100644 libsepol/tests/test-cil-template.c
+ create mode 100644 libsepol/tests/test-cil-template.h
 
-diff --git a/policycoreutils/Makefile b/policycoreutils/Makefile
-index 47358ea40a2e..f091fd88fe7d 100644
---- a/policycoreutils/Makefile
-+++ b/policycoreutils/Makefile
-@@ -26,6 +26,7 @@ test:
- 	LD_LIBRARY_PATH="$(TEST_LD_LIBRARY_PATH)" bash ./tests/test_fixfiles_spec_file.sh
- 	(cd semodule && $(MAKE) semodule)
- 	LD_LIBRARY_PATH="$(CURDIR)/../libsemanage/src:$(TEST_LD_LIBRARY_PATH)" sh ./tests/test_semodule_lock_wait.sh
-+	LD_LIBRARY_PATH="$(CURDIR)/../libsemanage/src:$(TEST_LD_LIBRARY_PATH)" sh ./tests/test_semodule_priority.sh
- 	(cd run_init && $(MAKE) open_init_pty)
- 	sh ./tests/test_open_init_pty_eof.sh
- 	(cd unsetfiles && $(MAKE) unsetfiles)
-diff --git a/policycoreutils/semodule/semodule.c b/policycoreutils/semodule/semodule.c
-index ac22f6016d71..d153cd11f9bd 100644
---- a/policycoreutils/semodule/semodule.c
-+++ b/policycoreutils/semodule/semodule.c
-@@ -817,7 +817,19 @@ cleanup_list:
- 		}
- 		case PRIORITY_M: {
- 			char *endptr = NULL;
--			priority = (uint16_t)strtoul(mode_arg, &endptr, 10);
-+			long val;
-+
-+			errno = 0;
-+			val = strtol(mode_arg, &endptr, 10);
-+			if (errno != 0 || endptr == mode_arg ||
-+			    *endptr != '\0' || val < 0 || val > UINT16_MAX) {
-+				fprintf(stderr,
-+					"%s: Invalid priority %s (needs to be between 1 and 999)\n",
-+					argv[0], mode_arg);
-+				goto cleanup;
-+			}
-+
-+			priority = (uint16_t)val;
- 			priority_set = 1;
+diff --git a/libsepol/cil/src/cil_verify.c b/libsepol/cil/src/cil_verify.c
+index cf9ae848c546..8d1ff9177bce 100644
+--- a/libsepol/cil/src/cil_verify.c
++++ b/libsepol/cil/src/cil_verify.c
+@@ -687,13 +687,19 @@ struct cil_args_verify_order {
+ };
  
- 			if ((result = semanage_set_default_priority(
-diff --git a/policycoreutils/tests/test_semodule_priority.sh b/policycoreutils/tests/test_semodule_priority.sh
-new file mode 100755
-index 000000000000..90b3a6252060
+ int __cil_verify_ordered_node_helper(struct cil_tree_node *node,
+-				     __attribute__((unused)) uint32_t *finished,
+-				     void *extra_args)
++				     uint32_t *finished, void *extra_args)
+ {
+ 	struct cil_args_verify_order *args = extra_args;
+ 	uint32_t *flavor = args->flavor;
+ 
+-	if (node->flavor == *flavor) {
++	if (node->flavor == CIL_BLOCK) {
++		struct cil_block *blk = node->data;
++		if (blk->is_abstract == CIL_TRUE) {
++			*finished = CIL_TREE_SKIP_HEAD;
++		}
++	} else if (node->flavor == CIL_MACRO) {
++		*finished = CIL_TREE_SKIP_HEAD;
++	} else if (node->flavor == *flavor) {
+ 		if (node->flavor == CIL_SID) {
+ 			struct cil_sid *sid = node->data;
+ 			if (sid->ordered == CIL_FALSE) {
+diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
+index ee9b9359aece..6b843297458d 100644
+--- a/libsepol/tests/libsepol-tests.c
++++ b/libsepol/tests/libsepol-tests.c
+@@ -85,6 +85,7 @@
+ #include "test-cil-filecon-any.h"
+ #include "test-cil-tunableif.h"
+ #include "test-cil-userlevel-range.h"
++#include "test-cil-template.h"
+ #include "test-bounds-cond.h"
+ #include "test-cil-write-ast-classorder.h"
+ #include "test-cil-write-ast-blockinherit.h"
+@@ -201,6 +202,7 @@ static bool do_tests(int interactive, int verbose)
+ 	DECLARE_SUITE(cil_filecon_any);
+ 	DECLARE_SUITE(cil_tunableif);
+ 	DECLARE_SUITE(cil_userlevel_range);
++	DECLARE_SUITE(cil_template);
+ 	DECLARE_SUITE(bounds_cond);
+ 	DECLARE_SUITE(cil_write_ast_classorder);
+ 	DECLARE_SUITE(cil_write_ast_blockinherit);
+diff --git a/libsepol/tests/test-cil-template.c b/libsepol/tests/test-cil-template.c
+new file mode 100644
+index 000000000000..beab30caf433
 --- /dev/null
-+++ b/policycoreutils/tests/test_semodule_priority.sh
-@@ -0,0 +1,94 @@
-+#!/bin/sh
-+#
-+# semodule -X/--priority must only accept a decimal priority between 1 and
-+# 999. Anything else has to fail with "Invalid priority" instead of being
-+# truncated to a valid value and used for the operations that follow.
-+#
-+set -eu
++++ b/libsepol/tests/test-cil-template.c
+@@ -0,0 +1,260 @@
++#include "test-cil-template.h"
 +
-+SEMODULE=${SEMODULE:-./semodule/semodule}
-+tmp=$(mktemp -d)
-+trap 'rm -rf "$tmp"' EXIT HUP INT TERM
++#include "helpers.h"
 +
-+# Private store: nothing is read from or written to the host configuration,
-+# and the policy is neither loaded nor used to relabel anything.
-+# System mkdir may link libselinux without the sanitizer runtime.
-+LD_LIBRARY_PATH= mkdir -p "$tmp/root/etc/selinux" "$tmp/root/var/lib/selinux"
-+cat > "$tmp/root/etc/selinux/semanage.conf" <<'CONF'
-+module-store = direct
-+[setfiles]
-+path = /bin/true
-+[end]
-+[sefcontext_compile]
-+path = /bin/true
-+[end]
-+CONF
++#include <sepol/cil/cil.h>
++#include <sepol/policydb.h>
++#include <sepol/policydb/avtab.h>
++#include <sepol/policydb/hashtab.h>
 +
-+cat > "$tmp/prio.cil" <<'CIL'
-+(handleunknown allow)
-+(sid kernel)
-+(sidorder (kernel))
-+(sidcontext kernel (system_u system_r kernel_t ((s0) (s0))))
-+(user system_u)
-+(role system_r)
-+(type kernel_t)
-+(userrole system_u system_r)
-+(roletype system_r kernel_t)
-+(sensitivity s0)
-+(sensitivityorder (s0))
-+(userlevel system_u (s0))
-+(userrange system_u ((s0) (s0)))
-+(class file (read))
-+(classorder (file))
-+(allow kernel_t kernel_t (file (read)))
-+CIL
++#include <stdbool.h>
++#include <stdio.h>
++#include <string.h>
 +
-+run_semodule() {
-+	"$SEMODULE" -p "$tmp/root" -s test -n "$@"
++extern int mls;
++
++static const char base[] = "(class file (read))\n"
++			   "(classorder (file))\n"
++			   "(sid kernel)\n"
++			   "(sidorder (kernel))\n"
++			   "(category c0)\n"
++			   "(categoryorder (c0))\n"
++			   "(sensitivity s0)\n"
++			   "(sensitivityorder (s0))\n"
++			   "(user u)\n"
++			   "(role r)\n"
++			   "(userrole u r)\n"
++			   "(userlevel u (s0))\n"
++			   "(userrange u ((s0) (s0)))\n"
++			   "(type t)\n"
++			   "(roletype r t)\n"
++			   "(sidcontext kernel (u r t ((s0) (s0))))\n"
++			   "(allow t self (file (read)))\n";
++
++/* How a template is opened and the statement that expands it at the root. */
++struct tmpl {
++	const char *start;
++	const char *use;
++};
++
++static const struct tmpl macro = { "(macro m ()", "(call m)" };
++static const struct tmpl abstract = { "(block a (blockabstract a)",
++				      "(blockinherit a)" };
++
++/* A declaration, its order statement and the message when that is missing. */
++struct decl {
++	const char *decl;
++	const char *order;
++	const char *error;
++};
++
++static const struct decl class = { "(class x (p))", "(classorder (file x))",
++				   "Class x not in classorder statement" };
++static const struct decl sid = { "(sid x)", "(sidorder (kernel x))",
++				 "SID x not in sidorder statement" };
++static const struct decl cat = { "(category x)", "(categoryorder (c0 x))",
++				 "Category x not in categoryorder statement" };
++static const struct decl sens = {
++	"(sensitivity x)", "(sensitivityorder (s0 x))",
++	"Sensitivity x not in sensitivityorder statement"
++};
++
++/* Common permissions get the low bits: a b are 0x01 0x02, c d e follow. */
++static const char class_and_common[] = "(class x (c d e))\n"
++				       "(classorder (file x))\n"
++				       "(common y (a b))\n"
++				       "(classcommon x y)\n";
++
++static const char *expected_error;
++static bool found_error;
++
++static void log_handler(__attribute__((unused)) int lvl, const char *msg)
++{
++	if (!expected_error)
++		fprintf(stderr, "%s", msg);
++	else if (strstr(msg, expected_error))
++		found_error = true;
 +}
 +
-+fail() {
-+	echo "FAIL: $*" >&2
-+	exit 1
++int cil_template_test_init(void)
++{
++	cil_set_log_handler(log_handler);
++	return 0;
 +}
 +
-+# 65636 is 65536 + 100 and -65436 is 100 - 65536; the two 20 digit values
-+# are 2^64 + 100 and 100 - 2^64. In 4O0 the middle character is a letter.
-+for priority in 0 1000 65536 65636 -1 -65436 \
-+		18446744073709551716 -18446744073709551516 \
-+		4O0 200x 100,400 0x64 1e2 x ''; do
-+	if run_semodule -X "$priority" -i "$tmp/prio.cil" \
-+		> "$tmp/out" 2> "$tmp/err"; then
-+		cat "$tmp/err" >&2
-+		fail "-X '$priority' was accepted"
-+	fi
-+	if ! grep -q 'Invalid priority' "$tmp/err"; then
-+		cat "$tmp/err" >&2
-+		fail "-X '$priority' did not report an invalid priority"
-+	fi
-+	run_semodule -lfull > "$tmp/list"
-+	if grep -q ' prio ' "$tmp/list"; then
-+		cat "$tmp/list" >&2
-+		fail "-X '$priority' installed a module"
-+	fi
-+done
++int cil_template_test_cleanup(void)
++{
++	return 0;
++}
 +
-+for priority in 1 400 999; do
-+	if ! run_semodule -X "$priority" -i "$tmp/prio.cil" \
-+		> "$tmp/out" 2> "$tmp/err"; then
-+		cat "$tmp/err" >&2
-+		fail "-X $priority was rejected"
-+	fi
-+	run_semodule -lfull > "$tmp/list"
-+	if ! grep -q "^$(printf '%03d' "$priority") prio " "$tmp/list"; then
-+		cat "$tmp/list" >&2
-+		fail "-X $priority did not install at priority $priority"
-+	fi
-+done
++/*
++ * Compile a policy whose template holds decl and stmt, and expand the
++ * template if use is set. With error set the build must fail and log that
++ * text, otherwise it must succeed. Returns what t may do to itself in
++ * class x, or 0 if there is no such class or rule.
++ */
++static uint32_t build(const struct tmpl *tmpl, bool use, const char *decl,
++		      const char *stmt, const char *error)
++{
++	cil_db_t *db = NULL;
++	sepol_policydb_t *sepol_db = NULL;
++	const type_datum_t *type;
++	const class_datum_t *tclass;
++	const avtab_datum_t *avdatum;
++	avtab_key_t avkey;
++	uint32_t allowed = 0;
++	char cil[512];
++	int rc;
 +
-+if [ "$(grep -c ' prio ' "$tmp/list")" -ne 3 ]; then
-+	cat "$tmp/list" >&2
-+	fail "expected exactly three installed copies"
-+fi
++	rc = snprintf(cil, sizeof(cil), "%s\n%s\n%s)\n%s\n", tmpl->start, decl,
++		      stmt, use ? tmpl->use : "");
++	CU_ASSERT_FATAL(rc > 0 && (size_t)rc < sizeof(cil));
 +
-+echo "semodule priority tests passed"
++	cil_db_init(&db);
++	cil_set_mls(db, mls);
++
++	rc = cil_add_file(db, "base.cil", base, strlen(base));
++	CU_ASSERT_FATAL(rc == SEPOL_OK);
++	rc = cil_add_file(db, "test.cil", cil, strlen(cil));
++	CU_ASSERT_FATAL(rc == SEPOL_OK);
++
++	expected_error = error;
++	found_error = false;
++	rc = cil_compile(db);
++	if (rc == SEPOL_OK)
++		rc = cil_build_policydb(db, &sepol_db);
++	expected_error = NULL;
++
++	if (error) {
++		CU_ASSERT(rc != SEPOL_OK);
++		CU_ASSERT(found_error);
++	} else {
++		CU_ASSERT(rc == SEPOL_OK);
++	}
++
++	if (rc == SEPOL_OK) {
++		type = hashtab_search(sepol_db->p.p_types.table, "t");
++		CU_ASSERT_PTR_NOT_NULL_FATAL(type);
++		tclass = hashtab_search(sepol_db->p.p_classes.table, "x");
++		if (tclass) {
++			avkey.source_type = type->s.value;
++			avkey.target_type = type->s.value;
++			avkey.target_class = tclass->s.value;
++			avkey.specified = AVTAB_ALLOWED;
++			avdatum = avtab_search(&sepol_db->p.te_avtab, &avkey);
++			if (avdatum)
++				allowed = avdatum->data;
++		}
++		sepol_policydb_free(sepol_db);
++	}
++
++	cil_db_destroy(&db);
++
++	return allowed;
++}
++
++/*
++ * What is declared in a template does not belong to the policy. Only the
++ * copy made when the template is expanded needs an order statement, and
++ * without one it is still refused.
++ */
++static void test_order(const struct tmpl *tmpl, const struct decl *d)
++{
++	build(tmpl, false, d->decl, d->order, NULL);
++	build(tmpl, false, d->decl, "", NULL);
++	build(tmpl, true, d->decl, d->order, NULL);
++	build(tmpl, true, d->decl, "", d->error);
++}
++
++static void test_cil_template_order_macro(void)
++{
++	test_order(&macro, &class);
++	test_order(&macro, &sid);
++	test_order(&macro, &cat);
++	test_order(&macro, &sens);
++}
++
++/* A block may not hold a category or a sensitivity, so none are tried. */
++static void test_cil_template_order_abstract(void)
++{
++	test_order(&abstract, &class);
++	test_order(&abstract, &sid);
++}
++
++static void test_allowed(const struct tmpl *tmpl, const char *stmt,
++			 uint32_t expected)
++{
++	CU_ASSERT_EQUAL(build(tmpl, true, class_and_common, stmt, NULL),
++			expected);
++}
++
++/*
++ * A permission expression is evaluated from the permission count of its
++ * class, common or classmap and from the value of each permission. The
++ * copies of a template have to carry both, or the result is wrong.
++ */
++static void test_perms(const struct tmpl *tmpl)
++{
++	test_allowed(tmpl, "(allow t self (x (a d)))", 0x09);
++	test_allowed(tmpl, "(allow t self (x (all)))", 0x1f);
++	test_allowed(tmpl, "(allow t self (x (not (b d))))", 0x15);
++	test_allowed(tmpl, "(allow t self (x (and (a c d) (b d e))))", 0x08);
++	test_allowed(tmpl, "(allow t self (x (xor (a e) (b e))))", 0x03);
++	test_allowed(tmpl,
++		     "(allow t self (x (all)))\n"
++		     "(deny t self (x (not (a e))))",
++		     0x11);
++	test_allowed(tmpl,
++		     "(classmap z (f g h))\n"
++		     "(classmapping z f (x (a)))\n"
++		     "(classmapping z g (x (c)))\n"
++		     "(classmapping z h (x (e)))\n"
++		     "(allow t self (z (not (f))))",
++		     0x14);
++
++	build(tmpl, true, class_and_common,
++	      "(allow t self (x (e)))\n"
++	      "(neverallow t self (x (not (a b c))))",
++	      "neverallow check failed");
++
++	build(tmpl, true,
++	      "(class x (a b c d e f g h i j k l m n o p q))\n"
++	      "(classorder (file x))\n"
++	      "(common y (A B C D E F G H I J K L M N O P))",
++	      "(classcommon x y)", "Too many permissions in class 'x'");
++}
++
++static void test_cil_template_perms_macro(void)
++{
++	test_perms(&macro);
++}
++
++static void test_cil_template_perms_abstract(void)
++{
++	test_perms(&abstract);
++}
++
++int cil_template_add_tests(CU_pSuite suite)
++{
++	if (NULL == CU_add_test(suite, "cil_template_order_macro",
++				test_cil_template_order_macro)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	if (NULL == CU_add_test(suite, "cil_template_order_abstract",
++				test_cil_template_order_abstract)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	if (NULL == CU_add_test(suite, "cil_template_perms_macro",
++				test_cil_template_perms_macro)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	if (NULL == CU_add_test(suite, "cil_template_perms_abstract",
++				test_cil_template_perms_abstract)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	return 0;
++}
+diff --git a/libsepol/tests/test-cil-template.h b/libsepol/tests/test-cil-template.h
+new file mode 100644
+index 000000000000..5bedba8a7e78
+--- /dev/null
++++ b/libsepol/tests/test-cil-template.h
+@@ -0,0 +1,10 @@
++#ifndef TEST_CIL_TEMPLATE_H__
++#define TEST_CIL_TEMPLATE_H__
++
++#include <CUnit/Basic.h>
++
++int cil_template_test_init(void);
++int cil_template_test_cleanup(void);
++int cil_template_add_tests(CU_pSuite suite);
++
++#endif
 -- 
 2.56.1
 
