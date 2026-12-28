@@ -1,84 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492086;
-	b=Bn/7FterZoxs4CAKJ5Zp4IeQn0hD2vhEQ9VqWVvEz8FpDxAO9R6sgySzbzaSPYTyWqqn
-	 RyXFUXEbKg4FMgspSI57tGayXPb+vny3o2x+2H42lew8M1H3sBdajDNrMSmm7TMaPqlbH
-	 n/RVG6zQk5GqSNuSVP2RBarhlzzQBsKQJRFUt+DsWTdG92ptLC+X72ZP/dw4ozCdpCxoM
-	 EZP+iLXlDMVZvKiE07s9jam1eTzpIt7NX2e98XPFmE++BtF64aCWBCx/Wtwts+GGGPreE
-	 R/x7zZN1rpZP3iLnNd2ZiTkPmazVYgNuE6ie3de615GiYE3WbSefROdaiVjJeGzLFsg==
+	t=1798492087;
+	b=18vl4vtS+9Y/vu1/4yyhkLNn51Jt4zVd7u0qWvECsbt/DzlPKBE0A6sZgWWOqjL3zDYa
+	 DQ1U/hfVanaLnetig8x/qGaVTYL2sdunfkgMKpKQtEz7SuTzirbIzDkIJQglTVKwzXFn9
+	 vUOICJP9agvoHrJvwHha8l4dxSu+eaQJGVF+i1Zh6MfvRncWhVjBhlLB8bN9ydWFD84eh
+	 xoiPu2io9qODRZ24+fM60N6zusLlHpz5eqerMm2F8fnKIHO8WNvWZLXlZnBXaxmBiUc49
+	 9MHu5wORUIfjhDWyYr1Us/Y/sWsH4wFSOO2RU5ihN7dv9G6xIz2oR5MUoIdVb5QKZdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492086;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492087;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=SPxXnw/QsLDNd5fPbsQUQJdBeDBo0rrv+zX2QJ/SG+U=;
-	b=zgo6mAY0Tyc70b8NtfmbyhnuZS9LMoosyhsWpKxDWKzkZCMocl+hN6dUFgGdIYJud1Uh
-	 7Rk+67FqYv7s9rX8V7zMwzFQCeUssVd8MtuIWjoFoxW8Bl5RVzOyKl7gObnaqMcTD/b9H
-	 Cm0/z5z+qycO1p1E7yTunVf3g+KXk3skhRyOYMSW+eNLDK8zKrGUqjZAGJLoXoNbMA7R4
-	 FXr2xnDXulk7CtBmOG/hDJapb5qZqRZUrdZ1B+Mn3oB7NI9QMyfBNzexOVyZf82PEjmfV
-	 jjRnmiLaCjV95KA86ezVBj3BGD+JR9viYuR+24gk+JdgC6MbFAlhQ+uXa0FFxgM37Jg==
+	bh=htoninLqG3wW3Ojb5XM8gA1/vI8aHndR/7WGL/D/byY=;
+	b=gfy13P14vyibVc8i7Ulj6L6oovgKCP3Omoh0NllGKrtJyn4Y1dfu2qqPsmo1Uw+atkZU
+	 G7G1s5/IORHThNXqZiHMDNXT7M6rdA+px+IrIjMsxG6lTAMFK5xfye+cnrZTPYPw5eOLk
+	 1asABg+ZpkJGgcEFTGLoutQjZB1MAQQ0XYQP47r3lI/mBiHfBbCgylMsyBsyQWbw17Uqv
+	 5GI7llWo27rC6oouqdR97UIDl+lD7S7gv44TcUNjHl796LDECemwtMFoe9Ou2ADR+i+SE
+	 iEPzQ9PHK1D2ZO02uAWSDjBWcRQHHHO+XaiFBEX580alIdrQd43xYoqvvxXiLWKROYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nJDyEWvt;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w8+CYy2l;
 	arc=none smtp.remote-ip=209.85.222.172
 Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBC5C606A69D
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBC5C606A69D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD7E4606A69C
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD7E4606A69C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nJDyEWvt
-Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-94f7bb4890dso930396885a.1
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w8+CYy2l
+Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-954596b8e8cso609910585a.0
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492085; x=1799096885; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492086; x=1799096886; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=SPxXnw/QsLDNd5fPbsQUQJdBeDBo0rrv+zX2QJ/SG+U=;
-        b=nJDyEWvt4/qDiAIwwPckX+Zy8W7B1oqjgmkoPV1MHbYr1Vg42PS/JltBF+l/qjheCR
-         Lf+5rmsLj8S3BG+PoA9M9EwMH3LymKy0NOukBkfyaYjroZUXKPHcQk7pcbUW9DzJq3aP
-         8W4U9uHb4hcIrRvFj0LiuQfaXB0e2E21t6qjZr3YeVgUTX7BxLBeQnoKqfyjfVQEkQp0
-         v09XLMXSsIlo954CDF5u0VQFlKQaoL0BCV8rwRDQMdbvuR1wOs4Qbq2EFWA9nwboRph6
-         rqgR7jLcGxB+fS/sIxCqx02jU3oyWvI433P0zWPGLG/jvMOshaKGMiJjk37psfK7ukPB
-         K24g==
+        bh=htoninLqG3wW3Ojb5XM8gA1/vI8aHndR/7WGL/D/byY=;
+        b=w8+CYy2lUOhynpU+xI7km9lHMm/+sAb8Q8P2oN8ebKJxlTrE1G7/i+A5vVZmSy+QfL
+         X3EM0aoDhy+CGHngDbYyKSKydBbxTAPPwGRl+C11syyRvMKA7axQkSSZ0/MGPFDwCc0B
+         mK89jYiK50XoaQUHDPq4f+52eZjp01IXWFmzqWjgUhRw3wAwy/RXu3pt1MKJ2i5upyRw
+         TMgPPinaanM5481AF0aK3B2MfNe3FZIh1brqI+0ABLiReaJBax1BX+xMbj+TgLLsAanx
+         9L9T/5/YZytDsYMmsYWVyjyGh+vXn2UpgxSacpXSy3KzSTXA29avmr+1JvgLA2IZfPcm
+         x01g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492085; x=1799096885;
+        d=1e100.net; s=20260707; t=1798492086; x=1799096886;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SPxXnw/QsLDNd5fPbsQUQJdBeDBo0rrv+zX2QJ/SG+U=;
-        b=lxMdh4c82vngGKCD8T22xtz99qR6JmlqGpRS/9ruXTmHhIxSAeI9IgJRAMTA8rYhma
-         fi5IEtfhhhUnyAJy/rRq3NvKz1wPYvbt+O8+5J0rcMlFOhePizvezTtImx55r/NVKTUq
-         FRzxq8FN/TxETTPmMic+P19YUUrH9ZEw0mgqq9otPd3J7kd4MFQZPwEgkmt3E2VxenBi
-         ypE2+gXtmy0EZnmUSvStLcMBltGABYpqiyRN/mIlYIxTtxWaYxMHsRc3z4KPXXV3QSmX
-         OKdMpkXpuyo4bwnBqkp7YpitMUzKor8ujqswkoma4DLfsCkPkX5r5vDE0/IiItvmJBFX
-         2Ifg==
-X-Gm-Message-State: AB4q+uGqgEQeiBUXIWmh1KEobeYrGil3lM0ChYY7MRnyjC4yhCpriO+J
-	NjRGDPA+++6dvYewa/8Es1VjgnI0rz+F8/1ybjme+FUaVWXTCA4krAjRg2nwCcfE
-X-Gm-Gg: AZFdTZfXei4wbSr+xuNa8kihD0aek5ISdli/LpGBb/423uX0QpTaSQnY8wi+5RmTSA6
-	DASITlSwvWVMXyDpG+XY2xarEycEUqcwpbK8QEVi6pOQXsgkjST0iIlg/hMcW6LBm94ljINuwJs
-	Q70689gM5PZUKTg2UdHfwUrNAmWuHVG0rrtqhrGnlaJXSpQqCTNNjPumeFnZsp6O7c8ZDOXlk2A
-	r66X6Tw5csNUpx8K00RHBUnTMmsnhlOFb2mjiftPnuXZRI7nE1RHGsGu1UF40TqEO6tsdoFyewl
-	/idnnseMjomdZBSdFNHScAY5WaxnRAHINlXd5lyMPKQMc288cXY0voBVEcnEAH1Df84DXZyu3Uy
-	sZJhUIbknHj31PMaX05VdQjM5JeqahYOo3mV1JhUldqATqwfSuJ4QuOKBhMLhpZ4wOItfrSjzp8
-	TuxGHHGOwfI0Bh1EESqBPvZhD5x4ejCwua2ZyPwxBdxPrCO9cMEDYDwHG4gp2wrFVjYTS3+Qk/c
-	iNlw5ygN3djGVgMtsCEM7uifj9rkTSjujN6dZrgmzk0YWrDCSrmXXAt419KF4zAuWiAGwwN7o+P
-	07FOhIxOmdAJjGp8jApZnU+6DJCa98rqFYh5nuonRxv3SPbIpcpDYdqf9rxn1bmYLYAOW2CQgcG
-	nW9iCnEssvybYrPEEMwo1/YR4smQc5jDB/7L1/RmbrsDSnY3oUqY7bhvDx/NmNrm7esKMZQzoSK
-	skQLVmExmwa71m8KNOYx2xHzmTEk121zITpmscLJhcIwKTXnrrT2dXT4rD9LjMvHPL2+pz
-X-Received: by 2002:a05:620a:290c:b0:93f:43a4:a47e with SMTP id af79cd13be357-9562af804b2mr4088308585a.43.1798492084980;
-        Mon, 28 Dec 2026 13:08:04 -0800 (PST)
+        bh=htoninLqG3wW3Ojb5XM8gA1/vI8aHndR/7WGL/D/byY=;
+        b=0BtB9ByMKARgFyGDvW6ChHQNV7Ozhl74GZwYLBDJKCf9YkGhd5s0PQZbIt+WLf1RRv
+         Cf+wUUIQJtl1s093ftPPHThNgp4xDGD1KVoYyW0WgJIYziUEJ25BN9RJgIK5oFeFUxos
+         5gbviOp2FEtMwlO6nC7Qg7kCZTjWqXLpZl9uatWE6H+JNCraemd89pODEK0JIE6C1TZ8
+         Nul2tZDsyafVYG4zxkvNhtE79WI2DC7a40xG+GRM3YM7cGK3TdoEna4xUKEtY1QcUQm1
+         rbvi0aQxq8Ql5HPS2jG+iv5dkI9/fVMquMdX42fbOLLh0JF98GAQbhWmGp09Yct38sr8
+         o3xQ==
+X-Gm-Message-State: AB4q+uHf5PEjkYZQFqX+/5O1UuwJk/ObWmm6Rm1GYr0T6grj+TaFrdmf
+	wQ+ZwT5yVqrO7lAnliLdnVl5AtnO69lCkGH64o5fmjn/LSqafIVDMwgY8Pznjvtx
+X-Gm-Gg: AZFdTZdKq5Imsi2xaXoNKJBVC1trPkwZiGIwdQp595RgodmaK3xrvoms/aaSejcSulR
+	za7rFwVEB7McXHkLj/iSGfadvg4v1utOlVOLbQMb1J9ZM6ytPGwGNZWM5rzrtTr98ebsMGIJzAQ
+	gp3c91Rq9iIE2y14ayLXe8da+bAmHKCenC/L1nTrb68DNSiQTmi7qYxZj5TmLIrLa15MFncXZ7x
+	L/TwFCqtjyyqG8xXGtGdLb/fVWkhdHLSLHZm1MKcesgcMRweaqdvNya8wcyYLvUgU5zeAGKNGR8
+	BjIKNoHjbu5QJBW16kk7lI9TnuA453QF2oT8+OageQLAEamY+3rOXPAwgp9RctvAsqFwEnH/FO/
+	nZnJPeYBCrC4mKbsWtYZEUYM5KYBN5uPTmR8QUdwKFnklrMR6NiCnm0Bak6IXR/miG7aBMPhhKW
+	victuXd5J7/gKsgALdy5vdEE34yVJfyKJlJhGYKXrf8+n1lkpKB3K9ujmGPM/9DtRdvSXyp3kdR
+	xeLFsaBut6IMbXrRSWy3EjRpq7jmt+Wq47O8tYjn6aef1e7ISkD9yh8U8L2hfKx614dJArXy+XS
+	+Hap5N3e8u2lXwYF9j3Zu8NCLeV5tXxHK/aGr9ZOePHGaNVPcfAHhn83tv2kXEo+fCuN3WGV/G2
+	nSWJz40+hsD1DbO58kUBLuAgCLLsHiTCWIuPoW8YBs1sYTsgY6Wu6ZuS6WVLyA3U5N7z8CIQNbX
+	6GD4rT9nDiVz6dfs1QaBGVsYOItDVCjMgvrvZgRta8jsJAiaA0Lyr4wrjGuEuKox9nujhDVA==
+X-Received: by 2002:a05:620a:1991:b0:94e:c429:1f16 with SMTP id af79cd13be357-9562cca67efmr3767528685a.61.1798492085668;
+        Mon, 28 Dec 2026 13:08:05 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.04
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:08:04 -0800 (PST)
+        Mon, 28 Dec 2026 13:08:05 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 094/423] sandbox/seunshare: mount only sockets for -W and -P
-Date: Mon, 28 Dec 2026 16:00:45 -0500
-Message-ID: <20261228210648.3758819-94-stephen.smalley.work@gmail.com>
+Subject: [PATCH 095/423] libselinux: do not free the entries of a label file that were not read
+Date: Mon, 28 Dec 2026 16:00:46 -0500
+Message-ID: <20261228210648.3758819-95-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,217 +104,244 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The name given with -W, and pipewire-0 for -P, is looked up in
-XDG_RUNTIME_DIR, which the caller sets and only has to own, and
-whatever is found there is bind-mounted in the sandbox. A directory is
-mounted without the mounts below it: with XDG_RUNTIME_DIR=$HOME,
-"-W projects" shows the command what a mount below ~/projects hides,
-and lets it write to what one makes read-only. "-W ." does the same for
-all of XDG_RUNTIME_DIR. Commit 1a53ab01 made the bind of the home
-directory recursive for this reason, but did not change this one.
+The Android, media and X label backends count the entries of their
+file in a first pass and allocate the array for them afterwards.  When
+selabel_open() fails between the two, the close handler of the backend
+walks as many entries as were counted in an array that does not exist,
+and the program ends with a segmentation fault instead of getting NULL
+from selabel_open().
 
-Refuse what is not a socket, before a mount point is made for it. A
-socket has nothing mounted below it, and nothing else is to be mounted
-here.
+For the Android property and service backends, which are built with
+LABEL_BACKEND_ANDROID=y or ANDROID_HOST=y, a line without a context,
+or with a key that is not valid UTF-8, after a valid line is enough:
 
-The test is skipped where a process cannot drop its capabilities the
-way seunshare does, as in the user namespace of some containers: the
-mounts that the test needs work there, and seunshare still cannot run.
+    key0 system_u:object_r:test_t:s0
+    key
 
-Fixes: ec9e0c7bb0a3 ("seunshare: Add [ -P pipewiresocket ] [ -W waylandsocket ] options")
-Reference: ANT-2026-GIKYCEVX
+The media and X backends skip such lines and are only affected when
+the array cannot be allocated.
+
+The close handlers run for a handle that was not set up completely
+since the commit below.  Have each of the three only walk the entries
+when the array was allocated.
+
+Reference: ANT-2026-9VDWRASD
+Fixes: 5876aca0484f ("libselinux: free data on selabel open failure")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- sandbox/Makefile                        |   1 +
- sandbox/seunshare.c                     |  10 +-
- sandbox/tests/test_seunshare_sockets.py | 138 ++++++++++++++++++++++++
- 3 files changed, 148 insertions(+), 1 deletion(-)
- create mode 100644 sandbox/tests/test_seunshare_sockets.py
+ libselinux/src/label_backends_android.c    |   2 +-
+ libselinux/src/label_media.c               |   2 +-
+ libselinux/src/label_x.c                   |   2 +-
+ libselinux/tests/.gitignore                |   1 +
+ libselinux/tests/Makefile                  |   6 ++
+ libselinux/tests/test_label_init_failure.c | 118 +++++++++++++++++++++
+ 6 files changed, 128 insertions(+), 3 deletions(-)
+ create mode 100644 libselinux/tests/test_label_init_failure.c
 
-diff --git a/sandbox/Makefile b/sandbox/Makefile
-index aff462d0d8b9..befc239eae1c 100644
---- a/sandbox/Makefile
-+++ b/sandbox/Makefile
-@@ -49,6 +49,7 @@ tests/fail_caps.so: tests/fail_caps.c
- test: seunshare tests/fail_caps.so
- 	@$(PYTHON) test_sandbox.py -v
- 	@$(PYTHON) tests/test_o_path.py -v
-+	@$(PYTHON) tests/test_seunshare_sockets.py -v
- 	@$(PYTHON) tests/test_seunshare_user_name.py -v
- 	@$(PYTHON) tests/test_empty_name.py -v
- 	@$(PYTHON) tests/test_seunshare_ptrace.py -v
-diff --git a/sandbox/seunshare.c b/sandbox/seunshare.c
-index 9a2281193057..fbd4ccc627a2 100644
---- a/sandbox/seunshare.c
-+++ b/sandbox/seunshare.c
-@@ -453,7 +453,7 @@ static int seunshare_mount(const char *src, int src_fd, const char *dst,
- }
+diff --git a/libselinux/src/label_backends_android.c b/libselinux/src/label_backends_android.c
+index 3c3f5d3af6b9..9e4b01b1c584 100644
+--- a/libselinux/src/label_backends_android.c
++++ b/libselinux/src/label_backends_android.c
+@@ -264,7 +264,7 @@ static void closef(struct selabel_handle *rec)
+ 	if (!data)
+ 		return;
  
- /**
-- * Bind-mount a file named @src_name in directory @src_dirfd on
-+ * Bind-mount a socket named @src_name in directory @src_dirfd on
-  * a file named @dst_name in directory @dst_dirfd, creating @dst_name
-  * if it doesn't already exist.
-  */
-@@ -479,6 +479,14 @@ static int seunshare_mount_file(uid_t uid, int src_dirfd, const char *src_name,
- 	}
- 	if (check_owner_uid(uid, src_name, &sb))
- 		goto out;
-+	/*
-+	 * A directory would be mounted without the mounts below it, and show
-+	 * what those mounts hide or make read-only.
-+	 */
-+	if (!S_ISSOCK(sb.st_mode)) {
-+		fprintf(stderr, _("Error: %s is not a socket\n"), src_name);
-+		goto out;
-+	}
+-	for (i = 0; i < data->nspec; i++) {
++	for (i = 0; data->spec_arr && i < data->nspec; i++) {
+ 		spec = &data->spec_arr[i];
+ 		free(spec->property_key);
+ 		free(spec->lr.ctx_raw);
+diff --git a/libselinux/src/label_media.c b/libselinux/src/label_media.c
+index 9ac905622314..1099ee6bb86c 100644
+--- a/libselinux/src/label_media.c
++++ b/libselinux/src/label_media.c
+@@ -181,7 +181,7 @@ static void close(struct selabel_handle *rec)
  
- 	dst_fd = openat(dst_dirfd, dst_name, O_PATH | O_NOFOLLOW | O_CLOEXEC);
- 	if (dst_fd < 0 && errno == ENOENT)
-diff --git a/sandbox/tests/test_seunshare_sockets.py b/sandbox/tests/test_seunshare_sockets.py
+ 	spec_arr = data->spec_arr;
+ 
+-	for (i = 0; i < data->nspec; i++) {
++	for (i = 0; spec_arr && i < data->nspec; i++) {
+ 		spec = &spec_arr[i];
+ 		free(spec->key);
+ 		free(spec->lr.ctx_raw);
+diff --git a/libselinux/src/label_x.c b/libselinux/src/label_x.c
+index 8028097a93f2..cef5a5d4ea5b 100644
+--- a/libselinux/src/label_x.c
++++ b/libselinux/src/label_x.c
+@@ -211,7 +211,7 @@ static void close(struct selabel_handle *rec)
+ 
+ 	spec_arr = data->spec_arr;
+ 
+-	for (i = 0; i < data->nspec; i++) {
++	for (i = 0; spec_arr && i < data->nspec; i++) {
+ 		spec = &spec_arr[i];
+ 		free(spec->key);
+ 		free(spec->lr.ctx_raw);
+diff --git a/libselinux/tests/.gitignore b/libselinux/tests/.gitignore
+index f5b4e8bc7b5c..3e9496d4aed0 100644
+--- a/libselinux/tests/.gitignore
++++ b/libselinux/tests/.gitignore
+@@ -44,4 +44,5 @@ test-restorecon-digest
+ /test-digest-none
+ /test-digest-rule-order
+ /test-restorecon-foreign-proc
++/test-label-init-failure
+ /test-compare-order
+diff --git a/libselinux/tests/Makefile b/libselinux/tests/Makefile
+index eb7132b75219..4f847341e3be 100644
+--- a/libselinux/tests/Makefile
++++ b/libselinux/tests/Makefile
+@@ -74,6 +74,7 @@ test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-r
+ 	./test-digest-none
+ 	./test-digest-rule-order
+ 	./test-restorecon-foreign-proc
++	./test-label-init-failure
+ 	./test-compare-order ../utils/sefcontext_compile
+ 
+ clean:
+@@ -113,6 +114,7 @@ clean:
+ 	rm -f test-digest-rule-order
+ 	rm -f test-restorecon-foreign-proc
+ 	rm -f test-compare-order
++	rm -f test-label-init-failure
+ 
+ test-restorecon-exclude: test_restorecon_exclude.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(EXCLUDE_WRAPS)) $(PCRE_LDLIBS) -ldl -pthread
+@@ -245,6 +247,10 @@ test: test-digest-rule-order
+ test-digest-rule-order: test_digest_rule_order.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(PCRE_LDLIBS) -ldl -pthread
+ 
++test: test-label-init-failure
++test-label-init-failure: test_label_init_failure.c android-label.o android-backend.o ../src/libselinux.a
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=calloc $(PCRE_LDLIBS) -ldl -pthread
++
+ test: test-restorecon-foreign-proc
+ test-restorecon-foreign-proc: test_restorecon_foreign_proc.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(ERROR_WRAPS) statfs statfs64) $(PCRE_LDLIBS) -ldl -pthread
+diff --git a/libselinux/tests/test_label_init_failure.c b/libselinux/tests/test_label_init_failure.c
 new file mode 100644
-index 000000000000..f5ece0c428a4
+index 000000000000..9a8283b20ce9
 --- /dev/null
-+++ b/sandbox/tests/test_seunshare_sockets.py
-@@ -0,0 +1,138 @@
-+"""Check that seunshare -W and -P mount sockets only.
++++ b/libselinux/tests/test_label_init_failure.c
+@@ -0,0 +1,118 @@
++/* SPDX-License-Identifier: CC0-1.0 */
++/*
++ * The Android, media and X backends go over their specification file twice:
++ * the first pass only counts the entries, and the array they are stored in
++ * is allocated once that pass is done. When something goes wrong between
++ * the counting and the allocation, selabel_open() must return NULL with
++ * errno set.
++ */
++#define _GNU_SOURCE
++#undef NDEBUG
++#include <assert.h>
++#include <errno.h>
++#include <stdbool.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <unistd.h>
++#include <selinux/label.h>
++#include <selinux/selinux.h>
 +
-+The name is looked up in XDG_RUNTIME_DIR, which the caller chooses. A
-+directory there was mounted in the sandbox without the mounts below it, so
-+that the command saw what those mounts hide.
++#define NSPEC 5
 +
-+seunshare has to be run by root, so everything here runs as uid 0 of a user
-+namespace, with a mount namespace of its own.
-+"""
-+import os
-+import pwd
-+import socket
-+import subprocess
-+import sys
-+import unittest
++static char path[256];
++static bool fail_array;
++static unsigned int faults, cases;
 +
-+UNSHARE = ["unshare", "--user", "--map-root-user", "--mount",
-+           "--pid", "--fork", "--kill-child"]
-+HOME = pwd.getpwuid(0).pw_dir
-+TOP = "/tmp/seunshare-test"
-+RUNTIME = TOP + "/runtime"
-+RUNUSER = TOP + "/runuser"
++void *__real_calloc(size_t n, size_t size);
++void *__wrap_calloc(size_t n, size_t size);
++void *__wrap_calloc(size_t n, size_t size)
++{
++	/* Only the specification array is requested with NSPEC members. */
++	if (fail_array && n == NSPEC) {
++		faults++;
++		errno = ENOMEM;
++		return NULL;
++	}
++	return __real_calloc(n, size);
++}
 +
-+# what the command finds at a name in its XDG_RUNTIME_DIR
-+LOOK = """
-+import os, stat, sys
++static int quiet_log(int type, const char *fmt, ...)
++{
++	(void)type;
++	(void)fmt;
++	return 0;
++}
 +
-+path = os.path.join(os.environ["XDG_RUNTIME_DIR"], sys.argv[1])
-+if stat.S_ISSOCK(os.lstat(path).st_mode):
-+    print("socket")
-+for top, dirs, files in os.walk(path):
-+    for name in files:
-+        with open(os.path.join(top, name)) as f:
-+            print(f.read())
-+"""
++/* Create the file with count valid entries and text appended to them. */
++static void write_specs(const char *prefix, unsigned int count,
++			const char *text)
++{
++	FILE *fp = fopen(path, "we");
++	unsigned int i;
 +
++	assert(fp);
++	for (i = 0; i < count; i++)
++		assert(fprintf(fp, "%skey%u system_u:object_r:test_t:s0\n",
++			       prefix, i) > 0);
++	assert(fputs(text, fp) >= 0 && fclose(fp) == 0);
++}
 +
-+def seunshare(option, name):
-+    "Return the exit status and the output of the command, and the messages"
-+    cmd = ["./seunshare", "-h", HOME, "-r", RUNUSER, option, name,
-+           "--", sys.executable, "-c", LOOK, name]
-+    p = subprocess.run(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-+                       stderr=subprocess.PIPE, universal_newlines=True,
-+                       env=dict(os.environ, XDG_RUNTIME_DIR=RUNTIME),
-+                       timeout=60)
-+    return p.returncode, p.stdout, p.stderr
++static struct selabel_handle *open_specs(unsigned int backend)
++{
++	struct selinux_opt opt = { SELABEL_OPT_PATH, path };
 +
++	cases++;
++	errno = 0;
++	return selabel_open(backend, &opt, 1);
++}
 +
-+# The exit status of the probe below when the capabilities cannot be dropped:
-+# not one that Python ends with for an error of the probe itself.
-+NO_CAPABILITY_DROP = 77
++/* One valid entry has been counted when the backend rejects the line. */
++static void check_rejected(unsigned int backend, const char *line)
++{
++	write_specs("", 1, line);
++	assert(!open_specs(backend) && errno == EINVAL);
++}
 +
-+# What seunshare does first, see drop_caps() there.
-+CAPABILITY_DROP = """
-+import ctypes, sys
-+NO_CAPABILITY_DROP = %d
-+capng = ctypes.CDLL("libcap-ng.so.0")
-+CAPS = 16    # CAPNG_SELECT_CAPS
-+if capng.capng_have_capabilities(CAPS) != 0:    # CAPNG_NONE
-+    capng.capng_clear(CAPS)
-+    if capng.capng_lock() == -1 or capng.capng_apply(CAPS) == -1:
-+        sys.exit(NO_CAPABILITY_DROP)
-+""" % NO_CAPABILITY_DROP
++/* NSPEC entries have been counted when the array cannot be allocated. */
++static void check_array_oom(unsigned int backend, const char *prefix)
++{
++	struct selabel_handle *handle;
 +
++	write_specs(prefix, NSPEC, "");
++	faults = 0;
++	fail_array = true;
++	handle = open_specs(backend);
++	fail_array = false;
++	assert(!handle && errno == ENOMEM && faults == 1);
 +
-+def require_capability_drop():
-+    """Skip where a process cannot drop its capabilities the way seunshare
-+    does, as in the user namespace of some containers: the mounts work
-+    there, and seunshare still cannot run."""
-+    status = subprocess.call([sys.executable, "-c", CAPABILITY_DROP])
-+    if status == NO_CAPABILITY_DROP:
-+        raise unittest.SkipTest("capabilities cannot be dropped here")
-+    if status != 0:
-+        raise RuntimeError("the probe of the capability drop failed")
++	/* With memory available the very same file has to load. */
++	handle = open_specs(backend);
++	assert(handle);
++	selabel_close(handle);
++}
 +
++int main(void)
++{
++	char dir[] = "/tmp/selinux-label-init-failure-XXXXXX";
++	union selinux_callback cb = { .func_log = quiet_log };
++	unsigned int backend;
 +
-+class SeunshareSocketTests(unittest.TestCase):
-+    @classmethod
-+    def setUpClass(cls):
-+        require_capability_drop()
-+        # seunshare refuses directories that its caller does not own
-+        if os.stat(HOME).st_uid != 0:
-+            if subprocess.call(["mount", "-t", "tmpfs", "tmpfs", HOME]):
-+                raise unittest.SkipTest("mount does not work here")
-+        # nothing is made in the /tmp of the system
-+        if subprocess.call(["mount", "-t", "tmpfs", "-o", "mode=1777",
-+                            "tmpfs", "/tmp"]):
-+            raise unittest.SkipTest("mount does not work here")
-+        os.makedirs(RUNTIME + "/projects/keys")
-+        os.makedirs(RUNTIME + "/pipewire-0")
-+        os.makedirs(RUNUSER + "/projects")
-+        os.makedirs(RUNUSER + "/pipewire")
-+        for name in ("file", "projects/keys/key", "pipewire-0/key"):
-+            with open(os.path.join(RUNTIME, name), "w") as f:
-+                f.write("hidden")
-+        # mounts over the keys, as an administrator may have made them
-+        for name in ("projects/keys", "pipewire-0"):
-+            if subprocess.call(["mount", "-t", "tmpfs", "tmpfs",
-+                                os.path.join(RUNTIME, name)]):
-+                raise unittest.SkipTest("mount does not work here")
-+        cls.socket = socket.socket(socket.AF_UNIX)
-+        cls.socket.bind(RUNTIME + "/wayland-9")
++	selinux_set_callback(SELINUX_CB_LOG, cb);
++	assert(mkdtemp(dir));
++	snprintf(path, sizeof(path), "%s/contexts", dir);
 +
-+    def refused(self, option, name, source=None):
-+        status, output, messages = seunshare(option, name)
-+        self.assertEqual((status, output), (255, ""))
-+        self.assertIn("%s is not a socket" % (source or name), messages)
++	for (backend = SELABEL_CTX_ANDROID_PROP;
++	     backend <= SELABEL_CTX_ANDROID_SERVICE; backend++) {
++		/* an entry that lacks its context */
++		check_rejected(backend, "key\n");
++		/* an entry whose key is not UTF-8 */
++		check_rejected(backend, "\xff system_u:object_r:test_t:s0\n");
++		check_array_oom(backend, "");
++	}
++	check_array_oom(SELABEL_CTX_MEDIA, "");
++	check_array_oom(SELABEL_CTX_X, "property ");
 +
-+    def test_socket(self):
-+        "Verify that a socket is mounted in the sandbox"
-+        self.assertEqual(seunshare("-W", "wayland-9"), (0, "socket\n", ""))
-+
-+    def test_directory(self):
-+        "Verify that a directory is not mounted without the mounts below it"
-+        self.refused("-W", "projects")
-+
-+    def test_runtime_directory(self):
-+        "Verify that XDG_RUNTIME_DIR itself is not mounted"
-+        self.refused("-W", ".")
-+
-+    def test_pipewire_directory(self):
-+        "Verify that a directory in the place of the PipeWire socket is not mounted"
-+        self.refused("-P", "pipewire", "pipewire-0")
-+
-+    def test_file(self):
-+        "Verify that a file is refused before a mount point is made for it"
-+        self.refused("-W", "file")
-+        self.assertFalse(os.path.lexists(RUNUSER + "/file"))
-+
-+
-+if __name__ == "__main__":
-+    if os.getpid() == 1:
-+        os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-+        unittest.main()
-+    elif subprocess.call(UNSHARE + ["true"]) == 0:
-+        os.execvp(UNSHARE[0], UNSHARE + [sys.executable] + sys.argv)
-+    else:
-+        print("User namespaces are required for this test")
++	assert(unlink(path) == 0 && rmdir(dir) == 0);
++	printf("label-init-failure: %u cases passed\n", cases);
++	return 0;
++}
 -- 
 2.56.1
 
