@@ -1,85 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492157;
-	b=FWCZidr9mDFFRmyt0hp0e8HMdUE0s0f6qoPmiHOLTWwJAz3a1To9fRmX6+DQtHYWIqko
-	 zzmLNGsac9uFkjc2kh1EqnwCzx1iGxSv/QjOFtLnY8tDWMz6vOJb/UpKl/BeqiW6gdy95
-	 DnnlV/18WhlM7Fp0PRK2jHG6YBAFUUUC+wI2vCjZ0m6GOU0r9o2cH5iBQaC3t6EnF46Hl
-	 zb75Nc/WpPIqz531R9rNYyID5xaFVB6wcHR7EmgSJe+th8wesJ46o0LfUFuBAMbKuWGPF
-	 XXs7IaH9zf1O4QAQoW+aMv6YyAzebdoHeXc8Hhhom1COuWf9AEm3W6W7qhu+PMbZNHw==
+	t=1798492158;
+	b=IPbvuV+zUtzvqnyimhBRaum0Q34W5o6A5kPszBMEUxAHn581YQ+OKEDSXiqjinr/izfX
+	 koPK4G7CxL+M5LwbHSrZwgpjEMyCY0uxlmbZJFPETbaPYvFKu9k9lpNAzzK5rTXuiFtk0
+	 wbP2LpYwvOfNtcIrjDgVbcUdHJZdXLw8cmjjEjeaBMrLFg6vWBa2i3VQSgptAitjglxNb
+	 y5ekFmSl5UjWRPRzKAEasg+WzttsNmYblAnINVXJCO6Sp1WV4ga7ZmArD7BYl/Zp7iUOw
+	 sVacY/yuMKEx3k78blVPj0knT0sW1ETfncfx9cOjTw+2uRzhj0jpiqY/dk4ab0qkQ2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492157;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492158;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=G5jIIdxfKhNxPcTFtW3SoXzeO/lbYSC8uDSN0d66iyw=;
-	b=Xhp5xesUD034IOTzamTMBF2Auo/KxMhcHXHxi0KcRPiFgCZOZF2gaHKXz/voSsVzANZu
-	 +8Ft74ssZ5mMEZL/CwhS+Z8AfHtX3mZpVLvz175UE3CSu4uewHV2xlWkoVBEFJMu6JExg
-	 kEl9BTSrMhZ7vKVSOgDeEbPT6XxlE7l9lozjnHhxHkqMHkgaTcVK/fOz/2Kxv4OjifqQJ
-	 hVjSYIOkS12v2aKxzxbf5qqF2OeK82HXvUEtSsdoNZ7167XRZ4J+VgcqHbzaIE9dLMd4y
-	 KkDRXB+WhK6rJsc6wXhUM9pYzV83p1dpBjoKnIx3XHN1y+3+2x6d9TAVaDQAS/aYYFA==
+	bh=MMXDHqPOVSNHu++4jBspxJ0S51pF3jbFXGKLorfIIDY=;
+	b=q6lJl5o6AyMHqDrYsXlUSxgOhP0cIuIKoQ2SjEiBqpLZ/9SlieztX103dp9HKwT6bz2f
+	 84lJZPkDh5HYNCyvJIbz3WdFJVUNGHc4SfON8YRlumjx5MlJ0xHSC7lnBc61aQ5Bvt61z
+	 h1QpML+eDR8Bz8gYk1f9WS7Y2pYySaTMKqVJdmo01I90xUAfbtQkCUq8H8CrPyo99Fd+k
+	 N0Ta8zY24cYNZX/GCOa/HOdJH/Ia7EgsfJ9Vg0mRlGDvNy4JfPEbXxXdG4V0YTZYZaH3X
+	 mmx0+G4wDpdECEnxqSFJ75Th1cD5JvzzMhQCC2R8ZNXAzTMawSjyHUh7SauVHUp8BRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OgdKyp9B;
-	arc=none smtp.remote-ip=209.85.222.181
-Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yQJZwE7Q;
+	arc=none smtp.remote-ip=209.85.222.171
+Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 091FF606A695
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 091FF606A695
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4398C606A68A
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4398C606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OgdKyp9B
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-94f7bb4890dso930500985a.1
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yQJZwE7Q
+Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-94bc68130cfso584935485a.2
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492156; x=1799096956; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492157; x=1799096957; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=G5jIIdxfKhNxPcTFtW3SoXzeO/lbYSC8uDSN0d66iyw=;
-        b=OgdKyp9BGC4og0uv+UEaX7KtjNmBQ0OehXyk0Jokto3y5AT6aHGVxx3bCjcvURhhtb
-         YFkdMafj7fgQnDjqwWCWLGEkzM/LQwxdJpR+j+T8wGTqDx78XzzF65n+EKaIusI2weMk
-         KMsvflEBrM0OvIA35B0ub7zrpefJSE1Xoqa62CDq9ry2wokKp3mDhHjodWQDsuVlVT1R
-         R+InAgd+N/bFMVV7GbXaBP8tZm5O6qrUOMTOXo/7Fvtp6jtiSCkI13l/QEnh0tqS7HjO
-         QOJEqrxsBA07jJ54tnuodFGnV+5wMMrZ7QjL/2tRBM7lGzWryancJIl0JRGAIOVb2Nlm
-         qF9A==
+        bh=MMXDHqPOVSNHu++4jBspxJ0S51pF3jbFXGKLorfIIDY=;
+        b=yQJZwE7QyKyRIkFUMoRvh1rPjN6IslPGKM9H1WGNisXgjqCsLu0QywVeNHcd4kZtv4
+         80sjjPKQpfnO+PbOc66FLcirkYuWPkxr7zQY59cvmUhlUVgwlqnmS2OSMVLK1Z39/lHL
+         5DsCSdkMcoY1OoKl7ymlPwczIrqIHyHjxit8B7R/1Pq5aTIgh3VtaiPRSSMWZ+aIax1P
+         kLk2X3tON85D2s0rgIOAEpPKuaDPWUVRc0NEwd1+p2menum7/B6qtdUL6mNXVUydvu5T
+         uPbJYdON0kbv6G8rszfmfcS1lePPiNicOcwKU6JF73lww9EdyvmtiTrFM3IXIQsuXmwx
+         zoHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492156; x=1799096956;
+        d=1e100.net; s=20260707; t=1798492157; x=1799096957;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=G5jIIdxfKhNxPcTFtW3SoXzeO/lbYSC8uDSN0d66iyw=;
-        b=0fM7iT3+xrdtxxF3aK9472Gpn8L9UfJQDcFpicrWkOuaT5yOYWIPcxczamCkk2G+FJ
-         Np1u5+mQM3kkGsFeYDQuQDE+TW/mjklBdJ/9ZldjtRCGqmxSBk+TlPWyRnaMQsuNJl6s
-         +cZN6xRuh2zv3e0RXyZ7HLEjhGfva65XDm9KjsqyXLZUcufxXT0WWv17LtEkZ9jGFB9u
-         09m6HH5+nLC50QRFgcDIPPSkqNgFsz2BQVXmMd+nMAVTxSMRcQD4hYf/RxFFcbgY2Gn5
-         JHdCVLNdaj4nQWu8fqLw2Xi5uo3mDn9lwS6sBQPhWEJhqc6jibnUus/ZYw5qHC+YQpNt
-         U0og==
-X-Gm-Message-State: AB4q+uF4N03DrIuEPs/9j4Uv61nFlAp9XcNdEgfgreRHiYB1cggsBcN0
-	+2T26ycA/ev79Y2VjO0MFj2mBYDqbzgweaGurBCk+75cPMHGlN3bP7QFvVBmold0
-X-Gm-Gg: AZFdTZeXR9wyZyDkaOmVn+sgFbU3GEFT2fzhyjkGvmA1R4g50Qo4La0u6J/6sMEx0R6
-	VXhZATcrbZumSJMH7MjWwQARQnk21q1BDr5suWvIBKoh4wWwF9rFpJ2cLJtOove/Au4KWCqhglQ
-	ZRdvGEyAJqPGXWcr15D8V73GzxhIZjRxFogRjv0lc6jIIW65JngMA0GAbH/yIOE8HeP5FbdNAml
-	aX3dAhm7+DsDaQlYXTd5vhRgjJpWc3gaVkFPjKzbXRSRMc0LhqHuFzAO8Np0KrTQLBN31G+yk95
-	adeF47Ev1qLwE/ZR7CjHWrvRCzWmr/wT/S12UF5zGTrOX2EB279esy7kSv10gugkDPryhWGde7L
-	8gFPLxq1kNhXsIPpTq4sPO9KxIwxujVRnfkcFmo/+rvaYezz5+6EkpAuQiefzq96AiNWgpYKvIP
-	e/d7zQqTDkvSDjeqWj0tnMJb2WFRD7/dz3rcUDn8O47M5WLjkmTNIMI6JcLfibODCxJ2S/BtIoM
-	da7LtWhx+ncfIXUOow1LopHKZzgSQvcuXc63s8KTJ2p1z7lwxb7qDEjR2qdjcWFX1H/9/8sqjnf
-	uDzcSdDhvSQHut58Y4OZgBedMA21pV55vNtWS1H0Rb13vIOKzfnfSHss47toGLKIntX0XFRL3dr
-	vTmd1Dnh4gTODjTRjT6HZtuaoXfd/gXFqZQo46FyhZvO2jpSenOuB0mDJvrDRSHE3Wq4IkwqIgd
-	fyWkyPtGD9Et8GPaPWa0pnyqiIGks7GTnXdG4hzwd63O8qIdJfsnzIK65apPWL077YlMz6a1qt5
-	Z6b6tivN5F/G15Kmg==
-X-Received: by 2002:a05:620a:371a:b0:952:cfc4:e527 with SMTP id af79cd13be357-9562b937556mr3714107485a.61.1798492155987;
-        Mon, 28 Dec 2026 13:09:15 -0800 (PST)
+        bh=MMXDHqPOVSNHu++4jBspxJ0S51pF3jbFXGKLorfIIDY=;
+        b=kQZddQu444vEWI9K6a1vTMJIINpGfwGsyoPt/d2Q4GltQvCc/IaqEDW7gYQsIX3Csw
+         kWOHNCkJeAKvcNW0CLUn0Ltm8ekKj20UiBsmntzanoO3s7RujQ3W6EXBkPt3nMqP9nPa
+         M2ITytduQiTldR4L8eS4pIO3+nXtvBhCT7/L3eDqtaYRwdK830EWB9C43tbHBCoSipdk
+         oT+Zi6LEqN+tJQH5Q8vlVzDtnKXxpwrTiC/cU5E/CDwSgeHfQmi10hMka/Y3X8PAxYH7
+         UofsJZc9MfV1kr2WoWkhjnKQbKo2BepXLwSfyn1qHcuQARo7kRYPVzNnGLTE1UayQOIJ
+         AAwg==
+X-Gm-Message-State: AB4q+uETBYCCfw2LvaKCyI7r0zKxIPJ+Ij1KGCEv79b1Te3PSWm3pgXk
+	sZuRSc7raUJKM2IKtPn0sy+TkdCsrmiAZdLrxenTjJZzrFc/5MW8IEd4QfoRsgZq
+X-Gm-Gg: AZFdTZfgyDccagn/WXF01R0BdQP4hAJE1VWEeaoMttsZyGT+dnsu1JYzOZPkJ83V/Y0
+	rBtCGCJSISauIFHlb3cq919kdWGZsDJTPjLQcBVQsgrVHfZNHcgBxzGyilCyJyqD4HqKSaEs2Rw
+	chXg+JghCXm/CvHjR5G9xiwlu6siJdNi0xwJvdcOGoygLQNVuTCh3ATutZTdV+yKAaJq4R3Ziz6
+	3GagQJ1EDXw0WVPTGat0Bqm5CNMwjuSiOI/DYxIpTa01oHPcYbnokKSmiM6BG30pXquUjNSly07
+	mTBhlq9EedpjbEp2ppibSIB9w2IKdlIbdVig8HbNRU9k3DX45mDK1+RGR99gB96+Swl4i7KNrSH
+	MviNwF/GQrqP1tIBG+6gPnokLx6+gwokccRRxNrWVix/yQH7DSxjfe4kIATyNNs+IPg6/3Z9fpZ
+	k5ZOG/0Ho132+1PeTgJEnGrQ/BzYdw7jNAa0cyyhvrRmadBKOeavT64RZIEjsL+RU4KRNDDyzSO
+	1vQx8d4UXr5BhBrKi+iqu2O9VwYikZEmX5z8P9Acj0NOISD+AQsHD8hTzMS19DabO5Ot4SF/qNt
+	i7Me1M3NuKRbGoz4cLOoYc+BO3kZXnuBeEm92xeP2ABaKYkcyiK7dF6UOg5gJ7JQbgnzmg13kpP
+	OFtC0NXV7RaRq0V2+tR5gZmvFUvcozk7TIt5SBiSCwwCcV49WWRnAyHyS9L4COikOEmuIXreaKa
+	leech++fUQrPRGRAUO9AjLP3nGVD0juaAzRaLmnlG7V3C3UMaDT+08rSeOMoqVsN3Ps3xk
+X-Received: by 2002:a05:620a:28d3:b0:951:df61:9d27 with SMTP id af79cd13be357-9562c6c9f83mr3818596485a.40.1798492157236;
+        Mon, 28 Dec 2026 13:09:17 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.15
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:09:15 -0800 (PST)
+        Mon, 28 Dec 2026 13:09:16 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -88,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 212/423] libsemanage: run the [verify linked] programs again
-Date: Mon, 28 Dec 2026 16:02:43 -0500
-Message-ID: <20261228210648.3758819-212-stephen.smalley.work@gmail.com>
+Subject: [PATCH 214/423] libsepol/cil: find a repeated type rule in its own branch of a booleanif
+Date: Mon, 28 Dec 2026 16:02:45 -0500
+Message-ID: <20261228210648.3758819-214-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -105,315 +104,311 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A program of a [verify linked] section of semanage.conf is never run.
-A rebuild of the policy succeeds whatever the program would have said,
-and nothing tells the administrator that the check was left out.
+secilc writes a policy that libsepol cannot read when a branch of a
+booleanif has the same type rule twice and the other branch has a rule
+for the same source, target and class:
 
-semanage.conf(5) describes the section and the parser keeps its
-programs, but semanage_verify_linked() has no caller since commit
-ddaa6e6ecac1 ("libsemanage: use libcil for compiling modules").  Commit
-8702a865e08b ("libsemanage: Save linked policy, skip re-link when
-possible") brought back a linked policy, the kernel policy of the
-modules before the local changes are applied, without the call.
+    (booleanif b
+        (true (typetransition a_t a_t dir x_t))
+        (false (typetransition a_t a_t dir y_t)
+               (typetransition a_t a_t dir y_t)))
 
-Run the programs on that file when a commit has written it, and fail
-the commit if one of them fails, as for the other two sections.
+secilc exits with 0, and reading the policy fails with
 
-Not changed: a commit that reuses the linked policy of an earlier
-commit does not run the programs for it again.
+    cond_insertf: security: too many conflicting type rules
 
-Reference: ANT-2026-6NRCO3UU
-Fixes: ddaa6e6ecac1 ("libsemanage: use libcil for compiling modules")
+__cil_insert_type_rule() looks for a rule with the key in the same
+branch, and for a conflict with the rule that is in the table, only
+when the other branch has no rule with the key.  When it has one, the
+repeated rule is added to its branch once more.  Two rules with
+different results in one branch get through the same way.
+
+Look in the branch of the rule first: a rule with the same result
+there is a duplicate and is left out, one with another result is a
+conflict.  With no such rule, the rule may differ from one in the
+other branch of this booleanif, and from no other.
+
+Reference: ANT-2026-SR91V0NH
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsemanage/src/direct_api.c                  |   5 +
- libsemanage/src/semanage_store.c              |   6 +-
- libsemanage/tests/.gitignore                  |   1 +
- libsemanage/tests/Makefile                    |   6 +
- .../tests/regression/test_verify_linked.c     | 198 ++++++++++++++++++
- 5 files changed, 213 insertions(+), 3 deletions(-)
- create mode 100644 libsemanage/tests/regression/test_verify_linked.c
+ libsepol/cil/src/cil_binary.c    |  58 ++++++------
+ libsepol/tests/libsepol-tests.c  |   2 +
+ libsepol/tests/test-cil-binary.c | 158 +++++++++++++++++++++++++++++++
+ libsepol/tests/test-cil-binary.h |  10 ++
+ 4 files changed, 200 insertions(+), 28 deletions(-)
+ create mode 100644 libsepol/tests/test-cil-binary.c
+ create mode 100644 libsepol/tests/test-cil-binary.h
 
-diff --git a/libsemanage/src/direct_api.c b/libsemanage/src/direct_api.c
-index 02954062bb25..d5e627dacc96 100644
---- a/libsemanage/src/direct_api.c
-+++ b/libsemanage/src/direct_api.c
-@@ -1708,6 +1708,11 @@ static int semanage_direct_commit(semanage_handle_t *sh)
- 		retval = semanage_write_policydb(sh, out, SEMANAGE_LINKED);
- 		if (retval < 0)
- 			goto cleanup;
-+
-+		/* Run the linked policy verifier, if any. */
-+		retval = semanage_verify_linked(sh);
-+		if (retval < 0)
-+			goto cleanup;
- 	} else {
- 		/* Load the existing linked policy, w/o local changes */
- 		retval = sepol_policydb_create(&out);
-diff --git a/libsemanage/src/semanage_store.c b/libsemanage/src/semanage_store.c
-index e9ec47220519..4fa4941c58f1 100644
---- a/libsemanage/src/semanage_store.c
-+++ b/libsemanage/src/semanage_store.c
-@@ -2601,9 +2601,9 @@ int semanage_verify_modules(semanage_handle_t *sh, char **module_filenames,
- 	return 0;
- }
+diff --git a/libsepol/cil/src/cil_binary.c b/libsepol/cil/src/cil_binary.c
+index 5d328da72dd0..d07a8480c73f 100644
+--- a/libsepol/cil/src/cil_binary.c
++++ b/libsepol/cil/src/cil_binary.c
+@@ -1179,35 +1179,37 @@ static int __cil_insert_type_rule(policydb_t *pdb, uint32_t kind, uint32_t src,
+ 				other_list = cond_node->true_list;
+ 			}
  
--/* Execute the linker verification programs for the linked (but not
-- * expanded) base.  Returns 0 if every verifier returned success, -1
-- * on error.
-+/* Execute the verification programs for the linked policy, which is
-+ * the kernel policy of the modules before the local changes are
-+ * applied.  Returns 0 if every verifier returned success, -1 on error.
-  */
- int semanage_verify_linked(semanage_handle_t *sh)
- {
-diff --git a/libsemanage/tests/.gitignore b/libsemanage/tests/.gitignore
-index 734a59945ad8..1ad1a4db70f0 100644
---- a/libsemanage/tests/.gitignore
-+++ b/libsemanage/tests/.gitignore
-@@ -16,6 +16,7 @@ test-genhomedircon-default-root
- /test-pending-user
- /test-genhomedircon-minuid
- /test-verify-kernel
-+/test-verify-linked
- /test-ro-store-commit-num
- /test-check-ext-changes
- /test-port-legacy-range
-diff --git a/libsemanage/tests/Makefile b/libsemanage/tests/Makefile
-index 15847bafb421..4a8d7eb1a1ee 100644
---- a/libsemanage/tests/Makefile
-+++ b/libsemanage/tests/Makefile
-@@ -36,6 +36,7 @@ clean distclean:
- 	rm -f test-genhomedircon-minuid
- 	rm -f test-ro-store-records
- 	rm -f test-verify-kernel
-+	rm -f test-verify-linked
- 	rm -f test-port-legacy-range
- 	rm -f test-hll-filter
- 	rm -f test-ro-store-commit-num
-@@ -68,6 +69,7 @@ test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-releas
- 	./test-genhomedircon-minuid
- 	./test-ro-store-records
- 	./test-verify-kernel
-+	./test-verify-linked
- 	./test-ro-store-commit-num
- 	./test-check-ext-changes
- 	./test-port-legacy-range
-@@ -102,6 +104,10 @@ test: test-check-ext-changes
- test: test-verify-kernel
- test-verify-kernel: regression/test_verify_kernel.c ../src/libsemanage.a
- 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
-+
-+test: test-verify-linked
-+test-verify-linked: regression/test_verify_linked.c ../src/libsemanage.a
-+	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
- test-check-ext-changes: regression/test_check_ext_changes.c ../src/libsemanage.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
- 
-diff --git a/libsemanage/tests/regression/test_verify_linked.c b/libsemanage/tests/regression/test_verify_linked.c
++			/* A rule using the same key in this branch is either a
++			 * duplicate or a conflict, whatever the other branch
++			 * holds. Without one, the rule may differ from a rule
++			 * in the other branch of this conditional, but not
++			 * from a rule in another conditional.
++			 */
+ 			search_datum =
+-				cil_cond_av_list_search(&avtab_key, other_list);
+-			if (search_datum == NULL) {
+-				if (existing->datum.data != res) {
+-					cil_log(CIL_ERR,
+-						"Conflicting type rules (scontext=%s tcontext=%s tclass=%s result=%s), existing=%s\n",
+-						pdb->p_type_val_to_name[src - 1],
+-						pdb->p_type_val_to_name[tgt - 1],
+-						pdb->p_class_val_to_name[obj -
+-									 1],
+-						pdb->p_type_val_to_name[res - 1],
+-						pdb->p_type_val_to_name
+-							[existing->datum.data -
+-							 1]);
+-					cil_log(CIL_ERR,
+-						"Expanded from type rule (scontext=%s tcontext=%s tclass=%s result=%s)\n",
+-						cil_rule->src_str,
+-						cil_rule->tgt_str,
+-						cil_rule->obj_str,
+-						cil_rule->result_str);
+-					rc = SEPOL_ERR;
+-					goto exit;
+-				}
+-
+-				search_datum = cil_cond_av_list_search(
+-					&avtab_key, this_list);
+-				if (search_datum) {
+-					goto exit;
+-				}
++				cil_cond_av_list_search(&avtab_key, this_list);
++			if (search_datum && search_datum->data == res) {
++				goto exit;
++			}
++			if (!search_datum &&
++			    !cil_cond_av_list_search(&avtab_key, other_list)) {
++				search_datum = &existing->datum;
++			}
++			if (search_datum && search_datum->data != res) {
++				cil_log(CIL_ERR,
++					"Conflicting type rules (scontext=%s tcontext=%s tclass=%s result=%s), existing=%s\n",
++					pdb->p_type_val_to_name[src - 1],
++					pdb->p_type_val_to_name[tgt - 1],
++					pdb->p_class_val_to_name[obj - 1],
++					pdb->p_type_val_to_name[res - 1],
++					pdb->p_type_val_to_name
++						[search_datum->data - 1]);
++				cil_log(CIL_ERR,
++					"Expanded from type rule (scontext=%s tcontext=%s tclass=%s result=%s)\n",
++					cil_rule->src_str, cil_rule->tgt_str,
++					cil_rule->obj_str,
++					cil_rule->result_str);
++				rc = SEPOL_ERR;
++				goto exit;
+ 			}
+ 		}
+ 		rc = __cil_cond_insert_rule(&pdb->te_cond_avtab, &avtab_key,
+diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
+index b662be9fefb1..87167d4837a9 100644
+--- a/libsepol/tests/libsepol-tests.c
++++ b/libsepol/tests/libsepol-tests.c
+@@ -54,6 +54,7 @@
+ #include "test-permissive.h"
+ #include "test-mls-cats.h"
+ #include "test-cil-genfscon.h"
++#include "test-cil-binary.h"
+ #include "test-cil-write-ast.h"
+ #include "test-cil-policy.h"
+ #include "test-cil-policy-bounds.h"
+@@ -158,6 +159,7 @@ static bool do_tests(int interactive, int verbose)
+ 	DECLARE_SUITE(permissive);
+ 	DECLARE_SUITE(mls_cats);
+ 	DECLARE_SUITE(cil_genfscon);
++	DECLARE_SUITE(cil_binary);
+ 	DECLARE_SUITE(cil_write_ast);
+ 	DECLARE_SUITE(cil_policy);
+ 	DECLARE_SUITE(cil_policy_bounds);
+diff --git a/libsepol/tests/test-cil-binary.c b/libsepol/tests/test-cil-binary.c
 new file mode 100644
-index 000000000000..3fd41744da90
+index 000000000000..6fbd0f49eadd
 --- /dev/null
-+++ b/libsemanage/tests/regression/test_verify_linked.c
-@@ -0,0 +1,198 @@
-+/* SPDX-License-Identifier: CC0-1.0 */
-+#define _GNU_SOURCE
-+#undef NDEBUG
-+#include <assert.h>
-+#include <ftw.h>
-+#include <limits.h>
-+#include <stdbool.h>
++++ b/libsepol/tests/test-cil-binary.c
+@@ -0,0 +1,158 @@
++#include "test-cil-binary.h"
++
++#include "helpers.h"
++
++#include <sepol/cil/cil.h>
++#include <sepol/policydb.h>
++#include <sepol/policydb/conditional.h>
++#include <sepol/policydb/policydb.h>
++
 +#include <stdio.h>
 +#include <stdlib.h>
 +#include <string.h>
-+#include <sys/stat.h>
-+#include <unistd.h>
-+#include <semanage/semanage.h>
-+#include <sepol/policydb.h>
 +
-+#define STORE "test"
++#define ARRAY_SIZE(a) (sizeof(a) / sizeof(*a))
 +
-+static const char base_cil[] =
-+	"(typeattribute cil_gen_require)\n"
-+	"(roleattribute cil_gen_require)\n"
-+	"(handleunknown allow)\n"
-+	"(mls true)\n"
-+	"(sid security)\n"
-+	"(sidorder (security))\n"
-+	"(sensitivity s0)\n"
-+	"(sensitivityorder (s0))\n"
-+	"(user system_u)\n"
-+	"(userrole system_u object_r)\n"
-+	"(userlevel system_u (s0))\n"
-+	"(userrange system_u ((s0) (s0)))\n"
-+	"(role object_r)\n"
-+	"(roletype object_r test_t)\n"
-+	"(type test_t)\n"
-+	"(sidcontext security (system_u object_r test_t ((s0) (s0))))\n"
-+	"(class test_class (test_perm))\n"
-+	"(classorder (test_class))\n"
-+	"(allow test_t self (test_class (test_perm)))\n";
++extern int mls;
 +
-+static const char extra_cil[] =
-+	"(type extra_t)\n"
-+	"(roletype object_r extra_t)\n"
-+	"(allow test_t extra_t (test_class (test_perm)))\n";
++static char messages[4096];
 +
-+static char root[] = "/tmp/semanage-verify-linked-XXXXXX";
-+
-+static const char *in_root(const char *name)
++static void log_handler(int lvl __attribute__((unused)), const char *msg)
 +{
-+	static char path[PATH_MAX];
-+	int len = snprintf(path, sizeof(path), "%s/%s", root, name);
-+	assert(len > 0 && (size_t)len < sizeof(path));
-+	return path;
++	size_t used = strlen(messages);
++
++	snprintf(messages + used, sizeof(messages) - used, "%s", msg);
 +}
 +
-+static void write_file(const char *name, const char *text)
++int cil_binary_test_init(void)
 +{
-+	FILE *fp = fopen(in_root(name), "w");
-+	assert(fp);
-+	assert(fputs(text, fp) >= 0);
-+	assert(fclose(fp) == 0);
-+}
-+
-+static int remove_entry(const char *path, const struct stat *sb, int type,
-+			struct FTW *ftw)
-+{
-+	(void)sb;
-+	(void)type;
-+	(void)ftw;
-+	return remove(path);
-+}
-+
-+/* A rejected commit and the disabled genhomedircon are both expected. */
-+static void quiet(void *arg, semanage_handle_t *sh, const char *fmt, ...)
-+{
-+	(void)arg;
-+	(void)sh;
-+	(void)fmt;
-+}
-+
-+/* Install one CIL module and rebuild the policy; returns the commit status. */
-+static int install(const char *name, const char *cil)
-+{
-+	char *data = strdup(cil);
-+	semanage_handle_t *sh = semanage_handle_create();
-+	int rc;
-+	assert(data && sh);
-+	semanage_msg_set_callback(sh, quiet, NULL);
-+	semanage_select_store(sh, STORE, SEMANAGE_CON_DIRECT);
-+	semanage_set_create_store(sh, 1);
-+	semanage_set_reload(sh, 0);
-+	semanage_set_check_contexts(sh, 0);
-+	assert(semanage_connect(sh) >= 0);
-+	assert(semanage_begin_transaction(sh) >= 0);
-+	rc = semanage_module_install(sh, data, strlen(data), name, "cil");
-+	assert(rc == 0);
-+	rc = semanage_commit(sh);
-+	assert(semanage_disconnect(sh) >= 0);
-+	semanage_handle_destroy(sh);
-+	free(data);
-+	return rc;
-+}
-+
-+/* Number of verifier runs; each must have been given the linked policy. */
-+static unsigned verifier_runs(void)
-+{
-+	const char *linked = "/var/lib/selinux/" STORE "/tmp/policy.linked\n";
-+	char line[PATH_MAX + 2];
-+	unsigned runs = 0;
-+	FILE *fp = fopen(in_root("verify.log"), "r");
-+	if (!fp)
-+		return 0;
-+	while (fgets(line, sizeof(line), fp)) {
-+		size_t len = strlen(line);
-+		assert(len > strlen(linked));
-+		assert(!strcmp(line + len - strlen(linked), linked));
-+		runs++;
-+	}
-+	assert(fclose(fp) == 0);
-+	return runs;
-+}
-+
-+static bool extra_installed(void)
-+{
-+	const char *cil = "var/lib/selinux/" STORE
-+			  "/active/modules/400/extra/cil";
-+	return access(in_root(cil), F_OK) == 0;
-+}
-+
-+static off_t kernel_policy_size(void)
-+{
-+	char name[64];
-+	struct stat sb;
-+	snprintf(name, sizeof(name), "etc/selinux/" STORE "/policy/policy.%d",
-+		 sepol_policy_kern_vers_max());
-+	assert(stat(in_root(name), &sb) == 0 && sb.st_size > 0);
-+	return sb.st_size;
-+}
-+
-+int main(void)
-+{
-+	char text[3 * PATH_MAX];
-+	off_t base_size;
-+
-+	assert(mkdtemp(root));
-+	assert(mkdir(in_root("etc"), 0700) == 0);
-+	assert(mkdir(in_root("etc/selinux"), 0700) == 0);
-+	assert(mkdir(in_root("var"), 0700) == 0);
-+	assert(mkdir(in_root("var/lib"), 0700) == 0);
-+	assert(mkdir(in_root("var/lib/selinux"), 0700) == 0);
-+
-+	/*
-+	 * The verifier insists on a non-empty policy file, records its
-+	 * argument and rejects the policy for as long as "reject" exists.
-+	 */
-+	snprintf(text, sizeof(text),
-+		 "test -s \"$1\" || exit 2\n"
-+		 "echo \"$1\" >> %s/verify.log\n"
-+		 "test ! -e %s/reject\n",
-+		 root, root);
-+	write_file("verify.sh", text);
-+	snprintf(text, sizeof(text),
-+		 "module-store = direct\n"
-+		 "disable-genhomedircon = true\n"
-+		 "relabel_store = false\n"
-+		 "[sefcontext_compile]\n"
-+		 "path = /bin/sh\n"
-+		 "args = -c :\n"
-+		 "[end]\n"
-+		 "[verify linked]\n"
-+		 "path = /bin/sh\n"
-+		 "args = %s/verify.sh $@\n"
-+		 "[end]\n",
-+		 root);
-+	write_file("etc/selinux/semanage.conf", text);
-+	assert(semanage_set_root(root) == 0);
-+
-+	/* A policy that the verifier accepts is installed. */
-+	assert(install("base", base_cil) >= 0);
-+	assert(verifier_runs() == 1);
-+	base_size = kernel_policy_size();
-+
-+	/* A policy that the verifier rejects must not be committed. */
-+	write_file("reject", "");
-+	assert(install("extra", extra_cil) < 0);
-+	assert(verifier_runs() == 2);
-+	assert(!extra_installed());
-+	assert(kernel_policy_size() == base_size);
-+
-+	/* The same module goes in once the verifier no longer objects. */
-+	assert(unlink(in_root("reject")) == 0);
-+	assert(install("extra", extra_cil) >= 0);
-+	assert(verifier_runs() == 3);
-+	assert(extra_installed());
-+	assert(kernel_policy_size() > base_size);
-+
-+	assert(nftw(root, remove_entry, 16, FTW_DEPTH | FTW_PHYS) == 0);
-+	printf("Linked policy verifier: 3 commits passed.\n");
++	cil_set_log_handler(log_handler);
 +	return 0;
 +}
++
++int cil_binary_test_cleanup(void)
++{
++	return 0;
++}
++
++/*
++ * Build a policy with a type rule of the given kind for (a_t, a_t, dir) in
++ * the true branch of a conditional and two in its false branch, the second
++ * one written with "self" and resulting in false_result.
++ * Returns NULL if the binary policy cannot be built.
++ */
++static sepol_policydb_t *build_cond_type_rules(const char *kind,
++					       const char *false_result)
++{
++	char text[1024];
++	cil_db_t *db;
++	sepol_policydb_t *pdb = NULL;
++	int n;
++
++	n = snprintf(text, sizeof(text),
++		     "(class dir (read)) (classorder (dir)) "
++		     "(sid kernel) (sidorder (kernel)) "
++		     "(sensitivity s0) (sensitivityorder (s0)) "
++		     "(user u) (role r) "
++		     "(type a_t) (type x_t) (type y_t) (type z_t) "
++		     "(userrole u r) (roletype r a_t) "
++		     "(userlevel u (s0)) (userrange u ((s0) (s0))) "
++		     "(sidcontext kernel (u r a_t ((s0) (s0)))) "
++		     "(allow a_t self (dir (read))) "
++		     "(boolean b false) "
++		     "(booleanif b "
++		     "(true (%s a_t a_t dir x_t)) "
++		     "(false (%s a_t a_t dir y_t) (%s a_t self dir %s)))",
++		     kind, kind, kind, false_result);
++	CU_ASSERT_FATAL(n > 0 && (size_t)n < sizeof(text));
++
++	messages[0] = '\0';
++	cil_db_init(&db);
++	cil_set_mls(db, mls);
++	CU_ASSERT_FATAL(cil_add_file(db, "cond-type-rule.cil", text, n) == 0);
++	CU_ASSERT_FATAL(cil_compile(db) == 0);
++	if (cil_build_policydb(db, &pdb) != 0)
++		pdb = NULL;
++	cil_db_destroy(&db);
++
++	return pdb;
++}
++
++static const char *const type_rule_kinds[] = { "typetransition", "typechange",
++					       "typemember" };
++
++/*
++ * A type rule repeated in one branch of a conditional is added once, also
++ * when the other branch has a rule for the same source, target and class.
++ * Otherwise the policy is written but cannot be read back.
++ */
++static void test_cil_binary_cond_type_rule_duplicate(void)
++{
++	sepol_policydb_t *pdb;
++	const cond_node_t *cond;
++	const type_datum_t *y;
++	void *image;
++	size_t len, i;
++	int rc;
++
++	for (i = 0; i < ARRAY_SIZE(type_rule_kinds); i++) {
++		pdb = build_cond_type_rules(type_rule_kinds[i], "y_t");
++		CU_ASSERT_PTR_NOT_NULL_FATAL(pdb);
++
++		cond = pdb->p.cond_list;
++		CU_ASSERT_PTR_NOT_NULL_FATAL(cond);
++		CU_ASSERT_PTR_NULL(cond->next);
++		CU_ASSERT_PTR_NOT_NULL_FATAL(cond->true_list);
++		CU_ASSERT_PTR_NULL(cond->true_list->next);
++		CU_ASSERT_PTR_NOT_NULL_FATAL(cond->false_list);
++		CU_ASSERT_PTR_NULL(cond->false_list->next);
++
++		y = hashtab_search(pdb->p.p_types.table, "y_t");
++		CU_ASSERT_PTR_NOT_NULL_FATAL(y);
++		CU_ASSERT_EQUAL(cond->false_list->node->datum.data, y->s.value);
++
++		/* sepol_policydb_to_image() reads back the image it wrote */
++		image = NULL;
++		rc = sepol_policydb_to_image(NULL, pdb, &image, &len);
++		CU_ASSERT_EQUAL(rc, 0);
++		free(image);
++
++		sepol_policydb_free(pdb);
++	}
++}
++
++/*
++ * Two type rules with different results in one branch of a conditional
++ * conflict, also when the other branch has a rule for the same source,
++ * target and class.
++ */
++static void test_cil_binary_cond_type_rule_conflict(void)
++{
++	static const char expected[] =
++		"Conflicting type rules (scontext=a_t tcontext=a_t tclass=dir result=z_t), existing=y_t\n";
++	sepol_policydb_t *pdb;
++	size_t i;
++
++	for (i = 0; i < ARRAY_SIZE(type_rule_kinds); i++) {
++		pdb = build_cond_type_rules(type_rule_kinds[i], "z_t");
++		CU_ASSERT_PTR_NULL(pdb);
++		CU_ASSERT_PTR_NOT_NULL(strstr(messages, expected));
++
++		sepol_policydb_free(pdb);
++	}
++}
++
++int cil_binary_add_tests(CU_pSuite suite)
++{
++	if (NULL == CU_add_test(suite, "cil_binary_cond_type_rule_duplicate",
++				test_cil_binary_cond_type_rule_duplicate)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	if (NULL == CU_add_test(suite, "cil_binary_cond_type_rule_conflict",
++				test_cil_binary_cond_type_rule_conflict)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	return 0;
++}
+diff --git a/libsepol/tests/test-cil-binary.h b/libsepol/tests/test-cil-binary.h
+new file mode 100644
+index 000000000000..d89cb5256969
+--- /dev/null
++++ b/libsepol/tests/test-cil-binary.h
+@@ -0,0 +1,10 @@
++#ifndef TEST_CIL_BINARY_H__
++#define TEST_CIL_BINARY_H__
++
++#include <CUnit/Basic.h>
++
++int cil_binary_test_init(void);
++int cil_binary_test_cleanup(void);
++int cil_binary_add_tests(CU_pSuite suite);
++
++#endif
 -- 
 2.56.1
 
