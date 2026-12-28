@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798492082;
-	b=UnLjVkQEEmpuYL3wWKxDWET2BK4EUm7zcyEyU4mUjnzwf3txDrTqMfMNf2//CyT2AWzv
-	 93iH6TAPhmxMtby0LCgtmJUAfM3M1LOF0UNXIe8ZhleAMCgitZorGHf0j7jcXQPFVZBmE
-	 k5+xcc1x539/Q/Zt0QcR5WwmeS+LMdtZqFkmxsq9FDw5TYn7668jiyyCofD/MgFwIY/sO
-	 P5maFa3MedZNrTO9woiv6NVhNTkBpPmwxzIqunLs4fLj/riuZ1YKksMtqSv5j6Ro+XuGn
-	 IwkI71fHpfkP4O0nYHtIsiRp5xso8gpxWPzgdGubkAAWKXDh3OBPf3VtPmOoqdA0PmQ==
+	b=hEGhFf+0pUhodJOtKKwwq1ed6mHaxyjTpDgyScXbuL6iVuQBhT5IcTJ+PVwFEEpP3VX6
+	 kqVYr0Ow6igwZfq1xMlQ9ce5MVych4K12fZob4Ydf3AeuGxwK53PFJsp7mSXdSYPWQfti
+	 //XkoYtR3Nsj46FZ9rJTOi6O7Cj/g72diP+PONnK5+VyfwOhPAzkDTgdLTp2Z2MNIk3DV
+	 pLkUtNcwZsw4MXEZ1jJeEC8U6mOUJHZhseg3ibkNMqAYnH+OxJKT13iz/AeHaBvce+KUx
+	 LauSbIJXFVJTJhnv/ECaNgagyp75LSNgky+LeeNe5FB5jSYGNR7Diz4H5/uBe4rWjwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798492082;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=lMH22xdHBccnJmHxL1iDh/X+arsfB3h58UShnUrxODs=;
-	b=ISUTQOXkTTRYimtzJFe0ifIPvB/yaEYUuuDcBL36xHuUGD25YGwSRfVVBoQLfQX8gB0r
-	 aKMZkXlw/X8oPt0UBWEToMH6y+qlQVx65xTgEajs4Qgu8KRdHXaF9yA9r7NZkKTqMcV0g
-	 tZfHx7iYCt47l0BXiVZal+VbJUmtcNaaD+43aQumRbq8LyBKze/ywpfhxtS7HbtKLhQOR
-	 Bqy3C/kIkl1d1XiedOKOxNxeijh6GPirBXY1WYSJOy5jfDMKci8VEhLUHJbMkz/5H934A
-	 7vIhgmXfdG8OWPN9l9dHV74OUEM8paDpu3pLi6Qg7USbpFaSukbuCJCa1Nr2Dq7lhyQ==
+	bh=OXnj0Fi7A6KN4Kjtr5IJcnOhePOmMaE6bC0hs8/8eKw=;
+	b=Dkrj7RQc8L46BA/XfaW2RklbNeCoYA2e99VAaSgnDhm9u2liQVpLq8CV4fXBmJob8HJR
+	 HVsBNM/jxfCEJY/OKoiykqTkpwMttZ2WOXlp3RbKTqjWqk2iHgYqFbA38JnQfqv/grItC
+	 pMNgKYhbNNFiHHBDqLfolkWCVu2DS5BjmPT1/EnnLC1D64foiUcFVY1trNoCp7PzkFn4Z
+	 ffCcr72dhuTJBclrAQLgz0b9DBk+NGeJH/uetzwEVrmMrw7a+VhoWwdgS4Hrd2jQjn2E5
+	 JPJS2lRi9RuppZUDlpr5UiU8A2fPvO5qWxfYEPvxDtG49L66n7/Z79wxR3lPoBeyfJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bFgfUZQI;
-	arc=none smtp.remote-ip=209.85.222.170
-Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aaRKxEEv;
+	arc=none smtp.remote-ip=209.85.219.51
+Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F27DF606A69B
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F27DF606A69B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60AC3606A69C
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60AC3606A69C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bFgfUZQI
-Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-9543c361cb3so691797585a.3
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aaRKxEEv
+Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-924824cbf5eso63674596d6.0
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798492081; x=1799096881; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lMH22xdHBccnJmHxL1iDh/X+arsfB3h58UShnUrxODs=;
-        b=bFgfUZQIdTosiqjPMR6TMYH8xyTNuH8D0jmJqucIVCGwGRETAxnQjV6HIxiPfC+jJj
-         WSLYjGYgyXNhwE1qhdEwOG7QwAKeQ8gyiL5h6ffv4pp/aZsFDyi2w/3R2vsIziSqoNt7
-         1Z/epwlEW3fh5uPcjn/q6dm46NHSHJxgTyjCuzBDuFDTz/pLzdGSUyWnDx1+F6E6Y/9x
-         AHuQZs4Er1NEWbRlEdYyipZAmY+yPCb0IqOAQ5bxKiU4Ze2by8GcaD00LGdrQ52Zjm6J
-         NcQua2+RxyHNTlYu1RqwtYWTUV9+t/Tea30ejfi9e4Hmfmpd4k0yuMLfhudL32wgLzkO
-         w1pA==
+        bh=OXnj0Fi7A6KN4Kjtr5IJcnOhePOmMaE6bC0hs8/8eKw=;
+        b=aaRKxEEvaAar6zsb1hbAXsk6lufbyXykfoPztZy+HrJiFWPmjbaH5BIREWvT7TN/+h
+         RmtxRikw0x1lllWI0iuoxRpUbEmC/Qk/0Ht5+mseXay309xTNXCdkdQu8l5BYKHxmGhe
+         smM99iw++3K9EGbzrfj2ZCRUD+UrPU5Ul6Itlf47xpFMsysdoX+Z+dU1J6m+/s2dJMDJ
+         ws3h0NnqzZWOaXauh/ABekMYXVrMfGkbqM+AWNydPd0IOIr/UG25lpa284spoS9anopy
+         6U22GqFqlVFW+3a0w03z1+60sCrPVhlnPY/gV0F+ov8NHR7+FMt91s03iqRMA48HJ8Ni
+         tbfQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798492081; x=1799096881;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lMH22xdHBccnJmHxL1iDh/X+arsfB3h58UShnUrxODs=;
-        b=fTW9qdRfgmTsrm8oYa4gJdfpkv26RGsjOmObH1fhBtX3m7gj3/42mQbICbgrLyU7mG
-         fHZcSeJvAndUqkQk2yR4/EEeRgZI/9lcCcTZXawalmxpanUAzgEuWfQJQuA2QHvSsi0b
-         MDZdZesAHjLIws8r3cFPXlwMn3qwkyKaGCkTEzdrQYDjy+7c4P5CWCeCos73d0jL/TEZ
-         mxsWZZqxQBZvKJHnEuIyKMQ8/7lKduaubatLxsPjStPl9CLI3TljxjNloRztbyBpv9nO
-         bWM5Pd0+1biJLs7d3nbyNhFIWXkhyD3LOO8pEjsaQ3GvFd0HSCuXNM1B2J2s+qeI38oQ
-         UxjQ==
-X-Gm-Message-State: AB4q+uEIUX4JuYGg6m6kNMRVsDDVh8gCV69ZOiAiQi6J18tsiSvIk6/Q
-	uklm5Axb7UjvPgOt7YidYV19241DrYpKwhsjTENPGsuZmkFGBGrJf7maETWpoFZv
-X-Gm-Gg: AZFdTZfM9l1PsQh/2aCYuyF+8OKpmRFNViqqOGgPRuvg66SLqrcN/H0Ws+5GE0cJWY5
-	gQzTgWZybZUCABn9af7Pw9JUVXbJyy7qQJ4P1cxc/8mgXfLJND6bblF2Fht9hzijaQacjZyvYBf
-	Wm3vaOeo+LIOAb62ZprtdKcsCVF8+N9PUpUppETbpQgkisvr9nFg5b0e1S7+avYI/vV0FQit4cF
-	eG7Od2r9nbPou2uFhSEyoaKWWcNoNE8VlPAj3Z4ZM1xvSJxSg/QwzhbGQKjYV0hgxh36KupM39e
-	XDBhBcBzHesDoimcQoLfJmUQUk7c9vQxhqNMzomTLOhLD2Kdg3FmAHT1Pzr1WiVIO/Pto2ExyNj
-	/iqwwtrJseu9uGuvaIzKqA93708MItYMBLGWbzQQGFr5SDF+QkynTsspjJm+XHxVEUEtzHn+OMX
-	1XW6Y0FM7++f7QaGy8QIhEeb98+O7s864XmeUYXM5z0k1vXsM4gPuDZYE9mN4MmnBjjG9nolaIX
-	0aSx2EncF7dRSZvzsT3gjgdzJ2sC2ctb4KI8PgNxk1V9GnwWGpqKgY6IBtu+B5jvJpQbcgI5rdO
-	AK88GJ8xl1WnuYqLPP3XZguHBuNlnSuEnDNRyVuGV94ucEVR0YiLswTA5Kzxx0iL5508SrfVND7
-	gQ2TU6ZIMnM9ZdWn+04rZctuq2S42gQt45dYYBtlnqxh76CfMzNOpYZIawrItPxkoxpN0l4Qq6K
-	Be7vYxK7mzSZTlJOXNJpnTWIvqK6ZUk0zVPtStuJAQg+PlMmm5Gk+h3kbRFMN/hK15ptRN
-X-Received: by 2002:a05:620a:c41:b0:952:c6c7:7309 with SMTP id af79cd13be357-9562cda2218mr3898572285a.61.1798492080828;
-        Mon, 28 Dec 2026 13:08:00 -0800 (PST)
+        bh=OXnj0Fi7A6KN4Kjtr5IJcnOhePOmMaE6bC0hs8/8eKw=;
+        b=ke7qy27EEKBLBHXxpW9E0LVcMMcw6RQSjTL46SiK8dO+hq5gG4nYxXB8cx3+ycjZNf
+         DImwMuVvxee/gDRgbo5UnjRjfF5+UyLpUCmsa41s7GzV4duf7zVHEHDgoG3Pk/TfJiuA
+         qKapnNGlf0Ff2SUmi2PCri1mNGfI6/YSBll/ivPjl6sE05jhvgmDg11jotGiclC3ZjJw
+         BoXtly09kkapXpZLdGNU/HQA6hKlsAzukB4gcfIV2zX1lZ/JS8WsJVpjS7DEBMVCVCfy
+         mzd2F0o3IRgb0RUCEfN9b0mEaTzk3ZM7UPYdjNilz29e+bHvn6Ke0ghWI9QLOG6YF/0V
+         t0UA==
+X-Gm-Message-State: AB4q+uGnvpxbK5Xa+aaqlUWaUZ15NTj7oAC3r898P2j59q/d/id8l1VW
+	ZCKrkCDPB2rG17yRrpE7uzm4DBaJ8eobh+KPz0XryowwrSb/x1WGQ251mz30ZNXV
+X-Gm-Gg: AZFdTZezIhb/ASRetsq7aW3IxYP7TuL0MSOSV1Mds4UWC4LmgnbwC+b8TJ2jZtLYr1C
+	To8PQa8RZfHz5OXRW1KJ1xNpdBYa3cMi969vcxkCWJGa/0h4vIixPHX7vntdE5Jo7vxBAQ02UQd
+	6+4g353Vlo7JlIUWFyf6NPxVF8DIke+RX7HRltJxM8D85UPdfv///rTTZ932qEXlihKV0SuCdTH
+	PPfSRd3gEueNxkldbC33sVzH2IqeL9zytetR60PYIZcDxAoBq5Oo8fsRS70s5zsL0S9KFY3xCQE
+	6usSAMbdtXaP3em81OI1MeOg08uzxkcB4IliBZzrZTx8PVwdf5ZqlS91c52zMyqyaQh9NMrSO/v
+	vKK9pLBUAtXQ3cVSuu1SlNPG3rwWJxW8smr3T1XLUVNnB5ypDGXwPFOfh5GyHhb9XcgdAcjiBuy
+	hSKm3yGKDD75FkBtfFuQIhZ9g69bQJPPCEkj6FyG6j4HIuiNV9SdYxl/5V9WXOUan830AS6CG6V
+	TCTN2rQmUGR9YQo/FWDyM/bqAV4ZWvNtv+NJkyJfnhnAnpGnW0pAAnjNpXgDjMc2cJSd5efLAMA
+	Aifd5P59VIWdRe3pUA/rnqsNt/TUCtrUQGUHhsejwoS3FL0Xd/Ep8t38axZCmbbmS6GotBu+i9j
+	ySjk9KPolQk2NAZfOLyoiOqOkVlmE3GLAm5vLajdvG5oTUolmulRI648nPzhUgQKxDk/sJr1QhX
+	bySt4E56PnRBEmvA9GJlj4kKpX6g8wyAYq96zEGElqOhcKmSPWzcAbtyePHFyMhWiZEKwU
+X-Received: by 2002:a05:620a:17a8:b0:94c:96cb:96fd with SMTP id af79cd13be357-955a1c82586mr3882224785a.16.1798492081376;
+        Mon, 28 Dec 2026 13:08:01 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:08:00 -0800 (PST)
+        Mon, 28 Dec 2026 13:08:01 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 087/423] libselinux: compare the contexts of entries in selabel_cmp()
-Date: Mon, 28 Dec 2026 16:00:38 -0500
-Message-ID: <20261228210648.3758819-87-stephen.smalley.work@gmail.com>
+Subject: [PATCH 088/423] checkpolicy: do not widen the range of a user from an optional block
+Date: Mon, 28 Dec 2026 16:00:39 -0500
+Message-ID: <20261228210648.3758819-88-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,288 +104,231 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-selabel_cmp() on two file contexts handles takes two entries for the
-same entry when their path expression and file kind agree, and never
-looks at the context.  Two configurations that differ only in the label
-of an entry compare as SELABEL_EQUAL, and one that adds entries and
-relabels others compares as a subset or superset:
+A user can be declared in optional blocks and, after them, outside of
+the blocks.  With audit_t declared nowhere, so that the block is
+disabled, checkpolicy -M compiles
 
-    $ cat a
-    /etc/shadow  --  system_u:object_r:shadow_t:s0
-    $ cat b
-    /etc/shadow  --  system_u:object_r:public_content_t:s0
-    $ selabel_compare a b
-    spec a is equal to spec b
+    optional {
+        require { type audit_t; }
+        user staff_u roles audit_r level s0 range s0 - s0:c0,c3;
+    }
+    user staff_u roles staff_r level s0 range s0 - s0:c0;
 
-although selabel_lookup returns a different context for /etc/shadow
-from each.  Text and compiled file contexts behave alike.  Lookups and
-labeling are not affected.
+to
 
-The cmp() function that spec_node_cmp() replaced ended the comparison
-of each pair of entries with a comparison of their raw contexts and
-returned SELABEL_INCOMPARABLE when they differed.  The rework of the
-database dropped that; the context is only printed in the messages
-since then.
+    user staff_u roles staff_r level s0 range s0 - s0:c0,c3;
 
-Compare the raw context in the four places where spec_node_cmp() pairs
-entries.  Two literal entries with the same path and file kind and
-different contexts make the result SELABEL_INCOMPARABLE.  Two regex
-entries with different contexts are not paired, in the direct test and
-in both searches for a successor, so that the same entry later in the
-other list is still found; without the change to the two searches a
-relabeled regex entry after an added one is still called a subset.
+without a message.  The role of the block is left out, but its category
+c3 is in the range of staff_u.  Categories in the default level and in
+the low level of the block are kept in the same way, and so are those
+of a block in a disabled block.
 
-Not changed, and as before the rework: when a configuration keeps a
-regex entry and adds the same expression again further down with
-another context, the result is a subset or superset, although the later
-entry decides the lookup.
+Since commit 6f2b689f63ec ("checkpolicy: Fix MLS users in optional
+blocks"), define_user() copies the level and range of a declaration in
+an optional block to the global datum of the user, so that a user that
+is declared in blocks only has them there, and adds the categories if
+the datum has a level already.  The declaration outside of the blocks
+is parsed into the same datum, after all blocks, and adds its
+categories to what the blocks have left there.  Expansion was expected
+to report category sets that differ, but it compares the datum with
+the declarations of enabled blocks only.  And as the datum has the
+categories of all declarations by then, an enabled block that states
+more categories than the declaration outside of the blocks is equal to
+it and gives them to the user as well.
 
-Add a test that compares a reference with 11 configurations in both
-directions, for every combination of text and compiled files.
+Drop the level and range of the global datum when the first declaration
+of the user outside of the blocks is parsed, which is the one that
+finds the datum without roles.  The level and range of the user are
+then the ones that are stated outside of the blocks.  A disabled block
+has no effect on them, and an enabled block that states another level
+or range, with more or with fewer categories, fails the expansion.  The
+same holds for a module that declares the user in a block and outside
+of the blocks.
 
-Reference: ANT-2026-Y8QWM3OK
-Fixes: 92306daf5219 ("libselinux: rework selabel_file(5) database")
+A policy whose enabled block has more categories than the declaration
+outside of the blocks, which compiled with the range of the block since
+that commit, is therefore refused now, with "Error while expanding
+policy" like any other difference.
+
+Not changed: a user that is declared in optional blocks only still has
+the categories of all of them in the global datum, so that a disabled
+block with a category that the enabled ones do not have fails the
+expansion.  A module with such a user still adds them to the user of
+the base when the two are linked.  Several declarations of a user
+outside of the blocks still add up.
+
+Reference: ANT-2026-41SBGTSK
+Fixes: 6f2b689f63ec ("checkpolicy: Fix MLS users in optional blocks")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libselinux/src/label_file.c       |  16 +++-
- libselinux/tests/.gitignore       |   1 +
- libselinux/tests/Makefile         |   7 +-
- libselinux/tests/test_label_cmp.c | 127 ++++++++++++++++++++++++++++++
- 4 files changed, 147 insertions(+), 4 deletions(-)
- create mode 100644 libselinux/tests/test_label_cmp.c
+ checkpolicy/Makefile                          |   1 +
+ checkpolicy/policy_define.c                   |  16 +++
+ checkpolicy/tests/test_user_optional_range.sh | 117 ++++++++++++++++++
+ 3 files changed, 134 insertions(+)
+ create mode 100644 checkpolicy/tests/test_user_optional_range.sh
 
-diff --git a/libselinux/src/label_file.c b/libselinux/src/label_file.c
-index 3021057e8e08..b8695d58b860 100644
---- a/libselinux/src/label_file.c
-+++ b/libselinux/src/label_file.c
-@@ -3152,6 +3152,10 @@ static enum selabel_cmp_result spec_node_cmp(const struct spec_node *node1,
- 						    "file_kind", iter1, iter2);
- 			}
+diff --git a/checkpolicy/Makefile b/checkpolicy/Makefile
+index 45f73adc0e25..b64e07b80278 100644
+--- a/checkpolicy/Makefile
++++ b/checkpolicy/Makefile
+@@ -67,6 +67,7 @@ test: checkpolicy checkmodule tests/test-type-enabled
+ 	sh ./tests/test_nlmsg_ranges.sh
+ 	sh ./tests/test_typebounds_alias.sh
+ 	sh ./tests/test_nested_attributes.sh
++	sh ./tests/test_user_optional_range.sh
  
-+			if (strcmp(lspec1->lr.ctx_raw, lspec2->lr.ctx_raw) != 0)
-+				return lspec_incomp(node1->stem, lspec1, lspec2,
-+						    "ctx_raw", iter1, iter2);
+ tests/test-type-enabled: tests/test_type_enabled.c $(LIBSEPOLA)
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) -o $@ $^ $(LDFLAGS) $(LDLIBS_LIBSEPOLA)
+diff --git a/checkpolicy/policy_define.c b/checkpolicy/policy_define.c
+index ae86f6a162d9..416b95c79923 100644
+--- a/checkpolicy/policy_define.c
++++ b/checkpolicy/policy_define.c
+@@ -4779,6 +4779,22 @@ int define_user(void)
+ 		hashtab_search(policydbp->p_users.table, (hashtab_key_t)id);
+ 	free(id);
+ 
++	if (mlspol && usrdatum == usr_global &&
++	    ebitmap_is_empty(&usrdatum->roles.roles)) {
++		/* Only a declaration outside of the optional blocks gives
++		 * roles to the global datum, so this is the first one. The
++		 * blocks have all been parsed by now, and the level and
++		 * range in the datum are what their declarations have left
++		 * there, see below. Drop them: the categories of this
++		 * declaration would be added to those of blocks that may
++		 * be disabled. An enabled block that states another level
++		 * or range is an error during expansion. */
++		mls_semantic_level_destroy(&usrdatum->dfltlevel);
++		mls_semantic_level_init(&usrdatum->dfltlevel);
++		mls_semantic_range_destroy(&usrdatum->range);
++		mls_semantic_range_init(&usrdatum->range);
++	}
 +
- 			iter1++;
- 			iter2++;
- 		}
-@@ -3193,7 +3197,9 @@ static enum selabel_cmp_result spec_node_cmp(const struct spec_node *node1,
- 			bool found_successor;
- 
- 			if (rspec1->file_kind == rspec2->file_kind &&
--			    strcmp(rspec1->regex_str, rspec2->regex_str) == 0) {
-+			    strcmp(rspec1->regex_str, rspec2->regex_str) == 0 &&
-+			    strcmp(rspec1->lr.ctx_raw, rspec2->lr.ctx_raw) ==
-+				    0) {
- 				iter1++;
- 				iter2++;
- 				continue;
-@@ -3220,7 +3226,9 @@ static enum selabel_cmp_result spec_node_cmp(const struct spec_node *node1,
- 
- 				if (rspec1->file_kind == successor->file_kind &&
- 				    strcmp(rspec1->regex_str,
--					   successor->regex_str) == 0) {
-+					   successor->regex_str) == 0 &&
-+				    strcmp(rspec1->lr.ctx_raw,
-+					   successor->lr.ctx_raw) == 0) {
- 					result = SELABEL_SUBSET;
- 					iter1++;
- 					iter2 = i + 1;
-@@ -3239,7 +3247,9 @@ static enum selabel_cmp_result spec_node_cmp(const struct spec_node *node1,
- 
- 				if (successor->file_kind == rspec2->file_kind &&
- 				    strcmp(successor->regex_str,
--					   rspec2->regex_str) == 0) {
-+					   rspec2->regex_str) == 0 &&
-+				    strcmp(successor->lr.ctx_raw,
-+					   rspec2->lr.ctx_raw) == 0) {
- 					result = SELABEL_SUPERSET;
- 					iter1 = i + 1;
- 					iter2++;
-diff --git a/libselinux/tests/.gitignore b/libselinux/tests/.gitignore
-index bae0240cb7b4..e1235f88f884 100644
---- a/libselinux/tests/.gitignore
-+++ b/libselinux/tests/.gitignore
-@@ -35,6 +35,7 @@ test-restorecon-digest
- /test-regex-stems
- /test-label-read-error
- /test-default-lookup-error
-+/test-label-cmp
- /test-literal-order
- /test-restorecon-openat2
- /test-mutex-init-missing
-diff --git a/libselinux/tests/Makefile b/libselinux/tests/Makefile
-index c887b1641c85..46b5db5f2ecd 100644
---- a/libselinux/tests/Makefile
-+++ b/libselinux/tests/Makefile
-@@ -26,7 +26,7 @@ test: test-context-level
- test-context-level: test_context_level.c ../src/libselinux.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=getcon,--wrap=security_check_context,--wrap=context_new,--wrap=context_range_set,--wrap=context_to_str $(PCRE_LDLIBS) -ldl -pthread
- 
--test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-restorecon-exclude test-restorecon-xdev test-label-init-oom test-label-merge test-substitution-hash test-substitution-restorecon test-readable-fallback test-digest-inputs test-load-policy-version test-auxiliary-duplicates test-android-specfiles test-regex-tls test-policy-root-boundary test-match-limit test-avc-lock-failure test-descendant-oom test-regex-context-lifetime test-avc-stale-locks test-check-access-unknown test-regex-context-exit test-precompiled-regex-anchoring test-class-lookup-failure test-restorecon-customizable test-seuser-group-lookup test-none-precedence test-regex-stems test-label-read-error test-literal-order test-restorecon-openat2 test-mutex-init-missing test-restorecon-relabeled test-literal-duplicates
-+test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-restorecon-exclude test-restorecon-xdev test-label-init-oom test-label-merge test-substitution-hash test-substitution-restorecon test-readable-fallback test-digest-inputs test-load-policy-version test-auxiliary-duplicates test-android-specfiles test-regex-tls test-policy-root-boundary test-match-limit test-avc-lock-failure test-descendant-oom test-regex-context-lifetime test-avc-stale-locks test-check-access-unknown test-regex-context-exit test-precompiled-regex-anchoring test-class-lookup-failure test-restorecon-customizable test-seuser-group-lookup test-none-precedence test-regex-stems test-label-read-error test-label-cmp test-literal-order test-restorecon-openat2 test-mutex-init-missing test-restorecon-relabeled test-literal-duplicates
- 	./test-restorecon-digest
- 	./test-restorecon-stale-digest
- 	./test-restorecon-errors
-@@ -65,6 +65,7 @@ test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-r
- 	./test-regex-stems ../utils/sefcontext_compile
- 	./test-label-read-error ../utils/sefcontext_compile
- 	./test-default-lookup-error ../utils/sefcontext_compile
-+	./test-label-cmp ../utils/sefcontext_compile
- 	./test-literal-order ../utils/sefcontext_compile
- 	./test-restorecon-openat2
- 	./test-mutex-init-missing
-@@ -80,6 +81,7 @@ clean:
- 	rm -f test-label-fallback
- 	rm -f test-optional-files
- 	rm -f test-default-lookup-error
-+	rm -f test-label-cmp
- 	rm -f test-load-policy-version
- 	rm -f test-auxiliary-duplicates
- 	rm -f test-android-specfiles android-label.o android-backend.o
-@@ -213,6 +215,9 @@ test-regex-stems: test_regex_stems.c ../src/libselinux.a
- test-label-read-error: test_label_read_error.c ../src/libselinux.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=getline,--wrap=__getdelim $(PCRE_LDLIBS) -ldl -pthread
- 
-+test-label-cmp: test_label_cmp.c ../src/libselinux.a
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(PCRE_LDLIBS) -ldl -pthread
-+
- test-literal-order: test_literal_order.c ../src/libselinux.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(PCRE_LDLIBS) -ldl -pthread
- 
-diff --git a/libselinux/tests/test_label_cmp.c b/libselinux/tests/test_label_cmp.c
+ 	while ((id = queue_remove(id_queue))) {
+ 		if (set_user_roles(&usrdatum->roles, id))
+ 			return -1;
+diff --git a/checkpolicy/tests/test_user_optional_range.sh b/checkpolicy/tests/test_user_optional_range.sh
 new file mode 100644
-index 000000000000..6b49c6f74b25
+index 000000000000..8377d4fe9314
 --- /dev/null
-+++ b/libselinux/tests/test_label_cmp.c
-@@ -0,0 +1,127 @@
-+#define _GNU_SOURCE
-+#include <assert.h>
-+#include <selinux/label.h>
-+#include <selinux/selinux.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <sys/wait.h>
-+#include <unistd.h>
++++ b/checkpolicy/tests/test_user_optional_range.sh
+@@ -0,0 +1,117 @@
++#!/bin/sh
++set -eu
 +
-+#define ETC "/etc(/.*)? system_u:object_r:etc_t:s0\n"
-+#define MAIL "/etc/mail(/.*)? system_u:object_r:etc_mail_t:s0\n"
-+#define SSH "/etc/ssh(/.*)? system_u:object_r:sshd_key_t:s0\n"
-+#define SSH_RELABELED "/etc/ssh(/.*)? system_u:object_r:public_content_t:s0\n"
-+#define GSHADOW "/etc/gshadow -- system_u:object_r:shadow_t:s0\n"
-+#define SHADOW "/etc/shadow -- system_u:object_r:shadow_t:s0\n"
-+#define SHADOW_RELABELED \
-+	"/etc/shadow -- system_u:object_r:public_content_t:s0\n"
++# A user can be declared in optional blocks and outside of them. The level
++# and range of the declaration outside of the blocks are those of the user:
++# a block must not add categories to them, least of all a disabled one, and
++# an enabled block that states another range is an error.
 +
-+static const char reference[] = ETC SSH SHADOW;
++BASEDIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
++CHECKPOLICY=${CHECKPOLICY:-"${BASEDIR}/../checkpolicy"}
++OUTDIR=$(mktemp -d "${TMPDIR:-/tmp}/user-optional-range.XXXXXX")
++trap 'rm -rf "$OUTDIR"' EXIT HUP INT TERM
 +
-+/* What selabel_cmp(reference, rules) has to answer. */
-+static const struct {
-+	const char *rules;
-+	enum selabel_cmp_result expected;
-+} cases[] = {
-+	{ ETC SSH SHADOW, SELABEL_EQUAL },
-+	{ ETC SSH SHADOW GSHADOW, SELABEL_SUBSET },
-+	{ ETC MAIL SSH SHADOW, SELABEL_SUBSET },
-+	{ ETC MAIL SSH SHADOW GSHADOW, SELABEL_SUBSET },
-+	/* The reference's ssh entry is kept, after a twin with another label. */
-+	{ ETC SSH_RELABELED SSH SHADOW, SELABEL_SUBSET },
-+	{ ETC SSH SHADOW_RELABELED, SELABEL_INCOMPARABLE },
-+	{ ETC SSH SHADOW_RELABELED GSHADOW, SELABEL_INCOMPARABLE },
-+	{ ETC SSH "/etc/shadow -- <<none>>\n", SELABEL_INCOMPARABLE },
-+	{ ETC SSH_RELABELED SHADOW, SELABEL_INCOMPARABLE },
-+	/* The added literal decides subset/superset before the regexes. */
-+	{ ETC SSH_RELABELED SHADOW GSHADOW, SELABEL_INCOMPARABLE },
-+	/* The added regex sends the relabeled one to the successor search. */
-+	{ ETC MAIL SSH_RELABELED SHADOW, SELABEL_INCOMPARABLE },
-+};
++# missing_t is declared nowhere, so a block that requires it is disabled.
++off='require { type missing_t; }'
++on='require { type staff_t; }'
++global='user staff_u roles staff_r level s0 range s0 - s0:c0;'
++count=0
 +
-+static const char *compiler;
-+
-+static int quiet(int type, const char *fmt, ...)
-+{
-+	(void)type;
-+	(void)fmt;
-+	return 0;
++# write_policy BLOCKS DECLARATION: an MLS policy with the optional blocks
++# and, after them, the declaration of staff_u outside of the blocks.
++write_policy() {
++    {
++        printf '%s\n' 'class file' 'sid kernel' 'class file { read }' \
++            'sensitivity s0;' 'sensitivity s1;' 'dominance { s0 s1 }' \
++            'category c0;' 'category c1;' 'category c2;' 'category c3;' \
++            'level s0:c0.c3;' 'level s1:c0.c3;' \
++            'mlsconstrain file { read } ( h1 dom h2 );' \
++            'type kernel_t;' 'type staff_t;' \
++            'allow kernel_t self:file read;' \
++            'role system_r;' 'role system_r types kernel_t;' \
++            'role staff_r;' 'role staff_r types staff_t;' 'role audit_r;' \
++            "$1" \
++            'user system_u roles system_r level s0 range s0 - s1:c0.c3;' \
++            "$2" 'sid kernel system_u:system_r:kernel_t:s0'
++    } > "$OUTDIR/policy.conf"
 +}
 +
-+static struct selabel_handle *load(const char *path, const char *rules,
-+				   unsigned binary)
-+{
-+	const struct selinux_opt opts[] = { { SELABEL_OPT_PATH, path } };
-+	char bin[256];
-+	FILE *fp = fopen(path, "we");
-+	assert(fp && fputs(rules, fp) >= 0 && fclose(fp) == 0);
-+	if (binary) {
-+		pid_t pid = fork();
-+		assert(pid >= 0);
-+		if (!pid) {
-+			execl(compiler, compiler, path, NULL);
-+			_exit(127);
-+		}
-+		int status;
-+		assert(waitpid(pid, &status, 0) == pid);
-+		assert(WIFEXITED(status) && WEXITSTATUS(status) == 0);
-+		/* With the text gone only the compiled file can be loaded. */
-+		assert(unlink(path) == 0);
-+	}
-+	struct selabel_handle *h = selabel_open(SELABEL_CTX_FILE, opts, 1);
-+	assert(h);
-+	snprintf(bin, sizeof(bin), "%s.bin", path);
-+	assert(unlink(binary ? bin : path) == 0);
-+	return h;
++# compiled EXPECTED BLOCKS DECLARATION: the policy compiles and staff_u is
++# as expected in it.
++compiled() {
++    write_policy "$2" "$3"
++    "$CHECKPOLICY" -M -o "$OUTDIR/policy.bin" "$OUTDIR/policy.conf" \
++        > /dev/null
++    "$CHECKPOLICY" -M -b -F -o "$OUTDIR/kernel.conf" "$OUTDIR/policy.bin" \
++        > /dev/null
++    actual=$(sed -n 's/^user staff_u roles \(.*\);$/\1/p' \
++        "$OUTDIR/kernel.conf")
++    if [ "$actual" != "$1" ]; then
++        printf 'FAIL: %s\n      %s\n  expected: %s\n  actual:   %s\n' \
++            "$2" "$3" "$1" "$actual" >&2
++        exit 1
++    fi
++    count=$((count + 1))
 +}
 +
-+static enum selabel_cmp_result reverse(enum selabel_cmp_result result)
-+{
-+	if (result == SELABEL_SUBSET)
-+		return SELABEL_SUPERSET;
-+	if (result == SELABEL_SUPERSET)
-+		return SELABEL_SUBSET;
-+	return result;
++# refused BLOCKS DECLARATION: the policy does not compile.
++refused() {
++    write_policy "$1" "$2"
++    if "$CHECKPOLICY" -M -o "$OUTDIR/policy.bin" "$OUTDIR/policy.conf" \
++        > "$OUTDIR/output" 2>&1; then
++        printf 'FAIL: accepted:\n  %s\n  %s\n' "$1" "$2" >&2
++        exit 1
++    fi
++    count=$((count + 1))
 +}
 +
-+int main(int argc, char **argv)
-+{
-+	unsigned failures = 0, total = 0;
-+	char path[128];
++compiled 'staff_r level s0 range s0 - s0:c0' '' "$global"
 +
-+	assert(argc == 2);
-+	compiler = argv[1];
-+	char dir[] = "/tmp/selinux-label-cmp-XXXXXX";
-+	assert(mkdtemp(dir));
-+	snprintf(path, sizeof(path), "%s/contexts", dir);
-+	union selinux_callback cb = { .func_log = quiet };
-+	selinux_set_callback(SELINUX_CB_LOG, cb);
-+	for (unsigned i = 0; i < sizeof(cases) / sizeof(cases[0]); i++) {
-+		/* Bit 0: the reference is compiled; bit 1: the other one is. */
-+		for (unsigned binary = 0; binary < 4; binary++) {
-+			struct selabel_handle *h1 =
-+				load(path, reference, binary & 1);
-+			struct selabel_handle *h2 =
-+				load(path, cases[i].rules, binary & 2);
-+			enum selabel_cmp_result forward = selabel_cmp(h1, h2);
-+			enum selabel_cmp_result backward = selabel_cmp(h2, h1);
-+			if (forward != cases[i].expected ||
-+			    backward != reverse(cases[i].expected)) {
-+				fprintf(stderr,
-+					"label-cmp: case %u binary %u: got %d/%d, expected %d/%d\n",
-+					i, binary, forward, backward,
-+					cases[i].expected,
-+					reverse(cases[i].expected));
-+				failures++;
-+			}
-+			selabel_close(h2);
-+			selabel_close(h1);
-+			total++;
-+		}
-+	}
-+	assert(rmdir(dir) == 0);
-+	if (failures)
-+		return 1;
-+	printf("label-cmp: %u cases passed\n", total);
-+	return 0;
-+}
++# A disabled block leaves nothing behind: no role, no category in the
++# default level or in either end of the range, and no other sensitivity.
++compiled 'staff_r level s0 range s0 - s0:c0' \
++    "optional { $off user staff_u roles audit_r level s0 range s0 - s0:c0,c3; }" \
++    "$global"
++compiled 'staff_r level s0:c0 range s0:c0 - s0:c0' \
++    "optional { $off user staff_u roles audit_r level s0:c1 range s0:c1 - s0:c0.c3; }" \
++    'user staff_u roles staff_r level s0:c0 range s0:c0 - s0:c0;'
++compiled 'staff_r level s0 range s0 - s0:c0' \
++    "optional { $off user staff_u roles audit_r level s0 range s0 - s1:c0; }" \
++    "$global"
++compiled 'staff_r level s0 range s0 - s0' \
++    "optional { $off user staff_u roles audit_r level s0 range s0 - s0:c3; }" \
++    'user staff_u roles staff_r level s0 range s0;'
++# also when it is one of several blocks, or in another block
++compiled 'staff_r level s0 range s0 - s0:c0' \
++    "optional { $off user staff_u roles audit_r level s0 range s0 - s0:c2; }
++     optional { $off user staff_u roles audit_r level s0 range s0 - s0:c3; }" \
++    "$global"
++compiled 'staff_r level s0 range s0 - s0:c0' \
++    "optional { $off
++       optional { $on user staff_u roles audit_r level s0 range s0 - s0:c2; }
++       user staff_u roles audit_r level s0 range s0 - s0:c3; }" \
++    "$global"
++
++# An enabled block adds its roles and has to state the same level and
++# range, in whatever way the categories are written.
++compiled '{ audit_r staff_r } level s0 range s0 - s0:c0' \
++    "optional { $on user staff_u roles audit_r level s0 range s0 - s0:c0; }" \
++    "$global"
++compiled '{ audit_r staff_r } level s0 range s0 - s0:c0.c3' \
++    "optional { $on user staff_u roles audit_r level s0 range s0 - s0:c0.c2,c3; }" \
++    'user staff_u roles staff_r level s0 range s0 - s0:c3,c2,c1,c0;'
++refused "optional { $on user staff_u roles audit_r level s0 range s0 - s0:c0,c3; }" \
++    "$global"
++refused "optional { $on user staff_u roles audit_r level s0 range s0; }" \
++    "$global"
++refused "optional { $on user staff_u roles audit_r level s0 range s0 - s1:c0; }" \
++    "$global"
++
++# A user that is only declared in blocks has the range of those.
++compiled 'staff_r level s0 range s0 - s0:c0,c3' \
++    "optional { $on user staff_u roles staff_r level s0 range s0 - s0:c0,c3; }" ''
++compiled 'staff_r level s0 range s0 - s0:c0' \
++    "optional { $off user staff_u roles audit_r level s0 range s0 - s0:c0; }
++     optional { $on user staff_u roles staff_r level s0 range s0 - s0:c0; }" ''
++
++echo "PASS: users in optional blocks ($count cases)"
 -- 
 2.56.1
 
