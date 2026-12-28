@@ -1,80 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492099;
-	b=fNlB+qEF0IvyBTwDPeWxc5n56N/0pnMOsJIZLPBzo/8+EWr5i4kurp92oHvzoMRcgFaC
-	 EjPy7Rx+u1xcn4NA+D8yoUE0wP2HVanI7JEKE7SZg6NuubPa17ZzDxpBRf8udJI6lUHDg
-	 l8v0DrkCgeYI8H+ervFNTy/SIbyFeYffxxx5LUw/g1RJcPmdYTTPoqF2SXYKYr1mKuM73
-	 qStx4EHuVq7a3jpU9iVZPzliXfKGn5wWDSJb5MdY8K4Rk2Kf2Pn948ApdBo5FQgxeYtgN
-	 FaYU6XjrI9O2fEeKNobgChuhH+v0X65LFws7VWUb9Nq+kZ8zVVFn6XOEHd/jg+Ajwyg==
+	t=1798492100;
+	b=gCK9W1bjQ/6R+swFxOhChRmc/6C5S4alvT28mW2HMoyBUhcrf0bh7ZvdCqkzgHSCaukx
+	 1PPk0duOvllhfHEbec8Uw0kBpRMVdRCQMk/LqOq3Gl68Bfmghp/dH3GJOnjceiAqFEmh/
+	 Ga3Pd58kMBiCtPXV7PtWlhlWB/aFnHtkFcIdFgNEwzj2wNhehwoJ9P3qMOx6ohwOKw1wF
+	 8XMk0GhDRzRyhGCKWK+9BLjhTgjmZpwkHaEB1TtCNv5kDf48OUiSPfEWXwy5ZfBhpFnD+
+	 M0Nk7p2C26gDyosw/eWER1lc/ySrEAN+pfIu/PaDJwFlP6eV6Dw+jsNAiKqtYhfcQ1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492099;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492100;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=aJ9qiVbG2eP75XfodtgwOcmxrFEJBCMNJ1s5TJA/EVs=;
-	b=YwLKFTBlRVdbm2sH9q8/uXrYavItos8I4Pozdl2sbvO2Ob7cUHLBZjwLmH9EUpCs15ws
-	 WrBtlkgf3aoR9I95J8gCiR+mHyuPB+Rg+AxMRSsnbi0L0/TH8Wf/BKS+BXWIejIwIQ8pU
-	 0dQCzHGg8V64A//HdIxLyz3oDtinpJIwkPI8x3Tdzj2CAURDjCwKtqfQmz2z0zgcBjoHr
-	 lro4HVGOWvKv2fcdlePZAOvKbIK6hRWqAasI12sI8tdGSBGgvRYJVkZikboQooTgHzANA
-	 zZgFA5FNf2//J05EJRMIeIcAlSaXXQ9dsIdG7GKJlH1NF6GsLFybEIKfvSFI3M4ynjA==
+	bh=iQ58m4TFRSSPr4qd0GkvHB9sQTSQbVY36ZGZnGCsHag=;
+	b=W5Ox3JjM6spFh0/T7b2Tb+oA8ra7O1Jxc1MAPDjpyuF3GHjX3Zx3QHSbMIopcDcF0PsY
+	 12a6qiZm3ySFNDX/pwjoPQK9JyJzkWV4FVPWMSWqr6JcuUwnvEl5IzYzNF8J4gGFwaqY8
+	 kkZ5wlPNv0BeqHWw1u1O4R4Yw0Uw2CDCRUL8y1btdEZidA1cCjK1h+QDN/rSXkq4ntJEg
+	 ZdzznMSXb/uV89wqNZav8KJtfUuF73WJQnGwh2C5Iwz6PgUjOTcYIqgIeo2CvtY7yT7No
+	 nYUv0n3dX2IJwVLIkTfJbr3m5XtwqhuIL+MrPwYdyf8rq6Y+1V8qOwnyU+F/I00V9IQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vzc9l5hb;
-	arc=none smtp.remote-ip=209.85.222.176
-Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZLRf6tWZ;
+	arc=none smtp.remote-ip=209.85.222.177
+Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B41DC606A335
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B41DC606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41BF5606A686
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41BF5606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vzc9l5hb
-Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-952e66f8555so694896585a.1
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZLRf6tWZ
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-94b098d8ce5so448388585a.3
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798492098; x=1799096898; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=aJ9qiVbG2eP75XfodtgwOcmxrFEJBCMNJ1s5TJA/EVs=;
-        b=vzc9l5hbNwV34apI+fJZuc1mF+/5yHMDstMUw9Y3277X5KszFmUCQKcqq+k1AgkJL3
-         zkTdTeey+bmNWT4NA73WLtgAcMns8yyTPtPD7OkJYffUTLHE8OYNqVTm0udfaIiNIMHf
-         EDWw6pybrB2Qa4NsV6KHswwE1/KDqLIQ4nppTCWQvTyrvMU+NG3UpbXw/mVARYYaIcN5
-         2mNRcvtN3eq97MPMUsWenWzXLzsgQ4foO+EKhTqJI6zYEW+3mTG5UPx2QakFiZExeYVv
-         nahbV31Ov9gsNAAK2uyibK9Fli/Ae9DgTk4fJ8CODXinJEBcfC6dRSp52gzhRyBam6Vs
-         SvMg==
+        bh=iQ58m4TFRSSPr4qd0GkvHB9sQTSQbVY36ZGZnGCsHag=;
+        b=ZLRf6tWZsT8gGw8tRaSZEDj9PipP+XTWSn5/Znf4A8ST+hcqjvT9HsVWVMasmVIy6U
+         /kf3+VoF8P3JROHRg2ScrnPSq0BG2ojNPe9WFpTQDEtl0f+VUDvtGOXRoD0JgI6fftol
+         NETXLvAmtq5AMQzK4FX5xQQnvYH5mFWGA31kSKJYDrFWe1Yb3s3+QuzwPA4P2rQY+Ie8
+         z+hAmB9MBV38HmGG7ighhu4OE5PMqKZSaw/3X5kTaW33mmwop0Q+tqjlbypNZSipUbD5
+         pFVb657fv2v7W+9ApO5eKgTXiRVQmyumvD+nPD3L2i3eAf6YXRU2IhqXGf1G7b0eUi8n
+         r7ZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798492098; x=1799096898;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aJ9qiVbG2eP75XfodtgwOcmxrFEJBCMNJ1s5TJA/EVs=;
-        b=Hi2OzkqKqUXt1mc2ZISYVfTRskZ1Quv/aUSzv2M07QG7uDQmHZ849VzoioYhFXcq5S
-         chkFovEnP0YgXOVs9a9l5d2ZSAxuEyfom8/d8aRxUcMbJYxMWq2E5c2wh8qkwxegrXJ6
-         nA/DAVh8L2jOQut9NCnQtQWAnhKASneJMiI6kVGCT0UX/P3WnCJVPY+gQI0EvAnLdrsq
-         OhThafauPwyFI5mM9BJwiMdD96De/T+xvfEmB35Bt+h4WymOafLmZlUqB9M3k4THW0nd
-         05SKlW4HG1EhWG2GbkJH9wW33Mp0Mh0CN7cxUGDC7jjkqk5r6uIsDSAcFmdbKYaJ9jLA
-         boNA==
-X-Gm-Message-State: AB4q+uF9wNJDkKKAn1FYH/x51sDZlp3gPxuldPec1gdLV2xO7Rs3EWOl
-	j+G0lPNfnV0jXYnSK3zVetG/tmfeQjG7NvXy8w+0yagQ8lerAZbGwRVEKHuo1EmT
-X-Gm-Gg: AZFdTZchRGs6a4o7Ahv4UPAt9jn1M0QAuuzU1iGJnnSA20w3INGU8f309VCqdsFjCCC
-	wAr7LvtL0CgRpWUpVUf8/+5wHnRhwt+G2sJtnG9q66qks3bKOqxwohdBSoLZwhvve9hgcKR5ED7
-	jvDTcq7M/MTveNuc186UdYpBqXBj2xr2FdECfb0vRR8YyPM5eFQ2sL/w2CJ0pwOcdDGHzN7etDq
-	vK5fK8aD5QDfOHIYuBfGuZwz9tfa7BuDYErvNRcow7mqtJ6qnoFWAqYgpaWtBMDjZFlD+PIjreK
-	eq1u9ghtRkOzKQ8x/wgITmqomRWtu4ei1nyUwdkvSbGmb9itaTJ8/hk0q/ncNZdu5busialCBHL
-	qcse5Fu3zcSQ6CELc27ycN80V6jjg+rgy8XgpETf8SgcCITM68pHXR49dvFUnBmcSNauiNp59L0
-	HaBMUd7gKeevCtAkbDZtbCPQ+/UfArClbJRJ9PaPisnkfbP1KjznGQ0Hq4uuErMgVPvBWmtqpEJ
-	vOyJr6GBJipluDcJnpwjThiSbI8FnOCPeCtIKdJiNk+ot9IcffFadZ6hpkLFu9MTvQjJYI/LKsc
-	Snlcchoq5qswA/j1weJ3UoWupVipFsvCqSv19khPafejNsgvFEViDJPhN+D7dHqZcIsZznTLwZV
-	AB4MWieaeC2o7BV58uv8fVyNrpAC9g+uDeaEsEg6NB+dFFR+UQmXn77AJYnoc7IffY60II2Jghc
-	Xmdx5gc4uEoX0lCOC3kb7Xq12kSL34HeXpD7I53WDWPM8pDmyMiw4H+jmYtJ7A7GCeehA0
-X-Received: by 2002:a05:620a:461f:b0:94c:f0da:7ebc with SMTP id af79cd13be357-955a2ef31d8mr3932795385a.38.1798492097645;
-        Mon, 28 Dec 2026 13:08:17 -0800 (PST)
+        bh=iQ58m4TFRSSPr4qd0GkvHB9sQTSQbVY36ZGZnGCsHag=;
+        b=hNaEI26lrh72m+p6Xm4Phs1qzGWbZKSKUZwbZJISicfqEGjpe7WaDN1M+oTm+ZEi8Y
+         Mol0ZMCmitNzF4vTbw7GiPeMx+zWmOUiWrhW4YqIQyPOACgwbIhH6XnGoWX/QRyAB1uG
+         biCv0xdC9BMhMOKwe5jvSX40NNbLKqEDTPwTwfOwQOJQo3iu3hrxDrx/ueQAzWNEj4ni
+         zkg9N5v0P95gbxe8RQXlK5hnChfHlq3ETAGNZQu0oxQj2KrVkS+kTfqYESx0Y67d5d5L
+         /4BpJDu/T5xC4hEMFsGgtX22BZ5eWXpSLuaTDviFo13Zul7+eOp5LXYguC7V8wUyxDF8
+         sMyQ==
+X-Gm-Message-State: AB4q+uE5RITCi94TLcJvFtQMX8nA46xqw1KdLJ+8lS02B8/FzD4eNGus
+	xN3lCONTLde4iWSDW8psBrJdy7nH+Fj4EXtdEmwjH/b1gwGpC8cE6IZeaykhws6B
+X-Gm-Gg: AZFdTZemaRM4ASdBQdJOEfoG7kCTZgczR8eTjnXiKNmH5EN6QdJLl5mMyecELH61WyR
+	gBawZqT11RxdJhk1Yg+ydEYf7l//nQpAKGTdQQcDEB4CIE8UmsnWDF1U4aowhRwcTcdkJFgTbsI
+	TTB6W6YqudJ4cxJzWgOL2bDKo09xo5B5I8KMav5rmRpifwpLDgL+asojckUTjCNjeJWw46HbRYw
+	DHMSjHMEFTyGr/lJSPrvqSpUJtYYwx+niiHV9X+s9D/WjJkwMQfdHMwslxnp8d8MLBMXxKlJZHG
+	SnhsdNdk/TLW+AtHaHgrp1SFoDZBpnAcN0NVQnUwzq3oF4Za5n02+cKrx9+Qjkz5rVnXjvA5DFH
+	mOZr0nGZKn6TCxV/+KKwzDUkzC+Ot9b/intIJf9lyVsx0C67XQcnuQmoql1DY71YP45SejO0xZf
+	n57tKDbO1WjsCUF1qFNTl1VyCzragSTwQxnBEtWT+UQJ6SWed6bLm3Q0rraONafRvFBrOrE7VH2
+	uyhW/4YgDfnf5YYuqlW6GjyLUQAoqVvYPeBwoEcOrFLT6LsJXqjztaYZLZSYBLtYIsLzG3LytVD
+	DQ+GC2LIhEE5s6U4gZaEfHjdCAD5SfSl2o22ihPgXd+FHtm3G0n5PUR9lf0L1Z4/XTkZ/uPEuhz
+	lB+Xjq1G04hWgrwSTOP7p4h5pDM4LMZaaZPmHhKZ2jHbgAlCpqJ5nGsyTIhrtu1+gdEEwVj6Lsm
+	6C8H8IhO/queOPdreMPR0IOXu8znk5f6r/KXMtsjl+v3ywQBmBz8ER/7ytQrCrtD5/Tn4YqUHKC
+	8Mmfm7p0B2za3cinw==
+X-Received: by 2002:a05:620a:4712:b0:955:bda3:56cc with SMTP id af79cd13be357-9562ec8f610mr3910777585a.83.1798492098251;
+        Mon, 28 Dec 2026 13:08:18 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
@@ -87,9 +88,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 113/423] libsemanage: notice a changed CIL module with ignore-module-cache
-Date: Mon, 28 Dec 2026 16:01:04 -0500
-Message-ID: <20261228210648.3758819-113-stephen.smalley.work@gmail.com>
+Subject: [PATCH 114/423] libsepol/cil: do not instantiate a template inside of an inherited block
+Date: Mon, 28 Dec 2026 16:01:05 -0500
+Message-ID: <20261228210648.3758819-114-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,299 +105,625 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With "ignore-module-cache = true" in semanage.conf, or semodule -C,
-"semodule --refresh" does not notice that a CIL module of the store
-was replaced, as a package manager replaces one.  It exits with status
-0 and leaves the policy that was built from the old module: rules that
-the new module no longer has stay, and those that it adds are not
-loaded, until something else has the policy rebuilt.
+A blockinherit statement turns the templates inside of the inherited
+block into ordinary blocks.  With
 
---refresh compares a checksum of the modules.  The CIL file of a
-module is added to it only where the cache of CIL files is used, and
-with the cache ignored only the compiled modules are, when they are
-compiled.  A CIL module is not compiled, and its CIL file is its
-source, not a cache.
+    (block service
+        (type process)
+        (block passwords
+            (blockabstract passwords)
+            (allow process shadow (file (read write)))))
+    (block ftp
+        (blockinherit service))
 
-Always add the CIL file of a CIL module to the checksum.  The checksum
-of a store without ignore-module-cache does not change.
+the policy has the rule for ftp.process although nothing inherits
+service.passwords, and service.process rightly has no such rule.
+Nothing is said about it.
 
-Reference: ANT-2026-KA3ZGTQP
-Fixes: 286a679fadc4 ("libsemanage: optionally rebuild policy when modules are changed externally")
+Since commit e6429963eb44 no blockabstract statement is copied with
+the contents of an inherited block.  The statement for that block
+must not be copied, as its contents are being instantiated, but the
+statements for the blocks inside of it are left out with it, and the
+copies of these blocks are not abstract.
+
+Copy the blockabstract statements that name a block inside of the
+inherited block again.  As before that commit, such a statement names
+the copy of the block where it is copied to, and the copy is abstract.
+
+The inheriting block may have a block of the template's name itself;
+the two are one block then.  Before that commit the whole block was
+abstract and its own rules were lost.  Keep it as it is, and remove
+what was copied from the template instead: only a copied statement
+finds its block this way, and only the part of the block that was
+copied with it is taken.
+
+Not changed: a blockabstract statement in the inherited block that
+names that block or a block outside of it is still not copied.  The
+copy of a template cannot be inherited, as before: the blockinherit
+statements are resolved before the blocks are copied.
+
+Reference: ANT-2026-YYAXMXZJ
+Fixes: e6429963eb44 ("libsepol/cil: Do not copy blockabstracts when inheriting a block")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsemanage/src/direct_api.c                  |  10 +-
- libsemanage/tests/.gitignore                  |   1 +
- libsemanage/tests/Makefile                    |   6 +
- .../regression/test_refresh_cil_checksum.c    | 197 ++++++++++++++++++
- 4 files changed, 212 insertions(+), 2 deletions(-)
- create mode 100644 libsemanage/tests/regression/test_refresh_cil_checksum.c
+ libsepol/cil/src/cil_copy_ast.c         |  42 +++-
+ libsepol/cil/src/cil_resolve_ast.c      | 115 +++++++++-
+ libsepol/tests/test-cil-blockabstract.c | 287 ++++++++++++++++++++++++
+ secilc/docs/cil_container_statements.md |   2 +
+ 4 files changed, 439 insertions(+), 7 deletions(-)
 
-diff --git a/libsemanage/src/direct_api.c b/libsemanage/src/direct_api.c
-index 16dcae929594..8c895bc86cc5 100644
---- a/libsemanage/src/direct_api.c
-+++ b/libsemanage/src/direct_api.c
-@@ -1287,8 +1287,14 @@ semanage_compile_hll_modules(semanage_handle_t *sh,
- 		if (status != 0)
- 			return -1;
+diff --git a/libsepol/cil/src/cil_copy_ast.c b/libsepol/cil/src/cil_copy_ast.c
+index a15dd360c79e..44e1917583f5 100644
+--- a/libsepol/cil/src/cil_copy_ast.c
++++ b/libsepol/cil/src/cil_copy_ast.c
+@@ -39,6 +39,7 @@
+ #include "cil_symtab.h"
+ #include "cil_copy_ast.h"
+ #include "cil_build_ast.h"
++#include "cil_resolve_ast.h"
+ #include "cil_strpool.h"
+ #include "cil_verify.h"
  
--		/* RO sources can change independently of the writable CIL cache. */
--		if (!external_hll && !semanage_get_ignore_module_cache(sh)) {
-+		/*
-+		 * RO sources can change independently of the writable CIL
-+		 * cache. A CIL module has no cache to ignore: its CIL file
-+		 * is the source and semanage_compile_module() does not
-+		 * checksum it.
-+		 */
-+		if (!strcasecmp(modinfos[i].lang_ext, "cil") ||
-+		    (!external_hll && !semanage_get_ignore_module_cache(sh))) {
- 			status = stat(cil_path, &sb);
- 			if (status == 0) {
- 				status = map_compressed_file(sh, cil_path,
-diff --git a/libsemanage/tests/.gitignore b/libsemanage/tests/.gitignore
-index ff28449b3d26..b6697cf82280 100644
---- a/libsemanage/tests/.gitignore
-+++ b/libsemanage/tests/.gitignore
-@@ -19,5 +19,6 @@ test-genhomedircon-default-root
- /test-check-ext-changes
- /test-port-legacy-range
- /test-setfiles-link
-+/test-refresh-cil-checksum
- /test-hll-filter
- test-genhomedircon-conflict
-diff --git a/libsemanage/tests/Makefile b/libsemanage/tests/Makefile
-index 31cff8bfc62c..a474632565f6 100644
---- a/libsemanage/tests/Makefile
-+++ b/libsemanage/tests/Makefile
-@@ -40,6 +40,7 @@ clean distclean:
- 	rm -f test-ro-store-commit-num
- 	rm -f test-check-ext-changes
- 	rm -f test-setfiles-link
-+	rm -f test-refresh-cil-checksum
- 	rm -f test-pending-user
+@@ -1707,6 +1708,35 @@ static int cil_copy_src_info(__attribute__((unused)) struct cil_db *db,
+ 	return SEPOL_OK;
+ }
  
- test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-release test-install-stale-disabled test-ro-store-clear test-genhomedircon-user-home test-genhomedircon-default-root test-pending-user test-genhomedircon-minuid test-genhomedircon-conflict
-@@ -64,6 +65,7 @@ test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-releas
- 	./test-check-ext-changes
- 	./test-port-legacy-range
- 	./test-setfiles-link
-+	./test-refresh-cil-checksum
- 	./test-hll-filter
- 
- test-config-empty: regression/test_config_empty.c ../src/libsemanage.a
-@@ -144,6 +146,10 @@ test: test-setfiles-link
- test-setfiles-link: regression/test_setfiles_link.c ../src/libsemanage.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
- 
-+test: test-refresh-cil-checksum
-+test-refresh-cil-checksum: regression/test_refresh_cil_checksum.c ../src/libsemanage.a
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
++/*
++ * Tell whether a blockabstract statement in a block that is being inherited
++ * names a block inside of that block.
++ */
++static int cil_blockabstract_names_sub_block(struct cil_db *db,
++					     struct cil_tree_node *orig,
++					     struct cil_tree_node *dest)
++{
++	struct cil_blockabstract *abstract = orig->data;
++	struct cil_blockinherit *inherit = dest->data;
++	struct cil_symtab_datum *datum = NULL;
++	struct cil_tree_node *node;
++	int rc;
 +
- test: test-hll-filter
- test-hll-filter: regression/test_hll_filter.c ../src/libsemanage.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
-diff --git a/libsemanage/tests/regression/test_refresh_cil_checksum.c b/libsemanage/tests/regression/test_refresh_cil_checksum.c
-new file mode 100644
-index 000000000000..0c523b625840
---- /dev/null
-+++ b/libsemanage/tests/regression/test_refresh_cil_checksum.c
-@@ -0,0 +1,197 @@
-+/* SPDX-License-Identifier: CC0-1.0 */
-+#define _GNU_SOURCE
-+#undef NDEBUG
-+#include <assert.h>
-+#include <ftw.h>
-+#include <limits.h>
++	rc = cil_resolve_name(orig, abstract->block_str, CIL_SYM_BLOCKS, db,
++			      &datum);
++	if (rc != SEPOL_OK || NODE(datum)->flavor != CIL_BLOCK) {
++		return CIL_FALSE;
++	}
++
++	for (node = NODE(datum)->parent; node != NULL; node = node->parent) {
++		if (node->flavor == CIL_BLOCK && node->data == inherit->block) {
++			return CIL_TRUE;
++		}
++	}
++
++	return CIL_FALSE;
++}
++
+ static int __cil_copy_node_helper(struct cil_tree_node *orig,
+ 				  uint32_t *finished, void *extra_args)
+ {
+@@ -1736,10 +1766,14 @@ static int __cil_copy_node_helper(struct cil_tree_node *orig,
+ 		copy_func = &cil_copy_block;
+ 		break;
+ 	case CIL_BLOCKABSTRACT:
+-		if (args->orig_dest->flavor == CIL_BLOCKINHERIT) {
+-			/* When inheriting a block, don't copy any blockabstract
+-			 * statements. Inheriting a block from a block that was
+-			 * just inherited never worked. */
++		if (args->orig_dest->flavor == CIL_BLOCKINHERIT &&
++		    !cil_blockabstract_names_sub_block(db, orig,
++						       args->orig_dest)) {
++			/* When inheriting a block, don't copy the blockabstract
++			 * statement for the block itself: its contents are
++			 * being instantiated. The statement for a block inside
++			 * of it is copied, as nothing inherits that block: its
++			 * copy is a template like it. */
+ 			return SEPOL_OK;
+ 		}
+ 		copy_func = &cil_copy_blockabstract;
+diff --git a/libsepol/cil/src/cil_resolve_ast.c b/libsepol/cil/src/cil_resolve_ast.c
+index 136ce64026b4..7e7d47796a20 100644
+--- a/libsepol/cil/src/cil_resolve_ast.c
++++ b/libsepol/cil/src/cil_resolve_ast.c
+@@ -67,6 +67,7 @@ struct cil_args_resolve {
+ 	struct cil_list *in_list_before;
+ 	struct cil_list *in_list_after;
+ 	struct cil_list *abstract_blocks;
++	struct cil_list *template_copies;
+ };
+ 
+ static int __cil_resolve_perms(symtab_t *class_symtab, symtab_t *common_symtab,
+@@ -2525,13 +2526,88 @@ static void cil_mark_subtree_abstract(struct cil_tree_node *node)
+ 	}
+ }
+ 
++static int cil_node_is_below(const struct cil_tree_node *node,
++			     const struct cil_tree_node *ancestor)
++{
++	for (node = node->parent; node != NULL; node = node->parent) {
++		if (node == ancestor) {
++			return CIL_TRUE;
++		}
++	}
++
++	return CIL_FALSE;
++}
++
++static int cil_node_is_below_any(const struct cil_tree_node *node,
++				 const struct cil_list *ancestors)
++{
++	const struct cil_list_item *item;
++
++	cil_list_for_each(item, ancestors) {
++		if (item->data != NULL && cil_node_is_below(node, item->data)) {
++			return CIL_TRUE;
++		}
++	}
++
++	return CIL_FALSE;
++}
++
++static int __cil_forget_removed_block(struct cil_tree_node *node,
++				      __attribute__((unused))
++				      uint32_t *finished,
++				      void *extra_args)
++{
++	if (node->flavor == CIL_BLOCKABSTRACT) {
++		struct cil_blockabstract *abstract = node->data;
++
++		if (abstract->block != NULL &&
++		    cil_node_is_below_any(NODE(abstract->block), extra_args)) {
++			abstract->block = NULL;
++		}
++	}
++
++	return SEPOL_OK;
++}
++
++/*
++ * The copy of a template that was merged with a block of the inheriting
++ * block cannot be marked: the block is not abstract. Nothing inherits the
++ * copy, so remove what was copied.
++ */
++static void cil_remove_template_copies(struct cil_tree_node *root,
++				       struct cil_list *copies)
++{
++	struct cil_list_item *item;
++
++	if (copies->head == NULL) {
++		return;
++	}
++
++	/* A copy inside of another copy is removed with that one */
++	cil_list_for_each(item, copies) {
++		if (cil_node_is_below_any(item->data, copies)) {
++			item->data = NULL;
++		}
++	}
++
++	/* A blockabstract statement elsewhere may name a block in a copy */
++	cil_tree_walk(root, __cil_forget_removed_block, NULL, NULL, copies);
++
++	cil_list_for_each(item, copies) {
++		cil_tree_children_destroy(item->data);
++	}
++}
++
+ static int cil_resolve_blockabstract(struct cil_tree_node *current,
+ 				     struct cil_db *db,
+-				     struct cil_list *abstract_blocks)
++				     struct cil_list *abstract_blocks,
++				     struct cil_list *template_copies)
+ {
+ 	struct cil_blockabstract *abstract = current->data;
+ 	struct cil_symtab_datum *block_datum = NULL;
+ 	struct cil_tree_node *block_node = NULL;
++	struct cil_tree_node *inherit;
++	struct cil_list_item *item;
+ 	int rc = SEPOL_ERR;
+ 
+ 	rc = cil_resolve_name(current, abstract->block_str, CIL_SYM_BLOCKS, db,
+@@ -2551,7 +2627,34 @@ static int cil_resolve_blockabstract(struct cil_tree_node *current,
+ 
+ 	abstract->block = (struct cil_block *)block_datum;
+ 
+-	cil_list_append(abstract_blocks, CIL_NODE, block_node);
++	for (inherit = current->parent; inherit != NULL;
++	     inherit = inherit->parent) {
++		if (inherit->flavor == CIL_BLOCKINHERIT) {
++			break;
++		}
++	}
++
++	if (inherit == NULL) {
++		cil_list_append(abstract_blocks, CIL_NODE, block_node);
++		return SEPOL_OK;
++	}
++
++	/*
++	 * The statement was copied with a block that is inherited, for a
++	 * template inside of that block. Only what was copied with it is a
++	 * template: a block of that name that the inheriting block has itself
++	 * is merged with the copy and keeps its own contents.
++	 */
++	cil_list_for_each(item, block_datum->nodes) {
++		if (!cil_node_is_below(item->data, inherit)) {
++			continue;
++		}
++		if (block_datum->nodes->head == block_datum->nodes->tail) {
++			cil_list_append(abstract_blocks, CIL_NODE, item->data);
++		} else {
++			cil_list_append(template_copies, CIL_NODE, item->data);
++		}
++	}
+ 
+ 	return SEPOL_OK;
+ 
+@@ -3920,7 +4023,8 @@ static int __cil_resolve_ast_node(struct cil_tree_node *node,
+ 	case CIL_PASS_BLKABS:
+ 		if (node->flavor == CIL_BLOCKABSTRACT) {
+ 			rc = cil_resolve_blockabstract(node, db,
+-						       args->abstract_blocks);
++						       args->abstract_blocks,
++						       args->template_copies);
+ 		}
+ 		break;
+ 	case CIL_PASS_IN_AFTER:
+@@ -4435,6 +4539,7 @@ int cil_resolve_ast(struct cil_db *db, struct cil_tree_node *current)
+ 	extra_args.in_list_before = NULL;
+ 	extra_args.in_list_after = NULL;
+ 	extra_args.abstract_blocks = NULL;
++	extra_args.template_copies = NULL;
+ 
+ 	cil_list_init(&extra_args.to_destroy, CIL_NODE);
+ 	cil_list_init(&extra_args.sidorder_lists, CIL_SIDORDER);
+@@ -4445,6 +4550,7 @@ int cil_resolve_ast(struct cil_db *db, struct cil_tree_node *current)
+ 	cil_list_init(&extra_args.in_list_before, CIL_IN);
+ 	cil_list_init(&extra_args.in_list_after, CIL_IN);
+ 	cil_list_init(&extra_args.abstract_blocks, CIL_NODE);
++	cil_list_init(&extra_args.template_copies, CIL_NODE);
+ 
+ 	for (pass = CIL_PASS_TIF; pass < CIL_PASS_NUM; pass++) {
+ 		extra_args.pass = pass;
+@@ -4490,6 +4596,8 @@ int cil_resolve_ast(struct cil_db *db, struct cil_tree_node *current)
+ 			cil_list_for_each(item, extra_args.abstract_blocks) {
+ 				cil_mark_subtree_abstract(item->data);
+ 			}
++			cil_remove_template_copies(current,
++						   extra_args.template_copies);
+ 		}
+ 
+ 		if (pass == CIL_PASS_BLKIN_LINK) {
+@@ -4660,6 +4768,7 @@ exit:
+ 	cil_list_destroy(&extra_args.in_list_before, CIL_FALSE);
+ 	cil_list_destroy(&extra_args.in_list_after, CIL_FALSE);
+ 	cil_list_destroy(&extra_args.abstract_blocks, CIL_FALSE);
++	cil_list_destroy(&extra_args.template_copies, CIL_FALSE);
+ 
+ 	return rc;
+ }
+diff --git a/libsepol/tests/test-cil-blockabstract.c b/libsepol/tests/test-cil-blockabstract.c
+index 219bb8db842d..18d514931306 100644
+--- a/libsepol/tests/test-cil-blockabstract.c
++++ b/libsepol/tests/test-cil-blockabstract.c
+@@ -8,6 +8,7 @@
+ #include <sepol/policydb/ebitmap.h>
+ #include <sepol/policydb/hashtab.h>
+ 
 +#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/stat.h>
-+#include <unistd.h>
-+#include <semanage/semanage.h>
+ #include <string.h>
+ 
+ extern int mls;
+@@ -173,6 +174,287 @@ static void test_cil_blockabstract_linemark(void)
+ 	test_sub_block("linemark.cil", linemark);
+ }
+ 
++#define TEMPLATE                                         \
++	"  (block passwords\n"                           \
++	"    (blockabstract passwords)\n"                \
++	"    (type secret)\n"                            \
++	"    (allow process data_t (file (write)))\n"    \
++	"    (block inner\n"                             \
++	"      (blockabstract inner)\n"                  \
++	"      (type deep)\n"                            \
++	"      (allow process data_t (file (write))))\n" \
++	"    (block plain\n"                             \
++	"      (type flat)\n"                            \
++	"      (allow process data_t (file (write)))))\n"
 +
-+#define STORE "refresh"
-+#define PKG_CIL "var/lib/selinux/" STORE "/active/modules/400/pkg/cil"
-+
-+/* Helpers are stubbed out: the test never labels files or loads policy. */
-+static const char semanage_conf[] = "module-store = direct\n"
-+				    "bzip-blocksize = 0\n"
-+				    "disable-genhomedircon = true\n"
-+				    "relabel_store = false\n"
-+				    "[setfiles]\n"
-+				    "path = /bin/true\n"
-+				    "[end]\n"
-+				    "[sefcontext_compile]\n"
-+				    "path = /bin/true\n"
-+				    "[end]\n";
-+
-+static char base_cil[] =
-+	"(handleunknown allow)\n"
-+	"(mls true)\n"
-+	"(sid kernel)\n"
-+	"(sidorder (kernel))\n"
-+	"(sensitivity s0)\n"
-+	"(sensitivityorder (s0))\n"
-+	"(class file (read write))\n"
-+	"(classorder (file))\n"
-+	"(typeattribute cil_gen_require)\n"
-+	"(roleattribute cil_gen_require)\n"
-+	"(type kernel_t)\n"
-+	"(role object_r)\n"
-+	"(roletype object_r kernel_t)\n"
-+	"(user system_u)\n"
-+	"(userrole system_u object_r)\n"
-+	"(userlevel system_u (s0))\n"
-+	"(userrange system_u ((s0) (s0)))\n"
-+	"(userprefix system_u user)\n"
-+	"(selinuxuserdefault system_u ((s0) (s0)))\n"
-+	"(sidcontext kernel (system_u object_r kernel_t ((s0) (s0))))\n"
-+	"(allow kernel_t kernel_t (file (read)))\n";
-+
-+/* The two versions of a packaged CIL module; each declares its own boolean. */
-+static char pkg_v1_cil[] = "(boolean pkg_v1 false)\n";
-+static char pkg_v2_cil[] = "(boolean pkg_v2 false)\n";
-+
-+static char root[] = "/tmp/semanage-refresh-XXXXXX";
-+static char store[] = STORE;
-+
-+static void write_file(const char *relpath, const char *text)
-+{
-+	char path[PATH_MAX];
-+	FILE *fp;
-+
-+	snprintf(path, sizeof(path), "%s/%s", root, relpath);
-+	fp = fopen(path, "w");
-+	assert(fp);
-+	assert(fputs(text, fp) >= 0);
-+	assert(fclose(fp) == 0);
-+}
-+
-+static void make_dir(const char *relpath)
-+{
-+	char path[PATH_MAX];
-+
-+	snprintf(path, sizeof(path), "%s/%s", root, relpath);
-+	assert(mkdir(path, 0700) == 0);
-+}
-+
-+static int remove_entry(const char *path, const struct stat *sb, int type,
-+			struct FTW *ftw)
-+{
-+	(void)sb;
-+	(void)type;
-+	(void)ftw;
-+	return remove(path);
-+}
++#define PERM_READ 1
++#define PERM_WRITE 2
 +
 +/*
-+ * Every commit warns that genhomedircon is disabled and, unless run as root,
-+ * that the store files could not be given to root.
++ * A template inside of a block that is inherited is copied with it, but
++ * nothing inherits the copy: its rules must not reach the policy. Each
++ * policy gives what its types may do on data_t and which types it must not
++ * have.
 + */
-+static void __attribute__((format(printf, 3, 4)))
-+msg_handler(void *arg, semanage_handle_t *sh, const char *fmt, ...)
++static const struct {
++	const char *name;
++	const char *cil;
++	struct {
++		const char *type;
++		int perms;
++	} allowed[3];
++	const char *absent[4];
++} nested[] = {
++	{ "template in an ordinary block",
++	  "(block service\n"
++	  "  (type process)\n" TEMPLATE ")\n"
++	  "(block ftp\n"
++	  "  (blockinherit service))\n"
++	  "(block login\n"
++	  "  (type process)\n"
++	  "  (blockinherit service.passwords))\n",
++	  { { "service.process", 0 },
++	    { "ftp.process", 0 },
++	    { "login.process", PERM_WRITE } },
++	  { "ftp.passwords.secret", "ftp.passwords.plain.flat",
++	    "ftp.passwords.inner.deep", "login.inner.deep" } },
++	{ "template in a template",
++	  "(block service\n"
++	  "  (blockabstract service)\n"
++	  "  (type process)\n"
++	  "  (allow process data_t (file (read)))\n" TEMPLATE ")\n"
++	  "(block ftp\n"
++	  "  (blockinherit service))\n",
++	  { { "ftp.process", PERM_READ } },
++	  { "ftp.passwords.secret", "service.process" } },
++	{ "statement beside the template",
++	  "(block service\n"
++	  "  (blockabstract service)\n"
++	  "  (blockabstract passwords)\n"
++	  "  (type process)\n"
++	  "  (block passwords\n"
++	  "    (allow process data_t (file (write)))))\n"
++	  "(block ftp\n"
++	  "  (blockinherit service))\n",
++	  { { "ftp.process", 0 } },
++	  { NULL } },
++	{ "ordinary sub-block is copied",
++	  "(block service\n"
++	  "  (blockabstract service)\n"
++	  "  (type process)\n"
++	  "  (block sub\n"
++	  "    (type flat)\n"
++	  "    (allow process data_t (file (write)))))\n"
++	  "(block ftp\n"
++	  "  (blockinherit service))\n",
++	  { { "ftp.process", PERM_WRITE }, { "ftp.sub.flat", 0 } },
++	  { NULL } },
++	{ "inherited twice, the last block first",
++	  "(block c\n"
++	  "  (blockinherit ftp))\n"
++	  "(block ftp\n"
++	  "  (blockinherit service))\n"
++	  "(block service\n"
++	  "  (type process)\n" TEMPLATE ")\n",
++	  { { "c.process", 0 }, { "ftp.process", 0 } },
++	  { "c.passwords.secret", "ftp.passwords.secret" } },
++	{ "inherited twice, the first block first",
++	  "(block service\n"
++	  "  (type process)\n" TEMPLATE ")\n"
++	  "(block ftp\n"
++	  "  (blockinherit service))\n"
++	  "(block c\n"
++	  "  (blockinherit ftp))\n",
++	  { { "c.process", 0 }, { "ftp.process", 0 } },
++	  { "c.passwords.secret", "ftp.passwords.secret" } },
++	/* The inheriting block keeps what its own block of the name has */
++	{ "merged with a block of the inheriting block",
++	  "(block service\n"
++	  "  (type process)\n" TEMPLATE ")\n"
++	  "(block ftp\n"
++	  "  (blockinherit service)\n"
++	  "  (block passwords\n"
++	  "    (type own)\n"
++	  "    (allow process data_t (file (read)))\n"
++	  "    (block plain\n"
++	  "      (allow own data_t (file (read))))))\n",
++	  { { "ftp.process", PERM_READ }, { "ftp.passwords.own", PERM_READ } },
++	  { "ftp.passwords.secret", "ftp.passwords.plain.flat",
++	    "ftp.passwords.inner.deep" } },
++	{ "merged, and so is a template inside of the template",
++	  "(block service\n"
++	  "  (type process)\n" TEMPLATE ")\n"
++	  "(block ftp\n"
++	  "  (blockinherit service)\n"
++	  "  (block passwords\n"
++	  "    (allow process data_t (file (read)))\n"
++	  "    (block inner\n"
++	  "      (type mine)\n"
++	  "      (allow mine data_t (file (read))))))\n",
++	  { { "ftp.process", PERM_READ },
++	    { "ftp.passwords.inner.mine", PERM_READ } },
++	  { "ftp.passwords.secret", "ftp.passwords.inner.deep" } },
++	{ "merged, the inheriting block first",
++	  "(block ftp\n"
++	  "  (block passwords\n"
++	  "    (allow process data_t (file (read))))\n"
++	  "  (blockinherit service))\n"
++	  "(block service\n"
++	  "  (type process)\n" TEMPLATE ")\n",
++	  { { "ftp.process", PERM_READ } },
++	  { "ftp.passwords.secret", "ftp.passwords.plain.flat" } },
++	/* A statement of the inheriting block names a block in the copy */
++	{ "merged, and a block of the copy named",
++	  "(block service\n"
++	  "  (type process)\n" TEMPLATE ")\n"
++	  "(block ftp\n"
++	  "  (blockabstract passwords.plain)\n"
++	  "  (blockinherit service)\n"
++	  "  (block passwords\n"
++	  "    (allow process data_t (file (read)))))\n",
++	  { { "ftp.process", PERM_READ } },
++	  { "ftp.passwords.secret", "ftp.passwords.plain.flat" } },
++	{ "merged with an ordinary block of another inherited block",
++	  "(block one\n"
++	  "  (blockabstract one)\n" TEMPLATE ")\n"
++	  "(block two\n"
++	  "  (blockabstract two)\n"
++	  "  (block passwords\n"
++	  "    (type own)\n"
++	  "    (allow process data_t (file (read)))))\n"
++	  "(block ftp\n"
++	  "  (type process)\n"
++	  "  (blockinherit one)\n"
++	  "  (blockinherit two))\n"
++	  "(block www\n"
++	  "  (type process)\n"
++	  "  (blockinherit two)\n"
++	  "  (blockinherit one))\n",
++	  { { "ftp.process", PERM_READ },
++	    { "www.process", PERM_READ },
++	    { "www.passwords.own", 0 } },
++	  { "ftp.passwords.secret", "www.passwords.secret" } },
++	{ "merged with a template of another inherited block",
++	  "(block one\n"
++	  "  (blockabstract one)\n" TEMPLATE ")\n"
++	  "(block two\n"
++	  "  (blockabstract two)\n"
++	  "  (block passwords\n"
++	  "    (blockabstract passwords)\n"
++	  "    (type second)\n"
++	  "    (allow process data_t (file (write)))))\n"
++	  "(block ftp\n"
++	  "  (type process)\n"
++	  "  (blockinherit one)\n"
++	  "  (blockinherit two))\n",
++	  { { "ftp.process", 0 } },
++	  { "ftp.passwords.secret", "ftp.passwords.inner.deep",
++	    "ftp.passwords.second" } },
++	/* As before: a statement of the inheriting block for a copied block */
++	{ "copied block named by the inheriting block",
++	  "(block service\n"
++	  "  (blockabstract service)\n"
++	  "  (type process)\n"
++	  "  (block sub\n"
++	  "    (allow process data_t (file (write)))))\n"
++	  "(block ftp\n"
++	  "  (blockinherit service)\n"
++	  "  (blockabstract sub))\n",
++	  { { "ftp.process", 0 } },
++	  { NULL } },
++};
++
++static void test_cil_blockabstract_nested(void)
 +{
-+	(void)arg;
-+	(void)sh;
-+	(void)fmt;
++	/* A policy needs a rule */
++	static const char rule[] = "(allow kernel_t self (file (read)))\n";
++	char message[128];
++	size_t i, j;
++
++	for (i = 0; i < sizeof(nested) / sizeof(nested[0]); i++) {
++		cil_db_t *db = NULL;
++		sepol_policydb_t *sepol_db = NULL;
++		const class_datum_t *tclass;
++		const perm_datum_t *perm;
++		uint32_t bits[2], expected, allowed;
++		FILE *out;
++		int rc, pass;
++
++		/* The resolved tree can be written, and the policy built */
++		for (pass = 0; pass < 2; pass++) {
++			cil_db_init(&db);
++			cil_set_mls(db, mls);
++			rc = cil_add_file(db, "base.cil", base, strlen(base));
++			CU_ASSERT_FATAL(rc == SEPOL_OK);
++			rc = cil_add_file(db, "rule.cil", rule, strlen(rule));
++			CU_ASSERT_FATAL(rc == SEPOL_OK);
++			rc = cil_add_file(db, nested[i].name, nested[i].cil,
++					  strlen(nested[i].cil));
++			CU_ASSERT_FATAL(rc == SEPOL_OK);
++			if (pass == 1)
++				break;
++			out = fopen("/dev/null", "w");
++			CU_ASSERT_PTR_NOT_NULL_FATAL(out);
++			rc = cil_write_resolve_ast(out, db);
++			fclose(out);
++			cil_db_destroy(&db);
++			snprintf(message, sizeof(message), "%s: written",
++				 nested[i].name);
++			CU_assertImplementation(rc == SEPOL_OK, __LINE__,
++						message, __FILE__, "",
++						CU_FALSE);
++		}
++
++		rc = cil_compile(db);
++		snprintf(message, sizeof(message), "%s: compiled",
++			 nested[i].name);
++		CU_assertImplementation(rc == SEPOL_OK, __LINE__, message,
++					__FILE__, "", CU_FALSE);
++		if (rc != SEPOL_OK) {
++			cil_db_destroy(&db);
++			continue;
++		}
++		rc = cil_build_policydb(db, &sepol_db);
++		CU_ASSERT_FATAL(rc == SEPOL_OK);
++
++		tclass = hashtab_search(sepol_db->p.p_classes.table, "file");
++		CU_ASSERT_PTR_NOT_NULL_FATAL(tclass);
++		perm = hashtab_search(tclass->permissions.table, "read");
++		CU_ASSERT_PTR_NOT_NULL_FATAL(perm);
++		bits[0] = UINT32_C(1) << (perm->s.value - 1);
++		perm = hashtab_search(tclass->permissions.table, "write");
++		CU_ASSERT_PTR_NOT_NULL_FATAL(perm);
++		bits[1] = UINT32_C(1) << (perm->s.value - 1);
++
++		for (j = 0; j < 3 && nested[i].allowed[j].type; j++) {
++			expected = 0;
++			if (nested[i].allowed[j].perms & PERM_READ)
++				expected |= bits[0];
++			if (nested[i].allowed[j].perms & PERM_WRITE)
++				expected |= bits[1];
++			allowed = allowed_on_data(&sepol_db->p,
++						  nested[i].allowed[j].type);
++			snprintf(message, sizeof(message), "%s: %s",
++				 nested[i].name, nested[i].allowed[j].type);
++			CU_assertImplementation(allowed == expected, __LINE__,
++						message, __FILE__, "",
++						CU_FALSE);
++		}
++
++		for (j = 0; j < 4 && nested[i].absent[j]; j++) {
++			snprintf(message, sizeof(message), "%s: no %s",
++				 nested[i].name, nested[i].absent[j]);
++			CU_assertImplementation(
++				hashtab_search(sepol_db->p.p_types.table,
++					       nested[i].absent[j]) == NULL,
++				__LINE__, message, __FILE__, "", CU_FALSE);
++		}
++
++		sepol_policydb_free(sepol_db);
++		cil_db_destroy(&db);
++	}
 +}
 +
-+static semanage_handle_t *open_store(int ignore_module_cache)
-+{
-+	semanage_handle_t *sh = semanage_handle_create();
+ int cil_blockabstract_add_tests(CU_pSuite suite)
+ {
+ 	if (NULL == CU_add_test(suite, "cil_blockabstract_child",
+@@ -190,5 +472,10 @@ int cil_blockabstract_add_tests(CU_pSuite suite)
+ 		CU_cleanup_registry();
+ 		return CU_get_error();
+ 	}
++	if (NULL == CU_add_test(suite, "cil_blockabstract_nested",
++				test_cil_blockabstract_nested)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
+ 	return 0;
+ }
+diff --git a/secilc/docs/cil_container_statements.md b/secilc/docs/cil_container_statements.md
+index f70160cb60c2..ff789027f286 100644
+--- a/secilc/docs/cil_container_statements.md
++++ b/secilc/docs/cil_container_statements.md
+@@ -53,6 +53,8 @@ blockabstract
+ 
+ Declares the namespace as a 'template' and does not generate code until instantiated by another namespace that has a [`blockinherit`](cil_container_statements.md#blockinherit) statement.
+ 
++A template inside of a block that is inherited is copied with that block, and its copy is a template as well: it does not generate code in the inheriting namespace. Where the inheriting namespace has a block of the template's name itself, that block keeps its own contents and nothing of the template is added to it.
 +
-+	assert(sh);
-+	semanage_msg_set_callback(sh, msg_handler, NULL);
-+	semanage_select_store(sh, store, SEMANAGE_CON_DIRECT);
-+	semanage_set_create_store(sh, 1);
-+	semanage_set_reload(sh, 0);
-+	semanage_set_check_contexts(sh, 0);
-+	semanage_set_ignore_module_cache(sh, ignore_module_cache);
-+	assert(semanage_connect(sh) >= 0);
-+	return sh;
-+}
-+
-+static void close_store(semanage_handle_t *sh)
-+{
-+	assert(semanage_disconnect(sh) >= 0);
-+	semanage_handle_destroy(sh);
-+}
-+
-+static void install_cil(semanage_handle_t *sh, const char *name, char *cil)
-+{
-+	int rc = semanage_module_install(sh, cil, strlen(cil), name, "cil");
-+
-+	assert(rc >= 0);
-+}
-+
-+static int bool_exists(semanage_handle_t *sh, const char *name)
-+{
-+	semanage_bool_key_t *key = NULL;
-+	int exists = -1;
-+
-+	assert(semanage_bool_key_create(sh, name, &key) >= 0);
-+	assert(semanage_bool_exists(sh, key, &exists) >= 0);
-+	semanage_bool_key_free(key);
-+	return exists;
-+}
-+
-+/*
-+ * Install the base policy and version 1 of the package, let a package
-+ * manager replace the module's CIL file in the store, and refresh.
-+ */
-+static void test_refresh(int ignore_module_cache)
-+{
-+	semanage_handle_t *sh;
-+
-+	sh = open_store(ignore_module_cache);
-+	assert(semanage_begin_transaction(sh) >= 0);
-+	install_cil(sh, "base", base_cil);
-+	install_cil(sh, "pkg", pkg_v1_cil);
-+	assert(semanage_commit(sh) >= 0);
-+	assert(bool_exists(sh, "pkg_v1") == 1);
-+	assert(bool_exists(sh, "pkg_v2") == 0);
-+	close_store(sh);
-+
-+	/* A refresh of an unchanged store leaves version 1 in place. */
-+	sh = open_store(ignore_module_cache);
-+	semanage_set_check_ext_changes(sh, 1);
-+	assert(semanage_begin_transaction(sh) >= 0);
-+	assert(semanage_commit(sh) >= 0);
-+	assert(bool_exists(sh, "pkg_v1") == 1);
-+	assert(bool_exists(sh, "pkg_v2") == 0);
-+	close_store(sh);
-+
-+	write_file(PKG_CIL, pkg_v2_cil);
-+
-+	/* A refresh after the external change rebuilds it from version 2. */
-+	sh = open_store(ignore_module_cache);
-+	semanage_set_check_ext_changes(sh, 1);
-+	assert(semanage_begin_transaction(sh) >= 0);
-+	assert(semanage_commit(sh) >= 0);
-+	assert(bool_exists(sh, "pkg_v1") == 0);
-+	assert(bool_exists(sh, "pkg_v2") == 1);
-+	close_store(sh);
-+
-+	printf("CIL module refresh, ignore-module-cache=%d: passed.\n",
-+	       ignore_module_cache);
-+}
-+
-+int main(void)
-+{
-+	assert(mkdtemp(root));
-+	make_dir("etc");
-+	make_dir("etc/selinux");
-+	make_dir("var");
-+	make_dir("var/lib");
-+	make_dir("var/lib/selinux");
-+	write_file("etc/selinux/semanage.conf", semanage_conf);
-+	assert(semanage_set_root(root) == 0);
-+
-+	/* Both cases share the store: installing version 1 starts each one. */
-+	test_refresh(0);
-+	test_refresh(1);
-+
-+	assert(nftw(root, remove_entry, 16, FTW_DEPTH | FTW_PHYS) == 0);
-+	return 0;
-+}
+ Not allowed in [`macro`](cil_call_macro_statements.md#macro) and [`optional`](cil_container_statements.md#optional) blocks.
+ 
+ **Statement definition:**
 -- 
 2.56.1
 
