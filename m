@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492162;
-	b=uD8Ft3ssqgCuHmHGjRMlF5w6sEZXNPuoMDWuZE9lxyLKsOoTNvuLDbE1EJ47UcPyIDyG
-	 P9OR56YEzh833mgamMdcsM1qnskXchg33Q8VFSGj6XhHS6aoxW5WGVVdA7DNZjGsZ2KbR
-	 NnfHuqEnfTYPhRApJCvdV4/BIU3OZDMQswYOmoL1ugTLgB3dm2ti/aAxh1XonAHWuM4Wz
-	 S/mDkgLFy0QmOJlJg6u2NhocSsAysolbvUn0mcgN2FdfGAz++dxDLmrVI8BvaErZeWfJ2
-	 Reu9WiSSIRkHRdd5WCG2jev6u+49YHc/QwhCybf5bM7UOxvFefJ46wsEfGQz7rDDw4g==
+	t=1798492163;
+	b=jv5JecUfw5Q2AIVNTYY7pmR7CZdsVDnXbTArFOfeK/yOsUnmim316x6hWsZXZbt8LlSe
+	 59qDthZulrAz7E1TxAgQnwjY0vxQlXj2DhfuDTYnoKWtygX5zjE+qRNUU9TSbmLbg1Rx4
+	 IYq4ZRPpqoeEJWjKuxCDXJw9xKKvyB18bM2F+6th8RzH5jHv8LkK5xvrL01RzTApq8sc9
+	 vFxkVAKaBkq7I9wPtPF09czwXPadUBQkG7u5sHLoStTET7MRTkgXZYOOVs5aFJ91dOYnx
+	 Gjl2/pY841t3vu2+bX4wM+Zi4WIyrVbaQahsMHIMk4qExobnaYmwZjaKOo0HazMUZsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492162;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492163;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=iGAgAUQLUWkgJ7qxKDrznj5NDtT7vQUwNDDPE9NbkFc=;
-	b=y85qpsl1bvaCkdny2qjBdWLBx78DEE3lFo30a4WvoAUnl9OwMYUdL7zVoQcJMOmrlb4r
-	 8KxprxMYYnfr19g0PgF+SFDUbqDSjpyuQ4V360BCCxucgV8deouTKYMpFfS7VNZmOMAeb
-	 j7X5zBNJABGfo0l+YjMUkQz+Y6oN/uKdrzusLrA9MqBGdWIk9uIuxf11abEA+xqYVpPZ5
-	 v3ESxjI8Y7EgSVlsc3eNQawIIJPD+rpFg5I/V2YRlkVLRn2JgAnOo25snEUV0z4+P4c/h
-	 m/eZMszmGPb9dzrxu1Pb82pX+AyJOHd74yeHlbvZK/6WtEY2WFgKOHPh8OcpVwiFmTQ==
+	bh=xrv1xsKwsQzHo8kqVo1ZCC4kojwF9BMeggU1iY5Ep5k=;
+	b=QfSSS7A9pGGMxLz7eWbiLB37A3JgE3iFhZUKHm13A2dgb+a4QcJf75UokNAKq85EQNKa
+	 CXGgWfRTR+Znxi8GpPlzjq7aO4ooUlQT3lorkpxIjlUKfv/UgzzzclHAHXj7W+9qYagON
+	 I5ZwVTWLvLTFIm/ZZN7btD2VsL6VBfYa6pkPrCy/1K6e6jsTTW0qE2I3Pc/nSWhvBT8Wk
+	 5T/iXIMSqxh0pt4i5uEQRbPBgpWETJOVvcl6+btGbLLfSxALybXu9imhWRaDO2LnV40ST
+	 +O7TIbUiTipz6yI6G7Wy4khAmujrNgQPDskuZ2B4O5iVnlZ30qZQaVpr2erJR8RZO0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l0gVms9r;
-	arc=none smtp.remote-ip=209.85.222.170
-Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kc7qx1Ak;
+	arc=none smtp.remote-ip=209.85.222.180
+Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47515606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB83F606A698
 	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47515606A68A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB83F606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l0gVms9r
-Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-9543c361cb3so691887585a.3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kc7qx1Ak
+Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-952e66f8555so694966685a.1
         for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492161; x=1799096961; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492162; x=1799096962; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=iGAgAUQLUWkgJ7qxKDrznj5NDtT7vQUwNDDPE9NbkFc=;
-        b=l0gVms9rTJhrirpOCqUq2y8yqCORT0d/UOpj4yP+7EaW4eLa7LflIOR1BoV6GYCg/g
-         vqIpnFhNmK7qtaoTiAdwi+07QxG0XWsSixBdki8kA0lIUkCOu/d0Ee/RVeB1IUo1XlUD
-         XMV+xBQdMcmAwI2BN8nhoK0dBLpEg3lssU9GXORz7WBD6tB/PRFuywH+nfr9W1Lt7oyO
-         WYSgGxyamQF1MVHZpHopFoVp8Cl+fr95ZjLa2v707z7CBXIQCnMz8tftqt4PLAlJ0U67
-         l7WCc8HudpHY3RLrYRE+Z/Sq6f248lpST+8n4pXLbR/rs/DT0cEeJLqRxykpJRsy8Nb7
-         dmjQ==
+        bh=xrv1xsKwsQzHo8kqVo1ZCC4kojwF9BMeggU1iY5Ep5k=;
+        b=kc7qx1AknpAbv7wid/FZRRSHuf2wGLbliGqTrpmakgetmcfEIaS7RL9ro0e4YOEzXI
+         7HgFdPG+Mim1oi5rOK/nBI8BzBOFkuHbc0rO5TuqcxVC2gnwiMMKUVCfcK9C3fW2gZFs
+         hsrrL9OzMMerynridiW2aBOLzmiLi+KCOBBZSjDPiOfLKpkWOpB47IZGDiAare3tDuZY
+         1ppZbZWIOQ+yqE8zFBFKDBQwJJKI51Fa5je7S1P9d6VlACWAtFWzI5Iu2WxgHVK36p/Q
+         HPjUwr5KLwREL19kuE9ZTdxOS6B0ty7XFdNIufi6O4o7VUzHry7WohjQtX77Fy1Pg9Ps
+         1YmA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492161; x=1799096961;
+        d=1e100.net; s=20260707; t=1798492162; x=1799096962;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iGAgAUQLUWkgJ7qxKDrznj5NDtT7vQUwNDDPE9NbkFc=;
-        b=EkZ0HyWMWj23TGQsfmD5YZmC4p5wfthf2uAiwReaPFi3dIHONanzA7XNbyLCZh3Qcv
-         LN+YgnBg/xSyBwWCZT9qpJ4fzbHUBMX1rCuch/hOO+CPj6E94o8cgsrar1T9T5V/4CM9
-         ne6kzVdKfV2SE4G1quvr+SJdeN/1dK+eXWdm4GpU9tYQAZIJ6Lo2cGzRb1tZ0euFB5+O
-         BDSymQVGnyIb726zJyERN4dN+Pm/nVixLAPRzYqzF3xRJzrn6GHd51peNn5lPoTNlrRO
-         4DvjU9h7gO9waN0noigNiYe+XgGtfaiddbZVxigD0CSlUIMg/zHM7dW1n2GavR/f7G6m
-         7Wxg==
-X-Gm-Message-State: AB4q+uGQA45Al642Bhbk7/iGjtYnY6aROEUirhAIq+TTSLdO+jOou9H8
-	32+0R1+GLSAN01S6cbXhopt75br+DPhRxkSHb49fQU9bizxha1yanEZrTgE95J8U
-X-Gm-Gg: AZFdTZcSUeHQTfFWyRir0mi8EQ1O+eCZlfxe3n8dh7GzjNb+if1GHMNDaRDWw893PyX
-	yTKzu8+FNtA7zKHXbvPuRIQXdJYJRqKvps8ycYlj/E8YVIQzYP8mHWRuMTsWYnTE2cO1TGsANEI
-	DA60nfz/NH2G5b8akYrConFtfyk7YdmTUUV/peE0aqdeMyqKDBEjPzkdZoNPmgAiKIr9b3W9jTK
-	JgOCypSAio0eSXvlzoBGpoLKuyMsUOY3zjUc4sJ3YtN+ccQmQELVSwvxyn17DNSKSivtrTnPV1w
-	e9cQ0fWYkDgOp/ViwsTXajn+UK3wgOq0yu3h/ypbBrIFF0kj6Gpsi53HEVi0is9z0GW5lxRAfEW
-	CKO5PJpDIc8MBKJwLAMAGmhL7ov/vdlTzs8ZlQSFBuSx9oqHSOK6GXQOV+j95tKYw2XKnl5cztl
-	40jatr7rS7fGxOJlQEq9t2zScknjv5AfbNIyvSxSxj94G79/Vx/sD562dHR+J+OOB17razfIwWk
-	BF7RkBT22rV0efqdGjlQhLywfvXDIIOhkAf0v4CTMnwY90i1U+w+nwBPxJcP9kpVFkFehRjeOx7
-	w8y8M5x/Mc8G3jf3ROh8t1C/eZh+wNzf0lpjrFnX7ED5LWzMFwlCbwiJv1s6JRzuhDbTY8hcuZi
-	2xL7Iw/ACcsGeGVkNIOMKoHJpGl6ZTp0KXz2bvqcbmy/Nu0rA6H4adL+vmYRDUYr5XU74Kxpf2f
-	N6nbPXUdyyvleP6cZKBsjC+K77egceHBj3e4M5wy8dhwAIhYZTYuqL2haYzb8D45SGyj4fZw==
-X-Received: by 2002:a05:620a:29c9:b0:94c:9869:262a with SMTP id af79cd13be357-9562c002be1mr3742608085a.15.1798492161234;
+        bh=xrv1xsKwsQzHo8kqVo1ZCC4kojwF9BMeggU1iY5Ep5k=;
+        b=FJFhFfU4tRrLApGz81wIOV2ZcuCe6yktJs6rWQO+zpRnlYeRxRekSJMNgeB4AGfUBx
+         An3H2CUoghIuYXpDFgYvyyrqHO1D5NKC935BEnVWUnnpE2BMnKGgII2XF3WfNp5lbEDX
+         Ub8ccoNa6FfNBDJU0GHRZHB4luL5pI8KzuaNQW31rV+YGEhY0z6CMZ+h/531XBU/iv1/
+         IpKeC9qEUc06dBbMtyKItOo9c+konQgksQPoHvON7rdGDeisy/EN0oPsGeeH0AVqmvvJ
+         YHPEPRQK1zhuKx2/OG0rcWf8SYr/uca5nT3v0OqIUp8OadkKPZuvyvceFX2EmWTt/+BA
+         yTfg==
+X-Gm-Message-State: AB4q+uHlhll7av6wnPfz4o26LgH3BUnVilW702i78GlHQVG02JVjDzYf
+	R/22fm7UOEQqlY6cP/pZSjGUP6RV0qsuuc/G1mhCyaAmnPR85L5YJcvR4L5a1N1C
+X-Gm-Gg: AZFdTZde2AlgH6SrVRcdcwz+eY96o2yDfIjCo7U6dCmCAWGMcUioM7Rjwo6zhSUbq+2
+	ig245YzMkZoKKo408LO2irBgtzefuYPFTb57vzHz/Tr0cfUmxiE0XSwL0fSnPDyvwuDL7wJSu0J
+	X4nkw7PbB9595A9YstCj0r12W5JENn8TMY0ZJcTyhYR20NbUdT2RVL+Thy2e/p+M0tQr+Mm86Wa
+	NPqUjWNpFhvM7kscHukveBZNtLxp9zZ99E6emTIDHJ+XZh8Wyv/XFXFux4B28Y7U1sZ1iIADSEr
+	TCtV7GeYLOj2AxQ6Xo+bW/BqKrBa2KQOxdzUeEFRfRE3Js1QSiJR3/KUz2PofGFYAdVYImgSGKm
+	D051Ew3zZN9IZEaEBJtkT8ayJULKWkdE7HtYGYmos47XBguMUxRHTnAP2kSJj5WLNgqKjpX2/UE
+	ClOsfqfEByXi5Hjz1WfSEzxE3nP4NeNiqf65xZ7JLaNJXehwo4V6U0gXu9jlRx0geFlI+oVANBL
+	+9wCbyjQY0M7C0u6rQ3PtiKiX3pYv+rWVPnQKFpy6YShEOiD8HHT85cesLqRlqBZvYIIl8Fk/AP
+	Fwi/Iq9ahV7rNGxDzZed6qKsgVXMXNRwTGNX2AY2giSzFoPLWBi46o73Z3IUIELh4jAeCa4q+CX
+	vY9mBYDjxMo4MBBv8UTHLpSUvm2MmsfAsOz9LG2i4MpmBnqf8l89wHQjxOl9M57zXG7xvFB95Yk
+	CGvZxZzOyNbKsZMDs7m4CZ1ZnOsrzPY38M9bYDx4NPBghsOXHCGovipF/Q73y54B1A16V8
+X-Received: by 2002:a05:620a:2a16:b0:954:4681:7d24 with SMTP id af79cd13be357-9562c8c0c51mr3464050385a.40.1798492161777;
         Mon, 28 Dec 2026 13:09:21 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.20
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Mon, 28 Dec 2026 13:09:21 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 221/423] libsepol/tests: an anonymous call argument that a disabled optional declares
-Date: Mon, 28 Dec 2026 16:02:52 -0500
-Message-ID: <20261228210648.3758819-221-stephen.smalley.work@gmail.com>
+Subject: [PATCH 222/423] libsemanage: do not copy a file through the name of a module with .tmp
+Date: Mon, 28 Dec 2026 16:02:53 -0500
+Message-ID: <20261228210648.3758819-222-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,156 +104,251 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When an optional is disabled, the tree is reset and resolved again.  A
-call resets its anonymous levels, level ranges and category sets with
-it since "libsepol/cil: resolve anonymous call arguments where the call
-is".  Before that they kept what they had resolved to, so that a call
-with an argument such as
+A file is copied by writing it to the name of the destination with
+.tmp at its end, which is then renamed.  The directory modules/disabled
+of a store has an empty file for each module that is disabled, named
+after the module, and a.tmp is a valid name for a module.  When the
+store is copied at the start of a transaction and the modules a and
+a.tmp are both disabled, the copy of the file a goes through a.tmp.
+Where the directory lists a.tmp first, its copy is lost in that, and
+the module a.tmp is enabled again by a transaction that has nothing to
+do with it, with no message.
 
-    (call label (dep_u (s0) ((s0) (gone))))
+End the name of the temporary file with ~tmp.  A module name has no
+tilde, and the name is as long as before, so that a store with the
+longest names can still be copied.
 
-was still accepted after the optional that declares "gone" was
-disabled: an optional with the call was kept with its rules, and a
-call outside of an optional did not fail the build.
-
-Test both, with a sensitivity alias, a category alias and a category
-set as what the disabled optional declares.  Without the reset in
-cil_reset_call() the test ends in a segmentation fault.
-
-Reference: ANT-2026-GJRF3RY0
+Reference: ANT-2026-8T87Y8V3
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsepol/tests/test-cil-call-args.c | 106 ++++++++++++++++++++++++++++
- 1 file changed, 106 insertions(+)
+ libsemanage/src/semanage_store.c              |   8 +-
+ libsemanage/tests/.gitignore                  |   1 +
+ libsemanage/tests/Makefile                    |   6 +
+ .../tests/regression/test_copy_file_tmp.c     | 131 ++++++++++++++++++
+ .../tests/regression/test_failed_install.c    |   4 +-
+ 5 files changed, 147 insertions(+), 3 deletions(-)
+ create mode 100644 libsemanage/tests/regression/test_copy_file_tmp.c
 
-diff --git a/libsepol/tests/test-cil-call-args.c b/libsepol/tests/test-cil-call-args.c
-index a6c8f0ffb7bb..cee60a15bb3e 100644
---- a/libsepol/tests/test-cil-call-args.c
-+++ b/libsepol/tests/test-cil-call-args.c
-@@ -1,8 +1,12 @@
-+#define _GNU_SOURCE
+diff --git a/libsemanage/src/semanage_store.c b/libsemanage/src/semanage_store.c
+index 0e1c95cf6e83..a3819486d7ac 100644
+--- a/libsemanage/src/semanage_store.c
++++ b/libsemanage/src/semanage_store.c
+@@ -979,7 +979,13 @@ int semanage_copy_file(semanage_handle_t *sh, const char *src, const char *dst,
+ 	char buf[4192];
+ 	mode_t mask;
+ 
+-	n = snprintf(tmp, PATH_MAX, "%s.tmp", dst);
++	/*
++	 * The copy is first written to a file next to dst.  Its name must not
++	 * be one that another file of that directory can have: the files in
++	 * modules/disabled are named after modules, "NAME.tmp" is the name
++	 * of a module, and '~' is a character that no module name has.
++	 */
++	n = snprintf(tmp, PATH_MAX, "%s~tmp", dst);
+ 	if (n < 0 || n >= PATH_MAX)
+ 		return -1;
+ 
+diff --git a/libsemanage/tests/.gitignore b/libsemanage/tests/.gitignore
+index 080ec9c8d866..57f46a7985e8 100644
+--- a/libsemanage/tests/.gitignore
++++ b/libsemanage/tests/.gitignore
+@@ -31,5 +31,6 @@ test-genhomedircon-default-root
+ /test-genhomedircon-null-user
+ /test-genhomedircon-member-name
+ /test-genhomedircon-context
++/test-copy-file-tmp
+ /test-hll-filter
+ test-genhomedircon-conflict
+diff --git a/libsemanage/tests/Makefile b/libsemanage/tests/Makefile
+index f405ab001eff..57cf67e9bbae 100644
+--- a/libsemanage/tests/Makefile
++++ b/libsemanage/tests/Makefile
+@@ -52,6 +52,7 @@ clean distclean:
+ 	rm -f test-genhomedircon-null-user
+ 	rm -f test-genhomedircon-member-name
+ 	rm -f test-genhomedircon-context
++	rm -f test-copy-file-tmp
+ 	rm -f test-pending-user
+ 
+ test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-release test-install-stale-disabled test-ro-store-clear test-genhomedircon-user-home test-genhomedircon-default-root test-pending-user test-genhomedircon-minuid test-genhomedircon-conflict
+@@ -88,6 +89,7 @@ test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-releas
+ 	./test-genhomedircon-null-user
+ 	./test-genhomedircon-member-name
+ 	./test-genhomedircon-context
++	./test-copy-file-tmp
+ 	./test-hll-filter
+ 
+ test-config-empty: regression/test_config_empty.c ../src/libsemanage.a
+@@ -216,6 +218,10 @@ CONTEXT_WRAPS = sepol_context_check sepol_policydb_mls_enabled
+ test-genhomedircon-context: regression/test_genhomedircon_context.c ../src/genhomedircon.c ../src/libsemanage.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< ../src/libsemanage.a $(addprefix -Wl$(COMMA)--wrap=,$(CONTEXT_WRAPS)) $(LDLIBS)
+ 
++test: test-copy-file-tmp
++test-copy-file-tmp: regression/test_copy_file_tmp.c ../src/libsemanage.a
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
 +
- #include "test-cil-call-args.h"
- 
- #include <sepol/cil/cil.h>
- #include <sepol/policydb/policydb.h>
- 
+ test: test-refresh-cil-checksum
+ test-refresh-cil-checksum: regression/test_refresh_cil_checksum.c ../src/libsemanage.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+diff --git a/libsemanage/tests/regression/test_copy_file_tmp.c b/libsemanage/tests/regression/test_copy_file_tmp.c
+new file mode 100644
+index 000000000000..160f8b5a4e73
+--- /dev/null
++++ b/libsemanage/tests/regression/test_copy_file_tmp.c
+@@ -0,0 +1,131 @@
++/* SPDX-License-Identifier: CC0-1.0 */
++#define _GNU_SOURCE
++#undef NDEBUG
++#include <assert.h>
++#include <dirent.h>
++#include <limits.h>
 +#include <stdio.h>
 +#include <stdlib.h>
- #include <string.h>
- 
- /*
-@@ -355,8 +359,110 @@ static void test_cil_call_args_optional(void)
- 	sepol_policydb_free(pdb);
- }
- 
++#include <string.h>
++#include <sys/stat.h>
++#include <unistd.h>
++#include <semanage/semanage.h>
++#include "modules.h"
++#include "semanage_store.h"
++
 +/*
-+ * An anonymous argument that names something that a disabled optional
-+ * declares cannot be resolved: an optional with such a call is disabled
-+ * as well, and a policy with such a call outside of an optional is not
-+ * built.
++ * semanage_copy_file() writes to a temporary file next to its destination.
++ * When a directory of disabled module markers is copied, that temporary
++ * file must not be the marker of another module: copying "web" used to go
++ * through "web.tmp" and so removed the marker of a module of that name.
 + */
-+static void test_cil_call_args_disabled_declaration(void)
++
++static char dir[] = "/tmp/semanage-copy-file-XXXXXX";
++
++static void path_of(char *path, const char *sub, const char *name)
 +{
-+	static const char macros[] =
-+		"(allow kernel_t data_t (file (read)))\n"
-+		"(macro label ((user U) (level L) (levelrange R))\n"
-+		"  (userlevel U L)\n"
-+		"  (userrange U R))\n"
-+		"(macro clear ((user U) (categoryset C))\n"
-+		"  (userlevel U (s0))\n"
-+		"  (userrange U ((s0) (s1 (C)))))\n";
-+	static const char sens_alias[] =
-+		"(sensitivityalias gone) (sensitivityaliasactual gone s1)";
-+	static const char cat_alias[] =
-+		"(categoryalias gone) (categoryaliasactual gone c0)";
-+	static const char cat_set[] = "(categoryset gone (c0))";
-+	static const struct {
-+		const char *decl;
-+		const char *call;
-+	} tests[] = {
-+		{ sens_alias, "(call label (dep_u (s0) ((s0) (gone))))" },
-+		{ sens_alias, "(call label (dep_u (gone) ((s0) (s1))))" },
-+		{ cat_alias, "(call clear (dep_u (gone)))" },
-+		{ cat_set, "(call clear (dep_u (gone)))" },
-+		{ cat_set, "(call label (dep_u (s0 (gone)) ((s0) (s1))))" },
-+		{ cat_set, "(call label (dep_u (s0) ((s0) (s1 (gone)))))" },
-+	};
-+	sepol_policydb_t *pdb;
-+	char *policy;
-+	size_t i;
-+
-+	for (i = 0; i < sizeof(tests) / sizeof(tests[0]); i++) {
-+		/* the declaration stays: the call is resolved */
-+		CU_ASSERT_FATAL(asprintf(&policy,
-+					 "%s"
-+					 "(optional kept %s)\n"
-+					 "(optional dependent\n"
-+					 "  (user dep_u)\n"
-+					 "  (userrole dep_u r)\n"
-+					 "  %s)\n",
-+					 macros, tests[i].decl,
-+					 tests[i].call) >= 0);
-+		pdb = compile("kept.cil", policy);
-+		free(policy);
-+		CU_ASSERT_PTR_NOT_NULL_FATAL(pdb);
-+		CU_ASSERT_PTR_NOT_NULL(
-+			hashtab_search(pdb->p.p_users.table, "dep_u"));
-+		sepol_policydb_free(pdb);
-+
-+		/* the declaration goes, and the optional of the call */
-+		CU_ASSERT_FATAL(
-+			asprintf(
-+				&policy,
-+				"%s"
-+				"(optional disabled %s\n"
-+				"  (allow kernel_t missing_t (file (read))))\n"
-+				"(optional dependent\n"
-+				"  (user dep_u)\n"
-+				"  (userrole dep_u r)\n"
-+				"  %s)\n"
-+				"(optional independent\n"
-+				"  (user keep_u)\n"
-+				"  (userrole keep_u r)\n"
-+				"  (call label (keep_u (s0) ((s0) (s1 (c0))))))\n",
-+				macros, tests[i].decl, tests[i].call) >= 0);
-+		pdb = compile("disabled.cil", policy);
-+		free(policy);
-+		CU_ASSERT_PTR_NOT_NULL_FATAL(pdb);
-+		CU_ASSERT_PTR_NULL(
-+			hashtab_search(pdb->p.p_users.table, "dep_u"));
-+		CU_ASSERT_PTR_NOT_NULL(
-+			hashtab_search(pdb->p.p_users.table, "keep_u"));
-+		sepol_policydb_free(pdb);
-+
-+		/* the declaration goes, and the call cannot */
-+		CU_ASSERT_FATAL(
-+			asprintf(&policy,
-+				 "%s"
-+				 "(optional disabled %s\n"
-+				 "  (allow kernel_t missing_t (file (read))))\n"
-+				 "(user dep_u)\n"
-+				 "(userrole dep_u r)\n"
-+				 "%s\n",
-+				 macros, tests[i].decl, tests[i].call) >= 0);
-+		pdb = compile("required.cil", policy);
-+		free(policy);
-+		CU_ASSERT_PTR_NULL(pdb);
-+		if (pdb)
-+			sepol_policydb_free(pdb);
-+	}
++	int n = snprintf(path, PATH_MAX, "%s/%s/%s", dir, sub, name);
++	assert(n > 0 && n < PATH_MAX);
 +}
 +
- int cil_call_args_add_tests(CU_pSuite suite)
- {
-+	if (NULL == CU_add_test(suite, "cil_call_args_disabled_declaration",
-+				test_cil_call_args_disabled_declaration)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
++/* Create src/NAME, with NAME as its content. */
++static void create(const char *name)
++{
++	char path[PATH_MAX];
++	FILE *fp;
++
++	assert(semanage_module_validate_name(name) == 0);
++	path_of(path, "src", name);
++	fp = fopen(path, "w");
++	assert(fp);
++	assert(fputs(name, fp) >= 0);
++	assert(fclose(fp) == 0);
++}
++
++static void copy(semanage_handle_t *sh, const char *name)
++{
++	char src[PATH_MAX], dst[PATH_MAX];
++
++	path_of(src, "src", name);
++	path_of(dst, "dst", name);
++	assert(semanage_copy_file(sh, src, dst, S_IRUSR | S_IWUSR, false) == 0);
++}
++
++/* dst/NAME must exist and have the content of src/NAME. */
++static void check(const char *name)
++{
++	char path[PATH_MAX], buf[64];
++	FILE *fp;
++	size_t len;
++
++	path_of(path, "dst", name);
++	fp = fopen(path, "r");
++	assert(fp);
++	len = fread(buf, 1, sizeof(buf) - 1, fp);
++	assert(fclose(fp) == 0);
++	buf[len] = '\0';
++	assert(strcmp(buf, name) == 0);
++}
++
++static unsigned count(const char *sub)
++{
++	char path[PATH_MAX];
++	struct dirent *d;
++	unsigned n = 0;
++	DIR *dp;
++
++	path_of(path, sub, "");
++	dp = opendir(path);
++	assert(dp);
++	while ((d = readdir(dp)) != NULL) {
++		if (strcmp(d->d_name, ".") && strcmp(d->d_name, ".."))
++			n++;
 +	}
- 	if (NULL == CU_add_test(suite, "cil_call_args_namespace",
- 				test_cil_call_args_namespace)) {
- 		CU_cleanup_registry();
++	assert(closedir(dp) == 0);
++	return n;
++}
++
++int main(void)
++{
++	/* In the order in which the directory is copied: the first pair has
++	 * NAME.tmp before NAME, the second one NAME before NAME.tmp. */
++	const char *names[] = { "web.tmp", "web", "app", "app.tmp" };
++	const size_t len = sizeof(names) / sizeof(names[0]);
++	semanage_handle_t *sh;
++	char path[PATH_MAX];
++	size_t i;
++
++	sh = semanage_handle_create();
++	assert(sh);
++	/* No warning about the owner of the copies when not run as root. */
++	semanage_msg_set_callback(sh, NULL, NULL);
++
++	assert(mkdtemp(dir));
++	path_of(path, "src", "");
++	assert(mkdir(path, S_IRWXU) == 0);
++	path_of(path, "dst", "");
++	assert(mkdir(path, S_IRWXU) == 0);
++
++	for (i = 0; i < len; i++)
++		create(names[i]);
++	for (i = 0; i < len; i++)
++		copy(sh, names[i]);
++
++	/* Every file is copied and no temporary file is left behind. */
++	for (i = 0; i < len; i++)
++		check(names[i]);
++	assert(count("dst") == len);
++	assert(count("src") == len);
++
++	/* Copying over existing files keeps all of them as well. */
++	for (i = 0; i < len; i++)
++		copy(sh, names[i]);
++	for (i = 0; i < len; i++)
++		check(names[i]);
++	assert(count("dst") == len);
++
++	assert(semanage_remove_directory(dir) == 0);
++	semanage_handle_destroy(sh);
++	printf("semanage_copy_file temporary names: %zu files passed.\n", len);
++	return 0;
++}
+diff --git a/libsemanage/tests/regression/test_failed_install.c b/libsemanage/tests/regression/test_failed_install.c
+index c97941f420c3..a381e0b9f132 100644
+--- a/libsemanage/tests/regression/test_failed_install.c
++++ b/libsemanage/tests/regression/test_failed_install.c
+@@ -449,7 +449,7 @@ static void test_failed_install(enum failure how)
+ 
+ 	/* The name that the copy of the last file is written to is taken. */
+ 	if (how == COPY)
+-		assert(mkdir(INSTALLED "/seusers.tmp", 0700) == 0);
++		assert(mkdir(INSTALLED "/seusers~tmp", 0700) == 0);
+ 	else
+ 		write_file("load.sh.refuse", "\n");
+ 
+@@ -461,7 +461,7 @@ static void test_failed_install(enum failure how)
+ 	assert(commit(sh) < 0);
+ 
+ 	if (how == COPY)
+-		assert(rmdir(INSTALLED "/seusers.tmp") == 0);
++		assert(rmdir(INSTALLED "/seusers~tmp") == 0);
+ 	else
+ 		assert(unlink("load.sh.refuse") == 0);
+ 
 -- 
 2.56.1
 
