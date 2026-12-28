@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798492047;
-	b=i0llWa29pqk0Mgv81jvK8RA0UxTb71A059qw4qlq+hFvHAnGsAYZjyPo1Jh8uFRDYsbB
-	 1QnQx/Okb8tTZ3q6Vq2NfZt/DPpcdLzhlWa5jPWlXxGCsmZzNoCu10EQxhXFT078Yhyf7
-	 aOqQyGWvba6Ie2slcmk/Kz1enj6bIRVq6IRMsVBPnlO5bLLSksO/UiF4BTqROtHCNNhW5
-	 Eiisz76tz1xjaPXncOACjGUnMVLGoCSR7IBWVaryMLriQJ//dk/mVzJ5NuY5j7RyZehMA
-	 jd+HH+LcgRnhhmD7vAz0AiCjyExwoCGIwI4pXqvI+bucnyD8eYDlvjJYxAUM7etn7Mw==
+	b=2kqO18vFaHTesjNfci1vOX/WO+dwqodSStj+dvdqNH3+dzZDPDMarKAMn9gF1AKyRUF0
+	 Ciup59jrS/EA/2DitlSrxpDdrwiDTddGtxF/4w2VBz60/x9LmgKLxRp0UvP3c6z35CGJi
+	 r3NhD7vcuq8fyJB6U8PEvXB0A162Yvnmz0GcnADg/PU9IVImYkeZIaJYSUBKMcegzBKcP
+	 gDP77kR7juo17rYG8wGYZGbAS6P0NXDX0d8R7EUgR0p9FzXpl/rT1P2F7rn+AhuKHSws4
+	 vkch3Fm0H4MTo9AhB4V3cs13Pi2rDjCJO4bv811bTwmOEOpqjg2ImE95MaCNNG9lyVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798492047;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=8UQtBx7//snaFIgtLb+5/KWdZkDjy+u3JUhDyvAlU3A=;
-	b=5VfRRnJ21LYcH3J168tUFnhQMS4g7L/2GXswF/KwGfMP+rFdE5ScnpZ2STT0LVaQ8MkR
-	 HvPRe7fJ28FoSRpXibbLKehOQHqS/LDyCYz6nnc5Xh9tf5sS1sirvuXCJpU1kOqQACb+b
-	 dsgX9h01htcLl8fhR1FhSpJTIMTgVEEPZ/SFuboZEDqHe7Kcnx4U1gJw0eaEhtl/wZQJA
-	 955FNHEMsRkdlNolDYu5H8bfQvANEWB5P82I0w90yDDIDrlisQOimfvbHNtgnoV0kjd7q
-	 4uWuaYJsofOPGutL8wTMVHnR/2M8HpNwvqXZ2Z9a9fZCY0RCoHEx8CGG/qeFisnKiDg==
+	bh=QnjtLfjnyjdYuRfVkQAQlVitgyVO4Br2kz0bzbz8z6E=;
+	b=h4SJeR22Hp1M6MOobCsVSP/0aJjSOIV6+o09pfQyxAJA3KV8LOGIfMwzTvt1v1doWoS1
+	 rblBpoJJzoOp37V8D+ovohHr3OlPayfeLpVVTpkOd2hOD/szY0qwTtmplcCAG86VVGQ22
+	 43Q1Vk1Mlx8hxOice9DzB6LavkqA2Th/aCGxW4bLX9hnAhmNEwZv9ZvO/dSvnQ2EdI/tI
+	 NqfctoiKjTLQj21lBU9ZJMEecUwEmkHb8J3QmMUdOlrLN1StJ7TmO3VZ0R4OHfjrOvgZj
+	 y/1S/fza1/o/6AchtBsO5thkBBt0Wnpeoyqhc2SpOuLiqjI5SphxBLbOxZurLlBNl/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nRSJfUo9;
-	arc=none smtp.remote-ip=209.85.222.176
-Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VHQwkzRJ;
+	arc=none smtp.remote-ip=209.85.222.169
+Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6515A606A31F
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:07:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6515A606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4572B606A687
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:07:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4572B606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nRSJfUo9
-Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-93a40a9a01aso761919385a.0
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:07:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VHQwkzRJ
+Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-954596b8e8cso609872985a.0
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:07:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492045; x=1799096845; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492046; x=1799096846; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8UQtBx7//snaFIgtLb+5/KWdZkDjy+u3JUhDyvAlU3A=;
-        b=nRSJfUo9MyA1rmzKH3bN3yjE5dclTv5jCuu9g5kSW3Yuxk2iaKk7Xn56dONysEX//Z
-         0ScCvsIVJsly0GBK9zzoUJMkw8LRrYqDHYc5bYKQ3DC4pepiNJQjr0yCh4298VyUTHuV
-         dudmk9QOBWMHs5K71jy2RIQLmxpupXBuVIo15cpryrH0vhd6VbMoVi7+iJZ2XL+gBUmt
-         C4lGO5k/WVFjOaQLNHtlKTVUgGOH1jW1Ygz8bAVHww7+BIDS4fsh01BLHltd+MtuSLRd
-         1XULw9ye03Qf7iRAR3NkhzKIzC7I2lnsQMlt5qewwlkF4l6VIou79bEmueMwv2CM1xtd
-         vygg==
+        bh=QnjtLfjnyjdYuRfVkQAQlVitgyVO4Br2kz0bzbz8z6E=;
+        b=VHQwkzRJ3PQkG0Dn2X/49RqG1zE4Tsb7XrboMWsh0DHmYmZkq/uA2G6xex7pBqL9su
+         C1hYHTZA8Bdk14/AN1IaL3tkVmInRcbrUYIqP4EVC3/nK05krBeRg32Q2EAx/amK2sJU
+         4zDbINeEA9x7vA0xY7nJvKG85kdxyidvV3opsTv3lObzur/NURbP9Y21/w5YCFZEg2PE
+         2gAf4mTxf4foBaHGy/mNXfThvJld9lf4HGM8no2WF7yHj3iUwm/EWyStMM8CByZBckXy
+         RwU5gpBb531eYkGx9oxdqmOx9dq/U/His3z6mOkzmmbTVwd16PuTo5Evbwrd4h3D8A81
+         Uoww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492045; x=1799096845;
+        d=1e100.net; s=20260707; t=1798492046; x=1799096846;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8UQtBx7//snaFIgtLb+5/KWdZkDjy+u3JUhDyvAlU3A=;
-        b=y9tCHELX2iw1A2aMoK1ZjOf2GFF3tJcWxvuZqu0vA7wnuNNY0od3qdHVhn+Eow6mI5
-         vSEi3k3a45LTY33o1WXMTfAu92yXdAI+AlhO2muOqHe3LsgBs+stYaiWsuYF0cBAf/6H
-         7KFqaYM+Bl3goWgFguX/AMA3vvRZNrlp9Dzt+AIUHPvN3yJk8KDufy7eyUzU52+jvH1c
-         thyFWzIDE6liJTaM9dTWf87uvec6DB7rX+sEzELeegKW1BCp1hkjctVatASPcpqJGvyd
-         rBE0fBD8RfFCJuih8R8YoCdDnAaiGOKOqn2DTZsYtHl5onUaL8uEMunxWiUPiq/hq9ym
-         Ol0w==
-X-Gm-Message-State: AB4q+uFkoO0R9/N9jIGX3/J0kk0d7IodtW+1DAbNRqXq/CsskPRFO7Ik
-	Hgbh+LAaLJ7DJY6CJ1jb8Bd9JdJ+IRlfG+E7zPf3mK6SLsg1gM/KtIx6mzbKLxe/
-X-Gm-Gg: AZFdTZcGHdFyySvTmqrA49ehNCzcLlcdR/JNaJukTg/4sY5Bq8LsoZhTqO5BADpxYCW
-	r955jniu2GN0OdsaHv+cPbhW906l5XHShZ1w3OK7qndG4/kEKL2tFuxF3aUxPjY5woTiCukWvCl
-	GuoJIaJhRHSJv/Vtyd6DFLeiGXcmisJqO4McOa+32Q8i/9sG5WJG3iYgwwZ93yhgET8ArXm3+7V
-	oAVPjwp6Pn604OiXyi/NNHzJWLJKxUSuMAwJKD4Et58KW0qPSp2TetsziW3UZ/L/T5cA8km/xGy
-	aMx4q7P2+2hSoXIcXuzCWOt6ymGF4moZx6kj2zzZBJRzUKVXOBZidRqFQIoFTILIyF+bjZx7BuK
-	VaatxIL0SJ6UFB16L4CcPErGd8+NacdgDRySOkMxjWpuGRndJYwHz8eFwGqIns/s2qbI+jgwoy6
-	eH1ay2r+5bke3wSgOixT3eIUXsn75HcLxdA9tt6pV68EtU/mypH/g+7RxDEqBQp4akx+cCccWdV
-	cUTo2kuCAGJVODpjqFaLWGEmN+yWRvDrgMyrv4fIiMkVgu3k0iYHe6fltFlQeUsxWjtm0AiI/rQ
-	8n09UlYQlC1LxuStMyvOUuww7d0s7wSffO/8O5lTX5tTjqzLT4WSQmDqg9jhmoR+C3R5cQcB5Xo
-	hsY2zB4hEFKBDLG1hgNKO9THnJeInEa2o/X/vKuMiIxyIr9u68ExAPOBd55/XC2A1D4SS6aYhC5
-	b3PuZ5wEC5cxltltcdY4EBaPo2Fr+ezy7qth5Blo/tlon4ktdUUHcx7WoOAKmSivT1F6Nf
-X-Received: by 2002:a05:620a:4405:b0:94e:9214:1bee with SMTP id af79cd13be357-9562be12224mr3428016985a.23.1798492044419;
-        Mon, 28 Dec 2026 13:07:24 -0800 (PST)
+        bh=QnjtLfjnyjdYuRfVkQAQlVitgyVO4Br2kz0bzbz8z6E=;
+        b=WBky6QBbzS2IMGNMs2OxDruClpifrSPE9Zxg9y3ejiO7VK+G4Mlowt6up2Kfu0aBg4
+         kVkbq13uiide6aKiJcz3joBY5l0zcOyqRWXwHfGCTWgEJV/nIPk+4h7iCuIUMvrODT4t
+         BqkVi7s6EmhHQ4Hn1xAh8wr6SIBtzTAxD2cZb2vvhhyr6QmFehHihwJjg1TKOJeM9AYp
+         IgnhLNzMT4V1PrQpRsJh4r4hgfP3IFq4fx2qFja/0gZba3uJ/WEbTR83rt5Hp7my6cl5
+         2w6mPeLHEHY9eMcfdPyqwE1T1RWBMcI4n2yf4LHr1/cnDYnS/pTgmXB9eh5hDNwsehEh
+         v46w==
+X-Gm-Message-State: AB4q+uFJH0992QvISdfLPQMgOCj2di+CgvfT6DmzXXH08Yas53HzVYw4
+	6KDC/XVpT12QXHNS1tueuStPVAytWqPPQG66A9VuVnSjRf1gQ6h8WZvkIM76SQ1L
+X-Gm-Gg: AZFdTZeCqjb1Ih0BLka75lZn24v5gItajzoPycYIlLdf64BjUIjyCFXirx2Mw6YFqiA
+	GfRWGEyzYkdTKzRJMyKQwhzhrBfUjqsuBWhhC6++vTlmhnSmsJrnRCPscKXXBVpZNI/Z+884cz1
+	s01+0b+mASC6i++sv+U9Q0gez/P+p911qZ9jZPrU3ubPyHOvnzAP2V30becqfxBgLGJlJjazsG0
+	altPWNNcaN157S+17cO7cEpsj7oEoe6VdP4lI0PFDQcjGbryoaMNK7hoZgR15s0FJRSR06e6g3A
+	F1ojIYpaFwSaJAvcAJ7AVHxnT28uMhDsYTP3hfjv7MVzCPdy6Fn0/1tLShvFpmFHI1D6kS+rtK1
+	o9Jp+UC0sKn29PVeef3aaqqQuPBX7ZJ6uhcGH0vmz7Rf4kOW3lnJI3hZddkOdTNCQ6YniSZX4qm
+	OU2ybKao7SJC8ZRQVxH1IZPfu4fgpbN9UowX/znftvXtEOhavT7CNd8vHNZjcp1uCSOgvYoJecb
+	qUCJqBYuYFXmnPtp8mrTaKaacG8Ig/kxjqfqz6gFgrCGj0LiCmXKd3tLdBJ6cloVFQndzoIRNdb
+	jka7jMkEVht3q5AHewd9OGu4SL6iTlCNeS9D+GB0ouWUo5XsgjG+yXeS7MQQrFVXFfw2/eLGTQx
+	8vcbKINLNycv2mD6um4ICIJAl6CL0hj9/5ZOn/XQtVWMyejQw3+Uj2uQ/VYkt6zjPKUd/oCPEUm
+	j1NRow1+TXKr2sRC+RNZa7/bYkLixuDt3IWAfwmwX2/RMMlqR3OYILXe7yasAmgK7erGK/
+X-Received: by 2002:a05:620a:460b:b0:94c:913a:457a with SMTP id af79cd13be357-9562cab5254mr3956210185a.55.1798492046214;
+        Mon, 28 Dec 2026 13:07:26 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.23
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:07:24 -0800 (PST)
+        Mon, 28 Dec 2026 13:07:25 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 024/423] libselinux: only ignore optional file_contexts files that do not exist
-Date: Mon, 28 Dec 2026 15:59:35 -0500
-Message-ID: <20261228210648.3758819-24-stephen.smalley.work@gmail.com>
+Subject: [PATCH 027/423] libselinux: name the file_contexts file that cannot be loaded
+Date: Mon, 28 Dec 2026 15:59:38 -0500
+Message-ID: <20261228210648.3758819-27-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,1314 +104,504 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since e073fdc3ff26 selabel_open() goes on without a .homedirs, .local,
-.subs or .subs_dist file that cannot be opened, read or mapped, whatever
-the error is, unless memory ran out. With such an error for
-file_contexts.local, setfiles and restorecon print a warning, reset every
-label that only the entries of "semanage fcontext" provide to what the
-policy says, and exit with 0; without file_contexts.subs_dist, everything
-below an equivalent path is relabeled as if there was no equivalence.
-That holds for an error that has nothing to do with the file and may be
-gone a moment later, such as ENFILE, EMFILE or EIO, and for a file that
-the caller is not permitted to read. Up to 3.12.1 selabel_open() failed
-when one of these files could not be opened, and nothing was relabeled.
+If selabel_open() fails because one of the file_contexts files cannot
+be looked up, opened, mapped or read again for the digest, or because
+the data of a .bin is damaged, nothing is logged: the caller only gets
+errno. The file may be file_contexts, its .bin, or one of the .homedirs,
+.local, .subs and .subs_dist files that selabel_open() looks for by
+itself, which the caller may not know about. Since every error of these
+files but their absence makes selabel_open() fail, a message has to tell
+which file to look at.
 
-Go back to that rule: leave out an optional file only if it does not
-exist, and fail for every other error, as for the file_contexts file
-itself, when the file is looked up, opened, read, read again for the
-digest, or mapped.
+Log the name of the file and the error when selabel_open() gives up on
+a file:
 
-A file that the caller is not permitted to read is no exception. Root
-is not refused by the mode of a file, the reference policy gives all of
-these files one type, so that a domain that may not read one of them may
-not read file_contexts either, and libsemanage installs the files that
-it writes with one mode. That leaves a file that was made unreadable for
-other users by other means. Their selabel_open() fails then, as it did
-up to 3.12.1, which tells that there is something to correct. Going on
-would label without the local entries or the equivalences that the
-administrator has set up.
+  PATH:  cannot be loaded:  ERROR
 
-As before, a file or its .bin that the caller may not read is passed
-over if the other one can be read. Errors that 3.12.1 did not notice
-are errors as well: a file that cannot be looked up for another reason
-than its absence, a read error in the middle of a file, and a file that
-has become shorter when it is read again for the digest. The last two
-are reported as EIO.
+It names the .bin if that is the file that failed. A malformed or
+invalid entry and a read error are reported where they are found, as
+before, and this message follows them. Nothing is logged for a file that
+does not exist, as before.
 
-Without SELABEL_OPT_PATH, each of these files is first looked up in the
-configuration roots, /etc/selinux and /usr/lib/selinux, with
-selinux_policy_resolve(). That function only tells a file that may not
-be read from one that is not there: any other error of a lookup counted
-as "not there". With such an error for a file_contexts.subs_dist that
-only /usr/lib/selinux has, the result was the missing file in
-/etc/selinux, and selabel_open() went on without the equivalences and
-without a message; an error in /etc/selinux had the file of
-/usr/lib/selinux used in place of one that may exist there. Return
-every error of the lookup that is neither the absence of the file nor a
-refusal, for the root that it occurred in, and have selabel_open() fail
-with it, for file_contexts itself and for the optional files. A file
-that the caller is refused in one root, with EACCES or with EPERM, is
-still taken from the next one. If no root has one that can be read, the
-lookup reports the first refusal, with its path and its error, and
-opening that file fails.
+The .bin is also named where it fails before a file is chosen, e.g. one
+that may not be read or that is a link to itself, with no text file next
+to it: open_file() hands back the path of the file that it cannot use
+together with the error, so that the message is not about a text file
+that does not exist. The message of the lookup in the configuration
+roots, "PATH:  cannot be looked up:  ERROR", gets the path in the same
+way: selinux_policy_resolve() returns the path that its error is about,
+which may be the .bin, where it returned the path of the text file.
 
-Whether a file is refused is what open(2) says, not the access check
-alone. A seccomp filter that fails faccessat2(2) with EPERM, as container
-runtimes have had for system calls that they do not know, refuses the
-check of every path, also of a file that does not exist. Going by the
-check, the lookup would report the missing file of /etc/selinux as
-refused, and selabel_open() would again go on without a
-file_contexts.subs_dist that only /usr/lib/selinux has. So when the check
-is refused, open the file: it can then be read, is refused, or is not
-there.
+test_optional_files compares the whole message for each of its failures,
+with the path of the .bin where that is the file, and expects no error
+message otherwise. It has cases for a .bin without a text file that may
+not be read or that is a link to itself, and test_default_lookup_error
+has them for the files of a configuration root, and compares the message
+of each lookup that fails. selabel_file(5) mentions the message.
 
-The choice between a file and its .bin goes by the same check and left a
-file out when it failed with EACCES. With a filter that returns EACCES,
-or any other refusal of the check for a file that can be read, the lookup
-found the file and selabel_open() then failed with EACCES for it, or
-loaded an older .bin next to it, with the entries that the file had before
-it was changed. Use the same test there: a file whose check is refused
-is only left out if it cannot be opened.
-
-test_optional_files expects the failure where it expected the file to be
-ignored, for a file that cannot be opened (EACCES, ENFILE), looked up
-(EACCES, EIO) or mapped (EACCES, ENODEV), and has a case for a file that
-does not exist. test_readable_fallback expects the failure again for an
-optional file that the caller may not read in any root, and
-test_label_read_error expects it for a read error in an optional file.
-The new test_default_lookup_error opens the default files in two roots
-of its own, with each file in the second root only or in both, and has
-the lookup of the file or of its .bin fail in either root. Where the
-access check is refused, with EACCES or with EPERM, for one file or for
-every one, by the test or by a seccomp filter for faccessat2(2), it
-expects the first file in the roots that can be opened to be used, and
-from the lookup the path and the error of a file that cannot be opened if
-no root has one that can. For a file next to a .bin with another label,
-it expects the newer one of the two, whichever check is refused.
-selabel_file(5) describes the rule.
-
-Fixes: e073fdc3ff26 ("libselinux: ignore optional file_contexts files that cannot be read")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libselinux/man/man5/selabel_file.5           |   7 +-
- libselinux/src/label_file.c                  | 147 +++---
- libselinux/src/selinux_config.c              |  46 +-
- libselinux/src/selinux_internal.h            |  22 +-
- libselinux/tests/.gitignore                  |   1 +
- libselinux/tests/Makefile                    |   8 +-
- libselinux/tests/test_default_lookup_error.c | 473 +++++++++++++++++++
- libselinux/tests/test_label_read_error.c     |  21 +-
- libselinux/tests/test_optional_files.c       |  94 ++--
- libselinux/tests/test_readable_fallback.c    |  20 +-
- 10 files changed, 681 insertions(+), 158 deletions(-)
- create mode 100644 libselinux/tests/test_default_lookup_error.c
+ libselinux/man/man5/selabel_file.5           |  1 +
+ libselinux/src/label_file.c                  | 64 ++++++++++++++----
+ libselinux/src/selinux_config.c              |  5 +-
+ libselinux/src/selinux_internal.h            |  7 +-
+ libselinux/tests/test_default_lookup_error.c | 69 +++++++++++++++++++-
+ libselinux/tests/test_optional_files.c       | 51 +++++++++++++--
+ 6 files changed, 170 insertions(+), 27 deletions(-)
 
 diff --git a/libselinux/man/man5/selabel_file.5 b/libselinux/man/man5/selabel_file.5
-index 636a939b1b9b..ff5b8bf12d6e 100644
+index ff5b8bf12d6e..0ade7f1b8485 100644
 --- a/libselinux/man/man5/selabel_file.5
 +++ b/libselinux/man/man5/selabel_file.5
-@@ -107,8 +107,11 @@ The default file context series of files are:
- Where \fI{SELINUXTYPE}\fR is the entry from the selinux configuration file \fIconfig\fR (see \fBselinux_config\fR(5)).
+@@ -110,6 +110,7 @@ Only the \fIfile_contexts\fR file is mandatory, the remainder are optional.
+ An optional file is left out only if it does not exist.
+ Any failure to open or read an optional file that exists makes \fBselabel_open\fR(3) fail, as for the \fIfile_contexts\fR file, so that no files are relabeled without the entries of that file.
+ This includes a file that the caller is not permitted to read.
++The file that cannot be loaded and the error are reported through the \fBSELINUX_CB_LOG\fR callback (see \fBselinux_set_callback\fR(3)).
+ The default files are looked up in \fI/etc/selinux\fR and then in \fI/usr/lib/selinux\fR: a file is taken from the second directory only if the first has no such file or has one that the caller is not permitted to read, and any other error of a lookup makes \fBselabel_open\fR(3) fail.
+ An optional file that can be read but has a malformed or invalid entry makes \fBselabel_open\fR(3) fail as well, as does any error with a file given with \fBSELABEL_OPT_PATH\fR.
  .sp
- Only the \fIfile_contexts\fR file is mandatory, the remainder are optional.
--An optional file that exists but cannot be opened or read is reported through the \fBSELINUX_CB_LOG\fR callback (see \fBselinux_set_callback\fR(3)) and ignored.
--An optional file that can be read but has a malformed or invalid entry still makes \fBselabel_open\fR(3) fail, as does any error with a file given with \fBSELABEL_OPT_PATH\fR.
-+An optional file is left out only if it does not exist.
-+Any failure to open or read an optional file that exists makes \fBselabel_open\fR(3) fail, as for the \fIfile_contexts\fR file, so that no files are relabeled without the entries of that file.
-+This includes a file that the caller is not permitted to read.
-+The default files are looked up in \fI/etc/selinux\fR and then in \fI/usr/lib/selinux\fR: a file is taken from the second directory only if the first has no such file or has one that the caller is not permitted to read, and any other error of a lookup makes \fBselabel_open\fR(3) fail.
-+An optional file that can be read but has a malformed or invalid entry makes \fBselabel_open\fR(3) fail as well, as does any error with a file given with \fBSELABEL_OPT_PATH\fR.
- .sp
- The entries within the file contexts series of files are shown in the \fBFILE FORMAT\fR section.
- .
 diff --git a/libselinux/src/label_file.c b/libselinux/src/label_file.c
-index 1378442e0538..3d9723e14267 100644
+index 3d9723e14267..a7d227da516d 100644
 --- a/libselinux/src/label_file.c
 +++ b/libselinux/src/label_file.c
-@@ -214,33 +214,18 @@ static int nodups_spec_node(const struct selabel_handle *rec,
- 
- /* Results of processing a file_contexts file, see process_file() */
- enum file_result {
--	/* The file could not be opened or read. */
--	FILE_UNREADABLE = -2,
--	/* The file is malformed or invalid, or memory ran out. */
-+	/*
-+	 * The file is malformed or invalid, or it cannot be opened, read or
-+	 * mapped. That is an error for an optional file as well, also if the
-+	 * caller is not permitted to read it: only an optional file that does
-+	 * not exist is left out, and a caller that relabels files must not go
-+	 * on without the entries of a file that does.
-+	 */
- 	FILE_ERROR = -1,
- 	FILE_OK = 0,
+@@ -226,6 +226,19 @@ enum file_result {
  	FILE_MISSING = 1,
  };
  
--/*
-- * The result for a file that cannot be opened or read, from errno. It does not
-- * depend on ferror(3): glibc 2.43 and later set the error indicator as well if
-- * getline(3) runs out of memory.
-- */
--static int read_failure(void)
--{
--	return errno == ENOMEM ? FILE_ERROR : FILE_UNREADABLE;
--}
--
--/*
-- * The result if digest_add_specfile() fails, from errno. Unless memory ran out
-- * or the digest input is too large, the file could not be read again in full.
-- */
--static int digest_failure(void)
--{
--	return errno == EOVERFLOW ? FILE_ERROR : read_failure();
--}
--
++/*
++ * Name the file that makes selabel_open() fail, and the error: the caller
++ * only knows the file_contexts file that it asked for, if any, not which of
++ * the files that belong to it is to blame. Keeps errno.
++ */
++static void log_load_failure(const char *path)
++{
++	const int error = errno;
++
++	COMPAT_LOG(SELINUX_ERROR, "%s:  cannot be loaded:  %m\n", path);
++	errno = error;
++}
++
  FUZZ_EXTERN int process_text_file(FILE *fp, const char *prefix,
  				  struct selabel_handle *rec, const char *path,
  				  uint8_t inputno)
-@@ -973,10 +958,8 @@ FUZZ_EXTERN int load_mmap(FILE *fp, const size_t len,
- 		goto err;
+@@ -1223,6 +1236,14 @@ static int fcontext_is_binary(FILE *fp)
  
- 	addr = mmap(NULL, len, PROT_READ, MAP_PRIVATE, fileno(fp), 0);
--	if (addr == MAP_FAILED) {
--		status = read_failure();
-+	if (addr == MAP_FAILED)
- 		goto err;
--	}
+ #define ARRAY_SIZE(x) (sizeof(x) / sizeof((x)[0]))
  
- 	rc = madvise(addr, len, MADV_WILLNEED);
- 	if (rc == -1)
-@@ -1273,18 +1256,18 @@ static FILE *open_file(const char *path, const char *suffix, char *save_path,
++/*
++ * Open path.suffix or its .bin: the newer one of those that can be read, or
++ * the older one if @open_oldest. @save_path receives the path of the file
++ * that was chosen, also if that cannot be opened. If no file can be chosen,
++ * it receives the path of the first one that cannot be used for another
++ * reason than its absence, which errno gives; it is left as it is if
++ * neither file is there (ENOENT).
++ */
+ static FILE *open_file(const char *path, const char *suffix, char *save_path,
+ 		       size_t len, struct stat *sb, bool open_oldest)
+ {
+@@ -1255,21 +1276,24 @@ static FILE *open_file(const char *path, const char *suffix, char *save_path,
+ 		}
  
  		rc = stat(path, &fdetails[i].sb);
- 		if (rc) {
--			/*
--			 * Remember why a file that may exist cannot be used,
--			 * above all that memory ran out.
--			 */
--			if (error == ENOENT || errno == ENOMEM)
-+			/* Remember why a file that may exist cannot be used. */
-+			if (error == ENOENT)
- 				error = errno;
+-		if (rc) {
+-			/* Remember why a file that may exist cannot be used. */
+-			if (error == ENOENT)
+-				error = errno;
+-			continue;
+-		}
+-
+ 		/*
+ 		 * Choose by mtime only among siblings this caller can read.
+ 		 * A refused access check alone does not tell that it cannot,
+ 		 * no more than in the lookup of the file.
+ 		 */
+-		if (selinux_policy_readable(path) < 0 && errno == EACCES) {
+-			if (error == ENOENT)
+-				error = EACCES;
++		if (!rc && selinux_policy_readable(path) < 0 && errno == EACCES)
++			rc = -1;
++		if (rc) {
++			/*
++			 * Remember why a file that may exist cannot be used,
++			 * and which of the two that is, for the caller to
++			 * name if there is no other one to open.
++			 */
++			if (error == ENOENT && errno != ENOENT) {
++				error = errno;
++				if (!found)
++					strcpy(save_path, path);
++			}
  			continue;
  		}
  
--		/* Choose by mtime only among siblings this caller can read. */
--		if (faccessat(AT_FDCWD, path, R_OK, AT_EACCESS) < 0 &&
--		    errno == EACCES) {
-+		/*
-+		 * Choose by mtime only among siblings this caller can read.
-+		 * A refused access check alone does not tell that it cannot,
-+		 * no more than in the lookup of the file.
-+		 */
-+		if (selinux_policy_readable(path) < 0 && errno == EACCES) {
- 			if (error == ENOENT)
- 				error = EACCES;
- 			continue;
-@@ -1432,10 +1415,7 @@ static int process_file(const char *path, const char *suffix,
+@@ -1397,7 +1421,7 @@ static int process_file(const char *path, const char *suffix,
+ 	unsigned int i;
+ 	struct stat sb;
+ 	FILE *fp = NULL;
+-	char found_path[PATH_MAX];
++	char found_path[PATH_MAX], failed_path[PATH_MAX];
+ 	struct saved_data *data = rec->data;
+ 	int result = FILE_OK, error = 0;
+ 
+@@ -1412,6 +1436,7 @@ static int process_file(const char *path, const char *suffix,
+ 		struct saved_data staged = {};
+ 
+ 		errno = 0;
++		found_path[0] = '\0';
  		fp = open_file(path, suffix, found_path, sizeof(found_path),
  			       &sb, i > 0);
  		if (fp == NULL) {
--			if (errno == ENOENT)
--				rc = FILE_MISSING;
--			else
--				rc = read_failure();
-+			rc = errno == ENOENT ? FILE_MISSING : FILE_ERROR;
- 			goto failed;
+@@ -1460,8 +1485,10 @@ static int process_file(const char *path, const char *suffix,
+ 					 found_path);
+ 		if (!rc) {
+ 			fclose_errno_safe(fp);
+-			return publish_staged(data, &staged) ? FILE_ERROR :
+-							       FILE_OK;
++			if (!publish_staged(data, &staged))
++				return FILE_OK;
++			log_load_failure(found_path);
++			return FILE_ERROR;
  		}
  
-@@ -1447,7 +1427,7 @@ static int process_file(const char *path, const char *suffix,
- 
- 		rc = fcontext_is_binary(fp);
- 		if (rc < 0) {
--			rc = read_failure();
-+			rc = FILE_ERROR;
- 			goto failed;
- 		}
- 
-@@ -1471,8 +1451,7 @@ static int process_file(const char *path, const char *suffix,
- 		rec->data = data;
- 
- 		if (rc) {
--			if (ferror(fp))
--				rc = read_failure();
-+			rc = FILE_ERROR;
- 			goto failed;
- 		}
- 
-@@ -1485,7 +1464,7 @@ static int process_file(const char *path, const char *suffix,
- 							       FILE_OK;
- 		}
- 
--		rc = digest_failure();
-+		rc = FILE_ERROR;
- failed:
+ 		rc = FILE_ERROR;
+@@ -1469,6 +1496,9 @@ failed:
  		if (result == FILE_OK || rc == FILE_ERROR) {
  			result = rc;
-@@ -1582,6 +1561,30 @@ static char *selabel_apply_subs(const struct selabel_sub *subs, uint32_t num,
+ 			error = errno;
++			/* The file that open_file() chose or could not use. */
++			snprintf(failed_path, sizeof(failed_path), "%s",
++				 found_path[0] ? found_path : path);
+ 		}
+ 		if (fp)
+ 			fclose_errno_safe(fp);
+@@ -1476,6 +1506,8 @@ failed:
+ 	}
+ 
+ 	errno = error ? error : EINVAL;
++	if (result == FILE_ERROR)
++		log_load_failure(failed_path);
+ 	return result;
  }
  
- #if !defined(BUILD_HOST) && !defined(ANDROID)
-+/*
-+ * Find a default input file in the configuration roots, see
-+ * selinux_policy_resolve(). Returns 0 with the path to open in @out, also
-+ * for a file that no root has or that the caller is refused in every root
-+ * that has it (EACCES, EPERM): the open tells that again, and fails for the
-+ * latter. Returns -1 with errno set for any other error of the lookup, which
-+ * does not say that the file is missing: an input that cannot be looked up
-+ * must not be left out silently, be it optional or not.
-+ */
-+static int resolve_input(const char *path, const char *sibling, char *out,
-+			 size_t outlen)
-+{
-+	int saved_errno;
-+
-+	if (selinux_policy_resolve(path, sibling, out, outlen) == 0 ||
-+	    errno == ENOENT || errno == EACCES || errno == EPERM)
-+		return 0;
-+
-+	saved_errno = errno;
-+	selinux_log(SELINUX_ERROR, "%s:  cannot be looked up:  %m\n", out);
-+	errno = saved_errno;
-+	return -1;
-+}
-+
- static int selabel_subs_init(const char *path, struct selabel_digest *digest,
- 			     struct selabel_sub **out_subs, uint32_t *out_num,
- 			     uint32_t *out_alloc)
-@@ -1600,17 +1603,8 @@ static int selabel_subs_init(const char *path, struct selabel_digest *digest,
- 
+@@ -1604,7 +1636,10 @@ static int selabel_subs_init(const char *path, struct selabel_digest *digest,
  	cfg = fopen(path, "re");
  	if (!cfg) {
--		/*
--		 * The file is optional: it is not fatal if it does not exist
--		 * or cannot be opened.
--		 */
--		if (errno == ENOMEM)
--			return -1;
--		if (errno != ENOENT)
--			selinux_log(SELINUX_WARNING,
--				    "%s:  cannot be read, ignoring it:  %m\n",
--				    path);
--		return 0;
-+		/* If the file does not exist, it is not fatal */
-+		return (errno == ENOENT) ? 0 : -1;
+ 		/* If the file does not exist, it is not fatal */
+-		return (errno == ENOENT) ? 0 : -1;
++		if (errno == ENOENT)
++			return 0;
++		log_load_failure(path);
++		return -1;
  	}
  
  	while (fgets_unlocked(buf, sizeof(buf), cfg)) {
-@@ -1707,17 +1701,14 @@ static int selabel_subs_init(const char *path, struct selabel_digest *digest,
+@@ -1729,6 +1764,7 @@ static int selabel_subs_init(const char *path, struct selabel_digest *digest,
  
- 	/* Do not use a part of the substitutions. */
- 	if (ferror(cfg))
--		goto unreadable;
-+		goto err;
- 
- 	if (fstat(fileno(cfg), &sb) < 0)
--		goto unreadable;
-+		goto err;
- 
- 	/* This reads the file again if a digest is wanted. */
--	if (digest_add_specfile(digest, cfg, NULL, sb.st_size, path) < 0) {
--		if (digest_failure() == FILE_ERROR)
--			goto err;
--		goto unreadable;
--	}
-+	if (digest_add_specfile(digest, cfg, NULL, sb.st_size, path) < 0)
-+		goto err;
- 
- 	/* LIFO order for backward compatibility */
- 	for (uint32_t i = 0; i < tmp_num / 2; i++) {
-@@ -1736,16 +1727,8 @@ static int selabel_subs_init(const char *path, struct selabel_digest *digest,
- 
- 	return 0;
- 
--unreadable:
--	if (read_failure() == FILE_UNREADABLE) {
--		selinux_log(SELINUX_WARNING,
--			    "%s:  cannot be read, ignoring it:  %m\n", path);
--		rc = 0;
--		goto out;
--	}
  err:
  	rc = -1;
--out:
++	log_load_failure(path);
  	free(dst_cpy);
  	free(src_cpy);
  	for (uint32_t i = 0; i < tmp_num; i++) {
-@@ -1963,14 +1946,16 @@ static int init(struct selabel_handle *rec, const struct selinux_opt *opts,
- 		 * open_file(), so a lower-priority compiled form never
- 		 * shadows a higher-priority text file.
- 		 */
--		selinux_policy_resolve(selinux_file_context_path(), ".bin",
--				       resolved, sizeof(resolved));
-+		if (resolve_input(selinux_file_context_path(), ".bin", resolved,
-+				  sizeof(resolved)))
-+			goto finish;
- 		rec->spec_files[0] = strdup(resolved);
- 		if (rec->spec_files[0] == NULL)
- 			goto finish;
- 
--		selinux_policy_resolve(selinux_file_context_subs_dist_path(),
--				       NULL, subs_file, sizeof(subs_file));
-+		if (resolve_input(selinux_file_context_subs_dist_path(), NULL,
-+				  subs_file, sizeof(subs_file)))
-+			goto finish;
- 		status = selabel_subs_init(subs_file, rec->digest,
- 					   &data->dist_subs,
- 					   &data->dist_subs_num,
-@@ -1978,8 +1963,11 @@ static int init(struct selabel_handle *rec, const struct selinux_opt *opts,
- 		if (status)
- 			goto finish;
- 
--		selinux_policy_resolve(selinux_file_context_subs_path(), NULL,
--				       subs_file, sizeof(subs_file));
-+		if (resolve_input(selinux_file_context_subs_path(), NULL,
-+				  subs_file, sizeof(subs_file))) {
-+			status = -1;
-+			goto finish;
-+		}
- 		status = selabel_subs_init(subs_file, rec->digest, &data->subs,
- 					   &data->subs_num, &data->subs_alloc);
- 		if (status)
-@@ -2009,8 +1997,11 @@ static int init(struct selabel_handle *rec, const struct selinux_opt *opts,
- 
- 			snprintf(opt_path, sizeof(opt_path), "%s.%s",
- 				 selinux_file_context_path(), opt_suffixes[i]);
--			selinux_policy_resolve(opt_path, ".bin", resolved,
--					       sizeof(resolved));
-+			if (resolve_input(opt_path, ".bin", resolved,
-+					  sizeof(resolved))) {
-+				status = -1;
-+				goto finish;
-+			}
- 			rec->spec_files[num_required_paths + i] =
- 				strdup(resolved);
- 			if (rec->spec_files[num_required_paths + i] == NULL) {
-@@ -2059,11 +2050,7 @@ static int init(struct selabel_handle *rec, const struct selinux_opt *opts,
- 
- 		status = process_file(path, NULL, rec, prefix, rec->digest,
- 				      num_required_paths + i);
--		if (status == FILE_UNREADABLE)
--			COMPAT_LOG(SELINUX_WARNING,
--				   "%s:  cannot be read, ignoring it:  %m\n",
--				   path);
--		else if (status == FILE_ERROR)
-+		if (status == FILE_ERROR)
- 			goto finish;
- 	}
- 
 diff --git a/libselinux/src/selinux_config.c b/libselinux/src/selinux_config.c
-index 6c942b6b1ee8..001b5935cd20 100644
+index 001b5935cd20..b01fcf89c9f0 100644
 --- a/libselinux/src/selinux_config.c
 +++ b/libselinux/src/selinux_config.c
-@@ -619,32 +619,60 @@ int selinux_policy_open(const char *path, int flags)
- 	return -1;
- }
- 
-+int selinux_policy_readable(const char *path)
-+{
-+	int fd;
-+
-+	if (faccessat(AT_FDCWD, path, R_OK, AT_EACCESS) == 0)
-+		return 0;
-+	if (errno != EACCES && errno != EPERM)
-+		return -1;
-+	fd = open(path, O_RDONLY | O_CLOEXEC | O_NONBLOCK | O_NOCTTY);
-+	if (fd < 0)
-+		return -1;
-+	close(fd);
-+	return 0;
-+}
-+
- int selinux_policy_resolve(const char *path, const char *sibling, char *out,
- 			   size_t outlen)
- {
- 	char probe[PATH_MAX];
- 	char refused[PATH_MAX];
- 	unsigned int i;
--	bool unreadable = false;
-+	int refused_errno = 0;
- 
- 	__selinux_once(once, init_selinux_config);
- 
- 	if (strlcpy(out, path, outlen) >= outlen)
- 		goto noent;
- 	for (i = 0;; i++) {
--		if (faccessat(AT_FDCWD, out, R_OK, AT_EACCESS) == 0)
-+		if (selinux_policy_readable(out) == 0)
- 			return 0;
--		if (errno == EACCES && !unreadable) {
-+		/*
-+		 * Only a file that is not there, or that the caller is
-+		 * refused (EACCES, EPERM), falls through to the next root,
-+		 * which may have one that can be read. Any other error does
-+		 * not tell that this root has no such file, so neither is a
-+		 * file of a later root used in its place nor the file
-+		 * reported as missing.
-+		 */
-+		if (errno != ENOENT && errno != EACCES && errno != EPERM)
-+			return -1;
-+		if (errno != ENOENT && !refused_errno) {
-+			refused_errno = errno;
- 			strlcpy(refused, out, sizeof(refused));
--			unreadable = true;
- 		}
- 		if (sibling) {
- 			snprintf(probe, sizeof(probe), "%s%s", out, sibling);
--			if (faccessat(AT_FDCWD, probe, R_OK, AT_EACCESS) == 0)
-+			if (selinux_policy_readable(probe) == 0)
+@@ -668,8 +668,11 @@ int selinux_policy_resolve(const char *path, const char *sibling, char *out,
+ 			if (selinux_policy_readable(probe) == 0)
  				return 0;
--			if (errno == EACCES && !unreadable) {
-+			if (errno != ENOENT && errno != EACCES &&
-+			    errno != EPERM)
-+				return -1;
-+			if (errno != ENOENT && !refused_errno) {
-+				refused_errno = errno;
+ 			if (errno != ENOENT && errno != EACCES &&
+-			    errno != EPERM)
++			    errno != EPERM) {
++				/* Name the file that the error is about. */
++				strlcpy(out, probe, outlen);
+ 				return -1;
++			}
+ 			if (errno != ENOENT && !refused_errno) {
+ 				refused_errno = errno;
  				strlcpy(refused, out, sizeof(refused));
--				unreadable = true;
- 			}
- 		}
- 		if (!selinux_policyroots[i + 1] ||
-@@ -654,9 +682,9 @@ int selinux_policy_resolve(const char *path, const char *sibling, char *out,
- 	}
- 
- 	/* Let callers report a read denial even if only a fallback refused. */
--	if (unreadable) {
-+	if (refused_errno) {
- 		strlcpy(out, refused, outlen);
--		errno = EACCES;
-+		errno = refused_errno;
- 		return -1;
- 	}
- 	/* Nothing found: leave primary path in @out for diagnostics. */
 diff --git a/libselinux/src/selinux_internal.h b/libselinux/src/selinux_internal.h
-index da7c801385b0..97507c2f6f66 100644
+index 97507c2f6f66..f6cf071f30f4 100644
 --- a/libselinux/src/selinux_internal.h
 +++ b/libselinux/src/selinux_internal.h
-@@ -126,15 +126,31 @@ const char *const *selinux_policy_roots(void);
-  */
- FILE *selinux_policy_fopen(const char *path, const char *mode);
- 
-+/*
-+ * Whether @path can be read with the effective credentials: 0, or -1 with
-+ * errno set. A refusal of the access check (EACCES, EPERM) is not the
-+ * answer yet. The check may be refused where the file is not, and for a
-+ * file that is not there: a seccomp filter that fails faccessat2(2) with
-+ * EPERM refuses every path. What open(2) says about the file counts then.
-+ * Internal only.
-+ */
-+int selinux_policy_readable(const char *path);
-+
- /*
-  * Resolve @path against the configuration-root list: write into @out
-  * the first remapping under which @out (or @out concatenated with
-  * @sibling, when the base file is optional but a sibling such as .bin
-  * may exist alone) is readable with effective credentials. If no root has
-  * the file, @out receives @path unchanged and -1 is returned with errno
-- * ENOENT. If there is no readable fallback for an unreadable file, @out
-- * receives the first refused base path and -1 is returned with errno
-- * EACCES. Internal only.
-+ * ENOENT. A file that the caller is refused, with EACCES or EPERM, is
-+ * passed over like one that is not there. A refused access check alone
-+ * does not tell that: it may be refused for every path, as by a seccomp
-+ * filter for faccessat2(2), so the file is opened then, and is refused or
-+ * not there if open(2) says so. If there is no readable fallback for a
-+ * refused file, @out receives the first refused base path and -1 is
-+ * returned with the errno of that refusal. Any other error of a lookup
-+ * ends the search: @out is the base path of the root that it occurred in,
-+ * and -1 is returned with that errno. Internal only.
+@@ -148,9 +148,10 @@ int selinux_policy_readable(const char *path);
+  * filter for faccessat2(2), so the file is opened then, and is refused or
+  * not there if open(2) says so. If there is no readable fallback for a
+  * refused file, @out receives the first refused base path and -1 is
+- * returned with the errno of that refusal. Any other error of a lookup
+- * ends the search: @out is the base path of the root that it occurred in,
+- * and -1 is returned with that errno. Internal only.
++ * returned with the errno of that refusal: opening that path or its
++ * sibling tells which of them is refused. Any other error of a lookup
++ * ends the search: @out is the path that it occurred for, with @sibling
++ * if that is the one, and -1 is returned with that errno. Internal only.
   */
  int selinux_policy_resolve(const char *path, const char *sibling, char *out,
  			   size_t outlen);
-diff --git a/libselinux/tests/.gitignore b/libselinux/tests/.gitignore
-index 9256fb198152..1f04e03ee69a 100644
---- a/libselinux/tests/.gitignore
-+++ b/libselinux/tests/.gitignore
-@@ -33,3 +33,4 @@ test-restorecon-digest
- /test-none-precedence
- /test-regex-stems
- /test-label-read-error
-+/test-default-lookup-error
-diff --git a/libselinux/tests/Makefile b/libselinux/tests/Makefile
-index 9521603b2bae..4f563804ebb4 100644
---- a/libselinux/tests/Makefile
-+++ b/libselinux/tests/Makefile
-@@ -63,12 +63,14 @@ test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-r
- 	./test-none-precedence ../utils/sefcontext_compile
- 	./test-regex-stems ../utils/sefcontext_compile
- 	./test-label-read-error ../utils/sefcontext_compile
-+	./test-default-lookup-error ../utils/sefcontext_compile
- 
- clean:
- 	rm -f test-context-level
- 	rm -f test-restorecon-digest test-restorecon-errors test-restorecon-errno test-restorecon-exclude test-restorecon-xdev test-label-init-oom test-label-merge test-substitution-hash test-substitution-restorecon test-readable-fallback test-digest-inputs
- 	rm -f test-label-fallback
- 	rm -f test-optional-files
-+	rm -f test-default-lookup-error
- 	rm -f test-load-policy-version
- 	rm -f test-auxiliary-duplicates
- 	rm -f test-android-specfiles android-label.o android-backend.o
-@@ -105,7 +107,11 @@ test-label-fallback: test_label_fallback.c ../src/libselinux.a
- 
- test: test-optional-files
- test-optional-files: test_optional_files.c ../src/libselinux.a
--	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=mmap,--wrap=mmap64,--wrap=fread,--wrap=__fread_chk,--wrap=realloc,--wrap=digest_add_specfile,--wrap=stat,--wrap=stat64,--wrap=__stat64_time64 $(PCRE_LDLIBS) -ldl -pthread
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=mmap,--wrap=mmap64,--wrap=fopen,--wrap=fopen64,--wrap=fread,--wrap=__fread_chk,--wrap=realloc,--wrap=digest_add_specfile,--wrap=stat,--wrap=stat64,--wrap=__stat64_time64 $(PCRE_LDLIBS) -ldl -pthread
-+
-+test: test-default-lookup-error
-+test-default-lookup-error: test_default_lookup_error.c ../src/selinux_config.c ../src/libselinux.a
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ test_default_lookup_error.c ../src/libselinux.a -Wl,--wrap=faccessat $(PCRE_LDLIBS) -pthread
- 
- test-substitution-hash: test_substitution_hash.c ../src/libselinux.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(PCRE_LDLIBS) -pthread
 diff --git a/libselinux/tests/test_default_lookup_error.c b/libselinux/tests/test_default_lookup_error.c
-new file mode 100644
-index 000000000000..e4f16a1d475d
---- /dev/null
+index e4f16a1d475d..5843ee45598a 100644
+--- a/libselinux/tests/test_default_lookup_error.c
 +++ b/libselinux/tests/test_default_lookup_error.c
-@@ -0,0 +1,473 @@
-+/* SPDX-License-Identifier: CC0-1.0 */
-+/*
-+ * The default file_contexts inputs are looked up in the configuration
-+ * roots, here "admin" and "vendor", before they are opened. A lookup that
-+ * fails with anything but "no such file" or a refusal does not say that the
-+ * root has no such file: selabel_open() has to fail then, and must neither
-+ * take the input for missing nor take it from the other root. A refused
-+ * access check, "permission denied" or "operation not permitted", does not
-+ * say that the file is there, or that it cannot be read: a seccomp filter
-+ * for faccessat2(2) refuses every path. The input is then the first file in
-+ * the roots that can be opened, and a refusal is only reported for a file
-+ * that cannot be opened either, if no root has one that can. The same holds
-+ * where the file and its compiled form are chosen from: the newer one of
-+ * those that can be opened applies, whichever access checks are refused.
-+ */
-+#define _GNU_SOURCE
-+#undef NDEBUG
-+#include <assert.h>
-+#include <stddef.h>
-+#include <linux/filter.h>
-+#include <linux/seccomp.h>
-+#include <sys/prctl.h>
-+#include <sys/stat.h>
-+#include <sys/syscall.h>
-+#include <sys/wait.h>
-+#include <time.h>
-+#include <selinux/label.h>
-+/* Use private configuration roots without modifying host configuration. */
-+#include "../src/selinux_config.c"
-+
-+int __real_faccessat(int dirfd, const char *path, int mode, int flags);
-+int __wrap_faccessat(int dirfd, const char *path, int mode, int flags);
-+
-+static const char *suffixes[] = { "", ".local", ".homedirs", ".subs",
-+				  ".subs_dist" };
-+#define INPUTS (sizeof(suffixes) / sizeof(suffixes[0]))
-+/* Where the input is, and which lookup fails: one of them, or every one. */
-+enum where { VENDOR_ONLY, BOTH };
-+enum lookup { NONE, ADMIN, VENDOR, ADMIN_BIN, ALL };
-+/* A file of the admin root in the checks of the lookup itself. */
-+enum file { ABSENT, READABLE, UNREADABLE };
-+
-+static const char *compiler;
-+static char fail_path[PATH_MAX];
-+static int fail_errno;
-+static bool fail_all;
-+static unsigned int hits, errors;
-+
-+int __wrap_faccessat(int dirfd, const char *path, int mode, int flags)
-+{
-+	if (fail_errno && (fail_all || !strcmp(path, fail_path))) {
-+		hits++;
-+		errno = fail_errno;
-+		return -1;
-+	}
-+	return __real_faccessat(dirfd, path, mode, flags);
-+}
-+
-+static int __attribute__((format(printf, 2, 3)))
-+log_callback(int type, const char *fmt, ...)
-+{
-+	(void)fmt;
-+	if (type == SELINUX_ERROR)
-+		errors++;
-+	return 0;
-+}
-+
-+static void put(const char *root, const char *suffix, const char *text)
-+{
-+	char path[PATH_MAX];
-+	FILE *fp;
-+
-+	snprintf(path, sizeof(path), "%s/contexts/files/file_contexts%s", root,
-+		 suffix);
-+	fp = fopen(path, "we");
-+	assert(fp && fputs(text, fp) >= 0 && fclose(fp) == 0);
-+}
-+
-+/* Replace path by path.bin. */
-+static void compile(const char *path)
-+{
-+	int status;
-+	pid_t pid;
-+
-+	pid = fork();
-+	assert(pid >= 0);
-+	if (!pid) {
-+		execl(compiler, compiler, path, (char *)NULL);
-+		_exit(127);
-+	}
-+	assert(waitpid(pid, &status, 0) == pid);
-+	assert(WIFEXITED(status) && WEXITSTATUS(status) == 0);
-+	assert(unlink(path) == 0);
-+}
-+
-+static void root_dir(const char *root, bool create)
-+{
-+	char path[PATH_MAX];
-+
-+	if (create) {
-+		assert(mkdir(root, 0700) == 0);
-+		snprintf(path, sizeof(path), "%s/contexts", root);
-+		assert(mkdir(path, 0700) == 0);
-+		snprintf(path, sizeof(path), "%s/contexts/files", root);
-+		assert(mkdir(path, 0700) == 0);
-+		return;
-+	}
-+	for (size_t i = 0; i < INPUTS; i++) {
-+		snprintf(path, sizeof(path),
-+			 "%s/contexts/files/file_contexts%s", root,
-+			 suffixes[i]);
-+		assert(unlink(path) == 0 || errno == ENOENT);
-+	}
-+	snprintf(path, sizeof(path), "%s/contexts/files", root);
-+	assert(rmdir(path) == 0);
-+	snprintf(path, sizeof(path), "%s/contexts", root);
-+	assert(rmdir(path) == 0);
-+	assert(rmdir(root) == 0);
-+}
-+
-+/* The text of an input whose entries give /probe the type of its root. */
-+static const char *text(size_t input, const char *root)
-+{
-+	static char buf[256];
-+
-+	if (input == 3 || input == 4)
-+		snprintf(buf, sizeof(buf), "/probe /%s\n", root);
-+	else
-+		snprintf(buf, sizeof(buf),
-+			 "/probe system_u:object_r:%s_t:s0\n"
-+			 "/admin system_u:object_r:admin_t:s0\n"
-+			 "/vendor system_u:object_r:vendor_t:s0\n",
-+			 input ? root : "base");
-+	return buf;
-+}
-+
-+static void roots(char *tmp, char *admin, char *vendor, size_t len)
-+{
-+	assert(mkdtemp(tmp));
-+	snprintf(admin, len, "%s/admin", tmp);
-+	snprintf(vendor, len, "%s/vendor", tmp);
-+	root_dir(admin, true);
-+	root_dir(vendor, true);
-+	assert(selinux_set_policy_root(admin) == 0);
-+	selinux_policyroots[1] = strdup(vendor);
-+	assert(selinux_policyroots[1]);
-+}
-+
-+static void run(size_t input, enum where where, enum lookup lookup, int error)
-+{
-+	char tmp[] = "/tmp/selinux-lookup-error-XXXXXX";
-+	char admin[256], vendor[256];
-+	struct selabel_handle *h;
-+
-+	roots(tmp, admin, vendor, sizeof(admin));
-+
-+	/* file_contexts itself is the input, or is where the admin has it */
-+	if (input)
-+		put(admin, "", text(0, "base"));
-+	put(vendor, suffixes[input], text(input, "vendor"));
-+	if (where == BOTH)
-+		put(admin, suffixes[input], text(input, "admin"));
-+
-+	snprintf(fail_path, sizeof(fail_path),
-+		 "%s/contexts/files/file_contexts%s%s",
-+		 lookup == VENDOR ? vendor : admin, suffixes[input],
-+		 lookup == ADMIN_BIN ? ".bin" : "");
-+	fail_errno = lookup == NONE ? 0 : error;
-+	fail_all = lookup == ALL;
-+	hits = errors = 0;
-+	errno = 0;
-+	h = selabel_open(SELABEL_CTX_FILE, NULL, 0);
-+	fail_errno = 0;
-+
-+	if (lookup == NONE || (lookup == VENDOR && where == BOTH) ||
-+	    error == EPERM || error == EACCES) {
-+		/*
-+		 * Found before the lookup that fails, or the access check
-+		 * is refused: the input applies, from the first root that
-+		 * has it, whichever checks are refused.
-+		 */
-+		const char *type = where == BOTH ? ":admin_t:" : ":vendor_t:";
-+		char *context = NULL;
-+
-+		if (!input)
-+			type = ":base_t:";
-+		assert(h && errors == 0);
-+		if (lookup == NONE || (lookup == VENDOR && where == BOTH))
-+			assert(hits == 0);
-+		else
-+			assert(hits >= 1);
-+		assert(selabel_lookup_raw(h, &context, "/probe", S_IFREG) == 0);
-+		assert(strstr(context, type));
-+		freecon(context);
-+		selabel_close(h);
-+	} else {
-+		assert(h == NULL && errno == error);
-+		assert(hits == 1 && errors == 1);
-+	}
-+
-+	root_dir(admin, false);
-+	root_dir(vendor, false);
-+	assert(rmdir(tmp) == 0);
-+}
-+
-+/*
-+ * The lookup of one file fails with @error: of the input in one root, or
-+ * of its compiled form. Returns the number of cases.
-+ */
-+static unsigned int one_lookup(size_t input, int error)
-+{
-+	/* An input that only the vendor has, e.g. .subs_dist */
-+	run(input, VENDOR_ONLY, VENDOR, error);
-+	run(input, VENDOR_ONLY, ADMIN, error);
-+	run(input, BOTH, ADMIN, error);
-+	run(input, BOTH, VENDOR, error);
-+	/* The substitution files have no compiled form. */
-+	if (input >= 3)
-+		return 4;
-+	run(input, VENDOR_ONLY, ADMIN_BIN, error);
-+	return 5;
-+}
-+
-+/*
-+ * An input that the admin root has as a text file and in a compiled form
-+ * that gives /probe another type, one of them older than the other, while
-+ * the access check of one of them or of every file is refused. Both can be
-+ * opened, so the newer one applies, as it does without the refusal, and
-+ * neither the older one nor the file of the vendor root does.
-+ */
-+static void siblings(size_t input, bool bin_newer, enum lookup lookup,
-+		     int error)
-+{
-+	char tmp[] = "/tmp/selinux-lookup-error-XXXXXX";
-+	char admin[256], vendor[256], file[PATH_MAX - 8], bin[PATH_MAX];
-+	struct timespec times[2] = { { 0, UTIME_OMIT }, { 0, 0 } };
-+	const char *type = input ? ":admin_t:" : ":base_t:";
-+	struct selabel_handle *h;
-+	char *context = NULL;
-+
-+	roots(tmp, admin, vendor, sizeof(admin));
-+
-+	if (input)
-+		put(admin, "", text(0, "base"));
-+	put(vendor, suffixes[input], text(input, "vendor"));
-+	snprintf(file, sizeof(file), "%s/contexts/files/file_contexts%s", admin,
-+		 suffixes[input]);
-+	snprintf(bin, sizeof(bin), "%s.bin", file);
-+	put(admin, suffixes[input], text(1, "bin"));
-+	compile(file);
-+	put(admin, suffixes[input], text(input, "admin"));
-+	times[1].tv_sec = time(NULL) - 100;
-+	assert(utimensat(AT_FDCWD, bin_newer ? file : bin, times, 0) == 0);
-+
-+	snprintf(fail_path, sizeof(fail_path), "%s",
-+		 lookup == ADMIN_BIN ? bin : file);
-+	fail_errno = lookup == NONE ? 0 : error;
-+	fail_all = lookup == ALL;
-+	hits = errors = 0;
-+	h = selabel_open(SELABEL_CTX_FILE, NULL, 0);
-+	fail_errno = 0;
-+
-+	assert(h && errors == 0);
-+	assert(lookup == NONE ? hits == 0 : hits >= 1);
-+	assert(selabel_lookup_raw(h, &context, "/probe", S_IFREG) == 0);
-+	assert(strstr(context, bin_newer ? ":bin_t:" : type));
-+	freecon(context);
-+	selabel_close(h);
-+
-+	assert(unlink(bin) == 0);
-+	root_dir(admin, false);
-+	root_dir(vendor, false);
-+	assert(rmdir(tmp) == 0);
-+}
-+
-+/*
-+ * What the lookup itself returns if access checks are refused, for a file
-+ * and its compiled form that the admin root has, has not, or has without
-+ * the permission to read them: the first file that can be opened, else the
-+ * path and the error of the first file that cannot be opened for lack of
-+ * permission, else that there is no file. Which checks are refused, and
-+ * how, makes no difference.
-+ */
-+static void resolve(enum file file, enum file bin, bool vendor_has,
-+		    enum lookup lookup, int error)
-+{
-+	char tmp[] = "/tmp/selinux-lookup-error-XXXXXX";
-+	char admin[256], vendor[256], path[PATH_MAX], other[PATH_MAX];
-+	char out[PATH_MAX], bin_path[PATH_MAX + 8];
-+	const char *suffix = ".local";
-+	int rc;
-+
-+	roots(tmp, admin, vendor, sizeof(admin));
-+
-+	snprintf(path, sizeof(path), "%s/contexts/files/file_contexts%s", admin,
-+		 suffix);
-+	snprintf(other, sizeof(other), "%s/contexts/files/file_contexts%s",
-+		 vendor, suffix);
-+	snprintf(bin_path, sizeof(bin_path), "%s.bin", path);
-+	if (file != ABSENT) {
-+		put(admin, suffix, text(1, "admin"));
-+		assert(chmod(path, file == READABLE ? 0600 : 0) == 0);
-+	}
-+	if (bin != ABSENT) {
-+		/* Not a compiled file, but it is not read here. */
-+		put(admin, ".local.bin", text(1, "admin"));
-+		assert(chmod(bin_path, bin == READABLE ? 0600 : 0) == 0);
-+	}
-+	if (vendor_has)
-+		put(vendor, suffix, text(1, "vendor"));
-+
-+	snprintf(fail_path, sizeof(fail_path),
-+		 "%s/contexts/files/file_contexts%s%s", admin, suffix,
-+		 lookup == ADMIN_BIN ? ".bin" : "");
-+	fail_errno = lookup == NONE ? 0 : error;
-+	fail_all = lookup == ALL;
-+	hits = 0;
-+	errno = 0;
-+	rc = selinux_policy_resolve(path, ".bin", out, sizeof(out));
-+	fail_errno = 0;
-+
-+	if (lookup == ADMIN)
-+		assert(hits == 1);
-+	if (file == READABLE || bin == READABLE)
-+		assert(rc == 0 && !strcmp(out, path));
-+	else if (vendor_has)
-+		assert(rc == 0 && !strcmp(out, other));
-+	else if (file == UNREADABLE || bin == UNREADABLE)
-+		assert(rc == -1 && errno == EACCES && !strcmp(out, path));
-+	else
-+		assert(rc == -1 && errno == ENOENT && !strcmp(out, path));
-+
-+	assert(unlink(bin_path) == 0 || errno == ENOENT);
-+	root_dir(admin, false);
-+	root_dir(vendor, false);
-+	assert(rmdir(tmp) == 0);
-+}
-+
-+/*
-+ * Have the kernel refuse every faccessat2(2) of this process with @error,
-+ * as the seccomp filters of some container runtimes do for a system call
-+ * that they do not know. Returns -1 if that cannot be done here.
-+ */
-+static int refuse_faccessat2(int error)
-+{
-+#ifdef __NR_faccessat2
-+	struct sock_filter filter[] = {
-+		BPF_STMT(BPF_LD | BPF_W | BPF_ABS,
-+			 offsetof(struct seccomp_data, nr)),
-+		BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, __NR_faccessat2, 0, 1),
-+		BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ERRNO | error),
-+		BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ALLOW),
-+	};
-+	struct sock_fprog prog = {
-+		.len = sizeof(filter) / sizeof(filter[0]),
-+		.filter = filter,
-+	};
-+
-+	if (prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) ||
-+	    prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, &prog))
-+		return -1;
-+	/* The C library may check the access in another way. */
-+	if (__real_faccessat(AT_FDCWD, "/", R_OK, AT_EACCESS) == 0 ||
-+	    errno != error)
-+		return -1;
-+	return 0;
-+#else
-+	(void)error;
-+	return -1;
-+#endif
-+}
-+
-+/*
-+ * Every input in one root or in both, and next to a compiled form, with
-+ * such a filter: as without it. Returns the number of cases, 0 if the
-+ * filter cannot be installed.
-+ */
-+static unsigned int filtered(int error)
-+{
-+	int status;
-+	pid_t pid;
-+
-+	fflush(stdout);
-+	pid = fork();
-+	assert(pid >= 0);
-+	if (!pid) {
-+		if (refuse_faccessat2(error))
-+			_exit(77);
-+		for (size_t input = 0; input < INPUTS; input++) {
-+			run(input, VENDOR_ONLY, NONE, 0);
-+			run(input, BOTH, NONE, 0);
-+			if (input < 3) {
-+				siblings(input, false, NONE, 0);
-+				siblings(input, true, NONE, 0);
-+			}
-+		}
-+		_exit(0);
-+	}
-+	assert(waitpid(pid, &status, 0) == pid);
-+	if (WIFEXITED(status) && WEXITSTATUS(status) == 77) {
-+		printf("No seccomp filter for faccessat2 here, skipped.\n");
-+		return 0;
-+	}
-+	assert(WIFEXITED(status) && WEXITSTATUS(status) == 0);
-+	return 2 * INPUTS + 2 * 3;
-+}
-+
-+int main(int argc, char **argv)
-+{
-+	const int errnos[] = { EIO, ELOOP, ENFILE, ENOTDIR, ENAMETOOLONG };
-+	const int refusals[] = { EACCES, EPERM };
-+	const enum lookup lookups[] = { ADMIN, ADMIN_BIN, ALL };
-+	/* A file without permissions can be read by root. */
-+	const enum file last = geteuid() ? UNREADABLE : READABLE;
-+	unsigned int cases = 0;
-+
-+	assert(argc == 2);
-+	compiler = argv[1];
-+	(void)selinux_policy_root();
-+	selinux_set_callback(SELINUX_CB_LOG, (union selinux_callback){
-+						     .func_log = log_callback,
-+					     });
-+
-+	for (size_t input = 0; input < INPUTS; input++) {
-+		run(input, VENDOR_ONLY, NONE, 0);
-+		run(input, BOTH, NONE, 0);
-+		cases += 2;
-+		for (size_t e = 0; e < sizeof(errnos) / sizeof(errnos[0]); e++)
-+			cases += one_lookup(input, errnos[e]);
-+		for (size_t e = 0; e < 2; e++) {
-+			cases += one_lookup(input, refusals[e]);
-+			/* Every check is refused, e.g. by a seccomp filter. */
-+			run(input, VENDOR_ONLY, ALL, refusals[e]);
-+			run(input, BOTH, ALL, refusals[e]);
-+			cases += 2;
-+		}
-+		if (input >= 3)
-+			continue;
-+		/* The file and its compiled form, either one the newer. */
-+		siblings(input, false, NONE, 0);
-+		siblings(input, true, NONE, 0);
-+		cases += 2;
-+		for (size_t e = 0; e < 2; e++) {
-+			for (size_t l = 0; l < 3; l++) {
-+				siblings(input, false, lookups[l], refusals[e]);
-+				siblings(input, true, lookups[l], refusals[e]);
-+				cases += 2;
-+			}
-+		}
-+	}
-+	cases += filtered(EPERM);
-+	cases += filtered(EACCES);
-+
-+	for (int file = ABSENT; file <= (int)last; file++) {
-+		for (int bin = ABSENT; bin <= (int)last; bin++) {
-+			resolve(file, bin, false, NONE, 0);
-+			resolve(file, bin, true, NONE, 0);
-+			cases += 2;
-+			for (size_t e = 0; e < 2; e++) {
-+				for (size_t l = 0; l < 3; l++) {
-+					resolve(file, bin, false, lookups[l],
-+						refusals[e]);
-+					resolve(file, bin, true, lookups[l],
-+						refusals[e]);
-+					cases += 2;
-+				}
-+			}
-+		}
-+	}
-+
-+	printf("Default input lookup errors: %u cases passed.\n", cases);
-+	return 0;
-+}
-diff --git a/libselinux/tests/test_label_read_error.c b/libselinux/tests/test_label_read_error.c
-index 4a1f317412cd..1afd0f2fb3ab 100644
---- a/libselinux/tests/test_label_read_error.c
-+++ b/libselinux/tests/test_label_read_error.c
-@@ -146,9 +146,6 @@ static void run_case(enum fault mode, enum input input, bool newline)
- 		{ SELABEL_OPT_PATH, input == EXPLICIT ? other : NULL },
- 	};
- 	struct selabel_handle *handle;
--	/* An optional file that cannot be read is ignored, as a whole. */
--	const bool ignored = mode == FAULT_READ &&
--			     (input == LOCAL || input == HOMEDIRS);
- 	int error;
+@@ -16,6 +16,7 @@
+ #define _GNU_SOURCE
+ #undef NDEBUG
+ #include <assert.h>
++#include <stdarg.h>
+ #include <stddef.h>
+ #include <linux/filter.h>
+ #include <linux/seccomp.h>
+@@ -45,6 +46,7 @@ static char fail_path[PATH_MAX];
+ static int fail_errno;
+ static bool fail_all;
+ static unsigned int hits, errors;
++static char last_error[PATH_MAX + 128];
  
- 	assert(mkdtemp(dir));
-@@ -174,17 +171,13 @@ static void run_case(enum fault mode, enum input input, bool newline)
- 	if (mode == FAULT_NONE) {
- 		assert(handle && faults == 0 && errors == 0 && warnings == 0);
- 	} else {
--		assert(faults > 0 && errors > 0);
--		if (ignored) {
--			assert(handle && warnings == 1);
--			check_lookup(handle, "/early", GENERIC);
--			check_lookup(handle, "/etc/shadow", SPECIFIC);
--			selabel_close(handle);
--		} else {
--			/* A partially read file must not be used. */
--			assert(handle == NULL);
--			assert(error == (mode == FAULT_READ ? EIO : ENOMEM));
--		}
-+		/*
-+		 * A partially read file must not be used, and an optional one
-+		 * is not ignored for it either.
-+		 */
-+		assert(faults > 0 && errors > 0 && warnings == 0);
-+		assert(handle == NULL);
-+		assert(error == (mode == FAULT_READ ? EIO : ENOMEM));
- 
- 		/* The same files load once they can be read. */
- 		handle = selabel_open(SELABEL_CTX_FILE, opts, 2);
-diff --git a/libselinux/tests/test_optional_files.c b/libselinux/tests/test_optional_files.c
-index 3ffd5e641c34..3ae24fa19705 100644
---- a/libselinux/tests/test_optional_files.c
-+++ b/libselinux/tests/test_optional_files.c
-@@ -18,9 +18,12 @@
- 
- /*
-  * The .homedirs, .local, .subs and .subs_dist files that selabel_open()
-- * looks for by itself are optional: one that cannot be opened or read is
-- * reported and ignored.  A malformed or invalid entry in one of them is an
-- * error, and so is any failure of a file given with SELABEL_OPT_PATH.
-+ * looks for by itself are optional, but only one that does not exist is left
-+ * out.  Any failure to look up, open, read or map one of them is an error,
-+ * also if the caller is not permitted to (EACCES): a relabel must not go on
-+ * without the entries of a file that exists.  A malformed or invalid entry in
-+ * one of them is an error as well.  So an optional file fails like a file
-+ * given with SELABEL_OPT_PATH, except when it is missing.
-  *
-  * With SELABEL_OPT_DIGEST, which the default handle of selinux_restorecon()
-  * sets, each file is read a second time, which can fail after it was parsed.
-@@ -58,6 +61,28 @@ void *__wrap_mmap64(void *addr, size_t len, int prot, int flags, int fd,
- 	return __wrap_mmap(addr, len, prot, flags, fd, offset);
+ int __wrap_faccessat(int dirfd, const char *path, int mode, int flags)
+ {
+@@ -59,9 +61,14 @@ int __wrap_faccessat(int dirfd, const char *path, int mode, int flags)
+ static int __attribute__((format(printf, 2, 3)))
+ log_callback(int type, const char *fmt, ...)
+ {
+-	(void)fmt;
+-	if (type == SELINUX_ERROR)
++	va_list ap;
++
++	if (type == SELINUX_ERROR) {
+ 		errors++;
++		va_start(ap, fmt);
++		vsnprintf(last_error, sizeof(last_error), fmt, ap);
++		va_end(ap);
++	}
+ 	return 0;
  }
  
-+static const char *open_path;
-+static int open_error;
+@@ -110,6 +117,8 @@ static void root_dir(const char *root, bool create)
+ 			 "%s/contexts/files/file_contexts%s", root,
+ 			 suffixes[i]);
+ 		assert(unlink(path) == 0 || errno == ENOENT);
++		strcat(path, ".bin");
++		assert(unlink(path) == 0 || errno == ENOENT);
+ 	}
+ 	snprintf(path, sizeof(path), "%s/contexts/files", root);
+ 	assert(rmdir(path) == 0);
+@@ -194,8 +203,15 @@ static void run(size_t input, enum where where, enum lookup lookup, int error)
+ 		freecon(context);
+ 		selabel_close(h);
+ 	} else {
++		char message[sizeof(last_error)];
 +
-+FILE *__real_fopen(const char *path, const char *mode);
-+FILE *__wrap_fopen(const char *path, const char *mode);
-+FILE *__wrap_fopen64(const char *path, const char *mode);
-+
-+FILE *__wrap_fopen(const char *path, const char *mode)
-+{
-+	if (open_error && !strcmp(path, open_path)) {
-+		faults++;
-+		errno = open_error;
-+		return NULL;
-+	}
-+	return __real_fopen(path, mode);
-+}
-+
-+FILE *__wrap_fopen64(const char *path, const char *mode)
-+{
-+	return __wrap_fopen(path, mode);
-+}
-+
- static enum { REREAD_OK, REREAD_FAILS, REREAD_SHORT } reread;
- static const char *reread_path;
- static size_t oom_size;
-@@ -199,11 +224,15 @@ static void compile(const char *path)
+ 		assert(h == NULL && errno == error);
+ 		assert(hits == 1 && errors == 1);
++		/* The file that the lookup failed for, be it the .bin. */
++		snprintf(message, sizeof(message),
++			 "%s:  cannot be looked up:  %s\n", fail_path,
++			 strerror(error));
++		assert(!strcmp(last_error, message));
+ 	}
  
- enum problem {
- 	NONE,
-+	MISSING, /* there is no such file */
- 	MODE, /* no permission to open the file */
-+	OPEN, /* the file cannot be opened for another reason */
- 	STAT, /* the file cannot be looked up */
-+	STAT_DENIED, /* ... because that is not permitted */
- 	STAT_OOM, /* ... because memory ran out */
- 	STAT_BIN, /* ... but there is a .bin */
--	MAP, /* a .bin that cannot be mapped */
-+	MAP, /* no permission to map a .bin */
-+	MAP_ERROR, /* a .bin that cannot be mapped for another reason */
+ 	root_dir(admin, false);
+@@ -273,6 +289,48 @@ static void siblings(size_t input, bool bin_newer, enum lookup lookup,
+ 	assert(rmdir(tmp) == 0);
+ }
+ 
++/*
++ * An input that the admin root only has as a .bin, which is a link to
++ * itself or may not be read, and that the vendor root does not have in the
++ * latter case: the message names the .bin, not the text file next to it
++ * that does not exist.
++ */
++static void blamed(size_t input, bool loop)
++{
++	char tmp[] = "/tmp/selinux-lookup-error-XXXXXX";
++	char admin[256], vendor[256], bin[PATH_MAX];
++	char message[sizeof(last_error)];
++	char suffix[32];
++
++	roots(tmp, admin, vendor, sizeof(admin));
++
++	if (input)
++		put(admin, "", text(0, "base"));
++	snprintf(suffix, sizeof(suffix), "%s.bin", suffixes[input]);
++	snprintf(bin, sizeof(bin), "%s/contexts/files/file_contexts%s", admin,
++		 suffix);
++	if (loop) {
++		put(vendor, suffixes[input], text(input, "vendor"));
++		assert(symlink(bin, bin) == 0);
++	} else {
++		/* Not a compiled file, but it cannot be read anyway. */
++		put(admin, suffix, text(input, "admin"));
++		assert(chmod(bin, 0) == 0);
++	}
++
++	errors = 0;
++	errno = 0;
++	assert(selabel_open(SELABEL_CTX_FILE, NULL, 0) == NULL);
++	assert(errno == (loop ? ELOOP : EACCES) && errors == 1);
++	snprintf(message, sizeof(message), "%s:  cannot be %s:  %s\n", bin,
++		 loop ? "looked up" : "loaded", strerror(errno));
++	assert(!strcmp(last_error, message));
++
++	root_dir(admin, false);
++	root_dir(vendor, false);
++	assert(rmdir(tmp) == 0);
++}
++
+ /*
+  * What the lookup itself returns if access checks are refused, for a file
+  * and its compiled form that the admin root has, has not, or has without
+@@ -447,6 +505,13 @@ int main(int argc, char **argv)
+ 				cases += 2;
+ 			}
+ 		}
++		blamed(input, true);
++		cases++;
++		/* A file without permissions can be read by root. */
++		if (geteuid()) {
++			blamed(input, false);
++			cases++;
++		}
+ 	}
+ 	cases += filtered(EPERM);
+ 	cases += filtered(EACCES);
+diff --git a/libselinux/tests/test_optional_files.c b/libselinux/tests/test_optional_files.c
+index 3ae24fa19705..a383319aa176 100644
+--- a/libselinux/tests/test_optional_files.c
++++ b/libselinux/tests/test_optional_files.c
+@@ -4,6 +4,7 @@
+ #include <assert.h>
+ #include <errno.h>
+ #include <fcntl.h>
++#include <stdarg.h>
+ #include <stdbool.h>
+ #include <stdio.h>
+ #include <stdio_ext.h>
+@@ -34,7 +35,8 @@
+ #define INVALID "system_u:object_r:invalid_t:s0"
+ 
+ static int mmap_error;
+-static unsigned int faults, warnings;
++static unsigned int faults, warnings, errors;
++static char last_error[512];
+ static const char *compiler;
+ 
+ void *__real_mmap(void *addr, size_t len, int prot, int flags, int fd,
+@@ -193,9 +195,16 @@ static int validate(char **context)
+ static int __attribute__((format(printf, 2, 3)))
+ log_callback(int type, const char *fmt, ...)
+ {
+-	(void)fmt;
++	va_list ap;
++
+ 	if (type == SELINUX_WARNING)
+ 		warnings++;
++	if (type == SELINUX_ERROR) {
++		errors++;
++		va_start(ap, fmt);
++		vsnprintf(last_error, sizeof(last_error), fmt, ap);
++		va_end(ap);
++	}
+ 	return 0;
+ }
+ 
+@@ -234,6 +243,8 @@ enum problem {
+ 	MAP, /* no permission to map a .bin */
+ 	MAP_ERROR, /* a .bin that cannot be mapped for another reason */
  	MAP_OOM, /* ... because memory ran out */
++	BIN_MODE, /* no permission to open a .bin, without a text file */
++	BIN_LOOP, /* a .bin that is a link to itself, without a text file */
  	MALFORMED,
  	BAD_CONTEXT,
-@@ -225,11 +254,6 @@ static void run_case(const char *suffix, enum problem problem, bool explicit,
- 	const char *const base = "/probe\t" BASE "\n/other\t" LOCAL "\n";
- 	const bool subs = !strncmp(suffix, "subs", 4);
- 	const bool digest = problem >= REREAD;
--	bool ignored = problem == MODE || problem == STAT || problem == MAP ||
--		       problem == REREAD || problem == REREAD_TRUNCATED;
--	unsigned char *digest_value;
--	size_t digest_len, files;
--	char **names;
- 	struct selinux_opt opts[] = {
- 		{ SELABEL_OPT_PATH, fc },
- 		{ SELABEL_OPT_PATH, explicit ? file : NULL },
-@@ -255,19 +279,27 @@ static void run_case(const char *suffix, enum problem problem, bool explicit,
+ 	REREAD, /* a read error when the file is read for the digest */
+@@ -262,7 +273,7 @@ static void run_case(const char *suffix, enum problem problem, bool explicit,
+ 	};
+ 	struct selabel_handle *handle;
+ 	char *context = NULL;
+-	const char *text;
++	const char *text, *blamed = file;
+ 
+ 	assert(mkdtemp(dir));
+ 	assert(snprintf(fc, sizeof(fc), "%s/fc", dir) > 0);
+@@ -279,7 +290,7 @@ static void run_case(const char *suffix, enum problem problem, bool explicit,
  		text = "/probe\t" LOCAL "\n/x\t" INVALID "\n";
  	else
  		text = "/probe\t" LOCAL "\n";
--	put(file, text);
-+	if (problem != MISSING)
-+		put(file, text);
+-	if (problem != MISSING)
++	if (problem != MISSING && problem != BIN_LOOP)
+ 		put(file, text);
  	if (problem == MODE)
  		assert(chmod(file, 0) == 0);
--	if (problem == MAP || problem == MAP_OOM) {
-+	if (problem == MAP || problem == MAP_ERROR || problem == MAP_OOM) {
- 		compile(file);
--		mmap_error = problem == MAP ? EACCES : ENOMEM;
-+		mmap_error = problem == MAP	  ? EACCES :
-+			     problem == MAP_ERROR ? ENODEV :
-+						    ENOMEM;
+@@ -289,6 +300,16 @@ static void run_case(const char *suffix, enum problem problem, bool explicit,
+ 			     problem == MAP_ERROR ? ENODEV :
+ 						    ENOMEM;
  	}
-+	open_path = file;
-+	if (problem == OPEN)
-+		open_error = ENFILE;
++	if (problem == BIN_MODE) {
++		compile(file);
++		assert(chmod(bin, 0) == 0);
++	}
++	if (problem == BIN_LOOP)
++		assert(symlink(bin, bin) == 0);
++	/* The file that fails is the .bin, and the last one that is tried. */
++	if (problem == MAP || problem == MAP_ERROR || problem == MAP_OOM ||
++	    problem == BIN_MODE || problem == BIN_LOOP)
++		blamed = bin;
+ 	open_path = file;
+ 	if (problem == OPEN)
+ 		open_error = ENFILE;
+@@ -313,7 +334,8 @@ static void run_case(const char *suffix, enum problem problem, bool explicit,
+ 		oom_size = strlen(text) + (subs ? 0 : strlen(base));
+ 	overflow = problem == REREAD_OVERFLOW;
  
- 	if (problem == STAT_BIN)
- 		compile(file);
- 	stat_path = file;
- 	if (problem == STAT || problem == STAT_BIN)
- 		stat_error = EIO;
-+	if (problem == STAT_DENIED)
-+		stat_error = EACCES;
- 	if (problem == STAT_OOM)
- 		stat_error = ENOMEM;
- 
-@@ -284,8 +316,9 @@ static void run_case(const char *suffix, enum problem problem, bool explicit,
- 	faults = warnings = 0;
+-	faults = warnings = 0;
++	faults = warnings = errors = 0;
++	last_error[0] = '\0';
  	errno = 0;
  	handle = selabel_open(SELABEL_CTX_FILE, opts, 4);
--	assert((!mmap_error && !stat_error && !digest) || faults > 0);
--	mmap_error = stat_error = 0;
-+	assert((!mmap_error && !stat_error && !open_error && !digest) ||
-+	       faults > 0);
-+	mmap_error = stat_error = open_error = 0;
- 	reread = REREAD_OK;
+ 	assert((!mmap_error && !stat_error && !open_error && !digest) ||
+@@ -323,11 +345,21 @@ static void run_case(const char *suffix, enum problem problem, bool explicit,
  	oom_size = 0;
  	overflow = false;
-@@ -293,18 +326,12 @@ static void run_case(const char *suffix, enum problem problem, bool explicit,
+ 	if (expected_errno) {
++		char message[sizeof(last_error)];
++
  		assert(!handle && errno == expected_errno);
++		/*
++		 * The last message names the file that is to blame and its
++		 * error: the .bin and not the text file, or the reverse.
++		 */
++		snprintf(message, sizeof(message),
++			 "%s:  cannot be loaded:  %s\n", blamed,
++			 strerror(expected_errno));
++		assert(errors > 0 && !strcmp(last_error, message));
  	} else {
  		assert(handle);
--		assert(warnings == (ignored ? 1 : 0));
-+		/* Nothing is said about a file that is left out. */
-+		assert(warnings == 0);
+ 		/* Nothing is said about a file that is left out. */
+-		assert(warnings == 0);
++		assert(warnings == 0 && errors == 0);
  		assert(selabel_lookup_raw(handle, &context, "/probe",
  					  S_IFREG) == 0);
--		assert(!strcmp(context, ignored ? BASE : LOCAL));
-+		assert(!strcmp(context, problem == MISSING ? BASE : LOCAL));
- 		freecon(context);
--		/* A file that is ignored is not in the digest either. */
--		if (digest) {
--			assert(selabel_digest(handle, &digest_value,
--					      &digest_len, &names,
--					      &files) == 0);
--			assert(files == 1 && !strcmp(names[0], fc));
--		}
- 		selabel_close(handle);
- 	}
- 
-@@ -335,26 +362,33 @@ int main(int argc, char **argv)
- 	for (unsigned int v = 0; v < 2; v++) {
- 		for (unsigned int i = 0; i < 4; i++) {
- 			run_case(suffixes[i], NONE, false, v, 0);
--			run_case(suffixes[i], MODE, false, v, 0);
-+			run_case(suffixes[i], MISSING, false, v, 0);
-+			run_case(suffixes[i], MODE, false, v, EACCES);
-+			run_case(suffixes[i], OPEN, false, v, ENFILE);
- 			run_case(suffixes[i], MALFORMED, false, v, EINVAL);
--			run_case(suffixes[i], REREAD, false, v, 0);
-+			/* The stream then reads a directory. */
-+			run_case(suffixes[i], REREAD, false, v, EISDIR);
- 			run_case(suffixes[i], REREAD_OOM, false, v, ENOMEM);
--			run_case(suffixes[i], REREAD_TRUNCATED, false, v, 0);
-+			run_case(suffixes[i], REREAD_TRUNCATED, false, v, EIO);
- 			run_case(suffixes[i], REREAD_OVERFLOW, false, v,
- 				 EOVERFLOW);
--			cases += 7;
-+			cases += 9;
- 			/* There is no .bin for the substitutions. */
- 			if (i >= 2)
- 				continue;
--			run_case(suffixes[i], MAP, false, v, 0);
-+			run_case(suffixes[i], MAP, false, v, EACCES);
-+			run_case(suffixes[i], MAP_ERROR, false, v, ENODEV);
+ 		assert(!strcmp(context, problem == MISSING ? BASE : LOCAL));
+@@ -379,6 +411,11 @@ int main(int argc, char **argv)
+ 			run_case(suffixes[i], MAP, false, v, EACCES);
+ 			run_case(suffixes[i], MAP_ERROR, false, v, ENODEV);
  			run_case(suffixes[i], MAP_OOM, false, v, ENOMEM);
--			run_case(suffixes[i], STAT, false, v, 0);
-+			run_case(suffixes[i], STAT, false, v, EIO);
-+			run_case(suffixes[i], STAT_DENIED, false, v, EACCES);
++			/* A .bin that cannot be used, and no text file. */
++			run_case(suffixes[i], BIN_MODE, false, v, EACCES);
++			run_case(suffixes[i], BIN_MODE, true, v, EACCES);
++			run_case(suffixes[i], BIN_LOOP, false, v, ELOOP);
++			run_case(suffixes[i], BIN_LOOP, true, v, ELOOP);
+ 			run_case(suffixes[i], STAT, false, v, EIO);
+ 			run_case(suffixes[i], STAT_DENIED, false, v, EACCES);
  			run_case(suffixes[i], STAT_OOM, false, v, ENOMEM);
- 			run_case(suffixes[i], STAT_BIN, false, v, 0);
- 			run_case(suffixes[i], STAT, true, v, EIO);
-+			run_case(suffixes[i], STAT_DENIED, true, v, EACCES);
+@@ -388,7 +425,7 @@ int main(int argc, char **argv)
  			run_case(suffixes[i], MODE, true, v, EACCES);
-+			run_case(suffixes[i], OPEN, true, v, ENFILE);
+ 			run_case(suffixes[i], OPEN, true, v, ENFILE);
  			run_case(suffixes[i], MAP, true, v, EACCES);
--			cases += 8;
-+			cases += 12;
+-			cases += 12;
++			cases += 16;
  		}
  	}
  	/* Only a handle that validates its entries looks at the contexts. */
-diff --git a/libselinux/tests/test_readable_fallback.c b/libselinux/tests/test_readable_fallback.c
-index 4a0e2c21fd86..753806fb21e1 100644
---- a/libselinux/tests/test_readable_fallback.c
-+++ b/libselinux/tests/test_readable_fallback.c
-@@ -11,16 +11,6 @@
- static const char *suffixes[] = { "",	   ".local",	 ".homedirs",
- 				  ".subs", ".subs_dist", ".bin" };
- static const char *compiler;
--static unsigned int warnings;
--
--static int __attribute__((format(printf, 2, 3)))
--log_callback(int type, const char *fmt, ...)
--{
--	(void)fmt;
--	if (type == SELINUX_WARNING)
--		warnings++;
--	return 0;
--}
- 
- static void put(const char *path, const char *text, bool readable)
- {
-@@ -119,13 +109,8 @@ static void run(unsigned input, unsigned mode)
- 		assert(utimensat(AT_FDCWD, path, times, 0) == 0);
- 	}
- 	errno = 0;
--	warnings = 0;
- 	struct selabel_handle *h = selabel_open(SELABEL_CTX_FILE, NULL, 0);
--	bool denied = mode == 3 || mode == 4;
--	bool optional = input != 0 && input != 5;
--	/* An optional file that cannot be read is reported and ignored. */
--	assert(warnings == (denied && optional ? 1 : 0));
--	if (denied && !optional) {
-+	if (mode == 3 || mode == 4) {
- 		assert(h == NULL && errno == EACCES);
- 	} else {
- 		char *context = NULL;
-@@ -149,9 +134,6 @@ int main(int argc, char **argv)
- 	if (geteuid() == 0)
- 		assert(setuid(65534) == 0);
- 	(void)selinux_policy_root();
--	selinux_set_callback(SELINUX_CB_LOG, (union selinux_callback){
--						     .func_log = log_callback,
--					     });
- 	unsigned cases = 0;
- 	for (unsigned input = 0; input < 6; input++) {
- 		for (unsigned mode = 0; mode < (input == 5 ? 7U : 5U); mode++) {
 -- 
 2.56.1
 
