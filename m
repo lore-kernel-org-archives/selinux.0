@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492169;
-	b=cwqVLhcsiZZeZ2Z1RBbhG5KGQMFQhg+2ZUanibMs6XupqTbj/2+GCUYodaqTFVdyFv4M
-	 BFnG9eeVzKX7c46PXY5VvQaZWgA6zrV+kj3IkUI/AcB1B71ya1uydFjMhuBq/foTRXNvB
-	 OtgOQ2Nhy1eXKiW80w4udfUVJKIbs+AWRLLo6L/IljrJtPgqcO4uKFiTm13oU+uC/f05L
-	 Oq2D6Ep+FtQiX3zTaQ0UUc1lrB/n9AtgBvzM69EGA7KRTn5VIVmvoPcgUhV1GMGF9Sibr
-	 XPPH6c2JKpE1jhtyTi7WAaPkNrvqn2kKNjPhIu0rlPS3J6xzxsfobfV+9pQWPkWYqKw==
+	t=1798492170;
+	b=minGdCqPB9TJh+fnbnl0wT9p4Ee4UYxzYLB+d/jNJNdWyCduv3QgVJokII5Q/4RQm+au
+	 yuFbLEOyYEa21aMtcughXqbv/UDDY/J1uX09h+11ILA2Wooah53V+Es+wDOb4Ten8HWZ6
+	 cWxuqPGby9nlIGGlPAF0KSQGZ/1bb3vnB3GhqI8K8txW055wG6htPGpHecFPUQTg+ismC
+	 VBiC7VuUC+nXqkLD01Buy6WraYwpyQlrmGF3Tkm58qqVTLenvAOtYStN0/v7YcI/rco9v
+	 pHLrvm/9EoOLE40JysUy0Vq+uxlc8bqCLVybk6DPIhVxrk02QQ/lpoJeNmAXIJgB/gQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492169;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492170;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=7AMD3e9cLruaECNhsxZwH0vMIAnRitfYb+zejlfe06Y=;
-	b=N+SU8qCbWavxjSy6gE1/X3WS1flZAIZnFVGuhpSvdYufXbYEgWlcgQmlpQvlyHqVtmPr
-	 WQYlkyNyPAmXtTHMWZtQYeDCfkneheEeoAjaCKrw2cakj35Wj6ho78niTeslDD6IdmmQd
-	 2OByyu/gIJwWiOZyJZd5Q6xTO966hx9c2dul72536HIaKcrgk3dSO++LcppxRUNHFWIp9
-	 B1MiLnC96uDavZ8l3omj6JRVp678ucaUJTV9hE5OSUexlaLhMkhVAuFivDVHmrZukUw4X
-	 v792SYcvcWWedmuTnTDUOkbstOMbzLW/DskI7jG70OhI/FEar3mcHUy1wxFCLnzEZaA==
+	bh=3aXfzx1+1w8B3kWHImvZk9xxOnRHSHGfJtNasPKLw6g=;
+	b=1cPrpaVo/Wns7BXoOqS+GfMgljYXtbk/ZUnGJYZ+10JwKBOpelAXC++7c+lGfqRjvoqQ
+	 TGLPJsukjVBJVYzSYAspbXrMGae2O8zx3S1tnseOeVlNf7kvYk+jIRmsm3k/nzlGMLcOj
+	 1pUSKzNGl3x7gsnL11YZa1pwhdWdKfEj7Rqle9qQI8j+FHskY29sfA+aD9G9nwXFPqngB
+	 XuKxjmmEvExbIOxTfnTuZi3DBNEON4KfWTbjdPmd+dF/xb2nIpbM6A37lHpU7JL0JfQ32
+	 SrmhQgfs/aOZ5ili8EUiIrlqX+fYOu+Vhk0yKoXIkriKgwuFa9qvBnd0+uKB6cbONcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0BA87QGK;
-	arc=none smtp.remote-ip=209.85.222.180
-Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ra18/PQw";
+	arc=none smtp.remote-ip=209.85.222.181
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46A04606A69F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF52C606A6A8
 	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46A04606A69F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF52C606A6A8
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0BA87QGK
-Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-94c3441515fso736723685a.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ra18/PQw
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-96409406075so169638085a.3
         for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492168; x=1799096968; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492169; x=1799096969; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7AMD3e9cLruaECNhsxZwH0vMIAnRitfYb+zejlfe06Y=;
-        b=0BA87QGKScsAYFHLatCUFJkCISSoZR/SlChjlUml7au55Oqvd0tAQiLNjjbJcHj3tc
-         B2akYZKIc/GGEV20C8OCwRVplc4ZX9x8ukludnWqO033TOrQRaZSJuyia1QGiXekQ68k
-         lzQayrQyprtCyoWag2or57hvDf3dpC3La1dzUnBaOubKTeTQjJ1xzqH+owvPaNMzLTU1
-         63eBQegZPsYED6h39ALz5uXOYhBjTQuFQQ6RcgrjL8kgD/njdwGGuXzODpkIn3vePehA
-         Z++F2B9eClIVDKWB72Fzh3RcrcbPNU+KoYlWWmVP3VYnJePQ7KYIwhuBvCQGWlRsYfwt
-         /h8Q==
+        bh=3aXfzx1+1w8B3kWHImvZk9xxOnRHSHGfJtNasPKLw6g=;
+        b=ra18/PQwpHTKZO6eSisHlhb3ADX+a7lKcvq3jSUj2wRumqlYKposW3EjT/2HTVOwgm
+         Mk8d6yXWoC93EeDgT8oYntSIWBM0zRDxb57wjdjsakYtCHjJVdT7twwFEkPZ/j59xMIL
+         dbon6QQTc1KLSAeVj4rUGyiuFyb9ptg8ne/R8P9rsOWIT4of4Kf5fbVE5KaxdPK776PQ
+         vuHaHJnpBvo07jG1AkqSgjDI/DFWtr3we0BwBkYlS9TbaWOpR40NvOW33444WA3UuTTo
+         S3SO9aylhZ/h5PiA7hI6XpqKCrUeILvV9ZLuOfH6eFiiM79q9IOebIU8MVpe+1cKL4Ps
+         4lHg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492168; x=1799096968;
+        d=1e100.net; s=20260707; t=1798492169; x=1799096969;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7AMD3e9cLruaECNhsxZwH0vMIAnRitfYb+zejlfe06Y=;
-        b=EMKcIFxSVg3BA3NfCWepOap/MWGh+Pj6xLl1ZX3udHxtPevbmXlE014LMgjfO18WNC
-         Cc3BSjwU5chHKzG9hn3iZ5TId/tHR7IhxRdtlLy6nxNCs3+uXEWlcS5OjZ5oFcX0b5hr
-         IsOWM7Y6k+e6T+G6W/oB/VGkGjyVOAEU7T5p5ThZVKXbw9xDR+GJtxJlhXzLnUnhiLlb
-         gScbRIC7V6JHvtKhFFpDqn0c/fLxt26LPD/nGJ0kqNgwVxGTlIhhQL2ldbVdciqi+CeM
-         jrZ6Eekj0panEOdLulV+f1ZRqL9mq6v5REQqK5wufQX4lEKVtlduHo33qzRnrq41beOo
-         oPSA==
-X-Gm-Message-State: AB4q+uFOtIqXkh1+OzQddKVEy8w8+RD1KDUvF7Dy458K7pPX/Mz9NHTE
-	Ua9IGHbsd2wPfnWtoHMt9c6bB6PnBEp1fbN7mrg1i1RO4zTZ5x9VzpmJPmBc55BS
-X-Gm-Gg: AZFdTZenp+GbAzh5sE8pVcgUIFoLYMC0xnIstKE4ziZHX8AGrXbALtuoSAKqEJF3ZIz
-	VrcuNMrZL+cwl4hjcqpOK7jbPhNizAYmvIS9Gm41MC9zg/M/QspVHcseTDxFpsHOOxaMq3mLmqd
-	UQV+GGL/OXeYU/jQuGV6E30oAfQ81eKvTFRxGonsMuBffy9PYJt6wb9rNy2kex2GndoH9xWy/05
-	RFH62ftW7WpFQ/wv+7ghaCCEWKmqi4dMQzLeJRFISOCD2g3c7qIVGo3WOviqZloHRvKx3eCbWYH
-	/hf1+NpzNzA37WlktK28ZyDSNL798t+WvOEiIz99sW3F+7WgH8ywh4tEHzzlPfGN10ZJKYYq2OP
-	Y/9sME9GKo9fSe59djqETm2md8gu4CamRmOkEnMfW2Kcw5UwotKhzMV+nYxd0FpAE7bday2Kv+G
-	UAe8zDUrOZXnG9wP4cUJ9N+SGYiwL79CzOpHLpRwLp0wyPLH1hbEbvKNPhMxyrTsxoafLI/kvld
-	AibQq4koTdDynviKwOcmUwFsiRB+tHueTW5R9/lypfzf/Ee70+dnCKXkMEL18xw+AmQbWGq3k7O
-	WJOOVNv8HCHmpS5irfOMLaXlzoPoi9omxHRNTwzdpzw+w0eOwCgqgFf3YUvSKJ86dOkjRSjGhVH
-	e2zRcvwrYT+Gj73LUENY2JXi6jZqSJSKcDKsWh2Pbo9WSDQvv87CZrYVpaGXAAaWsG65osmRQx2
-	oiboQk5wA7tRozAs8jJRVkdHX8X4mILkWhO6wNv1RbAga4Poz9LWdHnYNEdf8Kj2fj3lFB
-X-Received: by 2002:a05:620a:4712:b0:946:1dc:a276 with SMTP id af79cd13be357-955a1c826edmr3930690685a.18.1798492168131;
+        bh=3aXfzx1+1w8B3kWHImvZk9xxOnRHSHGfJtNasPKLw6g=;
+        b=BspRTaP9BPpVRwje1JWt0kJrXtbuTB91KJXxEWVOm4nX2Rrq0gMwFW6EpPRoelSTQU
+         a3lPmgjkHykVorL9neqxNL09CfI6JnoriExYE4DIOScRbYIRLKdmsqoa72g1b8yvgnwh
+         mXjHEiDc84uYLYKRarIhKOaNWWmQCN35i1u1mFiVrcrN+9m/APz8ApdrpfjdHR8yIm56
+         mDEgVpmcDedbeFYsKiC7E90sE8JR43WMfXqsWo5n/XEQyGVhDkGXp5jQx4gFOsKgG53N
+         dYcYij3M6IXkca/+E/3FXUVWRknQtaudUpqEP37gQuygf1+Gsj+g9WhOHOd6+w09zg5v
+         YTlw==
+X-Gm-Message-State: AB4q+uF9EByhp9/K2BcH1+hGQ+OgRK2RIyUNIPY5myzMp+xW57ydK/n6
+	51S3afUMiCBhDvIF3OmNrtSmxUAo4Tvt7ZPbLmRz7xFt+RrSWxCMw+aVAgTxEaxM
+X-Gm-Gg: AZFdTZcIEwS76C1hnGJh0gWtoDBzSDMI1/LuNbwEiakqah9wUPXUAQCf2BSAPYiPdq7
+	FasyneVV0L/VhBweG5LPVNdMTfn2mGllDAXMbsQeqJsFkzMnZgYWp4HuyD7Y33DJ8UedgLdntsU
+	jWmkBl7apYZxUOo9CnwOf4Ce0ePDHMI5+/AICCL1RY6XMl8AWXVN0eUdkSu/zdtUoyvI5xALtCe
+	BuLTxJzurAiemhCDqkr2yMdrOnUH6VWvX3lnrlBYDwAdvjnnnfCcjqkXDTZozSalmDssCRmca9Q
+	UlEG3fTokO93wmSX3LnHrHgOcP27MNoRxp10qOeG2fRdWUD+LYVHEVCc4m4ZbGz38/v3GTqN8Uc
+	r98X6pdIj1gC75nIdA65BySmYsU1MrkikeZHRzGwn7wU089fv5cMDIJW+om+vPLYCSJCeVS80l0
+	2tdX04kyJ2xoWij2KcpwP1KxNPBhrZLNeTkYIDqWCOF4iUn1NmzGjs8a3C8CC13zfuFcF+xm1az
+	h24micNQzVGScZUsNCgUi0j2Omhx2/Y53sH1pmYSShWiuQVKnzMVHnR9btcy+zbJtnv5NITdLkN
+	DL7yMun90RNSSKLHVNMB3FQ52dFSCJwg7sA5j41H5aiN1rIaQugFF97KpVuh9uS00+f8Wlb6mw+
+	JZtUsJA4At6G2hOEj4oyo/anuIoaeQxkRI3z0RNmOuq7kVm35c5HR0GcGaP+8xQDo/eeYXJ3aqc
+	5XmPge6t74ywEve4wW+3m3ptADubiizK0nQ9VH9klptf90dKCO/csOgYzZMfTIuh0PFrzq5mJKp
+	hz3bS7XBAW61So61w==
+X-Received: by 2002:a05:620a:290c:b0:93f:43a4:a47e with SMTP id af79cd13be357-9562af804b2mr4089222085a.43.1798492168772;
         Mon, 28 Dec 2026 13:09:28 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.27
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:09:27 -0800 (PST)
+        Mon, 28 Dec 2026 13:09:28 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +88,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 233/423] libsepol/cil: refuse dom, domby and incomp against a name in a constraint
-Date: Mon, 28 Dec 2026 16:03:04 -0500
-Message-ID: <20261228210648.3758819-233-stephen.smalley.work@gmail.com>
+Subject: [PATCH 234/423] libsemanage: clear the list of active modules when it cannot be made
+Date: Mon, 28 Dec 2026 16:03:05 -0500
+Message-ID: <20261228210648.3758819-234-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,229 +105,231 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-secilc compiles
+When semanage_get_active_modules() runs out of memory, it frees the
+list of modules that it was building and leaves the pointer to it,
+and in one case the number of its entries, with the caller.  Listing
+the modules and committing a transaction free the list that they get
+on every path, so the list is freed twice, and the entries of the
+freed list can be destroyed as well.
 
-    (constrain (process (ptrace)) (dom r1 sysadm_r))
+Set the pointer to NULL and the number to 0 after the list is freed.
 
-without a message, and libsepol refuses to read the policy that is
-written ("Invalid constraint expr").  A user, role or type can only
-be compared with a name by eq and neq.
-
-The check of a constraint expression looks at the operator when u2
-or t2 is on the right side, but not when a name or a list of names
-is.  Check it there as well.
-
-Fixes: b19eafb97feb ("Squashed 'libsepol/cil/' content from commit c13ce01")
-Reference: ANT-2026-P2KN7T7E
+Fixes: 8da5b141e37f ("libsemanage: rewrite semanage_direct_list to not assume binary modular policies")
+Reference: ANT-2026-MX2YWU4U
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsepol/cil/src/cil_verify.c              |   5 +
- libsepol/tests/libsepol-tests.c            |   2 +
- libsepol/tests/test-cil-constraint-names.c | 141 +++++++++++++++++++++
- libsepol/tests/test-cil-constraint-names.h |  10 ++
- 4 files changed, 158 insertions(+)
- create mode 100644 libsepol/tests/test-cil-constraint-names.c
- create mode 100644 libsepol/tests/test-cil-constraint-names.h
+ libsemanage/src/semanage_store.c              |   2 +
+ libsemanage/tests/.gitignore                  |   1 +
+ libsemanage/tests/Makefile                    |   7 +
+ .../regression/test_active_modules_error.c    | 144 ++++++++++++++++++
+ 4 files changed, 154 insertions(+)
+ create mode 100644 libsemanage/tests/regression/test_active_modules_error.c
 
-diff --git a/libsepol/cil/src/cil_verify.c b/libsepol/cil/src/cil_verify.c
-index 207325009b44..c658198c1459 100644
---- a/libsepol/cil/src/cil_verify.c
-+++ b/libsepol/cil/src/cil_verify.c
-@@ -296,6 +296,11 @@ int cil_verify_constraint_leaf_expr_syntax(enum cil_flavor l_flavor,
- 				goto exit;
- 			}
+diff --git a/libsemanage/src/semanage_store.c b/libsemanage/src/semanage_store.c
+index a3819486d7ac..f9c208338da9 100644
+--- a/libsemanage/src/semanage_store.c
++++ b/libsemanage/src/semanage_store.c
+@@ -1515,6 +1515,8 @@ cleanup:
+ 			semanage_module_info_destroy(sh, &(*modinfo)[i]);
  		}
-+		if (op != CIL_EQ && op != CIL_NEQ) {
-+			cil_log(CIL_ERR,
-+				"A string or list on the right side must be used with eq or neq as the operator\n");
-+			goto exit;
-+		}
- 	} else {
- 		if (r_flavor == CIL_CONS_U1 || r_flavor == CIL_CONS_R1 ||
- 		    r_flavor == CIL_CONS_T1 || r_flavor == CIL_CONS_L1) {
-diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
-index b27e07ea717f..27f5b05949d7 100644
---- a/libsepol/tests/libsepol-tests.c
-+++ b/libsepol/tests/libsepol-tests.c
-@@ -81,6 +81,7 @@
- #include "test-module-to-cil-xen.h"
- #include "test-cil-cats.h"
- #include "test-cil-validatetrans.h"
-+#include "test-cil-constraint-names.h"
- #include "test-cil-filecon-any.h"
- #include "test-bounds-cond.h"
- #include "test-cil-write-ast-classorder.h"
-@@ -194,6 +195,7 @@ static bool do_tests(int interactive, int verbose)
- 	DECLARE_SUITE(module_to_cil_xen);
- 	DECLARE_SUITE(cil_cats);
- 	DECLARE_SUITE(cil_validatetrans);
-+	DECLARE_SUITE(cil_constraint_names);
- 	DECLARE_SUITE(cil_filecon_any);
- 	DECLARE_SUITE(bounds_cond);
- 	DECLARE_SUITE(cil_write_ast_classorder);
-diff --git a/libsepol/tests/test-cil-constraint-names.c b/libsepol/tests/test-cil-constraint-names.c
+ 		free(*modinfo);
++		*modinfo = NULL;
++		*num_modules = 0;
+ 	}
+ 
+ 	return status;
+diff --git a/libsemanage/tests/.gitignore b/libsemanage/tests/.gitignore
+index 57f46a7985e8..1bd16c76dc44 100644
+--- a/libsemanage/tests/.gitignore
++++ b/libsemanage/tests/.gitignore
+@@ -33,4 +33,5 @@ test-genhomedircon-default-root
+ /test-genhomedircon-context
+ /test-copy-file-tmp
+ /test-hll-filter
++test-active-modules-error
+ test-genhomedircon-conflict
+diff --git a/libsemanage/tests/Makefile b/libsemanage/tests/Makefile
+index 75f8e85136ab..aad73ce71fb7 100644
+--- a/libsemanage/tests/Makefile
++++ b/libsemanage/tests/Makefile
+@@ -24,6 +24,7 @@ clean distclean:
+ 	rm -rf $(OBJECTS) $(POLICIES) $(EXECUTABLE) test-config-empty
+ 	rm -f test-genhomedircon-parent test-ro-store-policydb
+ 	rm -f test-ro-store-self
++	rm -f test-active-modules-error
+ 	rm -f test-read-lock-release
+ 	rm -f test-install-stale-disabled
+ 	rm -f test-ro-store-clear
+@@ -79,6 +80,7 @@ test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-releas
+ 	./test-ro-store-commit-num
+ 	./test-check-ext-changes
+ 	./test-activedb-flush
++	./test-active-modules-error
+ 	./test-port-legacy-range
+ 	./test-setfiles-link
+ 	./test-refresh-cil-checksum
+@@ -181,6 +183,11 @@ test-python-module-buffer:
+ test-python-module-strings:
+ 	$(PYTHON) regression/test_module_strings.py
+ 
++ALLOC_WRAPS = malloc calloc realloc strdup
++test: test-active-modules-error
++test-active-modules-error: regression/test_active_modules_error.c ../src/libsemanage.a
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(ALLOC_WRAPS)) $(LDLIBS)
++
+ test: test-port-legacy-range
+ test-port-legacy-range: regression/test_port_legacy_range.c ../src/libsemanage.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+diff --git a/libsemanage/tests/regression/test_active_modules_error.c b/libsemanage/tests/regression/test_active_modules_error.c
 new file mode 100644
-index 000000000000..bbb6791f134e
+index 000000000000..ed6905e5e3a8
 --- /dev/null
-+++ b/libsepol/tests/test-cil-constraint-names.c
-@@ -0,0 +1,141 @@
-+#include "test-cil-constraint-names.h"
-+
-+#include <sepol/cil/cil.h>
-+#include <sepol/errcodes.h>
-+#include <sepol/policydb.h>
-+
++++ b/libsemanage/tests/regression/test_active_modules_error.c
+@@ -0,0 +1,144 @@
++/* SPDX-License-Identifier: CC0-1.0 */
++#define _GNU_SOURCE
++#undef NDEBUG
++#include <assert.h>
++#include <errno.h>
++#include <stdbool.h>
++#include <stdint.h>
 +#include <stdio.h>
 +#include <stdlib.h>
++#include <string.h>
++#include "handle.h"
++#include "modules.h"
++#include "policy.h"
++#include "semanage_store.h"
 +
-+extern int mls;
++/* Fail the fail_at'th allocation made while armed. */
++static bool armed;
++static unsigned allocations, fail_at, failures;
++static bool realloc_failed;
 +
-+#define ARRAY_SIZE(a) (sizeof(a) / sizeof(*a))
-+
-+static const char *const base_policy =
-+	"(class process (ptrace)) (classorder (process)) "
-+	"(sid kernel) (sidorder (kernel)) "
-+	"(sensitivity s0) (sensitivityorder (s0)) "
-+	"(user system_u) (role sysadm_r) (type sysadm_t) "
-+	"(userrole system_u sysadm_r) (roletype sysadm_r sysadm_t) "
-+	"(userlevel system_u (s0)) (userrange system_u ((s0) (s0))) "
-+	"(sidcontext kernel (system_u sysadm_r sysadm_t ((s0) (s0)))) "
-+	"(allow sysadm_t self (process (ptrace)))";
-+
-+/* The expected compile errors would otherwise clutter the test output. */
-+static void discard_cil_log(int lvl, const char *msg)
++static bool fail(void)
 +{
-+	(void)lvl;
-+	(void)msg;
++	if (!armed || ++allocations != fail_at)
++		return false;
++	failures++;
++	errno = ENOMEM;
++	return true;
 +}
 +
-+int cil_constraint_names_test_init(void)
++void *__real_malloc(size_t size);
++void *__wrap_malloc(size_t size);
++void *__wrap_malloc(size_t size)
 +{
-+	cil_set_log_handler(discard_cil_log);
++	return fail() ? NULL : __real_malloc(size);
++}
++
++void *__real_calloc(size_t nmemb, size_t size);
++void *__wrap_calloc(size_t nmemb, size_t size);
++void *__wrap_calloc(size_t nmemb, size_t size)
++{
++	return fail() ? NULL : __real_calloc(nmemb, size);
++}
++
++void *__real_realloc(void *ptr, size_t size);
++void *__wrap_realloc(void *ptr, size_t size);
++void *__wrap_realloc(void *ptr, size_t size)
++{
++	if (fail()) {
++		realloc_failed = true;
++		return NULL;
++	}
++	return __real_realloc(ptr, size);
++}
++
++char *__real_strdup(const char *s);
++char *__wrap_strdup(const char *s);
++char *__wrap_strdup(const char *s)
++{
++	return fail() ? NULL : __real_strdup(s);
++}
++
++static const struct {
++	uint16_t priority;
++	const char *name;
++	int enabled;
++} store[] = {
++	{ 400, "gamma", 1 }, { 400, "beta", 0 },  { 400, "alpha", 1 },
++	{ 100, "gamma", 1 }, { 100, "delta", 1 },
++};
++#define STORE_LEN ((int)(sizeof(store) / sizeof(store[0])))
++
++static bool list_all_error;
++
++/* Stands in for the module store; its own allocations never fail. */
++static int list_all(semanage_handle_t *sh, semanage_module_info_t **modinfos,
++		    int *modinfos_len)
++{
++	bool was_armed = armed;
++	semanage_module_info_t *all;
++	int i;
++
++	(void)sh;
++	if (list_all_error)
++		return -1;
++	armed = false;
++	all = calloc(STORE_LEN, sizeof(*all));
++	assert(all);
++	for (i = 0; i < STORE_LEN; i++) {
++		all[i].priority = store[i].priority;
++		all[i].name = strdup(store[i].name);
++		all[i].lang_ext = strdup("cil");
++		all[i].enabled = store[i].enabled;
++		assert(all[i].name && all[i].lang_ext);
++	}
++	armed = was_armed;
++	*modinfos = all;
++	*modinfos_len = STORE_LEN;
 +	return 0;
 +}
 +
-+int cil_constraint_names_test_cleanup(void)
++static const struct semanage_policy_table funcs = { .list_all = list_all };
++
++int main(void)
 +{
++	semanage_handle_t sh = { .funcs = &funcs, .is_connected = 1 };
++	semanage_module_info_t *modinfo = NULL;
++	int num_modules = 0, ret, i;
++	unsigned cases = 0;
++
++	/* The store cannot be listed. */
++	list_all_error = true;
++	assert(semanage_get_active_modules(&sh, &modinfo, &num_modules) == -1);
++	assert(modinfo == NULL && num_modules == 0);
++	list_all_error = false;
++	cases++;
++
++	/* Each allocation of the function fails in turn, then none does. */
++	for (fail_at = 1;; fail_at++) {
++		allocations = failures = 0;
++		armed = true;
++		ret = semanage_get_active_modules(&sh, &modinfo, &num_modules);
++		armed = false;
++		cases++;
++		if (!failures)
++			break;
++		/* Nothing is left for the caller to free a second time. */
++		assert(ret == -1);
++		assert(modinfo == NULL && num_modules == 0);
++	}
++	assert(fail_at > 1 && realloc_failed);
++
++	/* Highest priority, enabled modules, sorted by name. */
++	assert(ret == 0);
++	assert(num_modules == 3);
++	assert(!strcmp(modinfo[0].name, "alpha") && modinfo[0].priority == 400);
++	assert(!strcmp(modinfo[1].name, "delta") && modinfo[1].priority == 100);
++	assert(!strcmp(modinfo[2].name, "gamma") && modinfo[2].priority == 400);
++	for (i = 0; i < num_modules; i++)
++		semanage_module_info_destroy(&sh, &modinfo[i]);
++	free(modinfo);
++
++	printf("Active module list errors: %u cases passed.\n", cases);
 +	return 0;
 +}
-+
-+/*
-+ * Compile the base policy together with one constraint statement and return
-+ * the result of cil_compile(). What CIL accepts, libsepol must be able to
-+ * read: sepol_policydb_to_image() reads back the image that it wrote.
-+ */
-+static int compile_constraint(const char *constraint)
-+{
-+	char text[1024];
-+	cil_db_t *db;
-+	sepol_policydb_t *compiled = NULL;
-+	void *image = NULL;
-+	size_t image_len = 0;
-+	int n, rc;
-+
-+	n = snprintf(text, sizeof(text), "(mls %s) %s %s",
-+		     mls ? "true" : "false", base_policy, constraint);
-+	CU_ASSERT_FATAL(n > 0 && (size_t)n < sizeof(text));
-+
-+	cil_db_init(&db);
-+	CU_ASSERT_EQUAL_FATAL(cil_add_file(db, "constraint.cil", text, n),
-+			      SEPOL_OK);
-+
-+	rc = cil_compile(db);
-+	if (rc == SEPOL_OK) {
-+		CU_ASSERT_EQUAL_FATAL(cil_build_policydb(db, &compiled),
-+				      SEPOL_OK);
-+		CU_ASSERT_EQUAL(sepol_policydb_to_image(NULL, compiled, &image,
-+							&image_len),
-+				0);
-+		free(image);
-+		sepol_policydb_free(compiled);
-+	}
-+
-+	cil_db_destroy(&db);
-+
-+	return rc;
-+}
-+
-+/*
-+ * Names are compared with eq and neq only. dom, domby and incomp are defined
-+ * between r1 and r2 and between levels; a binary policy that uses one of
-+ * them against a name is refused by validate_constraint_nodes().
-+ */
-+static void test_cil_constraint_names_operator(void)
-+{
-+	static const char *const accepted[] = {
-+		"(constrain (process (ptrace)) (eq u1 system_u))",
-+		"(constrain (process (ptrace)) (neq r1 sysadm_r))",
-+		"(constrain (process (ptrace)) (eq t2 (sysadm_t)))",
-+		"(constrain (process (ptrace)) (dom r1 r2))",
-+		"(constrain (process (ptrace)) (domby r1 r2))",
-+		"(constrain (process (ptrace)) (incomp r1 r2))",
-+		"(validatetrans process (eq u3 system_u))",
-+		"(validatetrans process (neq r3 sysadm_r))",
-+		"(validatetrans process (eq t3 sysadm_t))",
-+	};
-+	static const char *const ops[] = { "dom", "domby", "incomp" };
-+	static const char *const operands[][2] = {
-+		{ "u1", "system_u" }, { "u2", "system_u" },
-+		{ "r1", "sysadm_r" }, { "r2", "sysadm_r" },
-+		{ "t1", "sysadm_t" }, { "t2", "sysadm_t" },
-+	};
-+	static const char *const xoperands[][2] = {
-+		{ "u3", "system_u" },
-+		{ "r3", "sysadm_r" },
-+		{ "t3", "sysadm_t" },
-+	};
-+	char constraint[128];
-+	size_t i, j;
-+
-+	for (i = 0; i < ARRAY_SIZE(accepted); i++)
-+		CU_ASSERT_EQUAL(compile_constraint(accepted[i]), SEPOL_OK);
-+
-+	for (i = 0; i < ARRAY_SIZE(ops); i++) {
-+		for (j = 0; j < ARRAY_SIZE(operands); j++) {
-+			snprintf(constraint, sizeof(constraint),
-+				 "(constrain (process (ptrace)) (%s %s %s))",
-+				 ops[i], operands[j][0], operands[j][1]);
-+			CU_ASSERT_NOT_EQUAL(compile_constraint(constraint),
-+					    SEPOL_OK);
-+		}
-+		for (j = 0; j < ARRAY_SIZE(xoperands); j++) {
-+			snprintf(constraint, sizeof(constraint),
-+				 "(validatetrans process (%s %s %s))", ops[i],
-+				 xoperands[j][0], xoperands[j][1]);
-+			CU_ASSERT_NOT_EQUAL(compile_constraint(constraint),
-+					    SEPOL_OK);
-+		}
-+	}
-+}
-+
-+int cil_constraint_names_add_tests(CU_pSuite suite)
-+{
-+	if (NULL == CU_add_test(suite, "cil_constraint_names_operator",
-+				test_cil_constraint_names_operator)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	return 0;
-+}
-diff --git a/libsepol/tests/test-cil-constraint-names.h b/libsepol/tests/test-cil-constraint-names.h
-new file mode 100644
-index 000000000000..f0e0d53495ca
---- /dev/null
-+++ b/libsepol/tests/test-cil-constraint-names.h
-@@ -0,0 +1,10 @@
-+#ifndef TEST_CIL_CONSTRAINT_NAMES_H__
-+#define TEST_CIL_CONSTRAINT_NAMES_H__
-+
-+#include <CUnit/Basic.h>
-+
-+int cil_constraint_names_test_init(void);
-+int cil_constraint_names_test_cleanup(void);
-+int cil_constraint_names_add_tests(CU_pSuite suite);
-+
-+#endif
 -- 
 2.56.1
 
