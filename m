@@ -1,81 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798492146;
-	b=A13FH2BrK7S6qiGtPAFcyOzJDcJcNKNKcjkyTjRbV1qgvtLF3pUGbMTSoXEwTUDrKIvY
-	 8QrkOY8rXHsXXOhgMMJOyEWYcyyDw/aqwXGriUQ9j+E2h1NaVkB7yk/GV3OAHOMVSHEux
-	 myr+V7q+swO2Xiy6V5qmVXWyLQZzul+Ljl3ZhteGuGhcAExMbKBMN9cMpgf7Omdmc+oLv
-	 kY9AD+S7KebF6C0vWDFpqo/xB1FPZLHrjDl4MqNgb/VOxCkgU89WwwrLs/ZiI8mma+w4T
-	 owL0QIxHmC1M2EvJbVZWmytDcnDWMP+bHYPbWQTUG3IY0qlcsEL6RrZ61e70uLo3klg==
+	b=dnDlvK6QyvJnHeuDoWQ9buD2sBOlli0HOuwPn1TC6VqCoPIm5qYzLwupQlyTGCiimWUN
+	 wEwyOUn3R8I7WnOKZoI9GwsOjqpbfR2AMUcshrsOthzD591O/aeCh3Nov2BC2axPqv6zG
+	 qec2cB/LhfMs2zFGZrqugVOvoMhL1MrFXuZxRG7uwB/6qgUvpmGwYjb+ptSn/YkNXM9ez
+	 yJ/Lcc6z5kjwfpUsjVvqm/ys6BC3v4SYfG1iXnvjXysVLBjNnp2tP4KUr9vhYu66hE2fl
+	 T01Y2t+oF1U4WHUwnIrP2aqrjBN2z3Qm6eT/F4hMYsPXv0whghPT2ZNmJouu/R05J+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798492146;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=wT02iHUBigR4SIZ3ySRbDUgycXUWs3wK6qHAze7L+gU=;
-	b=z+hSKdHatWsFgs1BNpejPB1jSSReB0n8N5QpxcAIbZyAsaZ6MOBKJPGU96IDJeQlUSAn
-	 cpbwQGiti604+jP0IiB6SiTvmOKCu5PnyILbobI//8SLR8kcpbfnZu1dhndL8TY42u6Q+
-	 AR7GEtRYGkQ4hW2BOoRT7Tz5aFMG5Jrkxf1rm5q6EaABwCtmQij7tyCoAQsDjESNkNnMm
-	 ZSDdAFgz+qWavVL/O1BIVI/QlLJKbbEqgpqd9U5uaQTTdRMMguwZmBWUlLTR6U8Xih8Ka
-	 cUsSDk7vwNqHXKF5pwlaRKg9eBnBQcfINmqdtG1/4Eod7qP5KPYlj1SUBma4E0NUtiw==
+	bh=OnuB0YQtHAWzexZ7J1OmxrdjVBfYSLpZkwObd0NXAvE=;
+	b=hT13PQJkyMfdlaBer/0oRg/hzEqOBKBx5rFcVVG0HEg0py6wvxmJg5MFsFHn8uhw5ARh
+	 PxkVANEwRjZ7EO0Dxx+dJZ4jBetdpEYV2TB0J95T5yUxEEOz7xT2b6dSprRw5gJ+E0Gyo
+	 8UdeulkDXQ3m3mE//ETJD8LvWtW0MWZoByxqCpBGgZKElA1JfD68ScDAlRXeoKscB4DJN
+	 0SDNe2nWc6eFcIWTBg7fRWKMfwUkeazxWuXwokfzdDT2gBF0d0iRAaqZc1OaZqYI4C9Y1
+	 hWZrzlMldp9fej3dvCMO1RdLhc1kzD3MnI01b86yA57jf/KIR6DsSSAdYpnqCWNjenw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MVOxyl3N;
-	arc=none smtp.remote-ip=209.85.222.174
-Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PNkNyU1H;
+	arc=none smtp.remote-ip=209.85.222.178
+Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 963F3606A68F
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 963F3606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28501606A68C
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28501606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MVOxyl3N
-Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-96409406075so169605685a.3
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PNkNyU1H
+Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-94c71ef500aso457406185a.2
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492144; x=1799096944; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492145; x=1799096945; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wT02iHUBigR4SIZ3ySRbDUgycXUWs3wK6qHAze7L+gU=;
-        b=MVOxyl3NZ1eKEsYVagmNUj0cCixwYcZbhAJoLceTwI/AYg07M0Ut2Di5XGRFbTcTCA
-         vrkm5zYQvhS/Al6pjBHSRqtyBQAqZlsPEuws4mwETUCsXlUgVAJAeTa6443527OGkeHp
-         DpJI9S9kbiVdp4CLkEqfNyOy33dRHWywKbuycQCTVC1Rsz7NukSh0FYTebWW9wTENtBc
-         QlsQSw5Vl1U8ti0PLJBCDBV7FTJCJiKXTokphiyCEUjHAQIqXk0TvKBbpgKvSDZKMIN5
-         VCiy7h4tuo2DDImyXNXvoiQg2xfK+UlqVAxm/r09C/inYo80nDgGV4QqD/U9GY0euIU5
-         La7w==
+        bh=OnuB0YQtHAWzexZ7J1OmxrdjVBfYSLpZkwObd0NXAvE=;
+        b=PNkNyU1HNoD+8h6Zb7plQsDZukZ1J/3LtsVbRAm7A0AP/ye0wUOf1TOKLDGEt7ImEY
+         vlXYUdGAad391kRFL06S74X/eV9K0pZfG1wRHU0aUmfNn8eSCngsFByYuXf61Hm1pRyY
+         QN6ugLTR33t2bvXR3nzKWfLTciOmqhynH9/bCtGkrNlyNOixYAH6c8P+l95j/5lKc5Xt
+         yWVGzmyevGyPuy+I5M8ssNgErszVI26tH8xW1VkZBDSXiRWf5VTZNW5TwB2gJs1KzClv
+         laOj6sKPeQNGSn4p7HDOiSTIUa2L8F6jiG3tqry/ifuIpD0//PFyG/GKzAuuuhP/ae+S
+         Q7Ig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492144; x=1799096944;
+        d=1e100.net; s=20260707; t=1798492145; x=1799096945;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wT02iHUBigR4SIZ3ySRbDUgycXUWs3wK6qHAze7L+gU=;
-        b=TgUV0GORzCZFAobFqNylqtlVkArAjJRcW1GBUQay888nVLPamNkYWSBiy5/agqlwRf
-         DBIzzCh+gZ13YqHpXGBCzFnlYTPc4+coI45wx/p60UeNb8v3mxPp5b6PxbJcRhD9HG05
-         Ah69REMlCcq89lUpdMs49siKbFYxrb5uXPwSWtPrAxrYcypRk2M9nBoIy/XkrcHAVDTd
-         TD3DaalXbrSK9YEys+BagTf4fQGJOviebF1/g05Wj5ckDMYsDUIIglICZmQJoEVXSypg
-         XnyJQdzfPZv45a4nYNfCFtQlLHDF92SZxcBD6/n5swtnjrDNYQJ9AzD6aRsPWs/fqNW5
-         o+Tg==
-X-Gm-Message-State: AB4q+uEg04IDYsPAqDt95VLQueiuSVxgXkJ9Ql9sAw716aTO+46BVdzA
-	s054WC2fZQCJtA7B2LkA+2kETOHZqCTXHm5h2q5Tq7SAD+58G8CPJJmmZC3/rgpO
-X-Gm-Gg: AZFdTZc/qWK94uZ42+xwwuTM9D1mEDbFzYxdOsM1EZGsevD+MvN6a+5HesA9IUelVVI
-	etPF/BJimR7XafaWQ5QHgZqSIw/etUI6DYPypUVJ/z/l5L2Da50JciIiNAoeU4WEn18Z97XykRo
-	piHDaWQMdNeh9DDYTF+CbVAZl5wURlA+/Ui8k8MoC/4wmIsNGNBOfVEgC8jEkOOljtxglV6jruv
-	0TezaAiLg0rvadjY/5kII1532deZzzMBlm4fqZ4AUa0aONOF6PP0G6+AgVEAOxjiC9H6QPo7WGo
-	12YAJ1AAH/OI//ZLgmer8BEPWn4A13709w5vQfL4efdFMV3OiyVlGCJErctZxVgCxHFqnz5lFMl
-	JpqjeoI/pAthuqsjBu2EE5+rwpV4LRK+nXhiTQOpYD1/EbkCVPvkg/tSA998466tcTJQDsUlkhz
-	irl36VCOI+L0AXTn47Kys+gyAkyo+9TzO5fsKnP+v0FFli53KQyx7O+KI26WkgpcP7ujil6q1o/
-	/EwRqRiksSAfPbb/fjh6dGyEHCVQpL3lL7yNikuvikdwvWPwJ4GMvJGrIRES8W3FpbNo+fX63+T
-	rQdbxLml401zZ7S1psn+eYRpaBxxZJa6JaorNKi6Uv3iv6mDqKGmNd1LpFp+RFRVcvKQTCDaZ0M
-	6ZBH3XLeO3bRl2tl4UqSsSwJvZ5OmHAfUPAFT3xgGhYABmTQriJZM+OpfGOOsTB9BMd3PqVw91W
-	2pjk5b6IK7V8IWg/l7iOZLgC6jPKE1V5UNwqP/fgnBXsLwHlpKza9icrQ4Oq7K4FVo6R+/CrAGB
-	Vs4zudYyfcg6ylONA==
-X-Received: by 2002:a05:620a:17ab:b0:94a:4246:d608 with SMTP id af79cd13be357-9562a7bdd9bmr3950189085a.15.1798492144535;
-        Mon, 28 Dec 2026 13:09:04 -0800 (PST)
+        bh=OnuB0YQtHAWzexZ7J1OmxrdjVBfYSLpZkwObd0NXAvE=;
+        b=RTEQBrvjy6s+zt9oftlOrePwpNfx0N1j6Xa+TExPvd/1NLpvrf8QXeBSiskzTIZAHm
+         ncHjkPxoOA5EVLui7WRaPRYF4dB80kM2YCVY9p90eygKt2bKvBejQdVuu/LNweeXiZwB
+         puBQ83ZZbkWlnbl1JhTS4hYNOtYK9JReM9cSfV5WUxvxwX5EFVyK1WFsQsRCQ2QpI+cI
+         4VUmREQDQ4++bfni/egXMBFMZs0JgSCWLE8NWBhDQYHG1vW8lvW7QaNTIeQDqxJVai2R
+         +Vfro1sVj0dLbDfrTDvtSOZvH/hSjYM93RuqzRIhHPrmeQq0wEMrq8AD/noetUwcSdp5
+         T0Zw==
+X-Gm-Message-State: AB4q+uGt1Y1QbulR0hHtAIyGGFodzAqJ71iuo6RSmkKaT8TiDjrhBfC/
+	RwYUZ3prgIcoTFrUdSvBj0EBA87BTyISQvyz1ACLcnBGuMYBx3bBZE4XtruBeQPK
+X-Gm-Gg: AZFdTZeg6dns8mWn5KgK8TsvNk/8Tvkbbda04kDecyPOo+JukZ9n+ZBEHqIQVqYy4dR
+	AcOf48uBslbHE3MvSGmjrANMJwdwHBDxdWbQkBoRb1GQAonRPQBRtGqToLffLOWzYnp3ZxaK94O
+	FGj2Cam+CBmxWtteLRqJofZxPX14fzyJZr5SPfOB0lBzcCZmyHmnD0EBHvEtyuhxHgmu+GwS9Gu
+	3ANDlfNZCaXbuFBG/Fc4R3TMyiEaBqY5XpOtd3Tzjq0L/2lkfQWCarwOuvmtwkOfPK0Dusydt2O
+	ctbfVvK4hkj6lq/klBG9EcylrV7M3MbwQYkZPDw3yUZRsKYGdFaPDWv771ahfhBpxjvxd6A0k4a
+	2T6n+p4gbaHHEJJegtqmV/CWnf2khL4Jo1g5QCNPxD2+ReD/XnRAEFBEq+PDH1RQ3KuYUeQHNjI
+	UYCQPQnDGuZ0bJHuLmN1QU/XfHji/ERtiXZ86s80arKddDF6xnwLMD00AQ+ftrpOvGxf2P0uL3Q
+	nM1YxydhYy/VMxeTSFosXGL+oqv2SoTFP7/4ytA1Ybb2RVjqOv3WiTWOOnmutfS9N4ZepBVgCst
+	2WKvZLSoYRHdv7ZB6+JIr3E8Gm153VnPYYLDKvZll8RuQ/0PipiPiC6vCF92L0RLm5/b/oTrMpP
+	Ei733Vk0rndn1fkNvn9kwNw87dNGCbv8GKL7ELUHXhmZiGWDbwGZnyYrZrf11SimWr5L7kXpDYY
+	sjN8e2TFd23iCWsqAh6/UGn5seamsa+/j2QGdBOlcCVYhfBSN/SaHdy3dbXl5DD+TMQ1gk
+X-Received: by 2002:a05:620a:2a09:b0:956:37fa:d7ea with SMTP id af79cd13be357-95637fad848mr3736809685a.55.1798492145095;
+        Mon, 28 Dec 2026 13:09:05 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
@@ -88,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 192/423] libsepol/cil: refuse an empty string where the policy needs a name
-Date: Mon, 28 Dec 2026 16:02:23 -0500
-Message-ID: <20261228210648.3758819-192-stephen.smalley.work@gmail.com>
+Subject: [PATCH 193/423] semanage: log the context that is stored when a record is added or modified
+Date: Mon, 28 Dec 2026 16:02:24 -0500
+Message-ID: <20261228210648.3758819-193-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -105,298 +104,590 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-secilc compiles statements that give "" as a name,
+The audit record of a change is written from the arguments of the
+command and from fixed defaults, not from what is stored.  A modify
+only changes what was given, so the rest is logged wrongly.  When a
+port that is labeled system_u:object_r:app_port_t:s0:c1 gets another
+type with
 
-    (typetransition init_t var_log_t file "" app_log_t)
-    (netifcon "" CTX CTX)
-    (fsuse xattr "" CTX)
-    (ibendportcon "" 1 CTX)
-    (genfscon "" "/" CTX)
-    (genfscon "proc" "" CTX)
+    semanage port -m -t http_port_t -p tcp 9000
 
-and, for Xen, (devicetreecon "" CTX), without a message.  libsepol
-does not read the policy that is written, as a string in a binary
-policy must not be empty.
+it keeps its categories, and the record says
 
-Refuse the empty string: in the check of the names of netifcon,
-fsuse, genfscon and ibendportcon statements, which is now also made
-for the path of a devicetreecon statement, for the object name of a
-typetransition once it is resolved, so that a name given as a macro
-argument is covered, and for a genfscon path when the policy is
-built, where the path that stands for a wildcard is known.
+    resrc=port op=modify lport=9000 proto=6
+    tcontext=system_u:object_r:http_port_t:s0
 
-Fixes: 8673854fb8b7 ("libsepol: fix overflow and 0 length allocations")
-Reference: ANT-2026-TKWSX9RE
+For nodes, interfaces and file contexts the range is logged as empty
+when none is given, and the user and role are always logged as
+system_u and object_r.  For an SELinux user, the roles and the range
+of the command are logged, which are empty when they are not changed.
+
+Log the context of the record as it is handed to the store, and the
+roles and the range that the SELinux user has after the change.
+
+Fixes: 4c5b8a956829 ("semanage: add auditing of changes in records")
+Reference: ANT-2026-HBZRIKGI
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsepol/cil/src/cil_binary.c       |   5 +
- libsepol/cil/src/cil_build_ast.c    |  10 ++
- libsepol/cil/src/cil_resolve_ast.c  |   7 ++
- libsepol/tests/libsepol-tests.c     |   2 +
- libsepol/tests/test-cil-emptyname.c | 154 ++++++++++++++++++++++++++++
- libsepol/tests/test-cil-emptyname.h |  10 ++
- 6 files changed, 188 insertions(+)
- create mode 100644 libsepol/tests/test-cil-emptyname.c
- create mode 100644 libsepol/tests/test-cil-emptyname.h
+ python/semanage/Makefile                  |   1 +
+ python/semanage/seobject.py               |  79 ++++--
+ python/semanage/test-audit-records.py     | 286 ++++++++++++++++++++++
+ python/semanage/test-fcontext-no-audit.py |   2 +-
+ 4 files changed, 345 insertions(+), 23 deletions(-)
+ create mode 100755 python/semanage/test-audit-records.py
 
-diff --git a/libsepol/cil/src/cil_binary.c b/libsepol/cil/src/cil_binary.c
-index 4a32d27c6b6e..c5e99cf30c99 100644
---- a/libsepol/cil/src/cil_binary.c
-+++ b/libsepol/cil/src/cil_binary.c
-@@ -4333,6 +4333,11 @@ int cil_genfscon_to_policydb(policydb_t *pdb, struct cil_sort *genfscons)
- 			       name_len);
- 			new_ocon->u.name[name_len] = '*';
- 			new_ocon->u.name[name_len + 1] = '\0';
-+		} else if (cil_genfscon->path_str[0] == '\0') {
-+			cil_log(CIL_ERR, "Empty genfscon path for %s\n",
-+				cil_genfscon->fs_str);
-+			rc = SEPOL_ERR;
-+			goto exit;
- 		} else {
- 			new_ocon->u.name = cil_strdup(cil_genfscon->path_str);
- 		}
-diff --git a/libsepol/cil/src/cil_build_ast.c b/libsepol/cil/src/cil_build_ast.c
-index c7c42c076068..3a6eaf44544c 100644
---- a/libsepol/cil/src/cil_build_ast.c
-+++ b/libsepol/cil/src/cil_build_ast.c
-@@ -61,6 +61,11 @@ static int cil_verify_ocon_name(const char *name, const char *what)
- {
- 	const unsigned char *s;
+diff --git a/python/semanage/Makefile b/python/semanage/Makefile
+index da078694b8e9..6400ccbc5c9d 100644
+--- a/python/semanage/Makefile
++++ b/python/semanage/Makefile
+@@ -40,6 +40,7 @@ test:
+ 	@$(PYTHON) test-import-deletions.py
+ 	@$(PYTHON) test-fcontext-no-audit.py
+ 	@$(PYTHON) test-port-zero.py
++	@$(PYTHON) test-audit-records.py
+ 	@$(PYTHON) test-semanage.py -a
+ clean:
+ 	rm -rf __pycache__
+diff --git a/python/semanage/seobject.py b/python/semanage/seobject.py
+index 6e25886cc8fb..fa83ce4d57ed 100644
+--- a/python/semanage/seobject.py
++++ b/python/semanage/seobject.py
+@@ -857,9 +857,14 @@ class seluserRecords(semanageRecords):
+         if rc < 0:
+             raise ValueError(_("Could not add SELinux user %s") % name)
  
-+	if (name[0] == '\0') {
-+		cil_log(CIL_ERR, "Empty %s name\n", what);
-+		return SEPOL_ERR;
-+	}
++        serange = semanage_user_get_mlsrange(u) or ""
++        (rc, rlist) = semanage_user_get_roles(self.sh, u)
++        if rc < 0:
++            raise ValueError(_("Could not list roles for user %s") % name)
 +
- 	for (s = (const unsigned char *)name; *s; s++) {
- 		if (iscntrl(*s)) {
- 			cil_log(CIL_ERR,
-@@ -5252,6 +5257,11 @@ int cil_gen_devicetreecon(struct cil_db *db,
+         semanage_user_key_free(k)
+         semanage_user_free(u)
+-        self.mylog.log("seuser", sename=name, serole=",".join(roles), serange=serange)
++        self.mylog.log("seuser", sename=name, serole=",".join(rlist), serange=serange)
  
- 	devicetreecon->path = parse_current->next->data;
+     def add(self, name, roles, selevel, serange, prefix):
+         try:
+@@ -889,7 +894,6 @@ class seluserRecords(semanageRecords):
+     def __modify(self, name, roles=[], selevel="", serange="", prefix=""):
+         oldserole = ""
+         oldserange = ""
+-        newroles = " ".join(roles)
+         if prefix == "" and len(roles) == 0 and serange == "" and selevel == "":
+             if is_mls_enabled == 1:
+                 raise ValueError(_("Requires prefix, roles, level or range"))
+@@ -943,10 +947,15 @@ class seluserRecords(semanageRecords):
+         if rc < 0:
+             raise ValueError(_("Could not modify SELinux user %s") % name)
  
-+	rc = cil_verify_ocon_name(devicetreecon->path, "devicetreecon path");
-+	if (rc != SEPOL_OK) {
-+		goto exit;
-+	}
++        serange = semanage_user_get_mlsrange(u)
++        (rc, rlist) = semanage_user_get_roles(self.sh, u)
++        if rc < 0:
++            raise ValueError(_("Could not list roles for user %s") % name)
 +
- 	if (parse_current->next->next->cl_head == NULL) {
- 		devicetreecon->context_str = parse_current->next->next->data;
- 	} else {
-diff --git a/libsepol/cil/src/cil_resolve_ast.c b/libsepol/cil/src/cil_resolve_ast.c
-index 8959df7d73a2..4bae0ea6cfa6 100644
---- a/libsepol/cil/src/cil_resolve_ast.c
-+++ b/libsepol/cil/src/cil_resolve_ast.c
-@@ -777,6 +777,13 @@ int cil_resolve_nametypetransition(struct cil_tree_node *current,
- 		nametypetrans->name = name_datum;
- 	}
+         semanage_user_key_free(k)
+         semanage_user_free(u)
  
-+	if (nametypetrans->name->name[0] == '\0') {
-+		cil_tree_log(current, CIL_ERR,
-+			     "Empty typetransition object name");
-+		rc = SEPOL_ERR;
-+		goto exit;
-+	}
+-        role = ",".join(newroles.split())
++        role = ",".join(rlist)
+         oldserole = ",".join(oldserole.split())
+         self.mylog.log("seuser", sename=name, oldsename=name, serole=role, serange=serange, oldserole=oldserole, oldserange=oldserange)
+ 
+@@ -1160,6 +1169,10 @@ class portRecords(semanageRecords):
+         if rc < 0:
+             raise ValueError(_("Could not set port context for {proto}/{port}").format(proto=proto, port=port))
+ 
++        (rc, tcontext) = semanage_context_to_string(self.sh, con)
++        if rc < 0:
++            raise ValueError(_("Could not convert context to string for {proto}/{port}").format(proto=proto, port=port))
 +
- 	rc = cil_resolve_name(current, nametypetrans->result_str, CIL_SYM_TYPES,
- 			      db, &result_datum);
- 	if (rc != SEPOL_OK) {
-diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
-index e33d34fdef48..35c44982b3aa 100644
---- a/libsepol/tests/libsepol-tests.c
-+++ b/libsepol/tests/libsepol-tests.c
-@@ -66,6 +66,7 @@
- #include "test-cil-permx-classmap.h"
- #include "test-cil-ocon-range.h"
- #include "test-write.h"
-+#include "test-cil-emptyname.h"
- #include "test-cil-validatetrans.h"
- #include "test-cil-filecon-any.h"
- #include "test-cil-write-ast-classorder.h"
-@@ -164,6 +165,7 @@ static bool do_tests(int interactive, int verbose)
- 	DECLARE_SUITE(cil_permx_classmap);
- 	DECLARE_SUITE(cil_ocon_range);
- 	DECLARE_SUITE(write);
-+	DECLARE_SUITE(cil_emptyname);
- 	DECLARE_SUITE(cil_validatetrans);
- 	DECLARE_SUITE(cil_filecon_any);
- 	DECLARE_SUITE(cil_write_ast_classorder);
-diff --git a/libsepol/tests/test-cil-emptyname.c b/libsepol/tests/test-cil-emptyname.c
-new file mode 100644
-index 000000000000..5110ca809859
+         rc = semanage_port_modify_local(self.sh, k, p)
+         if rc < 0:
+             raise ValueError(_("Could not add port {proto}/{port}").format(proto=proto, port=port))
+@@ -1168,7 +1181,7 @@ class portRecords(semanageRecords):
+         semanage_port_key_free(k)
+         semanage_port_free(p)
+ 
+-        self.mylog.log_change("resrc=port op=add lport=%s proto=%s tcontext=%s:%s:%s:%s" % (port, socket.getprotobyname(proto), "system_u", "object_r", type, serange))
++        self.mylog.log_change("resrc=port op=add lport=%s proto=%s tcontext=%s" % (port, socket.getprotobyname(proto), tcontext))
+ 
+     def add(self, port, proto, serange, type):
+         self.begin()
+@@ -1222,14 +1235,15 @@ class portRecords(semanageRecords):
+ 
+         con = semanage_port_get_con(p)
+ 
+-        if is_mls_enabled == 1:
+-            if serange == "":
+-                serange = "s0"
+-            else:
+-                semanage_context_set_mls(self.sh, con, untranslate(serange))
++        if (is_mls_enabled == 1) and (serange != ""):
++            semanage_context_set_mls(self.sh, con, untranslate(serange))
+         if setype != "":
+             semanage_context_set_type(self.sh, con, setype)
+ 
++        (rc, tcontext) = semanage_context_to_string(self.sh, con)
++        if rc < 0:
++            raise ValueError(_("Could not convert context to string for {proto}/{port}").format(proto=proto, port=port))
++
+         rc = semanage_port_modify_local(self.sh, k, p)
+         if rc < 0:
+             raise ValueError(_("Could not modify port {proto}/{port}").format(proto=proto, port=port))
+@@ -1237,7 +1251,7 @@ class portRecords(semanageRecords):
+         semanage_port_key_free(k)
+         semanage_port_free(p)
+ 
+-        self.mylog.log_change("resrc=port op=modify lport=%s proto=%s tcontext=%s:%s:%s:%s" % (port, socket.getprotobyname(proto), "system_u", "object_r", setype, serange))
++        self.mylog.log_change("resrc=port op=modify lport=%s proto=%s tcontext=%s" % (port, socket.getprotobyname(proto), tcontext))
+ 
+     def modify(self, port, proto, serange, setype):
+         self.begin()
+@@ -2012,6 +2026,10 @@ class nodeRecords(semanageRecords):
+         if rc < 0:
+             raise ValueError(_("Could not set addr context for %s") % addr)
+ 
++        (rc, tcontext) = semanage_context_to_string(self.sh, con)
++        if rc < 0:
++            raise ValueError(_("Could not convert context to string for %s") % addr)
++
+         rc = semanage_node_modify_local(self.sh, k, node)
+         if rc < 0:
+             raise ValueError(_("Could not add addr %s") % addr)
+@@ -2020,7 +2038,7 @@ class nodeRecords(semanageRecords):
+         semanage_node_key_free(k)
+         semanage_node_free(node)
+ 
+-        self.mylog.log_change("resrc=node op=add laddr=%s netmask=%s proto=%s tcontext=%s:%s:%s:%s" % (addr, mask, audit_proto, "system_u", "object_r", ctype, serange))
++        self.mylog.log_change("resrc=node op=add laddr=%s netmask=%s proto=%s tcontext=%s" % (addr, mask, audit_proto, tcontext))
+ 
+     def add(self, addr, mask, proto, serange, ctype):
+         self.begin()
+@@ -2084,6 +2102,10 @@ class nodeRecords(semanageRecords):
+         if setype != "":
+             semanage_context_set_type(self.sh, con, setype)
+ 
++        (rc, tcontext) = semanage_context_to_string(self.sh, con)
++        if rc < 0:
++            raise ValueError(_("Could not convert context to string for %s") % addr)
++
+         rc = semanage_node_modify_local(self.sh, k, node)
+         if rc < 0:
+             raise ValueError(_("Could not modify addr %s") % addr)
+@@ -2091,7 +2113,7 @@ class nodeRecords(semanageRecords):
+         semanage_node_key_free(k)
+         semanage_node_free(node)
+ 
+-        self.mylog.log_change("resrc=node op=modify laddr=%s netmask=%s proto=%s tcontext=%s:%s:%s:%s" % (addr, mask, audit_proto, "system_u", "object_r", setype, serange))
++        self.mylog.log_change("resrc=node op=modify laddr=%s netmask=%s proto=%s tcontext=%s" % (addr, mask, audit_proto, tcontext))
+ 
+     def modify(self, addr, mask, proto, serange, setype):
+         self.begin()
+@@ -2240,6 +2262,10 @@ class interfaceRecords(semanageRecords):
+         if rc < 0:
+             raise ValueError(_("Could not set message context for %s") % interface)
+ 
++        (rc, tcontext) = semanage_context_to_string(self.sh, con)
++        if rc < 0:
++            raise ValueError(_("Could not convert context to string for %s") % interface)
++
+         rc = semanage_iface_modify_local(self.sh, k, iface)
+         if rc < 0:
+             raise ValueError(_("Could not add interface %s") % interface)
+@@ -2248,7 +2274,7 @@ class interfaceRecords(semanageRecords):
+         semanage_iface_key_free(k)
+         semanage_iface_free(iface)
+ 
+-        self.mylog.log_change("resrc=interface op=add netif=%s tcontext=%s:%s:%s:%s" % (interface, "system_u", "object_r", ctype, serange))
++        self.mylog.log_change("resrc=interface op=add netif=%s tcontext=%s" % (interface, tcontext))
+ 
+     def add(self, interface, serange, ctype):
+         self.begin()
+@@ -2304,6 +2330,10 @@ class interfaceRecords(semanageRecords):
+         if setype != "":
+             semanage_context_set_type(self.sh, con, setype)
+ 
++        (rc, tcontext) = semanage_context_to_string(self.sh, con)
++        if rc < 0:
++            raise ValueError(_("Could not convert context to string for %s") % interface)
++
+         rc = semanage_iface_modify_local(self.sh, k, iface)
+         if rc < 0:
+             raise ValueError(_("Could not modify interface %s") % interface)
+@@ -2311,7 +2341,7 @@ class interfaceRecords(semanageRecords):
+         semanage_iface_key_free(k)
+         semanage_iface_free(iface)
+ 
+-        self.mylog.log_change("resrc=interface op=modify netif=%s tcontext=%s:%s:%s:%s" % (interface, "system_u", "object_r", setype, serange))
++        self.mylog.log_change("resrc=interface op=modify netif=%s tcontext=%s" % (interface, tcontext))
+ 
+     def modify(self, interface, serange, setype):
+         self.begin()
+@@ -2558,6 +2588,7 @@ class fcontextRecords(semanageRecords):
+             raise ValueError(_("Could not create file context for %s") % target)
+ 
+         rc = semanage_fcontext_set_expr(self.sh, fcontext, target)
++        tcontext = "<<none>>"
+         if type != "<<none>>":
+             con = self.createcon(target, seuser)
+ 
+@@ -2569,6 +2600,11 @@ class fcontextRecords(semanageRecords):
+                 rc = semanage_context_set_mls(self.sh, con, serange)
+                 if rc < 0:
+                     raise ValueError(_("Could not set mls fields in file context for %s") % target)
++
++            (rc, tcontext) = semanage_context_to_string(self.sh, con)
++            if rc < 0:
++                raise ValueError(_("Could not convert context to string for %s") % target)
++
+             rc = semanage_fcontext_set_con(self.sh, fcontext, con)
+             if rc < 0:
+                 raise ValueError(_("Could not set file context for %s") % target)
+@@ -2584,10 +2620,7 @@ class fcontextRecords(semanageRecords):
+         semanage_fcontext_key_free(k)
+         semanage_fcontext_free(fcontext)
+ 
+-        if not seuser:
+-            seuser = "system_u"
+-
+-        self.mylog.log_change("resrc=fcontext op=add %s ftype=%s tcontext=%s:%s:%s:%s" % (encode_nv_string("tglob", target), ftype_to_audit[ftype], seuser, "object_r", type, serange))
++        self.mylog.log_change("resrc=fcontext op=add %s ftype=%s tcontext=%s" % (encode_nv_string("tglob", target), ftype_to_audit[ftype], tcontext))
+ 
+     def add(self, target, type, ftype="", serange="", seuser="system_u"):
+         self.begin()
+@@ -2668,10 +2701,15 @@ class fcontextRecords(semanageRecords):
+             if setype != "":
+                 semanage_context_set_type(self.sh, con, setype)
+ 
++            (rc, tcontext) = semanage_context_to_string(self.sh, con)
++            if rc < 0:
++                raise ValueError(_("Could not convert context to string for %s") % target)
++
+             rc = semanage_fcontext_set_con(self.sh, fcontext, con)
+             if rc < 0:
+                 raise ValueError(_("Could not set file context for %s") % target)
+         else:
++            tcontext = "<<none>>"
+             rc = semanage_fcontext_set_con(self.sh, fcontext, None)
+             if rc < 0:
+                 raise ValueError(_("Could not set file context for %s") % target)
+@@ -2683,10 +2721,7 @@ class fcontextRecords(semanageRecords):
+         semanage_fcontext_key_free(k)
+         semanage_fcontext_free(fcontext)
+ 
+-        if not seuser:
+-            seuser = "system_u"
+-
+-        self.mylog.log_change("resrc=fcontext op=modify %s ftype=%s tcontext=%s:%s:%s:%s" % (encode_nv_string("tglob", target), ftype_to_audit[ftype], seuser, "object_r", setype, serange))
++        self.mylog.log_change("resrc=fcontext op=modify %s ftype=%s tcontext=%s" % (encode_nv_string("tglob", target), ftype_to_audit[ftype], tcontext))
+ 
+     def modify(self, target, setype, ftype, serange, seuser):
+         self.begin()
+diff --git a/python/semanage/test-audit-records.py b/python/semanage/test-audit-records.py
+new file mode 100755
+index 000000000000..42b8d85933f6
 --- /dev/null
-+++ b/libsepol/tests/test-cil-emptyname.c
-@@ -0,0 +1,154 @@
-+#include "test-cil-emptyname.h"
++++ b/python/semanage/test-audit-records.py
+@@ -0,0 +1,286 @@
++#!/usr/bin/python3
++#
++# Verify that the audit records emitted by seobject when a record is added
++# or modified describe what ends up in the policy store rather than what the
++# caller passed in. Everything runs against a private, temporary policy
++# store: no root, no auditd and no SELinux enabled system are required.
 +
-+#include "helpers.h"
++import os
++import shutil
++import sys
++import tempfile
++import types
++import unittest
++from unittest import mock
 +
-+#include <sepol/cil/cil.h>
-+#include <sepol/policydb.h>
++import semanage
 +
-+#include <stdlib.h>
-+#include <string.h>
++# seobject imports sepolicy and setools when it is loaded. Install empty
++# stand-ins for them where they are missing, as is the case in CI.
++try:
++    import sepolicy  # noqa: F401
++except ImportError:
++    sys.modules["sepolicy"] = types.ModuleType("sepolicy")
 +
-+extern int mls;
++try:
++    import setools  # noqa: F401
++except ImportError:
++    setools = types.ModuleType("setools")
++    setools.policyrep = types.ModuleType("setools.policyrep")
++    setools.policyrep.SELinuxPolicy = type("SELinuxPolicy", (), {})
++    setools.typequery = types.ModuleType("setools.typequery")
++    setools.typequery.TypeQuery = type("TypeQuery", (), {})
++    sys.modules["setools"] = setools
++    sys.modules["setools.policyrep"] = setools.policyrep
++    sys.modules["setools.typequery"] = setools.typequery
 +
-+static const char base[] = "(class file (read))\n"
-+			   "(classorder (file))\n"
-+			   "(sid kernel)\n"
-+			   "(sidorder (kernel))\n"
-+			   "(category c0)\n"
-+			   "(categoryorder (c0))\n"
-+			   "(sensitivity s0)\n"
-+			   "(sensitivityorder (s0))\n"
-+			   "(user u)\n"
-+			   "(role r)\n"
-+			   "(userrole u r)\n"
-+			   "(userlevel u (s0))\n"
-+			   "(userrange u ((s0) (s0)))\n"
-+			   "(type t)\n"
-+			   "(roletype r t)\n"
-+			   "(context ctx (u r t ((s0) (s0))))\n"
-+			   "(sidcontext kernel ctx)\n"
-+			   "(allow t self (file (read)))\n"
-+			   "(macro m ((name n))\n"
-+			   "  (typetransition t t file n t))\n";
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++import seobject
 +
-+int cil_emptyname_test_init(void)
-+{
-+	return 0;
-+}
++BASE_CIL = """
++(typeattribute cil_gen_require)
++(roleattribute cil_gen_require)
++(handleunknown allow)
++(mls %s)
++(sid security)
++(sidorder (security))
++(sensitivity s0)
++(sensitivityorder (s0))
++(category c0)
++(category c1)
++(categoryorder (c0 c1))
++(sensitivitycategory s0 (range c0 c1))
++(role object_r)
++(role a_r)
++(role b_r)
++(type old_t)
++(type new_t)
++(roletype object_r old_t)
++(roletype object_r new_t)
++(user system_u)
++(userrole system_u object_r)
++(userlevel system_u (s0))
++(userrange system_u ((s0) (s0 (range c0 c1))))
++(user staff_u)
++(userrole staff_u object_r)
++(userlevel staff_u (s0))
++(userrange staff_u ((s0) (s0 (range c0 c1))))
++(sidcontext security (system_u object_r old_t ((s0) (s0))))
++(class test_class (test_perm))
++(classorder (test_class))
++(allow old_t self (test_class (test_perm)))
++(context staff_ctx (staff_u object_r old_t ((s0 (c1)) (s0 (c1)))))
++(portcon tcp 9000 staff_ctx)
++(nodecon (10.0.0.0) (255.0.0.0) staff_ctx)
++(netifcon eth0 staff_ctx staff_ctx)
++(filecon "/old" any staff_ctx)
++"""
 +
-+int cil_emptyname_test_cleanup(void)
-+{
-+	return 0;
-+}
++STORE = "store"
 +
-+/*
-+ * Tell whether the compiler takes the statement on top of the base policy.
-+ * What it takes must also be readable: writing the image reads it back.
-+ */
-+static int accepted(int target, const char *cil)
-+{
-+	cil_db_t *db = NULL;
-+	sepol_policydb_t *sepol_db = NULL;
-+	void *data = NULL;
-+	size_t len;
-+	int rc;
 +
-+	cil_db_init(&db);
-+	cil_set_mls(db, mls);
-+	cil_set_target_platform(db, target);
-+	if (target == SEPOL_TARGET_XEN)
-+		cil_set_policy_version(db, POLICYDB_XEN_VERSION_MAX);
++# libsemanage works out the store paths only once in the lifetime of a
++# process, hence every test rebuilds its store at the same location.
++def setUpModule():
++    global tmpdir
++    tmpdir = tempfile.mkdtemp(prefix="semanage-audit-test-")
 +
-+	rc = cil_add_file(db, "base.cil", base, strlen(base));
-+	CU_ASSERT_FATAL(rc == SEPOL_OK);
-+	rc = cil_add_file(db, "test.cil", cil, strlen(cil));
-+	CU_ASSERT_FATAL(rc == SEPOL_OK);
 +
-+	rc = cil_compile(db);
-+	if (rc == SEPOL_OK)
-+		rc = cil_build_policydb(db, &sepol_db);
-+	if (rc == SEPOL_OK) {
-+		CU_ASSERT_EQUAL(sepol_policydb_to_image(NULL, sepol_db, &data,
-+							&len),
-+				0);
-+		free(data);
-+		sepol_policydb_free(sepol_db);
-+	}
++def tearDownModule():
++    shutil.rmtree(tmpdir)
 +
-+	cil_db_destroy(&db);
 +
-+	return rc == SEPOL_OK;
-+}
++class RecordingLogger(seobject.nulllogger):
 +
-+static void test_cil_emptyname_typetransition(void)
-+{
-+	const int target = SEPOL_TARGET_SELINUX;
++    def __init__(self):
++        self.changes = []
++        self.users = []
 +
-+	CU_ASSERT(accepted(target, "(typetransition t t file \"a\" t)"));
-+	CU_ASSERT(accepted(target, "(typetransition t t file \"*\" t)"));
-+	CU_ASSERT(!accepted(target, "(typetransition t t file \"\" t)"));
++    def log(self, msg, **fields):
++        self.users.append(fields)
 +
-+	CU_ASSERT(accepted(target, "(call m (\"a\"))"));
-+	CU_ASSERT(accepted(target, "(call m (\"*\"))"));
-+	CU_ASSERT(!accepted(target, "(call m (\"\"))"));
-+}
++    def log_change(self, msg):
++        self.changes.append(msg)
 +
-+static void test_cil_emptyname_ocontext(void)
-+{
-+	const int target = SEPOL_TARGET_SELINUX;
 +
-+	CU_ASSERT(accepted(target, "(netifcon \"eth0\" ctx ctx)"));
-+	CU_ASSERT(!accepted(target, "(netifcon \"\" ctx ctx)"));
++class AuditRecordTests(unittest.TestCase):
++    mls = True
 +
-+	CU_ASSERT(accepted(target, "(fsuse xattr \"ext4\" ctx)"));
-+	CU_ASSERT(!accepted(target, "(fsuse xattr \"\" ctx)"));
++    def setUp(self):
++        self.root = os.path.join(tmpdir, "root")
++        os.makedirs(os.path.join(self.root, "etc", "selinux"))
++        with open(os.path.join(self.root, "etc", "selinux", "semanage.conf"), "w") as f:
++            f.write("disable-genhomedircon = true\n")
++            f.write("[sefcontext_compile]\n")
++            f.write("path = /bin/true\n")
++            f.write("args = $@\n")
++            f.write("[end]\n")
++        base = os.path.join(self.root, STORE, "active", "modules", "100", "base")
++        os.makedirs(base)
++        with open(os.path.join(base, "cil"), "w") as f:
++            f.write(BASE_CIL % ("true" if self.mls else "false"))
++        with open(os.path.join(base, "lang_ext"), "w") as f:
++            f.write("cil")
 +
-+	CU_ASSERT(accepted(target, "(ibendportcon \"mlx5_0\" 1 ctx)"));
-+	CU_ASSERT(!accepted(target, "(ibendportcon \"\" 1 ctx)"));
-+}
++        semanage.semanage_set_root(self.root)
++        self.sh = semanage.semanage_handle_create()
++        self.assertIsNotNone(self.sh)
++        semanage.semanage_set_create_store(self.sh, 1)
++        semanage.semanage_set_reload(self.sh, 0)
++        semanage.semanage_set_check_contexts(self.sh, 0)
++        semanage.semanage_set_store_root(self.sh, "")
++        semanage.semanage_select_store(self.sh, STORE, semanage.SEMANAGE_CON_DIRECT)
++        self.assertGreaterEqual(semanage.semanage_connect(self.sh), 0)
 +
-+static void test_cil_emptyname_genfscon(void)
-+{
-+	const int target = SEPOL_TARGET_SELINUX;
++        semanage.semanage_set_rebuild(self.sh, 1)
++        semanage.semanage_begin_transaction(self.sh)
++        semanage.semanage_commit(self.sh)
++        semanage.semanage_set_rebuild(self.sh, 0)
 +
-+	CU_ASSERT(accepted(target, "(genfscon \"proc\" \"/\" ctx)"));
-+	CU_ASSERT(!accepted(target, "(genfscon \"\" \"/\" ctx)"));
-+	CU_ASSERT(!accepted(target, "(genfscon \"proc\" \"\" ctx)"));
++        # Do not depend on the host's policy, on mcstransd or on libaudit.
++        self.patch("is_mls_enabled", semanage.semanage_mls_enabled(self.sh))
++        self.patch("sepolicy", types.SimpleNamespace(get_real_type_name=lambda name: name))
++        self.patch("untranslate", lambda trans: {"SystemLow": "s0"}.get(trans, trans))
++        self.patch("audit", types.SimpleNamespace(
++            audit_encode_nv_string=lambda name, value, vlen: '%s="%s"' % (name, value)))
 +
-+	/* Under the wildcard capability an empty path is written as "*". */
-+	CU_ASSERT(accepted(target, "(policycap genfs_seclabel_wildcard)\n"
-+				   "(genfscon \"proc\" \"\" ctx)"));
-+}
++        self.log = RecordingLogger()
 +
-+static void test_cil_emptyname_devicetreecon(void)
-+{
-+	const int target = SEPOL_TARGET_XEN;
++    def tearDown(self):
++        semanage.semanage_disconnect(self.sh)
++        semanage.semanage_handle_destroy(self.sh)
++        semanage.semanage_set_root("/")
++        shutil.rmtree(self.root)
 +
-+	CU_ASSERT(accepted(target, "(devicetreecon \"/soc\" ctx)"));
-+	CU_ASSERT(!accepted(target, "(devicetreecon \"\" ctx)"));
-+}
++    def patch(self, name, value):
++        patcher = mock.patch.object(seobject, name, value, create=True)
++        patcher.start()
++        self.addCleanup(patcher.stop)
 +
-+int cil_emptyname_add_tests(CU_pSuite suite)
-+{
-+	if (NULL == CU_add_test(suite, "cil_emptyname_typetransition",
-+				test_cil_emptyname_typetransition)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	if (NULL == CU_add_test(suite, "cil_emptyname_ocontext",
-+				test_cil_emptyname_ocontext)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	if (NULL == CU_add_test(suite, "cil_emptyname_genfscon",
-+				test_cil_emptyname_genfscon)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	if (NULL == CU_add_test(suite, "cil_emptyname_devicetreecon",
-+				test_cil_emptyname_devicetreecon)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	return 0;
-+}
-diff --git a/libsepol/tests/test-cil-emptyname.h b/libsepol/tests/test-cil-emptyname.h
-new file mode 100644
-index 000000000000..9be8a62f5647
---- /dev/null
-+++ b/libsepol/tests/test-cil-emptyname.h
-@@ -0,0 +1,10 @@
-+#ifndef TEST_CIL_EMPTYNAME_H__
-+#define TEST_CIL_EMPTYNAME_H__
++    def records(self, cls, **attrs):
++        # __init__() looks at the policy configuration of the host, so skip
++        # it and set the attributes it would have provided.
++        records = object.__new__(cls)
++        records.sh = self.sh
++        records.noreload = True
++        records.mylog = self.log
++        records.valid_types = ["old_t", "new_t"]
++        vars(records).update(attrs)
++        return records
 +
-+#include <CUnit/Basic.h>
++    def mls_only(self, serange):
++        return serange if self.mls else None
 +
-+int cil_emptyname_test_init(void);
-+int cil_emptyname_test_cleanup(void);
-+int cil_emptyname_add_tests(CU_pSuite suite);
++    def assertAudited(self, stored, user, setype, serange):
++        expected = (user, "object_r", setype, self.mls_only(serange))
++        self.assertEqual(stored, expected)
++        self.assertEqual(self.log.changes.pop().split(" tcontext=")[1],
++                         ":".join(filter(None, expected)))
 +
-+#endif
++    # For one kind of record: add(key, serange, setype), modify() with the
++    # same arguments, and stored(key) returning the context in the store.
++    def check_context_records(self, add, modify, stored, old, new):
++        modify(old, "", "new_t")
++        self.assertAudited(stored(old), "staff_u", "new_t", "s0:c1")
++        modify(old, "SystemLow", "")
++        self.assertAudited(stored(old), "staff_u", "new_t", "s0")
++        add(old, "s0:c0", "old_t")
++        self.assertAudited(stored(old), "staff_u", "old_t", "s0:c0")
++        add(old, "", "new_t")
++        self.assertAudited(stored(old), "staff_u", "new_t", "s0:c0")
++        add(new[0], "", "new_t")
++        self.assertAudited(stored(new[0]), "system_u", "new_t", "s0")
++        add(new[1], "s0:c1", "new_t")
++        self.assertAudited(stored(new[1]), "system_u", "new_t", "s0:c1")
++
++    def test_port(self):
++        ports = self.records(seobject.portRecords)
++
++        def stored(port):
++            (rc, k) = semanage.semanage_port_key_create(self.sh, port, port, semanage.SEMANAGE_PROTO_TCP)
++            (rc, p) = semanage.semanage_port_query_local(self.sh, k)
++            con = semanage.semanage_port_get_con(p)
++            fields = (semanage.semanage_context_get_user(con), semanage.semanage_context_get_role(con),
++                      semanage.semanage_context_get_type(con), semanage.semanage_context_get_mls(con))
++            semanage.semanage_port_free(p)
++            semanage.semanage_port_key_free(k)
++            return fields
++
++        self.check_context_records(
++            lambda port, serange, setype: ports.add(port, "tcp", serange, setype),
++            lambda port, serange, setype: ports.modify(port, "tcp", serange, setype),
++            stored, 9000, (9001, 9002))
++
++    def test_node(self):
++        nodes = self.records(seobject.nodeRecords, protocol=["ipv4", "ipv6"])
++        self.check_context_records(
++            lambda addr, serange, setype: nodes.add(addr, "255.0.0.0", "ipv4", serange, setype),
++            lambda addr, serange, setype: nodes.modify(addr, "255.0.0.0", "ipv4", serange, setype),
++            lambda addr: nodes.get_all(True)[(addr, "255.0.0.0", "ipv4")],
++            "10.0.0.0", ("11.0.0.0", "12.0.0.0"))
++
++    def test_interface(self):
++        interfaces = self.records(seobject.interfaceRecords)
++        self.check_context_records(
++            interfaces.add, interfaces.modify,
++            lambda interface: interfaces.get_all(True)[interface],
++            "eth0", ("eth1", "eth2"))
++
++    def test_fcontext(self):
++        fcontexts = self.records(seobject.fcontextRecords, equiv={}, equiv_dist={}, equal_ind=False)
++
++        def stored(target):
++            return fcontexts.get_all(True)[(target, "all files")]
++
++        fcontexts.modify("/old", "new_t", "a", "", "")
++        self.assertAudited(stored("/old"), "staff_u", "new_t", "s0:c1")
++        fcontexts.add("/new", "new_t", "a", "", "")
++        self.assertAudited(stored("/new"), "system_u", "new_t", "s0")
++        fcontexts.add("/new", "old_t", "a", "s0:c1", "staff_u")
++        self.assertAudited(stored("/new"), "staff_u", "old_t", "s0:c1")
++        fcontexts.add("/new", "new_t", "a", "", "")
++        self.assertAudited(stored("/new"), "staff_u", "new_t", "s0:c1")
++        fcontexts.modify("/new", "", "a", "SystemLow", "")
++        self.assertAudited(stored("/new"), "staff_u", "new_t", "s0")
++        fcontexts.add("/new2", "new_t", "a", "s0:c1", "staff_u")
++        self.assertAudited(stored("/new2"), "staff_u", "new_t", "s0:c1")
++
++        fcontexts.modify("/new", "<<none>>", "a", "", "")
++        fcontexts.add("/none", "<<none>>", "a", "", "")
++        for target in ("/none", "/new"):
++            self.assertIsNone(stored(target))
++            self.assertTrue(self.log.changes.pop().endswith(" tcontext=<<none>>"))
++
++    def test_user(self):
++        users = self.records(seobject.seluserRecords)
++
++        users.add("new_u", ["a_r", "a_r"], "s0", "s0-s0:c0", "user")
++        logged = self.log.users.pop()
++        self.assertEqual(logged["serole"], "a_r")
++        self.assertEqual(logged["serange"], self.mls_only("s0-s0:c0") or "")
++
++        users.modify("new_u", [], "s0", "SystemLow")
++        logged = self.log.users.pop()
++        self.assertEqual((logged["oldserole"], logged["serole"]), ("a_r", "a_r"))
++        self.assertEqual((logged["oldserange"], logged["serange"]),
++                         (self.mls_only("s0-s0:c0"), self.mls_only("s0")))
++
++        users.modify("new_u", ["a_r", "b_r"])
++        logged = self.log.users.pop()
++        self.assertEqual((logged["oldserole"], logged["serole"]), ("a_r", "a_r,b_r"))
++        self.assertEqual((logged["oldserange"], logged["serange"]),
++                         (self.mls_only("s0"), self.mls_only("s0")))
++
++        # Listing the roles the user already has in a different order must
++        # not be recorded as a change of roles.
++        users.modify("new_u", ["b_r", "a_r"])
++        logged = self.log.users.pop()
++        self.assertEqual(logged["serole"], logged["oldserole"])
++
++
++class NonMlsAuditRecordTests(AuditRecordTests):
++    mls = False
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/python/semanage/test-fcontext-no-audit.py b/python/semanage/test-fcontext-no-audit.py
+index 1ed9d791d78e..71b2dd8637fa 100755
+--- a/python/semanage/test-fcontext-no-audit.py
++++ b/python/semanage/test-fcontext-no-audit.py
+@@ -171,7 +171,7 @@ class FcontextNoAuditTests(unittest.TestCase):
+ 
+         for message in (
+                 'Successful:  resrc=fcontext op=add tglob="%s" ftype=any tcontext=system_u:object_r:test_t:s0' % spec,
+-                'Successful:  resrc=fcontext op=modify tglob="%s" ftype=any tcontext=system_u:object_r:other_t:' % spec,
++                'Successful:  resrc=fcontext op=modify tglob="%s" ftype=any tcontext=system_u:object_r:other_t:s0' % spec,
+                 'Successful:  resrc=fcontext op=delete tglob="%s" ftype=any' % spec):
+             self.assertIn(message, self.messages)
+ 
 -- 
 2.56.1
 
