@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492068;
-	b=hU0fURXC56G/QsoSPNqLBxeNn/EdvBBZzGvdRqkRuzb4YpqdewRp65eJ8/ttsbmbor7o
-	 cMTrk+nOFsATajMnF7D/Y382jlx2Dg3Gzcpl0g+Fhthu6C3334kdwB3jvYcaRiMnQwuWj
-	 1B1Os/zG++DtGFUei9bo7QPvowCsZBZdHTqwETrjkxQ+UUq//NwMc4xZkEFcOFJI8P3Jc
-	 aSz7rFlWxXmySnTUD8D1UWx/5bhBx1zSn6Hgl5eV59zVhl3kg2DxQIOdvyTB/COvuEU0m
-	 G7HtZpm8yE875/HelBbyvwVpKNXaJXCZuwv/Czy02nYZ1NbNs1Ud3pUE6Y2MO6I6KgA==
+	t=1798492069;
+	b=Xes524xLBEiBvV0Iz6NRYGG+lkHPNy9NlcZ1TbuJHFX1MeraJM0pF8c9SQoHuND/pVtI
+	 p46LtS73pWey9BnxZ4KgElFEG///qS9y51kaLf60UNwCfWuB1sRiJ30zBnG5tETeFS+5v
+	 QYxGyIl31F17mXz0BfQVPBB9uQRe4XfeII97QrWEB+znffLHpfL+9gdlrZGiwaj9uilli
+	 H+/5l6UcMBvmEiZ51h4s4tS7IFzgMXJm619EFQzdlehK+0urESMoSAScnG5gC5BbzasgN
+	 qx/XRoKi86tece953qDQQENIbfRMRx1/bHoymc3nMsw6Qg5f3BHIG4Of6bYSjWL3b0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492068;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492069;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ZPUGB6OmOmIfAOQ89pC2B2DRqzyXRdGcFNxu1CWVqNw=;
-	b=iKK5BPvNfjaUIBdLsDS1/nW4vzO5Igp2LkoTUgC9EDk6I69WozHPEOPGaprpF/GMTcLt
-	 pokDd8qFbGoTSwuEgNVeH+f8n/Q15iDt1RCKb7bYyvPbcNViHK67CmHueN7PsksM4yGfL
-	 TUrezv+1detBHCZO2FOS1Yw/Wtv+Lrj3PmznVkq4WRyfDNRdFnc2t0nl5+3HNhBYKXxX4
-	 dVdFO2QObeE8NBYTtBKCLgGPRDyzkslHkKpOUMaV/qPKUWE6lotNUsDTeg6NVtzOJ2qrx
-	 FBhRpAoUMje8ce50yuIraWDXePPpQLAcODV/Ay0Psk74XWLhdVolqpAoZVjhXC6cT6w==
+	bh=9fUz4D+ZvL5RIPX0Pb8C6f1ihY/47IB9PzEeNjRBXWs=;
+	b=uQ7j0zEeNk3N0W5Q2cdrO3C0m86/49c+ISe8fNv8CwsBhF9pvWFcT4Qw2LN4NX95DSmi
+	 FqAe1GFZiPdlKc6Ep/jTdQ7Xwos0uU3Jxt51sKXKO/43RPNrj1nVyWpvXdZ+J1NhPoh0A
+	 aZEq/brzTInv1crwSedGdIGHuQjF7NN0f32k8Y6ETy/0FzCLEA6J42gwDGGvFFurI2rX2
+	 uCOmpMnCA9vIZURelv9yTZunXD2Op9jMT7/llAp1T8Lu6fcLJIMWWF+gjUMLklrL+MYPL
+	 oP2CJ+kQmRE7lSbZxnqqdqWdn4Bxsz/rwHx3ZXMJ55dj1ZnLcQKrfDuPHQZMUAVqlJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kjiBzKFq;
-	arc=none smtp.remote-ip=209.85.222.178
-Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="zwX/m17w";
+	arc=none smtp.remote-ip=209.85.222.171
+Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AA6E606A69A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBC57606A696
 	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:07:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AA6E606A69A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBC57606A696
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kjiBzKFq
-Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-95157d59e0cso623386685a.2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zwX/m17w
+Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-952c36154ceso565324585a.0
         for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:07:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492067; x=1799096867; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492068; x=1799096868; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ZPUGB6OmOmIfAOQ89pC2B2DRqzyXRdGcFNxu1CWVqNw=;
-        b=kjiBzKFqMpAAbea5H3Fu1u5XI4MGafa2QFnaPRbJvmSUNuI7ag8XhcslaBO1v+2077
-         QArccwYWcLlaZjIY5owPGI4w3DTaFG/HwRsyxX2TA5UUDm4r/v7GXxZW87aMLuEtidsY
-         VDGgpF5H4KsmQgEZZ2NoJ2UcKpmeseclWGDzTUO3tmK9OVp9BtU6sufKLWfuWngKgqSF
-         Txx8S0698i+9KstQT7qVMVXrVKXILDeLQb/7cqA54tdoHUszBNVcF+EIPulAdyP8fIwx
-         ITA07Ea93YnM7VEuKZFakVsB5lnusLX6SmxAClXYS12xNg6u915dGdFrxfutZ4t7W3Bk
-         3jqg==
+        bh=9fUz4D+ZvL5RIPX0Pb8C6f1ihY/47IB9PzEeNjRBXWs=;
+        b=zwX/m17we5Tas1ZwY0o4Tkflg5AytFqDjIAmgca0Ro7bX0YADZMxkb5gwCF9EXDCrq
+         xKOKXfEOwRlMs7qTkg3tKkukEtk7lcgm6tvZCpsJ0IRus2MGfmS2eml3tkoOpsaNdg0c
+         BqlfYrTZgq3WhK1JefNX9cI8maQuBZ0h0n1JTgaZWJYbFxOWwjam9WTrWawWECWms5F/
+         zvomq7pPAbMpbdF2yEqYPojOC3KusvPyHy3yEOCIKBcv4wYhXdQ1tkcumxWOhDwHyiqq
+         4Ma91K9S0War9RRHXcooRRxkk8vogq3J4kwx5VCXu1BTxgs2bqDZMGi16udu6bQvut+L
+         mrOA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492067; x=1799096867;
+        d=1e100.net; s=20260707; t=1798492068; x=1799096868;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZPUGB6OmOmIfAOQ89pC2B2DRqzyXRdGcFNxu1CWVqNw=;
-        b=ncjbhwkf/h1p8S1NIpE/UOJ4aR8K8npj/vTiSEEqq4fZTzQcvk+ZybwdkLKIlOcT3U
-         bl0j7UAcGwbLkpIqFPTHMhGww2I6DdOcVVrTQdwgidBWLcCQWTRAXJ+QN0dTikjqeKuj
-         /jdR8YM/ninUQ8NyVYQR/zdb+HKBLC60wSCXY+OLxfURXUPYnZwi7fOcXEWMrgb3y8oT
-         D3TGYie58yO2oK1a/0Dlwfj/nm1BpjUACa2OWfwKcEwEyDhfRbXAZt+faFvTJicOR19b
-         MQiFoWZl00zSsybTfXJbhTqMScSbW3y5lmcLqgFpSXM5uc6XASdHP3X6vW1PLm4l8hKZ
-         vy3g==
-X-Gm-Message-State: AB4q+uEuY4KGtGjipp2/Q6tPklkzZ48MLiIh7trakBI8aYgjClLZKDSe
-	3ZMT8lAFAmL5OYyRm8Dj0LDlhQfNzkhLzI/h+vVGOJ9O88Tqd70yUqPXIg/0kMg+
-X-Gm-Gg: AZFdTZdFt23mLxzB29FnaI3x4PGz3tSBqjkF1g8cbdvYkS3zms5MVu2viHYKFvK6eZm
-	KSjYTXJh1tFum9KKq0KtUV4mcpqfb8al66R6XdWyUsfKHVCcqeDUqqZZLpG9DiTiPGa8DXatcmb
-	chO3RWR1KAybNPvmq9x48fe4+9B8UUSHwVR3EX8sLQO27Ryxz+xZz6K4GJ+uMzzD2tXd8oXeiVI
-	kJ3cX54ULx7ggH34tU2WOsPRe/bDz09I1TWLLLnicLekPhfIAa3Ea5u1bAH7tk7EpaVOS2WM7Ci
-	Auu7AJXobwCG/mAvz4JSPBqGLCDDqbIqgGBaKnLlnokdOKFcb8F5OvIp/C4og+JBcZY5YFV3Mhl
-	OjFwqGt0Ug5lJhx7/XebwKAxTr1EwFBA1KfL78RjvdDU2yVct8SNdlmSGXefmPqiTSlv8/Zvstd
-	VEUycrxLz9xrWie0j+o5JrJOzG7Ax9vNBZjUaPHGKo6rvOXQbEY7EiemezkUWM27lq0Den4wl4Y
-	OfPFN20nCRzloIomxW3MwnT/rcSseB8INRk5zMJLV2s6gtjmxz5zt1mINTd1EerVzYL+6DbzbI6
-	UFw+ALvWP6xgOvUCppGrPxo50dJRN7RoEncXzrFS6iIM4v0esD4E/SaDrT8KVEO2oF+cwMO/6qo
-	Qu24ZTv4aKJuqu9XW6IJ2ra//iNgVYLJvsrfAGBCmUPA0UpQvvoQjfVF9KptybeLhE+wEJ76iNi
-	j/dJPjM37MeJhBp3SR24FYFdUAjOGzHXu9JmCZZFCfVd4lsopJcbIsAmY8vC1I6EYxMPna
-X-Received: by 2002:a05:620a:3708:b0:964:2580:4fa with SMTP id af79cd13be357-964258009b5mr817482885a.27.1798492067049;
+        bh=9fUz4D+ZvL5RIPX0Pb8C6f1ihY/47IB9PzEeNjRBXWs=;
+        b=rnzVpLcI6ZhrfwYwQSg+cFNDvEAFyWe2aha8kQ/nGMU8JBPcV076llGVcA6bcE4nKZ
+         sTdQufx85KI7BVvCrXC28ViOu8Bu3dbr0Dtvfk9CBxJ+9Su+MYD7+U2iDAeM0leuyAqU
+         fZKstl1A6UtuINhHHYzjSj8pyf/AFcclYci1NEAoh9FCBAok7DKZZ1Pf1CyU0J2YQdzt
+         EIV3IyyGMlEvN61qimdFIcnBLUoe71DMMVQiHhUEtLm1e6OjY0NjyhCYxbTLkiVC8qVJ
+         1dVIHGor/fn6Bsb3l0ErclH8R79QETQP8auW9UHkPJttWTqHPgAW7CUnGG0oO5aI+jwO
+         3EeQ==
+X-Gm-Message-State: AB4q+uE1ieMnYfcT2FxkskzKUw9ChoSmICLkGve3WTIgykRZs16qCmV5
+	zqB1MmXTH1yt5u1a/66k8MoXfVjDkpX4KNPszAunIn1L3EmikVLv3hO5nfx1P8Tj
+X-Gm-Gg: AZFdTZfjWYmMpNhv3h/ZNaBWBMRL/TyN0ZLGYVI6ghuIjPJGvTI6UyfvNqhUSydg4Sl
+	ZfO0RVX9ZRFdSVcdbRnvASTf8hG5VhF8oAqyKEyS2FI5FwdrJluPhx2sE9mZ0yYrj4T5sqc31YI
+	RozR0KvRP7eyA22GeSA9ynoQSFkXj5hz26NVPEq6gpvsmELjHKhNpijLedsQOtxY6kUxuoWszyM
+	qL8gocOR8lrGhZIzeBgEdmSZMEQFgMTxMsijXUUDsOqJl6l5cMTYzpZjuGsEuj9AT+Kmw/0i5ay
+	yyDvpCW6yPEIsq7hWY64QneYa0FeLM4VByTddLOqQcv+5BYkSdqcFSVShimC+5YBmQZZZ0TVhdk
+	gUyp/UYEgD0qf+XGFTtKh+8uJZ2nubIyjj9zL4P+d2ufH0SxGxU18eTKumztZAQMgXoYje4Y8V6
+	L4Ix9wi39JQB55sShZ5qTbo2jc30nhk3CikjUXeFLEqQWxYNG8FDRMDLnD2nvPDXDYQVhjTKUBz
+	QfozOgAjuEFslhFj9cy1wGyhBhjpOXaVgSy6/UMmfy58IJjh93wKhnbc9VZGE8wT1OhKk5UfiIt
+	v7My3QXO/6p1cmeNDXI2PLxxOIxoAZInLQ9mFb4VOr6MXo5RDN/otCCWcAwJHZOcesLAGXmtZId
+	b99sr4SE+D5OPdRN9mpz0sl1pcc6Z2IkpWQrKBoasv1l86OJiZybP+xlGmOEHhx6j1/pUw48IHk
+	BcE6hCeacogC1KNhvnFGbqcXV5CWQQjIr4P1UyC7fD4erPtJGjzS91AP5XlVnqzd40+UufkQ==
+X-Received: by 2002:a05:620a:4809:b0:93e:942f:b8b1 with SMTP id af79cd13be357-9562c5d0e9cmr3930349485a.64.1798492067724;
         Mon, 28 Dec 2026 13:07:47 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.46
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:07:46 -0800 (PST)
+        Mon, 28 Dec 2026 13:07:47 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 063/423] restorecond: serve a user whose home directory is named through a link
-Date: Mon, 28 Dec 2026 16:00:14 -0500
-Message-ID: <20261228210648.3758819-63-stephen.smalley.work@gmail.com>
+Subject: [PATCH 064/423] secilcheck: warn of a neverallow on an attribute without types
+Date: Mon, 28 Dec 2026 16:00:15 -0500
+Message-ID: <20261228210648.3758819-64-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,339 +104,226 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-"restorecond -u" relabels nothing and exits with status 0 when the
-home directory of the account goes through a symbolic link, as
-/home/alice on a system where root has made /home a link to
-/srv/home.  For each "~" line of restorecond_user.conf it says
+secilcheck finds no violation of a neverallow rule that names an
+attribute with "expandattribute ... true" in a policy that checkpolicy
+has built, although the policy allows what the rule forbids:
 
-    Unable to watch (/home/alice/*) Too many levels of symbolic links
+    $ cat rules.cil
+    (neverallow untrusted_domain shadow_t (file (write)))
+    $ secilcheck policy.bin rules.cil; echo $?
+    0
 
-and with no directory to watch it ends.  With /srv/home/alice in the
-account the same home is served.
+checkpolicy writes such an attribute into the binary policy with its
+name and without its types.  The rule then names an attribute that is
+there, covers no type and cannot be violated, and nothing says so.  An
+attribute that never had a type looks the same in the binary policy.
 
-The home directory is put in front of the "~" entries as the account
-has it.  The entries are opened, and the files are relabeled, without
-following a link in any part of the path.
+Warn of each neverallow rule that has such an attribute as its source
+or target:
 
-Resolve the home directory once when restorecond starts.  It then
-watches and relabels the files by their real path, which is also how
-restorecon labels a file that is named through a link: on a system
-with /home as a link to /srv/home the files get the labels that the
-file contexts give for /srv/home, so such a system needs an
-equivalence for it, as it does for any relabel.  A link below the home
-directory is refused as before, and so is a home directory that
-becomes a link later.
+    The neverallow is not checked: attribute untrusted_domain has no
+    types in the policy at rules.cil:1
 
-Not changed: the system instance, which runs as root and takes the
-home directories of the users that are logged in as the accounts have
-them, still does not follow a link on the way to one of them.
+The exit status stays as it is.  The warning has the level CIL_WARN,
+so let secilcheck show warnings without -v, and describe in the manual
+page how the rule can be checked: with the types of the attribute
+given in a typeattributeset statement.
 
-Reference: ANT-2026-KFYLV307
-Fixes: 67bc978bfaf9 ("libselinux: restorecon: revisit pinning files to avoid TOCTOU issues")
-Fixes: d97979f1b53a ("restorecond: pin watched directories")
+Reference: ANT-2026-CBJ21ZBV
+Fixes: 2a36bc09012f ("libsepol: Add a function to output CIL declarations from a binary policy")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- restorecond/.gitignore               |   1 +
- restorecond/Makefile                 |   8 +-
- restorecond/restorecond.c            |   2 +-
- restorecond/restorecond.h            |   1 +
- restorecond/tests/test_linked_home.c | 192 +++++++++++++++++++++++++++
- restorecond/watch.c                  |  15 +++
- 6 files changed, 216 insertions(+), 3 deletions(-)
- create mode 100644 restorecond/tests/test_linked_home.c
+ libsepol/cil/src/cil_binary.c          | 27 ++++++++
+ secilc/Makefile                        |  1 +
+ secilc/secilcheck.8.xml                |  1 +
+ secilc/secilcheck.c                    |  3 +-
+ secilc/test/test_expanded_attribute.sh | 87 ++++++++++++++++++++++++++
+ 5 files changed, 118 insertions(+), 1 deletion(-)
+ create mode 100644 secilc/test/test_expanded_attribute.sh
 
-diff --git a/restorecond/.gitignore b/restorecond/.gitignore
-index 2edddf869e3b..6e49ab0602a7 100644
---- a/restorecond/.gitignore
-+++ b/restorecond/.gitignore
-@@ -2,4 +2,5 @@ restorecond
- tests/test_watch_dots
- tests/test_user_stdin
- tests/test_log_escape
-+tests/test_linked_home
- tests/test_watch_openat2
-diff --git a/restorecond/Makefile b/restorecond/Makefile
-index 066692be8acb..32508753f8bd 100644
---- a/restorecond/Makefile
-+++ b/restorecond/Makefile
-@@ -57,7 +57,7 @@ relabel: install
- 	/sbin/restorecon $(DESTDIR)$(SBINDIR)/restorecond 
- 
- clean:
--	-rm -f restorecond *.o *~ tests/test_watch_dots tests/test_log_escape tests/test_user_stdin tests/test_watch_openat2
-+	-rm -f restorecond *.o *~ tests/test_watch_dots tests/test_log_escape tests/test_linked_home tests/test_user_stdin tests/test_watch_openat2
- 
- tests/test_watch_dots: tests/test_watch_dots.c watch.c stringslist.o restorecond.h
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< stringslist.o $(LDLIBS)
-@@ -65,14 +65,18 @@ tests/test_watch_dots: tests/test_watch_dots.c watch.c stringslist.o restorecond
- tests/test_log_escape: tests/test_log_escape.c watch.c stringslist.o restorecond.h
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< stringslist.o $(LDLIBS)
- 
-+tests/test_linked_home: tests/test_linked_home.c watch.c stringslist.o restorecond.h
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< stringslist.o $(LDLIBS)
-+
- tests/test_user_stdin: tests/test_user_stdin.c user.c restorecond.h
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< $(LDLIBS)
- 
- tests/test_watch_openat2: tests/test_watch_openat2.c watch.o stringslist.o utmpwatcher.o restorecond.h
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< watch.o stringslist.o utmpwatcher.o $(LDLIBS)
- 
--test: tests/test_watch_dots tests/test_log_escape tests/test_user_stdin tests/test_watch_openat2
-+test: tests/test_watch_dots tests/test_log_escape tests/test_linked_home tests/test_user_stdin tests/test_watch_openat2
- 	./tests/test_watch_dots
- 	./tests/test_log_escape
-+	./tests/test_linked_home
- 	./tests/test_user_stdin
- 	./tests/test_watch_openat2
-diff --git a/restorecond/restorecond.c b/restorecond/restorecond.c
-index 495bf1971330..a8bb9399dae7 100644
---- a/restorecond/restorecond.c
-+++ b/restorecond/restorecond.c
-@@ -237,7 +237,7 @@ int main(int argc, char **argv)
- 	if (!pwd)
- 		exitApp("getpwuid");
- 
--	homedir = strdup(pwd->pw_dir);
-+	homedir = watch_homedir(pwd->pw_dir);
- 	if (!homedir)
- 		exitApp("strdup");
- 
-diff --git a/restorecond/restorecond.h b/restorecond/restorecond.h
-index 7e209226d840..c7611c7ef06d 100644
---- a/restorecond/restorecond.h
-+++ b/restorecond/restorecond.h
-@@ -37,6 +37,7 @@ extern int server(int, const char *watch_file);
- 
- extern void exitApp(const char *msg) __attribute__((__noreturn__));
- extern void read_config(int fd, const char *watch_file);
-+extern char *watch_homedir(const char *dir);
- 
- extern int watch(int fd, const char *watch_file);
- extern void watch_list_add(int inotify_fd, const char *path);
-diff --git a/restorecond/tests/test_linked_home.c b/restorecond/tests/test_linked_home.c
-new file mode 100644
-index 000000000000..4415e03eb9b3
---- /dev/null
-+++ b/restorecond/tests/test_linked_home.c
-@@ -0,0 +1,192 @@
-+/*
-+ * Check that the instance of a user watches and relabels a home directory
-+ * that the account names through a symbolic link, as /home/alice where
-+ * /home is a link to /srv/home.
-+ *
-+ * watch.c is compiled into the test, with selinux_restorecon() replaced by
-+ * a function that records its path, so that neither SELinux nor root is
-+ * needed.
-+ */
-+#define _GNU_SOURCE
-+#include <sys/inotify.h>
-+#include <sys/stat.h>
-+#include <limits.h>
-+#include <stdarg.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <unistd.h>
-+
-+#define selinux_restorecon test_selinux_restorecon
-+#include "../watch.c"
-+
-+int debug_mode = 0;
-+int run_as_user = 1;
-+int master_wd = -1;
-+const char *homedir = "/";
-+volatile sig_atomic_t terminate = 0;
-+struct restore_opts r_opts;
-+
-+/* The file contexts are not reloaded here. */
-+void restore_refresh(struct restore_opts *opts __attribute__((unused)))
-+{
-+}
-+
-+void exitApp(const char *msg)
-+{
-+	perror(msg);
-+	exit(2);
-+}
-+
-+int utmpwatcher_handle(int inotify_fd __attribute__((unused)),
-+		       int wd __attribute__((unused)))
-+{
-+	return 0;
-+}
-+
-+void utmpwatcher_add(int inotify_fd __attribute__((unused)),
-+		     const char *path __attribute__((unused)))
-+{
-+}
-+
-+void utmpwatcher_free(void)
-+{
-+}
-+
-+/* The paths that restorecond asked to have relabeled, one per line. */
-+static char relabeled[8 * PATH_MAX];
-+
-+int test_selinux_restorecon(const char *pathname,
-+			    unsigned int flags __attribute__((unused)))
-+{
-+	strcat(relabeled, pathname);
-+	strcat(relabeled, "\n");
-+	return 0;
-+}
-+
-+static char top[PATH_MAX];
-+static int failures;
-+
-+static void check(const char *what, int ok)
-+{
-+	printf("%s: %s\n", ok ? "ok" : "FAIL", what);
-+	if (!ok)
-+		failures++;
-+}
-+
-+static char *name(const char *rest)
-+{
-+	char *path;
-+
-+	if (asprintf(&path, "%s/%s", top, rest) < 0)
-+		exitApp("asprintf");
-+	return path;
-+}
-+
-+static void make_dir(const char *rest)
-+{
-+	char *path = name(rest);
-+
-+	if (mkdir(path, 0700) < 0)
-+		exitApp(path);
-+	free(path);
-+}
-+
-+static void make_link(const char *target, const char *rest)
-+{
-+	char *path = name(rest);
-+
-+	if (symlink(target, path) < 0)
-+		exitApp(path);
-+	free(path);
-+}
-+
-+/*
-+ * Read a configuration with the one entry @entry for a user with the home
-+ * directory @home. Return whether a file is relabeled, and whether the
-+ * directory is watched in *watched.
-+ */
-+static int relabels(int fd, const char *home, const char *entry, int *watched)
-+{
-+	char *conf = name("etc/restorecond_user.conf");
-+	FILE *fp = fopen(conf, "w");
-+
-+	if (!fp || fprintf(fp, "%s\n", entry) < 0 || fclose(fp) != 0)
-+		exitApp(conf);
-+	relabeled[0] = '\0';
-+	homedir = home;
-+	read_config(fd, conf);
-+	free(conf);
-+	*watched = !watch_list_isempty();
-+	watch_list_free(fd);
-+	return relabeled[0] != '\0';
-+}
-+
-+int main(void)
-+{
-+	char expected[2 * PATH_MAX];
-+	const char *tmpdir = getenv("TMPDIR");
-+	char *account, *real, *home;
-+	int fd, watched;
-+
-+	snprintf(top, sizeof(top), "%s/restorecond-test.XXXXXX",
-+		 tmpdir ? tmpdir : "/tmp");
-+	if (!mkdtemp(top) || !realpath(top, expected)) {
-+		perror(top);
-+		return 2;
-+	}
-+	strcpy(top, expected);
-+	make_dir("etc");
-+	make_dir("srv");
-+	make_dir("srv/home");
-+	make_dir("srv/home/alice");
-+	make_dir("srv/home/alice/notes");
-+	make_dir("srv/home/alice/secret");
-+	make_dir("srv/home/alice/secret/key");
-+	make_link("srv/home", "home");
-+	make_link("secret", "srv/home/alice/link");
-+
-+	fd = inotify_init();
-+	if (fd < 0) {
-+		perror("inotify_init");
-+		return 2;
-+	}
-+
-+	/* the home directory as the account has it, and where it is */
-+	account = name("home/alice");
-+	real = name("srv/home/alice");
-+
-+	check("the name of the account is not watched as it is",
-+	      !relabels(fd, account, "~/*", &watched) && !watched);
-+
-+	home = watch_homedir(account);
-+	check("the home directory is resolved", home && !strcmp(home, real));
-+	snprintf(expected, sizeof(expected), "%s/link\n%s/notes\n%s/secret\n",
-+		 real, real, real);
-+	check("its files are watched and relabeled by their real path",
-+	      home && relabels(fd, home, "~/*", &watched) && watched &&
-+		      !strcmp(relabeled, expected));
-+	check("a link below the home directory is still refused",
-+	      home && !relabels(fd, home, "~/link/*", &watched) && !watched);
-+	free(home);
-+
-+	home = watch_homedir(real);
-+	check("a home directory without links stays as it is",
-+	      home && !strcmp(home, real));
-+	free(home);
-+
-+	free(account);
-+	account = name("home/bob");
-+	home = watch_homedir(account);
-+	check("a home directory that is not there stays as it is",
-+	      home && !strcmp(home, account));
-+	free(home);
-+	free(account);
-+	free(real);
-+
-+	close(fd);
-+	snprintf(expected, sizeof(expected), "rm -rf '%s'", top);
-+	if (system(expected) != 0)
-+		return 2;
-+	return failures ? 1 : 0;
-+}
-diff --git a/restorecond/watch.c b/restorecond/watch.c
-index d3b5c168e3be..1f9f0ca42ff7 100644
---- a/restorecond/watch.c
-+++ b/restorecond/watch.c
-@@ -481,6 +481,21 @@ int watch(int fd, const char *watch_file)
- 	return 0;
+diff --git a/libsepol/cil/src/cil_binary.c b/libsepol/cil/src/cil_binary.c
+index 081f33d0531e..48ae1eeb715b 100644
+--- a/libsepol/cil/src/cil_binary.c
++++ b/libsepol/cil/src/cil_binary.c
+@@ -5681,6 +5681,31 @@ exit:
+ 	return rc;
  }
  
 +/*
-+ * The home directory of the user that this instance runs for, without the
-+ * symbolic links that the path of the account goes through, as /home when
-+ * it is a link to /srv/home. The "~" entries are opened without following
-+ * links, and are labeled by the path that they are opened by, as restorecon
-+ * labels a file by its real path. Returns @dir itself when it cannot be
-+ * resolved, and NULL without memory.
++ * A rule on an attribute without types covers nothing and cannot be violated.
++ * That is what a binary policy has of an attribute that was expanded when
++ * the policy was built: checkpolicy keeps its name and not its types. The
++ * rule may well be violated by the types that the attribute had, so say
++ * that it is not checked.
 + */
-+char *watch_homedir(const char *dir)
++static void cil_warn_neverallow_attr(struct cil_tree_node *node,
++				     struct cil_symtab_datum *datum)
 +{
-+	char *path = realpath(dir, NULL);
++	struct cil_typeattribute *attr;
 +
-+	return path ? path : strdup(dir);
++	if (NODE(datum)->flavor != CIL_TYPEATTRIBUTE)
++		return;
++
++	attr = (struct cil_typeattribute *)datum;
++	if (attr->types == NULL || !ebitmap_is_empty(attr->types))
++		return;
++
++	cil_tree_log(
++		node, CIL_WARN,
++		"The neverallow is not checked: attribute %s has no types in the policy",
++		datum->fqn);
 +}
 +
- static void process_config(int fd, FILE *cfg)
+ static int cil_check_neverallow(const struct cil_db *db, policydb_t *pdb,
+ 				struct cil_tree_node *node, int *violation)
  {
- 	char *line_buf = NULL;
+@@ -5701,6 +5726,7 @@ static int cil_check_neverallow(const struct cil_db *db, policydb_t *pdb,
+ 	rule = __cil_init_sepol_avrule(kind, node);
+ 	rule->next = NULL;
+ 
++	cil_warn_neverallow_attr(node, cil_rule->src);
+ 	rc = __cil_add_sepol_type(pdb, db, cil_rule->src, &rule->stypes.types);
+ 	if (rc != SEPOL_OK) {
+ 		goto exit;
+@@ -5718,6 +5744,7 @@ static int cil_check_neverallow(const struct cil_db *db, policydb_t *pdb,
+ 			goto exit;
+ 		}
+ 	} else {
++		cil_warn_neverallow_attr(node, tgt);
+ 		rc = __cil_add_sepol_type(pdb, db, tgt, &rule->ttypes.types);
+ 		if (rc != SEPOL_OK) {
+ 			goto exit;
+diff --git a/secilc/Makefile b/secilc/Makefile
+index 3f0b662810f1..5ec99a59c01b 100644
+--- a/secilc/Makefile
++++ b/secilc/Makefile
+@@ -44,6 +44,7 @@ test: $(SECILC) $(SECILCHECK)
+ 	$(CHECKPOLICY) -b -C -M -o opt-actual.cil opt-actual.bin >/dev/null
+ 	$(DIFF) test/opt-expected.cil opt-actual.cil
+ 	sh ./test/test_pipe_input.sh
++	CHECKPOLICY="$(CHECKPOLICY)" sh ./test/test_expanded_attribute.sh
+ 
+ $(SECIL2CONF): $(SECIL2CONF_OBJS)
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+diff --git a/secilc/secilcheck.8.xml b/secilc/secilcheck.8.xml
+index 279322a5bdf5..c166d36a4da7 100644
+--- a/secilc/secilcheck.8.xml
++++ b/secilc/secilcheck.8.xml
+@@ -32,6 +32,7 @@
+ 
+    <refsect1 id="description"><title>DESCRIPTION</title>
+       <para><emphasis role="italic">secilcheck</emphasis> invokes the CIL neverallow checker with specified <emphasis role="italic">argument</emphasis>s.</para>
++      <para>A neverallow rule on an attribute that has no types in the binary policy covers nothing. <emphasis role="italic">secilcheck</emphasis> warns that such a rule is not checked, and its exit status is not changed by it. <citerefentry><refentrytitle>checkpolicy</refentrytitle><manvolnum>8</manvolnum></citerefentry> writes an attribute with <emphasis role="italic">expandattribute</emphasis> set to true into the binary policy without its types. To have the rule checked, give the types of the attribute in a <emphasis role="italic">typeattributeset</emphasis> statement in one of the <emphasis role="italic">file</emphasis>s.</para>
+    </refsect1>
+ 
+    <refsect1 id="options"><title>OPTIONS</title>
+diff --git a/secilc/secilcheck.c b/secilc/secilcheck.c
+index d21a1fcd590a..03090598332b 100644
+--- a/secilc/secilcheck.c
++++ b/secilc/secilcheck.c
+@@ -206,7 +206,8 @@ int main(int argc, char *argv[])
+ 	int qualified_names = 0;
+ 	int opt_char;
+ 	int opt_index = 0;
+-	enum cil_log_level log_level = CIL_ERR;
++	/* a warning can say that a rule is not checked at all */
++	enum cil_log_level log_level = CIL_WARN;
+ 	static struct option long_opts[] = {
+ 		{ "help", no_argument, NULL, 'h' },
+ 		{ "verbose", no_argument, NULL, 'v' },
+diff --git a/secilc/test/test_expanded_attribute.sh b/secilc/test/test_expanded_attribute.sh
+new file mode 100644
+index 000000000000..18206f41bd90
+--- /dev/null
++++ b/secilc/test/test_expanded_attribute.sh
+@@ -0,0 +1,87 @@
++#!/bin/sh
++#
++# checkpolicy writes an attribute that has "expandattribute ... true" into
++# the binary policy with its name and without its types. A neverallow rule on
++# it covers nothing there, whatever the types of the attribute are allowed.
++# secilcheck has to say that the rule is not checked.
++#
++set -eu
++
++BASEDIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
++SECILCHECK=${SECILCHECK:-"${BASEDIR}/../secilcheck"}
++CHECKPOLICY=${CHECKPOLICY:-checkpolicy}
++tmp=$(mktemp -d)
++trap 'rm -rf "$tmp"' EXIT HUP INT TERM
++
++fail() {
++    echo "FAIL: $*" >&2
++    exit 1
++}
++
++cat > "$tmp/policy.conf" << 'EOF'
++class process
++class file
++sid kernel
++class process { transition }
++class file { read write }
++attribute expanded_domain;
++expandattribute expanded_domain true;
++attribute kept_domain;
++attribute empty_domain;
++type kernel_t;
++type app_t, expanded_domain, kept_domain;
++type shadow_t;
++allow app_t shadow_t:file write;
++allow kept_domain shadow_t:file read;
++role system_r;
++role system_r types { kernel_t app_t };
++user system_u roles system_r;
++sid kernel system_u:system_r:kernel_t
++EOF
++"$CHECKPOLICY" -o "$tmp/policy.bin" "$tmp/policy.conf" > /dev/null
++
++# check STATUS WARNED-ATTRIBUTE RULE...: run secilcheck on the rules, and
++# compare its exit status and the attribute that it warns of ("" for none)
++check() {
++    status=$1
++    attribute=$2
++    shift 2
++    printf '%s\n' "$@" > "$tmp/rules.cil"
++    rc=0
++    "$SECILCHECK" "$tmp/policy.bin" "$tmp/rules.cil" 2> "$tmp/error" || rc=$?
++    if [ "$rc" != "$status" ]; then
++        cat "$tmp/error" >&2
++        fail "status $rc, expected $status: $*"
++    fi
++    warning="attribute $attribute has no types in the policy"
++    if [ -n "$attribute" ]; then
++        grep -qF "$warning" "$tmp/error" ||
++            fail "no warning of $attribute: $*"
++    elif grep -qF 'has no types in the policy' "$tmp/error"; then
++        cat "$tmp/error" >&2
++        fail "warning: $*"
++    fi
++}
++
++# an attribute that has its types in the policy is checked
++check 255 '' '(neverallow kept_domain shadow_t (file (write)))'
++check 0 '' '(neverallow kept_domain shadow_t (process (transition)))'
++
++# an expanded attribute is not, as the source or as the target
++check 0 expanded_domain '(neverallow expanded_domain shadow_t (file (write)))'
++check 0 expanded_domain '(neverallow shadow_t expanded_domain (file (read)))'
++check 0 expanded_domain '(neverallow expanded_domain self (file (write)))'
++
++# an attribute that never had a type looks the same in the policy
++check 0 empty_domain '(neverallow empty_domain shadow_t (file (write)))'
++
++# a violation of another rule is still found
++check 255 expanded_domain \
++    '(neverallow expanded_domain shadow_t (file (write)))' \
++    '(neverallow kept_domain shadow_t (file (read)))'
++
++# with the types given, the rule is checked
++check 255 '' '(typeattributeset expanded_domain (app_t))' \
++    '(neverallow expanded_domain shadow_t (file (write)))'
++
++echo 'PASS expanded attribute'
 -- 
 2.56.1
 
