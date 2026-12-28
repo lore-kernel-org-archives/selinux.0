@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492095;
-	b=pJeiXEyYr3Ci1hZUwx6SfKI00rgQKeE8mUE6xThAmfBvFdcE2K0wrmyd4wGcZuVVpKt0
-	 HGlPJtKouhZGgmP62QiOWFSHKw3xd4liYsP0c11jhTRviEy+K7FdsJunlt9VUp5k8Uy/g
-	 +Z3+Z/CaYT87g3MikX2h/ZwMiBYhz3b6AXKMAgbqoyXkmu03zd8EYp+hSxs3sAtMgyoq9
-	 PaEZVzz/OwVpR1GBDr2/IaKKXlWOUrPN1LNCSDUt0G8Ubb4cxw9rkO61dGruepIN58hDZ
-	 BzEtlgCeHfbFvfeny4mSyQ/ux9J4Biz2jlWi8fDPtM6kwxsIwNJ6wRVQETRY0FA8Jmw==
+	t=1798492096;
+	b=N4qD/WBbfHfWjM82iAG20mKuVjRM3sd04YpfWCAnBXnMhozqHR7iSU9zA2dezE9+Spwq
+	 nrHS0nuEKlYuo1DrtOXBgj76NWnuVRLK46q15U+NaEUOK1Y4SchAFSVKLG70x613KM660
+	 V1852ajSKgll5u+dfm4ZiNnVEoMYcyT6t/RjJl9x0DJz4ar9ePiSAlHiDy6FDE3OXpVJp
+	 WhYbk0z0pezn59NWy+ZRfUC9H3cNCcd55JC/aZX6N4l98hyUzR2MRZpaR1FlB8Tmlkpti
+	 HpSVmKaG64sOhOtRgEtDecwK02OlNDwGhB8dhhWIdZZbbU5uBgvv3UVsbAbUBjhXMwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492095;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492096;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=9ns8B1vNf6lp64dgziL6aS8B+3r6TjrU6w2pgknty1g=;
-	b=5BjZaLitEtwtaBbDqeLtEitZ2DJr1cfcfmJ/9FvRLKwNFq7OGoRWW5BUFnik3HP/Aq8B
-	 UFWXwlkRO8cQtfdpFhBdxkxc3WHgOZc4lHmMxbzZkSd4kqtmYnGys6PBTNsWLEzkbuRui
-	 AGnpDvdhiSbeEQ98IimP+l61iYllQ6F1Tj6RWMN1y9J1d/xzALbue1oJDl/gC+OsnRjWU
-	 WDjub8Y8HLb3Pn44zPM/KAfn29GPJw4Ss7lUNtaNuyV/zKLrMrXmEJxnq7TLXrLSNrR7F
-	 GCvN3EEhf+/ju/vxDMajroMc3O6n/fH20XLHjSP5Sdd2rLK5aNawXoU//5U2YUu7M2g==
+	bh=S7Ch7fDOJ7lNkZroQk5GqyL7atABGQGZ0PPUD2bEsR8=;
+	b=bdLgcS2BlINegtQgZBy50sQyn9XsOxYT+N+Vm5Mxkamtlhe/d3uYEGbWYVhgD2kBzgJw
+	 XrBt2+56WidIUma93HZQQIHxMt4lxamgdEI4ByDNdNvJvnbEinliSAkXOts+pEM7xS9do
+	 ncPZrarQGpyBloo6ZEHhRIfaKzsr7+Xcm5Zy1ujwQu5q8AD+52qc9DQQSoD0FBeEaeRIQ
+	 X2pqlTHC1y1Ew4iA+bZzsPiLmUmF0Fpp3DTdjkv+PkCbywJ/RQ9VC9+5Tzpx6yNBaMxKZ
+	 vZHZumr91tjItzkjSIWkWcZKs0H0oWoh0AbfIvV0vIWsNDNXrQgmLQrakd1ezQUt2Ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IbwFUJnM;
-	arc=none smtp.remote-ip=209.85.222.173
-Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YnlCul4W;
+	arc=none smtp.remote-ip=209.85.222.170
+Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 114D1606A335
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 114D1606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0EF8606A335
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0EF8606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IbwFUJnM
-Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-94c9138f7edso725137085a.1
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YnlCul4W
+Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-954596b8e8cso609917285a.0
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492094; x=1799096894; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492095; x=1799096895; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9ns8B1vNf6lp64dgziL6aS8B+3r6TjrU6w2pgknty1g=;
-        b=IbwFUJnMTtk7yGi8c7LOAyMwRgZnYYKXn+hEGvpNliY6ZvOl6lKrfU4o6Txh35OzK6
-         KNVzB+pPxz8zvOJMibDhnDlK/uU9+7jeTDsd9c0mhJrhvc92Wgd5zmRRqK+cb9zul/QJ
-         KOQNC9CgjAzO6RDS1bZQnq3j/WNa1Mjfvp8SPIV95zH0oGy7lF7Ma4Wy9H4+xtqz7xMf
-         Zf+2jBNra58ggZdTCO989mv7sjFmtMVJ+M7E0LdSGPgE1rAWfLxVzp0Z7BNbqm2ncqC4
-         SmwIh/iWm8ISvcq/+HVx+9M/JA/qdYX92O455xzof09qYbrjcxpyvaUUSNrnW48WAvPv
-         IoGA==
+        bh=S7Ch7fDOJ7lNkZroQk5GqyL7atABGQGZ0PPUD2bEsR8=;
+        b=YnlCul4WcXLZJp1/nwNK54xRYIdOiE0Cu0VGu+ZaVHzztdT7zKVtv4HeTK7et+iIFm
+         8ukNZmi6ElHo14PwE19Y/1GA2M2qpXlsJzVCuJFWyRtXw9BNIScAY805WUo4IqtmumtJ
+         6ixE6QLX2L6ytzNqhAnRdFX5naI84+FCBMICYxz0+qid81JrflSy1ihqOj+FoLGuTdHR
+         CyzciA6etXgZDpcZHXvfrF65Rajvk51NgZYO9RWwaamC2ZhFN5apFTj4M9iNnHQWECgV
+         xDaZNZEOX+TMQ93IUfH4pcU76UdgTWtvGMC81iPWTN0FgHEMiHBLVD4/WvUqvFWrxOXS
+         Euug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492094; x=1799096894;
+        d=1e100.net; s=20260707; t=1798492095; x=1799096895;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9ns8B1vNf6lp64dgziL6aS8B+3r6TjrU6w2pgknty1g=;
-        b=OuuwmFOrrLcXoyUidRSNNwjfU5mGuIjY4+ZU3r/gIO8j5fpNusC7YpQLGjqnSEA2cD
-         sdsb+WNyNE9fKAr82PGKuKls1niFdRnkG25uJowz44rLCToI1CGJeDe6zHWIlru1i7cq
-         EQCTFw+aMA5rHKY7zGgqmdcKkV65ligQ3rYfYePZ5oD3dJkaTQ+oXUrWarprlD9w1hSC
-         1yV3iADAtzispcJFmoMmlE+DrTAVt02yA98tEVi1ucbsg18AZkOgX2xZelz7b9f0nRrf
-         O739WSwLi2mtuzDO1Y2sA5i3ONrIW1O/2WpwZ9ee037zGxIpLQ3kHyK2W5Ltj8RNk3Zy
-         VWKQ==
-X-Gm-Message-State: AB4q+uGQW9AViMzkR1br6r0yFyNaA3yeVRX047aFZoYqXzL9HD7Kujta
-	RnUt6Ytvr5pACVKI4Ddh1RAYjqCNrw7nGpjm2v8INDTjRPp4szs9mmNELXLJmJhd
-X-Gm-Gg: AZFdTZdBf3n9R/wV1mLhuXPQFJ75N1lnL+vhD4fG5p88h8TjXmF0kR7/q6hdCefc5pV
-	mz+mB9W3Topef75nNNJ0a21s7iTpHADToX7/te+MaxD6urKukCiYV1xdWu8sGNakWDSv6grwVoc
-	oKSUN9UmDXFg20s8pC7CUB7lfM10AzX2o+x2eBxXttJDayXB2XfGlG7Z3gKCtCLGGL7MUmjST2d
-	RVpZtt2AGK4xnYtmihht3Ty1cTk/nfh2DufxnRoX8SvyGMuEjzwt2uFEG2lWT0xKcwnLsC1931P
-	6TOx06c4tfImMH55IECMjiVUyXOkid2CdfM40RPO7htdCqjhV0r2YC8cE2H73CL4SkIi6GRkf1n
-	0EMeQyssNQktA8sBiOrzWqPUKFlVxSBzjI/3qrxFgvaaZQu0Yr4YOyUJseUAZG3UEwO1lPgDY8d
-	AI2KVOjrsJD8s8P6Dfd7S8TCUgyQ2gLATDUn/zvFLYfYkRiVz4uUY2zoqbZRjHvlfkAG4xCLLU0
-	zNunP78cbsUjhmNfhORYxXKIcJ952DucR80LON71uqwgxk7cNKFyTKk9JtgoEc8k1DxRj3d+lX6
-	YSbFMuHVQV8LgXrGLgqIQYuPM7yvMXDLPXOSLR55G/bB17HlTC+VGXHuRXExHuJZm0p8a3MXX1W
-	8rbfQQFbXz3pbopQoqeq2SsXxGIqXUXFo1y2fuQatmZMt/ULRK3DB0QzMsZ+WFPMXSf4G0g0CFT
-	sZ7nq2I/xS8baJp3G1d0IF4e1896dwShshRWNL0r6cqsjr+WEP2n3UaGXM2uCmE/MnnvEp
-X-Received: by 2002:a05:620a:448b:b0:949:6841:60d4 with SMTP id af79cd13be357-9562b2684aamr3762774785a.24.1798492094055;
+        bh=S7Ch7fDOJ7lNkZroQk5GqyL7atABGQGZ0PPUD2bEsR8=;
+        b=qoTw/BGQMOB+7iErYeOetClJ7PwIgxyKCwkZ2qEx7lv2SA81MCLUsWDsGBcPGG/H5a
+         J2W7GaoCMjjTzVDFKtmZGcVbhwjKXFZcTH7AYFpp+g8Nc47AqHywP6PJRAqO/Uv2y7sI
+         dT/b9ZMsQek9O7pfTVkmibZWlwpEzeDe5cPd6rSQSRzl8+TkhayA87MIr9P2D0rlESC1
+         qdq/oqvLA0ozklhZuYf5r11hvDX6lLn1Y+aDKW4bdjOMOwPzMBxvbHh2IzzG4x6t6+IZ
+         u04VPDrNUCplpuiOKlQb5CS76S/feq0f96DWwNWiHioBgzmanAzSN9LDL5XIbg0B1wO5
+         eQaQ==
+X-Gm-Message-State: AB4q+uFgRAjAw5Z7DLnsr+evypPuLbh6L9j3mIfu6RkLg2/e9vit7K3a
+	M60Nw+y91f8ZOXPGjpD9063Zqrro/IujydEnGtiWxveG8htLv7/U7hbTfte7Dg8Z
+X-Gm-Gg: AZFdTZeH6K3XR+8p6RV/Ap8WJjMFIrM1qrmoX3Kr8ut+zatdBrSaafJEXlVIJ5PbFBb
+	OtvdHwZlTYbUNSO++2J9cIzggbQGfj+zOgsqEvfy56u6XWVHIPWn6yUONiVgqbYx+1QRXJANWY/
+	L/JhpiYv0wBh0kCfo8pHd+x4Wxutqk9yyzNcdxeFNcPIwEy6NnAM7Alg3JflAhB25clyYu7tmMe
+	L6dbAKL1ijBRPow8bP6it8DRCa5Co5wxEiKSthGGZE1ncdVv/9UVBoDd4/QDT2PiuubV8RrbPqo
+	Keu44iNv8OMVIGSjANoZgEmQHvu1p29itQ7q+LYZKmnVaSZAMfb0kbu/GBpZZvY1/TTwCy0AUA1
+	wmUEU4Zeqtr/BqgGrU6cjfc9c+6/j40HK/kvYb/GZ2Gvy6yJJ2G5iv4zDFX77B1o6VY0IAlD+kn
+	h2oM7GQ13u6nGJh06onSNSw3OIfrrQOAzqRkoNzJGjUm3FrXe7Ak3BBO+cOJYHTtwLp9keEGKC6
+	fIzpM92+z9AST2okvzFYMcKEFu0j78lSHUjbSUyWlmj7nOa4/pNZ/YzsofgyX55jlWQg8Bkodft
+	WAaIZAf/oVqx+UWalOGR0IJThCgR4iO8idVLkFn8QT6xpriL/kStLRkuZcwdVdYtezT3ZsIbu6U
+	yd02mFQAGt3KI2NlThEaDJ4GUDYaTCFWAW+JQlBNfaCkozKonrj3kAiKzk9bUXjL0vodMBVDvFT
+	8bzMNerQ/oE3720+bLWFPH6ZGp+O+XPnW1ofISJYhvZ/xWq3eoV1ZM3Oqvq//p0ZANg1z+
+X-Received: by 2002:a05:620a:a78d:b0:951:ff81:1d96 with SMTP id af79cd13be357-9562d089ecemr2580971785a.72.1798492094768;
         Mon, 28 Dec 2026 13:08:14 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.13
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:08:13 -0800 (PST)
+        Mon, 28 Dec 2026 13:08:14 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 107/423] libsepol/cil: keep the last child right when a deny rule replaces an allow rule
-Date: Mon, 28 Dec 2026 16:00:58 -0500
-Message-ID: <20261228210648.3758819-107-stephen.smalley.work@gmail.com>
+Subject: [PATCH 108/423] python/semanage: do not take "-d" in a path for a deletion on import
+Date: Mon, 28 Dec 2026 16:00:59 -0500
+Message-ID: <20261228210648.3758819-108-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,246 +104,356 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-secil2tree -A post ends with a segmentation fault when a deny rule
-matches an allow rule that is the last statement of its block,
-optional, macro call or file.
+semanage import commits the lines that delete in a first transaction
+and applies the other lines after it.  It takes every line that has
+"-d" or "-D" anywhere in it for one that deletes, so that a record
+with that text in a path or in a name is applied before the lines in
+front of it.  With these two lines, as semanage export writes them,
 
-The rules that replace the allow rule are linked in behind it, but
-the parent went on taking the allow rule for its last child.  When
-the allow rule is then removed, the parent has no last child at all,
-which the writer of the AST does not expect of a node with children.
+    fcontext -a -f a -t var_t -s system_u -r 's0' '/srv(/.*)?'
+    fcontext -a -f a -t postgresql_db_t -s system_u -r 's0' '/srv/pg-data(/.*)?'
 
-Make the new node the last child when the node in front of it was,
-and put that back when an inserted attribute is taken out again
-after an error.
+the import adds the rule for /srv/pg-data first and exits with status
+0.  Of the local rules that match a path, the one that was added last
+gives the label, so that a lookup of a file under /srv/pg-data now
+returns var_t.
 
-Fixes: b0ed365ed7a9 ("libsepol/cil: Process deny rules")
-Reference: ANT-2026-QTG08XEQ
+A login mapping with such a name fails the import when its SELinux
+user is added by the same import:
+
+    login -a -s web_u -r 's0' www-data
+    user -a -L s0 -r s0 -R 'staff_r' web_u
+
+The mapping is committed alone in the first transaction, where
+libsemanage rejects it with "selinux user web_u does not exist".
+
+The test on the text of the line came with the two transactions, in
+commit abaf812c3877 ("python: Split "semanage import" into two
+transactions").
+
+Parse a line that has the text, and apply it with the first
+transaction only if the text is the option: -d or --delete, -D or
+--deleteall, and -d or --disable of a module, which has been applied
+there since that commit.  A line without the text is handled as
+before.
+
+The new test imports such lines into a private policy store and looks
+at the local file context rules, the login mappings and the disabled
+modules after each commit.
+
+Not changed: an option letter that is combined with another one, as in
+"fcontext -Nd", is not seen as the option, and the line is still
+applied in the second transaction.  So is module -r.
+
+Reference: ANT-2026-S7LA944H
+Fixes: abaf812c3877 ("python: Split "semanage import" into two transactions")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsepol/.gitignore                           |   1 +
- libsepol/cil/src/cil_deny.c                   |   6 +
- libsepol/tests/.gitignore                     |   1 +
- libsepol/tests/Makefile                       |  10 +-
- .../tests/regression/test_cil_deny_tail.c     | 135 ++++++++++++++++++
- 5 files changed, 152 insertions(+), 1 deletion(-)
- create mode 100644 libsepol/tests/regression/test_cil_deny_tail.c
+ python/semanage/Makefile                 |   1 +
+ python/semanage/semanage                 |   8 +
+ python/semanage/test-import-deletions.py | 258 +++++++++++++++++++++++
+ 3 files changed, 267 insertions(+)
+ create mode 100755 python/semanage/test-import-deletions.py
 
-diff --git a/libsepol/.gitignore b/libsepol/.gitignore
-index 884a68e9a93b..8a39019ea6d1 100644
---- a/libsepol/.gitignore
-+++ b/libsepol/.gitignore
-@@ -10,3 +10,4 @@ tests/regression/test_cil_context_cats
- tests/regression/test_cil_empty_allowx
- tests/regression/test_netifcon_order
- tests/regression/test_neverallowxperm_cond
-+tests/regression/test_cil_deny_tail
-diff --git a/libsepol/cil/src/cil_deny.c b/libsepol/cil/src/cil_deny.c
-index 602b4278c210..b33a0cb1f167 100644
---- a/libsepol/cil/src/cil_deny.c
-+++ b/libsepol/cil/src/cil_deny.c
-@@ -856,6 +856,9 @@ cil_create_and_insert_node(struct cil_tree_node *prev, enum cil_flavor flavor,
- 	new->data = data;
- 	new->next = prev->next;
- 	prev->next = new;
-+	if (prev->parent->cl_tail == prev) {
-+		prev->parent->cl_tail = new;
-+	}
- 
- 	return new;
- }
-@@ -919,6 +922,9 @@ exit:
- 	}
- 	if (attr_node) {
- 		prev->next = attr_node->next;
-+		if (prev->parent->cl_tail == attr_node) {
-+			prev->parent->cl_tail = prev;
-+		}
- 		free(attr_node);
- 	}
- 	return rc;
-diff --git a/libsepol/tests/.gitignore b/libsepol/tests/.gitignore
-index fb2ed2884744..a9d1bcf5f6bf 100644
---- a/libsepol/tests/.gitignore
-+++ b/libsepol/tests/.gitignore
-@@ -5,3 +5,4 @@ libsepol-tests
- /regression/test_cil_empty_allowx
- /regression/test_netifcon_order
- /regression/test_neverallowxperm_cond
-+/regression/test_cil_deny_tail
-diff --git a/libsepol/tests/Makefile b/libsepol/tests/Makefile
-index 4a96e4b5d3a7..6962f41e3741 100644
---- a/libsepol/tests/Makefile
-+++ b/libsepol/tests/Makefile
-@@ -60,6 +60,7 @@ clean:
- 	rm -f $(objs) $(EXE) regression/test_conditional_count
- 	rm -f regression/test_conditional_order
- 	rm -f regression/test_neverallowxperm_cond
-+	rm -f regression/test_cil_deny_tail
- 	rm -f regression/test_cil_context_cats
- 	rm -f regression/test_cil_empty_allowx
- 	rm -f regression/test_netifcon_order
-@@ -90,6 +91,13 @@ test: test-neverallowxperm-cond
- test-neverallowxperm-cond: regression/test_neverallowxperm_cond
- 	./regression/test_neverallowxperm_cond
- 
-+regression/test_cil_deny_tail: regression/test_cil_deny_tail.c $(LIBSEPOL)
-+	$(CC) $(CPPFLAGS) -I../cil/include $(CFLAGS) $(LDFLAGS) -o $@ $< $(LIBSEPOL)
-+
-+test: test-cil-deny-tail
-+test-cil-deny-tail: regression/test_cil_deny_tail
-+	./regression/test_cil_deny_tail
-+
- regression/test_conditional_order: regression/test_conditional_order.c $(LIBSEPOL)
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< $(LIBSEPOL)
- 
-@@ -114,4 +122,4 @@ regression/test_netifcon_order: regression/test_netifcon_order.c $(LIBSEPOL)
- test-netifcon-order: regression/test_netifcon_order
- 	./regression/test_netifcon_order
- 
--.PHONY: all policies clean test test-conditional-count test-neverallowxperm-cond test-conditional-order test-cil-context-cats test-cil-empty-allowx test-netifcon-order
-+.PHONY: all policies clean test test-conditional-count test-cil-deny-tail test-neverallowxperm-cond test-conditional-order test-cil-context-cats test-cil-empty-allowx test-netifcon-order
-diff --git a/libsepol/tests/regression/test_cil_deny_tail.c b/libsepol/tests/regression/test_cil_deny_tail.c
-new file mode 100644
-index 000000000000..127de2e05c14
+diff --git a/python/semanage/Makefile b/python/semanage/Makefile
+index 6b5895ed739e..fdb2eaba0bbe 100644
+--- a/python/semanage/Makefile
++++ b/python/semanage/Makefile
+@@ -37,6 +37,7 @@ test:
+ 	@$(PYTHON) test-login-import.py
+ 	@$(PYTHON) test-boolean-import.py
+ 	@$(PYTHON) test-boolean-store.py
++	@$(PYTHON) test-import-deletions.py
+ 	@$(PYTHON) test-port-zero.py
+ 	@$(PYTHON) test-semanage.py -a
+ clean:
+diff --git a/python/semanage/semanage b/python/semanage/semanage
+index cc597dd33303..47964f7b20ed 100644
+--- a/python/semanage/semanage
++++ b/python/semanage/semanage
+@@ -849,10 +849,18 @@ def handleImport(args):
+     commands = []
+     # separate commands for deletion from the rest so they can be
+     # applied in a separate transaction
++    commandParser = createCommandParser(importing=True)
+     for l in sys.stdin.readlines():
+         if len(l.strip()) == 0:
+             continue
++        deletion = False
+         if "-d" in l or "-D" in l:
++            # The text can also be a part of a name or of a path, as in
++            # '/srv/pg-data(/.*)?': only the parsed command tells whether
++            # it is the option (-d is --disable for a module).
++            cmd = commandParser.parse_args(mkargv(l))
++            deletion = cmd.action in ("delete", "deleteall") or getattr(cmd, "action_disable", None)
++        if deletion:
+             deleteCommands.append(l)
+         else:
+             commands.append(l)
+diff --git a/python/semanage/test-import-deletions.py b/python/semanage/test-import-deletions.py
+new file mode 100755
+index 000000000000..0c1643ea06ec
 --- /dev/null
-+++ b/libsepol/tests/regression/test_cil_deny_tail.c
-@@ -0,0 +1,135 @@
-+#include <assert.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
++++ b/python/semanage/test-import-deletions.py
+@@ -0,0 +1,258 @@
++#!/usr/bin/python3
++#
++# Run semanage import against a private, throw-away policy store and check
++# which lines it applies first, in a transaction of their own: the lines
++# that delete, and not a line that only has "-d" in a path or in a name.
++# This needs neither root nor an SELinux enabled system, only the semanage
++# bindings and seobject importable.
 +
-+#include <sepol/cil/cil.h>
-+#include <sepol/errcodes.h>
++import importlib.machinery
++import importlib.util
++import io
++import os
++import shutil
++import sys
++import tempfile
++import types
++import unittest
++from unittest import mock
 +
-+#include "../../cil/src/cil_internal.h"
-+#include "../../cil/src/cil_tree.h"
++import semanage
 +
-+/* Smallest policy the CIL compiler accepts, plus the types used below. */
-+static const char *const base =
-+	"(class file (read write)) (class process (fork)) "
-+	"(classorder (file process)) "
-+	"(sid kernel) (sidorder (kernel)) "
-+	"(category c0) (categoryorder (c0)) "
-+	"(sensitivity s0) (sensitivityorder (s0)) "
-+	"(sensitivitycategory s0 (c0)) "
-+	"(user sysu) (role sysr) (type kern) "
-+	"(roletype sysr kern) (userrole sysu sysr) "
-+	"(userlevel sysu (s0)) (userrange sysu ((s0) (s0))) "
-+	"(sidcontext kernel (sysu sysr kern ((s0) (s0)))) "
-+	"(allow kern self (process (fork))) "
-+	"(type t1) (type t2) (type t3) (type data) ";
++# seobject imports sepolicy (which requires setools) at module level. Provide
++# empty placeholders when they are not available, e.g. in CI; the few
++# attributes used here are replaced for each test anyway.
++try:
++    import sepolicy  # noqa: F401
++except ImportError:
++    sys.modules["sepolicy"] = types.ModuleType("sepolicy")
 +
-+/* Every node with children must have cl_tail on the last of them. */
-+static unsigned int check_tails(struct cil_tree_node *node)
-+{
-+	struct cil_tree_node *child, *last = NULL;
-+	unsigned int count = 1;
++try:
++    import setools  # noqa: F401
++except ImportError:
++    setools = types.ModuleType("setools")
++    setools.policyrep = types.ModuleType("setools.policyrep")
++    setools.policyrep.SELinuxPolicy = type("SELinuxPolicy", (), {})
++    setools.typequery = types.ModuleType("setools.typequery")
++    setools.typequery.TypeQuery = type("TypeQuery", (), {})
++    sys.modules["setools"] = setools
++    sys.modules["setools.policyrep"] = setools.policyrep
++    sys.modules["setools.typequery"] = setools.typequery
 +
-+	for (child = node->cl_head; child; child = child->next) {
-+		assert(child->parent == node);
-+		count += check_tails(child);
-+		last = child;
-+	}
-+	assert(node->cl_tail == last);
++import seobject
 +
-+	return count;
-+}
++# The semanage command, for its handleImport()
++loader = importlib.machinery.SourceFileLoader(
++    "semanage_command",
++    os.path.join(os.path.dirname(os.path.abspath(__file__)), "semanage"))
++command = importlib.util.module_from_spec(
++    importlib.util.spec_from_loader(loader.name, loader))
++sys.dont_write_bytecode = True
++loader.exec_module(command)
 +
-+static void ignore_log(__attribute__((unused)) int lvl,
-+		       __attribute__((unused)) const char *msg)
-+{
-+}
++BASE_CIL = b"""
++(typeattribute cil_gen_require)
++(roleattribute cil_gen_require)
++(handleunknown allow)
++(mls true)
++(sid security)
++(sidorder (security))
++(sensitivity s0)
++(sensitivityorder (s0))
++(user system_u)
++(userrole system_u object_r)
++(userlevel system_u (s0))
++(userrange system_u ((s0) (s0)))
++(role object_r)
++(role user_r)
++(roletype user_r test_t)
++(roletype object_r test_t)
++(roletype object_r test_data_t)
++(type test_t)
++(type test_data_t)
++(sidcontext security (system_u object_r test_t ((s0) (s0))))
++(class test_class (test_perm))
++(classorder (test_class))
++(allow test_t self (test_class (test_perm)))
++"""
 +
-+static void check_policy(const char *rules, const char *expected, int result)
-+{
-+	char text[4096], *out = NULL;
-+	size_t out_len = 0;
-+	cil_db_t *db;
-+	FILE *file;
-+	int n;
++MODULE_CIL = b"""
++(type test_module_t)
++"""
 +
-+	n = snprintf(text, sizeof(text), "%s%s", base, rules);
-+	assert(n > 0 && (size_t)n < sizeof(text));
++STORE = "store"
++MODULE = "test_module"
 +
-+	file = open_memstream(&out, &out_len);
-+	assert(file);
++# Local file context rules are matched last to first: where two of them
++# match a path, the one that was added later gives the label.
++SRV = "fcontext -a -f a -t test_t -r 's0' '/srv(/.*)?'\n"
++SRV_DATA = "fcontext -a -f a -t test_data_t -r 's0' '/srv/pg-data(/.*)?'\n"
++SRV_UPPER = "fcontext -a -f a -t test_data_t -r 's0' '/srv/pg-Data(/.*)?'\n"
++OPT = "fcontext -a -f a -t test_t -r 's0' '/opt(/.*)?'\n"
 +
-+	cil_db_init(&db);
-+	assert(cil_add_file(db, "deny-tail.cil", text, (size_t)n) == SEPOL_OK);
-+	assert(cil_write_post_ast(file, db) == result);
-+	assert(fclose(file) == 0);
 +
-+	assert(check_tails(db->ast->root) > 1);
-+	if (expected)
-+		assert(strstr(out, expected));
++class ImportDeletionsTests(unittest.TestCase):
 +
-+	free(out);
-+	cil_db_destroy(&db);
-+}
++    # libsemanage computes its paths once per process, so the tests share
++    # one root and each gets a new store.
++    @classmethod
++    def setUpClass(cls):
++        cls.root = tempfile.mkdtemp(prefix="semanage-import-test-")
++        os.makedirs(os.path.join(cls.root, "etc", "selinux"))
++        with open(os.path.join(cls.root, "etc", "selinux", "semanage.conf"), "w") as f:
++            f.write("disable-genhomedircon = true\n")
++            f.write("[sefcontext_compile]\n")
++            f.write("path = /bin/true\n")
++            f.write("args = $@\n")
++            f.write("[end]\n")
++        semanage.semanage_set_root(cls.root)
 +
-+int main(void)
-+{
-+	char rules[4096];
-+	size_t used = 0;
-+	unsigned int i;
-+	int n;
++    @classmethod
++    def tearDownClass(cls):
++        semanage.semanage_set_root("/")
++        shutil.rmtree(cls.root)
 +
-+	/*
-+	 * The rules written for a deny rule replace the last child of their
-+	 * container: the matched allow rule is the only statement of a block,
-+	 */
-+	check_policy("(block b (allow t1 data (file (read write)))) "
-+		     "(deny t1 data (file (write)))",
-+		     "(allow t1 data (file (read)))", SEPOL_OK);
-+	/* of an optional, */
-+	check_policy("(optional o (allow t1 data (file (read write)))) "
-+		     "(deny t1 data (file (write)))",
-+		     "(allow t1 data (file (read)))", SEPOL_OK);
-+	/* of a macro call, */
-+	check_policy("(macro m () (allow t1 data (file (read write)))) "
-+		     "(call m) (deny t1 data (file (write)))",
-+		     "(allow t1 data (file (read)))", SEPOL_OK);
-+	/* it follows the deny rule in a block that holds nothing else, */
-+	check_policy("(block b (deny t1 data (file (write))) "
-+		     "(allow t1 data (file (read write))))",
-+		     "(allow t1 data (file (read)))", SEPOL_OK);
-+	/* or it is the last statement of the policy. */
-+	check_policy("(deny t1 data (file (write))) "
-+		     "(allow t1 data (file (read write)))",
-+		     "(allow t1 data (file (read)))", SEPOL_OK);
++    def setUp(self):
++        for name in (STORE, "final", "subs"):
++            self.addCleanup(shutil.rmtree, os.path.join(self.root, name), True)
 +
-+	/* A new attribute is inserted behind the last statement of a block. */
-+	check_policy("(block b (typeattribute a)) "
-+		     "(typeattributeset b.a (t1 t2 t3)) "
-+		     "(allow b.a data (file (read write))) "
-+		     "(deny t1 data (file (write)))",
-+		     "(and b.a (not t1))", SEPOL_OK);
++        for name, cil in (("base", BASE_CIL), (MODULE, MODULE_CIL)):
++            module = os.path.join(self.root, STORE, "active", "modules", "100", name)
++            os.makedirs(module)
++            with open(os.path.join(module, "cil"), "wb") as f:
++                f.write(cil)
++            with open(os.path.join(module, "lang_ext"), "w") as f:
++                f.write("cil")
 +
-+	/*
-+	 * The generated attribute name is taken in the block, so that the
-+	 * attribute node inserted behind the last statement is unlinked again.
-+	 */
-+	n = snprintf(rules, sizeof(rules), "(block b ");
-+	used += (size_t)n;
-+	for (i = 32; i < 64; i++) {
-+		n = snprintf(rules + used, sizeof(rules) - used,
-+			     "(typeattribute deny_rule_attr_%u) ", i);
-+		assert(n > 0 && (size_t)n < sizeof(rules) - used);
-+		used += (size_t)n;
-+	}
-+	n = snprintf(rules + used, sizeof(rules) - used,
-+		     "(typeattribute a)) (typeattributeset b.a (t1 t2 t3)) "
-+		     "(allow b.a data (file (read write))) "
-+		     "(deny t1 data (file (write)))");
-+	assert(n > 0 && (size_t)n < sizeof(rules) - used);
-+	cil_set_log_handler(ignore_log);
-+	check_policy(rules, NULL, SEPOL_EEXIST);
++        self.sh = semanage.semanage_handle_create()
++        self.assertIsNotNone(self.sh)
++        self.addCleanup(semanage.semanage_handle_destroy, self.sh)
++        semanage.semanage_set_create_store(self.sh, 1)
++        semanage.semanage_set_reload(self.sh, 0)
++        # Do not spawn setfiles to validate the file contexts: the one of
++        # the host may not match the libsepol this test runs with.
++        semanage.semanage_set_check_contexts(self.sh, 0)
++        semanage.semanage_set_store_root(self.sh, "")
++        semanage.semanage_select_store(self.sh, STORE, semanage.SEMANAGE_CON_DIRECT)
++        self.assertGreaterEqual(semanage.semanage_connect(self.sh), 0)
++        self.addCleanup(semanage.semanage_disconnect, self.sh)
 +
-+	puts("cil deny tail: 6 policies and 1 failed insertion passed");
-+	return 0;
-+}
++        # Build the policy of the new store
++        self.assertGreaterEqual(semanage.semanage_begin_transaction(self.sh), 0)
++        semanage.semanage_set_rebuild(self.sh, 1)
++        self.assertGreaterEqual(semanage.semanage_commit(self.sh), 0)
++        semanage.semanage_set_rebuild(self.sh, 0)
++
++        # semanageRecords.__init__() consults the policy configuration of
++        # the running system: have every record class use the test store.
++        sh = self.sh
++
++        def init(records, args=None):
++            records.sh = sh
++            records.args = args
++            records.store = ""
++            records.noreload = True
++            records.mylog = seobject.nulllogger()
++
++        # Answer for the policy of the test store what seobject and the
++        # command ask sepolicy about the running one, and keep the file
++        # context equivalences, the accounts, the login mappings and the
++        # audit bindings of this system out of it.
++        subs = os.path.join(self.root, "subs")
++        os.mkdir(subs)
++        types_of = [{"types": ["test_t", "test_data_t"]}]
++        audit = types.SimpleNamespace(
++            audit_encode_nv_string=lambda name, value, size: "%s=%s" % (name, value))
++        for target, name, value in (
++                (seobject.semanageRecords, "__init__", init),
++                (seobject, "is_mls_enabled", 1),
++                (seobject, "untranslate", lambda level: level),
++                (seobject, "audit", audit),
++                (seobject.sepolicy, "ATTRIBUTE", "attribute"),
++                (seobject.sepolicy, "info", lambda setype, name: iter(types_of)),
++                (seobject.sepolicy, "get_real_type_name", lambda name: name),
++                (seobject.sepolicy, "get_all_roles", lambda: ["user_r"]),
++                (seobject.selinux, "selinux_file_context_subs_path",
++                 lambda: os.path.join(subs, "file_contexts.subs")),
++                (seobject.selinux, "selinux_file_context_subs_dist_path",
++                 lambda: os.path.join(subs, "file_contexts.subs_dist")),
++                (seobject.selinux, "getseuserbyname", mock.Mock(side_effect=OSError)),
++                (seobject.pwd, "getpwnam", mock.Mock())):
++            patch = mock.patch.object(target, name, value, create=True)
++            patch.start()
++            self.addCleanup(patch.stop)
++        self.addCleanup(setattr, seobject.semanageRecords, "transaction", False)
++
++    def specs(self):
++        # The local file context rules, in the order of file_contexts.local
++        rc, fcontexts = semanage.semanage_fcontext_list_local(self.sh)
++        self.assertGreaterEqual(rc, 0)
++        return [semanage.semanage_fcontext_get_expr(fcontext) for fcontext in fcontexts]
++
++    def logins(self):
++        return {name: login[0] for name, login in seobject.loginRecords().get_all(True).items()}
++
++    def disabled(self):
++        return [module[0] for module in seobject.moduleRecords().get_all() if not module[1]]
++
++    def do_import(self, lines, look):
++        # Returns what look() finds after each commit of the import
++        seen = []
++        finish = seobject.semanageRecords.finish
++
++        def finish_and_look(records):
++            finish(records)
++            seen.append(look())
++
++        args = types.SimpleNamespace(noreload=True)
++        with mock.patch.object(sys, "stdin", io.StringIO(lines)), \
++                mock.patch.object(seobject.semanageRecords, "finish", finish_and_look):
++            command.handleImport(args)
++        return seen
++
++    def test_path_with_option_text(self):
++        # "-d" and "-D" are parts of these paths, nothing is deleted
++        seen = self.do_import(SRV + SRV_DATA + SRV_UPPER + OPT, self.specs)
++        self.assertEqual(seen, [["/srv(/.*)?", "/srv/pg-data(/.*)?", "/srv/pg-Data(/.*)?", "/opt(/.*)?"]])
++
++    def test_export_import(self):
++        specs = ["/srv(/.*)?", "/srv/pg-data(/.*)?"]
++        self.assertEqual(self.do_import(SRV + SRV_DATA, self.specs), [specs])
++        # What semanage export writes for the file contexts
++        lines = ["fcontext -D\n"]
++        lines += ["fcontext %s\n" % line for line in seobject.fcontextRecords().customized()]
++        self.assertEqual(len(lines), 3)
++        self.assertEqual(self.do_import("".join(lines), self.specs), [[], specs])
++
++    def test_name_with_option_text(self):
++        # The login is mapped to a user that the same transaction adds,
++        # in the order of semanage export
++        lines = ("login -a -s test_u -r 's0' www-data\n"
++                 "user -a -L s0 -r s0 -R 'user_r' test_u\n")
++        self.assertEqual(self.do_import(lines, self.logins), [{"www-data": "test_u"}])
++        seen = self.do_import("login -D\nuser -D\n" + lines, self.logins)
++        self.assertEqual(seen, [{}, {"www-data": "test_u"}])
++
++    def test_delete(self):
++        self.assertEqual(self.do_import(SRV + OPT, self.specs), [["/srv(/.*)?", "/opt(/.*)?"]])
++        # A rule is removed first and then added again, behind the others
++        seen = self.do_import(SRV + "fcontext -d -f a '/srv(/.*)?'\n", self.specs)
++        self.assertEqual(seen, [["/opt(/.*)?"], ["/opt(/.*)?", "/srv(/.*)?"]])
++        seen = self.do_import(OPT + "fcontext --delete -f a '/opt(/.*)?'\n", self.specs)
++        self.assertEqual(seen, [["/srv(/.*)?"], ["/srv(/.*)?", "/opt(/.*)?"]])
++
++    def test_deleteall(self):
++        self.assertEqual(self.do_import(SRV, self.specs), [["/srv(/.*)?"]])
++        seen = self.do_import(OPT + "fcontext -D\n", self.specs)
++        self.assertEqual(seen, [[], ["/opt(/.*)?"]])
++        seen = self.do_import(SRV + "fcontext --deleteall\n", self.specs)
++        self.assertEqual(seen, [[], ["/srv(/.*)?"]])
++
++    def test_module_disable(self):
++        # -d of a module disables it, in the first transaction as well
++        seen = self.do_import(SRV + "module -d %s\n" % MODULE, self.disabled)
++        self.assertEqual(seen, [[MODULE], [MODULE]])
++
++
++if __name__ == "__main__":
++    unittest.main()
 -- 
 2.56.1
 
