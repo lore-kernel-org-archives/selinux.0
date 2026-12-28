@@ -1,85 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492151;
-	b=KTGNZGlLNmLv+V2FE7yfMz3ePeYmqsr+9oIYdRbCKTlRvJCnkmULPDdpRsy6KXRiEEf3
-	 LnUsWDvJTJxIZmc0Ro1yyKUEycKGg1ztubeRCfdyCVa4P3k1ZCpe3T6mad4tKUSi6yNr/
-	 yPRdOHSKFpGgaOb8pwktJzEg5x+LBRbAJQbKm/CgwAUAltxnpY0Cp5BXrRlgUzqeRDAff
-	 qsS270qZqZuJnhhl6P2mS0K1Dz3+k92dMdzWs7fk79ul+KQp/H7z9pRHwgyCj7KGGwdGE
-	 uUUXlnUcuJr3XcvKcKQGxMkWmfCfOwaioevPoxjFEQbE9y1i0Gi5eZOviFkku23s2Dw==
+	t=1798492152;
+	b=Alne9jH2N4OWvdEVNcTh1QdhBDl8baPNMJdFHckQgMtgUAuPKbMd9H9xN5osR+4klz5h
+	 mWFXeDcPWF9rpX40v0JKy7UZCtZmQ4MWGK3CV+HKEX6r3UyQJl/o7u73ULAZFSIhVAfMc
+	 RO2C1ccOQ+JauHczLYCrCCIaZsB7Ci5ak5WtA1M5dn5H2wLXv3UOOv67WHGh5n+byPd57
+	 eFXr0nTluqtrkI9dAwLRrFCpnhrDiojOSa4a/lhTWJJ2TLn2wn7blX9h+mstJ0KNwp7jF
+	 0i2xHl5TX4UgyBfbd6w2+yngxTlBiWLfBxBG35KTucKVHOq+qLsHzuDHX87JwLcerZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492151;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492152;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=R1R6J6/23FirOtdTaYg4tjgXrLjYuMMOm3yl3KWRErk=;
-	b=nK9ZVsoVIY/Kt3OA80peA1oxRJ/5ICgtFGtNQx5SAXKtn/6tl2aWa8oavOuCjwoj+xlB
-	 gZgD9GdFaBDOCnhl/a96wXbL7pPEkHKXrr08C4TvbFZchLWBHSqpy5+QeZVUiIyMGnEpN
-	 Kzkf5gc8zf+x0nJVpVXpazgMGMoOOBIBxeEfsZmn9+HNCRcv9WQafiFUZEmXtRM6Z4v5d
-	 vtNsC7JU0WdVs5ToRYEvb4e5nUCSy5HOOpIaRiqoSAWmCSRuSleBRM/OQKd0iuPyQHb64
-	 A4wBjREgHdsRi0e8DxpHqs3H1u6HZRF8VCM9XrLKFJzpdThuqomSMpZDQzCyvEh7BeA==
+	bh=PWde+BI/idz5opkm1GJRVDG5KZkshiiRfZtMKpzNKp4=;
+	b=B27FHdhK7aYQImczUNRFV3/ClFEsQdvevfwFP3F7w+zkvo+mXyP4TTWGOL9vMYtzmzOM
+	 vwprQxrD/hvulH0OKOHU3xuvXNxjGeS3Iyy4WDScos+DkzBK3Keu9kMGGm/BcjBpLnT6j
+	 ZM6XD++oEGkPw8eyTZ/sBvdCqHB5QQEZQ7Sq1sRWy4oBOaZLm5eZyAOhusmj/UwGxN0HR
+	 jPpT3u8ARpAMdX2Xfnjp4HgQBy3cW6EunMKYyPCF7sOZLKxT/x/fkLtcQ5DlALptknJd/
+	 6O4B/tj/EXFTCTet8VYDcn3mhqvPu5fPd9upHPpETqVHz5JSyCGy7QbZyYMu0tdaBxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q9vdMYbv;
-	arc=none smtp.remote-ip=209.85.219.49
-Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g1653S9L;
+	arc=none smtp.remote-ip=209.85.222.176
+Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2B50606A68A
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2B50606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E082E606A68C
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E082E606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q9vdMYbv
-Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-9266a65edb5so27785526d6.2
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g1653S9L
+Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-954564905e3so688042885a.3
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492150; x=1799096950; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492151; x=1799096951; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=R1R6J6/23FirOtdTaYg4tjgXrLjYuMMOm3yl3KWRErk=;
-        b=Q9vdMYbvW4n1o+TUy0K/eUMACak1VUdR2inTRyZmAk0EyRPqJrzWEJpq+4KIMtywIX
-         TAB/554fAhaJyPhzsn11t3I8WTo1ofn9gqCvtWuCcycYkSw/D/FfD/RAaH1hBjaJ6+tU
-         No63iP9B+BP3Wls6JgUfMYw8mTZ5z4s3MIsMkdJBFwZMlsQ8nC5eBQrpd1WZNyy81cYD
-         VU16SLA2pytTGzAq+DXlpxXUQx9GcLvTIi8VwMrdNkrt3Zx8x6iItUQzhTHFc6i0vY/+
-         VIZjjlCkZm28VdISVUH8E31Mud0oyely6AVJM9GKn+mhW9O+GT+TidVHyVRgFVLfDqKO
-         RXNw==
+        bh=PWde+BI/idz5opkm1GJRVDG5KZkshiiRfZtMKpzNKp4=;
+        b=g1653S9L7WL+9bYW8ylpNem2Y2rTcYkakhw/Mex1eZWcglvA4cVZJ1+uSGyQNp01uJ
+         j8IePqYt+nagPV3M0KLq63g396KjsYaXF/R4+n9N4AZyZIpLyxxq6fggiYbZXy33ayxM
+         2NGgn+pHF5MdQd6mLufo8ZgV5Q4AkHRmE6OtRavlGgw3mu/HSZh9UylFHe8QjMpbMpyP
+         w2p/qG2jNR23W1GsFPSWLH8Tcum5ZtYPqiID6NMQNpV/W7NTw8KQ4vd6oV3dm47/dU1i
+         CMMKF5JUE79ArC4QEkVjQFCVkvdrE/hH7kJEOzldkMxC3sg09nQOEergdvTRx0SE9pdl
+         ltOg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492150; x=1799096950;
+        d=1e100.net; s=20260707; t=1798492151; x=1799096951;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=R1R6J6/23FirOtdTaYg4tjgXrLjYuMMOm3yl3KWRErk=;
-        b=YKpy949/d7GdBs3rhh3phJxKSLiDxz0+OzHwD3FiS1yUx2ZqwJVw7vmRtmTtw7siRW
-         0OKycZYGsqjQQv7wNSRVrZXPFn+SHir+p1U/dHENwIjHefy/JBXgaCYvUGaPAFdMKHeA
-         kRP51o04x1WQS2fKckkrSoIu8NU2A9LDkC7dKrQboP2so4bfUToTP+Ipp21aF5pcMkG/
-         39Vybb/TMhluz+dWDQeqsa8kB7xzNcpEkTxfBszfDCEDqpdeganme5c8OtsOyjeQIzS3
-         L0M/76x1LnqPxCFJby/LXcxs2eAn4tZBnw8caHxP2EV9AmkX70LNCsRnukxDMRfE2iZ+
-         Aihg==
-X-Gm-Message-State: AB4q+uFyP/Hhiahx7j88ELEKSNI46P8F08QNJH9rgjJOTBRWD44absYL
-	LjFx6oqOdLWd5xJI6/j4RfkGI3zQXdghgv/WQbh0rGrMTpXB2PJwRL1Y1OOQ1FKQ
-X-Gm-Gg: AZFdTZcybOnpYauobzp9yoqaroXFv4IuN4JR6McnDMSGjQpJr53oku13QBNmOQbFSPX
-	qXiX8SjLBndS2BA0nVnWqmkxR6rlqXox8inoVuE0GJ6Niy6rmlaHe0V7/wq7AjW92q65hb1dQS0
-	g7xKVcQo9QiGjG3NkvbDaxKF93YJZa4g0WWGm3OwcJfXh6GG8QZMbpa63G9C97zMxoekHu3hQFe
-	wIuInwzzbL+s6KeYtgZSOlGdsHrHTTEQrmNGLfSBHbbtU2JI1q++eaeNwtDMNpE0/XABqL3n8Hn
-	QRz0on1UpRQf+tlKoafQee/nKBPvqnJQ1TG9+gtK3Xui+y96jYDu7eKlzPbNT9Blv0btC7YatSl
-	u2G6gBxKKNSAHrQRHM11ViPwjk2CV7anzrqrmQ1vUrDCp4oAta77OIvHHtedJs8kkSXqrN7YACv
-	ZnMxJSqpNAkW5WD+iD1oLD2T2cuFyip5pVglMc7DsJdJ5zLXTGVjxJ4AImZOXXuS81eeD6BryqK
-	FvolciWbzkPzsD9lqt1acuGJxhmYWCxnfkpNC/+ithkN/LXTY23Inw6s2tavqrpZXBh1th2xEE2
-	aaQXOfOUZzUM55HEzJ1+GM7YWuP6vjoOH5wQb9eLo/s55XeSCzNWLQHLqf9pRfRDj3DJE/2BoMH
-	gZE4vsG0Nc/rc5/1OAPvLIeSeGc78nbpWc9q74SGLBNT3DKmyZmK24AqD3R2tRfHNbisrkY6m+8
-	WOA2fVWCmH0UjIJegUmQeheZAcF2vU0PJPOqV4/jp2FLx4KFrlKIwVQDfxASZ5gwMOtTP+y9q9Y
-	2VjSDaf8WaQD/ScZA==
-X-Received: by 2002:a05:620a:4084:b0:94c:e7d6:dce6 with SMTP id af79cd13be357-9562ba3935cmr3764384785a.40.1798492149685;
-        Mon, 28 Dec 2026 13:09:09 -0800 (PST)
+        bh=PWde+BI/idz5opkm1GJRVDG5KZkshiiRfZtMKpzNKp4=;
+        b=pNKKy5hKkzLjaLAf+crsGHIibJSRQNo+ouLfxwletMFlRKjBDcx7d2l28gCWV6u4Pl
+         r1xCjcYE5/WBHi2FvtktnhWnU9s6vwSezaBVsW03MPRRhg09Jkyw0diwMKSEriWvtLXK
+         JAglKQ9cN8PFFq9RXsKqquorkBrJPRCQ2qHjMMvITdj1UhSDn4pBkhfz6Yc+7nM41WmS
+         /AeWBBnUppQxJeceJ/DnilW2q+9IApgfMxE1a3n9aAVqx8BTB8KQm9iX7ympOq1hOEOj
+         FBtTaFF2q4bFtOv7nUyqsJuARir25fd4yNNH69FQp9bZIzDRCRa6uHNXa7BWYocTp/Z9
+         lC+g==
+X-Gm-Message-State: AB4q+uGJeTeh3+kUYyDltZ8YEL2hKgOF8UB1CAEXyp4TBBP5Ir1tkxqu
+	zTFglsHV4/AbFRTOlNb7+IM62/QQJ2TdabArzV7yy+EeQvBICwtazfQXvVkS5aNi
+X-Gm-Gg: AZFdTZe847/GZ1lxOl7WfTkf+2AslnxfAOhJTHIykGXh+Z5cGeTTf3Eoi8/NkB3X/+q
+	HNuu9TtS5xlXfHWwCrOrpxvv2nBb/xFOyyffJeeRu+uunAuQdKFiN4Dr0Ll7OBYhdJbT1AyMjDx
+	hZ4sWC1jW2RlRjGP9qM8/KvMHQazLleagq8LsV0UfefFFawaK0hwtuis9ROqfKz7Zjlme+pvGvi
+	UGYe9kkkf2UYteE6vlQw65AEc7Fuoo77bsslGZP7illNF8kvEnCCBhXPhBiOzbR5ErdjlMbJtkJ
+	CZmbLTuRRLBEWcojEbfbzvkWOkV31z1VmzrwfBPJ8uY/h0+2hmMV1CBgWYs9lx6qjVz7MiyClQU
+	m6VbrKquISmkatqwWvebyXhvWbScbR4L9uKZj0VG+iwy0nHpJqHg1ghJ8erVRMPO4Ed/jTBlHbZ
+	Y56HC0ct7kWx+Tm3LvHj3UnLjmjYzCFBKMYM66J7bRWf0m3FQGnxOqJmRuU+X0b66H5oYeMnRsK
+	AWFsD3pUKMrhbxz65FN78cJCtDRFf/dsoISzRe2k8X+66rq9y6tbhEmMM+Zs9PqQH0uiAJ4hXGT
+	KzMgon5YSuHwrBk8mYVuNbCIQoc4lB+Fxi2hM+amNT2AvivRQngPDQL2Ju+KH9+LzP0eHZKcikQ
+	A2MxoKr2PLsDQtZXFxPch97YDq0b475diOVb96IwFDoF5iahKTUlDJX+OmifuOS9n3khZxngA/f
+	HrwyRTmM7Fr+XwamH3D2mKo0QD/MV6wd3TuvDEmBPrkgiltKW9QnxYoN+qfD7fjiaLmFAK
+X-Received: by 2002:a05:620a:a70f:b0:949:bda2:194d with SMTP id af79cd13be357-9562c9bc295mr3078766685a.83.1798492150830;
+        Mon, 28 Dec 2026 13:09:10 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.09
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:09:09 -0800 (PST)
+        Mon, 28 Dec 2026 13:09:10 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -88,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 201/423] libsepol/cil: fail when a table for the binary policy cannot be made
-Date: Mon, 28 Dec 2026 16:02:32 -0500
-Message-ID: <20261228210648.3758819-201-stephen.smalley.work@gmail.com>
+Subject: [PATCH 203/423] open_init_pty: pass the end of the input on to the program
+Date: Mon, 28 Dec 2026 16:02:34 -0500
+Message-ID: <20261228210648.3758819-203-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -105,215 +104,357 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When hashtab_create() fails for lack of memory while CIL writes the
-binary policy, cil_build_policydb() returns success.  secilc exits
-with 0 and semodule installs what was built: a policy without rules
-when it is one of the tables for the whole policy, or without the
-rules of a booleanif when it is one of the tables for its branches.
+A program that is run by open_init_pty, or by run_init through it,
+and reads its input to the end never gets there when the input is
+not a terminal:
 
-The seven branches log the failure and go to the exit label with rc as
-the last successful call left it.
+    $ open_init_pty sh -c 'read answer; echo "read returned $?"' </dev/null
+    (hangs)
+    $ printf 'a\nb\n' | open_init_pty cat
+    a
+    b
+    (hangs)
 
-Set rc to SEPOL_ERR in each of them.
+After three reads of nothing, open_init_pty stops watching its
+standard input, and that is all it does about it.  The program keeps
+waiting for input on the pseudo terminal, and open_init_pty waits
+for the program.
 
-The test makes each hashtab_create() call of a build fail in turn.  It
-is left out of a build with -flto, where the calls inside libsepol.a
-are not wrapped.
+Once the input has ended and all of it was written to the pseudo
+terminal, write the end-of-file character there, ten times a second
+for as long as the program runs.  A character that no read takes
+within about a millisecond is discarded again, so that it is not
+found later as a NUL byte by a program that changes the terminal
+mode.  After a last line without a newline, the first character
+completes that line and is left in place.
 
-Reference: ANT-2026-2JFCOAPQ
+This is only done while the pseudo terminal is in canonical mode and
+has an end-of-file character.  The mode that a program has set is
+not changed, so a program that waits for input in another mode still
+waits; the manual page says so.
+
+A closed standard input is replaced by /dev/null, as the master of
+the pseudo terminal would otherwise become descriptor 0 and be read
+as the input.
+
+Fixes: 055cc407fcc3 ("run_init: Use a ring buffer in open_init_pty")
+Reference: ANT-2026-KL47CKLI
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsepol/cil/src/cil_binary.c                 |  7 ++
- libsepol/tests/.gitignore                     |  1 +
- libsepol/tests/Makefile                       | 14 +++-
- .../regression/test_cil_hashtab_failure.c     | 78 +++++++++++++++++++
- 4 files changed, 99 insertions(+), 1 deletion(-)
- create mode 100644 libsepol/tests/regression/test_cil_hashtab_failure.c
+ policycoreutils/Makefile                      |   2 +
+ policycoreutils/run_init/open_init_pty.8      |   8 ++
+ policycoreutils/run_init/open_init_pty.c      | 118 +++++++++++++++++-
+ .../tests/test_open_init_pty_eof.sh           |  57 +++++++++
+ 4 files changed, 183 insertions(+), 2 deletions(-)
+ create mode 100644 policycoreutils/tests/test_open_init_pty_eof.sh
 
-diff --git a/libsepol/cil/src/cil_binary.c b/libsepol/cil/src/cil_binary.c
-index c5e99cf30c99..72114d6d84ec 100644
---- a/libsepol/cil/src/cil_binary.c
-+++ b/libsepol/cil/src/cil_binary.c
-@@ -2877,6 +2877,7 @@ int cil_booleanif_to_policydb(policydb_t *pdb, const struct cil_db *db,
- 		if (!avrulex_ioctl_table) {
- 			cil_log(CIL_INFO,
- 				"Failure to create hashtab for avrulex\n");
-+			rc = SEPOL_ERR;
- 			goto exit;
- 		}
+diff --git a/policycoreutils/Makefile b/policycoreutils/Makefile
+index acbbe825172f..47358ea40a2e 100644
+--- a/policycoreutils/Makefile
++++ b/policycoreutils/Makefile
+@@ -26,6 +26,8 @@ test:
+ 	LD_LIBRARY_PATH="$(TEST_LD_LIBRARY_PATH)" bash ./tests/test_fixfiles_spec_file.sh
+ 	(cd semodule && $(MAKE) semodule)
+ 	LD_LIBRARY_PATH="$(CURDIR)/../libsemanage/src:$(TEST_LD_LIBRARY_PATH)" sh ./tests/test_semodule_lock_wait.sh
++	(cd run_init && $(MAKE) open_init_pty)
++	sh ./tests/test_open_init_pty_eof.sh
+ 	(cd unsetfiles && $(MAKE) unsetfiles)
+ 	LD_LIBRARY_PATH="$(TEST_LD_LIBRARY_PATH)" $(PYTHON) ./tests/test_unsetfiles_swap.py
+ 	MAKE="$(MAKE)" sh ./tests/test_localedir.sh
+diff --git a/policycoreutils/run_init/open_init_pty.8 b/policycoreutils/run_init/open_init_pty.8
+index 8bfb9d69afe7..00f49ce08863 100644
+--- a/policycoreutils/run_init/open_init_pty.8
++++ b/policycoreutils/run_init/open_init_pty.8
+@@ -43,6 +43,14 @@ output of the child process to the physical terminal.
+ It sets up the pseudo terminal properly based on the physical terminal
+ attributes, and then sets the user's terminal to RAW mode, taking care
+ to reset it on exit.
++.PP
++When the standard input has come to its end and everything read from it
++has been handed to the child process, the end of input is signalled to
++the child with an end-of-file character on the pseudo terminal, each time
++that the child reads from it.
++This is only done while the pseudo terminal is in canonical mode.
++A program that has switched the pseudo terminal to another mode and waits
++for input there is not told that the input has ended.
+ .SH AUTHOR
+ This manual page was written by Manoj Srivastava <srivasta@debian.org>,
+ for the Debian GNU/Linux system.
+diff --git a/policycoreutils/run_init/open_init_pty.c b/policycoreutils/run_init/open_init_pty.c
+index bd65c991faa7..f52c23805f4f 100644
+--- a/policycoreutils/run_init/open_init_pty.c
++++ b/policycoreutils/run_init/open_init_pty.c
+@@ -26,6 +26,8 @@
+  * * arch-tag: a5583d39-72b9-4cdf-ba1b-5678ea4cbe20
+  */
  
-@@ -2885,6 +2886,7 @@ int cil_booleanif_to_policydb(policydb_t *pdb, const struct cil_db *db,
- 		if (!avrulex_nlmsg_table) {
- 			cil_log(CIL_INFO,
- 				"Failure to create hashtab for avrulex\n");
-+			rc = SEPOL_ERR;
- 			goto exit;
- 		}
- 
-@@ -2931,6 +2933,7 @@ int cil_booleanif_to_policydb(policydb_t *pdb, const struct cil_db *db,
- 		if (!avrulex_ioctl_table) {
- 			cil_log(CIL_INFO,
- 				"Failure to create hashtab for avrulex\n");
-+			rc = SEPOL_ERR;
- 			goto exit;
- 		}
- 
-@@ -2939,6 +2942,7 @@ int cil_booleanif_to_policydb(policydb_t *pdb, const struct cil_db *db,
- 		if (!avrulex_nlmsg_table) {
- 			cil_log(CIL_INFO,
- 				"Failure to create hashtab for avrulex\n");
-+			rc = SEPOL_ERR;
- 			goto exit;
- 		}
- 
-@@ -6149,6 +6153,7 @@ int cil_binary_create_allocated_pdb(const struct cil_db *db,
- 					  ROLE_TRANS_TABLE_SIZE);
- 	if (!role_trans_table) {
- 		cil_log(CIL_INFO, "Failure to create hashtab for role_trans\n");
-+		rc = SEPOL_ERR;
- 		goto exit;
- 	}
- 
-@@ -6156,6 +6161,7 @@ int cil_binary_create_allocated_pdb(const struct cil_db *db,
- 					     AVRULEX_TABLE_SIZE);
- 	if (!avrulex_ioctl_table) {
- 		cil_log(CIL_INFO, "Failure to create hashtab for avrulex\n");
-+		rc = SEPOL_ERR;
- 		goto exit;
- 	}
- 
-@@ -6163,6 +6169,7 @@ int cil_binary_create_allocated_pdb(const struct cil_db *db,
- 					     AVRULEX_TABLE_SIZE);
- 	if (!avrulex_nlmsg_table) {
- 		cil_log(CIL_INFO, "Failure to create hashtab for avrulex\n");
-+		rc = SEPOL_ERR;
- 		goto exit;
- 	}
- 
-diff --git a/libsepol/tests/.gitignore b/libsepol/tests/.gitignore
-index 7337cdf3ebe3..bcd37a18a702 100644
---- a/libsepol/tests/.gitignore
-+++ b/libsepol/tests/.gitignore
-@@ -6,5 +6,6 @@ libsepol-tests
- /regression/test_cil_empty_allowx
- /regression/test_cil_permissionx_range
- /regression/test_netifcon_order
-+/regression/test_cil_hashtab_failure
- /regression/test_neverallowxperm_cond
- /regression/test_cil_deny_tail
-diff --git a/libsepol/tests/Makefile b/libsepol/tests/Makefile
-index 790637c73b4c..891e6791d9b7 100644
---- a/libsepol/tests/Makefile
-+++ b/libsepol/tests/Makefile
-@@ -66,6 +66,7 @@ clean:
- 	rm -f regression/test_cil_empty_allowx
- 	rm -f regression/test_cil_permissionx_range
- 	rm -f regression/test_netifcon_order
-+	rm -f regression/test_cil_hashtab_failure
- 	rm -f $(policies)
- 	rm -f policies/test-downgrade/policy.hi policies/test-downgrade/policy.lo
- 
-@@ -137,4 +138,15 @@ regression/test_netifcon_order: regression/test_netifcon_order.c $(LIBSEPOL)
- test-netifcon-order: regression/test_netifcon_order
- 	./regression/test_netifcon_order
- 
--.PHONY: all policies clean test test-conditional-count test-typebounds-depth test-cil-deny-tail test-neverallowxperm-cond test-conditional-order test-cil-context-cats test-cil-empty-allowx test-cil-permissionx-range test-netifcon-order
-+regression/test_cil_hashtab_failure: regression/test_cil_hashtab_failure.c $(LIBSEPOL)
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< -Wl,--wrap=hashtab_create $(LIBSEPOL)
++#define _GNU_SOURCE /* ptsname() */
 +
-+test-cil-hashtab-failure: regression/test_cil_hashtab_failure
-+	./regression/test_cil_hashtab_failure
-+
-+# With link time optimization the calls inside libsepol.a are not wrapped.
-+ifeq (,$(findstring -flto,$(CFLAGS) $(LDFLAGS)))
-+test: test-cil-hashtab-failure
-+endif
-+
-+.PHONY: all policies clean test test-conditional-count test-typebounds-depth test-cil-deny-tail test-neverallowxperm-cond test-conditional-order test-cil-context-cats test-cil-empty-allowx test-cil-permissionx-range test-netifcon-order test-cil-hashtab-failure
-diff --git a/libsepol/tests/regression/test_cil_hashtab_failure.c b/libsepol/tests/regression/test_cil_hashtab_failure.c
-new file mode 100644
-index 000000000000..e0c8dcc2f4a0
---- /dev/null
-+++ b/libsepol/tests/regression/test_cil_hashtab_failure.c
-@@ -0,0 +1,78 @@
-+#undef NDEBUG
-+#include <assert.h>
-+#include <stdio.h>
-+#include <string.h>
-+
-+#include <sepol/cil/cil.h>
-+#include <sepol/policydb.h>
-+#include <sepol/policydb/hashtab.h>
-+
-+typedef unsigned int (*hash_fn)(hashtab_t h, const_hashtab_key_t key);
-+typedef int (*cmp_fn)(hashtab_t h, const_hashtab_key_t key1,
-+		      const_hashtab_key_t key2);
-+
-+static unsigned int calls;
-+static unsigned int fail_at;
-+
-+hashtab_t __real_hashtab_create(hash_fn hash, cmp_fn cmp, unsigned int size);
-+hashtab_t __wrap_hashtab_create(hash_fn hash, cmp_fn cmp, unsigned int size);
-+
-+hashtab_t __wrap_hashtab_create(hash_fn hash, cmp_fn cmp, unsigned int size)
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+@@ -38,12 +40,16 @@
+ #include <pty.h> /* for forkpty */
+ #include <termios.h>
+ #include <fcntl.h>
++#include <poll.h>
++#include <time.h>
+ 
++#include <sys/ioctl.h>
+ #include <sys/select.h>
+ #include <sys/wait.h>
+ 
+ #define MAXRETR 3 /* The max number of IO retries on a fd */
+ #define BUFSIZE 2048 /* The ring buffer size */
++#define EOF_INTERVAL 100 /* ms from one try at signalling EOF to the next */
+ 
+ static struct termios saved_termios;
+ static int saved_fd = -1;
+@@ -107,6 +113,7 @@ struct ring_buffer {
+ 	char *rptr;
+ 	size_t size; /* the number of bytes allocated for buf */
+ 	size_t count;
++	char last; /* the last byte that was read into the buffer */
+ };
+ 
+ static void rb_init(struct ring_buffer *b, char *buf, size_t size)
+@@ -114,6 +121,7 @@ static void rb_init(struct ring_buffer *b, char *buf, size_t size)
+ 	b->buf = b->wptr = b->rptr = buf;
+ 	b->size = size;
+ 	b->count = 0;
++	b->last = 0;
+ }
+ 
+ static int rb_isempty(struct ring_buffer *b)
+@@ -152,6 +160,7 @@ static ssize_t rb_read(struct ring_buffer *b, int fd)
+ 	if (n <= 0)
+ 		return n;
+ 
++	b->last = b->wptr[n - 1];
+ 	b->wptr += n;
+ 	b->count += n;
+ 	if (b->buf + b->size <= b->wptr)
+@@ -215,6 +224,81 @@ static void setfd_atexit(void)
+ 	return;
+ }
+ 
++static long long now_ms(void)
 +{
-+	if (++calls == fail_at)
-+		return NULL;
-+	return __real_hashtab_create(hash, cmp, size);
++	struct timespec ts = { 0 };
++
++	clock_gettime(CLOCK_MONOTONIC, &ts);
++	return ts.tv_sec * 1000LL + ts.tv_nsec / 1000000;
 +}
 +
-+static const char policy[] =
-+	"(handleunknown deny) (mls false) "
-+	"(sid kernel) (sidorder (kernel)) "
-+	"(sensitivity s0) (sensitivityorder (s0)) "
-+	"(user system_u) (role test_r) (type test_t) "
-+	"(userrole system_u test_r) (roletype test_r test_t) "
-+	"(userlevel system_u (s0)) (userrange system_u ((s0) (s0))) "
-+	"(sidcontext kernel (system_u test_r test_t ((s0) (s0)))) "
-+	"(class file (read write getattr)) (classorder (file)) "
-+	"(allow test_t self (file (read))) "
-+	"(boolean b false) "
-+	"(booleanif b "
-+	"  (true (allow test_t self (file (write)))) "
-+	"  (false (allow test_t self (file (getattr)))))";
-+
-+int main(void)
++/*
++ * Tell the program on the pty that its input is over.  There is no way to
++ * close one direction of a pty; the line discipline only offers the EOF
++ * character, which means something in canonical mode alone and makes just
++ * one read(2) return.  Hence the caller comes here every EOF_INTERVAL from
++ * the moment stdin has ended and everything read from it was passed on.
++ *
++ * A pty that is not in canonical mode is left alone: the program has set
++ * the mode that it wants, and there the character would be input like any
++ * other.
++ */
++static void send_eof(int pty_master, int *unfinished_line)
 +{
-+	cil_db_t *db;
-+	sepol_policydb_t *pdb;
-+	unsigned int first, last;
++	struct termios attr;
++	struct pollfd slave = { .fd = -1, .events = POLLIN };
++	const int flags = O_RDONLY | O_NOCTTY | O_NONBLOCK;
++	const char *name;
++	int i;
 +
-+	cil_db_init(&db);
-+	assert(cil_add_file(db, "hashtab-failure.cil", policy,
-+			    strlen(policy)) == 0);
-+	assert(cil_compile(db) == 0);
++	/* Opened per call: held open, it would mask the master's EIO. */
++#ifdef TIOCGPTPEER
++	slave.fd = ioctl(pty_master, TIOCGPTPEER, flags);
++#endif
++	if (slave.fd < 0) {
++		name = ptsname(pty_master);
++		if (name)
++			slave.fd = open(name, flags);
++	}
++	if (slave.fd < 0)
++		return;
 +
-+	/* Skip the tables a new policydb sets up before CIL fills it. */
-+	calls = 0;
-+	assert(sepol_policydb_create(&pdb) == 0);
-+	first = calls + 1;
-+	sepol_policydb_free(pdb);
++	/* Input, or an earlier EOF character, is still unread: not yet. */
++	if (poll(&slave, 1, 0) != 0 || tcgetattr(slave.fd, &attr) < 0)
++		goto out;
 +
-+	calls = 0;
-+	assert(cil_build_policydb(db, &pdb) == 0);
-+	last = calls;
-+	sepol_policydb_free(pdb);
++	if (!(attr.c_lflag & ICANON) || attr.c_cc[VEOF] == _POSIX_VDISABLE)
++		goto out;
 +
-+	/* Three policy-wide tables plus two per branch of the booleanif. */
-+	assert(last - first + 1 >= 7);
++	if (write(pty_master, &attr.c_cc[VEOF], 1) != 1)
++		goto out;
 +
-+	for (fail_at = first; fail_at <= last; fail_at++) {
-+		calls = 0;
-+		pdb = NULL;
-+		assert(cil_build_policydb(db, &pdb) != 0);
-+		assert(pdb == NULL);
++	/*
++	 * After a last line without a newline, the first EOF character
++	 * hands that line to the program, and has to stay until the line is
++	 * read.  A program that leaves canonical mode before it reads the
++	 * line finds a NUL byte after it.
++	 */
++	if (*unfinished_line) {
++		*unfinished_line = 0;
++		goto out;
 +	}
 +
-+	cil_db_destroy(&db);
-+	printf("cil hashtab failure: %u failed allocations reported\n",
-+	       last - first + 1);
-+	return 0;
++	/*
++	 * The input now holds the EOF character and nothing else.  Unless a
++	 * reader takes it shortly, discard it again: left there, it turns
++	 * into a NUL byte should the program switch to non-canonical mode.
++	 */
++	for (i = 0; i < 5; i++) {
++		usleep(200);
++		if (poll(&slave, 1, 0) == 0)
++			goto out;
++	}
++	tcflush(slave.fd, TCIFLUSH);
++out:
++	close(slave.fd);
 +}
++
+ static void sigchld_handler(int asig __attribute__((unused)))
+ {
+ }
+@@ -237,6 +321,9 @@ int main(int argc, char *argv[])
+ 	unsigned err_n_stdout = 0;
+ 
+ 	int done = 0;
++	long long next_eof = 0;
++	/* the input so far does not end in a newline */
++	int unfinished_line = 0;
+ 
+ 	/* the ring buffers */
+ 	char inbuf_mem[BUFSIZE];
+@@ -257,6 +344,13 @@ int main(int argc, char *argv[])
+ 		exit(EX_OSERR);
+ 	}
+ 
++	/* Fill a closed stdin, or the pty master would get descriptor 0. */
++	if (fcntl(STDIN_FILENO, F_GETFD) < 0 &&
++	    open("/dev/null", O_RDONLY) < 0) {
++		perror("open(/dev/null)");
++		exit(EX_OSERR);
++	}
++
+ 	if (isatty(STDIN_FILENO)) {
+ 		/* get terminal parameters associated with stdout */
+ 		if (tcgetattr(STDOUT_FILENO, &tty_attr) < 0) {
+@@ -321,6 +415,7 @@ int main(int argc, char *argv[])
+ 	do {
+ 		/* Accept events only on fds, that we can handle now. */
+ 		int do_select = 0;
++		struct timeval eof_timer, *timeout = NULL;
+ 		FD_ZERO(&readfds);
+ 		FD_ZERO(&writefds);
+ 
+@@ -344,6 +439,23 @@ int main(int argc, char *argv[])
+ 			do_select = 1;
+ 		}
+ 
++		/* stdin is over and fully relayed: let the program know. */
++		if (!done && err_n_stdin >= MAXRETR && rb_isempty(&inbuf) &&
++		    err_n_rpty < MAXRETR && err_n_wpty < MAXRETR) {
++			long long now = now_ms();
++
++			if (now >= next_eof) {
++				/* First let the child set up the pty. */
++				if (next_eof)
++					send_eof(pty_master, &unfinished_line);
++				next_eof = now + EOF_INTERVAL;
++			}
++			eof_timer.tv_sec = 0;
++			eof_timer.tv_usec = (next_eof - now) * 1000;
++			timeout = &eof_timer;
++			do_select = 1;
++		}
++
+ 		if (!do_select) {
+ #ifdef DEBUG
+ 			fprintf(stderr,
+@@ -356,8 +468,8 @@ int main(int argc, char *argv[])
+ 		}
+ 
+ 		errno = 0;
+-		int select_rc =
+-			select(pty_master + 1, &readfds, &writefds, NULL, NULL);
++		int select_rc = select(pty_master + 1, &readfds, &writefds,
++				       NULL, timeout);
+ 		if (select_rc < 0 && errno != EINTR) {
+ 			perror("select()");
+ 			exit(EX_IOERR);
+@@ -409,6 +521,8 @@ int main(int argc, char *argv[])
+ 			if (n == 0 ||
+ 			    (n < 0 && errno != EINTR && errno != EAGAIN))
+ 				err_n_stdin++;
++			if (n > 0)
++				unfinished_line = inbuf.last != '\n';
+ #ifdef DEBUG
+ 			if (n >= 0)
+ 				fprintf(stderr, "%d bytes read from stdin\n",
+diff --git a/policycoreutils/tests/test_open_init_pty_eof.sh b/policycoreutils/tests/test_open_init_pty_eof.sh
+new file mode 100644
+index 000000000000..cdfa936d9054
+--- /dev/null
++++ b/policycoreutils/tests/test_open_init_pty_eof.sh
+@@ -0,0 +1,57 @@
++#!/bin/sh
++#
++# When the standard input of open_init_pty ends, the program it runs has to
++# see the end of its input too, and has to read exactly what was sent, with
++# nothing put in.  Each script below checks by itself what it has read and
++# reports it through its exit status.  A script that keeps waiting for input
++# is stopped by timeout(1), which gives status 124.
++#
++set -u
++
++OPEN_INIT_PTY=${OPEN_INIT_PTY:-./run_init/open_init_pty}
++
++# Keep the freshly built libraries away from the system tools run below.
++unset LD_LIBRARY_PATH
++
++if ! "$OPEN_INIT_PTY" true < /dev/null; then
++    echo "SKIP: $OPEN_INIT_PTY cannot get a pseudo terminal"
++    exit 0
++fi
++
++# check NAME EXPECTED_STATUS SCRIPT; the script's input is the input of check
++check() {
++    timeout 20 "$OPEN_INIT_PTY" sh -c "$3" > /dev/null
++    status=$?
++    if [ "$status" -ne "$2" ]; then
++        echo "FAIL: $1: expected status $2, got $status" >&2
++        return 1
++    fi
++    echo "PASS: $1"
++}
++
++failed=0
++
++printf 'yes\n' | check 'answer' 0 'read a && [ "$a" = yes ]' || failed=1
++check 'no input' 0 '! read a && ! read b' < /dev/null || failed=1
++check 'closed stdin' 0 '! read a' <&- || failed=1
++printf 'a\nb\n' | check 'lines' 0 \
++    '[ "$(cat)" = "$(printf "a\nb")" ]' || failed=1
++printf 'a\nb' | check 'unfinished line' 0 \
++    '[ "$(cat)" = "$(printf "a\nb")" ]' || failed=1
++printf 'a\n' | check 'late reader' 0 \
++    'sleep 1; [ "$(wc -c)" -eq 2 ]' || failed=1
++check 'read from /dev/tty' 0 \
++    '[ "$(wc -c < /dev/tty)" -eq 0 ]' < /dev/null || failed=1
++check 'program that does not read' 3 \
++    'sleep 1; exit 3' < /dev/null || failed=1
++# Not in canonical mode nothing is put in: these reads end by themselves.
++printf 'ab\n' | check 'non-canonical mode' 0 \
++    'stty -icanon min 0 time 10 && [ "$(cat)" = ab ]' || failed=1
++check 'non-canonical mode, read with timeout' 0 \
++    'stty -icanon min 0 time 10 && [ "$(wc -c)" -eq 0 ]' < /dev/null || failed=1
++check 'back in canonical mode' 0 \
++    'stty -icanon; sleep 1; stty icanon; ! read a' < /dev/null || failed=1
++check 'still a terminal' 0 \
++    '! read a && [ -t 0 ] && stty > /dev/null' < /dev/null || failed=1
++
++exit $failed
 -- 
 2.56.1
 
