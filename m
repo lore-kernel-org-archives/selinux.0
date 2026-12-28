@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492126;
-	b=c+cn6rz7LLpqlCDsRzkwIQNZQ7/2nFsLTjcy20g+O1x0qo8kMgD0uAEgkAM9bhkEOok1
-	 MnAbBAgJt83lBEivuzEwNTo1vhNKh71CaHcc9T9IXCVh+4TuNsDuS4HrpEtATQor9g0F+
-	 wGynRQSS8uM84ZEARLvcy/pvFVgwuh+XxZ3DJPkOeCyKmniTNR6IUrjyVVKFW+qPz6fgF
-	 U3KcsdtiOd6E73QKfP280/ewl0/fycvZ0C6kEzEs4mX2AvjwA+x/iJQo1nLed+7uQJCRQ
-	 wJsT5BL45FTGQcbIwANnAaD4V+EhhwM22HkyRajgyR9sPT9DUGTj7jFnoS1UOmmTczw==
+	t=1798492127;
+	b=1fCBjVuVibUt50PmvFm3N7IcKLtkn7J9AAfLw1m7WK8lr8bgpjddDxV9LHn5ajz7BVWh
+	 +I65p1uzIhAauh8SJjiGxk3HfDPInsd+XsQjDZHtEfmBbL7WVXP1v4mSv7wuAHRXheEIi
+	 gIsRboXLkW+oCIyDjh4Uhm8zywSkB1NYssDqSoHZJGZOJtBi5MqtI3zOXiMHp9735IwrC
+	 9UP7dPr/zMBOH531oYxJkz7am3Jg+fHcSpDvV381CIouejcpEhKRf7BuJdWEoT8S398Om
+	 ApxN/lZ8rvL9fLJuwLM1iiYQV8jjHoLkD7fcradzKyGtGTpxOGiKRm7mxQ3pRxxzK7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492126;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492127;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=43od2SWB2hu79pm6g7nZBesSAaywR1sABAKaM2qefFU=;
-	b=VSCDyn0VN1FAmGVMV0dnARugJ4v68QQNVQknlkGzS6MAgVmn9oA79MNRLul4JOf9wV0J
-	 9ecpYxm0K/9FQDmzeiNitY0XQ4d0s5MIqyEd3gy/D1IPLPJRAsSBQKWgMyhtxdkt5y2Rh
-	 BqDeG7iLP4B22/zu3ZdufjIhktFIk3/MlEmMtwSPnyKPqq2iUmuBYb5+B/jLbcAA1rhch
-	 rJTx7ycAGgMf9tWwMxDzuRmYMcLYi/CyOYvgiFs0bDb7WHJs64YAJ0DciN6C1llLTKsLh
-	 3+QvEkIXc8QFzy3rG/Xi52bVV49KRRPmo+feJrPIOPXfPfxGCaAgdNuDz+++3FIxTFg==
+	bh=M4vwSQvR79TkCFHtnJ8p0zW9oymfM+55LPYHWdGnTIc=;
+	b=kucJB1DacUYBe03x6VusLOF7RkcYPT1B9paCAQxdzBvwH0Nk9F4gUT4rQEo/UHEXk84f
+	 sOJLJkZ6rYRAor3i8/Jq0ocXYscjluFJSrV57/UK0VssmLE/06NwAtJeG4OGhkDEbZ2is
+	 Trf2Srq7xtKqwvBu31V2Pc6VQWmJwe8xEib0OnKn+6kjeN9PxztQ4B61AhPKg9CfZyAzw
+	 FfxfsUlEtZ4AMlbvhvW0X4LWSXJWqubEJYXswqQDucbx3KQjxtoJThRzHe/IOQN5VCg6Y
+	 hyLtsvdfWD2gDTwphWXOGegQzjIhVe1GUkv4st3BDoBHsxwvpDMA0EtZQicJFGNgPrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QuIRxoFN;
-	arc=none smtp.remote-ip=209.85.160.171
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IrwGxgyo;
+	arc=none smtp.remote-ip=209.85.222.174
+Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D8AD606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D495B606A68A
 	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D8AD606A68C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D495B606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QuIRxoFN
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-5607159eb85so69111671cf.3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IrwGxgyo
+Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-951589aea94so579470885a.3
         for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492125; x=1799096925; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492126; x=1799096926; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=43od2SWB2hu79pm6g7nZBesSAaywR1sABAKaM2qefFU=;
-        b=QuIRxoFNCHnWcaEsQpxhzFAooCD6Lglw0eaZ/H4SdaWm2+KXR6r305t21bsuzL6IHn
-         BWYLVcVbIR7bp31F8KHsNxvMyI2TNGulQn5zxpNSULkbN6lX/5zAz7uelS6urYFPw8jQ
-         Gb3y8RMe/Jy1UtoJr6uzLxP/2O22j5/AYjHmXeVGtOIT5u8LjwI8LvR0Id7WpIpnkgBg
-         /yIRi4d0gBKTZiIF9lZfMK/95xXp/aW9l62H0ZiDIuj/gLxXoFg2kEX1cOrzWW8F6iR0
-         DwthyH1zLp4mwIoZLYnP4KWuZdqnt9x0ouIgi0gL76IXOdZWgxNFcIL8dqQ6j7YXVT5R
-         g07A==
+        bh=M4vwSQvR79TkCFHtnJ8p0zW9oymfM+55LPYHWdGnTIc=;
+        b=IrwGxgyoiGZGWs6gJcRqfCy2Yc6vCHwYGFH/dCN2DSHBT8HQyvrH2M0NFbbllEljAM
+         t997v4msM1b8g58ajSSej9Qh3MPVmOgu68FWibvaU1g4r3FqixfYvSq1NouColEDDBlt
+         wZly7EmAodyXpicpXL/3i3UDUwhVsNOW+cj0fgPKHS1HcXk0V1dwMQG9Mk/EcVa0r6jB
+         hGncv5ia2gYRPY7P7uF6YUx7WOLBMH8P8ifYBhFhTo71cAGnZas7x83Vtn4fnCJ2HWFJ
+         h0OK+LOqsudiz0vMkUrjfw6LBsuTM+cDEVQzLeCO58FTt1QLkj8MZ001TMU5hl+7p7OD
+         jFQw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492125; x=1799096925;
+        d=1e100.net; s=20260707; t=1798492126; x=1799096926;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=43od2SWB2hu79pm6g7nZBesSAaywR1sABAKaM2qefFU=;
-        b=sco3PjfJpQ8WOngQTx2gF9Lde5IwMxUK8/9Ec8drA4Ebz6m77ZdKIF7dhx5LHPR3Wk
-         NdabtH2bv7t0FQXnc8R55CUS3vt03ZloqiaZyqSZDbmuX54kOv3BDqkoOP9hrai7UwNG
-         dSZpYRPBF8cgSnIPx0BS5KUt34csCcUaRHcRri2JlxI7IG1X55pMbW99QjCDmZz0W03d
-         WxUoEz7RwxO2X1ro1HSaOUSjH8acUV03gibIFUGblkcQk5QNCFbXL25SNmJRhFrB9SbW
-         zCcKgf40BEVtJH2drkjPhJV1C0Wi8GKF6nh2o9hBOCkKeCNtAF303itHAj9ob5nZOxXy
-         jN3g==
-X-Gm-Message-State: AB4q+uGwItc9lWXPsI046ayBti/HdKk/kWQaaRWry65gFhCta0cZbbm1
-	wSYkwieli79OY07gcivb9tvc15V25gEvPsay3LddTjLN0GYjmF6uOGDUoilh9H4K
-X-Gm-Gg: AZFdTZcYodBnQb3MUgzlV+TuTdYmE5GiEQpx+1TGMWFamx0UBC2ZLkAp0FshhCJEpwp
-	SI/UkzeJICQahGHdgNMkNU1xzZ9yATLUh8/pf7ZkKSHGC6NLmu46jUDvp4/fPMaBTmhiqrZcuaV
-	zmlN7xlBR4bsO3XJA6eNuRevk0a4oqih351As0tnYIJ5cTI5gocsU2Jg/uRSmtnByQh3rOAG+fx
-	A3yANqfBcywpq+ngWEFH741/vPdNhT68fDFeGoAOlXLsryNDVx/KFG8ZW6v3gN/03CdVjB4BiFY
-	3tN3kd+SRG13DuP67ri1Cn2s9kAHFS+CfNgKIjxebRqIpFNbh9h4n0k99WvhX5kyfq4trjNSXj/
-	EJwpc/8MHwLbzCBM+bjpDcClXrdaPrvFEcZpSRZIMqFy5ymoUyW0LIIH/9Alh6hra1ITDk+L17/
-	Ag43Fj6jsJYMXVO1/BXwz5x31SVzYtzCY2vCmPOF42AU46NMIZuJVuSGdLtq+vGnLAOAYGQXL89
-	mWspu0RaZVOBqm5K6HthCyFXy/spOReZ6QfPoevyE91ZsoUcc7rQBq4wUPR6cNJXcalmhCK0lKn
-	vnKC0CCkSjStR6+SSCw78wukzvZDAWDSoiGYfh7rS/orWlGxs93d5I0E7JT6wySC3UlNlala2vI
-	qSS3FXRuxqQBcmqgfpZ0vN3NOyPJARDqf6JuIGMXxbDUNi+b1ukD7eH700W1UfIc70utnNRft3t
-	wZrud8vQx23w1+RZO8md8EE6ugsYvRUMSAXidy1uOqDbznBjX9vSC0+aXJ5Ygw5JupDFXe
-X-Received: by 2002:a05:620a:2587:b0:94e:9214:31e0 with SMTP id af79cd13be357-95627d1617emr3693820285a.4.1798492125435;
+        bh=M4vwSQvR79TkCFHtnJ8p0zW9oymfM+55LPYHWdGnTIc=;
+        b=MfA04oaSfqf+Kjfbj6tMrA/Y3/wO4HSu8f8VWE9kXTosu6/cwfqmRqh2UkJNdk1UWe
+         5pGJ50zLPHB7DvYpxIra1NW0MPHJ7Miu8WWfNzyxoHE1z/BdDt57VSaxJdR3uRWlVESq
+         tJrzHZ+VR38+QM59UAO7h7kzLBQh3qwwxVSVo6kMK+aStDSP6H+MXsVrPHqNBLR/hwMa
+         QOEvYfVzF5wh2S6teil66Qpv5VIJt68XTjXKB+ZWB8ViBzQQm/q2m1RzDzeRAd6u9OjF
+         2qAjMhReBe8puSZmeicoTVdups/XiRu1MQnMa+FdfkNflfR6C33StROMp66m4tBvuEPL
+         8bWQ==
+X-Gm-Message-State: AB4q+uGeqF0q+vv0qsaXEfFwh+TXxqPqH9QEd3lBc3cw4W52BHVdmRCs
+	lBGEWvHKVJFNgly4wQgx+UX2GnR997FbSDxXUZqYt/RBCTLL/7/0uMx7z/a57P3o
+X-Gm-Gg: AZFdTZfvoCqKrU5Qb4H6prq0RiLep3wZ0nEBeqovRhoh1GD4ypPyInS22Q3+EqR2wL9
+	YH+8ZxuP3chwMEPty9ZCkUKI6lUSIZRdo5fRC/eqwhWy5qiS+fwCo0BoVo2HKjqaco7AN61FL0O
+	VRIVxmeaCO1bGKlKm8YX46hsWsfTTnVeOVNM+59DB/gU2hRTv8/iod/UKfbR1q3D9BpalnweHH+
+	dXa1NX1Jj2e1HRhXX3Fq55+t4aywZaS9yj5ReK59yFvgrwa3MeSA7xwbptNbSGaJ1y5r+9fx6dA
+	0n35Y8jiF051qn69wqhhyuxJSzVWYCjLFdp+GdyK5WljxePG11ZU8rHdOCeniDpzCz/yIjSPQR/
+	eY5QcXS+U1+bFmw2HRb36Rx6YpVhUA1PCAVGJI9NEq47t6Dgj8z+xjrCf/cA4sV0TMoGPoWcshs
+	5XDjG6uvs20ha5Dfvx7O/hezPk54fFarsY0yJfdZtXxtQEd4UlR/UVH/0/rB+4nhSqmDjCt6U+a
+	DqfVZSWoBU7UN9XcsMx0BW+8k2YjET8qH5hkTMVABIhOVkclIaAgwUEc1wWRCqinHW6C8H9+q1y
+	ieyXABhO3ym54dZvVmJRvZ3gzY5gawSIa+Qv/egN4wZ/3JeMRQxlqc8CmvcP6Wx2GIXwroSmtI5
+	LvhL08xgD3I1wjreT5V9zUbZ+/iK25/ROmczVLZ93cCHbyyw0tQgUXHMaA80z05ptvaPh0fHHa3
+	xuvLk77kPVOJEP5f7onul41Aoc1FkYol3VSCXELDabrVBkj77rBVkAd9wO4MJTR1Z75a7X
+X-Received: by 2002:a05:620a:31a8:b0:947:3673:f902 with SMTP id af79cd13be357-9562cca5859mr3537313485a.55.1798492125954;
         Mon, 28 Dec 2026 13:08:45 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.45
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 160/423] semodule_package: refuse input whose size is not known
-Date: Mon, 28 Dec 2026 16:01:51 -0500
-Message-ID: <20261228210648.3758819-160-stephen.smalley.work@gmail.com>
+Subject: [PATCH 161/423] libsepol/cil: write the types of every type attribute to policy.conf
+Date: Mon, 28 Dec 2026 16:01:52 -0500
+Message-ID: <20261228210648.3758819-161-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,125 +104,164 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-semodule_package leaves out the file contexts that it is given through
-a pipe:
+secil2conf declares every type attribute and names it in the rules,
+but only writes the types of the attributes that the binary policy
+keeps.  An attribute that the binary policy expands, such as one that
+is only used with self, has no types in policy.conf.  For
 
-    $ m4 demo.fc.in | semodule_package -o demo.pp -m demo.mod -f /dev/stdin
+    (typeattribute domain)
+    (typeattributeset domain (app_t daemon_t))
+    (allow domain self (file (read)))
 
-exits with status 0 and writes the package that it writes without -f.
-The same goes for a FIFO and for a file of procfs, and for -s, -u and
--n.
+secilc builds a policy with
 
-file_to_data() maps the file with the size that fstat() reports.
-Since commit 266c16ff535a ("policycoreutils: semodule_package: do not
-fail with an empty fc file") a size of 0 is taken for an empty file,
-which is not mapped.  A pipe has a size of 0 whatever it holds.
+    allow app_t self:file { read };
+    allow daemon_t self:file { read };
 
-Where the size is 0, try to read one byte, and fail with a message if
-there is one:
+and the policy that checkpolicy builds from the policy.conf has
+neither rule, without a message.  The same holds for the other rules
+on such an attribute, a neverallow rule among them.
 
-    semodule_package:  Failed to determine the size of /dev/stdin
+Write the types of all attributes, as is done for the role attributes.
 
-Not changed: such input is not read; it has to come from a regular
-file, as before.
-
-Reference: ANT-2026-BLAV20TL
-Fixes: 266c16ff535a ("policycoreutils: semodule_package: do not fail with an empty fc file")
+Reference: ANT-2026-HNPGTTY0
+Fixes: 3fe4499f7d55 ("libsepol/cil: Add ability to write policy.conf file from CIL AST")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- semodule-utils/Makefile                       |  1 +
- .../semodule_package/semodule_package.c       |  9 ++++
- .../tests/test_package_unsized_input.sh       | 52 +++++++++++++++++++
- 3 files changed, 62 insertions(+)
- create mode 100644 semodule-utils/tests/test_package_unsized_input.sh
+ libsepol/cil/src/cil_policy.c    |  2 -
+ libsepol/tests/test-cil-policy.c | 99 ++++++++++++++++++++++++++++++++
+ 2 files changed, 99 insertions(+), 2 deletions(-)
 
-diff --git a/semodule-utils/Makefile b/semodule-utils/Makefile
-index 4a902146081e..6e86de3a814d 100644
---- a/semodule-utils/Makefile
-+++ b/semodule-utils/Makefile
-@@ -7,3 +7,4 @@ all install relabel clean:
+diff --git a/libsepol/cil/src/cil_policy.c b/libsepol/cil/src/cil_policy.c
+index 30d9301d4b49..48f028038604 100644
+--- a/libsepol/cil/src/cil_policy.c
++++ b/libsepol/cil/src/cil_policy.c
+@@ -1130,8 +1130,6 @@ static void cil_typeattributes_to_policy(FILE *out, struct cil_list *types,
+ 		type = i1->data;
+ 		cil_list_for_each(i2, attributes) {
+ 			attribute = i2->data;
+-			if (!attribute->keep)
+-				continue;
+ 			if (ebitmap_get_bit(attribute->types, type->value)) {
+ 				if (first) {
+ 					fprintf(out, "typeattribute %s %s",
+diff --git a/libsepol/tests/test-cil-policy.c b/libsepol/tests/test-cil-policy.c
+index da48313baec9..e5ccc55bbe56 100644
+--- a/libsepol/tests/test-cil-policy.c
++++ b/libsepol/tests/test-cil-policy.c
+@@ -101,6 +101,100 @@ static void test_cil_policy_genfscon_file_type(void)
+ 	cil_db_destroy(&db);
+ }
  
- test:
- 	./tests/bad-data/run.sh
-+	sh ./tests/test_package_unsized_input.sh
-diff --git a/semodule-utils/semodule_package/semodule_package.c b/semodule-utils/semodule_package/semodule_package.c
-index c2bc49fded13..c9ab2a33990b 100644
---- a/semodule-utils/semodule_package/semodule_package.c
-+++ b/semodule-utils/semodule_package/semodule_package.c
-@@ -50,6 +50,15 @@ static int file_to_data(const char *path, char **data, size_t *len,
- 		goto err;
- 	}
- 	if (!sb.st_size) {
-+		char c;
++/*
++ * The attributes below are all ones the binary policy writer expands instead
++ * of keeping: used only as the source of a "self" rule, marked with
++ * expandtypeattribute, generated and used only in a neverallow rule, and not
++ * used at all.
++ */
++static const char attr_policy[] =
++	"(class file (read write))\n"
++	"(classorder (file))\n"
++	"(sid kernel)\n"
++	"(sidorder (kernel))\n"
++	"(sensitivity s0)\n"
++	"(sensitivityorder (s0))\n"
++	"(user sys_u)\n"
++	"(role sys_r)\n"
++	"(type kern_t)\n"
++	"(roletype sys_r kern_t)\n"
++	"(userrole sys_u sys_r)\n"
++	"(userlevel sys_u (s0))\n"
++	"(userrange sys_u ((s0) (s0)))\n"
++	"(sidcontext kernel (sys_u sys_r kern_t ((s0) (s0))))\n"
++	"(type app_t)\n"
++	"(type daemon_t)\n"
++	"(type secret_t)\n"
++	"(typeattribute self_attr)\n"
++	"(typeattributeset self_attr (app_t daemon_t))\n"
++	"(allow self_attr self (file (read)))\n"
++	"(typeattribute expand_attr)\n"
++	"(typeattributeset expand_attr (app_t))\n"
++	"(expandtypeattribute (expand_attr) true)\n"
++	"(neverallow expand_attr secret_t (file (write)))\n"
++	"(typeattribute test_typeattr_1)\n"
++	"(typeattributeset test_typeattr_1 (not (secret_t kern_t)))\n"
++	"(neverallow test_typeattr_1 secret_t (file (read)))\n"
++	"(typeattribute unused_attr)\n"
++	"(typeattributeset unused_attr (secret_t))\n";
 +
-+		/* A pipe or procfs file reports size 0 yet can hold data. */
-+		if (read(fd, &c, 1) != 0) {
-+			fprintf(stderr,
-+				"%s:  Failed to determine the size of %s\n",
-+				progname, path);
-+			goto err;
++/*
++ * policy.conf declares every type attribute and names it in the rules, so
++ * the members of every attribute must be written as well; otherwise the
++ * rules on an attribute that the binary policy writer would have expanded
++ * apply to no type at all.
++ */
++static void test_cil_policy_typeattributes(void)
++{
++	static const char *const expected[] = {
++		"attribute self_attr;\n",
++		"attribute expand_attr;\n",
++		"attribute test_typeattr_1;\n",
++		"attribute unused_attr;\n",
++		"allow self_attr self : file { read };\n",
++		"neverallow expand_attr secret_t : file { write };\n",
++		"neverallow test_typeattr_1 secret_t : file { read };\n",
++		"typeattribute app_t self_attr, expand_attr, test_typeattr_1;\n",
++		"typeattribute daemon_t self_attr, test_typeattr_1;\n",
++		"typeattribute secret_t unused_attr;\n",
++	};
++	struct cil_db *db = NULL;
++	char *buf = NULL;
++	size_t len = 0;
++	unsigned int i;
++	FILE *out;
++
++	cil_db_init(&db);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(db);
++	cil_set_mls(db, mls);
++	/* as secil2conf does */
++	cil_set_attrs_expand_generated(db, 0);
++	cil_set_attrs_expand_size(db, 0);
++
++	CU_ASSERT_FATAL(cil_add_file(db, "attr_policy.cil", attr_policy,
++				     strlen(attr_policy)) == SEPOL_OK);
++	CU_ASSERT_FATAL(cil_compile(db) == SEPOL_OK);
++
++	out = open_memstream(&buf, &len);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(out);
++	cil_write_policy_conf(out, db);
++	CU_ASSERT_FATAL(fclose(out) == 0);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(buf);
++
++	for (i = 0; i < sizeof(expected) / sizeof(expected[0]); i++) {
++		if (strstr(buf, expected[i]) == NULL) {
++			CU_FAIL("statement missing from policy.conf");
++			fprintf(stderr, "\n<expected: '''%s'''>\n",
++				expected[i]);
 +		}
- 		close(fd);
- 		*len = 0;
- 		return 0;
-diff --git a/semodule-utils/tests/test_package_unsized_input.sh b/semodule-utils/tests/test_package_unsized_input.sh
-new file mode 100644
-index 000000000000..5875713e1d0a
---- /dev/null
-+++ b/semodule-utils/tests/test_package_unsized_input.sh
-@@ -0,0 +1,52 @@
-+#!/bin/sh
-+#
-+# A pipe or a procfs file has an st_size of 0 whatever it contains.
-+# semodule_package may treat such an input as empty only if it really is.
-+#
-+set -eu
++	}
++	/* kern_t is in no attribute */
++	CU_ASSERT_PTR_NULL(strstr(buf, "typeattribute kern_t "));
 +
-+CHECKMODULE=${CHECKMODULE:-checkmodule}
-+SEMODULE_PACKAGE=${SEMODULE_PACKAGE:-semodule_package}
-+fixtures=$(dirname -- "$0")/bad-data/fixtures
-+tmp=$(mktemp -d)
-+trap 'rm -rf "$tmp"' EXIT HUP INT TERM
-+
-+# usage: package OPTION PATH
-+package() {
-+	rm -f "$tmp/out.pp"
-+	"$SEMODULE_PACKAGE" -o "$tmp/out.pp" -m "$tmp/base.mod" "$1" "$2"
++	free(buf);
++	cil_db_destroy(&db);
 +}
 +
-+expect_refused() {
-+	if package "$1" "$2" 2>"$tmp/err"; then
-+		echo "FAIL: $1 $2: data dropped without an error" >&2
-+		exit 1
-+	fi
-+	if [ -e "$tmp/out.pp" ] ||
-+	   ! grep -q 'Failed to determine the size' "$tmp/err"; then
-+		echo "FAIL: $1 $2: unexpected failure" >&2
-+		cat "$tmp/err" >&2
-+		exit 1
-+	fi
-+}
-+
-+expect_empty() {
-+	package "$1" "$2"
-+	cmp "$tmp/bare.pp" "$tmp/out.pp"
-+}
-+
-+# a base module, since only base may carry the -s and -u sections
-+"$CHECKMODULE" -o "$tmp/base.mod" "$fixtures/base/minimal_base.conf"
-+"$SEMODULE_PACKAGE" -o "$tmp/bare.pp" -m "$tmp/base.mod"
-+: > "$tmp/empty"
-+
-+for opt in -f -s -u -n; do
-+	echo data | expect_refused "$opt" /dev/stdin
-+	expect_refused "$opt" /proc/self/status
-+
-+	: | expect_empty "$opt" /dev/stdin
-+	expect_empty "$opt" /dev/null
-+	expect_empty "$opt" "$tmp/empty"
-+done
-+
-+echo "semodule_package unsized input tests passed"
+ static const char booleanif_order_cil[] =
+ 	"(class file (read write))\n"
+ 	"(classorder (file))\n"
+@@ -199,6 +293,11 @@ int cil_policy_add_tests(CU_pSuite suite)
+ 		CU_cleanup_registry();
+ 		return CU_get_error();
+ 	}
++	if (NULL == CU_add_test(suite, "cil_policy_typeattributes",
++				test_cil_policy_typeattributes)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
+ 	if (NULL == CU_add_test(suite, "cil_policy_genfscon_file_type",
+ 				test_cil_policy_genfscon_file_type)) {
+ 		CU_cleanup_registry();
 -- 
 2.56.1
 
