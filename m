@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492196;
-	b=kzmYra9P941SWaKjYMsIxgJss/sCmjRbQaBhn3h/+wmzvhqwzf1q1RbxZ5lTu5zUZ6SJ
-	 ZFdc4pA7uUAdmlfy0VJyhjaoTUeqZpSceeXpm3zKJCsfyABWA+l601EW6xyj6iVLVfTL2
-	 JbYDB+6e0LvtS1LNWRc48RplMiSB16bgeulXb7OfMCLLUV/Orod1wL2fkoKofRHZJnQJ5
-	 X/eXJJEOnQc1FIw90RJUDlfUhqTzS9+hshrgVjCwL5wNBPCEh3H67nzq4Ej85zSgbHjTk
-	 pKRmkqrmWuey0A1KJxHNf58OVMCRqCN/8gncnXa9smUF3asw3qXNhp3ponbOTt08nrw==
+	t=1798492197;
+	b=y3NBMYLHXAGvr9jVBOGP9mP2zO7GqnuyS7YaJ4xvNZ3yHzefeI8Ow2K321RC0l+aieWx
+	 MmF7Tw5r7xZeAPbiylgLCUlm7vsu8Bbp2wpu1lwQ6b9t/CIMbCbcGqOro/5RkriDS1+Fn
+	 Bg3k80K5KB7mxmwyDeoqM4sw+4AHyz7SH7USdkDYaddvGVUpm1AoPRwmlGFIcruDk7wgn
+	 9LKOb/A40RcosigULxYCMdgeuXsmmcK2cOA129OAS16IOCjZuRCohuv7hzBcniXLR3jdo
+	 74zYMHNH0iZYOOzo/DvqIp4+wSbKIMoqO04RXDssPi/ScRE9AnYAe76VDVhLj09dIJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492196;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492197;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=0sJFJLIfGTypcEA6t6MBuNHtkgvplOEhhx8ygSm48AA=;
-	b=unwiB5Nyffsi4GzcgYjoRRyE0YmMykzfBfhDS2MLW2k9j0G4obQ3E72wPUh0UYa4eDxz
-	 rsqEg6d7+I5vU2rrXKm8bfFQX29x0aUHL7OklWPOGXcmpyeC/Q1LHPKV9jqkFItXSfyUW
-	 Yijk9KARcpIfReZFLwrWq+kpzXl++e4CFMQgbAPnj7UoKbtQmBHERwMS32MI0LC+RRtDR
-	 b+5kaKGL0D45xgIsIzWRVe3qgdvpFoiwBTesD6g5FQMkN+j7EwteTEfI98aqLJM6U2zAi
-	 FE8UoyieToW5vuKgVijhK5yvHZlO/7HmwDpH2juVZIHBCWrTBF9wd/vXi/URRcSWCpQ==
+	bh=AdR2E+sjP0FX6tzttxv1u08T6xCsowVula9OasHwgWA=;
+	b=P5JtG4+efmDoOAYdPwUBihnpiuA5vjsbQkLYuwVIRX9UneDU17Ejzm5pKMYfJcqV9tV4
+	 6Wm4d9i6EIMiDbbiYfGiaJsGLhYoIYxY2VRxNFwXtErjbwVZjkuVCROGZLYPsQhAZ9KoR
+	 nPV0XK4Wq9onJ++gC9EUaEizFE2v79svUfWmT9aTFBv3d+XR7yjwTkvSjw4+qMiJeyMNr
+	 G1Mpw2XjjHg388yVYnzka9W0U6NoaRtj8JYV7sD7EvlSzOhhj7ze4vBb4WPmyauu4Dw/f
+	 Imf45cPNsMbtj+V7xCncq810hEvhQpJbDxNQzh8d89QnpXZyevs+0MnTBy7faZylqnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yFZ9bIh0;
-	arc=none smtp.remote-ip=209.85.222.180
-Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EYBFTujj;
+	arc=none smtp.remote-ip=209.85.222.171
+Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05F82606A695
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05F82606A695
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6F72606A6A1
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6F72606A6A1
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yFZ9bIh0
-Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-952863b7614so887843285a.2
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EYBFTujj
+Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-952643d2dffso734753685a.3
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492195; x=1799096995; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492196; x=1799096996; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0sJFJLIfGTypcEA6t6MBuNHtkgvplOEhhx8ygSm48AA=;
-        b=yFZ9bIh084Lt4z4sotUx1X+ZfitO8rCVkRyvlAysKin+6pVqnfHZs5MJ1zW5fPRAH1
-         HH+Uh8DPOXwNl2htIT73qq9pkTlI8pNA1c51dJbDxI60YilRsfwUF95hBolEK87/HPJd
-         izGN94X4LVu2bD8A6HEX3MB0b3SS0IaiuzrN/mMMZw1+oTD9Q89Ed2j/BJPfKX3UNjIJ
-         Lw83YQQnE7m9GiZMNb7uhqwjfjhl9sGPwmv169vtfYMuY8bU1pZzSoTIAnIgqOnt5b29
-         4gPQ7sIQvKOkhUyet6cDK2qo7M/gvJSbzo5EXko1QaTfevC/+/uFW2eUmCuA4Fgq9lU4
-         rX3A==
+        bh=AdR2E+sjP0FX6tzttxv1u08T6xCsowVula9OasHwgWA=;
+        b=EYBFTujjEL2CPd3G6ML3Upb4UAuXLvTbtld0hP4kKbFarTcBsc8erwuknsxCjZ98XM
+         zMciHMfB16grEwq+LvSh3cPrreoDvdPPuQ1QrySSGnnZC775l+5JckBgsESmE8maK5bk
+         bFsOPXxgjy08QswCqEcWUwt65d1H44mA8PcFVIqDrT+MqZLohUu3Ll7+qZkmoa/1XeLK
+         hL/fjbxgU4LZO47k8GQ2huR2YyF3tK9xnzhs+eILwhQon+bkqPdroLN5Enun49ACDGTN
+         HRTHGt71GKSZDpd4zTAp9l3canUJbquT98+ZY9wXRxojcbpKAzeqGncSyYD9lXsvGdzy
+         oLDw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492195; x=1799096995;
+        d=1e100.net; s=20260707; t=1798492196; x=1799096996;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0sJFJLIfGTypcEA6t6MBuNHtkgvplOEhhx8ygSm48AA=;
-        b=a4IpCEAWWYIvikCSJ0a9lEV9bLXZUakmCeUZaM6DorWn6idYE3LBxXRj58oDg1UlG8
-         XZmefpa8hqQRfSEwY1YYpnNVg9MgdAPXYsvatNBrT+Z4ZxEDBv8buqxglXAvicY2F1aG
-         NEiSoS7qK63SDUn81lp7440PlnQp1mzOeER/f2TjqgISOF4dtOG119x3Ba7g2MGcUdlB
-         v+9SFv7Ofrp0FdLSB/RCmD7WHZtHrQewrPlHfyNNtOJK0ffms5oOKj35cyD9PWmNds3V
-         hPHBoAMj4V8YnEdoTv7B7jRtszIgKy9/W3tgl2pPrbSPSO7IuZgzGZ1eqc2orpLwQPxl
-         tUoQ==
-X-Gm-Message-State: AB4q+uHDsXPXo/gKsXQJ/FSKrOxZi2om4ORUyKtqIeMF0kc7qqDeKOoT
-	3DfTQk0Ilqv3u7U8VK20g1JEtIzbg/ls5SYDKzlQwUds6fwPBueiB7huVanvVals
-X-Gm-Gg: AZFdTZdG5oMHIgyOFfhuiKMzO599lVIm5/O6BJDxFx+VvwKvVD3T8Dzrnz8BI6OaxiH
-	QpW41EolpHLS6Ch/OTmKsjV/WdVj8Vh/U8MBOnB5P/cXjxmDJbXfBwA7e83zvfvFrGaa1jFOLvu
-	DQvA4cZ2ksCB2Z2WYbLViweIeATzkVOQzH8M4E7uU/ui4ifxiT9+OWVdDSMwtocL6n8Oe6jtff3
-	mm1UT6gRwNYO5XVEUoUuIxrb+aR5vtxN5h0T9aXHAh64TFKsEtGH2bx8scsrm1ULoiY8HZxe2Vf
-	pggrruFtEjH/Kce8odk3OxNPynIP2ptvFtcK23YFtD64DemnrVCpQiyzazanOqZY/B1IINd0XiV
-	KQzHacVjhqBvgrzO98Dey8LTZNDnulR1w2ISezw/5RFHbUiHBIT8iYRspRd0R9stbE4tL0DGLRg
-	FEU9TgB596DljUVCLNUAeNLsjXKLqrkhI7XPLJ/a7b7C+F82OwQKpIMRHCBMx5W0w0dBS8v95Gb
-	PfB95SDRbhBD5s7+EA0DLKsFTOAeR8VcLnxmsJEU2DPW2osiHXej/2E4bS5t+X7sfG0pu1MAGLm
-	kmLEFuWngeN4c2Jx6GKbBbvJo8jfMQ3g8EglwylRj3RXn7f2nlzfLImtD1NkAd/7kncK8N3quSX
-	T9NPnfLk66Y3iz0Cyr9mvSxraMXGnhKkpQmYKy69047z0MY4oWXFWPPNZ3u+Lu1BFeBhG+5evyZ
-	r2hCFSMFf7ipf7m/0WXXirPwRqdUqmFg9+4MoGpqQ06A8KHbQQMXzJRJSv6nWY4pRJnff/
-X-Received: by 2002:a05:620a:2986:b0:949:6b50:417e with SMTP id af79cd13be357-9562b5548f1mr4139057985a.27.1798492195064;
+        bh=AdR2E+sjP0FX6tzttxv1u08T6xCsowVula9OasHwgWA=;
+        b=gakOuiVyGZ9ITXcwbZ7QDYef16rSpq9PWMZvxMgi+HPrwkJkqWrt0SDhYedi6hrvsn
+         zgLCzUumKU3RvmUldORyn/w29J+EvVTgpxLKSLLphCYGWnh5ANaqHzFE+foC1Xi/tvZ/
+         4TQAIeSPNt7lyZ9acvLEk2EM2cRUbpCRujb6TDiCzZrlMU6jFExJyObIZLTWWw72kwm5
+         MksP/AhcnDkTu5oqAKAx/5eNjI5BMebfrCnNf14+pNPS8jwVg0JjUmunGWLr4aL4d1MS
+         e3hC/PWcNp4+KHRFwNS/DTPF/KdQEy+lZ5s7Bl7papzEqmeBj68TcdzMF2fkhC7BZKGl
+         /WEQ==
+X-Gm-Message-State: AB4q+uFXlqI/rMxSFRuLo+86KfzZh5THVRY30Lg8VifHfgNJIufu0IP1
+	Yj2PBp9wPIWevS4QI0w+A8o+hmn5rYoNpnh71l8dZ9LqD0Q6Wn+QomuDSxNic0WW
+X-Gm-Gg: AZFdTZd5OqZsEWxiJoj3bx4gfhzRXcY0+MNv/cLqC0Q3ZLguF8wOErglYNNmfS15Jw+
+	H61blPHvjzk5HM+EI3tMG+kPWOh3M030PMF66rNIFm9uRRJ6gNl+tN8YAFyx8PO8ClUivhBPyHK
+	f0Yk18aEkEMMG8LshFTsy8nYHg3CC7Pnj11d/B4w/HalOz+hjjXolTb/0fcJtF0RwBaDMq0hPDX
+	d5zVJKe741eez2tXaNNAssYGFEsCP6fMOEL+MvpZ9IAhf+h0a67hkZ+wfwwReczfu9D3CRzI7+G
+	n7RA0S8ufj4YxLzYX56KOrrTDxS+wgj0JCvdw2pPysQDOfHDJb4Pe4VJo/dBb+zvvj5mZYtP4iA
+	r35vVYVpbGqYCfZH+GJdhZHv2/cc47EGIZD81QPrc2TvTh3GWXh55kWNouYYo3rjwUVlmJE0qa/
+	zrefMqkr6nm1M3dv/QNzaJVd4ihTkEz2hs6KYDWMtqr3PGw0c8cBZPGsiLw5Z3y5wBeJ54GFQgX
+	vbgHUf7UCcJO8MvSMktwKkKd/1/zAZ7vjXhiSHB1n6+GKkFvTQz770Vmb22/HS9nY7TWwyfnBBx
+	4DJm/pN3N7wD8K5j2FabCg4b43bDhGxN2ZtEWJa1udGRyTVQlcvnHrsF6p7y6UvSdo3GpojYunv
+	6tPi15WIuyJV1h95ICtTs9BnAJrU+l88E5rFguIzpB30/R49Pgs0sDd23t/zhXM8RzNU2ElvtgR
+	B5C1wf8Jj1DlOt8+0IE0fiOp5llxS1BGUaYzgYurcwkzZcSjHWzRoLNbX3YWOtdY77E2vX
+X-Received: by 2002:a05:620a:454c:b0:953:de73:456d with SMTP id af79cd13be357-9562b55358bmr3842737785a.16.1798492195611;
         Mon, 28 Dec 2026 13:09:55 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.54
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:09:54 -0800 (PST)
+        Mon, 28 Dec 2026 13:09:55 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 280/423] gui: ask before SELinux is disabled, and relabel when it is enabled as enforcing
-Date: Mon, 28 Dec 2026 16:03:51 -0500
-Message-ID: <20261228210648.3758819-280-stephen.smalley.work@gmail.com>
+Subject: [PATCH 281/423] sepolicy: communicate: add up the rules that give a type its permissions
+Date: Mon, 28 Dec 2026 16:03:52 -0500
+Message-ID: <20261228210648.3758819-281-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,249 +104,321 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On the Status page of system-config-selinux, with SELINUX=disabled in
-the configuration, the choice of Enforcing as the default mode is saved
-without the question about the relabel and without /.autorelabel.  The
-choice of Permissive asks and schedules the relabel.  In the other
-direction, the choice of Disabled on an enabled system is saved without
-the question that the code has for it.
+"sepolicy communicate" leaves out a type when the policy gives the
+permissions that were asked for in more than one rule.  With
 
-enabled_changed() compares the number of the selected row with the
-constants for the modes.  The rows are Disabled, Permissive and
-Enforcing, 0 to 2, and the modes are -1 to 1.  No row is DISABLED, and
-"enabled < 2" is true for Disabled and Permissive.  After a No, the row
-is set back with a mode for its number.
+    allow app_t readable:file { open read };
+    allow app_t data_t:file write;
 
-Take the mode from the row at the start of the function and use it
-throughout.  Setting the row back calls the function again: return at
-once when the mode is the one that is saved.
+and data_t in the attribute readable, app_t can open and write the
+files of data_t, but
 
-Reference: ANT-2026-LRRI8U2C
-Fixes: 514af85b89ff ("policycoreutils: gui: system-config-selinux gui")
+    $ sepolicy communicate -s app_t -t app_t -S open,write -T open,read
+
+does not print data_t, and prints nothing if no type is left.  The same
+happens when a part of the permissions comes from a rule for an
+attribute of the source, or from a conditional rule.
+
+get_types() keeps a target only if one of the rules has all of the
+permissions.  An access decision is made from all rules for the two
+types and the class, and from the conditional rules that are enabled.
+
+Collect the permissions for each target type and class from all rules.
+Count conditional rules together with each other, and with the
+unconditional ones, where one setting of the booleans enables all of
+them.  A type whose permissions are all in one conditional rule is
+printed for either value of its boolean, as before.
+
+The conditions have to be evaluated for this, and sepolicy.search()
+returns them as text: query the rules with setools directly.
+
+Add a test, which compiles a small policy with secilc.
+
+Reference: ANT-2026-VBQZURUU
+Fixes: 1dce0bf16d63 ("policycoreutils: sepolicy: new command to unite small utilities")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- gui/Makefile                  |   1 +
- gui/statusPage.py             |  14 +--
- gui/tests/test_status_page.py | 163 ++++++++++++++++++++++++++++++++++
- 3 files changed, 173 insertions(+), 5 deletions(-)
- create mode 100644 gui/tests/test_status_page.py
+ python/sepolicy/Makefile                  |   1 +
+ python/sepolicy/sepolicy/communicate.py   |  53 ++++++-
+ python/sepolicy/tests/test_communicate.py | 182 ++++++++++++++++++++++
+ 3 files changed, 231 insertions(+), 5 deletions(-)
+ create mode 100755 python/sepolicy/tests/test_communicate.py
 
-diff --git a/gui/Makefile b/gui/Makefile
-index cd856db287ba..cdbf428bf28f 100644
---- a/gui/Makefile
-+++ b/gui/Makefile
-@@ -66,6 +66,7 @@ relabel:
- test:
- 	$(PYTHON) tests/test_fcontext_page.py -v
- 	$(PYTHON) tests/test_booleans_page.py -v
-+	$(PYTHON) tests/test_status_page.py -v
- 	$(PYTHON) tests/test_config_fallback.py -v
- 	$(PYTHON) tests/test_write_config.py -v
- 	$(PYTHON) tests/test_modules_page.py -v
-diff --git a/gui/statusPage.py b/gui/statusPage.py
-index 214e65da5597..e756e540e804 100644
---- a/gui/statusPage.py
-+++ b/gui/statusPage.py
-@@ -150,21 +150,25 @@ class statusPage:
-         self.typeHistory = menu.get_active()
+diff --git a/python/sepolicy/Makefile b/python/sepolicy/Makefile
+index 38d426c5f54c..d84963748627 100644
+--- a/python/sepolicy/Makefile
++++ b/python/sepolicy/Makefile
+@@ -31,6 +31,7 @@ test:
+ 	@$(PYTHON) tests/test_gui_update.py -v
+ 	@$(PYTHON) tests/test_generate_ports.py -v
+ 	@$(PYTHON) tests/test_generate_spec.py -v
++	@$(PYTHON) tests/test_communicate.py -v
+ 	@$(PYTHON) tests/test_gui_file_equiv.py -v
+ 	@$(PYTHON) tests/test_gui_file_chooser.py -v
+ 	@$(PYTHON) tests/test_gui_format_update.py -v
+diff --git a/python/sepolicy/sepolicy/communicate.py b/python/sepolicy/sepolicy/communicate.py
+index 238f9ab34e31..ac5d35d56553 100755
+--- a/python/sepolicy/sepolicy/communicate.py
++++ b/python/sepolicy/sepolicy/communicate.py
+@@ -19,9 +19,12 @@
+ #                                        02111-1307  USA
+ #
+ #
++import itertools
+ import sepolicy
+ import sys
  
-     def enabled_changed(self, combo):
--        enabled = combo.get_active()
-+        # Rows are in modearray order: the active row is the mode plus one
-+        enabled = combo.get_active() - 1
-+        # Restoring the row after a "No" fires "changed" a second time
-+        if enabled == self.enabled:
-+            return None
-         type = self.get_type()
++from setools.terulequery import TERuleQuery
++
  
-         if self.initEnabled != DISABLED and enabled == DISABLED:
-             if self.verify(_("Changing to SELinux disabled requires a reboot.  It is not recommended.  If you later decide to turn SELinux back on, the system will be required to relabel.  If you just want to see if SELinux is causing a problem on your system, you can go to permissive mode which will only log errors and not enforce SELinux policy.  Permissive mode does not require a reboot    Do you wish to continue?")) == Gtk.ResponseType.NO:
--                combo.set_active(self.enabled)
-+                combo.set_active(self.enabled + 1)
-                 return None
+ def usage(parser, msg):
+     parser.print_help()
+@@ -38,12 +41,52 @@ def expand_attribute(attribute):
+         return [attribute]
  
--        if self.initEnabled == DISABLED and enabled < 2:
-+        if self.initEnabled == DISABLED and enabled != DISABLED:
-             if self.verify(_("Changing to SELinux enabled will cause a relabel of the entire file system on the next boot. Relabeling takes a long time depending on the size of the file system.  Do you wish to continue?")) == Gtk.ResponseType.NO:
--                combo.set_active(self.enabled)
-+                combo.set_active(self.enabled + 1)
-                 return None
-             self.relabel_checkbutton.set_active(True)
  
--        self.write_selinux_config(modearray[enabled], type)
-+        self.write_selinux_config(modearray[enabled + 1], type)
-         self.enabled = enabled
++def enabling_states(rule, state):
++    """Yield every way to complete the boolean values in state so that the conditional rule is active."""
++    names = list(map(str, rule.conditional.booleans))
++    unset = [b for b in names if b not in state]
++    for values in itertools.product((True, False), repeat=len(unset)):
++        newstate = dict(state)
++        newstate.update(zip(unset, values))
++        if rule.conditional.evaluate(**{b: newstate[b] for b in names}) == rule.conditional_block:
++            yield newstate
++
++
++def can_grant(perms, rules, state):
++    """Tell whether the conditional rules can grant all of perms under a single completion of state."""
++    if not perms:
++        return True
++    # each missing permission has to come from some rule, so branch on the one with the fewest candidates
++    for rule in min(([r for r in rules if p in r.perms] for p in perms), key=len):
++        left = perms - rule.perms
++        for s in enabling_states(rule, state):
++            if can_grant(left, [r for r in rules if left & r.perms and any(enabling_states(r, s))], s):
++                return True
++    return False
++
++
+ def get_types(src, tclass, perm):
+-    allows = sepolicy.search([sepolicy.ALLOW], {sepolicy.SOURCE: src, sepolicy.CLASS: tclass, sepolicy.PERMS: perm})
++    # The conditional expressions must be evaluated below, and search() hands them out as text only
++    if not sepolicy._pol:
++        sepolicy.init_policy()
++    q = TERuleQuery(sepolicy._pol, ruletype=[sepolicy.ALLOW], source=str(src), tclass=str(tclass).split(','))
++    q.perms = perm
++    allows = list(q.results())
+     if not allows:
+         raise ValueError("The %s type is not allowed to %s any types" % (src, ",".join(perm)))
  
-     def write_selinux_config(self, enforcing, type):
-diff --git a/gui/tests/test_status_page.py b/gui/tests/test_status_page.py
-new file mode 100644
-index 000000000000..c2c787f7c2af
+-    tlist = []
+-    for l in map(lambda y: y[sepolicy.TARGET], filter(lambda x: set(perm).issubset(x[sepolicy.PERMS]), allows)):
+-        tlist = tlist + expand_attribute(l)
+-    return tlist
++    # An access decision is the sum of every rule matching a type and class, so
++    # gather the rules that way. Conditional rules only add up with each other
++    # where one setting of the booleans makes all of them active at once.
++    missing = {}
++    conditional = {}
++    for rule in allows:
++        for t in expand_attribute(str(rule.target)):
++            key = (t, str(rule.tclass))
++            missing.setdefault(key, set(perm))
++            if hasattr(rule, "conditional"):
++                conditional.setdefault(key, []).append(rule)
++            else:
++                missing[key] -= rule.perms
++
++    return [key[0] for key in missing if can_grant(missing[key], conditional.get(key, []), {})]
+diff --git a/python/sepolicy/tests/test_communicate.py b/python/sepolicy/tests/test_communicate.py
+new file mode 100755
+index 000000000000..e851d6b82dc3
 --- /dev/null
-+++ b/gui/tests/test_status_page.py
-@@ -0,0 +1,163 @@
++++ b/python/sepolicy/tests/test_communicate.py
+@@ -0,0 +1,182 @@
 +#!/usr/bin/python3
 +#
-+# Regression test for the "System Default Enforcing Mode" menu on the Status
-+# page.  Stand-ins take the place of GTK and of the selinux bindings, and
-+# every file lives in a temporary directory, so that no root privileges, no
-+# display and no SELinux enabled system are required.
++# Run sepolicy.communicate on a tiny policy that is compiled on the fly. No
++# root and no SELinux enabled host are required, just secilc and setools.
 +
 +import os
++import shutil
++import subprocess
 +import sys
 +import tempfile
 +import unittest
-+from unittest import mock
-+from xml.etree import ElementTree
 +
-+GUIDIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-+# Do not leave a __pycache__ directory behind in gui/
++# Leave no __pycache__ directory behind in the sepolicy package
 +sys.dont_write_bytecode = True
-+sys.path.insert(0, GUIDIR)
++sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 +
-+YES = -8
-+NO = -9
++# sepolicy depends on setools, which some environments (e.g. CI) do not have.
++try:
++    import sepolicy
++except ImportError as e:
++    print("sepolicy must be importable for this test: %s" % e)
++    sys.exit(0)
 +
-+gi = mock.MagicMock()
-+gi.repository.Gtk.ResponseType.YES = YES
-+gi.repository.Gtk.ResponseType.NO = NO
-+selinux = mock.MagicMock()
-+with mock.patch.dict(sys.modules, {"gi": gi, "gi.repository": gi.repository,
-+                                   "selinux": selinux}):
-+    import statusPage
++from sepolicy.communicate import get_types
 +
-+# Keep the messages untranslated whatever catalogues are installed
-+statusPage._ = str
++POLICY = """
++(handleunknown deny)
++(mls false)
++(sensitivity s0)
++(sensitivityorder (s0))
++(class file (read write append open))
++(class dir (read write append open))
++(classorder (file dir))
++(sid kernel)
++(sidorder (kernel))
++(user system_u)
++(role system_r)
++(userrole system_u system_r)
++(userlevel system_u (s0))
++(userrange system_u ((s0) (s0)))
++(type app_t)
++(type other_t)
++(roletype system_r app_t)
++(sidcontext kernel (system_u system_r app_t ((s0) (s0))))
 +
-+# What selinux_getenforcemode() reports for each SELINUX= setting
-+MODES = {"disabled": -1, "permissive": 0, "enforcing": 1}
++(typeattribute domain)
++(typeattributeset domain (app_t other_t))
++(typeattribute readable)
++(typeattributeset readable (target_attr_t open_only_t cond_on_t cond_off_t never_t))
++(allow app_t readable (file (open read)))
++
++(boolean on true)
++(boolean on2 true)
++(boolean off false)
++(boolean off2 false)
++
++; everything in a single rule
++(type single_t)
++(allow app_t single_t (file (open write)))
++(type single_off_t)
++(booleanif off (true (allow app_t single_off_t (file (open write)))))
++
++; spread over a rule on a type and a rule on an attribute
++(type target_attr_t)
++(allow app_t target_attr_t (file (write)))
++(type source_attr_t)
++(allow domain source_attr_t (file (open)))
++(allow app_t source_attr_t (file (write)))
++
++; spread over an unconditional rule and a conditional one
++(type cond_on_t)
++(booleanif on (true (allow app_t cond_on_t (file (write)))))
++(type cond_off_t)
++(booleanif on (false (allow app_t cond_off_t (file (write)))))
++
++; spread over two rules of the same branch
++(type same_branch_t)
++(booleanif off (true
++    (allow domain same_branch_t (file (open)))
++    (allow app_t same_branch_t (file (write)))))
++
++; spread over conditionals that can be active at the same time
++(type unrelated_t)
++(booleanif off (true (allow app_t unrelated_t (file (open)))))
++(booleanif on (false (allow app_t unrelated_t (file (write)))))
++(type shared_t)
++(booleanif (xor on off) (true (allow app_t shared_t (file (open)))))
++(booleanif (and off off2) (true (allow app_t shared_t (file (write)))))
++(type grouping_t)
++(booleanif (and (xor on off2) (not on2)) (true (allow app_t grouping_t (file (open)))))
++(booleanif (xor on (and off2 (not on2))) (true (allow app_t grouping_t (file (write)))))
++(type detour_t)
++(booleanif on
++    (true (allow app_t detour_t (file (open))))
++    (false (allow app_t detour_t (file (write)))))
++(booleanif off (true (allow app_t detour_t (file (open)))))
++
++; open and write are never held together
++(type open_only_t)
++(type write_only_t)
++(allow app_t write_only_t (file (write)))
++(allow other_t write_only_t (file (open)))
++(type classes_t)
++(allow app_t classes_t (file (open)))
++(allow app_t classes_t (dir (write)))
++(type opposite_t)
++(booleanif on
++    (true (allow app_t opposite_t (file (open))))
++    (false (allow app_t opposite_t (file (write)))))
++(type exclusive_t)
++(booleanif (or on off) (false (allow app_t exclusive_t (file (write)))))
++(booleanif (and off on2) (true (allow app_t exclusive_t (file (open)))))
++(type never_t)
++(booleanif (neq off2 off2) (true (allow app_t never_t (file (write)))))
++
++; each pair out of open, write and append is possible, all three are not
++(type pairs_t)
++(booleanif on (true (allow app_t pairs_t (file (open)))))
++(booleanif on2 (true (allow app_t pairs_t (file (write)))))
++(booleanif (and on on2) (false (allow app_t pairs_t (file (append)))))
++"""
 +
 +
-+def mode_menu_rows():
-+    ui = ElementTree.parse(os.path.join(GUIDIR, "system-config-selinux.ui"))
-+    model = ui.findtext(".//object[@id='enabledOptionMenu']/property[@name='model']")
-+    return [col.text.lower() for col in
-+            ui.findall(".//object[@id='%s']/data/row/col" % model)]
++class CommunicateTests(unittest.TestCase):
 +
++    @classmethod
++    def setUpClass(cls):
++        with tempfile.TemporaryDirectory() as tmpdir:
++            cil = os.path.join(tmpdir, "policy.cil")
++            binary = os.path.join(tmpdir, "policy.31")
++            with open(cil, "w") as f:
++                f.write(POLICY)
++            subprocess.check_call(["secilc", "-c", "31", "-o", binary, "-f", os.devnull, cil])
++            sepolicy.policy(binary)
++        cls.writable = get_types("app_t", "file", ["open", "write"])
 +
-+class Widget(mock.MagicMock):
-+    """Stands in for a combo box or a check button.  Like GTK, set_active()
-+    runs the connected handler before it returns if the value changed."""
++    def test_single_rule(self):
++        "Verify one rule holding every permission counts, enabled or not"
++        for t in ("single_t", "single_off_t"):
++            self.assertIn(t, self.writable)
 +
-+    active = None
-+    handler = None
++    def test_split_over_attributes(self):
++        "Verify rules on a type and rules on its attributes are added up"
++        for t in ("target_attr_t", "source_attr_t"):
++            self.assertIn(t, self.writable)
 +
-+    def connect(self, signal, handler):
-+        self.handler = handler
++    def test_split_over_conditionals(self):
++        "Verify rules that one boolean setting enables together are added up"
++        for t in ("cond_on_t", "cond_off_t", "same_branch_t", "unrelated_t",
++                  "shared_t", "grouping_t", "detour_t"):
++            self.assertIn(t, self.writable)
 +
-+    def get_active(self):
-+        return self.active
++    def test_missing_permission(self):
++        "Verify a type without one of the permissions is left out"
++        for t in ("open_only_t", "write_only_t"):
++            self.assertNotIn(t, self.writable)
 +
-+    def set_active(self, active):
-+        if active != self.active:
-+            self.active = active
-+            if self.handler:
-+                self.handler(self)
++    def test_classes(self):
++        "Verify rules on different classes are not added up"
++        self.assertNotIn("classes_t", get_types("app_t", "file,dir", ["open", "write"]))
 +
++    def test_exclusive_conditionals(self):
++        "Verify rules that no boolean setting enables together are not added up"
++        for t in ("opposite_t", "exclusive_t", "never_t"):
++            self.assertNotIn(t, self.writable)
 +
-+class DefaultModeTests(unittest.TestCase):
++    def test_one_setting_for_all_permissions(self):
++        "Verify one and the same boolean setting has to grant all permissions"
++        for perm in (["open", "write"], ["open", "append"], ["write", "append"]):
++            self.assertIn("pairs_t", get_types("app_t", "file", perm))
++        self.assertNotIn("pairs_t", get_types("app_t", "file", ["open", "write", "append"]))
 +
-+    def start(self, mode):
-+        directory = tempfile.TemporaryDirectory()
-+        self.addCleanup(directory.cleanup)
-+        root = directory.name + "/"
-+        self.config = root + "config"
-+        self.relabel = root + ".autorelabel"
-+        os.makedirs(root + "targeted/policy")
-+        with open(self.config, "w") as f:
-+            f.write("SELINUX=%s\nSELINUXTYPE=targeted\n" % mode)
-+
-+        selinux.is_selinux_enabled.return_value = mode != "disabled"
-+        selinux.security_getenforce.return_value = MODES[mode]
-+        selinux.selinux_getenforcemode.return_value = [0, MODES[mode]]
-+        selinux.selinux_getpolicytype.return_value = [0, "targeted"]
-+        selinux.selinux_path.return_value = root
-+        statusPage.SELINUX_CONFDIRS = (root,)
-+        statusPage.RELABELFILE = self.relabel
-+
-+        widgets = {}
-+        xml = mock.MagicMock()
-+        xml.get_object = lambda name: widgets.setdefault(name, Widget())
-+        self.page = statusPage.statusPage(xml)
-+        self.menu = widgets["enabledOptionMenu"]
-+        self.rows = mode_menu_rows()
-+
-+    def choose(self, mode, answer):
-+        """Select mode in the menu, reply answer; return the questions asked"""
-+        # Only one answer is on offer: asking twice raises StopIteration
-+        self.page.verify = mock.Mock(side_effect=[answer])
-+        self.menu.set_active(self.rows.index(mode))
-+        return [call[0][0] for call in self.page.verify.call_args_list]
-+
-+    def check(self, mode, relabel):
-+        with open(self.config) as f:
-+            self.assertEqual(f.read(), "SELINUX=%s\nSELINUXTYPE=targeted\n" % mode)
-+        self.assertEqual(self.menu.get_active(), self.rows.index(mode))
-+        self.assertEqual(os.path.exists(self.relabel), relabel)
-+
-+    def test_enable_asks_and_relabels(self):
-+        for mode in ("permissive", "enforcing"):
-+            with self.subTest(mode=mode):
-+                self.start("disabled")
-+                questions = self.choose(mode, YES)
-+                self.assertEqual(len(questions), 1)
-+                self.assertIn("SELinux enabled", questions[0])
-+                self.check(mode, True)
-+
-+    def test_enable_declined(self):
-+        for mode in ("permissive", "enforcing"):
-+            with self.subTest(mode=mode):
-+                self.start("disabled")
-+                self.assertEqual(len(self.choose(mode, NO)), 1)
-+                self.check("disabled", False)
-+
-+    def test_disable_asks(self):
-+        for mode in ("permissive", "enforcing"):
-+            with self.subTest(mode=mode):
-+                self.start(mode)
-+                questions = self.choose("disabled", YES)
-+                self.assertEqual(len(questions), 1)
-+                self.assertIn("SELinux disabled", questions[0])
-+                self.check("disabled", False)
-+
-+    def test_disable_declined(self):
-+        for mode in ("permissive", "enforcing"):
-+            with self.subTest(mode=mode):
-+                self.start(mode)
-+                self.assertEqual(len(self.choose("disabled", NO)), 1)
-+                self.check(mode, False)
-+
-+    def test_no_question_while_enabled(self):
-+        self.start("enforcing")
-+        self.assertEqual(self.choose("permissive", NO), [])
-+        self.check("permissive", False)
-+        self.assertEqual(self.choose("enforcing", NO), [])
-+        self.check("enforcing", False)
-+
-+    def test_declined_after_accepted(self):
-+        self.start("disabled")
-+        self.choose("permissive", YES)
-+        self.assertEqual(len(self.choose("enforcing", NO)), 1)
-+        self.check("permissive", True)
-+
-+        self.start("enforcing")
-+        self.choose("permissive", YES)
-+        self.assertEqual(len(self.choose("disabled", NO)), 1)
-+        self.check("permissive", False)
-+
-+    def test_back_to_disabled(self):
-+        self.start("disabled")
-+        self.choose("permissive", YES)
-+        self.assertEqual(self.choose("disabled", NO), [])
-+        self.check("disabled", True)
++    def test_no_rule(self):
++        "Verify a domain that has none of the permissions raises an error"
++        self.assertRaises(ValueError, get_types, "other_t", "dir", ["open", "write"])
 +
 +
 +if __name__ == "__main__":
-+    unittest.main()
++    if shutil.which("secilc"):
++        unittest.main()
++    else:
++        print("secilc must be in PATH for this test")
 -- 
 2.56.1
 
