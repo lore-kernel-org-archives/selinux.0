@@ -1,83 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492089;
-	b=xyxGvntdWkW9XK2pJtJJaiBDNRWVHqbCoGGy+6IAOOJgjpXbQEuC4Cm5fm7NsuMLtf/V
-	 TpexNQc1clFC7GUM3793NHREufwjSK0htgNe1N79dwqM8JRDZRo2Pzc0buc3d9jF+8JTk
-	 kzvbi2QxstdZoOFxCsMGbE+sOXBnX56yD6hHD5gDixedLi6pP6KOsHOJbb7CS2bDv42sm
-	 WZCnE/RgPpLyPLqYyVc+apoDQeLxiNy5oolBuffMT9MXDsfP2C4sfpIt03h3ZYPaprggU
-	 liGd62dEHrCqVVeOs5wE87PTIjkP7FqWa7ghVtrf6/x8Pvly7x9iFceHR3rYxBvi6yQ==
+	t=1798492090;
+	b=jCz1vKqKS1E6QHV9EvvLJHvD+6vhjmZSYawm2P/xCPtANzy99RNn6zF36lDk4pFBzOmW
+	 b+keQepP/gso9/QHaE6jcRz16aDXtE7alJtM9cOGHEgL5tinKJyDnc6PqszCwZphKtQju
+	 NQLOocX6odHyQR1N2NYEpQcBA/1lNRpECWjL4f/68n0hz9JpCQflRAf11QCtfD8ioKJf+
+	 07rmpuNe+hItw3U2GkYWxS0fu/Y5XpDeb24eBDrb2dFul+C/C7BseD644HuBrLqlO4vRn
+	 a7XeT3zSGVsHhwtfAFtjrh457sQSzaqg2ck7tppCU2SeFGrTz9LbJCBbGrow4GhK+pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492089;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492090;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=mpc0EZwWq6MAQNgy5HuVsGTL548Yi4DlyK9nejMOv1U=;
-	b=beWq3yCGSYN8ou/9JyuTpKla2XYJnBkC+b7+3S36lyR+JGeV9DlpSDSxfPWRmaByCWG4
-	 /8wKA8IotoYu+u+P31bPAI7EVnqdPMz0CphRUrGVzY+LXQD4+CIm11S8lIgnIuK8OzS3Y
-	 moEkKWVfkugF/MRsF0b5rt5E5+tHFbWf+zXOPp6dqHD1bzbIZzirUSaKBQwmfU36igV4w
-	 QcBsbmNf6XiaU1FDmPC79+m8m8UM8KD5uA2zJl1zaRxQXKmsF2LhVREi3cuXSwDJ84rkp
-	 9t+rDwL+s+d+O67aWv9zkoVYJelq/egQJGXkqO9RUAnzHANygShS4u85uEhOA/sx5CQ==
+	bh=C1vkD+s9mc1+hWEzJGTVag3EKjVZvIuoKFcyCnSche8=;
+	b=N/cuwhOKm/8INT7+BO935hpX3hLUj8Qn+UOQx79KHGEnLz2fCfYNxqlDE17438WgMWiQ
+	 fjDHRsqhjlWocGFUBtwT5EJU6ARcXkWvMVdoqmOe1stvtRFkcHreNMWB07DtuMqls5ncu
+	 qVGbqHoRRy2pAkhcU13p4OkPTAKtN9ZeImQX/TrtPVDKwoe12F3vWdWVNIvyzNwTqAnAe
+	 IcSTAUdTurXu4tKO4PyOhXm7t7MfVYRxAmre34krg9u0Gynzhcs8lO0B0tSQeVRW89r0H
+	 jLsZZQmUEZ9iGGjhXCOZlI239QipveAt6shmdVinZs85RjvwGBVI0TPfir05DyHsV1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WeKIp+wa;
-	arc=none smtp.remote-ip=209.85.222.170
-Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rjp4L8jO;
+	arc=none smtp.remote-ip=209.85.222.176
+Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CA78606A69D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E445B606A682
 	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CA78606A69D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E445B606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WeKIp+wa
-Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-94f7bb4890dso930401185a.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rjp4L8jO
+Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-953020da262so852525285a.2
         for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492088; x=1799096888; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492089; x=1799096889; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mpc0EZwWq6MAQNgy5HuVsGTL548Yi4DlyK9nejMOv1U=;
-        b=WeKIp+waDzdQbIteVISI2EAGpR45qtYXnXFq8O8q8JNgM9WmFNn6C5mu3yt5pm2R3K
-         O2x3S5ds7vZXsSYr+e8jMTpSK0vT3bnMATg2X68VXefskFszGQgyC0oqGUp70da5lELW
-         JVQY3a2YPr5LD/JhD5xTinbahA9b+CpKOUWf7YQjeYQtJNFQcVyEoAon4wEHqfVAzdnz
-         rpHlBBztGfL7lHAZnp7IAaWZsPgl8HRaKKDTN+3B8FvM9n+Xe7Ep7m9q+aTOTSMrVIr1
-         4F9VvcW7aDcctRGEkmblJ7KSj9buyHqtCham3NQSw+hpCIJVFK4WpLpxVBZqOi5pMZnU
-         KwKA==
+        bh=C1vkD+s9mc1+hWEzJGTVag3EKjVZvIuoKFcyCnSche8=;
+        b=Rjp4L8jOFBzndSgqT9la8baWO1QdPKqLbSH3KB+U6e1mikMs0lpr4JpusZU6dg6eZH
+         n/YYDAl1pVuG0Za1EQCK9d9glUn9QWhCg/EXCQFA5PgbcgqZurMxMFlzMm/SeMePC+Ah
+         zXf3Obum945/LJ8ShXaODJsX7pmaPQ3qyowgVPWhHpjD68fln/Ut1XOBr9NMR+3HTRag
+         0gl3O5xMDEL3cPkDF2fv0ng3jLqoN8j9gFm3gviz0W6jrxMz1g0yjIRpXnDDFcbuM0Bi
+         9YCN06RgoQ5lXnoq14v+dHrsf8CKPhswt8sB26exPaYfdEpK0xNmpRAzErTkFlYf6wYJ
+         IO9A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492088; x=1799096888;
+        d=1e100.net; s=20260707; t=1798492089; x=1799096889;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mpc0EZwWq6MAQNgy5HuVsGTL548Yi4DlyK9nejMOv1U=;
-        b=FOTgEcD8bC23J25YNOQj4VSTKUImL5jctc1s5RwDwwNtFXplqDRhSGbJS31qG+7YGM
-         qgs2RVas9peuBexAlEZlmWSqY5gafW6vtC7kPssMWqlj8aeaXaX6qU/e24LIvjvogg+J
-         wrZrK5LlATEkRt4CqVwmcGWnNa+J+TSXhg9dNCGdAhYJd77qVbWHCT7LO5xfCAmMsx2G
-         l+2EH1xczdmnkwYrCfpeNkaBMcP1baWvzLkxnV7A5NwldH4d7ldYNUeDiSCY2N6IJN+r
-         1TjL5yifzXDXtkew+6CeADbEycIC1pd5tfASeng5c6KxZHKAf3ATxLg9gg39wGahXAnJ
-         zyzA==
-X-Gm-Message-State: AB4q+uGXcZ82rBn6UtHKeylgrIejs1sFaX5rXcJyX6K/sgWMcqzEBAYD
-	OejYk6F6r1Nmz8CO7NgvoW6f2sfi6HNkjS4MjIrVU9BBGjyQvfrcs3eK1g37NYe8
-X-Gm-Gg: AZFdTZccHpBfQFd6fU+XLhACosr2PHavIuMny0g2a3jSn+iIcLrYc7n5mZrpvXZN5Wl
-	mjtqV+zlHy5oWcxGnYCBY/+sz23ttjK1YL9J7MgNGteC3LdomJfjBDhGgbcp4RBJcFI5a9FRj5Y
-	j08c0Ms5w+IJGbrIdeD96Hz49Wq+FQh+QdcdQEu0Io4LDv8/payBb5tw8dSw1duQtmwoFgothxg
-	YqeNY/twtgw0HF0xS/MhEefvtB5yCGsDhlFFpIwi1ux+okvRHHuwk3aO8xcil5tFz674vt/cxTv
-	DqGZvwRFePgUPuL7Xhi7fkFj6RWNgGkBfEYZVbdRAQSAR6PYXt9fbEJnzNwnPNBm3cgFiP7sYJd
-	Q8tTOwlz4E3DD/QAxfXZ5MF8WAN2D8iYJ7d1JB/U8jqWs4dO92xkgBK2oaTUzguEGTVgk++eZqc
-	VaxYkEMktrVBWxUgDsnke/Ao/pP1OyHrJ/rG2DkkrwIeSxHalD0eNZr2JHp8XWFyBETQWZLFPQj
-	Shj+1U7CAIK47Ne4TVC7mzN/9utdqFJTTLxEQfO1Yed2QT+/qTX38olSuBoRV2hEJ0vXuPEStN9
-	FmiOTcYMzcnGwAtat4/UAVKP/ZO97pKScTTXiCSRbRBs2xZvFf4ciyQCpRomKXHaJp3FmoCjrg3
-	ZgWbk8xXSY2ZaJl1l1kkGKB+tvJ7AOA9OTp2OV9kipwsfrBwi0nzwA/zov+jLeloNLg8dvZWX1A
-	EhThAfgZPLFkgorI3XQjRFJYpfDhMlFV1U8c0LK/EtCaWrd/7iTQH38/QSrnRVQRA14etrexdk0
-	nCVxdCo6mIvp5dTqA==
-X-Received: by 2002:a05:620a:40ce:b0:952:e017:3829 with SMTP id af79cd13be357-9562a7bdf1dmr3532946085a.25.1798492088295;
+        bh=C1vkD+s9mc1+hWEzJGTVag3EKjVZvIuoKFcyCnSche8=;
+        b=tsYHUUCK6fbIT2nJn4zP7tkq0A+D10zwUcxIJVE5O+HL4NfjxXTWhJFk54g9/piHWj
+         tlGM7e5x6iISe4XHwBekPnUg+tqc8sDimv+ckiDIqMjQMAfh0s+86a2EltsB9nx1l/iS
+         QRFaJfopoaIVM6xrqTmXu/BmogARmuDet6Fc5uQyZZSp07y3dLN4LjmO+UT1HImTm7bV
+         KYxpyVJeIWzZMz+jjrS6jUzUzlSqYhIeuy/PgjyzwWnmpfDw09rieaTtW6wqJa1I3h5A
+         QyLqbDFJotI6o05+cpFb9YHW2igfdRNyoRkCmoS+VP8cZiQXD2Pj8fAgVaPxlH/+roQV
+         Pu5w==
+X-Gm-Message-State: AB4q+uGM7X7SSXFxiMlwe9nWKDNVykt0vRzu1Dbn880OYfrt045pjvgs
+	PMcFaGG1LAHXq2hD3rF4l2vda0oV3KrnKNTfCBk9OX+U5iSkoOgB7ecE30nvnm+r
+X-Gm-Gg: AZFdTZdQCcBsPPKZDECsCyh119MhKBs2NaULFJHAE9sa38Xe2V3xwY+mUKefL0e5LXj
+	I/Yqd+iFGQDkVI22qD03qt6/mVoTPpt7pZa0s7zpD0QnSPwecUty243FJ8tgA7KV+RyK6qAvu7v
+	3uUAfUF7+l3i1diIpUO4GNQkDvSOljvwtxWZ0Q/NLrCXt020LfGjNDLWytYO2LFUMw54fp68gPy
+	EpS2yZFz9Z34NpLMo4SWc6sK03ezjT6d8PW2jcqVqqaZcbeT4WDAKUCtFgCOIUpO25RFJ2IpaH3
+	szf8igOaHg69ULb7Bjb/I/HNednE7Wyyjp1Aln9afpdiBU4FLUyPqMMqDdd61x/1wItkHFkScMo
+	B8TXeWN322RnspJ7gQ+TG1qL7ZSRTf0b+08muWJFL7Stpd/7DOZe0wo8P6RFHe5lOrdfFCn6icl
+	nQfFgpYG7q7x1ILrJPtLYoPuf/O1UDGt+tPJk8MUcbpbNP3iIFUpZNYOlVOKcUruYRLhXimX0c+
+	P9l/tZhaUq+xb4GyUUK0mMxngNQkCJKUjIpBwwqw/HbH71XxQlsqRknCf3Rf+8k8k4eKJyjvteH
+	l2iU6MaObIHW7mNUl/Z4N4rR/Nax2OpCZKI9QX1egap1ZP9zyhpSIDvyimeVlAzNtmP1K9IgV/u
+	izaLqZ0YZ5e6t7Y6zzBQMrFGpe+AQIeUXFZFzQnNJA7jud0vE3+ymr1Dl8YCUNtCPiXhBHZiXSM
+	6emrt9lkD99giYwc2sSiKojvFbRwNdoFzHm1dsTCz84EpP7aFl9eFe31lzA+/cTxx8Xjlr
+X-Received: by 2002:a05:620a:4013:b0:93f:167e:d990 with SMTP id af79cd13be357-9562b36880dmr3950573985a.50.1798492088882;
         Mon, 28 Dec 2026 13:08:08 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.07
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Mon, 28 Dec 2026 13:08:08 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
@@ -88,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 098/423] libsepol/cil: do not tie a string datum to the first statement using it
-Date: Mon, 28 Dec 2026 16:00:49 -0500
-Message-ID: <20261228210648.3758819-98-stephen.smalley.work@gmail.com>
+Subject: [PATCH 099/423] libsepol: a -self target set that expands to nothing matches nothing
+Date: Mon, 28 Dec 2026 16:00:50 -0500
+Message-ID: <20261228210648.3758819-99-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -105,302 +104,307 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-All statements with the same file name or path string share one datum,
-which is freed with the db. cil_gen_declared_string() nevertheless
-recorded the AST node of the first typetransition, filecon or call with
-the string as the node of that datum. That node is freed when its
-optional is disabled and when the in-statement or tunableif holding it
-is resolved, and it is not taken out of the datum then, since that is
-only done for declarations.
+For the check of the assertions, a neverallow rule with -self and no
+other target is "every type but the source".  After expansion that is
+also what is left of a target set that names types or attributes which
+expand to nothing, so with
 
-If the string is later the argument of a call, cil_resolve_name() reads
-the flavor of the freed node, and if the macro passes the argument on
-to another call, cil_resolve_call_args() walks up from the freed node.
-A policy like the following makes secilc end with a segmentation fault:
+    attribute empty_attr;
+    allow tb ta:file write;
+    neverallow tb { empty_attr -self }:file write;
 
-    (macro log_file ((type domain) (name fname))
-        (typetransition domain tmp_t file fname log_t))
-    (macro init_log_file ((name fname))
-        (call log_file (init_t fname)))
-    (optional o
-        (typetransition kernel_t tmp_t file "log" log_t)
-        (call missing_macro))
-    (call init_log_file ("log"))
+checkpolicy fails with "neverallow ... violated by allow tb ta:file
+{ write };".  An attribute that has no types in a given build is enough.
+The same holds for { ta -ta -self } and for a complement that covers
+every type.  Without -self, such a set matches nothing.
 
-Record the root node of the AST instead, which is there for as long as
-anything looks at the datum. Nothing uses the node of a string datum
-for more than the two checks above, neither of which applies to a
-string.
+copy_neverallow() still has the set as it was written.  Leave the rule
+out there where the set names a type or an attribute, or is a
+complement, and expands to nothing.  A set with -self and no name next
+to it, as in { -self } and ~self, is every type but the source as
+before, and so is one that only has exclusions next to -self, about
+which checkpolicy warns.
 
-Fixes: 9e1a8ee3e555 ("libsepol/cil: Refactor Named Type Transition Filename Creation")
-Reference: ANT-2026-QMX6VJ4T
+Test 10 of policy_minus_self.conf only passed because of this: it gives
+both types test10_1_a twice, so test10_2_a had no types and the rule
+with { test10_2_a -self } was violated all the same.  Give them
+test10_2_a, as tests 26 and 31 do with their second attribute; the
+expected message is the same.
+
+The new libsepol test has the rules above, with a neverallowxperm rule
+and with rules that still have to fail, in a policy of its own, since
+more rules in the existing one change the order of its messages.  The
+checkpolicy test gets the same target sets.
+
+Reference: ANT-2026-ZWPP9MYV
+Fixes: ec78788c2944 ("libsepol: Add not self support for neverallow rules")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsepol/cil/src/cil_build_ast.c          |   7 +-
- libsepol/tests/libsepol-tests.c           |   2 +
- libsepol/tests/test-cil-declared-string.c | 197 ++++++++++++++++++++++
- libsepol/tests/test-cil-declared-string.h |  10 ++
- 4 files changed, 215 insertions(+), 1 deletion(-)
- create mode 100644 libsepol/tests/test-cil-declared-string.c
- create mode 100644 libsepol/tests/test-cil-declared-string.h
+ checkpolicy/tests/test_neverallow_notself.sh  | 17 +++-
+ libsepol/src/expand.c                         | 14 +++
+ .../test-neverallow/policy_minus_self.conf    |  4 +-
+ .../policy_minus_self_empty.conf              | 94 +++++++++++++++++++
+ libsepol/tests/test-neverallow.c              | 52 ++++++++++
+ 5 files changed, 176 insertions(+), 5 deletions(-)
+ create mode 100644 libsepol/tests/policies/test-neverallow/policy_minus_self_empty.conf
 
-diff --git a/libsepol/cil/src/cil_build_ast.c b/libsepol/cil/src/cil_build_ast.c
-index 6f994d66ac26..71aa6df607e5 100644
---- a/libsepol/cil/src/cil_build_ast.c
-+++ b/libsepol/cil/src/cil_build_ast.c
-@@ -140,7 +140,12 @@ struct cil_symtab_datum *cil_gen_declared_string(struct cil_db *db,
+diff --git a/checkpolicy/tests/test_neverallow_notself.sh b/checkpolicy/tests/test_neverallow_notself.sh
+index 44df5aae1ea0..30c347e3a52c 100644
+--- a/checkpolicy/tests/test_neverallow_notself.sh
++++ b/checkpolicy/tests/test_neverallow_notself.sh
+@@ -17,7 +17,7 @@ compile() {
+         neverallowxperm) xperms=' 0x1234' ;;
+     esac
+     printf '%s\n' 'class file' 'sid kernel' 'class file { ioctl }' \
+-        'type app_t;' 'type lib_t;' 'type key_t;' \
++        'type app_t;' 'type lib_t;' 'type key_t;' 'attribute none_a;' \
+         "allow app_t $2:file ioctl;" \
+         "allowxperm app_t $2:file ioctl 0x1234;" \
+         "$1 app_t $3:file ioctl$xperms;" \
+@@ -38,7 +38,11 @@ for keyword in neverallow neverallowxperm; do
+         '{ lib_t -self key_t }' \
+         '{ -self lib_t key_t }' \
+         '{ { lib_t -self } key_t }' \
+-        '{ -self key_t }'; do
++        '{ -self key_t }' \
++        '{ none_a key_t -self }' \
++        '~{ self lib_t }' \
++        '{ -self }' \
++        '~self'; do
+         if compile "$keyword" key_t "$targets"; then
+             echo "FAIL: $keyword app_t $targets accepts access to key_t" >&2
+             exit 1
+@@ -52,12 +56,19 @@ for keyword in neverallow neverallowxperm; do
+     done
  
- 	datum = cil_malloc(sizeof(*datum));
- 	cil_symtab_datum_init(datum);
--	cil_symtab_insert(symtab, key, datum, ast_node);
+     # Types that are absent from or subtracted from the target set are not
+-    # covered, and -self does not add them.
++    # covered, and -self does not add them. That holds for a set that names
++    # types or attributes and expands to nothing as well: only -self with no
++    # other name is every type but the source.
+     for case in \
+         'lib_t:{ key_t -self }' \
+         'lib_t:{ -self key_t }' \
+         'key_t:{ lib_t -self -key_t }' \
+         'key_t:{ lib_t -key_t -self }' \
++        'key_t:{ none_a -self }' \
++        'lib_t:{ none_a -self }' \
++        'key_t:{ none_a -key_t -self }' \
++        'key_t:{ lib_t -lib_t -self }' \
++        'key_t:~{ self app_t lib_t key_t }' \
+         'self:{ lib_t -self key_t }'; do
+         allowed=${case%%:*}
+         targets=${case#*:}
+diff --git a/libsepol/src/expand.c b/libsepol/src/expand.c
+index 3b3f47561cbe..f591d7178d18 100644
+--- a/libsepol/src/expand.c
++++ b/libsepol/src/expand.c
+@@ -3107,6 +3107,20 @@ static int copy_neverallow(policydb_t *dest_pol, uint32_t *typemap,
+ 				    &ttypes, 1))
+ 		return -1;
+ 
 +	/*
-+	 * The datum is shared by all statements with this string and is not
-+	 * freed before the db is. ast_node can be freed long before that,
-+	 * e.g. when its optional is disabled, the root node cannot.
++	 * To the check of the assertions, -self with no other target is every
++	 * type but the source. That is what the rule says where its target
++	 * set names no type or attribute. Where it names some and they expand
++	 * to nothing, as for an attribute without types, there is no target
++	 * for the rule to match, as without -self: leave it out.
 +	 */
-+	cil_symtab_insert(symtab, key, datum, db->ast->root);
- 	cil_list_append(db->declared_strings, CIL_DATUM, datum);
- 	return datum;
++	if ((source_rule->flags & RULE_NOTSELF) && ebitmap_is_empty(&ttypes) &&
++	    (!ebitmap_is_empty(&source_rule->ttypes.types) ||
++	     source_rule->ttypes.flags)) {
++		ebitmap_destroy(&stypes);
++		return 0;
++	}
++
+ 	avrule = (avrule_t *)malloc(sizeof(avrule_t));
+ 	if (!avrule)
+ 		return -1;
+diff --git a/libsepol/tests/policies/test-neverallow/policy_minus_self.conf b/libsepol/tests/policies/test-neverallow/policy_minus_self.conf
+index 58a71059b1a7..ce7050865994 100644
+--- a/libsepol/tests/policies/test-neverallow/policy_minus_self.conf
++++ b/libsepol/tests/policies/test-neverallow/policy_minus_self.conf
+@@ -128,8 +128,8 @@ neverallow test9_1_t { test9_a -self } : file *;
+ 
+ attribute test10_1_a;
+ attribute test10_2_a;
+-type test10_1_t, test10_1_a, test10_1_a;
+-type test10_2_t, test10_1_a, test10_1_a;
++type test10_1_t, test10_1_a, test10_2_a;
++type test10_2_t, test10_1_a, test10_2_a;
+ allow      test10_1_a test10_1_a           : file read;
+ neverallow test10_1_t { test10_2_a -self } : file *;
+ 
+diff --git a/libsepol/tests/policies/test-neverallow/policy_minus_self_empty.conf b/libsepol/tests/policies/test-neverallow/policy_minus_self_empty.conf
+new file mode 100644
+index 000000000000..bc5f5421fc52
+--- /dev/null
++++ b/libsepol/tests/policies/test-neverallow/policy_minus_self_empty.conf
+@@ -0,0 +1,94 @@
++class process
++class file
++
++sid kernel
++
++class process { transition }
++class file { ioctl read write }
++
++ifdef(`enable_mls',`
++sensitivity s0;
++dominance { s0 }
++category c0;
++
++level s0:c0;
++
++mlsconstrain file { write } ( h1 dom h2 );
++')
++
++
++########################################
++#
++# Test start
++#
++########################################
++
++
++## Test 1 (attribute without types)
++
++attribute test1_a;
++type test1_1_t;
++type test1_2_t;
++allow      test1_1_t { test1_1_t test1_2_t } : file read;
++neverallow test1_1_t { test1_a -self }       : file read;  # nofail
++
++
++## Test 2 (attribute whose types are all excluded)
++
++attribute test2_a;
++type test2_1_t;
++type test2_2_t, test2_a;
++allow      test2_1_t { test2_1_t test2_2_t }      : file read;
++neverallow test2_1_t { test2_a -test2_2_t -self } : file read;  # nofail
++
++
++## Test 3 (attribute without types next to a type)
++
++attribute test3_a;
++type test3_1_t;
++type test3_2_t;
++type test3_3_t;
++allow      test3_1_t { test3_1_t test3_2_t test3_3_t } : file read;
++neverallow test3_1_t { test3_a test3_2_t -self }       : file read;
++
++
++## Test 4 (extended permissions, attribute without types)
++
++attribute test4_a;
++type test4_1_t;
++type test4_2_t;
++allow           test4_1_t { test4_1_t test4_2_t } : file ioctl;
++allowxperm      test4_1_t { test4_1_t test4_2_t } : file ioctl 0x9521;
++neverallowxperm test4_1_t { test4_a -self }       : file ioctl 0x9521;  # nofail
++
++
++## Test 5 (extended permissions, attribute without types next to a type)
++
++attribute test5_a;
++type test5_1_t;
++type test5_2_t;
++allow           test5_1_t { test5_1_t test5_2_t }     : file ioctl;
++allowxperm      test5_1_t { test5_1_t test5_2_t }     : file ioctl 0x9521;
++neverallowxperm test5_1_t { test5_a test5_2_t -self } : file ioctl 0x9521;
++
++
++## Test 6 (no type or attribute next to -self)
++
++type test6_1_t;
++type test6_2_t;
++allow      test6_1_t { test6_1_t test6_2_t } : file write;
++neverallow test6_1_t { -self }               : file write;
++
++
++########################################
++#
++# Test End
++#
++########################################
++
++
++type sys_isid;
++role sys_role;
++role sys_role types sys_isid;
++gen_user(sys_user,, sys_role, s0, s0 - s0:c0)
++sid kernel gen_context(sys_user:sys_role:sys_isid, s0)
+diff --git a/libsepol/tests/test-neverallow.c b/libsepol/tests/test-neverallow.c
+index 2fba5a74bbc9..fa078e32e957 100644
+--- a/libsepol/tests/test-neverallow.c
++++ b/libsepol/tests/test-neverallow.c
+@@ -355,6 +355,52 @@ static void test_neverallow_not_self(void)
+ 	policydb_destroy(&base_expanded);
  }
-diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
-index 40699683e307..8eb4b498cdf5 100644
---- a/libsepol/tests/libsepol-tests.c
-+++ b/libsepol/tests/libsepol-tests.c
-@@ -34,6 +34,7 @@
- #include "test-ocontext.h"
- #include "test-iface.h"
- #include "test-cil-blockabstract.h"
-+#include "test-cil-declared-string.h"
- #include "test-cil.h"
- #include "test-cil-ast-size.h"
- #include "test-cil-resolve-name.h"
-@@ -99,6 +100,7 @@ static bool do_tests(int interactive, int verbose)
- 	DECLARE_SUITE(ocontext);
- 	DECLARE_SUITE(iface);
- 	DECLARE_SUITE(cil_blockabstract);
-+	DECLARE_SUITE(cil_declared_string);
- 	DECLARE_SUITE(cil);
- 	DECLARE_SUITE(cil_ast_size);
- 	DECLARE_SUITE(cil_resolve_name);
-diff --git a/libsepol/tests/test-cil-declared-string.c b/libsepol/tests/test-cil-declared-string.c
-new file mode 100644
-index 000000000000..5f58c7291875
---- /dev/null
-+++ b/libsepol/tests/test-cil-declared-string.c
-@@ -0,0 +1,197 @@
-+#include "test-cil-declared-string.h"
-+
-+#include "helpers.h"
-+
-+#include <sepol/cil/cil.h>
-+#include <sepol/policydb.h>
-+#include <sepol/policydb/ebitmap.h>
-+#include <sepol/policydb/hashtab.h>
-+
-+#include <string.h>
-+
-+extern int mls;
-+
-+/* The last statement hands the name down through two macros. */
-+static const char base[] = "(class file (read))\n"
-+			   "(classorder (file))\n"
-+			   "(sid kernel)\n"
-+			   "(sidorder (kernel))\n"
-+			   "(category c0)\n"
-+			   "(categoryorder (c0))\n"
-+			   "(sensitivity s0)\n"
-+			   "(sensitivityorder (s0))\n"
-+			   "(user u)\n"
-+			   "(role r)\n"
-+			   "(userrole u r)\n"
-+			   "(userlevel u (s0))\n"
-+			   "(userrange u ((s0) (s0)))\n"
-+			   "(type kernel_t)\n"
-+			   "(roletype r kernel_t)\n"
-+			   "(sidcontext kernel (u r kernel_t ((s0) (s0))))\n"
-+			   "(type init_t)\n"
-+			   "(roletype r init_t)\n"
-+			   "(type tmp_t)\n"
-+			   "(roletype r tmp_t)\n"
-+			   "(type log_t)\n"
-+			   "(roletype r log_t)\n"
-+			   "(allow kernel_t tmp_t (file (read)))\n"
-+			   "(macro log_file ((type domain) (name fname))\n"
-+			   "  (typetransition domain tmp_t file fname log_t))\n"
-+			   "(macro init_log_file ((name fname))\n"
-+			   "  (call log_file (init_t fname)))\n"
-+			   "(call init_log_file (\"log\"))\n";
-+
-+/* The first statement with the name is in an optional that is disabled. */
-+static const char optional_typetransition[] =
-+	"(optional o\n"
-+	"  (typetransition kernel_t tmp_t file \"log\" log_t)\n"
-+	"  (call missing_macro))\n";
-+
-+static const char optional_filecon[] = "(optional o\n"
-+				       "  (filecon \"log\" any ())\n"
-+				       "  (call missing_macro))\n";
-+
-+static const char optional_call[] = "(optional o\n"
-+				    "  (call log_file (kernel_t \"log\"))\n"
-+				    "  (call missing_macro))\n";
-+
-+/* The first statement with the name is moved by an in-statement. */
-+static const char in[] =
-+	"(block b)\n"
-+	"(in b\n"
-+	"  (typetransition kernel_t tmp_t file \"log\" log_t))\n";
-+
-+/* The first statement with the name is in a tunableif. */
-+static const char tunableif[] =
-+	"(tunable t false)\n"
-+	"(tunableif t\n"
-+	"  (true\n"
-+	"    (typetransition kernel_t tmp_t file \"log\" log_t)))\n";
-+
-+int cil_declared_string_test_init(void)
-+{
-+	return 0;
-+}
-+
-+int cil_declared_string_test_cleanup(void)
-+{
-+	return 0;
-+}
-+
-+/* Return whether source gets log_t for a file named log in tmp_t. */
-+static int has_log_transition(policydb_t *p, const char *source)
-+{
-+	const type_datum_t *stype, *ttype, *otype;
-+	const class_datum_t *tclass;
-+	const filename_trans_datum_t *datum;
-+	filename_trans_key_t key;
-+	char name[] = "log";
-+
-+	stype = hashtab_search(p->p_types.table, source);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(stype);
-+	ttype = hashtab_search(p->p_types.table, "tmp_t");
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(ttype);
-+	otype = hashtab_search(p->p_types.table, "log_t");
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(otype);
-+	tclass = hashtab_search(p->p_classes.table, "file");
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(tclass);
-+
-+	key.ttype = ttype->s.value;
-+	key.tclass = tclass->s.value;
-+	key.name = name;
-+	for (datum = hashtab_search(p->filename_trans, (hashtab_key_t)&key);
-+	     datum; datum = datum->next) {
-+		if (datum->otype == otype->s.value &&
-+		    ebitmap_get_bit(&datum->stypes, stype->s.value - 1))
-+			return 1;
-+	}
-+
-+	return 0;
-+}
-+
+ 
 +/*
-+ * All statements with the same name share one datum, which outlives the
-+ * statement that had the name first. The statements here take that
-+ * statement away before the name is passed on as the argument of a call.
++ * A target set that names types or attributes and expands to nothing matches
++ * nothing, with -self as without it. Only -self with no other name is every
++ * type but the source.
 + */
-+static void test_first_use(const char *name, const char *cil, int kernel)
++static void test_neverallow_minus_self_empty(void)
 +{
-+	cil_db_t *db = NULL;
-+	sepol_policydb_t *sepol_db = NULL;
-+	int rc;
++	policydb_t basemod, base_expanded;
++	sepol_handle_t *handle;
++	static const char *const expected_messages[] = {
++		"3 neverallow failures occurred",
++		"neverallow on line 60 of policies/test-neverallow/policy_minus_self_empty.conf.std (or line 60 of policies/test-neverallow/policy_minus_self_empty.conf.std) violated by allow test3_1_t test3_2_t:file { read };",
++		"neverallowxperm on line 80 of policies/test-neverallow/policy_minus_self_empty.conf.std (or line 80 of policies/test-neverallow/policy_minus_self_empty.conf.std) violated by\n  allowxperm test5_1_t test5_2_t:file ioctl { 0x9521 };",
++		"neverallow on line 88 of policies/test-neverallow/policy_minus_self_empty.conf.std (or line 88 of policies/test-neverallow/policy_minus_self_empty.conf.std) violated by allow test6_1_t test6_2_t:file { write };",
++	};
 +
-+	cil_db_init(&db);
-+	cil_set_mls(db, mls);
++	if (policydb_init(&base_expanded))
++		CU_FAIL_FATAL("Failed to initialize policy");
 +
-+	/* the statement with the first use is read before the others */
-+	rc = cil_add_file(db, name, cil, strlen(cil));
-+	CU_ASSERT_FATAL(rc == SEPOL_OK);
-+	rc = cil_add_file(db, "base.cil", base, strlen(base));
-+	CU_ASSERT_FATAL(rc == SEPOL_OK);
-+	rc = cil_compile(db);
-+	CU_ASSERT_FATAL(rc == SEPOL_OK);
-+	rc = cil_build_policydb(db, &sepol_db);
-+	CU_ASSERT_FATAL(rc == SEPOL_OK);
++	if (test_load_policy(&basemod, POLICY_BASE, mls, "test-neverallow",
++			     "policy_minus_self_empty.conf"))
++		CU_FAIL_FATAL("Failed to load policy");
 +
-+	CU_ASSERT_EQUAL(has_log_transition(&sepol_db->p, "init_t"), 1);
-+	CU_ASSERT_EQUAL(has_log_transition(&sepol_db->p, "kernel_t"), kernel);
++	if (link_modules(NULL, &basemod, NULL, 0, 0))
++		CU_FAIL_FATAL("Failed to link base module");
 +
-+	sepol_policydb_free(sepol_db);
-+	cil_db_destroy(&db);
++	if (expand_module(NULL, &basemod, &base_expanded, 0, 0))
++		CU_FAIL_FATAL("Failed to expand policy");
++
++	if ((handle = sepol_handle_create()) == NULL)
++		CU_FAIL_FATAL("Failed to initialize handle");
++
++	sepol_msg_set_callback(handle, msg_handler, NULL);
++
++	if (check_assertions(handle, &base_expanded,
++			     base_expanded.global->branch_list->avrules) != -1)
++		CU_FAIL("Assertions did not trigger");
++
++	messages_check(ARRAY_SIZE(expected_messages), expected_messages);
++
++	sepol_handle_destroy(handle);
++	messages_clean();
++	policydb_destroy(&basemod);
++	policydb_destroy(&base_expanded);
 +}
 +
-+static void test_cil_declared_string_optional_typetransition(void)
-+{
-+	test_first_use("optional.cil", optional_typetransition, 0);
-+}
-+
-+static void test_cil_declared_string_optional_filecon(void)
-+{
-+	test_first_use("optional.cil", optional_filecon, 0);
-+}
-+
-+static void test_cil_declared_string_optional_call(void)
-+{
-+	test_first_use("optional.cil", optional_call, 0);
-+}
-+
-+static void test_cil_declared_string_in(void)
-+{
-+	test_first_use("in.cil", in, 1);
-+}
-+
-+static void test_cil_declared_string_tunableif(void)
-+{
-+	test_first_use("tunableif.cil", tunableif, 0);
-+}
-+
-+int cil_declared_string_add_tests(CU_pSuite suite)
-+{
-+	if (NULL ==
-+	    CU_add_test(suite, "cil_declared_string_optional_typetransition",
-+			test_cil_declared_string_optional_typetransition)) {
+ static void test_neverallow_cond(void)
+ {
+ 	policydb_t basemod, base_expanded;
+@@ -441,6 +487,12 @@ int neverallow_add_tests(CU_pSuite suite)
+ 		return CU_get_error();
+ 	}
+ 
++	if (NULL == CU_add_test(suite, "neverallow_minus_self_empty",
++				test_neverallow_minus_self_empty)) {
 +		CU_cleanup_registry();
 +		return CU_get_error();
 +	}
-+	if (NULL == CU_add_test(suite, "cil_declared_string_optional_filecon",
-+				test_cil_declared_string_optional_filecon)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	if (NULL == CU_add_test(suite, "cil_declared_string_optional_call",
-+				test_cil_declared_string_optional_call)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	if (NULL == CU_add_test(suite, "cil_declared_string_in",
-+				test_cil_declared_string_in)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	if (NULL == CU_add_test(suite, "cil_declared_string_tunableif",
-+				test_cil_declared_string_tunableif)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	return 0;
-+}
-diff --git a/libsepol/tests/test-cil-declared-string.h b/libsepol/tests/test-cil-declared-string.h
-new file mode 100644
-index 000000000000..4be9a884b2cd
---- /dev/null
-+++ b/libsepol/tests/test-cil-declared-string.h
-@@ -0,0 +1,10 @@
-+#ifndef TEST_CIL_DECLARED_STRING_H__
-+#define TEST_CIL_DECLARED_STRING_H__
 +
-+#include <CUnit/Basic.h>
-+
-+int cil_declared_string_test_init(void);
-+int cil_declared_string_test_cleanup(void);
-+int cil_declared_string_add_tests(CU_pSuite suite);
-+
-+#endif
+ 	if (NULL ==
+ 	    CU_add_test(suite, "neverallow_cond", test_neverallow_cond)) {
+ 		CU_cleanup_registry();
 -- 
 2.56.1
 
