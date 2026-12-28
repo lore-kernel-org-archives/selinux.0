@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798492111;
-	b=JWeyI/Ql8TVOxDmNAtZaSo1Wa66rmbT4bEvFhkTri7KWtylZLHIHUIvAMGBX80jeY3+c
-	 5al8wFe3T8jO71/dVfy3FV6hFuKXPSc+fa38JnASpo18acK8wrbtOezfKcUcxRu5yDzAd
-	 EDNQE3XuM3jjYArjx5DKto/U3QKwwS0PqhlGuTHXpED+rmsgnH+QX41AbKlASL9kzMC34
-	 lSMDV5vd3qYGF6u/c03TNOlm3ZjdVIIO1CtNpHvdZIIRDZcZ7WqwImeYbBudq7Shj/ff/
-	 ypFvkdLVUFdLjcReBhw6jUleW07ZfRsM4b92lUQeJnZ/y/R/1jh2JUw6hR0MF464VFQ==
+	b=kDMOZpK5hRAumLMl/28VfcHdaOW4mbjqXf072DDM6/ZcQ1HE5L9iciIOmnao2aNmw/Xg
+	 DBQjTTCbxw7OKI5iEjEAKz46ThNovFQivf/qr/1X3MeWN6XRl0N2tS2oarM/w3T78659K
+	 RNTemI/Wr1QtROEQhGXzuOCwv9bkNbVOkFghqEJOSQsOaOcBmwTJZeiuuKaVMTU3NRTgI
+	 Yo+cvn0c+D5w9D7nxcsr5JBn2S5pmum3UlIQQRUvXRpSfFaJxyTn+GToCCtoEqN2SuAag
+	 fl/J+ayoNQjxi642M2uADrjFDkpPS6WWLwH78LD64yFYJyF8oNXn+BUeftIZggauX2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798492111;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=dEm827f3pMPVAn9DRXb4N1FULipVljs0EmCQRgeOd8I=;
-	b=xj2ihPojDcpU+vdqJVDn4YZG0jnKpaX05IIRTwZMSAXyRdq1Moie8e2LME+iAxLFE1aM
-	 PV92w/gO4+pwA+T8hjAv1eIXrGe3fDSuEfv9YApzMdtsRQI/5M/m90pj4dpNCnX075yWj
-	 xh9G5Fr17b4eQTKpFG4wJ3hWI3VnzYJxPqUE+AOpKSz+XzF6dBeNfsP8RyMafleDjDADY
-	 b1KuwTcF0FEJ+Tnu/ru4jDD6UFKDB3mTAdn5vVm75lbn6uWOjrC+xCcuBvcBCu04XkVYv
-	 tL3S7ww8msDXAbpp5v3FKyT/WGRcXZXpeCwV7qCnD7DS69yCwakUk2c3lQh1m2EOxHA==
+	bh=aJv77nMUtT9gStisffw53pjy4Uudefo+OUwuzeh/mVc=;
+	b=s+s14hQ+cWl3nbDVLS6dILxFrOhm6/xuWAAs1YVCDwwYKxD8VEarRlI13lgw4VqsIFNm
+	 hKxvwmQthJ2a7iG/6PqMRW+/YEDX97uAn2TI6qspHXAm60qAbfbD+cKCooxnEezw2PjPU
+	 QC7GQcrEzJZvfjmL3wsawNu5pVcr+iXBIP9zzj5Zuhnmk+L3KW/eiaXWCpdd4VNXziTLr
+	 XdseLMkolBIrU05W/FeWWasLtex7jLbkG9kk/rogGpX4z677ZavC6BGQcw8YIUVkR+NC4
+	 S+HNaWbLVuhOlzFZNR2WFntQl7F3sEc1pYRLdCYj5KJuBjFPPvCkElZdT1vA3uLkorQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kPVYu7RD;
-	arc=none smtp.remote-ip=209.85.222.174
-Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t42qpamE;
+	arc=none smtp.remote-ip=209.85.222.181
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3279606A683
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3279606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F67E606A684
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F67E606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kPVYu7RD
-Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-9525216ba0bso715799685a.1
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t42qpamE
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-953020da262so852555885a.2
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798492110; x=1799096910; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dEm827f3pMPVAn9DRXb4N1FULipVljs0EmCQRgeOd8I=;
-        b=kPVYu7RDk+DbSAYGRK3Wh24CaVDrSVGbFGYJPYGGoNNoGBq8DPPlsTNXe62q75MnrB
-         jUWzb/bQl9o3Sz3YE9gSsozxfIxRaT8purpbUhRK2dlJpcFIoxHNG+fT9IQipAGm1Icp
-         0RVC7Bd0/+gfW01lrj7A0AUpoPXww2iUjn99/B2+S1Qa1qC4v5LAtMe05ufAZnfSbPWB
-         PsYAHGP6iphUf2oduwzm6rBUdHsUfEUulMoZl6tF4WFwlVNG+kNlbe6IXqj+T5K1gpRm
-         tmaOMxjXMkUSwOJbSV/Wn3LEYW5Hxq/aAu0/dGAtIR1Lri6blrEPkqWTLg86r5FdW294
-         OHDA==
+        bh=aJv77nMUtT9gStisffw53pjy4Uudefo+OUwuzeh/mVc=;
+        b=t42qpamE6crZMg4VRnflCmn1FqKhRWK+rj3xxavFgbcYntlQLqJA485SBrbFFFNiRT
+         16xKTJg/yBOgioiX6ppbUgbbj4Hvh+Odu/aM0S7z5lM+DZ9KFRxNM2dIdsXNmQajIL9i
+         Hr8azGefuCJKMqgfsO3SxZ4d9V10ncCYOKv23/S5pCUAnThalw18Tn4iT2rVDvp+QvMf
+         +1wnVtXU4VToSpnoYHll3Q/pcPS2p3YRSnBPaNEaazq5fGgYnRkeqw7ByaRSRLLTM6Jp
+         bRYF3ubqrAC7aT2jRuJMtKYGoCk+mlbVvjXtUC8hNeRCmHKqoJ2GzbYVtpxhoc8B9bdg
+         vEBg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798492110; x=1799096910;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dEm827f3pMPVAn9DRXb4N1FULipVljs0EmCQRgeOd8I=;
-        b=jCvxrrwLCNKka/C3RrOOuE6/pOMzJ6t6qmdQ/ib+clhwOeTzHF/VacirNXUJ0tWkGp
-         o1fer9GOcdxzutrQ8SHSK/J2b1CVwx9s1bjN2dTsqYFY0PyX6ArbcyltLYJV9GIESfXD
-         73XWIVhTDgKBa2M4wPseHb2HYXUCcO0oQk3uJB4Tjm3lY94o6vOTb8iSretl8xf2TZ5b
-         qJ9JQTJy8NQkzQxCSA/6+dcGu6uPUN4TneUbBZ6KKEocHx+FHeS6loAhaUnLgYEmpZR0
-         sZHFbaw4Jkf+f4fG9EJ+neYcatyLT4z//QLZRUzXjYy5BrIxSvPFrqPZUOjSlPWIK3vp
-         460Q==
-X-Gm-Message-State: AB4q+uFAWzIqJ3J8SJAc6gdx8b5e9X9gVszVS719Zc1yB2fJOq/oCVg1
-	8sL3PL5jh/0+G4yVgiMPWlhOp8Oikrbuh5CfnPx5rpsxfhq14hjO90RYWp7u+EJu
-X-Gm-Gg: AZFdTZfVHhKwg7GFTaRHqTPDIXFSjO40TEnmhJH9L0suW3SRo+EMTAyiTfzbCMEhSTy
-	jECEWkFDKKF4fjA/VVG27LnJ+F4gsOhx2sDtbnUlngiCcL/NC56593u6q6YUOVrPR4ef5jYiC1I
-	DdkmAGNul9BnPWllr0we+GGj4/F42shRzwrZCabCuXcvWY6DGbX3QZnNeTQCgpLr+nraoYiQDg2
-	ZvuRo6ugj50TOKM44CTVImE2ZOOX+Wfhga4RgY9NLsM8zVv9WwbMttdtYNmtH9dpr520Wz4GmVJ
-	KLzqlsNGY2TdWUGKm1XOKYVAStTKLsDQ/YYEbJUK6oYcTxQlkdycHT6wruN89Nsg6ozInbO3Zol
-	xJSEHaF4DeUpnyn1mDpZOvPKGLy9CTfJY143g5iXNgscznSs6XVTdLPx/B9q9+6zDy7Nss0d/iu
-	f+4DH1zJ6AiBpW35Y7tgfuoL0D/vqhJYSBXnpPMnebPNWLXSlVrKG1bg/ppZan3iWyNXjAz53RS
-	TFOrx0VMTY/LbdW7OFv7iwJLgsV72vcrt5sX1rNR5cKOF2HXCK8zwPLzUx9nHYjSY1aTvVm4Y3p
-	BabqQGn8N7S88JbMOQ7jh1SejlUbvBi/Z13FopElYx0a16h3r2NgVgSYzCJu/vkxxmmw+HT6OSh
-	kYXQeOWgHQh9ih4GzLLu9Mw9vIATOIEghApEWSmx/k1k516LeSEycGcsbAqSzStDrw/vfkxvSP/
-	1wNLs+GlDB+2lGrx0ljDLshxIZLpV52nZ/dREsbrRsFtvlXrGCZXIvgr4v/ijsJrlxxYgB
-X-Received: by 2002:a05:620a:28d4:b0:953:d461:f2bd with SMTP id af79cd13be357-955a15b8954mr3800150185a.9.1798492109742;
-        Mon, 28 Dec 2026 13:08:29 -0800 (PST)
+        bh=aJv77nMUtT9gStisffw53pjy4Uudefo+OUwuzeh/mVc=;
+        b=GvwETTeS7oREb0H+XH4Sg2voJ6a589QxGcHiEBaZeWzi7UvvJPx5vdQrH+bgQQzq/S
+         sBmKfAnRcFk1+Fqdi/L2iueV+3mKohrxEsqu2Vxqq8Ej2eE7dBC1vuC1x++oB7FSeRIq
+         v3eul54d0CrctjmLNng9QzPPSu5jF2HOWx3CXSPmpJmldJR61XG4u7VDNrxOqEaGmvg3
+         rBIqT2qNFUurCa3F8ofvTXCUU+aMkLBvQXRZmMDj5npgvHXvkVudiaUwZqqvjyE7HJX4
+         p0qv2O68nNVJkxDfjVGHrAMjf3F12Y50s2TTqR9PzndC1Q0RknHC0OYGh2giR+d+sllQ
+         2vJg==
+X-Gm-Message-State: AB4q+uHUN8ABEB4t9WUHmQM9w8ypQm1kCsIC2AHgU3vReI2fYEs9WSBO
+	ltEj0psKjqT785qLyGnrFvQn/itTJcGD2EUBvaWXVBr1+2GT23R/FdP026xZHo0n
+X-Gm-Gg: AZFdTZePfivASTKPlExWcme+ZRY257kXcHbrvWm0ad+67qFZPtOP6IhMvhX/JcwWr5c
+	EbATnYjsLb2W4UJ+Wv410zQtK+1S4gCuc2+4YyWyZh4gUNqJ3boWexAQIgHLzV7gpJVsRBBfICg
+	kWYFqa7xy59wFaKh7F3qrj3Aig/azD4uxaHg4mjkZw2IaPZc9ThAadTbwGyG0AoNKaRVcuR2jvL
+	5x4Fr/8Cq5bbM0HhadMd7Mfp+ML47drVANnp1qwMsG3Z/8bRyEvX4GXHG6iyOvPtMh+4baGs+RY
+	6XOQ5YVi5MFCqlQZVJzLOg7lo8TX3rg8bfjwYUIlWBfElkRTdW/3vnr0X56Z+9Zk7WiahrDuID8
+	yTY7HPPQb8OtNgdNXYxeg2ML298VSxyKdsTv5bw9dNLkl8gVwZdfdy17FLEBFo32vxrKtTOXdtW
+	7ZXMeucppJjHTXPKBTQmIjO12xb706pscqsWzrrcLWo2sVvqZWyjtbFW9iM0Og2+2soIvyPLjPT
+	2DF0Lz8qRstoSKVeMRdLuT3fQwsnVC4Q3xHUlxuK1xROSoBvgypmd7+jW0U9MSm8/BHkziH/4qL
+	C+t5pSLJnEHJD6e0XRNkXWOUzPb7IyBTt5qn99qsOCZekTSOFL8SopBHoVCeZGLMU+hf0cA2vua
+	sZ3xJfXV0JSZ2UO51zP+6Gqo48fsEZtizFDdZ4h1msQKEk/a1x6buNcYM6KntMR0g/IYwz79YTf
+	DQ1mRWxXOEyg7Sj2kulXK+ehlGRBgWUg1di4zyB/E3SPYkepYnhK4tjLHeNOQ8YNuAfzhMRw==
+X-Received: by 2002:a05:620a:290c:b0:93f:43a4:a47e with SMTP id af79cd13be357-9562af804b2mr4088594385a.43.1798492110280;
+        Mon, 28 Dec 2026 13:08:30 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:08:29 -0800 (PST)
+        Mon, 28 Dec 2026 13:08:30 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 133/423] libsepol/cil: write glblub for a defaultrange in the AST
-Date: Mon, 28 Dec 2026 16:01:24 -0500
-Message-ID: <20261228210648.3758819-133-stephen.smalley.work@gmail.com>
+Subject: [PATCH 134/423] libsepol/cil: write the numbers of Xen statements as unsigned in the AST
+Date: Mon, 28 Dec 2026 16:01:25 -0500
+Message-ID: <20261228210648.3758819-134-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,154 +104,195 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-secil2tree writes
+secil2tree writes a device number, port or memory address of a Xen
+policy from 2^31, or 2^63 for iomemcon, as a negative number:
 
-    (defaultrange db_table glblub)
+    (pcidevicecon 4294967295 ...)
 
-as
+becomes
 
-    (defaultrange db_table <?DEFAULT>)
+    (pcidevicecon -1 ...)
 
-which cannot be read as CIL.  The writer knows the six source and
-target values of a default range, but not glblub.
+which cannot be read as CIL.  The values are unsigned and were
+written with the formats of signed ones.
 
-Write glblub.
+Use the unsigned formats, also for the pkey and port numbers, which
+are unsigned as well but never that large.
 
 Fixes: 0b31424ac714 ("libsepol/cil: Create functions to write the CIL AST")
-Reference: ANT-2026-V357BRDT
+Reference: ANT-2026-RRZ4Y3NT
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsepol/cil/src/cil_write_ast.c              |   2 +
- libsepol/tests/libsepol-tests.c               |   2 +
- .../tests/test-cil-write-ast-defaultrange.c   | 122 ++++++++++++++++++
- .../tests/test-cil-write-ast-defaultrange.h   |  10 ++
- 4 files changed, 136 insertions(+)
- create mode 100644 libsepol/tests/test-cil-write-ast-defaultrange.c
- create mode 100644 libsepol/tests/test-cil-write-ast-defaultrange.h
+ libsepol/cil/src/cil_write_ast.c             |  16 +--
+ libsepol/tests/libsepol-tests.c              |   2 +
+ libsepol/tests/test-cil-write-ast-unsigned.c | 141 +++++++++++++++++++
+ libsepol/tests/test-cil-write-ast-unsigned.h |  10 ++
+ 4 files changed, 161 insertions(+), 8 deletions(-)
+ create mode 100644 libsepol/tests/test-cil-write-ast-unsigned.c
+ create mode 100644 libsepol/tests/test-cil-write-ast-unsigned.h
 
 diff --git a/libsepol/cil/src/cil_write_ast.c b/libsepol/cil/src/cil_write_ast.c
-index f7afe0f511bf..7496bdf3560f 100644
+index 7496bdf3560f..3d3e3fad4645 100644
 --- a/libsepol/cil/src/cil_write_ast.c
 +++ b/libsepol/cil/src/cil_write_ast.c
-@@ -796,6 +796,8 @@ void cil_write_ast_node(FILE *out, struct cil_tree_node *node)
- 			fprintf(out, " target high");
- 		else if (def->object_range == CIL_DEFAULT_TARGET_LOW_HIGH)
- 			fprintf(out, " target low-high");
-+		else if (def->object_range == CIL_DEFAULT_GLBLUB)
-+			fprintf(out, " glblub");
+@@ -1475,7 +1475,7 @@ void cil_write_ast_node(FILE *out, struct cil_tree_node *node)
+ 	case CIL_IBPKEYCON: {
+ 		struct cil_ibpkeycon *ibpkeycon = node->data;
+ 		fprintf(out, "(ibpkeycon %s ", ibpkeycon->subnet_prefix_str);
+-		fprintf(out, "(%d %d) ", ibpkeycon->pkey_low,
++		fprintf(out, "(%u %u) ", ibpkeycon->pkey_low,
+ 			ibpkeycon->pkey_high);
+ 		if (ibpkeycon->context)
+ 			write_context(out, ibpkeycon->context, CIL_TRUE);
+@@ -1498,9 +1498,9 @@ void cil_write_ast_node(FILE *out, struct cil_tree_node *node)
  		else
- 			fprintf(out, " <?DEFAULT>");
- 		fprintf(out, ")\n");
+ 			fprintf(out, "<?PROTOCOL> ");
+ 		if (portcon->port_low == portcon->port_high)
+-			fprintf(out, "%d ", portcon->port_low);
++			fprintf(out, "%u ", portcon->port_low);
+ 		else
+-			fprintf(out, "(%d %d) ", portcon->port_low,
++			fprintf(out, "(%u %u) ", portcon->port_low,
+ 				portcon->port_high);
+ 		if (portcon->context)
+ 			write_context(out, portcon->context, CIL_TRUE);
+@@ -1596,7 +1596,7 @@ void cil_write_ast_node(FILE *out, struct cil_tree_node *node)
+ 	}
+ 	case CIL_PIRQCON: {
+ 		struct cil_pirqcon *pirqcon = node->data;
+-		fprintf(out, "(pirqcon %d ", pirqcon->pirq);
++		fprintf(out, "(pirqcon %u ", pirqcon->pirq);
+ 		if (pirqcon->context)
+ 			write_context(out, pirqcon->context, CIL_TRUE);
+ 		else
+@@ -1606,7 +1606,7 @@ void cil_write_ast_node(FILE *out, struct cil_tree_node *node)
+ 	}
+ 	case CIL_IOMEMCON: {
+ 		struct cil_iomemcon *iomemcon = node->data;
+-		fprintf(out, "(iomemcon (%" PRId64 " %" PRId64 ") ",
++		fprintf(out, "(iomemcon (%" PRIu64 " %" PRIu64 ") ",
+ 			iomemcon->iomem_low, iomemcon->iomem_high);
+ 		if (iomemcon->context)
+ 			write_context(out, iomemcon->context, CIL_TRUE);
+@@ -1619,9 +1619,9 @@ void cil_write_ast_node(FILE *out, struct cil_tree_node *node)
+ 		struct cil_ioportcon *ioportcon = node->data;
+ 		fprintf(out, "(ioportcon ");
+ 		if (ioportcon->ioport_low == ioportcon->ioport_high)
+-			fprintf(out, "%d ", ioportcon->ioport_low);
++			fprintf(out, "%u ", ioportcon->ioport_low);
+ 		else
+-			fprintf(out, "(%d %d) ", ioportcon->ioport_low,
++			fprintf(out, "(%u %u) ", ioportcon->ioport_low,
+ 				ioportcon->ioport_high);
+ 
+ 		if (ioportcon->context)
+@@ -1633,7 +1633,7 @@ void cil_write_ast_node(FILE *out, struct cil_tree_node *node)
+ 	}
+ 	case CIL_PCIDEVICECON: {
+ 		struct cil_pcidevicecon *pcidevicecon = node->data;
+-		fprintf(out, "(pcidevicecon %d ", pcidevicecon->dev);
++		fprintf(out, "(pcidevicecon %u ", pcidevicecon->dev);
+ 		if (pcidevicecon->context)
+ 			write_context(out, pcidevicecon->context, CIL_TRUE);
+ 		else
 diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
-index e2c474cebcf8..8f5b42cfa14b 100644
+index 8f5b42cfa14b..b0c617d57be2 100644
 --- a/libsepol/tests/libsepol-tests.c
 +++ b/libsepol/tests/libsepol-tests.c
-@@ -55,6 +55,7 @@
- #include "test-cil-in-macro.h"
+@@ -56,6 +56,7 @@
  #include "test-cil-write-ast-classorder.h"
  #include "test-cil-write-ast-blockinherit.h"
-+#include "test-cil-write-ast-defaultrange.h"
+ #include "test-cil-write-ast-defaultrange.h"
++#include "test-cil-write-ast-unsigned.h"
  
  #include <CUnit/Basic.h>
  #include <CUnit/Console.h>
-@@ -134,6 +135,7 @@ static bool do_tests(int interactive, int verbose)
- 	DECLARE_SUITE(cil_in_macro);
+@@ -136,6 +137,7 @@ static bool do_tests(int interactive, int verbose)
  	DECLARE_SUITE(cil_write_ast_classorder);
  	DECLARE_SUITE(cil_write_ast_blockinherit);
-+	DECLARE_SUITE(cil_write_ast_defaultrange);
+ 	DECLARE_SUITE(cil_write_ast_defaultrange);
++	DECLARE_SUITE(cil_write_ast_unsigned);
  
  	if (verbose)
  		CU_basic_set_mode(CU_BRM_VERBOSE);
-diff --git a/libsepol/tests/test-cil-write-ast-defaultrange.c b/libsepol/tests/test-cil-write-ast-defaultrange.c
+diff --git a/libsepol/tests/test-cil-write-ast-unsigned.c b/libsepol/tests/test-cil-write-ast-unsigned.c
 new file mode 100644
-index 000000000000..18b173b888fe
+index 000000000000..e489eaaceab3
 --- /dev/null
-+++ b/libsepol/tests/test-cil-write-ast-defaultrange.c
-@@ -0,0 +1,122 @@
-+#include "test-cil-write-ast-defaultrange.h"
++++ b/libsepol/tests/test-cil-write-ast-unsigned.c
+@@ -0,0 +1,141 @@
++#include "test-cil-write-ast-unsigned.h"
 +
 +#include "helpers.h"
 +
 +#include <sepol/cil/cil.h>
-+#include <sepol/errcodes.h>
++#include <sepol/policydb.h>
 +
 +#include <stdio.h>
 +#include <stdlib.h>
 +#include <string.h>
 +
-+int cil_write_ast_defaultrange_test_init(void)
-+{
-+	return 0;
-+}
++extern int mls;
 +
-+int cil_write_ast_defaultrange_test_cleanup(void)
-+{
-+	return 0;
-+}
++static const char base[] = "(class file (read))\n"
++			   "(classorder (file))\n"
++			   "(sid xen)\n"
++			   "(sidorder (xen))\n"
++			   "(category c0)\n"
++			   "(categoryorder (c0))\n"
++			   "(sensitivity s0)\n"
++			   "(sensitivityorder (s0))\n"
++			   "(user u)\n"
++			   "(role r)\n"
++			   "(type t)\n"
++			   "(userrole u r)\n"
++			   "(roletype r t)\n"
++			   "(userlevel u (s0))\n"
++			   "(userrange u ((s0) (s0)))\n"
++			   "(sidcontext xen (u r t ((s0) (s0))))\n"
++			   "(allow t self (file (read)))\n";
 +
-+/* A minimal MLS policy with one defaultrange statement per accepted value. */
-+static const char defaultrange_policy[] =
-+	"(class c1 (p))\n"
-+	"(class c2 (p))\n"
-+	"(class c3 (p))\n"
-+	"(class c4 (p))\n"
-+	"(class c5 (p))\n"
-+	"(class c6 (p))\n"
-+	"(class c7 (p))\n"
-+	"(classorder (c1 c2 c3 c4 c5 c6 c7))\n"
-+	"(sid kernel)\n"
-+	"(sidorder (kernel))\n"
-+	"(user u)\n"
-+	"(role r)\n"
-+	"(type t)\n"
-+	"(category c0)\n"
-+	"(categoryorder (c0))\n"
-+	"(sensitivity s0)\n"
-+	"(sensitivityorder (s0))\n"
-+	"(sensitivitycategory s0 (c0))\n"
-+	"(mls true)\n"
-+	"(allow t self (c1 (p)))\n"
-+	"(roletype r t)\n"
-+	"(userrole u r)\n"
-+	"(userlevel u (s0))\n"
-+	"(userrange u ((s0) (s0 (c0))))\n"
-+	"(sidcontext kernel (u r t ((s0) (s0))))\n"
-+	"(defaultrange c1 source low)\n"
-+	"(defaultrange c2 source high)\n"
-+	"(defaultrange c3 source low-high)\n"
-+	"(defaultrange c4 target low)\n"
-+	"(defaultrange c5 target high)\n"
-+	"(defaultrange c6 target low-high)\n"
-+	"(defaultrange c7 glblub)\n";
++#define CONTEXT "(u r t ((s0) (s0)))"
 +
-+static const char *const defaultrange_written[] = {
-+	"(defaultrange (c1) source low)\n",
-+	"(defaultrange (c2) source high)\n",
-+	"(defaultrange (c3) source low-high)\n",
-+	"(defaultrange (c4) target low)\n",
-+	"(defaultrange (c5) target high)\n",
-+	"(defaultrange (c6) target low-high)\n",
-+	"(defaultrange (c7) glblub)\n",
-+	NULL,
++/* Xen statements whose numbers need the most significant bit. */
++static const char *const xen_statements[] = {
++	"(pcidevicecon 2147483648 " CONTEXT ")\n",
++	"(pcidevicecon 4294967295 " CONTEXT ")\n",
++	"(ioportcon 2147483648 " CONTEXT ")\n",
++	"(ioportcon (2147483649 4294967295) " CONTEXT ")\n",
++	"(iomemcon (9223372036854775808 18446744073709551615) " CONTEXT ")\n",
 +};
 +
++int cil_write_ast_unsigned_test_init(void)
++{
++	return 0;
++}
++
++int cil_write_ast_unsigned_test_cleanup(void)
++{
++	return 0;
++}
++
 +/*
-+ * Every value cil_gen_defaultrange() accepts, including glblub, which has no
-+ * low/high part, must be written back as valid CIL, so that the written AST
-+ * can be compiled again.
++ * The AST writer has to print the statement exactly as given, and its
++ * output has to compile into a Xen policy again.
 + */
-+static void check_defaultrange(int (*write_ast)(FILE *out, cil_db_t *db))
++static void test_statement(int (*write_ast)(FILE *, cil_db_t *),
++			   const char *statement)
 +{
 +	cil_db_t *db = NULL;
++	sepol_policydb_t *sepol_db = NULL;
 +	char *buf = NULL;
 +	size_t len = 0;
-+	size_t i;
 +	FILE *out;
 +	int rc;
 +
 +	cil_db_init(&db);
-+	rc = cil_add_file(db, "policy.cil", defaultrange_policy,
-+			  sizeof(defaultrange_policy) - 1);
++	cil_set_mls(db, mls);
++
++	rc = cil_add_file(db, "base.cil", base, strlen(base));
++	CU_ASSERT_FATAL(rc == SEPOL_OK);
++	rc = cil_add_file(db, "xen.cil", statement, strlen(statement));
 +	CU_ASSERT_FATAL(rc == SEPOL_OK);
 +
 +	out = open_memstream(&buf, &len);
@@ -261,49 +302,80 @@ index 000000000000..18b173b888fe
 +	CU_ASSERT_PTR_NOT_NULL_FATAL(buf);
 +	cil_db_destroy(&db);
 +
-+	CU_ASSERT_PTR_NULL(strstr(buf, "<?DEFAULT>"));
-+	for (i = 0; defaultrange_written[i]; i++)
-+		CU_ASSERT_PTR_NOT_NULL(strstr(buf, defaultrange_written[i]));
++	CU_ASSERT_PTR_NOT_NULL(strstr(buf, statement));
 +
 +	cil_db_init(&db);
-+	rc = cil_add_file(db, "written.cil", buf, len);
-+	CU_ASSERT_FATAL(rc == SEPOL_OK);
-+	CU_ASSERT(cil_compile(db) == SEPOL_OK);
-+	cil_db_destroy(&db);
++	cil_set_mls(db, mls);
++	cil_set_target_platform(db, SEPOL_TARGET_XEN);
 +
++	rc = cil_add_file(db, "ast.cil", buf, len);
++	CU_ASSERT_FATAL(rc == SEPOL_OK);
++	rc = cil_compile(db);
++	CU_ASSERT_FATAL(rc == SEPOL_OK);
++	rc = cil_build_policydb(db, &sepol_db);
++	CU_ASSERT_FATAL(rc == SEPOL_OK);
++
++	sepol_policydb_free(sepol_db);
++	cil_db_destroy(&db);
 +	free(buf);
 +}
 +
-+static void test_cil_write_ast_defaultrange(void)
++static void test_xen_statements(int (*write_ast)(FILE *, cil_db_t *))
 +{
-+	check_defaultrange(cil_write_build_ast);
-+	check_defaultrange(cil_write_resolve_ast);
-+	check_defaultrange(cil_write_post_ast);
++	size_t i;
++
++	for (i = 0; i < sizeof(xen_statements) / sizeof(*xen_statements); i++)
++		test_statement(write_ast, xen_statements[i]);
 +}
 +
-+int cil_write_ast_defaultrange_add_tests(CU_pSuite suite)
++static void test_cil_write_build_ast_unsigned(void)
 +{
-+	if (NULL == CU_add_test(suite, "cil_write_ast_defaultrange",
-+				test_cil_write_ast_defaultrange)) {
++	test_xen_statements(cil_write_build_ast);
++}
++
++static void test_cil_write_resolve_ast_unsigned(void)
++{
++	test_xen_statements(cil_write_resolve_ast);
++}
++
++static void test_cil_write_post_ast_unsigned(void)
++{
++	test_xen_statements(cil_write_post_ast);
++}
++
++int cil_write_ast_unsigned_add_tests(CU_pSuite suite)
++{
++	if (NULL == CU_add_test(suite, "cil_write_build_ast_unsigned",
++				test_cil_write_build_ast_unsigned)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	if (NULL == CU_add_test(suite, "cil_write_resolve_ast_unsigned",
++				test_cil_write_resolve_ast_unsigned)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	if (NULL == CU_add_test(suite, "cil_write_post_ast_unsigned",
++				test_cil_write_post_ast_unsigned)) {
 +		CU_cleanup_registry();
 +		return CU_get_error();
 +	}
 +	return 0;
 +}
-diff --git a/libsepol/tests/test-cil-write-ast-defaultrange.h b/libsepol/tests/test-cil-write-ast-defaultrange.h
+diff --git a/libsepol/tests/test-cil-write-ast-unsigned.h b/libsepol/tests/test-cil-write-ast-unsigned.h
 new file mode 100644
-index 000000000000..66d315ad74d1
+index 000000000000..ec36253a6d1b
 --- /dev/null
-+++ b/libsepol/tests/test-cil-write-ast-defaultrange.h
++++ b/libsepol/tests/test-cil-write-ast-unsigned.h
 @@ -0,0 +1,10 @@
-+#ifndef TEST_CIL_WRITE_AST_DEFAULTRANGE_H__
-+#define TEST_CIL_WRITE_AST_DEFAULTRANGE_H__
++#ifndef TEST_CIL_WRITE_AST_UNSIGNED_H__
++#define TEST_CIL_WRITE_AST_UNSIGNED_H__
 +
 +#include <CUnit/Basic.h>
 +
-+int cil_write_ast_defaultrange_test_init(void);
-+int cil_write_ast_defaultrange_test_cleanup(void);
-+int cil_write_ast_defaultrange_add_tests(CU_pSuite suite);
++int cil_write_ast_unsigned_test_init(void);
++int cil_write_ast_unsigned_test_cleanup(void);
++int cil_write_ast_unsigned_add_tests(CU_pSuite suite);
 +
 +#endif
 -- 
