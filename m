@@ -1,80 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492121;
-	b=p+96WzFNtvGTV7xpzFLLVyAIQtdgxd/3DtnMRM2OacVERe+WcufZ9tnOojLXnhkHIdHg
-	 UGfsYA2mEMshfJeOiQGNR0nRf+DE7E2ExzilG0vz1OwAqCq7Lyc570szD+V5CLc0Y57R2
-	 7qK105WF/mHxa3dMgbZwMbR2iwKWl7+bej5Kvhv0Vsn0mr1mLo7unRzW+f2CRLrLFbKTD
-	 itz5I6ctLetz+nJI8PBaaM49DtM6JsUJP1QY98PoEsfdmmu0c44hGc/3+MEDwAFQ2EVkP
-	 ODG0+MX0zXWzG904+/7wKDUyP8enT0U3t/HM5nvnIJzThkP2spLyv/v7rNpAchTXsUA==
+	t=1798492122;
+	b=uvT7WHVlfDVk9PIDhbUf/Bkj6Be4oZjKuevgMjBdfVDmaHw+LqyMkJ3YCaaGUWDdK6uI
+	 s3ZMoJee4+cx3DrkHJk4L7Oq3nlf4C6cFBh1OSDPikCrM/+k7SdvgY56nId9unfwRJlC6
+	 Bon0b2cvLutudg1Xe5b6Nd+gWtbSlvk5Y1UWmtl/sGgqkQjrvdPb1A43+tr6MrWfH20iN
+	 tB+0mYip1nPBNpWpFB+XyTVy7NeFmlQb1gr9RasDO5kxoM3sTlXmrlWtF2OMVECAIQf3n
+	 AH+BoFSL+zg9W12HojKt3s0/vQPecAStLDR1reozM2348BXoEz25Xha8WXVjMYw600A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492121;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492122;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=1Ic00N9ZLmLA8yCToPk2yjCVBxUgWGVMhDA8Rmg+NvI=;
-	b=f7EPhtYhWrfR/P6Wvfjvifl8Fjn6i8dxKCP3tjBBm5ZLD1l6QCbh6cE/bYnjhkk7Lauk
-	 eRF6X8P5GR3MBxHnPvMqDPU/RbX6iWhKFcdevzCjM0+4zLcQ8P5+QkjzU+avN2okXSmLu
-	 PnPqPJ0r1/m8/72j4xy87NMpPj5y5g7sxCsQJ9zg3FzFV+0WIerabGON15+PpgQ++Ga98
-	 EJmcPDwxZc53JnRZ8tbCVfGu2xE/SgtmGnbmOfhefRpPnGqvXKzGleLiKGsOlAQtFlDXT
-	 dOP2H/3MF8g+HUjKbRp43HOe1MGz/fodl2MpykR9ATvCuI863tyL+09kcIOHoueT4bA==
+	bh=dN6Y2FPEU+lPUmghUC1Ga2T6Nhv+LLN+dBIfvRV1wco=;
+	b=VqJVhVNmyjQkNyoNzheTCGrxIk7vR/kaYWSTV+LBO37/C+wLYar5HTnESIkMY7QAKEl0
+	 y/uo8W/Xwnh1wwzzN/ItILNC4tds6+Lly0xsXeksLh5TG5U9AJ7Wdp9oeC7LmM0p0x+cO
+	 dbTL/cMTDNR2OBf+vLN1oJ5jjN+Mb1FNKNPo1U99Njyl52g52+/MV4NHIbRt9Y9zsvnCq
+	 ojZUtraSPrdfMWphPSvjYyx9GPZwvA8gffRg+Cq4Mrosw0JcJ2OrPTKitIdLIK9RepcO2
+	 FGLALQim+ZKI/VDyV9sfNa/0SAyznRTCuthcQk4QxaFv4Em5aIgo7fxtfjvihAwLffw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="04oN/Oin";
-	arc=none smtp.remote-ip=209.85.222.178
-Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h6EmCqW+;
+	arc=none smtp.remote-ip=209.85.222.181
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BA44606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B716606A68A
 	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BA44606A68C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B716606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=04oN/Oin
-Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-954596b8e8cso609943185a.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h6EmCqW+
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-951589aea94so579465585a.3
         for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492120; x=1799096920; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492121; x=1799096921; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1Ic00N9ZLmLA8yCToPk2yjCVBxUgWGVMhDA8Rmg+NvI=;
-        b=04oN/OinFg3cepGTqemeX55QQwYDEZVyMGJ+XIPViMBKRXi4NKI+1IOwvsZ0/vlQuS
-         8rheI08jHDpquX+G9G4VmSD6u/cDdIuF+p5u59M8VIIzk5EA3vA9RF2UShSo4U922J7D
-         Jc/3up2nXyKNVjYRimdiooZdRu2Zd2cS00voAF8uVgdpKFNhni2HX72iZq13kjlFobaP
-         IXoG0Smowg4fKWHotExloz10T6rjfHc/vKYFBLYKtgI4u0CdI6TvxDpnNY6SK3QfzmPE
-         gxcrQ80TK1kbFZQgY9sCmLKk93KoNE+w9Kpu61Wq402wkoUKi/UEs0jZPh14hvrRLubj
-         8JRA==
+        bh=dN6Y2FPEU+lPUmghUC1Ga2T6Nhv+LLN+dBIfvRV1wco=;
+        b=h6EmCqW+89N0ROEsLq5MD0oZkkPqO+BKbk7O/0rwSHEmooftyHX21kJ5OLNP+KTWUr
+         gkrBui/4JD2LgNdOFQTDucSXgStsvEbiAbXVF8of4a4XSynnma8GUtrPKNm4lMOCmdei
+         7vQNCIevoQ1aXyp6SxMg3jfvxS2EFmWKLxUF09JWn7ubLjCjI6n29fRLFE0/6eUK+LBJ
+         IamXJohSJ1CWx1CYPMGJVjERirk7huv/dqSzwQwKy0dQFgus0RYHMKMrnNmkixdImeZC
+         GUhQnlxfS0CNx0/EbWGSEGDlgyoLxTaganrYazu7zBE/KjEIJRssyKF3uOyvR7H8+BQv
+         pqkA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492120; x=1799096920;
+        d=1e100.net; s=20260707; t=1798492121; x=1799096921;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1Ic00N9ZLmLA8yCToPk2yjCVBxUgWGVMhDA8Rmg+NvI=;
-        b=uP1EMrTunTLqCao3nxQN0W38h9v8O4p+K34Q4GJ8fMHPAS9mIVv/4+TalWPR1KhTCT
-         sjMVBUxvLfEsQvT6jrSdAMyxzV7GXZIlY44z1OXgFbtYZ26zdHm8/on6CSAzwhBMhyWY
-         948opCkJsGnG6cP5L23D70H6DjC+QltLZPn3ObHrgVSbj1ocl9n9NaaD6ApKMTgM4U6V
-         Yc6qFRwxJJ53F0nedC30pFAUckQZaWm16cp3gsXoyo2xl/EPtfNccBwbWC4qS+E2etew
-         xVevQpPsaV9S+n8/PPlMxakBVSxN/qLkGaJcf5/fWwBkNAXST22Q4sffxHZ7Z+RScviI
-         h2UQ==
-X-Gm-Message-State: AB4q+uEaqFbsGV5iSXWEgyQnD8ZUr6QOMrCBGdPbffcJRkreKTW/0n/P
-	vyQ+RgvqYHhDHupj+LgwzRLh31qmCo46pumR4jUjmDsZjIjtfEr9gDykol/4lkJF
-X-Gm-Gg: AZFdTZemUF30WYRcGZkeb0ZlcfgvGWrQ98XsyKdXbmuOMgbFWcIb5dSSuxXNnSL5krC
-	WhNLSrvcCYe5VLRpcfOmlYjU1lKDldzJFKzk19nydCV5NIbbQdt6otZDg/gQ5iD12d64VuNaQvG
-	/G99eIM6+d2DkBF6e/SiTFZXzX9O8Jrbj86AeqKTKHCYha/0MkdPENrGcbVmdOETmPvZlA1AcHP
-	nRivJ1IluwHN8ShkTLRsr1NpC8l+81FyHrkR7FxoOIcVC4t4Dk+OLnEZZJCH5xuZnCK9KMrZ52b
-	CsmjnF0gdz2XH2O8oz+UCfa3KPkIw89//Slplu29lXuyLDAW84FerPFE7hDBVX4HmqJj2d4ohAU
-	QPwUacFK14+sh0MpLDpj5bVA1nzsd3fqNMnhn2cS2fhbglZ5WnFC//RVxWzHmG4c7NQBkErmIfZ
-	Kwto6+KpLBTv/dlLcVkI/7PSzcyim5iuKjasTEFc3jV0OJbX3IriFDHhsSDIbPB/SjSQE9LMJem
-	4PGiIp/ORXxec9NsOzsUux9QilKrADUqeI0QisU/25ThruitxcA5bbZzTQ7H/9B8qqCGAc3MwcI
-	SyXsvytfkvdvuDNW7clube4ogDtlMRUW4DKZ6blrIPNrM1eqBmnrQZgFURNgd2LZQ6FRgZY9opg
-	u5URm3/ZQ2UZbTzfUjVftm8soo+5R3r/1hKuL7cIeccOJQ+RTe+Pvu6gUEgblbYXxkw/jIzUwYk
-	uVxCs+yjiZ/6+Nf1FL4a2AKkDIjAUv5Eb9+K2sahugnUuhaRzpg2SlmV30+Mm25AaNMFWy
-X-Received: by 2002:a05:620a:408c:b0:949:7bf4:3b47 with SMTP id af79cd13be357-9562c0042c5mr3884854785a.27.1798492120506;
-        Mon, 28 Dec 2026 13:08:40 -0800 (PST)
+        bh=dN6Y2FPEU+lPUmghUC1Ga2T6Nhv+LLN+dBIfvRV1wco=;
+        b=QelQx3kYVzQZ+O/q8HALtYZH3QBK2RYPZB/sAHP+kZLqGchA3bC1SXvBRK23K9AfQ2
+         POb0mfdgzfGnkcTQN2EFC2qpkr94YG8EVxrZX5xzzIBQpWxHvlx5YMzjwmnxnrQ9uHmK
+         BMqLymoo806Y/4vaEWb94l7mukULPBvHeZaG8v2tSeCkETvwvfRRP+zL90ZuNmtX1O/H
+         8om+g4Xr/tzdNNrroAtQVobMAWe5lAT+HMFoQJE/m3fucMWKMNPMbaGKD3NO3gqTVzb6
+         YzGXFZcViAnvBeDN8X5uBS1dw+Wmvq45npSUM/RDVGCNNNqaHSkfU9uNiN9hg1IOfJTC
+         +vWg==
+X-Gm-Message-State: AB4q+uEUge1ZxeDB/Wqky+Jnc6aeGrEtrkgnaWmv8bIJ2sHSLYY3oj1Z
+	v5CkRBq+TSNJ4jpcqp1w0tcYf3l3z/u5xWTQrTFnIuy7PVkbetPegp/eTdxquWwz
+X-Gm-Gg: AZFdTZfXsmBsDZLTcvx43hNGYoO+vvFK9pduJo5+o3AZ50iQqKdP8PcxlDDZhDbGTy6
+	tIeyC8PFqz2GhcVffdHpqv3twmwl1zt/xgmS9o9PPhjASvIsWuSm3Y9KiWfOuFdwwPse9cP1Xc5
+	82RR7tPulpoVxkBDpN0QkQnDZtaP1Kat5cyYCwsYjGSQ+2142BrXajBtlWgT0g8HiVBhI3N2WhK
+	QQX2SjZZTlHOJzvlAY20t27LvprjQCSbawBoC3tSNsY19QVi4N00/rxbrb+IV0xHpGoJrUIuy2J
+	D/oyeKl1v6rciN2IAklcuZc35p6Ozk2u4OhuDxdWyd5ylqpTWjTfIaD6GMRnIDEA0mORkVmCLQ8
+	p/2QIb2+koK2kR+8Keob7DJGxbxDD7KhPDjyPSx2U1Bc4NURLGFk+r+/JCGjcaGJSuAQBqcBD/B
+	vRDfokQs/LcBUIf3yJUGtF94J+DI+ceenbZD2aGNNjHRFZl3L4CngwJTgU2638RLfl4ynpw5LTu
+	qG11RAjBqQcu9H/iPFt9JwuIQXY0+EfXTOHzdkoqai53jbV3hKkiclRD4OTsTEpdXAWxzPXRbBU
+	5pF8EUzT6bf2UmFFsikC4XcXyiBp5GPvoajk4ZctsvDOcdtdtnfrY67GIaX4d+4y0Z5wGKDZRHv
+	Z/4XOVKiv/b7Si5WglHNGpm2QWttwzUKKyLMApiKKeQpOZag7SYBgdVKhxHqaQwYB7lUjhposJc
+	xjpgpXLIZ7uOtjKDhipDjNH5XRmdQpKN7h24MMlK1dUVoV2D8Mc6fz2MuZ7cZ3ikMMGIAe
+X-Received: by 2002:a05:620a:4502:b0:964:2580:500 with SMTP id af79cd13be357-964258009ffmr804079885a.79.1798492121025;
+        Mon, 28 Dec 2026 13:08:41 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 151/423] sepolgen: do not share the permissions of a stored access vector
-Date: Mon, 28 Dec 2026 16:01:42 -0500
-Message-ID: <20261228210648.3758819-151-stephen.smalley.work@gmail.com>
+Subject: [PATCH 152/423] sepolgen: write the allowxperm rules beside an interface call
+Date: Mon, 28 Dec 2026 16:01:43 -0500
+Message-ID: <20261228210648.3758819-152-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,190 +104,160 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-sepolgen-ifgen records permissions that an interface does not give
-when the interface passes a list of types to one macro and gives one
-of them more with another:
+With -R, audit2allow -x prints the module that -R alone prints for
+every access that an interface allows:
 
-    read_files_pattern($1, { app_conf_t app_spool_t }, ...)
-    write_files_pattern($1, app_spool_t, app_spool_t)
+    -x       allow app_t tty_device_t:chr_file { ioctl open read write };
+             allowxperm app_t tty_device_t:chr_file ioctl 0x5401;
+    -x -R    term_use_unallocated_ttys(app_t)
 
-The write permission is recorded for app_conf_t as well, and
-audit2allow -R then suggests the interface for a denied write to
-app_conf_t, which it does not allow.
+Without an allowxperm rule for the types and class, the second module
+allows every ioctl command, not only the one that was denied.
 
-The access vectors for the types of the list are made with one
-permission set, and AccessVectorSet.add_av() stores the first vector
-for a type and class as it is.  A later addition for one of the types
-is merged into that set and so reaches the others.
-
-Copy the permissions when a vector is first stored.
+The extended permission rules are only made for the access that
+matched no interface; the interface call is made from the types and
+the class alone.  Write them for the access that an interface call
+replaced as well.
 
 Fixes: 42b4a44b748c ("python: add xperms support to audit2allow")
-Reference: ANT-2026-H8CS0X5E
+Reference: ANT-2026-INUDC2EN
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- python/sepolgen/src/sepolgen/access.py     |   3 +
- python/sepolgen/tests/run-tests.py         |   1 +
- python/sepolgen/tests/test_shared_perms.py | 124 +++++++++++++++++++++
- 3 files changed, 128 insertions(+)
- create mode 100644 python/sepolgen/tests/test_shared_perms.py
+ python/sepolgen/src/sepolgen/policygen.py     |  9 ++
+ python/sepolgen/tests/run-tests.py            |  1 +
+ .../sepolgen/tests/test_policygen_xperms.py   | 91 +++++++++++++++++++
+ 3 files changed, 101 insertions(+)
+ create mode 100644 python/sepolgen/tests/test_policygen_xperms.py
 
-diff --git a/python/sepolgen/src/sepolgen/access.py b/python/sepolgen/src/sepolgen/access.py
-index be21751d31af..cdb68cf70d4c 100644
---- a/python/sepolgen/src/sepolgen/access.py
-+++ b/python/sepolgen/src/sepolgen/access.py
-@@ -294,6 +294,9 @@ class AccessVectorSet:
-         if (av.obj_class, av.type) in cls:
-             cls[av.obj_class, av.type].merge(av)
-         else:
-+            # Later additions are merged into this access vector, so it
-+            # must not share its permissions with the caller.
-+            av.perms = refpolicy.IdSet(av.perms)
-             cls[av.obj_class, av.type] = av
+diff --git a/python/sepolgen/src/sepolgen/policygen.py b/python/sepolgen/src/sepolgen/policygen.py
+index 74c79382a171..b004e74035e2 100644
+--- a/python/sepolgen/src/sepolgen/policygen.py
++++ b/python/sepolgen/src/sepolgen/policygen.py
+@@ -319,6 +319,15 @@ class PolicyGenerator:
+             if self.xperms and av.xperms:
+                 self.__add_ext_av_rules(av, xperm_ops, comment)
  
-         if audit_msg:
++        # An interface call allows every extended permission of the
++        # access that it replaced, so the extended permission rules
++        # are needed for the access that matched an interface as well.
++        if self.xperms and raw_allow is not av_set:
++            raw = set(id(av) for av in raw_allow)
++            for av in av_set:
++                if av.xperms and id(av) not in raw:
++                    self.__add_ext_av_rules(av)
++
+     def add_role_types(self, role_type_set):
+         for role_type in role_type_set:
+             self.module.children.append(role_type)
 diff --git a/python/sepolgen/tests/run-tests.py b/python/sepolgen/tests/run-tests.py
-index 88a3835f294e..908a7893f14e 100644
+index 908a7893f14e..6d92e4cc8c06 100644
 --- a/python/sepolgen/tests/run-tests.py
 +++ b/python/sepolgen/tests/run-tests.py
-@@ -13,6 +13,7 @@ from test_matching import *
+@@ -9,6 +9,7 @@ from test_refpolicy import *
+ from test_refparser import *
+ from test_policygen import *
+ from test_policygen_hint import *
++from test_policygen_xperms import *
+ from test_matching import *
  from test_interfaces import *
  from test_objectmodel import *
- from test_module import *
-+from test_shared_perms import *
- from test_conditional import *
- 
- if __name__ == "__main__":
-diff --git a/python/sepolgen/tests/test_shared_perms.py b/python/sepolgen/tests/test_shared_perms.py
+diff --git a/python/sepolgen/tests/test_policygen_xperms.py b/python/sepolgen/tests/test_policygen_xperms.py
 new file mode 100644
-index 000000000000..1ff1618b6051
+index 000000000000..5a8480f07133
 --- /dev/null
-+++ b/python/sepolgen/tests/test_shared_perms.py
-@@ -0,0 +1,124 @@
-+# SPDX-License-Identifier: GPL-2.0-only
++++ b/python/sepolgen/tests/test_policygen_xperms.py
+@@ -0,0 +1,91 @@
++# see file 'COPYING' for use and warranty information
 +#
-+# Regression tests: an AccessVectorSet merges later additions into the
-+# access vectors it stores, so a stored access vector must never share
-+# its permission set with the caller or with another access vector.
++# This program is free software; you can redistribute it and/or
++# modify it under the terms of the GNU General Public License as
++# published by the Free Software Foundation; version 2 only
++#
++# This program is distributed in the hope that it will be useful,
++# but WITHOUT ANY WARRANTY; without even the implied warranty of
++# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++# GNU General Public License for more details.
++#
++# You should have received a copy of the GNU General Public License
++# along with this program; if not, write to the Free Software
++# Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
++#
 +
 +import unittest
++import sepolgen.policygen as policygen
 +import sepolgen.access as access
 +import sepolgen.interfaces as interfaces
 +import sepolgen.refparser as refparser
 +import sepolgen.refpolicy as refpolicy
 +
-+set_arg_example = """
-+interface(`read_pattern',`
-+	allow $1 $2:file read;
-+')
-+
-+interface(`write_pattern',`
-+	allow $1 $2:file write;
-+')
-+
-+interface(`client',`
++test_interface = """
++interface(`test_rw_files',`
 +	gen_require(`
-+		type conf_t, spool_t;
++		type test_tgt_t;
 +	')
-+	read_pattern($1, { conf_t spool_t })
-+	write_pattern($1, spool_t)
-+')
 +
-+interface(`client_no_set',`
-+	gen_require(`
-+		type conf_t, spool_t;
-+	')
-+	read_pattern($1, conf_t)
-+	read_pattern($1, spool_t)
-+	write_pattern($1, spool_t)
++	allow $1 test_tgt_t:file { ioctl read write };
 +')
 +"""
 +
-+attribute_example = """
-+interface(`write_bar',`
-+	gen_require(`
-+		type bar_t;
-+	')
-+	allow $1 bar_t:file write;
-+')
++class TestPolicyGeneratorXperms(unittest.TestCase):
++    """ Test generating of extended permission AV rules together
++        with reference policy interface calls. """
++    def setUp(self):
++        ifs = interfaces.InterfaceSet()
++        ifs.add_headers(refparser.parse(test_interface))
 +
-+interface(`attr_only',`
-+	gen_require(`
-+		attribute foo_attr;
-+	')
-+	typeattribute $1 foo_attr;
-+')
++        self.g = policygen.PolicyGenerator()
++        self.g.set_gen_refpol(ifs)
 +
-+interface(`attr_write',`
-+	gen_require(`
-+		attribute foo_attr;
-+	')
-+	typeattribute $1 foo_attr;
-+	write_bar($1)
-+')
-+"""
++        # matches test_rw_files
++        av1 = access.AccessVector(["test_src_t", "test_tgt_t", "file", "ioctl", "read"])
++        av1.xperms['ioctl'] = refpolicy.XpermSet()
++        av1.xperms['ioctl'].add(42)
 +
-+class TestAccessVectorSetSharedPerms(unittest.TestCase):
-+    def test_add(self):
-+        """Permissions passed to add() are not shared between access vectors"""
-+        perms = refpolicy.IdSet(["read"])
-+        avs = access.AccessVectorSet()
-+        avs.add("$1", "conf_t", "file", perms)
-+        avs.add("$1", "spool_t", "file", perms)
-+        avs.add("$1", "spool_t", "file", refpolicy.IdSet(["write"]))
++        # matches no interface
++        av2 = access.AccessVector(["test_src_t", "test_other_t", "file", "ioctl"])
++        av2.xperms['ioctl'] = refpolicy.XpermSet()
++        av2.xperms['ioctl'].add(1234)
 +
-+        self.assertEqual(sorted(avs.to_list()),
-+                         [["$1", "conf_t", "file", "read"],
-+                          ["$1", "spool_t", "file", "read", "write"]])
-+        self.assertEqual(perms, refpolicy.IdSet(["read"]))
++        self.avs = access.AccessVectorSet()
++        self.avs.add_av(av1)
++        self.avs.add_av(av2)
 +
-+    def test_add_av(self):
-+        """Permissions of an access vector passed to add_av() are not shared"""
-+        perms = refpolicy.IdSet(["read"])
-+        avs = access.AccessVectorSet()
-+        for tgt_type in ("conf_t", "spool_t"):
-+            av = access.AccessVector()
-+            av.src_type = "$1"
-+            av.tgt_type = tgt_type
-+            av.obj_class = "file"
-+            av.perms = perms
-+            avs.add_av(av)
-+        avs.add_av(access.AccessVector(["$1", "spool_t", "file", "write"]))
++    def test_ext_av_rules_ifcall(self):
++        """ Test that extended permission AV rules are generated for
++            access that is allowed with an interface call. """
++        self.g.set_gen_xperms(True)
++        self.g.add_access(self.avs)
++        m = self.g.get_module()
 +
-+        self.assertEqual(sorted(avs.to_list()),
-+                         [["$1", "conf_t", "file", "read"],
-+                          ["$1", "spool_t", "file", "read", "write"]])
-+        self.assertEqual(perms, refpolicy.IdSet(["read"]))
++        self.assertEqual([x.to_string() for x in m.interface_calls()],
++                         ["test_rw_files(test_src_t)"])
++        self.assertEqual([x.to_string() for x in m.avrules()],
++                         ["allow test_src_t test_other_t:file ioctl;"])
++        self.assertEqual(sorted(x.to_string() for x in m.avextrules()),
++                         ["allowxperm test_src_t test_other_t:file ioctl 0x4d2;",
++                          "allowxperm test_src_t test_tgt_t:file ioctl 0x2a;"])
 +
-+class TestInterfaceSetSharedPerms(unittest.TestCase):
-+    def test_expansion_set_arg(self):
-+        """Access added for one type of a set argument stays with that type"""
-+        h = refparser.parse(set_arg_example)
-+        i = interfaces.InterfaceSet()
-+        i.add_headers(h)
++        # the rules need their types and the class to be required
++        r = list(m.requires())[0]
++        self.assertEqual(r.types, {"test_src_t", "test_tgt_t", "test_other_t"})
++        self.assertEqual(r.obj_classes, {"file": {"ioctl"}})
 +
-+        expected = [["$1", "conf_t", "file", "read"],
-+                    ["$1", "spool_t", "file", "read", "write"]]
-+        self.assertEqual(sorted(i.interfaces["client_no_set"].access.to_list()),
-+                         expected)
-+        self.assertEqual(sorted(i.interfaces["client"].access.to_list()),
-+                         expected)
++    def test_no_ext_av_rules_ifcall(self):
++        """ Test that extended permission AV rules are not generated
++            next to an interface call by default. """
++        self.g.add_access(self.avs)
++        m = self.g.get_module()
 +
-+    def test_expansion_attribute(self):
-+        """Access added to an interface stays out of the attributes it uses"""
-+        attrs = interfaces.AttributeSet()
-+        attrs.from_file(["[Attribute foo_attr]\n",
-+                         "foo_attr,bar_t,file,read\n"])
-+        h = refparser.parse(attribute_example)
-+        i = interfaces.InterfaceSet()
-+        i.add_headers(h, attributes=attrs)
++        self.assertEqual([x.to_string() for x in m.interface_calls()],
++                         ["test_rw_files(test_src_t)"])
++        self.assertEqual([x.to_string() for x in m.avrules()],
++                         ["allow test_src_t test_other_t:file ioctl;"])
++        self.assertEqual(list(m.avextrules()), [])
 +
-+        self.assertEqual(i.interfaces["attr_write"].access.to_list(),
-+                         [["$1", "bar_t", "file", "read", "write"]])
-+        self.assertEqual(i.interfaces["attr_only"].access.to_list(),
-+                         [["$1", "bar_t", "file", "read"]])
-+        self.assertEqual(attrs.attributes["foo_attr"].access.to_list(),
-+                         [["foo_attr", "bar_t", "file", "read"]])
++        r = list(m.requires())[0]
++        self.assertEqual(r.types, {"test_src_t", "test_other_t"})
 -- 
 2.56.1
 
