@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798492175;
-	b=xsgfWZwDCUic0ejFxj3D4x65GgLxrE4oWz7/iF8oDWtYsD62nX/bR7nz2U6OkC+12W6N
-	 D2UfX+63CnwRl5FiqskrwUR23MXSYIplb4nL19PJiXfEJRd4ylqKaUvrbyJVTn+LBwlWO
-	 X9epc02AZ6EjKA0CJGSoWlaPx1+78Tr2MJqXOXR9s5lz22zKXblUGbVWRrMvjKnoUeUY1
-	 yvA4c/OcYk9n/uOHrmUg74HBp7buPOi+jpwDKXSbTASkTpLGnWEgVqmBCx8jGLJnM+2gf
-	 hn+NOr029wv8TAvHFVfZ2BUsHlQcQNJTLE8gXeyF02QvSvNPTb8SJv/2IOI+kbNp5Qg==
+	b=47OYCSwjK54P3ZxPRGHXR5w/Ogq2m6EdiVoAx0bRE0kAPOSrj1kg8wYuw+HJ9D3wCNhl
+	 6OMOIjnVAdk/qZ5LokpBVXEzryHxo1LofycCyLP6sJ3edHoAoqX7t1JnHzZRbBmEiNJ+N
+	 JGKOd8qMP/U5xo49BRWjRNNXxqCXbIQRYxtCCK0k5iwOIWeCwbDBOhYNKuZMgnXq64/fQ
+	 F4FWK1cjMc7yToJdiW41geG264NtayWuC86FynO/+14nFqH7BLZEMVrDtUcmuDRenRZej
+	 smG62/01C3IIpSIWfqFCgRuYngMUqIP/E8mLsiWW9RJ/wpzwFlMNRGtkppy8mkn/G2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798492175;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=cOC5BZiHyRIZJSxODvNt6ZS/PUuG+gmwGqQRYS1fdBk=;
-	b=d3hVwBwjKoazSlD/t8g4SXFWfeSNrgOyi9Lav+DZq/rnJyWutm1P3mHQLKajv7lMaANc
-	 jouxKdbcjEjG0veztwW8RPBKVAf0G9LAGKD/mTEcAC93+K2ymV8UwwaIoSYuefue4JJU5
-	 xCB/re7LjzqjVMOF7V6ezUGixS08jnr5xYm3N+gUyp24LS5jQ+Awp5biRSmnlH3cmtnkC
-	 Naq2VtY/DG8XjFwXXfbAbJVv0rJkFyy7q7hsGVhWDpnMuleA3MvH7I5MMwLNDvzoCrf18
-	 vdGSzlc6DvfkPW9YZW/Mc0phX9agac1fjBTs+hDPvNYzaVWpOHdWc6RW3Ihaw5i1QVg==
+	bh=IB6d2Kn9ccOxX54vm5xfkIMfEWvMWAObHOb3e40kFLk=;
+	b=wwJt4VNT3BlYM2ML6Vo5I7QjVdAK5zU6F13r+8TGC4zj/OBWrbQKtp4L1f2Yn5bus5DJ
+	 pygDcKt9Yhf/Va78+NjY9u7PPyD88NyaUCzNLM08l/BboFAcBo4HZuOY3yg94XHTrugmF
+	 7hwLGivPz1+4aR4735KBGbOEYTDjrWycqHHPgGw07OTJ3ivuX8kLndb0J2FWRbpqOp9r5
+	 6NsqoFXfcGH8Rp9rM7K/u2MDDpenYjoDbVCcd8S9IXYSloMenhrCUX5G87pPBhmwWF4vh
+	 WuaG8V/IueRnP5byC7z7/M7lmmibBDxPdOMAUF2AqSFG1PCeVLgL87F1ltydnfeW09w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nEQ4LKgB;
-	arc=none smtp.remote-ip=209.85.222.182
-Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aAxd8LVh;
+	arc=none smtp.remote-ip=209.85.222.177
+Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2A65606A692
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2A65606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 776D5606A695
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 776D5606A695
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nEQ4LKgB
-Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-94b0803169eso573686685a.3
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aAxd8LVh
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-95460a4e78cso689628885a.0
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798492174; x=1799096974; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cOC5BZiHyRIZJSxODvNt6ZS/PUuG+gmwGqQRYS1fdBk=;
-        b=nEQ4LKgBL2/R8H1sIUC8g8ZFg2f3shJevl/3t6sWC0rxq75Il6oWSjpprypBtj6Vn3
-         /EDCHkfJR3Wbcle6A+vTwOlByisVdxXfzHLfj01lBbJtccp6GtYB0ZztiI2q7xSLvh34
-         vPT5L0iIarR5sXbdlfgSY9/DRb+IUx0IlsH5yic/LVdkt2COfpxNVklk0XDFlSt4Hd5Y
-         woIFuNYWTqWaAg/QPpJ6UpS3YV/H8cMFio6bFwwNDeB7MmskBWXDZA2HicVYdryxLkhG
-         yHjlPLJ4N5HJzr+gFzpwBTk9AotXGrosH6K5GMnX4gMhMz2YImP84wo4kYIuYwkuun5a
-         3/xA==
+        bh=IB6d2Kn9ccOxX54vm5xfkIMfEWvMWAObHOb3e40kFLk=;
+        b=aAxd8LVh++1EQasBQfuAiF+U0Bk10TCz5gKgWgij/TfKB373ezf/ehcEbiCON+KETu
+         WEWmEmKyTc7kCT77jDWyv3OyLJmkx1ZAeXTn3ZwJRPEEe+EseMnmeQWliMs7s+yhsK8c
+         36RGfd4oAN9p/KYGjJp4aC/ZuRzHlmjEj7Sf1rrY8sb5E6QaIcuKSmYpbIp8n74WJRlu
+         P6+BNnAW/wjY5yxQA7cb1mcxC2Sw7vffb4fCqtOu1ziNhZ7AB1M8AcWMdQz8k/y8s7ft
+         yGV1TmeMfNF4KF6DJUgmlJ1ShayMKRzetuiXupcQHbOBhPeXPZUH0jRt8942YvAjWIbO
+         kOTQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798492174; x=1799096974;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cOC5BZiHyRIZJSxODvNt6ZS/PUuG+gmwGqQRYS1fdBk=;
-        b=sLo961iqT+/AZ3MjKZw5/u9jbG9Xq/vfnFraSnsFvgmuIbWaIulltC/c/R3nCy1Hux
-         j3vsG0rXhnpwa90Sst3wE+E5zAfklBLK4xel4NMy8JVroMp1F00jV5obSTip2bklOg/4
-         5cb6lixetmHZ9RMckrAcbz1jOTwh98OeTSs9J/m6haLJhOnAJksN7yrtI99Xbo7UEjuZ
-         IM1fzM0tJ5ENsWbN0mBUaPRRkizjMwu0aSoIakNVeTTFf494fOXeiiMHZ0Op3V6HucXJ
-         U7RajHgXb839GwB8/PaOvBBUl5g2phRGsxVS8n5iUhTfabQT5sxv/DXoanxcOZUn+t0I
-         KcTA==
-X-Gm-Message-State: AB4q+uHwTHJlhcDcVqybg8u3ftEYgte5TyugY9nxsva1LSuTj3CURq4P
-	RaGZV0ZCbk9Ca8AzzDPMv25DvJhir34/AFK8qIbS1EzWdDq4W/KSwSCba2Ozm1n3
-X-Gm-Gg: AZFdTZeROnhDpYcUT8/oNfERntn1nU/JMemY8KhbHCCZRMTV1tLPMHjouRC9kJWO+y0
-	Xg03mxZ0TWK6Kq3xkAkuXpqhZiGx0GQTjO0qKdKifq348BQTofo+d3w/+RAKmOGRAcz7Ex8oWJJ
-	f7thsoXmRLqTEAMeY/L1cjjqcDZPWho1h5hRo2eXFVWkbA+OQbh+bhe3SlIsxcOB6Hwpgrtr3Ty
-	TJKMxlhBvjyTOk86oTL6Uh/WJvzHJsMlok+/ty7GLLqv4Wh7sPMkaQEU5lPDx11mlfkYwBPZBqA
-	z8ckUkdfuYlImlcZA1K0+O1Zz1FC6fsBsX1idbKfprh7m9rTPbwxO2lEIBLN16rCeKJmq7XrCgU
-	Uah6oem5rR15WHYmMdb8Y+roAVgkc38Gh5eeFX7RIYrsAFCBdPqq+EHEQN/ZNjIwg5zc1t+VRHP
-	/qrglXtS6skP9wkfBuNrOszwrfWaCULHmXcbOeMw0GKb1s622XMYtPTUmrUeLQh39QfIwO8r56N
-	wMN/+MIuJ9mCbYCMmNe1DANkrMBZVnW0tfvPDp29oxveM4qHYrY2HVPSlZ88hbALxUWx+QGbaeJ
-	Cg+boYkPVOmIIz0wOY4nkyjp/HMKZFoqxdykYPhhMtACGU1RoOSwStTY426QCTFeYC34ZfTMxDG
-	K2CsdzJHlYrzR01BAHz8Ijh0A51t2t6R3lofuHNZCkthRPYkGJWCgHD1kryYxskXM2jIj50VXgB
-	bq+LAqF/a8ZLByCgt8CEd140O1zbesLKuVt1w7+ok6Hlt/Npeim7uE8F3kqE4+6sQb9szv
-X-Received: by 2002:a05:620a:318b:b0:94c:8bb7:dfe2 with SMTP id af79cd13be357-9562be1226cmr3713098085a.47.1798492173873;
-        Mon, 28 Dec 2026 13:09:33 -0800 (PST)
+        bh=IB6d2Kn9ccOxX54vm5xfkIMfEWvMWAObHOb3e40kFLk=;
+        b=HGBpdVv/H3z4WN2n6fI92tvzveJMOuoIy4lUOKm1Ogv4hWUB6YVOUbp/qkaQ902vFV
+         FnvmiGajq+uttbdwj2fs3kbeCWvNsuQ1ja7RD0on30kPSIZPPNw6g3+4KKU9WtT2ko49
+         4536+txmMng/yRzRxzcOpMdDZ+zJN/x9bm/4M/QzPJrERrMk93WjIZ8+t/3DEhKjPVZ6
+         pb1hXct0mRlpkPE+KcofiSzZbXqYkpW+5lJwvzlyhO3nH1K0+/fod6tL+77DGyGHG62N
+         aBwSqUM1xeAVzqGgoGzZmkRVxhTIMEXH13phPxdP0iaN8+Sa2teTuhGdSIIzI+Dx/ocG
+         zUlA==
+X-Gm-Message-State: AB4q+uFjazXtPw5D+b3iGaitK6DxNOi/C4FmtSZPfecct4yhacWXysQy
+	UNpkLy4XiwDUgBnvSXQTCYS06i+lYTLs16jajvqc5awamf4tDqy/VSCXt6FfX1Jz
+X-Gm-Gg: AZFdTZchT3oMqeOUo8PphLr6dCSpQyqqAP6wbVIm5q1M3BEM6wUHwpsfDY8AOHoSV3N
+	JoPQyZ1OlpP6f7czv2es14hCvOgPlHDpMlXj0+aVmlHgH1QhuLNasFpeeOG2jPZ+2CuGA7D4+I7
+	x9Si0utO/TyO0N1HIrw46z59IYWEJkbxzm1UD4P8QewZHZMWhVlekJ7S2lJ/bohH06NAUDLHvGW
+	bY8v7dhdPU4XXu9BFFngtftGeU44ZS2mbwlW6ktu2Jqlz0a8osh+z/tvpHYnN8i4XKomFjXx0s6
+	uoDRQzO/qacZtdIFXR6pJIngSv/erAeg6lMiS4ZC26308/bEENEncTkFeZfixvA2e8EmH1LLkcf
+	ukS9g113X9BkzjLZuVtJr6xx6cl7hnVFtlVUbdMcErOUZamEY8xHGfUiHjP2QqCnSRV7jFezerX
+	dh+ybtN2jO3Wp1RwUPPZcY6koaULWsjQxz/Rc8J78ZnW7kueHYcItC9WOYFnVrhYLjj//1sIr5I
+	9G+1Wrh2Tv5KmzIzk4grzUB/Jvo5NzfGbS+JKwxjqbrOZt2Terp2/K6LXSoQLpWs7KpX+E7u9+y
+	lS1Gmw0OuS1xpzOzjRpYXLZ+g0vWPNSnnuF4BqxHO/FRrbg/HFg0kAgqFQ+HYNOCQWshrmvJ06/
+	3qlnKYVU6MqXKFUZW4TPCFrzR5RoToNOq3K1m2uIMx1FsTMxow/Sp98UFLQY/UgOp8gcUFb5PwZ
+	C2sxAgkHhpobeI13inhW+BvVCNTWEuAGMgB67EwASOfWhMHLRizlMkAXH3nD/tbnkM4oF0
+X-Received: by 2002:a05:620a:408c:b0:94e:c1dc:dfb8 with SMTP id af79cd13be357-9562c2eca82mr3698755585a.61.1798492174480;
+        Mon, 28 Dec 2026 13:09:34 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:09:33 -0800 (PST)
+        Mon, 28 Dec 2026 13:09:34 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 243/423] libsepol/cil: write no SELinux object contexts to a Xen policy
-Date: Mon, 28 Dec 2026 16:03:14 -0500
-Message-ID: <20261228210648.3758819-243-stephen.smalley.work@gmail.com>
+Subject: [PATCH 244/423] libsepol/cil: do not free uninitialized type attribute maps after a failure
+Date: Mon, 28 Dec 2026 16:03:15 -0500
+Message-ID: <20261228210648.3758819-244-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,321 +104,193 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When secilc compiles for Xen, a nodecon statement in the policy
+When memory runs out while the maps between types and attributes of
+a binary policy are filled in, the policy is destroyed with the
+entries that were not reached yet holding what malloc() returned, and
+freeing those as bitmaps ends with a segmentation fault.
 
-    (nodecon (10.1.2.3) (255.255.255.255) (u r t ((s0) (s0))))
-
-is written to the binary policy as a statement for a PCI device:
-
-    (pcidevicecon 0x302010a (u r t ((s0) (s0))))
-
-The lists of object contexts in a policy mean other things for Xen
-than for SELinux, and the statements for SELinux (portcon, netifcon,
-nodecon, fsuse, genfscon, ibpkeycon, ibendportcon) are put in these
-lists whatever the target is.  Convert them for SELinux only; for
-Xen they are ignored, as the statements for Xen are for SELinux.
+Each entry was initialized just before it was filled in.  Allocate
+the two arrays zeroed, which is an empty bitmap, so that every entry
+is valid from the start.
 
 Fixes: b19eafb97feb ("Squashed 'libsepol/cil/' content from commit c13ce01")
-Reference: ANT-2026-FL48AGNZ
+Reference: ANT-2026-Z4UQ1XPP
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsepol/cil/src/cil_binary.c    |  60 +++++------
- libsepol/tests/libsepol-tests.c  |   2 +
- libsepol/tests/test-cil-target.c | 170 +++++++++++++++++++++++++++++++
- libsepol/tests/test-cil-target.h |  10 ++
- 4 files changed, 212 insertions(+), 30 deletions(-)
- create mode 100644 libsepol/tests/test-cil-target.c
- create mode 100644 libsepol/tests/test-cil-target.h
+ libsepol/.gitignore                           |  1 +
+ libsepol/cil/src/cil_binary.c                 |  6 +-
+ libsepol/tests/.gitignore                     |  1 +
+ libsepol/tests/Makefile                       | 10 +-
+ .../tests/regression/test_cil_typeattr_oom.c  | 91 +++++++++++++++++++
+ 5 files changed, 104 insertions(+), 5 deletions(-)
+ create mode 100644 libsepol/tests/regression/test_cil_typeattr_oom.c
 
+diff --git a/libsepol/.gitignore b/libsepol/.gitignore
+index afee05969f4b..eb0ea6de7098 100644
+--- a/libsepol/.gitignore
++++ b/libsepol/.gitignore
+@@ -13,3 +13,4 @@ tests/regression/test_cil_permissionx_range
+ tests/regression/test_netifcon_order
+ tests/regression/test_neverallowxperm_cond
+ tests/regression/test_cil_deny_tail
++tests/regression/test_cil_typeattr_oom
 diff --git a/libsepol/cil/src/cil_binary.c b/libsepol/cil/src/cil_binary.c
-index 5c3cceaf9ecf..5a158c1c6d23 100644
+index 5a158c1c6d23..a5fec6feadc8 100644
 --- a/libsepol/cil/src/cil_binary.c
 +++ b/libsepol/cil/src/cil_binary.c
-@@ -4886,42 +4886,42 @@ static int __cil_contexts_to_policydb(policydb_t *pdb, const struct cil_db *db)
- {
+@@ -700,12 +700,10 @@ static int __cil_typeattr_bitmap_init(policydb_t *pdb)
  	int rc = SEPOL_ERR;
+ 	uint32_t i;
  
--	rc = cil_portcon_to_policydb(pdb, db->portcon);
--	if (rc != SEPOL_OK) {
--		goto exit;
--	}
--
--	rc = cil_netifcon_to_policydb(pdb, db->netifcon);
--	if (rc != SEPOL_OK) {
--		goto exit;
--	}
-+	if (db->target_platform == SEPOL_TARGET_SELINUX) {
-+		rc = cil_portcon_to_policydb(pdb, db->portcon);
-+		if (rc != SEPOL_OK) {
-+			goto exit;
-+		}
+-	pdb->type_attr_map = cil_malloc(pdb->p_types.nprim * sizeof(ebitmap_t));
+-	pdb->attr_type_map = cil_malloc(pdb->p_types.nprim * sizeof(ebitmap_t));
++	pdb->type_attr_map = cil_calloc(pdb->p_types.nprim, sizeof(ebitmap_t));
++	pdb->attr_type_map = cil_calloc(pdb->p_types.nprim, sizeof(ebitmap_t));
  
--	rc = cil_nodecon_to_policydb(pdb, db->nodecon);
--	if (rc != SEPOL_OK) {
--		goto exit;
--	}
-+		rc = cil_netifcon_to_policydb(pdb, db->netifcon);
-+		if (rc != SEPOL_OK) {
-+			goto exit;
-+		}
- 
--	rc = cil_fsuse_to_policydb(pdb, db->fsuse);
--	if (rc != SEPOL_OK) {
--		goto exit;
--	}
-+		rc = cil_nodecon_to_policydb(pdb, db->nodecon);
-+		if (rc != SEPOL_OK) {
-+			goto exit;
-+		}
- 
--	rc = cil_genfscon_to_policydb(pdb, db->genfscon);
--	if (rc != SEPOL_OK) {
--		goto exit;
--	}
-+		rc = cil_fsuse_to_policydb(pdb, db->fsuse);
-+		if (rc != SEPOL_OK) {
-+			goto exit;
-+		}
- 
--	rc = cil_ibpkeycon_to_policydb(pdb, db->ibpkeycon);
--	if (rc != SEPOL_OK) {
--		goto exit;
--	}
-+		rc = cil_genfscon_to_policydb(pdb, db->genfscon);
-+		if (rc != SEPOL_OK) {
-+			goto exit;
-+		}
- 
--	rc = cil_ibendportcon_to_policydb(pdb, db->ibendportcon);
--	if (rc != SEPOL_OK) {
--		goto exit;
--	}
-+		rc = cil_ibpkeycon_to_policydb(pdb, db->ibpkeycon);
-+		if (rc != SEPOL_OK) {
-+			goto exit;
-+		}
- 
--	if (db->target_platform == SEPOL_TARGET_XEN) {
-+		rc = cil_ibendportcon_to_policydb(pdb, db->ibendportcon);
-+		if (rc != SEPOL_OK) {
-+			goto exit;
-+		}
-+	} else if (db->target_platform == SEPOL_TARGET_XEN) {
- 		rc = cil_pirqcon_to_policydb(pdb, db->pirqcon);
- 		if (rc != SEPOL_OK) {
+ 	for (i = 0; i < pdb->p_types.nprim; i++) {
+-		ebitmap_init(&pdb->type_attr_map[i]);
+-		ebitmap_init(&pdb->attr_type_map[i]);
+ 		if (ebitmap_set_bit(&pdb->type_attr_map[i], i, 1)) {
+ 			rc = SEPOL_ERR;
  			goto exit;
-diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
-index 25d529413374..2ea641fdcc5e 100644
---- a/libsepol/tests/libsepol-tests.c
-+++ b/libsepol/tests/libsepol-tests.c
-@@ -89,6 +89,7 @@
- #include "test-cil-context.h"
- #include "test-cil-cond-typerule.h"
- #include "test-cil-copy-stmts.h"
-+#include "test-cil-target.h"
- #include "test-bounds-cond.h"
- #include "test-cil-write-ast-classorder.h"
- #include "test-cil-write-ast-blockinherit.h"
-@@ -209,6 +210,7 @@ static bool do_tests(int interactive, int verbose)
- 	DECLARE_SUITE(cil_context);
- 	DECLARE_SUITE(cil_cond_typerule);
- 	DECLARE_SUITE(cil_copy_stmts);
-+	DECLARE_SUITE(cil_target);
- 	DECLARE_SUITE(bounds_cond);
- 	DECLARE_SUITE(cil_write_ast_classorder);
- 	DECLARE_SUITE(cil_write_ast_blockinherit);
-diff --git a/libsepol/tests/test-cil-target.c b/libsepol/tests/test-cil-target.c
+diff --git a/libsepol/tests/.gitignore b/libsepol/tests/.gitignore
+index ac53817c1efc..24b73d814e1b 100644
+--- a/libsepol/tests/.gitignore
++++ b/libsepol/tests/.gitignore
+@@ -10,3 +10,4 @@ libsepol-tests
+ /regression/test_cil_rangetransition
+ /regression/test_neverallowxperm_cond
+ /regression/test_cil_deny_tail
++/regression/test_cil_typeattr_oom
+diff --git a/libsepol/tests/Makefile b/libsepol/tests/Makefile
+index 5d30ffc49bcf..d411290e247a 100644
+--- a/libsepol/tests/Makefile
++++ b/libsepol/tests/Makefile
+@@ -62,6 +62,7 @@ clean:
+ 	rm -f regression/test_typebounds_depth
+ 	rm -f regression/test_neverallowxperm_cond
+ 	rm -f regression/test_cil_deny_tail
++	rm -f regression/test_cil_typeattr_oom
+ 	rm -f regression/test_cil_context_cats
+ 	rm -f regression/test_cil_empty_allowx
+ 	rm -f regression/test_cil_permissionx_range
+@@ -109,6 +110,13 @@ test: test-cil-deny-tail
+ test-cil-deny-tail: regression/test_cil_deny_tail
+ 	./regression/test_cil_deny_tail
+ 
++regression/test_cil_typeattr_oom: regression/test_cil_typeattr_oom.c $(LIBSEPOL)
++	$(CC) $(CPPFLAGS) -I../cil/include $(CFLAGS) $(LDFLAGS) -o $@ $< $(LIBSEPOL) -Wl,--wrap=malloc
++
++test: test-cil-typeattr-oom
++test-cil-typeattr-oom: regression/test_cil_typeattr_oom
++	./regression/test_cil_typeattr_oom
++
+ regression/test_conditional_order: regression/test_conditional_order.c $(LIBSEPOL)
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< $(LIBSEPOL)
+ 
+@@ -158,4 +166,4 @@ ifeq (,$(findstring -flto,$(CFLAGS) $(LDFLAGS)))
+ test: test-cil-hashtab-failure
+ endif
+ 
+-.PHONY: all policies clean test test-conditional-count test-typebounds-depth test-cil-deny-tail test-neverallowxperm-cond test-conditional-order test-cil-context-cats test-cil-empty-allowx test-cil-permissionx-range test-netifcon-order test-cil-hashtab-failure test-cil-rangetransition
++.PHONY: all policies clean test test-conditional-count test-cil-typeattr-oom test-typebounds-depth test-cil-deny-tail test-neverallowxperm-cond test-conditional-order test-cil-context-cats test-cil-empty-allowx test-cil-permissionx-range test-netifcon-order test-cil-hashtab-failure test-cil-rangetransition
+diff --git a/libsepol/tests/regression/test_cil_typeattr_oom.c b/libsepol/tests/regression/test_cil_typeattr_oom.c
 new file mode 100644
-index 000000000000..2e55e0994267
+index 000000000000..51170128f0f8
 --- /dev/null
-+++ b/libsepol/tests/test-cil-target.c
-@@ -0,0 +1,170 @@
-+#include "test-cil-target.h"
-+
-+#include "helpers.h"
-+
-+#include <sepol/cil/cil.h>
-+#include <sepol/policydb.h>
-+
-+#include <arpa/inet.h>
++++ b/libsepol/tests/regression/test_cil_typeattr_oom.c
+@@ -0,0 +1,91 @@
++#undef NDEBUG
++#include <assert.h>
++#include <errno.h>
++#include <stdio.h>
++#include <stdlib.h>
 +#include <string.h>
 +
-+extern int mls;
++#include <sepol/policydb.h>
 +
-+static const char base[] = "(class file (read))\n"
-+			   "(classorder (file))\n"
-+			   "(sid kernel)\n"
-+			   "(sidorder (kernel))\n"
-+			   "(category c0)\n"
-+			   "(categoryorder (c0))\n"
-+			   "(sensitivity s0)\n"
-+			   "(sensitivityorder (s0))\n"
-+			   "(user u)\n"
-+			   "(role r)\n"
-+			   "(userrole u r)\n"
-+			   "(userlevel u (s0))\n"
-+			   "(userrange u ((s0) (s0)))\n"
-+			   "(type t)\n"
-+			   "(roletype r t)\n"
-+			   "(context ctx (u r t ((s0) (s0))))\n"
-+			   "(sidcontext kernel ctx)\n"
-+			   "(allow t self (file (read)))\n";
++#include "../../cil/src/cil_binary.h"
 +
-+static const char selinux_contexts[] =
-+	"(portcon tcp 80 ctx)\n"
-+	"(netifcon eth0 ctx ctx)\n"
-+	"(nodecon (10.1.2.3) (255.255.255.255) ctx)\n"
-+	"(nodecon (2001:db8::) (ffff:ffff::) ctx)\n"
-+	"(fsuse xattr ext4 ctx)\n"
-+	"(genfscon proc \"/\" ctx)\n"
-+	"(ibpkeycon fe80:: (1 2) ctx)\n"
-+	"(ibendportcon mlx5_0 1 ctx)\n";
++static const char base[] =
++	"(handleunknown deny) (mls false) "
++	"(sid kernel) (sidorder (kernel)) "
++	"(sensitivity s0) (sensitivityorder (s0)) "
++	"(user system_u) (role test_r) (type test_t) (type a_t) (type b_t) "
++	"(userrole system_u test_r) (roletype test_r test_t) "
++	"(userlevel system_u (s0)) (userrange system_u ((s0) (s0))) "
++	"(sidcontext kernel (system_u test_r test_t ((s0) (s0)))) "
++	"(class file (read)) (classorder (file)) "
++	"(allow test_t self (file (read))) ";
 +
-+static const char xen_contexts[] = "(pirqcon 1 ctx)\n"
-+				   "(ioportcon (2 3) ctx)\n"
-+				   "(iomemcon (4 5) ctx)\n"
-+				   "(pcidevicecon 6 ctx)\n"
-+				   "(devicetreecon \"/path\" ctx)\n";
++/* Used in a rule and not empty, so it is kept and pass 2 sets up the maps. */
++static const char attr[] = "(typeattribute attr) "
++			   "(typeattributeset attr (a_t b_t)) "
++			   "(allow test_t attr (file (read))) ";
 +
-+int cil_target_test_init(void)
++static sepol_policydb_t *pdb;
++static unsigned int calls, fail_at;
++
++void *__real_malloc(size_t size);
++void *__wrap_malloc(size_t size);
++
++void *__wrap_malloc(size_t size)
 +{
-+	return 0;
++	void *ptr;
++
++	/* Count from the moment both maps exist: next come their nodes. */
++	if (pdb && pdb->p.attr_type_map && ++calls == fail_at) {
++		errno = ENOMEM;
++		return NULL;
++	}
++
++	/* Poison the block so that an unset pointer in it is a bad one. */
++	ptr = __real_malloc(size);
++	if (ptr)
++		memset(ptr, 0xa5, size);
++	return ptr;
 +}
 +
-+int cil_target_test_cleanup(void)
++static int build(cil_db_t *db, unsigned int n)
 +{
-+	return 0;
-+}
-+
-+static sepol_policydb_t *build(int target, int with_xen_contexts)
-+{
-+	cil_db_t *db = NULL;
-+	sepol_policydb_t *sepol_db = NULL;
 +	int rc;
 +
-+	cil_db_init(&db);
-+	cil_set_mls(db, mls);
-+	cil_set_target_platform(db, target);
-+	if (target == SEPOL_TARGET_XEN)
-+		cil_set_policy_version(db, POLICYDB_XEN_VERSION_MAX);
++	calls = 0;
++	fail_at = n;
++	assert(sepol_policydb_create(&pdb) == 0);
++	assert(sepol_policydb_set_typevers(pdb, POLICY_KERN) == 0);
++	rc = cil_binary_create_allocated_pdb(db, pdb);
++	sepol_policydb_free(pdb);
++	pdb = NULL;
++	return rc;
++}
 +
-+	rc = cil_add_file(db, "base.cil", base, strlen(base));
-+	CU_ASSERT_FATAL(rc == SEPOL_OK);
-+	rc = cil_add_file(db, "selinux.cil", selinux_contexts,
-+			  strlen(selinux_contexts));
-+	CU_ASSERT_FATAL(rc == SEPOL_OK);
-+	if (with_xen_contexts) {
-+		rc = cil_add_file(db, "xen.cil", xen_contexts,
-+				  strlen(xen_contexts));
-+		CU_ASSERT_FATAL(rc == SEPOL_OK);
-+	}
-+	rc = cil_compile(db);
-+	CU_ASSERT_FATAL(rc == SEPOL_OK);
-+	rc = cil_build_policydb(db, &sepol_db);
-+	CU_ASSERT_FATAL(rc == SEPOL_OK);
++static void check(const char *extra, unsigned int nodes)
++{
++	cil_db_t *db;
++	unsigned int n;
++
++	cil_db_init(&db);
++	assert(cil_add_file(db, "base.cil", base, strlen(base)) == 0);
++	if (extra)
++		assert(cil_add_file(db, "extra.cil", extra, strlen(extra)) ==
++		       0);
++	assert(cil_compile(db) == 0);
++
++	assert(build(db, 0) == SEPOL_OK);
++	for (n = 1; n <= nodes; n++)
++		assert(build(db, n) == SEPOL_ERR);
 +
 +	cil_db_destroy(&db);
-+
-+	return sepol_db;
 +}
 +
-+/* Expect exactly one object context in slot i of the policy and return it. */
-+static const ocontext_t *single(const policydb_t *p, unsigned int i)
++int main(void)
 +{
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(p->ocontexts[i]);
-+	CU_ASSERT_PTR_NULL(p->ocontexts[i]->next);
-+
-+	return p->ocontexts[i];
-+}
-+
-+/*
-+ * A Xen policy gives the slots of the SELinux object contexts to its own kinds
-+ * of objects: an IPv4 nodecon kept in its slot would come out a pcidevicecon.
-+ */
-+static void test_cil_target_xen_selinux_contexts(void)
-+{
-+	sepol_policydb_t *sepol_db = build(SEPOL_TARGET_XEN, 0);
-+	unsigned int i;
-+
-+	for (i = OCON_XEN_ISID + 1; i < OCON_NUM; i++)
-+		CU_ASSERT_PTR_NULL(sepol_db->p.ocontexts[i]);
-+	CU_ASSERT_PTR_NULL(sepol_db->p.genfs);
-+
-+	sepol_policydb_free(sepol_db);
-+}
-+
-+static void test_cil_target_xen_all_contexts(void)
-+{
-+	sepol_policydb_t *sepol_db = build(SEPOL_TARGET_XEN, 1);
-+	const policydb_t *p = &sepol_db->p;
-+	unsigned int i;
-+
-+	CU_ASSERT_EQUAL(single(p, OCON_XEN_PIRQ)->u.pirq, 1);
-+	CU_ASSERT_EQUAL(single(p, OCON_XEN_IOPORT)->u.ioport.low_ioport, 2);
-+	CU_ASSERT_EQUAL(single(p, OCON_XEN_IOMEM)->u.iomem.low_iomem, 4);
-+	CU_ASSERT_EQUAL(single(p, OCON_XEN_PCIDEVICE)->u.device, 6);
-+	CU_ASSERT_STRING_EQUAL(single(p, OCON_XEN_DEVICETREE)->u.name, "/path");
-+	for (i = OCON_XEN_DEVICETREE + 1; i < OCON_NUM; i++)
-+		CU_ASSERT_PTR_NULL(p->ocontexts[i]);
-+	CU_ASSERT_PTR_NULL(p->genfs);
-+
-+	sepol_policydb_free(sepol_db);
-+}
-+
-+static void test_cil_target_selinux_all_contexts(void)
-+{
-+	sepol_policydb_t *sepol_db = build(SEPOL_TARGET_SELINUX, 1);
-+	const policydb_t *p = &sepol_db->p;
-+
-+	CU_ASSERT_PTR_NULL(p->ocontexts[OCON_FS]);
-+	CU_ASSERT_EQUAL(single(p, OCON_PORT)->u.port.low_port, 80);
-+	CU_ASSERT_STRING_EQUAL(single(p, OCON_NETIF)->u.name, "eth0");
-+	CU_ASSERT_EQUAL(single(p, OCON_NODE)->u.node.addr, htonl(0x0a010203));
-+	CU_ASSERT_STRING_EQUAL(single(p, OCON_FSUSE)->u.name, "ext4");
-+	CU_ASSERT_EQUAL(single(p, OCON_NODE6)->u.node6.addr[0],
-+			htonl(0x20010db8));
-+	CU_ASSERT_EQUAL(single(p, OCON_IBPKEY)->u.ibpkey.low_pkey, 1);
-+	CU_ASSERT_EQUAL(single(p, OCON_IBENDPORT)->u.ibendport.port, 1);
-+	CU_ASSERT_PTR_NOT_NULL(p->genfs);
-+
-+	sepol_policydb_free(sepol_db);
-+}
-+
-+int cil_target_add_tests(CU_pSuite suite)
-+{
-+	if (NULL == CU_add_test(suite, "cil_target_xen_selinux_contexts",
-+				test_cil_target_xen_selinux_contexts)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	if (NULL == CU_add_test(suite, "cil_target_xen_all_contexts",
-+				test_cil_target_xen_all_contexts)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	if (NULL == CU_add_test(suite, "cil_target_selinux_all_contexts",
-+				test_cil_target_selinux_all_contexts)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
++	/* A type takes a node in each of the two maps, an attribute in one. */
++	check(NULL, 6);
++	check(attr, 7);
++	puts("CIL type/attribute map out of memory: 13 cases passed");
 +	return 0;
 +}
-diff --git a/libsepol/tests/test-cil-target.h b/libsepol/tests/test-cil-target.h
-new file mode 100644
-index 000000000000..7e3c0aff2cc4
---- /dev/null
-+++ b/libsepol/tests/test-cil-target.h
-@@ -0,0 +1,10 @@
-+#ifndef TEST_CIL_TARGET_H__
-+#define TEST_CIL_TARGET_H__
-+
-+#include <CUnit/Basic.h>
-+
-+int cil_target_test_init(void);
-+int cil_target_test_cleanup(void);
-+int cil_target_add_tests(CU_pSuite suite);
-+
-+#endif
 -- 
 2.56.1
 
