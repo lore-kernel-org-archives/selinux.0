@@ -1,80 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798492044;
-	b=kTnBV/dx2zC2c3rD3UE52KnQ0paFQOPU6vi9zMaOcxMgKuYDwX3pWpho7Ey33lg/qiam
-	 1Y9uRHNITfd7iEzxQhqbsiGUzSJ7oFNKVBs5wNifQC39jKFfjXBU0O6KvvjVRfnsplnAn
-	 310KKBQAr6cWaBdbJiVJOmqvfyWLoh89wfQ8mx19go3Mp+APzo05Jr1liEzCQNuPU7lYO
-	 w/+FrFUKxJb0mdLiQRJ+wykDdBz+P3H6Nhl18z5JbYfdH+FjENVWamAN1d9udcQouB8C+
-	 +LDt1DJSlsCur5dTQj4V1+HT3q8qOZC3BZTuF/F3d7VQx37rN9ZPWxDC5RYkTEkOVSg==
+	b=Se6LGkzS5I2+4UcY+hLc6pnFtchDoDATBP8tkQCwvk3sbReTBOVnXntI7/g9F9Oum1xx
+	 YAbhkhlMe8aSqE/urxWC3uDHQjrFmyhIqxyUxIrQX9zTgC1kd2/hXZZ07L/5ly6o6ibB3
+	 f3qMdq0+zTD+mFNM6QcgLaq8qlbhnF/xGCtLMCYvZ0uePGkz+ax8XLKOJztadS8+wasoA
+	 3ysrvGadLs57mE3LFnNEvXgSDSM3rHTmUSyFxyRgl83Z/XZn1/Odb4jIap3jiYoupPH9J
+	 ylcKvokTO4JRw0+Zo2izKLEHBXY3xJYLNThkKf64zZpD++V/hfzuPUC4NYohS2X4QkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798492044;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=rAMnLxQU1A1KOzvLehjE4cs1kxS5JEmTIvruPNbCgRw=;
-	b=r6Z6zo7WUB1sBPL6b04XMlUgSwvEU5FwPT0qBc5/LEYxM+KbtwBeWQUog3hUhS6WapI1
-	 Hid/JNQwRMBQKtrWP5DK+4D4/Vrf5sb+en6cBBWDkF15npCwUPlNryQAk2a/Zl99mCniT
-	 eLgOjDk1ZpxBqhWxvx2WT5dzp59tjzKiDMqNEM8LrzZLYTnOhY0RyUdiyi4NhcuWtV0za
-	 pzvD4YxN4KMu91Fq9JsQlOPP7VmjvChR3Ll3tLTFe1KLpix0B8vIX/ArQyWIFqiznN3c0
-	 4Q7whfS8vCWYCwKf9vSXeGfK4ovRlf9NXjW0cmjSoW+maa/UMa2Kaz1B1lw2mDXH/6A==
+	bh=ZJ466wlCDJNbXNdU0bDtmFAv/cZqrJ2nRFlwXMO1Mmc=;
+	b=ldGaBjDwZXq68okBuio9efFbpsui6Kp6Y7KK5gcYDGbTb9nmOnke8r96sNHwToJODxAO
+	 4cacKmRV5A+HUAsKmr/27LXMybS/i7aVKuHT/l9jLrLPaPzjGJqLHbu/TGICU+0T6sF1Q
+	 DklgC7ZS3Mwgs4IXFUDZENhfFNHT74TnDHIYPJ3hIQfUOaKwa+2BCkZdYo+NuYChVDVMY
+	 sAKtj4SNaav98i+PVJUSNqeRdzCUIPDSbJbjc4OP6seKx8dfQsgCn752ULt7CuXjfRGEC
+	 9UOaEgszwTRdEOIPyQEoxbflFqhUMDCrrzIs/QFskj+Ezflaik7q0wMe+qSZ6FVz8Rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vYe9RfST;
-	arc=none smtp.remote-ip=209.85.222.170
-Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QqHzkNoe;
+	arc=none smtp.remote-ip=209.85.222.181
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECD3F606A31F
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:07:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECD3F606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 455B9606A683
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:07:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 455B9606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vYe9RfST
-Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-94c649bfee7so428042885a.0
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:07:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QqHzkNoe
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-95284f2cf2aso575088785a.1
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:07:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798492043; x=1799096843; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rAMnLxQU1A1KOzvLehjE4cs1kxS5JEmTIvruPNbCgRw=;
-        b=vYe9RfSTi1VvryHhKFXkcrgfyhVzH7YkKpTiDPIBv6lXeF5ijLgcJc5Y4uCkzbU7Gz
-         Ef8sJaE+o+KHJYF5poJprLDTyB3ChKsEzYyVQquMIgd5MewwI1AWURrS6JgDbHb5MttZ
-         aXdVMBeaCKuOn8rWRukoEZY60fVtCWWQ0rXFGCQH9l9vwjeorsR2nto8bIzozZNO6wqI
-         co0kT5I/xFA9E0S2eTx2u8czYZ+ibDvlLpVwliSszNqhpFOPXJ52h1J7dmN3twlpyQ2k
-         VzlRuv4d3svcB3TxdLrM/BitUGB8hTlJagSCmSyczRR//JOhPqWZkoreKIF5VMehPcBg
-         1TNg==
+        bh=ZJ466wlCDJNbXNdU0bDtmFAv/cZqrJ2nRFlwXMO1Mmc=;
+        b=QqHzkNoebNmnh/7iUK8WMM29y8UrpXJDG6zCzNUVP5G/yfXsf+2n+6oaAUjCXZfVYw
+         vn4piOQ969wEboVXnzr3DOWEcSAsL5jN+thy+5ovild9CXPrXBhXljOuHyvAbWEHKPX1
+         tqREWSS7hFqEEN2qEjk1fX8BKPzyQT01z2G00tjM8WBB+uL87vXBk5wH4gMkuB9W4zfU
+         +nQAnneXXsRrYMKGzE5xDVWr0fJIXsSNYcSUROcjKwr72gLMhtL1IDINzRAzfXHe5+DP
+         MLYNuqAq3WJkW32WtjdImYpLESleR9O6c5JLoTFZn5VlzRLK0mVZM4p5L1jhQ6oHvrZf
+         Yx5g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798492043; x=1799096843;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rAMnLxQU1A1KOzvLehjE4cs1kxS5JEmTIvruPNbCgRw=;
-        b=LbCmcFgOOMK4B+Zzl9lc+fwt7uVAKmp3NQtfKfUYOnkyx8GcwXl5SkNcbEAK4P5N9W
-         UVeV3KunVTyeM+WZYtqBU+X+m0dXxt3sQLCzxe6tsncFPHUHxcsVkW9PiBxX4HrjzX4a
-         zhbD5BAsjz5fheseRk3vleSwYq8FgvrWmqLjjiJOPzNxMY7yR0QdN03RzCAX0i/N5zSe
-         7EVQktYeKxpGA7OfRxc3MhwHQzLLrbNxb40ppKrfpJ0XMvP8WtNFNyO+C5jC76RzcjyA
-         XIjfyfZC1kJiEHw/6JQfMimNggm9/bak6/cTH1ze9DUzUYT7+cLHLL2sA39j+I2IGTxT
-         YLhQ==
-X-Gm-Message-State: AB4q+uGKv1bzASlVwc1UWRHEi2XatfaFcKV96tO1xEWxXYLKj6pWx9nC
-	i4Ol0ne1LPc2GeFaekIP30djpk7l7V+g2Y4BUl5rcHaxXHk8evL0M8P+Wpjd1qGs
-X-Gm-Gg: AZFdTZfM7eHkXQ/XN9rcgSSFfhn5uIWtwdkxtOJYogqV3Ow0pvEmLyHBAWr6DOhns+0
-	+39NRlKbV9wfMbvJMbyCzvKFFaqKw3kT6cBquAJhJcaHAZFo5k50BZj4aCam9iysa8iHpSuIGrA
-	C95XUJUs0rmy9v8kQ1F7dyhM3plVclSZsj8YQ8Ra4p4ZXBPaMSF+TnAu/hewPm2VEQk94DAkB4S
-	Gdob3HEvC4wdi7S3iyNorYBS9qB4YCet4Vz39mB0eqITA3boudb6X8SptHwvhWjnjPuYpwBFPTE
-	VMxQrf+kSRXP+khpZn+ttUeiXIEv21g9ahvepVQwl8g0R1wHnBaVsijD/LBOKvSURV80zE9dUtb
-	p2b+kDypy9pfScDk1b/Gm9BT7vM14FAwIgN0Zkc5Bo9LPXYS9SOOu4o69fKA+yhJLtGnkpF8LCR
-	6K8LkAWhkSxu2cLkqS7SFyZIeBBKDsWYFe1a5BoPeHHyVI0UcxKvV99nBrHxkW1aro5lQUGlaHe
-	Ee63bPBjlRj0TYr/dlkSGh7V91NUmtJBGdBIAwXV9Q9hxDoAO2qKs4DJvp6YaW7d38w+do1hRYj
-	k1OpEyFQNPH34oEv3FB6AeqAOVpCbWPTSDPkl4uzCYEW+iK1CVgvPu3FeiflfzIxfc162FRblvF
-	ni+gCxEy6ylzAidsFf3lA/1piloeqJrzQVdc6fiRkamyesWkFDIFxEZSHex7MFrf+1PW4/qNjcS
-	hzHFKCU8pc9ljTMweMGCmh8uswBrMGZNd55bCe9F7Yf+EO3rQpBrQc7+3YOPhndjHC5nTQ
-X-Received: by 2002:a05:620a:1a11:b0:94a:b1f1:15c4 with SMTP id af79cd13be357-9562e0f19cfmr3868344785a.47.1798492042467;
-        Mon, 28 Dec 2026 13:07:22 -0800 (PST)
+        bh=ZJ466wlCDJNbXNdU0bDtmFAv/cZqrJ2nRFlwXMO1Mmc=;
+        b=zaoCDJTCggsHEuITb7BFAlSLfZxN8EGEXEUEb6d0wSdNpHotFUsdqWIG9Ex+kDDrYv
+         FLIO2kCrG0shjnjA6TaUVlh+tLOfzKqOPeQtLMv+TvDey8I+I2QRWtG07FffL+wEcoPU
+         7r3EiNa9OwIaiG2Hf0nmd0RE6xVpGKuJLTJRTIqwX38HNw58Wz0Nr8mh0bEJsJneuehb
+         RCh6gcLHquN66zDzFsDYjctcBh8KIQ3zGJz84pSr+F94g2QpiE6zTBObECy1o7REOyQj
+         xWw/yrRrJM9I8IbazDZhbQGYBkAKTA89x1ivRPzedo26SNLzXvw0YzNEacDwRe4NbZEk
+         UbUA==
+X-Gm-Message-State: AB4q+uG3IDOnAmgFdSD9CUeztBpE9pBZHROCPp3lfD6pOHxxJBFxOWdq
+	sgmRgutF7kxrOJczW2Wq74MlRyHC1G82blNCBB5TwaBRJXhVbAb3coU2CCBfo/Nl
+X-Gm-Gg: AZFdTZeAev96j7fxyK3D2Ndzu+bzmwKrtHBzH9v8IhFuwWpDh5mAvKzOUjJQU+gYbeL
+	QWFG/rXkauWslePE/YDklJWJobzCPZlJWNw4cKLUytLkR5hQrGPgAdVj/9Hc8KRrh3aHFlU8jQT
+	d7tTDk0kt7hKlidcTIRF3s2ZCJMMMJwR7hKRI+8wxP+VGJGkzcF+OVUTcy0BVVQ8xqzWCBDDPgM
+	aRU7rqip8BonogMuFOOnPL2x5xe7Ja5NUxwqHmYus4al/+ByMJSaMiuPw0HHG+72iZtpoH1a2c5
+	UNOpEOATFGq0gGui8+1O7ke5nscNc1sY/BEBVUkLUzQCeNJ2ohSBR5rel022XT66hBPrjlXSlcQ
+	nlO5djFkCWPVeWO1yUb0jNYx2Wr4DBxhtnwtA36OF/WU7eNpyoo5kVsLllPGryIQt/1oWiV1cSf
+	vjRHgsCHAfHnS1zD+HNf7htVneKA02gMBrXdq6OTGHuymMxH2qr6/Y19s5QwQGMtHyyVVDluFL/
+	GLdxenKBpwibjutDC+NwCkSjrOhjEIeaNmxfKk9c0EbtsqZ6G2VZoujFS91g0ytdKvtHyNDCSh6
+	eOKTA50LsA878etZUmujMhNx9dKWs0W35tnRS7CXtmxZ8VxDOZz2eNE3TztM1MWVxuOTDtkzwj/
+	VUfEaF9Vd5Gn/ZbsQp5OJO3duLTLkogkNjHc5Coaw4fhwkN7lg/a+FtC0xoOakK0I2+L76VG6tz
+	LfMId6K5QkixZCvIsPgZ3eOraFrPRw+BvaK3jQ3GQhh4ZMvovAPc30KPZmkGRf3eZwM9LF
+X-Received: by 2002:a05:620a:6786:b0:949:6027:7580 with SMTP id af79cd13be357-9562d656530mr2745989285a.83.1798492043211;
+        Mon, 28 Dec 2026 13:07:23 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 021/423] sandbox/seunshare: keep the copy of the -t directory in a directory of its own
-Date: Mon, 28 Dec 2026 15:59:32 -0500
-Message-ID: <20261228210648.3758819-21-stephen.smalley.work@gmail.com>
+Subject: [PATCH 022/423] newrole: only take the name of a device in /dev for the terminal
+Date: Mon, 28 Dec 2026 15:59:33 -0500
+Message-ID: <20261228210648.3758819-22-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,632 +104,274 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-For -t, seunshare mounts a copy of the directory on /tmp of the
-sandbox.  The copy is /tmp/.sandbox-UID-XXXXXX, has the context of the
-sandbox and belongs to root, with an ACL entry for the caller, so that
-the sandboxed program cannot change its mode.  That does not hold when
-root is the caller: the program then owns the copy, the policy lets it
-change the mode, and it can so open the copy to the other users of the
-system for as long as the sandbox runs and, where /tmp is not mounted
-nosuid, leave a set-user-ID root copy of a shell there for them.
+newrole gives the name that ttyname() returns for standard input to PAM
+as PAM_TTY and to libaudit, which writes it into the USER_ROLE_CHANGE
+record as it is. ttyname() returns the name that the terminal was
+opened by if that name leads to the terminal at the time of the call.
+A caller that can mount in a user namespace of its own opens its
+terminal through a directory of its choice there, and leaves a symbolic
+link to the terminal at the same path outside. With a directory called
+"pts res=failed terminal=", the record of a role change that succeeded
+has a res=failed field before the real one, and with a 0x1d byte in the
+name, auparse does not show the rest of the record.
 
-Put the copy one level down, as sandbox does for the directories that
-it creates: /tmp/.sandbox-UID-XXXXXX is now a directory that only root
-and the caller can search, that keeps the default context and is not
-mounted in the sandbox, and the copy is the directory tmp in it.  The
-program cannot reach that directory to change its mode, so other users
-are kept out whatever the mode of the copy becomes.
+Refuse to go on with a name that is not a path in /dev made of letters,
+digits and "/", "-", "_" and ".", and keep the name in a buffer of
+newrole, where a later ttyname() call of a PAM module does not replace
+it.
 
-The caller can search the new directory, but not write to it.  The
-name in /tmp is no longer the last component of the path of the copy,
-so keep the directory open, and empty and remove the copy through that
-descriptor rather than through whatever the name refers to at the end.
-The sandbox does not get the descriptor.
-
-The new test runs seunshare as root of a user namespace with a command
-that opens its /tmp to everybody and, where the namespace can have more
-users, set-user-ID for a caller who is not root: only the caller
-reaches the copy, the caller cannot replace it, and it is copied back
-and removed.  Without the change, root's copy is open to all.
-
-The test works in the /tmp and the home directories of the system unless
-it mounts a tmpfs on them, and its mount namespace does not change that.
-It therefore skips where such a mount fails, before it creates or changes
-anything, and removes nothing in the end.  Once the mounts have worked, a
-seunshare that does not start the command is a failure.
-
-The test is skipped where a process cannot drop its capabilities the
-way seunshare does, as in the user namespace of some containers: the
-mounts that the test needs work there, and seunshare still cannot run.
-
-Fixes: 31edb319affb ("policycoreutils: sandbox: rewrite /tmp handling")
-Reference: ANT-2026-68TRUD8M
+Reference: ANT-2026-F3GAVI5B
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- sandbox/Makefile                              |   1 +
- sandbox/seunshare.8                           |   6 +-
- sandbox/seunshare.c                           | 184 ++++++++++++----
- .../tests/test_seunshare_tmpdir_private.py    | 206 ++++++++++++++++++
- 4 files changed, 349 insertions(+), 48 deletions(-)
- create mode 100644 sandbox/tests/test_seunshare_tmpdir_private.py
+ policycoreutils/newrole/newrole.c             | 46 +++++++++--
+ .../newrole/tests/test_controlling_tty.c      | 77 +++++++++++++++----
+ 2 files changed, 98 insertions(+), 25 deletions(-)
 
-diff --git a/sandbox/Makefile b/sandbox/Makefile
-index 6f0eb5d738e3..d84c3b51b0b4 100644
---- a/sandbox/Makefile
-+++ b/sandbox/Makefile
-@@ -56,6 +56,7 @@ test: seunshare tests/fail_caps.so
- 	@$(PYTHON) tests/test_save_prompt.py -v
- 	@$(PYTHON) tests/test_seunshare_signals.py -v
- 	@$(PYTHON) tests/test_interrupt.py -v
-+	@$(PYTHON) tests/test_seunshare_tmpdir_private.py -v
+diff --git a/policycoreutils/newrole/newrole.c b/policycoreutils/newrole/newrole.c
+index 169cfdba8459..a9785ca8f5b1 100644
+--- a/policycoreutils/newrole/newrole.c
++++ b/policycoreutils/newrole/newrole.c
+@@ -1084,28 +1084,32 @@ err_free:
+ }
  
- clean:
- 	-rm -f seunshare *.o *~ tests/*.so
-diff --git a/sandbox/seunshare.8 b/sandbox/seunshare.8
-index e355b314c1e4..219917b11539 100644
---- a/sandbox/seunshare.8
-+++ b/sandbox/seunshare.8
-@@ -35,7 +35,11 @@ cleans up has no effect.
- Alternate homedir to be used by the application. Homedir must be owned by the user
- .TP
- \fB\-t\ tmpdir
--Use alternate temporary directory to mount on /tmp. tmpdir must be owned by the user
-+Use alternate temporary directory to mount on /tmp. tmpdir must be owned by the user.
-+What is mounted is a copy of tmpdir, which is copied back when the application
-+has ended. The copy is kept in a directory in /tmp that only root and the user
-+can search, so that the mode which the application gives its /tmp does not
-+open the copy to other users.
- .TP
- \fB\-r\ runuserdir
- Use alternate temporary directory to mount on XDG_RUNTIME_DIR (/run/user/$UID). runuserdir must be owned by the user
-diff --git a/sandbox/seunshare.c b/sandbox/seunshare.c
-index 520a04be16bb..de073a17a756 100644
---- a/sandbox/seunshare.c
-+++ b/sandbox/seunshare.c
-@@ -672,17 +672,52 @@ static int setfsuid_checked(uid_t old, uid_t new)
+ /*
+- * Set *ttyn to the name of the terminal on standard input, or to NULL if
+- * standard input is not a terminal. Returns zero on success, non-zero if
+- * standard input is a terminal whose name cannot be told.
++ * Set *ttyn to the name of the terminal on standard input, in buf, or to
++ * NULL if standard input is not a terminal. Returns zero on success,
++ * non-zero if standard input is a terminal whose name cannot be told.
+  *
+  * Such a terminal could not be relabeled for the new context, nor checked
+  * for a change of level, and the new shell or command would have it all
+  * the same, also as its controlling terminal: see drop_controlling_tty().
+  *
+- * ttyname() and isatty() ask the line discipline of the terminal, which
++ * ttyname_r() and isatty() ask the line discipline of the terminal, which
+  * any process that has the terminal open can change: with one that answers
+  * nothing (N_NULL) both fail on a terminal as they do on a pipe, and the
+  * new shell or command only has to set the usual one again. The window
+  * size is kept by the terminal itself, whatever the line discipline; a
+  * terminal that has been hung up does not have it, nor anything else.
++ *
++ * The name is kept in a buffer of newrole: a PAM module that calls
++ * ttyname() would replace what that function returns.
+  */
+-static int get_tty_name(char **ttyn)
++static int get_tty_name(char *buf, size_t size, char **ttyn)
+ {
+ 	struct winsize ws;
+ 
+-	*ttyn = ttyname(STDIN_FILENO);
+-	if (*ttyn && **ttyn != '\0')
++	if (!ttyname_r(STDIN_FILENO, buf, size) && buf[0] != '\0') {
++		*ttyn = buf;
+ 		return 0;
++	}
+ 
+ 	*ttyn = NULL;
+ 	if (isatty(STDIN_FILENO) || !ioctl(STDIN_FILENO, TIOCGWINSZ, &ws))
+@@ -1113,6 +1117,27 @@ static int get_tty_name(char **ttyn)
  	return 0;
  }
  
-+/**
-+ * Give the calling user @perm on the directory @fd through an ACL entry for
-+ * its UID rather than through the group, which may have other members who
-+ * must not be able to read or populate the sandbox /tmp. The owner keeps
-+ * all access, the group and others get none. Fails if the file system does
-+ * not support ACLs instead of falling back to the group.
++/*
++ * Return whether the name is one that a terminal device has: a path in
++ * /dev, of letters, digits and "/", "-", "_" and ".", without "..".
++ *
++ * The name goes to PAM and into the audit record as it is. ttyname() also
++ * returns the name that the caller opened the terminal by, if that still
++ * leads to the terminal, and the caller can make that a name with spaces and
++ * with fields of an audit record in it.
 + */
-+static int set_user_acl(int fd, uid_t uid, unsigned int perm)
++static int tty_name_ok(const char *name)
 +{
-+	/* u::rwx,u:<caller>:<perm>,g::---,m::<perm>,o::--- */
-+	const __le16 rwx = htole16(ACL_READ | ACL_WRITE | ACL_EXECUTE);
-+	const __le32 no_id = htole32(ACL_UNDEFINED_ID);
-+	const struct {
-+		struct posix_acl_xattr_header hdr;
-+		struct posix_acl_xattr_entry ent[5];
-+	} acl = {
-+		.hdr = { htole32(POSIX_ACL_XATTR_VERSION) },
-+		.ent = {
-+			{ htole16(ACL_USER_OBJ), rwx, no_id },
-+			{ htole16(ACL_USER), htole16(perm), htole32(uid) },
-+			{ htole16(ACL_GROUP_OBJ), htole16(0), no_id },
-+			{ htole16(ACL_MASK), htole16(perm), no_id },
-+			{ htole16(ACL_OTHER), htole16(0), no_id },
-+		},
-+	};
++	if (strncmp(name, "/dev/", 5) != 0 || strstr(name, ".."))
++		return 0;
 +
-+	return fsetxattr(fd, "system.posix_acl_access", &acl, sizeof(acl), 0);
++	for (const char *p = name; *p; p++) {
++		if (!isalnum((unsigned char)*p) && !strchr("/-_.", *p))
++			return 0;
++	}
++	return 1;
 +}
 +
-+/* The name of the runtime temporary directory in its parent directory. */
-+#define TMPDIR_NAME "tmp"
-+
- /**
-  * Clean up runtime temporary directory.  Returns 0 if no problem was detected,
-  * >0 if some error was detected, but errors here are treated as non-fatal and
-  * left to tmpwatch to finish incomplete cleanup.
-  * If @copy_content is set, the content is first copied back to the
-  * user-specified directory, which must be passed pinned as @src_fd.
-+ * @parent_fd is the pinned parent directory of @tmpdir: what is removed is
-+ * removed in it, whatever its name in /tmp refers to by now.
-  */
--static int cleanup_tmpdir(const char *tmpdir, int src_fd, struct passwd *pwd,
--			  int copy_content)
-+static int cleanup_tmpdir(const char *tmpdir, int parent_fd, int src_fd,
-+			  struct passwd *pwd, int copy_content)
- {
- 	char **args;
-+	char *parent;
- 	int rc = 0;
+ /*
+  * Give up the controlling terminal, for this process and for those that it
+  * starts. Returns zero on success, non-zero otherwise.
+@@ -1205,6 +1230,7 @@ int main(int argc, char *argv[])
  
- 	/* rsync files back */
-@@ -720,24 +755,35 @@ static int cleanup_tmpdir(const char *tmpdir, int src_fd, struct passwd *pwd,
- 			_("unable to switch to user for removing files under tmp dir\n"));
- 		return ++rc;
+ 	struct passwd pw; /* struct derived from passwd file line */
+ 	char *ttyn = NULL; /* tty path */
++	char ttyn_buf[256];
+ 
+ 	char **old_environ;
+ 	int preserve_environment;
+@@ -1278,7 +1304,7 @@ int main(int argc, char *argv[])
+ 		return -1;
  	}
--	if (!rm_rf(AT_FDCWD, tmpdir, 0, false)) {
-+	if (!rm_rf(parent_fd, TMPDIR_NAME, 0, false)) {
+ 
+-	if (get_tty_name(&ttyn)) {
++	if (get_tty_name(ttyn_buf, sizeof(ttyn_buf), &ttyn)) {
  		fprintf(stderr,
- 			_("Failed to recursively remove directory %s\n"),
- 			tmpdir);
- 		rc++;
- 	}
- 
--	/* Then remove the tmpdir itself as root */
-+	/* Then remove the tmpdir itself and its parent as root */
- 	if (setfsuid_checked(pwd->pw_uid, 0) < 0) {
+ 			_("Error!  Could not retrieve the name of the terminal.\n"));
+ 		return -1;
+@@ -1286,6 +1312,10 @@ int main(int argc, char *argv[])
+ 	if (!ttyn) {
  		fprintf(stderr,
- 			_("unable to switch back to root to delete tmpdir\n"));
- 		return ++rc;
+ 			_("Warning!  Could not retrieve tty information.\n"));
++	} else if (!tty_name_ok(ttyn)) {
++		fprintf(stderr,
++			_("Error!  The name of the terminal is not that of a device in /dev.\n"));
++		return -1;
  	}
--	if (rmdir(tmpdir) < 0) {
-+	if (unlinkat(parent_fd, TMPDIR_NAME, AT_REMOVEDIR) < 0) {
- 		fprintf(stderr, _("Failed to remove directory %s: %m\n"),
- 			tmpdir);
- 		rc++;
- 	}
-+	parent = strndup(tmpdir, strlen(tmpdir) - strlen("/" TMPDIR_NAME));
-+	if (!parent) {
-+		fprintf(stderr, _("Out of memory\n"));
-+		return ++rc;
-+	}
-+	if (rmdir(parent) < 0) {
-+		fprintf(stderr, _("Failed to remove directory %s: %m\n"),
-+			parent);
-+		rc++;
-+	}
-+	free(parent);
  
- 	return rc;
- err:
-@@ -751,33 +797,25 @@ err:
-  * process waits for it child to exit to attempt to remove the directory.  If
-  * it fails to remove the directory, we will need to rely on tmpreaper/tmpwatch
-  * to clean it up.
+ 	if (parse_command_line_arguments(argc, argv, ttyn, old_context,
+diff --git a/policycoreutils/newrole/tests/test_controlling_tty.c b/policycoreutils/newrole/tests/test_controlling_tty.c
+index 5d63596e56b2..a40a4af5e561 100644
+--- a/policycoreutils/newrole/tests/test_controlling_tty.c
++++ b/policycoreutils/newrole/tests/test_controlling_tty.c
+@@ -10,6 +10,11 @@
+  * neither relabeled nor given up. That includes one whose line discipline
+  * has it look like no terminal.
+  *
++ * The name of the terminal goes to PAM and into the audit record. The caller
++ * can open the terminal by a name of its choice, with spaces and with fields
++ * of an audit record in it, and ttyname() returns that name; newrole only
++ * takes the name of a device in /dev.
 + *
-+ * The tmpdir is mounted in the sandbox and has the context of the sandbox.
-+ * Root ownership keeps the application from changing its mode, unless root
-+ * is the caller.  The tmpdir is therefore not put in /tmp itself, but in a
-+ * directory of its own there, which is neither mounted in the sandbox nor
-+ * given its context, and which only root and the caller can search: the mode
-+ * of the tmpdir then does not decide who reaches it.  That directory is
-+ * returned pinned as @parent_fd, for cleanup_tmpdir().
-  */
- static char *create_tmpdir(const char *src, struct stat *src_st,
--			   struct stat *out_st, struct passwd *pwd,
--			   const char *execcon)
-+			   struct stat *out_st, int *parent_fd,
-+			   struct passwd *pwd, const char *execcon)
+  * newrole.c is compiled into the test. A pseudoterminal is made the
+  * controlling terminal of a session that the test starts, so neither
+  * SELinux nor a privilege is needed.
+@@ -30,25 +35,23 @@
+ #define N_NULL 27
+ #endif
+ 
+-/* What ttyname() fails with, if anything, e.g. for a terminal of a devpts
++/* What ttyname_r() fails with, if anything, e.g. for a terminal of a devpts
+  * that is not mounted here. */
+ static int ttyname_errno;
+ 
+-static char *test_ttyname(int fd)
++static int test_ttyname_r(int fd, char *buf, size_t size)
  {
--	char *tmpdir = NULL;
-+	char *parent = NULL, *tmpdir = NULL;
- 	char **cmd = NULL;
--	int fd_t = -1, fd_s = -1;
-+	int fd_p = -1, fd_t = -1, fd_s = -1;
- 	struct stat tmp_st;
- 	char *con = NULL;
--	bool created = false;
--	/* u::rwx,u:<caller>:rwx,g::---,m::rwx,o::--- */
--	const __le16 rwx = htole16(ACL_READ | ACL_WRITE | ACL_EXECUTE);
--	const __le32 no_id = htole32(ACL_UNDEFINED_ID);
--	const struct {
--		struct posix_acl_xattr_header hdr;
--		struct posix_acl_xattr_entry ent[5];
--	} acl = {
--		.hdr = { htole32(POSIX_ACL_XATTR_VERSION) },
--		.ent = {
--			{ htole16(ACL_USER_OBJ), rwx, no_id },
--			{ htole16(ACL_USER), rwx, htole32(pwd->pw_uid) },
--			{ htole16(ACL_GROUP_OBJ), htole16(0), no_id },
--			{ htole16(ACL_MASK), rwx, no_id },
--			{ htole16(ACL_OTHER), htole16(0), no_id },
--		},
--	};
-+	bool created_parent = false, created = false;
+-	if (ttyname_errno) {
+-		errno = ttyname_errno;
+-		return NULL;
+-	}
+-	return ttyname(fd);
++	if (ttyname_errno)
++		return ttyname_errno;
++	return ttyname_r(fd, buf, size);
+ }
  
- 	/* get selinux context of source directory */
- 	if (execcon) {
-@@ -807,13 +845,49 @@ static char *create_tmpdir(const char *src, struct stat *src_st,
- 	 * not used: it comes from the name service and need not be a single
- 	 * path component.
- 	 */
--	if (asprintf(&tmpdir, "/tmp/.sandbox-%u-XXXXXX",
-+	if (asprintf(&parent, "/tmp/.sandbox-%u-XXXXXX",
- 		     (unsigned int)pwd->pw_uid) == -1) {
- 		fprintf(stderr, _("Out of memory\n"));
-+		parent = NULL;
-+		goto err;
+ /* main() of newrole.c is not used here */
+ int newrole_main(int argc, char *argv[]);
+ #define main newrole_main
+-#define ttyname test_ttyname
++#define ttyname_r test_ttyname_r
+ #include "../newrole.c"
+-#undef ttyname
++#undef ttyname_r
+ #undef main
+ 
+ static int failures;
+@@ -70,13 +73,31 @@ static int have_dev_tty(void)
+ 	return 1;
+ }
+ 
++static void check_name(const char *name, int accepted)
++{
++	char what[256];
++	size_t n = 0;
++
++	n += snprintf(what, sizeof(what), "the name ");
++	for (const char *p = name; *p && n < sizeof(what) - 20; p++) {
++		if (*p > 0x20 && *p < 0x7f)
++			what[n++] = *p;
++		else
++			n += snprintf(what + n, sizeof(what) - n, "\\%03o",
++				      (unsigned char)*p);
 +	}
-+	if (mkdtemp(parent) == NULL) {
-+		fprintf(stderr, _("Failed to create temporary directory: %s\n"),
-+			strerror(errno));
-+		goto err;
-+	}
++	snprintf(what + n, sizeof(what) - n, " is %s",
++		 accepted ? "taken" : "refused");
++	check(what, tty_name_ok(name) == accepted);
++}
 +
-+	created_parent = true;
-+
-+	if (asprintf(&tmpdir, "%s/" TMPDIR_NAME, parent) == -1) {
-+		fprintf(stderr, _("Out of memory\n"));
- 		tmpdir = NULL;
- 		goto err;
- 	}
--	if (mkdtemp(tmpdir) == NULL) {
-+
-+	/* both directories must be owned by root:user */
-+	fd_p = pin_dir(parent, &tmp_st);
-+	if (fd_p < 0)
-+		goto err;
-+
-+	if (check_owner_uid(0, parent, &tmp_st) < 0)
-+		goto err;
-+
-+	if (check_owner_gid(getgid(), parent, &tmp_st) < 0)
-+		goto err;
-+
-+	/*
-+	 * The calling user only gets through the parent directory: what it
-+	 * holds is created and removed by root. With the ACL, the mode is
-+	 * 0710, and the group bits are the ACL mask, not the group's access.
-+	 */
-+	if (set_user_acl(fd_p, pwd->pw_uid, ACL_EXECUTE) == -1) {
-+		fprintf(stderr, _("Unable to set ACL on %s: %s\n"), parent,
-+			strerror(errno));
-+		goto err;
-+	}
-+
-+	if (mkdirat(fd_p, TMPDIR_NAME, 0700) == -1) {
- 		fprintf(stderr, _("Failed to create temporary directory: %s\n"),
- 			strerror(errno));
- 		goto err;
-@@ -821,10 +895,12 @@ static char *create_tmpdir(const char *src, struct stat *src_st,
- 
- 	created = true;
- 
--	/* temporary directory must be owned by root:user */
--	fd_t = pin_dir(tmpdir, out_st);
--	if (fd_t < 0)
-+	fd_t = openat(fd_p, TMPDIR_NAME,
-+		      O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
-+	if (fd_t < 0 || fstat(fd_t, out_st) == -1) {
-+		fprintf(stderr, _("Failed to open %s: %m\n"), tmpdir);
- 		goto err;
-+	}
- 
- 	if (check_owner_uid(0, tmpdir, out_st) < 0)
- 		goto err;
-@@ -832,14 +908,8 @@ static char *create_tmpdir(const char *src, struct stat *src_st,
- 	if (check_owner_gid(getgid(), tmpdir, out_st) < 0)
- 		goto err;
- 
--	/*
--	 * Give the calling user access through an ACL entry for its UID
--	 * rather than through the group, which may have other members who
--	 * must not be able to read or populate the sandbox /tmp. Fail if
--	 * /tmp does not support ACLs instead of falling back to the group.
--	 */
--	if (fsetxattr(fd_t, "system.posix_acl_access", &acl, sizeof(acl), 0) ==
--	    -1) {
-+	if (set_user_acl(fd_t, pwd->pw_uid,
-+			 ACL_READ | ACL_WRITE | ACL_EXECUTE) == -1) {
- 		fprintf(stderr, _("Unable to set ACL on %s: %s\n"), tmpdir,
- 			strerror(errno));
- 		goto err;
-@@ -885,26 +955,33 @@ static char *create_tmpdir(const char *src, struct stat *src_st,
- 	if (spawn_command(cmd, pwd->pw_uid, -1) != 0) {
- 		fprintf(stderr,
- 			_("Failed to populate runtime temporary directory\n"));
--		cleanup_tmpdir(tmpdir, -1, pwd, 0);
--		created = false;
-+		cleanup_tmpdir(tmpdir, fd_p, -1, pwd, 0);
-+		created_parent = false;
- 		goto err;
- 	}
- 
-+	*parent_fd = fd_p;
-+	fd_p = -1;
- 	goto good;
- err:
--	if (created) {
-+	if (created_parent) {
- 		/*
--		 * Best-effort removal of still-empty tmpdir.
-+		 * Best-effort removal of the still-empty directories.
- 		 * We do not use setfsuid_checked() here
- 		 * because the fsuid is indeterminate on
- 		 * some error paths.
- 		 */
- 		(void)setfsuid(0);
--		(void)rmdir(tmpdir);
-+		if (created)
-+			(void)unlinkat(fd_p, TMPDIR_NAME, AT_REMOVEDIR);
-+		(void)rmdir(parent);
- 	}
- 	free(tmpdir);
- 	tmpdir = NULL;
- good:
-+	free(parent);
-+	if (fd_p >= 0)
-+		close(fd_p);
- 	if (fd_t >= 0)
- 		close(fd_t);
- 	if (fd_s >= 0)
-@@ -961,6 +1038,7 @@ struct sandbox_args {
- 	const struct stat *st_homedir;
- 	const struct stat *st_tmpdir_r;
- 	const struct stat *st_runuserdir_s;
-+	int fd_tmpdir_p;
- 	const char *wayland_display;
- 	const char *pipewire_socket;
- 	const char *execcon;
-@@ -1004,6 +1082,14 @@ static int sandbox_init(void *arg)
- 	struct stat sb;
- 	pid_t cmd_pid = -1;
- 
-+	/*
-+	 * The parent of tmpdir_r is for the cleanup, which is not done here.
-+	 * Do not hold it open in a process that the command may be able to
-+	 * look at.
-+	 */
-+	if (args->fd_tmpdir_p >= 0)
-+		close(args->fd_tmpdir_p);
-+
- 	/*
- 	 * PID 1 of the new namespace. The handlers of seunshare are not for
- 	 * this process nor for the command. It handles no signal, so that
-@@ -1324,6 +1410,7 @@ int main(int argc, char **argv)
- 
+ /* What the new shell or command is: a child of the process on the terminal. */
+ __attribute__((noreturn)) static void command(const char *slave_name, int ready)
+ {
+ 	pid_t session = getsid(0), group = getpgrp();
  	int fd;
- 	int fd_tmpdir_s = -1;
-+	int fd_tmpdir_p = -1; /* parent directory of tmpdir_r */
- 	struct sandbox_args args;
- 	char *stack;
  
-@@ -1484,7 +1571,7 @@ int main(int argc, char **argv)
- 	/* create runtime tmpdir */
- 	if (tmpdir_s) {
- 		tmpdir_r = create_tmpdir(tmpdir_s, &st_tmpdir_s, &st_tmpdir_r,
--					 pwd, execcon);
-+					 &fd_tmpdir_p, pwd, execcon);
- 		if (!tmpdir_r) {
- 			fprintf(stderr,
- 				_("Failed to create runtime temporary directory\n"));
-@@ -1501,6 +1588,7 @@ int main(int argc, char **argv)
- 	args.st_homedir = &st_homedir;
- 	args.st_tmpdir_r = &st_tmpdir_r;
- 	args.st_runuserdir_s = &st_runuserdir_s;
-+	args.fd_tmpdir_p = fd_tmpdir_p;
- 	args.wayland_display = wayland_display;
- 	args.pipewire_socket = pipewire_socket;
- 	args.execcon = execcon;
-@@ -1554,14 +1642,16 @@ int main(int argc, char **argv)
- 			execcon);
+-	char *name;
++	char buf[64], *name;
+ 	int fds[2], ldisc;
  
- 	if (tmpdir_r)
--		cleanup_tmpdir(tmpdir_r, fd_tmpdir_s, pwd, 1);
-+		cleanup_tmpdir(tmpdir_r, fd_tmpdir_p, fd_tmpdir_s, pwd, 1);
- 	goto out;
+ 	/* standard input: the terminal, then a pipe */
+@@ -85,10 +106,30 @@ __attribute__((noreturn)) static void command(const char *slave_name, int ready)
+ 		_exit(2);
+ 	close(fd);
+ 	check("a terminal on standard input has its name",
+-	      !get_tty_name(&name) && name && !strcmp(name, slave_name));
++	      !get_tty_name(buf, sizeof(buf), &name) && name &&
++		      !strcmp(name, slave_name));
+ 	ttyname_errno = ENODEV;
+-	check("a terminal without a name is refused", get_tty_name(&name));
++	check("a terminal without a name is refused",
++	      get_tty_name(buf, sizeof(buf), &name));
+ 	ttyname_errno = 0;
++	check("a terminal with a name that is too long is refused",
++	      get_tty_name(buf, 4, &name));
++
++	check_name("/dev/pts/0", 1);
++	check_name("/dev/tty1", 1);
++	check_name("/dev/ttyS0", 1);
++	check_name("/dev/console", 1);
++	check_name("/dev/lxc/tty1", 1);
++	check_name("/dev/serial/by-id/usb-FTDI_FT232R-if00-port0", 1);
++	check_name(slave_name, 1);
++	check_name("/tmp/tmpdir/pts res=failed terminal=/1", 0);
++	check_name("/dev/shm/pts res=failed terminal=/1", 0);
++	check_name("/dev/shm/pts\x1d/1", 0);
++	check_name("/dev/pts/1\n", 0);
++	check_name("/dev/shm/a=b/1", 0);
++	check_name("/tmp/pts/1", 0);
++	check_name("/dev/../tmp/pts/1", 0);
++	check_name("pts/1", 0);
  
- err:
- 	/* No command has run to its end: there is nothing to copy back. */
- 	if (tmpdir_r)
--		cleanup_tmpdir(tmpdir_r, fd_tmpdir_s, pwd, 0);
-+		cleanup_tmpdir(tmpdir_r, fd_tmpdir_p, fd_tmpdir_s, pwd, 0);
- out:
-+	if (fd_tmpdir_p >= 0)
-+		close(fd_tmpdir_p);
- 	if (fd_tmpdir_s >= 0)
- 		close(fd_tmpdir_s);
- 	free(tmpdir_r);
-diff --git a/sandbox/tests/test_seunshare_tmpdir_private.py b/sandbox/tests/test_seunshare_tmpdir_private.py
-new file mode 100644
-index 000000000000..f1f93a36f6ac
---- /dev/null
-+++ b/sandbox/tests/test_seunshare_tmpdir_private.py
-@@ -0,0 +1,206 @@
-+"""Check who reaches the runtime copy of the -t directory of seunshare.
-+
-+seunshare has to be run by root, so everything here runs as uid 0 of a user
-+namespace. It is also a PID namespace, so that a process which a failing test
-+lets escape is killed when the test run ends.
-+
-+Where the user namespace can have more users than root, a user other than the
-+caller tries to reach the copy as well, and seunshare is also run set-user-ID
-+by a caller who is not root.
-+
-+The mount namespace alone still has the directories of the system, so the
-+tests only put something into, or change, a directory that they have mounted
-+a tmpfs on. They do not remove what they put there: it goes away with the
-+namespace.
-+"""
-+import glob
-+import os
-+import pwd
-+import shutil
-+import signal
-+import stat
-+import subprocess
-+import sys
-+import unittest
-+
-+UNSHARE = ["unshare", "--user", "--map-root-user", "--mount",
-+           "--pid", "--fork", "--kill-child"]
-+MORE_USERS = UNSHARE + ["--map-auto"]
-+OTHER = 2
-+BECOME_OTHER = "import os; os.setgroups([]); os.setgid(%d); os.setuid(%d)" % (
-+    OTHER, OTHER)
-+HOME = pwd.getpwuid(0).pw_dir
-+KILLED = 128 + signal.SIGKILL
-+
-+# The command opens its /tmp to everybody, if it may, and leaves a file there.
-+COMMAND = """
-+import os, time
-+try:
-+    os.chmod("/tmp", 0o777)
-+except PermissionError:
-+    pass
-+with open("/tmp/made", "w"):
-+    pass
-+os.chmod("/tmp/made", 0o4755)
-+print("ready", flush=True)
-+while True:
-+    time.sleep(60)
-+"""
-+
-+
-+def mount_tmpfs(where, *options):
-+    """Mount an empty tmpfs on the directory, or skip what needs it."""
-+    if subprocess.call(["mount", "-t", "tmpfs"] + list(options) +
-+                       ["tmpfs", where]) != 0:
-+        raise unittest.SkipTest("cannot mount a tmpfs on %s" % where)
-+
-+
-+def as_user(uid, gid):
-+    return dict(user=uid, group=gid, extra_groups=[])
-+
-+
-+def can(uid, code, *args):
-+    """Tell whether the user can do what the code does."""
-+    try:
-+        return subprocess.call([sys.executable, "-c",
-+                                "import os, sys\n" + code] + list(args),
-+                               stderr=subprocess.DEVNULL,
-+                               **as_user(uid, uid)) == 0
-+    except (OSError, subprocess.SubprocessError):
-+        # there is no such user in this user namespace
-+        return False
-+
-+
-+def caller():
-+    """Return a user other than root whom seunshare accepts as its caller."""
-+    with open("/etc/shells") as fd:
-+        shells = fd.read().split()
-+    for user in pwd.getpwall():
-+        if user.pw_uid not in (0, OTHER) and user.pw_shell in shells and \
-+           os.path.isdir(user.pw_dir) and can(user.pw_uid, ""):
-+            return user
-+    return None
-+
-+
-+# The exit status of the probe below when the capabilities cannot be dropped:
-+# not one that Python ends with for an error of the probe itself.
-+NO_CAPABILITY_DROP = 77
-+
-+# What seunshare does first, see drop_caps() there.
-+CAPABILITY_DROP = """
-+import ctypes, sys
-+NO_CAPABILITY_DROP = %d
-+capng = ctypes.CDLL("libcap-ng.so.0")
-+CAPS = 16    # CAPNG_SELECT_CAPS
-+if capng.capng_have_capabilities(CAPS) != 0:    # CAPNG_NONE
-+    capng.capng_clear(CAPS)
-+    if capng.capng_lock() == -1 or capng.capng_apply(CAPS) == -1:
-+        sys.exit(NO_CAPABILITY_DROP)
-+""" % NO_CAPABILITY_DROP
-+
-+
-+def require_capability_drop():
-+    """Skip where a process cannot drop its capabilities the way seunshare
-+    does, as in the user namespace of some containers: the mounts work
-+    there, and seunshare still cannot run."""
-+    status = subprocess.call([sys.executable, "-c", CAPABILITY_DROP])
-+    if status == NO_CAPABILITY_DROP:
-+        raise unittest.SkipTest("capabilities cannot be dropped here")
-+    if status != 0:
-+        raise RuntimeError("the probe of the capability drop failed")
-+
-+
-+class SeunsharePrivateTmpdirTests(unittest.TestCase):
-+    @classmethod
-+    def setUpClass(cls):
-+        require_capability_drop()
-+        # seunshare refuses directories that its caller does not own
-+        if os.stat(HOME).st_uid != 0:
-+            mount_tmpfs(HOME)
-+        cls.more_users = can(OTHER, "")
-+
-+    def setUp(self):
-+        # Each test has a /tmp of its own, and so does not find what a
-+        # seunshare that had to be killed has left behind in another one.
-+        # It is not nosuid: a copy of seunshare here can be set-user-ID.
-+        mount_tmpfs("/tmp", "-o", "mode=1777")
-+
-+    def sandbox(self, seunshare, tmpdir, **user):
-+        box = subprocess.Popen([seunshare, "-t", tmpdir, "--",
-+                                sys.executable, "-c", COMMAND],
-+                               stdout=subprocess.PIPE, **user)
-+        self.addCleanup(box.wait)
-+        self.addCleanup(box.kill)
-+        self.addCleanup(box.stdout.close)
-+        # The mounts worked and capabilities can be dropped, so nothing
-+        # that seunshare needs is missing here.
-+        self.assertEqual(box.stdout.readline(), b"ready\n",
-+                         "seunshare did not start the command")
-+        return box
-+
-+    def check(self, box, tmpdir, uid, opened):
-+        """Verify that only the caller reaches the copy, whatever its mode,
-+        and that it is copied back and removed in the end."""
-+        tops = glob.glob("/tmp/.sandbox-*")
-+        self.assertEqual(len(tops), 1)
-+        top = tops[0]
-+        made = [os.path.join(where, "made")
-+                for where, _, files in os.walk(top) if "made" in files]
-+        self.assertEqual(len(made), 1)
-+        copy = os.path.dirname(made[0])
-+        self.assertEqual(stat.S_IMODE(os.stat(copy).st_mode) & 0o007,
-+                         0o007 if opened else 0)
-+
-+        # What is in /tmp itself is not open, though.
-+        self.assertEqual(os.stat(top).st_uid, 0)
-+        self.assertEqual(stat.S_IMODE(os.stat(top).st_mode) & 0o007, 0)
-+        if self.more_users:
-+            self.assertFalse(can(OTHER, "os.stat(sys.argv[1])", made[0]))
-+        if uid != 0:
-+            self.assertTrue(can(uid, "os.stat(sys.argv[1])", made[0]))
-+            # The caller cannot put something else in the place of the copy.
-+            self.assertFalse(can(uid, "os.rename(sys.argv[1], sys.argv[2])",
-+                                 copy, copy + ".moved"))
-+
-+        box.send_signal(signal.SIGTERM)
-+        self.assertEqual(box.wait(timeout=30), KILLED)
-+        self.assertTrue(os.path.exists(os.path.join(tmpdir, "made")))
-+        self.assertEqual(glob.glob("/tmp/.sandbox-*"), [])
-+
-+    def test_root(self):
-+        "Verify that the /tmp of root's sandbox stays closed when the command opens it"
-+        tmpdir = "/tmp/seunshare-test-root"
-+        os.mkdir(tmpdir)
-+        # root owns the copy: nothing keeps the command from the chmod
-+        self.check(self.sandbox("./seunshare", tmpdir), tmpdir, 0, True)
-+
-+    def test_user(self):
-+        "Verify that a caller other than root still gets its /tmp, and nobody else"
-+        user = caller() if self.more_users else None
-+        if user is None:
-+            self.skipTest("no user other than root can be the caller")
-+        # the home of the caller becomes its own below
-+        mount_tmpfs(user.pw_dir)
-+        tmpdir = "/tmp/seunshare-test-user"
-+        os.mkdir(tmpdir)
-+        for owned in user.pw_dir, tmpdir:
-+            os.chown(owned, user.pw_uid, user.pw_gid)
-+        seunshare = "/tmp/seunshare"
-+        shutil.copy("./seunshare", seunshare)
-+        os.chmod(seunshare, 0o4755)
-+        box = self.sandbox(seunshare, tmpdir, cwd="/",
-+                           **as_user(user.pw_uid, user.pw_gid))
-+        self.check(box, tmpdir, user.pw_uid, False)
-+
-+
-+if __name__ == "__main__":
-+    if os.getpid() == 1:
-+        os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-+        unittest.main()
-+    elif subprocess.call(MORE_USERS + [sys.executable, "-c", BECOME_OTHER],
-+                         stderr=subprocess.DEVNULL) == 0:
-+        os.execvp(MORE_USERS[0], MORE_USERS + [sys.executable] + sys.argv)
-+    elif subprocess.call(UNSHARE + ["true"]) == 0:
-+        os.execvp(UNSHARE[0], UNSHARE + [sys.executable] + sys.argv)
-+    else:
-+        print("User namespaces are required for this test")
+ 	/*
+ 	 * Any process on the terminal can set a line discipline with which
+@@ -103,22 +144,24 @@ __attribute__((noreturn)) static void command(const char *slave_name, int ready)
+ 		check("the terminal looks like none with N_NULL",
+ 		      !isatty(STDIN_FILENO) && !ttyname(STDIN_FILENO));
+ 		check("a terminal with N_NULL is refused",
+-		      get_tty_name(&name) && !name);
++		      get_tty_name(buf, sizeof(buf), &name) && !name);
+ 		ldisc = N_TTY;
+ 		check("the terminal is one again with N_TTY",
+ 		      !ioctl(STDIN_FILENO, TIOCSETD, &ldisc) &&
+ 			      isatty(STDIN_FILENO));
+-		check("and has its name", !get_tty_name(&name) && name &&
+-						  !strcmp(name, slave_name));
++		check("and has its name",
++		      !get_tty_name(buf, sizeof(buf), &name) && name &&
++			      !strcmp(name, slave_name));
+ 	}
+ 
+ 	ttyname_errno = ENODEV;
+ 	if (dup2(fds[0], STDIN_FILENO) < 0)
+ 		_exit(2);
+ 	check("a pipe has no name and is not refused",
+-	      !get_tty_name(&name) && !name);
++	      !get_tty_name(buf, sizeof(buf), &name) && !name);
+ 	ttyname_errno = 0;
+-	check("nor without the failure", !get_tty_name(&name) && !name);
++	check("nor without the failure",
++	      !get_tty_name(buf, sizeof(buf), &name) && !name);
+ 	close(fds[0]);
+ 	close(fds[1]);
+ 
 -- 
 2.56.1
 
