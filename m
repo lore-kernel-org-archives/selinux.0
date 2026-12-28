@@ -1,85 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798492126;
-	b=1uduPJuhtabz5fGuIMR+Ou6y3CMV00VdzZZrkR+8BwWwR4x+YuhluMVkBw/k3q1WkXbQ
-	 M7rXHLahXaOXhMBJE1V839LTcAURm2enQdEERWmbQ06H3PyDc5KcL7lfQwyOClxxgCWIT
-	 HKqNnDTKbfZUIQXC6R4z63QLrEXaNjL8IDfgpgEMdLF5oLRAJ38VbKejA6I11K5yJzujn
-	 4gK81D2Xpn0CHoW6Q1fT/j9Hwige7SGgiBuchpB5JH4byUywr3PpXB1dkc/g9/zydOQZV
-	 GFcV+7b4uXyDF862lb0PyUbi3NL1c+k32zsSTAZyCWGRxaSVO7NHOKYJRynFLV1wBGA==
+	b=c+cn6rz7LLpqlCDsRzkwIQNZQ7/2nFsLTjcy20g+O1x0qo8kMgD0uAEgkAM9bhkEOok1
+	 MnAbBAgJt83lBEivuzEwNTo1vhNKh71CaHcc9T9IXCVh+4TuNsDuS4HrpEtATQor9g0F+
+	 wGynRQSS8uM84ZEARLvcy/pvFVgwuh+XxZ3DJPkOeCyKmniTNR6IUrjyVVKFW+qPz6fgF
+	 U3KcsdtiOd6E73QKfP280/ewl0/fycvZ0C6kEzEs4mX2AvjwA+x/iJQo1nLed+7uQJCRQ
+	 wJsT5BL45FTGQcbIwANnAaD4V+EhhwM22HkyRajgyR9sPT9DUGTj7jFnoS1UOmmTczw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798492126;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=OTdWzpUEyPGGkzrGsFFXSkEajlbN4RRJYlYgKpEUa2Y=;
-	b=OB/PiMv02rrzHb+uD9n2wnG3JC+TTXdx2u7XSmBfd5xIXidj8QLXYrpLd6g+k+FdiDxM
-	 GPRjr1hgm89eRvo39c2u8LcS2D1IMMgTcoRydNR6csgrBF43so8jDttDdLWekPQUVkUN9
-	 aBguetTz6sb86n/QDQnB0WMGOM8NAt8hq3lc0GV3TBrn3DwJNFpjDa0FvBLa2btM5+ds5
-	 uSotsGLekraiqqYPYjkFPzne+HLkiZvkiLb4IL1xsCablDQpkDnym49dM91UCexsE1G0q
-	 htdi8oAFV5wAqV0Z7XkDUdpZ37oGRVTiL3Qf7KWve919wP7/rhSkdBF4sTaG9qFZ7xA==
+	bh=43od2SWB2hu79pm6g7nZBesSAaywR1sABAKaM2qefFU=;
+	b=VSCDyn0VN1FAmGVMV0dnARugJ4v68QQNVQknlkGzS6MAgVmn9oA79MNRLul4JOf9wV0J
+	 9ecpYxm0K/9FQDmzeiNitY0XQ4d0s5MIqyEd3gy/D1IPLPJRAsSBQKWgMyhtxdkt5y2Rh
+	 BqDeG7iLP4B22/zu3ZdufjIhktFIk3/MlEmMtwSPnyKPqq2iUmuBYb5+B/jLbcAA1rhch
+	 rJTx7ycAGgMf9tWwMxDzuRmYMcLYi/CyOYvgiFs0bDb7WHJs64YAJ0DciN6C1llLTKsLh
+	 3+QvEkIXc8QFzy3rG/Xi52bVV49KRRPmo+feJrPIOPXfPfxGCaAgdNuDz+++3FIxTFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OSzB9xlH;
-	arc=none smtp.remote-ip=209.85.160.182
-Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QuIRxoFN;
+	arc=none smtp.remote-ip=209.85.160.171
+Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9DF1606A68D
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9DF1606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D8AD606A68C
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D8AD606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OSzB9xlH
-Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-5623b93f4bdso14070041cf.1
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QuIRxoFN
+Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-5607159eb85so69111671cf.3
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798492125; x=1799096925; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OTdWzpUEyPGGkzrGsFFXSkEajlbN4RRJYlYgKpEUa2Y=;
-        b=OSzB9xlHZTiBy5InPnFLNf4hKNqgSIwxpKRWXPS/ssZ69bSCjjp+OaDUK9l+isdfxM
-         Y9ekpMUJ+y46ldB3/ChAlOLgm6fmAmEgW2zYNUTIhlnLMG6JU2vEgKCvOLjEpKqpQOfa
-         iZECjG4mS/+z/+iy4vZKTS+YxEuGrX9An3Om1SwGlzFxulANMHvCEkk1BWKiUnFLJfJ/
-         dRvHdKnxKOXKiJ4RFeE3KJWL01a24cEFigIxnhjukaDn1sNdEKbHJy/4qloMqyvj4T3C
-         eZlw9KKUZKHVVK4PsXAlu/y2Td660Q7w2GlaMU9dWtLxObRdz+EDLf7EaM3VUz5hKeec
-         Xo+w==
+        bh=43od2SWB2hu79pm6g7nZBesSAaywR1sABAKaM2qefFU=;
+        b=QuIRxoFNCHnWcaEsQpxhzFAooCD6Lglw0eaZ/H4SdaWm2+KXR6r305t21bsuzL6IHn
+         BWYLVcVbIR7bp31F8KHsNxvMyI2TNGulQn5zxpNSULkbN6lX/5zAz7uelS6urYFPw8jQ
+         Gb3y8RMe/Jy1UtoJr6uzLxP/2O22j5/AYjHmXeVGtOIT5u8LjwI8LvR0Id7WpIpnkgBg
+         /yIRi4d0gBKTZiIF9lZfMK/95xXp/aW9l62H0ZiDIuj/gLxXoFg2kEX1cOrzWW8F6iR0
+         DwthyH1zLp4mwIoZLYnP4KWuZdqnt9x0ouIgi0gL76IXOdZWgxNFcIL8dqQ6j7YXVT5R
+         g07A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798492125; x=1799096925;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OTdWzpUEyPGGkzrGsFFXSkEajlbN4RRJYlYgKpEUa2Y=;
-        b=CEzLI6tLX5t5J7BPJdJeMzMZ5gnuEORvJ3PIZ11br/351ZYwXwvsFaWe5Tvs69X0UW
-         Kt/P/q46uc4fUpvo3MShD3QDE80RLFBB4s9Yox57MlFEl1JIVyvMIHcibS1GESmC/nMe
-         jJcscj+439zaovXTgM033AhU7uvUU1B8nkGDgpFEFUO1ztmqs/9fA7SaIFQDZdR/Ey/V
-         4cHjzzdbMtrZjrYOlFfCeELqr76hlMZy/lIrhnC5/WE0Db5z1Infli1GVdd4ShR0AV/n
-         1jUWByXfqciv4Gcw+AE5/Gc3gNImEsVa0AHc9duyk0j8WaMq7WRGd3efOv6DV0cqZPe8
-         vMPw==
-X-Gm-Message-State: AB4q+uGq02wQP+O7cpJ91fw1SGanxC2d0xJys6lfZdQaTSdMBL5i9StQ
-	nGT+B3n+GvEVUEfvjMKTkRrTsGFRCYFyUaEp4QuYoycuiGL95Hr3SzqRJA/FklTm
-X-Gm-Gg: AZFdTZdpJ8HeCxaJdIXO5ugWDrkN671al6BOOi4mNPWu78XyJs4QANdzH/mCc4A7hO5
-	s+gSsY3lD/mmQzhCKOjUtZeGHUl16NE+PlTuu5weAugaVcErOwNTSy3xk+k2BkYkRT3Yev/Lm40
-	B0e1JYpp0dcGqf6QAFaptHzRVgL5XbfD1yfW22/7cbJn2W+oE5pKbPjjaa0ryCS+UrZKILUHeYP
-	Ln0/ew/RZl6oi8O2aSGWKp2Fmk30mMtjS3qMvzRe7ThYXI3OQfYzxzX5ETngnTHlqUuYV18vVWr
-	Fo2CB+8i7ktnV0kiYUdESAwp3smps4xhcGmBktwQMkwpO8u168nAZn7WD4XcrANFUra5sU78HlE
-	o8/GBUouLgAv7PLJkxWkCZ78mpKoQ/mBiNJeEJZac9lg77mkr2M6x+5iu1XuHmKNep0v80Ac24p
-	tdr+MCp1k9wkNjKwuicWxCL1KZADybzh3rTHoOuItX5Yn69EvEVccnxuJsDN3LhfNBEIeFWu4fP
-	WXGfc0oGAiDecnu9HxVxMHT0UREe8USGWxfSzUA9eRBE40+CJfHkFob01xsDKyzMsWNLzR6XOsD
-	CBuIQkQv+NYRzwbTZlc0z09Ta28bPkmH2J5u6MkCfdpZ7gO89eqw4K2ikBtBlYqEbv4tP5UeSA4
-	WbPEkGGVQHuDxb41ZdqU9Zc45x180M7lYdd/XbBE+vuN2Chf3kUgxw9EVboR+QLM1PfbICCaPxB
-	02VR+HhfAgIEOvvjm7lKjHMGpFijYHJP3qIF/tFat+DgQa4cLOjvvMmRvWVVSZzhCpzBn88GfKQ
-	KKaquOJGRMl5N1hdg==
-X-Received: by 2002:a05:620a:f11:b0:94a:68ac:6232 with SMTP id af79cd13be357-9559e423cd1mr3750699585a.1.1798492124935;
-        Mon, 28 Dec 2026 13:08:44 -0800 (PST)
+        bh=43od2SWB2hu79pm6g7nZBesSAaywR1sABAKaM2qefFU=;
+        b=sco3PjfJpQ8WOngQTx2gF9Lde5IwMxUK8/9Ec8drA4Ebz6m77ZdKIF7dhx5LHPR3Wk
+         NdabtH2bv7t0FQXnc8R55CUS3vt03ZloqiaZyqSZDbmuX54kOv3BDqkoOP9hrai7UwNG
+         dSZpYRPBF8cgSnIPx0BS5KUt34csCcUaRHcRri2JlxI7IG1X55pMbW99QjCDmZz0W03d
+         WxUoEz7RwxO2X1ro1HSaOUSjH8acUV03gibIFUGblkcQk5QNCFbXL25SNmJRhFrB9SbW
+         zCcKgf40BEVtJH2drkjPhJV1C0Wi8GKF6nh2o9hBOCkKeCNtAF303itHAj9ob5nZOxXy
+         jN3g==
+X-Gm-Message-State: AB4q+uGwItc9lWXPsI046ayBti/HdKk/kWQaaRWry65gFhCta0cZbbm1
+	wSYkwieli79OY07gcivb9tvc15V25gEvPsay3LddTjLN0GYjmF6uOGDUoilh9H4K
+X-Gm-Gg: AZFdTZcYodBnQb3MUgzlV+TuTdYmE5GiEQpx+1TGMWFamx0UBC2ZLkAp0FshhCJEpwp
+	SI/UkzeJICQahGHdgNMkNU1xzZ9yATLUh8/pf7ZkKSHGC6NLmu46jUDvp4/fPMaBTmhiqrZcuaV
+	zmlN7xlBR4bsO3XJA6eNuRevk0a4oqih351As0tnYIJ5cTI5gocsU2Jg/uRSmtnByQh3rOAG+fx
+	A3yANqfBcywpq+ngWEFH741/vPdNhT68fDFeGoAOlXLsryNDVx/KFG8ZW6v3gN/03CdVjB4BiFY
+	3tN3kd+SRG13DuP67ri1Cn2s9kAHFS+CfNgKIjxebRqIpFNbh9h4n0k99WvhX5kyfq4trjNSXj/
+	EJwpc/8MHwLbzCBM+bjpDcClXrdaPrvFEcZpSRZIMqFy5ymoUyW0LIIH/9Alh6hra1ITDk+L17/
+	Ag43Fj6jsJYMXVO1/BXwz5x31SVzYtzCY2vCmPOF42AU46NMIZuJVuSGdLtq+vGnLAOAYGQXL89
+	mWspu0RaZVOBqm5K6HthCyFXy/spOReZ6QfPoevyE91ZsoUcc7rQBq4wUPR6cNJXcalmhCK0lKn
+	vnKC0CCkSjStR6+SSCw78wukzvZDAWDSoiGYfh7rS/orWlGxs93d5I0E7JT6wySC3UlNlala2vI
+	qSS3FXRuxqQBcmqgfpZ0vN3NOyPJARDqf6JuIGMXxbDUNi+b1ukD7eH700W1UfIc70utnNRft3t
+	wZrud8vQx23w1+RZO8md8EE6ugsYvRUMSAXidy1uOqDbznBjX9vSC0+aXJ5Ygw5JupDFXe
+X-Received: by 2002:a05:620a:2587:b0:94e:9214:31e0 with SMTP id af79cd13be357-95627d1617emr3693820285a.4.1798492125435;
+        Mon, 28 Dec 2026 13:08:45 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.44
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:08:44 -0800 (PST)
+        Mon, 28 Dec 2026 13:08:45 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -88,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 159/423] libsepol/cil: refuse a filecon for any file type beside one for a type
-Date: Mon, 28 Dec 2026 16:01:50 -0500
-Message-ID: <20261228210648.3758819-159-stephen.smalley.work@gmail.com>
+Subject: [PATCH 160/423] semodule_package: refuse input whose size is not known
+Date: Mon, 28 Dec 2026 16:01:51 -0500
+Message-ID: <20261228210648.3758819-160-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -105,313 +104,125 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-secilc compiles
+semodule_package leaves out the file contexts that it is given through
+a pipe:
 
-    (filecon "/etc/app" any (u object_r tmp_t ((s0) (s0))))
-    (filecon "/etc/app" file (u object_r conf_t ((s0) (s0))))
+    $ m4 demo.fc.in | semodule_package -o demo.pp -m demo.mod -f /dev/stdin
 
-and writes both lines to the file contexts.  libselinux takes a
-specification without a file type and one with a file type for the
-same path for duplicates, so "setfiles -c" refuses the file
+exits with status 0 and writes the package that it writes without -f.
+The same goes for a FIFO and for a file of procfs, and for -s, -u and
+-n.
 
-    Multiple different specifications for regular-file /etc/app
+file_to_data() maps the file with the size that fstat() reports.
+Since commit 266c16ff535a ("policycoreutils: semodule_package: do not
+fail with an empty fc file") a size of 0 is taken for an empty file,
+which is not mapped.  A pipe has a size of 0 whatever it holds.
 
-and with it libsemanage refuses the transaction, without a word about
-the statements that the lines come from.
+Where the size is 0, try to read one byte, and fail with a message if
+there is one:
 
-The check for conflicting filecon statements only compares statements
-that the sort order calls equal, and the file type is a part of that
-order.  After that check, look for a statement for any file type with
-the path of each statement for one file type, and report the two in
-the way the other conflicts are reported.  The templates for home
-directories are left alone: libsemanage moves them out of the file
-contexts, and what it makes from them is not checked for duplicates.
+    semodule_package:  Failed to determine the size of /dev/stdin
 
-Fixes: 4ba19b541d06 ("libsepol/cil: Improve processing of context rules")
-Reference: ANT-2026-8F21L0EJ
+Not changed: such input is not read; it has to come from a regular
+file, as before.
+
+Reference: ANT-2026-BLAV20TL
+Fixes: 266c16ff535a ("policycoreutils: semodule_package: do not fail with an empty fc file")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsepol/cil/src/cil_post.c           |  61 +++++++++++
- libsepol/tests/libsepol-tests.c       |   2 +
- libsepol/tests/test-cil-filecon-any.c | 152 ++++++++++++++++++++++++++
- libsepol/tests/test-cil-filecon-any.h |  10 ++
- 4 files changed, 225 insertions(+)
- create mode 100644 libsepol/tests/test-cil-filecon-any.c
- create mode 100644 libsepol/tests/test-cil-filecon-any.h
+ semodule-utils/Makefile                       |  1 +
+ .../semodule_package/semodule_package.c       |  9 ++++
+ .../tests/test_package_unsized_input.sh       | 52 +++++++++++++++++++
+ 3 files changed, 62 insertions(+)
+ create mode 100644 semodule-utils/tests/test_package_unsized_input.sh
 
-diff --git a/libsepol/cil/src/cil_post.c b/libsepol/cil/src/cil_post.c
-index fdcf3c864bbd..3ce812725ea0 100644
---- a/libsepol/cil/src/cil_post.c
-+++ b/libsepol/cil/src/cil_post.c
-@@ -2751,6 +2751,61 @@ static int __cil_post_process_genfscon_rules(struct cil_db *db)
- 	return rc;
- }
+diff --git a/semodule-utils/Makefile b/semodule-utils/Makefile
+index 4a902146081e..6e86de3a814d 100644
+--- a/semodule-utils/Makefile
++++ b/semodule-utils/Makefile
+@@ -7,3 +7,4 @@ all install relabel clean:
  
-+/*
-+ * A filecon rule with the file type "any" covers the files of each rule that
-+ * names one file type for the same path; libselinux takes the two for duplicate
-+ * specifications whether or not their contexts are equal. Needs sorted rules.
-+ */
-+static int __cil_post_check_filecon_types(struct cil_db *db)
-+{
-+	struct cil_sort *sort = db->filecon;
-+	struct cil_list_item li;
-+	uint32_t i;
-+	int rc = SEPOL_OK;
-+
-+	li.flavor = CIL_FILECON;
-+
-+	for (i = 0; i < sort->count; i++) {
-+		struct cil_filecon *filecon = sort->array[i];
-+		struct cil_filecon any = *filecon, *key = &any;
-+		const char *path = filecon->path ? DATUM(filecon->path)->fqn :
-+						   filecon->path_str;
-+		void **found;
-+
-+		if (filecon->type == CIL_FILECON_ANY)
-+			continue;
-+
-+		/*
-+		 * libsemanage moves the templates for home directories out of
-+		 * file_contexts, and what is made from them is not checked
-+		 * for duplicates (see semanage_split_fc()).
-+		 */
-+		if (!strncmp(path, "HOME_DIR", 8) ||
-+		    !strncmp(path, "HOME_ROOT", 9) || strstr(path, "USER"))
-+			continue;
-+
-+		any.type = CIL_FILECON_ANY;
-+		found = bsearch(&key, sort->array, sort->count,
-+				sizeof(*sort->array), cil_post_filecon_compare);
-+		if (!found)
-+			continue;
-+
-+		rc = SEPOL_ERR;
-+		if (cil_get_log_level() >= CIL_WARN) {
-+			cil_log(CIL_WARN, "Found conflicting %s rules\n",
-+				CIL_KEY_FILECON);
-+			li.data = *found;
-+			cil_tree_walk(db->ast->root, __cil_post_report_conflict,
-+				      NULL, NULL, &li);
-+			li.data = filecon;
-+			cil_tree_walk(db->ast->root, __cil_post_report_conflict,
-+				      NULL, NULL, &li);
-+		}
-+	}
-+
-+	return rc;
-+}
-+
- static int cil_post_db(struct cil_db *db)
- {
- 	int rc = SEPOL_ERR;
-@@ -2890,6 +2945,12 @@ static int cil_post_db(struct cil_db *db)
- 		goto exit;
+ test:
+ 	./tests/bad-data/run.sh
++	sh ./tests/test_package_unsized_input.sh
+diff --git a/semodule-utils/semodule_package/semodule_package.c b/semodule-utils/semodule_package/semodule_package.c
+index c2bc49fded13..c9ab2a33990b 100644
+--- a/semodule-utils/semodule_package/semodule_package.c
++++ b/semodule-utils/semodule_package/semodule_package.c
+@@ -50,6 +50,15 @@ static int file_to_data(const char *path, char **data, size_t *len,
+ 		goto err;
  	}
- 
-+	rc = __cil_post_check_filecon_types(db);
-+	if (rc != SEPOL_OK) {
-+		cil_log(CIL_ERR, "Problems processing filecon rules\n");
-+		goto exit;
-+	}
+ 	if (!sb.st_size) {
++		char c;
 +
- 	rc = __cil_post_process_context_rules(db->pirqcon,
- 					      cil_post_pirqcon_compare,
- 					      cil_post_pirqcon_context_compare,
-diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
-index 1c521d6a5305..5527842b8c72 100644
---- a/libsepol/tests/libsepol-tests.c
-+++ b/libsepol/tests/libsepol-tests.c
-@@ -56,6 +56,7 @@
- #include "test-cil-write-ast-emptied.h"
- #include "test-cil-in-macro.h"
- #include "test-cil-validatetrans.h"
-+#include "test-cil-filecon-any.h"
- #include "test-cil-write-ast-classorder.h"
- #include "test-cil-write-ast-blockinherit.h"
- #include "test-cil-write-ast-defaultrange.h"
-@@ -140,6 +141,7 @@ static bool do_tests(int interactive, int verbose)
- 	DECLARE_SUITE(cil_write_ast_emptied);
- 	DECLARE_SUITE(cil_in_macro);
- 	DECLARE_SUITE(cil_validatetrans);
-+	DECLARE_SUITE(cil_filecon_any);
- 	DECLARE_SUITE(cil_write_ast_classorder);
- 	DECLARE_SUITE(cil_write_ast_blockinherit);
- 	DECLARE_SUITE(cil_write_ast_defaultrange);
-diff --git a/libsepol/tests/test-cil-filecon-any.c b/libsepol/tests/test-cil-filecon-any.c
++		/* A pipe or procfs file reports size 0 yet can hold data. */
++		if (read(fd, &c, 1) != 0) {
++			fprintf(stderr,
++				"%s:  Failed to determine the size of %s\n",
++				progname, path);
++			goto err;
++		}
+ 		close(fd);
+ 		*len = 0;
+ 		return 0;
+diff --git a/semodule-utils/tests/test_package_unsized_input.sh b/semodule-utils/tests/test_package_unsized_input.sh
 new file mode 100644
-index 000000000000..77f712d0aa5f
+index 000000000000..5875713e1d0a
 --- /dev/null
-+++ b/libsepol/tests/test-cil-filecon-any.c
-@@ -0,0 +1,152 @@
-+#include "test-cil-filecon-any.h"
++++ b/semodule-utils/tests/test_package_unsized_input.sh
+@@ -0,0 +1,52 @@
++#!/bin/sh
++#
++# A pipe or a procfs file has an st_size of 0 whatever it contains.
++# semodule_package may treat such an input as empty only if it really is.
++#
++set -eu
 +
-+#include "helpers.h"
++CHECKMODULE=${CHECKMODULE:-checkmodule}
++SEMODULE_PACKAGE=${SEMODULE_PACKAGE:-semodule_package}
++fixtures=$(dirname -- "$0")/bad-data/fixtures
++tmp=$(mktemp -d)
++trap 'rm -rf "$tmp"' EXIT HUP INT TERM
 +
-+#include <sepol/cil/cil.h>
-+#include <sepol/errcodes.h>
-+
-+#include <string.h>
-+
-+#define ARRAY_SIZE(a) (sizeof(a) / sizeof(*a))
-+
-+extern int mls;
-+
-+static const char base[] = "(class file (read))\n"
-+			   "(classorder (file))\n"
-+			   "(sid kernel)\n"
-+			   "(sidorder (kernel))\n"
-+			   "(category c0)\n"
-+			   "(categoryorder (c0))\n"
-+			   "(sensitivity s0)\n"
-+			   "(sensitivityorder (s0))\n"
-+			   "(user u)\n"
-+			   "(role r)\n"
-+			   "(userrole u r)\n"
-+			   "(userlevel u (s0))\n"
-+			   "(userrange u ((s0) (s0)))\n"
-+			   "(type a_t)\n"
-+			   "(roletype r a_t)\n"
-+			   "(type b_t)\n"
-+			   "(roletype r b_t)\n"
-+			   "(context a (u r a_t ((s0) (s0))))\n"
-+			   "(context b (u r b_t ((s0) (s0))))\n"
-+			   "(sidcontext kernel a)\n"
-+			   "(allow a_t b_t (file (read)))\n";
-+
-+static const char *const conflicting[] = {
-+	"(filecon \"/etc/app\" any a)\n"
-+	"(filecon \"/etc/app\" file b)\n",
-+
-+	"(filecon \"/etc/app\" symlink b)\n"
-+	"(filecon \"/etc/app\" any a)\n",
-+
-+	"(filecon \"/etc/app(/.*)?\" any a)\n"
-+	"(filecon \"/etc/app(/.*)?\" dir b)\n",
-+
-+	/* both rules give the same context */
-+	"(filecon \"/etc/app\" any a)\n"
-+	"(filecon \"/etc/app\" file a)\n",
-+
-+	/* the any rule has an empty context */
-+	"(filecon \"/etc/app\" any ())\n"
-+	"(filecon \"/etc/app\" file a)\n",
-+
-+	/* the two rules are not neighbours once sorted */
-+	"(filecon \"/etc/aaa\" any a)\n"
-+	"(filecon \"/etc/bbb\" any a)\n"
-+	"(filecon \"/etc/ccc\" file a)\n"
-+	"(filecon \"/etc/aaa\" dir b)\n",
-+
-+	/* the path comes in as a macro argument */
-+	"(macro label ((string path))\n"
-+	"  (filecon path file b))\n"
-+	"(call label (\"/etc/app\"))\n"
-+	"(filecon \"/etc/app\" any a)\n",
-+
-+	/* ROLE alone does not make a path a template */
-+	"(filecon \"/tmp/app-ROLE\" any a)\n"
-+	"(filecon \"/tmp/app-ROLE\" file b)\n",
-+};
-+
-+static const char *const allowed[] = {
-+	"(filecon \"/etc/app\" file a)\n"
-+	"(filecon \"/etc/app\" dir b)\n",
-+
-+	"(filecon \"/etc/aaa\" any a)\n"
-+	"(filecon \"/etc/bbb\" file b)\n",
-+
-+	/* libsemanage keeps templates out of file_contexts */
-+	"(filecon \"HOME_DIR/app\" any a)\n"
-+	"(filecon \"HOME_DIR/app\" file b)\n",
-+
-+	"(filecon \"HOME_ROOT/app\" any a)\n"
-+	"(filecon \"HOME_ROOT/app\" file b)\n",
-+
-+	"(filecon \"/run/user/%{USERID}/app\" any a)\n"
-+	"(filecon \"/run/user/%{USERID}/app\" file b)\n",
-+};
-+
-+int cil_filecon_any_test_init(void)
-+{
-+	return 0;
++# usage: package OPTION PATH
++package() {
++	rm -f "$tmp/out.pp"
++	"$SEMODULE_PACKAGE" -o "$tmp/out.pp" -m "$tmp/base.mod" "$1" "$2"
 +}
 +
-+int cil_filecon_any_test_cleanup(void)
-+{
-+	return 0;
++expect_refused() {
++	if package "$1" "$2" 2>"$tmp/err"; then
++		echo "FAIL: $1 $2: data dropped without an error" >&2
++		exit 1
++	fi
++	if [ -e "$tmp/out.pp" ] ||
++	   ! grep -q 'Failed to determine the size' "$tmp/err"; then
++		echo "FAIL: $1 $2: unexpected failure" >&2
++		cat "$tmp/err" >&2
++		exit 1
++	fi
 +}
 +
-+static int compile(const char *cil, int multiple_decls)
-+{
-+	cil_db_t *db = NULL;
-+	int rc;
-+
-+	cil_db_init(&db);
-+	cil_set_mls(db, mls);
-+	cil_set_multiple_decls(db, multiple_decls);
-+
-+	rc = cil_add_file(db, "base.cil", base, strlen(base));
-+	CU_ASSERT_FATAL(rc == SEPOL_OK);
-+	rc = cil_add_file(db, "filecon.cil", cil, strlen(cil));
-+	CU_ASSERT_FATAL(rc == SEPOL_OK);
-+	rc = cil_compile(db);
-+
-+	cil_db_destroy(&db);
-+
-+	return rc;
++expect_empty() {
++	package "$1" "$2"
++	cmp "$tmp/bare.pp" "$tmp/out.pp"
 +}
 +
-+static void test_cil_filecon_any_conflicting(void)
-+{
-+	size_t i;
++# a base module, since only base may carry the -s and -u sections
++"$CHECKMODULE" -o "$tmp/base.mod" "$fixtures/base/minimal_base.conf"
++"$SEMODULE_PACKAGE" -o "$tmp/bare.pp" -m "$tmp/base.mod"
++: > "$tmp/empty"
 +
-+	for (i = 0; i < ARRAY_SIZE(conflicting); i++) {
-+		CU_ASSERT_EQUAL(compile(conflicting[i], 0), SEPOL_ERR);
-+		CU_ASSERT_EQUAL(compile(conflicting[i], 1), SEPOL_ERR);
-+	}
-+}
++for opt in -f -s -u -n; do
++	echo data | expect_refused "$opt" /dev/stdin
++	expect_refused "$opt" /proc/self/status
 +
-+static void test_cil_filecon_any_allowed(void)
-+{
-+	size_t i;
++	: | expect_empty "$opt" /dev/stdin
++	expect_empty "$opt" /dev/null
++	expect_empty "$opt" "$tmp/empty"
++done
 +
-+	for (i = 0; i < ARRAY_SIZE(allowed); i++) {
-+		CU_ASSERT_EQUAL(compile(allowed[i], 0), SEPOL_OK);
-+		CU_ASSERT_EQUAL(compile(allowed[i], 1), SEPOL_OK);
-+	}
-+}
-+
-+int cil_filecon_any_add_tests(CU_pSuite suite)
-+{
-+	if (NULL == CU_add_test(suite, "cil_filecon_any_conflicting",
-+				test_cil_filecon_any_conflicting)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	if (NULL == CU_add_test(suite, "cil_filecon_any_allowed",
-+				test_cil_filecon_any_allowed)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
-+	return 0;
-+}
-diff --git a/libsepol/tests/test-cil-filecon-any.h b/libsepol/tests/test-cil-filecon-any.h
-new file mode 100644
-index 000000000000..5a30e0acf4dc
---- /dev/null
-+++ b/libsepol/tests/test-cil-filecon-any.h
-@@ -0,0 +1,10 @@
-+#ifndef TEST_CIL_FILECON_ANY_H__
-+#define TEST_CIL_FILECON_ANY_H__
-+
-+#include <CUnit/Basic.h>
-+
-+int cil_filecon_any_test_init(void);
-+int cil_filecon_any_test_cleanup(void);
-+int cil_filecon_any_add_tests(CU_pSuite suite);
-+
-+#endif
++echo "semodule_package unsized input tests passed"
 -- 
 2.56.1
 
