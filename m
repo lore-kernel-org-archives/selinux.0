@@ -1,81 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798492143;
-	b=uGDTvaMQ+R6XDWb5nloARQi0zQLkKVEjz/noEDtXjfbf5guh9wB7Wb9OiY5szrVWE17k
-	 4ekHb1O1Llw7hTT0pk0JgeyzUqB7rpnaBay2UHQGNcEjvONmq7scPQMaVJQv68kK7oxv8
-	 VdL6vY3RJnH1U69f58V8W3zPdyp7Un+EhQRoFQs9TXM5MGap0G3l3p6C72j8XgiENFHV7
-	 VLn7ih/86oTZzXUq2k5r4ui4Ix5P6TPeuBzCMtSe30UMDAfg/9HfuveFoeHmGaaQbg/zd
-	 EvBN54M2h85K+jGMEGDzBTkQzKXMD6xIgVOype+cKOUhtEEd+nZm8cI95cRIglr8zkQ==
+	b=2zM9rh0l5YwyXza1dzoryLyCq6dgBvSyEPDArIhM6VlBOMy4+ZzxVsdoOAuyGujkRqPO
+	 uDojPzOv3GSUJtMk7qdD1RH4R3zSL767Xbg63R/vmXewzJgoh2sTP00UA8HN00osZdQ62
+	 Emb56DonzcOWr7YjovsZWZlSVsTYw6h5RPasg9Dy7/NWabdP8BP8DevJh3YTl50434n9z
+	 KD1fk3oM3mX5R3BrFfZ7HTTSdp/UO/mAd4qml86cHsjaWT0jBhy0HurqjubSrRGoGNfGG
+	 FeCOxuU7JxZYhHeBy5m5GWzF1W0DR0P9tnrHfGtlS39rgPahphQrvdxcKZB2y8ITe+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798492143;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=hKY75WKF6on/rRnB5B6cldhfE3Xo3i9DtdJmAsYYHus=;
-	b=XryI5NOpfqtfWt0S/cYBOq3h2FZ+KTgxXX2QhiZ0WsmuDTrAxC0H+hbAyU4SRsOICnAK
-	 +Qts217wzmcJK93OsNpkuVH66rcW6MWibBKvbNjAwUarcoqRd77D6injCFZ0grp6wTfFt
-	 6QPv0xo7zxCSxftX2VfVnEAeisdWpFKiwMhe+S6oJiHI5oMxxPcdQKvXwoqTE6S0mwHp5
-	 WPRmkN6qbCWj2OuR37xBs/OBjIv9NQh1VO48IPmvVkVOW23H2vKav32+XtEPXsok5vxsM
-	 LJuuau8C8b8j35GhmJienq7IBIh4TfG36dwTx1OkXXxh+FiRKVTkSZvmuZsfQjHM4pA==
+	bh=m6TzAkTJ5K/Ofb2dlVICn4KZzBv24bRA9XbvI71YfN0=;
+	b=KDBQuMnSQpBMGByj6pp9mHA9v6bzTK2eyfs81+EvZWOfL+uUA2L0wbz/s8F415ZA0QZ+
+	 ZjHXwGCQgMR10JOUmpm0zAV4FdKs6sQDW4fAbZDvPzVDx0IjAbiDIi+AJoRxcpYEjnvC4
+	 luXWf1OKGnz83Y5ed7VfCuUVPsLLYzHuLER+tMXILqxFj8tmOiDYXyG2K7wwbcO8rUn+e
+	 30xZJ8HCmzCCIg2aj6A96mPrTMrGSWLKd7VX4kJKElHTZZYToZgVOM6WD0aewJ/yE7PUP
+	 KybxEpVvpc6s8RSUkpJ2Dn3RJMAQlvqlZi8tNcqGXC1MPjLxnW9LSobXoSvqO/Swe3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nKIizjJE;
-	arc=none smtp.remote-ip=209.85.222.172
-Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gF8o0Sxv;
+	arc=none smtp.remote-ip=209.85.222.171
+Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A752606A68C
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A752606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52C6C606A68A
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52C6C606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nKIizjJE
-Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-94b0361b7cfso551668385a.3
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gF8o0Sxv
+Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-952e66f8555so694948985a.1
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798492142; x=1799096942; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hKY75WKF6on/rRnB5B6cldhfE3Xo3i9DtdJmAsYYHus=;
-        b=nKIizjJEAtSTpjPM/Cev54zQzjYsrHmCqNCVUtNeHgPFAJNRfQooTmAw2u71HXVUT8
-         x0p/NmlX8pMDucwUwbyD1YWqEm8kipS3BZ/ygl4U57NUskMucdmqKPDJFOIB+VaSlOv9
-         jclbkTV9UJ0xnlkMooJrd/Yxcn/33cAnLO+K9w83g1uwxrxuh2FDDn/jUes65E5a95qW
-         ETeQlUfm6I4H8WOvp+6PoaHy1cNkb/ZVb+CxVzKpLgv8yPXJH2C1pHKUMeQgHE3SEw7S
-         mOARpssYwmZK9t6q1vKYzIWyme+4O9RXp1P3WhnO0ATlf8dlYoKri1i2zkVJllVQGfZM
-         BLJA==
+        bh=m6TzAkTJ5K/Ofb2dlVICn4KZzBv24bRA9XbvI71YfN0=;
+        b=gF8o0SxvZKP4G1QXlgM+/ND3OMXQwulEU1kuvYk/1yMHWlADhPvb4FAIhbcHdkX7ZB
+         f/45Znw/4VylpOcE0nc1NxQN0e6X9Wji0AfaAWuCEcmsq8/JFX9hqC6us0xTpYbHvhPy
+         DO4qskz+NXxtyBGOS8/V8hjL6edu30Fr51IYVykOP7fLYuYL2Jy2oBhNyCQ9+CTxYEkJ
+         cRfx7wcx7mN5r0aTGDKYmmCdoD1qJDE8PxnWKV6kP6sw7PIlr9CdhZmCLd57C6NjwaHf
+         evebzR7kc75tvlsCqGb+3rOnxWqlwc+RJ9xuIy5vk+N772uP1kvVdFn+2xrWnCVl4ksl
+         oMSQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798492142; x=1799096942;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hKY75WKF6on/rRnB5B6cldhfE3Xo3i9DtdJmAsYYHus=;
-        b=Q+zMlk7Tc+nEnQINygeeRIzGYs4JIqY+W6MWB/N+v92k1QTUTNIwn5Jkk+JLHfV9w1
-         fTJuLwp228zWdnfFwIzPijIY2d3pNoQ/RpuhbQLDhlCjf0PZU+uL+H0UX8pHn+Q1HnWX
-         tccd6d/qH+JxLoG4PO9+1ulsIKUCLu5uDeXzEWvDgNsuNh+Corau5zUSyM9EE7kSVOvG
-         diAudzCMuq1h62Off4PtYjm10JxnGmlUgCgq2MpEmDwym70kDdWjkwBosjDZrG6hl6Sx
-         829Oktggk8eWsq52XjNN7HFb4JPiXUCrSsbF6q2p1ywrxM08oCaQSXLwWNmkPQvbhFJC
-         9UPw==
-X-Gm-Message-State: AB4q+uHJhaXATPaHAAeqNpO2ZqfCHukbxkHPoJ+Nt7pswhXD1poLP+LZ
-	pb4ceq5BYJhIoTGo4Ka+HL4nespXYo+GMGfNIq4YKEpi4W6EBPr/9i0fh+iImfYa
-X-Gm-Gg: AZFdTZc9CoAyBV1lWF4qhT0MRGNg39NHtrqRa/fEuuktoKJ2kBLZiIESaZBJs9hy9LF
-	0eFQP4QgdI8p0FMua+P1p/n6duBGSTVTzFlM6JIW0QGvuSANjE+4pG/xM4xC1Q+Ky58OQ7ye4EY
-	Zn+D9RoJBlAvixmFHoNXYxukVlkpQ8/Q6OPzohCtqu9h8LE4wLnA7esV7pyL8Y9YLiFd7e0V21l
-	EL95oCQ7P3ls2BeNFDGRB2JSh8jjO8MVz4MRvrF91C0MGOkIRQWsGzccBvBN5y/xK4RwPNPcHMR
-	jCrvebcLrYAdO/ZSReWRVeQ1oFEgpdFrhpF62r7RCqJHv3Z0TV25GCwlIvMf9bdvN9zbhSIZroW
-	YeEkt+PWeKpXEurUerAwyNdG4tea7fPk+6ZSaseDqCyccQNL3meoNy9qk8Akc+GcnSCLW+SRfSZ
-	djsmDUiZsGl/OnWorWRe+dRrPvLnag35n+G3HUjTIWVfLiawPjahIpUZzhbz18GdiQkjJ3nXq+6
-	UVfQssshVuVjPqaQUlmmi35Z05junyonVoragmqpcroqun3al6/WEXRRhV8ZsDAWbUMD0iDVI3K
-	4jtV1IcIjBfmb77T4fg33XBc7k5R3R6WsrppZp8TEcHrZmsIXxLj/1Z77SLCFHqy1eqdn23FxfW
-	ahT3VmST76t6EmxBo0lT4+z+q7u0CHHHSSF0v/EjA9G23k6VMNJ6gxGB7Jyvj/s4vvulHykQumy
-	CRLlKIGPBBDyKCk6vvaqJYLx4UfNEnlLSYlU91ZpSP7oV8Kv8ZLIVocV2FbEdYV41aDSp82PVnz
-	G0dSyas50PJOmMQcA==
-X-Received: by 2002:a05:620a:28cf:b0:94b:7ae6:d60c with SMTP id af79cd13be357-95627d161a4mr3629780985a.1.1798492141548;
-        Mon, 28 Dec 2026 13:09:01 -0800 (PST)
+        bh=m6TzAkTJ5K/Ofb2dlVICn4KZzBv24bRA9XbvI71YfN0=;
+        b=gCFBQkjJns0M4SG6cVDXQbNHZMRG69HetOv455afjFKrC4CjPy0hx/a7IKUURS2t9M
+         2nhITmIbg/J7zrLuahKWbI3T5S/EoV0BJDyhiMkfnL/WnMuKrIqX/u06NKiULIULln9k
+         p8D9Jiy/+tJW3xJepe2hgEyGtgENePeNIhM4CqAWC0Qf0jipmJyOIkO2wTba4WZll3SY
+         L9j1F+Ra3ukUsuiGm7ZDJRgaCaLOh1LizT5ITFJkwJl+LREbe/MhKSdmFkO4/WLXBGgb
+         cwIB5X02YEm8TLivt8ng1mfPZeruW/YtX29p2CdXDcc/j6Gv1/Z97OXs/m/oBOr5Bq7c
+         C+DQ==
+X-Gm-Message-State: AB4q+uF9+PV8grOctKMfbtVCjq7tGe85FPrdmjBuStr4cYBo4W+AJE0e
+	kKqjAyS/8gycv/vvSndT5kgqPTOOolUrffpIZK7U5WS2r/sNFJkwjQwBsNPAWrFD
+X-Gm-Gg: AZFdTZesO5VDmqAgjkndldf2uGMXkV7KwoUrLIdwjK27yZ4Bp+3qkZTc7vTsWnFZ1xs
+	BE5DZGtwsIJs7oF1+7zLVt/Jy+dd3I32u68H3fbKju3hLZaBke77FLqERnYvV9eYc36AzoP5z7E
+	e/3Nl/y4GFkYeAmzE/yJjy3m+4YIDlHXklJpuEbAiOblU/lYEqAtn+0hmlntbn5SvHxOsKScDO4
+	uCgyJdlBH/UnXAsNKHdADHP+o7X5B6DyzAjs6MYGNuDgfyHOr8q9jYu/yiADtdY8A78PS2aAPp2
+	cskhWQOYo2HymjJ/aiQ98zshMJtA2pH25IKgjmDnVScRpZh+v1QJ0Iz3X7LHERfCLQTjdE0NnX2
+	VgTijxE5PKwM5xbO4Ayi+JzbzwJacz559PDAw9c1ppB59lWN6o4dIBpVaaiSqVkhz2LQBo0CF3s
+	JCt72oRoxMtOnHp4289OQlwl/Kt7QjwYfwOdHc1BusUZQ0taYMHKFB7U1I0iiWklCI1zB/akIul
+	bOwj/RvL4etzqZWe8Tx9DiJT2Dh4Bi1Zj+vkOKJIfiGRAxSG/9AL0myHlKCtjoTHOqIVT0c5uLI
+	su85n8ONkUcAa90lL+EiSEM1a5yzh3a68N5wfTQBXHw5gIqFIOKGtUoyN640bYNTVTfQLcgOEg3
+	fIls4orVej196LRgADmCO1AYUd/uUII5DEulaTNzG73h02RFVVF92MXLjI99obdYyWmyf/NSeFD
+	H9B6+spto6LnR/tUWrLC7wWLw+Y+S8VyBNiDprFZVx4up+R86209Jh0nNJkht3zADCx8bt
+X-Received: by 2002:a05:620a:c41:b0:949:b99e:1d6f with SMTP id af79cd13be357-9559b2d28a7mr3759815085a.0.1798492142218;
+        Mon, 28 Dec 2026 13:09:02 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
@@ -88,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 187/423] libsepol: write the types of a role from a nested optional block to CIL
-Date: Mon, 28 Dec 2026 16:02:18 -0500
-Message-ID: <20261228210648.3758819-187-stephen.smalley.work@gmail.com>
+Subject: [PATCH 188/423] libsemanage: genhomedircon: write no entry for a group member's name that is a path
+Date: Mon, 28 Dec 2026 16:02:19 -0500
+Message-ID: <20261228210648.3758819-188-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -105,335 +104,453 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-For a role that is given a type inside an optional block that is
-nested in another one,
+USER and %{USERNAME} in a file context stand for one component of a
+path; the entries of the fallback user have [^/]+ there.  The members
+of a group with a login mapping are named by the name service, which
+can serve a name with a "/" in it, and the entries of such a member
+are those of a directory of somebody else.  With
 
-    optional {
-        type declared_t;
-        optional {
-            role test_r types declared_t;
-        }
-    }
+    /var/spool/drop/%{USERNAME}(/.*)?  system_u:object_r:user_spool_t:s0
 
-"checkpolicy -C" writes no (roletype test_r declared_t) when the type
-is declared or required by the outer block.  The policy that is built
-from the CIL does not take test_r with declared_t, which the policy
-that checkpolicy builds itself does.
+and a member alice/payroll of a group that is mapped to guest_u,
 
-The types of a role are written when they are in the scope of a block
-on the stack.  For a linked policy, where the optional blocks are
-resolved and are not written, only the global block and the block in
-hand are on the stack, not the blocks around it.  All that is enabled
-is declared in that output, so take a type that is enabled as in scope
-there, as the expansion of the policy does.
+    /var/spool/drop/alice/payroll(/.*)?  guest_u:object_r:user_spool_t:s0
 
-Reference: ANT-2026-8R5Z7MLO
+is written, after the entry of the fallback user that gives alice's
+directory the SELinux user and level of alice, and so in its place for
+that part of it.
+
+Leave the template lines with USER or %{USERNAME} out for a member of a
+group whose name has a "/", with a warning.  Its other entries, for its
+home directory and for %{USERID}, are written as before.
+
+Not changed: a login mapping for such a name itself, which the
+administrator made, gets all entries.
+
+Reference: ANT-2026-2R4WCR74
+Fixes: 67b328a91c6f ("genhomedircon: add support for %group syntax")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsepol/src/module_to_cil.c                  |  15 ++-
- .../test-module-to-cil/role-optional.conf     |  94 +++++++++++++++
- libsepol/tests/test-module-to-cil-roles.c     | 107 ++++++++++++++++++
- libsepol/tests/test-module-to-cil-roles.h     |   6 +
- libsepol/tests/test-module-to-cil.c           |   6 +
- 5 files changed, 226 insertions(+), 2 deletions(-)
- create mode 100644 libsepol/tests/policies/test-module-to-cil/role-optional.conf
- create mode 100644 libsepol/tests/test-module-to-cil-roles.c
- create mode 100644 libsepol/tests/test-module-to-cil-roles.h
+ libsemanage/src/genhomedircon.c               |  45 ++-
+ libsemanage/tests/.gitignore                  |   1 +
+ libsemanage/tests/Makefile                    |   7 +
+ .../test_genhomedircon_member_name.c          | 265 ++++++++++++++++++
+ 4 files changed, 314 insertions(+), 4 deletions(-)
+ create mode 100644 libsemanage/tests/regression/test_genhomedircon_member_name.c
 
-diff --git a/libsepol/src/module_to_cil.c b/libsepol/src/module_to_cil.c
-index 63c538714383..b896a57408f6 100644
---- a/libsepol/src/module_to_cil.c
-+++ b/libsepol/src/module_to_cil.c
-@@ -39,6 +39,7 @@
- 
- #include <sepol/module.h>
- #include <sepol/module_to_cil.h>
-+#include <sepol/policydb/avrule_block.h>
- #include <sepol/policydb/conditional.h>
- #include <sepol/policydb/hashtab.h>
- #include <sepol/policydb/polcaps.h>
-@@ -58,6 +59,7 @@
- #endif
- 
- static FILE *out_file;
-+static int linked_policy;
- static int gen_require_macro_used;
- 
- #define STACK_SIZE 16
-@@ -527,8 +529,16 @@ static int is_id_in_scope(struct policydb *pdb, struct stack *decl_stack,
- {
- 	int start = decl_stack->pos;
- 
--	return is_id_in_scope_with_start(pdb, decl_stack, start, symbol_type,
--					 type);
-+	if (is_id_in_scope_with_start(pdb, decl_stack, start, symbol_type,
-+				      type)) {
-+		return 1;
-+	}
-+
-+	// The optional blocks of a linked policy are resolved and do not
-+	// appear in the output, and only the global block and the current one
-+	// are on the stack, not the blocks in between. Whatever is enabled is
-+	// declared in that output, so accept it as the expander does.
-+	return linked_policy && is_id_enabled(type, pdb, symbol_type);
+diff --git a/libsemanage/src/genhomedircon.c b/libsemanage/src/genhomedircon.c
+index f6e3731bba73..3187680a479d 100644
+--- a/libsemanage/src/genhomedircon.c
++++ b/libsemanage/src/genhomedircon.c
+@@ -1111,15 +1111,20 @@ fail:
+ 	return STATUS_ERR;
  }
  
- static int semantic_level_to_cil(struct policydb *pdb,
-@@ -4636,6 +4646,7 @@ int sepol_module_policydb_to_cil(FILE *fp, struct policydb *pdb, int linked)
- 	int rc = -1;
++/* Lines of the template that contain skip, if it is given, are left out. */
+ static int write_contexts(genhomedircon_settings_t *s, FILE *out,
+ 			  semanage_list_t *tpl, const replacement_pair_t *repl,
+-			  const genhomedircon_user_entry_t *user)
++			  const genhomedircon_user_entry_t *user,
++			  const char *skip)
+ {
+ 	char *line, *temp;
+ 	sepol_context_t *context;
+ 	char *new_context_str;
  
- 	out_file = fp;
-+	linked_policy = linked;
- 	gen_require_macro_used = 0;
+ 	for (; tpl; tpl = tpl->next) {
++		if (skip && strstr(tpl->data, skip)) {
++			continue;
++		}
+ 		context = NULL;
+ 		new_context_str = NULL;
+ 		line = replace_all(tpl->data, repl);
+@@ -1213,7 +1218,7 @@ static int write_home_dir_context(genhomedircon_settings_t *s, FILE *out,
+ 			return STATUS_ERR;
+ 	}
  
- 	if (pdb == NULL) {
-diff --git a/libsepol/tests/policies/test-module-to-cil/role-optional.conf b/libsepol/tests/policies/test-module-to-cil/role-optional.conf
-new file mode 100644
-index 000000000000..ae97c46959df
---- /dev/null
-+++ b/libsepol/tests/policies/test-module-to-cil/role-optional.conf
-@@ -0,0 +1,94 @@
-+class process
-+
-+sid kernel
-+
-+class process { transition }
-+
-+ifdef(`enable_mls',`
-+sensitivity s0;
-+dominance { s0 }
-+category c0;
-+level s0:c0;
-+mlsconstrain process { transition } ( h1 dom h2 );
-+')
-+
-+type sys_isid;
-+allow sys_isid self : process transition;
-+
-+role sys_role;
-+role sys_role types sys_isid;
-+role test_r;
-+role member_r;
-+attribute_role test_roles;
-+roleattribute member_r test_roles;
-+
-+# This block is enabled. Its nested blocks name the types that it declares
-+# and the type that it only requires.
-+optional {
-+	require {
-+		type required_t;
-+	}
-+	type declared_t;
-+	type deep_t;
-+	type else_t;
-+	type roleattr_t;
-+	attribute declared_attr;
-+	type typeattr_t, declared_attr;
-+
-+	optional {
-+		role test_r types { declared_t required_t declared_attr };
-+		role test_roles types roleattr_t;
-+
-+		optional {
-+			role test_r types deep_t;
-+		}
-+	}
-+
-+	optional {
-+		require {
-+			type missing_t;
-+		}
-+		role test_r types sys_isid;
-+	} else {
-+		role test_r types else_t;
-+	}
-+}
-+
-+optional {
-+	type required_t;
-+}
-+
-+# The parser records a user requirement in its second pass, when the nested
-+# block is already closed, so that block does not inherit the requirement
-+# that follows it here.
-+optional {
-+	type before_user_t;
-+
-+	optional {
-+		role test_r types before_user_t;
-+	}
-+
-+	require {
-+		user sys_user;
-+	}
-+}
-+
-+# This block is disabled, and so are the blocks nested in it.
-+optional {
-+	require {
-+		type missing_t;
-+		type required_t;
-+	}
-+	type disabled_t;
-+
-+	optional {
-+		role sys_role types { disabled_t required_t };
-+	}
-+
-+	optional {
-+		role member_r types sys_isid;
-+	}
-+}
-+
-+gen_user(sys_user,, sys_role test_r member_r, s0, s0)
-+sid kernel gen_context(sys_user:sys_role:sys_isid, s0)
-diff --git a/libsepol/tests/test-module-to-cil-roles.c b/libsepol/tests/test-module-to-cil-roles.c
-new file mode 100644
-index 000000000000..1971e5074587
---- /dev/null
-+++ b/libsepol/tests/test-module-to-cil-roles.c
-@@ -0,0 +1,107 @@
-+#include "test-module-to-cil-roles.h"
-+
-+#include "helpers.h"
-+
-+#include <sepol/cil/cil.h>
-+#include <sepol/module_to_cil.h>
-+#include <sepol/policydb/expand.h>
-+#include <sepol/policydb/link.h>
-+
-+#include <stdio.h>
-+#include <stdlib.h>
-+
-+extern int mls;
-+
-+static int role_has_type(const policydb_t *p, const char *role,
-+			 const char *type)
+-	return write_contexts(s, out, tpl, repl, user);
++	return write_contexts(s, out, tpl, repl, user, NULL);
+ }
+ 
+ static int write_home_root_context(genhomedircon_settings_t *s, FILE *out,
+@@ -1226,6 +1231,28 @@ static int write_home_root_context(genhomedircon_settings_t *s, FILE *out,
+ 	return write_replacements(s, out, tpl, repl);
+ }
+ 
++/*
++ * USER and %{USERNAME} stand for one component of a path, as in the entries
++ * of the fallback user.  The members of a group are named by the name
++ * service, which may serve a name with a "/" in it: a path, which can lead
++ * into the directory of another user.
++ */
++static bool name_is_path(const genhomedircon_user_entry_t *user)
 +{
-+	const role_datum_t *r = hashtab_search(p->p_roles.table, role);
-+	const type_datum_t *t = hashtab_search(p->p_types.table, type);
-+
-+	if (r == NULL || t == NULL)
-+		return 0;
-+
-+	return ebitmap_get_bit(&r->types.types, t->s.value - 1);
++	return user->login && user->login[0] == '%' &&
++	       strchr(user->name, '/') != NULL;
 +}
++
++static bool template_has(const semanage_list_t *tpl, const char *str)
++{
++	for (; tpl; tpl = tpl->next) {
++		if (strstr(tpl->data, str)) {
++			return true;
++		}
++	}
++	return false;
++}
++
+ static int write_username_context(genhomedircon_settings_t *s, FILE *out,
+ 				  semanage_list_t *tpl,
+ 				  const genhomedircon_user_entry_t *user)
+@@ -1238,7 +1265,9 @@ static int write_username_context(genhomedircon_settings_t *s, FILE *out,
+ 		{ NULL, NULL }
+ 	};
+ 
+-	return write_contexts(s, out, tpl, repl, user);
++	/* the lines with %{USERID} alone are not about the name */
++	return write_contexts(s, out, tpl, repl, user,
++			      name_is_path(user) ? TEMPLATE_USERNAME : NULL);
+ }
+ 
+ static int write_user_context(genhomedircon_settings_t *s, FILE *out,
+@@ -1251,7 +1280,8 @@ static int write_user_context(genhomedircon_settings_t *s, FILE *out,
+ 		{ NULL, NULL }
+ 	};
+ 
+-	return write_contexts(s, out, tpl, repl, user);
++	return write_contexts(s, out, tpl, repl, user,
++			      name_is_path(user) ? TEMPLATE_USER : NULL);
+ }
+ 
+ static int seuser_sort_func(const void *arg1, const void *arg2)
+@@ -1955,6 +1985,13 @@ static int write_gen_home_dir_context(genhomedircon_settings_t *s, FILE *out,
+ 	}
+ 
+ 	for (; users; pop_user_entry(&users)) {
++		if (name_is_path(users) &&
++		    (user_context_tpl ||
++		     template_has(username_context_tpl, TEMPLATE_USERNAME))) {
++			WARN(s->h_semanage,
++			     "The name of %s, a member of the group %s, is not a single path component, leaving out the file contexts for its name.",
++			     users->name, users->login + 1);
++		}
+ 		if (write_home_dir_context(s, out, homedir_context_tpl, users))
+ 			goto err;
+ 		if (write_username_context(s, out, username_context_tpl, users))
+diff --git a/libsemanage/tests/.gitignore b/libsemanage/tests/.gitignore
+index 30535fcd6014..0edd86847ac7 100644
+--- a/libsemanage/tests/.gitignore
++++ b/libsemanage/tests/.gitignore
+@@ -23,5 +23,6 @@ test-genhomedircon-default-root
+ /test-genhomedircon-group
+ /test-install-file-ext
+ /test-genhomedircon-null-user
++/test-genhomedircon-member-name
+ /test-hll-filter
+ test-genhomedircon-conflict
+diff --git a/libsemanage/tests/Makefile b/libsemanage/tests/Makefile
+index c990d4497628..ef5d4b395ac8 100644
+--- a/libsemanage/tests/Makefile
++++ b/libsemanage/tests/Makefile
+@@ -44,6 +44,7 @@ clean distclean:
+ 	rm -f test-genhomedircon-group
+ 	rm -f test-install-file-ext
+ 	rm -f test-genhomedircon-null-user
++	rm -f test-genhomedircon-member-name
+ 	rm -f test-pending-user
+ 
+ test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-release test-install-stale-disabled test-ro-store-clear test-genhomedircon-user-home test-genhomedircon-default-root test-pending-user test-genhomedircon-minuid test-genhomedircon-conflict
+@@ -72,6 +73,7 @@ test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-releas
+ 	./test-genhomedircon-group
+ 	./test-install-file-ext
+ 	./test-genhomedircon-null-user
++	./test-genhomedircon-member-name
+ 	./test-hll-filter
+ 
+ test-config-empty: regression/test_config_empty.c ../src/libsemanage.a
+@@ -166,6 +168,11 @@ NULL_USER_WRAPS = semanage_seuser_list semanage_user_list semanage_user_query se
+ test-genhomedircon-null-user: regression/test_genhomedircon_null_user.c ../src/genhomedircon.c ../src/libsemanage.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< ../src/libsemanage.a $(addprefix -Wl$(COMMA)--wrap=,$(NULL_USER_WRAPS)) $(LDLIBS)
+ 
++test: test-genhomedircon-member-name
++MEMBER_NAME_WRAPS = semanage_seuser_list semanage_user_list semanage_fcontext_iterate sepol_context_check getpwnam_r getgrnam_r getpwent setpwent endpwent
++test-genhomedircon-member-name: regression/test_genhomedircon_member_name.c ../src/genhomedircon.c ../src/libsemanage.a
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< ../src/libsemanage.a $(addprefix -Wl$(COMMA)--wrap=,$(MEMBER_NAME_WRAPS)) $(LDLIBS)
++
+ test: test-refresh-cil-checksum
+ test-refresh-cil-checksum: regression/test_refresh_cil_checksum.c ../src/libsemanage.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+diff --git a/libsemanage/tests/regression/test_genhomedircon_member_name.c b/libsemanage/tests/regression/test_genhomedircon_member_name.c
+new file mode 100644
+index 000000000000..49f3c61b928f
+--- /dev/null
++++ b/libsemanage/tests/regression/test_genhomedircon_member_name.c
+@@ -0,0 +1,265 @@
++/* SPDX-License-Identifier: CC0-1.0 */
++#ifndef _GNU_SOURCE
++#define _GNU_SOURCE
++#endif
++#undef NDEBUG
++#include <assert.h>
++#include <stdarg.h>
++#include "../../src/genhomedircon.c"
 +
 +/*
-+ * A role types statement inside an optional block may name types that come
-+ * from the blocks around it. Converting a linked base to CIL and building
-+ * that CIL must leave each role with the types the expanded base gives it:
-+ * the enabled ones among those named in an enabled block.
++ * USER and %{USERNAME} in a file context stand for one component of a path.
++ * The members of a group that has a login mapping are named by the name
++ * service, and a name with a "/" in it is a path: a member alice/payroll
++ * would get the entries for a directory of alice. Such a member gets the
++ * entries that are not made of its name, and no others.
 + */
-+void test_module_to_cil_linked_role_types(void)
++
++#define GROUP "contractors"
++
++static const struct {
++	const char *name;
++	uid_t uid;
++	const char *home;
++} accounts[] = {
++	{ "mallory", 1001, "/home/mallory" },
++	{ "alice/payroll", 1002, "/home/payroll" },
++	/* this one has a login mapping of its own */
++	{ "DOM/dave", 1003, "/home/dave" },
++};
++
++static const struct {
++	const char *login;
++	const char *seuser;
++} mappings[] = {
++	{ "%" GROUP, "guest_u" },
++	{ "DOM/dave", "staff_u" },
++};
++
++static char warnings[1024];
++
++__attribute__((format(printf, 3, 4))) static void
++msg_handler(void *varg, semanage_handle_t *handle, const char *fmt, ...)
++{
++	size_t len = strlen(warnings);
++	va_list ap;
++
++	(void)varg;
++	(void)handle;
++	va_start(ap, fmt);
++	vsnprintf(warnings + len, sizeof(warnings) - len, fmt, ap);
++	va_end(ap);
++	strncat(warnings, "\n", sizeof(warnings) - strlen(warnings) - 1);
++}
++
++int __wrap_semanage_seuser_list(semanage_handle_t *sh,
++				semanage_seuser_t ***records,
++				unsigned int *count);
++int __wrap_semanage_seuser_list(semanage_handle_t *sh,
++				semanage_seuser_t ***records,
++				unsigned int *count)
++{
++	unsigned int n = sizeof(mappings) / sizeof(mappings[0]);
++	semanage_seuser_t **list = calloc(n, sizeof(*list));
++
++	assert(list);
++	for (unsigned int i = 0; i < n; i++) {
++		assert(semanage_seuser_create(sh, &list[i]) == 0);
++		assert(semanage_seuser_set_name(sh, list[i],
++						mappings[i].login) == 0);
++		assert(semanage_seuser_set_sename(sh, list[i],
++						  mappings[i].seuser) == 0);
++	}
++	*records = list;
++	*count = n;
++	return STATUS_SUCCESS;
++}
++
++int __wrap_semanage_user_list(semanage_handle_t *sh, semanage_user_t ***records,
++			      unsigned int *count);
++int __wrap_semanage_user_list(semanage_handle_t *sh, semanage_user_t ***records,
++			      unsigned int *count)
++{
++	static const char *const names[] = { "guest_u", "staff_u" };
++	unsigned int n = sizeof(names) / sizeof(names[0]);
++	semanage_user_t **list = calloc(n, sizeof(*list));
++
++	assert(list);
++	for (unsigned int i = 0; i < n; i++) {
++		assert(semanage_user_create(sh, &list[i]) == 0);
++		assert(semanage_user_set_name(sh, list[i], names[i]) == 0);
++		assert(semanage_user_set_prefix(sh, list[i], "user") == 0);
++		assert(semanage_user_add_role(sh, list[i], "user_r") == 0);
++	}
++	*records = list;
++	*count = n;
++	return STATUS_SUCCESS;
++}
++
++int __wrap_getpwnam_r(const char *name, struct passwd *pwd, char *buf,
++		      size_t buflen, struct passwd **result);
++int __wrap_getpwnam_r(const char *name, struct passwd *pwd, char *buf,
++		      size_t buflen, struct passwd **result)
++{
++	*result = NULL;
++	for (size_t i = 0; i < sizeof(accounts) / sizeof(accounts[0]); i++) {
++		int len;
++
++		if (strcmp(accounts[i].name, name) != 0)
++			continue;
++		len = snprintf(buf, buflen, "%s%c%s", accounts[i].name, '\0',
++			       accounts[i].home);
++		assert(len > 0 && (size_t)len < buflen);
++		memset(pwd, 0, sizeof(*pwd));
++		pwd->pw_name = buf;
++		pwd->pw_dir = buf + strlen(buf) + 1;
++		pwd->pw_uid = accounts[i].uid;
++		pwd->pw_gid = accounts[i].uid;
++		*result = pwd;
++		break;
++	}
++	return 0;
++}
++
++int __wrap_getgrnam_r(const char *name, struct group *grp, char *buf,
++		      size_t buflen, struct group **result);
++int __wrap_getgrnam_r(const char *name, struct group *grp, char *buf,
++		      size_t buflen, struct group **result)
++{
++	static char group[] = GROUP;
++	static char mallory[] = "mallory", payroll[] = "alice/payroll";
++	static char *members[] = { mallory, payroll, NULL };
++
++	(void)buf;
++	(void)buflen;
++	assert(!strcmp(name, GROUP));
++	memset(grp, 0, sizeof(*grp));
++	grp->gr_name = group;
++	grp->gr_gid = 2000;
++	grp->gr_mem = members;
++	*result = grp;
++	return 0;
++}
++
++void __wrap_setpwent(void);
++void __wrap_endpwent(void);
++struct passwd *__wrap_getpwent(void);
++void __wrap_setpwent(void)
++{
++}
++void __wrap_endpwent(void)
++{
++}
++struct passwd *__wrap_getpwent(void)
++{
++	return NULL;
++}
++
++/* No file context stands in the way of a home directory. */
++int __wrap_semanage_fcontext_iterate(semanage_handle_t *sh,
++				     int (*fn)(const semanage_fcontext_t *,
++					       void *),
++				     void *arg);
++int __wrap_semanage_fcontext_iterate(semanage_handle_t *sh,
++				     int (*fn)(const semanage_fcontext_t *,
++					       void *),
++				     void *arg)
++{
++	(void)sh;
++	(void)fn;
++	(void)arg;
++	return STATUS_SUCCESS;
++}
++
++int __wrap_sepol_context_check(sepol_handle_t *sh, const sepol_policydb_t *p,
++			       const sepol_context_t *c);
++int __wrap_sepol_context_check(sepol_handle_t *sh, const sepol_policydb_t *p,
++			       const sepol_context_t *c)
++{
++	(void)sh;
++	(void)p;
++	(void)c;
++	return 0;
++}
++
++static char home_template[] =
++	"HOME_DIR/\\.ssh(/.*)?\tsystem_u:object_r:ssh_home_t:s0";
++static char name_template[] =
++	"/var/spool/drop/%{USERNAME}(/.*)?\tsystem_u:object_r:user_spool_t:s0";
++static char id_template[] =
++	"/run/user/%{USERID}(/.*)?\tsystem_u:object_r:user_tmp_t:s0";
++static char user_template[] =
++	"/var/mail/USER\t--\tsystem_u:object_r:mail_spool_t:s0";
++
++static unsigned int count(const char *text, const char *str)
++{
++	unsigned int n = 0;
++
++	for (; (text = strstr(text, str)); text += strlen(str))
++		n++;
++	return n;
++}
++
++int main(void)
 +{
 +	static const struct {
-+		const char *role;
-+		const char *type;
-+		int allowed;
-+	} checks[] = {
-+		{ "sys_role", "sys_isid", 1 },
-+		{ "test_r", "declared_t", 1 },
-+		{ "test_r", "required_t", 1 },
-+		{ "test_r", "typeattr_t", 1 },
-+		{ "member_r", "roleattr_t", 1 },
-+		{ "test_r", "deep_t", 1 },
-+		{ "test_r", "else_t", 1 },
-+		{ "test_r", "before_user_t", 1 },
-+		{ "test_r", "sys_isid", 0 },
-+		{ "test_r", "roleattr_t", 0 },
-+		{ "member_r", "sys_isid", 0 },
-+		{ "member_r", "required_t", 0 },
-+		{ "sys_role", "required_t", 0 },
-+		{ "sys_role", "disabled_t", 0 },
-+		{ "member_r", "disabled_t", 0 },
++		const char *line;
++		unsigned int times;
++	} expected[] = {
++		/* a member with a name */
++		{ "\n/home/mallory/\\.ssh(/.*)?\tguest_u:", 1 },
++		{ "\n/var/spool/drop/mallory(/.*)?\tguest_u:", 1 },
++		{ "\n/run/user/1001(/.*)?\tguest_u:", 1 },
++		{ "\n/var/mail/mallory\t--\tguest_u:", 1 },
++		/* a member with a path for a name */
++		{ "\n/home/payroll/\\.ssh(/.*)?\tguest_u:", 1 },
++		{ "\n/run/user/1002(/.*)?\tguest_u:", 1 },
++		{ "alice", 1 }, /* the comment that names the user */
++		{ "# Home Context for user alice/payroll\n", 1 },
++		/* the name that the administrator gave a mapping */
++		{ "\n/home/dave/\\.ssh(/.*)?\tstaff_u:", 1 },
++		{ "\n/var/spool/drop/DOM/dave(/.*)?\tstaff_u:", 1 },
++		{ "\n/run/user/1003(/.*)?\tstaff_u:", 1 },
++		{ "\n/var/mail/DOM/dave\t--\tstaff_u:", 1 },
 +	};
-+	policydb_t basemod, expanded;
-+	sepol_policydb_t *cil_pdb = NULL;
-+	cil_db_t *db = NULL;
++	semanage_list_t home_tpl = { .data = home_template };
++	semanage_list_t id_tpl = { .data = id_template };
++	semanage_list_t name_tpl = { .data = name_template, .next = &id_tpl };
++	semanage_list_t user_tpl = { .data = user_template };
++	semanage_handle_t sh = { .msg_callback = msg_handler };
++	genhomedircon_settings_t s = { .usepasswd = 1, .h_semanage = &sh };
 +	char *buf = NULL;
 +	size_t len = 0;
-+	unsigned int i;
 +	FILE *out;
 +
-+	if (test_load_policy(&basemod, POLICY_BASE, mls, "test-module-to-cil",
-+			     "role-optional.conf"))
-+		CU_FAIL_FATAL("Failed to load policy");
-+
-+	if (link_modules(NULL, &basemod, NULL, 0, 0))
-+		CU_FAIL_FATAL("Failed to link base module");
-+
-+	if (policydb_init(&expanded))
-+		CU_FAIL_FATAL("Failed to initialize policy");
-+
-+	if (expand_module(NULL, &basemod, &expanded, 0, 1))
-+		CU_FAIL_FATAL("Failed to expand policy");
-+
-+	/* A base gets a new name on conversion; the old one is not freed. */
-+	free(basemod.name);
-+	basemod.name = NULL;
++	sh.sepolh = sepol_handle_create();
++	assert(sh.sepolh);
++	assert(sepol_policydb_create(&s.policydb) == 0);
 +
 +	out = open_memstream(&buf, &len);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(out);
-+	CU_ASSERT(sepol_module_policydb_to_cil(out, &basemod, 1) == 0);
-+	CU_ASSERT_FATAL(fclose(out) == 0);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(buf);
++	assert(out);
++	assert(write_gen_home_dir_context(&s, out, &name_tpl, &user_tpl,
++					  &home_tpl) == STATUS_SUCCESS);
++	assert(fclose(out) == 0);
 +
-+	cil_db_init(&db);
-+	cil_set_mls(db, mls);
-+	CU_ASSERT_FATAL(cil_add_file(db, "base.cil", buf, len) == SEPOL_OK);
-+	CU_ASSERT_FATAL(cil_compile(db) == SEPOL_OK);
-+	CU_ASSERT_FATAL(cil_build_policydb(db, &cil_pdb) == SEPOL_OK);
-+
-+	for (i = 0; i < sizeof(checks) / sizeof(checks[0]); i++) {
-+		const char *role = checks[i].role;
-+		const char *type = checks[i].type;
-+		int allowed = checks[i].allowed;
-+
-+		CU_ASSERT(role_has_type(&expanded, role, type) == allowed);
-+		CU_ASSERT(role_has_type(&cil_pdb->p, role, type) == allowed);
++	for (size_t i = 0; i < sizeof(expected) / sizeof(expected[0]); i++) {
++		if (count(buf, expected[i].line) != expected[i].times) {
++			fprintf(stderr, "expected %u of \"%s\" in:\n%s",
++				expected[i].times, expected[i].line, buf);
++			abort();
++		}
++	}
++	/* one warning, about the member whose entries are left out */
++	if (count(warnings, "\n") != 1 || !strstr(warnings, "alice/payroll") ||
++	    !strstr(warnings, GROUP)) {
++		fprintf(stderr, "unexpected warnings:\n%s", warnings);
++		abort();
 +	}
 +
-+	sepol_policydb_free(cil_pdb);
-+	cil_db_destroy(&db);
 +	free(buf);
-+	policydb_destroy(&basemod);
-+	policydb_destroy(&expanded);
++	sepol_policydb_free(s.policydb);
++	sepol_handle_destroy(sh.sepolh);
++	printf("genhomedircon member names: %zu checks passed\n",
++	       sizeof(expected) / sizeof(expected[0]) + 1);
++	return 0;
 +}
-diff --git a/libsepol/tests/test-module-to-cil-roles.h b/libsepol/tests/test-module-to-cil-roles.h
-new file mode 100644
-index 000000000000..4c87407fe53e
---- /dev/null
-+++ b/libsepol/tests/test-module-to-cil-roles.h
-@@ -0,0 +1,6 @@
-+#ifndef TEST_MODULE_TO_CIL_ROLES_H__
-+#define TEST_MODULE_TO_CIL_ROLES_H__
-+
-+void test_module_to_cil_linked_role_types(void);
-+
-+#endif
-diff --git a/libsepol/tests/test-module-to-cil.c b/libsepol/tests/test-module-to-cil.c
-index fabf48d7e022..5cd5b5b4341f 100644
---- a/libsepol/tests/test-module-to-cil.c
-+++ b/libsepol/tests/test-module-to-cil.c
-@@ -1,4 +1,5 @@
- #include "test-module-to-cil.h"
-+#include "test-module-to-cil-roles.h"
- 
- #include "helpers.h"
- 
-@@ -565,6 +566,11 @@ static void test_module_to_cil_module_names(void)
- 
- int module_to_cil_add_tests(CU_pSuite suite)
- {
-+	if (NULL == CU_add_test(suite, "module_to_cil_linked_role_types",
-+				test_module_to_cil_linked_role_types)) {
-+		CU_cleanup_registry();
-+		return CU_get_error();
-+	}
- 	if (NULL == CU_add_test(suite, "module_to_cil_negset_without_positive",
- 				test_module_to_cil_negset_without_positive)) {
- 		CU_cleanup_registry();
 -- 
 2.56.1
 
