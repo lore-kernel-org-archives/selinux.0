@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492040;
-	b=etpRTvLh1xTPkdm3hOVy2V6/g9Zyxj8Vv120loFXRIeAQOr1AF2Ef3XSc/qCiiSJZOec
-	 YrYVPdl3eQyGaquAB7cdtCd3GUdQOFaymXYpTQJZ1Q3mqmZunbmS2f4IgxTOwtHqIkPIl
-	 rkKouGoHo6/3tJtBjc0rs/iP5OD/ahvMICR5ufjVWZjH337V5BkDhYCPhaVcdIaLx3ltu
-	 0+T6wlihfoozbtkG8fvO/eI91VL57xl+hAoKrB0YeL+0lfsK6hJhdq0LBWO34PAsBtwUz
-	 BlC6KssTVMh+5UK2SR/0sfzBQ0fsIVtgeZqM0HRNLsqxjYcv8/0IO55J+FJkd3nHylA==
+	t=1798492041;
+	b=hXXiLsfFCDQqkQtGQ2BoJrzJxg2XceIvqncJffXMAzPlrWqXsc3MXOr0kX1p3mVopfPh
+	 mZgIv8IBV3WF7BlZ00Z5ygJmUs8ygHe3b45gXn6IOFU55UqI5BICvVNvaN8lL1/w8kIUv
+	 2i9EcNPZ5W2n5mMabCyRZJ+XpIBZ+EDEGMzL76XfrpKCQuFBnU1IixNe99n13uIhIp5wx
+	 whrnb7X5wVLZqKgw1GfG2IdvKtQTM+DbqGc+YKHd1SkFXurlaTZ/LOWbQA/6iD6G04O5b
+	 RxQEaBKqbSjI/rtg86ICO4NvgH26znN62lE5TYSRSl6iB0+SS3THrFCnPTu1pNn6u8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492040;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492041;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=VbeBiegr3IrOMz/3sCFR1IFnauhaSxpu8SYl0ZYPszQ=;
-	b=RgtYJ7Zjxy87lQ2uIhBm2qoWgesTbXXFbiSMc0fXBtoPf+6rsRUTWcaOKRv5EOJNCD1y
-	 otoXfCwVB4fS90pFacE/2CsKoItaEPh5mZUQ353itOXs/C5wJv80JtyvEvbDZanyvlkt/
-	 74eIyaXYu+qgkNbfVMneMx53BkhDxtPUXefrgy/vO6jeXb3ySheT4qBR6xK8ehKvC8Vqu
-	 TbRoI0mbGvuYzPLZvPvMPFgL4mF7aRzjBeZA7iTLUTZfQZFxTGkxtvERzLd1RFsqiCZ4w
-	 fyzpFJqwZBpp/I7x6nRZrMy/8sUColErIeL5/F+ZDQsUuGZlMRNR1F9tzOJO8xJcTDQ==
+	bh=RAhkXNuJvjUoFYYBsWHb1AtEGDM1P6kiO5JRIPpQ8fE=;
+	b=JRpCwgqivJ1KFJMtGoe66IFz6s7QHjPxW0F7qLmHAUZQunsXK5zIwOakerepPKh++iC1
+	 yx/aiCAw1pexWAuazeLQIdwcZ3LRG8RimWpokWj3ICXWSrUhD0ZRl+o+2IEdAUpnjdbdo
+	 qFWt4lxIIhUv7WRtJ1q3yW4EvZYke4jAqubBwvrZfrMmh/WtxROSgp8nvkIXYtqKPnVOE
+	 hQiHHCEFZl1Z/ZwkFoPu3jtRTgVR1mJ+qM6CK2qVTn8mUiPr0oN3bynlMCE630nf2IAF0
+	 ZzRs2lpuapMKjnSdqnrze0/4jy1oumdBrrl4aR3dAeIpTvW34rh6duZB9Zb/Yq/P/cA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cvxNt1k6;
-	arc=none smtp.remote-ip=209.85.222.171
-Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rxq3NfF6;
+	arc=none smtp.remote-ip=209.85.222.181
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF475606A31F
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:07:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF475606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5C27606A31F
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:07:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5C27606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cvxNt1k6
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-9528b562a48so671716685a.1
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:07:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rxq3NfF6
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-95284f2cf2aso575082885a.1
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:07:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798492039; x=1799096839; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VbeBiegr3IrOMz/3sCFR1IFnauhaSxpu8SYl0ZYPszQ=;
-        b=cvxNt1k6MmDaQXuYZLOlefmS6TRMHsvz1wGLNBxkJw5TzD++E+ex/Yp+LAQggfDcgO
-         /P0lTcmAN3hRbZY0ENrZrSpAstBZQFt+Gp1/yidDDA8Am1k7SIFI5lqhB4BJ6+0/Pqle
-         nZibt+/uu4QIYct7n5beOcnNU4v0VkpVxDeo1xsgylu86AOX5F3nipYg0EUb2Ak89Upn
-         Yh1HzvBn/Ot0BzUbynnqQMTQbRW944JCkF8OMbxja+BI8FViQZsU1kydhaXpWS6bdkcG
-         7gZMiJmGrNjKSiXo+AlY8FZYV5ZsyCfhiKrK3E1Tw4e+cC1bC4KmBO0mevF1hgSOY15b
-         eNfw==
+        bh=RAhkXNuJvjUoFYYBsWHb1AtEGDM1P6kiO5JRIPpQ8fE=;
+        b=Rxq3NfF6ZHgkKMQaNUl9fy2Y8LrnMfMcLyip9lWr7caqcxt+AfrvxqFrZNKhWBAgxo
+         VmwN9rB7dW1n3Ka9CMlLruRZooE+kInvNkvFbc04ZRbLVwu7I+XEnDwcQLcU+QKWwB4n
+         7+Vspxj8zFHKE5Rlk2ANHjckk8MmnEism+XoU6DRn2u9xMeE7Z8Lg3MHBq++EwKRJdiy
+         dr/ni/bGf+llBnfNSgsdOQhS+qetDOGm5WAVubULpenZfBfHyzslyPZLsD21A0FV/zd2
+         KTj5GGPkxcuafmDepdZ47f3qDzYoJgrMIEjWY3jRhlC5A8sW9KE+S8SSFSJ+35zaJmfa
+         fy+Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798492039; x=1799096839;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VbeBiegr3IrOMz/3sCFR1IFnauhaSxpu8SYl0ZYPszQ=;
-        b=MkLF/E07d8Am9Tsj/zBot+3q+D9pKvVMXTkTYIu4LMwo5qpXux4ZJ3fkYKu9wNSW2t
-         bR0+iqsXjjO4n5mMSZXVlzhm/9dK8sp7mQ08sUk5Wgh+JEHztiSuqz+TeO7KCjOVzef0
-         XMRBfl6fgoGILklb/gzly0fxRCtD086EjE7lOKNG6T88sdyoTnvH6OmNgaYtXiI/2Zu3
-         Pj0LjXfigaJg8SQueUpkDxqoHWtXI5iB5CIqHkQl5hHCVj53ohsVNvzV8Cvx2jIRiHQd
-         8jvj/+1Dxpyh9NqKwJi63lYUrd37/7uXlhZGJj4RMjlKM06ZLEgmTi7ia14bhZu1pIHk
-         B1Bw==
-X-Gm-Message-State: AB4q+uFodh1vRx3pLdZiNdMgoAYJys/wOppc3jYfwe3eO+0k5E4zW9Xt
-	LB8BYPdhjYYPD9D6riReEnFC5/BIXIwsmS1ivK5YJk4oaoXBH3G6h2IDib5resYQ
-X-Gm-Gg: AZFdTZcOFY5qDoe7Nf2F6Aec5aOheO4ZH2jDYW89ZUcE0GYawrfyJhXR7LEQpmL3GrN
-	XlQF0p2Ro60dxRopPkenFcHnHctgZ+9GTWb8Rd4f2LlZRsukhzXP8WJcgjmBvUz+E+kOHh6p965
-	4P9GSOtPzvsbmuuURFCKM5HD6eY05cefp9DloDYIY0lDhpfwAb5ecMsdvhTT7g2JNitUX492cdP
-	FCdnuiEhqcX2SLfupAnHXQ76WD18yZEuf6MMPibCyQOpj2YAWgNpRTxsTWI4V8XUXaPyjzgU0xp
-	9NAmqUeOXsHMAChjns5XBML+nk1m0SQQNtI3LBRRiLaIKA7JhuR+L7TsQsr3cZCt1gPnAuXTsAI
-	UvprkVascPtD854UxI2QQO3o18fSYJwE/0Y+dFtV3myQuGv1pjOZvqOxAUKvAQzk68HG5PA5wie
-	yIIMWvFE0CW4ZAmJcNImMOh6aJEIjz6SwA1s960Mpj8pI8jZXxdoW2JpE1xHsPQ0103n1SKjb1b
-	jugobhBL1HTLWequ9l5Op+flne87K95Sq6jA/b4R2RbdfJ1tvRAthrl7Ggw04X+uFihsG6qecYN
-	V8KnAHF1Leki53lLlOKxPQSs7P+NqfT5y284/CrN7ELmDpCeU38PjOhfhewoa5mKKgLnXVRkYW5
-	FEi/CGJK8kxUA7I1Hl03XeZ97Zpix9WlSy5r4wEijysDpp3MHmF9I6M/qQb8E0CEHroRUlykVnG
-	f9GwGmixulk8F+wzoKOj+3Rm3rkrjN7FeY25xE21DQLhjLXgPN9Lvwqwgx9LUIMazcsjiZUA==
-X-Received: by 2002:a05:620a:178f:b0:94d:7587:2d76 with SMTP id af79cd13be357-9562ba32664mr3761460685a.43.1798492038666;
-        Mon, 28 Dec 2026 13:07:18 -0800 (PST)
+        bh=RAhkXNuJvjUoFYYBsWHb1AtEGDM1P6kiO5JRIPpQ8fE=;
+        b=LZAcm4uCrqvNsILEsWmZN2FQXeLXshiR5iC3MRdurE9j+jxbcN+yW+KwORFvRJuJxa
+         5xofKNUpSlruHXJa1DWPLS+nxUbrC+I+yUYBySwS4sVZfKtH5jrkZangJbmJURhr9J8s
+         gzC8AVUAMlVIEITSC0NA5njxcbF5Ozbdyy71X/yok3KkvQnd4Ldpe/ifWaui2PQl/vc8
+         nBIodBi7/DE+WECP9Cua+btr4meO2i/DShHcPH4YXnpf9jKOCpOFZl7dtcLiKZFExLly
+         Kh3tl8U1WMbJEXOal5I0lX7S1Ut+GS9S0GYdyQMRtuwHTfQMRNp5U2bxAsnOFn1h/tOF
+         nxcQ==
+X-Gm-Message-State: AB4q+uH3UPVzcLZ7fUbLfrdFtnhV1JuBLUIysf0UtbBouHx7OYqsu7/D
+	R3RkA3Ta3rgadUi/9KjaBCZ3zOwS5DsuxXJy+XEeCPSf8oaDrnCGJ3kNQQHigF2K
+X-Gm-Gg: AZFdTZcQv+TMQgC6JRkpnp8IjfF1tpJP3rdd3+1xXSqazUw+qss30qCsrb5mX+29KXz
+	VFHySq96oEtmIPdi+afveX3TFfm5yImUcpd+jPwZKMIY1PQK3nZZtI7TrNeqWqoParSmL55echQ
+	qBzCbIADxKRBg8YDnfMES/PpHh3wyZ1Bh3vsRGDOX7mXMBCHLn/+RFf0PMuQgH+/lgxlpZjWexi
+	7PF5lLKh/PBTKlZ0EaJOhLasUZJUlzVWJcNiNPgJqDz/24sVUeocN19+ey/UZb3P9SlLhU5DytD
+	U89ZBDXrP/NYXEiFxPdmRSxYQFyaurpME4OxWgdOu7vBDNHX4QTGLcFKgvXijAIHc/+zlux0/e4
+	0ngrFFSJkc/WRtpPA8adPXcuSyw3i50iLHi/VAhZKwoOQQKCYwr8uJj2K/Ka8sqKqgByAKjGOdN
+	U92/wRmKIA4THp2mSsfX5h4I3aisN7ikgRDqFvMzyeKxySzLiS87zp99oc+dw876XrkECw/OkGb
+	v3BJqgEbvUNtG2F5yOoJBfHRGcLUbwZz8W7saUpD/jGblcVHKo2uTiDSp29KrAktgoF7rMpMRmg
+	TY9eirBZ6Z4Que/z0BaxdUO8f6LpPRxTGZmU02AQZm/Z9gqrLkVSlk/c8wZChL0tXajzQXoAPE8
+	Oz4FzE2M0BfgiFL233D1RmK0KM76BZm8++MKnKbF9bO0fVPqghBaYO22rvCeLoFabgwqiyNyQmf
+	zK8Zi2AzZv+McYpxyvY0JX7yI9rHDFyayBrUraXWfinUGoPnRiXK+0tccxyNWALBs6UUUa
+X-Received: by 2002:a05:620a:2981:b0:93e:c12c:9b6d with SMTP id af79cd13be357-9562cf9191cmr3867357385a.72.1798492039391;
+        Mon, 28 Dec 2026 13:07:19 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:07:18 -0800 (PST)
+        Mon, 28 Dec 2026 13:07:19 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 015/423] sandbox/seunshare: name the directory for /tmp after the UID of the caller
-Date: Mon, 28 Dec 2026 15:59:26 -0500
-Message-ID: <20261228210648.3758819-15-stephen.smalley.work@gmail.com>
+Subject: [PATCH 016/423] sandbox/seunshare: move the setup of the sandbox into a function
+Date: Mon, 28 Dec 2026 15:59:27 -0500
+Message-ID: <20261228210648.3758819-16-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,204 +104,658 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-seunshare -t creates the directory that it mounts on /tmp of the
-sandbox as root, and gives its caller access to it:
+Move the part of main() that runs as the init of the PID namespace into
+sandbox_init(), and hand it what it takes over from main() in a
+structure. This prepares for starting that process with clone().
 
-    /tmp/.sandbox-<user name>-XXXXXX
+No functional change.
 
-The user name comes from the name service, which may serve a name with
-a "/" in it, as a directory backend can.  The name is then a path, and
-the directory is created wherever that leads.  With the name
-
-    /../../etc/user
-
-and a directory /tmp/.sandbox-, which anyone can make, seunshare
-creates /etc/user-XXXXXX, owned by root, with an ACL entry that lets the
-caller write to it.
-
-Put the UID of the caller in the name of the directory, not the user
-name.
-
-Not changed: seunshare removes the directory when the sandbox ends, and
-leaves it where it is when that fails, as when the caller has put
-directories more than 128 deep in it.  With this change that directory
-is always one in /tmp.
-
-Reported-by: 360AlphaLab
-Fixes: 31edb319affb ("policycoreutils: sandbox: rewrite /tmp handling")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- sandbox/Makefile                          |   1 +
- sandbox/seunshare.c                       |   8 +-
- sandbox/tests/test_seunshare_user_name.py | 128 ++++++++++++++++++++++
- 3 files changed, 136 insertions(+), 1 deletion(-)
- create mode 100644 sandbox/tests/test_seunshare_user_name.py
+ sandbox/seunshare.c | 602 ++++++++++++++++++++++++--------------------
+ 1 file changed, 325 insertions(+), 277 deletions(-)
 
-diff --git a/sandbox/Makefile b/sandbox/Makefile
-index 56515c07fbc3..2b09f63b460e 100644
---- a/sandbox/Makefile
-+++ b/sandbox/Makefile
-@@ -46,6 +46,7 @@ install: all
- test: seunshare
- 	@$(PYTHON) test_sandbox.py -v
- 	@$(PYTHON) tests/test_o_path.py -v
-+	@$(PYTHON) tests/test_seunshare_user_name.py -v
- 	@$(PYTHON) tests/test_empty_name.py -v
- 	@$(PYTHON) tests/test_seunshare_ptrace.py -v
- 	@$(PYTHON) test_sandboxX.py -v
 diff --git a/sandbox/seunshare.c b/sandbox/seunshare.c
-index 3fd06436d551..db06411a998a 100644
+index db06411a998a..b6b5d2d00ef8 100644
 --- a/sandbox/seunshare.c
 +++ b/sandbox/seunshare.c
-@@ -780,7 +780,13 @@ static char *create_tmpdir(const char *src, struct stat *src_st,
- 			goto err;
+@@ -893,6 +893,315 @@ good:
+ 	return tmpdir;
+ }
+ 
++/* What the sandbox takes over from main(). */
++struct sandbox_args {
++	uid_t uid;
++	const struct passwd *pwd;
++	const char *homedir_s;
++	const char *tmpdir_s;
++	const char *tmpdir_r;
++	const char *runuserdir_s;
++	const struct stat *st_homedir;
++	const struct stat *st_tmpdir_r;
++	const struct stat *st_runuserdir_s;
++	const char *wayland_display;
++	const char *pipewire_socket;
++	const char *execcon;
++	char **cmd;
++};
++
++/**
++ * Set up the namespace of the sandbox and run the command in it. This does
++ * not return.
++ */
++static int sandbox_init(void *arg)
++{
++	const struct sandbox_args *args = arg;
++	uid_t uid = args->uid;
++	const struct passwd *pwd = args->pwd;
++	const char *homedir_s = args->homedir_s;
++	const char *tmpdir_s = args->tmpdir_s;
++	const char *tmpdir_r = args->tmpdir_r;
++	const char *runuserdir_s = args->runuserdir_s;
++	const struct stat *st_homedir = args->st_homedir;
++	const struct stat *st_tmpdir_r = args->st_tmpdir_r;
++	const struct stat *st_runuserdir_s = args->st_runuserdir_s;
++	const char *wayland_display = args->wayland_display;
++	const char *pipewire_socket = args->pipewire_socket;
++	const char *execcon = args->execcon;
++	char **cmd = args->cmd;
++	char *display = NULL;
++	char *LANG = NULL;
++	char *RUNTIME_DIR = NULL;
++	char *XDG_SESSION_TYPE = NULL;
++	int rc = -1;
++	char *resolved_path = NULL;
++	int fd_homedir_s = -1, fd_curhomedir = -1;
++	int fd_runuserdir_s = -1, fd_runtime_dir = -1;
++	int fd_tmpdir_r = -1, fd_tmp = -1, fd_var_tmp = -1;
++	struct stat sb;
++
++	if (unshare(CLONE_NEWNS) < 0) {
++		perror(_("Failed to unshare"));
++		goto childerr;
++	}
++
++	/*
++	 * Remount / as SLAVE so that nothing mounted in the namespace
++	 * shows up in the parent. Going through SHARED first leaves
++	 * the propagation from the parent as it is, but turns the
++	 * unbindable mounts of this namespace into private ones: the
++	 * recursive binds below would silently leave them out.
++	 */
++	if (mount("none", "/", NULL, MS_SHARED | MS_REC, NULL) < 0 ||
++	    mount("none", "/", NULL, MS_SLAVE | MS_REC, NULL) < 0) {
++		goto childerr;
++	}
++
++	/* assume fsuid==ruid after this point */
++	if (setfsuid_checked(0, uid) < 0)
++		goto childerr;
++
++	/*
++	 * Now we can pin the source directories in this namespace
++	 * for later use by mount(2). We recheck that each
++	 * directory is the same inode and still has the
++	 * expected ownership as the early validation.
++	 */
++	if (homedir_s) {
++		fd_homedir_s = pin_dir(homedir_s, &sb);
++		if (fd_homedir_s < 0)
++			goto childerr;
++		if (sb.st_dev != st_homedir->st_dev ||
++		    sb.st_ino != st_homedir->st_ino)
++			goto childerr;
++		if (check_owner_uid(uid, homedir_s, &sb))
++			goto childerr;
++	}
++	/*
++	 * NB We don't need to re-pin tmpdir_s, just tmpdir_r,
++	 * since the child never uses tmpdir_s.
++	 */
++	if (tmpdir_r) {
++		fd_tmpdir_r = pin_dir(tmpdir_r, &sb);
++		if (fd_tmpdir_r < 0)
++			goto childerr;
++		/*
++		 * tmpdir_r checks differ in that it is
++		 * root-owned and we also want to validate
++		 * that the mode is still correct.
++		 */
++		if (sb.st_dev != st_tmpdir_r->st_dev ||
++		    sb.st_ino != st_tmpdir_r->st_ino ||
++		    sb.st_mode != st_tmpdir_r->st_mode)
++			goto childerr;
++		if (check_owner_uid(0, tmpdir_r, &sb))
++			goto childerr;
++	}
++	if (runuserdir_s) {
++		fd_runuserdir_s = pin_dir(runuserdir_s, &sb);
++		if (fd_runuserdir_s < 0)
++			goto childerr;
++		if (sb.st_dev != st_runuserdir_s->st_dev ||
++		    sb.st_ino != st_runuserdir_s->st_ino)
++			goto childerr;
++		if (check_owner_uid(uid, runuserdir_s, &sb))
++			goto childerr;
++	}
++
++	resolved_path = realpath(pwd->pw_dir, NULL);
++	if (!resolved_path)
++		goto childerr;
++
++	fd_curhomedir = pin_dir(resolved_path, &sb);
++	if (fd_curhomedir < 0)
++		goto childerr;
++	if (check_owner_uid(uid, resolved_path, &sb) < 0)
++		goto childerr;
++
++	if ((RUNTIME_DIR = getenv("XDG_RUNTIME_DIR")) != NULL) {
++		if ((RUNTIME_DIR = strdup(RUNTIME_DIR)) == NULL) {
++			perror(_("Out of memory"));
++			goto childerr;
++		}
++	} else {
++		if (asprintf(&RUNTIME_DIR, "/run/user/%d", uid) == -1) {
++			perror(_("Out of memory\n"));
++			goto childerr;
++		}
++	}
++
++	if (runuserdir_s) {
++		fd_runtime_dir = pin_dir(RUNTIME_DIR, &sb);
++		if (fd_runtime_dir < 0)
++			goto childerr;
++		if (check_owner_uid(uid, RUNTIME_DIR, &sb) < 0)
++			goto childerr;
++	}
++
++	if ((XDG_SESSION_TYPE = getenv("XDG_SESSION_TYPE")) != NULL) {
++		if ((XDG_SESSION_TYPE = strdup(XDG_SESSION_TYPE)) == NULL) {
++			perror(_("Out of memory"));
++			goto childerr;
++		}
++	}
++
++	if (runuserdir_s && (wayland_display || pipewire_socket)) {
++		if (wayland_display &&
++		    seunshare_mount_file(uid, fd_runtime_dir, wayland_display,
++					 fd_runuserdir_s,
++					 wayland_display) == -1)
++			goto childerr;
++
++		if (pipewire_socket &&
++		    seunshare_mount_file(uid, fd_runtime_dir, "pipewire-0",
++					 fd_runuserdir_s,
++					 pipewire_socket) == -1)
++			goto childerr;
++	}
++
++	/*
++	 * mount homedir, runuserdir and tmpdir, in this order.
++	 * The caller-supplied directories are bound recursively:
++	 * a plain bind would leave out the mounts below them and
++	 * expose what those mounts hide or make read-only.
++	 */
++	if (runuserdir_s &&
++	    seunshare_mount(runuserdir_s, fd_runuserdir_s, RUNTIME_DIR,
++			    fd_runtime_dir, MS_REC, 0) != 0)
++		goto childerr;
++	if (homedir_s && seunshare_mount(homedir_s, fd_homedir_s, resolved_path,
++					 fd_curhomedir, MS_REC, 0) != 0)
++		goto childerr;
++	if (tmpdir_s) {
++		fd_tmp = open("/tmp",
++			      O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
++		if (fd_tmp < 0) {
++			perror(_("Failed to open /tmp"));
++			goto childerr;
++		}
++
++		if (seunshare_mount(tmpdir_r, fd_tmpdir_r, "/tmp", fd_tmp, 0,
++				    MS_NODEV | MS_NOSUID | MS_NOEXEC) < 0)
++			goto childerr;
++
++		fd_var_tmp = open("/var/tmp", O_RDONLY | O_DIRECTORY |
++						      O_NOFOLLOW | O_CLOEXEC);
++		if (fd_var_tmp < 0) {
++			perror(_("Failed to open /var/tmp"));
++			goto childerr;
++		}
++
++		if (seunshare_mount("/tmp", fd_tmpdir_r, "/var/tmp", fd_var_tmp,
++				    0, MS_NODEV | MS_NOSUID | MS_NOEXEC) < 0)
++			goto childerr;
++	}
++
++	if (drop_privs(uid) != 0)
++		goto childerr;
++
++	/* construct a new environment */
++
++	if (XDG_SESSION_TYPE && strcmp(XDG_SESSION_TYPE, "wayland") == 0) {
++		if (wayland_display == NULL &&
++		    (wayland_display = getenv("WAYLAND_DISPLAY")) != NULL) {
++			if ((wayland_display = strdup(wayland_display)) ==
++			    NULL) {
++				perror(_("Out of memory"));
++				goto childerr;
++			}
++		}
++	} else {
++		if ((display = getenv("DISPLAY")) != NULL) {
++			if ((display = strdup(display)) == NULL) {
++				perror(_("Out of memory"));
++				goto childerr;
++			}
++		}
++	}
++
++	/* construct a new environment */
++	if ((LANG = getenv("LANG")) != NULL) {
++		if ((LANG = strdup(LANG)) == NULL) {
++			perror(_("Out of memory"));
++			goto childerr;
++		}
++	}
++
++	if ((rc = clearenv()) != 0) {
++		perror(_("Failed to clear environment"));
++		goto childerr;
++	}
++	if (display) {
++		rc |= setenv("DISPLAY", display, 1);
++	}
++	if (wayland_display) {
++		rc |= setenv("WAYLAND_DISPLAY", wayland_display, 1);
++	}
++
++	if (XDG_SESSION_TYPE)
++		rc |= setenv("XDG_SESSION_TYPE", XDG_SESSION_TYPE, 1);
++
++	if (LANG)
++		rc |= setenv("LANG", LANG, 1);
++	if (RUNTIME_DIR)
++		rc |= setenv("XDG_RUNTIME_DIR", RUNTIME_DIR, 1);
++	rc |= setenv("HOME", pwd->pw_dir, 1);
++	rc |= setenv("SHELL", pwd->pw_shell, 1);
++	rc |= setenv("USER", pwd->pw_name, 1);
++	rc |= setenv("LOGNAME", pwd->pw_name, 1);
++	rc |= setenv("PATH", DEFAULT_PATH, 1);
++	if (rc != 0) {
++		fprintf(stderr, _("Failed to construct environment\n"));
++		goto childerr;
++	}
++
++	if (chdir(pwd->pw_dir)) {
++		perror(_("Failed to change dir to homedir"));
++		goto childerr;
++	}
++
++	/* selinux context */
++	if (execcon) {
++		/* try dyntransition, since no_new_privs can interfere
++		 * with setexeccon */
++		if (setcon(execcon) != 0) {
++			/* failed; fall back to setexeccon */
++			if (setexeccon(execcon) != 0) {
++				fprintf(stderr,
++					_("Could not set exec context to %s. %s\n"),
++					execcon, strerror(errno));
++				goto childerr;
++			}
++		}
++	}
++
++	execv(cmd[0], cmd);
++	fprintf(stderr, _("Failed to execute command %s: %s\n"), cmd[0],
++		strerror(errno));
++childerr:
++	if (fd_homedir_s >= 0)
++		close(fd_homedir_s);
++	if (fd_curhomedir >= 0)
++		close(fd_curhomedir);
++	if (fd_runuserdir_s >= 0)
++		close(fd_runuserdir_s);
++	if (fd_runtime_dir >= 0)
++		close(fd_runtime_dir);
++	if (fd_tmpdir_r >= 0)
++		close(fd_tmpdir_r);
++	if (fd_tmp >= 0)
++		close(fd_tmp);
++	if (fd_var_tmp >= 0)
++		close(fd_var_tmp);
++	free(resolved_path);
++	free(display);
++	free(LANG);
++	free(RUNTIME_DIR);
++	free(XDG_SESSION_TYPE);
++	exit(-1);
++}
++
+ int main(int argc, char **argv)
+ {
+ 	int status = -1;
+@@ -916,6 +1225,7 @@ int main(int argc, char **argv)
+ 
+ 	int fd;
+ 	int fd_tmpdir_s = -1;
++	struct sandbox_args args;
+ 
+ 	const struct option long_options[] = {
+ 		{ "homedir", 1, NULL, 'h' },	  { "tmpdir", 1, NULL, 't' },
+@@ -1082,6 +1392,20 @@ int main(int argc, char **argv)
+ 		}
  	}
  
--	if (asprintf(&tmpdir, "/tmp/.sandbox-%s-XXXXXX", pwd->pw_name) == -1) {
-+	/*
-+	 * The directory is named after the UID of the caller.  Its name is
-+	 * not used: it comes from the name service and need not be a single
-+	 * path component.
-+	 */
-+	if (asprintf(&tmpdir, "/tmp/.sandbox-%u-XXXXXX",
-+		     (unsigned int)pwd->pw_uid) == -1) {
- 		fprintf(stderr, _("Out of memory\n"));
- 		tmpdir = NULL;
- 		goto err;
-diff --git a/sandbox/tests/test_seunshare_user_name.py b/sandbox/tests/test_seunshare_user_name.py
-new file mode 100644
-index 000000000000..a3c2e8a47c1a
---- /dev/null
-+++ b/sandbox/tests/test_seunshare_user_name.py
-@@ -0,0 +1,128 @@
-+"""Check where seunshare -t creates the directory that it mounts on /tmp.
++	args.uid = uid;
++	args.pwd = pwd;
++	args.homedir_s = homedir_s;
++	args.tmpdir_s = tmpdir_s;
++	args.tmpdir_r = tmpdir_r;
++	args.runuserdir_s = runuserdir_s;
++	args.st_homedir = &st_homedir;
++	args.st_tmpdir_r = &st_tmpdir_r;
++	args.st_runuserdir_s = &st_runuserdir_s;
++	args.wayland_display = wayland_display;
++	args.pipewire_socket = pipewire_socket;
++	args.execcon = execcon;
++	args.cmd = argv + optind;
 +
-+seunshare put the name of its caller into the name of that directory.  The
-+name comes from the name service and need not be a single path component:
-+with a "/" in it, the directory was created wherever the name pointed.
-+
-+seunshare has to be run by root, so everything here runs as uid 0 of a user
-+namespace, with a mount namespace of its own, where /etc/passwd is replaced
-+by one that gives uid 0 such a name.
-+"""
-+import os
-+import pwd
-+import re
-+import subprocess
-+import sys
-+import unittest
-+
-+UNSHARE = ["unshare", "--user", "--map-root-user", "--mount",
-+           "--pid", "--fork", "--kill-child"]
-+HOME = pwd.getpwuid(0).pw_dir
-+TOP = "/tmp/seunshare-test"
-+TMPDIR = TOP + "/tmp"
-+ELSEWHERE = TOP + "/elsewhere"
-+PASSWD = TOP + "/passwd"
-+RSYNC = TOP + "/rsync"
-+# Once the caller has made /tmp/.sandbox-, "/tmp/.sandbox-" followed by this
-+# name is a path into ELSEWHERE.
-+NAME = "/../seunshare-test/elsewhere/user"
-+
-+
-+def replace_rsync():
-+    """Put a program that does nothing in the place of rsync.
-+
-+    seunshare calls /usr/bin/rsync, which may not be installed.  Return
-+    whether the program is in place.
-+    """
-+    with open(RSYNC, "w") as f:
-+        f.write("#!/bin/sh\nexit 0\n")
-+    os.chmod(RSYNC, 0o755)
-+    if os.path.exists("/usr/bin/rsync"):
-+        return subprocess.call(["mount", "--bind", RSYNC,
-+                                "/usr/bin/rsync"]) == 0
-+    # A /usr/bin with the same programs and this one.  They have to be
-+    # outside the directories that the sandbox replaces.
-+    if not os.path.isdir("/mnt") or \
-+       subprocess.call(["mount", "--rbind", "/usr/bin", "/mnt"]) or \
-+       subprocess.call(["mount", "-t", "tmpfs", "-o", "mode=755", "tmpfs",
-+                        "/usr/bin"]):
-+        return False
-+    for name in os.listdir("/mnt"):
-+        os.symlink("/mnt/" + name, "/usr/bin/" + name)
-+    with open(RSYNC) as f, open("/usr/bin/rsync", "w") as g:
-+        g.write(f.read())
-+    os.chmod("/usr/bin/rsync", 0o755)
-+    return True
-+
-+
-+def seunshare():
-+    """Run a command in the sandbox and look at the directories meanwhile.
-+
-+    Return the exit status, and the entries of /tmp and of ELSEWHERE while
-+    the command was running, or None if it did not run.
-+    """
-+    p = subprocess.Popen(["./seunshare", "-h", HOME, "-t", TMPDIR, "--",
-+                          "/bin/sh", "-c", "echo ready; read line"],
-+                         stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-+                         stderr=subprocess.PIPE, universal_newlines=True)
-+    entries = None
-+    if p.stdout.readline() == "ready\n":
-+        entries = (sorted(os.listdir("/tmp")), os.listdir(ELSEWHERE))
-+    p.communicate("\n", timeout=60)
-+    return p.returncode, entries
-+
-+
-+class SeunshareUserNameTests(unittest.TestCase):
-+    @classmethod
-+    def setUpClass(cls):
-+        # seunshare refuses directories that its caller does not own
-+        if os.stat(HOME).st_uid != 0:
-+            subprocess.call(["mount", "-t", "tmpfs", "tmpfs", HOME])
-+        if subprocess.call(["mount", "-t", "tmpfs", "-o", "mode=1777",
-+                            "tmpfs", "/tmp"]):
-+            raise unittest.SkipTest("mount does not work here")
-+        os.makedirs(TMPDIR)
-+        os.makedirs(ELSEWHERE)
-+        if not replace_rsync():
-+            raise unittest.SkipTest("mount does not work here")
-+        if seunshare()[0]:
-+            raise unittest.SkipTest("seunshare does not work here")
-+        with open("/etc/passwd") as f:
-+            entries = [line.split(":") for line in f]
-+        for entry in entries:
-+            if len(entry) > 2 and entry[2] == "0":
-+                entry[0] = NAME
-+        with open(PASSWD, "w") as f:
-+            f.write("".join(":".join(entry) for entry in entries))
-+        if subprocess.call(["mount", "--bind", PASSWD, "/etc/passwd"]):
-+            raise unittest.SkipTest("mount does not work here")
-+        if pwd.getpwuid(0).pw_name != NAME:
-+            raise unittest.SkipTest("user names are not read from /etc/passwd")
-+        # what the caller does to make the name a path
-+        os.mkdir("/tmp/.sandbox-")
-+
-+    def test_directory_in_tmp(self):
-+        "Verify that the directory is in /tmp, whatever the user name is"
-+        status, entries = seunshare()
-+        self.assertIsNotNone(entries)
-+        in_tmp, elsewhere = entries
-+        self.assertEqual(elsewhere, [])
-+        created = [name for name in in_tmp
-+                   if name not in (".sandbox-", os.path.basename(TOP))]
-+        self.assertEqual(len(created), 1)
-+        self.assertTrue(re.match(r"\.sandbox-0-\w{6}$", created[0]), created)
-+        self.assertEqual(status, 0)
-+        # and it is removed when the sandbox ends
-+        self.assertEqual(sorted(os.listdir("/tmp")),
-+                         [".sandbox-", os.path.basename(TOP)])
-+        self.assertEqual(os.listdir(ELSEWHERE), [])
-+
-+
-+if __name__ == "__main__":
-+    if os.getpid() == 1:
-+        os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-+        unittest.main()
-+    elif subprocess.call(UNSHARE + ["true"]) == 0:
-+        os.execvp(UNSHARE[0], UNSHARE + [sys.executable] + sys.argv)
-+    else:
-+        print("User namespaces are required for this test")
+ 	/* spawn child process */
+ 	child = fork();
+ 	if (child == -1) {
+@@ -1090,16 +1414,6 @@ int main(int argc, char **argv)
+ 	}
+ 
+ 	if (child == 0) {
+-		char *display = NULL;
+-		char *LANG = NULL;
+-		char *RUNTIME_DIR = NULL;
+-		char *XDG_SESSION_TYPE = NULL;
+-		int rc = -1;
+-		char *resolved_path = NULL;
+-		int fd_homedir_s = -1, fd_curhomedir = -1;
+-		int fd_runuserdir_s = -1, fd_runtime_dir = -1;
+-		int fd_tmpdir_r = -1, fd_tmp = -1, fd_var_tmp = -1;
+-		struct stat sb;
+ 		pid_t sandbox;
+ 
+ 		/*
+@@ -1166,273 +1480,7 @@ int main(int argc, char **argv)
+ 		}
+ 
+ 		/* PID 1 in the new namespace from here on. */
+-
+-		if (unshare(CLONE_NEWNS) < 0) {
+-			perror(_("Failed to unshare"));
+-			goto childerr;
+-		}
+-
+-		/*
+-		 * Remount / as SLAVE so that nothing mounted in the namespace
+-		 * shows up in the parent. Going through SHARED first leaves
+-		 * the propagation from the parent as it is, but turns the
+-		 * unbindable mounts of this namespace into private ones: the
+-		 * recursive binds below would silently leave them out.
+-		 */
+-		if (mount("none", "/", NULL, MS_SHARED | MS_REC, NULL) < 0 ||
+-		    mount("none", "/", NULL, MS_SLAVE | MS_REC, NULL) < 0) {
+-			goto childerr;
+-		}
+-
+-		/* assume fsuid==ruid after this point */
+-		if (setfsuid_checked(0, uid) < 0)
+-			goto childerr;
+-
+-		/*
+-		 * Now we can pin the source directories in this namespace
+-		 * for later use by mount(2). We recheck that each
+-		 * directory is the same inode and still has the
+-		 * expected ownership as the early validation.
+-		 */
+-		if (homedir_s) {
+-			fd_homedir_s = pin_dir(homedir_s, &sb);
+-			if (fd_homedir_s < 0)
+-				goto childerr;
+-			if (sb.st_dev != st_homedir.st_dev ||
+-			    sb.st_ino != st_homedir.st_ino)
+-				goto childerr;
+-			if (check_owner_uid(uid, homedir_s, &sb))
+-				goto childerr;
+-		}
+-		/*
+-		 * NB We don't need to re-pin tmpdir_s, just tmpdir_r,
+-		 * since the child never uses tmpdir_s.
+-		 */
+-		if (tmpdir_r) {
+-			fd_tmpdir_r = pin_dir(tmpdir_r, &sb);
+-			if (fd_tmpdir_r < 0)
+-				goto childerr;
+-			/*
+-			 * tmpdir_r checks differ in that it is
+-			 * root-owned and we also want to validate
+-			 * that the mode is still correct.
+-			 */
+-			if (sb.st_dev != st_tmpdir_r.st_dev ||
+-			    sb.st_ino != st_tmpdir_r.st_ino ||
+-			    sb.st_mode != st_tmpdir_r.st_mode)
+-				goto childerr;
+-			if (check_owner_uid(0, tmpdir_r, &sb))
+-				goto childerr;
+-		}
+-		if (runuserdir_s) {
+-			fd_runuserdir_s = pin_dir(runuserdir_s, &sb);
+-			if (fd_runuserdir_s < 0)
+-				goto childerr;
+-			if (sb.st_dev != st_runuserdir_s.st_dev ||
+-			    sb.st_ino != st_runuserdir_s.st_ino)
+-				goto childerr;
+-			if (check_owner_uid(uid, runuserdir_s, &sb))
+-				goto childerr;
+-		}
+-
+-		resolved_path = realpath(pwd->pw_dir, NULL);
+-		if (!resolved_path)
+-			goto childerr;
+-
+-		fd_curhomedir = pin_dir(resolved_path, &sb);
+-		if (fd_curhomedir < 0)
+-			goto childerr;
+-		if (check_owner_uid(uid, resolved_path, &sb) < 0)
+-			goto childerr;
+-
+-		if ((RUNTIME_DIR = getenv("XDG_RUNTIME_DIR")) != NULL) {
+-			if ((RUNTIME_DIR = strdup(RUNTIME_DIR)) == NULL) {
+-				perror(_("Out of memory"));
+-				goto childerr;
+-			}
+-		} else {
+-			if (asprintf(&RUNTIME_DIR, "/run/user/%d", uid) == -1) {
+-				perror(_("Out of memory\n"));
+-				goto childerr;
+-			}
+-		}
+-
+-		if (runuserdir_s) {
+-			fd_runtime_dir = pin_dir(RUNTIME_DIR, &sb);
+-			if (fd_runtime_dir < 0)
+-				goto childerr;
+-			if (check_owner_uid(uid, RUNTIME_DIR, &sb) < 0)
+-				goto childerr;
+-		}
+-
+-		if ((XDG_SESSION_TYPE = getenv("XDG_SESSION_TYPE")) != NULL) {
+-			if ((XDG_SESSION_TYPE = strdup(XDG_SESSION_TYPE)) ==
+-			    NULL) {
+-				perror(_("Out of memory"));
+-				goto childerr;
+-			}
+-		}
+-
+-		if (runuserdir_s && (wayland_display || pipewire_socket)) {
+-			if (wayland_display &&
+-			    seunshare_mount_file(
+-				    uid, fd_runtime_dir, wayland_display,
+-				    fd_runuserdir_s, wayland_display) == -1)
+-				goto childerr;
+-
+-			if (pipewire_socket &&
+-			    seunshare_mount_file(uid, fd_runtime_dir,
+-						 "pipewire-0", fd_runuserdir_s,
+-						 pipewire_socket) == -1)
+-				goto childerr;
+-		}
+-
+-		/*
+-		 * mount homedir, runuserdir and tmpdir, in this order.
+-		 * The caller-supplied directories are bound recursively:
+-		 * a plain bind would leave out the mounts below them and
+-		 * expose what those mounts hide or make read-only.
+-		 */
+-		if (runuserdir_s &&
+-		    seunshare_mount(runuserdir_s, fd_runuserdir_s, RUNTIME_DIR,
+-				    fd_runtime_dir, MS_REC, 0) != 0)
+-			goto childerr;
+-		if (homedir_s &&
+-		    seunshare_mount(homedir_s, fd_homedir_s, resolved_path,
+-				    fd_curhomedir, MS_REC, 0) != 0)
+-			goto childerr;
+-		if (tmpdir_s) {
+-			fd_tmp = open("/tmp", O_RDONLY | O_DIRECTORY |
+-						      O_NOFOLLOW | O_CLOEXEC);
+-			if (fd_tmp < 0) {
+-				perror(_("Failed to open /tmp"));
+-				goto childerr;
+-			}
+-
+-			if (seunshare_mount(
+-				    tmpdir_r, fd_tmpdir_r, "/tmp", fd_tmp, 0,
+-				    MS_NODEV | MS_NOSUID | MS_NOEXEC) < 0)
+-				goto childerr;
+-
+-			fd_var_tmp = open("/var/tmp", O_RDONLY | O_DIRECTORY |
+-							      O_NOFOLLOW |
+-							      O_CLOEXEC);
+-			if (fd_var_tmp < 0) {
+-				perror(_("Failed to open /var/tmp"));
+-				goto childerr;
+-			}
+-
+-			if (seunshare_mount(
+-				    "/tmp", fd_tmpdir_r, "/var/tmp", fd_var_tmp,
+-				    0, MS_NODEV | MS_NOSUID | MS_NOEXEC) < 0)
+-				goto childerr;
+-		}
+-
+-		if (drop_privs(uid) != 0)
+-			goto childerr;
+-
+-		/* construct a new environment */
+-
+-		if (XDG_SESSION_TYPE &&
+-		    strcmp(XDG_SESSION_TYPE, "wayland") == 0) {
+-			if (wayland_display == NULL &&
+-			    (wayland_display = getenv("WAYLAND_DISPLAY")) !=
+-				    NULL) {
+-				if ((wayland_display =
+-					     strdup(wayland_display)) == NULL) {
+-					perror(_("Out of memory"));
+-					goto childerr;
+-				}
+-			}
+-		} else {
+-			if ((display = getenv("DISPLAY")) != NULL) {
+-				if ((display = strdup(display)) == NULL) {
+-					perror(_("Out of memory"));
+-					goto childerr;
+-				}
+-			}
+-		}
+-
+-		/* construct a new environment */
+-		if ((LANG = getenv("LANG")) != NULL) {
+-			if ((LANG = strdup(LANG)) == NULL) {
+-				perror(_("Out of memory"));
+-				goto childerr;
+-			}
+-		}
+-
+-		if ((rc = clearenv()) != 0) {
+-			perror(_("Failed to clear environment"));
+-			goto childerr;
+-		}
+-		if (display) {
+-			rc |= setenv("DISPLAY", display, 1);
+-		}
+-		if (wayland_display) {
+-			rc |= setenv("WAYLAND_DISPLAY", wayland_display, 1);
+-		}
+-
+-		if (XDG_SESSION_TYPE)
+-			rc |= setenv("XDG_SESSION_TYPE", XDG_SESSION_TYPE, 1);
+-
+-		if (LANG)
+-			rc |= setenv("LANG", LANG, 1);
+-		if (RUNTIME_DIR)
+-			rc |= setenv("XDG_RUNTIME_DIR", RUNTIME_DIR, 1);
+-		rc |= setenv("HOME", pwd->pw_dir, 1);
+-		rc |= setenv("SHELL", pwd->pw_shell, 1);
+-		rc |= setenv("USER", pwd->pw_name, 1);
+-		rc |= setenv("LOGNAME", pwd->pw_name, 1);
+-		rc |= setenv("PATH", DEFAULT_PATH, 1);
+-		if (rc != 0) {
+-			fprintf(stderr, _("Failed to construct environment\n"));
+-			goto childerr;
+-		}
+-
+-		if (chdir(pwd->pw_dir)) {
+-			perror(_("Failed to change dir to homedir"));
+-			goto childerr;
+-		}
+-
+-		/* selinux context */
+-		if (execcon) {
+-			/* try dyntransition, since no_new_privs can interfere
+-			 * with setexeccon */
+-			if (setcon(execcon) != 0) {
+-				/* failed; fall back to setexeccon */
+-				if (setexeccon(execcon) != 0) {
+-					fprintf(stderr,
+-						_("Could not set exec context to %s. %s\n"),
+-						execcon, strerror(errno));
+-					goto childerr;
+-				}
+-			}
+-		}
+-
+-		execv(argv[optind], argv + optind);
+-		fprintf(stderr, _("Failed to execute command %s: %s\n"),
+-			argv[optind], strerror(errno));
+-childerr:
+-		if (fd_homedir_s >= 0)
+-			close(fd_homedir_s);
+-		if (fd_curhomedir >= 0)
+-			close(fd_curhomedir);
+-		if (fd_runuserdir_s >= 0)
+-			close(fd_runuserdir_s);
+-		if (fd_runtime_dir >= 0)
+-			close(fd_runtime_dir);
+-		if (fd_tmpdir_r >= 0)
+-			close(fd_tmpdir_r);
+-		if (fd_tmp >= 0)
+-			close(fd_tmp);
+-		if (fd_var_tmp >= 0)
+-			close(fd_var_tmp);
+-		free(resolved_path);
+-		free(display);
+-		free(LANG);
+-		free(RUNTIME_DIR);
+-		free(XDG_SESSION_TYPE);
+-		exit(-1);
++		exit(sandbox_init(&args));
+ 	}
+ 
+ 	if (drop_caps() == -1)
 -- 
 2.56.1
 
