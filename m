@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798492089;
-	b=TRZ53qdwjhsC8AiX1q7RCn2kP8Lei5e6C2rYbYKDGPzm5ge21X2hGfXuKi0aAKnlyka7
-	 hakAIPbL/E5SzDnYSXbu5PNVhWSsZ4f+HuCpHk3MiLH7LoI2zVgL01lL7+l/CoPWS3HZO
-	 fWsBDKR8NoLxsOZ5bQ2CScPx41ugSaSqR73As1iP1f6ujRRvwxZGXJs0dhFB1O9OqWE4Q
-	 Lw2SYPOjYNAEIEgo1mmgsv/flnWYRAxchblO2Nbprq8NxnxGYbi7X0WIC7TlLI3s6Mtey
-	 AHHeQbWXtdGxKy42pwC5DwAmlpi1ihSISokfxyVd76QCg69lKHdVkpzosRAXJRUy6Kg==
+	b=xyxGvntdWkW9XK2pJtJJaiBDNRWVHqbCoGGy+6IAOOJgjpXbQEuC4Cm5fm7NsuMLtf/V
+	 TpexNQc1clFC7GUM3793NHREufwjSK0htgNe1N79dwqM8JRDZRo2Pzc0buc3d9jF+8JTk
+	 kzvbi2QxstdZoOFxCsMGbE+sOXBnX56yD6hHD5gDixedLi6pP6KOsHOJbb7CS2bDv42sm
+	 WZCnE/RgPpLyPLqYyVc+apoDQeLxiNy5oolBuffMT9MXDsfP2C4sfpIt03h3ZYPaprggU
+	 liGd62dEHrCqVVeOs5wE87PTIjkP7FqWa7ghVtrf6/x8Pvly7x9iFceHR3rYxBvi6yQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798492089;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=AbOB7+Lgso/zfbLiGSvNcFdVb7T/zaIUynDzNYcVGXs=;
-	b=aG5W+QV1EcTOPJJhqyTqrb3Cgd5Sufid+cX6k29VL89p6mdQ1ZdVRAUkT9bqNGLMGB37
-	 b+6syiYHHp+DEdWnob7vY8lsQXWOpwA7F0+jJS0VJueOjGmhDDRjpaqmnQ5NnQ+TnA1qB
-	 AvYXm0Ho13516HhVsTQx04H//92Pf3ab70KkqJEAfMnmj1H49A+tUdDpZY0k0twvTtY5L
-	 U8aS8DR+7bEdO9/rMNaK5IFdOdGJHNS12qXvuptLiUhrHhSvI1rM7h7+fyTubxGF5tbmD
-	 CdMOCGBW8IBqnRzDiMzbvdRrGNxXI5gJuqXuFQ2BrJL50XgrzhpJ2OdwIyHT2nVaM7w==
+	bh=mpc0EZwWq6MAQNgy5HuVsGTL548Yi4DlyK9nejMOv1U=;
+	b=beWq3yCGSYN8ou/9JyuTpKla2XYJnBkC+b7+3S36lyR+JGeV9DlpSDSxfPWRmaByCWG4
+	 /8wKA8IotoYu+u+P31bPAI7EVnqdPMz0CphRUrGVzY+LXQD4+CIm11S8lIgnIuK8OzS3Y
+	 moEkKWVfkugF/MRsF0b5rt5E5+tHFbWf+zXOPp6dqHD1bzbIZzirUSaKBQwmfU36igV4w
+	 QcBsbmNf6XiaU1FDmPC79+m8m8UM8KD5uA2zJl1zaRxQXKmsF2LhVREi3cuXSwDJ84rkp
+	 9t+rDwL+s+d+O67aWv9zkoVYJelq/egQJGXkqO9RUAnzHANygShS4u85uEhOA/sx5CQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="oUgh/uHN";
-	arc=none smtp.remote-ip=209.85.222.174
-Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WeKIp+wa;
+	arc=none smtp.remote-ip=209.85.222.170
+Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9112606A69C
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9112606A69C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CA78606A69D
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CA78606A69D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oUgh/uHN
-Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-952e66f8555so694888485a.1
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WeKIp+wa
+Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-94f7bb4890dso930401185a.1
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798492088; x=1799096888; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=AbOB7+Lgso/zfbLiGSvNcFdVb7T/zaIUynDzNYcVGXs=;
-        b=oUgh/uHNEBMsbwrrQTgwo47eBk934+btvmP4oEnLvx+bmw0cmWwZvkia0x9gySFEVf
-         hl7RsiQcPQwdiQeyYtuFfu/c8yiTVjq7OpWBZEAPGlES+Z9I653xuEzphaMfTJMSfiJW
-         +NbvnXvAvXwdym81UnqW12sc/OEbJ3uMAoQTgQaXpRhMG/9YZXF8lVer/SfC/c6dBUH+
-         Ri9pWLg8qVIX3acgoMS+qyKWJE8tANQX1w5kWsN6ELBXwhXHPhMLUZYT6JEFYHu2ENmJ
-         jSXYuWIw/OvzPRi27i721NbbZWEdI0kvS4m2rHIPgC3ugeVwNUrSpA0V4rDj88udB5b9
-         hLRw==
+        bh=mpc0EZwWq6MAQNgy5HuVsGTL548Yi4DlyK9nejMOv1U=;
+        b=WeKIp+waDzdQbIteVISI2EAGpR45qtYXnXFq8O8q8JNgM9WmFNn6C5mu3yt5pm2R3K
+         O2x3S5ds7vZXsSYr+e8jMTpSK0vT3bnMATg2X68VXefskFszGQgyC0oqGUp70da5lELW
+         JVQY3a2YPr5LD/JhD5xTinbahA9b+CpKOUWf7YQjeYQtJNFQcVyEoAon4wEHqfVAzdnz
+         rpHlBBztGfL7lHAZnp7IAaWZsPgl8HRaKKDTN+3B8FvM9n+Xe7Ep7m9q+aTOTSMrVIr1
+         4F9VvcW7aDcctRGEkmblJ7KSj9buyHqtCham3NQSw+hpCIJVFK4WpLpxVBZqOi5pMZnU
+         KwKA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798492088; x=1799096888;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AbOB7+Lgso/zfbLiGSvNcFdVb7T/zaIUynDzNYcVGXs=;
-        b=KBihZ2TZQ3o9zvJ7929fjSsN9V7MqXn7+1RWewkOLy7EP89jBbGH4WhIhhrlY/FuQN
-         80J5cilMLILFkmQU9UgCOgfDjnqR86PUYseBNGHSdEmpS8iLjWcf0+aEf3ogKtEMaTm3
-         HWfBgM3jCGycVlk2jlH1QKZABx1vqKG/W700R/LRZOlXroGcfqOUCs0x4e2d5UFibmop
-         eUjLmI78BrF5ai1X1pK6HhnJ3wntae9A4/on3Sh4v5dkVZm+pzNU2kr1B+PKaCjzU4XV
-         eXMCYB0bUJSw9Z7xuWk4fLPw6qogNYvg46RHAhYvECZ5c7e25A1IZGtr3SyC/1XQGUtI
-         0WwQ==
-X-Gm-Message-State: AB4q+uHLRtHZeotzShPaluM4doEKmEECcRGOXjvmYl85Hqcy8P6QhiXc
-	K4dfUsdUXLSxZVX6DDbaogzNqGn+AOcWS5f3u6RjA6nVp2FU9K9ks98yKaecBWi8
-X-Gm-Gg: AZFdTZcNFyyLKQPoK2HAl5rBTdWobq/tlCEotObawnBDNARXXAn90VXAaJOkTBimkG8
-	WLmqLwrzvBW2WHg3ntgxHKP1TfvbQ751keI7Jk3oJy9vsNxL3n+CJYvVWDF+beHn2INnMSRddfI
-	7N90kIHZEqchoPh/Un/qalfgNPt4C4RZy/ZU4xndaIYhcFbycTv64x/vhszoKpu7j6XQVurs6LX
-	Y7+YQ43/Fw4FWyHvthYNr+QgLKe2I//OsGWWC6UUCwNkMTrAZAY+E6R4Nmkzmnn8nDep58/39pG
-	Kefvc06x31RovFrgoXLLcUdJyc1gZRZPmQMSN6tZeD4HR6ZxeK7MLrmnn0S8LqWDyXESR+TATQG
-	cZxUe+J0mPx4h/wtRYUWDq/MJPJgadp2zu6UzZZK8WfZLsjX8wz49Pf+CalT4g1v/Up2YTpBDyz
-	7Uq/XpCZMPlUKmnpxkX9XFP7MJX/BvQYq3HA0dZkG/P4PWTt3PVgDuVj1RuR9lreTXl2a8ldFJa
-	jI+FUJpiHs5nKTmgijFvk0r5620yYhJQW/8qtipEkHqANb1qPNE3kturSS3xkNlBMvbVj1VqoQO
-	xC1MCKVPL4t1+01DB8lAHyWf+kfaN8IlRZVdpoX4w4tuAFhNxkOkWrwB00WIbRJ8Ld/3F96BTSv
-	QdYQMvQT25OIPgagdtLZWxwTkC5acybMDA/ddokyvhSp1mX7foZ2wIGengi/WQ00hYtYMtrKV3M
-	p9LhA0pkOmHgC4SRXe4cwVB+51Dpk3CMBE29r7OxQTYszJM/aKJ848S78A7QJ0lWAOncOa
-X-Received: by 2002:a05:620a:f06:b0:94a:ce9d:c052 with SMTP id af79cd13be357-9562c4dac90mr3705934785a.36.1798492087713;
-        Mon, 28 Dec 2026 13:08:07 -0800 (PST)
+        bh=mpc0EZwWq6MAQNgy5HuVsGTL548Yi4DlyK9nejMOv1U=;
+        b=FOTgEcD8bC23J25YNOQj4VSTKUImL5jctc1s5RwDwwNtFXplqDRhSGbJS31qG+7YGM
+         qgs2RVas9peuBexAlEZlmWSqY5gafW6vtC7kPssMWqlj8aeaXaX6qU/e24LIvjvogg+J
+         wrZrK5LlATEkRt4CqVwmcGWnNa+J+TSXhg9dNCGdAhYJd77qVbWHCT7LO5xfCAmMsx2G
+         l+2EH1xczdmnkwYrCfpeNkaBMcP1baWvzLkxnV7A5NwldH4d7ldYNUeDiSCY2N6IJN+r
+         1TjL5yifzXDXtkew+6CeADbEycIC1pd5tfASeng5c6KxZHKAf3ATxLg9gg39wGahXAnJ
+         zyzA==
+X-Gm-Message-State: AB4q+uGXcZ82rBn6UtHKeylgrIejs1sFaX5rXcJyX6K/sgWMcqzEBAYD
+	OejYk6F6r1Nmz8CO7NgvoW6f2sfi6HNkjS4MjIrVU9BBGjyQvfrcs3eK1g37NYe8
+X-Gm-Gg: AZFdTZccHpBfQFd6fU+XLhACosr2PHavIuMny0g2a3jSn+iIcLrYc7n5mZrpvXZN5Wl
+	mjtqV+zlHy5oWcxGnYCBY/+sz23ttjK1YL9J7MgNGteC3LdomJfjBDhGgbcp4RBJcFI5a9FRj5Y
+	j08c0Ms5w+IJGbrIdeD96Hz49Wq+FQh+QdcdQEu0Io4LDv8/payBb5tw8dSw1duQtmwoFgothxg
+	YqeNY/twtgw0HF0xS/MhEefvtB5yCGsDhlFFpIwi1ux+okvRHHuwk3aO8xcil5tFz674vt/cxTv
+	DqGZvwRFePgUPuL7Xhi7fkFj6RWNgGkBfEYZVbdRAQSAR6PYXt9fbEJnzNwnPNBm3cgFiP7sYJd
+	Q8tTOwlz4E3DD/QAxfXZ5MF8WAN2D8iYJ7d1JB/U8jqWs4dO92xkgBK2oaTUzguEGTVgk++eZqc
+	VaxYkEMktrVBWxUgDsnke/Ao/pP1OyHrJ/rG2DkkrwIeSxHalD0eNZr2JHp8XWFyBETQWZLFPQj
+	Shj+1U7CAIK47Ne4TVC7mzN/9utdqFJTTLxEQfO1Yed2QT+/qTX38olSuBoRV2hEJ0vXuPEStN9
+	FmiOTcYMzcnGwAtat4/UAVKP/ZO97pKScTTXiCSRbRBs2xZvFf4ciyQCpRomKXHaJp3FmoCjrg3
+	ZgWbk8xXSY2ZaJl1l1kkGKB+tvJ7AOA9OTp2OV9kipwsfrBwi0nzwA/zov+jLeloNLg8dvZWX1A
+	EhThAfgZPLFkgorI3XQjRFJYpfDhMlFV1U8c0LK/EtCaWrd/7iTQH38/QSrnRVQRA14etrexdk0
+	nCVxdCo6mIvp5dTqA==
+X-Received: by 2002:a05:620a:40ce:b0:952:e017:3829 with SMTP id af79cd13be357-9562a7bdf1dmr3532946085a.25.1798492088295;
+        Mon, 28 Dec 2026 13:08:08 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.06
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:08:07 -0800 (PST)
+        Mon, 28 Dec 2026 13:08:08 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +88,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 097/423] sandbox: have -Y imply -X
-Date: Mon, 28 Dec 2026 16:00:48 -0500
-Message-ID: <20261228210648.3758819-97-stephen.smalley.work@gmail.com>
+Subject: [PATCH 098/423] libsepol/cil: do not tie a string datum to the first statement using it
+Date: Mon, 28 Dec 2026 16:00:49 -0500
+Message-ID: <20261228210648.3758819-98-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,169 +105,302 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-sandbox -Y without -X mounted the directories and gave the program the
-Wayland session, as "-X -Y" does, but started it in sandbox_t, the type
-for programs without a display, since only -X selected sandbox_x_t.
-With the policy of Fedora (selinux-policy 45.35) the D-Bus daemon that
-is started for the program may not open /etc/passwd in that type, so it
-ended before the program was started, and sandbox -Y exited at once
-without a message.  The question whether to save a changed file was
-asked on the terminal and not in a window.
+All statements with the same file name or path string share one datum,
+which is freed with the db. cil_gen_declared_string() nevertheless
+recorded the AST node of the first typetransition, filecon or call with
+the string as the node of that datum. That node is freed when its
+optional is disabled and when the in-statement or tunableif holding it
+is resolved, and it is not taken out of the datum then, since that is
+only done for declarations.
 
-Have -Y imply -X, so that "sandbox -Y" is the same as "sandbox -X -Y",
-which works as before.
+If the string is later the argument of a call, cil_resolve_name() reads
+the flavor of the freed node, and if the macro passes the argument on
+to another call, cil_resolve_call_args() walks up from the freed node.
+A policy like the following makes secilc end with a segmentation fault:
 
-Fixes: 2c9007f2275a ("sandbox: Add support for Wayland")
+    (macro log_file ((type domain) (name fname))
+        (typetransition domain tmp_t file fname log_t))
+    (macro init_log_file ((name fname))
+        (call log_file (init_t fname)))
+    (optional o
+        (typetransition kernel_t tmp_t file "log" log_t)
+        (call missing_macro))
+    (call init_log_file ("log"))
+
+Record the root node of the AST instead, which is there for as long as
+anything looks at the datum. Nothing uses the node of a string datum
+for more than the two checks above, neither of which applies to a
+string.
+
+Fixes: 9e1a8ee3e555 ("libsepol/cil: Refactor Named Type Transition Filename Creation")
+Reference: ANT-2026-QMX6VJ4T
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- sandbox/Makefile                   |  1 +
- sandbox/sandbox                    |  4 ++
- sandbox/sandbox.8                  |  8 ++--
- sandbox/tests/test_default_type.py | 75 ++++++++++++++++++++++++++++++
- 4 files changed, 84 insertions(+), 4 deletions(-)
- create mode 100644 sandbox/tests/test_default_type.py
+ libsepol/cil/src/cil_build_ast.c          |   7 +-
+ libsepol/tests/libsepol-tests.c           |   2 +
+ libsepol/tests/test-cil-declared-string.c | 197 ++++++++++++++++++++++
+ libsepol/tests/test-cil-declared-string.h |  10 ++
+ 4 files changed, 215 insertions(+), 1 deletion(-)
+ create mode 100644 libsepol/tests/test-cil-declared-string.c
+ create mode 100644 libsepol/tests/test-cil-declared-string.h
 
-diff --git a/sandbox/Makefile b/sandbox/Makefile
-index befc239eae1c..f76530a60d5e 100644
---- a/sandbox/Makefile
-+++ b/sandbox/Makefile
-@@ -53,6 +53,7 @@ test: seunshare tests/fail_caps.so
- 	@$(PYTHON) tests/test_seunshare_user_name.py -v
- 	@$(PYTHON) tests/test_empty_name.py -v
- 	@$(PYTHON) tests/test_seunshare_ptrace.py -v
-+	@$(PYTHON) tests/test_default_type.py -v
- 	@$(PYTHON) tests/test_savefile.py -v
- 	@$(PYTHON) test_sandboxX.py -v
- 	sh ./tests/test_seunshare_var_tmp.sh
-diff --git a/sandbox/sandbox b/sandbox/sandbox
-index fd33fde5e6ab..22996bb004f2 100644
---- a/sandbox/sandbox
-+++ b/sandbox/sandbox
-@@ -765,6 +765,10 @@ sandbox [-h] [-l level ] [-[X|M] [-H homedir] [-T tempdir]] [-I includefile ] [-
+diff --git a/libsepol/cil/src/cil_build_ast.c b/libsepol/cil/src/cil_build_ast.c
+index 6f994d66ac26..71aa6df607e5 100644
+--- a/libsepol/cil/src/cil_build_ast.c
++++ b/libsepol/cil/src/cil_build_ast.c
+@@ -140,7 +140,12 @@ struct cil_symtab_datum *cil_gen_declared_string(struct cil_db *db,
  
-         self.__options, cmds = parser.parse_args()
- 
-+        # -Y is -X without the X server of the sandbox
-+        if self.__options.Y_ind:
-+            self.__options.X_ind = True
-+
-         if self.__options.X_ind:
-             self.setype = DEFAULT_X_TYPE
-         else:
-diff --git a/sandbox/sandbox.8 b/sandbox/sandbox.8
-index dae50ef26b31..c98c9ab0ff33 100644
---- a/sandbox/sandbox.8
-+++ b/sandbox/sandbox.8
-@@ -3,7 +3,7 @@
- sandbox \- Run cmd under an SELinux sandbox
- .SH SYNOPSIS
- .B sandbox
--[\-C] [\-s] [ \-d DPI ] [\-l level ] [[\-M | \-X [\-Y]]  \-H homedir \-T tempdir ] [ \-R runuserdir ] [\-I includefile ] [ \-W windowmanager ] [ \-w windowsize ] [[\-i file ]...] [ \-t type ] cmd
-+[\-C] [\-s] [ \-d DPI ] [\-l level ] [[\-M | \-X | \-Y]  \-H homedir \-T tempdir ] [ \-R runuserdir ] [\-I includefile ] [ \-W windowmanager ] [ \-w windowsize ] [[\-i file ]...] [ \-t type ] cmd
- 
- .br
- .B sandbox
-@@ -66,7 +66,7 @@ Create a Sandbox with temporary files for $HOME and /tmp.
- Shred temporary files created in $HOME and /tmp, before deleting.
- .TP
- \fB\-t\fR \fB\-\-type\fR
--Use alternate sandbox type, defaults to sandbox_t or sandbox_x_t for \-X.
-+Use alternate sandbox type, defaults to sandbox_t or sandbox_x_t for \-X and \-Y.
- 
- \fBExamples:\fR
- .br
-@@ -106,8 +106,8 @@ Create an X based Sandbox for gui apps, temporary files for
- $HOME and /tmp, secondary Xserver, defaults to sandbox_x_t
- .TP
- \fB\-Y\fR
--Run a native Wayland application within the sandbox.  Together with
--\-X, the application is given the Wayland session instead of the
-+Run a native Wayland application within the sandbox.  This implies
-+\-X, but gives the application the Wayland session instead of the
- sandbox X Server.  Without \-Y, applications under \-X are directed to
- the sandbox X Server even if they link against a Wayland library.
- In a Wayland session the sandbox X Server is itself a client of the
-diff --git a/sandbox/tests/test_default_type.py b/sandbox/tests/test_default_type.py
+ 	datum = cil_malloc(sizeof(*datum));
+ 	cil_symtab_datum_init(datum);
+-	cil_symtab_insert(symtab, key, datum, ast_node);
++	/*
++	 * The datum is shared by all statements with this string and is not
++	 * freed before the db is. ast_node can be freed long before that,
++	 * e.g. when its optional is disabled, the root node cannot.
++	 */
++	cil_symtab_insert(symtab, key, datum, db->ast->root);
+ 	cil_list_append(db->declared_strings, CIL_DATUM, datum);
+ 	return datum;
+ }
+diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
+index 40699683e307..8eb4b498cdf5 100644
+--- a/libsepol/tests/libsepol-tests.c
++++ b/libsepol/tests/libsepol-tests.c
+@@ -34,6 +34,7 @@
+ #include "test-ocontext.h"
+ #include "test-iface.h"
+ #include "test-cil-blockabstract.h"
++#include "test-cil-declared-string.h"
+ #include "test-cil.h"
+ #include "test-cil-ast-size.h"
+ #include "test-cil-resolve-name.h"
+@@ -99,6 +100,7 @@ static bool do_tests(int interactive, int verbose)
+ 	DECLARE_SUITE(ocontext);
+ 	DECLARE_SUITE(iface);
+ 	DECLARE_SUITE(cil_blockabstract);
++	DECLARE_SUITE(cil_declared_string);
+ 	DECLARE_SUITE(cil);
+ 	DECLARE_SUITE(cil_ast_size);
+ 	DECLARE_SUITE(cil_resolve_name);
+diff --git a/libsepol/tests/test-cil-declared-string.c b/libsepol/tests/test-cil-declared-string.c
 new file mode 100644
-index 000000000000..fa3d7624fbc2
+index 000000000000..5f58c7291875
 --- /dev/null
-+++ b/sandbox/tests/test_default_type.py
-@@ -0,0 +1,75 @@
-+"""Check that -Y implies -X, and the SELinux type when -t is not given.
++++ b/libsepol/tests/test-cil-declared-string.c
+@@ -0,0 +1,197 @@
++#include "test-cil-declared-string.h"
 +
-+The programs of -X and -Y need the type for graphical programs: in
-+sandbox_t not even the D-Bus daemon that is started for them can run.
++#include "helpers.h"
 +
-+The tests stop after the options are parsed, so they need neither root nor
-+SELinux.
-+"""
-+import importlib.machinery
-+import importlib.util
-+import os
-+import sys
-+import types
-+import unittest
-+from unittest import mock
++#include <sepol/cil/cil.h>
++#include <sepol/policydb.h>
++#include <sepol/policydb/ebitmap.h>
++#include <sepol/policydb/hashtab.h>
 +
-+HERE = os.path.dirname(os.path.abspath(__file__))
-+COMMAND = os.path.realpath(sys.executable)
++#include <string.h>
 +
++extern int mls;
 +
-+def load_sandbox():
-+    try:
-+        import sepolicy  # noqa: F401
-+    except ImportError:
-+        # it needs setools, which may be missing
-+        sys.modules["sepolicy"] = types.ModuleType("sepolicy")
-+    path = os.path.join(HERE, "..", "sandbox")
-+    loader = importlib.machinery.SourceFileLoader("sandbox_script", path)
-+    spec = importlib.util.spec_from_loader("sandbox_script", loader)
-+    module = importlib.util.module_from_spec(spec)
-+    sys.dont_write_bytecode = True
-+    loader.exec_module(module)
-+    # The options are parsed without a policy: sandbox only asks it for the
-+    # sandbox types. The options that mount want seunshare to be there, and
-+    # -X and -Y also sandboxX.sh.
-+    module.sepolicy = types.SimpleNamespace(
-+        TYPE=None, ATTRIBUTE=None,
-+        info=lambda setype, name: iter([{"types": ["sandbox_t"]}]))
-+    module.SEUNSHARE = COMMAND
-+    module.SANDBOXSH = COMMAND
-+    return module
++/* The last statement hands the name down through two macros. */
++static const char base[] = "(class file (read))\n"
++			   "(classorder (file))\n"
++			   "(sid kernel)\n"
++			   "(sidorder (kernel))\n"
++			   "(category c0)\n"
++			   "(categoryorder (c0))\n"
++			   "(sensitivity s0)\n"
++			   "(sensitivityorder (s0))\n"
++			   "(user u)\n"
++			   "(role r)\n"
++			   "(userrole u r)\n"
++			   "(userlevel u (s0))\n"
++			   "(userrange u ((s0) (s0)))\n"
++			   "(type kernel_t)\n"
++			   "(roletype r kernel_t)\n"
++			   "(sidcontext kernel (u r kernel_t ((s0) (s0))))\n"
++			   "(type init_t)\n"
++			   "(roletype r init_t)\n"
++			   "(type tmp_t)\n"
++			   "(roletype r tmp_t)\n"
++			   "(type log_t)\n"
++			   "(roletype r log_t)\n"
++			   "(allow kernel_t tmp_t (file (read)))\n"
++			   "(macro log_file ((type domain) (name fname))\n"
++			   "  (typetransition domain tmp_t file fname log_t))\n"
++			   "(macro init_log_file ((name fname))\n"
++			   "  (call log_file (init_t fname)))\n"
++			   "(call init_log_file (\"log\"))\n";
 +
++/* The first statement with the name is in an optional that is disabled. */
++static const char optional_typetransition[] =
++	"(optional o\n"
++	"  (typetransition kernel_t tmp_t file \"log\" log_t)\n"
++	"  (call missing_macro))\n";
 +
-+class DefaultTypeTests(unittest.TestCase):
-+    def setUp(self):
-+        self.sandbox = load_sandbox()
++static const char optional_filecon[] = "(optional o\n"
++				       "  (filecon \"log\" any ())\n"
++				       "  (call missing_macro))\n";
 +
-+    def assertType(self, setype, *args):
-+        s = self.sandbox.Sandbox()
-+        with mock.patch.object(sys, "argv", ["sandbox"] + list(args) + [COMMAND]):
-+            s._Sandbox__parse_options()
-+        self.assertEqual(s.setype, setype, args)
-+        return s._Sandbox__options
++static const char optional_call[] = "(optional o\n"
++				    "  (call log_file (kernel_t \"log\"))\n"
++				    "  (call missing_macro))\n";
 +
-+    def test_graphical(self):
-+        "-X and -Y select the type for graphical programs"
-+        self.assertType("sandbox_x_t", "-X")
-+        for args in (["-Y"], ["-X", "-Y"], ["-Y", "-X"]):
-+            options = self.assertType("sandbox_x_t", *args)
-+            self.assertTrue(options.X_ind, args)
-+            self.assertTrue(options.Y_ind, args)
++/* The first statement with the name is moved by an in-statement. */
++static const char in[] =
++	"(block b)\n"
++	"(in b\n"
++	"  (typetransition kernel_t tmp_t file \"log\" log_t))\n";
 +
-+    def test_not_graphical(self):
-+        "without -X and -Y the type is sandbox_t"
-+        self.assertType("sandbox_t")
-+        self.assertType("sandbox_t", "-M")
++/* The first statement with the name is in a tunableif. */
++static const char tunableif[] =
++	"(tunable t false)\n"
++	"(tunableif t\n"
++	"  (true\n"
++	"    (typetransition kernel_t tmp_t file \"log\" log_t)))\n";
 +
-+    def test_given_type(self):
-+        "the type given with -t is used"
-+        for option in ("-M", "-X", "-Y"):
-+            self.assertType("sandbox_web_t", option, "-t", "sandbox_web_t")
++int cil_declared_string_test_init(void)
++{
++	return 0;
++}
 +
++int cil_declared_string_test_cleanup(void)
++{
++	return 0;
++}
 +
-+if __name__ == "__main__":
-+    unittest.main()
++/* Return whether source gets log_t for a file named log in tmp_t. */
++static int has_log_transition(policydb_t *p, const char *source)
++{
++	const type_datum_t *stype, *ttype, *otype;
++	const class_datum_t *tclass;
++	const filename_trans_datum_t *datum;
++	filename_trans_key_t key;
++	char name[] = "log";
++
++	stype = hashtab_search(p->p_types.table, source);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(stype);
++	ttype = hashtab_search(p->p_types.table, "tmp_t");
++	CU_ASSERT_PTR_NOT_NULL_FATAL(ttype);
++	otype = hashtab_search(p->p_types.table, "log_t");
++	CU_ASSERT_PTR_NOT_NULL_FATAL(otype);
++	tclass = hashtab_search(p->p_classes.table, "file");
++	CU_ASSERT_PTR_NOT_NULL_FATAL(tclass);
++
++	key.ttype = ttype->s.value;
++	key.tclass = tclass->s.value;
++	key.name = name;
++	for (datum = hashtab_search(p->filename_trans, (hashtab_key_t)&key);
++	     datum; datum = datum->next) {
++		if (datum->otype == otype->s.value &&
++		    ebitmap_get_bit(&datum->stypes, stype->s.value - 1))
++			return 1;
++	}
++
++	return 0;
++}
++
++/*
++ * All statements with the same name share one datum, which outlives the
++ * statement that had the name first. The statements here take that
++ * statement away before the name is passed on as the argument of a call.
++ */
++static void test_first_use(const char *name, const char *cil, int kernel)
++{
++	cil_db_t *db = NULL;
++	sepol_policydb_t *sepol_db = NULL;
++	int rc;
++
++	cil_db_init(&db);
++	cil_set_mls(db, mls);
++
++	/* the statement with the first use is read before the others */
++	rc = cil_add_file(db, name, cil, strlen(cil));
++	CU_ASSERT_FATAL(rc == SEPOL_OK);
++	rc = cil_add_file(db, "base.cil", base, strlen(base));
++	CU_ASSERT_FATAL(rc == SEPOL_OK);
++	rc = cil_compile(db);
++	CU_ASSERT_FATAL(rc == SEPOL_OK);
++	rc = cil_build_policydb(db, &sepol_db);
++	CU_ASSERT_FATAL(rc == SEPOL_OK);
++
++	CU_ASSERT_EQUAL(has_log_transition(&sepol_db->p, "init_t"), 1);
++	CU_ASSERT_EQUAL(has_log_transition(&sepol_db->p, "kernel_t"), kernel);
++
++	sepol_policydb_free(sepol_db);
++	cil_db_destroy(&db);
++}
++
++static void test_cil_declared_string_optional_typetransition(void)
++{
++	test_first_use("optional.cil", optional_typetransition, 0);
++}
++
++static void test_cil_declared_string_optional_filecon(void)
++{
++	test_first_use("optional.cil", optional_filecon, 0);
++}
++
++static void test_cil_declared_string_optional_call(void)
++{
++	test_first_use("optional.cil", optional_call, 0);
++}
++
++static void test_cil_declared_string_in(void)
++{
++	test_first_use("in.cil", in, 1);
++}
++
++static void test_cil_declared_string_tunableif(void)
++{
++	test_first_use("tunableif.cil", tunableif, 0);
++}
++
++int cil_declared_string_add_tests(CU_pSuite suite)
++{
++	if (NULL ==
++	    CU_add_test(suite, "cil_declared_string_optional_typetransition",
++			test_cil_declared_string_optional_typetransition)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	if (NULL == CU_add_test(suite, "cil_declared_string_optional_filecon",
++				test_cil_declared_string_optional_filecon)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	if (NULL == CU_add_test(suite, "cil_declared_string_optional_call",
++				test_cil_declared_string_optional_call)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	if (NULL == CU_add_test(suite, "cil_declared_string_in",
++				test_cil_declared_string_in)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	if (NULL == CU_add_test(suite, "cil_declared_string_tunableif",
++				test_cil_declared_string_tunableif)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	return 0;
++}
+diff --git a/libsepol/tests/test-cil-declared-string.h b/libsepol/tests/test-cil-declared-string.h
+new file mode 100644
+index 000000000000..4be9a884b2cd
+--- /dev/null
++++ b/libsepol/tests/test-cil-declared-string.h
+@@ -0,0 +1,10 @@
++#ifndef TEST_CIL_DECLARED_STRING_H__
++#define TEST_CIL_DECLARED_STRING_H__
++
++#include <CUnit/Basic.h>
++
++int cil_declared_string_test_init(void);
++int cil_declared_string_test_cleanup(void);
++int cil_declared_string_add_tests(CU_pSuite suite);
++
++#endif
 -- 
 2.56.1
 
