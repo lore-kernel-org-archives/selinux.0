@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492185;
-	b=hzZtNk9c7zQxogklYpKuJOIvHwRybEyKAdKr/LogR5NuWPmEVHkYWOcuQ2I0RGxByWYM
-	 0iPezDniIb/msYTs1z6y10Vd3fHszQ7wwPzU9MaMqbONb20eVPC0etl86KC6X+tEFWmgT
-	 3hJ9yiRrickUFeV2YVkaKi3xZR0g/ldk3eNCpm7R1seyxoI70MxVam4wKb77tO58U3JjY
-	 pjFLC54TdFtIPcnmbbJAHuHWtLZkvPalt4HnR7UGvkseaq+3zRpqZ1RgrEk0bTZ6Wq74u
-	 zhkxNIeezSo8hwbq3DFI4NK01zFuwmeu3hOog9rsmHnEpc5QEKfvt3gHLNL6vTuIkHw==
+	t=1798492186;
+	b=1hfOw9fnrIY+YjZk1eHF+TqFmxb5vO+Ao55ToVRc/AtVCviqh7qeT/sL65OnJeMMZkWS
+	 RVrCYpIG6UpjvJ5nJ7XzOMPps1eOBoLGz0t1wp1mItdBpvWDw8beDDHlm5B7C3S+G6rLV
+	 mBghY0H1d1I+0V/ff2dKQXNL9COCpwkHPV9MvF+nHWZFrRCPQXj8X/01MJr0uVodG0Kas
+	 4kZZC/9MzLsS9FFv1ZgburH7oHanokNfc1/vb/WwHe3k+zL3UQjmd1xiYHI77XEVBfE3r
+	 ie43+FXhfJAputvo56xhhDgSO3pP1FmhhFTOBaqfjZ5Cxr43Gn8XPUFio/sjy6Iz22A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492185;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492186;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=oKqFQLzFOBgcyGVITnlNc2oJbio7Z6+8r+f7OJN6MWU=;
-	b=11FdgZWgo+SdLusj6UoeVy8SRffk+IZ0WU6TNDGQN2iyZztIWXupjDu4/yaIC+RJ72MN
-	 koebr+OvmZDZkWJmfKS7yYRC2elDAfPgq6wx2V6+js7Ix/1ZSbheNjq2PF5aAmbP/kjpz
-	 hrEEpQOXjqSeVubBl8qmUQaF8WEbnj8tqzW1pxuoqtzF6wqWjjt3/2r1TKLGdvrSB3Iyo
-	 cb9T0CK65cc2s6wo5/qpxdwRUaPRraJvnVFQg1nvQCFLOG2wsTQ/AaEIoC0f7DvDF1kso
-	 EEaI2NyrCRTihob1s7/fDjnzo47JXI3CMi+BLmiVSf94S9BW/ion3kcee0+QB5QUnQQ==
+	bh=rBd+ZQLU1YZITf1dpc+mBwXUyqT0ba5oGkLyqT7SsN0=;
+	b=0SA6q9Lj/zHO4PS4sMuwn/zf3kd43DqmOIdjb2ygcX+VeUGh6sm11+Vl3VuGnTDwHzpi
+	 kFltRzLft5FopnwUHZyiVyF1vK3QBgPDdqMUh8KwCpX5uaMzP6I4NI6ttj+CKfFjuLv72
+	 SLv/1zjefetRAsez9BWKRaAFSkJtUgeIVlZlvmnkjfwM+qqunI0VYEMLpv3unITNK42NO
+	 PMkKb1Qr+vqZTp/VJefmmzOFR27f7AX3itGxF9/tExS1MvXdiaqNr3x97jf5lbtd6xNlE
+	 gZUuXRKy6KBTZXgR9By+loT28t4del4qmg6osUSNeWF22mCTc4CALzD2RE0DTmxwI3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oW4tKCii;
-	arc=none smtp.remote-ip=209.85.222.178
-Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wwO3EoIV;
+	arc=none smtp.remote-ip=209.85.222.176
+Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3D68606A695
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3D68606A695
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93F2C606A699
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93F2C606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oW4tKCii
-Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-93a40a9a01aso762089185a.0
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wwO3EoIV
+Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-952e66f8555so694993185a.1
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798492184; x=1799096984; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=oKqFQLzFOBgcyGVITnlNc2oJbio7Z6+8r+f7OJN6MWU=;
-        b=oW4tKCiimSJ30/ZwhHOaXFGzPO3nhzbN50lpOkRgDqsxuCpazoyOKIZRK6oAVebqIL
-         XvmJacr7jkWxkb1aSRspJ3EQY/9GmPYt7i7sZQlD1Skou42vGaHYf79QFXr6LX5KVgP/
-         DiD4836uRI+WT6PzebD3wiP6M4DqgOJWwRuSvfCupDgv04toAyXA+2YRFIFjMO6MoZL9
-         YqL3T/KggRi+47hGI0SWR8xUNRg0/hxHqx53XHlydLEg2upm1R5QP1pBZ4IMT8LH6SMf
-         ORGEL2PympZ59kcV/x7jj/pdBL3hJ4QWoQ11UdMTPDpUrk1d0ltZwtASG5F3JdQcsuce
-         i83w==
+        bh=rBd+ZQLU1YZITf1dpc+mBwXUyqT0ba5oGkLyqT7SsN0=;
+        b=wwO3EoIVCPWzOsL3IWIICgE9hixKV6qhP1ICUqV8CSTaM9x1q0CT0zH7NTOWlROqME
+         t/IBZQXjN867Xf28gYTJehz/BJm/GbRodDeNHDSvv7Kzn8v9lWuhtidHNdkTV5a6Wubt
+         rSWWzL5ZZtV9iD2cx5jjXUc5D0G0rdHWuZUuF6qNwbcbRE0vZZRL335BMuFlRruFbQ+n
+         fXiM2owt43wCE/VtwNkaINUe9WdNBhx0TPpa7VVwAGAT6tnsagl7NtgC+BWXzqLm/gSN
+         XSlYqqKwyczdXjXjszzkxuJR6jD8FtWX5BgkwdzviDHxPKRKXBZbD4st+oHU4HwP5sKo
+         9c8w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798492184; x=1799096984;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oKqFQLzFOBgcyGVITnlNc2oJbio7Z6+8r+f7OJN6MWU=;
-        b=ucKph66+lqeDPztX3JSseNcBrOSyN370ibxJU3Hr6RJLrspHOnMKrAQwg3SJWhkNWF
-         Gi7CcqTXrpxf5rUAl67FssTLywf31Owwk3i9Q7uwq/wLEwqc8VB2I1B+vV5mZKbjNH+X
-         lgMD+tsgcLZlK9X6W1EPW6+Zaqcedp2JeaH4x8tMPWBsu2PXlgY230JnA+fABn84T7Oj
-         fDUWl0shWzpOGQTy//fy7loIEvO+SwRaMS5byadTBqTFZi/skM4WNwmcAmagISLXWVeq
-         N25Ke7vK/JU2FYLACrk1wKAoflbibYS3jCpaFVK/fNDhS3ZIvFULtwUUdYcLXXkkghTv
-         gt8g==
-X-Gm-Message-State: AB4q+uFFiXIh1pQgVKPiaAnmWeBIRF+VrE7hthf6ajTMwzzIF1AxxmKz
-	+NTuSOZNjMQU8hQEBB/Dev7TO0QEU/KIELZqiF2fIihjEIWuPyY+jNkj7iFyS34Y
-X-Gm-Gg: AZFdTZeiKNJwpU0VYUUCcqeUncejTGGDl/scspZYXwmKSnreyVrlf34n9wH8lN1l3bm
-	faNnadaO5AoPo+D57nuCfwi24JlFRtpgiJb0T0n8zj0woye0mSvYAE1bQ9iDacjZrl9xjEL2ni6
-	ngPy6UD6R+uDuQUInCOUBl/LPaFwD0Wb7synaKyhX8rkHMoFpXAJFqlDU2aUUhjbLnK53K7b5P5
-	uUMXwC3KVfB4YFm9lcAFUzb4zU7vwswKKpbg6x8Q0YDZTFHmYY7N2m2i9XpbZEg7rLGuTM3nLtp
-	z86MCyIO1fDwB2RCHIMf7pk3Dki5g52UitfuvdmqnHLQGy93wSMrzZfxOos3HD/g1FbzzmwlhRu
-	JcbEwvgCM4HhQb9Rgsir/auAm9JiXDAniFP/tqq9j4wRCKJzrE+1jW+53ufhDPh9zWYy7YTEt0i
-	hOZV3ZzZHYPVb14TJafPcgnAw2/ZUaqdfMckb4D8pJCRZDVuktxY7rnjaWAsMDR9QYfGPKZQbjo
-	1yx5dCOmY61dPWgOym23YPLek1Vm5MXPw3XR3n+5ujqB6KL7DeKVc8mwuuQKzAyb4OQ9uA2qsbn
-	+ZmvNc2AI9vOQuL+s2shE0osZHrkObo3xD5KHu7+JOEZ67fbAgXY7zUpqZf6y6VKd/+4rHdovHH
-	5odZiGKcWkxzl38etFdDDbJEuZMWjnd07L18XmTzWeA8nigUZYjFihvMsgDBlzXPsozQaVHG7Cx
-	ZYP3tfpBiLNcKhqKtTCRN0rbz7oRBtqTnLJjWuXGXEWEb2xPqFoERMUUJwSkDvV0LanrAfOQ==
-X-Received: by 2002:a05:620a:19a0:b0:949:6f45:8244 with SMTP id af79cd13be357-955a2ef3305mr3690653585a.40.1798492184006;
+        bh=rBd+ZQLU1YZITf1dpc+mBwXUyqT0ba5oGkLyqT7SsN0=;
+        b=Us5ZEm+WCBf5Iw15B+z+mI61Qk4cfQugP92B3niPH1sQtOUBnNx8/9/7cQ/xF4wAhX
+         Jm9vmUX2vIFVamOAPtD35SyeXng2QUvWbMbWBT8myD+hFP8CdORqoqZ0UpxvhL+UyoMB
+         d5rQ46KM2rlL9tMLn7dHAehox2b0Z8Wi56np88zFAP6MHU18Yws/jE8HUTVgPJd6iZ+j
+         mXH9j206xxWTGWpc0nsvqnQ+gyuC0lEiibIupg91I6Uoo/HK2dj5bZQuLRrDl11MvUj4
+         eLp2IReyNaXvqpH9o0d/7ZgVKbJltbxGEpbYRuus6fIviykg8BHBJWKuGdaKpoYSj97Y
+         0mhg==
+X-Gm-Message-State: AB4q+uFV9DKL7MBaK3rbJK5jxu+Oj82Bs7E9+mw0JFi1dB6LErK8fJQR
+	3uU9SmID3WNrchKwaxoRd8cQkwVzRmmmHW8pNunYNKnFkrSX+ZNwM5+lrJLC/HWC
+X-Gm-Gg: AZFdTZdaoIyVcROKN7v/p0FcFSLIYu+md2ISltNXS4/buYz//Nnr2cqyBmDeNKR9yMH
+	H4sr+NPHUXlPmv6tJffTgxd/dGa/mObrPFU9r1W+jcfUmJTKj9RbYsFM1vaeL3FOOKdBjVIOCmO
+	tpUkx4PsB/shb5B0Ihu+tD2h4UWm1QySSxJt/zMjuYgC6OlIgQ/IBX0giN9xyg+Izev01fvUS1+
+	BuATuFs9jDh3wqc8kuO9sVnsqFVgop6ZHHIK7TahYoOAOmcmKUeefqvL/o7+JAtu4TZpUZmQQ0d
+	Iyl7PU7ByGgT3i28ibim8N4HMJ7CafHNfQGvp32MKFAGCtMejOwj1WIBKeMNWjlFBifEYIutice
+	OLqpU2pXH6cEyMLpg89FgNU+s8uCNKEDC55ZtpIqmTA2V47oBvp2jMa3vmNYT/13queJ2LsQFWe
+	cQVQGlhcUoK3BKI0uvGgHxH1976lQkjF6vIG7MUPNhD2+SA6rXLLgmNDDaGghzKdljcDwb3/rAZ
+	qgso5QPjYQsrPD3fun1WcJDv+wfiLeCBj7lQM86zD2Us2Rq7z/iaBHgoW3BmkaMU0ZxcBm0qvQE
+	Il3Q0wlHX5RGh6iMXtxQFMgQKCUYZNf79XvbfS+q0O81eFeSxUxOFehzDrEBVUwy/dFjehIdoJz
+	Q0cadjOuT/FesKTH2rCflfEfJBCXjovltHTvMaHzKBkwJL23UY99dpTYB7KRF5Lp9RDzoaTAw9v
+	zOmW30i+zHfmOlVJEWp59dZ4LfFt4shBX3HYnZg/0rMgLNUUQCcxhNCZjzSkrKpmntTHMH
+X-Received: by 2002:a05:620a:f06:b0:952:eb7c:8b38 with SMTP id af79cd13be357-9562c4dab48mr3561857685a.32.1798492184574;
         Mon, 28 Dec 2026 13:09:44 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.43
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:09:43 -0800 (PST)
+        Mon, 28 Dec 2026 13:09:44 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 261/423] sepolicy: read the policy again in reinit()
-Date: Mon, 28 Dec 2026 16:03:32 -0500
-Message-ID: <20261228210648.3758819-261-stephen.smalley.work@gmail.com>
+Subject: [PATCH 262/423] sepolicy: gui: say so when a switch of the Lockdown page fails
+Date: Mon, 28 Dec 2026 16:03:33 -0500
+Message-ID: <20261228210648.3758819-262-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,247 +104,231 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-reinit() empties the lists that sepolicy keeps of what it has read,
-but not the policy that they are read from: that one is opened once
-and kept.  The lists are filled again from the policy as it was then.
-In sepolicy gui, the range of an SELinux user that was reduced and
-applied is shown as it was before, and a later change of the same
-user, of its role only, sends the range from before with it, which
-undoes the reduction with no message.
+The switches for the unconfined module and for the permissive domains
+send the change to the D-Bus service after the button has moved, and
+do not catch the exception of a change that is refused or fails, for
+instance when the password prompt is dismissed.  The page shows the
+new answer for the rest of the session and the module is as it was,
+with no message, and the busy cursor stays.
 
-Open the policy again in reinit(), from the file that it was read
-from.  If that file is gone, forget the policy, so that the installed
-one is opened at the next use.  Also empty the lists of rules, of
-transitions and of the details of the types, which were left out.
+Catch the exception as the handler of the ptrace switch does: show the
+error and select the answer from before again, without running the
+handler a second time.
 
-Reference: ANT-2026-T5T62BH3
+Reference: ANT-2026-H58VSSRU
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- python/sepolicy/Makefile             |   1 +
- python/sepolicy/sepolicy/__init__.py |  24 ++++-
- python/sepolicy/tests/test_reinit.py | 137 +++++++++++++++++++++++++++
- 3 files changed, 161 insertions(+), 1 deletion(-)
- create mode 100644 python/sepolicy/tests/test_reinit.py
+ python/sepolicy/Makefile                   |   1 +
+ python/sepolicy/sepolicy/gui.py            |  42 +++++--
+ python/sepolicy/tests/test_gui_lockdown.py | 132 +++++++++++++++++++++
+ 3 files changed, 167 insertions(+), 8 deletions(-)
+ create mode 100644 python/sepolicy/tests/test_gui_lockdown.py
 
 diff --git a/python/sepolicy/Makefile b/python/sepolicy/Makefile
-index 8c42a90e59de..89c87aaa8629 100644
+index 89c87aaa8629..383bac6ad518 100644
 --- a/python/sepolicy/Makefile
 +++ b/python/sepolicy/Makefile
-@@ -36,6 +36,7 @@ test:
- 	@$(PYTHON) tests/test_gui_policy_type.py -v
+@@ -37,6 +37,7 @@ test:
  	@$(PYTHON) tests/test_gui_login_mappings.py -v
  	@$(PYTHON) tests/test_gui_apply.py -v
-+	@$(PYTHON) tests/test_reinit.py -v
+ 	@$(PYTHON) tests/test_reinit.py -v
++	@$(PYTHON) tests/test_gui_lockdown.py -v
  
  install: python-build
  	$(PYTHON) -m pip install --no-build-isolation --force-reinstall --prefix=$(PREFIX) `test -n "$(DESTDIR)" && echo --root $(DESTDIR) --ignore-installed --no-deps` dist/*.whl
-diff --git a/python/sepolicy/sepolicy/__init__.py b/python/sepolicy/sepolicy/__init__.py
-index bb241121cef5..200ac0cdf06f 100644
---- a/python/sepolicy/sepolicy/__init__.py
-+++ b/python/sepolicy/sepolicy/__init__.py
-@@ -99,8 +99,9 @@ trans_file_type_str["-s"] = "s"
- trans_file_type_str["-l"] = "l"
- trans_file_type_str["-p"] = "p"
- 
--# the setools policy handle
-+# the setools policy handle and the file it was read from
- _pol = None
-+_pol_file = None
- 
- # cache the lookup results
- file_equiv_modified = None
-@@ -178,11 +179,13 @@ def policy(policy_file):
-     file_types = None
-     port_types = None
-     global _pol
-+    global _pol_file
- 
-     try:
-         _pol = SELinuxPolicy(policy_file)
-     except:
-         raise ValueError(_("Failed to read %s policy file") % policy_file)
-+    _pol_file = policy_file
- 
- def load_store_policy(store):
-     policy_file = get_store_policy(store)
-@@ -1249,9 +1252,14 @@ def get_os_version():
- 
- 
- def reinit():
-+    global _pol
-+    global all_allow_rules
-     global all_attributes
-+    global all_bool_rules
-     global all_domains
-+    global all_transitions
-     global all_types
-+    global all_types_info
-     global booleans
-     global booleans_dict
-     global bools
-@@ -1268,9 +1276,23 @@ def reinit():
-     global login_mappings
-     global selinux_user_list
-     global user_types
-+
-+    # The policy may have been rebuilt since it was opened. Read it again,
-+    # otherwise the caches emptied below are refilled from the old one.
-+    if _pol:
+diff --git a/python/sepolicy/sepolicy/gui.py b/python/sepolicy/sepolicy/gui.py
+index d3cb46883428..f3eabd33cf68 100644
+--- a/python/sepolicy/sepolicy/gui.py
++++ b/python/sepolicy/sepolicy/gui.py
+@@ -2817,20 +2817,46 @@ class SELinuxGui():
+         if not self.finish_init:
+             return
+         self.wait_mouse()
+-        if self.enable_unconfined_button.get_active():
+-            self.dbus.semanage("module -e unconfined")
+-        else:
+-            self.dbus.semanage("module -d unconfined")
 +        try:
-+            policy(_pol_file)
-+        except ValueError:
-+            # That file is gone: the next use opens the installed policy
-+            _pol = None
-+
-+    all_allow_rules = None
-     all_attributes = None
-+    all_bool_rules = None
-     all_domains = None
-+    all_transitions = None
-     all_types = None
-+    all_types_info = None
-     booleans = None
-     booleans_dict = None
-     bools = None
-diff --git a/python/sepolicy/tests/test_reinit.py b/python/sepolicy/tests/test_reinit.py
++            if self.enable_unconfined_button.get_active():
++                self.dbus.semanage("module -e unconfined")
++            else:
++                self.dbus.semanage("module -d unconfined")
++        except dbus.exceptions.DBusException as e:
++            self.error(str(e))
++            # The change was refused or failed: select the previous answer
++            # again, without running this handler a second time.
++            self.finish_init = False
++            try:
++                if self.enable_unconfined_button.get_active():
++                    self.disable_unconfined_button.set_active(True)
++                else:
++                    self.enable_unconfined_button.set_active(True)
++            finally:
++                self.finish_init = True
+         self.ready_mouse()
+ 
+     def permissive_toggle(self, *args):
+         if not self.finish_init:
+             return
+         self.wait_mouse()
+-        if self.enable_permissive_button.get_active():
+-            self.dbus.semanage("module -e permissivedomains")
+-        else:
+-            self.dbus.semanage("module -d permissivedomains")
++        try:
++            if self.enable_permissive_button.get_active():
++                self.dbus.semanage("module -e permissivedomains")
++            else:
++                self.dbus.semanage("module -d permissivedomains")
++        except dbus.exceptions.DBusException as e:
++            self.error(str(e))
++            # The change was refused or failed: select the previous answer
++            # again, without running this handler a second time.
++            self.finish_init = False
++            try:
++                if self.enable_permissive_button.get_active():
++                    self.disable_permissive_button.set_active(True)
++                else:
++                    self.enable_permissive_button.set_active(True)
++            finally:
++                self.finish_init = True
+         self.ready_mouse()
+ 
+     def confirmation_close(self, button, *args):
+diff --git a/python/sepolicy/tests/test_gui_lockdown.py b/python/sepolicy/tests/test_gui_lockdown.py
 new file mode 100644
-index 000000000000..fbda68704338
+index 000000000000..dae338dea7ab
 --- /dev/null
-+++ b/python/sepolicy/tests/test_reinit.py
-@@ -0,0 +1,137 @@
-+#!/usr/bin/python3
++++ b/python/sepolicy/tests/test_gui_lockdown.py
+@@ -0,0 +1,132 @@
++# SPDX-License-Identifier: GPL-2.0-or-later
 +#
-+# Check that sepolicy.reinit() reads the policy again instead of refilling the
-+# caches it empties from the policy that was opened earlier, which may have
-+# been rebuilt in the meantime (e.g. by sepolicy gui applying a change).
++# Regression test for the Lockdown page of "sepolicy gui": when the request to
++# enable or disable the unconfined or permissivedomains module fails, the
++# error has to be shown and the page has to go back to the previous answer.
 +#
-+# The setools classes used on the way are replaced by stand-ins, so this
-+# needs neither setools, nor root, nor an SELinux enabled system.
++# Only the two "toggled" handlers of sepolicy/gui.py are run. GTK, D-Bus,
++# setools and libselinux are replaced by stand-ins, so the test needs neither
++# a display nor a SELinux system.
 +
++import importlib.util
 +import os
 +import sys
-+import tempfile
-+import types
 +import unittest
 +from unittest import mock
 +
-+# Test the sepolicy module of the source tree, without leaving files there
-+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-+sys.dont_write_bytecode = True
 +
-+# sepolicy imports setools at module level. Provide placeholders when setools
-+# is not available, e.g. in CI; the tests replace the classes they go through.
-+try:
-+    import setools  # noqa: F401
-+except ImportError:
-+    sys.modules["setools"] = types.ModuleType("setools")
-+    for module_name, class_name in (("boolquery", "BoolQuery"),
-+                                    ("objclassquery", "ObjClassQuery"),
-+                                    ("policyrep", "SELinuxPolicy"),
-+                                    ("portconquery", "PortconQuery"),
-+                                    ("rbacrulequery", "RBACRuleQuery"),
-+                                    ("rolequery", "RoleQuery"),
-+                                    ("terulequery", "TERuleQuery"),
-+                                    ("typeattrquery", "TypeAttributeQuery"),
-+                                    ("typequery", "TypeQuery"),
-+                                    ("userquery", "UserQuery")):
-+        module = types.ModuleType("setools." + module_name)
-+        setattr(module, class_name, type(class_name, (), {}))
-+        sys.modules["setools." + module_name] = module
-+
-+import sepolicy
++class DBusException(Exception):
++    pass
 +
 +
-+class Policy:
-+    """Like the setools one, reads the policy file once, when it is opened.
-+    The "policy file" holds nothing but the MLS range of staff_u."""
++def load_gui():
++    # gui.py is read from the source tree; do not leave a __pycache__ there
++    sys.dont_write_bytecode = True
++    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sepolicy", "gui.py")
++    spec = importlib.util.spec_from_file_location("sepolicy_gui_under_test", path)
++    module = importlib.util.module_from_spec(spec)
 +
-+    mls = True
-+
-+    def __init__(self, policy_file):
-+        with open(policy_file) as f:
-+            self.staff_range = f.read()
-+
-+
-+class User(str):
-+    roles = ["staff_r"]
-+    mls_level = "s0"
-+
-+
-+class UserQuery:
-+
-+    def __init__(self, policy):
-+        self.policy = policy
-+
-+    def results(self):
-+        user = User("staff_u")
-+        user.mls_range = self.policy.staff_range
-+        return [user]
++    dbus = mock.MagicMock()
++    dbus.exceptions.DBusException = DBusException
++    standins = {"dbus": dbus}
++    for name in ["gi", "gi.repository", "selinux", "sepolicy", "sepolicy.sedbus", "sepolicy.network",
++                 "sepolicy.manpage"]:
++        standins[name] = mock.MagicMock()
++    with mock.patch.dict(sys.modules, standins):
++        spec.loader.exec_module(module)
++    return module
 +
 +
-+class ReinitTests(unittest.TestCase):
++gui = load_gui()
 +
-+    def setUp(self):
-+        self.stand_ins = mock.patch.multiple(sepolicy, SELinuxPolicy=Policy, UserQuery=UserQuery, _pol=None)
-+        self.stand_ins.start()
-+        fd, self.policy_file = tempfile.mkstemp(prefix="sepolicy-reinit-test-")
-+        os.close(fd)
 +
-+    def tearDown(self):
-+        os.unlink(self.policy_file)
-+        # Leave neither the stand-in policy nor anything read from it behind.
-+        self.stand_ins.stop()
-+        sepolicy.reinit()
++class RadioButton:
++    """One of the two radio buttons (Yes/No) of a question on the page."""
 +
-+    def install_policy(self, staff_range):
-+        with open(self.policy_file, "w") as f:
-+            f.write(staff_range)
++    def __init__(self, active):
++        self.active = active
++        self.other = None
++        self.toggled = None
 +
-+    def staff_range(self):
-+        users = sepolicy.get_selinux_users()
-+        self.assertEqual([u["name"] for u in users], ["staff_u"])
-+        return users[0]["range"]
++    def get_active(self):
++        return self.active
 +
-+    def test_reinit_reads_rebuilt_policy(self):
-+        self.install_policy("s0 - s0:c0.c1023")
-+        sepolicy.policy(self.policy_file)
-+        self.assertEqual(self.staff_range(), "s0-s0:c0.c1023")
++    def set_active(self, active):
++        # As in GTK: a radio button is only released by pressing the other one
++        # of its group, and both then emit "toggled".
++        if not active or self.active:
++            return
++        self.active = True
++        self.other.active = False
++        for button in (self.other, self):
++            if button.toggled:
++                button.toggled(button)
 +
-+        # The range of the user is reduced and the policy rebuilt.
-+        self.install_policy("s0")
-+        sepolicy.reinit()
-+        self.assertEqual(self.staff_range(), "s0")
 +
-+    def test_reinit_empties_rule_caches(self):
-+        caches = ("all_allow_rules", "all_bool_rules", "all_transitions", "all_types_info")
-+        self.install_policy("s0")
-+        sepolicy.policy(self.policy_file)
-+        for cache in caches:
-+            setattr(sepolicy, cache, ["read from the policy opened above"])
++class LockdownToggleTests(unittest.TestCase):
++    # handler of the "toggled" signal of enable_<name>, and the module it manages
++    questions = [("unconfined", "unconfined_toggle", "unconfined"),
++                 ("permissive", "permissive_toggle", "permissivedomains")]
 +
-+        sepolicy.reinit()
-+        for cache in caches:
-+            self.assertIsNone(getattr(sepolicy, cache), cache)
++    def lockdown_page(self, name, handler, module_enabled):
++        window = gui.SELinuxGui.__new__(gui.SELinuxGui)
++        window.finish_init = True
++        window.dbus = mock.Mock()
++        window.error = mock.Mock()
++        window.wait_mouse = mock.Mock()
++        window.ready_mouse = mock.Mock()
++        enable = RadioButton(module_enabled)
++        disable = RadioButton(not module_enabled)
++        enable.other, disable.other = disable, enable
++        # sepolicy.glade connects the handler to the enable_<name> button only
++        enable.toggled = getattr(window, handler)
++        setattr(window, "enable_%s_button" % name, enable)
++        setattr(window, "disable_%s_button" % name, disable)
++        return window, enable, disable
 +
-+    def test_reinit_policy_file_gone(self):
-+        "Verify that a policy file that was removed is not an error of reinit()"
-+        self.install_policy("s0")
-+        sepolicy.policy(self.policy_file)
-+        gone = self.policy_file + ".gone"
-+        os.rename(self.policy_file, gone)
-+        try:
-+            sepolicy.reinit()
-+        finally:
-+            os.rename(gone, self.policy_file)
-+        # the installed policy is opened at the next use
-+        self.assertIsNone(sepolicy._pol)
++    def test_failed_disable_is_reported_and_not_shown(self):
++        for name, handler, module in self.questions:
++            with self.subTest(module=module):
++                window, enable, disable = self.lockdown_page(name, handler, module_enabled=True)
++                window.dbus.semanage.side_effect = DBusException("Not authorized")
 +
-+    def test_reinit_without_policy(self):
-+        # No policy has been opened yet: nothing to read again.
-+        with mock.patch.object(sepolicy, "SELinuxPolicy") as opened:
-+            sepolicy.reinit()
-+        opened.assert_not_called()
-+        self.assertIsNone(sepolicy._pol)
++                disable.set_active(True)
++
++                window.dbus.semanage.assert_called_once_with("module -d %s" % module)
++                window.error.assert_called_once_with("Not authorized")
++                self.assertTrue(enable.get_active())
++                self.assertFalse(disable.get_active())
++                self.assertTrue(window.finish_init)
++                window.ready_mouse.assert_called_once_with()
++
++    def test_failed_enable_is_reported_and_not_shown(self):
++        for name, handler, module in self.questions:
++            with self.subTest(module=module):
++                window, enable, disable = self.lockdown_page(name, handler, module_enabled=False)
++                window.dbus.semanage.side_effect = DBusException("Not authorized")
++
++                enable.set_active(True)
++
++                window.dbus.semanage.assert_called_once_with("module -e %s" % module)
++                window.error.assert_called_once_with("Not authorized")
++                self.assertFalse(enable.get_active())
++                self.assertTrue(disable.get_active())
++                self.assertTrue(window.finish_init)
++                window.ready_mouse.assert_called_once_with()
++
++    def test_successful_change_is_kept(self):
++        for name, handler, module in self.questions:
++            with self.subTest(module=module):
++                window, enable, disable = self.lockdown_page(name, handler, module_enabled=True)
++
++                disable.set_active(True)
++
++                window.dbus.semanage.assert_called_once_with("module -d %s" % module)
++                window.error.assert_not_called()
++                self.assertFalse(enable.get_active())
++                self.assertTrue(disable.get_active())
++                window.ready_mouse.assert_called_once_with()
 +
 +
 +if __name__ == "__main__":
