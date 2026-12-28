@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492128;
-	b=BFri7Umb7LcTHkc6FWG5H8lx+qN+aUah7Y0iGh3lpk/q3hFQUyRngboK8k3SRtyShXwY
-	 wLBprvXusHk3twU5xvvVn9EDXOaKintcZej2M9tjezRs/LRVy1baVhG0/JXlMe1bGxqk8
-	 n8soqgkxSbx2YyqL84JNfp+WzGktV/4/i6gWs6IbMuF4O2rd0HGsiXaKSt3f8yvc5Noij
-	 IoOTpRb5WrniHULRc1f6mbwWCmbWCUp/pH8FEEVNAPKyEps7b+voaxkDJmIg3zC3h1vCS
-	 MGRK+hFLL3ZTce2XVA2zF2qAr5XZzsw+u658+u5YZFnRZ3rCootG4j7K2PvA69Yuqkw==
+	t=1798492129;
+	b=zOabAC61gxbygd5rYxBP82bmhuzumQ5uP7igO/5+eg0DwKU9wpV6iYaT7MD5g5eYKCae
+	 Gi3i7FeZzW4mk2Jfm78XssgB2b76/jgwzCvZB+lR0+xF7kmId9G1Y7Wi9jiO1pjweSTR3
+	 0gN1Fg/536Rf9ByTKEyngceztRNOk7AeUpKpFxOeb/9qvGt27r1A9XyaFpIleCjA6wKHv
+	 DN/x6tGSUnLJkfd7aEQ5VrcrB66WQO6eShjpAZJPNqvn9Yr7NgjyVd8s6a0RTWqnhpbfC
+	 UG//KJgyMPa9eCu5wViKaLPVgFevzAKjis0wRVVy85KJiu+fcuH1QrdlP8bJ66U6qow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492128;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492129;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=3Yn+3KSaGcc3sitR24mIHzeJPnnijr0VE+WoSQjcWaw=;
-	b=ER4ZCGwaLHn8h3emNTp2JjqUTPnk1qIPhX7pBByP/w17P7ufvr9p4tYSLxB0EeR7RmOM
-	 0MldWSKuxAiZ67fr0lLaKGjWmEPXK1g6LkO1kjSjPvP8TEUO9Bc45t6nmW07G5w108eDL
-	 cnK2ExV/yL57yeDf2b7O+TUtaJO8llPSExH9NRAILxJlb95mdSpq3a7ltwm5SXuLDfo0+
-	 FH4SRIUKpyH/wlKnyNM/g62T/SncUpNpYrPQ3ALAHlvXhdKh9p0TChv6gCqqvYI5WcySc
-	 QgfzOx/2lNXMLvpA4CSb2ARZEbgFn1cI5BeprElJvhNwv/GTMHf5il7tizSqcQkAB8A==
+	bh=9upl6pX8RbGc9cAwY+RON9s3Ht2rz/2nyt2zRUxFDwI=;
+	b=kthFo1oOo1A/8ER62t2VrUPVrMAACG5D8CvGSs6w/uh+LCaUYCtu2JSu5xsRwGCxWcel
+	 wc0DI5GQkZLDC6Hnzvr3uq0+RIJSlOkYPpc/EWbEqyktXaUmP5Lr9mCJ5EGUsN0imtmps
+	 kwDlzkLXyYOB3tD0zKIMLZ/4xF1vAPq4ujTl+lhIJ+ZkEyDhVy+eg0FbYTuuDQKYTLTLu
+	 eZR3WAHcBdWF2y8YjjafV6SxySXUlb9sLC00XW03PihDn1tx2Ptp4k0VkaRDBm6cQ81vA
+	 0LqNbqOUlKf1wnKPBY9qm8KquNH74B9kiLenlDJmWG+h/XkXpai79eSnTQV8KTiMTRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M5ZCCX8F;
-	arc=none smtp.remote-ip=209.85.219.46
-Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lL2FA7Tu;
+	arc=none smtp.remote-ip=209.85.222.172
+Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F714606A68E
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F714606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBB88606A68A
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBB88606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M5ZCCX8F
-Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-91f0274f88cso73082676d6.0
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lL2FA7Tu
+Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-953962ef897so554664385a.2
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492127; x=1799096927; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492128; x=1799096928; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3Yn+3KSaGcc3sitR24mIHzeJPnnijr0VE+WoSQjcWaw=;
-        b=M5ZCCX8FgCsPHiTBaqZD+cwH/3eP9QUMVEgkFKOA+xSWfg2dKg7xKo9P3V3szjRk6L
-         1yVQgdzYXe0oK5rAEXGmiEmAh3MmcK4c106+1d/7OdLgpVCGaawA9EBjxdhbtznei7aN
-         XYBkHiA70z5gN7vK/U5VQ4WDJ1MLlZsmSSlor+1cm3YMMq4dCESw7it8s+UHFshL9FBq
-         63KWvT2KS6WRV7XicnGIbPNOpwguo5EwZLgjkZ/7hl7iOWny6uWSR3ZTQOTXNaxUuY+5
-         2y7NikheGbyXgmIY6orO4Is1Vie+Gfki+wd+LfsZ/qhaQSJtDmoKGnB50/KksvC4l/fU
-         7rsw==
+        bh=9upl6pX8RbGc9cAwY+RON9s3Ht2rz/2nyt2zRUxFDwI=;
+        b=lL2FA7Tu+LXuokLRoiDgqNp5sk9E4yyv9aSxVnHQxXRZGVkZoo9HpjunTEbDcFR0Mh
+         1Jg1dHGNknwKn7BrgzmDvYK9DngoundQXZJVfkT9O6t7nKLB9sAEXDNnerW5JOnORkUf
+         WBxWJJj0NcUqeGLs/pXrLn70yqkQv+7Ov0vD2kKvFizAs9o9srHaS5poJn+XohtHjgw3
+         HFOXLs8VYtKDD/sUCflJzWTbAQWk0bQVR3QoA1PpIQ7G8q1YIV54ZvhMg97u04bQjI0O
+         2UKeUS73BcNC506eeTZPrMfiSFRbMK+r44llX608Nm/7VxdUG5YtwV3QEdVLjKam7iuo
+         VrGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492127; x=1799096927;
+        d=1e100.net; s=20260707; t=1798492128; x=1799096928;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3Yn+3KSaGcc3sitR24mIHzeJPnnijr0VE+WoSQjcWaw=;
-        b=zxAWZQL/i98xi/BX6BXSoEd+SlmIWRASVKLzji1Omv1gz8sV2/79wsliVLV0B26Upi
-         9JGQ522jWDwQAEg4Xi6ywBwbb38MMh6Odp8rAyfNLbwxM0F3xCDtzGll6yb4vUMrNj7D
-         UfK6ZopFNzayRqvJCJqnqd76VkpSwwBkLwTghK4iCjThmmUKVgdmCkyhyIvJIKWs2Ov7
-         CiXOHZKD/kB6FEwduHqPJDAyORDTrMsAWh2CagG2av/PdvwFEYyKo8UonVXEBB90BN9b
-         L5vfrqE5yHXfViU0u9FBUGNPoUvJ0lxIrNMfrbDxJ6DxaXFG/snZrdbxqoUIKWy2nJPv
-         vjVA==
-X-Gm-Message-State: AB4q+uHEiHsobaql0i+0BPEtEdRUwKxbUNO8drBlcKp33YHkBOUPPt0j
-	0WtxnCDuLCuTUhOIORQWFAdEPHMhmTfPHZcdcDy9dd6gChYv0ZFqvt3g+P96dITy
-X-Gm-Gg: AZFdTZdXeyVM7Ay1meqo0KjOraqasJpERJ4Iu14bXpJ8pXyXqMY8giN/dJRED5E0ix1
-	Ewnn/9AHTZ2WEABbGBcbcv+9Y/avwJ+dWSUxS7+2Lk9UWaN8OUPVaZVXreULmw4Yko2jBHLqtZo
-	RXxMRC5/OYSMN5p3omRvMaEqKZ0EDq+P0JQS/6FD428/oS0JQYaaM3vQRllRyJTBXFUnZ116qJi
-	B2MS+Phjb+rR3HoYDPP0Rqr3qx/WDlhiD2WRdpu7s6ZxBuv80fYx++OwxEt/GWsi0iyDDdM+fFd
-	bY4VhBnek+JYsqnuciAo7h1JMFfZ6fIzXYmoZ0lk4dw8FRy9J0aSoLeLGLsDUbadKLpYGMT2JAX
-	/7wICax9tFmtxlA9IKyQHmghhHkJ9aNHKRZ3AyG14o+klXx+8AV3Sqnp2ppIYTp1X/3u09j186S
-	4hXIm99tLS2hldv49r7kuFXvxC82HLJSoL9CwzImjfZs4IXUhkalHIGjC6dYyKQK1XfsKwG/dxA
-	2fvGcU7o0hBXG++sRLH5/D9sR5oQQhcW5bLvQN5XW8aaApobRqsvv70iriheDZPJhSqJf3sdguc
-	K++xSbaQ7ysp2aoVeXYlL1eykgw4Z6Zr76ldh5sWfqLlPGjoA8R2OYQl5F0DmMMMQYKCpI/c6j5
-	lVcarUxNCHCaqKKQvOOFdWH8alWEVZNVmBVeidR0B1lxJNNYzkyPan+Fkr7SFnj/XbMJiPvBrQL
-	Pu1TN4zRGh9xfoRI9M5QOiM8vwxiZ3Yp9miJwZbMaZpeENNOYiBoYZSI8M3YsOvIjomrzNVg==
-X-Received: by 2002:a05:620a:5413:20b0:949:a03c:a6fe with SMTP id af79cd13be357-9562c6ca0a2mr2631898185a.61.1798492127034;
+        bh=9upl6pX8RbGc9cAwY+RON9s3Ht2rz/2nyt2zRUxFDwI=;
+        b=N5Bbirh508npB0OgD1dN0/Ayh3ZD+0Pk+9W4DO6npNUmZrhWDhW3I0fXTQAtsO8OhK
+         qTXUO7AaQRbcq4dH1WGPVj+naEQcxSCT4DlbnhzPK8ifsPRXZN4LmQTayVv082EaD/Hw
+         SFeUNm2K9jdY96kgKbfzmT4yEYlsuG4jFSVI1GHGyOUmih4oNNff2btypPKhRmpbqu5O
+         S70NqxhRWqlSypL0F1syaFsyu6/CTaeqFY/iMXP6j6Hl02dMAW2/5nIIXV5SZT0L78kR
+         tXKRrPRMaL8tBvnIPEtxmomLBvE8Qtjxq3oFt8kYo01h+fKSl5KsB/EBeGqX5XLHfo3Q
+         QXUw==
+X-Gm-Message-State: AB4q+uEsAiAByKWwxn56p8H3cx0icAJnOg/rv7vLM1BScaNoGNgRw27e
+	dcEDLna6XYU3sWk5/i0qhojj+xS3V81wEtUf0ujMibJn7PcwXNtFklb8xT/lISVz
+X-Gm-Gg: AZFdTZc8cV6gCmz3F9Rf2bxlBcHFyRKn0TkzgD45IRsstWj0F0yxsFw7/zX597KJMFR
+	UW0nurr7O/SUBgbD4fYUCAvzvPPHWXA3vQPAFw0VvOtGtZyIhDSg22EavdBBLGkQ4lXn6IwxWB1
+	+EcN4AhndTod2bR1a93nATKfN//VhE86DI0VjfI+XrCZmfa69zDl86rlruEJn5U1otYxs7BCQ7D
+	MVZwicFY7ItIX8FElaRezI/fIyjgK8WJkdg3uqgO1Eb0YRC7zmiWCfHZxFE3wHmuO3VpUo2rGzQ
+	NSiK3BdFUYWoYtXsxRz5OCZ0nTWzVsg2YAggZA0llcaYh1qjSk+oB7DWy5hEZvBJOkxp1PZK6hJ
+	HvN8D0zSwxS5vM3f3/DQ97AUYMWlEATdkG6ObKzyE9zZ2+rpjXbFvtwckd2AyOaZPINnewoJ/4u
+	lDczQ1o0ltQKJPKOOrTvR5CdI78KcXuab7bQcAGQd+D4jhT26d07G6MC8FrGv3SSdNS0yZ+fyYD
+	t7hwP+mSFZyTCLffRFpIj7QvDoJX7Eq+eYDHpXxBihTLyIaq//4KEqCZpUn8GcLmcxiqOA3Fw2N
+	jCD6ZyzsT2vWEXgrJJHZKMGNHLEL27ga+cvs09hX6oZosLJUL8vU6U0H/EZl/UTFfU9vrURDDSL
+	LK+6gQqq0SbjqYIc/TSh5XhGYy31wNKATT0Eumv0ngOdvUvBezAGL3HFF4ynt9679mqdXnObWpJ
+	iC3pmmKlTjxuJ1SV/G3wLbsrbvoc1iZVX5UPkDvrkLI+lCzcpgNPGKherS9rkCbLn/D0O3
+X-Received: by 2002:a05:620a:290e:b0:94a:d3a7:2f62 with SMTP id af79cd13be357-9562c0022camr3570344785a.83.1798492127675;
         Mon, 28 Dec 2026 13:08:47 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.46
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:08:46 -0800 (PST)
+        Mon, 28 Dec 2026 13:08:47 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 163/423] libsepol/cil: write a type transition with the name "*" without a name
-Date: Mon, 28 Dec 2026 16:01:54 -0500
-Message-ID: <20261228210648.3758819-163-stephen.smalley.work@gmail.com>
+Subject: [PATCH 164/423] libsepol/cil: compare the subnet prefix of ibpkeycon rules as an address
+Date: Mon, 28 Dec 2026 16:01:55 -0500
+Message-ID: <20261228210648.3758819-164-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,144 +104,307 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A macro that takes the name of a type transition as a parameter is
-called with "*" for a transition without a name:
+The subnet prefix of an ibpkeycon rule is an IPv6 address, and one
+address can be written in several ways.  The rules are sorted and
+checked for conflicts by the text of the prefix, so that fe80:: and
+FE80:: are two prefixes.  Two rules that give one pkey of one prefix
+two contexts are accepted:
 
-    (macro tmp_file ((type DOMAIN) (name NAME) (type FILE))
-        (typetransition DOMAIN tmp_t file NAME FILE))
-    (call tmp_file (daemon_t "*" daemon_tmp_t))
+    (ibpkeycon fe80:: 0x8005 (sys_u sys_r storage_pkey_t ((s0) (s0))))
+    (ibpkeycon FE80:: 0x8005 (sys_u sys_r default_pkey_t ((s0) (s0))))
 
-secilc builds a type transition without a name from it.  secil2conf
-writes
+and a rule for a range of pkeys can be sorted before the rule for one
+pkey of the same prefix, which then has the context of the range:
 
-    type_transition daemon_t tmp_t : file daemon_tmp_t "*";
+    (ibpkeycon FE80:: (0 0xffff) (sys_u sys_r default_pkey_t ((s0) (s0))))
+    (ibpkeycon fe80:: 0x8005 (sys_u sys_r storage_pkey_t ((s0) (s0))))
 
-which is a transition for a file that is named "*", so that the policy
-built from the policy.conf has no transition for the other files that
-daemon_t creates.
+Compare the addresses.  A prefix that is not an address is refused
+when the binary policy is written; until then it is sorted by its
+text, after the addresses.
 
-Write the rule without a name.
-
-Reference: ANT-2026-67YR58BD
-Fixes: 3fe4499f7d55 ("libsepol/cil: Add ability to write policy.conf file from CIL AST")
+Reference: ANT-2026-711EV8OL
+Fixes: e564f7b5bd51 ("libsepol: Add Infiniband Pkey handling to CIL")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsepol/cil/src/cil_policy.c    |  7 +++
- libsepol/tests/test-cil-policy.c | 81 ++++++++++++++++++++++++++++++++
- 2 files changed, 88 insertions(+)
+ libsepol/cil/src/cil_post.c         |  21 ++-
+ libsepol/tests/libsepol-tests.c     |   2 +
+ libsepol/tests/test-cil-ibpkeycon.c | 195 ++++++++++++++++++++++++++++
+ libsepol/tests/test-cil-ibpkeycon.h |  10 ++
+ 4 files changed, 226 insertions(+), 2 deletions(-)
+ create mode 100644 libsepol/tests/test-cil-ibpkeycon.c
+ create mode 100644 libsepol/tests/test-cil-ibpkeycon.h
 
-diff --git a/libsepol/cil/src/cil_policy.c b/libsepol/cil/src/cil_policy.c
-index 46751f35454d..782e4680b4b5 100644
---- a/libsepol/cil/src/cil_policy.c
-+++ b/libsepol/cil/src/cil_policy.c
-@@ -1391,6 +1391,13 @@ cil_nametypetransition_to_policy(FILE *out,
+diff --git a/libsepol/cil/src/cil_post.c b/libsepol/cil/src/cil_post.c
+index 3ce812725ea0..2660c15a0345 100644
+--- a/libsepol/cil/src/cil_post.c
++++ b/libsepol/cil/src/cil_post.c
+@@ -301,9 +301,26 @@ int cil_post_ibpkeycon_compare(const void *a, const void *b)
+ 	int rc = SEPOL_ERR;
+ 	struct cil_ibpkeycon *aibpkeycon = *(struct cil_ibpkeycon **)a;
+ 	struct cil_ibpkeycon *bibpkeycon = *(struct cil_ibpkeycon **)b;
++	struct in6_addr aprefix, bprefix;
++	int avalid, bvalid;
  
- 	class_list = cil_expand_class(trans->obj);
- 	cil_list_for_each(i1, class_list) {
-+		/* The name "*" stands for no name */
-+		if (name->fqn == CIL_KEY_STAR) {
-+			fprintf(out, "type_transition %s %s : %s %s;\n",
-+				src->fqn, tgt->fqn, DATUM(i1->data)->fqn,
-+				res->fqn);
-+			continue;
-+		}
- 		fprintf(out, "type_transition %s %s : %s %s \"%s\";\n",
- 			src->fqn, tgt->fqn, DATUM(i1->data)->fqn, res->fqn,
- 			name->fqn);
-diff --git a/libsepol/tests/test-cil-policy.c b/libsepol/tests/test-cil-policy.c
-index 1940d294c1bc..b3ed209f8a04 100644
---- a/libsepol/tests/test-cil-policy.c
-+++ b/libsepol/tests/test-cil-policy.c
-@@ -357,8 +357,89 @@ static void test_cil_policy_booleanif_block_order(void)
- 	cil_db_destroy(&db);
- }
+-	rc = strcmp(aibpkeycon->subnet_prefix_str,
+-		    bibpkeycon->subnet_prefix_str);
++	/*
++	 * The policy stores the subnet prefix as an address, and one address
++	 * can be written in several ways, so compare the addresses. A prefix
++	 * that is not an IPv6 address is rejected when the policy is built;
++	 * until then order it by its text, after the valid ones.
++	 */
++	avalid = inet_pton(AF_INET6, aibpkeycon->subnet_prefix_str, &aprefix);
++	bvalid = inet_pton(AF_INET6, bibpkeycon->subnet_prefix_str, &bprefix);
++	if (avalid == 1 && bvalid == 1)
++		rc = memcmp(&aprefix, &bprefix, sizeof(aprefix));
++	else if (avalid == 1)
++		rc = -1;
++	else if (bvalid == 1)
++		rc = 1;
++	else
++		rc = strcmp(aibpkeycon->subnet_prefix_str,
++			    bibpkeycon->subnet_prefix_str);
+ 	if (rc)
+ 		return rc;
  
-+static const char star_name_cil[] =
-+	"(class file (create read))\n"
-+	"(classorder (file))\n"
+diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
+index 5527842b8c72..f1342a620c5a 100644
+--- a/libsepol/tests/libsepol-tests.c
++++ b/libsepol/tests/libsepol-tests.c
+@@ -25,6 +25,7 @@
+ #include "test-linker-bounds.h"
+ #include "test-filename-trans.h"
+ #include "test-cil-fsuse.h"
++#include "test-cil-ibpkeycon.h"
+ #include "test-cil-netifcon.h"
+ #include "test-cil-policy-conf.h"
+ #include "test-cil-order.h"
+@@ -110,6 +111,7 @@ static bool do_tests(int interactive, int verbose)
+ 	DECLARE_SUITE(linker_bounds);
+ 	DECLARE_SUITE(filename_trans);
+ 	DECLARE_SUITE(cil_fsuse);
++	DECLARE_SUITE(cil_ibpkeycon);
+ 	DECLARE_SUITE(cil_netifcon);
+ 	DECLARE_SUITE(cil_policy_conf);
+ 	DECLARE_SUITE(cil_order);
+diff --git a/libsepol/tests/test-cil-ibpkeycon.c b/libsepol/tests/test-cil-ibpkeycon.c
+new file mode 100644
+index 000000000000..4344f4ff4992
+--- /dev/null
++++ b/libsepol/tests/test-cil-ibpkeycon.c
+@@ -0,0 +1,195 @@
++#include "test-cil-ibpkeycon.h"
++
++#include <sepol/cil/cil.h>
++#include <sepol/policydb/policydb.h>
++
++#include <stdio.h>
++#include <string.h>
++
++extern int mls;
++
++#define STORAGE_CON "(system_u object_r storage_pkey_t ((s0) (s0)))"
++#define DEFAULT_CON "(system_u object_r default_pkey_t ((s0) (s0)))"
++
++static const char *const base_policy =
++	"(class infiniband_pkey (access))\n"
++	"(classorder (infiniband_pkey))\n"
 +	"(sid kernel)\n"
 +	"(sidorder (kernel))\n"
++	"(user system_u)\n"
++	"(role object_r)\n"
++	"(type storage_pkey_t)\n"
++	"(type default_pkey_t)\n"
++	"(category c0)\n"
++	"(categoryorder (c0))\n"
 +	"(sensitivity s0)\n"
 +	"(sensitivityorder (s0))\n"
-+	"(user u)\n"
-+	"(role r)\n"
-+	"(userrole u r)\n"
-+	"(userlevel u (s0))\n"
-+	"(userrange u ((s0) (s0)))\n"
-+	"(type daemon_t)\n"
-+	"(type daemon_tmp_t)\n"
-+	"(type cond_t)\n"
-+	"(type cond_tmp_t)\n"
-+	"(type app_t)\n"
-+	"(type app_tmp_t)\n"
-+	"(type tmp_t)\n"
-+	"(roletype r daemon_t)\n"
-+	"(sidcontext kernel (u r daemon_t ((s0) (s0))))\n"
-+	"(allow daemon_t tmp_t (file (create read)))\n"
-+	"(boolean cond_b true)\n"
-+	"(macro tmp_file ((type DOMAIN) (name NAME) (type FILE))\n"
-+	"    (typetransition DOMAIN tmp_t file NAME FILE))\n"
-+	"(call tmp_file (daemon_t \"*\" daemon_tmp_t))\n"
-+	"(booleanif cond_b\n"
-+	"    (true (call tmp_file (cond_t \"*\" cond_tmp_t))))\n"
-+	"(call tmp_file (app_t \"db\" app_tmp_t))\n";
++	"(sensitivitycategory s0 (c0))\n"
++	"(allow storage_pkey_t default_pkey_t (infiniband_pkey (access)))\n"
++	"(roletype object_r storage_pkey_t)\n"
++	"(roletype object_r default_pkey_t)\n"
++	"(userrole system_u object_r)\n"
++	"(userlevel system_u (s0))\n"
++	"(userrange system_u ((s0) (s0 (c0))))\n"
++	"(sidcontext kernel " DEFAULT_CON ")\n";
++
++/* Messages are only looked at while a test expects cil_compile() to fail. */
++static int capture;
++static unsigned int conflicts;
++
++static void log_handler(__attribute__((unused)) int lvl, const char *msg)
++{
++	if (!capture)
++		fprintf(stderr, "%s", msg);
++	else if (strstr(msg, "Found conflicting ibpkeycon rules"))
++		conflicts++;
++}
++
++int cil_ibpkeycon_test_init(void)
++{
++	cil_set_log_handler(log_handler);
++	return 0;
++}
++
++int cil_ibpkeycon_test_cleanup(void)
++{
++	return 0;
++}
 +
 +/*
-+ * A macro that takes the name of a type transition as a parameter is
-+ * called with "*" for a transition without a name.
++ * Compile the base policy with the given ibpkeycon statements the way
++ * libsemanage does: a repeated statement is not an error, two statements that
++ * give one subnet prefix and pkey range different contexts are.
 + */
-+static void test_cil_policy_typetransition_star_name(void)
++static int compile_policy(cil_db_t **db, const char *ibpkeycons)
 +{
-+	static const char *const expected[] = {
-+		"\ntype_transition daemon_t tmp_t : file daemon_tmp_t;\n",
-+		"\ntype_transition cond_t tmp_t : file cond_tmp_t;\n",
-+		"\ntype_transition app_t tmp_t : file app_tmp_t \"db\";\n",
++	cil_db_init(db);
++	cil_set_mls(*db, mls);
++	cil_set_multiple_decls(*db, 1);
++
++	if (cil_add_file(*db, "base.cil", base_policy, strlen(base_policy)))
++		return -1;
++	if (cil_add_file(*db, "ibpkeycon.cil", ibpkeycons, strlen(ibpkeycons)))
++		return -1;
++
++	return cil_compile(*db);
++}
++
++/*
++ * The subnet prefix of an ibpkeycon statement is an IPv6 address, and it is
++ * the address that ends up in the policy. Two contexts for one subnet prefix
++ * and pkey are a conflict, however the prefix is spelled.
++ */
++static void test_cil_ibpkeycon_conflict(void)
++{
++	static const char *const ibpkeycons[] = {
++		"(ibpkeycon fe80:: 0x8005 " STORAGE_CON ")\n"
++		"(ibpkeycon fe80:: 0x8005 " DEFAULT_CON ")\n",
++
++		"(ibpkeycon fe80:: 0x8005 " STORAGE_CON ")\n"
++		"(ibpkeycon FE80:: 0x8005 " DEFAULT_CON ")\n",
++
++		"(ibpkeycon FE80:: 0x8005 " STORAGE_CON ")\n"
++		"(ibpkeycon fe80:0:0:0:: 0x8005 " DEFAULT_CON ")\n",
++
++		"(ibpkeycon fe80:0000:: (1 0x10) " STORAGE_CON ")\n"
++		"(ibpkeycon fe80:: (1 0x10) " DEFAULT_CON ")\n",
 +	};
-+	struct cil_db *db = NULL;
-+	char *buf = NULL;
-+	size_t len = 0;
++	cil_db_t *db;
 +	size_t i;
-+	FILE *out;
 +
-+	cil_db_init(&db);
-+	cil_set_mls(db, mls);
++	cil_set_log_level(CIL_WARN);
++	capture = 1;
 +
-+	if (cil_add_file(db, "star_name.cil", star_name_cil,
-+			 strlen(star_name_cil)) != SEPOL_OK)
-+		CU_FAIL_FATAL("Failed to parse policy");
-+
-+	if (cil_compile(db) != SEPOL_OK)
-+		CU_FAIL_FATAL("Failed to compile policy");
-+
-+	out = open_memstream(&buf, &len);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(out);
-+	cil_write_policy_conf(out, db);
-+	CU_ASSERT_FATAL(fclose(out) == 0);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(buf);
-+
-+	for (i = 0; i < sizeof(expected) / sizeof(expected[0]); i++) {
-+		if (strstr(buf, expected[i]) == NULL) {
-+			CU_FAIL("statement missing from policy.conf");
-+			fprintf(stderr, "\n<expected: '''%s'''>\n",
-+				expected[i]);
-+		}
++	for (i = 0; i < sizeof(ibpkeycons) / sizeof(ibpkeycons[0]); i++) {
++		conflicts = 0;
++		CU_ASSERT_NOT_EQUAL(compile_policy(&db, ibpkeycons[i]), 0);
++		CU_ASSERT_EQUAL(conflicts, 1);
++		cil_db_destroy(&db);
 +	}
-+	CU_ASSERT_PTR_NULL(strstr(buf, "\"*\""));
 +
-+	free(buf);
++	capture = 0;
++	cil_set_log_level(CIL_ERR);
++}
++
++/*
++ * One statement spelled in two ways is one statement, and a subnet prefix
++ * with a different value is a different subnet prefix.
++ */
++static void test_cil_ibpkeycon_duplicate(void)
++{
++	cil_db_t *db;
++	sepol_policydb_t *pdb = NULL;
++	const ocontext_t *c;
++	unsigned int count = 0;
++
++	if (compile_policy(&db,
++			   "(ibpkeycon fe80:: 0x8005 " STORAGE_CON ")\n"
++			   "(ibpkeycon FE80:: 0x8005 " STORAGE_CON ")\n"
++			   "(ibpkeycon fe80:0:0:0:: 0x8005 " STORAGE_CON ")\n"
++			   "(ibpkeycon fe80:0:0:1:: 0x8005 " DEFAULT_CON ")\n"))
++		CU_FAIL_FATAL("Failed to compile policy");
++	if (cil_build_policydb(db, &pdb))
++		CU_FAIL_FATAL("Failed to build policy");
++
++	for (c = pdb->p.ocontexts[OCON_IBPKEY]; c; c = c->next)
++		count++;
++	CU_ASSERT_EQUAL(count, 2);
++
++	sepol_policydb_free(pdb);
 +	cil_db_destroy(&db);
 +}
 +
- int cil_policy_add_tests(CU_pSuite suite)
- {
-+	if (NULL == CU_add_test(suite, "cil_policy_typetransition_star_name",
-+				test_cil_policy_typetransition_star_name)) {
++/*
++ * The first entry that matches a pkey gives it its context, so for one subnet
++ * prefix the narrower pkey range has to come first, however the prefix is
++ * spelled.
++ */
++static void test_cil_ibpkeycon_order(void)
++{
++	cil_db_t *db;
++	sepol_policydb_t *pdb = NULL;
++	const ocontext_t *c;
++
++	if (compile_policy(&db,
++			   "(ibpkeycon FE80:: (0 0xffff) " DEFAULT_CON ")\n"
++			   "(ibpkeycon fe80:: 0x8005 " STORAGE_CON ")\n"))
++		CU_FAIL_FATAL("Failed to compile policy");
++	if (cil_build_policydb(db, &pdb))
++		CU_FAIL_FATAL("Failed to build policy");
++
++	c = pdb->p.ocontexts[OCON_IBPKEY];
++	CU_ASSERT_PTR_NOT_NULL_FATAL(c);
++	CU_ASSERT_EQUAL(c->u.ibpkey.low_pkey, 0x8005);
++	CU_ASSERT_EQUAL(c->u.ibpkey.high_pkey, 0x8005);
++
++	c = c->next;
++	CU_ASSERT_PTR_NOT_NULL_FATAL(c);
++	CU_ASSERT_EQUAL(c->u.ibpkey.low_pkey, 0);
++	CU_ASSERT_EQUAL(c->u.ibpkey.high_pkey, 0xffff);
++
++	CU_ASSERT_PTR_NULL(c->next);
++
++	sepol_policydb_free(pdb);
++	cil_db_destroy(&db);
++}
++
++int cil_ibpkeycon_add_tests(CU_pSuite suite)
++{
++	if (NULL == CU_add_test(suite, "cil_ibpkeycon_conflict",
++				test_cil_ibpkeycon_conflict)) {
 +		CU_cleanup_registry();
 +		return CU_get_error();
 +	}
- 	if (NULL == CU_add_test(suite, "cil_policy_booleanif_block_order",
- 				test_cil_policy_booleanif_block_order)) {
- 		CU_cleanup_registry();
++	if (NULL == CU_add_test(suite, "cil_ibpkeycon_duplicate",
++				test_cil_ibpkeycon_duplicate)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	if (NULL == CU_add_test(suite, "cil_ibpkeycon_order",
++				test_cil_ibpkeycon_order)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	return 0;
++}
+diff --git a/libsepol/tests/test-cil-ibpkeycon.h b/libsepol/tests/test-cil-ibpkeycon.h
+new file mode 100644
+index 000000000000..7e610014a63b
+--- /dev/null
++++ b/libsepol/tests/test-cil-ibpkeycon.h
+@@ -0,0 +1,10 @@
++#ifndef TEST_CIL_IBPKEYCON_H__
++#define TEST_CIL_IBPKEYCON_H__
++
++#include <CUnit/Basic.h>
++
++int cil_ibpkeycon_test_init(void);
++int cil_ibpkeycon_test_cleanup(void);
++int cil_ibpkeycon_add_tests(CU_pSuite suite);
++
++#endif
 -- 
 2.56.1
 
