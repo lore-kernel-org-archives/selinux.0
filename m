@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492044;
-	b=Se6LGkzS5I2+4UcY+hLc6pnFtchDoDATBP8tkQCwvk3sbReTBOVnXntI7/g9F9Oum1xx
-	 YAbhkhlMe8aSqE/urxWC3uDHQjrFmyhIqxyUxIrQX9zTgC1kd2/hXZZ07L/5ly6o6ibB3
-	 f3qMdq0+zTD+mFNM6QcgLaq8qlbhnF/xGCtLMCYvZ0uePGkz+ax8XLKOJztadS8+wasoA
-	 3ysrvGadLs57mE3LFnNEvXgSDSM3rHTmUSyFxyRgl83Z/XZn1/Odb4jIap3jiYoupPH9J
-	 ylcKvokTO4JRw0+Zo2izKLEHBXY3xJYLNThkKf64zZpD++V/hfzuPUC4NYohS2X4QkA==
+	t=1798492045;
+	b=1jCWaq8A1sFvSBk+4+r8oSNI1gWq3jFReGbnG0mUg7qZoI56yRZT4CGxKaMC98eaMWS9
+	 kBor+HUTRCKwglxb8YmtYnaZC07uUcxzyw+OwY36anYy4Jyui0e0LTFBt+g8pQDa0rXS0
+	 5E3tBL/7pWvuYT1i2554IsRsPusikce1L/c9g9yjX9O5rvLMnnkvP6W8YqlKaAegWoUii
+	 gXk0+wROH4SpJbaFuNIWIFnBqUPMeqWkjq7Skrg3QNo29LTM29m6WSS8BrTzbHsk6x+xS
+	 SEaNx7kcqoPnet4PCf65H7+BBxhitZ5M6kSlbu7I/T6UOWR4KxORDyXBIhqoWwccp9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492044;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492045;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ZJ466wlCDJNbXNdU0bDtmFAv/cZqrJ2nRFlwXMO1Mmc=;
-	b=ldGaBjDwZXq68okBuio9efFbpsui6Kp6Y7KK5gcYDGbTb9nmOnke8r96sNHwToJODxAO
-	 4cacKmRV5A+HUAsKmr/27LXMybS/i7aVKuHT/l9jLrLPaPzjGJqLHbu/TGICU+0T6sF1Q
-	 DklgC7ZS3Mwgs4IXFUDZENhfFNHT74TnDHIYPJ3hIQfUOaKwa+2BCkZdYo+NuYChVDVMY
-	 sAKtj4SNaav98i+PVJUSNqeRdzCUIPDSbJbjc4OP6seKx8dfQsgCn752ULt7CuXjfRGEC
-	 9UOaEgszwTRdEOIPyQEoxbflFqhUMDCrrzIs/QFskj+Ezflaik7q0wMe+qSZ6FVz8Rw==
+	bh=oLv9W97gB111aNa5/pdTJAYvzn0ZUqElgT1zMiW7zik=;
+	b=yLZrxRTpxx/G2BKgNRKS4nYVB6EcV7AGlw0AGw3oRkZNpYEA8PP6fZbGs3/M7kpAakNa
+	 q+qqoVL0UfPEKqK5iGPTxGNPn4muYHE3/HWSonzTrxeVMD/hGE/ugVlLEdvDzH4w2ku4J
+	 0kPfPAtu0Ck4I7uiLDcF/41LhKST3/BekC7MM6207BvyeyQGr0VMMrX41q1w25lQjI3d9
+	 BTYEf1ChcODOsf1gwgnoTySsGi5tKbn4djoeTK6Fb/PKH3C5LcVI3bfKrn/eCTh9Kxv+B
+	 yNrXSxFpxXiBa/2cRDflFncxYSDu2LtRQRHn+vmLHk5je/RTOvF+sVFYzhtoja4FgRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QqHzkNoe;
-	arc=none smtp.remote-ip=209.85.222.181
-Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zr6TLl9n;
+	arc=none smtp.remote-ip=209.85.160.175
+Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 455B9606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C418A606A687
 	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:07:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 455B9606A683
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C418A606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QqHzkNoe
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-95284f2cf2aso575088785a.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zr6TLl9n
+Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-5607be82928so91762241cf.1
         for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:07:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492043; x=1799096843; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492044; x=1799096844; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ZJ466wlCDJNbXNdU0bDtmFAv/cZqrJ2nRFlwXMO1Mmc=;
-        b=QqHzkNoebNmnh/7iUK8WMM29y8UrpXJDG6zCzNUVP5G/yfXsf+2n+6oaAUjCXZfVYw
-         vn4piOQ969wEboVXnzr3DOWEcSAsL5jN+thy+5ovild9CXPrXBhXljOuHyvAbWEHKPX1
-         tqREWSS7hFqEEN2qEjk1fX8BKPzyQT01z2G00tjM8WBB+uL87vXBk5wH4gMkuB9W4zfU
-         +nQAnneXXsRrYMKGzE5xDVWr0fJIXsSNYcSUROcjKwr72gLMhtL1IDINzRAzfXHe5+DP
-         MLYNuqAq3WJkW32WtjdImYpLESleR9O6c5JLoTFZn5VlzRLK0mVZM4p5L1jhQ6oHvrZf
-         Yx5g==
+        bh=oLv9W97gB111aNa5/pdTJAYvzn0ZUqElgT1zMiW7zik=;
+        b=Zr6TLl9nWaMqvrNkz66AxgRoTB3+4wb90PobW4df8Gl0Q4vxu43G9iaqzz/UuP5LS8
+         8iwNScrKSbVDiQ+ZBdpwlsZf7MQ6W2lGeri4ps+0HoVqvfy4Lz6GQiNbD06RBV43xaJ9
+         Gu2dQIrYKgL2VNyRsVots/bvcNhGdYj2NCvXePaGrTbM4g64sgseURiCupQcpLAudbAd
+         H/pnbTV6i+bNL5B0bOnxBZMj35UljbEruNanvNELgeFWyizy67iCr/6G0vC4h/qJcCjw
+         4oMEb2XoTrv+DywYs5pbMbtJs/BAGcLpZ1eBzYRKV5wknyP+VSR4O4uWKBAGcYROZumO
+         H3ng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492043; x=1799096843;
+        d=1e100.net; s=20260707; t=1798492044; x=1799096844;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZJ466wlCDJNbXNdU0bDtmFAv/cZqrJ2nRFlwXMO1Mmc=;
-        b=zaoCDJTCggsHEuITb7BFAlSLfZxN8EGEXEUEb6d0wSdNpHotFUsdqWIG9Ex+kDDrYv
-         FLIO2kCrG0shjnjA6TaUVlh+tLOfzKqOPeQtLMv+TvDey8I+I2QRWtG07FffL+wEcoPU
-         7r3EiNa9OwIaiG2Hf0nmd0RE6xVpGKuJLTJRTIqwX38HNw58Wz0Nr8mh0bEJsJneuehb
-         RCh6gcLHquN66zDzFsDYjctcBh8KIQ3zGJz84pSr+F94g2QpiE6zTBObECy1o7REOyQj
-         xWw/yrRrJM9I8IbazDZhbQGYBkAKTA89x1ivRPzedo26SNLzXvw0YzNEacDwRe4NbZEk
-         UbUA==
-X-Gm-Message-State: AB4q+uG3IDOnAmgFdSD9CUeztBpE9pBZHROCPp3lfD6pOHxxJBFxOWdq
-	sgmRgutF7kxrOJczW2Wq74MlRyHC1G82blNCBB5TwaBRJXhVbAb3coU2CCBfo/Nl
-X-Gm-Gg: AZFdTZeAev96j7fxyK3D2Ndzu+bzmwKrtHBzH9v8IhFuwWpDh5mAvKzOUjJQU+gYbeL
-	QWFG/rXkauWslePE/YDklJWJobzCPZlJWNw4cKLUytLkR5hQrGPgAdVj/9Hc8KRrh3aHFlU8jQT
-	d7tTDk0kt7hKlidcTIRF3s2ZCJMMMJwR7hKRI+8wxP+VGJGkzcF+OVUTcy0BVVQ8xqzWCBDDPgM
-	aRU7rqip8BonogMuFOOnPL2x5xe7Ja5NUxwqHmYus4al/+ByMJSaMiuPw0HHG+72iZtpoH1a2c5
-	UNOpEOATFGq0gGui8+1O7ke5nscNc1sY/BEBVUkLUzQCeNJ2ohSBR5rel022XT66hBPrjlXSlcQ
-	nlO5djFkCWPVeWO1yUb0jNYx2Wr4DBxhtnwtA36OF/WU7eNpyoo5kVsLllPGryIQt/1oWiV1cSf
-	vjRHgsCHAfHnS1zD+HNf7htVneKA02gMBrXdq6OTGHuymMxH2qr6/Y19s5QwQGMtHyyVVDluFL/
-	GLdxenKBpwibjutDC+NwCkSjrOhjEIeaNmxfKk9c0EbtsqZ6G2VZoujFS91g0ytdKvtHyNDCSh6
-	eOKTA50LsA878etZUmujMhNx9dKWs0W35tnRS7CXtmxZ8VxDOZz2eNE3TztM1MWVxuOTDtkzwj/
-	VUfEaF9Vd5Gn/ZbsQp5OJO3duLTLkogkNjHc5Coaw4fhwkN7lg/a+FtC0xoOakK0I2+L76VG6tz
-	LfMId6K5QkixZCvIsPgZ3eOraFrPRw+BvaK3jQ3GQhh4ZMvovAPc30KPZmkGRf3eZwM9LF
-X-Received: by 2002:a05:620a:6786:b0:949:6027:7580 with SMTP id af79cd13be357-9562d656530mr2745989285a.83.1798492043211;
+        bh=oLv9W97gB111aNa5/pdTJAYvzn0ZUqElgT1zMiW7zik=;
+        b=zcf8yWUXn7QF/MTfIvdCzKQA1nla89/usOK1gC8zSm7hA6jDqMeS+U4wVS1Y1YH7Gj
+         lU17hauiQVAPefJYvKBsNL2sISOwtAnC2jKpx9yGm2tXHFtrQf6CcL1VD7/V/cFqWksP
+         Y5IjDTZ9kfXr+HMQasL4M/yWZb7ii+JZKNKPfZtYeUjzZFB4Axl/uH/21RNxfRvqnfE4
+         oJfkOlXPwzALDegxZLIS3wwoDUvWMRzB6PMdDg+a0YMTSLKoGX0saXrGsmAoHr8obCWv
+         eTG+BYmizpdypAt8kq1RRvjpYpzFmuIz/gsnMwVRbe1lxdpTdpMLna60INWNJiRo1dEY
+         KY+Q==
+X-Gm-Message-State: AB4q+uHTgu1x7ozpeqMMRYkQs7eChTNYGx72OJWpUCGdB6zOKE3srIcG
+	2tR1K5c4mfbByy3/k9VxK8QKHTt/KGMccuzeGw6lb+hGAtp0j4s/A28LMdtsnE3n
+X-Gm-Gg: AZFdTZcxG6E4JByrtfLxLAr9n966usC2jOxtoVrNuyB/ujC4zGYw81jG/zhEEdzSBZI
+	MGt3YvxdZzNmNCSHqje8xAb6U8dv2XNR3EezzRlLU+X3+WO/7F3pZpA1VfQcH+QLjudWUeweCdk
+	zZ8P5LPTl8iDse9Ci19KEdgDfHNrwO6KUloBHlXgVrQBWadMYFvZmA8Kyyr3L4TNsZ6rzmC08C7
+	s33xvoOLjo8wesjVW5gasKwp01znolxomiWgGelSF+soTLV2ih0xMWI8VL1/0j3TbYXBoQQ19cE
+	JPn9PU5otQW0Wu14YRiy9my58TEv6Cmf0+nzUr6ZA4rrDrfFKCYza9ohRtcgNkFcbzq/Pet8Vc/
+	aPs+xp3N3whTfj6QZ4KQQGUEXZGlWqj8uJeihr75a/G5/ezWeD3SA6EQTbYKs164yWNgnG20F2M
+	pcQIy7fKe0zIflJcGx75AmlUsNnSDNlA0K3x3yWNXTB68MI8Bn4zfoxBZeGumSM/IbaqQGyMg3O
+	JHFg3Uu/xs1buR9j7flEIS41JmGbcW/w+bLg3W35NReJXxBDLzklrXt2KAk6NJza4CG3Dg5uYO7
+	LeCJT/R5RwgMa0R+t7s0RYiZplGmXZasIoM169oTsb/SLgkisYSTV8wLjwUNIrYIx4eUugAhBDi
+	jogU/I31cTnNJo0Xg3SECJ9XYxmzfjoRKpZ1xtOeCO9sbBKvMyD3fhb6WRenwLVrG2bFFm42BJl
+	9lDuzGSWxgNYKqIL8/mITyA35FnREsJ8Pdp1Bmc3YSDzppM9NBqBvITEEwPLAEXLlOwaYR8Vvc1
+	Uf56hJrv30ZQl7t3Q==
+X-Received: by 2002:a05:620a:2986:b0:949:6b50:417e with SMTP id af79cd13be357-9562b5548f1mr4137446785a.27.1798492043751;
         Mon, 28 Dec 2026 13:07:23 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.22
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.07.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:07:22 -0800 (PST)
+        Mon, 28 Dec 2026 13:07:23 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +88,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 022/423] newrole: only take the name of a device in /dev for the terminal
-Date: Mon, 28 Dec 2026 15:59:33 -0500
-Message-ID: <20261228210648.3758819-22-stephen.smalley.work@gmail.com>
+Subject: [PATCH 023/423] libselinux: do not need libpthread for the customizable_types cleanup
+Date: Mon, 28 Dec 2026 15:59:34 -0500
+Message-ID: <20261228210648.3758819-23-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,274 +105,174 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-newrole gives the name that ttyname() returns for standard input to PAM
-as PAM_TTY and to libaudit, which writes it into the USER_ROLE_CHANGE
-record as it is. ttyname() returns the name that the terminal was
-opened by if that name leads to the terminal at the time of the call.
-A caller that can mount in a user namespace of its own opens its
-terminal through a directory of its choice there, and leaves a symbolic
-link to the terminal at the same path outside. With a directory called
-"pts res=failed terminal=", the record of a role change that succeeded
-has a res=failed field before the real one, and with a 0x1d byte in the
-name, auparse does not show the rest of the record.
+Commit 682875ec8c13 reads customizable_types between
+pthread_cleanup_push() and pthread_cleanup_pop(), so that a thread
+that is canceled during the read releases the stream and the list.
+With glibc these are macros that call __pthread_register_cancel(),
+__pthread_unregister_cancel() and __pthread_unwind_next(). glibc has
+these in libc since 2.34; before that they are only in libpthread.
 
-Refuse to go on with a name that is not a path in /dev made of letters,
-digits and "/", "-", "_" and ".", and keep the name in a buffer of
-newrole, where a later ttyname() call of a PAM module does not replace
-it.
+libselinux is not linked with libpthread, and is linked with -z defs.
+It declares the pthread functions that it calls weak and tests for
+them, which cannot be done for the calls inside these macros. They
+are the first strong references of this kind in the library, and with
+glibc older than 2.34, e.g. on RHEL 8, linking libselinux.so should
+fail with undefined references to them, as should a program that links
+libselinux.a without -pthread.
 
-Reference: ANT-2026-F3GAVI5B
+The macros only call these functions in code that is compiled without
+exceptions. With -fexceptions they register nothing: the handler is the
+cleanup of a local variable, and the unwinding of a canceled thread runs
+it, which takes libgcc_s and nothing of libpthread. The default CFLAGS
+of libselinux have -fexceptions, but CFLAGS given to make, as the
+top-level Makefile and the distributions do, replace them.
+
+Compile is_customizable_type.c with -fexceptions whatever CFLAGS are
+given, so that the handler stays and a canceled thread still releases
+the stream and the list with every glibc.
+
+Only where that does not enable exceptions with glibc older than 2.34,
+in a build that does not use this Makefile or with a compiler that has
+none for C, leave the cleanup handler out and release the stream and
+the list directly after the read. That is what releases up to 3.12.1
+did, which read the file under pthread_once() without a handler: a
+thread that is canceled during the read leaks the stream and what it
+has read, and the next caller reads the file again.
+
+test-customizable-load is compiled with the same flag and expects the
+stream of the canceled thread to stay open only in that case.
+
+Fixes: 682875ec8c13 ("libselinux: preload customizable_types for restorecon, retry failed loads")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- policycoreutils/newrole/newrole.c             | 46 +++++++++--
- .../newrole/tests/test_controlling_tty.c      | 77 +++++++++++++++----
- 2 files changed, 98 insertions(+), 25 deletions(-)
+ libselinux/src/Makefile                   |  5 +++++
+ libselinux/src/is_customizable_type.c     | 27 ++++++++++++++++++++++-
+ libselinux/tests/Makefile                 |  2 ++
+ libselinux/tests/test_customizable_load.c | 14 ++++++++++++
+ 4 files changed, 47 insertions(+), 1 deletion(-)
 
-diff --git a/policycoreutils/newrole/newrole.c b/policycoreutils/newrole/newrole.c
-index 169cfdba8459..a9785ca8f5b1 100644
---- a/policycoreutils/newrole/newrole.c
-+++ b/policycoreutils/newrole/newrole.c
-@@ -1084,28 +1084,32 @@ err_free:
- }
+diff --git a/libselinux/src/Makefile b/libselinux/src/Makefile
+index 4decb198f57f..76bf4a7d913c 100644
+--- a/libselinux/src/Makefile
++++ b/libselinux/src/Makefile
+@@ -175,6 +175,11 @@ $(LIBPC): $(LIBPC).in ../VERSION
+ selinuxswig_python_exception.i: exception.sh ../include/selinux/selinux.h
+ 	bash -e exception.sh > $@ || (rm -f $@ ; false)
  
- /*
-- * Set *ttyn to the name of the terminal on standard input, or to NULL if
-- * standard input is not a terminal. Returns zero on success, non-zero if
-- * standard input is a terminal whose name cannot be told.
-+ * Set *ttyn to the name of the terminal on standard input, in buf, or to
-+ * NULL if standard input is not a terminal. Returns zero on success,
-+ * non-zero if standard input is a terminal whose name cannot be told.
-  *
-  * Such a terminal could not be relabeled for the new context, nor checked
-  * for a change of level, and the new shell or command would have it all
-  * the same, also as its controlling terminal: see drop_controlling_tty().
-  *
-- * ttyname() and isatty() ask the line discipline of the terminal, which
-+ * ttyname_r() and isatty() ask the line discipline of the terminal, which
-  * any process that has the terminal open can change: with one that answers
-  * nothing (N_NULL) both fail on a terminal as they do on a pipe, and the
-  * new shell or command only has to set the usual one again. The window
-  * size is kept by the terminal itself, whatever the line discipline; a
-  * terminal that has been hung up does not have it, nor anything else.
-+ *
-+ * The name is kept in a buffer of newrole: a PAM module that calls
-+ * ttyname() would replace what that function returns.
-  */
--static int get_tty_name(char **ttyn)
-+static int get_tty_name(char *buf, size_t size, char **ttyn)
- {
- 	struct winsize ws;
++# With -fexceptions, the cleanup handler of this file is run by unwinding
++# and needs nothing of libpthread, see there. The default CFLAGS have the
++# flag, but the CFLAGS of a caller replace them.
++is_customizable_type.o is_customizable_type.lo: override CFLAGS += -fexceptions
++
+ %.o:  %.c policy.h
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(TLSFLAGS) -c -o $@ $<
  
--	*ttyn = ttyname(STDIN_FILENO);
--	if (*ttyn && **ttyn != '\0')
-+	if (!ttyname_r(STDIN_FILENO, buf, size) && buf[0] != '\0') {
-+		*ttyn = buf;
- 		return 0;
-+	}
- 
- 	*ttyn = NULL;
- 	if (isatty(STDIN_FILENO) || !ioctl(STDIN_FILENO, TIOCGWINSZ, &ws))
-@@ -1113,6 +1117,27 @@ static int get_tty_name(char **ttyn)
- 	return 0;
- }
+diff --git a/libselinux/src/is_customizable_type.c b/libselinux/src/is_customizable_type.c
+index 150c627c9dc5..253b968a83a5 100644
+--- a/libselinux/src/is_customizable_type.c
++++ b/libselinux/src/is_customizable_type.c
+@@ -10,6 +10,25 @@
+ #include "selinux_internal.h"
+ #include "context_internal.h"
  
 +/*
-+ * Return whether the name is one that a terminal device has: a path in
-+ * /dev, of letters, digits and "/", "-", "_" and ".", without "..".
++ * pthread_cleanup_push() and pthread_cleanup_pop() are macros. Compiled with
++ * -fexceptions, which the Makefile sets for this file, they call nothing:
++ * the handler is the cleanup of a variable, which the unwinding of a
++ * canceled thread runs. Without it they call functions which glibc has in
++ * libc since 2.34. Before that they are only in libpthread, which libselinux
++ * is not linked with, and the macros call them unconditionally, so they
++ * cannot be made optional like the pthread functions in selinux_internal.h.
 + *
-+ * The name goes to PAM and into the audit record as it is. ttyname() also
-+ * returns the name that the caller opened the terminal by, if that still
-+ * leads to the terminal, and the caller can make that a name with spaces and
-+ * with fields of an audit record in it.
++ * Only a build with such a glibc that does not enable exceptions, by another
++ * way than the Makefile or with a compiler that has none for C, does without
++ * the cleanup handler, as releases up to 3.12.1 did: a thread that is
++ * canceled while it reads the file then leaks the stream and the list.
 + */
-+static int tty_name_ok(const char *name)
-+{
-+	if (strncmp(name, "/dev/", 5) != 0 || strstr(name, ".."))
-+		return 0;
++#if defined(__GLIBC__) && __GLIBC__ == 2 && __GLIBC_MINOR__ < 34 && \
++	!(defined(__GNUC__) && defined(__EXCEPTIONS))
++#define NO_CLEANUP_HANDLER
++#endif
 +
-+	for (const char *p = name; *p; p++) {
-+		if (!isalnum((unsigned char)*p) && !strchr("/-_.", *p))
-+			return 0;
-+	}
-+	return 1;
-+}
-+
- /*
-  * Give up the controlling terminal, for this process and for those that it
-  * starts. Returns zero on success, non-zero otherwise.
-@@ -1205,6 +1230,7 @@ int main(int argc, char *argv[])
- 
- 	struct passwd pw; /* struct derived from passwd file line */
- 	char *ttyn = NULL; /* tty path */
-+	char ttyn_buf[256];
- 
- 	char **old_environ;
- 	int preserve_environment;
-@@ -1278,7 +1304,7 @@ int main(int argc, char *argv[])
- 		return -1;
- 	}
- 
--	if (get_tty_name(&ttyn)) {
-+	if (get_tty_name(ttyn_buf, sizeof(ttyn_buf), &ttyn)) {
- 		fprintf(stderr,
- 			_("Error!  Could not retrieve the name of the terminal.\n"));
- 		return -1;
-@@ -1286,6 +1312,10 @@ int main(int argc, char *argv[])
- 	if (!ttyn) {
- 		fprintf(stderr,
- 			_("Warning!  Could not retrieve tty information.\n"));
-+	} else if (!tty_name_ok(ttyn)) {
-+		fprintf(stderr,
-+			_("Error!  The name of the terminal is not that of a device in /dev.\n"));
-+		return -1;
- 	}
- 
- 	if (parse_command_line_arguments(argc, argv, ttyn, old_context,
-diff --git a/policycoreutils/newrole/tests/test_controlling_tty.c b/policycoreutils/newrole/tests/test_controlling_tty.c
-index 5d63596e56b2..a40a4af5e561 100644
---- a/policycoreutils/newrole/tests/test_controlling_tty.c
-+++ b/policycoreutils/newrole/tests/test_controlling_tty.c
-@@ -10,6 +10,11 @@
-  * neither relabeled nor given up. That includes one whose line discipline
-  * has it look like no terminal.
-  *
-+ * The name of the terminal goes to PAM and into the audit record. The caller
-+ * can open the terminal by a name of its choice, with spaces and with fields
-+ * of an audit record in it, and ttyname() returns that name; newrole only
-+ * takes the name of a device in /dev.
-+ *
-  * newrole.c is compiled into the test. A pseudoterminal is made the
-  * controlling terminal of a session that the test starts, so neither
-  * SELinux nor a privilege is needed.
-@@ -30,25 +35,23 @@
- #define N_NULL 27
- #endif
- 
--/* What ttyname() fails with, if anything, e.g. for a terminal of a devpts
-+/* What ttyname_r() fails with, if anything, e.g. for a terminal of a devpts
-  * that is not mounted here. */
- static int ttyname_errno;
- 
--static char *test_ttyname(int fd)
-+static int test_ttyname_r(int fd, char *buf, size_t size)
- {
--	if (ttyname_errno) {
--		errno = ttyname_errno;
--		return NULL;
--	}
--	return ttyname(fd);
-+	if (ttyname_errno)
-+		return ttyname_errno;
-+	return ttyname_r(fd, buf, size);
+ static char **customizable_list = NULL;
+ /* Whether no types are defined: there is no file, or an empty one */
+ static bool customizable_none;
+@@ -32,7 +51,7 @@ static void free_list(char **list)
+ 	free(list);
  }
  
- /* main() of newrole.c is not used here */
- int newrole_main(int argc, char *argv[]);
- #define main newrole_main
--#define ttyname test_ttyname
-+#define ttyname_r test_ttyname_r
- #include "../newrole.c"
--#undef ttyname
-+#undef ttyname_r
- #undef main
- 
- static int failures;
-@@ -70,13 +73,31 @@ static int have_dev_tty(void)
- 	return 1;
- }
- 
-+static void check_name(const char *name, int accepted)
-+{
-+	char what[256];
-+	size_t n = 0;
-+
-+	n += snprintf(what, sizeof(what), "the name ");
-+	for (const char *p = name; *p && n < sizeof(what) - 20; p++) {
-+		if (*p > 0x20 && *p < 0x7f)
-+			what[n++] = *p;
-+		else
-+			n += snprintf(what + n, sizeof(what) - n, "\\%03o",
-+				      (unsigned char)*p);
-+	}
-+	snprintf(what + n, sizeof(what) - n, " is %s",
-+		 accepted ? "taken" : "refused");
-+	check(what, tty_name_ok(name) == accepted);
-+}
-+
- /* What the new shell or command is: a child of the process on the terminal. */
- __attribute__((noreturn)) static void command(const char *slave_name, int ready)
+-/* Also runs if the thread is canceled during the read. */
++/* Also runs if the thread is canceled during the read, see above. */
+ static void customizable_read_cleanup(void *arg)
  {
- 	pid_t session = getsid(0), group = getpgrp();
- 	int fd;
+ 	struct customizable_read *rd = arg;
+@@ -106,14 +125,20 @@ static int customizable_read(char ***list)
+ 	struct customizable_read rd = {};
+ 	int rc, saved;
  
--	char *name;
-+	char buf[64], *name;
- 	int fds[2], ldisc;
- 
- 	/* standard input: the terminal, then a pipe */
-@@ -85,10 +106,30 @@ __attribute__((noreturn)) static void command(const char *slave_name, int ready)
- 		_exit(2);
- 	close(fd);
- 	check("a terminal on standard input has its name",
--	      !get_tty_name(&name) && name && !strcmp(name, slave_name));
-+	      !get_tty_name(buf, sizeof(buf), &name) && name &&
-+		      !strcmp(name, slave_name));
- 	ttyname_errno = ENODEV;
--	check("a terminal without a name is refused", get_tty_name(&name));
-+	check("a terminal without a name is refused",
-+	      get_tty_name(buf, sizeof(buf), &name));
- 	ttyname_errno = 0;
-+	check("a terminal with a name that is too long is refused",
-+	      get_tty_name(buf, 4, &name));
-+
-+	check_name("/dev/pts/0", 1);
-+	check_name("/dev/tty1", 1);
-+	check_name("/dev/ttyS0", 1);
-+	check_name("/dev/console", 1);
-+	check_name("/dev/lxc/tty1", 1);
-+	check_name("/dev/serial/by-id/usb-FTDI_FT232R-if00-port0", 1);
-+	check_name(slave_name, 1);
-+	check_name("/tmp/tmpdir/pts res=failed terminal=/1", 0);
-+	check_name("/dev/shm/pts res=failed terminal=/1", 0);
-+	check_name("/dev/shm/pts\x1d/1", 0);
-+	check_name("/dev/pts/1\n", 0);
-+	check_name("/dev/shm/a=b/1", 0);
-+	check_name("/tmp/pts/1", 0);
-+	check_name("/dev/../tmp/pts/1", 0);
-+	check_name("pts/1", 0);
- 
- 	/*
- 	 * Any process on the terminal can set a line discipline with which
-@@ -103,22 +144,24 @@ __attribute__((noreturn)) static void command(const char *slave_name, int ready)
- 		check("the terminal looks like none with N_NULL",
- 		      !isatty(STDIN_FILENO) && !ttyname(STDIN_FILENO));
- 		check("a terminal with N_NULL is refused",
--		      get_tty_name(&name) && !name);
-+		      get_tty_name(buf, sizeof(buf), &name) && !name);
- 		ldisc = N_TTY;
- 		check("the terminal is one again with N_TTY",
- 		      !ioctl(STDIN_FILENO, TIOCSETD, &ldisc) &&
- 			      isatty(STDIN_FILENO));
--		check("and has its name", !get_tty_name(&name) && name &&
--						  !strcmp(name, slave_name));
-+		check("and has its name",
-+		      !get_tty_name(buf, sizeof(buf), &name) && name &&
-+			      !strcmp(name, slave_name));
++#ifndef NO_CLEANUP_HANDLER
+ 	pthread_cleanup_push(customizable_read_cleanup, &rd);
++#endif
+ 	rc = customizable_read_lines(&rd);
+ 	saved = errno;
+ 	if (!rc) {
+ 		*list = rd.list;
+ 		rd.list = NULL;
  	}
++#ifndef NO_CLEANUP_HANDLER
+ 	pthread_cleanup_pop(1);
++#else
++	customizable_read_cleanup(&rd);
++#endif
  
- 	ttyname_errno = ENODEV;
- 	if (dup2(fds[0], STDIN_FILENO) < 0)
- 		_exit(2);
- 	check("a pipe has no name and is not refused",
--	      !get_tty_name(&name) && !name);
-+	      !get_tty_name(buf, sizeof(buf), &name) && !name);
- 	ttyname_errno = 0;
--	check("nor without the failure", !get_tty_name(&name) && !name);
-+	check("nor without the failure",
-+	      !get_tty_name(buf, sizeof(buf), &name) && !name);
- 	close(fds[0]);
- 	close(fds[1]);
+ 	errno = saved;
+ 	return rc;
+diff --git a/libselinux/tests/Makefile b/libselinux/tests/Makefile
+index 970ad4ecba84..9521603b2bae 100644
+--- a/libselinux/tests/Makefile
++++ b/libselinux/tests/Makefile
+@@ -170,6 +170,8 @@ test-restorecon-customizable: test_restorecon_customizable.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=getfilecon_raw,--wrap=lgetfilecon_raw,--wrap=setfilecon_raw,--wrap=lsetfilecon_raw,--wrap=fopen,--wrap=fopen64 $(PCRE_LDLIBS) -ldl -pthread
  
+ test: test-customizable-load
++# as for is_customizable_type.c
++test-customizable-load: override CFLAGS += -fexceptions
+ test-customizable-load: test_customizable_load.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=fopen,--wrap=fopen64 $(PCRE_LDLIBS) -ldl -pthread
+ 
+diff --git a/libselinux/tests/test_customizable_load.c b/libselinux/tests/test_customizable_load.c
+index 0dcec233e383..b5ef0379996f 100644
+--- a/libselinux/tests/test_customizable_load.c
++++ b/libselinux/tests/test_customizable_load.c
+@@ -22,6 +22,15 @@
+  * that is canceled must not be kept, nor keep others from loading it.
+  */
+ 
++/*
++ * As in is_customizable_type.c, with the flag that the Makefile sets for
++ * both: no cleanup handler with glibc before 2.34 without exceptions.
++ */
++#if defined(__GLIBC__) && __GLIBC__ == 2 && __GLIBC_MINOR__ < 34 && \
++	!(defined(__GNUC__) && defined(__EXCEPTIONS))
++#define NO_CLEANUP_HANDLER
++#endif
++
+ #define CUSTOM_CONTEXT "system_u:object_r:custom_t:s0"
+ #define OTHER_CONTEXT "system_u:object_r:other_t:s0"
+ 
+@@ -151,7 +160,12 @@ static void test_cancel(void)
+ 	assert(pthread_join(thread, &result) == 0);
+ 	assert(result == PTHREAD_CANCELED);
+ 	assert(close(fd) == 0);
++#ifndef NO_CLEANUP_HANDLER
+ 	assert(count_fds() == fds);
++#else
++	/* The canceled thread has left its stream open. */
++	assert(count_fds() == fds + 1);
++#endif
+ 
+ 	assert(rmdir(types) == 0);
+ 	put_types();
 -- 
 2.56.1
 
