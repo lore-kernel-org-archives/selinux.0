@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492125;
-	b=We3J/G0v/DDphAprieTav4lD8oad9oWq5aUKHJ8QGN3sIMTAMnfAKgdYXyvVe9eYCeGf
-	 OBAmEdRnxuW5oYv1mXDMn4kJlOorhonrYiYzF8Lm3W0eUn6KGcMQTElHoVFQpYvJLF+pN
-	 duynOXWxICzjeHq1esN71C0cV8trxGOAj8rWZ04aPMeLax5MrGmE3hDi8//sk2yQ5NURY
-	 TOppM/Utb0FrAFUwNBsDYvWP3lj/o1DwBue4I4mvqc10lqqDnAS+QkhWPXmrUZrTyxm6S
-	 eEaZVrVOAE5Xu/i8KL+5Wxz0s5paiq09SGJshxg+wLfOwzJsvZUsAJf6CUOeIRFq+yA==
+	t=1798492126;
+	b=1uduPJuhtabz5fGuIMR+Ou6y3CMV00VdzZZrkR+8BwWwR4x+YuhluMVkBw/k3q1WkXbQ
+	 M7rXHLahXaOXhMBJE1V839LTcAURm2enQdEERWmbQ06H3PyDc5KcL7lfQwyOClxxgCWIT
+	 HKqNnDTKbfZUIQXC6R4z63QLrEXaNjL8IDfgpgEMdLF5oLRAJ38VbKejA6I11K5yJzujn
+	 4gK81D2Xpn0CHoW6Q1fT/j9Hwige7SGgiBuchpB5JH4byUywr3PpXB1dkc/g9/zydOQZV
+	 GFcV+7b4uXyDF862lb0PyUbi3NL1c+k32zsSTAZyCWGRxaSVO7NHOKYJRynFLV1wBGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492125;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492126;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=IsF5DWM182nyo9TGnpZNhYAvkDn3GXkxtTmNCVfVeIQ=;
-	b=mjpEoSYqmg5q+GnRHeqJ6XzW8DyAOQ69PNr5LeD/bMxBA0Sk+jWE9wmNB3eYMjcry5SU
-	 LR+hW77ZWGfY0pgBYZjHUW5sXVpijLDIbJM3/ex8cyiUAr4fVrM1YHx8v6BW+T5KMhKO+
-	 4g/PwN2wdJk4Q66I8ZE6MJA42I+tL/Kv7YkMi1QxoGcglxUv0yCqYqLI5wkdbGBOvWLos
-	 bxH9bMZshxFxP9DbdI+Ab8p23RcJ0OZ7xEHJWrCVgDZG0ot9e6NAubPlwkNmo/W0Qn5G1
-	 cnvgN6bhlUTGdv0dLjNW/QivFBtSllQaJ8gVX+mJznYzC+7ZdHSWXCrUHRn8qiuNeCg==
+	bh=OTdWzpUEyPGGkzrGsFFXSkEajlbN4RRJYlYgKpEUa2Y=;
+	b=OB/PiMv02rrzHb+uD9n2wnG3JC+TTXdx2u7XSmBfd5xIXidj8QLXYrpLd6g+k+FdiDxM
+	 GPRjr1hgm89eRvo39c2u8LcS2D1IMMgTcoRydNR6csgrBF43so8jDttDdLWekPQUVkUN9
+	 aBguetTz6sb86n/QDQnB0WMGOM8NAt8hq3lc0GV3TBrn3DwJNFpjDa0FvBLa2btM5+ds5
+	 uSotsGLekraiqqYPYjkFPzne+HLkiZvkiLb4IL1xsCablDQpkDnym49dM91UCexsE1G0q
+	 htdi8oAFV5wAqV0Z7XkDUdpZ37oGRVTiL3Qf7KWve919wP7/rhSkdBF4sTaG9qFZ7xA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GwMOvKze;
-	arc=none smtp.remote-ip=209.85.222.175
-Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OSzB9xlH;
+	arc=none smtp.remote-ip=209.85.160.182
+Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DE4C606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9DF1606A68D
 	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DE4C606A68C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9DF1606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GwMOvKze
-Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-952a565e2b2so395814485a.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OSzB9xlH
+Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-5623b93f4bdso14070041cf.1
         for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492124; x=1799096924; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492125; x=1799096925; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IsF5DWM182nyo9TGnpZNhYAvkDn3GXkxtTmNCVfVeIQ=;
-        b=GwMOvKzeqGbdAQJe13HH+M/asi+Z6zSJRkdeIu7PcnUW/4SYPh88322oL5+khj6gT3
-         rENTJ7OEoH8qToKjg4nyZ5RYnt+GuBBkQoKnK/Yb0lFWlCsHuZZmw5fMlNFrz9sy2xPm
-         /09Yu+hHSpW3bDBl+UqJTid3quIJcOKvb1BJr3nKZfQ0qtvBoLVTiQ0/zS7bnLEEIPUT
-         zZ5bfsjwMLS1WW/xLnZOqkoNm67/GbCaq2KrXLPdvc1YQ44CEXq+eQAjGWVZsfHnW1+W
-         UYyCLH+fu1kjOERADqo3kFk7b3p73DNDb/nzHIrLcvUZdB8c6Jky7QMkQ1FRjpfHCccu
-         MjBA==
+        bh=OTdWzpUEyPGGkzrGsFFXSkEajlbN4RRJYlYgKpEUa2Y=;
+        b=OSzB9xlHZTiBy5InPnFLNf4hKNqgSIwxpKRWXPS/ssZ69bSCjjp+OaDUK9l+isdfxM
+         Y9ekpMUJ+y46ldB3/ChAlOLgm6fmAmEgW2zYNUTIhlnLMG6JU2vEgKCvOLjEpKqpQOfa
+         iZECjG4mS/+z/+iy4vZKTS+YxEuGrX9An3Om1SwGlzFxulANMHvCEkk1BWKiUnFLJfJ/
+         dRvHdKnxKOXKiJ4RFeE3KJWL01a24cEFigIxnhjukaDn1sNdEKbHJy/4qloMqyvj4T3C
+         eZlw9KKUZKHVVK4PsXAlu/y2Td660Q7w2GlaMU9dWtLxObRdz+EDLf7EaM3VUz5hKeec
+         Xo+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492124; x=1799096924;
+        d=1e100.net; s=20260707; t=1798492125; x=1799096925;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IsF5DWM182nyo9TGnpZNhYAvkDn3GXkxtTmNCVfVeIQ=;
-        b=RdbinuI6hYJb5FI/vzZ8QoWY8773Xl0lH24BFFvqp0kH+wcOiRe/xhfi0hQ6dXK1FN
-         fzjmxl++C7heQbFT6mU33NxS9QMEI/TbJdQve4HDgG0ypVQ3waGcs67e5Wzlu0vvG6Jd
-         hMsn4X4vD6+UFNKu/d8HvruXy+L640K8bKncpvvdnvw7ffTeyG+i18t4Mhb8SB726m9e
-         IPUY2miD8OAh5lLMaxL3l2lKf43NB4YwW3JRPUcf5Aw+wvykHMBf3JMofmaILtqRwlrv
-         TfLkgwVmz4JX26VDH2tdYX3i8I05y+h/KcjTg8bDFq0W1uyudMFUBdNxo1TPydz3mXqu
-         lJ0Q==
-X-Gm-Message-State: AB4q+uGxy1i+E0CBw5sP0NlLUAr4TIWXpRyu1TqBM3Yo9TWgF1RHDbT2
-	q0NlPYeQmDfQ5WJcXw/d2KjjE2S5ztCy1eoZ1JluPIORI0UzPSfOleELfDixD95M
-X-Gm-Gg: AZFdTZdctSBB+fMxLAKhFkI7M/jY1zXzOIhIi7PiG9SZFwRsZKv5poeFIaa/U6RPSYa
-	UXC52nWdBLxjg6CRWoGLK0tqJcHBc6xFsXzanY9332wqMNj1hx/5ncDokOOf/F4t1RyKgZLp2Nw
-	6jUjoDBc1I5O+YAUITWiJyRj8dxGPY1pqtG5sv3MYq7WX0kL2Ul2q6MgN2KWREiERyp2s3RdcjH
-	nX4dnZdD9uXo56kycEb/0QsBdMsRciyvvPHMBPRE23Pb04X0L1ZLgH6jNwCngRMvAyFpWXhXULi
-	dZLd/TgRJHXpaBh3TEFGAifHjcIQit/nxGSYHYPWDaO92YjDUce3wIzF7u9hI3z9HG4mdHQcM7C
-	tEhTaEeuq+sQw6ScQuWJNWEgIYljzX9FpHOTxna9YIXMrmmXObLLMKQaFV0Qz/WSRISOxHBG0Pb
-	gP8Lq8PMUxJjVRAJveT5vgELeCn+t8BczU6ktN2J/9eqwdtf8jqXKX+R9Pj3o9uIZYtDAY5P98L
-	dln92fZ0daWutkLmZeasu632szzcEOKkNN61Tm3vOvHGxmbpgCk73MQT96KAjDXa1mhELPZ9oVz
-	1c2v4x7A/9Y8frHk2uERHqYEDjQ5ZMVwISiXraGCIdTiwGbRqdaRG7ny4rlkiNrR9AX7C5LLb8b
-	s2Pfl6kZg8KOc31OXXh61z2fPAPWh+x3T/1l9fRJC5uqMi73J/iicWqguo07HjydO+9wQxLLtOz
-	pWroq4c5u8Wl8WI66DuDE9Vkq4YWpK8ynzc9EC8aYXWevqsiR4z7u9S4eHCEQ8mwiEPAX4
-X-Received: by 2002:a05:620a:aa02:b0:94c:91de:9070 with SMTP id af79cd13be357-9562d93af9amr3013645385a.43.1798492124366;
+        bh=OTdWzpUEyPGGkzrGsFFXSkEajlbN4RRJYlYgKpEUa2Y=;
+        b=CEzLI6tLX5t5J7BPJdJeMzMZ5gnuEORvJ3PIZ11br/351ZYwXwvsFaWe5Tvs69X0UW
+         Kt/P/q46uc4fUpvo3MShD3QDE80RLFBB4s9Yox57MlFEl1JIVyvMIHcibS1GESmC/nMe
+         jJcscj+439zaovXTgM033AhU7uvUU1B8nkGDgpFEFUO1ztmqs/9fA7SaIFQDZdR/Ey/V
+         4cHjzzdbMtrZjrYOlFfCeELqr76hlMZy/lIrhnC5/WE0Db5z1Infli1GVdd4ShR0AV/n
+         1jUWByXfqciv4Gcw+AE5/Gc3gNImEsVa0AHc9duyk0j8WaMq7WRGd3efOv6DV0cqZPe8
+         vMPw==
+X-Gm-Message-State: AB4q+uGq02wQP+O7cpJ91fw1SGanxC2d0xJys6lfZdQaTSdMBL5i9StQ
+	nGT+B3n+GvEVUEfvjMKTkRrTsGFRCYFyUaEp4QuYoycuiGL95Hr3SzqRJA/FklTm
+X-Gm-Gg: AZFdTZdpJ8HeCxaJdIXO5ugWDrkN671al6BOOi4mNPWu78XyJs4QANdzH/mCc4A7hO5
+	s+gSsY3lD/mmQzhCKOjUtZeGHUl16NE+PlTuu5weAugaVcErOwNTSy3xk+k2BkYkRT3Yev/Lm40
+	B0e1JYpp0dcGqf6QAFaptHzRVgL5XbfD1yfW22/7cbJn2W+oE5pKbPjjaa0ryCS+UrZKILUHeYP
+	Ln0/ew/RZl6oi8O2aSGWKp2Fmk30mMtjS3qMvzRe7ThYXI3OQfYzxzX5ETngnTHlqUuYV18vVWr
+	Fo2CB+8i7ktnV0kiYUdESAwp3smps4xhcGmBktwQMkwpO8u168nAZn7WD4XcrANFUra5sU78HlE
+	o8/GBUouLgAv7PLJkxWkCZ78mpKoQ/mBiNJeEJZac9lg77mkr2M6x+5iu1XuHmKNep0v80Ac24p
+	tdr+MCp1k9wkNjKwuicWxCL1KZADybzh3rTHoOuItX5Yn69EvEVccnxuJsDN3LhfNBEIeFWu4fP
+	WXGfc0oGAiDecnu9HxVxMHT0UREe8USGWxfSzUA9eRBE40+CJfHkFob01xsDKyzMsWNLzR6XOsD
+	CBuIQkQv+NYRzwbTZlc0z09Ta28bPkmH2J5u6MkCfdpZ7gO89eqw4K2ikBtBlYqEbv4tP5UeSA4
+	WbPEkGGVQHuDxb41ZdqU9Zc45x180M7lYdd/XbBE+vuN2Chf3kUgxw9EVboR+QLM1PfbICCaPxB
+	02VR+HhfAgIEOvvjm7lKjHMGpFijYHJP3qIF/tFat+DgQa4cLOjvvMmRvWVVSZzhCpzBn88GfKQ
+	KKaquOJGRMl5N1hdg==
+X-Received: by 2002:a05:620a:f11:b0:94a:68ac:6232 with SMTP id af79cd13be357-9559e423cd1mr3750699585a.1.1798492124935;
         Mon, 28 Dec 2026 13:08:44 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.43
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Mon, 28 Dec 2026 13:08:44 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
@@ -87,9 +88,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 158/423] policycoreutils: do not compile DESTDIR into the locale directory
-Date: Mon, 28 Dec 2026 16:01:49 -0500
-Message-ID: <20261228210648.3758819-158-stephen.smalley.work@gmail.com>
+Subject: [PATCH 159/423] libsepol/cil: refuse a filecon for any file type beside one for a type
+Date: Mon, 28 Dec 2026 16:01:50 -0500
+Message-ID: <20261228210648.3758819-159-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,117 +105,313 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-newrole, run_init and load_policy pass a directory that is fixed at
-build time to bindtextdomain().  Its default is taken from DESTDIR:
+secilc compiles
 
-    $ make DESTDIR=/tmp/stage install
-    $ strings /tmp/stage/usr/bin/newrole | grep share/locale
-    /tmp/stage/usr/share/locale
+    (filecon "/etc/app" any (u object_r tmp_t ((s0) (s0))))
+    (filecon "/etc/app" file (u object_r conf_t ((s0) (s0))))
 
-so a program that was built for a staged install looks for its
-message catalogs in the staging directory when it runs on the target
-system, and not where po/Makefile puts them below the prefix.
+and writes both lines to the file contexts.  libselinux takes a
+specification without a file type and one with a file type for the
+same path for duplicates, so "setfiles -c" refuses the file
 
-DESTDIR only names where an install is staged.  Leave it out of
-LOCALEDIR.
+    Multiple different specifications for regular-file /etc/app
 
-Fixes: 6b901a4fb80c ("policycoreutils: build: follow standard semantics for DESTDIR and PREFIX")
-Reference: ANT-2026-B8A0ADKT
+and with it libsemanage refuses the transaction, without a word about
+the statements that the lines come from.
+
+The check for conflicting filecon statements only compares statements
+that the sort order calls equal, and the file type is a part of that
+order.  After that check, look for a statement for any file type with
+the path of each statement for one file type, and report the two in
+the way the other conflicts are reported.  The templates for home
+directories are left alone: libsemanage moves them out of the file
+contexts, and what it makes from them is not checked for duplicates.
+
+Fixes: 4ba19b541d06 ("libsepol/cil: Improve processing of context rules")
+Reference: ANT-2026-8F21L0EJ
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- policycoreutils/Makefile                |  1 +
- policycoreutils/load_policy/Makefile    |  2 +-
- policycoreutils/newrole/Makefile        |  2 +-
- policycoreutils/run_init/Makefile       |  2 +-
- policycoreutils/tests/test_localedir.sh | 31 +++++++++++++++++++++++++
- 5 files changed, 35 insertions(+), 3 deletions(-)
- create mode 100755 policycoreutils/tests/test_localedir.sh
+ libsepol/cil/src/cil_post.c           |  61 +++++++++++
+ libsepol/tests/libsepol-tests.c       |   2 +
+ libsepol/tests/test-cil-filecon-any.c | 152 ++++++++++++++++++++++++++
+ libsepol/tests/test-cil-filecon-any.h |  10 ++
+ 4 files changed, 225 insertions(+)
+ create mode 100644 libsepol/tests/test-cil-filecon-any.c
+ create mode 100644 libsepol/tests/test-cil-filecon-any.h
 
-diff --git a/policycoreutils/Makefile b/policycoreutils/Makefile
-index 5aafbfeae707..acbbe825172f 100644
---- a/policycoreutils/Makefile
-+++ b/policycoreutils/Makefile
-@@ -28,3 +28,4 @@ test:
- 	LD_LIBRARY_PATH="$(CURDIR)/../libsemanage/src:$(TEST_LD_LIBRARY_PATH)" sh ./tests/test_semodule_lock_wait.sh
- 	(cd unsetfiles && $(MAKE) unsetfiles)
- 	LD_LIBRARY_PATH="$(TEST_LD_LIBRARY_PATH)" $(PYTHON) ./tests/test_unsetfiles_swap.py
-+	MAKE="$(MAKE)" sh ./tests/test_localedir.sh
-diff --git a/policycoreutils/load_policy/Makefile b/policycoreutils/load_policy/Makefile
-index 7754cadcc254..489e649c6124 100644
---- a/policycoreutils/load_policy/Makefile
-+++ b/policycoreutils/load_policy/Makefile
-@@ -3,7 +3,7 @@ LINGUAS ?=
- PREFIX ?= /usr
- SBINDIR ?= $(PREFIX)/sbin
- MANDIR ?= $(PREFIX)/share/man
--LOCALEDIR ?= $(DESTDIR)$(PREFIX)/share/locale
-+LOCALEDIR ?= $(PREFIX)/share/locale
+diff --git a/libsepol/cil/src/cil_post.c b/libsepol/cil/src/cil_post.c
+index fdcf3c864bbd..3ce812725ea0 100644
+--- a/libsepol/cil/src/cil_post.c
++++ b/libsepol/cil/src/cil_post.c
+@@ -2751,6 +2751,61 @@ static int __cil_post_process_genfscon_rules(struct cil_db *db)
+ 	return rc;
+ }
  
- CFLAGS ?= -Werror -Wall -W
- override CFLAGS += $(LDFLAGS) -I../../libselinux/include -L../../libselinux/src -DUSE_NLS -DLOCALEDIR="\"$(LOCALEDIR)\"" -DPACKAGE="\"policycoreutils\""
-diff --git a/policycoreutils/newrole/Makefile b/policycoreutils/newrole/Makefile
-index e655d21c2b3b..54574acb4899 100644
---- a/policycoreutils/newrole/Makefile
-+++ b/policycoreutils/newrole/Makefile
-@@ -4,7 +4,7 @@ PREFIX ?= /usr
- BINDIR ?= $(PREFIX)/bin
- MANDIR ?= $(PREFIX)/share/man
- ETCDIR ?= /etc
--LOCALEDIR = $(DESTDIR)$(PREFIX)/share/locale
-+LOCALEDIR = $(PREFIX)/share/locale
- INCLUDEDIR ?= $(PREFIX)/include
- PAMH ?= $(shell test -f $(INCLUDEDIR)/security/pam_appl.h && echo y)
- AUDITH ?= $(shell test -f $(INCLUDEDIR)/libaudit.h && echo y)
-diff --git a/policycoreutils/run_init/Makefile b/policycoreutils/run_init/Makefile
-index 0e904dba2f14..292f2bb02513 100644
---- a/policycoreutils/run_init/Makefile
-+++ b/policycoreutils/run_init/Makefile
-@@ -5,7 +5,7 @@ PREFIX ?= /usr
- SBINDIR ?= $(PREFIX)/sbin
- MANDIR ?= $(PREFIX)/share/man
- ETCDIR ?= /etc
--LOCALEDIR ?= $(DESTDIR)$(PREFIX)/share/locale
-+LOCALEDIR ?= $(PREFIX)/share/locale
- PAMH ?= $(shell test -f /usr/include/security/pam_appl.h && echo y)
- AUDITH ?= $(shell test -f /usr/include/libaudit.h && echo y)
++/*
++ * A filecon rule with the file type "any" covers the files of each rule that
++ * names one file type for the same path; libselinux takes the two for duplicate
++ * specifications whether or not their contexts are equal. Needs sorted rules.
++ */
++static int __cil_post_check_filecon_types(struct cil_db *db)
++{
++	struct cil_sort *sort = db->filecon;
++	struct cil_list_item li;
++	uint32_t i;
++	int rc = SEPOL_OK;
++
++	li.flavor = CIL_FILECON;
++
++	for (i = 0; i < sort->count; i++) {
++		struct cil_filecon *filecon = sort->array[i];
++		struct cil_filecon any = *filecon, *key = &any;
++		const char *path = filecon->path ? DATUM(filecon->path)->fqn :
++						   filecon->path_str;
++		void **found;
++
++		if (filecon->type == CIL_FILECON_ANY)
++			continue;
++
++		/*
++		 * libsemanage moves the templates for home directories out of
++		 * file_contexts, and what is made from them is not checked
++		 * for duplicates (see semanage_split_fc()).
++		 */
++		if (!strncmp(path, "HOME_DIR", 8) ||
++		    !strncmp(path, "HOME_ROOT", 9) || strstr(path, "USER"))
++			continue;
++
++		any.type = CIL_FILECON_ANY;
++		found = bsearch(&key, sort->array, sort->count,
++				sizeof(*sort->array), cil_post_filecon_compare);
++		if (!found)
++			continue;
++
++		rc = SEPOL_ERR;
++		if (cil_get_log_level() >= CIL_WARN) {
++			cil_log(CIL_WARN, "Found conflicting %s rules\n",
++				CIL_KEY_FILECON);
++			li.data = *found;
++			cil_tree_walk(db->ast->root, __cil_post_report_conflict,
++				      NULL, NULL, &li);
++			li.data = filecon;
++			cil_tree_walk(db->ast->root, __cil_post_report_conflict,
++				      NULL, NULL, &li);
++		}
++	}
++
++	return rc;
++}
++
+ static int cil_post_db(struct cil_db *db)
+ {
+ 	int rc = SEPOL_ERR;
+@@ -2890,6 +2945,12 @@ static int cil_post_db(struct cil_db *db)
+ 		goto exit;
+ 	}
  
-diff --git a/policycoreutils/tests/test_localedir.sh b/policycoreutils/tests/test_localedir.sh
-new file mode 100755
-index 000000000000..4979484c13b4
++	rc = __cil_post_check_filecon_types(db);
++	if (rc != SEPOL_OK) {
++		cil_log(CIL_ERR, "Problems processing filecon rules\n");
++		goto exit;
++	}
++
+ 	rc = __cil_post_process_context_rules(db->pirqcon,
+ 					      cil_post_pirqcon_compare,
+ 					      cil_post_pirqcon_context_compare,
+diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
+index 1c521d6a5305..5527842b8c72 100644
+--- a/libsepol/tests/libsepol-tests.c
++++ b/libsepol/tests/libsepol-tests.c
+@@ -56,6 +56,7 @@
+ #include "test-cil-write-ast-emptied.h"
+ #include "test-cil-in-macro.h"
+ #include "test-cil-validatetrans.h"
++#include "test-cil-filecon-any.h"
+ #include "test-cil-write-ast-classorder.h"
+ #include "test-cil-write-ast-blockinherit.h"
+ #include "test-cil-write-ast-defaultrange.h"
+@@ -140,6 +141,7 @@ static bool do_tests(int interactive, int verbose)
+ 	DECLARE_SUITE(cil_write_ast_emptied);
+ 	DECLARE_SUITE(cil_in_macro);
+ 	DECLARE_SUITE(cil_validatetrans);
++	DECLARE_SUITE(cil_filecon_any);
+ 	DECLARE_SUITE(cil_write_ast_classorder);
+ 	DECLARE_SUITE(cil_write_ast_blockinherit);
+ 	DECLARE_SUITE(cil_write_ast_defaultrange);
+diff --git a/libsepol/tests/test-cil-filecon-any.c b/libsepol/tests/test-cil-filecon-any.c
+new file mode 100644
+index 000000000000..77f712d0aa5f
 --- /dev/null
-+++ b/policycoreutils/tests/test_localedir.sh
-@@ -0,0 +1,31 @@
-+#!/bin/sh
-+set -eu
++++ b/libsepol/tests/test-cil-filecon-any.c
+@@ -0,0 +1,152 @@
++#include "test-cil-filecon-any.h"
 +
-+# newrole, run_init and load_policy hand a directory that is fixed at compile
-+# time to bindtextdomain(), and the messages looked up there are used as
-+# printf formats. DESTDIR only names the place a staged install is copied
-+# to; it must not end up in that directory, or the installed programs look
-+# for their message catalogs in a path that need not exist, nor be owned by
-+# root, on the system they finally run on.
++#include "helpers.h"
 +
-+MAKE=${MAKE:-make}
-+basedir=$(dirname -- "$0")/..
-+stage=/nonexistent/stage
++#include <sepol/cil/cil.h>
++#include <sepol/errcodes.h>
 +
-+count=0
-+for prog in newrole run_init load_policy; do
-+    # Dry run: print the compiler commands, build nothing.
-+    cmds=$($MAKE -n -B -C "$basedir/$prog" DESTDIR="$stage" all)
-+    dirs=$(printf '%s\n' "$cmds" |
-+        sed -n 's/.*-DLOCALEDIR="\\"\([^"\\]*\)\\"".*/\1/p' | sort -u)
-+    case $dirs in
-+        '')
-+            echo "$prog: no LOCALEDIR in the compiler flags" >&2
-+            exit 1 ;;
-+        *"$stage"*)
-+            echo "$prog: LOCALEDIR depends on DESTDIR: $dirs" >&2
-+            exit 1 ;;
-+    esac
-+    count=$((count + 1))
-+done
-+printf 'PASS %s compiled-in LOCALEDIR cases\n' "$count"
++#include <string.h>
++
++#define ARRAY_SIZE(a) (sizeof(a) / sizeof(*a))
++
++extern int mls;
++
++static const char base[] = "(class file (read))\n"
++			   "(classorder (file))\n"
++			   "(sid kernel)\n"
++			   "(sidorder (kernel))\n"
++			   "(category c0)\n"
++			   "(categoryorder (c0))\n"
++			   "(sensitivity s0)\n"
++			   "(sensitivityorder (s0))\n"
++			   "(user u)\n"
++			   "(role r)\n"
++			   "(userrole u r)\n"
++			   "(userlevel u (s0))\n"
++			   "(userrange u ((s0) (s0)))\n"
++			   "(type a_t)\n"
++			   "(roletype r a_t)\n"
++			   "(type b_t)\n"
++			   "(roletype r b_t)\n"
++			   "(context a (u r a_t ((s0) (s0))))\n"
++			   "(context b (u r b_t ((s0) (s0))))\n"
++			   "(sidcontext kernel a)\n"
++			   "(allow a_t b_t (file (read)))\n";
++
++static const char *const conflicting[] = {
++	"(filecon \"/etc/app\" any a)\n"
++	"(filecon \"/etc/app\" file b)\n",
++
++	"(filecon \"/etc/app\" symlink b)\n"
++	"(filecon \"/etc/app\" any a)\n",
++
++	"(filecon \"/etc/app(/.*)?\" any a)\n"
++	"(filecon \"/etc/app(/.*)?\" dir b)\n",
++
++	/* both rules give the same context */
++	"(filecon \"/etc/app\" any a)\n"
++	"(filecon \"/etc/app\" file a)\n",
++
++	/* the any rule has an empty context */
++	"(filecon \"/etc/app\" any ())\n"
++	"(filecon \"/etc/app\" file a)\n",
++
++	/* the two rules are not neighbours once sorted */
++	"(filecon \"/etc/aaa\" any a)\n"
++	"(filecon \"/etc/bbb\" any a)\n"
++	"(filecon \"/etc/ccc\" file a)\n"
++	"(filecon \"/etc/aaa\" dir b)\n",
++
++	/* the path comes in as a macro argument */
++	"(macro label ((string path))\n"
++	"  (filecon path file b))\n"
++	"(call label (\"/etc/app\"))\n"
++	"(filecon \"/etc/app\" any a)\n",
++
++	/* ROLE alone does not make a path a template */
++	"(filecon \"/tmp/app-ROLE\" any a)\n"
++	"(filecon \"/tmp/app-ROLE\" file b)\n",
++};
++
++static const char *const allowed[] = {
++	"(filecon \"/etc/app\" file a)\n"
++	"(filecon \"/etc/app\" dir b)\n",
++
++	"(filecon \"/etc/aaa\" any a)\n"
++	"(filecon \"/etc/bbb\" file b)\n",
++
++	/* libsemanage keeps templates out of file_contexts */
++	"(filecon \"HOME_DIR/app\" any a)\n"
++	"(filecon \"HOME_DIR/app\" file b)\n",
++
++	"(filecon \"HOME_ROOT/app\" any a)\n"
++	"(filecon \"HOME_ROOT/app\" file b)\n",
++
++	"(filecon \"/run/user/%{USERID}/app\" any a)\n"
++	"(filecon \"/run/user/%{USERID}/app\" file b)\n",
++};
++
++int cil_filecon_any_test_init(void)
++{
++	return 0;
++}
++
++int cil_filecon_any_test_cleanup(void)
++{
++	return 0;
++}
++
++static int compile(const char *cil, int multiple_decls)
++{
++	cil_db_t *db = NULL;
++	int rc;
++
++	cil_db_init(&db);
++	cil_set_mls(db, mls);
++	cil_set_multiple_decls(db, multiple_decls);
++
++	rc = cil_add_file(db, "base.cil", base, strlen(base));
++	CU_ASSERT_FATAL(rc == SEPOL_OK);
++	rc = cil_add_file(db, "filecon.cil", cil, strlen(cil));
++	CU_ASSERT_FATAL(rc == SEPOL_OK);
++	rc = cil_compile(db);
++
++	cil_db_destroy(&db);
++
++	return rc;
++}
++
++static void test_cil_filecon_any_conflicting(void)
++{
++	size_t i;
++
++	for (i = 0; i < ARRAY_SIZE(conflicting); i++) {
++		CU_ASSERT_EQUAL(compile(conflicting[i], 0), SEPOL_ERR);
++		CU_ASSERT_EQUAL(compile(conflicting[i], 1), SEPOL_ERR);
++	}
++}
++
++static void test_cil_filecon_any_allowed(void)
++{
++	size_t i;
++
++	for (i = 0; i < ARRAY_SIZE(allowed); i++) {
++		CU_ASSERT_EQUAL(compile(allowed[i], 0), SEPOL_OK);
++		CU_ASSERT_EQUAL(compile(allowed[i], 1), SEPOL_OK);
++	}
++}
++
++int cil_filecon_any_add_tests(CU_pSuite suite)
++{
++	if (NULL == CU_add_test(suite, "cil_filecon_any_conflicting",
++				test_cil_filecon_any_conflicting)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	if (NULL == CU_add_test(suite, "cil_filecon_any_allowed",
++				test_cil_filecon_any_allowed)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	return 0;
++}
+diff --git a/libsepol/tests/test-cil-filecon-any.h b/libsepol/tests/test-cil-filecon-any.h
+new file mode 100644
+index 000000000000..5a30e0acf4dc
+--- /dev/null
++++ b/libsepol/tests/test-cil-filecon-any.h
+@@ -0,0 +1,10 @@
++#ifndef TEST_CIL_FILECON_ANY_H__
++#define TEST_CIL_FILECON_ANY_H__
++
++#include <CUnit/Basic.h>
++
++int cil_filecon_any_test_init(void);
++int cil_filecon_any_test_cleanup(void);
++int cil_filecon_any_add_tests(CU_pSuite suite);
++
++#endif
 -- 
 2.56.1
 
