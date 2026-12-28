@@ -1,84 +1,85 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798492107;
-	b=yLEotxT3Mnm4hwFvLpt/uZtL0U5f9rIAFzIgxNK0riNt6Z7XAKPkYwFaLZZZlrrVqZSj
-	 xE6Q3DeVfo8kOmvIYLoun65SIuJjGLkR9VHgpPamJ8GKwjfutgxaI1Z8BbLeSdRYxmHPp
-	 xRjDzSXwprs4lLDcpqlghuFSzxcNwP9A+kmk3ydMN/e0TBHlHjP1g2xvlgUnOArAK4kU/
-	 MfmwNTql4K9xEvRVNXnPnbAjk3oKJ5/8Jki26tE+UtA4qHwtBURCVJxU8GgaAR12qkSjs
-	 NWHaboq+XYGoqJIOvqMG/quXQ/QjRpHFKbl0kT7EcCFxKJCMbi1KY2TCOV3d7K7sK1w==
+	b=MEYYcQ1yFxw1hSt97rBKJt90UXPE63dYhBgGox5GiJ6FwsZhOz+iVhhpAWq6NjGoPoIK
+	 TC4/ULt1QUGL8jsLxYjKKyRd4bSxbkxo6AEP1q8IrhpKThJLVjUU1m7qD+reaSv4/GBiB
+	 Di+9lRIlSnRsnDKKJHHk+eod+aTWxSbWtMchniFT9ya+Nz+DxWCal8gItOAXcJKzxHzvi
+	 5oFViuZ+E09gyGvuwBuIdkrTNhlkOv/5a2/YIyHWYfgCbo5QJo4YJES0fD9ZkEd6F2JeC
+	 aGGVIY8vyfuU1VcMpGTSKUfq6UZEJq7r7JuR4A2VrD/cyVuDd5zBORqkaH/dmq60D3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798492107;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=xU6Dd2U/pTd2ANNWQX2f6uWn7Ih1rfZgEE0zSPnQN0U=;
-	b=lD/cg1H3wHArsK/fpbFWBDLNrc1PWmeKzzc6lMllLrn7SuUFBNOl5xTEO8bWmKbo8mJ8
-	 DnkjGOOCd2hXjIt0am1Hp8p7lLeewlaogl2x+uIm3CKTkr6ePhBRB4goDLCfw1q0m9nty
-	 LE1BPKVbVuxsx52gmMnDpNGRKFTfl+PMHdz9VDJQ10o7n5ogXpgCHgQ4UvN4X9jEsvWIC
-	 0eikJV6S8W1VFR/dycmC5j7AXxpDj2MEw+uyOUPcNPCIonIhMTIXmkBc+KDXKffvnCj7z
-	 +Ll3Fs4z0iQOS7smhu3DCMVp0OERIMnB+oEfOTxckma/ZifirxOZOwV085+flJyniCw==
+	bh=1OccM0wcNb546iribtCn7v7K9ogj1U9+UJGfqqjYF58=;
+	b=bQ3eSjHkkU6p1Gay2IBM0kCmb2Hv9cGju5ZWqBQ2J14i1Fz28RK8eWRLqNvc1B7u7m+m
+	 GBtj9WN+wnlXouW3rDHWI+1PyMYqfMbgb+gFh3Dgu1q7mfjRbqS11QcS/8PbVKLkkG/3G
+	 zAe4qlGPnFeA+DGpl8AGU+GeKcGd0zBkCcatDm4fqL8czEyNBjLjoRTUqbKbmxqKtQ0MA
+	 YuBy/D/6nMsHP1PcEIJSWfWhdyZy6esQhp5LaAOAvl0Bud2LIkm1r3t96oWEJ2Rb/tLmg
+	 q4VCzSdQtqmbnFjaYoC+cYXfJlAxfG7Mb3TXTbck9LPL5DAZmpVy0ZLYHi7Ux/c0rvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CsteInQh;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M6+epahE;
 	arc=none smtp.remote-ip=209.85.222.169
 Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB749606A31F
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB749606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A8BA606A684
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A8BA606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CsteInQh
-Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-952c36154ceso565357285a.0
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M6+epahE
+Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-9528b562a48so671794785a.1
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798492106; x=1799096906; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xU6Dd2U/pTd2ANNWQX2f6uWn7Ih1rfZgEE0zSPnQN0U=;
-        b=CsteInQhTKO5LhrEWpEROrQwAgLgZPrfNpaZRnb9lrdNWHFY3reRu7HxYDzXCkTWBs
-         ta4xjTvwP81NA0+1xz5WpdcHfRy/KVT9eGvKEgn7PH2gLtcS1Bpm+2z/ITOtu1ZHFWET
-         ekudu7KQT4IYctVT0vnTpMGG96Hr1SHLM3JelAdm0GB6Dw3NWMahEQhbyxCadthVLFnR
-         PUA7zeEWctq9sbLw0tjymy+yqE5GT69TrH4lX1whLbnU4gGuscMr7wGyqYfrSGxuCWHD
-         J+DqdKV63/mbi7bRtYdxnKO9nnmwjRzu7PyXE8GEs0Tmp6Uc95/5wGQlR+nFDKr8lWOq
-         luAw==
+        bh=1OccM0wcNb546iribtCn7v7K9ogj1U9+UJGfqqjYF58=;
+        b=M6+epahEyYhxYJ0etoVpwJzfrARd6rf3Ao6aBs+Nue9lP+q3FxmHnbpIQcC5OirVPU
+         uO74He+4r3ZsEZky7dhVUDBIN+OGOzyEbRE6W/sHYoEXZjZLhF3UD0HXCiDJmWGl5dcE
+         A2ajgrjgreIkxP0r2imi+pq9LKTLWCoWg3EcUFhoBOnEoO+UBCUxJUrGREJF5n+xQtyK
+         mHqv+F8hXOEeuj4QLA4WTtWTEF2NKguV2KRZ60c7wBzyAswx9LHb/WEvA0lyr9F1ETEM
+         qQ6YCszSWM61ZE8C6o4QtsU6k+d1BziXawFos2iORSKJjHNakmhfJidZ9ElHhb6Np2X8
+         m7jA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798492106; x=1799096906;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xU6Dd2U/pTd2ANNWQX2f6uWn7Ih1rfZgEE0zSPnQN0U=;
-        b=SdghFaL8uJkJcHLVHR4Ap7l6HzHkSxemaiOVORvSFaWVMZqgmA1RMWSrvt+yaRsuu/
-         SVX7pk2B53o1AUPuTdGB3n7RzqZzvIIPnP6bWCLf1Vcc9a6wye4DpmkHGFn/GeSmaIzo
-         Hos0rFvdRp1QfN7ZKKgnyWIFmH7BTOv4kASc5AcFX75M36eFqknaScEK98sq4EypZqRZ
-         HDGTF5jv93I+wu/oqgskUrMaTqBSHc04zWOLtmsA/UdtZ0eWZcDhMs30UIbSptREej5U
-         att5m9jv/QptQVbdOm35T+LDh7TX65yhmWTKxUplb+Mltef1YF8+HWy2fD+EPszrdB3D
-         M4ow==
-X-Gm-Message-State: AB4q+uGFnRk7cmMhCuX+nnfvh0QCccbcNyrkS3frZQjodTRu6w0xhDjN
-	KHzwmdNcIc4SEzwL5Ny3av/k89PY3NwxaR5Jv4oyq8TJlB0Utq1jWL4a1BEYjm6y
-X-Gm-Gg: AZFdTZcB/RpmBrqZ7EyhARIWe7tV6BcTlsFqvjB6LRoaE1XAbknge+w0U8v0YYXE44P
-	ysISgL9b2BbM7cWT+gNsoVay7MFoPc2AZdwV2QGBzyO55I9oHbwWWDkCjAgCDzT1JYJXolOriPL
-	Rw+zUERMERP/UJ0IgJVMBQ+IVPRwh6jd3sOjF4NoEt0hGPtAbqlrNMkApIiHpyPdSTp9LIweJ1R
-	gJ/nyGfGe+4DFuZChrZsFtk6vAR35BNsGNLe59HMlJzXX+BsgBEs+G2lZ8AsXgc55UTue2Roc3A
-	GEjL1vxpapOL2JkL47bIPYRPQam2f+LwN7dtIR80JhcIKv8Cz4Kmg6xWpdeZBqkmw6imm/mkwJq
-	Gbr95K2pfmEjBAOBSOYjniWtxYHXzDnnTshzuUPON/lDXuhTUlr3RAzVbXhzjo/+hHMXzYkHsVx
-	Tb9VP3ynxuyk8Rgmbej4M4/Nte+TdQcRImq+vYKT2PlDjFvW3EHZ7BSx4SG6EoRTI8i+GAWOMtA
-	7wy4mNVtfGY+mVhPP31BaY3cvIfO7RnYT/Va4RkogES9KreOJhMAV2nx/evD5q9554M/TBDvTfD
-	UBJZysAtaZCm1CE3zbAdKNn5LYY01bAtXgT/ucf/idzp2CTxTuLsZb/PU++qeSbd+nfneYzVBO1
-	YSf7QSJNShH/Uq+kpuk1ERlxb2cOZIVjCAqG7QfqXM7tzqaS7DgM0hi+q8nog8k+FYvc+Sjgd7e
-	he0DQyVv9+YqMnuxfJeApx+HTGXYK6NVFDbX50nb8lvE5LHh38VbLkwsllZ6GhXzWPsmlV
-X-Received: by 2002:a05:620a:690d:b0:939:6de6:9518 with SMTP id af79cd13be357-9562c001eddmr3946201185a.47.1798492105747;
-        Mon, 28 Dec 2026 13:08:25 -0800 (PST)
+        bh=1OccM0wcNb546iribtCn7v7K9ogj1U9+UJGfqqjYF58=;
+        b=Hk4AZXUrA20KcWHUkelE83cpoonPXWbYNc/8xArxIgtd4LoR5H/WlTgXXfz2oNyV3l
+         mJWn5Dy0wWrPgcNo8zbKq2RF/pqKLrRY5irNwc22Jwo7k+I0WWXVDme2UqVCv/BuyTSl
+         /t8yscebMldWfOnQY/ud4x7oNtHqkudeYyrdtIXHZb/gQ2NezGZaf71A2xu/FmWGOMSk
+         wVwWMnGgt0hgaq/NefcjMN2lBNEToZCmQp+eIQQ25Fy/jUD4HDIPKQLquLFfowtGNvVn
+         w768nsaX4HqclBav/4iWxMWGz4Hwg/a3//KqRNS9In5vjVECu78QRYgU967qXdSCF0Yb
+         TbEg==
+X-Gm-Message-State: AB4q+uHhyd+kD81tXhNlMFWX3KjlM3bYxMcqKI5m8h/CfCSbPUWldmBN
+	yEYPb1JwLnNqeQRgcPUrzPB9CYVjWPozxHDCA0RgX0qY9PW2ofPaTqqcuG0UHytV
+X-Gm-Gg: AZFdTZdiKNsWu+2oLfLHmIcO9qSN5XJrEZgRNrFubKJVj1SyWyByrYRlr32MjMKM12E
+	QTqpDJBY55AtsAqlCmVPuk0IwCdrmepyB27wCvH81QR569k2kaKainn1AAddOjE7XNrdKEYHIYq
+	XgLfpWXHOlkqtvnzn/PD5TBHgx8gIkXLHAjpTMOBRmaEOItmm2f03QteP443GKLD6XbTZf9i1I1
+	NM83mXUzN5UcLbXmCmzHb3yrS0Iitfq1OIqryRko/JsXFaspIh7W8e7hBcoOBBNf+r8PYAcInJ8
+	KvwpDG+ebdWywAee/VAPImIu4P4hNHmNXmsJjCvFSA6oJKER/FxgA1cKj3oglprlX8j2VkiDbM1
+	gE4f9Ny8f4eW66Gb3fYrc1agmuUq1sqi0SGKg0g8ZhV/xYU4yQc2S2hj4jENR6JVBHe4u8HtPf+
+	4mIHtI+FhZxYyEojWiFACpUvTs9wIDs3sJGjgcSTkn6eOoLMK1q3mV597zOV24P8uehC8r/BWi1
+	NKKiwhLfK8QH5zbxOZtJq736qrDBdgi9o1B3152h+w/xitLL06DP/MaOIqy1Gk2lg6qZ84D68a2
+	Ul0dDDt9PRs7crNnGIgqcIEnyYDqhtu517uG+UlHjnJhSwqbouMulYDLW3HYKmR11a+KrvbRBFz
+	aOtiaEdv1eWkRm1Ej+ndjZhfLucCwZw0U3igGWTyWjQitX7/60uZ5sZ7cPEGUe0g/dguR2Fmony
+	Ajc1oH4Rir82yZiTH7pVtdwzNmiqxhpGOj8ylW2+/V4uVtmn5xuJIAKqRWjCILRUhvQDz7UkaqM
+	KmmgJSo1LPcBWj3pg==
+X-Received: by 2002:a05:620a:1788:b0:94d:6c7c:f990 with SMTP id af79cd13be357-9562b3666c6mr3939138585a.27.1798492106353;
+        Mon, 28 Dec 2026 13:08:26 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:08:25 -0800 (PST)
+        Mon, 28 Dec 2026 13:08:26 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +88,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 126/423] libsepol/cil: quote the strings that need it when writing the parse tree
-Date: Mon, 28 Dec 2026 16:01:17 -0500
-Message-ID: <20261228210648.3758819-126-stephen.smalley.work@gmail.com>
+Subject: [PATCH 127/423] libsepol/cil: take a named or enclosed ipaddr argument of a call
+Date: Mon, 28 Dec 2026 16:01:18 -0500
+Message-ID: <20261228210648.3758819-127-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,263 +105,310 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-"secil2tree -A parse" writes a string without its quotes unless it
-holds white space, and what it writes often does not compile.  From
+A call that passes an ipaddr parameter by a name with a dot in it, or
+as an address in parentheses, is refused:
 
-    (filecon "/srv/www(/.*)?" any ())
+    (macro node ((ipaddr addr))
+        (nodecon addr (255.255.255.255) (u r t ((s0) (s0)))))
+    (block net (ipaddr loopback 127.0.0.1))
+    (call node (net.loopback))
+    (call node ((127.0.0.1)))
 
-it writes the path bare, which is read back as the symbol /srv/www, a
-list and the symbol ?:
+    Bad ip address or netmask: net.loopback
+    Failed to create anonymous ip address at ...
 
-    Bad filecon declaration
+    Invalid macro parameter at ...
 
-The parser drops the quotes of a quoted string, and the writer puts
-them back only around a string with white space in it.
+Both forms are accepted in a nodecon statement.
 
-Quote every string that the lexer would not read as one symbol: the
-empty string and any string with a character that a symbol cannot
-have.
+cil_build_call_args() takes every argument with a '.' or a ':' in it
+for an address, although the dot also separates the names of blocks,
+and takes a list for no argument at all.  Decide as cil_gen_nodecon()
+does: a list with one item is an address, and a string is an address
+when it has a ':' in it, or a '.' and begins with a digit.
 
-Not changed: the arguments of a call in the tree after the build
-phase, which write_call_args_tree() writes.
-
-Reference: ANT-2026-02Z8HOG8
-Fixes: 0b31424ac714 ("libsepol/cil: Create functions to write the CIL AST")
+Fixes: 9ac9d2dab408 ("libsepol/cil: Fix anonymous IP address call arguments")
+Reference: ANT-2026-O10Q9YW6
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsepol/cil/src/cil_write_ast.c    |  26 +++---
- libsepol/tests/libsepol-tests.c     |   2 +
- libsepol/tests/test-cil-write-ast.c | 139 ++++++++++++++++++++++++++++
- libsepol/tests/test-cil-write-ast.h |  10 ++
- 4 files changed, 166 insertions(+), 11 deletions(-)
- create mode 100644 libsepol/tests/test-cil-write-ast.c
- create mode 100644 libsepol/tests/test-cil-write-ast.h
+ libsepol/cil/src/cil_resolve_ast.c    |  18 ++-
+ libsepol/tests/libsepol-tests.c       |   2 +
+ libsepol/tests/test-cil-call-ipaddr.c | 186 ++++++++++++++++++++++++++
+ libsepol/tests/test-cil-call-ipaddr.h |  10 ++
+ 4 files changed, 212 insertions(+), 4 deletions(-)
+ create mode 100644 libsepol/tests/test-cil-call-ipaddr.c
+ create mode 100644 libsepol/tests/test-cil-call-ipaddr.h
 
-diff --git a/libsepol/cil/src/cil_write_ast.c b/libsepol/cil/src/cil_write_ast.c
-index 879fd82d25b2..7b95a93317e2 100644
---- a/libsepol/cil/src/cil_write_ast.c
-+++ b/libsepol/cil/src/cil_write_ast.c
-@@ -30,7 +30,6 @@
+diff --git a/libsepol/cil/src/cil_resolve_ast.c b/libsepol/cil/src/cil_resolve_ast.c
+index a073e73ccd81..7d9f432f4d1d 100644
+--- a/libsepol/cil/src/cil_resolve_ast.c
++++ b/libsepol/cil/src/cil_resolve_ast.c
+@@ -30,6 +30,7 @@
+ #include <stdlib.h>
  #include <stdio.h>
- #include <stdint.h>
- #include <inttypes.h>
--#include <ctype.h>
+ #include <string.h>
++#include <ctype.h>
  
- #include "cil_internal.h"
- #include "cil_flavor.h"
-@@ -1712,18 +1711,23 @@ static int __write_parse_ast_node_helper(struct cil_tree_node *node,
- 		else
- 			fprintf(args->out, "()\n");
- 	} else {
-+		/* The characters of an unquoted symbol, see cil_lexer.l */
-+		static const char symbol_chars[] =
-+			"abcdefghijklmnopqrstuvwxyz"
-+			"ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-+			"0123456789"
-+			"[].@=/*-_$%+!|&^:~`#{}'<>?,";
- 		char *str = (char *)node->data;
--		size_t len = strlen(str);
--		size_t i;
+ #include <sepol/policydb/conditional.h>
  
--		for (i = 0; i < len; i++) {
--			if (isspace((unsigned char)str[i])) {
--				fprintf(args->out, "\"%s\"\n", str);
--				return SEPOL_OK;
--			}
--		}
--
--		fprintf(args->out, "%s\n", (char *)node->data);
-+		/*
-+		 * The parser drops the quotes of a quoted string, so
-+		 * quote everything that would not be read back as a
-+		 * single symbol, including the empty string.
-+		 */
-+		if (str[0] == '\0' || str[strspn(str, symbol_chars)] != '\0')
-+			fprintf(args->out, "\"%s\"\n", str);
-+		else
-+			fprintf(args->out, "%s\n", str);
- 	}
- 
- 	return SEPOL_OK;
+@@ -3233,18 +3234,27 @@ static int cil_build_call_args(struct cil_tree_node *call_node,
+ 			break;
+ 		}
+ 		case CIL_IPADDR: {
+-			if (arg_node->data == NULL) {
++			struct cil_tree_node *str_node = arg_node;
++			const char *str;
++			/* A literal address may be written in parentheses */
++			if (arg_node->cl_head != NULL &&
++			    arg_node->cl_head->next == NULL) {
++				str_node = arg_node->cl_head;
++			}
++			str = str_node->data;
++			if (str == NULL) {
+ 				cil_tree_log(call_node, CIL_ERR,
+ 					     "Invalid macro parameter");
+ 				cil_destroy_args(arg);
+ 				rc = SEPOL_ERR;
+ 				goto exit;
+-			} else if (strchr(arg_node->data, '.') ||
+-				   strchr(arg_node->data, ':')) {
++			} else if (str_node != arg_node || strchr(str, ':') ||
++				   (strchr(str, '.') &&
++				    isdigit((unsigned char)str[0]))) {
+ 				struct cil_ipaddr *ipaddr = NULL;
+ 				struct cil_tree_node *addr_node = NULL;
+ 				cil_ipaddr_init(&ipaddr);
+-				rc = cil_fill_ipaddr(arg_node, ipaddr);
++				rc = cil_fill_ipaddr(str_node, ipaddr);
+ 				if (rc != SEPOL_OK) {
+ 					cil_tree_log(
+ 						call_node, CIL_ERR,
 diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
-index d2959f1b3c1c..05dced510a06 100644
+index 05dced510a06..707cd49727e4 100644
 --- a/libsepol/tests/libsepol-tests.c
 +++ b/libsepol/tests/libsepol-tests.c
-@@ -47,6 +47,7 @@
- #include "test-permissive.h"
- #include "test-mls-cats.h"
- #include "test-cil-genfscon.h"
-+#include "test-cil-write-ast.h"
- #include "test-cil-policy.h"
- #include "test-cil-write-ast-classorder.h"
- 
-@@ -120,6 +121,7 @@ static bool do_tests(int interactive, int verbose)
- 	DECLARE_SUITE(permissive);
- 	DECLARE_SUITE(mls_cats);
- 	DECLARE_SUITE(cil_genfscon);
-+	DECLARE_SUITE(cil_write_ast);
- 	DECLARE_SUITE(cil_policy);
- 	DECLARE_SUITE(cil_write_ast_classorder);
- 
-diff --git a/libsepol/tests/test-cil-write-ast.c b/libsepol/tests/test-cil-write-ast.c
+@@ -26,6 +26,7 @@
+ #include "test-cil-netifcon.h"
+ #include "test-cil-policy-conf.h"
+ #include "test-cil-order.h"
++#include "test-cil-call-ipaddr.h"
+ #include "test-expander.h"
+ #include "test-expander-xperms.h"
+ #include "test-deps.h"
+@@ -100,6 +101,7 @@ static bool do_tests(int interactive, int verbose)
+ 	DECLARE_SUITE(cil_netifcon);
+ 	DECLARE_SUITE(cil_policy_conf);
+ 	DECLARE_SUITE(cil_order);
++	DECLARE_SUITE(cil_call_ipaddr);
+ 	DECLARE_SUITE(expander);
+ 	DECLARE_SUITE(expander_xperms);
+ 	DECLARE_SUITE(deps);
+diff --git a/libsepol/tests/test-cil-call-ipaddr.c b/libsepol/tests/test-cil-call-ipaddr.c
 new file mode 100644
-index 000000000000..04d39f7e0222
+index 000000000000..0e0096be7233
 --- /dev/null
-+++ b/libsepol/tests/test-cil-write-ast.c
-@@ -0,0 +1,139 @@
-+#include "test-cil-write-ast.h"
++++ b/libsepol/tests/test-cil-call-ipaddr.c
+@@ -0,0 +1,186 @@
++#include "test-cil-call-ipaddr.h"
++
++#include "helpers.h"
 +
 +#include <sepol/cil/cil.h>
 +#include <sepol/policydb.h>
 +
-+#include <stdio.h>
-+#include <stdlib.h>
++#include <arpa/inet.h>
 +#include <string.h>
 +
 +extern int mls;
 +
-+/* A minimal policy with strings that are only valid when quoted */
-+static const char quoting_policy[] =
-+	"(class file (read))\n"
-+	"(classorder (file))\n"
-+	"(sid kernel)\n"
-+	"(sidorder (kernel))\n"
-+	"(user system_u)\n"
-+	"(role object_r)\n"
-+	"(type www_t)\n"
-+	"(type tmp_t)\n"
-+	"(sensitivity s0)\n"
-+	"(sensitivityorder (s0))\n"
-+	"(category c0)\n"
-+	"(categoryorder (c0))\n"
-+	"(allow www_t self (file (read)))\n"
-+	"(roletype object_r www_t)\n"
-+	"(roletype object_r tmp_t)\n"
-+	"(userrole system_u object_r)\n"
-+	"(userlevel system_u (s0))\n"
-+	"(userrange system_u ((s0) (s0)))\n"
-+	"(context www_con (system_u object_r www_t ((s0) (s0))))\n"
-+	"(sidcontext kernel www_con)\n"
-+	"(typetransition www_t tmp_t file \"a;b\" www_t)\n"
-+	"(filecon \"/srv/www(/.*)?\" any www_con)\n"
-+	"(filecon \"/srv/my files\" file www_con)\n"
-+	"(filecon \"/usr/lib/.*\\.so\" file www_con)\n"
-+	"(filecon \"\" any www_con)\n";
++static const char base[] = "(class file (read))\n"
++			   "(classorder (file))\n"
++			   "(sid kernel)\n"
++			   "(sidorder (kernel))\n"
++			   "(category c0)\n"
++			   "(categoryorder (c0))\n"
++			   "(sensitivity s0)\n"
++			   "(sensitivityorder (s0))\n"
++			   "(user u)\n"
++			   "(role r)\n"
++			   "(userrole u r)\n"
++			   "(userlevel u (s0))\n"
++			   "(userrange u ((s0) (s0)))\n"
++			   "(type t)\n"
++			   "(roletype r t)\n"
++			   "(allow t self (file (read)))\n"
++			   "(sidcontext kernel (u r t ((s0) (s0))))\n"
++			   "(ipaddr addr 192.0.2.0)\n"
++			   "(ipaddr mask 255.255.255.0)\n"
++			   "(block net\n"
++			   "  (ipaddr addr 198.51.0.0)\n"
++			   "  (ipaddr mask 255.255.0.0)\n"
++			   "  (ipaddr addr6 2001:db8::)\n"
++			   "  (ipaddr mask6 ffff:ffff::))\n"
++			   "(macro m ((ipaddr A) (ipaddr M))\n"
++			   "  (nodecon A M (u r t ((s0) (s0)))))\n";
 +
-+int cil_write_ast_test_init(void)
++int cil_call_ipaddr_test_init(void)
 +{
 +	return 0;
 +}
 +
-+int cil_write_ast_test_cleanup(void)
++int cil_call_ipaddr_test_cleanup(void)
 +{
 +	return 0;
 +}
 +
-+/* Compile a CIL policy to its file contexts and its binary policy */
-+static int compile_cil(const char *name, const char *data, size_t size,
-+		       char **fc, size_t *fc_len, void **image,
-+		       size_t *image_len)
++static int compile_call(const char *call, sepol_policydb_t **sepol_db)
 +{
-+	struct cil_db *db = NULL;
-+	sepol_policydb_t *pdb = NULL;
++	cil_db_t *db = NULL;
 +	int rc;
 +
 +	cil_db_init(&db);
 +	cil_set_mls(db, mls);
 +
-+	rc = cil_add_file(db, name, data, size);
-+	if (rc == 0)
-+		rc = cil_compile(db);
-+	if (rc == 0)
-+		rc = cil_build_policydb(db, &pdb);
-+	if (rc == 0)
-+		rc = cil_filecons_to_string(db, fc, fc_len);
-+	if (rc == 0)
-+		rc = sepol_policydb_to_image(NULL, pdb, image, image_len);
++	rc = cil_add_file(db, "base.cil", base, strlen(base));
++	CU_ASSERT_FATAL(rc == SEPOL_OK);
++	rc = cil_add_file(db, "call.cil", call, strlen(call));
++	CU_ASSERT_FATAL(rc == SEPOL_OK);
++	rc = cil_compile(db);
++	if (rc == SEPOL_OK)
++		rc = cil_build_policydb(db, sepol_db);
 +
-+	sepol_policydb_free(pdb);
 +	cil_db_destroy(&db);
 +
 +	return rc;
 +}
 +
-+/*
-+ * The parser stores a quoted string without its quotes, so the writer of the
-+ * parse tree must quote every string that is not a valid symbol. Otherwise
-+ * its output does not compile or, with a ';', compiles to another policy.
-+ */
-+static void test_cil_write_parse_ast_quoting(void)
++/* The policy must hold exactly one node context, with this addr and mask. */
++static void check_accepted(const char *call, int family, const char *addr,
++			   const char *mask)
 +{
-+	struct cil_db *db = NULL;
-+	char *parse = NULL, *fc1 = NULL, *fc2 = NULL;
-+	void *image1 = NULL, *image2 = NULL;
-+	size_t parse_len = 0, fc1_len = 0, fc2_len = 0;
-+	size_t image1_len = 0, image2_len = 0;
-+	FILE *out;
++	sepol_policydb_t *sepol_db = NULL;
++	const ocontext_t *c;
++	char abuf[INET6_ADDRSTRLEN], mbuf[INET6_ADDRSTRLEN];
 +
-+	cil_db_init(&db);
-+	CU_ASSERT_FATAL(cil_add_file(db, "quoting.cil", quoting_policy,
-+				     strlen(quoting_policy)) == 0);
++	CU_ASSERT_FATAL(compile_call(call, &sepol_db) == SEPOL_OK);
 +
-+	out = open_memstream(&parse, &parse_len);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(out);
-+	CU_ASSERT(cil_write_parse_ast(out, db) == 0);
-+	CU_ASSERT_FATAL(fclose(out) == 0);
-+	CU_ASSERT_PTR_NOT_NULL_FATAL(parse);
-+	cil_db_destroy(&db);
-+
-+	/* one token per line: strings are quoted, symbols are not */
-+	CU_ASSERT_PTR_NOT_NULL(strstr(parse, " \"/srv/www(/.*)?\"\n"));
-+	CU_ASSERT_PTR_NOT_NULL(strstr(parse, " \"/srv/my files\"\n"));
-+	CU_ASSERT_PTR_NOT_NULL(strstr(parse, " \"/usr/lib/.*\\.so\"\n"));
-+	CU_ASSERT_PTR_NOT_NULL(strstr(parse, " \"a;b\"\n"));
-+	CU_ASSERT_PTR_NOT_NULL(strstr(parse, " \"\"\n"));
-+	CU_ASSERT_PTR_NOT_NULL(strstr(parse, " filecon\n"));
-+	CU_ASSERT_PTR_NOT_NULL(strstr(parse, " www_t\n"));
-+
-+	/* the parse tree compiles to the same policy as its source */
-+	CU_ASSERT(compile_cil("quoting.cil", quoting_policy,
-+			      strlen(quoting_policy), &fc1, &fc1_len, &image1,
-+			      &image1_len) == 0);
-+	CU_ASSERT(compile_cil("parse.cil", parse, parse_len, &fc2, &fc2_len,
-+			      &image2, &image2_len) == 0);
-+	if (fc1 != NULL && fc2 != NULL && image1 != NULL && image2 != NULL) {
-+		CU_ASSERT(fc1_len == fc2_len && memcmp(fc1, fc2, fc1_len) == 0);
-+		CU_ASSERT(image1_len == image2_len &&
-+			  memcmp(image1, image2, image1_len) == 0);
++	if (family == AF_INET) {
++		CU_ASSERT_PTR_NULL(sepol_db->p.ocontexts[OCON_NODE6]);
++		c = sepol_db->p.ocontexts[OCON_NODE];
++		CU_ASSERT_PTR_NOT_NULL_FATAL(c);
++		inet_ntop(family, &c->u.node.addr, abuf, sizeof(abuf));
++		inet_ntop(family, &c->u.node.mask, mbuf, sizeof(mbuf));
++	} else {
++		CU_ASSERT_PTR_NULL(sepol_db->p.ocontexts[OCON_NODE]);
++		c = sepol_db->p.ocontexts[OCON_NODE6];
++		CU_ASSERT_PTR_NOT_NULL_FATAL(c);
++		inet_ntop(family, c->u.node6.addr, abuf, sizeof(abuf));
++		inet_ntop(family, c->u.node6.mask, mbuf, sizeof(mbuf));
 +	}
++	CU_ASSERT_STRING_EQUAL(abuf, addr);
++	CU_ASSERT_STRING_EQUAL(mbuf, mask);
++	CU_ASSERT_PTR_NULL(c->next);
 +
-+	free(image2);
-+	free(image1);
-+	free(fc2);
-+	free(fc1);
-+	free(parse);
++	sepol_policydb_free(sepol_db);
 +}
 +
-+int cil_write_ast_add_tests(CU_pSuite suite)
++static void check_rejected(const char *call)
 +{
-+	if (NULL == CU_add_test(suite, "cil_write_parse_ast_quoting",
-+				test_cil_write_parse_ast_quoting)) {
++	sepol_policydb_t *sepol_db = NULL;
++
++	CU_ASSERT(compile_call(call, &sepol_db) != SEPOL_OK);
++
++	sepol_policydb_free(sepol_db);
++}
++
++static void test_cil_call_ipaddr_name(void)
++{
++	check_accepted("(call m (addr mask))", AF_INET, "192.0.2.0",
++		       "255.255.255.0");
++}
++
++static void test_cil_call_ipaddr_qualified_name(void)
++{
++	check_accepted("(call m (net.addr net.mask))", AF_INET, "198.51.0.0",
++		       "255.255.0.0");
++	check_accepted("(call m (.net.addr .mask))", AF_INET, "198.51.0.0",
++		       "255.255.255.0");
++	check_accepted("(call m (net.addr6 .net.mask6))", AF_INET6,
++		       "2001:db8::", "ffff:ffff::");
++}
++
++static void test_cil_call_ipaddr_address(void)
++{
++	check_accepted("(call m (203.0.113.0 mask))", AF_INET, "203.0.113.0",
++		       "255.255.255.0");
++	check_accepted("(call m (fd00:: ff00::))", AF_INET6,
++		       "fd00::", "ff00::");
++	check_accepted("(call m (::ffff:192.0.2.0 ffff::))", AF_INET6,
++		       "::ffff:192.0.2.0", "ffff::");
++}
++
++static void test_cil_call_ipaddr_enclosed_address(void)
++{
++	check_accepted("(call m ((203.0.113.0) mask))", AF_INET, "203.0.113.0",
++		       "255.255.255.0");
++	check_accepted("(call m (addr (255.255.255.128)))", AF_INET,
++		       "192.0.2.0", "255.255.255.128");
++	check_accepted("(call m ((fd00::) (ff00::)))", AF_INET6,
++		       "fd00::", "ff00::");
++}
++
++static void test_cil_call_ipaddr_invalid(void)
++{
++	check_rejected("(call m (() mask))");
++	check_rejected("(call m ((()) mask))");
++	check_rejected("(call m (((203.0.113.0)) mask))");
++	check_rejected("(call m ((203.0.113.0 203.0.113.1) mask))");
++	check_rejected("(call m ((addr) mask))");
++	check_rejected("(call m ((net.addr) mask))");
++	check_rejected("(call m (203.0.113 mask))");
++	check_rejected("(call m (net.missing mask))");
++}
++
++int cil_call_ipaddr_add_tests(CU_pSuite suite)
++{
++	if (NULL == CU_add_test(suite, "cil_call_ipaddr_name",
++				test_cil_call_ipaddr_name)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	if (NULL == CU_add_test(suite, "cil_call_ipaddr_qualified_name",
++				test_cil_call_ipaddr_qualified_name)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	if (NULL == CU_add_test(suite, "cil_call_ipaddr_address",
++				test_cil_call_ipaddr_address)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	if (NULL == CU_add_test(suite, "cil_call_ipaddr_enclosed_address",
++				test_cil_call_ipaddr_enclosed_address)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	if (NULL == CU_add_test(suite, "cil_call_ipaddr_invalid",
++				test_cil_call_ipaddr_invalid)) {
 +		CU_cleanup_registry();
 +		return CU_get_error();
 +	}
 +	return 0;
 +}
-diff --git a/libsepol/tests/test-cil-write-ast.h b/libsepol/tests/test-cil-write-ast.h
+diff --git a/libsepol/tests/test-cil-call-ipaddr.h b/libsepol/tests/test-cil-call-ipaddr.h
 new file mode 100644
-index 000000000000..510ef8316bc1
+index 000000000000..5c22fe07fb2b
 --- /dev/null
-+++ b/libsepol/tests/test-cil-write-ast.h
++++ b/libsepol/tests/test-cil-call-ipaddr.h
 @@ -0,0 +1,10 @@
-+#ifndef TEST_CIL_WRITE_AST_H__
-+#define TEST_CIL_WRITE_AST_H__
++#ifndef TEST_CIL_CALL_IPADDR_H__
++#define TEST_CIL_CALL_IPADDR_H__
 +
 +#include <CUnit/Basic.h>
 +
-+int cil_write_ast_test_init(void);
-+int cil_write_ast_test_cleanup(void);
-+int cil_write_ast_add_tests(CU_pSuite suite);
++int cil_call_ipaddr_test_init(void);
++int cil_call_ipaddr_test_cleanup(void);
++int cil_call_ipaddr_add_tests(CU_pSuite suite);
 +
 +#endif
 -- 
