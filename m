@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798492163;
-	b=jv5JecUfw5Q2AIVNTYY7pmR7CZdsVDnXbTArFOfeK/yOsUnmim316x6hWsZXZbt8LlSe
-	 59qDthZulrAz7E1TxAgQnwjY0vxQlXj2DhfuDTYnoKWtygX5zjE+qRNUU9TSbmLbg1Rx4
-	 IYq4ZRPpqoeEJWjKuxCDXJw9xKKvyB18bM2F+6th8RzH5jHv8LkK5xvrL01RzTApq8sc9
-	 vFxkVAKaBkq7I9wPtPF09czwXPadUBQkG7u5sHLoStTET7MRTkgXZYOOVs5aFJ91dOYnx
-	 Gjl2/pY841t3vu2+bX4wM+Zi4WIyrVbaQahsMHIMk4qExobnaYmwZjaKOo0HazMUZsg==
+	b=WWvWz24GOAY62JTjv7bW+ilr3sVA9MzUxphx0Nn7Bopr05IaP1QmVIDYLMhkjdge5tuy
+	 rpwcMV8FkIsTkCPduTouQsaWVkz1Pt6RRTpy7OUOmsPVafn9Cc0y+2v0BjtkCOCFlrb3E
+	 NC5UZ6t7T0argVP4PQvI0mIJ8Dr9IvPiMXggWSCicYt9mz3oSmVpBBvG/NLfWuwVPNavC
+	 Q8IxWjXaHa4CTzCJjKTh581Barrby1qSSNiC4DWejpL9e+2HUQSg4YWj+qEucZKQGRqL2
+	 wdw0WIm1dYEVYqdbZMOVaJ/aIQ9I8LXCnhPFLoJvpUXRpVrNmhLeTyfLYFTes9CnpFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798492163;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=xrv1xsKwsQzHo8kqVo1ZCC4kojwF9BMeggU1iY5Ep5k=;
-	b=QfSSS7A9pGGMxLz7eWbiLB37A3JgE3iFhZUKHm13A2dgb+a4QcJf75UokNAKq85EQNKa
-	 CXGgWfRTR+Znxi8GpPlzjq7aO4ooUlQT3lorkpxIjlUKfv/UgzzzclHAHXj7W+9qYagON
-	 I5ZwVTWLvLTFIm/ZZN7btD2VsL6VBfYa6pkPrCy/1K6e6jsTTW0qE2I3Pc/nSWhvBT8Wk
-	 5T/iXIMSqxh0pt4i5uEQRbPBgpWETJOVvcl6+btGbLLfSxALybXu9imhWRaDO2LnV40ST
-	 +O7TIbUiTipz6yI6G7Wy4khAmujrNgQPDskuZ2B4O5iVnlZ30qZQaVpr2erJR8RZO0w==
+	bh=o+sF99y0TGfganelKUfJ3uAbw4IMRZt5DB3KSWV5W3Q=;
+	b=AYyqGuB4JSk2hYnw/mVAIJ18A9rWEgzYaAFh5ZcUK5wd4Io6xFXBshqpwuIDFnmdhxOr
+	 Z7mTzbL2bkA4YZbSofVm4LpSN+9UQ1RPYp1DdRb1q2POt9sNEdkYCluBTV9xva8Bzl2OW
+	 OZqbknckNfUYVbEV34Pnyqbp40wvE/5LP5F3lLnwwesgsB6zXe3lQtlmINPSGDy7HCoSX
+	 B7eDjakwMoQu+v69wlw67pAi8cUUlZtUTdrAWr/3QJa9dGvkGnCWBJPZjugCuHcIGQ8OS
+	 QbsWwezKEnmtVbvkHMKLOZpeZvBbIG6KpiXV1LCq2/3cpCvyhS82AKCuQ6Sx5I7AiyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kc7qx1Ak;
-	arc=none smtp.remote-ip=209.85.222.180
-Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="KdYoea/E";
+	arc=none smtp.remote-ip=209.85.222.176
+Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB83F606A698
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB83F606A698
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 440E9606A692
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 440E9606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kc7qx1Ak
-Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-952e66f8555so694966685a.1
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KdYoea/E
+Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-94b0361b7cfso551682685a.3
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798492162; x=1799096962; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xrv1xsKwsQzHo8kqVo1ZCC4kojwF9BMeggU1iY5Ep5k=;
-        b=kc7qx1AknpAbv7wid/FZRRSHuf2wGLbliGqTrpmakgetmcfEIaS7RL9ro0e4YOEzXI
-         7HgFdPG+Mim1oi5rOK/nBI8BzBOFkuHbc0rO5TuqcxVC2gnwiMMKUVCfcK9C3fW2gZFs
-         hsrrL9OzMMerynridiW2aBOLzmiLi+KCOBBZSjDPiOfLKpkWOpB47IZGDiAare3tDuZY
-         1ppZbZWIOQ+yqE8zFBFKDBQwJJKI51Fa5je7S1P9d6VlACWAtFWzI5Iu2WxgHVK36p/Q
-         HPjUwr5KLwREL19kuE9ZTdxOS6B0ty7XFdNIufi6O4o7VUzHry7WohjQtX77Fy1Pg9Ps
-         1YmA==
+        bh=o+sF99y0TGfganelKUfJ3uAbw4IMRZt5DB3KSWV5W3Q=;
+        b=KdYoea/EIbjEESVe7PmlHnZoQT20llrA+Ygh/OjO2pDGy5NfteUfgGZchKUNLZnIAJ
+         j/5xEr7nmSwcijERw6smUvHytyMsVB6Tm+T4e4KO1ouO/XcfyHiwl6TgUcF1XOhbPAvW
+         ZIQkkbe9O62iUoc1SieggfDNxRkrcVGRwNBoVRztFbH3g1ir+mJoHBDBn51OqFZaYR5e
+         otH0h2+Ajp2UNszsZJcpkXoPttK34lVtodbPaUwODQsA7DJSJfsrUEEiYGzeScaotTGL
+         0feSAF409uqChDuDjadUJKfMmetlBEXdCvEea/nkRCo7VhHGsjvUa1ltl0XgTHHv2Evy
+         abnQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798492162; x=1799096962;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xrv1xsKwsQzHo8kqVo1ZCC4kojwF9BMeggU1iY5Ep5k=;
-        b=FJFhFfU4tRrLApGz81wIOV2ZcuCe6yktJs6rWQO+zpRnlYeRxRekSJMNgeB4AGfUBx
-         An3H2CUoghIuYXpDFgYvyyrqHO1D5NKC935BEnVWUnnpE2BMnKGgII2XF3WfNp5lbEDX
-         Ub8ccoNa6FfNBDJU0GHRZHB4luL5pI8KzuaNQW31rV+YGEhY0z6CMZ+h/531XBU/iv1/
-         IpKeC9qEUc06dBbMtyKItOo9c+konQgksQPoHvON7rdGDeisy/EN0oPsGeeH0AVqmvvJ
-         YHPEPRQK1zhuKx2/OG0rcWf8SYr/uca5nT3v0OqIUp8OadkKPZuvyvceFX2EmWTt/+BA
-         yTfg==
-X-Gm-Message-State: AB4q+uHlhll7av6wnPfz4o26LgH3BUnVilW702i78GlHQVG02JVjDzYf
-	R/22fm7UOEQqlY6cP/pZSjGUP6RV0qsuuc/G1mhCyaAmnPR85L5YJcvR4L5a1N1C
-X-Gm-Gg: AZFdTZde2AlgH6SrVRcdcwz+eY96o2yDfIjCo7U6dCmCAWGMcUioM7Rjwo6zhSUbq+2
-	ig245YzMkZoKKo408LO2irBgtzefuYPFTb57vzHz/Tr0cfUmxiE0XSwL0fSnPDyvwuDL7wJSu0J
-	X4nkw7PbB9595A9YstCj0r12W5JENn8TMY0ZJcTyhYR20NbUdT2RVL+Thy2e/p+M0tQr+Mm86Wa
-	NPqUjWNpFhvM7kscHukveBZNtLxp9zZ99E6emTIDHJ+XZh8Wyv/XFXFux4B28Y7U1sZ1iIADSEr
-	TCtV7GeYLOj2AxQ6Xo+bW/BqKrBa2KQOxdzUeEFRfRE3Js1QSiJR3/KUz2PofGFYAdVYImgSGKm
-	D051Ew3zZN9IZEaEBJtkT8ayJULKWkdE7HtYGYmos47XBguMUxRHTnAP2kSJj5WLNgqKjpX2/UE
-	ClOsfqfEByXi5Hjz1WfSEzxE3nP4NeNiqf65xZ7JLaNJXehwo4V6U0gXu9jlRx0geFlI+oVANBL
-	+9wCbyjQY0M7C0u6rQ3PtiKiX3pYv+rWVPnQKFpy6YShEOiD8HHT85cesLqRlqBZvYIIl8Fk/AP
-	Fwi/Iq9ahV7rNGxDzZed6qKsgVXMXNRwTGNX2AY2giSzFoPLWBi46o73Z3IUIELh4jAeCa4q+CX
-	vY9mBYDjxMo4MBBv8UTHLpSUvm2MmsfAsOz9LG2i4MpmBnqf8l89wHQjxOl9M57zXG7xvFB95Yk
-	CGvZxZzOyNbKsZMDs7m4CZ1ZnOsrzPY38M9bYDx4NPBghsOXHCGovipF/Q73y54B1A16V8
-X-Received: by 2002:a05:620a:2a16:b0:954:4681:7d24 with SMTP id af79cd13be357-9562c8c0c51mr3464050385a.40.1798492161777;
-        Mon, 28 Dec 2026 13:09:21 -0800 (PST)
+        bh=o+sF99y0TGfganelKUfJ3uAbw4IMRZt5DB3KSWV5W3Q=;
+        b=QBZr5kBf2E6B712NipJyzfPLslB9ppjZ4Z8QBmkt8Q7zXZN3T3fXGiZsAmhHd25CX+
+         euelJvvKsWh1xDJrUGFktLLdkK+ZSLuXporgBPpeRKCIJ+kxFA0428A+gpfSy8Jp/hb+
+         u/1ICVWtlM30dpYq9TqNL/PBfKcPA1wrg0DnWPAt7grSPqW9DYUcVnhlCaFz0Och+ZmG
+         dNKZ7NV1M8Azl47f4qVv1a1ygI2Z2O6aiiezO65WiCkV7x426S/EUPUWLVs0UlWKAEpI
+         YAf0Inp3Vkt5+DzwQtKt6cfCkUPFHXjy9q1fP9cdyZGmu7QVVh4A8XWMR3LEyq0Ny8uX
+         Qlow==
+X-Gm-Message-State: AB4q+uFH6frEBDQanqjMW1hinHCkFDJvYSOqA7gHCGHtvQZn139t74eV
+	TqapN7qHdNylOEBwlg6wEpOqLnuwyj+wF1nSB0V9exgT/eyHskh5AlfcwCKEMlPk
+X-Gm-Gg: AZFdTZfwRHX+90XppAjtJstrX+zKCvlsKv0uW/2EfAVNH/EJCQ0mGVVNIj4V1qomWiz
+	rbwxj7eoQL3blnyF7uh7O+K9GFvde+0o8uyTrKVoFXOIkj4ow8XZdhCNwtLjjlkwcHMH53Xfi9+
+	ikmzrj3xc+K+RshelR9b8dgglnNjRXLQWxNMxvjMwQZnoKbTQvkIwbwdHIXX6IydCgHHdpVr6xo
+	WKBefkrwGYkkstPjNrKux8mzIlHYCV80MY+e4V11xiEBfTazAC3Vp6o1xPGrdvmDZ/0s9CKGz3H
+	kcZeUZ7q6irFGFaH9e4/FIoPbsdOpuWXiSTOGx+XbH0ZiAlESzAjXs2je1aaDDzZrz5iUsd0Ujh
+	Ap286EuNsOWEeM8w6K90OAW6v2eD65asNq+xYyAZmiqFho0OFS37Z1eJaVJBA71+THNJ2aZwJMS
+	chs2Nwjro6uglyf5BDZbB18T6cPaKtoZ6c3KEKtxYDAJaaqtmtmOBDNydTdkx3sC+3TaFhioay5
+	BDheX+tPy06wdObdfU7jc+mvFtn81TFuqhsnCIKWPCtimOKvNxI5Nc8BMN1veZLVbRqaAkZRoG0
+	ffIWqG37fktcmqvQkofHmAp3KebYUdNIGxUZVbJG/mSnYbufDQvf7wyZQjXzLM+y3GWA/XNY32n
+	oCY7qrQXOHd5sIGoRM87YysAPB4d7A03FJ+vWZg+VnUq/2VXJRKmVul2O6UqJJ0mCwFxoZkqNyV
+	2Y9eAMbF/Glv6vCURV/m9udcefhDlTpQfsRn5ZbXpmNqWNCOaDDs4aXLIC/6k2xWHWgREg
+X-Received: by 2002:a05:620a:2848:b0:955:3565:6e7 with SMTP id af79cd13be357-9562ac99be5mr3828311885a.36.1798492162316;
+        Mon, 28 Dec 2026 13:09:22 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:09:21 -0800 (PST)
+        Mon, 28 Dec 2026 13:09:22 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 222/423] libsemanage: do not copy a file through the name of a module with .tmp
-Date: Mon, 28 Dec 2026 16:02:53 -0500
-Message-ID: <20261228210648.3758819-222-stephen.smalley.work@gmail.com>
+Subject: [PATCH 223/423] newrole: fail when the class of the terminal cannot be looked up
+Date: Mon, 28 Dec 2026 16:02:54 -0500
+Message-ID: <20261228210648.3758819-223-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,251 +104,256 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A file is copied by writing it to the name of the destination with
-.tmp at its end, which is then renamed.  The directory modules/disabled
-of a store has an empty file for each module that is disabled, named
-after the module, and a.tmp is a valid name for a module.  When the
-store is copied at the start of a transaction and the modules a and
-a.tmp are both disabled, the copy of the file a goes through a.tmp.
-Where the directory lists a.tmp first, its copy is lost in that, and
-the module a.tmp is enabled again by a transaction that has nothing to
-do with it, with no message.
+newrole asks for the label that the terminal gets with the new
+context, with the class that string_to_security_class() returns for
+chr_file.  That is 0 when the lookup fails, for instance because no
+more files can be opened.  No type_change rule is for a class 0, so
+the answer is a label with the type that the terminal has now, and the
+shell of the new role is started on a terminal with the type of the old
+one, in enforcing mode as well, with no message.
 
-End the name of the temporary file with ~tmp.  A module name has no
-tilde, and the name is as long as before, so that a store with the
-longest names can still be copied.
+Treat a class of 0 as the other failures to get the new label: an
+error in enforcing mode, a warning and no relabel otherwise.
 
-Reference: ANT-2026-8T87Y8V3
+Reference: ANT-2026-TX5GX1PP
+Fixes: 76913d8adb61 ("Deprecate use of flask.h and av_permissions.h.")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsemanage/src/semanage_store.c              |   8 +-
- libsemanage/tests/.gitignore                  |   1 +
- libsemanage/tests/Makefile                    |   6 +
- .../tests/regression/test_copy_file_tmp.c     | 131 ++++++++++++++++++
- .../tests/regression/test_failed_install.c    |   4 +-
- 5 files changed, 147 insertions(+), 3 deletions(-)
- create mode 100644 libsemanage/tests/regression/test_copy_file_tmp.c
+ policycoreutils/.gitignore                    |   1 +
+ policycoreutils/newrole/Makefile              |   6 +-
+ policycoreutils/newrole/newrole.c             |  13 +-
+ .../newrole/tests/test_tty_class.c            | 153 ++++++++++++++++++
+ 4 files changed, 169 insertions(+), 4 deletions(-)
+ create mode 100644 policycoreutils/newrole/tests/test_tty_class.c
 
-diff --git a/libsemanage/src/semanage_store.c b/libsemanage/src/semanage_store.c
-index 0e1c95cf6e83..a3819486d7ac 100644
---- a/libsemanage/src/semanage_store.c
-+++ b/libsemanage/src/semanage_store.c
-@@ -979,7 +979,13 @@ int semanage_copy_file(semanage_handle_t *sh, const char *src, const char *dst,
- 	char buf[4192];
- 	mode_t mask;
+diff --git a/policycoreutils/.gitignore b/policycoreutils/.gitignore
+index db1c6569d6ea..39a480259000 100644
+--- a/policycoreutils/.gitignore
++++ b/policycoreutils/.gitignore
+@@ -1,5 +1,6 @@
+ load_policy/load_policy
+ newrole/newrole
++newrole/tests/test_tty_class
+ newrole/tests/test_tty_label
+ newrole/tests/test_controlling_tty
+ run_init/open_init_pty
+diff --git a/policycoreutils/newrole/Makefile b/policycoreutils/newrole/Makefile
+index 54574acb4899..c807fe03fb9e 100644
+--- a/policycoreutils/newrole/Makefile
++++ b/policycoreutils/newrole/Makefile
+@@ -87,16 +87,20 @@ endif
+ tests/test_tty_label: tests/test_tty_label.c newrole.c $(EXTRA_OBJS)
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< $(EXTRA_OBJS) $(LDLIBS)
  
--	n = snprintf(tmp, PATH_MAX, "%s.tmp", dst);
-+	/*
-+	 * The copy is first written to a file next to dst.  Its name must not
-+	 * be one that another file of that directory can have: the files in
-+	 * modules/disabled are named after modules, "NAME.tmp" is the name
-+	 * of a module, and '~' is a character that no module name has.
-+	 */
-+	n = snprintf(tmp, PATH_MAX, "%s~tmp", dst);
- 	if (n < 0 || n >= PATH_MAX)
- 		return -1;
- 
-diff --git a/libsemanage/tests/.gitignore b/libsemanage/tests/.gitignore
-index 080ec9c8d866..57f46a7985e8 100644
---- a/libsemanage/tests/.gitignore
-+++ b/libsemanage/tests/.gitignore
-@@ -31,5 +31,6 @@ test-genhomedircon-default-root
- /test-genhomedircon-null-user
- /test-genhomedircon-member-name
- /test-genhomedircon-context
-+/test-copy-file-tmp
- /test-hll-filter
- test-genhomedircon-conflict
-diff --git a/libsemanage/tests/Makefile b/libsemanage/tests/Makefile
-index f405ab001eff..57cf67e9bbae 100644
---- a/libsemanage/tests/Makefile
-+++ b/libsemanage/tests/Makefile
-@@ -52,6 +52,7 @@ clean distclean:
- 	rm -f test-genhomedircon-null-user
- 	rm -f test-genhomedircon-member-name
- 	rm -f test-genhomedircon-context
-+	rm -f test-copy-file-tmp
- 	rm -f test-pending-user
- 
- test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-release test-install-stale-disabled test-ro-store-clear test-genhomedircon-user-home test-genhomedircon-default-root test-pending-user test-genhomedircon-minuid test-genhomedircon-conflict
-@@ -88,6 +89,7 @@ test: all test-genhomedircon-parent test-ro-store-policydb test-read-lock-releas
- 	./test-genhomedircon-null-user
- 	./test-genhomedircon-member-name
- 	./test-genhomedircon-context
-+	./test-copy-file-tmp
- 	./test-hll-filter
- 
- test-config-empty: regression/test_config_empty.c ../src/libsemanage.a
-@@ -216,6 +218,10 @@ CONTEXT_WRAPS = sepol_context_check sepol_policydb_mls_enabled
- test-genhomedircon-context: regression/test_genhomedircon_context.c ../src/genhomedircon.c ../src/libsemanage.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< ../src/libsemanage.a $(addprefix -Wl$(COMMA)--wrap=,$(CONTEXT_WRAPS)) $(LDLIBS)
- 
-+test: test-copy-file-tmp
-+test-copy-file-tmp: regression/test_copy_file_tmp.c ../src/libsemanage.a
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
++tests/test_tty_class: tests/test_tty_class.c newrole.c $(EXTRA_OBJS)
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< $(EXTRA_OBJS) $(LDLIBS)
 +
- test: test-refresh-cil-checksum
- test-refresh-cil-checksum: regression/test_refresh_cil_checksum.c ../src/libsemanage.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
-diff --git a/libsemanage/tests/regression/test_copy_file_tmp.c b/libsemanage/tests/regression/test_copy_file_tmp.c
+ tests/test_controlling_tty: tests/test_controlling_tty.c newrole.c $(EXTRA_OBJS)
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< $(EXTRA_OBJS) $(LDLIBS)
+ 
+ TESTS = tests/test_tty_label tests/test_controlling_tty
++TESTS += tests/test_tty_class
+ 
+ test: $(TESTS)
+ 	for t in $(TESTS) ; do ./$$t || exit 1 ; done
+ 
+ clean:
+-	rm -f newrole *.o tests/test_tty_label tests/test_controlling_tty
++	rm -f newrole *.o tests/test_tty_label tests/test_tty_class tests/test_controlling_tty
+ 
+ relabel: install
+ 	/sbin/restorecon $(DESTDIR)$(BINDIR)/newrole
+diff --git a/policycoreutils/newrole/newrole.c b/policycoreutils/newrole/newrole.c
+index a8168c83643f..7afc8c516d8a 100644
+--- a/policycoreutils/newrole/newrole.c
++++ b/policycoreutils/newrole/newrole.c
+@@ -764,6 +764,7 @@ static int relabel_tty(const char *ttyn, const char *new_context,
+ 	char *tty_con = NULL;
+ 	char *new_tty_con = NULL;
+ 	char *raw_context = NULL;
++	security_class_t tty_class;
+ 
+ 	if (!ttyn)
+ 		return 0;
+@@ -798,10 +799,16 @@ static int relabel_tty(const char *ttyn, const char *new_context,
+ 			goto close_fd;
+ 	}
+ 
++	/*
++	 * 0 is not a class: the lookup failed. No type_change rule is for
++	 * it, and the answer would be a label with the type that the
++	 * terminal has now.
++	 */
++	tty_class = string_to_security_class("chr_file");
+ 	if (tty_con &&
+-	    (selinux_trans_to_raw_context(new_context, &raw_context) < 0 ||
+-	     security_compute_relabel_raw(raw_context, tty_con,
+-					  string_to_security_class("chr_file"),
++	    (!tty_class ||
++	     selinux_trans_to_raw_context(new_context, &raw_context) < 0 ||
++	     security_compute_relabel_raw(raw_context, tty_con, tty_class,
+ 					  &new_tty_con) < 0)) {
+ 		fprintf(stderr,
+ 			_("%s!  Could not get new context for %s, "
+diff --git a/policycoreutils/newrole/tests/test_tty_class.c b/policycoreutils/newrole/tests/test_tty_class.c
 new file mode 100644
-index 000000000000..160f8b5a4e73
+index 000000000000..8994c6c77fd1
 --- /dev/null
-+++ b/libsemanage/tests/regression/test_copy_file_tmp.c
-@@ -0,0 +1,131 @@
-+/* SPDX-License-Identifier: CC0-1.0 */
++++ b/policycoreutils/newrole/tests/test_tty_class.c
+@@ -0,0 +1,153 @@
++/*
++ * Check that newrole does not ask for the new label of the terminal when it
++ * could not look up the class of the terminal.
++ *
++ * string_to_security_class() returns 0 when the lookup fails, for instance
++ * because no more files can be opened. No type_change rule is for a class 0,
++ * and the answer to the question is a label with the type that the terminal
++ * already has: newrole went on with the old type on the terminal, in
++ * enforcing mode as well, and without a word.
++ *
++ * newrole.c is compiled into the test, with the calls to libselinux
++ * replaced, so that neither SELinux nor a privilege is needed.
++ */
 +#define _GNU_SOURCE
-+#undef NDEBUG
-+#include <assert.h>
-+#include <dirent.h>
-+#include <limits.h>
++#include <fcntl.h>
 +#include <stdio.h>
 +#include <stdlib.h>
 +#include <string.h>
-+#include <sys/stat.h>
 +#include <unistd.h>
-+#include <semanage/semanage.h>
-+#include "modules.h"
-+#include "semanage_store.h"
 +
-+/*
-+ * semanage_copy_file() writes to a temporary file next to its destination.
-+ * When a directory of disabled module markers is copied, that temporary
-+ * file must not be the marker of another module: copying "web" used to go
-+ * through "web.tmp" and so removed the marker of a module of that name.
-+ */
++/* main() of newrole.c is not used here */
++int newrole_main(int argc, char *argv[]);
++#define main newrole_main
++#define fgetfilecon_raw test_fgetfilecon_raw
++#define fsetfilecon_raw test_fsetfilecon_raw
++#define selinux_trans_to_raw_context test_trans_to_raw_context
++#define security_compute_relabel_raw test_compute_relabel_raw
++#define string_to_security_class test_string_to_security_class
++#include "../newrole.c"
++#undef main
 +
-+static char dir[] = "/tmp/semanage-copy-file-XXXXXX";
++#define CONTEXT "staff_u:sysadm_r:sysadm_t:s0"
++#define OLD "staff_u:object_r:user_devpts_t:s0"
++#define NEW "staff_u:object_r:sysadm_devpts_t:s0"
++#define CHR_FILE 7
 +
-+static void path_of(char *path, const char *sub, const char *name)
++static security_class_t class;
++static int asked, set;
++static char label[128];
++
++security_class_t test_string_to_security_class(const char *name)
 +{
-+	int n = snprintf(path, PATH_MAX, "%s/%s/%s", dir, sub, name);
-+	assert(n > 0 && n < PATH_MAX);
++	if (strcmp(name, "chr_file"))
++		exit(2);
++	if (!class)
++		errno = EMFILE;
++	return class;
 +}
 +
-+/* Create src/NAME, with NAME as its content. */
-+static void create(const char *name)
++int test_fgetfilecon_raw(int fd __attribute__((unused)), char **con)
 +{
-+	char path[PATH_MAX];
-+	FILE *fp;
-+
-+	assert(semanage_module_validate_name(name) == 0);
-+	path_of(path, "src", name);
-+	fp = fopen(path, "w");
-+	assert(fp);
-+	assert(fputs(name, fp) >= 0);
-+	assert(fclose(fp) == 0);
++	*con = strdup(label);
++	return *con ? (int)strlen(label) : -1;
 +}
 +
-+static void copy(semanage_handle_t *sh, const char *name)
++int test_fsetfilecon_raw(int fd __attribute__((unused)), const char *con)
 +{
-+	char src[PATH_MAX], dst[PATH_MAX];
-+
-+	path_of(src, "src", name);
-+	path_of(dst, "dst", name);
-+	assert(semanage_copy_file(sh, src, dst, S_IRUSR | S_IWUSR, false) == 0);
++	set++;
++	snprintf(label, sizeof(label), "%s", con);
++	return 0;
 +}
 +
-+/* dst/NAME must exist and have the content of src/NAME. */
-+static void check(const char *name)
++int test_trans_to_raw_context(const char *trans, char **rawp)
 +{
-+	char path[PATH_MAX], buf[64];
-+	FILE *fp;
-+	size_t len;
-+
-+	path_of(path, "dst", name);
-+	fp = fopen(path, "r");
-+	assert(fp);
-+	len = fread(buf, 1, sizeof(buf) - 1, fp);
-+	assert(fclose(fp) == 0);
-+	buf[len] = '\0';
-+	assert(strcmp(buf, name) == 0);
++	*rawp = strdup(trans);
++	return *rawp ? 0 : -1;
 +}
 +
-+static unsigned count(const char *sub)
++/* As the kernel does: the type only changes for the class of the terminal. */
++int test_compute_relabel_raw(const char *scon __attribute__((unused)),
++			     const char *tcon, security_class_t tclass,
++			     char **newcon)
 +{
-+	char path[PATH_MAX];
-+	struct dirent *d;
-+	unsigned n = 0;
-+	DIR *dp;
++	asked++;
++	*newcon = strdup(tclass == CHR_FILE ? NEW : tcon);
++	return *newcon ? 0 : -1;
++}
 +
-+	path_of(path, sub, "");
-+	dp = opendir(path);
-+	assert(dp);
-+	while ((d = readdir(dp)) != NULL) {
-+		if (strcmp(d->d_name, ".") && strcmp(d->d_name, ".."))
-+			n++;
-+	}
-+	assert(closedir(dp) == 0);
-+	return n;
++static int failures;
++
++static void check(const char *what, int ok)
++{
++	printf("%s: %s\n", ok ? "ok" : "FAIL", what);
++	if (!ok)
++		failures++;
++}
++
++/* Run relabel_tty() for a terminal that has the old label. */
++static int relabel(security_class_t tclass, int enforcing, char **old,
++		   char **new)
++{
++	class = tclass;
++	asked = set = 0;
++	*old = *new = NULL;
++	snprintf(label, sizeof(label), "%s", OLD);
++	return relabel_tty("the terminal", CONTEXT, old, new, enforcing);
 +}
 +
 +int main(void)
 +{
-+	/* In the order in which the directory is copied: the first pair has
-+	 * NAME.tmp before NAME, the second one NAME before NAME.tmp. */
-+	const char *names[] = { "web.tmp", "web", "app", "app.tmp" };
-+	const size_t len = sizeof(names) / sizeof(names[0]);
-+	semanage_handle_t *sh;
-+	char path[PATH_MAX];
-+	size_t i;
++	char *old, *new;
++	int fd, master;
 +
-+	sh = semanage_handle_create();
-+	assert(sh);
-+	/* No warning about the owner of the copies when not run as root. */
-+	semanage_msg_set_callback(sh, NULL, NULL);
++	/* relabel_tty() wants the terminal on standard input */
++	master = posix_openpt(O_RDWR | O_NOCTTY);
++	if (master < 0 || grantpt(master) < 0 || unlockpt(master) < 0) {
++		perror("posix_openpt");
++		return 1;
++	}
++	fd = open(ptsname(master), O_RDWR | O_NOCTTY);
++	if (fd < 0 || dup2(fd, STDIN_FILENO) < 0) {
++		perror(ptsname(master));
++		return 1;
++	}
++	close(fd);
++	/* the messages of newrole are not looked at */
++	if (!freopen("/dev/null", "w", stderr))
++		return 1;
 +
-+	assert(mkdtemp(dir));
-+	path_of(path, "src", "");
-+	assert(mkdir(path, S_IRWXU) == 0);
-+	path_of(path, "dst", "");
-+	assert(mkdir(path, S_IRWXU) == 0);
++	for (int enforcing = 0; enforcing < 2; enforcing++) {
++		fd = relabel(CHR_FILE, enforcing, &old, &new);
++		check(enforcing ? "the terminal is relabeled, enforcing" :
++				  "the terminal is relabeled, permissive",
++		      fd >= 0 && asked == 1 && set == 1 &&
++			      !strcmp(label, NEW) && old && !strcmp(old, OLD) &&
++			      new && !strcmp(new, NEW));
++		if (fd >= 0)
++			close(fd);
++		freecon(old);
++		freecon(new);
++	}
 +
-+	for (i = 0; i < len; i++)
-+		create(names[i]);
-+	for (i = 0; i < len; i++)
-+		copy(sh, names[i]);
++	fd = relabel(0, 1, &old, &new);
++	check("without the class, newrole fails in enforcing mode",
++	      fd < 0 && !asked && !set && !strcmp(label, OLD));
++	if (fd >= 0) {
++		close(fd);
++		freecon(old);
++		freecon(new);
++	}
 +
-+	/* Every file is copied and no temporary file is left behind. */
-+	for (i = 0; i < len; i++)
-+		check(names[i]);
-+	assert(count("dst") == len);
-+	assert(count("src") == len);
++	fd = relabel(0, 0, &old, &new);
++	check("without the class, the terminal is left alone in permissive mode",
++	      fd >= 0 && !asked && !set && !strcmp(label, OLD) && old &&
++		      !strcmp(old, OLD) && !new);
++	if (fd >= 0)
++		close(fd);
++	freecon(old);
++	freecon(new);
 +
-+	/* Copying over existing files keeps all of them as well. */
-+	for (i = 0; i < len; i++)
-+		copy(sh, names[i]);
-+	for (i = 0; i < len; i++)
-+		check(names[i]);
-+	assert(count("dst") == len);
-+
-+	assert(semanage_remove_directory(dir) == 0);
-+	semanage_handle_destroy(sh);
-+	printf("semanage_copy_file temporary names: %zu files passed.\n", len);
-+	return 0;
++	close(master);
++	return failures ? 1 : 0;
 +}
-diff --git a/libsemanage/tests/regression/test_failed_install.c b/libsemanage/tests/regression/test_failed_install.c
-index c97941f420c3..a381e0b9f132 100644
---- a/libsemanage/tests/regression/test_failed_install.c
-+++ b/libsemanage/tests/regression/test_failed_install.c
-@@ -449,7 +449,7 @@ static void test_failed_install(enum failure how)
- 
- 	/* The name that the copy of the last file is written to is taken. */
- 	if (how == COPY)
--		assert(mkdir(INSTALLED "/seusers.tmp", 0700) == 0);
-+		assert(mkdir(INSTALLED "/seusers~tmp", 0700) == 0);
- 	else
- 		write_file("load.sh.refuse", "\n");
- 
-@@ -461,7 +461,7 @@ static void test_failed_install(enum failure how)
- 	assert(commit(sh) < 0);
- 
- 	if (how == COPY)
--		assert(rmdir(INSTALLED "/seusers.tmp") == 0);
-+		assert(rmdir(INSTALLED "/seusers~tmp") == 0);
- 	else
- 		assert(unlink("load.sh.refuse") == 0);
- 
 -- 
 2.56.1
 
