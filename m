@@ -1,80 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798492110;
-	b=QA6a7WaO8+Vmlv0dkEa9C73fXlplTija6OWSqtnRiYzWvMo2TStikmO9DnC5ME/IT5fI
-	 hgpDazKCN2vzFjbwDF3lbS8AbqoqaTcVGMDEKOkuWpXSXsxpxKHITXSG3BM83a9ZtABMb
-	 DnWY2/wim3tSw61sxUKwCGJH0SSkTcfvjkJ5U56qyvtOa5MjuU04IQrnXVUxC6YQyxKai
-	 ZZfkgfuiwfRn46vrsnG5pFH1kZvu4YvDqxkh65PbNHq6BaNDe6ZN7hyTwlGkDySMAp9fC
-	 Wt3qkot1tJs9C71dh6kZ6WYsH0IawWUTpyRCAm2EX0E/aPRTfWJwNo21JVA2dQExThw==
+	b=KFSvrbOT5MEpPhJXZrSqyWa6AkaHwRUbsBrdaHP31g8qUVzW5JJ8S0wTKFN1oD7+9zQM
+	 vP77TcJ5Sx9nusNd5bWYTSiHNGeAC0ND4ObI2w9dQGQeBhiAqQozgUkLFgRU2DRqQN4Wq
+	 FXmDraIDZSde2w5bwDicaMr/f4Wyiw3cTLRFCaBlcCN9gtsD+RKvI9DzB4GXsAARPQDQG
+	 yWDxwIIbfvxpwRCPivd57IOwgMryQKmWJbHpI3qlJmuaPj5uX+541DVJ4hQ3ziGIe6r77
+	 RCDh/1FKFrRx+Acjp8jg/nSAO2VdQ37uJbUiWm5QaSnijyCw1GB0uF3mgrLiUkHpf6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798492110;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=iV3oXJ+WhBrK7IvtQvI/vY6JA+49jWdELJKW75O0xDI=;
-	b=PXlw6V6bNHSTkQYW/07toHv0e61gNXTZl1Qa2HmdMbEiViCRnXgnliqCYkRaOuTRE37A
-	 p33+xZy7pNBUjogLTEBxjQ9ZevGLpLGWf/hX25QkLmwhZSf1W68TYcaWcYkLM8min+FrZ
-	 LVEc0txOC0FT1+QhOSB+2h41EQHEnuX2bZr/3Il4+OSdRYhDYCQdqbRIeg2OexOlmliwC
-	 Lvi+xeERvbb5h5ZE+l7rCe4Rt8CH/im8vM2bym3lwY9Qqb/RXQ1K33/Fx943fPwymUE43
-	 PEpoCX3Ym4O/a6QIB2Elr5vqAFqCFW5gFkSZZaCRPzllKm8KnAS9PmHJHmhJRwDdvXw==
+	bh=40Ivpk6zB3D/8+fJ7700nY64qNNisNzmQvZSNGPdTjQ=;
+	b=Hy8G4lZkrHgfzkbtdQk0/JFIBSPGO8yyADSlxLOCndb7X3oMQlJowqr3b/VGgadaj0MZ
+	 s4s5inBXRDtzHwnEIpSpg5M5guJEsWmW1PqmWXSOfl/xeAKc3AIka0IDf2xlTb+mcb3Uv
+	 98WDuH8gXSQXggZj8w8uDR6b5ql1cBaf5FzkW981UQbKa/yTH1iUkJHDHYtzc8CpQVfGS
+	 W2GH8pbmT9ECnYRfV4xLCnO6J8sv7MIwAhBL/wpsM5zd2Hb8xZWZzpSTeIVLGcLT1LG7w
+	 DQbtRbZKCOZXXDC0xE6ZevDkrjYzyvaxVHqbNgyCaVjf7qPT3sb7m5ZaW4N5N2SEEtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=olSrqWkb;
-	arc=none smtp.remote-ip=209.85.222.170
-Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YWTgSf88;
+	arc=none smtp.remote-ip=209.85.222.174
+Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5428606A31F
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5428606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21E2A606A682
+	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:08:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21E2A606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=olSrqWkb
-Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-951589aea94so579453285a.3
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YWTgSf88
+Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-954596b8e8cso609933685a.0
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:08:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798492109; x=1799096909; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=iV3oXJ+WhBrK7IvtQvI/vY6JA+49jWdELJKW75O0xDI=;
-        b=olSrqWkbGZtKEa3MPCJKLffxTeMZuhQYesdcaXcBaPmNKOqHEwcAco9Fh+W6LepGz5
-         RBA2Hz+4l/8/GHGEV0fMdXz0cY7kXYDVDUNak0KrVFSKLf743ZX97N8in/py+rxAzYtB
-         fzF0CpPps6G/2Cfcr2v3a7VT6/aiEze4o0dkL1A0XMMAP0JNEjWSEHt+higj9vcVm/01
-         +7cUJGeEzdzQFmRYavnbHWCiG3tQA8ZHkcU47ODDRso0Ilos3dXj6881T3YRwLloNau1
-         yEQVG22i8lkQZhuRZCjGL0uVuu09tJGt2oAKfHcbSvwKYxe1HtHd41P4lCzN3v5kdKP6
-         BkNA==
+        bh=40Ivpk6zB3D/8+fJ7700nY64qNNisNzmQvZSNGPdTjQ=;
+        b=YWTgSf88NN9zislwTALfzG8CJYzKjGuKvx8LKterpRNZCpvTyW/S3bklSplUZv3KFV
+         AJLi70liluyKoo8QHpNd+mkM1FAwJoGfzLq2NhfFtjgrAV4p5Cy7Ou3QZO3QfWgWjcJh
+         p269gHAVZwgKmsYPt+MscTsBE2bgovSDav1hbqq1R8LWnyfZVIw4HIClX1d/d7nncg78
+         Ob34LI8i+CGj8vXhDbqBJbJyQbPPViXbP0ksNfuhdKOcawETt1HMtXD8NRNyGdR1oaSD
+         xLnW6Stj0XDps1ZwsZg87jQhtYrREjNoB/kvYeq7/uFZmP7TNrF2XsMJLS3PCDED1cVY
+         otxg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798492109; x=1799096909;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iV3oXJ+WhBrK7IvtQvI/vY6JA+49jWdELJKW75O0xDI=;
-        b=rHTm5udWyNueux53OfeJ37hukCX9y0CwTBmLCm2Hpc2oambhWt0ZhCY+GXJQ72qGR9
-         6YWuspcHpx8QsxYVszLvsbyAQ0vszHBDcclruVxpWb9kvPnbficEA9JRDC0Hu03FjIKq
-         YY6h0umJPrL28TzcqhFDOIoOBuIFLTN6oW8GFjmi0zOpcTsk3UedXv/GfAH38jRbuGZA
-         1Ub7YUlwMoOTN09zWgJxFqN+XhYQGc0a331vl3P14VU2jaBVDDEvZZNvon71FZO59/xx
-         R8clCHAIJuODsVlrbPFwGGPv0+Fk5Zo/HPYnAV8N3V1ZsA1RmAn2XvLg2n3bswkxVPuK
-         gHpQ==
-X-Gm-Message-State: AB4q+uGBK9z3zXtQEpd8Rs/6lIpi8uRjU7t4jK9VWR21PZMMv2ewM0Th
-	e8HUVQ19CVcIXDLEg7nUcW9JjUbZ+jIIuDj7U/hKgZKXMUFqJ0+8RuqApswxRx3w
-X-Gm-Gg: AZFdTZc1b+WP//tz44p6pKW/Y+mSnt2AL9/V1Ey0chhsYklPHVi4R2S+QH8CyMmw/hQ
-	/uC+joCAat/9x7dU5WUmlUqsjDVktc3uuEMqVIA9Ac+bQPerlfOqP07ZqAM0VSzMStnjcbHezbg
-	DFthgncD6lf2XSAl6/a/ibYk7H6OFn8BcFy43kp18KEYzhPkyiXRNGhPaOlhBcQrkHBxk/kohbZ
-	woGFgc4HOaXM8PZgAd0mtBpcxRSSVNPCBVdbIbEC7zkqOSOKW9OdwD1vwZcCC9VcZc1u5SkGdje
-	Q/ZlKX8uiEAgF5yxd57eJamwpG2kjami5peV3Xo9wqdh49PEydgdpRamVWKutSonRq355/0yQHp
-	BTScaPwig7pO0lWmCbSWA/kBbNgmeKZATH1cdtLJOKwVFOou22pk/GM1LX6taaoM7gs30F+oTp4
-	ab4a6DkFOPAoNS2dwk6t/eYYy2nMEX3w7M8jI2Krvok63ig89PYRNnNbhB/BnYpEmj3/3SxX2x3
-	M5qm18x2n4c/rxlBPIPMwpBh4xYCCLJ+R8BIIyudZb49X4bfJ+q9NJiWgJiLCSlBPpwSIaGInd1
-	+Kd5zJxLf33UuaRI0/KB5ZsRIvTrO7dGBiLuEU/JiO2SaxJgcgP6X3xoFv1cEybL0Zqtwrm+Wb7
-	VYtbQV89TjQZqyxtUPLoXAiDUcouEEBab0At6p0cSbaJlpZrVGRMGU5gmTphQIfZeAjAMNcDMmF
-	pnD7Y95ibv2SEdi188VQ8Tn/uYLYjBiT8VMH4AB4jwL3NvKBLVQiO6WAnehAD+ystHV3oVMA==
-X-Received: by 2002:a05:620a:44c8:b0:949:6e15:e1d7 with SMTP id af79cd13be357-9562c2e8c39mr3849441585a.25.1798492108620;
-        Mon, 28 Dec 2026 13:08:28 -0800 (PST)
+        bh=40Ivpk6zB3D/8+fJ7700nY64qNNisNzmQvZSNGPdTjQ=;
+        b=aMrkZu35D5qX+ZtgJzDa6+Y70uh7uVJ7E9fmegkMBbzFxrirZrn4cPurHTuOCVjMtj
+         G7aOYM+WVfYUiL1UoDj0/Wa5AZ+qMQxr3NNYNAa9+vOC9SNu5dS06PmbaVmrkIO22l05
+         RPxKdYUf4pmOclEUB9x5tsbIzSjiLh5pTgPNYriyPrIvGPoDZWF9pwp/bVnI1oLxk/hW
+         HBX+UdwVvTRdL8ez+cLh5UqHF8WgxqvJxMnjiEPDI6LepAKYwGAhUpMe119z5FQglQPP
+         yG1bDodQWbbAKEx9KXhZUMUVhukLn0ugQggpP2Q+Zh2eCHx9Kr1C50qnlhFDebC5YPJk
+         QwDg==
+X-Gm-Message-State: AB4q+uHvZvg/9q2nhKQ+y4zdeeXF20uRBg95snWBGBbq+dRIKZyLBf4c
+	j4OyyH8cw/2rVRUHNeljRUBzBlKsDOiI1141LYYBKemrzrS6pLz684WTHZ3MEuKO
+X-Gm-Gg: AZFdTZcK5ZY0cM0DSiB4kti5KxMoIuU5SSKpuwwe1ucznnMn3BqNSNDmjIiB8ic5oK8
+	keLlWIIDJ7d0Xj6Ud81daYoFF5SAX9Y92LRDnlL/igWswg5AgmKCSEDSnEAMb1A6I7UTG1DOCt9
+	YTdmEaJ6N5ao8c1Uyw98btetS6Xv4tMHcFSKLnJ9aXBXl6Z+1Dm+fLTsAcaGi7KCc+F/fAApdhI
+	Gowxj4L1aqzzGoeeHVCGe48barRMLyCPOWkmsPvWQQtA2fWrJe6+Fvwg5UPKYWk0ZknVxa/HUFp
+	PrO/XUKPhv1HGwlIUg+lBnw6EFytusipQzZ6P8IKwYxqCCD2W3MF5aXTb/b2qRiLj2LkvTiUlKP
+	ldtRTWBeeVGPFBVeKkmBAfOtdFEYzWCUim9oypRNXrEMfEkblbxsGonnQhBoTp9LVtKi+TO3JYO
+	UvX6xpECsF2VGJGDDOph5LJwOC7eGrUWCXJzaZeJOs37qq0gyQ3W5vIhpnA5QSh8cNEhC8N5ZQC
+	HWpsyzNDFOAqeq9Va14pd5mco3XTmoAVanVckJk8GId+Wwk1mzDynHK0u/lmLZmQHsW7r4Id7AZ
+	yh7twEe4KDOtz1K/ByHlzHWo+JHMwPMTsB1+vBwBz99n/sYVyxKvPkFvBgfivtmHUF6b9L84re/
+	x8UDsUZov+w/Gfok5WSCMlZTRTPupP0pWs9XebRSbgPMHs0E4iZs8e7zsZc1M40KoPkUBFtjXzq
+	rUApGrj62kqjX7qG50eY15O/w2sVi/pFgsOZitHHsHm3lzqOHw3MfeAXYgA7lJcISjdxAP
+X-Received: by 2002:a05:620a:170d:b0:94a:70bf:23a4 with SMTP id af79cd13be357-9562c9bdd74mr3869373185a.50.1798492109176;
+        Mon, 28 Dec 2026 13:08:29 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.08.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 131/423] secilc: secil2conf, secil2tree: fail when an input file cannot be read
-Date: Mon, 28 Dec 2026 16:01:22 -0500
-Message-ID: <20261228210648.3758819-131-stephen.smalley.work@gmail.com>
+Subject: [PATCH 132/423] libsepol/cil: close a resolved blockinherit once in the written AST
+Date: Mon, 28 Dec 2026 16:01:23 -0500
+Message-ID: <20261228210648.3758819-132-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
 References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
@@ -104,99 +104,254 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a file named on the command line cannot be read, e.g. a
-directory or an empty file, secil2conf and secil2tree print "Failure
-reading file", write no output and exit with status 0.  secilc exits
-with 255 for the same arguments.
+secil2tree -A resolve and -A post write one closing parenthesis too
+many for a blockinherit of a block that has statements:
 
-The return value at that point holds the item count of fread(), which
-is 0 for a failed read, and it becomes the exit status.  Set it to
-SEPOL_ERR as secilc does.
+    (block web
+        (blockinherit template)
+            (type web.data_t)
+            )
+        )
 
-Fixes: 93e677d83078 ("secilc: Add secil2conf which creates a policy.conf from CIL policy")
-Fixes: d0a07a7f1371 ("secilc: Create the new program called secil2tree to write out CIL AST")
-Reference: ANT-2026-JHVSXTOU
+and the output cannot be read as CIL.  After resolution the copied
+statements are children of the blockinherit, which is closed when its
+last child has been written, and it was closed on its own line too.
+
+Close it on its line only when it has no children, as the other
+statements that may have children.
+
+Fixes: 0b31424ac714 ("libsepol/cil: Create functions to write the CIL AST")
+Reference: ANT-2026-VYV4QRAZ
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- secilc/Makefile                  |  3 ++-
- secilc/secil2conf.c              |  1 +
- secilc/secil2tree.c              |  1 +
- secilc/test/test_read_failure.sh | 22 ++++++++++++++++++++++
- 4 files changed, 26 insertions(+), 1 deletion(-)
- create mode 100644 secilc/test/test_read_failure.sh
+ libsepol/cil/src/cil_write_ast.c              |   5 +-
+ libsepol/tests/libsepol-tests.c               |   2 +
+ .../tests/test-cil-write-ast-blockinherit.c   | 160 ++++++++++++++++++
+ .../tests/test-cil-write-ast-blockinherit.h   |  10 ++
+ 4 files changed, 176 insertions(+), 1 deletion(-)
+ create mode 100644 libsepol/tests/test-cil-write-ast-blockinherit.c
+ create mode 100644 libsepol/tests/test-cil-write-ast-blockinherit.h
 
-diff --git a/secilc/Makefile b/secilc/Makefile
-index 5ec99a59c01b..ca8b2dfe9c34 100644
---- a/secilc/Makefile
-+++ b/secilc/Makefile
-@@ -38,13 +38,14 @@ all: $(SECILC) $(SECIL2CONF) $(SECIL2TREE) $(SECILCHECK) man
- $(SECILC): $(SECILC_OBJS)
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+diff --git a/libsepol/cil/src/cil_write_ast.c b/libsepol/cil/src/cil_write_ast.c
+index fba9dec03085..f7afe0f511bf 100644
+--- a/libsepol/cil/src/cil_write_ast.c
++++ b/libsepol/cil/src/cil_write_ast.c
+@@ -609,9 +609,12 @@ void cil_write_ast_node(FILE *out, struct cil_tree_node *node)
+ 	}
+ 	case CIL_BLOCKINHERIT: {
+ 		struct cil_blockinherit *inherit = node->data;
+-		fprintf(out, "(blockinherit %s)\n",
++		fprintf(out, "(blockinherit %s",
+ 			datum_or_str(DATUM(inherit->block),
+ 				     inherit->block_str));
++		if (!node->cl_head)
++			fprintf(out, ")");
++		fprintf(out, "\n");
+ 		break;
+ 	}
+ 	case CIL_IN: {
+diff --git a/libsepol/tests/libsepol-tests.c b/libsepol/tests/libsepol-tests.c
+index f9c361321ba3..e2c474cebcf8 100644
+--- a/libsepol/tests/libsepol-tests.c
++++ b/libsepol/tests/libsepol-tests.c
+@@ -54,6 +54,7 @@
+ #include "test-cil-write-ast-emptied.h"
+ #include "test-cil-in-macro.h"
+ #include "test-cil-write-ast-classorder.h"
++#include "test-cil-write-ast-blockinherit.h"
  
--test: $(SECILC) $(SECILCHECK)
-+test: $(SECILC) $(SECIL2CONF) $(SECIL2TREE) $(SECILCHECK)
- 	./$(SECILC) test/policy.cil
- 	./$(SECILC) -c $(POL_VERS) -O -M 1 -f /dev/null -o opt-actual.bin test/opt-input.cil
- 	$(CHECKPOLICY) -b -C -M -o opt-actual.cil opt-actual.bin >/dev/null
- 	$(DIFF) test/opt-expected.cil opt-actual.cil
- 	sh ./test/test_pipe_input.sh
- 	CHECKPOLICY="$(CHECKPOLICY)" sh ./test/test_expanded_attribute.sh
-+	sh ./test/test_read_failure.sh
+ #include <CUnit/Basic.h>
+ #include <CUnit/Console.h>
+@@ -132,6 +133,7 @@ static bool do_tests(int interactive, int verbose)
+ 	DECLARE_SUITE(cil_write_ast_emptied);
+ 	DECLARE_SUITE(cil_in_macro);
+ 	DECLARE_SUITE(cil_write_ast_classorder);
++	DECLARE_SUITE(cil_write_ast_blockinherit);
  
- $(SECIL2CONF): $(SECIL2CONF_OBJS)
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
-diff --git a/secilc/secil2conf.c b/secilc/secil2conf.c
-index 8378aceb3d39..08e3e03e03e4 100644
---- a/secilc/secil2conf.c
-+++ b/secilc/secil2conf.c
-@@ -164,6 +164,7 @@ int main(int argc, char *argv[])
- 		rc = fread(buffer, file_size, 1, file);
- 		if (rc != 1) {
- 			fprintf(stderr, "Failure reading file: %s\n", argv[i]);
-+			rc = SEPOL_ERR;
- 			goto exit;
- 		}
- 		fclose(file);
-diff --git a/secilc/secil2tree.c b/secilc/secil2tree.c
-index e7238a94976e..3f78e39d8a68 100644
---- a/secilc/secil2tree.c
-+++ b/secilc/secil2tree.c
-@@ -172,6 +172,7 @@ int main(int argc, char *argv[])
- 		rc = fread(buffer, file_size, 1, file);
- 		if (rc != 1) {
- 			fprintf(stderr, "Failure reading file: %s\n", argv[i]);
-+			rc = SEPOL_ERR;
- 			goto exit;
- 		}
- 		fclose(file);
-diff --git a/secilc/test/test_read_failure.sh b/secilc/test/test_read_failure.sh
+ 	if (verbose)
+ 		CU_basic_set_mode(CU_BRM_VERBOSE);
+diff --git a/libsepol/tests/test-cil-write-ast-blockinherit.c b/libsepol/tests/test-cil-write-ast-blockinherit.c
 new file mode 100644
-index 000000000000..8c3d03fbbbfb
+index 000000000000..ad080a8539fa
 --- /dev/null
-+++ b/secilc/test/test_read_failure.sh
-@@ -0,0 +1,22 @@
-+#!/bin/sh
-+set -eu
++++ b/libsepol/tests/test-cil-write-ast-blockinherit.c
+@@ -0,0 +1,160 @@
++#include "test-cil-write-ast-blockinherit.h"
 +
-+BASEDIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-+tmp=$(mktemp -d)
-+trap 'rm -rf "$tmp"' EXIT HUP INT TERM
++#include <sepol/cil/cil.h>
++#include <sepol/errcodes.h>
 +
-+# A directory and an empty file can both be opened and stat'ed but not read.
-+: > "$tmp/empty.cil"
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
 +
-+for prog in secil2conf secil2tree; do
-+    "$BASEDIR/../$prog" -o "$tmp/$prog.out" "$BASEDIR/minimum.cil"
-+    for input in "$tmp" "$tmp/empty.cil"; do
-+        if "$BASEDIR/../$prog" -o "$tmp/$prog.out" "$BASEDIR/minimum.cil" \
-+            "$input" 2> "$tmp/error"; then
-+            echo "$prog: unexpected success reading $input" >&2
-+            exit 1
-+        fi
-+        grep -q 'Failure reading file' "$tmp/error"
-+    done
-+done
-+echo 'PASS secil2conf and secil2tree fail on unreadable input'
++#define POLICY_NAME "blockinherit.cil"
++
++static const char policy[] =
++	"(class CLASS (PERM))\n"
++	"(classorder (CLASS))\n"
++	"(sid SID)\n"
++	"(sidorder (SID))\n"
++	"(user USER)\n"
++	"(role ROLE)\n"
++	"(type TYPE)\n"
++	"(category CAT)\n"
++	"(categoryorder (CAT))\n"
++	"(sensitivity SENS)\n"
++	"(sensitivityorder (SENS))\n"
++	"(sensitivitycategory SENS (CAT))\n"
++	"(allow TYPE self (CLASS (PERM)))\n"
++	"(roletype ROLE TYPE)\n"
++	"(userrole USER ROLE)\n"
++	"(userlevel USER (SENS))\n"
++	"(userrange USER ((SENS)(SENS (CAT))))\n"
++	"(sidcontext SID (USER ROLE TYPE ((SENS)(SENS))))\n"
++	"(block template\n"
++	"    (type data_t))\n"
++	"(block empty)\n"
++	"(block web\n"
++	"    (blockinherit template))\n"
++	"(block mail\n"
++	"    (blockinherit empty))\n";
++
++int cil_write_ast_blockinherit_test_init(void)
++{
++	return 0;
++}
++
++int cil_write_ast_blockinherit_test_cleanup(void)
++{
++	return 0;
++}
++
++static char *write_ast(int (*write_fn)(FILE *out, cil_db_t *db),
++		       const char *name, const char *data, size_t size)
++{
++	cil_db_t *db = NULL;
++	char *buf = NULL;
++	size_t len = 0;
++	FILE *out;
++
++	cil_db_init(&db);
++	CU_ASSERT_FATAL(cil_add_file(db, name, data, size) == SEPOL_OK);
++
++	out = open_memstream(&buf, &len);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(out);
++	CU_ASSERT(write_fn(out, db) == SEPOL_OK);
++	CU_ASSERT_FATAL(fclose(out) == 0);
++	CU_ASSERT_PTR_NOT_NULL_FATAL(buf);
++
++	cil_db_destroy(&db);
++
++	return buf;
++}
++
++static int paren_depth(const char *str)
++{
++	int depth = 0;
++
++	for (; *str; str++) {
++		if (*str == '(') {
++			depth++;
++		} else if (*str == ')') {
++			if (depth == 0)
++				return -1;
++			depth--;
++		}
++	}
++
++	return depth;
++}
++
++/*
++ * The statements of an inherited block are copied below the blockinherit
++ * node when it is resolved, so the writer must keep the blockinherit open
++ * until they have been written, as it does for a call.
++ */
++static void check_blockinherit(int (*write_fn)(FILE *out, cil_db_t *db))
++{
++	char *ast, *parse;
++
++	ast = write_ast(write_fn, POLICY_NAME, policy, strlen(policy));
++
++	CU_ASSERT(paren_depth(ast) == 0);
++	CU_ASSERT_PTR_NOT_NULL(strstr(ast, "(block web\n"
++					   "    (blockinherit template\n"
++					   "        (type web.data_t)\n"
++					   "    )\n"
++					   ")\n"));
++	CU_ASSERT_PTR_NOT_NULL(strstr(ast, "(block mail\n"
++					   "    (blockinherit empty)\n"
++					   ")\n"));
++
++	/* what has been written must be readable by the CIL parser */
++	parse = write_ast(cil_write_parse_ast, POLICY_NAME, ast, strlen(ast));
++	CU_ASSERT(paren_depth(parse) == 0);
++
++	free(parse);
++	free(ast);
++}
++
++static void test_cil_write_ast_blockinherit_build(void)
++{
++	char *ast;
++
++	ast = write_ast(cil_write_build_ast, POLICY_NAME, policy,
++			strlen(policy));
++
++	CU_ASSERT(paren_depth(ast) == 0);
++	CU_ASSERT_PTR_NOT_NULL(strstr(ast, "(block web\n"
++					   "    (blockinherit template)\n"
++					   ")\n"));
++
++	free(ast);
++}
++
++static void test_cil_write_ast_blockinherit_resolve(void)
++{
++	check_blockinherit(cil_write_resolve_ast);
++}
++
++static void test_cil_write_ast_blockinherit_post(void)
++{
++	check_blockinherit(cil_write_post_ast);
++}
++
++int cil_write_ast_blockinherit_add_tests(CU_pSuite suite)
++{
++	if (NULL == CU_add_test(suite, "cil_write_ast_blockinherit_build",
++				test_cil_write_ast_blockinherit_build)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	if (NULL == CU_add_test(suite, "cil_write_ast_blockinherit_resolve",
++				test_cil_write_ast_blockinherit_resolve)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	if (NULL == CU_add_test(suite, "cil_write_ast_blockinherit_post",
++				test_cil_write_ast_blockinherit_post)) {
++		CU_cleanup_registry();
++		return CU_get_error();
++	}
++	return 0;
++}
+diff --git a/libsepol/tests/test-cil-write-ast-blockinherit.h b/libsepol/tests/test-cil-write-ast-blockinherit.h
+new file mode 100644
+index 000000000000..45f65fe6edaf
+--- /dev/null
++++ b/libsepol/tests/test-cil-write-ast-blockinherit.h
+@@ -0,0 +1,10 @@
++#ifndef TEST_CIL_WRITE_AST_BLOCKINHERIT_H__
++#define TEST_CIL_WRITE_AST_BLOCKINHERIT_H__
++
++#include <CUnit/Basic.h>
++
++int cil_write_ast_blockinherit_test_init(void);
++int cil_write_ast_blockinherit_test_cleanup(void);
++int cil_write_ast_blockinherit_add_tests(CU_pSuite suite);
++
++#endif
 -- 
 2.56.1
 
