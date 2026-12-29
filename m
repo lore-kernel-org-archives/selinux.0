@@ -1,93 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798522301;
-	b=q/4YROMIiYivHDY1NT/qfBqQN0KPUDqE5uCDJ869/zhUNOX5gHkXRw2g1Sv0AxTEpTHe
-	 nLYmhgG4HTFLIOkVbNHqzsoe1/gUUil4qB3LD+7/W0Wjcfi/njD21Ap9oW+KxZsII7tk0
-	 aU27Ck7deQXQ5nZhC/5ixe7jCRWnRAcKl8IFB1bHh090Y78tFa0a3Yt5/XpfZdROWh7Z1
-	 A+KbDPF3rWm7C9C6+9SVqlPtmT+iO6g11nYqSt0q1juaY2tpdISqGs/cBCGb6pSyymVIF
-	 g8wNcbufBKKagO0Ga9mKt3993KU6JJejAFDsrAfcqRdrcdo/WrdwwluQw2PfRknq4IA==
+	t=1798523195;
+	b=fQhWUIV0EA/squynQTrW9jlaBLQr5RB0uo1Ees+TReHnUUIE46LKUEqBIRpovCTIvjAJ
+	 a74yO+ftDbrAeDS5Dyn+s/uauFErwpdLaEi8SugcNcBwojaC5GBC2i3wenxcDnl8CgPPd
+	 xduXHRgCOOOQHUybZ0NyCPry8Y8Q2S6/ARIEi8eY81YfjukjwxluBxEt5miS9uCteiaOn
+	 XGufB5jDof0NW/qG0tieXIuogHVtzgUsnYybH9NohWHuZS1TX8ZAbOEtp2ffm8VJT5Ip7
+	 9TdYmruuyNb8QFVpA26J79u7LqKVpz1aO9bXqw5gpSOpcBaDg2FBB7ibMyHG8isR2Og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798522301;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=fmm1Cy+KoOOHyqzGn8vo0qrqnSZv0nJdvp/CDU/BPGA=;
-	b=3VS06daxpyC3SmDCCw5TjTaN9a1fEdoMj79vY9KlYjNtOBXnft+LZ9x6ssRaiXLPX0hy
-	 WTegV8q3SbQs5vudqzQbQS9QAv+/d8o/jw8048iU0b6JuP59rRj7q0woD13tvVYGuts59
-	 MnGsyGVplELdCq9/PRWtW+OLsKVMqCtB5mI9uNCh17Oge5G7Vby9vPHPXEF9IpRUVePUP
-	 XQP07u+qdYydtb4uzEklv1DsgZ8KniyyygmYzb02iMFld0kFv7IZ2xNYz5+Vf4yK6SHxm
-	 rglQinQzVtdxui08HwWg9wxLlSspfFBYYFto+QmLEejYZd8m+R8fcb3kH3ywVr1ZZQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798523195;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=lebJBPWhOMls3rK1vqhtDC25TdAfRbdCeJXiUwREW5A=;
+	b=jWxelOFXp6gSRrODBmkg/ynbI4Yo6Bg6bW38fxk+P9Btc+m1oXEFIlB4zcLsTM9fXpHu
+	 ArtZ6wXFowlX43CufD7n9oC46fLAwwsnxV+MJm02s2ko1EUAn+/dOezoCBpnTc3bMW3u3
+	 Vl9Vq5pod1wVCCiBFptcPvPvIzrz2DkhjaLdDeUrHDCjP/DeViuxaZnsp+zdA7jpewfkz
+	 P+0oE7XRs2X+cQqrSuf+iCqurdMsjni/2mqOvTRsgfjrKeSxKnyWVSYJ8INutZWH6fgmo
+	 J9P/f1hMSZY+cFQ5ILJDptSCCpftpzSHoAd5/gIvNbaCm0u/pZX9aO2rY81ugQfY16g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NI+FhmZj;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pjj0P441;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03637606A31F
-	for <selinux@vger.kernel.org>; Tue, 29 Dec 2026 05:31:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03637606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6B71606A31F
+	for <selinux@vger.kernel.org>; Tue, 29 Dec 2026 05:46:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NI+FhmZj
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f59c999af7so40932145ad.2
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:31:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798522300; x=1799127100; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fmm1Cy+KoOOHyqzGn8vo0qrqnSZv0nJdvp/CDU/BPGA=;
-        b=NI+FhmZjR9TKP73x+yN4iyyaqQmBWjIncJZt/k0lA1pIX5qmFy17KMsJRGE1X3hbvK
-         uZ164c1PNFoeXL6tKGhMmzMYA7smoLacRWM92G9kYImxcK1+trCVM3xLowSfz9mDEJFp
-         3bVfnlwD+0O3n+jNF75sk/4dWVFA0Iud2WZyrkon8m5dfYZNYR70Pylo5hjhFSaC/hhT
-         NFhbQnQ++otFA3ez2tpoCF5MOQoVW0sy7D/kMqYBdqS6pYcMZYkH/QO2yRKJyVjLpGTU
-         libSHleUnKL7Czsikdp6rRwD5Gip+e3XhopxDQ3elODqGiEYbEg5RUMIbYnczymTCMTU
-         gM1w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798522300; x=1799127100;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fmm1Cy+KoOOHyqzGn8vo0qrqnSZv0nJdvp/CDU/BPGA=;
-        b=io2EttTQPe1eU3hUIsUtUJ9sNSoAZ5jO4jxMKsIVZ8loKkp1S0Z0aK5Jttj+zfTyZk
-         W0KTge5whFV4cEGNY9a2u8AHtvX+212y9i3bf4V08mW7Gjfr4ODXGsRB0JvIE2SkeRj4
-         ++vhJfAd7WcxLv2tnIR5SuxJ9ekKOwrI5YIoDN40eN14JhmfEMeFmDs7CMisKq+oTpVi
-         7OrR/vhSOZZek4TOzRIc2BXsaSQQ9TOZDHm3iODa5TaENjnK+NJJQe7SyagxDPfpxcXl
-         2qMUusKqv+nqzMVIU6872fE7WHEE+zo9cmTSu0fYcTGpdFoTyoiQTZNA/IVETPNSAiYM
-         dK+A==
-X-Gm-Message-State: AB4q+uGQj78O9Y8VB5ZE+LkHVNyrytGd6lZ3D7ml56j6IGfOXML9Lo8s
-	TkFbAF3mWPGXz5Dxyt+QfR3oyy0HV1I5RDtv8yC95kFQLOu7ZUecO0WvwETj5j5onLER+A==
-X-Gm-Gg: AZFdTZf1cZ6Yjnz0haggWhqFesn2Rq2xwwtEsw+9rlH6J1M+kKNK93Fb4GKVxZcgL7j
-	UdfKV+y0LGuRkGkGSstnc2U2BoJI1gy64AVasbjoWr8JIch/7JpagDex2NHAhz7uBjzhYL7673x
-	LRkZLG0II174304ZPwfmZZB0ovT8N5DfXo9LAm8pOqMottdBI233yWCRqpGuDA9zLL5sz4xyczy
-	XDurt0KxUVSzELXkwb675f7isx/+A9/jJokl5I3zjubpbgRxgsxFCmCF29uKqCE8TewEZ1Ev8Hv
-	Uj32QUbzTj5gutu+bC9yMGz3c0Zq5fDUmDlfOt8MMXakF0RZvSSRK9BbgkbJh6ZsrchxA4+uUDA
-	cwxyyay+X+B3x3DF5KKvrzPLm/0/xqsSaKk6Ykz6CESmAhfDiBTAPUc8D+gR5RRPL8uXpfZcapC
-	dt03EZp7tccn0MCJ9DFQSgyew2VG9QFwxTra6TJC8jNxmSLGhyYew0CH7ePTUnbgIHXDUsDkKGt
-	MiS1767mD4Z0XFioKKVwZBfCo20xPMX9DEOGSHWpnVpCqmSPBhBGQhURVxxar7qXSO6pmYpXsZ2
-	jW3jzJmYAZHtHjvY6zie6JtUaWQvP+bZFE6bROega/rHKBczYWX2QAG0MWf5ZWQ=
-X-Received: by 2002:a17:90b:4a4e:b0:3bc:4920:aa9c with SMTP id 98e67ed59e1d1-3bc4920ac5fmr7933533a91.17.1798522300142;
-        Mon, 28 Dec 2026 21:31:40 -0800 (PST)
-Received: from DESKTOP-2P7I3B9 ([125.166.116.70])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c5242847sm48142792a91.9.2026.12.28.21.31.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 21:31:39 -0800 (PST)
-From: gofur triad <gofursp@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pjj0P441
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 319091F000D9
+	for <selinux@vger.kernel.org>; Tue, 29 Dec 2026 05:46:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798523195;
+	bh=lebJBPWhOMls3rK1vqhtDC25TdAfRbdCeJXiUwREW5A=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=Pjj0P441mKnsi91TrGjlFkbvo0URBvHSJ3IVXEbtMT7e2EkAD1UVxNT4waYL99wEZ
+	 U9RsScej2FEW/Lb+qdXzD4IBdsNvxaCgyF7S2wIRlOr+AcWmcIqE126rhTiGLOmoLZ
+	 FelNeKTZreFZuG1nM3zRs+MJ7h6TY+LDC2MtPbqlgpAy/yo2dqACz7qS7XJLnsv00p
+	 UXrdkvVDc9yxNA8gG5FtGgH5lRYQsy8fJ0FbinTKsOBEmoNMy8AJ0IvXQFO8T/0KsO
+	 bUS7EcoCaWKizkNpyhu//RiVOCK2DpcvffkXsgm7bzpxhv0RGSvZI8HGM6DIPHaZ64
+	 p3WTQGViYNeUA==
+Message-ID: <sashiko-outbox-291184@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5] selinux: revalidate permissive-opened files after
+ enabling enforcing mode
+Reply-To: sashiko-reviews@lists.linux.dev
 To: selinux@vger.kernel.org
-Cc: paul@paul-moore.com,
-	stephen.smalley.work@gmail.com,
-	gofur triad <gofursp@gmail.com>
-Subject: [PATCH v5] selinux: revalidate permissive-opened files after enabling enforcing mode
-Date: Tue, 29 Dec 2026 12:31:29 +0700
-Message-ID: <20261229053129.1221-1-gofursp@gmail.com>
-X-Mailer: git-send-email 2.53.0.windows.2
-In-Reply-To: <20261228155325.1782-1-gofursp@gmail.com>
+In-Reply-To: <20261229053129.1221-1-gofursp@gmail.com>
 References: <20261228155325.1782-1-gofursp@gmail.com>
+ <20261229053129.1221-1-gofursp@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -97,195 +60,256 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 29 Dec 2026 05:46:34 +0000
 
-A file opened while SELinux is permissive records the current policy
-seqno in its pseqno, and the task AVD cache records allowed bits from
-the permissive AVC_CALLBACK_GRANT in tsec->avdcache.dir[].  Switching
-to enforcing mode flushes the AVC but does not change the policy
-seqno, so both caches keep matching avc_policy_seqno() and the
-permissive-era grant is never revalidated.
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] selinux: O_APPEND TOCTOU bypasses FILE__WRITE in file
+  permission revalidation
+- [Medium] selinux: missing AVC_STRICT in
+  selinux_revalidate_file_permission()
+- [Medium] selinux: missing acquire-release ordering on cache_gen and
+  avc_policy_seqno()
+- [Medium] selinux: TOCTOU re-read of isec->sid in
+  selinux_revalidate_file_permission()
+- [Medium] selinux: redundant AVC lookup and missing IS_PRIVATE check on
+  file revalidation
+- [Low] selinux: missing IS_PRIVATE() check in
+  selinux_revalidate_file_permission()
+--
 
-Add a single cache generation counter, bumped under notif_lock in
-avc_latest_notif_update() both when a policy load advances
-latest_notif and on the permissive->enforcing transition
-(avc_ss_reset(0) from sel_write_enforce()), and return it from
-avc_policy_seqno(), which is only used for equality checks by the
-file pseqno and task AVD cache.  One counter sampled with a single
-READ_ONCE() means readers always see a consistent generation; an
-earlier version summed two separately-read counters, which could
-yield a value matching state recorded before the transition.
-Concurrent writes to /sys/fs/selinux/enforce cannot lose or roll
-back the increment because it runs under notif_lock.  The AVC
-itself keeps using the raw latest_notif, so decision seqnos are
-unaffected.
+commit 4fd0b329d734e65bd059a26367c90fcb9b10ec39
+Author: gofur triad <gofursp@gmail.com>
 
-Bumping the generation on the transition would otherwise leave every
-already-open file on the slow path in selinux_file_permission()
-forever, since selinux_revalidate_file_permission() never refreshed
-fsec->pseqno after a successful recheck.  Refresh it there, but only
-when the current task and inode label are the ones recorded at open
-time (the only pair that can use the fast path) and every access the
-file was opened for passes a noaudit recheck, not just the requested
-mask, so a read-only recheck of a read/write file cannot let a later
-write skip revalidation.  The extra check does not affect the result
-of the requested access.  The generation is sampled before the
-checks and only recorded if unchanged afterwards, so a policy load
-or transition racing the recheck leaves pseqno holding a stale
-generation and the next access revalidates.  Directories keep the
-previous slow-path behavior.
+selinux: revalidate permissive-opened files after enabling enforcing mode
 
-Changes in v5 (addressing the sashiko-bot review of v4):
-- Refresh fsec->pseqno after successful revalidation so open files
-  regain the fast path instead of losing it permanently, with the
-  open-access, task/label and generation-race guards above.
-- READ_ONCE() the pseqno in the fast path, as it can now be written
-  concurrently with readers.
+This commit replaces avc_policy_seqno() with a cache generation counter
+bumped on both policy loads and permissive-to-enforcing transitions, and
+refreshes fsec->pseqno in selinux_revalidate_file_permission() after
+revalidation succeeds.
 
-Changes in v4 (addressing the sashiko-bot review of v3):
-- Replace the latest_notif + enforcing_bumps sum in
-  avc_policy_seqno() with a single cache_gen counter bumped on
-  both policy loads and permissive->enforcing transitions, so
-  the paired-read TOCTOU is gone.
+> diff --git a/security/selinux/avc.c b/security/selinux/avc.c
+> index b91f914d292e5..ccf6f403fba6d 100644
+> --- a/security/selinux/avc.c
+> +++ b/security/selinux/avc.c
 
-Fixes: 788e7dd4c22e ("SELinux: Improve read/write performance")
-Assisted-by: Muse:Muse Spark
-Signed-off-by: gofur triad <gofursp@gmail.com>
----
- security/selinux/avc.c   | 33 ++++++++++++++++++++++----
- security/selinux/hooks.c | 51 +++++++++++++++++++++++++++++++++++++---
- 2 files changed, 76 insertions(+), 8 deletions(-)
+[ ... ]
 
-diff --git a/security/selinux/avc.c b/security/selinux/avc.c
-index 9064f688f553..648fe40fbd39 100644
---- a/security/selinux/avc.c
-+++ b/security/selinux/avc.c
-@@ -75,6 +75,7 @@ struct avc_cache {
- 	atomic_t		lru_hint;	/* LRU hint for reclaim scan */
- 	atomic_t		active_nodes;
- 	u32			latest_notif;	/* latest revocation notification */
-+	u32			cache_gen; /* file/AVD cache generation */
- };
- 
- struct avc_callback_node {
-@@ -580,9 +581,23 @@ static int avc_latest_notif_update(u32 seqno, int is_insert)
- 			       seqno, selinux_avc.avc_cache.latest_notif);
- 			ret = -EAGAIN;
- 		}
--	} else {
--		if (seqno > selinux_avc.avc_cache.latest_notif)
--			WRITE_ONCE(selinux_avc.avc_cache.latest_notif, seqno);
-+	} else if (!seqno) {
-+		/*
-+		 * seqno 0 is the permissive->enforcing transition from
-+		 * sel_write_enforce() via avc_ss_reset(), not a policy
-+		 * load.  Bump the cache generation under notif_lock so
-+		 * concurrent enforce writes cannot lose or roll back
-+		 * the increment: state recorded before the transition
-+		 * (file pseqno, task AVD cache) then no longer matches
-+		 * avc_policy_seqno() and is revalidated under
-+		 * enforcing mode.
-+		 */
-+		WRITE_ONCE(selinux_avc.avc_cache.cache_gen,
-+			   selinux_avc.avc_cache.cache_gen + 1);
-+	} else if (seqno > selinux_avc.avc_cache.latest_notif) {
-+		WRITE_ONCE(selinux_avc.avc_cache.latest_notif, seqno);
-+		WRITE_ONCE(selinux_avc.avc_cache.cache_gen,
-+			   selinux_avc.avc_cache.cache_gen + 1);
- 	}
- 	spin_unlock_irqrestore(&notif_lock, flag);
- 
-@@ -1231,6 +1246,14 @@ int avc_has_perm(u32 ssid, u32 tsid, u16 tclass,
- 
- u32 avc_policy_seqno(void)
- {
--	/* Writers hold notif_lock; readers only sample the sequence number. */
--	return READ_ONCE(selinux_avc.avc_cache.latest_notif);
-+	/*
-+	 * Opaque cache generation for equality checks only (file
-+	 * pseqno, task AVD cache).  A single counter, bumped under
-+	 * notif_lock on policy loads and on permissive->enforcing
-+	 * transitions, so either event invalidates state recorded
-+	 * before it and readers always sample one consistent
-+	 * value.  The AVC itself keeps using the raw latest_notif,
-+	 * so decision seqnos are unaffected.
-+	 */
-+	return READ_ONCE(selinux_avc.avc_cache.cache_gen);
- }
-diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-index 446d0d4e1bb2..edf752c75e7f 100644
---- a/security/selinux/hooks.c
-+++ b/security/selinux/hooks.c
-@@ -3892,13 +3892,58 @@ static int selinux_revalidate_file_permission(struct file *file, int mask)
- {
- 	const struct cred *cred = current_cred();
- 	struct inode *inode = file_inode(file);
-+	struct file_security_struct *fsec = selinux_file(file);
-+	struct inode_security_struct *isec = inode_security(inode);
-+	struct av_decision avd;
-+	u32 av;
-+	u32 pseqno;
-+	int rc;
- 
- 	/* file_mask_to_av won't add FILE__WRITE if MAY_APPEND is set */
- 	if ((file->f_flags & O_APPEND) && (mask & MAY_WRITE))
- 		mask |= MAY_APPEND;
- 
--	return file_has_perm(cred, file,
--			     file_mask_to_av(inode->i_mode, mask));
-+	av = file_mask_to_av(inode->i_mode, mask);
-+
-+	/*
-+	 * Only the task and inode label recorded at open time can use
-+	 * the selinux_file_permission() fast path, so only refresh
-+	 * pseqno for that pair.  Directory access vectors use
-+	 * different bits, so leave directories on the slow path.
-+	 */
-+	if (S_ISDIR(inode->i_mode) || cred_sid(cred) != fsec->sid ||
-+	    isec->sid != fsec->isid)
-+		return file_has_perm(cred, file, av);
-+
-+	/*
-+	 * Sample the generation before the checks and only record it
-+	 * if it is unchanged afterwards.  A policy load or a
-+	 * permissive->enforcing transition during the checks bumps
-+	 * the generation, so the recorded value then cannot match
-+	 * and the next access revalidates.  A bump after the second
-+	 * sample likewise leaves pseqno holding the old generation.
-+	 */
-+	pseqno = avc_policy_seqno();
-+	rc = file_has_perm(cred, file, av);
-+	if (rc)
-+		return rc;
-+
-+	/*
-+	 * Refreshing pseqno re-enables the fast path for every
-+	 * access, so it requires every access the file was opened
-+	 * for to pass as well, not just @mask: refreshing after a
-+	 * read-only recheck of a read/write file would let a later
-+	 * write skip revalidation entirely.  This extra check is
-+	 * noaudit and does not affect the result above, so a read
-+	 * still succeeds when only write is now denied; the file
-+	 * simply stays on the slow path.
-+	 */
-+	if (!avc_has_perm_noaudit(cred_sid(cred), isec->sid, isec->sclass,
-+				  av | open_file_to_av(file), 0, &avd) &&
-+	    avc_policy_seqno() == pseqno)
-+		WRITE_ONCE(fsec->pseqno, pseqno);
-+
-+	return 0;
- }
- 
- static int selinux_file_permission(struct file *file, int mask)
-@@ -3914,7 +3959,7 @@ static int selinux_file_permission(struct file *file, int mask)
- 
- 	isec = inode_security(inode);
- 	if (sid == fsec->sid && fsec->isid == isec->sid &&
--	    fsec->pseqno == avc_policy_seqno())
-+	    READ_ONCE(fsec->pseqno) == avc_policy_seqno())
- 		/* No change since file_open check. */
- 		return 0;
- 
--- 
-2.53.0.windows.2
+> @@ -576,9 +577,23 @@ static int avc_latest_notif_update(u32 seqno, int is=
+_insert)
+>  			       seqno, selinux_avc.avc_cache.latest_notif);
+>  			ret =3D -EAGAIN;
+>  		}
+> -	} else {
+> -		if (seqno > selinux_avc.avc_cache.latest_notif)
+> -			WRITE_ONCE(selinux_avc.avc_cache.latest_notif, seqno);
+> +	} else if (!seqno) {
+> +		/*
+> +		 * seqno 0 is the permissive->enforcing transition from
+> +		 * sel_write_enforce() via avc_ss_reset(), not a policy
+> +		 * load.  Bump the cache generation under notif_lock so
+> +		 * concurrent enforce writes cannot lose or roll back
+> +		 * the increment: state recorded before the transition
+> +		 * (file pseqno, task AVD cache) then no longer matches
+> +		 * avc_policy_seqno() and is revalidated under
+> +		 * enforcing mode.
+> +		 */
+> +		WRITE_ONCE(selinux_avc.avc_cache.cache_gen,
+> +			   selinux_avc.avc_cache.cache_gen + 1);
+> +	} else if (seqno > selinux_avc.avc_cache.latest_notif) {
+> +		WRITE_ONCE(selinux_avc.avc_cache.latest_notif, seqno);
+> +		WRITE_ONCE(selinux_avc.avc_cache.cache_gen,
+> +			   selinux_avc.avc_cache.cache_gen + 1);
+>  	}
+>  	spin_unlock_irqrestore(&notif_lock, flag);
+> =20
+> @@ -1206,6 +1221,14 @@ int avc_has_perm(u32 ssid, u32 tsid, u16 tclass,
+> =20
+>  u32 avc_policy_seqno(void)
+>  {
+> -	/* Writers hold notif_lock; readers only sample the sequence number. */
+> -	return READ_ONCE(selinux_avc.avc_cache.latest_notif);
+> +	/*
+> +	 * Opaque cache generation for equality checks only (file
+> +	 * pseqno, task AVD cache).  A single counter, bumped under
+> +	 * notif_lock on policy loads and on permissive->enforcing
+> +	 * transitions, so either event invalidates state recorded
+> +	 * before it and readers always sample one consistent
+> +	 * value.  The AVC itself keeps using the raw latest_notif,
+> +	 * so decision seqnos are unaffected.
+> +	 */
+> +	return READ_ONCE(selinux_avc.avc_cache.cache_gen);
+>  }
 
+[Severity: Medium]
+Does updating cache_gen with plain WRITE_ONCE() and reading it with
+READ_ONCE() leave a memory ordering window on weakly ordered architectures?
+
+CPU0                                 CPU1
+                                     sel_write_enforce()
+                                       enforcing_set(true)
+                                       avc_flush()
+                                       avc_latest_notif_update(0, 0)
+                                         WRITE_ONCE(cache_gen, G + 1)
+selinux_revalidate_file_permission()
+  /* reordered ahead of cache_gen */
+  file_has_perm() -> stale AVC
+  avc_has_perm_noaudit() -> passes
+  pseqno =3D avc_policy_seqno() -> G+1
+  avc_policy_seqno() =3D=3D pseqno
+  WRITE_ONCE(fsec->pseqno, G + 1)  <-- stamps permissive grant
+
+In sel_write_enforce(), enforcing_set(true) uses plain WRITE_ONCE(),
+avc_flush() locks per-bucket slots_lock[], and avc_latest_notif_update()
+uses a separate notif_lock with plain WRITE_ONCE() on cache_gen.  In
+selinux_revalidate_file_permission(), avc_policy_seqno() is a relaxed
+READ_ONCE(), and the following lockless AVC hit or enforcing_enabled() read
+has no dependency on pseqno.
+
+A weakly ordered CPU can therefore evaluate the permission checks against
+stale permissive state while observing G + 1 both before and after,
+permanently stamping fsec->pseqno for the enforcing generation.  Publishing
+cache_gen with smp_store_release() paired with smp_rmb() on the stamping
+paths (or smp_load_acquire() in avc_policy_seqno()) would close this window.
+
+> diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+> index 30776b0107f29..06c4f167cea14 100644
+> --- a/security/selinux/hooks.c
+> +++ b/security/selinux/hooks.c
+> @@ -3816,13 +3816,58 @@ static int selinux_revalidate_file_permission(str=
+uct file *file, int mask)
+
+[ ... ]
+
+> +	if (S_ISDIR(inode->i_mode) || cred_sid(cred) !=3D fsec->sid ||
+> +	    isec->sid !=3D fsec->isid)
+> +		return file_has_perm(cred, file, av);
+> +
+> +	/*
+> +	 * Sample the generation before the checks and only record it
+> +	 * if it is unchanged afterwards.  A policy load or a
+> +	 * permissive->enforcing transition during the checks bumps
+> +	 * the generation, so the recorded value then cannot match
+> +	 * and the next access revalidates.  A bump after the second
+> +	 * sample likewise leaves pseqno holding the old generation.
+> +	 */
+> +	pseqno =3D avc_policy_seqno();
+> +	rc =3D file_has_perm(cred, file, av);
+> +	if (rc)
+> +		return rc;
+> +
+> +	/*
+> +	 * Refreshing pseqno re-enables the fast path for every
+> +	 * access, so it requires every access the file was opened
+> +	 * for to pass as well, not just @mask: refreshing after a
+> +	 * read-only recheck of a read/write file would let a later
+> +	 * write skip revalidation entirely.  This extra check is
+> +	 * noaudit and does not affect the result above, so a read
+> +	 * still succeeds when only write is now denied; the file
+> +	 * simply stays on the slow path.
+> +	 */
+> +	if (!avc_has_perm_noaudit(cred_sid(cred), isec->sid, isec->sclass,
+> +				  av | open_file_to_av(file), 0, &avd) &&
+> +	    avc_policy_seqno() =3D=3D pseqno)
+> +		WRITE_ONCE(fsec->pseqno, pseqno);
+
+[Severity: Medium]
+Does passing 0 instead of AVC_STRICT to avc_has_perm_noaudit() poison the
+AVC cache and refresh fsec->pseqno in permissive mode or permissive domains?
+
+When an unexercised open permission such as FILE__WRITE is denied by policy
+during a read() revalidation on an O_RDWR file, avc_has_perm_noaudit() calls
+avc_denied() with flags=3D0.  In permissive mode or a permissive domain
+(AVD_FLAGS_PERMISSIVE), avc_denied() runs
+avc_update_node(AVC_CALLBACK_GRANT, ...) and returns 0 without auditing.
+
+That persists the unaudited bits into node->ae.avd.allowed for all callers
+sharing the (ssid, isec->sid, isec->sclass) tuple, suppressing future
+permissive denial audits, and lets WRITE_ONCE(fsec->pseqno, pseqno)
+re-enable the fast path for later writes.  Passing AVC_STRICT makes
+avc_denied() return -EACCES without modifying the AVC or refreshing pseqno.
+
+[Severity: High]
+Can a concurrent fcntl(F_SETFL) toggling O_APPEND let an unprivileged task
+bypass FILE__WRITE revocation on an already-open writable file?
+
+open_file_to_av() calls file_to_av(), which reads file->f_flags unlocked and
+checks FILE__APPEND instead of FILE__WRITE whenever O_APPEND is set.
+Meanwhile, SYSCALL_DEFINE3(fcntl) calls selinux_file_fcntl() before
+do_fcntl() -> setfl() acquires filp->f_lock:
+
+CPU0 (F_SETFL 0)                     CPU1 (F_SETFL O_APPEND + I/O)
+selinux_file_fcntl()
+  /* O_APPEND is clear, skips
+   * FILE__WRITE check */
+                                     fcntl(fd, F_SETFL, O_APPEND)
+                                       setfl() sets O_APPEND
+                                     read(fd, ...)
+                                       selinux_revalidate_file_permission()
+                                         open_file_to_av() -> FILE__APPEND
+                                         WRITE_ONCE(fsec->pseqno, pseqno)
+setfl()
+  clears O_APPEND                    write(fd, ...)
+                                       selinux_file_permission() fast path
+                                         returns 0  <-- FILE__WRITE bypassed
+
+With enforcing policy revoking FILE__WRITE while keeping FILE__APPEND, the
+file ends up with O_APPEND clear and a fresh fsec->pseqno, so subsequent
+write() calls skip revalidation until the next policy reload or enforce
+transition.
+
+[Severity: Medium]
+Can a concurrent inode relabel between the isec->sid !=3D fsec->isid guard =
+and
+avc_has_perm_noaudit() stamp fsec->pseqno for an unauthorized label?
+
+isec->sid is checked unlocked at entry and then re-read in file_has_perm()
+and avc_has_perm_noaudit(), while selinux_inode_post_setxattr() updates
+isec->sid under isec->lock:
+
+CPU0                                 CPU1
+selinux_revalidate_file_permission()
+  isec->sid =3D=3D fsec->isid (SID_A)
+                                     selinux_inode_post_setxattr()
+                                       isec->sid =3D SID_B (allowed)
+  file_has_perm() -> checks SID_B
+  avc_has_perm_noaudit(SID_B) -> 0
+  WRITE_ONCE(fsec->pseqno, G1)
+                                     selinux_inode_post_setxattr()
+                                       isec->sid =3D SID_A (denied)
+selinux_file_permission()
+  fsec->isid =3D=3D isec->sid (SID_A)
+  returns 0  <-- fast path bypass
+
+Because the fast path certifies the immutable open-time pair
+(fsec->sid, fsec->isid), checking fsec->isid instead of re-reading mutable
+isec->sid in avc_has_perm_noaudit() avoids certifying the wrong label.
+
+[Severity: Low]
+Should the avc_has_perm_noaudit() check skip IS_PRIVATE(inode) inodes,
+matching inode_sid_has_perm()?
+
+For S_PRIVATE inodes opened via dentry_open() -> selinux_file_open() (such
+as pidfs files from pidfs_dentry_open() when vfs_fallocate() calls
+security_file_permission()), file_has_perm() short-circuits on
+IS_PRIVATE(inode), but avc_has_perm_noaudit() still queries the AVC against
+the private inode's raw SID.  This inserts spurious AVC entries for an
+unlabeled private inode and leaves fsec->pseqno unrefreshed when policy
+denies access to it.
+
+[Severity: Medium]
+Does calling avc_has_perm_noaudit() unconditionally after file_has_perm()
+double the AVC lookup cost on the slow path?
+
+file_has_perm() already performs an avc_has_perm() lookup for
+(cred_sid(cred), isec->sid, isec->sclass) and discards the resulting avd
+(and does zero AVC lookups for IS_PRIVATE(inode) files).  For a file that
+stays on the slow path, such as an O_RDWR file where FILE__READ is still
+allowed while FILE__WRITE is denied, every rw_verify_area() read now
+executes two full RCU AVC hash lookups plus avc_denied().  Reusing the avd
+from the first lookup (and short-circuiting IS_PRIVATE(inode)) would avoid
+the second lookup.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229053129.1221=
+-1-gofursp@gmail.com?part=3D1
