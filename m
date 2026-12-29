@@ -1,70 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798542895;
-	b=SpxfpZYkN5CzaiUR2RlMFj1ZZORR0IvnEC5PlZtdarTK75Sh7oh2+e9rTO08daRCZ2dU
-	 9no6kqac767QkhWAgDHeRCeE4MFtqs+GShyGxifxmcszcl4lqO25vRAtYbu05gofglAFZ
-	 iHkbxVycVFFu7z6GEkHKQarTaDguPZMOR1HrB5Y3Gqt8hw0/VTtrHtiYQ3nBoSF7+6lef
-	 Wrhx0oGnHUow3OvR0MYqkEZAtrP6EHKXeDApN5PN7jkG8SCHzrOawyoiHTMo18acx3DZ5
-	 YK13tExOngLuQMKOVcx11rgfaT3fqPBfkKSK77ekMkYgb84Z4AQNHkcKXMxIsk15NpA==
+	t=1798552944;
+	b=BAMgudkhG/6I0b1qsxaqaTiMuJDEorMgfnJUWJMtcpYnh0Nnm9rV57dwMNmVc9PhmmIW
+	 XV0+WIYLtElHRKc+2dvY+X6ri77McYlmTOymLeUCTvngnTlD5+9cPWo1rziXhnBnARHxr
+	 EdANIfqA8WXa3ONV7OSObs+uYiWINg2OOOGNIXaSOuZUFLwhfsdbghYNVqEhDvwC1zFvi
+	 fSVCsOzSgqbzVoRJxZAfVZMiGRnyrav48cX163LrPCB4zRQiKmFnmxWL4LSz8HrPpTpVV
+	 4Cuu4r6V5ECgjdzgennH3Ud/LOkmPQ/hY9Dyyuaqck8HDM2BGnEGXnhIX16nuIcFeRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798542895;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type:X-Scanned-By;
-	bh=bxB+1hzqDT0G/fzkIJ6M9vllbZbptNWyIUJp9UD++ZE=;
-	b=Yqf8tT8YCWxir6Zjs3F+zJgQd+OuDH0xd6O76P+tjUfFocZVlI6WOIdYHWrPWYPmKWyq
-	 4fst2rvU6lYddyhk68BKRgk53hyjbynY1iAA5+bkJFv3tZYEE7zq/xmhXbB/SD9SbGhWW
-	 X3U9fFoMKfvZ0WmCaxyPSid5xlmmgY++ob006KO3Bxzz3Ue639FFz7eHIbfXDD8J4cx8O
-	 Y7dWHkSK3kHoxJLkmkhEA1jRFAsGQx3fSyUQA56WNuNYw/OZT78yUGPJCZLiPb65QeqCu
-	 KWocD50sVQU1ENhm7T8vW3u9iaLKExCT7QdGv+tMeQUS/GNprbBbRYIc+bNOKb6EUZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798552944;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=JFTv/szdHCa9Wi++YKsffzB0yonwIObSW5XYvQIu+as=;
+	b=VB0JHjuZX+IOnrjN5rQismIrL9mlN45BnYtncl1iEzkDl9zO9KuQOHrk20y131N2wXMg
+	 5dxMoQDQR6GpZNSIhMk0DBABt6Y6nftpgsXy7iHIKIN8xDPCRwjGXN8/96jLDKpy0anuY
+	 CuUgKHxekGpk2mfaBW/b/UVOUEUriSXw2AxU4a/+x0wtOwdZeJJYDRIgCht7DEuWQ8B9C
+	 sd7bU0pbmsbE+7IJMMJtAB/2fdWXGhj7A6n5VMz83ajJhORmraACQTK26zVsBBn9JVe9l
+	 DYBel2CoHJK2LLEtu4zEw+GBrSs0BS+8g1uo7IiAi7kbwQpC0RxuoQKstdkGl4ZwybQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hNSf6y3s;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jefgpXHK;
+	arc=none smtp.remote-ip=209.85.160.171
+Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A449606A31F
-	for <selinux@vger.kernel.org>; Tue, 29 Dec 2026 11:14:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A449606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA071606A31F
+	for <selinux@vger.kernel.org>; Tue, 29 Dec 2026 14:02:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA071606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hNSf6y3s
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798542892;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=bxB+1hzqDT0G/fzkIJ6M9vllbZbptNWyIUJp9UD++ZE=;
-	b=hNSf6y3s/nv795Z0vvLNcgdtvPcUJ71Nc2gcyNp2FPkSuielGkZsey10MjaYdTCglbbcZt
-	qz8NV+p49y+G+T9odOXC1CpQDQU8sIh2GE16HujWDog8xwSGAsubpa5Hrsk8Z0WiHJPihN
-	zvuFjexttytUI3pllCxhvkhd1WNvf6A=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-183-tkqcb59vN8GkVdZuzuwkTw-1; Tue,
- 29 Dec 2026 11:14:50 +0000
-X-MC-Unique: tkqcb59vN8GkVdZuzuwkTw-1
-X-Mimecast-MFC-AGG-ID: tkqcb59vN8GkVdZuzuwkTw_1798542889
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 37D611956096
-	for <selinux@vger.kernel.org>; Tue, 29 Dec 2026 11:14:49 +0000 (UTC)
-Received: from plautrba-thinkpadp16vgen1.rmtcz.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 59BF11956087
-	for <selinux@vger.kernel.org>; Tue, 29 Dec 2026 11:14:48 +0000 (UTC)
-From: Petr Lautrbach <lautrbach@redhat.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jefgpXHK
+Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-55eba406428so73178161cf.0
+        for <selinux@vger.kernel.org>; Tue, 29 Dec 2026 06:02:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798552943; x=1799157743; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JFTv/szdHCa9Wi++YKsffzB0yonwIObSW5XYvQIu+as=;
+        b=jefgpXHKsRXvrdlV4Mv4QEKR7vUHkbT9tPBVcobn4PYln6rq5zP0dQeV3exhiOgXSj
+         EG4W3cpQQFDVqq/qCgGU3eUq6BDs720YGuf++PFbHxo5fDNOi49CncfFvZVl2fV8wptt
+         i1tcIbnQ3dqXNGkpOb3erzj4qd0RODsDVP5N75iNreiuVwZ8QcnAxEq4aDLc/CIXWFVv
+         wTP5Z6K57CE1QU+6uKE7mAKXS7WwIPSW6oz2eHekns1jfQ+NZfXzvjt4H9so1J/6oBHp
+         oewfmGcTvgUMtus3+MwAio6wxTj8JIQGJxvwlIDC5X/LviI9HgJRCb7fAJO7phvdLXkQ
+         OiVQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798552943; x=1799157743;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JFTv/szdHCa9Wi++YKsffzB0yonwIObSW5XYvQIu+as=;
+        b=vgnKcO5rdPFzg415hFoDpkhnXCiLwqe4eo0H0OKTokT+36XzUsYrMfiVN/K9osKxgU
+         OC54XshKc88c29Pvl2zuqeBkxYV1/jBc4dk2KYeuL+gvkTyI3nSZMeqrF/ve6pCvsPNc
+         JYKaXemvYXLlVtI2S+T5FxfyWzeGFPI967cOZkg4FBWGzHf6LHz7Yi6Z6pCzTMzelWJ3
+         6PyaU9OVC3hu5D7EOYNeXAe5LlylNAudJatnhnjDF/a0kAQ15dHK2hZ6Kbknf1NX2Qju
+         6WfNV+YLRRTra3p9TMVNyr0PnJ6AkC27rz/4bfbEUxwpqJqdyumCQ9PANMYVt71frWLy
+         Nadw==
+X-Gm-Message-State: AB4q+uGEKy7SFUfivtz6K7OA3lJNWOUJF+KRbMx8J73qyJgUwxwf/69M
+	OfCtna0VcBGdH703qC1RXD2RqAPqMby8XF6SFmQCdnD/dB3P+xyOTqMvXZzAxwoQ
+X-Gm-Gg: AZFdTZcTXKXt9oGwO0fKKT1kRFSmd9YH0gnPwRCiMQhUUpTT+FlGF9kwei1i+KGZRsj
+	HLWhzIoH7/Flsng4Gb5vmUxbHwD5sNkIa61GF+CJiMHkSho0cl7BlY+aDdNcx5aYNx0YEx64oGt
+	eacX32l61qks4G3HX9y1QWFoLBhYUwnXuZM/tvScDAtn2K2nzGWCXFq2ScOduElugzFxv6WH1Kw
+	WSx/PZ2nXbY5X87ZQcqqITa6m7mCKXR4tvWRs/FyiI6AbdM2YlzwFbWyTXhU/A2ac+bDYILIURc
+	wnyRkZQpGc3UAYWiFBXWsyrHiermEfyCxF781JS9Eqf3zr+0pNXNOi/hP6ADVNXsq3PHJh69KmU
+	FA7veOYxMqZ7CxtmdeUcGvO2YJAeZDRwQ+MoC3WWVHk0tt6PSZIfxBJ2+1oHCnYYVJZDuD/j7pm
+	6jpGDqroRVszBuDiNL526PiG30v7L4plMXFQkgcko/XComGDo1j9gSoKuZrYcJuqOiohnhd5cos
+	aZbE5F5VJT6BZKKUP2k9yrAztUYcEZcfAsSCutinNq42a+SrVqD9z1diEb21UWI5R69eOB6TpTI
+	g/QJupNJ5uerX9tvgQzUQN/q0e4kdR5jVAlAk3X9zYNcCSLKmgWJAuO+V9GM0g0ecFJnfmQG7gj
+	q6ZLfCtOFXSW530VlSj3V3H9V/eYN7MJSJqYAF63DMWVmeSgJdUopt80qx1h5poJk1MbRN0ScbT
+	SUGXdD27dXHbVMwEztfZYlmSsdF9vrJ/UuX1RxCkn93X3oiXtlJbIsShXKnVosSZI+oCzI
+X-Received: by 2002:a05:622a:552:b0:560:8eaa:ea13 with SMTP id d75a77b69052e-5608f4c3fe5mr365389131cf.38.1798552942539;
+        Tue, 29 Dec 2026 06:02:22 -0800 (PST)
+Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606e99ffffsm244570621cf.13.2026.12.29.06.02.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 06:02:22 -0800 (PST)
+From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
-Subject: ANN: SELinux userspace 3.12.2
-In-Reply-To: <pjdld58gz13.fsf@plautrba-thinkpadp16vgen1.rmtcz.csb>
-References: <pjdld58gz13.fsf@plautrba-thinkpadp16vgen1.rmtcz.csb>
-Date: Tue, 29 Dec 2026 12:14:45 +0100
-Message-ID: <pjdecb0gwyi.fsf@plautrba-thinkpadp16vgen1.rmtcz.csb>
+Cc: plautrba@redhat.com,
+	omosnacek@gmail.com,
+	jason@perfinion.com,
+	jwcart2@gmail.com,
+	cathy.hu@suse.com,
+	Stephen Smalley <stephen.smalley.work@gmail.com>
+Subject: [PATCH 1/2] libselinux: do not abort at exit with two copies of the library loaded
+Date: Tue, 29 Dec 2026 09:02:01 -0500
+Message-ID: <20261229140203.3824633-1-stephen.smalley.work@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -74,473 +98,425 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+Content-Transfer-Encoding: 8bit
 
+Since commit 4f00cb83682b ("libselinux: do not read a failed strdup()
+at start as SELinux disabled"), released in 3.12.2, set_selinuxmnt()
+stores a static buffer in selinux_mnt when the mount point is
+/sys/fs/selinux, and fini_selinuxmnt() frees selinux_mnt unless it
+points to that buffer.
 
-corrected subject
+selinux_mnt is an exported variable.  A program that is linked with
+libselinux.a and also loads libselinux.so, as sefcontext_compile is,
+has two copies of the library and one selinux_mnt for both, but each
+copy has a static buffer of its own.  The constructor of the shared
+library stores its buffer, and the destructor of the copy in the
+program does not know it and passes it to free():
 
-Petr Lautrbach <lautrbach@redhat.com> writes:
+  $ make -C libselinux
+  $ LD_LIBRARY_PATH=libselinux/src \
+	libselinux/utils/sefcontext_compile -o out file_contexts
+  free(): invalid size
+  Aborted
 
-> Hello!
->
-> The 3.12.2 release for the SELinux userspace is now available at:
->
-> https://github.com/SELinuxProject/selinux/wiki/Releases
->
-> https://github.com/SELinuxProject/selinux/releases/tag/v3.12.2
->
-> I signed all tarballs using my gpg key, see .asc files.
-> You can download the public key from
-> https://github.com/bachradsusi.gpg
->
-> This is a bug fix and hardening release. It has one new library function and
-> a few small additions to existing commands, but many tools and compilers are
-> stricter than before. Please read the first section before upgrading.
->
-> Changes that may need action
-> ----------------------------
->
-> Policy that is now refused:
->
-> - checkpolicy, checkmodule: an optional block in the else branch of another
->   optional block is refused. Its rules took effect whether or not that else
->   branch applied. Rewrite such policy, and recompile, repackage and reinstall
->   modules that were built from it: existing binary modules keep these rules.
->
-> - checkpolicy, checkmodule, secilc: an allowxperm/allowx rule whose set of
->   extended permissions is empty is refused. The rule used to be dropped, which
->   allowed every ioctl or netlink message instead of none.
->
-> - checkpolicy, checkmodule, libsepol: type bounds that form a loop or have
->   more than three types above a type, the limit of the kernel, are refused,
->   also when a binary policy or module is read.
->
-> - checkpolicy, checkmodule, libsepol: neverallow rules are checked more
->   completely, so violations that were accepted are now reported: for a type
->   that is written after -self in a target set, as in { lib_t -self key_t },
->   and for the other targets of a rule whose target set has self.
->
-> - checkpolicy, checkmodule, libsepol: conflicting type transitions are found
->   in any order of the rules and in either branch of a conditional. A type
->   that is allowed more under a boolean than the type that bounds it is refused
->   also if the parent has a dontaudit or other rule for that access there.
->
-> - checkpolicy, checkmodule, libsepol: a permissive or neveraudit statement in
->   an optional block has no effect if the block is disabled, and an optional
->   block that requires a role or a user is disabled if no enabled block
->   declares it. Types that were permissive, and rules that were in the policy,
->   only because of this are no longer.
->
-> - semodule_link, libsepol: a role attribute that two modules declare is
->   refused, as a type attribute already is. Declare it in one module and
->   require it in the other.
->
-> - secilc, semodule: CIL policy with any of the following is refused. Most of
->   it was compiled without a message, into a policy that could not be loaded or
->   that differed from the source:
->   - conflicting userlevel or userrange statements for a user, or a default
->     level outside of the range of the user
->   - a context with categories outside of the range of its user, unless its
->     role is object_r
->   - the same type rule under two different booleanif conditions
->   - fsuse rules with different behaviors for one filesystem
->   - a filecon for any file type beside one for a single file type and the same
->     path, also if their contexts are the same
->   - constraints that compare levels in a policy without MLS, that have l1 on
->     the right side, or that use dom, domby or incomp against a name
->   - a permissionx range with its ends swapped, an empty string where a name is
->     needed, or a netifcon for "*" or "?" alone
->   - a macro or block that "in after" adds to a macro, a tunable after a nested
->     tunableif, or a declaration in an optional block of a macro that has the
->     name of a parameter of the macro
->   - more than 65535 types and attributes
->
-> - checkpolicy, checkmodule: added a warning for type sets that only exclude
->   types, such as { -foo }, which are empty and do not mean ~foo. With -E it is
->   an error.
->
-> Labeling and home directories:
->
-> - genhomedircon no longer takes these directories for home directories or for
->   parents of home directories, and prints a warning for most of them:
->   - a parent directory inside of a tree that the policy labels, e.g.
->     /var/www/html
->   - the home directory of a user, because the home directory of another
->     account is inside of it
->   - the home of a login that is itself a parent of home directories, such as
->     /home
->   - the home of a member of a mapped group, if the policy has a file context
->     for it, as for service accounts
->   If a site relies on such a parent directory, name it with HOME= in
->   /etc/default/useradd or make it equivalent to /home with
->   "semanage fcontext -a -e /home DIR".
->
-> - The digests that restorecon -D and setfiles -D store now depend on the order
->   of the file context entries and on <<none>> entries. Most of the stored
->   digests no longer match, so the first run with -D after the upgrade checks
->   all files again.
->
-> - Regenerate file_contexts.bin files with sefcontext_compile, or rebuild the
->   policy with "semodule -B". Files compiled by earlier releases can still be
->   read, but may miss a match for some expressions, and files compiled by
->   libselinux 3.8 to 3.11 lose the speed of precompiled expressions.
->
-> - setfiles -r: a root directory that cannot be resolved is now a fatal error.
->
-> - setfiles, restorecon, fixfiles: a directory excluded with -e or in
->   fixfiles_exclude_dirs is now also excluded if its name leads through
->   symbolic links, contains "//" or, in fixfiles_exclude_dirs, contains blanks
->   or globbing characters. Only links of root or of the caller that no other
->   user can replace are followed; a warning is printed for others.
->
-> Logins and roles:
->
-> - getseuserbyname(3), getseuser(3): fail instead of using the default mapping
->   if seusers, the group database or the logins directory cannot be read. A
->   user who has no entry of their own can then be unable to log in, e.g. while
->   a network service that provides groups is unavailable. Login programs need
->   permission to search the logins directory.
->
-> - newrole: if standard input is not a terminal, the command is started without
->   a controlling terminal, so that /dev/tty is not available to it. newrole now
->   refuses a terminal that is not open for both reading and writing, or whose
->   name is not a plain path in /dev.
->
-> Exit statuses and output that scripts may depend on:
->
-> - fixfiles: exits with the status of setfiles or restorecon in all modes. It
->   exited with 0 after a failure in most of them.
-> - getdefaultcon: exits with 0 on success and 4 on failure. It was the other
->   way round for a failed lookup.
-> - restorecon -c: counts the files of all pathnames, not only of the last one.
-> - sandbox: exits with 128 plus the signal number if a signal ended the
->   command.
-> - secil2conf, secil2tree: exit with an error if an input file cannot be read.
-> - mcstransd: exits with an error status when it fails.
-> - semodule_package: fails if an input file is a pipe with data. It was taken
->   for an empty file and left out of the package.
-> - semodule: refuses a priority (-X) that is not a number from 1 to 999. Values
->   such as 65636 or 4O0 were taken for another priority.
-> - semodule, semanage: removing or disabling the last enabled module is now an
->   error. It was ignored and reported as success.
-> - setfiles, restorecon: control characters in file names are printed as a
->   backslash and three octal digits, also in the system log.
-> - sestatus: prints "unknown" values on the standard output again.
-> - audit2allow -d: only reads audit records from the kernel log, and no longer
->   lines with "avc:" that programs have written there themselves.
->
-> Configuration that takes effect again:
->
-> - semanage.conf: the programs of [verify linked] sections are run again when
->   the policy is linked, and the commit fails if one of them fails.
-> - semanage.conf: when policy-version is lowered, the installed policies of
->   higher versions are removed, as one of them would have been loaded instead
->   of the new policy. The commit is refused if there is one in
->   /usr/lib/selinux.
-> - /etc/selinux/config: SELINUX= is accepted with blanks before it and in lower
->   case, as SELINUXTYPE= is. Such a line was ignored and the system came up in
->   permissive mode; it now comes up in the mode that the line names.
->
-> Packaging:
->
-> - libsemanage: links with libpcre2-8, which is a new build dependency.
-> - libsemanage: added the function semanage_fcontext_set_subs() with the symbol
->   version LIBSEMANAGE_3.12.2. The semanage command and the seobject Python
->   module of this release need it, so update them together with libsemanage and
->   its Python bindings.
-> - newrole, run_init, load_policy: DESTDIR is no longer compiled into the
->   directory of the message catalogs.
->
-> Other user-visible changes
-> --------------------------
->
-> - semanage boolean: added -d/--delete again, to remove the local customization
->   of one boolean.
->
-> - semanage import: all lines are parsed before anything is changed, and if the
->   import fails later, the customizations that it has deleted are put back.
->
-> - semanage import: login mappings can name SELinux users that are added by the
->   same import, "boolean -D" resets the active values, and the changes are
->   written to the audit log.
->
-> - semanage export: also writes <<none>> file contexts and the SELinux user of
->   a file context, quotes login names with blanks, and writes the stored value
->   of a boolean and not one that was only set for the time being.
->
-> - semanage user -m: keeps the level and the prefix if they are not given. They
->   were set to s0 and "user".
->
-> - semanage: -m changes the local record if there is one, so that what was
->   customized before is kept.
->
-> - semanage fcontext: -d deletes the record that the options name if a path has
->   both a file context and an equivalence. File contexts for a path that has an
->   equivalence, and equivalences with white space or with a "*" that is not a
->   whole path component, are refused, as they had no effect or broke later
->   commands.
->
-> - semanage boolean -S: no longer changes the booleans of the running policy
->   when another store is given.
->
-> - semanage, libsemanage: a change of a file context equivalence is part of the
->   transaction. It is no longer applied if the commit fails, and no longer lost
->   if two commands run at the same time.
->
-> - libsemanage: if a commit fails, the installed policy, file contexts and
->   seusers files are put back, and not only the module store.
->
-> - libsemanage: a change of an SELinux user is refused if it leaves a login
->   mapping with a range that the user does not have. It was accepted, and the
->   next rebuild of the policy failed.
->
-> - libsemanage: login mapping audit records are sent when the change is
->   committed, with its result, and not when it is requested.
->
-> - libsemanage: setsebool -P and semanage boolean no longer reset other
->   booleans that were changed while they ran.
->
-> - semodule --refresh: notices changes of handle-unknown, expand-check,
->   multiple-decls and optimize-policy in semanage.conf. The first --refresh
->   with the new library links the policy once more.
->
-> - semodule: can be interrupted while it waits for the lock of the policy store
->   (regression in 3.12).
->
-> - fixfiles: -N and -B, and the bind mounts of -M, honor fixfiles_exclude_dirs.
->
-> - fixfiles: a full relabel uses the file contexts of both /etc/selinux and
->   /usr/lib/selinux, as restorecon does.
->
-> - fixfiles -M: shows which file system is being relabeled. The progress is
->   shown as a percentage for each file system, as it is by setfiles and
->   "restorecon -x" for the root of a mount.
->
-> - setfiles: an empty string as the spec_file stands for the default file
->   contexts, as restorecon uses them.
->
-> - setfiles, restorecon -x: label all files of an overlayfs mount, not only the
->   directories, if its layers are on different file systems.
->
-> - setfiles, restorecon: "*" and ".*" no longer match "." and "..", which
->   relabeled the parent directory.
->
-> - libselinux: file context lookups that differ from those of 3.7 and earlier
->   are corrected: the last of several entries for a literal path is used, a
->   later entry overrides a matching <<none>> entry, and expressions with an
->   optional separator or an alternation at the start are always found.
->
-> - restorecond: uses new file contexts after they have changed, and notices
->   when restorecond.conf is replaced by a rename.
->
-> - sandbox: -Y implies -X. "sandbox -Y" alone used the wrong type and exited at
->   once with the policy of some distributions.
->
-> - sandbox -X: in a Wayland session, programs are directed to the X server of
->   the sandbox (regression in 3.12).
->
-> - sandbox, seunshare: the sandbox has a /proc of its own PID namespace, where
->   the policy allows to mount it. Ctrl-C ends the sandbox again, and SIGTERM,
->   SIGQUIT and SIGHUP end it with all its processes.
->
-> - newrole: restores the label of the terminal when a signal ends it.
->
-> - open_init_pty: passes the end of its input on to the program, restores the
->   terminal when a signal ends the program, and can be run with its output
->   redirected.
->
-> - chcat: names that stand for several categories, users and files with more
->   than 25 categories and files above s0 are handled.
->
-> - mcstransd: starts if an Include line matches no file, and handles base
->   classifications, modifiers, white space and several domains of setrans.conf
->   as documented.
->
-> - audit2allow, sepolgen: know the newer file permissions and the messages of
->   newer kernels, see rules in conditional blocks and access that interfaces
->   grant through attributes, and only suggest an interface that adds write
->   access to a denied read if no other one matches.
->
-> - sepolicy generate: a single port above 1023 that has no type gets a type of
->   its own, as a lower one does, instead of access to all unreserved ports.
->
-> - sepolicy gui, system-config-selinux: ask before SELinux is disabled,
->   schedule a relabel when it is enabled, do not change the policy type without
->   a relabel, revert only the selected boolean, and show errors that were
->   hidden.
->
-> - dbus, system-config-selinux: work if the configuration file is only in
->   /usr/lib/selinux.
->
-> - secilc, secilcheck: read CIL from a pipe, which was taken for an empty file.
->
-> - secilcheck: warns of a neverallow rule on an attribute without types.
->
-> - checkpolicy, checkmodule: -U is applied to a binary policy or module, whose
->   value is otherwise kept.
->
-> - libsepol: neverallowxperm rules are no longer reported as violated if an
->   allowxperm rule outside of the conditional already limits the access.
->
-> - libsepol: added a warning for a type that is allowed extended permissions
->   that the type that bounds it is not.
->
-> - Extended many manual pages, among them restorecon(8) and setfiles(8) on
->   digests, newrole(1) and securetty_types(5) on terminals, sandbox(8),
->   seunshare(8), semanage-import(8) and selinux_status_open(3).
->
-> Changes for applications that use libselinux
-> --------------------------------------------
->
-> - selinux_set_mapping(3): the documentation no longer advises to call the
->   function again from a policy load callback. It is not thread-safe and should
->   be called once, during startup.
->
-> - selinux_check_access(3), selinux_check_passwd_access(3): allow unknown
->   classes and permissions in permissive mode, also if the policy has
->   deny_unknown set, as the kernel does.
->
-> - string_to_security_class(3): sets errno to EINVAL only if the policy does
->   not define the class, and otherwise to the error of the lookup.
->
-> - selinux_raw_context_to_color(3): fails with ENOENT if mcstransd is not
->   running, as documented. It returned the context as the color.
->
-> - context_new(3): refuses a context that ends after its role.
->
-> - matchpathcon(3): fails for a path that may exist but cannot be resolved.
->
-> - selinux_restorecon_xattr(3): does not follow symbolic links. Call
->   realpath(3) first if they should be resolved.
->
-> - selinux_status_updated(3): repeats callbacks that have failed, and reports
->   each change of the enforcing mode, whatever the mode of the AVC is.
->
-> - Translations of mcstransd are kept for at most a second, so that
->   long-running programs notice a change.
->
-> - get_ordered_context_list(3), get_default_context(3) and related functions:
->   fail if a context cannot be checked for another reason than the context,
->   instead of leaving it out or returning the failsafe context.
->
-> - The Python function selinux.install() only relabels what it has moved, not
->   the whole destination directory.
->
-> Other fixes for regressions in 3.12
-> -----------------------------------
->
-> - setfiles -r: accepts a root directory that is a relative path or contains a
->   symbolic link, "//" or "/./".
-> - setfiles, restorecon, restorecond: work under a seccomp filter that refuses
->   openat2(2), as in some containers.
-> - libsemanage, semanage: work with a store that has a local record for port 0,
->   and can delete it.
-> - libsepol/cil: compile policies of more than about 524,000 statements.
-> - libsemanage: do not use the parent of the target of an equivalence for a
->   single home directory as a parent of home directories.
-> - libsemanage: do not hang if a module compiler writes its output while it
->   reads its input.
-> - libsemanage: several fixes for ro-store-root.
-> - libselinux: fix a crash at the exit of programs with several threads.
-> - semanage: refuse equivalences with "*" that libselinux does not accept
->   (bsc#1297098).
-> - libsemanage: fix the build with musl.
->
-> Other bug fixes
-> ---------------
->
-> - checkpolicy, checkmodule, libsepol: permissive and neveraudit statements,
->   ranges of users, and required roles and users honor disabled optional
->   blocks.
->
-> - checkpolicy, checkmodule: bounds of a type that is named by an alias,
->   defaults of booleans that are declared after a require statement, nlmsg
->   ranges and named type transitions for self are compiled as written.
->
-> - libsepol: many fixes for the conversion of modules to CIL (semodule -i of
->   .pp files, checkpolicy -C, checkmodule -C). Among others, the types of a
->   role that excludes a type were lost, the wrong branch of a disabled optional
->   block was written, and similar module names could give conflicting names in
->   CIL.
->
-> - libsepol, libsepol/cil: many fixes for policy.conf output (checkpolicy -F,
->   secil2conf) and for the CIL trees that secil2tree writes.
->
-> - libsepol/cil: context rules that differ only in their categories, and
->   genfscon rules that differ only in the file type, are no longer taken for
->   duplicates.
->
-> - libsepol/cil: genfscon and netifcon patterns are ordered so that the most
->   specific one is used.
->
-> - libsepol/cil: fixes for templates in inherited blocks, in-statements for
->   disabled optionals, macro arguments, copied classes, deny rules and
->   tunables.
->
-> - libsemanage: genhomedircon reads /etc/login.defs, /etc/default/useradd and
->   /etc/shells as other programs do, uses all members of a mapped group,
->   matches file contexts as libselinux does, and does not fail if a name
->   service is unavailable.
->
-> - avcstat: reads the statistics of all CPUs.
->
-> - matchpathcon -V -f: verifies against the given file.
->
-> - semodule_unpackage: creates or empties the file for the file contexts if
->   the package has none.
->
-> - libsemanage: records and numbers that could not be read back, or that were
->   silently cut off, are refused.
->
-> - Added a large number of regression tests. "make test" now also covers dbus,
->   gui, mcstrans, policycoreutils and restorecond.
->
-> Security/hardening changes
-> --------------------------
->
-> - sandbox, seunshare: hardened against programs in the sandbox. A program can
->   no longer answer the question whether to save a file, have files copied into
->   a later sandbox through a symbolic link that it left in a -H, -T or -R
->   directory, open the temporary directories to other users, or change the
->   permissions of a file that is saved. With
->   -M, -X or -Y, its processes end with the sandbox. -W and -P only mount
->   sockets.
->
-> - newrole: the name of the terminal and the contexts in audit records cannot
->   be used to forge fields, and a command run by "newrole -l" cannot use a
->   terminal that was neither checked nor relabeled.
->
-> - unsetfiles -r, restorecon_xattr, selinux.chcon() in the Python bindings: a
->   user who can change a tree that is being processed can no longer redirect
->   them to files outside of it with a symbolic link.
->
-> - restorecond: refuses paths with "." or ".." components, so that a home
->   directory from a directory service cannot have other files relabeled.
->
-> - restorecon: customizable types are honored if the process runs low on file
->   descriptors, and an interrupted run does not leave a digest that hides files
->   which still have to be relabeled.
->
-> - audit2allow -R -M, sepolicy interface -c: build in a private directory, so
->   that files that others have placed in the current directory are not used.
->
-> - audit2allow, sepolgen: names taken from audit messages cannot turn off
->   comments in the generated policy.
->
-> - genhomedircon: an account from a directory service with a home directory
->   such as /home, or below a directory that the policy labels as a tree, no
->   longer changes the labels of the files of others there.
->
-> - libselinux: user names that look like a group entry ("%name") or like
->   __default__ do not match these entries of seusers.
->
-> - libselinux: errors in class lookups and at program start are not taken for
->   an unknown class or for a system without SELinux.
->
-> - mcstransd: clients that do not read their responses or stay connected can no
->   longer block others.
->
-> - libsepol: refuse type bounds that loop when a policy is read, which
->   exhausted the stack, and fix several memory errors after failed allocations.
+The output file is complete by then, but the exit status is not 0, and
+libsemanage takes that as a failure to compile the file contexts.
+
+This happens when the calls inside libselinux.so are bound to its own
+functions, so that its constructor calls its own set_selinuxmnt(): with
+the default CFLAGS of libselinux/src/Makefile, which have
+-fno-semantic-interposition, or with -Wl,-Bsymbolic-functions in
+LDFLAGS.  A build from the top-level Makefile has neither; there the
+call goes to the copy in the program, which stores a buffer that it
+knows, and nothing shows.  A sefcontext_compile from an earlier release
+aborts in the same way with such a 3.12.2 libselinux.so, because its
+fini_selinuxmnt() frees whatever selinux_mnt holds.
+
+So selinux_mnt may only hold memory from malloc().  Copy every mount
+point with strdup() again and free it without a condition.
+
+This brings back what that commit was written for: if the strdup() in
+the constructor fails, selinux_mnt stays NULL and SELinux is taken to
+be disabled.  That needs another fix, one that does not change what
+selinux_mnt may point to.
+
+Replace the test of the static buffer by one that checks that what the
+constructor and set_selinuxmnt() store comes from strdup() and is
+freed once, by fini_selinuxmnt() and by a plain free() as the
+destructor of another copy calls it.
+
+Fixes: 4f00cb83682b ("libselinux: do not read a failed strdup() at start as SELinux disabled")
+Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+---
+ libselinux/src/init.c                   |  21 ++--
+ libselinux/tests/.gitignore             |   2 +-
+ libselinux/tests/Makefile               |  10 +-
+ libselinux/tests/test_selinuxmnt_heap.c |  99 +++++++++++++++
+ libselinux/tests/test_selinuxmnt_oom.c  | 157 ------------------------
+ 5 files changed, 113 insertions(+), 176 deletions(-)
+ create mode 100644 libselinux/tests/test_selinuxmnt_heap.c
+ delete mode 100644 libselinux/tests/test_selinuxmnt_oom.c
+
+diff --git a/libselinux/src/init.c b/libselinux/src/init.c
+index ee9090968f8b..1111d9da64e1 100644
+--- a/libselinux/src/init.c
++++ b/libselinux/src/init.c
+@@ -16,13 +16,6 @@
+ #include "selinux_internal.h"
+ #include "setrans_internal.h"
+ 
+-/*
+- * The default mount point is kept in static storage: the constructor has no
+- * way to report an allocation failure, and a NULL selinux_mnt means that
+- * SELinux is disabled.
+- */
+-static char default_selinuxmnt[] = SELINUXMNT;
+-
+ char *selinux_mnt = NULL;
+ size_t selinux_page_size = 0;
+ 
+@@ -97,17 +90,19 @@ static void init_selinuxmnt(void)
+ 
+ void fini_selinuxmnt(void)
+ {
+-	if (selinux_mnt != default_selinuxmnt)
+-		free(selinux_mnt);
++	free(selinux_mnt);
+ 	selinux_mnt = NULL;
+ }
+ 
++/*
++ * selinux_mnt is exported, so every copy of the library in a process uses the
++ * same pointer, and each of them frees it in fini_selinuxmnt(): a program
++ * linked with libselinux.a that also loads libselinux.so has two.  It must
++ * therefore only ever hold memory from malloc().
++ */
+ void set_selinuxmnt(const char *mnt)
+ {
+-	if (strcmp(mnt, SELINUXMNT) == 0)
+-		selinux_mnt = default_selinuxmnt;
+-	else
+-		selinux_mnt = strdup(mnt);
++	selinux_mnt = strdup(mnt);
+ }
+ 
+ static void init_lib(void) __attribute__((constructor));
+diff --git a/libselinux/tests/.gitignore b/libselinux/tests/.gitignore
+index bd8762a13935..b7f21ac1c005 100644
+--- a/libselinux/tests/.gitignore
++++ b/libselinux/tests/.gitignore
+@@ -55,7 +55,7 @@ test-restorecon-digest
+ /test-context-check-failure
+ /test-restorecon-xattr-symlink
+ /test-setexecfilecon
+-/test-selinuxmnt-oom
++/test-selinuxmnt-heap
+ /test-substitution-oom
+ /test-netlink-overrun
+ /test-config-mode
+diff --git a/libselinux/tests/Makefile b/libselinux/tests/Makefile
+index 8e2247f24e1e..a8ca55e62ca7 100644
+--- a/libselinux/tests/Makefile
++++ b/libselinux/tests/Makefile
+@@ -93,7 +93,7 @@ test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-r
+ 	./test-context-check-failure
+ 	./test-restorecon-xattr-symlink
+ 	./test-setexecfilecon
+-	./test-selinuxmnt-oom
++	./test-selinuxmnt-heap
+ 	./test-substitution-oom
+ 	./test-netlink-overrun
+ 	./test-config-mode
+@@ -113,7 +113,7 @@ clean:
+ 	rm -f test-config-mode
+ 	rm -f test-netlink-overrun
+ 	rm -f test-substitution-oom
+-	rm -f test-selinuxmnt-oom
++	rm -f test-selinuxmnt-heap
+ 	rm -f test-setexecfilecon
+ 	rm -f test-restorecon-xattr-symlink
+ 	rm -f test-avc-open-setenforce
+@@ -347,9 +347,9 @@ test: test-setexecfilecon
+ test-setexecfilecon: test_setexecfilecon.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(SETEXECFILECON_WRAPS)) $(PCRE_LDLIBS) -ldl -pthread
+ 
+-SELINUXMNT_WRAPS = strdup free statfs statfs64 statvfs statvfs64 access
+-test: test-selinuxmnt-oom
+-test-selinuxmnt-oom: test_selinuxmnt_oom.c ../src/libselinux.a
++SELINUXMNT_WRAPS = strdup free
++test: test-selinuxmnt-heap
++test-selinuxmnt-heap: test_selinuxmnt_heap.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(SELINUXMNT_WRAPS)) $(PCRE_LDLIBS) -ldl -pthread
+ 
+ test: test-config-mode
+diff --git a/libselinux/tests/test_selinuxmnt_heap.c b/libselinux/tests/test_selinuxmnt_heap.c
+new file mode 100644
+index 000000000000..a696278f6c2b
+--- /dev/null
++++ b/libselinux/tests/test_selinuxmnt_heap.c
+@@ -0,0 +1,99 @@
++#define _GNU_SOURCE
++#undef NDEBUG
++#include <assert.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <selinux/selinux.h>
++
++#include "policy.h"
++
++/*
++ * selinux_mnt is an exported variable.  A process that holds two copies of
++ * the library, such as a program linked with libselinux.a that also loads
++ * libselinux.so, has one selinux_mnt for both, and the destructor of each
++ * copy passes it to free().  Whatever one copy stores there must be memory
++ * that another copy, of this or of an earlier release, may free.
++ */
++
++static char *heap_copy;
++static unsigned int copies, released, bad_frees;
++
++char *__real_strdup(const char *text);
++char *__wrap_strdup(const char *text);
++char *__wrap_strdup(const char *text)
++{
++	heap_copy = __real_strdup(text);
++	copies++;
++	return heap_copy;
++}
++
++void __real_free(void *ptr);
++void __wrap_free(void *ptr);
++void __wrap_free(void *ptr)
++{
++	if (ptr && ptr == heap_copy) {
++		released++;
++		heap_copy = NULL;
++	} else if (ptr && ptr == selinux_mnt) {
++		/* Not obtained from strdup(): free() would abort. */
++		bad_frees++;
++		return;
++	}
++	__real_free(ptr);
++}
++
++/* What the destructor of another copy of the library does. */
++static void other_copy_fini(void)
++{
++	free(selinux_mnt);
++	selinux_mnt = NULL;
++}
++
++static void check_set(const char *mnt)
++{
++	unsigned int before = copies;
++
++	set_selinuxmnt(mnt);
++	assert(copies == before + 1);
++	assert(selinux_mnt && selinux_mnt == heap_copy && selinux_mnt != mnt);
++	assert(!strcmp(selinux_mnt, mnt));
++}
++
++static void check_released(unsigned int expected)
++{
++	assert(selinux_mnt == NULL && heap_copy == NULL);
++	assert(released == expected && bad_frees == 0);
++}
++
++int main(void)
++{
++	unsigned int cases = 0, expected = 0;
++
++	/* What the constructor stored, if this host has selinuxfs. */
++	if (selinux_mnt) {
++		assert(copies == 1 && selinux_mnt == heap_copy);
++		expected++;
++	}
++	other_copy_fini();
++	check_released(expected);
++	cases++;
++
++	/* The usual mount point, freed by another copy and by this one. */
++	check_set(SELINUXMNT);
++	other_copy_fini();
++	check_released(++expected);
++	check_set(SELINUXMNT);
++	fini_selinuxmnt();
++	check_released(++expected);
++	cases++;
++
++	/* Any other mount point. */
++	check_set("/tmp/selinuxfs");
++	other_copy_fini();
++	check_released(++expected);
++	cases++;
++
++	printf("selinuxmnt-heap: %u cases passed\n", cases);
++	return 0;
++}
+diff --git a/libselinux/tests/test_selinuxmnt_oom.c b/libselinux/tests/test_selinuxmnt_oom.c
+deleted file mode 100644
+index 3816835a05cd..000000000000
+--- a/libselinux/tests/test_selinuxmnt_oom.c
++++ /dev/null
+@@ -1,157 +0,0 @@
+-#define _GNU_SOURCE
+-#undef NDEBUG
+-#include <assert.h>
+-#include <errno.h>
+-#include <stdbool.h>
+-#include <stdio.h>
+-#include <stdlib.h>
+-#include <string.h>
+-#include <sys/statvfs.h>
+-#include <sys/vfs.h>
+-#include <unistd.h>
+-#include <selinux/selinux.h>
+-
+-#include "policy.h"
+-
+-/* Allocation fails from the start, i.e. while the library constructor runs. */
+-static bool fail_strdup = true;
+-static char *heap_copy;
+-static unsigned int faults, released, bad_frees;
+-
+-char *__real_strdup(const char *text);
+-char *__wrap_strdup(const char *text);
+-char *__wrap_strdup(const char *text)
+-{
+-	if (fail_strdup) {
+-		faults++;
+-		errno = ENOMEM;
+-		return NULL;
+-	}
+-	heap_copy = __real_strdup(text);
+-	return heap_copy;
+-}
+-
+-void __real_free(void *ptr);
+-void __wrap_free(void *ptr);
+-void __wrap_free(void *ptr)
+-{
+-	if (ptr && ptr == heap_copy) {
+-		released++;
+-		heap_copy = NULL;
+-	} else if (ptr && ptr == selinux_mnt) {
+-		/* Not obtained from strdup(): must not reach free(). */
+-		bad_frees++;
+-		return;
+-	}
+-	__real_free(ptr);
+-}
+-
+-/* Present a read/write selinuxfs at the default mount point. */
+-int __real_statfs(const char *path, struct statfs *buf);
+-int __wrap_statfs(const char *path, struct statfs *buf);
+-int __wrap_statfs(const char *path, struct statfs *buf)
+-{
+-	if (strcmp(path, SELINUXMNT))
+-		return __real_statfs(path, buf);
+-	memset(buf, 0, sizeof(*buf));
+-	buf->f_type = SELINUX_MAGIC;
+-	return 0;
+-}
+-
+-int __real_statfs64(const char *path, struct statfs64 *buf);
+-int __wrap_statfs64(const char *path, struct statfs64 *buf);
+-int __wrap_statfs64(const char *path, struct statfs64 *buf)
+-{
+-	if (strcmp(path, SELINUXMNT))
+-		return __real_statfs64(path, buf);
+-	memset(buf, 0, sizeof(*buf));
+-	buf->f_type = SELINUX_MAGIC;
+-	return 0;
+-}
+-
+-int __real_statvfs(const char *path, struct statvfs *buf);
+-int __wrap_statvfs(const char *path, struct statvfs *buf);
+-int __wrap_statvfs(const char *path, struct statvfs *buf)
+-{
+-	if (strcmp(path, SELINUXMNT))
+-		return __real_statvfs(path, buf);
+-	memset(buf, 0, sizeof(*buf));
+-	return 0;
+-}
+-
+-int __real_statvfs64(const char *path, struct statvfs64 *buf);
+-int __wrap_statvfs64(const char *path, struct statvfs64 *buf);
+-int __wrap_statvfs64(const char *path, struct statvfs64 *buf)
+-{
+-	if (strcmp(path, SELINUXMNT))
+-		return __real_statvfs64(path, buf);
+-	memset(buf, 0, sizeof(*buf));
+-	return 0;
+-}
+-
+-/* Present an SELinux configuration file, whatever the host has. */
+-int __real_access(const char *path, int mode);
+-int __wrap_access(const char *path, int mode);
+-int __wrap_access(const char *path, int mode)
+-{
+-	size_t len = strlen(path);
+-
+-	if (len >= 7 && !strcmp(path + len - 7, "/config"))
+-		return 0;
+-	return __real_access(path, mode);
+-}
+-
+-static void check_default(void)
+-{
+-	assert(selinux_mnt && !strcmp(selinux_mnt, SELINUXMNT));
+-	assert(is_selinux_enabled() == 1);
+-}
+-
+-static void check_unset(void)
+-{
+-	fini_selinuxmnt();
+-	assert(selinux_mnt == NULL);
+-	assert(is_selinux_enabled() == 0);
+-	assert(bad_frees == 0);
+-}
+-
+-int main(void)
+-{
+-	char mnt[] = SELINUXMNT, other[] = "/tmp/selinuxfs";
+-	unsigned int cases = 0;
+-
+-	/*
+-	 * The constructor found selinuxfs while no memory was available:
+-	 * SELinux must not be reported as disabled.
+-	 */
+-	check_default();
+-	cases++;
+-
+-	/* The same for a caller that sets the default mount point again. */
+-	check_unset();
+-	set_selinuxmnt(mnt);
+-	memset(mnt, 'x', sizeof(mnt) - 1);
+-	check_default();
+-	check_unset();
+-	assert(heap_copy == NULL && released == 0);
+-	cases++;
+-
+-	/* Any other mount point is still copied, and released once. */
+-	fail_strdup = false;
+-	faults = 0;
+-	set_selinuxmnt(other);
+-	assert(faults == 0 && heap_copy && selinux_mnt == heap_copy);
+-	assert(selinux_mnt != other && !strcmp(selinux_mnt, other));
+-	check_unset();
+-	assert(heap_copy == NULL && released == 1);
+-	cases++;
+-
+-	/* The default mount point remains usable afterwards. */
+-	set_selinuxmnt(SELINUXMNT);
+-	check_default();
+-	check_unset();
+-	cases++;
+-
+-	printf("selinuxmnt-oom: %u cases passed\n", cases);
+-	return 0;
+-}
+-- 
+2.56.1
 
