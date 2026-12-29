@@ -1,98 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492198;
-	b=M8wgfRHa5vw5LQW9MRdn1vWc9c4kI53YkJUrhKWtwdddZUVPoQ+k5EdA74K3WYLbd9aK
-	 3agMdcAJmnN7j9Xuq8EH4Ae5ixpFYTZQe0N4W4B767sZ6Kjegiu31Uc32kIYmUROoodGa
-	 5fpHVkkKsfqL9SNWqW/I6nr3LGOjVc6Wcm34t/fpLiQG7oSQITXHZeIs3P7PtTTvv66hR
-	 LwgWdG4S6l+fW9dP7gjf4u8VSkOlLtQiv/LkZ6DDrdWeAWCW6kkOh8cPa7CmRosHuYbBJ
-	 NsN/qy3RR6jQVER3NUTj3iCn4XbwKfGbYOjd4kzCpzHMPCRFXlZiIrFGqgtBk/sSILw==
+	t=1798522301;
+	b=q/4YROMIiYivHDY1NT/qfBqQN0KPUDqE5uCDJ869/zhUNOX5gHkXRw2g1Sv0AxTEpTHe
+	 nLYmhgG4HTFLIOkVbNHqzsoe1/gUUil4qB3LD+7/W0Wjcfi/njD21Ap9oW+KxZsII7tk0
+	 aU27Ck7deQXQ5nZhC/5ixe7jCRWnRAcKl8IFB1bHh090Y78tFa0a3Yt5/XpfZdROWh7Z1
+	 A+KbDPF3rWm7C9C6+9SVqlPtmT+iO6g11nYqSt0q1juaY2tpdISqGs/cBCGb6pSyymVIF
+	 g8wNcbufBKKagO0Ga9mKt3993KU6JJejAFDsrAfcqRdrcdo/WrdwwluQw2PfRknq4IA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492198;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798522301;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=sKNdOV/0g1/QA/m8r//CdHIBc2BKUr/Y1ljhrqviGNI=;
-	b=S45ZDCZb5MecpjmOgOja1Gh/cb3E0J68vHZFVNONBZK+6EtRPoqIFFxGk6aRTzPEP7wn
-	 vH729zGFDGtC1aAiKCLJ8X8AbMJp6GlySgljJBcBNS2yGhohidjJg6ebItE53sCP1kTgl
-	 8AlOGPKG6biDKi/w6vVrRs1TF4s1ba9STb1m1ZGUJr/HMpgUIpENP2dYLUw8CM6PYmsJO
-	 DZ6k2edoNWrZFN2kAdg+pfZibQwVbgYvK/Nck7MH2USHC7clAUIEm3O8J9L/zAE6zXtjw
-	 eIYDGXvDJGgt5Y4bv9VGKqrEIG4TVwi7oqOGLnUyCP/7kX3nnB+rOpQ5m79WzQ4tKlA==
+	bh=fmm1Cy+KoOOHyqzGn8vo0qrqnSZv0nJdvp/CDU/BPGA=;
+	b=3VS06daxpyC3SmDCCw5TjTaN9a1fEdoMj79vY9KlYjNtOBXnft+LZ9x6ssRaiXLPX0hy
+	 WTegV8q3SbQs5vudqzQbQS9QAv+/d8o/jw8048iU0b6JuP59rRj7q0woD13tvVYGuts59
+	 MnGsyGVplELdCq9/PRWtW+OLsKVMqCtB5mI9uNCh17Oge5G7Vby9vPHPXEF9IpRUVePUP
+	 XQP07u+qdYydtb4uzEklv1DsgZ8KniyyygmYzb02iMFld0kFv7IZ2xNYz5+Vf4yK6SHxm
+	 rglQinQzVtdxui08HwWg9wxLlSspfFBYYFto+QmLEejYZd8m+R8fcb3kH3ywVr1ZZQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="lwJoM1/o";
-	arc=none smtp.remote-ip=209.85.222.181
-Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NI+FhmZj;
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59F31606A695
-	for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:09:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59F31606A695
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03637606A31F
+	for <selinux@vger.kernel.org>; Tue, 29 Dec 2026 05:31:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03637606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lwJoM1/o
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-952863b7614so887848985a.2
-        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 13:09:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NI+FhmZj
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f59c999af7so40932145ad.2
+        for <selinux@vger.kernel.org>; Mon, 28 Dec 2026 21:31:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492197; x=1799096997; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798522300; x=1799127100; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sKNdOV/0g1/QA/m8r//CdHIBc2BKUr/Y1ljhrqviGNI=;
-        b=lwJoM1/opBP2519TwQu253Jr2m4WO66Ip/pnac140ghjNB0RD5Vfx7himcAWRNEj1D
-         B4SNAAfdjV3oR0PsjdW42MgcyIxpboYC3lu4ijBjPqq/hxkcQIs08kfs83owdSrC/yLg
-         GNE8Y/ME1c22/FY/Z6qeULjE3gxATyuXLW33LzRArTPnrvBVRABDrpRJqbdV3DaT822s
-         70CfR48KYhciIyy6Xh/HLAuDS3d6d3jvEGc5j2trPSXFXhLNU6YYaCKg4FyA98H5Y4Ft
-         MzutZ2EzKJnJAaryfV6Isp+7gDFDJqafPjbIuX7aY0AA6hyP0B97bMLP+KjSosVmt05+
-         hupA==
+        bh=fmm1Cy+KoOOHyqzGn8vo0qrqnSZv0nJdvp/CDU/BPGA=;
+        b=NI+FhmZjR9TKP73x+yN4iyyaqQmBWjIncJZt/k0lA1pIX5qmFy17KMsJRGE1X3hbvK
+         uZ164c1PNFoeXL6tKGhMmzMYA7smoLacRWM92G9kYImxcK1+trCVM3xLowSfz9mDEJFp
+         3bVfnlwD+0O3n+jNF75sk/4dWVFA0Iud2WZyrkon8m5dfYZNYR70Pylo5hjhFSaC/hhT
+         NFhbQnQ++otFA3ez2tpoCF5MOQoVW0sy7D/kMqYBdqS6pYcMZYkH/QO2yRKJyVjLpGTU
+         libSHleUnKL7Czsikdp6rRwD5Gip+e3XhopxDQ3elODqGiEYbEg5RUMIbYnczymTCMTU
+         gM1w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492197; x=1799096997;
+        d=1e100.net; s=20260707; t=1798522300; x=1799127100;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sKNdOV/0g1/QA/m8r//CdHIBc2BKUr/Y1ljhrqviGNI=;
-        b=t5KCHQFop4j4HfLCsNz/fMcXrnc9QRofcTG7fTyeDbX6RYbGAU9ae484TxXXdB8QLe
-         yT774PG3naq9XB4m3EsZk3eV3zuLsNplyMNrFU6DioLAht/uUxNCEuHgrqlUic9zFJqe
-         rfFyRNpXOuJ2NaSLu8XQOCgIuVPOSySiJY9iIZsGasl/Ezh5f3rs0Kle2i8IXzdSVXwj
-         xAv7yzkPZxB+wFYlMcl7LqwlM87ysBxMz6C5AzZ/HgW0WD14eQCX56IyDE2Wb/e8/ZVY
-         ZxTfclv93uQoT+052km/b9hYSQE+jtjY8acjLu+SlFdYruyCZKnTn+Ank5hqlBrSNsRJ
-         J6DA==
-X-Gm-Message-State: AB4q+uGMMVN/gdVO7RzfTi7uVa92RlOUGpjk3pY+wbNaztpnpxlfUHqG
-	0sZuHKSyyJx1nzC5ZJgiIrg/FRQf1MyE0z1Ba2kSfvEfxq+626qlEWofcv+dFSUV
-X-Gm-Gg: AZFdTZdbqYJA59cWBWAUqyTRqqqetMDfUcOQdNewu3oJ7UTxJG+iqa0V0wJYy1wSbmT
-	U7GXQUORFHlfSppdrEJr27CTf2lE0oWmOYJTBWDCUWJ4EIK3BLPk/RRcQYwLV+BUlYn0OLSyP6+
-	CCgyjAORmRCNTMdv05exQBlfeGQxIsfhc+wml4M7ClSYGIoFJ1VW+yPBnYJt4oAP4GovuUgellB
-	Vzr/YLurzg+JaQaW9O/eh0nd3TedwNxIBEvz2o9LITwVOR25OJUNpHlsW7US/w89r72c20V4P5r
-	3ESwMp7LHM228fM+5xWhV7GxEG7AW7J4foVoJBFFiM0jE6c8BKehd2654MdpRwxextOE3Dz7tVH
-	XJB3IZpYpHVT2J2kFlS69YW3OZfGDm3yQUqj4WAQogvSBOWd2R+xznzFMMwne0eBNl6VRte8QoB
-	K48rcAwl9in7pG8zN9OUxJxAClOpWZm3y3tZYCgahvicckrqXuh/ZugylUoR+4MdBi2goUQ1aU5
-	r7SE7k8Gc5cX8MHirkI0cc8lXFA3TOrWSizTqYsJTgWFlgdJeu7d12vNVPukCjerIp9TRkuMgCN
-	SZ4o4h5MjWoR9W81UE5bY8aZrS05KpbCm+McTjI0a9LFferHV82y+iOWgAJgRczVB+HWFaojvxg
-	3uBTWdtLVRx+FnzPyd2EPRZqVSS1HByBilLw/B9gyHseKOPjh7sjR2A9LzaR/hQF18zQrlDrOp/
-	3DN5/VHMAWe1+ElAY/hU8uWJgD4EYzDC3yLd7WTpx4QGevNqLYWHW8rxxr4lSqLANPHtik
-X-Received: by 2002:a05:620a:5405:10b0:93f:5519:5e87 with SMTP id af79cd13be357-95629264339mr2736094385a.4.1798492197310;
-        Mon, 28 Dec 2026 13:09:57 -0800 (PST)
-Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm2206175685a.26.2026.12.28.13.09.56
+        bh=fmm1Cy+KoOOHyqzGn8vo0qrqnSZv0nJdvp/CDU/BPGA=;
+        b=io2EttTQPe1eU3hUIsUtUJ9sNSoAZ5jO4jxMKsIVZ8loKkp1S0Z0aK5Jttj+zfTyZk
+         W0KTge5whFV4cEGNY9a2u8AHtvX+212y9i3bf4V08mW7Gjfr4ODXGsRB0JvIE2SkeRj4
+         ++vhJfAd7WcxLv2tnIR5SuxJ9ekKOwrI5YIoDN40eN14JhmfEMeFmDs7CMisKq+oTpVi
+         7OrR/vhSOZZek4TOzRIc2BXsaSQQ9TOZDHm3iODa5TaENjnK+NJJQe7SyagxDPfpxcXl
+         2qMUusKqv+nqzMVIU6872fE7WHEE+zo9cmTSu0fYcTGpdFoTyoiQTZNA/IVETPNSAiYM
+         dK+A==
+X-Gm-Message-State: AB4q+uGQj78O9Y8VB5ZE+LkHVNyrytGd6lZ3D7ml56j6IGfOXML9Lo8s
+	TkFbAF3mWPGXz5Dxyt+QfR3oyy0HV1I5RDtv8yC95kFQLOu7ZUecO0WvwETj5j5onLER+A==
+X-Gm-Gg: AZFdTZf1cZ6Yjnz0haggWhqFesn2Rq2xwwtEsw+9rlH6J1M+kKNK93Fb4GKVxZcgL7j
+	UdfKV+y0LGuRkGkGSstnc2U2BoJI1gy64AVasbjoWr8JIch/7JpagDex2NHAhz7uBjzhYL7673x
+	LRkZLG0II174304ZPwfmZZB0ovT8N5DfXo9LAm8pOqMottdBI233yWCRqpGuDA9zLL5sz4xyczy
+	XDurt0KxUVSzELXkwb675f7isx/+A9/jJokl5I3zjubpbgRxgsxFCmCF29uKqCE8TewEZ1Ev8Hv
+	Uj32QUbzTj5gutu+bC9yMGz3c0Zq5fDUmDlfOt8MMXakF0RZvSSRK9BbgkbJh6ZsrchxA4+uUDA
+	cwxyyay+X+B3x3DF5KKvrzPLm/0/xqsSaKk6Ykz6CESmAhfDiBTAPUc8D+gR5RRPL8uXpfZcapC
+	dt03EZp7tccn0MCJ9DFQSgyew2VG9QFwxTra6TJC8jNxmSLGhyYew0CH7ePTUnbgIHXDUsDkKGt
+	MiS1767mD4Z0XFioKKVwZBfCo20xPMX9DEOGSHWpnVpCqmSPBhBGQhURVxxar7qXSO6pmYpXsZ2
+	jW3jzJmYAZHtHjvY6zie6JtUaWQvP+bZFE6bROega/rHKBczYWX2QAG0MWf5ZWQ=
+X-Received: by 2002:a17:90b:4a4e:b0:3bc:4920:aa9c with SMTP id 98e67ed59e1d1-3bc4920ac5fmr7933533a91.17.1798522300142;
+        Mon, 28 Dec 2026 21:31:40 -0800 (PST)
+Received: from DESKTOP-2P7I3B9 ([125.166.116.70])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c5242847sm48142792a91.9.2026.12.28.21.31.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:09:57 -0800 (PST)
-From: Stephen Smalley <stephen.smalley.work@gmail.com>
+        Mon, 28 Dec 2026 21:31:39 -0800 (PST)
+From: gofur triad <gofursp@gmail.com>
 To: selinux@vger.kernel.org
-Cc: plautrba@redhat.com,
-	omosnacek@gmail.com,
-	jason@perfinion.com,
-	jwcart2@gmail.com,
-	cathy.hu@suse.com,
-	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 284/423] python/semanage: export <<none>> fcontext rules and the user of a rule
-Date: Mon, 28 Dec 2026 16:03:55 -0500
-Message-ID: <20261228210648.3758819-284-stephen.smalley.work@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
-References: <20261228210648.3758819-1-stephen.smalley.work@gmail.com>
+Cc: paul@paul-moore.com,
+	stephen.smalley.work@gmail.com,
+	gofur triad <gofursp@gmail.com>
+Subject: [PATCH v5] selinux: revalidate permissive-opened files after enabling enforcing mode
+Date: Tue, 29 Dec 2026 12:31:29 +0700
+Message-ID: <20261229053129.1221-1-gofursp@gmail.com>
+X-Mailer: git-send-email 2.53.0.windows.2
+In-Reply-To: <20261228155325.1782-1-gofursp@gmail.com>
+References: <20261228155325.1782-1-gofursp@gmail.com>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -104,364 +99,193 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-semanage export and semanage fcontext -E leave out a local file context
-rule whose context is <<none>>, and write the other rules without
-their SELinux user.  After
+A file opened while SELinux is permissive records the current policy
+seqno in its pseqno, and the task AVD cache records allowed bits from
+the permissive AVC_CALLBACK_GRANT in tsec->avdcache.dir[].  Switching
+to enforcing mode flushes the AVC but does not change the policy
+seqno, so both caches keep matching avc_policy_seqno() and the
+permissive-era grant is never revalidated.
 
-    # semanage fcontext -a -t '<<none>>' '/srv/images(/.*)?'
-    # semanage fcontext -a -t var_t -s staff_u '/srv/payroll(/.*)?'
+Add a single cache generation counter, bumped under notif_lock in
+avc_latest_notif_update() both when a policy load advances
+latest_notif and on the permissive->enforcing transition
+(avc_ss_reset(0) from sel_write_enforce()), and return it from
+avc_policy_seqno(), which is only used for equality checks by the
+file pseqno and task AVD cache.  One counter sampled with a single
+READ_ONCE() means readers always see a consistent generation; an
+earlier version summed two separately-read counters, which could
+yield a value matching state recorded before the transition.
+Concurrent writes to /sys/fs/selinux/enforce cannot lose or roll
+back the increment because it runs under notif_lock.  The AVC
+itself keeps using the raw latest_notif, so decision seqnos are
+unaffected.
 
-the export has one line for the two rules:
+Bumping the generation on the transition would otherwise leave every
+already-open file on the slow path in selinux_file_permission()
+forever, since selinux_revalidate_file_permission() never refreshed
+fsec->pseqno after a successful recheck.  Refresh it there, but only
+when the current task and inode label are the ones recorded at open
+time (the only pair that can use the fast path) and every access the
+file was opened for passes a noaudit recheck, not just the requested
+mask, so a read-only recheck of a read/write file cannot let a later
+write skip revalidation.  The extra check does not affect the result
+of the requested access.  The generation is sampled before the
+checks and only recorded if unchanged afterwards, so a policy load
+or transition racing the recheck leaves pseqno holding a stale
+generation and the next access revalidates.  Directories keep the
+previous slow-path behavior.
 
-    fcontext -a -f a -t var_t -r 's0' '/srv/payroll(/.*)?'
+Changes in v5 (addressing the sashiko-bot review of v4):
+- Refresh fsec->pseqno after successful revalidation so open files
+  regain the fast path instead of losing it permanently, with the
+  open-access, task/label and generation-race guards above.
+- READ_ONCE() the pseqno in the fast path, as it can now be written
+  concurrently with readers.
 
-An export starts with "fcontext -D".  semanage import of it, on
-another machine or on the one that wrote it, therefore removes the
-<<none>> rules and gives every other rule the user system_u, or the
-user of a rule that the policy has for the same file specification,
-and ends without an error.
+Changes in v4 (addressing the sashiko-bot review of v3):
+- Replace the latest_notif + enforcing_bumps sum in
+  avc_policy_seqno() with a single cache_gen counter bumped on
+  both policy loads and permissive->enforcing transitions, so
+  the paired-read TOCTOU is gone.
 
-fcontextRecords.customized() skips a rule for which get_all() has no
-context, which is what it has for a <<none>> rule, and writes only the
-type and the range of the others.
-
-Write a <<none>> rule with -t '<<none>>', as semanage fcontext -a takes
-it, and the user of every other rule with -s:
-
-    fcontext -a -f a -t '<<none>>' '/srv/images(/.*)?'
-    fcontext -a -f a -t var_t -s staff_u -r 's0' '/srv/payroll(/.*)?'
-
-The user is written also when it is system_u: where the policy has a
-rule for the file specification, a line without -s modifies that rule
-and keeps its user.  -s comes after -t, since sepolicy gui and
-dbus/selinux_client.py take the file type and the type of a line by
-their position.
-
-An import of a rule whose user the policy does not have now fails when
-it is committed, where the rule got system_u before.  A user that the
-same import adds with a "user -a" line is known by then.
-
-Not changed: an export that was written before is as incomplete as it
-was.  semanage import takes a line with -d or -D anywhere in it, also
-in a file specification, for a deletion and commits it before the
-users of the import are added; such a rule with one of these users
-fails the import now, where it got system_u before.
-
-Reference: ANT-2026-6TQDBCCD
-Fixes: f3fbc5d6dee7 ("policycoreutils: semanage: introduce extraction of local configuration")
-Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+Fixes: 788e7dd4c22e ("SELinux: Improve read/write performance")
+Assisted-by: Muse:Muse Spark
+Signed-off-by: gofur triad <gofursp@gmail.com>
 ---
- python/semanage/Makefile                 |   1 +
- python/semanage/seobject.py              |   7 +-
- python/semanage/test-fcontext-export.py  | 221 +++++++++++++++++++++++
- python/semanage/test-import-deletions.py |  17 +-
- 4 files changed, 239 insertions(+), 7 deletions(-)
- create mode 100755 python/semanage/test-fcontext-export.py
+ security/selinux/avc.c   | 33 ++++++++++++++++++++++----
+ security/selinux/hooks.c | 51 +++++++++++++++++++++++++++++++++++++---
+ 2 files changed, 76 insertions(+), 8 deletions(-)
 
-diff --git a/python/semanage/Makefile b/python/semanage/Makefile
-index 79cdc7d8b3c3..ee34de6a9568 100644
---- a/python/semanage/Makefile
-+++ b/python/semanage/Makefile
-@@ -42,6 +42,7 @@ test:
- 	@$(PYTHON) test-boolean-store.py
- 	@$(PYTHON) test-modify-without-type.py
- 	@$(PYTHON) test-user-modify.py
-+	@$(PYTHON) test-fcontext-export.py
- 	@$(PYTHON) test-import-deletions.py
- 	@$(PYTHON) test-fcontext-equiv.py
- 	@$(PYTHON) test-fcontext-no-audit.py
-diff --git a/python/semanage/seobject.py b/python/semanage/seobject.py
-index f86f87101ecf..bcc17dc2678e 100644
---- a/python/semanage/seobject.py
-+++ b/python/semanage/seobject.py
-@@ -2847,9 +2847,12 @@ class fcontextRecords(semanageRecords):
-         for k in fcon_dict.keys():
-             if fcon_dict[k]:
-                 if fcon_dict[k][3]:
--                    l.append("-a -f %s -t %s -r '%s' '%s'" % (file_type_str_to_option[k[1]], fcon_dict[k][2], fcon_dict[k][3], k[0]))
-+                    l.append("-a -f %s -t %s -s %s -r '%s' '%s'" % (file_type_str_to_option[k[1]], fcon_dict[k][2], fcon_dict[k][0], fcon_dict[k][3], k[0]))
-                 else:
--                    l.append("-a -f %s -t %s '%s'" % (file_type_str_to_option[k[1]], fcon_dict[k][2], k[0]))
-+                    l.append("-a -f %s -t %s -s %s '%s'" % (file_type_str_to_option[k[1]], fcon_dict[k][2], fcon_dict[k][0], k[0]))
-+            else:
-+                # no context: a "<<none>>" rule, which excludes the files from labeling
-+                l.append("-a -f %s -t '<<none>>' '%s'" % (file_type_str_to_option[k[1]], k[0]))
+diff --git a/security/selinux/avc.c b/security/selinux/avc.c
+index 9064f688f553..648fe40fbd39 100644
+--- a/security/selinux/avc.c
++++ b/security/selinux/avc.c
+@@ -75,6 +75,7 @@ struct avc_cache {
+ 	atomic_t		lru_hint;	/* LRU hint for reclaim scan */
+ 	atomic_t		active_nodes;
+ 	u32			latest_notif;	/* latest revocation notification */
++	u32			cache_gen; /* file/AVD cache generation */
+ };
  
-         if len(self.equiv):
-             for target in self.equiv.keys():
-diff --git a/python/semanage/test-fcontext-export.py b/python/semanage/test-fcontext-export.py
-new file mode 100755
-index 000000000000..be149557390b
---- /dev/null
-+++ b/python/semanage/test-fcontext-export.py
-@@ -0,0 +1,221 @@
-+#!/usr/bin/python3
-+#
-+# Check that the lines which semanage export and semanage fcontext -E write
-+# for the local file context rules bring every rule back when semanage
-+# import reads them: also a rule with the context <<none>>, and the SELinux
-+# user of a rule. This uses a private, throw-away policy store and needs
-+# neither root nor an SELinux enabled system, only the semanage bindings
-+# and seobject importable.
-+
-+import importlib.machinery
-+import importlib.util
-+import os
-+import shutil
-+import sys
-+import tempfile
-+import types
-+import unittest
-+from unittest import mock
-+
-+import semanage
-+
-+# seobject imports sepolicy (which requires setools) at module level, but
-+# uses it here only to resolve the name of a type, which setUp() replaces.
-+# Provide empty placeholders when setools is not available, e.g. in CI.
-+try:
-+    import sepolicy  # noqa: F401
-+except ImportError:
-+    sys.modules["sepolicy"] = types.ModuleType("sepolicy")
-+
-+try:
-+    import setools  # noqa: F401
-+except ImportError:
-+    setools = types.ModuleType("setools")
-+    setools.policyrep = types.ModuleType("setools.policyrep")
-+    setools.policyrep.SELinuxPolicy = type("SELinuxPolicy", (), {})
-+    setools.typequery = types.ModuleType("setools.typequery")
-+    setools.typequery.TypeQuery = type("TypeQuery", (), {})
-+    sys.modules["setools"] = setools
-+    sys.modules["setools.policyrep"] = setools.policyrep
-+    sys.modules["setools.typequery"] = setools.typequery
-+
-+# Test the seobject.py and the semanage command next to this file.
-+SRCDIR = os.path.dirname(os.path.abspath(__file__))
-+sys.path.insert(0, SRCDIR)
-+
-+import seobject  # noqa: E402
-+
-+# The semanage command has no .py suffix, so name its loader explicitly.
-+loader = importlib.machinery.SourceFileLoader("semanage_command", os.path.join(SRCDIR, "semanage"))
-+semanage_command = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
-+sys.dont_write_bytecode = True
-+loader.exec_module(semanage_command)
-+
-+BASE_CIL = b"""
-+(typeattribute cil_gen_require)
-+(roleattribute cil_gen_require)
-+(handleunknown allow)
-+(mls true)
-+(sid security)
-+(sidorder (security))
-+(sensitivity s0)
-+(sensitivityorder (s0))
-+(category c0)
-+(categoryorder (c0))
-+(sensitivitycategory s0 (c0))
-+(user system_u)
-+(userrole system_u object_r)
-+(userlevel system_u (s0))
-+(userrange system_u ((s0) (s0 (c0))))
-+(user staff_u)
-+(userrole staff_u object_r)
-+(userlevel staff_u (s0))
-+(userrange staff_u ((s0) (s0 (c0))))
-+(role object_r)
-+(roletype object_r test_t)
-+(roletype object_r other_t)
-+(type test_t)
-+(type other_t)
-+(sidcontext security (system_u object_r test_t ((s0) (s0))))
-+(class test_class (test_perm))
-+(classorder (test_class))
-+(allow test_t self (test_class (test_perm)))
-+(filecon "/policy(/.*)?" any (staff_u object_r test_t ((s0) (s0))))
-+"""
-+
-+STORE = "store"
-+
-+# For each local rule: the arguments of fcontextRecords.add() (file
-+# specification, type, file type option, range, SELinux user), the context
-+# that the rule then has (user, role, type, range; None for <<none>>), and
-+# the line that is exported for it.
-+RULES = [
-+    (("/range(/.*)?", "test_t", "a", "s0:c0", ""),
-+     ("system_u", "object_r", "test_t", "s0:c0"),
-+     "-a -f a -t test_t -s system_u -r 's0:c0' '/range(/.*)?'"),
-+    (("/user(/.*)?", "test_t", "d", "", "staff_u"),
-+     ("staff_u", "object_r", "test_t", "s0"),
-+     "-a -f d -t test_t -s staff_u -r 's0' '/user(/.*)?'"),
-+    (("/none(/.*)?", "<<none>>", "a", "", ""),
-+     None,
-+     "-a -f a -t '<<none>>' '/none(/.*)?'"),
-+    (("/none/file", "<<none>>", "f", "", ""),
-+     None,
-+     "-a -f f -t '<<none>>' '/none/file'"),
-+    # The policy has a rule for this specification, with another user. An
-+    # import line without the user would keep the user of that rule.
-+    (("/policy(/.*)?", "other_t", "a", "", "system_u"),
-+     ("system_u", "object_r", "other_t", "s0"),
-+     "-a -f a -t other_t -s system_u -r 's0' '/policy(/.*)?'"),
-+]
-+
-+
-+class FcontextExportTests(unittest.TestCase):
-+
-+    def setUp(self):
-+        self.root = tempfile.mkdtemp(prefix="semanage-fcontext-test-")
-+        os.makedirs(os.path.join(self.root, "etc", "selinux"))
-+        with open(os.path.join(self.root, "etc", "selinux", "semanage.conf"), "w") as f:
-+            f.write("disable-genhomedircon = true\n")
-+            f.write("[sefcontext_compile]\n")
-+            f.write("path = /bin/true\n")
-+            f.write("args = $@\n")
-+            f.write("[end]\n")
-+        base = os.path.join(self.root, STORE, "active", "modules", "100", "base")
-+        os.makedirs(base)
-+        with open(os.path.join(base, "cil"), "wb") as f:
-+            f.write(BASE_CIL)
-+        with open(os.path.join(base, "lang_ext"), "w") as f:
-+            f.write("cil")
-+
-+        semanage.semanage_set_root(self.root)
-+        self.sh = semanage.semanage_handle_create()
-+        self.assertIsNotNone(self.sh)
-+        semanage.semanage_set_create_store(self.sh, 1)
-+        semanage.semanage_set_reload(self.sh, 0)
-+        # Do not spawn setfiles to validate file contexts: the host setfiles
-+        # may not match the libsepol this test was built against (or may
-+        # not exist at all).
-+        semanage.semanage_set_check_contexts(self.sh, 0)
-+        semanage.semanage_set_store_root(self.sh, "")
-+        semanage.semanage_select_store(self.sh, STORE, semanage.SEMANAGE_CON_DIRECT)
-+        self.assertGreaterEqual(semanage.semanage_connect(self.sh), 0)
-+
-+        # Build the policy of the store once: the rules are checked against
-+        # it, and one of them replaces a rule of the policy.
-+        self.assertGreaterEqual(semanage.semanage_begin_transaction(self.sh), 0)
-+        semanage.semanage_set_rebuild(self.sh, 1)
-+        self.assertGreaterEqual(semanage.semanage_commit(self.sh), 0)
-+        semanage.semanage_set_rebuild(self.sh, 0)
-+
-+        # Bypass semanageRecords.__init__() and fcontextRecords.__init__(),
-+        # which consult the policy configuration of the running system.
-+        self.records = object.__new__(seobject.fcontextRecords)
-+        self.records.sh = self.sh
-+        self.records.noreload = True
-+        self.records.mylog = seobject.nulllogger()
-+        self.records.valid_types = ["test_t", "other_t"]
-+        self.records.equiv = {}
-+        self.records.equiv_dist = {}
-+        self.records.equal_ind = False
-+
-+        # seobject defines is_mls_enabled only once it has connected, and
-+        # has the audit module only where python-audit is installed.
-+        replaced = [(seobject, "is_mls_enabled", semanage.semanage_mls_enabled(self.sh)),
-+                    (seobject.sepolicy, "get_real_type_name", lambda name: name)]
-+        if not hasattr(seobject, "audit"):
-+            replaced.append((seobject, "audit", types.SimpleNamespace(
-+                audit_encode_nv_string=lambda name, value, length: "%s=%s" % (name, value))))
-+        for target, name, value in replaced:
-+            patcher = mock.patch.object(target, name, value, create=True)
-+            patcher.start()
-+            self.addCleanup(patcher.stop)
-+        self.addCleanup(setattr, seobject.semanageRecords, "transaction", False)
-+
-+    def tearDown(self):
-+        semanage.semanage_disconnect(self.sh)
-+        semanage.semanage_handle_destroy(self.sh)
-+        semanage.semanage_set_root("/")
-+        shutil.rmtree(self.root)
-+
-+    def import_line(self, line):
-+        # What semanage import does with a line of an export, on the
-+        # records of the test store.
-+        parser = semanage_command.createCommandParser(importing=True)
-+        args = parser.parse_args(semanage_command.mkargv("fcontext %s\n" % line))
-+        self.assertEqual(args.action, "add")
-+        self.records.add(args.file_spec, args.type, args.ftype, args.range, args.seuser)
-+
-+    def test_export_import(self):
-+        self.assertEqual(seobject.is_mls_enabled, 1)
-+        rules = {}
-+        self.records.start()
-+        for (target, setype, ftype, serange, seuser), context, line in RULES:
-+            self.records.add(target, setype, ftype, serange, seuser)
-+            rules[(target, semanage.semanage_fcontext_get_type_str(seobject.file_types[ftype]))] = context
-+        self.records.finish()
-+        self.assertEqual(self.records.get_all(True), rules)
-+
-+        exported = self.records.customized()
-+
-+        # An export starts with "fcontext -D", and semanage import commits
-+        # the deletions before it adds the rules.
-+        self.records.start()
-+        for (target, setype, ftype, serange, seuser), context, line in RULES:
-+            self.records.delete(target, ftype)
-+        self.records.finish()
-+        self.assertEqual(self.records.get_all(True), {})
-+
-+        self.records.start()
-+        for line in exported:
-+            self.import_line(line)
-+        self.records.finish()
-+        self.assertEqual(self.records.get_all(True), rules)
-+
-+        # -f and -t stay the first options after -a: sepolicy gui and the
-+        # D-Bus client read the file type and the type by their position.
-+        self.assertEqual(exported, [line for args, context, line in RULES])
-+
-+
-+if __name__ == "__main__":
-+    unittest.main()
-diff --git a/python/semanage/test-import-deletions.py b/python/semanage/test-import-deletions.py
-index 721abeff5f01..299afe3c0e6b 100755
---- a/python/semanage/test-import-deletions.py
-+++ b/python/semanage/test-import-deletions.py
-@@ -414,7 +414,7 @@ class ImportDeletionsTests(unittest.TestCase):
-             "ibendport": ["-a -t test_data_t -r 's0:c0' -z mlx5_0 2"],
-             "node": ["-a -M 255.255.255.0 -p ipv4 -t test_data_t -r 's0:c0' 10.0.0.0"],
-             "interface": ["-a -t test_data_t -r 's0:c0' eth9"],
--            "fcontext": ["-a -f a -t test_data_t -r 's0:c0' '/opt(/.*)?'"]})
-+            "fcontext": ["-a -f a -t test_data_t -s system_u -r 's0:c0' '/opt(/.*)?'"]})
+ struct avc_callback_node {
+@@ -580,9 +581,23 @@ static int avc_latest_notif_update(u32 seqno, int is_insert)
+ 			       seqno, selinux_avc.avc_cache.latest_notif);
+ 			ret = -EAGAIN;
+ 		}
+-	} else {
+-		if (seqno > selinux_avc.avc_cache.latest_notif)
+-			WRITE_ONCE(selinux_avc.avc_cache.latest_notif, seqno);
++	} else if (!seqno) {
++		/*
++		 * seqno 0 is the permissive->enforcing transition from
++		 * sel_write_enforce() via avc_ss_reset(), not a policy
++		 * load.  Bump the cache generation under notif_lock so
++		 * concurrent enforce writes cannot lose or roll back
++		 * the increment: state recorded before the transition
++		 * (file pseqno, task AVD cache) then no longer matches
++		 * avc_policy_seqno() and is revalidated under
++		 * enforcing mode.
++		 */
++		WRITE_ONCE(selinux_avc.avc_cache.cache_gen,
++			   selinux_avc.avc_cache.cache_gen + 1);
++	} else if (seqno > selinux_avc.avc_cache.latest_notif) {
++		WRITE_ONCE(selinux_avc.avc_cache.latest_notif, seqno);
++		WRITE_ONCE(selinux_avc.avc_cache.cache_gen,
++			   selinux_avc.avc_cache.cache_gen + 1);
+ 	}
+ 	spin_unlock_irqrestore(&notif_lock, flag);
  
-     def test_add_and_modify(self):
-         # A record that is added by an import can be modified by it
-@@ -430,21 +430,28 @@ class ImportDeletionsTests(unittest.TestCase):
-         tenants = "/srv/tenants(/.*)?"
-         local = seobject.fcontextRecords().customized
-         self.fcontext("-a", "-f", "a", "-t", "test_t", "-r", "s0", tenants)
--        self.assertEqual(local(), ["-a -f a -t test_t -r 's0' '%s'" % tenants])
-+        self.assertEqual(local(), ["-a -f a -t test_t -s system_u -r 's0' '%s'" % tenants])
-         self.fcontext("-m", "-f", "a", "-t", "test_data_t", tenants)
--        self.assertEqual(local(), ["-a -f a -t test_data_t -r 's0' '%s'" % tenants])
-+        self.assertEqual(local(), ["-a -f a -t test_data_t -s system_u -r 's0' '%s'" % tenants])
+@@ -1231,6 +1246,14 @@ int avc_has_perm(u32 ssid, u32 tsid, u16 tclass,
  
-         # ... also when it is modified twice by one import
-         self.do_import(
-             "fcontext -m -f a -t test_t -r 's0-s0:c0' '%s'\n"
-             "fcontext -m -f a -t test_data_t '%s'\n" % (tenants, tenants), lambda: None)
--        self.assertEqual(local(), ["-a -f a -t test_data_t -r 's0-s0:c0' '%s'" % tenants])
-+        self.assertEqual(local(), ["-a -f a -t test_data_t -s system_u -r 's0-s0:c0' '%s'" % tenants])
+ u32 avc_policy_seqno(void)
+ {
+-	/* Writers hold notif_lock; readers only sample the sequence number. */
+-	return READ_ONCE(selinux_avc.avc_cache.latest_notif);
++	/*
++	 * Opaque cache generation for equality checks only (file
++	 * pseqno, task AVD cache).  A single counter, bumped under
++	 * notif_lock on policy loads and on permissive->enforcing
++	 * transitions, so either event invalidates state recorded
++	 * before it and readers always sample one consistent
++	 * value.  The AVC itself keeps using the raw latest_notif,
++	 * so decision seqnos are unaffected.
++	 */
++	return READ_ONCE(selinux_avc.avc_cache.cache_gen);
+ }
+diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+index 446d0d4e1bb2..edf752c75e7f 100644
+--- a/security/selinux/hooks.c
++++ b/security/selinux/hooks.c
+@@ -3892,13 +3892,58 @@ static int selinux_revalidate_file_permission(struct file *file, int mask)
+ {
+ 	const struct cred *cred = current_cred();
+ 	struct inode *inode = file_inode(file);
++	struct file_security_struct *fsec = selinux_file(file);
++	struct inode_security_struct *isec = inode_security(inode);
++	struct av_decision avd;
++	u32 av;
++	u32 pseqno;
++	int rc;
+ 
+ 	/* file_mask_to_av won't add FILE__WRITE if MAY_APPEND is set */
+ 	if ((file->f_flags & O_APPEND) && (mask & MAY_WRITE))
+ 		mask |= MAY_APPEND;
+ 
+-	return file_has_perm(cred, file,
+-			     file_mask_to_av(inode->i_mode, mask));
++	av = file_mask_to_av(inode->i_mode, mask);
 +
-+        # A local <<none>> has no context to keep: the one of the policy
-+        # is what is modified then
-+        self.fcontext("-m", "-f", "a", "-t", "<<none>>", tenants)
-+        self.assertEqual(local(), ["-a -f a -t '<<none>>' '%s'" % tenants])
-+        self.fcontext("-m", "-f", "a", "-t", "test_data_t", tenants)
-+        self.assertEqual(local(), ["-a -f a -t test_data_t -s system_u -r 's0:c0' '%s'" % tenants])
++	/*
++	 * Only the task and inode label recorded at open time can use
++	 * the selinux_file_permission() fast path, so only refresh
++	 * pseqno for that pair.  Directory access vectors use
++	 * different bits, so leave directories on the slow path.
++	 */
++	if (S_ISDIR(inode->i_mode) || cred_sid(cred) != fsec->sid ||
++	    isec->sid != fsec->isid)
++		return file_has_perm(cred, file, av);
++
++	/*
++	 * Sample the generation before the checks and only record it
++	 * if it is unchanged afterwards.  A policy load or a
++	 * permissive->enforcing transition during the checks bumps
++	 * the generation, so the recorded value then cannot match
++	 * and the next access revalidates.  A bump after the second
++	 * sample likewise leaves pseqno holding the old generation.
++	 */
++	pseqno = avc_policy_seqno();
++	rc = file_has_perm(cred, file, av);
++	if (rc)
++		return rc;
++
++	/*
++	 * Refreshing pseqno re-enables the fast path for every
++	 * access, so it requires every access the file was opened
++	 * for to pass as well, not just @mask: refreshing after a
++	 * read-only recheck of a read/write file would let a later
++	 * write skip revalidation entirely.  This extra check is
++	 * noaudit and does not affect the result above, so a read
++	 * still succeeds when only write is now denied; the file
++	 * simply stays on the slow path.
++	 */
++	if (!avc_has_perm_noaudit(cred_sid(cred), isec->sid, isec->sclass,
++				  av | open_file_to_av(file), 0, &avd) &&
++	    avc_policy_seqno() == pseqno)
++		WRITE_ONCE(fsec->pseqno, pseqno);
++
++	return 0;
+ }
  
-         # Without a local rule the one of the policy is modified
-         self.fcontext("-d", "-f", "a", tenants)
-         self.assertEqual(local(), [])
-         self.fcontext("-m", "-f", "a", "-t", "test_data_t", tenants)
--        self.assertEqual(local(), ["-a -f a -t test_data_t -r 's0:c0' '%s'" % tenants])
-+        self.assertEqual(local(), ["-a -f a -t test_data_t -s system_u -r 's0:c0' '%s'" % tenants])
+ static int selinux_file_permission(struct file *file, int mask)
+@@ -3914,7 +3959,7 @@ static int selinux_file_permission(struct file *file, int mask)
  
-     def test_deleteall(self):
-         self.assertEqual(self.do_import(SRV, self.specs), [["/srv(/.*)?"]])
+ 	isec = inode_security(inode);
+ 	if (sid == fsec->sid && fsec->isid == isec->sid &&
+-	    fsec->pseqno == avc_policy_seqno())
++	    READ_ONCE(fsec->pseqno) == avc_policy_seqno())
+ 		/* No change since file_open check. */
+ 		return 0;
+ 
 -- 
-2.56.1
+2.53.0.windows.2
 
