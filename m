@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798561976;
-	b=ykI8SodLgF5Q1gvWsWbZ5RzPgN8YenAq9JtDHikrhY93JKXUxg6Nsuw1G8ZRhROGBYRW
-	 D8QCVcEVj+T+VOkrxLceMqtvGnL4ilFK6RQ+2f0P0wc+Z+Bm+SAxfOzNsGpDwHBV0qvfd
-	 fUQC57x6UtFxYHSA7S5FHKTvZQTSFXIl6pSgG44LsrMeC6zLv9uPGfOvZGV5xJ4AKCHz/
-	 CQtddiZ+ubBfn+7Ato1nOWSPw/Y0OypjKX/jKjaCYxFbLUFmXQ2r2N2SpkhG1axSWwhLV
-	 rLk85gFrmsj02vk4eFP6zLMiL+GLOp9K/hOHrpzUQWr6+wDBRNc0B0/ypskn/4Mvp4g==
+	t=1798561981;
+	b=nYDgvGOlnbTp3OSgVFUv76VZUM7zQ7QwXVUobkmbwOUO3gTuX+JNQw+0lsab0bzkN82J
+	 uW4ujY58IHBHMppaYjhWIsTctzXGpsN96Ah+vBUmoqz9MUnrAiSXl2nUABEu/1EZMdBLk
+	 k+QLDax0ko28tw4ZUvBfweDEpd5nmJDrlwZsmSOAuZrBQtpwYhIVIjKdPyTyP16vleh3U
+	 9/i1uuRTaFF0o5aAYQaAI4Qdb6sDO7leuwysKFUqWwV40nFiqNd6YFnikdMxfj2FRRS4c
+	 1Aw70QKSz8yskowrqPHCDcB3+WEOYlrepDVuP7ghMAQvc8XAT4g1/PVqfHEpIjFYrAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561976;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561981;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=v0WL296dVpYZvV0piHVDwMT1Ek4WwyOrhjV3dZh6pX8=;
-	b=Yerl2/IDMy3i2nqrJoMlU80Jhbmem8BgOiyTwSiKIHe1NEWyzbx4iiE0awedt3qGwoVX
-	 3t69oq26yKk/r6hjBn4+UZbvhCNE7irD2AJiXH+7PUMAfWTuhz5YVW6HEe4RQrxEzRYFb
-	 Co5LBeMNnmFrKyNeU5MyAy8GagFrwzlTjjviKUJ3RRxh71u+/fOWb8SYXwC5/B+Vxv5bV
-	 sw/MwHmDp63WZLTDNo5rZmNwDHAfgYh3HDvAqi0MNAuoHkF+Dp36SvBomwvonJ75X+f1b
-	 YNjvrFYMxj1LDQF/bmvdZHnU1Is6O6jaPiyfpSyNcIYha4e78Rci1o+Kh2w3vN+kCgA==
+	bh=P6/x9feDHcNoOecChdNstDJctp7D+5oW7nQNIm0qtOU=;
+	b=iA2FDZv06RGUuBMbNrye4f+xq1g/IjisjcN8jY6JXaX3AeVIYy0/+MqGP0BmotvGFaWP
+	 4D+R9k94M82CF9rtrpbpGIMVOpxtLzzzNOLB7pV8Y3UgYJ6fpP4qh0B+oDCIB+vbcVVUn
+	 VakotXlE2YFze2g6gId05jhwRYPw8+lgRi5eGqB7oZqymDgBj6gjpD1f6vUJDwFLpY1LT
+	 19ZpV/zHQSilpsRdSZZYNOz4bFHs18EGZv4Dv41Dq798HjFmG66/2l1+X5eF1Nq8NkB/I
+	 3lUA+tK625Izg2pUwlPS5CwPhsniRRO6L+ICs06VesRxayGyWRJ1X2KUZj/4lxvu/LA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nbHsdUke;
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aDZZGg1f;
+	arc=none smtp.remote-ip=209.85.216.50
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89764606A683
-	for <selinux@vger.kernel.org>; Tue, 29 Dec 2026 16:32:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89764606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5108C606A682
+	for <selinux@vger.kernel.org>; Tue, 29 Dec 2026 16:33:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5108C606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nbHsdUke
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b9b4c43f12so2869810a91.1
-        for <selinux@vger.kernel.org>; Tue, 29 Dec 2026 08:32:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aDZZGg1f
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3bcb13eb3a3so620992a91.0
+        for <selinux@vger.kernel.org>; Tue, 29 Dec 2026 08:33:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798561976; x=1799166776; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798561981; x=1799166781; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=v0WL296dVpYZvV0piHVDwMT1Ek4WwyOrhjV3dZh6pX8=;
-        b=nbHsdUkemzZOG4aiAPeINRKmCdNsp5rrmfZW2doQ0g+hIPytt5MrdMjBhVNnk7v8O0
-         PRCgFo8rJAEm4OgwQ2m3NLmFZW7m1AA1DOSYB/HgEy5okAfYkerEj3N3cI7tKhRV7iRx
-         gMTGaRcW4fPsUtIJ8CCcn4AvVmD2FDYd4FIob3RsTUx3NpHuqJmXFhHz26ZKhoSnXaGN
-         lBT4l/lpPgPsqTO9noefjnmMDdsUWiFW4HniJdy8khGnop9hFu16dOpj4EX8PA5wyHT1
-         LTp+wAt2TWCXmbL85nzGu5fgztT/s0CJ3pzZPRMX/4a/AHiGQolrxMj3G2Ow1f/2UzGm
-         EcuQ==
+        bh=P6/x9feDHcNoOecChdNstDJctp7D+5oW7nQNIm0qtOU=;
+        b=aDZZGg1fWZGO+zzeS+iGmtog6CJ374VDKmlFatrlIwpwfqF6lz5zazwgLOFXPcITEW
+         Dg3r8NipQaME758RgiIYPSvGuGc/hkhL13FgmXLX2fx6560+9Lz/iebZK2xnaVT4mKbe
+         GPa/1Yz3zkvYRo2oMnnzIraOP0xKZ540Whql42Wb7e2RPBTSdhNwx746K8cRznuyX5aq
+         VAHWIzHFzopEFsQL+IQeZe2jQ+X+RUJ9qTWUqRqjQe0F+RJzm/tP+FZR8dupHdll9Mo8
+         Di+hb/OUZBvt3g03UsdTBBolDGA/I79pKj6/nRIvvZYD6FDiCxm+mwLSKKrcfY5FwpMY
+         50og==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798561976; x=1799166776;
+        d=1e100.net; s=20260707; t=1798561981; x=1799166781;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=v0WL296dVpYZvV0piHVDwMT1Ek4WwyOrhjV3dZh6pX8=;
-        b=pQBAciAJKWwXST/QaxupGHpZ+q1b0o07gTCZZafOAPM6GbDcgQ7JiEajaP/dTxABaq
-         kRZ5CSKs8JiH3+DIOqgNvB5rY9kNCAkF2f8HRQDitTgD4Em1/fWRlvBq6FCM4ik9Olm5
-         AkMJO2lbd023Y5yQMi9rFfIDV7SKw+AwVYDG5fQDCEz0UI+0INpT6qFZoHwjceIbqE1y
-         WOBjQbsr3TUAho7KFL5ZBFyhf21hrwqnhSh6NjAo2Vnf2cQ6RMpcFkCqfb7+VAa3wPt+
-         aLy3Jo5L2rE/nnoeTMBlUoZI+NpQhjGkj7/8mFNqFTgyXBfJWcGqbMA7DJ//6OgJKEUy
-         sN0Q==
-X-Forwarded-Encrypted: i=1; AL+hErH6bqnKTqqlJT8WSuRLlITfpDDj5Tj+qu8uiI6yribVtZDQan4lC4ngigE9OIkuJa2iEjHZJww5@vger.kernel.org
-X-Gm-Message-State: AB4q+uEhnwyO/KZ5UixyMZkJ4O5rm8gufu1GAGCiZ3uMnSwXGdBo3cvB
-	cmALm6depu3buNd5pt8T+vFARfIceU3hCvNgFtb1Zr1BW7kpzSjHAFXF
-X-Gm-Gg: AZFdTZfl0sDqXLd86AqdydMyGE3pRFqPQnbVivBnWocQIjA6JYlUDnSmwEJjjToVqtp
-	/1H0InNliaE4y7i0it27RZ0VoN3g5wWMq12Gkjt2p97i77sADlffwOLR0ZABbDMM3ctBgS1dgL6
-	LgUujk+4w/+qwyEIwafFnOElV8k7d032k2bOo7WQp3zDZ4wtA/vHoTMeB2/MlXCwahYMsRVpRgI
-	Sonpbjt+eWigWFK6Zse21a12JPsLIOztWSaK32f+vO0lRr2iecpqbBpe3rC1t5cg6k0o/U0bAh/
-	8Yo1DsOuTqSUUt7gHiEUSPDutu7cKrFqAYACCfibzwKXbutAcHxKfQJPJUt8kJAGSHgiSW2IKa7
-	vUTyO6EksT8f9pxBn7Wz8neFdIlsxn8/TWQtrNMNFJQTuC1CkgiaxtlOvdcoO2QodX4dTOGMTWB
-	2j4rnPN0l8YWrgW4f0ttn12rX19cJCKCCKqD62/IIKq5lKFnhAouKIVePrJcM/CLPpTvImEKYOx
-	8+Ta0tMz3JCcl7YcxcfuwyFO8RNtP9clRjg5lIfyvWNbRCIu/K29439uE+ZROnayO9xniXAjGC3
-	9wbHTMUxVWBvTeSCFdAA7k1BdSaREZ8qi0mkWLei5WYH3Mx13L6SJwwRnPoVI6sRhqApNE219X+
-	DoOXac032qvOBA3DL3ZQaiU8/uq4Ebk7He82r7YMNsdN7y1qJX+20X51yYaU07rfIRvJGG7Hdje
-	E=
-X-Received: by 2002:a17:90a:b104:b0:3b1:7329:a127 with SMTP id 98e67ed59e1d1-3bbbb48b5eemr13321612a91.20.1798561975734;
-        Tue, 29 Dec 2026 08:32:55 -0800 (PST)
+        bh=P6/x9feDHcNoOecChdNstDJctp7D+5oW7nQNIm0qtOU=;
+        b=rLHw2Trwe6hSPw1cP7KxEYNF2U5vAYc737ewZCm6OEl/kEiBXNW3utwQedDldLVPYh
+         OXrZGf24CAGjwsGGsMYEjQgKMZMAQYBiPYNmDR+6mfj08gyschzbOY7NQwP7HNhb6e9C
+         iGA7TahLpemxrw3VLl9BiPVzsoVHuj2q4NHAL/HQ+AzrWch/HgcMhK6dYd5FeiHGweVU
+         Q/S78isFJ7QFW9QGs0Tv1/7Q+izmgx/LvKT7OvCTaf5ZVI3XdBWYtdp1V9F3ooGleVlG
+         tKZRPORdGeQQ68G/nOJtwvgRn14M1VkSG91aCIIxa8s4Uu0JH58A72xxmJ/0W2g+97D7
+         lT0A==
+X-Forwarded-Encrypted: i=1; AL+hErGHIIBDKOM/JeS1C5sCpx+o0gunDdDlgcTauinBVN3n5kOLDhllpEcdkcEcx8xuMOEMQLGDUw9R@vger.kernel.org
+X-Gm-Message-State: AB4q+uG4CuntVKL5ZtUylfBctYbr4CmCEGnJhdA1sG82OBNGe+RFvsRX
+	6QzVEtVv48xpZjqf5JpJ2NTQvrG/nMme94ZyCj3yiwVCMtRTRkUGWsrd
+X-Gm-Gg: AZFdTZesFKAE/jSpl5zqwZ41WaNG8GHJFbBV+Mk511M+KEiOex5sEIUCqhB0DEbyJ0v
+	q2bcdXetFVygwVz/RHiAR8c0HtZQQ+KXDF+ED9Sk1HuiDajZOcZ3Gc7af8Pvs/LAvTYONtqp3n2
+	Iu3gVAhpBsIVZD8+NZ9hlMWEL6xBdlF8rsxwIUATJQRYQRbil31ImovdQwLMtw5KTfDvkcwbTP7
+	xPN06DLhl+dSMXqRFwsIEaPlfyxskH20e0BYnm324sdfOMY9XjsBSGUa1aRSFX7GiP5IwxKMTW1
+	L8HYc/Wa4a0alVHqJmBIV9sqPCXXb7MIaUG1rwuumGO3YOKcspB5wwFMmYzA78QIAD/CV3IxYg8
+	TpIVdlfUv7E6t+iyJcFKAAnxL962NMfByIMCaIdi6azJlookkF3rGLaJwRCZPoiAgYKpmTOtlAJ
+	viQxKZn54ZV6HGWF/of/dqK1Zbl4F+itHRbqp3YNlha2LSXgdKZhO5CTxTtfwMPe6FPonD4I6Fa
+	YRHmPTa2tlqi77H3LeGlLOCtQf+ExPhRAGCWB3jL7752YcqnBF5La4QJowws/S44Ojk4cpueMj8
+	GL1599ur7IqUukvlokCwZCi29q6yzUeyXZkdgA0SvYp5cOr+8x35Y9ayuE6zeoao9vwJ1m+qyQM
+	KrEk8IzZuK794mTH8YCSKTAwffuJE6JnMEH2DtpM0vHnYY80CleKqMiYpdCYtFp0nhFeLMhgVTF
+	I=
+X-Received: by 2002:a17:90b:1d02:b0:3bb:a373:d9a0 with SMTP id 98e67ed59e1d1-3bbbb48d168mr17532449a91.27.1798561980561;
+        Tue, 29 Dec 2026 08:33:00 -0800 (PST)
 Received: from fedora (n49-177-87-40.rdl1.qld.optusnet.com.au. [49.177.87.40])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcb91874e2sm5184322a91.7.2026.12.29.08.32.51
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcb91874e2sm5184322a91.7.2026.12.29.08.32.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 08:32:55 -0800 (PST)
+        Tue, 29 Dec 2026 08:33:00 -0800 (PST)
 From: Ronnie Sahlberg <ronniesahlberg@gmail.com>
 To: linux-nfs@vger.kernel.org
 Cc: Chuck Lever <cel@kernel.org>,
@@ -89,9 +89,9 @@ Cc: Chuck Lever <cel@kernel.org>,
 	Paul Moore <paul@paul-moore.com>,
 	selinux@vger.kernel.org,
 	linux-security-module@vger.kernel.org
-Subject: [PATCH 05/14] nfsd: Ask the LSM before setting or testing a byte-range lock
-Date: Wed, 30 Dec 2026 02:32:13 +1000
-Message-ID: <20261229163222.2650404-6-ronniesahlberg@gmail.com>
+Subject: [PATCH 06/14] nfsd: Enforce labels on all exports with a default_label parameter
+Date: Wed, 30 Dec 2026 02:32:14 +1000
+Message-ID: <20261229163222.2650404-7-ronniesahlberg@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261229163222.2650404-1-ronniesahlberg@gmail.com>
 References: <20261229163222.2650404-1-ronniesahlberg@gmail.com>
@@ -106,107 +106,170 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-vfs_lock_file() and vfs_test_lock() do not call the LSM's file_lock hook,
-so a client could lock a file that its LSM subject may read but not lock.
+A request without a label acts as nfsd's own LSM subject, which is
+unconfined with SELinux. Any client can avoid MAC by leaving the label
+out.
 
-Call security_file_lock() in LOCK and LOCKT, and export it for that. If
-the nfs4_file's file was opened as another subject, ask with a file of
-our own from the file cache, so that the LSM does not see us use the
-other subject's file. The lock is still set through the nfs4_file's
-file, which stays open as long as the lock stateid does. LOCKU needs no
-check.
+Add a default_label module parameter. When set, requests without a label
+act as that subject, on every export and for every security flavor and
+NFS version.
+
+nfsd fails to load if the label is unknown, if it is nfsd's own subject
+or if SELinux is not in use, rather than serve with labels unenforced.
+SELinux resolves every label to nfsd's own subject until its policy is
+loaded, so an nfsd built into the kernel does not start with a
+default_label.
 
 Signed-off-by: Ronnie Sahlberg <ronniesahlberg@gmail.com>
 ---
- fs/nfsd/nfs4state.c | 41 +++++++++++++++++++++++++++++++++++++++++
- security/security.c |  1 +
- 2 files changed, 42 insertions(+)
+ .../admin-guide/kernel-parameters.txt         | 11 ++++
+ fs/nfsd/auth.c                                | 62 ++++++++++++++++++-
+ fs/nfsd/auth.h                                |  1 +
+ fs/nfsd/nfsctl.c                              |  3 +
+ 4 files changed, 74 insertions(+), 3 deletions(-)
 
-diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
-index e4e759ea3879..ff9b4d914e21 100644
---- a/fs/nfsd/nfs4state.c
-+++ b/fs/nfsd/nfs4state.c
-@@ -40,6 +40,7 @@
- #include <linux/pagemap.h>
- #include <linux/ratelimit.h>
- #include <linux/sunrpc/svcauth_gss.h>
-+#include <linux/security.h>
- #include <linux/sunrpc/addr.h>
- #include <linux/jhash.h>
- #include <linux/string_helpers.h>
-@@ -9831,6 +9832,34 @@ lookup_or_create_lock_state(struct nfsd4_compound_state *cstate,
- 	return status;
- }
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+index 4f2654f8facc..d8ceb665acdb 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -4417,6 +4417,17 @@ Kernel parameters
+ 			driver. A non-zero value sets the minimum interval
+ 			in seconds between layoutstats transmissions.
  
-+/*
-+ * nfsd sets and tests byte-range locks with vfs_lock_file() and
-+ * vfs_test_lock(), which leave the LSM out: ask it whether the request
-+ * may lock, as fcntl() does, as the subject the request acts as. @nf
-+ * may be an nfs4_file's file, opened as another subject; the LSM is then
-+ * asked with one of our own, opened with @may, or it would see us use
-+ * that subject's file.
++	nfsd.default_label=
++			[NFS] Enforce labels on all exports: requests whose
++			client asserts no RPCSEC_GSSv3 label act as this
++			LSM subject, rather than as the kernel's own, on
++			every export and for every flavor and NFS version.
++			If the LSM does not recognize it, or it is the
++			kernel's own, nfsd does not load. nfsd has to be a
++			module, loaded after the LSM's policy.
++			Format: <string>, an LSM context, such as
++			system_u:system_r:nfsd_unlabeled_t:s0 for SELinux
++
+ 	nfsd.inter_copy_offload_enable=
+ 			[NFSv4.2] When set to 1, the server will support
+ 			server-to-server copies for which this server is
+diff --git a/fs/nfsd/auth.c b/fs/nfsd/auth.c
+index 74f876a32774..b61c2de206e5 100644
+--- a/fs/nfsd/auth.c
++++ b/fs/nfsd/auth.c
+@@ -2,6 +2,8 @@
+ /* Copyright (C) 1995, 1996 Olaf Kirch <okir@monad.swb.de> */
+ 
+ #include <linux/sched.h>
++#include <linux/sched/task.h>
++#include <linux/moduleparam.h>
+ #include <linux/security.h>
+ #include "nfsd.h"
+ #include "export.h"
+@@ -10,6 +12,58 @@
+ /* Smack exempts kernel threads, and AppArmor cannot change their subject */
+ static bool nfsd_lsm_enforces __ro_after_init;
+ 
++/* The LSM subject of requests without a label, on every export and NFS version */
++static char nfsd_default_label[256];
++module_param_string(default_label, nfsd_default_label,
++		    sizeof(nfsd_default_label), 0444);
++MODULE_PARM_DESC(default_label,
++		 "Enforce labels on all exports: the LSM subject (e.g. SELinux context) requests without an RPCSEC_GSSv3 label assertion act as");
++static u32 nfsd_default_secid;
++
++/**
++ * nfsd_label_init - resolve the default_label module parameter
++ *
++ * nfsd does not load with a default_label the LSM does not recognize,
++ * or cannot enforce, rather than serve with labels unenforced, nor with
++ * its own subject, which it would refuse every request for. Before a
++ * policy is loaded, SELinux takes any label for that one.
++ *
++ * Return: 0, or a negative errno.
 + */
-+static __be32
-+nfsd4_lock_permission(struct svc_rqst *rqstp, struct svc_fh *fhp,
-+		      struct nfsd_file *nf, int may, unsigned int type)
++int __init nfsd_label_init(void)
 +{
-+	struct nfsd_file *own = NULL;
-+	__be32 status;
++	const struct cred *own;
++	u32 own_secid;
 +	int err;
 +
-+	if (!nfsd_file_same_subject(nf)) {
-+		status = nfsd_file_acquire(rqstp, fhp, may, &own);
-+		if (status)
-+			return status;
-+		nf = own;
-+	}
-+	err = security_file_lock(nf->nf_file, type);
-+	if (own)
-+		nfsd_file_put(own);
-+	return nfserrno(err);
-+}
-+
- /*
-  *  LOCK operation 
-  */
-@@ -9955,6 +9984,12 @@ nfsd4_lock(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- 		goto out;
- 	}
- 
-+	status = nfsd4_lock_permission(rqstp, &cstate->current_fh, nf,
-+				       type == F_WRLCK ? NFSD_MAY_WRITE :
-+							 NFSD_MAY_READ, type);
-+	if (status)
-+		goto out;
-+
- 	if ((lock->lk_type == NFS4_READW_LT ||
- 	     lock->lk_type == NFS4_WRITEW_LT) &&
- 	    nfsd4_has_session(cstate) &&
-@@ -10086,6 +10121,12 @@ static __be32 nfsd_test_lock(struct svc_rqst *rqstp, struct svc_fh *fhp, struct
- 	err = nfsd_file_acquire(rqstp, fhp, NFSD_MAY_READ, &nf);
- 	if (err)
- 		return err;
-+	err = nfsd4_lock_permission(rqstp, fhp, nf, NFSD_MAY_READ,
-+				    lock->c.flc_type);
++	if (!nfsd_default_label[0])
++		return 0;
++	if (nfsd_lsm_enforces)
++		err = security_secctx_to_secid(nfsd_default_label,
++					       strlen(nfsd_default_label),
++					       &nfsd_default_secid);
++	else
++		err = -EOPNOTSUPP;
 +	if (err) {
-+		nfsd_file_put(nf);
++		pr_err("nfsd: default_label \"%s\" is not an LSM subject (%d), so labels cannot be enforced: not loading\n",
++		       nfsd_default_label, err);
 +		return err;
 +	}
- 	inode = fhp->fh_dentry->d_inode;
- 	inode_lock(inode); /* to block new leases till after test_lock: */
- 	err = nfserrno(nfsd_open_break_lease(inode, NFSD_MAY_READ));
-diff --git a/security/security.c b/security/security.c
-index c50f833d55a6..96d444bba42f 100644
---- a/security/security.c
-+++ b/security/security.c
-@@ -2681,6 +2681,7 @@ int security_file_lock(struct file *file, unsigned int cmd)
++	own = prepare_kernel_cred(&init_task);
++	if (!own)
++		return -ENOMEM;
++	security_cred_getsecid(own, &own_secid);
++	put_cred(own);
++	if (nfsd_default_secid == own_secid) {
++		pr_err("nfsd: default_label \"%s\" is nfsd's own LSM subject, or no LSM policy is loaded yet: not loading\n",
++		       nfsd_default_label);
++		return -EINVAL;
++	}
++	pr_info("nfsd: labels enforced on all exports: requests without an RPCSEC_GSSv3 label assertion act as %s\n",
++		nfsd_default_label);
++	return 0;
++}
++
+ int nfsexp_flags(struct svc_cred *cred, struct svc_export *exp)
  {
- 	return call_int_hook(file_lock, file, cmd);
- }
-+EXPORT_SYMBOL_GPL(security_file_lock);
+ 	struct exp_flavor_info *f;
+@@ -103,6 +157,7 @@ int nfsd_setuser(struct svc_cred *cred, struct svc_export *exp)
+ 	struct group_info *rqgi;
+ 	struct group_info *gi;
+ 	struct cred *new;
++	u32 secid;
+ 	int i;
+ 	int flags = nfsexp_flags(cred, exp);
  
- /**
-  * security_file_fcntl() - Check if fcntl() op is allowed
+@@ -160,9 +215,10 @@ int nfsd_setuser(struct svc_cred *cred, struct svc_export *exp)
+ 		new->cap_effective = cap_raise_nfsd_set(new->cap_effective,
+ 							new->cap_permitted);
+ 
+-	/* Act as the asserted subject; the LSM decides whether nfsd may */
+-	if (cred->cr_label_secid) {
+-		int err = nfsd_act_as(new, cred->cr_label_secid);
++	/* Act as the asserted or default subject; the LSM decides whether nfsd may */
++	secid = cred->cr_label_secid ?: nfsd_default_secid;
++	if (secid) {
++		int err = nfsd_act_as(new, secid);
+ 
+ 		if (err) {
+ 			abort_creds(new);
+diff --git a/fs/nfsd/auth.h b/fs/nfsd/auth.h
+index 4f6291e1e555..344f047793c6 100644
+--- a/fs/nfsd/auth.h
++++ b/fs/nfsd/auth.h
+@@ -20,6 +20,7 @@ int nfsd_setuser(struct svc_cred *cred, struct svc_export *exp);
+ void nfsd_reset_creds(void);
+ void nfsd_lsm_init(void);
+ bool nfsd_labels_in_use(void);
++int nfsd_label_init(void);
+ 
+ struct user_namespace *nfsd_user_namespace(const struct svc_rqst *rqstp);
+ 
+diff --git a/fs/nfsd/nfsctl.c b/fs/nfsd/nfsctl.c
+index 7765400ad394..c7bf0cf81185 100644
+--- a/fs/nfsd/nfsctl.c
++++ b/fs/nfsd/nfsctl.c
+@@ -3149,6 +3149,9 @@ static int __init init_nfsd(void)
+ 	int retval;
+ 
+ 	nfsd_lsm_init();
++	retval = nfsd_label_init();
++	if (retval)
++		return retval;
+ 	retval = nfsd4_init_slabs();
+ 	if (retval)
+ 		return retval;
 -- 
 2.56.0
 
