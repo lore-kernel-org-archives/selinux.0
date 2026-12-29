@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798563059;
-	b=sSZt9mbcRs5qDkONJj9QBkz4Wq+k4dd9rYk/4w5wdMHxRKkIBLYP8tB80c2u5XrmGTQQ
-	 ExIzO9CWHmNXyYtseAOdVBUhfIyK9dxDeRkVDnZaMMa/5fpVHcxMP47FjRy9aOdp02iKB
-	 kOmBY933MbFBznz+E/oa9jdXFKb2vAGx9G8xY6QWolAeF1xu8gC96IhY/JlOIUkZCvOg5
-	 Zvwhx+2OhbZnywbIvVvBSnWiKLJrD9XYEErSg8oSTDMnRLLo+q8ws9jnuMV8lBgAvFf0B
-	 LKObBYv4y9nBwryitqDQyItFNXtkOoDLQX3YKLkuZjVknk9t6Y5MzlpXGmHQ6HJi2Mg==
+	t=1798563108;
+	b=gIDcTKOjAQwLkGgyEOk4VTi5C1Fv4d7eZa+9de5PiVdj/vRoCdR80yPLkAOUiwSdMPRI
+	 2LVyCXqgz0/DivwQ7Qay1dshiy4JMgHanJRZ/U9rZK8iuNF/Z2gWYlrjtXlH8zmb1DDPm
+	 fE9IMDSaDwG2VKzjlqiwsqCveIVLcW57KRMekQPOBq02Qj051h1Yub8yJuTMvMytFMbTe
+	 tpCRCn9bdRnmDOnkhrlk10ilSxzwS2YvCEP3ZCxDZW0ED8PwfCFsUTW0coqyT8CFOjvTM
+	 7kaufRosz/WSuiS/4//yXxjkaPC79XpegJi4OcB5IVYWUuX733zmst8T3W+4cJG1bgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798563059;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798563108;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=mqDWJtCw4YsUjVx+nxk6G72UCsHLCrITqo2J97toZ7k=;
-	b=XOfm7ZO7BjoV/wdPaDAPnrgERWKv67ICqT75HH5ckHkn5HoURFvsqeaNAHBH6qR02ORD
-	 Kbrg0lUssiy2t8hS31flZzraAeN7l/P/7e48QAR3SdwChSaf83rHWxcniwlD+cZBm0hE9
-	 sttRDwx2wj1Ld5LadhglFXs/nuOWXyKgxVZsadTRzLde7SgfS/PwD9HwAtq3sS6zLuSrj
-	 kOt3hfUS1S+OaH9pnN5w1FzGiKBY5feqL0Ee2KKHiy5Il1wYfASR8kt3pVD6Q27XPvZ7N
-	 Ssvb85exZzgH659oKQVWjWo3ETMMEZiZgZXzS50fah5wp8AzdUlFbG9ry/Xgg6QxQqQ==
+	bh=gHE0AAM9iKfKhtxHmjt3aW12/8AH4I/Mc045P/Wz7O0=;
+	b=ynBzmmfohCqaBY9hP7/XBabKqE3ckN68GiDnhiwsW5iUIjvmvdSx9Mk/sVEur9kznhCR
+	 RpTXQfMSa3GqVeJuRJaaBVtPGkxODG/jrSTxKKvVvM/DRn1roQwnpstc5cTirrK0biBjb
+	 4YZjDrjw21ZfLhituBp/292tHaTpeo2QsZe2CV97T6aHOSn+EwD2TxsLk6JSpgHx/CCPL
+	 AEMPykPwbRpiQzt6QvMnJwahFEEkXuuFr3OynoedlY6k0L3jcSoWuiSEv9EtGK5hU+18v
+	 /OyvPN4TdYJrr1c2qx5EtH44oMVFSgVEsfviRAM+CBJuSW279PjqvAlPSyOX1ZkcQkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EpFpmexQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gwqBpPC0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9179606A31F;
-	Tue, 29 Dec 2026 16:50:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDBDD606A31F;
+	Tue, 29 Dec 2026 16:51:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EpFpmexQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BF731F000DA;
-	Tue, 29 Dec 2026 16:50:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gwqBpPC0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89D231F000D9;
+	Tue, 29 Dec 2026 16:51:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798563059;
-	bh=mqDWJtCw4YsUjVx+nxk6G72UCsHLCrITqo2J97toZ7k=;
+	s=k20260515; t=1798563108;
+	bh=gHE0AAM9iKfKhtxHmjt3aW12/8AH4I/Mc045P/Wz7O0=;
 	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=EpFpmexQZ4kPPXjwkPY5lCOzl2vauBetbRug3DoEWk6YViD4fNiMPdgW3g/Cq70CW
-	 ehhm6Yg7lKOJMkIgc3aJSHlWIPfgG9yAaMl/4ljVLcHM6pVOahnBbVWgyDRniVyIUZ
-	 L4YcQS00pUTDwv71snhvxpWkYHhYqYZEfmQ6xMYOy7ikVZJx4Hg3dZUJPSQUrXILE9
-	 XCbISeMF6STAeZv7Mrh7jwGILAF/2X8xk/suR1cbUfNohfI7Q9x+/wVr+5X6PZLPcS
-	 fdB2Jcag2drMAM3n4Qf/HLUVkWGe2fHTnus+wjgWL7KTCtMXZl33RD0WhE+bSHLei+
-	 FCa5kYlScUF0Q==
-Message-ID: <sashiko-outbox-291851@kernel.org>
+	b=gwqBpPC0HyxDTnSprUSbTv1+rJF3Yn41UahnQVT0389PEwSw9qPFl6WTAmAatZgw1
+	 lwcxHI7Io+CZNixERWBT6+6THrHK3NKFPMcqp7k+Rc9r5rdZ5g1qc25weij+C6v4xI
+	 8V5PRtyJXjd/WksKoOTI6c++1H4K/xGcL4GDOg18zLJP79fGuEeOA69AT+8gelzFfy
+	 DeZvmRlO5A4pgZLyLlorkLhbpbksz53WOkK7wzzT9dDdGyKsgDeio6Z0NB3tWUnRPB
+	 ov8yksPFx8Bj1whSxkAIGM6ooqDitxyEZeOipQQb0t/z+KxxBSoV+PhefSvM9P4W56
+	 QSynXJhYTa6NA==
+Message-ID: <sashiko-outbox-291853@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 05/14] nfsd: Ask the LSM before setting or testing a
- byte-range lock
+Subject: Re: [PATCH 01/14] SUNRPC: Add RPCSEC_GSSv3 label assertions to the
+ server
 Reply-To: sashiko-reviews@lists.linux.dev
 Cc: selinux@vger.kernel.org, linux-security-module@vger.kernel.org, "Chuck
  Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Anna
  Schumaker" <anna@kernel.org>
-In-Reply-To: <20261229163222.2650404-6-ronniesahlberg@gmail.com>
+In-Reply-To: <20261229163222.2650404-2-ronniesahlberg@gmail.com>
 References: <20261229163222.2650404-1-ronniesahlberg@gmail.com>
- <20261229163222.2650404-6-ronniesahlberg@gmail.com>
+ <20261229163222.2650404-2-ronniesahlberg@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: selinux@vger.kernel.org
@@ -62,123 +62,193 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 16:50:58 +0000
+Date: Tue, 29 Dec 2026 16:51:48 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] nfsd: nfsd4_lock_permission() re-runs open-time checks on
-  LOCK
-- [Medium] nfsd: nfsd_test_lock() passes F_WRLCK to security_file_lock()
-- [Medium] nfsd: nfsd4_lock_permission() uses non-GC nfsd_file_acquire()
+- [Medium] sunrpc: gss3_accept_label() rejects SELinux contexts with a
+  trailing NUL
+- [Medium] sunrpc: svcauth_gss3_proc_create() returns UNKNOWN_MESSAGE
+  for PRIVS
+- [Medium] sunrpc: gss3_accept_label() accepts and echoes unvalidated
+  label pi
+- [Medium] sunrpc: CREATE/LIST SVC_GARBAGE sends unverified
+  RPC_AUTH_BADCRED
+- [Low] sunrpc: rpc_show_auth_stat() omits new RPCSEC_GSSv3 auth_stat
+  values
+- [Low] sunrpc: unlocked TOCTOU race between gss3_label_policy_set() and
+  gss_svc_init()
 --
 
-commit cb345816ec58103c011dbcf728cf442ecbda8e69
+commit 499c732c0036e4e727d5e6c74491ecf8627cf5ac
 Author: Ronnie Sahlberg <ronniesahlberg@gmail.com>
 
-nfsd: Ask the LSM before setting or testing a byte-range lock
+SUNRPC: Add RPCSEC_GSSv3 label assertions to the server
 
-This commit exports security_file_lock() and adds nfsd4_lock_permission() to
-invoke the LSM file_lock hook before setting or testing byte-range locks in
-nfsd4_lock() and nfsd_test_lock().
+This commit adds server-side RPCSEC_GSSv3 (RFC 7861) support for label
+assertions, implementing RPCSEC_GSS_CREATE, RPCSEC_GSS_LIST, v3 reply
+verifiers, and child rsc cache entries carrying cr_label_secid.
 
-> diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
-> index e4e759ea38792..ff9b4d914e214 100644
-> --- a/fs/nfsd/nfs4state.c
-> +++ b/fs/nfsd/nfs4state.c
+> diff --git a/include/linux/sunrpc/msg_prot.h b/include/linux/sunrpc/msg_p=
+rot.h
+> index ada17b57ca44a..8c057cc63c00f 100644
+> --- a/include/linux/sunrpc/msg_prot.h
+> +++ b/include/linux/sunrpc/msg_prot.h
+> @@ -79,7 +79,12 @@ enum rpc_auth_stat {
+>  	RPC_AUTH_FAILED =3D 7,		/* reason unknown */
+>  	/* RPCSEC_GSS errors */
+>  	RPCSEC_GSS_CREDPROBLEM =3D 13,	/* no credentials for user */
+> -	RPCSEC_GSS_CTXPROBLEM =3D 14	/* problem with context */
+> +	RPCSEC_GSS_CTXPROBLEM =3D 14,	/* problem with context */
+> +	/* RPCSEC_GSSv3 errors, RFC 7861 */
+> +	RPCSEC_GSS_INNER_CREDPROBLEM =3D 15,
+> +	RPCSEC_GSS_LABEL_PROBLEM =3D 16,
+> +	RPCSEC_GSS_PRIVILEGE_PROBLEM =3D 17,
+> +	RPCSEC_GSS_UNKNOWN_MESSAGE =3D 18
+>  };
+
+[Severity: Low]
+Should rpc_show_auth_stat() and TRACE_DEFINE_ENUM() in
+include/trace/events/sunrpc.h be updated with these four new enum values?
+When svc_process_common() logs SVC_DENIED via trace_svc_authenticate(),
+these RPCSEC_GSSv3 errors will otherwise be printed as raw hex values
+instead of symbolic names.
+
+> diff --git a/net/sunrpc/auth_gss/svcauth_gss.c b/net/sunrpc/auth_gss/svca=
+uth_gss.c
+> index fc8fccbcfb3cd..fb8207324b1db 100644
+> --- a/net/sunrpc/auth_gss/svcauth_gss.c
+> +++ b/net/sunrpc/auth_gss/svcauth_gss.c
 
 [ ... ]
 
-> @@ -9831,6 +9832,34 @@ lookup_or_create_lock_state(struct nfsd4_compound_=
-state *cstate,
->  	return status;
->  }
-> =20
-> +/*
-> + * nfsd sets and tests byte-range locks with vfs_lock_file() and
-> + * vfs_test_lock(), which leave the LSM out: ask it whether the request
-> + * may lock, as fcntl() does, as the subject the request acts as. @nf
-> + * may be an nfs4_file's file, opened as another subject; the LSM is then
-> + * asked with one of our own, opened with @may, or it would see us use
-> + * that subject's file.
-> + */
-> +static __be32
-> +nfsd4_lock_permission(struct svc_rqst *rqstp, struct svc_fh *fhp,
-> +		      struct nfsd_file *nf, int may, unsigned int type)
+> +/* Turn an asserted label into an LSM secid, or return false. */
+> +static bool gss3_accept_label(const struct gss3_label *label, u32 *secid)
 > +{
-> +	struct nfsd_file *own =3D NULL;
-> +	__be32 status;
+> +	char *ctx;
 > +	int err;
 > +
-> +	if (!nfsd_file_same_subject(nf)) {
-> +		status =3D nfsd_file_acquire(rqstp, fhp, may, &own);
-> +		if (status)
-> +			return status;
-> +		nf =3D own;
-> +	}
+> +	if (READ_ONCE(gss3_label_policy) !=3D GSS3_LABEL_POLICY_ANY)
+> +		return false;
+> +	if (label->lfs !=3D GSS3_LFS_LINUX || !label->len)
+> +		return false;
 
 [Severity: Medium]
-Does calling nfsd_file_acquire() here re-run open-time permission checks on
-an already-open lock stateid?
+Should gss3_accept_label() also check that label->pi is 0?
+svcauth_gss3_proc_list() only advertises pi =3D 0 for GSS3_LFS_LINUX, but
+here a non-zero policy identifier is accepted, resolved against the local
+LSM policy, and echoed back in rcr_assertions as if it were supported.
 
-nfsd4_lock() calls fh_verify() with zero access flags because the open
-stateid authorizes locking.  When a second LSM subject opens the same file,
-nfs4_get_vfs_file() keeps the first subject's file in fp->fi_fds[], so LOCK
-from that second subject hits nfsd_file_acquire() -> nfsd_permission().
-
-Because NFSD_MAY_OWNER_OVERRIDE only exempts the owner, a non-owner whose
-mode was tightened after OPEN (e.g., chmod 0600) fails LOCK with
-NFS4ERR_ACCESS solely because another subject opened the file first.  Write
-LOCK also fails on post-open immutable/append flags or read-only remounts.
-
-> +	err =3D security_file_lock(nf->nf_file, type);
-> +	if (own)
-> +		nfsd_file_put(own);
-> +	return nfserrno(err);
-> +}
+> +	/* Smack ignores the length: pass a terminated copy, and refuse embedde=
+d NULs */
+> +	if (memchr(label->data, '\0', label->len))
+> +		return false;
 
 [Severity: Medium]
-Will every non-overlapping LOCK from a secondary LSM subject miss the file
-cache and synchronously open and close the file?
+Does scanning the full label->len with memchr() reject valid SELinux
+labels that include a trailing NUL byte?
 
-nfsd_file_acquire() passes want_gc =3D false, and secondary subjects have no
-retained file in fp->fi_fds[], while nfsd_file_lookup_locked() requires an
-exact nf_may and NFSD_FILE_GC match.  Because own is never placed on
-nfsd_file_lru, nfsd_file_put(own) immediately drops nf_ref to zero.
-
-Each LOCK RPC then runs dentry_open(), takes the global
-nfsd_file_fsnotify_group mark lock, calls fh_getattr(), and closes the file
-synchronously via __fput_sync() under lock_stp->st_mutex.  Using
-nfsd_file_acquire_gc() would keep own on the LRU for reuse.
+SELinux context_struct_to_string() includes the trailing NUL in the
+context length, and NFSv4.2 sec_label encoding in
+nfsd4_encode_security_label() puts that length verbatim on the wire for
+LFS 0.  A client sending the same LFS 0 representation in
+RPCSEC_GSS_CREATE will be refused with RPCSEC_GSS_LABEL_PROBLEM.
+Trimming a single optional trailing NUL before checking for zero length
+and embedded NULs would preserve Smack safety while staying interoperable.
 
 [ ... ]
 
-> @@ -10086,6 +10121,12 @@ static __be32 nfsd_test_lock(struct svc_rqst *rq=
-stp, struct svc_fh *fhp, struct
->  	err =3D nfsd_file_acquire(rqstp, fhp, NFSD_MAY_READ, &nf);
->  	if (err)
->  		return err;
-> +	err =3D nfsd4_lock_permission(rqstp, fhp, nf, NFSD_MAY_READ,
-> +				    lock->c.flc_type);
-> +	if (err) {
-> +		nfsd_file_put(nf);
-> +		return err;
-> +	}
->  	inode =3D fhp->fh_dentry->d_inode;
+> +		switch (atype) {
+> +		case RGSS3_ASSERTION_LABEL:
+> +			if (have_label) {
+> +				rqstp->rq_auth_stat =3D rpcsec_gsserr_label_problem;
+> +				return SVC_DENIED;
+> +			}
+> +			if (!gss3_decode_label(xdr, &label))
+> +				return SVC_GARBAGE;
+> +			have_label =3D true;
+> +			break;
+> +		default:
+> +			rqstp->rq_auth_stat =3D rpcsec_gsserr_unknown_message;
+> +			return SVC_DENIED;
+> +		}
 
 [Severity: Medium]
-Should nfsd_test_lock() call security_file_lock() with F_WRLCK on an
-O_RDONLY file?
+Should RGSS3_ASSERTION_PRIVS have its own case returning
+rpcsec_gsserr_privilege_problem instead of falling through to default?
+RFC 7861 Section 2.7.1 reserves RPCSEC_GSS_UNKNOWN_MESSAGE for
+unrecognized assertion types, and this patch already defines both
+RGSS3_ASSERTION_PRIVS and rpcsec_gsserr_privilege_problem without using
+them.
 
-For NFS4_WRITE_LT and NFS4_WRITEW_LT, nfsd4_lockt() sets flc_type to
-F_WRLCK while nf was acquired with NFSD_MAY_READ.  VFS fcntl(F_GETLK) uses
-security_file_fcntl() instead, and fcntl_setlk() only calls
-security_file_lock() with F_WRLCK after verifying FMODE_WRITE.
+[ ... ]
 
-Under BPF LSM (which has no PF_KTHREAD exemption for bpf_lsm_file_lock), a
-policy checking F_WRLCK or write access can spuriously reject valid LOCKT
-probes with NFS4ERR_ACCESS.  Also, nfsd_test_lock() just acquired nf for
-current_cred(), making the subject check in nfsd4_lock_permission() moot.
+> +	case RPC_GSS_PROC_CREATE:
+> +	case RPC_GSS_PROC_LIST:
+> +		switch (svcauth_gss3_proc_control(rqstp, rsci, gc)) {
+> +		case SVC_COMPLETE:
+> +			goto complete;
+> +		case SVC_GARBAGE:
+> +			goto garbage_args;
+> +		default:
+> +			goto auth_err;
+> +		}
+
+[Severity: Medium]
+Does returning SVC_GARBAGE here send an unverified RPC_AUTH_BADCRED
+instead of an accepted reply with RPC_GARBAGE_ARGS?
+
+By the time svcauth_gss3_proc_create() or svcauth_gss3_proc_list() fails
+to decode arguments or encode the reply, svcauth_gss3_proc_control() has
+already verified the credential and written the v3 reply verifier and
+accept_stat.  Returning SVC_GARBAGE to svc_process_common() overwrites
+rq_auth_stat with rpc_autherr_badcred and truncates the reply at
+err_bad_auth, discarding the verifier and falsely telling the client its
+parent GSS credential is invalid.  Setting *rqstp->rq_accept_statp to
+rpc_garbage_args (or rpc_system_err on encode failure), truncating the
+reply after accept_stat, and returning SVC_COMPLETE would keep the
+authenticated reply framing.
+
+[ ... ]
+
+> @@ -2156,6 +2736,9 @@ gss_svc_shutdown_net(struct net *net)
+>  int
+>  gss_svc_init(void)
+>  {
+> +	WRITE_ONCE(gss3_label_policy_locked, true);
+> +	if (READ_ONCE(gss3_label_policy) =3D=3D GSS3_LABEL_POLICY_ANY)
+> +		pr_warn("auth_rpcgss: gss3_label_policy=3D1: RPCSEC_GSSv3 labels are a=
+ccepted from any user, who can claim any label: for testing only\n");
+>  	return svc_auth_register(RPC_AUTH_GSS, &svcauthops_gss);
+>  }
+
+[Severity: Low]
+Can gss_svc_init() race with a sysfs write to gss3_label_policy during
+module load and miss logging the warning?
+
+load_module() publishes the 0644 sysfs parameter via mod_sysfs_setup()
+before do_init_module() invokes gss_svc_init().  param_attr_store() runs
+gss3_label_policy_set() under kernel_param_lock(mk->mod), which
+gss_svc_init() does not hold:
+
+CPU0                            CPU1
+param_attr_store()
+  kernel_param_lock()
+  gss3_label_policy_set("1")
+    gss3_label_policy_locked?
+      -> false
+                                gss_svc_init()
+                                  gss3_label_policy_locked =3D true
+                                  gss3_label_policy =3D=3D 0
+                                  (skips pr_warn)
+    gss3_label_policy =3D 1  <-- policy 1 active without warning
+  kernel_param_unlock()
+
+With CONFIG_SUNRPC_GSS3_LABEL_TESTING enabled, a sysfs write in that
+window can enable policy 1 after module arguments were parsed and bypass
+the pr_warn().  Acquiring kernel_param_lock(THIS_MODULE) around locking
+and checking gss3_label_policy in gss_svc_init() would serialize the two.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229163222.2650=
-404-1-ronniesahlberg@gmail.com?part=3D5
+404-1-ronniesahlberg@gmail.com?part=3D1
