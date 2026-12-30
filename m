@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798660230;
-	b=jpCszXdCaTmN5g7QCH35qJc67YHBIw00KKQ9V7E8ELpVW60tW2XQw8R6reiGyvbYFNO0
-	 nQjrIMi/xH64Mbi91y3QxzzgShivcmxHtR+UGWjSNAy2r0mK9lgehxFGV1LWwtxpLDdB+
-	 DlEKVTHvZ4uXMhWTkvh8l31rfOeJTb0x0GHxUo1adlCb8V6ITf7qwcjt66NHHkX8xWQ8L
-	 tJ95YnClo6nqIuzy+timsMb82qpzV+RWkLEfr132PkP8yfNdwGNfQZdSJ+VPptAKgZG4F
-	 VsWLvb2iTEn2WAmXVj9FBiG0oF5Q6SrJVFMEQoUmBr9pX4k+/R8TEGIsbTLnzKwRByg==
+	t=1798660231;
+	b=j713/JHhzTbiPMapPAablpi4U1pRTyAcPNh5DX2/UWCvsW9Nm7wQYzbXbxoz8ezGoMTs
+	 dgMD1S418nce7aOOlWkboVEL59f9KsvSC32QRub7oAxk6S3AA9Pbd6O+nAz2WRVMOl+RZ
+	 g0VvRU3Ux0YzjtedsDk8ggvB3hXxwA5O9qZjC1s+Cyf144E0zVRMW7k6xvXEkbm/8V+qc
+	 3iLtymYuY/mouQkzfZxDd24CbCmfk3UbYXBED75RXSpZk97v+8IeonRDzvzK463MYEesA
+	 BFMWvw3MW+WmvmvZ1ac7OBgAhh1sOvVMtfg2PiKz30xDtuiu6o0tR7NIhnyJKlo0nqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798660230;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798660231;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=YGvQPjqq3XCIGsmCu0hej5rF2Cxjrm9QjK48JNuf2c0=;
-	b=j6zm3sUecTABxAjALyX3WyajVo5BhADFFpdlU2yiv6RgnAoZX4sr/EGM2pUf1x8tFZo4
-	 FF/oRwU3beI3FCgpGNVF6Cw3r21s2HsoO/8Og7jyMN2JHVljgMQDlm0OiA/K0yWeeWa7/
-	 MxB+i1IcBdgb06o2g9IvunVdFvtN8aCd2JD3u0DuYcCla3zUUVHyn1f32sPJ6FMWyZdi/
-	 el21DaYTadAtVrifgZRAYOyRKwe8SzhTB3oQWbOo+ttNwkYGtSoc08kJRDtJnUNut331E
-	 zb+sxwdfE//LGVbCUbxCClXUPAhPyR2e6zcLwQxgfGYYZTDJUAQlT5bCXiOXEx6ZUcA==
+	bh=Ktw8hXq9pWc4kkojAs56ChTzxFxE+fqJpK6GWhpYwrw=;
+	b=ZisOdpeTirsIJmVn67KANGUZtE73DiXX9/fmxPBTN+PEMAniFnG3V/7X07t/Q3JfrM4M
+	 ogYpowTnGipGQQowL28eiQ/Yvr9f1+LNbIEE731JkfEscluWzflyfZcPJAyZmTOFWDrTJ
+	 x9ee2YkQOk2ikVvWs+mVjDtdfR6xAbzerf0p5uD/tLsS9UjXCHJldaK3FALL59I+hV2ZL
+	 cVIl8Zfe1B5q7c+PrPL7+HHfyp7wZVgvHdiJbHORaQBp1hD1hRnWIA4pLbr1wbBMK+qCx
+	 ZcV8MbMnxuUXmJEkIOOzPqqzAOSzV+ZRDZuRwmN7jCp2lbkNcoxDav9Fj4Wx2uKQA6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jm4dG6H7;
-	arc=none smtp.remote-ip=209.85.222.172
-Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xDwE3LAw;
+	arc=none smtp.remote-ip=209.85.219.52
+Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AA87606A31F
-	for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 19:50:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AA87606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1010606A683
+	for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 19:50:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1010606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jm4dG6H7
-Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-95460a4e78cso897745885a.0
-        for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 11:50:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xDwE3LAw
+Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-92651848f35so48070286d6.0
+        for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 11:50:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798660229; x=1799265029; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798660230; x=1799265030; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YGvQPjqq3XCIGsmCu0hej5rF2Cxjrm9QjK48JNuf2c0=;
-        b=Jm4dG6H74EY9IPp7eUZXlMzYrGhf5/h9/SsfRtXR5lkxjRoMPeS1jN7d63lTYYSr71
-         65HZB4A42wGq83XsrLXcSW6/y7Q3wggy5rqoD4YLw8bvPGAZqqtfil1cTGF4hxlnHsWL
-         GmX2FL/IAs3PyMhyTFKB7ocS2kRTI1sbAqHr06F/9djn7B6CDMY1zYRp8WSslAI2PH7h
-         ik9kREus3uMJnsnLrLJ7ZIl6GUDBvLlupq2cLBiDtFKPOEobYUfsZg4BJktsywUP9xoJ
-         jY1jz3qyXkT+XThFMuw9xqsMXs4ruKwFv14ugvasgyZ6RsypdZZ7b8Df5Rsy4nEUIQP6
-         bBew==
+        bh=Ktw8hXq9pWc4kkojAs56ChTzxFxE+fqJpK6GWhpYwrw=;
+        b=xDwE3LAwQuxPPd3YnbeMkK0QviFKq/hk1Qo08mHibW3x8Gjx35NOrOJ0c/uEDSMNvz
+         xn4Mzo01qG7PsCDhgUoInJErUUMZ6XvVAvafs7VdXfz7bn9myP1hDjS5AFEV44+iQsEw
+         Wdtjao3xshpJcquyP6eWXMdaXuDQgb9kUa4EmFYDD2NjRIwqlQyzpmt6k6s4l5vVBHwp
+         inhNSL4WiYAsGxw7aDt8NN53OC+Kg0xUfWAjf2ztqcHmEFcrgCdM0Iv5lNdDHfDEhCpG
+         kviLxMUrbRZNRRTOD5INQ//lbYNVU//BiJUO7FAZmHQpb5jbhmPK0sdksvYyZ3cpynEp
+         RB1Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798660229; x=1799265029;
+        d=1e100.net; s=20260707; t=1798660230; x=1799265030;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YGvQPjqq3XCIGsmCu0hej5rF2Cxjrm9QjK48JNuf2c0=;
-        b=wlfpnw4I3PNN9VUZeTGwsf6KB7KDKmGxhBY7ZIYMJnaconKiFoziP/SxRAC5Za11cB
-         ksuFUs0LtYayW1gLY2+WB6YQya6uYFhxWyWZabTA5Bwa0oBPoEAKLrdb6NicpmvkS1Im
-         nIZukpzr1J4N4ns6gD9Tdo57zA0QC/hWtokF1CHXnd+2Ljx4NLVloukD+Oc65zveLWbI
-         4xGXFoc56G7VTG/sidb94r3C8REdHnlneGhbpzazIIJ2RRhSqw5YdM+IVsyUtSTkeT2K
-         +dAxK3ber1cBdyMhLwbOJK2CPNN3vgkKlr0NiIksXT/cKt8gu7DWaTvdwZLGF1GLpJa1
-         UDww==
-X-Gm-Message-State: AB4q+uGXk/8NiszuJWOTMkhpFW6nnahqg+e9keeHHFIhrWUgFMGXmnHc
-	xn7CfCLl4RHwWuuNYhSKg0b1AblVWi3l6fF8YxaCo076ZXhjO1xT6mm7bSqSBf4G
-X-Gm-Gg: AZFdTZciXBR+wBgWdg0who/gxwEfMdsTSeh78Nxs9gHodjKMkeBwHvu5OP5xG9h/esW
-	sPyc7rqiq6Zrj5wuVwEmVbbF8acPQMKHCvp8irZWj+h4kFlYyq74CnmsMJzMh6KYQCANseMUWKA
-	SGubGRcAUT0d5yLEpLtgouiqSpUT3n0MI8R6C1sS9BFUJU440ZLNIB0+j7h77HMsNxz2gHVeqwN
-	+Tx/+h9bXdrbfmXxvfDvA7YE9l1+3wKf/hTBDMhQusVEEwMMds09BJI7K6G/TmkfpAEUinT4nne
-	sq+dcDRkVfeN9tWgofgdyTnTfnamB38U3KjeCVJkj37CLnFokSDLfwArKd0vkLXQa/k3bMTL1O+
-	9rz2Aevz1VXa6VYDnpXBKRf0wFZQNZa2Id0nZJrnnhMGmv1oNJ435n/thoWJyh8zV1wFgl/dFY7
-	wYCcZLKQbRcO4dtWC0stoFuMwp2cLwc+YjVaNuuj4KRF7JB7bxfqXLll1uGH/NCVLvFxbE/cX1j
-	GSv+1ovLuOBByTm2/cE3snW0Gl9RJaJnhB91+BAIMis9c4ozK+EPt2+szLCMxzQPZBHvw4hhyeL
-	vz8EEY9+mzVXe6l/ywSYsOlCOwqWG6KVE6xRvfd94G98SAEgAsRoRUdFyPlC7Gb1zh++T2BlodS
-	6r1T6Jrl63BFuR+iVNOy/fDo17YkuWFt0xTA1kgOWirS4i56mZOYtJ2EotBHENDtdSJGb/yCgqT
-	Y72ff5RNssD3R2EacGEW4KEHQecr366EPPEL/nGCXOsN0UKrPli+sZbyd8DXIFJK5jNejL
-X-Received: by 2002:a05:620a:3722:b0:95e:e6f9:4df0 with SMTP id af79cd13be357-95ee6f94e1dmr2800784685a.82.1798660229057;
+        bh=Ktw8hXq9pWc4kkojAs56ChTzxFxE+fqJpK6GWhpYwrw=;
+        b=CpoFugjTvAPJYzieV9qdyrcy9dElngYYgEuuUY/Zj6LXiurOTTtYK7WII01voPXdca
+         crx1AuLr3OroC9+1EGdZuyrNXKlE6pu8d26XJ6Vncarx0lgt7xgUx+fexJzH0b35ztH/
+         L7dLI8m9mCrtT+0tiujL1YIoDlnirTzo7pgo6GqMqO6jqFBJbM31ITlRkHHLfZPp/UXL
+         Dp/A6w+5XS/Nb3e4wGi8xQ00iCImZ52jlCiFHCNq5NGpsFaPl5HHsUOfZ5FQdvIPvCHM
+         hbQt5jFz8mt2mMva1RGtDzRRcSF+Zq4keUJMXRsN1Ob3DyRO/T2WlC+lKR9LsnwRFpaW
+         DRGA==
+X-Gm-Message-State: AB4q+uEmiXvWyzrWdMpbMhoQdpPsB5Df0KmfIHcdVJvvh40DSZfPswy3
+	Md4eD2BNI+NO2hGPIHgUQgKakYadbyqV8OSFUmkvN6DIs1BC/xdbnwPKfFUPoCTZ
+X-Gm-Gg: AZFdTZdfJaMC69Mv7b1DiDJVrc8bsC3WEM36DqLVXA0vUMfNFk83jvk33gkvAu47Bwi
+	sNy0OCuF1WV71xKn8wjh2qS8R2tH6POymbqGSPw8nfFH2bW5kZ1DhPTOVoV3W5K0Wy7kQzmRKMa
+	uWBdVnDyDRYFI7nFxF34FTFKJyB0iWjTTpIS8YnSc4n3nRF2Hzd6cka7/sfQDn9357m/74DKfw+
+	uEzfE821j+bHsMvJ7LdCQGERzDvt39z/vZ7EB9g762hVKCk/G30yan6EVDe7+wieCYSgowBoAB7
+	yvu9tJFawvOlwx6BqZ6JEoPQV3qFAZVyrydCwS4j0UU2J6elRVqV279cPq5aXowYjxwwE/c3kA4
+	wCIMOn2YO/eFXsf2QQzb8Jzm3CnvOKa5hHY46Ozm+y9jrDdK7vCg8nI9x+MaFxbbVR8dl9pRI8O
+	ZqutRTxFgMagITq/MEC7a3VCu7G4bcBEXaiEO+ax2I6y68soYNGRG9HvZu1TZ/X7Cjq/R19A7kt
+	jhoj4/mLf/n8FPZ3A5IOVOMWShrVtPGbuvkw1xHBl0NO+FrQfr07TNulukQ8QToa4vjOpbwTnGy
+	tLl1XjDh8EIUSya2p34YXPdBz0r6L1ysIIiMNts9OLUowJEfm1Nwh0X4tben+vR5akXnj4atga4
+	vvTVHReNY8yWacAcf8kuRC/Pavu1rOCVme0g9JtIGf80y9I4xtLOWjEIiw5HU2m23AhM1wJEHxB
+	c2MYO0QAvYff89e+LwsuRchnYTsMzagJmPA2FlGUR5HFwskHrmGhEMn9+fH/I+HD4owFlv
+X-Received: by 2002:a05:6214:ccd:b0:924:86d2:3a7a with SMTP id 6a1803df08f44-9249fe663abmr473611016d6.38.1798660229641;
         Wed, 30 Dec 2026 11:50:29 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9248314a9basm269284746d6.21.2026.12.30.11.50.28
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9248314a9basm269284746d6.21.2026.12.30.11.50.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 11:50:28 -0800 (PST)
+        Wed, 30 Dec 2026 11:50:29 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 13/37] libsemanage: genhomedircon: fail when the members of a group are not known
-Date: Wed, 30 Dec 2026 14:47:43 -0500
-Message-ID: <20261230194807.4107545-14-stephen.smalley.work@gmail.com>
+Subject: [PATCH 14/37] sandbox/seunshare: do not take mounts that cannot be read for none
+Date: Wed, 30 Dec 2026 14:47:44 -0500
+Message-ID: <20261230194807.4107545-15-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230194807.4107545-2-stephen.smalley.work@gmail.com>
 References: <20261230194807.4107545-2-stephen.smalley.work@gmail.com>
@@ -104,181 +104,153 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A login mapping for a group gets the home directory entries of the
-members that the group lists and of the users that have it as their
-primary group.  A lookup that fails is an error, so that the commit
-fails and no member is left with the label of the default user.  Two
-failures were still taken for success, with members left out:
+seunshare gives the sandbox a /proc of its own and takes it away again
+if it shows something that a mount of the caller on a name in /proc
+had covered.  uncovers() reads /proc/self/mountinfo for that, and
+returned 0, nothing uncovered, when getline() returned -1 and the
+stream had no error.  That is not always the end of the file: getline()
+of glibc 2.35 can fail to allocate the line without setting the error
+indicator.  The sandbox then keeps a /proc that shows what the
+caller had covered or made read-only.
 
-When getpwnam_r() needs a larger buffer and there is no memory for it,
-add_user() returned what the lookup had returned before, ERANGE, and
-get_group_users() takes only a negative value for an error.  Return
-STATUS_ERR.
+Take the mounts for read only when the stream is at its end.
 
-When getpwent() returns NULL, get_group_users() took that for the end
-of the users whatever errno says.  Take the errors that are failures
-of a lookup by name for failures here as well, report them and fail.
-Any other value is still the end: errno is ENOENT there, for example,
-when an NSS service is not installed.
+The test preloads a getline() that fails in this way where the mounts
+are read for the second time, with a file of the caller mounted on
+/proc/version.
 
-Both were so in 3.12 already.
-
-The test for group members has getpwnam_r() ask for a larger buffer
-that malloc() then refuses, and getpwent() fail with EIO or end with
-ENOENT.
-
+Fixes: 298dc31c1970 ("sandbox/seunshare: give the sandbox a /proc of its PID namespace")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsemanage/src/genhomedircon.c               | 18 ++++++-
- libsemanage/tests/Makefile                    |  2 +-
- .../regression/test_genhomedircon_group.c     | 54 ++++++++++++++++++-
- 3 files changed, 69 insertions(+), 5 deletions(-)
+ sandbox/Makefile                     |  4 +-
+ sandbox/seunshare.c                  |  5 ++-
+ sandbox/tests/fail_getline.c         | 57 ++++++++++++++++++++++++++++
+ sandbox/tests/test_seunshare_proc.py | 15 ++++++++
+ 4 files changed, 78 insertions(+), 3 deletions(-)
+ create mode 100644 sandbox/tests/fail_getline.c
 
-diff --git a/libsemanage/src/genhomedircon.c b/libsemanage/src/genhomedircon.c
-index 28ea7973cfbe..3b242546d28f 100644
---- a/libsemanage/src/genhomedircon.c
-+++ b/libsemanage/src/genhomedircon.c
-@@ -1912,8 +1912,12 @@ static int add_user(genhomedircon_settings_t *s,
+diff --git a/sandbox/Makefile b/sandbox/Makefile
+index e4b17cf9457e..c9cca31182c7 100644
+--- a/sandbox/Makefile
++++ b/sandbox/Makefile
+@@ -43,10 +43,10 @@ install: all
+ 	install -m 644 sandbox.conf $(DESTDIR)$(SYSCONFDIR)/sandbox
+ 	(cd po && $(MAKE) $@)
  
- retry:
- 	rbuf = malloc(rbuflen);
--	if (rbuf == NULL)
-+	if (rbuf == NULL) {
-+		/* not what an earlier try of the lookup has returned, which
-+		 * get_group_users() does not take for an error */
-+		retval = STATUS_ERR;
- 		goto cleanup;
-+	}
+-tests/fail_caps.so tests/fail_readdir.so: tests/%.so: tests/%.c
++tests/fail_caps.so tests/fail_readdir.so tests/fail_getline.so: tests/%.so: tests/%.c
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -shared -fPIC -o $@ $< -ldl
  
- 	retval = getpwnam_r(name, &pwstorage, rbuf, rbuflen, &pwent);
- 	if (retval == ERANGE &&
-@@ -2175,8 +2179,18 @@ static int get_group_users(genhomedircon_settings_t *s,
- 	while (1) {
- 		errno = 0;
- 		pw = getpwent();
--		if (pw == NULL)
-+		if (pw == NULL) {
-+			/* The end of the users, or they cannot all be read:
-+			 * those that have the group as their primary group
-+			 * would be left out. */
-+			if (lookup_failed(errno)) {
-+				ERR(s->h_semanage,
-+				    "could not read the users for group %s: %s",
-+				    grname, strerror(errno));
-+				goto cleanup;
-+			}
- 			break;
-+		}
- 		// skip users who also have this group as their
- 		// primary group
- 		if (lfind(pw->pw_name, group->gr_mem, &nmembers, sizeof(char *),
-diff --git a/libsemanage/tests/Makefile b/libsemanage/tests/Makefile
-index ef586c9819a8..675563362105 100644
---- a/libsemanage/tests/Makefile
-+++ b/libsemanage/tests/Makefile
-@@ -333,7 +333,7 @@ test-install-file-ext: regression/test_install_file_ext.c ../src/libsemanage.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
- 
- test: test-genhomedircon-group
--GROUP_WRAPS = getgrnam_r getpwnam_r getpwent setpwent endpwent semanage_path_subs_canonicalize semanage_fcontext_iterate
-+GROUP_WRAPS = getgrnam_r getpwnam_r getpwent setpwent endpwent semanage_path_subs_canonicalize semanage_fcontext_iterate malloc
- test-genhomedircon-group: regression/test_genhomedircon_group.c ../src/genhomedircon.c ../src/libsemanage.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< ../src/libsemanage.a $(addprefix -Wl$(COMMA)--wrap=,$(GROUP_WRAPS)) $(LDLIBS)
- 
-diff --git a/libsemanage/tests/regression/test_genhomedircon_group.c b/libsemanage/tests/regression/test_genhomedircon_group.c
-index b1d44cb7ceff..c821c970b2af 100644
---- a/libsemanage/tests/regression/test_genhomedircon_group.c
-+++ b/libsemanage/tests/regression/test_genhomedircon_group.c
-@@ -61,7 +61,8 @@ static semanage_user_t *user;
- static unsigned next_user, group_lookups, conflicts, missing_groups, labeled;
- static unsigned skipped_groups, skipped_users;
- static bool contexts_error;
--static int lookup_error, member_error;
-+static int lookup_error, member_error, enum_error, enum_end;
-+static bool range_error, fail_malloc;
- static const char *fail_user;
- 
- static void fill_passwd(struct passwd *pw, const struct passwd *entry,
-@@ -87,6 +88,12 @@ int __wrap_getpwnam_r(const char *name, struct passwd *pw, char *buf,
- 	/* the lookup of one user fails */
- 	if (member_error && strcmp(name, "bob") == 0)
- 		return member_error;
-+	/* or needs a larger buffer, which there is no memory for */
-+	if (range_error && strcmp(name, "bob") == 0) {
-+		range_error = false;
-+		fail_malloc = true;
-+		return ERANGE;
-+	}
- 	for (size_t i = 0; i < sizeof(users) / sizeof(users[0]); i++) {
- 		if (strcmp(users[i].pw_name, name) != 0)
- 			continue;
-@@ -114,6 +121,18 @@ int __wrap_semanage_path_subs_canonicalize(const semanage_path_subs_t *local,
- 						      result);
- }
- 
-+void *__real_malloc(size_t size);
-+void *__wrap_malloc(size_t size);
-+void *__wrap_malloc(size_t size)
+-test: seunshare tests/fail_caps.so tests/fail_readdir.so
++test: seunshare tests/fail_caps.so tests/fail_readdir.so tests/fail_getline.so
+ 	@$(PYTHON) test_sandbox.py -v
+ 	@$(PYTHON) tests/test_o_path.py -v
+ 	@$(PYTHON) tests/test_seunshare_sockets.py -v
+diff --git a/sandbox/seunshare.c b/sandbox/seunshare.c
+index 1a63682eb75d..dd2ddbe1f2cc 100644
+--- a/sandbox/seunshare.c
++++ b/sandbox/seunshare.c
+@@ -1442,7 +1442,10 @@ static int uncovers(int id)
+ 			 !is_empty_dir(m.point))
+ 			rc = 1;
+ 	}
+-	if (ferror(f))
++	/* Nothing is uncovered only if every mount was looked at: getline()
++	 * can fail without an error of the stream, as when it has no memory
++	 * for the line. */
++	if (ferror(f) || (rc == 0 && !feof(f)))
+ 		rc = -1;
+ 	free(line);
+ 	fclose(f);
+diff --git a/sandbox/tests/fail_getline.c b/sandbox/tests/fail_getline.c
+new file mode 100644
+index 000000000000..241d758ac933
+--- /dev/null
++++ b/sandbox/tests/fail_getline.c
+@@ -0,0 +1,57 @@
++/*
++ * Preloaded into seunshare by test_seunshare_proc.py: getline() has no
++ * memory for the first line of /proc/self/mountinfo when that is opened for
++ * the time that FAIL_GETLINE names. As with glibc 2.35, the stream has
++ * neither its error nor its end-of-file indicator set then.
++ */
++#define _GNU_SOURCE
++#include <dlfcn.h>
++#include <errno.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/types.h>
++
++static FILE *failing;
++static int opened;
++
++FILE *fopen(const char *path, const char *mode)
 +{
-+	if (fail_malloc) {
-+		fail_malloc = false;
-+		errno = ENOMEM;
-+		return NULL;
-+	}
-+	return __real_malloc(size);
++	FILE *(*real)(const char *, const char *) =
++		(FILE * (*)(const char *, const char *))
++			dlsym(RTLD_NEXT, "fopen");
++	const char *when = getenv("FAIL_GETLINE");
++	FILE *f = real(path, mode);
++
++	if (f && when && !strcmp(path, "/proc/self/mountinfo") &&
++	    ++opened == atoi(when))
++		failing = f;
++	else if (f == failing)
++		failing = NULL;
++	return f;
 +}
 +
- void __wrap_setpwent(void);
- void __wrap_endpwent(void);
- struct passwd *__wrap_getpwent(void);
-@@ -129,8 +148,16 @@ struct passwd *__wrap_getpwent(void)
- 	static struct passwd pw;
- 	static char directory[64];
- 
--	if (next_user >= sizeof(users) / sizeof(users[0]))
-+	/* the enumeration fails at its second entry */
-+	if (enum_error && next_user == 1) {
-+		errno = enum_error;
- 		return NULL;
-+	}
-+	/* or ends, with what an NSS service that is not there leaves */
-+	if (next_user >= sizeof(users) / sizeof(users[0])) {
-+		errno = enum_end;
-+		return NULL;
-+	}
- 	fill_passwd(&pw, &users[next_user++], directory, sizeof(directory));
- 	return &pw;
- }
-@@ -460,6 +487,29 @@ int main(void)
- 	fail_user = NULL;
- 	reset();
- 
-+	/* and one whose lookup has no memory for the buffer that it needs */
-+	range_error = true;
-+	assert(add_user(&s, &head, user, "bob", "user_u", "bob") == STATUS_ERR);
-+	assert(!range_error && !fail_malloc && count_users() == 0);
-+	reset();
-+	range_error = true;
-+	assert(map_group("intern_u", "%interns") != STATUS_SUCCESS);
-+	assert(!range_error && !fail_malloc);
-+	reset();
++static ssize_t read_line(char **line, size_t *size, int delim, FILE *f)
++{
++	ssize_t (*real)(char **, size_t *, int, FILE *) =
++		(ssize_t (*)(char **, size_t *, int, FILE *))dlsym(RTLD_NEXT,
++								   "getdelim");
 +
-+	/* The users cannot all be read: the ones that have the group as
-+	 * their primary group are not known.  The end of the list is no
-+	 * error, whatever it leaves in errno. */
-+	enum_error = EIO;
-+	assert(map_group("staff_u", "%contractors") != STATUS_SUCCESS);
-+	enum_error = 0;
-+	reset();
-+	enum_end = ENOENT;
-+	assert(map_group("staff_u", "%contractors") == STATUS_SUCCESS);
-+	assert(count_users() == 1);
-+	enum_end = 0;
-+	reset();
++	if (f == failing) {
++		errno = ENOMEM;
++		return -1;
++	}
++	return real(line, size, delim, f);
++}
 +
- 	/* a mapping for the user itself takes precedence: no conflict */
- 	assert(add_user(&s, &head, user, "bob", "user_u", "bob") ==
- 	       STATUS_SUCCESS);
++ssize_t getline(char **line, size_t *size, FILE *f)
++{
++	return read_line(line, size, '\n', f);
++}
++
++/* What getline() is with the headers of glibc, when it is optimized. */
++ssize_t __getdelim(char **line, size_t *size, int delim, FILE *f);
++ssize_t __getdelim(char **line, size_t *size, int delim, FILE *f)
++{
++	return read_line(line, size, delim, f);
++}
+diff --git a/sandbox/tests/test_seunshare_proc.py b/sandbox/tests/test_seunshare_proc.py
+index 412b8ca7f45b..b8fddc45e8ce 100644
+--- a/sandbox/tests/test_seunshare_proc.py
++++ b/sandbox/tests/test_seunshare_proc.py
+@@ -216,6 +216,21 @@ class SeunshareProcTests(unittest.TestCase):
+         self.assertKept(report)
+         self.assertTrue(report["sys read-only"])
+ 
++    def test_mounts_unreadable(self):
++        "Verify that mounts which cannot be read are not taken for none"
++        shim = "tests/fail_getline.so"
++        if not os.path.exists(shim):
++            self.skipTest("%s is not built" % shim)
++        # seunshare reads the mounts once to see how /proc is mounted, and
++        # again for what its own /proc uncovers: there getline() fails, and
++        # the stream has neither an error nor its end
++        report = seunshare("mount --bind /proc/sys/kernel/ostype "
++                           "/proc/version",
++                           env=dict(os.environ, LD_PRELOAD=shim,
++                                    FAIL_GETLINE="2"))
++        self.assertKept(report)
++        self.assertEqual(report["version"], report["sys"])
++
+     def test_mount_refused(self):
+         "Verify that the command runs where the kernel refuses a new /proc"
+         # in one more user namespace, this mount cannot be taken away
 -- 
 2.56.1
 
