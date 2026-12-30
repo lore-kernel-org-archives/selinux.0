@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798660236;
-	b=40vT1BZXNe49MC11feB6FRFTdj45wEocIcLnOC+te0ImY8TKywWXccr9uZfHUFth8H6d
-	 LliXeDSaxZr5mVnRh3m/djBezLG1+PB/X/IZBoFtMO3HA8x9Ywd3VxHkS8tUNK0qpTz4x
-	 vzKXoCC1HAWHPhrn+m6Jcq1q3O/OeUqG9eWsPQv5v5/mxPpqw04LBv+3q9NPzQfJUJ9rF
-	 a1klEuQk0giHgd5/svj7jZ+/te7TOuFdzijtrnZpEkBcX9foYwP6GQFPO59Rwb16H/b3/
-	 KplJ/msSglz277G6la0wbKsK2eNKvlnAapCyJontK7PZx++x3hRuBhQFcp8M3poXC4g==
+	b=NyE6r113tYQJWStRcahGAxhhnYqU3RbNaliW1F+H/BktEB6/DttHsIB6NuLYy7FjLySe
+	 OAykLaplCT2XEHSKglrHpve2UMc4Y7J4DXQW8MdUkI+7MZOM4q6rDRZxzHeRK0pS7Hk3Q
+	 sLvYnQcbniA0F65owdJ/2lAdqtvm58BNkKif9o1Ph+28T2zJGscRcAN5r/7+AI4GbIpik
+	 77fQj+OuepQmTzLUEFs95gtRO3vhWdACNbH/o45Ism70fHyGBPes0tPii17k9m9SotYJa
+	 ZXOdxLejgXi7FUWDsUOIciJZZBI+n6j13JxyT8UzIsnQGRu6CrGymJPoaNCNITyiBIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798660236;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=GzPd4iAjUA/OXluRce/QcupX7qlFEW86ZEkXc0Wbng4=;
-	b=zhOWMyNtjALDe8Rl0bzpoGaeSzqayVKuAib7O8Z3mMT/nZEojlLaXF5asDzqk8F9NJqK
-	 0oXHiMjYV00yZLxB85E4YA8jwcnTFqKBpw7HAV4ed1fef8pzOLdBWFrZKXlQI5G7ogLYg
-	 /ZWE/9GOq/h7qVzEyNL0KKbWNPQvOxg7JM1bkKQfzOlecfarXKRjZLb1h9auuZ6Qys8Yz
-	 La62cz/7mvaHyJQHliA3Gt/TTqfBiROn0Zwo/S/OeyNcJ9hU8y5WSU5IdxiFkB0xq2meO
-	 KjWu+Zztbo9dyhaS8NnIsN4LcKf9jWQJt6PQ1k5yIiLEq5mVRqZJIxVOluYZCkSJStQ==
+	bh=jRGz9xHs+SGH1dSFK6WJSossGu3MVY5qPcUsTF7v9vg=;
+	b=QvF8wowvL5rqQeJBcu3lf9tHu4V8w5oZCybWIm9PGotTYw11mm2BsUlbYF0flq620upz
+	 mFFsUyf6jS32fD36EhOa/SAkA2r+99UQUbuEbT1zw5DLWKuCfWP4N6Kvz2pjzRNcqbU9g
+	 3ESf0k9qdvFO+1FsikDd1MACFaGmbqEvxYRjTFT7drClDvLnHGoi3VMKzOg956cJL1IfT
+	 J6HKCnY6IXNlHD7sKvSEUoF9oDXCCZYuO2FF0WD0Q/3GQoaTG+pyRMbuLapExwHZPf6A6
+	 2Ef3KRMdSbBjGGNztGPZk6e0Z9vZmrAV8jWDJF+tyYkYMpZlP+widuoX+lWr5ePSfPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CjJHkq2W;
-	arc=none smtp.remote-ip=209.85.160.171
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y5C6XLBs;
+	arc=none smtp.remote-ip=209.85.160.178
+Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3FF1606A686
-	for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 19:50:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3FF1606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B325606A683
+	for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 19:50:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B325606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CjJHkq2W
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-56081eabcefso64653881cf.0
-        for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 11:50:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y5C6XLBs
+Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-5623b93f4bdso37133051cf.1
+        for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 11:50:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798660235; x=1799265035; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GzPd4iAjUA/OXluRce/QcupX7qlFEW86ZEkXc0Wbng4=;
-        b=CjJHkq2WIBJV51+AxcZOmhZqOL3oIkKWJjfpEK+/0fA4hS/1sp0bPUf/VVZC4nP68J
-         JZkfnEi68DWBj+wfTVLr0E2b+MqtX+ogC7h8z9puPBGMZ+P9McGrZ0C1DImG1xoXVdxB
-         9TwjJchibWyMiWkuwIba23RM0OHDygwde8FZ92E7I9gWvR5+LG4jnj0jUrgsQnIJ5P3M
-         LG94gfh5PbAnrw3eVmLPhs4lk824wq0WL4+qP00GySEFfJDyVW3t7mevrSfkGfVw+4dh
-         xuthNUgz0p3b92x26VPdWpp108yjD/2EUHkmCEE1IUkNdM5VVEr4Ze2nDkqrogGme44U
-         J9Dg==
+        bh=jRGz9xHs+SGH1dSFK6WJSossGu3MVY5qPcUsTF7v9vg=;
+        b=Y5C6XLBsaIDj2INLiGEVd21BuQk0bROkfRB+jDIvXpzpqpiQKoqDZ10Zq8aaz4Uf+p
+         mOgYePb1PTpSBLa5ntUAqt0H1KUvXlfRhAEUuQ8kw3gZ7DTtBTYD9lmFDugtRlWhUwfe
+         gzAPt9pdlufMH0743pDnQDJzr9GpyI7YSB0aw2NiZnDN+WpTOhuiZqndVdD2JJUrAAQO
+         TcB9h1UChs7pbHN2hVXDRo9zj+99085VdIUDnjzAiIQahPviu6Eoo477ZuLacw8yApmh
+         /9agiq/my6Z6QKbeO1IyzWRCqZ937VjpESliBOHR1rvC3gTF1Eg47aUMxOB48v0R5ySm
+         yB2A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798660235; x=1799265035;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GzPd4iAjUA/OXluRce/QcupX7qlFEW86ZEkXc0Wbng4=;
-        b=nNoyCcfKnmkCTNrIUXnrmmkucGOqB+Gjm0uID0xt4me5auvNtRZzn4gNeLQ2fVq7Ep
-         XyIx74EF8Qu8rHXWEkJfVmfnSoX5i1/lOLaekYApBn8yI+ikZR93exWJJpgobpdL+NUy
-         RloCzRkyJcbCnJs0xggAJSimAFXtE69W3UDvhM8ydo3Vq0jbPR4d7ozEN0iEjt7McR0u
-         KM2+PpKuCtxdqHE42YhAS+V2/O9wlXJUhqu5QQ1mDXaYasbOL/4XorwR392Lnn/27ywj
-         KNqGnpn59CLDDIBV7UHXrZ5yw5XU4Q7aTdqYGLGUKKLsU4oa4ixQ/5oYfQuAbemgDMMZ
-         Wh+w==
-X-Gm-Message-State: AB4q+uE2Trw6tgud0sRSnvAmNBts+N8zJZoT6uo3/m3tJG8JOlHipZ1X
-	G2X4c3Aq5TGaQSI4qwPVYlMAczzvjQ/FCT7RsObcNv2UHdY1eoMGapxgJAwc9Dmv
-X-Gm-Gg: AZFdTZef+GA/tYbqitJ5H/Jl/tVW+JfXsrqV1GvkL2BLpWZ2qDDvSKzDMis91MWb09A
-	63+dxbez1gq2nZ0t4ORGA03yNXIc8A2ck5WChG2ddSw/B2MlBZTjiih44+DgMaE4YfJisc5C/ig
-	yIx8wyjGse+0tsB+HlEDalL0tCN0g2wje5MqDT/T97ph8EmjU+Gpt7iyvzONEfXIq6sT2ktc5qF
-	rdmBsY2wFeJeg8SKDGQmTUHX55y/Mk0Y69Pbqy4EULqIRNjM1E7pxYQoxcsBOiZNm10RcoSOYKs
-	JZij3ifZ52cwNInIWVcRzyhDH+XpHo0gnexf3XfWwqsK+hxxW0EAvDSjPksaSvsluHeaqBEGc+N
-	+Urnzky/4uvHHAa1P7kkXapC5nOkJDlOysVWc0uKxmr9BB/Gs1s5QY4uU6dkymFb4N3CzZHW5UH
-	NLve5sHTyzClbL9Zn9Pzg6oYbQpGXe0r3BApmOV1WpX8VHWpFFl9KoAxvBaPLQodJjIUlco404D
-	bULozvIw6TX7onIv/TuBOrXgOpznPd1H2b0rnFUkqhUyevYTWy6h8lxQ5SkxzFTkn9jMEZHwBAn
-	FDO3oZAg7W7TldQYyl1X2KztYdNz9RUxxk2iBVLNY9A0O2FscZYKUGFPC9kwqrKqZZkg7LwKtQi
-	TO48NJOTrsDuC5LIYPMf4kqWvXX6IRkAnbiRoE254YlVsYvZbnABWgaQ/z/0jv4BG2tTlyh53HU
-	p1nrW9YKxVl/NJyNky0DUeKM0/z9sR/8yI5LGYMZvpd4nhGlkEKs9WWfx1SqeGF2HY3WED2DIIF
-	fKir+SiAXJL9aB9iQ==
-X-Received: by 2002:a05:622a:1b92:b0:562:3f5f:d697 with SMTP id d75a77b69052e-5623f5fd832mr168044751cf.41.1798660234508;
-        Wed, 30 Dec 2026 11:50:34 -0800 (PST)
+        bh=jRGz9xHs+SGH1dSFK6WJSossGu3MVY5qPcUsTF7v9vg=;
+        b=0Ej3YCibgm02l+4cCZ0JYjyhE5kBuKTw8/Cc3jiHTpWVuI9enzh5DTWd6OgkADI66W
+         SAd6wWzY3RgGVtRABcl9RG21GiGV2V1NkzOo6UStqEi+AA7/iz0MuUKPMstlsO8X5lED
+         D65LHD5rtw/dU7UppT/fJcgyvaUWwnEk10f9f1fpKfNntSBMAtlerh2EQctYEJP39MbH
+         C14RPwbmrj8WejLAFIoGpQHBxtFcAnLgbXmfgenW9PXpNA8vRYTusiQQHDQllNCufwHw
+         p4CVg0xMzyEEQubP59YCJMh3x4MgwHJLuU/fIcIE/zXCCFzuJjTWjlEZF+iizpteJ2er
+         1t6g==
+X-Gm-Message-State: AB4q+uH0qa6ZeO82etqMd1ky8RdqRhH8UDo3c0fuMrzCBV3Idu7CMINJ
+	E37YRl3DPWiozkSec9dVhI9cdog4bHaphA7Pl3jjLJ9HYxWAJgQHyO4uiQPeuiwQ
+X-Gm-Gg: AZFdTZeMxfpiFqnAFmt7KpX6229d90yrlJk8jSXSFGwvtmORfllVf2+LOu9QNlDRwWb
+	abwbwviy6MQOUX1GXTurheo+WfwJRhV4+eioDjiYmONUvEOEk3cexoFwRAl4WO0Dpj2h3LGw+J5
+	g+G7cjsO4OXNe7wFKYVppQAUeOWX1tnXJ/IqBGKkX3k3wdZP50NhOqxvF+sOM2M2/jvgUQ/mZqi
+	8vLd/4x9IDI6s2BGP4uKEj5a10ktpuxtH7nYprHxw/rQapm6KYf/lBoi/zIQvtYZ955SGFsDqpb
+	fGJsqP0MldNvKzbspccA+z6CT17nWbh2jJ0Zlczz6dxbYchb/EQVMeoOt3/EBuhYysshEiIeQ5Z
+	ae/xfosHjdn5epUuhLpxbCC5949uOEPtidKERDRnSGapyyKN8YMODMn2nUpAwala4rVRq7NAy4K
+	n/froD+dKo4hTXI3zugTD4C5HKnt4DeNugthDn1YJxcQhwo1GjR0zJmovA34HzKmYjn2RKnahoc
+	gVlJxgmzYf3dGMUp38DyffsNJhJfcNTuT2tUHQL0eQ6gywFk799WNR3e/5AEjDOjHvADMaJSo+h
+	hLkT5TOl0z3Ciwh5+MdwcG5I3dLnh3c9ETL5o2sOaETxvC0iZ0tdWgHU5wkRFjwJXdC1HYny52u
+	vSkwvzrdRj5rJNUGlGby+jicLEWKGxSCVsX2JhNCUb3LRrRM9FJMLK4xl6MIEhMY1XkE1/9Dm9i
+	cW+tjYXdRUXthHN12t5nG1v7dPB5wYO5bkDfoMBXF4risvuFDAGbqWy1IA2ZjxItoO1w9/nnkHP
+	+DbKyDean8/MG1UsGo=
+X-Received: by 2002:a05:622a:1e90:b0:535:eac4:47a5 with SMTP id d75a77b69052e-5608cb13b0emr451253201cf.41.1798660235096;
+        Wed, 30 Dec 2026 11:50:35 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9248314a9basm269284746d6.21.2026.12.30.11.50.33
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9248314a9basm269284746d6.21.2026.12.30.11.50.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Wed, 30 Dec 2026 11:50:34 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
@@ -88,9 +88,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 22/37] semanage: import: ignore SIGINT while restoring deleted customizations
-Date: Wed, 30 Dec 2026 14:47:52 -0500
-Message-ID: <20261230194807.4107545-23-stephen.smalley.work@gmail.com>
+Subject: [PATCH 23/37] semodule, setsebool, semanage: disable the reload before the transaction begins
+Date: Wed, 30 Dec 2026 14:47:53 -0500
+Message-ID: <20261230194807.4107545-24-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230194807.4107545-2-stephen.smalley.work@gmail.com>
 References: <20261230194807.4107545-2-stephen.smalley.work@gmail.com>
@@ -105,189 +105,313 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When an import fails or is interrupted after its deletions have been
-committed, semanage re-adds the customizations that it deleted.  If
-another interrupt arrived during that restore, the restore was
-abandoned: whatever had not been re-added yet stayed deleted, and
-nothing told the user which customizations those were.  Pressing
-Ctrl-C twice is enough to trigger this (once after the deletions and
-once during the restore), as is a single Ctrl-C after a line of the
-import has failed.
+When a libsemanage transaction begins, it first recovers from an
+earlier failed commit: it restores the previous store and the
+previously installed files, and reloads the previous policy.  If the
+previous policy cannot be reloaded, the transaction does not begin.
+A handle that has policy reloading disabled skips the reload.
 
-Ignore SIGINT during the restore.  Recording the signal and carrying
-on, as is done during a commit, is not sufficient here.  For much of
-the restoring commit, libsemanage is waiting for a helper program
-(to compile the file contexts or to load the policy).  If Python has
-a handler installed, the signal interrupts that wait: waitpid() fails
-with EINTR, and semanage_exec_prog() treats that as a failure of the
-helper.  In addition, Ctrl-C on a terminal is delivered to the helper
-as well, which terminates it.  Either way the commit fails and the
-customizations stay deleted.  An ignored signal does not interrupt
-the wait, and the helpers inherit the ignored disposition.
+semodule -n, setsebool -N and semanage -N disabled the reload only
+just before the commit, after the transaction had already begun.  As
+a result, when every policy load is refused (as happens once
+secure_mode_policyload is set), they could no more get a transaction
+started after a failed commit than any other command: "Could not
+begin transaction".  The only way out was a reboot.
 
-The interrupt is not re-raised afterwards.  The import is already
-ending, either with the failure that triggered the restore or with
-the earlier interrupt, and it exits with that status.
+Disable the reload before beginning the transaction.  The option
+then applies to the whole transaction, and a transaction that uses
+it can proceed while the policy cannot be loaded.
 
-As for the commits, this is only done when the SIGINT handler is
-Python's default one, which raises KeyboardInterrupt.
+The semodule test uses its own failing load_policy, and preloads a
+small library so that libsemanage treats the test store as the
+loaded one.  The semanage test does the same with the store of
+test-import-deletions.py, which already has such a load_policy.
+setsebool has no option to use another root, so it has no test.
 
-The tests send SIGINT while the first deleted record is being
-re-added, both after an earlier interrupt and after a failing line.
-They also send it, to semanage and to the helper, while the restoring
-commit waits for the program that loads the policy.  They check that
-all customizations are present afterwards and how the import exits.
-
-Fixes: 3c64392f1850 ("semanage: import: put back what was deleted when the import fails")
+Fixes: aa12739daa16 ("libsemanage: put the installed files back when a commit fails")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- python/semanage/semanage                 |  21 +++-
- python/semanage/test-import-deletions.py | 133 +++++++++++++++++++++++
- 2 files changed, 151 insertions(+), 3 deletions(-)
+ policycoreutils/Makefile                      |  10 ++
+ policycoreutils/semodule/semodule.8           |   3 +-
+ policycoreutils/semodule/semodule.c           |   8 +-
+ policycoreutils/setsebool/setsebool.c         |   8 +-
+ policycoreutils/tests/loaded_store.c          |  28 +++++
+ .../tests/test_semodule_noreload.sh           | 104 ++++++++++++++++++
+ python/semanage/seobject.py                   |   5 +
+ python/semanage/test-import-deletions.py      |  40 +++++++
+ 8 files changed, 201 insertions(+), 5 deletions(-)
+ create mode 100644 policycoreutils/tests/loaded_store.c
+ create mode 100644 policycoreutils/tests/test_semodule_noreload.sh
 
-diff --git a/python/semanage/semanage b/python/semanage/semanage
-index aeda1c71f776..e6b3f1766595 100644
---- a/python/semanage/semanage
-+++ b/python/semanage/semanage
-@@ -862,13 +862,21 @@ def mkargv(line):
+diff --git a/policycoreutils/Makefile b/policycoreutils/Makefile
+index 50b40e4fb53b..34e5120db7e3 100644
+--- a/policycoreutils/Makefile
++++ b/policycoreutils/Makefile
+@@ -12,6 +12,14 @@ all install relabel clean:
+ 		(cd $$subdir && $(MAKE) $@) || exit 1; \
+ 	done
  
++# for tests/test_semodule_noreload.sh
++tests/loaded_store.so: tests/loaded_store.c
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -shared -fPIC -o $@ $< $(LIBSELINUX_LDLIBS)
++
++clean: clean-tests
++clean-tests:
++	rm -f tests/loaded_store.so
++
+ TEST_LD_LIBRARY_PATH = $(CURDIR)/../libselinux/src:$(CURDIR)/../libsepol/src$${LD_LIBRARY_PATH:+:$$LD_LIBRARY_PATH}
  
- @contextlib.contextmanager
--def interruptHeld():
-+def interruptHeld(drop=False):
-     # An interrupt that arrives while libsemanage makes a commit is raised
-     # when the call returns, before the caller could note that the commit
-     # is made. Hold it until the block is left, where that is known. That
-     # is done for the handler of Python which raises the interrupt, and
-     # for no other. The programs that the commit runs get the signal as
-     # they always do.
-+    #
-+    # With drop, the interrupt is ignored: for a block that the caller ends
-+    # with an exception of its own, and that is not to fail for the
-+    # interrupt either. A signal that is noted still ends the wait of
-+    # libsemanage for a program that it runs, and an interrupt from the
-+    # terminal goes to that program as well, so that the commit fails
-+    # either way. A signal that is ignored does neither: the programs
-+    # inherit that.
-     seen = []
-     old = signal.getsignal(signal.SIGINT)
-     if old is not signal.default_int_handler or threading.current_thread() is not threading.main_thread():
-@@ -877,7 +885,7 @@ def interruptHeld():
-         # interrupt is raised for it. Or no handler can be set here.
-         yield
-         return
--    signal.signal(signal.SIGINT, lambda signum, frame: seen.append(signum))
-+    signal.signal(signal.SIGINT, signal.SIG_IGN if drop else lambda signum, frame: seen.append(signum))
-     try:
-         yield
-     finally:
-@@ -931,6 +939,12 @@ def handleImport(args):
-     # Once the second commit is made there is nothing to put back. An
-     # interrupt is held while it is made, so that this is known when the
-     # interrupt is raised, and while the first one is made as well.
-+    #
-+    # Putting back is not interrupted either: what it has not added yet
-+    # when it ends would stay deleted. An interrupt that arrives then is
-+    # ignored, also by the programs that its commit runs, as the import
-+    # ends in any case with what made it fail, or with the interrupt that
-+    # it has got before.
-     kinds = [i for i in manageditems if any(mkargv(l)[0] == i for l in deleteCommands)]
-     before = customizations(args, kinds)
-     removed = []
-@@ -954,7 +968,8 @@ def handleImport(args):
-             imported = True
-     except (SystemExit, ValueError, OSError, KeyboardInterrupt):
-         if not imported:
--            restoreDeleted(trans, args, kinds, before, removed)
-+            with interruptHeld(drop=True):
-+                restoreDeleted(trans, args, kinds, before, removed)
-         raise
+ test:
+@@ -29,6 +37,8 @@ test:
+ 	(cd semodule && $(MAKE) semodule)
+ 	LD_LIBRARY_PATH="$(CURDIR)/../libsemanage/src:$(TEST_LD_LIBRARY_PATH)" sh ./tests/test_semodule_lock_wait.sh
+ 	LD_LIBRARY_PATH="$(CURDIR)/../libsemanage/src:$(TEST_LD_LIBRARY_PATH)" sh ./tests/test_semodule_priority.sh
++	$(MAKE) tests/loaded_store.so
++	LD_LIBRARY_PATH="$(CURDIR)/../libsemanage/src:$(TEST_LD_LIBRARY_PATH)" sh ./tests/test_semodule_noreload.sh
+ 	(cd run_init && $(MAKE) open_init_pty)
+ 	sh ./tests/test_open_init_pty_eof.sh
+ 	sh ./tests/test_open_init_pty_echo.sh
+diff --git a/policycoreutils/semodule/semodule.8 b/policycoreutils/semodule/semodule.8
+index ae928611dd41..2e6caa5a9a26 100644
+--- a/policycoreutils/semodule/semodule.8
++++ b/policycoreutils/semodule/semodule.8
+@@ -75,7 +75,8 @@ A module is extracted as HLL by default. The name of the module written is
+ name of the store to operate on
+ .TP
+ .B  \-n,\-\-noreload,\-N
+-do not reload policy after commit
++do not reload policy after commit, nor when recovering from an earlier
++failed commit at the start of the transaction
+ .TP
+ .B  \-h,\-\-help
+ prints help message and quit
+diff --git a/policycoreutils/semodule/semodule.c b/policycoreutils/semodule/semodule.c
+index d153cd11f9bd..c4ab8122319c 100644
+--- a/policycoreutils/semodule/semodule.c
++++ b/policycoreutils/semodule/semodule.c
+@@ -484,6 +484,12 @@ int main(int argc, char *argv[])
+ 		}
+ 	}
  
++	/* Before the transaction begins, not only before the commit:
++	 * beginning a transaction recovers from an earlier failed commit,
++	 * which reloads the previous policy. */
++	if (no_reload)
++		semanage_set_reload(sh, 0);
++
+ 	if (build || check_ext_changes) {
+ 		if ((result = semanage_begin_transaction(sh)) < 0) {
+ 			fprintf(stderr,
+@@ -916,8 +922,6 @@ cleanup_disable:
+ 	if (commit) {
+ 		if (verbose)
+ 			printf("Committing changes:\n");
+-		if (no_reload)
+-			semanage_set_reload(sh, 0);
+ 		if (build)
+ 			semanage_set_rebuild(sh, 1);
+ 		if (check_ext_changes)
+diff --git a/policycoreutils/setsebool/setsebool.c b/policycoreutils/setsebool/setsebool.c
+index 3cf1f063eabf..9d635b76c7e9 100644
+--- a/policycoreutils/setsebool/setsebool.c
++++ b/policycoreutils/setsebool/setsebool.c
+@@ -153,6 +153,12 @@ static int semanage_set_boolean_list(size_t boolcnt, SELboolean *boollist)
+ 	if (semanage_connect(handle) < 0)
+ 		goto err;
  
++	/* Before the transaction begins, not only before the commit:
++	 * beginning a transaction recovers from an earlier failed commit,
++	 * which reloads the previous policy. */
++	if (no_reload)
++		semanage_set_reload(handle, 0);
++
+ 	if (semanage_begin_transaction(handle) < 0)
+ 		goto err;
+ 
+@@ -194,8 +200,6 @@ static int semanage_set_boolean_list(size_t boolcnt, SELboolean *boollist)
+ 		boolean = NULL;
+ 	}
+ 
+-	if (no_reload)
+-		semanage_set_reload(handle, 0);
+ 	if (semanage_commit(handle) < 0) {
+ 		fprintf(stderr, "Failed to commit changes to booleans: %m\n");
+ 		goto err;
+diff --git a/policycoreutils/tests/loaded_store.c b/policycoreutils/tests/loaded_store.c
+new file mode 100644
+index 000000000000..e736faa0d6c4
+--- /dev/null
++++ b/policycoreutils/tests/loaded_store.c
+@@ -0,0 +1,28 @@
++/*
++ * Preloaded into semodule by a test.  libsemanage runs load_policy only for
++ * the store whose policy libselinux takes for the loaded one, and by default
++ * only where SELinux is enabled: make both so for the store of the test,
++ * which is in a directory of its own.
++ *
++ *   LOADED_STORE=<root>/etc/selinux/<store>
++ */
++#include <stdio.h>
++#include <stdlib.h>
++#include <unistd.h>
++
++#include <selinux/selinux.h>
++
++int is_selinux_enabled(void)
++{
++	return 1;
++}
++
++static void __attribute__((constructor)) loaded_store(void)
++{
++	const char *store = getenv("LOADED_STORE");
++
++	if (store && selinux_set_policy_root(store) < 0) {
++		perror("selinux_set_policy_root");
++		_exit(125);
++	}
++}
+diff --git a/policycoreutils/tests/test_semodule_noreload.sh b/policycoreutils/tests/test_semodule_noreload.sh
+new file mode 100644
+index 000000000000..d050830c8eee
+--- /dev/null
++++ b/policycoreutils/tests/test_semodule_noreload.sh
+@@ -0,0 +1,104 @@
++#!/bin/sh
++#
++# semodule -n must not load a policy at any point of the transaction.
++# Beginning a transaction recovers from an earlier failed commit, which
++# reloads the previous policy.  When every load is refused, as happens
++# once secure_mode_policyload is set, a transaction with -n is the one
++# that can still proceed: the libsemanage message says so.  It did not
++# begin, because -n was passed to the library only just before the commit.
++#
++set -eu
++
++SEMODULE=${SEMODULE:-./semodule/semodule}
++SHIM=${SHIM:-$(pwd)/tests/loaded_store.so}
++tmp=$(mktemp -d)
++trap 'rm -rf "$tmp"' EXIT HUP INT TERM
++
++# Private store, with a load_policy of the test: it counts its runs and
++# fails while the file "refuse" is there.
++# System mkdir may link libselinux without the sanitizer runtime.
++LD_LIBRARY_PATH= mkdir -p "$tmp/root/etc/selinux" "$tmp/root/var/lib/selinux"
++cat > "$tmp/root/etc/selinux/semanage.conf" <<CONF
++module-store = direct
++[setfiles]
++path = /bin/true
++[end]
++[sefcontext_compile]
++path = /bin/true
++[end]
++[load_policy]
++path = /bin/sh
++args = $tmp/load.sh
++[end]
++CONF
++cat > "$tmp/load.sh" <<LOAD
++unset LD_PRELOAD
++echo run >> "$tmp/runs"
++test ! -e "$tmp/refuse"
++LOAD
++: > "$tmp/runs"
++
++cat > "$tmp/base.cil" <<'CIL'
++(handleunknown allow)
++(sid kernel)
++(sidorder (kernel))
++(sidcontext kernel (system_u system_r kernel_t ((s0) (s0))))
++(user system_u)
++(role system_r)
++(type kernel_t)
++(userrole system_u system_r)
++(roletype system_r kernel_t)
++(sensitivity s0)
++(sensitivityorder (s0))
++(userlevel system_u (s0))
++(userrange system_u ((s0) (s0)))
++(class file (read))
++(classorder (file))
++(allow kernel_t kernel_t (file (read)))
++CIL
++echo '(type refused_t)' > "$tmp/refused.cil"
++
++record=$tmp/root/etc/selinux/test/.semanage-prev/record
++
++# The store of the test is the one that libsemanage loads the policy of.
++run_semodule() {
++	LD_PRELOAD="$SHIM" LOADED_STORE="$tmp/root/etc/selinux/test" \
++		"$SEMODULE" -p "$tmp/root" -s test "$@" 2> "$tmp/err"
++}
++
++runs() {
++	wc -l < "$tmp/runs" | tr -d ' '
++}
++
++fail() {
++	echo "FAIL: $*" >&2
++	exit 1
++}
++
++run_semodule -i "$tmp/base.cil" || { cat "$tmp/err" >&2; fail "the first commit fails"; }
++[ "$(runs)" -eq 1 ] || fail "the policy of the test store is not loaded: $(runs) runs"
++
++# Every load is refused: the commit fails and cannot load the policy of
++# before again, which is left to the next transaction.
++: > "$tmp/refuse"
++if run_semodule -i "$tmp/refused.cil"; then
++	fail "a commit goes through while the policy is refused"
++fi
++[ -e "$record" ] || { cat "$tmp/err" >&2; fail "nothing is left for the next transaction"; }
++before=$(runs)
++
++# With -n that transaction begins, and no policy is loaded for it.
++run_semodule -n -B ||
++	{ cat "$tmp/err" >&2; fail "semodule -n -B does not go through"; }
++[ "$(runs)" -eq "$before" ] || fail "semodule -n has load_policy run"
++[ ! -e "$record" ] || fail "semodule -n -B leaves the record of the failed commit"
++if run_semodule -n -l | grep -q '^refused$'; then
++	fail "the module of the failed commit is in the store"
++fi
++
++# and with the loads working again, one that loads
++rm "$tmp/refuse"
++run_semodule -B || { cat "$tmp/err" >&2; fail "semodule -B fails afterwards"; }
++[ "$(runs)" -gt "$before" ] || fail "semodule -B does not load the policy"
++
++echo "semodule noreload: passed"
+diff --git a/python/semanage/seobject.py b/python/semanage/seobject.py
+index ed1a1b7ac04e..5c1f02a030ec 100644
+--- a/python/semanage/seobject.py
++++ b/python/semanage/seobject.py
+@@ -337,6 +337,11 @@ class semanageRecords:
+     def begin(self):
+         if semanageRecords.transaction:
+             return
++        # Before the transaction begins, not only before the commit:
++        # beginning a transaction recovers from an earlier failed commit,
++        # which reloads the previous policy.
++        if self.noreload:
++            semanage_set_reload(self.sh, 0)
+         rc = semanage_begin_transaction(self.sh)
+         if rc < 0:
+             raise ValueError(_("Could not start semanage transaction"))
 diff --git a/python/semanage/test-import-deletions.py b/python/semanage/test-import-deletions.py
-index 71bc0b67cd8c..5523ee8d4bd0 100755
+index 5523ee8d4bd0..1497234cd286 100755
 --- a/python/semanage/test-import-deletions.py
 +++ b/python/semanage/test-import-deletions.py
-@@ -608,6 +608,139 @@ class ImportDeletionsTests(unittest.TestCase):
-         self.assertIn("restoring the local customizations", stderr)
-         self.assertEqual(command.customizations(args), exported)
+@@ -810,6 +810,46 @@ class ImportDeletionsTests(unittest.TestCase):
+         semanage.semanage_set_reload(self.sh, 0)
+         self.assertEqual(self.do_import(OPT, self.specs), [["/srv(/.*)?", "/opt(/.*)?"]])
  
-+    def test_interrupt_while_restoring(self):
-+        # The import puts back what it has deleted, and the signal
-+        # arrives before all of that is added again: a second Ctrl-C,
-+        # or the first one after a line of the import has failed. The
-+        # rest is added all the same, and the import ends as it would
-+        # have without that signal.
-+        exported = self.customize()
-+        args = types.SimpleNamespace(noreload=True)
-+        finish = seobject.semanageRecords.finish
-+        add = seobject.fcontextRecords.add
-+        restore = command.restoreDeleted
-+        self.addCleanup(signal.signal, signal.SIGINT, signal.getsignal(signal.SIGINT))
-+        signal.signal(signal.SIGINT, signal.default_int_handler)
-+
-+        def interrupted(lines, first, expected):
-+            commits = []
-+            restoring = []
-+            sent = []
-+
-+            def finish_and_signal(records):
-+                finish(records)
-+                commits.append(1)
-+                if first and len(commits) == 1:
-+                    os.kill(os.getpid(), signal.SIGINT)
-+                    time.sleep(0)
-+
-+            def restore_and_note(*rest):
-+                restoring.append(1)
-+                return restore(*rest)
-+
-+            def add_and_signal(records, *rest):
-+                # the first rule that is put back: the other rules, the
-+                # login, the user, the port and the module are still to
-+                # come
-+                if restoring and not sent:
-+                    sent.append(1)
-+                    os.kill(os.getpid(), signal.SIGINT)
-+                    time.sleep(0)
-+                return add(records, *rest)
-+
-+            stderr = io.StringIO()
-+            with mock.patch.object(sys, "stdin", io.StringIO(lines)), \
-+                    mock.patch.object(sys, "stderr", stderr), \
-+                    mock.patch.object(sys, "stdout", io.StringIO()), \
-+                    mock.patch.object(command, "restoreDeleted", restore_and_note), \
-+                    mock.patch.object(seobject.fcontextRecords, "add", add_and_signal), \
-+                    mock.patch.object(seobject.semanageRecords, "finish", finish_and_signal), \
-+                    self.assertRaises(expected) as cm:
-+                command.handleImport(args)
-+            self.assertEqual(sent, [1])
-+            self.assertIs(signal.getsignal(signal.SIGINT), signal.default_int_handler)
-+            self.assertFalse(seobject.semanageRecords.transaction)
-+            self.assertIn("restoring the local customizations", stderr.getvalue())
-+            self.assertNotIn("could not be restored", stderr.getvalue())
-+            self.assertEqual(command.customizations(args), exported)
-+            return cm.exception
-+
-+        deleteall = "".join("%s -D\n" % kind for kind in command.manageditems)
-+        # interrupted after the deletions, and again
-+        interrupted(deleteall + SRV_DATA, True, KeyboardInterrupt)
-+        # a line fails, and the interrupt comes after that: the import
-+        # ends with the failure
-+        failure = interrupted(deleteall + "fcontext -a -t nosuch_t /bad\n", False, SystemExit)
-+        self.assertEqual(failure.code, 1)
-+
-+    def test_interrupt_while_restoring_loads(self):
-+        # The signal arrives while the commit that puts the deletions back
-+        # waits for the program that loads the policy, and that program
-+        # gets it as well, as both do for Ctrl-C on a terminal. Neither
-+        # the wait nor the program ends for it: the commit is made, and
-+        # everything is back.
-+        exported = self.customize()
-+        args = types.SimpleNamespace(noreload=True)
-+        restore = command.restoreDeleted
-+        marker = os.path.join(self.root, "interrupt")
-+        survived = os.path.join(self.root, "survived")
++    def test_noreload_while_loads_are_refused(self):
++        # Every load of a policy is refused, as it is once
++        # secure_mode_policyload is set. A commit fails, and the policy of
++        # before cannot be loaded again either: libsemanage leaves that to
++        # the next transaction, which undoes the commit when it begins. A
++        # transaction of semanage -N loads no policy for that either, and
++        # so it is the one that can still be made.
 +        loader = os.path.join(self.root, "load.sh")
 +        with open(loader) as f:
 +            saved = f.read()
@@ -297,57 +421,33 @@ index 71bc0b67cd8c..5523ee8d4bd0 100755
 +                f.write(saved)
 +
 +        self.addCleanup(put_loader_back)
-+        for name in (marker, survived):
-+            self.addCleanup(lambda name=name: os.path.exists(name) and os.unlink(name))
 +        with open(loader, "w") as f:
-+            f.write("cd %s || exit 2\n" % self.root)
-+            f.write("[ -e interrupt ] || exit 0\n")
-+            f.write("rm interrupt\n")
-+            # to the process that waits for this one, and to this one
-+            f.write("kill -INT $PPID\n")
-+            f.write("kill -INT $$\n")
-+            f.write(": > survived\n")
-+        self.addCleanup(signal.signal, signal.SIGINT, signal.getsignal(signal.SIGINT))
-+        signal.signal(signal.SIGINT, signal.default_int_handler)
-+
-+        def restore_and_arm(*rest):
-+            open(marker, "w").close()
-+            return restore(*rest)
-+
-+        # libsemanage loads the policy of the store that libselinux has as
-+        # the one of the system, if seobject does not turn that off
++            f.write("exit 1\n")
 +        selinux = seobject.selinux
 +        system = selinux.selinux_policy_root()
 +        if system:
 +            self.addCleanup(selinux.selinux_set_policy_root, system)
-+        self.assertEqual(selinux.selinux_set_policy_root(
-+            os.path.join(self.root, "etc", "selinux", STORE)), 0)
++        installed = os.path.join(self.root, "etc", "selinux", STORE)
++        self.assertEqual(selinux.selinux_set_policy_root(installed), 0)
 +        semanage.semanage_set_reload(self.sh, 1)
 +        self.addCleanup(semanage.semanage_set_reload, self.sh, 0)
-+        deleteall = "".join("%s -D\n" % kind for kind in command.manageditems)
-+        stderr = io.StringIO()
-+        with mock.patch.object(sys, "stdin", io.StringIO(deleteall + "fcontext -a -t nosuch_t /bad\n")), \
-+                mock.patch.object(sys, "stderr", stderr), \
-+                mock.patch.object(sys, "stdout", io.StringIO()), \
-+                mock.patch.object(seobject, "semanage_set_reload", lambda sh, load: None), \
-+                mock.patch.object(command, "restoreDeleted", restore_and_arm), \
-+                self.assertRaises(SystemExit) as cm:
-+            command.handleImport(args)
-+        self.assertEqual(cm.exception.code, 1)
-+        # the program was run for the commit that puts back, got the
-+        # signal and went on
-+        self.assertFalse(os.path.exists(marker))
-+        self.assertTrue(os.path.exists(survived))
-+        self.assertIs(signal.getsignal(signal.SIGINT), signal.default_int_handler)
-+        self.assertFalse(seobject.semanageRecords.transaction)
-+        self.assertIn("restoring the local customizations", stderr.getvalue())
-+        self.assertNotIn("could not be restored", stderr.getvalue())
-+        semanage.semanage_set_reload(self.sh, 0)
-+        self.assertEqual(command.customizations(args), exported)
++        record = os.path.join(installed, ".semanage-prev", "record")
 +
-     def test_ignored_interrupt_stays_ignored(self):
-         # A signal that is ignored stays ignored, as for a command that
-         # a shell has started in the background: the import is not
++        # without -N
++        with mock.patch.object(sys, "stderr", io.StringIO()), \
++                mock.patch.object(seobject, "semanage_set_reload", lambda sh, load: None), \
++                self.assertRaises((ValueError, OSError)):
++            self.do_import(SRV, self.specs)
++        self.assertFalse(seobject.semanageRecords.transaction)
++        self.assertTrue(os.path.exists(record))
++
++        # with -N
++        self.assertEqual(self.do_import(OPT, self.specs), [["/opt(/.*)?"]])
++        self.assertFalse(os.path.exists(record))
++
+     def test_restoring_cannot_start(self):
+         # The transaction that puts back cannot begin: the import still
+         # ends with its own failure, and says what was not done.
 -- 
 2.56.1
 
