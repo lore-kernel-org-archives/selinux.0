@@ -1,84 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798656533;
-	b=xe9ChAfSvkDq87wnalX6KGODNM1XL8qy8I+tU547MyWnAD3TMCzHLUQ5bzSgPIyWxlXF
-	 tf/DcprtFNSoZQGezld3LP//ZCl5W/khc3uyIz2OJUKMJgIpt6u6BB/yJauvZoT4ZeJy8
-	 GAEoQ1p47ozbjlQ3I3ISWkhsygxwgWiPeedxFowv2Oj6gRd3c2GCAuiauqRsW8j5rKDz6
-	 BNopQY6Nz0/Mzpta0x6S3NrNjujPivsozYd4FOpyXwUCLaS9gEUX58jy9ijsgvBFg37ma
-	 MAQ4AbxXECAWsbm3Y+AnE462AqFlzXM6Q/2LDM+0YfI0KMXVC69lkRcWEq+2NsP7FQg==
+	t=1798660223;
+	b=J2WiT0HJc937y4PguHfSlg2FUPYU4Kd49xfR8uXqqBbaofLZFDgzB5djnzcGxxAjBflE
+	 oJnYVlSNpx6okpEzashr2lhN9ICoyZYeu5br0y/hJ5Q4NjTtKgal6TGXylsXgHYWMCOUB
+	 A1iNeYkf2Ww/NnQ638oRUgO6LT5pcAlqTzPpzZo/9k/i+rZ5C214qTxCQqFhpXfSMIo9i
+	 CCO4PIX8h78/X1l3VL1jbkPHutDLEUjJZwYGaXH28Vu9Vy/S7WrwryA0kkWCCsV3SKZG9
+	 0r33tlX3C6T5yTWc1Jxqbtxi0nv22M3OJJuQwQsQxt54J3MRrnsaHrGqms2EaOHg2jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798656533;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798660223;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=NOXqP0EwHqkSqvDRCS5qcD1osV+e5j8F92WHnaEvLz8=;
-	b=EzwYKtkVWbX3Lhmb+B/G+p/mAR8haB0Rn+rHbSdWtbsIOsaLytdgF7/+KX3/gk1dnZqL
-	 +jZoFYYPGvBAf9LATYVj1rQrmZpenk3+FNGqnFz38PkimRoeOTon9fV/YtziBTtY+mMok
-	 cAeFssZg0HNWXWROsuElz8PE12C9XlsI/TH7nSFEo5WgRhfQ14z6Dgdu1nnKu3lDGI2zi
-	 Yr8hQ61v4zyDEnvRA5RuWuhMksr3h1Gr9AZqSLuKDX2BxkaDwrtCYQawJc6kgARiCQMEz
-	 Uw0DZB6Yp+PR17nubUu/Li7uIiFikodWXwtE3agrr035SnEhBx1SDZJliVn8tQ0S5+A==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=H4Qp+8MjqQpshmWEFERNDGCCgwSDi63nRbV7TmussNE=;
+	b=fDLfFAcQobedvQS0Q15mywnDZ0dwY6sRPKlg5XJfpCImU9ecJPyNsEQHYUBuROo5wrY+
+	 TzZhuB8K/4VtW282sTx97bsKEumVeoT8xhY0QIJgrQkpsZpT5viaExlkscKg6f9mhqB6K
+	 L/vA7gVgyHLKo4nUcpop+rHDebsreSoFLPqrhAfe3ytFvnGqJ5qnlLYxG+vJZfuJB9mrS
+	 uJTyoPMKPZqZFvxAOZFq2VFNaqFGxeJeY14vfgLEWw+J7h8RuI1Oq1Oh7ZiSbz8TpUlPp
+	 XLEN9qIHRFQU52YbibZEr+cAGM7bZ/FjCYhtgMVpg6ta8YvmnFkOxRu2gZoUwqRunLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qAK6bo+2;
-	arc=none smtp.remote-ip=209.85.222.169
-Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dBYLceU2;
+	arc=none smtp.remote-ip=209.85.219.46
+Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C135606A31F
-	for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 18:48:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C135606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E424606A31F
+	for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 19:50:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E424606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qAK6bo+2
-Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-9545d18b1bdso820233285a.0
-        for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 10:48:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dBYLceU2
+Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-924a08243a5so49604696d6.1
+        for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 11:50:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798656532; x=1799261332; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NOXqP0EwHqkSqvDRCS5qcD1osV+e5j8F92WHnaEvLz8=;
-        b=qAK6bo+2fpudMmSSpaagRX0jZmd3OrYRpTzamXLeLeaB3fwLqAzovzWot5eildFkOh
-         Cak0lXR2JiU5kpI8V4t/dVYFy0QqrrWsbGh+IEek4mM4HueobOKxY6ZKjutdbvzRtdkN
-         xFlvKrAvU1JdqZqEIsepLkziRniBsoIRxX+GwolgsERhiUvouxu1S256PWRDmyH+AwyN
-         43Eq24OTVoqKdpvghIztm73s4b/l2tWBIQSUA9tp1S+NR2RdryQ92du+909my+vY3e2h
-         NwAtmLuwWCkNcFY2b3s6uOHi8xirbODfN0bFoGwh7tK9LNeTBROE/Osss7PnWxOct2PH
-         Jiug==
+        d=gmail.com; s=20260707; t=1798660222; x=1799265022; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=H4Qp+8MjqQpshmWEFERNDGCCgwSDi63nRbV7TmussNE=;
+        b=dBYLceU2zKJPyUuCZlWiBEs3miMXJrdB2Ue5KlFgT/aN5kdaHWxppkTqdsr634aDpq
+         XdgRabzytIoZ/DAf949nJWfuaMGAaohUqk7AqPbvxwXp1eRzkt2+Z72paCcOHLli9sbK
+         iFzOOJ95YDUvNP3VPdlhwA+OlmT8tExZamv4Lc22Dg3s2hP2W4OzcsLcbJ1zGQTMlaSe
+         xuXpFxuLu0k0EpMRC47RKy+TEYAk8WOEfPqG56cXtgata3CNb8wmCOdq5XnsvG6DKriP
+         Q2YKg+i6hVWP2Y9Zvhk1DeO8qSrE3/jc5RABgqE6NCa/N+qXm3q6rdTGzPrfMNfPMcwd
+         ep+Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798656532; x=1799261332;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NOXqP0EwHqkSqvDRCS5qcD1osV+e5j8F92WHnaEvLz8=;
-        b=czFgR0vbJHkxYV400IlcgTkvHrS0uwvPl9hQOQ7FPhkD0c2lVfMNojIGxK4T+721fl
-         K0nankNT4B/7Fz+V0S5hyBH2q4RQvSz5379kE04unz71TwL/11SjCkyPP0LOLo3C0hCx
-         /7eO17EH9kkB+OlBAzID1nrH7Du3YoO5rzjmxXyLMK8B6wD/m8IUGPrykO6lgS0LoqOW
-         qUMHwl3H4StVEyeINEb1evJNZUI3CAw9XNVXW9mlGkOczU3emssx3XXmdiCT2mark0ec
-         LxNxTlx3FqRmuGowc8p5hjBOXQ+yxugdVZ/Zkf+gbAqlGHokQeDnGNWV8w+4DhnzW6ZN
-         vlfQ==
-X-Gm-Message-State: AB4q+uHM/VOxvTPF3cAAhiAddxsNrpzMMEjscqGSuPyHSfyf0fHTWoCs
-	jgYUim/4qLxXjGvH5ewpNN9RUDrLJE60fzZXuBSZ+ZD14QXDOXfJBAtRSA+gVIyh
-X-Gm-Gg: AZFdTZdFR000JwoaQ4XEtcWnKYkBSz0aZy9EPfiYJYWfJmUiNcFQUv8r6Rpp3p0Z3S4
-	HJJNUd0P7aRcE2KM4hX8iUbrM+QF/porvrKUb17Zke8HtOtRkPYM7aDl66G6O5uhnhbLgp1MrNw
-	lqYWvVjyjBhRrxDaEh7+rX/XrCXKSjTcIZ4oClzRrxQAv58rTUvbufaG6EkoIUSnSwENILdV69q
-	7Gi8HQtqvYsQdbiC5E5q9l0KyJMPVn12yu7f+lSzixAn+0kcOGhU4nV7OQyH0pq9nx/YdT4hPtm
-	Y5wcC6qzQlQwSKxoA1MC5hvBiKk9yo42qnCdSAdgWVO9b1eoc8acMZEhwFClAAwn+LWoSO28ouz
-	eEkWBqqsznxTUllDkMZq/zb124EuwUdUp2l0VWsqdXXLGm/22Ncu4KF4C6egrVuuy3zXTGWRUjz
-	Pgd8G7oQmHSxZQHilGZzlwREcIpScXF5ofGKyESwuPEY7cqS+s1SZRm8xBsFR2uWdFMOG2FLalt
-	TruDCNxNRpmUWk0wHbaHC8WlMVz30AidtX0ooMsKj854EjdZdEsI/jIiQt74N0aLd8T8mrbiNuW
-	nQkR+STWDtCK/OtXa+t9A5xWntn1gPTkw7U2KJcRM+DsXlymkmCNxWh7NzL/VfO1B/JHrlM/t+U
-	PI7ZpzJHHxKTJjIxtg1EHNOo2CFOB4fR/cAW+vRXkaiMSiqGV7oMXlyVRquux1KfPO2GVt9328H
-	+jqXOIGGLmyglqieQ+843U7qLWle4IORLkZ/HH4dtyBwnvNCHH7Q94VEAVcCk10IQJRwaB
-X-Received: by 2002:a05:620a:7114:b0:957:249d:5ea7 with SMTP id af79cd13be357-957249d5fefmr4646769185a.42.1798656531836;
-        Wed, 30 Dec 2026 10:48:51 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798660222; x=1799265022;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=H4Qp+8MjqQpshmWEFERNDGCCgwSDi63nRbV7TmussNE=;
+        b=iWbnEerqDypPAAgfH6d2SjQWxoCvNhFloBRNLgSN6/bCt+XOOZP9fozpJoH5vAjANO
+         Lvfm5LnlDnWgIPNfZt1RFJ1xGuc7KYmYsgh4aMfSzhqp0cJtmtnjiRbnBqKOi5U4uM3B
+         GgUqdHykDGZijnzO92dUqQPY4wL63tciXo8pUGapH77uEnJ6lTSHz4zTuXCbxL009OKm
+         i3FT+WrBAPBCo8XtZu5hCf/+aEBBGUYOdoitOlg+SgIVX6A1PXyfZ4Xv6Bo5mhMo3/7i
+         4G5fX9cucBLEMy3Rbb5Xehhc6Cb/6TtDJYK4DgklXglTB4g9unWOkUqpkGZhwZW7QBv5
+         A/Hg==
+X-Gm-Message-State: AB4q+uGueL6nKEmiUdDQkkO4nDRvU8cQ9Z91YHTt7tTVu4Bq172F7hDo
+	9gydYoDY0gyMHaSGz/iYM7Fa2NdNf7Ch7bOZD0k94Af30+rJx9c2EkrC2dtRPLPW
+X-Gm-Gg: AZFdTZeUML7oufpC0r6qKafqeKY6uoav+JvNKvZ0vKz5atBn538sIlliMz5wUdL4LW/
+	V9C1M/3m+ViLF285PviQaxvLP6WTbZU7pu46M2BEm6shvRMe2bVCan9YsvrieZ7Vzwm4KFIp9a8
+	j+aaoJdeL72xavOPW/WiH8ai5urBFxH8xgObn/5QVVAko+xpGUSVWFqWdkmmGauFxTa3LtR93an
+	h2WwmbJlS9aHOhZ6PLHWwQezETPcYVK8bfT8+nmdi5kPemPDTd0Bb5usfL3bded+TMVj3fSmlhD
+	hdkcWP6rLUJ7cApCgARrjchxgVb+los0ZELsx2wSb+UI3pgVkJOQj85nVD2393jQ8nDLnhMbVsH
+	hZbNgTrebQrwUL3vxrqNe2ElUhXqW/OGTTousYIXyVFaceR30961mepsf6kQOkFay7ODAwVhlYD
+	AWytT/pNFqlvjtjgmouIwOnPp6t0FdmbAysDMofIc2IzhZZ/3c1k+HInkiezx5+3LpdHVn4tVZC
+	gKv8Ath27oNS03W9zW8O1ua5fUm1t5stvVhqXnfGCNe0t/BaP3LKktKoYNx32n07dz015qIEkof
+	dmnpMUVKBZBz7gQZ4su+P7sXGkvAejcYYAVJfzNn+cOAmpQZAz4OOvdjWIrjEAmehNx0N9Nab0k
+	CMwidLfHuSaBqVxwzxTWqTVSrKPmbI6IWIOgYNeTneW26Z2Va08EI28WhX3lmh2IcPp+vLVURjs
+	oufSv8nZZS5bROQAa9P1C6NWpDUnBFHbGngeaLD1emr/oqOanCUjiJ0oUzeiNHmJ5DDt+r
+X-Received: by 2002:a05:6214:19e6:b0:924:968e:4e38 with SMTP id 6a1803df08f44-9249fe47b1cmr491640716d6.23.1798660221638;
+        Wed, 30 Dec 2026 11:50:21 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df522e35sm2620719085a.24.2026.12.30.10.48.51
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9248314a9basm269284746d6.21.2026.12.30.11.50.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 10:48:51 -0800 (PST)
+        Wed, 30 Dec 2026 11:50:21 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,12 +85,10 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH v2 2/2] mcstrans: cache the label that trans_context() reads back
-Date: Wed, 30 Dec 2026 13:46:31 -0500
-Message-ID: <20261230184629.4049328-4-stephen.smalley.work@gmail.com>
+Subject: [PATCH 01/37] libselinux: do not abort at exit with two copies of the library loaded
+Date: Wed, 30 Dec 2026 14:47:31 -0500
+Message-ID: <20261230194807.4107545-2-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261230184629.4049328-2-stephen.smalley.work@gmail.com>
-References: <20261230184629.4049328-2-stephen.smalley.work@gmail.com>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -104,431 +100,427 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-trans_context() reads back every label that it makes, and does not
-display one that untrans_context() reads as another level than the one
-that it was made for, since commit b79ddcb3be57 ("mcstrans: do not
-display a label that is read as another level").
+Since commit 4f00cb83682b ("libselinux: do not read a failed strdup()
+at start as SELinux disabled"), released in 3.12.2, set_selinuxmnt()
+stores a static buffer in selinux_mnt when the mount point is
+/sys/fs/selinux, and fini_selinuxmnt() frees selinux_mnt unless it
+points to that buffer.
 
-Since "mcstrans: cache only canonical translated levels from client
-requests" a translated level is cached only if it is the translation
-of the raw level that it is read as.  A label that is read as another
-level is not that, so it is never cached: its level is taken back
-with compute_raw_from_trans() and translated with
-compute_trans_from_raw() every time it is displayed, alone or as an
-end of a range.  Before, it was displayed from the cache from the
-second time on.
+selinux_mnt is an exported variable.  A program that is linked with
+libselinux.a and also loads libselinux.so, as sefcontext_compile is,
+has two copies of the library and one selinux_mnt for both, but each
+copy has a static buffer of its own.  The constructor of the shared
+library stores its buffer, and the destructor of the copy in the
+program does not know it and passes it to free():
 
-The text that is read back there is not the spelling of a client.
-trans_context() makes it from the raw level, and there is one such
-text for a level however the client spells the raw level, so it
-cannot fill the cache with variants of one level.  Cache it as it
-was cached before.  The text of a client's request to
-untrans_context() is treated as that commit has it.
+  $ make -C libselinux
+  $ LD_LIBRARY_PATH=libselinux/src \
+	libselinux/utils/sefcontext_compile -o out file_contexts
+  free(): invalid size
+  Aborted
 
-One part of a label can be the client's all the same: an end of a
-range that no domain can translate is displayed as it was written.
-If it is a spelling of a translated level, as in "s0-secret rel to
-aa", it is read back as that level, and it must not be cached as the
-text that was made here, or the client fills the cache with the
-variants of one level after all.  So the ends of a range are told
-apart: an end that a domain has translated is cached as before, an
-end that is copied from the request is read with the check of that
-commit.  Where both ends give one text, it is a translation if either
-end is one.
+The output file is complete by then, but the exit status is not 0, and
+libsemanage takes that as a failure to compile the file contexts.
 
-The test loads a configuration in which two modifier groups share a
-word, so that the label of one level is read as another level, and
-counts how often a level is formatted: none when that level is
-displayed again, alone and as either end of a range, while a
-client's spelling of the same label is still not cached.  It also
-has a client's spelling as the low end, the high end and both ends of
-a range to display, and more of them than the cache holds: none is
-cached, and the label of the other end is.
+This happens when the calls inside libselinux.so are bound to its own
+functions, so that its constructor calls its own set_selinuxmnt(): with
+the default CFLAGS of libselinux/src/Makefile, which have
+-fno-semantic-interposition, or with -Wl,-Bsymbolic-functions in
+LDFLAGS.  A build from the top-level Makefile has neither; there the
+call goes to the copy in the program, which stores a buffer that it
+knows, and nothing shows.  A sefcontext_compile from an earlier release
+aborts in the same way with such a 3.12.2 libselinux.so, because its
+fini_selinuxmnt() frees whatever selinux_mnt holds.
 
+So selinux_mnt may only hold memory from malloc().  Copy every mount
+point with strdup() again and free it without a condition.
+
+This brings back what that commit was written for: if the strdup() in
+the constructor fails, selinux_mnt stays NULL and SELinux is taken to
+be disabled.  That needs another fix, one that does not change what
+selinux_mnt may point to.
+
+Replace the test of the static buffer by one that checks that what the
+constructor and set_selinuxmnt() store comes from strdup() and is
+freed once, by fini_selinuxmnt() and by a plain free() as the
+destructor of another copy calls it.
+
+Fixes: 4f00cb83682b ("libselinux: do not read a failed strdup() at start as SELinux disabled")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
-c: Inanna Malick <inanna@recursion.wtf>
 ---
-v2 fixes a bug I introduced that would re-open the cache-exhaustion
-bug again; v2 ensures that we apply the canonical check for the
-whole range if either endpoint was copied from the request.
- mcstrans/src/mcstrans.c                     |  93 +++++++++++++----
- mcstrans/tests/test_trans_cache_canonical.c | 110 ++++++++++++++++++++
- 2 files changed, 183 insertions(+), 20 deletions(-)
+patch 1 is unchanged but the original send was incomplete due to
+gmail restrictions. These patches are the fixes on top of 3.12.2
+which either fix regressions in 3.12.2, 3.12.1, or 3.12.
 
-diff --git a/mcstrans/src/mcstrans.c b/mcstrans/src/mcstrans.c
-index 8e39492b5b1a..ebd64adf1f70 100644
---- a/mcstrans/src/mcstrans.c
-+++ b/mcstrans/src/mcstrans.c
-@@ -2004,6 +2004,8 @@ static int add_cache_from_raw(domain_t *domain, char *raw, char *trans)
- /*
-  * Cache a raw level computed for a translated level taken from a client
-  * request. Keep noncanonical variants from consuming additional cache entries.
-+ * Text that trans_context() has made itself is not such a variant, see
-+ * level_in_domain().
-  */
- static int add_cache_from_trans(domain_t *domain, const char *raw,
- 				const char *trans)
-@@ -2056,19 +2058,31 @@ static int same_level(const char *raw1, const char *raw2)
- 	return same;
- }
+ libselinux/src/init.c                   |  21 ++--
+ libselinux/tests/.gitignore             |   2 +-
+ libselinux/tests/Makefile               |  10 +-
+ libselinux/tests/test_selinuxmnt_heap.c |  99 +++++++++++++++
+ libselinux/tests/test_selinuxmnt_oom.c  | 157 ------------------------
+ 5 files changed, 113 insertions(+), 176 deletions(-)
+ create mode 100644 libselinux/tests/test_selinuxmnt_heap.c
+ delete mode 100644 libselinux/tests/test_selinuxmnt_oom.c
+
+diff --git a/libselinux/src/init.c b/libselinux/src/init.c
+index ee9090968f8b..1111d9da64e1 100644
+--- a/libselinux/src/init.c
++++ b/libselinux/src/init.c
+@@ -16,13 +16,6 @@
+ #include "selinux_internal.h"
+ #include "setrans_internal.h"
  
-+/* The ends of a range whose text trans_context() has made itself */
-+#define OWN_LOW 1U
-+#define OWN_HIGH 2U
-+#define OWN_BOTH (OWN_LOW | OWN_HIGH)
-+
-+static int untrans(const char *incon, char **rcon, unsigned int own);
-+
- /*
-  * A label is chosen by level but read by text, and one text may stand for
-  * more than one level, e.g. when two modifier groups share a word.  Tell
-  * whether untrans_context() reads the translated context as another low or
-  * high level than those of range.  Text that it does not read as a raw
-- * level at all is not another level.
-+ * level at all is not another level.  own: the ends of the range in con
-+ * that were made here, see range_in_domains().
-  */
--static bool reads_as_other_range(const char *con, char *range)
-+static bool reads_as_other_range(const char *con, char *range, unsigned int own)
+-/*
+- * The default mount point is kept in static storage: the constructor has no
+- * way to report an allocation failure, and a NULL selinux_mnt means that
+- * SELinux is disabled.
+- */
+-static char default_selinuxmnt[] = SELINUXMNT;
+-
+ char *selinux_mnt = NULL;
+ size_t selinux_page_size = 0;
+ 
+@@ -97,17 +90,19 @@ static void init_selinuxmnt(void)
+ 
+ void fini_selinuxmnt(void)
  {
- 	char *rawcon = NULL, *raw = NULL, *dashp, *rawdashp;
- 	bool other;
- 
--	if (untrans_context(con, &rawcon) == 0 && rawcon)
-+	/* An end of con that is made here, from a raw level, is no spelling
-+	 * of the client: there is one such text for a level, however the
-+	 * client spells the raw level.  An end that no domain could
-+	 * translate is the text of the client, and is read like one. */
-+	if (untrans(con, &rawcon, own) == 0 && rawcon)
- 		raw = extract_range(rawcon);
- 	free(rawcon);
- 	/* not known: do not display the label */
-@@ -2094,8 +2108,14 @@ static bool reads_as_other_range(const char *con, char *range)
-  * Translate a level with one domain, by its table or else by its rules:
-  * to a raw level if to_raw, else from one.  Returns -1 on an error, and 0
-  * with *out NULL when the domain has no translation.
-+ *
-+ * own says that the text to take back is one that trans_context() has made
-+ * and now reads back, not the text of a client.  It is cached as it is,
-+ * also where it is read as another level than the one it was made for and
-+ * so is not the translation of the level that it is read as: that label is
-+ * read back whenever its level is displayed.
-  */
--static int level_in_domain(domain_t *domain, char *level, bool to_raw,
-+static int level_in_domain(domain_t *domain, char *level, bool to_raw, bool own,
- 			   char **out)
- {
- 	int rc = 0;
-@@ -2112,7 +2132,9 @@ static int level_in_domain(domain_t *domain, char *level, bool to_raw,
- 		 * not be cached as a single level.
- 		 */
- 		if (*out && !strchr(level, '-'))
--			rc = add_cache_from_trans(domain, *out, level);
-+			rc = own ? add_cache(domain, *out, level,
-+					     TRANS_TO_RAW) :
-+				   add_cache_from_trans(domain, *out, level);
- 	} else {
- 		*out = compute_trans_from_raw(level, domain);
- 		if (*out)
-@@ -2126,13 +2148,13 @@ static int level_in_domain(domain_t *domain, char *level, bool to_raw,
- }
- 
- /* Translate a level with the first domain that can. */
--static int level_in_domains(char *level, bool to_raw, char **out)
-+static int level_in_domains(char *level, bool to_raw, bool own, char **out)
- {
- 	domain_t *domain;
- 
- 	*out = NULL;
- 	for (domain = domains; domain && !*out; domain = domain->next)
--		if (level_in_domain(domain, level, to_raw, out) < 0)
-+		if (level_in_domain(domain, level, to_raw, own, out) < 0)
- 			return -1;
- 	return 0;
- }
-@@ -2142,15 +2164,24 @@ static int level_in_domains(char *level, bool to_raw, char **out)
-  * range as a whole, or that can translate both of its levels, does it.
-  * If there is none, each level is translated by the first domain that
-  * can, and a level that no domain can translate is left as it is.
-+ *
-+ * own: the ends of a range to take back that trans_context() has made, see
-+ * level_in_domain().  made, if not NULL, is set to the ends of *out that
-+ * are a translation: an end that is left as it is, is the text of the
-+ * caller's range.
-  */
--static int range_in_domains(char *range, bool to_raw, char **out)
-+static int range_in_domains(char *range, bool to_raw, unsigned int own,
-+			    char **out, unsigned int *made)
- {
- 	char *dashp = strchr(range, '-');
- 	char *low = NULL, *high = NULL;
-+	unsigned int translated = OWN_BOTH;
- 	domain_t *domain;
- 	int rc = 0;
- 
- 	*out = NULL;
-+	if (made)
-+		*made = OWN_BOTH;
- 	for (domain = domains; domain; domain = domain->next) {
- 		*out = find_in_hashtable(range, to_raw ? domain->trans_to_raw :
- 							 domain->raw_to_trans);
-@@ -2158,9 +2189,11 @@ static int range_in_domains(char *range, bool to_raw, char **out)
- 			return 0;
- 
- 		*dashp = '\0';
--		rc = level_in_domain(domain, range, to_raw, &low);
-+		rc = level_in_domain(domain, range, to_raw, own & OWN_LOW,
-+				     &low);
- 		if (rc == 0 && low)
--			rc = level_in_domain(domain, dashp + 1, to_raw, &high);
-+			rc = level_in_domain(domain, dashp + 1, to_raw,
-+					     own & OWN_HIGH, &high);
- 		*dashp = '-';
- 		if (rc < 0 || (low && high))
- 			break;
-@@ -2170,13 +2203,18 @@ static int range_in_domains(char *range, bool to_raw, char **out)
- 
- 	if (rc == 0 && !domain) {
- 		*dashp = '\0';
--		rc = level_in_domains(range, to_raw, &low);
-+		rc = level_in_domains(range, to_raw, own & OWN_LOW, &low);
- 		if (rc == 0)
--			rc = level_in_domains(dashp + 1, to_raw, &high);
--		if (rc == 0 && !low)
-+			rc = level_in_domains(dashp + 1, to_raw, own & OWN_HIGH,
-+					      &high);
-+		if (rc == 0 && !low) {
- 			low = strdup(range);
--		if (rc == 0 && !high)
-+			translated &= ~OWN_LOW;
-+		}
-+		if (rc == 0 && !high) {
- 			high = strdup(dashp + 1);
-+			translated &= ~OWN_HIGH;
-+		}
- 		*dashp = '-';
- 		if (rc == 0 && (!low || !high)) {
- 			log_error("strdup failed %s", strerror(errno));
-@@ -2186,6 +2224,10 @@ static int range_in_domains(char *range, bool to_raw, char **out)
- 
- 	if (rc == 0) {
- 		if (strcmp(low, high) == 0) {
-+			/* one text for both ends: a translation if either
-+			 * end is one */
-+			if (translated)
-+				translated = OWN_BOTH;
- 			*out = low;
- 			low = NULL;
- 		} else if (asprintf(out, "%s-%s", low, high) < 0) {
-@@ -2194,6 +2236,8 @@ static int range_in_domains(char *range, bool to_raw, char **out)
- 			rc = -1;
- 		}
- 	}
-+	if (made)
-+		*made = translated;
- 	free(low);
- 	free(high);
- 	return rc;
-@@ -2202,6 +2246,7 @@ static int range_in_domains(char *range, bool to_raw, char **out)
- int trans_context(const char *incon, char **rcon)
- {
- 	char *trans = NULL;
-+	unsigned int made = OWN_BOTH;
- 	*rcon = NULL;
- 
- #ifdef DEBUG
-@@ -2218,9 +2263,9 @@ int trans_context(const char *incon, char **rcon)
- 		int rc;
- 
- 		if (strchr(range, '-'))
--			rc = range_in_domains(range, false, &trans);
-+			rc = range_in_domains(range, false, 0, &trans, &made);
- 		else
--			rc = level_in_domains(range, false, &trans);
-+			rc = level_in_domains(range, false, false, &trans);
- 		if (rc < 0) {
- 			free(range);
- 			return -1;
-@@ -2230,7 +2275,7 @@ int trans_context(const char *incon, char **rcon)
- 	if (trans) {
- 		*rcon = new_context_str(incon, trans);
- 		free(trans);
--		if (*rcon && reads_as_other_range(*rcon, range)) {
-+		if (*rcon && reads_as_other_range(*rcon, range, made)) {
- 			free(*rcon);
- 			*rcon = new_context_str(incon, range);
- 		}
-@@ -2257,7 +2302,9 @@ int trans_context(const char *incon, char **rcon)
- 	return 0;
- }
- 
--int untrans_context(const char *incon, char **rcon)
-+/* Take a translated context back to a raw one.  own: the ends of its range
-+ * that trans_context() has made, see level_in_domain(). */
-+static int untrans(const char *incon, char **rcon, unsigned int own)
- {
- 	char *raw = NULL;
- 	*rcon = NULL;
-@@ -2277,9 +2324,10 @@ int untrans_context(const char *incon, char **rcon)
- 		int rc;
- 
- 		if (strchr(range, '-'))
--			rc = range_in_domains(range, true, &raw);
-+			rc = range_in_domains(range, true, own, &raw, NULL);
- 		else
--			rc = level_in_domains(range, true, &raw);
-+			rc = level_in_domains(range, true, own == OWN_BOTH,
-+					      &raw);
- 		if (rc < 0) {
- 			free(range);
- 			return -1;
-@@ -2312,6 +2360,11 @@ int untrans_context(const char *incon, char **rcon)
- 	return 0;
- }
- 
-+int untrans_context(const char *incon, char **rcon)
-+{
-+	return untrans(incon, rcon, 0);
-+}
-+
- void finish_context_translations(void)
- {
- 	parser_domain = NULL;
-diff --git a/mcstrans/tests/test_trans_cache_canonical.c b/mcstrans/tests/test_trans_cache_canonical.c
-index e88ce0dd61e3..310e61c933bd 100644
---- a/mcstrans/tests/test_trans_cache_canonical.c
-+++ b/mcstrans/tests/test_trans_cache_canonical.c
-@@ -63,6 +63,33 @@ static void write_setrans(void)
- 	assert(fclose(fp) == 0);
+-	if (selinux_mnt != default_selinuxmnt)
+-		free(selinux_mnt);
++	free(selinux_mnt);
+ 	selinux_mnt = NULL;
  }
  
 +/*
-+ * Two modifier groups share the word TK, and a blank may stand between the
-+ * words of the first one: the label of s5:c21,c202,c203 is read back as
-+ * s5:c203, whose own label is another one.
++ * selinux_mnt is exported, so every copy of the library in a process uses the
++ * same pointer, and each of them frees it in fini_selinuxmnt(): a program
++ * linked with libselinux.a that also loads libselinux.so has two.  It must
++ * therefore only ever hold memory from malloc().
 + */
-+static void write_shared_word_setrans(void)
-+{
-+	FILE *fp = fopen(trans_path, "w");
+ void set_selinuxmnt(const char *mnt)
+ {
+-	if (strcmp(mnt, SELINUXMNT) == 0)
+-		selinux_mnt = default_selinuxmnt;
+-	else
+-		selinux_mnt = strdup(mnt);
++	selinux_mnt = strdup(mnt);
+ }
+ 
+ static void init_lib(void) __attribute__((constructor));
+diff --git a/libselinux/tests/.gitignore b/libselinux/tests/.gitignore
+index bd8762a13935..b7f21ac1c005 100644
+--- a/libselinux/tests/.gitignore
++++ b/libselinux/tests/.gitignore
+@@ -55,7 +55,7 @@ test-restorecon-digest
+ /test-context-check-failure
+ /test-restorecon-xattr-symlink
+ /test-setexecfilecon
+-/test-selinuxmnt-oom
++/test-selinuxmnt-heap
+ /test-substitution-oom
+ /test-netlink-overrun
+ /test-config-mode
+diff --git a/libselinux/tests/Makefile b/libselinux/tests/Makefile
+index 8e2247f24e1e..a8ca55e62ca7 100644
+--- a/libselinux/tests/Makefile
++++ b/libselinux/tests/Makefile
+@@ -93,7 +93,7 @@ test: test-restorecon-digest test-restorecon-errors test-restorecon-errno test-r
+ 	./test-context-check-failure
+ 	./test-restorecon-xattr-symlink
+ 	./test-setexecfilecon
+-	./test-selinuxmnt-oom
++	./test-selinuxmnt-heap
+ 	./test-substitution-oom
+ 	./test-netlink-overrun
+ 	./test-config-mode
+@@ -113,7 +113,7 @@ clean:
+ 	rm -f test-config-mode
+ 	rm -f test-netlink-overrun
+ 	rm -f test-substitution-oom
+-	rm -f test-selinuxmnt-oom
++	rm -f test-selinuxmnt-heap
+ 	rm -f test-setexecfilecon
+ 	rm -f test-restorecon-xattr-symlink
+ 	rm -f test-avc-open-setenforce
+@@ -347,9 +347,9 @@ test: test-setexecfilecon
+ test-setexecfilecon: test_setexecfilecon.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(SETEXECFILECON_WRAPS)) $(PCRE_LDLIBS) -ldl -pthread
+ 
+-SELINUXMNT_WRAPS = strdup free statfs statfs64 statvfs statvfs64 access
+-test: test-selinuxmnt-oom
+-test-selinuxmnt-oom: test_selinuxmnt_oom.c ../src/libselinux.a
++SELINUXMNT_WRAPS = strdup free
++test: test-selinuxmnt-heap
++test-selinuxmnt-heap: test_selinuxmnt_heap.c ../src/libselinux.a
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(SELINUXMNT_WRAPS)) $(PCRE_LDLIBS) -ldl -pthread
+ 
+ test: test-config-mode
+diff --git a/libselinux/tests/test_selinuxmnt_heap.c b/libselinux/tests/test_selinuxmnt_heap.c
+new file mode 100644
+index 000000000000..a696278f6c2b
+--- /dev/null
++++ b/libselinux/tests/test_selinuxmnt_heap.c
+@@ -0,0 +1,99 @@
++#define _GNU_SOURCE
++#undef NDEBUG
++#include <assert.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <selinux/selinux.h>
 +
-+	assert(fp);
-+	fprintf(fp, "s0=LOW\n"
-+		    "s9=HIGH\n"
-+		    "Base=Levels\n"
-+		    "s5:c200.c203=SECRET\n"
-+		    "ModifierGroup=Release\n"
-+		    "Whitespace=- ,/\n"
-+		    "Join=/\n"
-+		    "Prefix=REL\n"
-+		    "Default=c200.c203\n"
-+		    "~c200,~c201=AUS\n"
-+		    "~c200,~c202=TK\n"
-+		    "ModifierGroup=Codewords\n"
-+		    "c21=TK\n"
-+		    "c22=HCS\n");
-+	assert(fclose(fp) == 0);
++#include "policy.h"
++
++/*
++ * selinux_mnt is an exported variable.  A process that holds two copies of
++ * the library, such as a program linked with libselinux.a that also loads
++ * libselinux.so, has one selinux_mnt for both, and the destructor of each
++ * copy passes it to free().  Whatever one copy stores there must be memory
++ * that another copy, of this or of an earlier release, may free.
++ */
++
++static char *heap_copy;
++static unsigned int copies, released, bad_frees;
++
++char *__real_strdup(const char *text);
++char *__wrap_strdup(const char *text);
++char *__wrap_strdup(const char *text)
++{
++	heap_copy = __real_strdup(text);
++	copies++;
++	return heap_copy;
 +}
 +
- static void expect_untrans(const char *in, const char *expected,
- 			   int expect_cache_hit)
- {
-@@ -167,6 +194,47 @@ int main(void)
- 		free(out);
- 	}
- 
-+	/*
-+	 * An end of a range that no domain can translate is displayed as the
-+	 * client has written it.  When the label is read back, that end is
-+	 * the text of the client and not one that trans_context() has made:
-+	 * a spelling of a translated level there must not be cached either,
-+	 * as the low end, as the high end or as both.
-+	 */
-+	expect_trans("u:r:t:s0-secret rel to aa",
-+		     "u:r:t:SystemLow-secret rel to aa", 0);
-+	expect_trans("u:r:t:s0-secret rel to aa",
-+		     "u:r:t:SystemLow-secret rel to aa", 0);
-+	expect_trans("u:r:t:secret rel to bb-s15:c0.c1023",
-+		     "u:r:t:secret rel to bb-SystemHigh", 0);
-+	expect_trans("u:r:t:secret rel to bb-s15:c0.c1023",
-+		     "u:r:t:secret rel to bb-SystemHigh", 0);
-+	expect_trans("u:r:t:secret rel to cc-secret rel to cc",
-+		     "u:r:t:secret rel to cc", 0);
-+	expect_trans("u:r:t:secret rel to cc-secret rel to cc",
-+		     "u:r:t:secret rel to cc", 0);
-+	expect_untrans("u:r:t:secret rel to aa", "u:r:t:s2:c0,c11.c20", 0);
-+
-+	/* Nor can such ends exhaust the cache. */
-+	for (i = 0; i < EXHAUST_VARIANTS; i++) {
-+		char suffix[17];
-+		unsigned int x = i;
-+		unsigned int j;
-+		char *out = NULL;
-+
-+		for (j = 0; j < 16; j++) {
-+			suffix[j] = (x & 1U) ? '!' : '@';
-+			x >>= 1;
-+		}
-+		suffix[16] = '\0';
-+		snprintf(buf, sizeof(buf), "u:r:t:s0-SECRET REL TO AA %s",
-+			 suffix);
-+		assert(trans_context(buf, &out) == 0);
-+		assert(out != NULL);
-+		assert(!strncmp(out, "u:r:t:SystemLow-SECRET REL TO AA ", 33));
-+		free(out);
++void __real_free(void *ptr);
++void __wrap_free(void *ptr);
++void __wrap_free(void *ptr)
++{
++	if (ptr && ptr == heap_copy) {
++		released++;
++		heap_copy = NULL;
++	} else if (ptr && ptr == selinux_mnt) {
++		/* Not obtained from strdup(): free() would abort. */
++		bad_frees++;
++		return;
 +	}
++	__real_free(ptr);
++}
 +
- 	/* Subsequent canonical raw level must still enter raw_to_trans cache. */
- 	expect_trans("u:r:t:s3:c0,c11.c20", "u:r:t:TOP SECRET REL TO AA", 0);
- 	expect_trans("u:r:t:s3:c0,c11.c20", "u:r:t:TOP SECRET REL TO AA", 1);
-@@ -177,6 +245,48 @@ int main(void)
- 	expect_untrans("u:r:t:TOP SECRET REL TO BB", "u:r:t:s3:c0,c10,c12.c20",
- 		       1);
- 
-+	/*
-+	 * trans_context() reads back every label that it makes, and does not
-+	 * display one that is read as another level.  Such a label is not
-+	 * the canonical translation of the level that it is read as, but it
-+	 * is no spelling of a client either: there is one for a level.  It
-+	 * is cached, so that the level is displayed from the cache from then
-+	 * on, alone and as an end of a range.
-+	 */
-+	finish_context_translations();
-+	write_shared_word_setrans();
-+	assert(init_translations() == 0);
-+	expect_trans("u:r:t:s5:c203", "u:r:t:SECRET REL AUS/TK", 0);
-+	expect_trans("u:r:t:s5:c203", "u:r:t:SECRET REL AUS/TK", 1);
-+	expect_trans("u:r:t:s5:c21,c202,c203", "u:r:t:s5:c21,c202,c203", 0);
-+	expect_trans("u:r:t:s5:c21,c202,c203", "u:r:t:s5:c21,c202,c203", 1);
-+	expect_trans("u:r:t:s0-s5:c21,c202,c203", "u:r:t:s0-s5:c21,c202,c203",
-+		     1);
-+	expect_trans("u:r:t:s5:c21,c202,c203-s9", "u:r:t:s5:c21,c202,c203-s9",
-+		     1);
++/* What the destructor of another copy of the library does. */
++static void other_copy_fini(void)
++{
++	free(selinux_mnt);
++	selinux_mnt = NULL;
++}
 +
-+	/* The spelling of a client for the same text is still not cached. */
-+	expect_untrans("u:r:t:secret rel aus tk", "u:r:t:s5:c203", 0);
-+	expect_untrans("u:r:t:secret rel aus tk", "u:r:t:s5:c203", 0);
++static void check_set(const char *mnt)
++{
++	unsigned int before = copies;
 +
-+	/*
-+	 * The label that is read back is cached as well when it is one end
-+	 * of a range whose other end is the text of the client, and that
-+	 * text is not.
-+	 */
-+	finish_context_translations();
-+	assert(init_translations() == 0);
-+	expect_trans("u:r:t:s5:c21,c202,c203-secret rel aus tk",
-+		     "u:r:t:s5:c21,c202,c203-secret rel aus tk", 0);
-+	expect_trans("u:r:t:s5:c21,c202,c203", "u:r:t:s5:c21,c202,c203", 1);
-+	expect_untrans("u:r:t:secret rel aus tk", "u:r:t:s5:c203", 0);
-+	finish_context_translations();
-+	assert(init_translations() == 0);
-+	expect_trans("u:r:t:secret rel aus tk-s5:c21,c202,c203",
-+		     "u:r:t:secret rel aus tk-s5:c21,c202,c203", 0);
-+	expect_trans("u:r:t:s5:c21,c202,c203", "u:r:t:s5:c21,c202,c203", 1);
-+	expect_untrans("u:r:t:secret rel aus tk", "u:r:t:s5:c203", 0);
++	set_selinuxmnt(mnt);
++	assert(copies == before + 1);
++	assert(selinux_mnt && selinux_mnt == heap_copy && selinux_mnt != mnt);
++	assert(!strcmp(selinux_mnt, mnt));
++}
 +
- 	finish_context_translations();
- 	assert(unlink(trans_path) == 0);
- 	printf("PASS canonical trans_to_raw caching cases\n");
++static void check_released(unsigned int expected)
++{
++	assert(selinux_mnt == NULL && heap_copy == NULL);
++	assert(released == expected && bad_frees == 0);
++}
++
++int main(void)
++{
++	unsigned int cases = 0, expected = 0;
++
++	/* What the constructor stored, if this host has selinuxfs. */
++	if (selinux_mnt) {
++		assert(copies == 1 && selinux_mnt == heap_copy);
++		expected++;
++	}
++	other_copy_fini();
++	check_released(expected);
++	cases++;
++
++	/* The usual mount point, freed by another copy and by this one. */
++	check_set(SELINUXMNT);
++	other_copy_fini();
++	check_released(++expected);
++	check_set(SELINUXMNT);
++	fini_selinuxmnt();
++	check_released(++expected);
++	cases++;
++
++	/* Any other mount point. */
++	check_set("/tmp/selinuxfs");
++	other_copy_fini();
++	check_released(++expected);
++	cases++;
++
++	printf("selinuxmnt-heap: %u cases passed\n", cases);
++	return 0;
++}
+diff --git a/libselinux/tests/test_selinuxmnt_oom.c b/libselinux/tests/test_selinuxmnt_oom.c
+deleted file mode 100644
+index 3816835a05cd..000000000000
+--- a/libselinux/tests/test_selinuxmnt_oom.c
++++ /dev/null
+@@ -1,157 +0,0 @@
+-#define _GNU_SOURCE
+-#undef NDEBUG
+-#include <assert.h>
+-#include <errno.h>
+-#include <stdbool.h>
+-#include <stdio.h>
+-#include <stdlib.h>
+-#include <string.h>
+-#include <sys/statvfs.h>
+-#include <sys/vfs.h>
+-#include <unistd.h>
+-#include <selinux/selinux.h>
+-
+-#include "policy.h"
+-
+-/* Allocation fails from the start, i.e. while the library constructor runs. */
+-static bool fail_strdup = true;
+-static char *heap_copy;
+-static unsigned int faults, released, bad_frees;
+-
+-char *__real_strdup(const char *text);
+-char *__wrap_strdup(const char *text);
+-char *__wrap_strdup(const char *text)
+-{
+-	if (fail_strdup) {
+-		faults++;
+-		errno = ENOMEM;
+-		return NULL;
+-	}
+-	heap_copy = __real_strdup(text);
+-	return heap_copy;
+-}
+-
+-void __real_free(void *ptr);
+-void __wrap_free(void *ptr);
+-void __wrap_free(void *ptr)
+-{
+-	if (ptr && ptr == heap_copy) {
+-		released++;
+-		heap_copy = NULL;
+-	} else if (ptr && ptr == selinux_mnt) {
+-		/* Not obtained from strdup(): must not reach free(). */
+-		bad_frees++;
+-		return;
+-	}
+-	__real_free(ptr);
+-}
+-
+-/* Present a read/write selinuxfs at the default mount point. */
+-int __real_statfs(const char *path, struct statfs *buf);
+-int __wrap_statfs(const char *path, struct statfs *buf);
+-int __wrap_statfs(const char *path, struct statfs *buf)
+-{
+-	if (strcmp(path, SELINUXMNT))
+-		return __real_statfs(path, buf);
+-	memset(buf, 0, sizeof(*buf));
+-	buf->f_type = SELINUX_MAGIC;
+-	return 0;
+-}
+-
+-int __real_statfs64(const char *path, struct statfs64 *buf);
+-int __wrap_statfs64(const char *path, struct statfs64 *buf);
+-int __wrap_statfs64(const char *path, struct statfs64 *buf)
+-{
+-	if (strcmp(path, SELINUXMNT))
+-		return __real_statfs64(path, buf);
+-	memset(buf, 0, sizeof(*buf));
+-	buf->f_type = SELINUX_MAGIC;
+-	return 0;
+-}
+-
+-int __real_statvfs(const char *path, struct statvfs *buf);
+-int __wrap_statvfs(const char *path, struct statvfs *buf);
+-int __wrap_statvfs(const char *path, struct statvfs *buf)
+-{
+-	if (strcmp(path, SELINUXMNT))
+-		return __real_statvfs(path, buf);
+-	memset(buf, 0, sizeof(*buf));
+-	return 0;
+-}
+-
+-int __real_statvfs64(const char *path, struct statvfs64 *buf);
+-int __wrap_statvfs64(const char *path, struct statvfs64 *buf);
+-int __wrap_statvfs64(const char *path, struct statvfs64 *buf)
+-{
+-	if (strcmp(path, SELINUXMNT))
+-		return __real_statvfs64(path, buf);
+-	memset(buf, 0, sizeof(*buf));
+-	return 0;
+-}
+-
+-/* Present an SELinux configuration file, whatever the host has. */
+-int __real_access(const char *path, int mode);
+-int __wrap_access(const char *path, int mode);
+-int __wrap_access(const char *path, int mode)
+-{
+-	size_t len = strlen(path);
+-
+-	if (len >= 7 && !strcmp(path + len - 7, "/config"))
+-		return 0;
+-	return __real_access(path, mode);
+-}
+-
+-static void check_default(void)
+-{
+-	assert(selinux_mnt && !strcmp(selinux_mnt, SELINUXMNT));
+-	assert(is_selinux_enabled() == 1);
+-}
+-
+-static void check_unset(void)
+-{
+-	fini_selinuxmnt();
+-	assert(selinux_mnt == NULL);
+-	assert(is_selinux_enabled() == 0);
+-	assert(bad_frees == 0);
+-}
+-
+-int main(void)
+-{
+-	char mnt[] = SELINUXMNT, other[] = "/tmp/selinuxfs";
+-	unsigned int cases = 0;
+-
+-	/*
+-	 * The constructor found selinuxfs while no memory was available:
+-	 * SELinux must not be reported as disabled.
+-	 */
+-	check_default();
+-	cases++;
+-
+-	/* The same for a caller that sets the default mount point again. */
+-	check_unset();
+-	set_selinuxmnt(mnt);
+-	memset(mnt, 'x', sizeof(mnt) - 1);
+-	check_default();
+-	check_unset();
+-	assert(heap_copy == NULL && released == 0);
+-	cases++;
+-
+-	/* Any other mount point is still copied, and released once. */
+-	fail_strdup = false;
+-	faults = 0;
+-	set_selinuxmnt(other);
+-	assert(faults == 0 && heap_copy && selinux_mnt == heap_copy);
+-	assert(selinux_mnt != other && !strcmp(selinux_mnt, other));
+-	check_unset();
+-	assert(heap_copy == NULL && released == 1);
+-	cases++;
+-
+-	/* The default mount point remains usable afterwards. */
+-	set_selinuxmnt(SELINUXMNT);
+-	check_default();
+-	check_unset();
+-	cases++;
+-
+-	printf("selinuxmnt-oom: %u cases passed\n", cases);
+-	return 0;
+-}
 -- 
 2.56.1
 
