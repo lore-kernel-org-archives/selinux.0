@@ -1,98 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798660244;
-	b=mMYcER2J3jvxz0lZLEs3oiW2o5E0ehlBKcOzyv5X0D6SRgZsqwC6rOVB3XKX9CXmsbAg
-	 QobCMgCtKsOE2j0j2D74sGp9QYpYLL0HkuW3Pdzu5uabr9xsEX77PhBam75ZYCwQIW1YD
-	 zM4BAaUfiMKVOMH/Y1AnfC5oF5VfOhyxBoJR1lYRQiZzIJnsZN7mC0JSrBImjvbyHIiwF
-	 HyufPmYsaiO0qtdQ/DrwLq9iWK2LzRcMlvaf4dfxYHGWiVarNZq9YDI8Dv2+9OrLRiDlv
-	 4WBimFAKzAY11pQvcYW7hZLy6Oz9ydq1vRTXhZY3ySCSioF3KniA13zhedWZGxAKvBA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798660244;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798660900;
+	b=4Uxph8Mags1B0K01F71n5+anIWfk+lygtY+mSHU5EAum0fz4hNh8Wk3P/cAiqKi198CD
+	 KY7USI2C0Bt/31l56PVn+EXp8K68OyTikXXzTRPpoaqw4QIzOQ7BK+lo9R3f/ocmBRnbN
+	 SsYMd8rMJM5tK97xhNzTYub/9S/g6kOihEHTRIThgYIKEZRzUKgPLu4cF/uC1n6IWY6lH
+	 1GqJCo99KW6Y60Je9b/i9/8baOea0pYii7Bd4mvVSnNfelve1Xgj/tIghNTANVSunP5XD
+	 qK1BBJ+wSAVUe6X29TlGV093BWOmjGcv3/taXHe7YkKvFOJs+BuHKfKQPW07OA6B7ZA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798660900;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=PwktppD8uspY2d8M2OB/Kpcfo1G4H5yD8jZxu8ufaFA=;
-	b=hLm9+Ts3+nTN5pWYc5QzEYlK08XUo6Wwwlo6o3YoLXhPEnf1/Wwq/vW1Cf4e49I/muiB
-	 HupRRTPXEbsKQSz6lj8VwuTUc0iSeeIuLhJKKJcLHYOfwmkrubC4699e2qkSHkNOSbugu
-	 UQvFkFd7BLPPJ344A5101/LYOoHruXQG74XuAomHbBjqfncpD8Zx8jg6XjNCfKMof9bh9
-	 6DoIB5GSjq3hnxgxRb5LQVnwkylSQIp7QreLnWCqoZrJGY5Sc3vJtH4cjsP8jciDFmZLE
-	 1gIAvObXPf/Pw+oN4hVoqQJ+zrDItrURURS6MxUQJLN/z04xx3NwivbRn24eg8g3e0w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=27hxMl4M6zfFecIQeg8s+YXprxUrZ6Ma5uXwaI6veoM=;
+	b=xxyDiednlAplU3wyX0j6olbYV4Thyqa+DOuq4hgpPQdE5uNZfukh1mYZIz0Jdbs0Jy5j
+	 mzbb0C2+BOTtAUZsF8PKF9hCSpkgt2JWbaOLE7EdIy9IkvET1fstE2VrcYtpVXVJ6z7du
+	 zXvaaqFJ/kP9l1269SaPo7FTuXUbaWsc+BqiKXyWbOmzPD1ZvLRGmj2Rv2nusgD5r6Or9
+	 Qv9HKigOFqIbOAvsliOQwlIr57tD1wVfKLGGDJvXkrwj37d/0VbCj4szeCwNYpezjtkMQ
+	 QxKFGHrI460OcrWZsfYd8vhewoDxIiQMCKIzp8Zof99yWVBiPXyoF02l7pQZdUNt+FA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LLjZl1Hb;
-	arc=none smtp.remote-ip=209.85.219.41
-Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YyZ2MOjr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
+Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77AE9606A68A
-	for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 19:50:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77AE9606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50A6A606A31F
+	for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 20:01:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50A6A606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LLjZl1Hb
-Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-926505c05cbso60948746d6.3
-        for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 11:50:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YyZ2MOjr
+Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b7a47e4595so70887157b3.0
+        for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 12:01:39 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798660899; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Eq2PezF9GiupUJ0zY+tGgtmOspcjTDCGB4a8cRf7jUMGs6PX1XMNSdLO74YMB7B+F3
+         jAMjZkSrKHxNtWB6vmMAEm+lRPDcztfQWBTNUoUlOoPsew2pPloGM7O/smJVjZxlaNOO
+         219Q1MZnU6pok36pjwsQ357BjfjP2TR4PsHUeXfhsNRrXVyTU2sYecYUo3KWvLPQQKOo
+         rSrIj4xMI2RS/5oBuuz2dlgGgEGJP8EFDtnBtt2X38C76TvUIUgWVwVxzms4Dy6TtE3k
+         jtugMx+OZBOr6SqeDqYCV6AOzXDetlxUMhnKtOFDp9f5sKlgO3svD/SBGx9Wa1rL5WBv
+         hN/A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=27hxMl4M6zfFecIQeg8s+YXprxUrZ6Ma5uXwaI6veoM=;
+        fh=khqimLN1EPZxivVe//dFWdOoMEe0/brO5dlhQ2uc7ZU=;
+        b=nab2G3E8so6+mt5BkEYJTZphNx482+OTAblxvDTimkF/2Uy+I+7FSoB/xLL6Yb3blt
+         uYSmyPkCbmWXPxY4JiatneH+1myCbVVUaqf/a18i/q9ZkLiYpvsgMNQS2yjvr78OeXO0
+         uHlLioNoczO3cw8xbYGyh/KclxGC3WetywtnFwbGH3qsjXK/hnBmbbdRnSWcdSP2kblX
+         tnGhRULAK2wetCCZMURV6OOjdRpUtwyF4iTIR9bY0iQciL8ewGqG+sFMjSudtUB6W7SU
+         fgO+SdMDnP7wlRIlrlFlga40EyEh0x3AVpJ/16YJVXOqBwZ9sdYekc2XKQsiL3SmYY/Q
+         O6RA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798660243; x=1799265043; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PwktppD8uspY2d8M2OB/Kpcfo1G4H5yD8jZxu8ufaFA=;
-        b=LLjZl1HbHvYIWyQbsX7KyyGx/gYja3v6/8Y+HTIWtomqSdgzo3u4Jblp73sQ2zIbGm
-         9fFhk0DsESO30zlZAjWVrehrqvDVDVzJse674yVgvqJb4fMGdji9LJmaucj7CFR5W5x2
-         h9W+0qbdneH7G1SyUDFslKJkJ+PL/sk08eiXaoJfhPH7pYFaYywi10GwDTQ5lb7vfwJ4
-         auQqCQuwCfS0Ai/2LqSgPPcHO8TwOISKqoGfnrKVfDRvtYUuOXh3pSJY7HWTIiwqOQ2j
-         LKVnVcLV6bW2gpTaSWaVUraFTA4XMLISEqCzskDowo63mxXv751Vktqj5gBguG0/FgXn
-         tDkw==
+        d=gmail.com; s=20260707; t=1798660899; x=1799265699; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=27hxMl4M6zfFecIQeg8s+YXprxUrZ6Ma5uXwaI6veoM=;
+        b=YyZ2MOjrtOo2HRriLv0GmiP6aGMCQVLTZzFDKR2wIsXdY/cPGght4pJFUODuBkDays
+         hEjn8XBfbFzsfICAkoSz8LfIiaIHOlhzgg3JjFtTQpYSfUIYj01JDO3x3rfrG6Cz79bU
+         PS7+8g9k2O7CnaeRyuUOEnENYflS+Ij3DAZe0LlR5II1w3IJHRGVbr995jqkc+s0705P
+         E9eSh4dQolHx5A79eAtzgyWJrR8sA71A3cipyIEuavOK3J8lvL1qZnbA1HfXdM7P2eHl
+         Sp8tctefAaw81Asy7zbXfM28atTWSY4KmBAwEDu044KCUNizm4T21TIVuUBRUAZjmpca
+         cZ+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798660243; x=1799265043;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PwktppD8uspY2d8M2OB/Kpcfo1G4H5yD8jZxu8ufaFA=;
-        b=Sp00CcNyblc9rwyBPsYl7+uq8cPi+WRnN1usYB7prQO/HdSQe0c3SH8WspW3Cxc8ht
-         zhNdYoKi3n+5H7xc+RYfT0IKl54kKkyeHRNvEzCK/z4iPyLQe6eh+Qfwpwgmf+adQcU6
-         Qhv1AdP3OP8DvqkxgNXaUiP89npE1FK9xxraYvkH8EkBRTHBKyukjB1aWMZDcWNWm0R3
-         ndAFlknhIHJZGdLdfLnXrov9zAIjZo7LflQ4HMyyAe8/fFeIHROcaZr6KLFw9kH1JCaA
-         YD8FLXO65nKwAjKLfW6x8UU4o2sHh1a5PNAvPaAjn38tkCCL3N1CZlfSYw4F3R73EwD+
-         fqpg==
-X-Gm-Message-State: AB4q+uEas+OsSzSCpzr9cKINAXbCpuIHIp18vygzBSimMvbSpkon7ran
-	TqY17Dvefn1Q9G85QtmSSfbZt5sF1ZfRyDd5mj7iRBZR7KDrmIj4zbhLXd8JM6f3
-X-Gm-Gg: AZFdTZdXBuRZFO5A6d2ynZvY1VZWHlHSCciOJkBGrCdjJtu+PEvVYYmb1BTJn7ode31
-	aqtuLyE5eqN7Fli2EVLh4CPBF+cgWaeAiU9cbm9JkVzPkA/4V52FYYWVVMDmg48qz89wrwr0lU/
-	eAOoffkVQbF9CnHn02VR22tQwl6f1MvtBt9q1u9NeMhokpQhbUcxs0Yavapf9kzazP3y5LObfrt
-	lyGQnkxnk+kMgL0FmNprYYYRBherHxlXwgTgPaqryq1HFIOcvf2VjnKZ4YuV3CLmm3n228YN2g0
-	losZYUeTCYqW4vPWWHtqiAlPeRXasMneGdbThFn9mes77wETyrHW8X4bSGst+H4SoOom6FZaBP6
-	Q8vjwLpARck1OpwjNYmme0G3H8MKndDSR6cjK2RBr2I+EQlMY8M4bhiHvLDuAGsb8p4Gaqx8QTm
-	b0hqIfaMYtz9SZP2s87PdOubwvyWrrxbhMuH2Q/IC0UzvFYhv/fBb/gGqrKOKLDWHs//9RdcbXK
-	MSjPexFCqbVQKXtvqqT/fvQEiwR4l5do3torASsf+EvSIWDvM3xgmi56AY12qbacZIT5MKKGRev
-	Bbhp2vaP6wUH8c06gCD3Bkt5UDUm1uC4HjnVtFfTGbt2Sn41rzyuZmMRNV0vU8zLStToZ0w9ylA
-	WDbvAQd3rPoqgqZUjahJEDwicUb3H+GPCUuBPMt+xU3ACl4EmO5i9Dja/8PaRj75DBfjkpj+QIC
-	dtv5XqUE5UimgtRORkbTGSrs/2VTqSCEVRe6wcw4Ur6Bcem60yOhKS+MnFYChoy6BarYG3
-X-Received: by 2002:a05:6214:6307:b0:926:a8ad:e578 with SMTP id 6a1803df08f44-926a8adea19mr5202016d6.41.1798660243449;
-        Wed, 30 Dec 2026 11:50:43 -0800 (PST)
-Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9248314a9basm269284746d6.21.2026.12.30.11.50.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 11:50:43 -0800 (PST)
-From: Stephen Smalley <stephen.smalley.work@gmail.com>
-To: selinux@vger.kernel.org
-Cc: plautrba@redhat.com,
-	omosnacek@gmail.com,
-	jason@perfinion.com,
-	jwcart2@gmail.com,
-	cathy.hu@suse.com,
-	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 37/37] semanage: import: read a word in single quotes as what is between them
-Date: Wed, 30 Dec 2026 14:48:07 -0500
-Message-ID: <20261230194807.4107545-38-stephen.smalley.work@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261230194807.4107545-2-stephen.smalley.work@gmail.com>
-References: <20261230194807.4107545-2-stephen.smalley.work@gmail.com>
+        d=1e100.net; s=20260707; t=1798660899; x=1799265699;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=27hxMl4M6zfFecIQeg8s+YXprxUrZ6Ma5uXwaI6veoM=;
+        b=M8eLtYlRJ74a/jShcjeAjkJSPziJJSbjLHbOZSipxCZKlhBbTFLLegXGxZYeSRIGxb
+         p6KN2rs4PSjQ+964R2y1bG9VFKgwdfZRpA3f2QZXQK4eZckMnFJmLwbaJTuPR2xp48W9
+         C6demWzqfM8kLszdN0jCYcLFuFFS0YvFkWkBNeB9cNLpdpqfMH9Sny8eq9etDJR4S1jq
+         Iw3efrjvwUb8s5GvqTcoagspVjw0zmdeztMRUs/NiOorbVHTHkbXsJIyToB9TeuFmPyM
+         Edr6LgWJoodxv25FngneiMqjVTViPN7T8gfO4hV/0zFWajoQtxQ9RMx8pqBHW71XepAJ
+         1UMg==
+X-Gm-Message-State: AB4q+uGG6K1FkPPQrYkR+HbeCHxsBKdtvlyBFQPAhjZINbHPcad/4Uq1
+	qa0WSt1aafdZSH70KvON3Z9BF66yCGTINnOoo52g4CGE43WCUCCXNtl4oieeBIQFS5AXKhdNdHE
+	Y6eGUSSF//lizmlYGEv9QRobi6iKoVq/kX9LF
+X-Gm-Gg: AZFdTZd7EHwBRiaKjWvyBNqbSvdanscUZVeF/IpUksd4QK69F+lpbBZoGVFeDkLiRBL
+	B8Aqty7f891QnueGlDTh4rVeIQ969omUiHj+oBBFQF97UgVJcWZZ/orXBuBff0PSVxHVaV3WYcQ
+	Z8ptdzyy7SdF6Tl4g3hmq3xiAATU1pGJlVKHpFnO+SSWKf2BsZ/LlAoQ5BH3EGnDWJHKwxnBgud
+	DUbGyHQF1XQ4+p6uMreSlufIBLcUUI7ton6yNgnl/DG1oxSkp+9jKdNgq08KcEu/etsfFmF9a25
+	rWGOe8pwLo43py6TYG5+pSgFyXjoFxQXTVOhHl+2ibfIwfsUC1IR29+Y0FdcyAKG2Dw2EIaSOlY
+	Tk12dIx8U43iNnaNg1kYo7ekdhQ4n5yFfqo8wmXIb/c3u0t5PzHeHr6Tg9GjzCNe/9kSBeDWTnp
+	SV5ges58oMp8y1W4dMBzo1bNO3fYbro0ZGp01h9PdrWLe/5vjFSXgM8tumG1VywXav26kmG6GH7
+	CM/hZ8Z
+X-Received: by 2002:a05:690c:7208:b0:8b7:5eb5:9f72 with SMTP id
+ 00721157ae682-8b919330497mr92423797b3.22.1798660898824; Wed, 30 Dec 2026
+ 12:01:38 -0800 (PST)
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -102,138 +105,50 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261230184629.4049328-2-stephen.smalley.work@gmail.com>
+In-Reply-To: <20261230184629.4049328-2-stephen.smalley.work@gmail.com>
+From: Stephen Smalley <stephen.smalley.work@gmail.com>
+Date: Wed, 30 Dec 2026 15:01:28 -0500
+X-Gm-Features: Aa3M54qgxehDQn65W17xYpFlseiR6cUgbLXDwlWT_e1qPI8iRuG3pXgMhuX-Pww
+Message-ID: <CAEjxPJ4rwKGwAP2co_drujPmC4MDOG4SpY8YbiHuXqE98taVzA@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] mcstrans: cache only canonical translated levels
+ from client requests
+To: selinux@vger.kernel.org
+Cc: plautrba@redhat.com, omosnacek@gmail.com, jason@perfinion.com, 
+	jwcart2@gmail.com, cathy.hu@suse.com, Inanna Malick <inanna@recursion.wtf>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-semanage export writes the expression of a file context rule in single
-quotes.  The import splits a line at white space and looks at each
-word for double quotes first, so the rule
+On Wed, Dec 30, 2026 at 1:47=E2=80=AFPM Stephen Smalley
+<stephen.smalley.work@gmail.com> wrote:
+>
+> From: Inanna Malick <inanna@recursion.wtf>
+>
+> Commits 357afe0f82d5 ("mcstrans: cache only canonical raw levels from
+> client requests") and 932a0a575e65 ("mcstrans: cache computed
+> translations only in the requested direction") restricted
+> trans_context() to caching only canonical raw spellings so noncanonical
+> variants cannot consume cache entries.
+>
+> In level_in_domain(), the to_raw path still passes client-supplied
+> translated strings directly to add_cache(..., TRANS_TO_RAW) for single
+> levels and for both halves of a range. Because compute_raw_from_trans()
+> matches base classifications and modifier words case-insensitively,
+> trims configured whitespace, drops stray separators, and ignores
+> remaining non-alphanumeric bytes, an unprivileged local client over the
+> world-accessible /var/run/setrans/.setrans-unix socket can supply up to
+> CACHE_MAX_ENTRIES (65536) distinct noncanonical spellings of a single
+> level (up to MAX_DATA_BUF =3D 4096 bytes each). This pins roughly 245 MiB
+> of un-evicted heap memory per domain in mcstransd and saturates the
+> shared domain->cache_entries limit, disabling caching for both
+> raw_to_trans and trans_to_raw lookups for all clients in that domain.
+>
+> Mirror add_cache_from_raw() with add_cache_from_trans(), caching a
+> computed translated level in trans_to_raw only when it matches the
+> canonical translation for the computed raw level.
+>
+> Signed-off-by: Inanna Malick <inanna@recursion.wtf>
+> ---
+> patch 1/2 is unchanged from v1; only patch 2/2 changes.
 
-    fcontext -a -f a -t shadow_t -r 's0' '/srv/[a"]+'
-
-is refused with "Unterminated quote in import data": its one double
-quote is taken for the beginning of an argument in double quotes.
-With two of them, the single quotes stay in the expression.  And the
-quotes are stripped from both ends as often as they are there, so
-'/srv/c'' is read as /srv/c, which is another rule.
-
-What semanage export writes can thus not be imported again for such
-a rule.  A failed import that has deleted the rule cannot put it back
-either and names it as not restored, and when it puts back another
-rule that came before it, it cannot move it and adds the other rule
-as the last one, see the previous commit.
-
-A word that begins and ends with a single quote is now read as what
-is between the two.  Words without quotes, arguments in double
-quotes and arguments in single quotes that are more than one word are
-read as before.  The only words that are read in another way are
-those in single quotes that have a double quote in them, or a single
-quote next to the one at either end: they were refused or read as
-something else.
-
-Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
----
- python/semanage/semanage                 | 17 +++++---
- python/semanage/test-import-deletions.py | 52 ++++++++++++++++++++++++
- 2 files changed, 64 insertions(+), 5 deletions(-)
-
-diff --git a/python/semanage/semanage b/python/semanage/semanage
-index be95e0585f95..0ca5b62e916e 100644
---- a/python/semanage/semanage
-+++ b/python/semanage/semanage
-@@ -817,6 +817,14 @@ def mkargv(line):
-     ret = []
-     i = 0
-     while i < len(l):
-+        # A word in single quotes is what is between them, as semanage
-+        # export writes a file context expression: a quote in it is one
-+        # of its characters, and begins no other argument.
-+        if len(l[i]) > 1 and l[i].startswith(squote) and l[i].endswith(squote):
-+            ret.append(l[i][1:-1])
-+            i = i + 1
-+            continue
-+
-         cnt = len(re.findall(dquote, l[i]))
-         if cnt > 1:
-             ret.append(l[i].strip(dquote))
-@@ -1027,11 +1035,10 @@ def fcontextOrder(parser, before, current, missing):
-     # Returns the lines of the rules to remove, the lines to add in their
-     # order, and the lines of the rules that have no place.
-     #
--    # A rule whose line cannot be taken apart, as one with a double quote
--    # in its expression or with an expression that begins with "-", has
--    # its place like the others, but it cannot be removed and added
--    # again. Nothing is moved past it: None is returned if it is behind
--    # the place of a rule to add.
-+    # A rule whose line cannot be taken apart, as one with an expression
-+    # that begins with "-", has its place like the others, but it cannot
-+    # be removed and added again. Nothing is moved past it: None is
-+    # returned if it is behind the place of a rule to add.
-     #
-     # An import can delete every local rule of a large set, and this is
-     # done under the transaction lock: each list is gone through once.
-diff --git a/python/semanage/test-import-deletions.py b/python/semanage/test-import-deletions.py
-index 8acb4e0fb1e9..4026e3d8cfeb 100755
---- a/python/semanage/test-import-deletions.py
-+++ b/python/semanage/test-import-deletions.py
-@@ -466,6 +466,58 @@ class ImportDeletionsTests(unittest.TestCase):
-         self.assertEqual(self.specs(), specs[1:] + ["/prior"])
-         self.assertEqual(self.label("/srv/a"), "test_data_t")
- 
-+    def test_quotes_in_an_expression(self):
-+        # semanage export writes an expression in single quotes. A quote
-+        # in the expression is one of its characters: the line is read as
-+        # the rule that it was written for, by an import and when a failed
-+        # import puts a deleted rule back before it.
-+        args = types.SimpleNamespace(noreload=True)
-+        specs = ["/prior", "/srv/.*", '/srv/[a"]+', "/srv/[b']+", "/srv/c'", "'/srv/d", '/srv/"e"']
-+        records = seobject.fcontextRecords()
-+        with mock.patch.object(sys, "stdout", io.StringIO()):
-+            records.add(specs[0], "test_t", "a", "s0", "system_u")
-+            records.add(specs[1], "test_t", "a", "s0", "system_u")
-+            for spec in specs[2:]:
-+                records.add(spec, "test_data_t", "a", "s0", "system_u")
-+        self.assertEqual(self.specs(), specs)
-+        exported = command.customizations(args)
-+        parser = command.createCommandParser(importing=True)
-+        self.assertEqual([command.recordKey(parser, l)[1] for l in exported], specs)
-+
-+        def check():
-+            self.assertEqual(self.specs(), specs)
-+            self.assertEqual(command.customizations(args), exported)
-+            self.assertEqual(self.label("/srv/a"), "test_data_t")
-+            self.assertEqual(self.label('/srv/"'), "test_data_t")
-+            self.assertEqual(self.label("/srv/b'"), "test_data_t")
-+            self.assertEqual(self.label("/srv/x"), "test_t")
-+
-+        check()
-+        commits, code, stderr = self.fail_import(
-+            "fcontext -d -f a /prior\nfcontext -a -t nosuch_t /bad\n")
-+        self.assertEqual((commits, code), (2, 1))
-+        self.assertNotIn("cannot be put back", stderr)
-+        self.assertNotIn("could not be restored", stderr)
-+        check()
-+
-+        # all of them are deleted, and put back
-+        commits, code, stderr = self.fail_import("fcontext -D\nfcontext -a -t nosuch_t /bad\n")
-+        self.assertEqual((commits, code), (2, 1))
-+        self.assertNotIn("could not be restored", stderr)
-+        check()
-+
-+        # what semanage export writes is imported
-+        lines = "fcontext -D\n" + "".join(l + "\n" for l in exported)
-+        self.assertEqual(self.do_import(lines, self.specs), [[], specs])
-+        check()
-+
-+        # other arguments are read as before
-+        self.assertEqual(command.mkargv("login -a -s 'test_u' -r \"s0 - s0\" -R 'a b' x"),
-+                         ["login", "-a", "-s", "test_u", "-r", "s0 - s0", "-R", "a b", "x"])
-+        self.assertEqual(command.mkargv("user -a -R '' -r 's0'-'s0' ' x '"),
-+                         ["user", "-a", "-R", "", "-r", "s0'-'s0", " x "])
-+        self.assertRaises(ValueError, command.mkargv, "fcontext -a -t test_t \"/a b")
-+
-     def test_order_of_restored_file_contexts(self):
-         def rule(path, setype="test_t"):
-             return "fcontext -a -f a -t %s -s system_u '%s'" % (setype, path)
--- 
-2.56.1
-
+This series has been merged. Thank you!
