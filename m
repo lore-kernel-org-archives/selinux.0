@@ -1,101 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798648040;
-	b=H4ZnLOw1NTO8ukosMTdIOFF25DNz/hX5XZUIYO5hMfEsdYcaDM7YVnzS+X9bFh9G089Q
-	 zusVA0qX3o9jQ4UOAfGQeQdUJR2J9Am+0Bc1tYwpoOqrIqQf+6e69cO6/vmt77esTGoQq
-	 /hHpUhoHU7W4idyxnyxS2pJzyAFA19FMNZpwYjRIzmanE0Z2z/rbKr0r6CPXkAb2fZEj6
-	 ay1bBB/w68i9V27vbLKvjsytPMhjg9V4LkXH7fjPLSKOFqSsC3CWVYNk2YvgqcYTHewrD
-	 0vVJMj7vJ11wDqa46mKHumFVqcCWXCGO3xopkb9H3kJho8Ng2DOUB8irQl7qPK8F+jA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798648040;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798656426;
+	b=i9ZTzF4LV8pJgp4t8EhHHPFRwoRTPtK8AQ6kT8pKcJmmTXsgqgG93GIKCAnwy2FFP2al
+	 UqGhGNHNJDQgkRoyz5hGTNP3lBYHc5yFdDRnibi1w6Rj2jX0tjJ16GFzb67tCfkjr4EZe
+	 XyFP8Uun3LWsb2x7vcktvwSt78PQ+pd7GLevoYM4iJEGojpvZ+ucVWiSagNkssaPKc4Mv
+	 t0ZORGajJMRPlvKhOzdAjGFFIZ++4yfac1Xef0C4a+I9QspOHV8UMknRxafutTylp0rBQ
+	 L5VnbXtZq9JXBfCx+Txe1T7fHAoB+fJboha6LoA6Ff/iyGQbrkzrEXh2cWlaWiMFgdQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798656426;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=K74/Pntmduho8JZH4WUW2QlZYEnj3Nn+GWuBiuySo1o=;
-	b=piD8LKN0ZPOsZyssovKsMuK8Z/VWjhZKNdGdfdAINmOcvVRyVVxr9vm3znEAZk7LRNWY
-	 n8rlbo0S/Q8r0peRGo8KXNRaKXRAgP6i9yYRVF8HXAtTKHEG3MPQ0Qmynrag3I2e+ptt5
-	 D7MFrUW4ggQu1UEZ1XMNoIogdagCjp3xf/W2bL/Loh+CkvJzyExohHkWOehm/BboL7wmq
-	 QMQfEHtYazu3pgDlno7+xZC/BEtBC0Rr/MTNOeazaFyMixeB8twKfJcM/44VGYYxM2lwq
-	 x9Zx7QagZdiVjLxYd6UV3F7KOIz0ElopkufgB6ERgGkYwU7ha18HZyrycEMpKmPmrqA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=paul-moore.com;
-	spf=pass smtp.mailfrom=paul-moore.com;
-	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=Wckm9a+7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=m61Nwd1wZYO/7e8pkeiqWAA9X42s4PxPjcxebZQoUX8=;
+	b=BjoLiwnrYQ5nlZuMGXR82B3ybBGSZBHbh2VR9Vw/6TtyR3zuHoRnWMSN5N4nCXWlPCeo
+	 /pnyjFAiPVPBAVtDbYCWDJDkUs1DgVC49TwQg7saXWxhWUVttKh1J69HyinMlqk0A8DQn
+	 MB/nixZvE2wqY5kOQcAOUnCQuuxd16cWTuvVWotkrKpWiB2H4ERR1Lp2FzxYGUUehZiCm
+	 Onw/xADSeYPuUyygxPvOq/ybHQrL39ncktGqAqV/ZOEA3jdHHW2NTXxYoNIL2uppJZPrx
+	 hZntAmHDeDFXnRF0sKrTCDBlBjjofSdFRMrVVGqXSMWfn25J2fzESZv9WvsQVk70Yog==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R6hTj2fN;
+	arc=none smtp.remote-ip=209.85.160.179
+Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50F8D606A684
-	for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 16:27:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50F8D606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31033606A68A
+	for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 18:47:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31033606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=Wckm9a+7
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f743644693so41408795ad.3
-        for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 08:27:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798648040; cv=none;
-        d=google.com; s=arc-20260327;
-        b=G2mEx6DCvnWl7nlnwCcvNW8N6TG37/7Hnlr/jmphsqpcFMh+iBf0Jtn6dr+hFLohs0
-         1jRbwVKdOxfo8Xj0ap6oDTlG32UT9iiBe3eRGjHSS2A4h0AoOK4U1XtXgvlvjPUqDSB1
-         x5IajH9MM5gXEU/DCs9/GjOWGwRhCUGbJ1YuP2T1wKCosrzA4n5N/GS0OgihELqGy60+
-         rGAW6RpxrB8S7M3wJN4WgU5ewMVs+oe6IhKf5gTZJJDOvdpuk+xiDj4Qzi8WVeP1sOZO
-         t1wcXCpLGbR1GSXoH/kd+5nY32egSMVbmLW8ec4QrvCTzoWB5nOvgv69xjbgTXu8UaGs
-         Pfvg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=K74/Pntmduho8JZH4WUW2QlZYEnj3Nn+GWuBiuySo1o=;
-        fh=3qbdpCKrkaxRB8BFjfylNULIAfMMzaIsKyXw+5WLjPc=;
-        b=dpqqfieeb+nXBJhic7xc5As4mJJfMUjxe6PJWTrbGEDM2BBW1f6YBMWwnRYLY7QB7n
-         X1WxMMkvIx9CXK6wUxkDVSCTHAEnCY4S8m5y0OpMSQOTY5rH3hEuf4n02pOtVo90gk+/
-         /hB330BvB66ICwzpy7bc7b4IajEcFXRzUFMbZWNwyNzhrmoSPwQ4datxIbdvGTI9eAeC
-         MA3MNewhk8u5OdpOQITlcfedi0omkI+YKdWJHLAKf1ChMgAeDEx8lKJlSrLknnyfdlRD
-         GNixCDFf70PCSLIgSvdrJZLDV8cwQVukEVRN8gp9QX4WXxVj+RaHUiONO8Ti7GGSIoY0
-         Q8wQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R6hTj2fN
+Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-55f5dd35dd8so74240551cf.2
+        for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 10:47:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1798648040; x=1799252840; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=K74/Pntmduho8JZH4WUW2QlZYEnj3Nn+GWuBiuySo1o=;
-        b=Wckm9a+7OyTfHmPk24Ty7dTRZ80lHTlG2N+M5xI67AOGeU1F4goW/ubupdz0l01FwJ
-         E/m1mLunbKm113F9mw70iG6oHXWPwpy8ze6yg5jpPCaeEepDDypJIcY7SS/NpLeF9PWr
-         ScNKrTDUepePWu5KiXYW/JSxlscW6CfsxdmFKy2zdeeH67y4x2lPUQMZ5X7e8PnJ/bej
-         4E6GQjPf9qD8HXnoA5n9uLKohi1sH9Gc/zjtqr6q/2sV32/ionO4SeDbafHHQxkJ1b2z
-         dWZlO+yMkx7AHGLS2GA2DxGJRMJgl5mC8M7PUX8EEavx7c549Pc4nio0IU7lE6YY9V8Z
-         kc0Q==
+        d=gmail.com; s=20260707; t=1798656425; x=1799261225; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=m61Nwd1wZYO/7e8pkeiqWAA9X42s4PxPjcxebZQoUX8=;
+        b=R6hTj2fN4O2mjI2SXYvoP9fjsfOg90y7x0amDLwmj6109BRZX6QrdBH9M12rK7lwWP
+         qbDtKEJphBtTdeSSMbyiNir7/QCG6a/7Aup4pkTNktfj/Y8XynnCmhc3fjwwXSCe+4Bm
+         YG0SUu55VB8IXZd5Ad5ON+eLPWl8BWuwNDhZPLkMKyQ+X2unhahEQaWq8MsPS9XS1EC1
+         utB34ix+fwhC8DeSTGW9a29RtUYW7Mu+MqQCXkOzuxnRzzUNdToSUgBWDX6Oa9W9AONz
+         J5UeUzeczon65DSqS7fKCM4NAXiEYEtULeArjvD2Ii549lOA6/hxfxvS2l8F64Co+JRG
+         g5eQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798648040; x=1799252840;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=K74/Pntmduho8JZH4WUW2QlZYEnj3Nn+GWuBiuySo1o=;
-        b=Nwz9dCvxDmUL21AswN3rXOTyG7iU1otxYw+VkiUiNAjmlX8OCDss3eDb9chtbFHA0e
-         lvpRtXwqNQISJWm6RxQkybbiQ3ja5MrHoJJ0km5DInBmWyiduscpJrsfMEzKkrvv3LzK
-         m81PFkjEWLl80PFSHsrSdL1srznCiqd+9oUR8fmmHCtGD7W/IxAgWmAO6RY+xafWmapb
-         EtoQUHnFOYQSoVYqDLpVCMRm1Yo6/q8kbseinJ4mbMmmqnzysShYVApsSilEnhK9kOhZ
-         azvhlxjZLBH8N6refkxTNXGKW8HOsCdO7Z8bHnQLwoTmS9cCK3G/YvJyUsyT66X+ITVM
-         YX6w==
-X-Forwarded-Encrypted: i=1; AL+hErHWtf1AtceFGf6vK6I4GHVo2A8YPY/pEiCYjUIqjKbwQY9y/nt7nLG02i6tEe4u5fyzg3sBGSHh@vger.kernel.org
-X-Gm-Message-State: AB4q+uFysuLKdB/4VhYLua7h2K0/KoIIXAz5FJFPGJIgI6/3RRmSrgDm
-	BqSGjWNWOWtTxLitqNpOw6w9Lj+Es+qoA/FaUm2PjGUFcSfwC+krCmTgRABxq1sh91SCMOAzK9D
-	a5V8ShqYWm+r4gdmr1gTsF4WpyR+VeQ/7nlnxfqSn
-X-Gm-Gg: AZFdTZcjoAft0Ivr69P279esk+luUYskjfPW/zOsYMNYemvHBvRJEr489JZ9J2ZpMdg
-	tTLEptKaShM3lEVvFrxjp6mgr2q1D6Axj2q8jUoeR8jCruLd30nCbMRuMMxvkp/0nDwd4GftI3n
-	nFplGuNua5yXqWLExC7t0pIedLt7GbKg9ZW5OzBsN4H94sac4xodGC0FP0Nt0ft5a9+WYQAenaB
-	8BgsrveEpLeeKAfTDGd0JIbui20yu0io76JadneQtoAgN8fApF5ucJjMEQuStjZFJLxzHwHBQmy
-	Uwe1lf2iyhtcpu5W5gLHom+n/xRCOcYovYrjOf8Die/2cZ34EFX5AnREFc68DfNhxT3DcBzQdV2
-	pjcAXZZ1HLHSrt16NUKsLrh4FoKGNSkW4dZXPN8b8iIC81Bigxwid1DT10F6H13Ngh5DWfpDxnS
-	e4m5WNWcm9/0802nbVbmFe6sZ57O1nlR9H1ZA7w/xThijWeqLctg==
-X-Received: by 2002:a17:90b:5606:b0:3bc:1581:1bb5 with SMTP id
- 98e67ed59e1d1-3bc15811df6mr15802720a91.65.1798648039383; Wed, 30 Dec 2026
- 08:27:19 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798656425; x=1799261225;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=m61Nwd1wZYO/7e8pkeiqWAA9X42s4PxPjcxebZQoUX8=;
+        b=Uu6YXoHNRIG9OflFNAqzxvmp2Od29CFlUtdMANhjWSS8WEm9SWYn4NLFSwf61aSK5m
+         6g5D41wMKEXm0mYBiqCV3OmQacthym6jAOA4rtbZo7GrCB47/MIGCDaSywVcct6ewz+O
+         5/Ri46ZXzvJeTScLV+MXCa/n8571r2lU1KWsQ84kozAVg2Hk0UarWiqkQLceMUFjPHX7
+         cA3FdfVdKu1vNIa0/t6CuzZXsFcsrUNKe0fKjae0QKNgnqUMtKade2PeakM67EkovBvu
+         b2BClC9u9e8fHS7tbMNIHFuz8hQ3BKiYmyi2fBzDLP34ZfSSDNjkhWyEgtRvx3Tzsv3V
+         w+WQ==
+X-Gm-Message-State: AB4q+uGem3u6zhBqY2WyYtdJn21VwJhTDOghNI8CuCXDIaEzysqAfgFI
+	nokcmBrobR8OhsEM7Qg30QHmvMJya8VwSaQP+cU8vGxiib3b1qxjhoqN678d9oJv
+X-Gm-Gg: AZFdTZdaVvnbujZmAPF0+Jl02KLsaNkCE6gtCQtC2Zqn/gDzHYa685NMqysofgZRjrO
+	4givPVqVbhNDojqiE9qwQ70n4IprNRZ1h3XlFEkqJC5h5RPRQ1I104IC4CP8Qix0y2jQLad0uBF
+	Xqycp7ag7NtPVmH0v8AkUUO41A8oqILu1FARQ7U47xRDqxpOhFCL6dDR01JYA3qDLFWAuEjzrcg
+	FUYG4TeRbHAtZR7uyYy2h89cSZ7b5EPrZKsoSEtZBckAdylZl4YOOE3qM8R871/tVgNa5KPFH0t
+	SIYfdJL/KLZGqfmkxfnvZTOC8TsLWzoegwyzWuSVqxjOzurwscE+pRVBg0Ej/SUFRkdfBD3FgEp
+	UcHtVGyYalspD/HAnKHS+bHST4AKnyEEyv5bPbKbeyHj9Or8n3wKmLQYmkg0lYCA3fo44SKkLcN
+	thvVklZIlAW+jF2nGxIdVdv0ZmAeOPCCQEl4U7vJmK9gSpDplk0HJCxZWTVia1/4U7PxVsVMgo/
+	L4a7M4UeWP7KLNqzT+3fJ7z4UNdSDDKpqJ0jEtvqplctbpZkhw+GhTmoRZh819EkewRaKEafiF+
+	xeOCb3klmN3VzII7Bd/cOdeGEtvV416wRkxCcJmvA4U/CE75K8gOgJADaiRK6a0z8NbpFoumN1r
+	GK0fSyoG07RZt6MgFZ3ufFf/srKO6+J1TgKiVj57WSQ1bMezXixID+S5A/gYx+MnivaEYwxlk/r
+	fwuFRZybdTet1b+TotahFlZCczRZMecREPdbyvnWkQrPlpGZtF7uNemXKxsDV8V4qsPBKW
+X-Received: by 2002:a05:620a:5390:20b0:956:3819:eda3 with SMTP id af79cd13be357-9563819ee0bmr3249801485a.7.1798656424963;
+        Wed, 30 Dec 2026 10:47:04 -0800 (PST)
+Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df522e35sm2620719085a.24.2026.12.30.10.47.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 10:47:04 -0800 (PST)
+From: Stephen Smalley <stephen.smalley.work@gmail.com>
+To: selinux@vger.kernel.org
+Cc: plautrba@redhat.com,
+	omosnacek@gmail.com,
+	jason@perfinion.com,
+	jwcart2@gmail.com,
+	cathy.hu@suse.com,
+	Inanna Malick <inanna@recursion.wtf>
+Subject: [PATCH v2 1/2] mcstrans: cache only canonical translated levels from client requests
+Date: Wed, 30 Dec 2026 13:46:29 -0500
+Message-ID: <20261230184629.4049328-2-stephen.smalley.work@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -105,129 +98,320 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261230130025.11225-1-danishkhateeb03@gmail.com>
-In-Reply-To: <20261230130025.11225-1-danishkhateeb03@gmail.com>
-From: Paul Moore <paul@paul-moore.com>
-Date: Wed, 30 Dec 2026 11:27:06 -0500
-X-Gm-Features: Aa3M54rzIp6knKYFRN3y5fIydQ_hh8005yCnkUNj0QzduPqTVJbu-L_UGqxA5-8
-Message-ID: <CAHC9VhRq0Q3xXzY0ov+d4tZf=PBkR25rGPNJMF=DzraPWec0Ow@mail.gmail.com>
-Subject: Re: [PATCH v2 1/2] selinux: don't check setfcap when creating a
- nested user namespace
-To: Danish Khateeb <danishkhateeb03@gmail.com>
-Cc: Stephen Smalley <stephen.smalley.work@gmail.com>, 
-	John Johansen <john.johansen@canonical.com>, Georgia Garcia <georgia.garcia@canonical.com>, 
-	=?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>, 
-	=?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	Christian Brauner <brauner@kernel.org>, Serge Hallyn <serge@hallyn.com>, 
-	Bradley Morgan <bradley.morgan@linux.dev>, "Dr. David Alan Gilbert" <linux@treblig.org>, 
-	Adam Williamson <adamwill@fedoraproject.org>, selinux@vger.kernel.org, 
-	apparmor@lists.ubuntu.com, linux-security-module@vger.kernel.org, 
-	regressions@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 30, 2026 at 8:00=E2=80=AFAM Danish Khateeb
-<danishkhateeb03@gmail.com> wrote:
->
-> Since commit 2397c70f7645 ("userns: Let LSMs deny the CAP_SETFCAP
-> snapshot for mapping uid 0"), creating a user namespace asks the LSMs for
-> CAP_SETFCAP, and if they deny it, the namespace can't map uid 0.
+From: Inanna Malick <inanna@recursion.wtf>
 
-Looking at this quickly I don't really like the special casing with
-CAP_OPT_USERNS_CREATE in the SELinux code.  (Re)reading commit
-2397c70f7645 and the motivation in the description, I think the best
-option now is to revert 2397c70f7645 and find a different way to
-handle this.
+Commits 357afe0f82d5 ("mcstrans: cache only canonical raw levels from
+client requests") and 932a0a575e65 ("mcstrans: cache computed
+translations only in the requested direction") restricted
+trans_context() to caching only canonical raw spellings so noncanonical
+variants cannot consume cache entries.
 
-> Existing policies never had to allow that.  In Fedora, xdm_t can create
-> user namespaces and has cap_userns { sys_admin }, but not setfcap, so
-> bubblewrap fails there:
->
->   bwrap: setting up uid map: Operation not permitted
->
-> "bwrap --dev" maps the user to uid 0 in one namespace, and then maps that
-> uid 0 back to the user in a second one.  It has all capabilities in the
-> first one, so this used to work.  GTK loads images in such a sandbox, so
-> lightdm-gtk-greeter aborts and there is no login screen.  The check isn't
-> audited, so nothing is logged either.
->
-> Only skip it if the parent isn't the initial user namespace, so that root
-> without setfcap still can't map uid 0.
->
-> Fixes: 2397c70f7645 ("userns: Let LSMs deny the CAP_SETFCAP snapshot for =
-mapping uid 0")
-> Reported-by: "Dr. David Alan Gilbert" <linux@treblig.org>
-> Closes: https://lore.kernel.org/all/ayr3aPtaYJyujvp4@gallifrey/
-> Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
-> ---
->
-> Notes:
->     v2:
->     - Only skip the check if the parent isn't init_user_ns. With v1, root=
- in a
->       domain without setfcap could map uid 0 again, like before 2397c70f7=
-645.
->       Found by Sashiko.
->     - I didn't add the Reviewed-by tags for v1, because the check has cha=
-nged.
->
->     v1: https://lore.kernel.org/all/20261225024254.88465-1-danishkhateeb0=
-3@gmail.com/
->
->     Serge: I kept CAP_OPT_USERNS_CREATE, because SELinux needs it to tell=
- this
->     check from a normal CAP_SETFCAP one. If you'd rather do it another wa=
-y, I
->     can change it.
->
->     Reverting 2397c70f7645 would fix this too, but then a task that Landl=
-ock
->     denies CAP_SETFCAP (new in 7.5) could still map uid 0. With this seri=
-es
->     that is still refused.
->
->     2397c70f7645 is marked for stable. If it gets backported, it needs th=
-is
->     series and 8db7265b44a2, which adds CAP_OPT_USERNS_CREATE.
->
->     Tested in a VM with Fedora 45 (selinux-policy 45.23-1, enforcing) and
->     a79543c10b20, with KASAN and lockdep:
->
->                                       before    v1      v2
->       lightdm login screen            missing   shown   shown
->       in xdm_t, as user lightdm:
->         bwrap --unshare-all --dev     EPERM     ok      ok
->         unshare -r unshare -r         EPERM     ok      ok
->       in xdm_t, as root:
->         unshare -r                    EPERM     ok      EPERM
->
->     The namespaces setfcap_test selftest passes, and the results of Landl=
-ock's
->     cap_test are the same before and after.
->
->     An LLM was used to help with this patch.
->
->  security/selinux/hooks.c | 4 ++++
->  1 file changed, 4 insertions(+)
->
-> diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-> index 54bec0ff7680..1b105d705fbc 100644
-> --- a/security/selinux/hooks.c
-> +++ b/security/selinux/hooks.c
-> @@ -2261,6 +2261,10 @@ static int selinux_capset(struct cred *new, const =
-struct cred *old,
->  static int selinux_capable(const struct cred *cred, struct user_namespac=
-e *ns,
->                            int cap, unsigned int opts)
->  {
-> +       /* Policies that allow creating user namespaces may lack setfcap.=
- */
-> +       if ((opts & CAP_OPT_USERNS_CREATE) && ns !=3D &init_user_ns)
-> +               return 0;
-> +
->         return cred_has_capability(cred, cap, opts, ns =3D=3D &init_user_=
-ns);
->  }
+In level_in_domain(), the to_raw path still passes client-supplied
+translated strings directly to add_cache(..., TRANS_TO_RAW) for single
+levels and for both halves of a range. Because compute_raw_from_trans()
+matches base classifications and modifier words case-insensitively,
+trims configured whitespace, drops stray separators, and ignores
+remaining non-alphanumeric bytes, an unprivileged local client over the
+world-accessible /var/run/setrans/.setrans-unix socket can supply up to
+CACHE_MAX_ENTRIES (65536) distinct noncanonical spellings of a single
+level (up to MAX_DATA_BUF = 4096 bytes each). This pins roughly 245 MiB
+of un-evicted heap memory per domain in mcstransd and saturates the
+shared domain->cache_entries limit, disabling caching for both
+raw_to_trans and trans_to_raw lookups for all clients in that domain.
 
---=20
-paul-moore.com
+Mirror add_cache_from_raw() with add_cache_from_trans(), caching a
+computed translated level in trans_to_raw only when it matches the
+canonical translation for the computed raw level.
+
+Signed-off-by: Inanna Malick <inanna@recursion.wtf>
+---
+patch 1/2 is unchanged from v1; only patch 2/2 changes.
+
+ mcstrans/src/mcstrans.c                     |  30 +++-
+ mcstrans/tests/.gitignore                   |   1 +
+ mcstrans/tests/Makefile                     |   7 +
+ mcstrans/tests/test_trans_cache_canonical.c | 184 ++++++++++++++++++++
+ 4 files changed, 221 insertions(+), 1 deletion(-)
+ create mode 100644 mcstrans/tests/test_trans_cache_canonical.c
+
+diff --git a/mcstrans/src/mcstrans.c b/mcstrans/src/mcstrans.c
+index 6626504cb2b3..8e39492b5b1a 100644
+--- a/mcstrans/src/mcstrans.c
++++ b/mcstrans/src/mcstrans.c
+@@ -2001,6 +2001,34 @@ static int add_cache_from_raw(domain_t *domain, char *raw, char *trans)
+ 	return rc;
+ }
+ 
++/*
++ * Cache a raw level computed for a translated level taken from a client
++ * request. Keep noncanonical variants from consuming additional cache entries.
++ */
++static int add_cache_from_trans(domain_t *domain, const char *raw,
++				const char *trans)
++{
++	int rc = 0;
++	const char *cached;
++	char *canonical;
++
++	if (domain->cache_entries >= CACHE_MAX_ENTRIES)
++		return 0;
++
++	cached = find_in_table(domain->raw_to_trans, raw);
++	if (cached) {
++		if (!strcmp(cached, trans))
++			rc = add_cache(domain, raw, trans, TRANS_TO_RAW);
++		return rc;
++	}
++
++	canonical = compute_trans_from_raw(raw, domain);
++	if (canonical && !strcmp(canonical, trans))
++		rc = add_cache(domain, raw, trans, TRANS_TO_RAW);
++	free(canonical);
++	return rc;
++}
++
+ /*
+  * Compare two raw levels by value.  Return 1 if they are the same level,
+  * 0 if they are different levels and -1 if either is not a raw level.
+@@ -2084,7 +2112,7 @@ static int level_in_domain(domain_t *domain, char *level, bool to_raw,
+ 		 * not be cached as a single level.
+ 		 */
+ 		if (*out && !strchr(level, '-'))
+-			rc = add_cache(domain, *out, level, TRANS_TO_RAW);
++			rc = add_cache_from_trans(domain, *out, level);
+ 	} else {
+ 		*out = compute_trans_from_raw(level, domain);
+ 		if (*out)
+diff --git a/mcstrans/tests/.gitignore b/mcstrans/tests/.gitignore
+index af4f0c2cd5f5..1154b40b9cbe 100644
+--- a/mcstrans/tests/.gitignore
++++ b/mcstrans/tests/.gitignore
+@@ -11,3 +11,4 @@
+ /test-whitespace
+ /test-domains-range
+ /test-stray-separators
++/test-trans-cache-canonical
+diff --git a/mcstrans/tests/Makefile b/mcstrans/tests/Makefile
+index 4a0ab2252cd3..d4157cba8030 100644
+--- a/mcstrans/tests/Makefile
++++ b/mcstrans/tests/Makefile
+@@ -27,6 +27,7 @@ test: test-color-range-error test-include test-read-back test-client-table test-
+ 	LD_LIBRARY_PATH="$(CURDIR)/../../libselinux/src$${LD_LIBRARY_PATH:+:$$LD_LIBRARY_PATH}" ./test-whitespace
+ 	LD_LIBRARY_PATH="$(CURDIR)/../../libselinux/src$${LD_LIBRARY_PATH:+:$$LD_LIBRARY_PATH}" ./test-domains-range
+ 	LD_LIBRARY_PATH="$(CURDIR)/../../libselinux/src$${LD_LIBRARY_PATH:+:$$LD_LIBRARY_PATH}" ./test-stray-separators
++	LD_LIBRARY_PATH="$(CURDIR)/../../libselinux/src$${LD_LIBRARY_PATH:+:$$LD_LIBRARY_PATH}" ./test-trans-cache-canonical
+ 
+ test-color-range-error: test_color_range_error.c ../src/mcscolor.c
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) -D_GNU_SOURCE $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(COLOR_WRAPS)) -lselinux
+@@ -63,6 +64,11 @@ test: test-domains-range
+ test-domains-range: test_domains_range.c ../src/mcstrans.c ../src/mls_level.c $(LIBSEPOLA)
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) -D_GNU_SOURCE $(PCRE_CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(S0_MODIFIERS_WRAPS)) -lselinux $(PCRE_LDLIBS) $(LDLIBS_LIBSEPOLA)
+ 
++TRANS_CACHE_WRAPS = is_selinux_mls_enabled selinux_translations_path mls_level_to_string
++test: test-trans-cache-canonical
++test-trans-cache-canonical: test_trans_cache_canonical.c ../src/mcstrans.c ../src/mls_level.c $(LIBSEPOLA)
++	$(CC) $(CPPFLAGS) $(CFLAGS) -D_GNU_SOURCE $(PCRE_CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(TRANS_CACHE_WRAPS)) -lselinux $(PCRE_LDLIBS) $(LDLIBS_LIBSEPOLA)
++
+ S0_MODIFIERS_WRAPS = is_selinux_mls_enabled selinux_translations_path
+ test: test-s0-modifiers
+ test-s0-modifiers: test_s0_modifiers.c ../src/mcstrans.c ../src/mls_level.c $(LIBSEPOLA)
+@@ -90,3 +96,4 @@ clean:
+ 	rm -f test-whitespace
+ 	rm -f test-domains-range
+ 	rm -f test-stray-separators
++	rm -f test-trans-cache-canonical
+diff --git a/mcstrans/tests/test_trans_cache_canonical.c b/mcstrans/tests/test_trans_cache_canonical.c
+new file mode 100644
+index 000000000000..e88ce0dd61e3
+--- /dev/null
++++ b/mcstrans/tests/test_trans_cache_canonical.c
+@@ -0,0 +1,184 @@
++#include <assert.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <unistd.h>
++#include <selinux/selinux.h>
++
++#include "mcstrans.h"
++#include "mls_level.h"
++
++/* Must exceed CACHE_MAX_ENTRIES (65536) in mcstrans.c */
++#define EXHAUST_VARIANTS 65600
++
++int __wrap_is_selinux_mls_enabled(void);
++const char *__wrap_selinux_translations_path(void);
++char *__real_mls_level_to_string(mls_level_t *l);
++char *__wrap_mls_level_to_string(mls_level_t *l);
++
++static char trans_path[] = "/tmp/mcstrans-setrans-XXXXXX";
++static unsigned int level_formats;
++
++int __wrap_is_selinux_mls_enabled(void)
++{
++	return 1;
++}
++
++const char *__wrap_selinux_translations_path(void)
++{
++	return trans_path;
++}
++
++char *__wrap_mls_level_to_string(mls_level_t *l)
++{
++	level_formats++;
++	return __real_mls_level_to_string(l);
++}
++
++static void write_setrans(void)
++{
++	int fd = mkstemp(trans_path);
++	FILE *fp;
++
++	assert(fd >= 0);
++	fp = fdopen(fd, "w");
++	assert(fp);
++	fprintf(fp, "Domain=DEFAULT\n"
++		    "s0=SystemLow\n"
++		    "s1=UNCLASSIFIED\n"
++		    "s1=UNCLAS\n"
++		    "s15:c0.c1023=SystemHigh\n"
++		    "Base=Sensitivity Levels\n"
++		    "s2:c0,c10.c20=SECRET\n"
++		    "s3:c0,c10.c20=TOP SECRET\n"
++		    "s4:c0,c10.c20=TOP-SECRET\n"
++		    "ModifierGroup=Releasable To\n"
++		    "Whitespace=- ,/\n"
++		    "Join=/\n"
++		    "Prefix=REL TO\n"
++		    "Default=c10.c20\n"
++		    "~c10=AA\n"
++		    "~c11=BB\n"
++		    "~c12=CC\n");
++	assert(fclose(fp) == 0);
++}
++
++static void expect_untrans(const char *in, const char *expected,
++			   int expect_cache_hit)
++{
++	char *out = NULL;
++	unsigned int before = level_formats;
++
++	assert(untrans_context(in, &out) == 0);
++	assert(out != NULL);
++	if (strcmp(out, expected)) {
++		fprintf(stderr, "MISMATCH untrans in=[%s] out=[%s] exp=[%s]\n",
++			in, out, expected);
++		abort();
++	}
++	if (expect_cache_hit)
++		assert(level_formats == before);
++	else
++		assert(level_formats > before);
++	free(out);
++}
++
++static void expect_trans(const char *in, const char *expected,
++			 int expect_cache_hit)
++{
++	char *out = NULL;
++	unsigned int before = level_formats;
++
++	assert(trans_context(in, &out) == 0);
++	assert(out != NULL);
++	if (strcmp(out, expected)) {
++		fprintf(stderr, "MISMATCH trans in=[%s] out=[%s] exp=[%s]\n",
++			in, out, expected);
++		abort();
++	}
++	if (expect_cache_hit)
++		assert(level_formats == before);
++	else
++		assert(level_formats > before);
++	free(out);
++}
++
++int main(void)
++{
++	char buf[256];
++	unsigned int i;
++
++	write_setrans();
++	assert(init_translations() == 0);
++
++	/* Configured aliases remain directly cached in trans_to_raw. */
++	expect_untrans("u:r:t:UNCLAS", "u:r:t:s1", 1);
++
++	/* Canonical computed single level is cached on first lookup. */
++	expect_untrans("u:r:t:SECRET REL TO AA", "u:r:t:s2:c0,c11.c20", 0);
++	expect_untrans("u:r:t:SECRET REL TO AA", "u:r:t:s2:c0,c11.c20", 1);
++
++	/* Noncanonical variants still translate, but must not be cached. */
++	expect_untrans("u:r:t:secret rel to aa", "u:r:t:s2:c0,c11.c20", 0);
++	expect_untrans("u:r:t:secret rel to aa", "u:r:t:s2:c0,c11.c20", 0);
++	expect_untrans("u:r:t:SECRET   REL TO   AA", "u:r:t:s2:c0,c11.c20", 0);
++	expect_untrans("u:r:t:SECRET   REL TO   AA", "u:r:t:s2:c0,c11.c20", 0);
++	expect_untrans("u:r:t:SECRET REL TO AA !!!", "u:r:t:s2:c0,c11.c20", 0);
++	expect_untrans("u:r:t:SECRET REL TO AA !!!", "u:r:t:s2:c0,c11.c20", 0);
++
++	/* Noncanonical lower and upper range halves must not be cached. */
++	expect_untrans("u:r:t:secret rel to bb-SystemHigh",
++		       "u:r:t:s2:c0,c10,c12.c20-s15:c0.c1023", 0);
++	expect_untrans("u:r:t:secret rel to bb", "u:r:t:s2:c0,c10,c12.c20", 0);
++	expect_untrans("u:r:t:SystemLow-secret rel to cc",
++		       "u:r:t:s0-s2:c0,c10,c11,c13.c20", 0);
++	expect_untrans("u:r:t:secret rel to cc", "u:r:t:s2:c0,c10,c11,c13.c20",
++		       0);
++
++	/*
++	 * Upper half containing '-' must remain uncached even when canonical
++	 * (preserves ANT-2026-SC4ZWN2V / 015cfcb0).
++	 */
++	expect_untrans("u:r:t:SystemLow-TOP-SECRET REL TO AA",
++		       "u:r:t:s0-s4:c0,c11.c20", 0);
++	expect_untrans("u:r:t:TOP-SECRET REL TO AA", "u:r:t:TOP-s2:c0,c11.c20",
++		       1);
++
++	/*
++	 * Flooding untrans_context() with > CACHE_MAX_ENTRIES noncanonical
++	 * variants of one level must not exhaust domain->cache_entries or
++	 * disable caching for subsequent canonical trans_context() lookups.
++	 */
++	for (i = 0; i < EXHAUST_VARIANTS; i++) {
++		char suffix[17];
++		unsigned int x = i;
++		unsigned int j;
++		char *out = NULL;
++
++		for (j = 0; j < 16; j++) {
++			suffix[j] = (x & 1U) ? '!' : '@';
++			x >>= 1;
++		}
++		suffix[16] = '\0';
++		snprintf(buf, sizeof(buf), "u:r:t:SECRET REL TO AA %s", suffix);
++		assert(untrans_context(buf, &out) == 0);
++		assert(out != NULL);
++		assert(!strcmp(out, "u:r:t:s2:c0,c11.c20"));
++		free(out);
++	}
++
++	/* Subsequent canonical raw level must still enter raw_to_trans cache. */
++	expect_trans("u:r:t:s3:c0,c11.c20", "u:r:t:TOP SECRET REL TO AA", 0);
++	expect_trans("u:r:t:s3:c0,c11.c20", "u:r:t:TOP SECRET REL TO AA", 1);
++
++	/* Subsequent canonical translated level must still enter trans_to_raw. */
++	expect_untrans("u:r:t:TOP SECRET REL TO BB", "u:r:t:s3:c0,c10,c12.c20",
++		       0);
++	expect_untrans("u:r:t:TOP SECRET REL TO BB", "u:r:t:s3:c0,c10,c12.c20",
++		       1);
++
++	finish_context_translations();
++	assert(unlink(trans_path) == 0);
++	printf("PASS canonical trans_to_raw caching cases\n");
++	return 0;
++}
+-- 
+2.56.1
+
