@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798660232;
-	b=qMnA9lFXHpCl7n+a1MgGqHsnAD0cYkesbnxM19RoRQYxlI7gw4AMW9JLM1JS+3/EpaVX
-	 yZ34hM2dqYFpC1q0iCBWOimHz5tDPS/MnuKiwIwco+RwNviubwOGAzUNuTZEKBbczbKap
-	 DY5hDtjJh9kHAKWlOAO3mbA/L2s1PBqHjBZNyoxaSqgLmzhP2yKKb1RfUz3OHbOCy4rYc
-	 qOYvTaUQY+ngkY94CYs3jUiCoicNJJCQAab5FoMX05f5ghFc1w74ijsuX9RS9v/1RTeBD
-	 7W/M7deDcX0MwR/CLbogYQq8Wd0KwbkulL9p5bOgBed0JeTHSil32nqvPYXsCKHCy6w==
+	t=1798660233;
+	b=kwhp+3DUvXS7OLlPUPaFHzHt9NCTf+uHObmETyyHmMFeoMZOCkIGqXvJm7RLUvf3Np9Q
+	 ZXZ6wRMpI2/0V8HH/sx/N3qf7WO8zuFgGKMKWkB+VZUVG3OkIzp0vIspZqGRBjRfv+Ac5
+	 dnYAdEHXpV5JVyR1boAKNZOFs6YpgPCTWabWSDZqt2q6ffGx/KdLoan7WG7Z6dj84egLL
+	 8KvA5oJebwxv/a8iy5CrHvgEuf9gcCE7Ar5OshzHM/id8YOKjOOBaIS7agEhMSdswuAlu
+	 guojC+vfe9FbbIp8BLobsV9uVMdI0n9vaQVIQKSOrmcWkta2U4yvJU5sH5IDkKCHwhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798660232;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798660233;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=yBcpidxbo3uJJfc7eP2NMWRUsEcrYHNkDgC3kDDUCNk=;
-	b=uI092K5d/uxe00dQVv0MR8kfG1BDkeQxbKObQhEib8ZNwB6K9wx1fPYYx9XG6Hk7fGBR
-	 ZBRCHwPjWLYVscB+99VXcaBLxaAesx+YkSJJrAlB40ysWXuVsCTHFF1pmM0X7tYK34Q2W
-	 gt+hV3hXWitAaVs1PIdWoeqmzrMg8vEfkOgaAPY9/AmwHoNk7QYq/m20JMpCiSveTAmeQ
-	 ag8LwxdmYKWuP2ktNKlRY2pp8veXmk09Bwb8r4hRv8zqqH3LIog2dAQFt9VQFlu7jTJOC
-	 JsSEC08xeWZB4Fcwzb8SVtO3aiOS0F2u2LjtkH8DmwFOSWpS6pQ4+Q5hZYYW6EGHR5Q==
+	bh=CKp5mKb6iDUKNrLKcKbNjBDfxEph0jsf4DUXTSTuXek=;
+	b=UhcK3fDQlYkynYEIuBgusCRVstW0EPErYcLy5pl9L6vdfLuTWuYSRcVuoqqXhYDIMmeF
+	 h/GVtYEAfdvztaaJdeo/DKMDKLr3R2vitXf0tZtHpEQpwZb/R/WignnBUn6I9XCOVwt1E
+	 TYGOnyFfYPm43tJl5TxZWOKAxYSWV3AvrbgtU7OXsnlZkj6rzSnllhNzy/DA06W56iVN2
+	 KKkLSNpk3z+FC77WfryFuUBfmAnzrTF/yFIjw2PJs4qV+wWB+mbdvDgV37T+gEB1OryW/
+	 p0s1LYc3Fs9BJfHmEtNoTTqyFdw4XH86qKaxwOklrZFzmpcBk7WUaf38BCSyoaWKJ2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uL1e15fn;
-	arc=none smtp.remote-ip=209.85.219.54
-Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NMSiZSwc;
+	arc=none smtp.remote-ip=209.85.219.53
+Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 674D7606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EB30606A68E
 	for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 19:50:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 674D7606A689
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EB30606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uL1e15fn
-Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-92489d5040fso63811906d6.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NMSiZSwc
+Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-924a08243a5so49605536d6.1
         for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 11:50:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798660231; x=1799265031; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798660232; x=1799265032; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yBcpidxbo3uJJfc7eP2NMWRUsEcrYHNkDgC3kDDUCNk=;
-        b=uL1e15fnayGanTTwyn1OLlqUQhsHrofofAFY+M4GEo6jRrff3Y3HeM/xt1sXA8jx8a
-         SR9MyDNLcE2m7eDHc1U9kYK+3MivZgwGX2zhKiwwJTHlEZKZCX0vKpUc0lKUGw0BHjlL
-         2WF94YbwoYaAPn06vOEBfMs6x34RqNWRhbNjm946tgknRwOMMxlhAsrPDiZ6a1A9lMvS
-         ZR50fLArPb2HeFL9uyHhVswYO9ot7E3Ipq8gPoEcyxksDvKG6fUZgosFTOz1z93XYNzt
-         Ii0xU4Rqw7CheCQcx5uqciO9wPQ9t/0d2C+kvqESeZWJPFC1zrvBFcTYKO7nxlfAOc52
-         mh5w==
+        bh=CKp5mKb6iDUKNrLKcKbNjBDfxEph0jsf4DUXTSTuXek=;
+        b=NMSiZSwclf0CSbAT9CXuvShJStZ9ketai+9dTZSrrBQm/Ut3ZyA1vBJVAZNHtThjSh
+         fVK5Y/iYFzvsmnh012APMVIH4mMHfOdCWuz5bogeztSbV1O/T/AF1vuiNEELzP+XKP6N
+         1KsDhBNZH5DsSzGWT8JT5Nc6jEQC9W7XstGaU9Rjhbpdmy4ureB8pariLdOwD2N2pjAD
+         q9Xp2Kd1GJvqNS59Embn/UR4GVnz8koJRbBeyCVT3dqn+Z/9DomGRJ407MXEw8fa+vsM
+         kTRce0mW/yjk7epuVA+ihWwjJXlwHMv6XsV7NBvUEeLDHLF9HC/iOpHaBADaQbaa6bPE
+         jVWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798660231; x=1799265031;
+        d=1e100.net; s=20260707; t=1798660232; x=1799265032;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yBcpidxbo3uJJfc7eP2NMWRUsEcrYHNkDgC3kDDUCNk=;
-        b=mUT4T/6+SlYNRDmY6S68X0xZEXmcK4ugbHQPAycrYyHg9vh5Pxyb9HpxNmw/o+m4/3
-         q9A9VRyjd7Z2NxwaqSYnrReEMw7sGdXIpK5IdCnZNE6uetKXwBG/6CWsrB4dsk/HdxRN
-         XulzpymfXpiaHJBL9U2ohCFg4Zzh0F+AMe05aYJozRxZsrurAJuLhVweH+p/O2Hv9e8i
-         776eyFTnPSdDL24USq1TViAY82VkKVzn/21rDVuEu/ddN1PnxXtOYOFwh07sdp4WzcJd
-         TamKbyUvObwJnxtpeGariPtDAqiFJWfJduzq5Qz6YehWhHgYyCmu+nFmIJ6I1Y0HQs3p
-         buGQ==
-X-Gm-Message-State: AB4q+uHq3hs1Z7VyqWabPpWRxUM2KkKQcj4dqK3I3eBrNNT9eHb6SU4x
-	/emVuF6aghry94Ux8ena7DWZlkgkZi1OXAvcz2/FzriN4iBWLAwY2Zvu4/Du+M8l
-X-Gm-Gg: AZFdTZc5d4zyYLaDynL6/VeZ7s/8QdmnKGIRAatCh/HlZMexzVKn0FoIV2LjyTpzxwL
-	Sh6NmRbaGSo7thqL0j+tR7bXHAY4la0AZHCNuXpSl6vCVMaotn7c/Da0KtsQs8BmLlTbiIt6Hlf
-	KQKiKTclBL2UpMYa4SCTddySDpiEzIbsqIJPEGfva24+gqjGxnweBxPwMM4+Kudyx8T0T3VsmJy
-	IUG8Vjh/heOdd8bAZuMIKODtRKgRgS9gk+jIcEJ4TprqW+Yb6PT9TvI8R22tjBHRKKDWpBOmKS2
-	9BrCja008jeuAMlfYS1Lx8GpUCQghOcvZ3XsteK56GW4JDyDH72UTeqtEWrtv+xnVVKirUfO06w
-	VXLggSOkSnKrBR4rMGt5DVZPyOICThN1x+t+BM2xWRK+0FI7ei+WwCPPKtkIBDiCNreIRzUsruS
-	FfIjoqfYmaMhj6e61twh9eyT+LkP0vZgkXoNdtl22S9BiCV/O2Y1gJqUG7ikfzsWv1wMCQrF5Xy
-	WRZ1wr9C+duW3bcUjonTMCkIWXTvU8aT3qcaECIuyxGCH+ojH52rRfuaUM3wACdD+CnrUlNm6j5
-	1B6NjxlKnfpPNbPAmkpye9FPyCahrJkPYLRKmiqHbevqSzqDuibx3sTuaWKDo9NFeq2jTpkHU1j
-	x31Qv45aSVscyomeaWYDoAL64RRsC9krxnFF8mo+Z+lx3mhr3DkynAdLapk2fbAdmgYKpP+LWnI
-	B5AGvtK24TyIupMHkQVbpokmJQVbYLOMR97oFIWEW6fl+a3p97zkfNPLyh2+Kh9Y/kOUq/
-X-Received: by 2002:a05:6214:4687:b0:926:847b:661a with SMTP id 6a1803df08f44-926847b752dmr185328096d6.50.1798660231329;
+        bh=CKp5mKb6iDUKNrLKcKbNjBDfxEph0jsf4DUXTSTuXek=;
+        b=zLUdCt8cAZN2OXt6Tbg8O7nDQH6PTgcHxjNtrWoETn1KTqOiumlTzql8fwb+z8yV6S
+         /ZQ1onK77P8jeu1d2V0TMYPR0EXS4b2ZQPNrDE/2WHQFp8cp7kmdz0J+IvNK1DSkHfRd
+         eQUS2gqkmEPh1Kshk5QqnhPRvawV4XxUN72G5kj2CmG4HhZQvEQNpxiq9OtSeoYGJ9vC
+         zRMBhYHPCMiit8dDdpPTbd9CCdlktlsGFaPen55WBLoMDHntobOEQuryVrORir9ECU42
+         fvei7doud+2cAy9eILw7Y24MYI0mrZJh0/mxYb/ld0wsMIVjbC1pDw66Vb3QetEtXe3A
+         oyLQ==
+X-Gm-Message-State: AB4q+uGdzi2y7zNhbSj6Vo3BALfvJQv3erwsi3IqDoE5LdCS+fN1lDFA
+	qJRzB9/ftrhHXQL9VIyyAUvXkqKJlYQX3gPCzLwL09szisL1iXkSLrZDzPYOyRnH
+X-Gm-Gg: AZFdTZcwZ7dYlYycb65QbYIZBwaBrOfl9UjtNiNmTLBSUwcCmEbkmQntBY7TSxzEJPF
+	bC2GUhRYx306xPq9osSJ/CbG79fUcaXe67wGQ4eJ7aLHMVFVONv3w7w3Hk8nkN1ty0NJ5r2HOqD
+	0QWV+doLVgPwYAwrOd6RgzDcvgx5lJItz9NvOumawnZxTt7QjQMzBjtfQ++x/tXn3hWvs5ao4rW
+	8fQnXIkUUAFC3pSGv5ir/sYvEqaupNBDz7Rt60+qGEY6hRBHgLZKp9ONEva7twVAFxizwQfXerF
+	JfQiCq/WmqItZ30p507BVKdUBKBS+dFRHVpVFbC/v4wZjzLPEX7Sw119/Q1Pn9+jNM10iN9eRRL
+	XXa7iEJb5V59bGqoZyIwFBx+yXB18jc7ny+MF79wI/yPMELF5sLcpbG2QONI3tBJk/6om6OfM84
+	F440IKfLMyRvJxJkTp3xynfUXFy28qcjhhBm7pJHNSt/zGqhwOXDce2WUAxCUDWBRh2rEnQ6Ecr
+	oBLKymkHeEPrlckNKJuuYHFe5LZegj54r35PlQzj4044o9N/0KVB1r4FDmz9YdQN5YEiHgeXHE5
+	Cmd18ix98yVF//UY9N12Cq3y44eSAmW2535BNRF/RkBtavSORu1WVLBwgsCkD29VuLuzYQvWSB8
+	WJiAG8QtgKYMhNlSjvfx9tXJaYtng7+0YBhA8Kk8/Xrm9Gtl3Z7Ab+/JP9DpLMy98WEE31UIcHx
+	YVBm0x0LSzMfWhIRmxKjYeQ23SiIDzAURs4QsgRHOvr6T++V4FfUoJ15PujF+LmTo86onE
+X-Received: by 2002:a05:6214:53c4:b0:926:92f7:fe0e with SMTP id 6a1803df08f44-92692f800ecmr102688216d6.56.1798660231893;
         Wed, 30 Dec 2026 11:50:31 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9248314a9basm269284746d6.21.2026.12.30.11.50.30
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9248314a9basm269284746d6.21.2026.12.30.11.50.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Wed, 30 Dec 2026 11:50:31 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 17/37] semanage: import: put back only the records that the import has deleted
-Date: Wed, 30 Dec 2026 14:47:47 -0500
-Message-ID: <20261230194807.4107545-18-stephen.smalley.work@gmail.com>
+Subject: [PATCH 18/37] semanage: import: put a deleted file context rule back where it was
+Date: Wed, 30 Dec 2026 14:47:48 -0500
+Message-ID: <20261230194807.4107545-19-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230194807.4107545-2-stephen.smalley.work@gmail.com>
 References: <20261230194807.4107545-2-stephen.smalley.work@gmail.com>
@@ -104,283 +104,399 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An import that fails after its deletions are committed adds again
-what it finds missing of the customizations that it took before them.
-That list has every customization of the kinds with a deletion, not
-only the deleted ones, and the import holds no lock between its two
-transactions.  A record that somebody else changes in that time is not
-on the list as it is now, so its old line is taken for a missing one,
-and adding a record that exists sets it:
+Of two local file context rules that match a path, the one that comes
+later in file_contexts.local gives the path its label, and a rule
+that is added is the last one.  An import that fails after its
+deletions adds the deleted rules again, so they end up behind the
+rules that they came before.  With
 
-With local rules for /prior and /unrelated, an import of
+    semanage fcontext -a -t test_t '/svc/.*'
+    semanage fcontext -a -t new_t '/svc/item.*'
 
-    fcontext -d -f a /prior
+an import of
+
+    fcontext -d '/svc/.*'
     fcontext -a -t nosuch_t /bad
 
-deletes /prior and then fails for the type.  If "semanage fcontext -m"
-gives /unrelated another type between the two transactions, the
-import sets it back to the old one when it restores /prior.
+fails for the type and leaves both rules, but /svc/item1 is labeled
+test_t from then on, and no longer new_t.
 
-Take the customizations a second time when the deletions are made,
-before they are committed and while nobody else can change a record.
-What is not there then is what this import removes, and only those
-lines are put back.
+There is no way to add a rule at a place, so when a rule that has to
+be added again was followed by rules that are still there, remove
+those in the same transaction and add them again behind it.  When the
+deleted rules were the last ones, nothing is moved.  If a rule that is
+there cannot be added again, the transaction is dropped and the
+deleted rules are added at the end as before, with a message.
 
-The list is made before the commit and not after it.  An interrupt
-that arrives while libsemanage commits the deletions is raised by
-Python when the call returns, and a list that is made after that
-would still be empty for the handler, which then put nothing back.
-If the commit is not made, every line of the list is found in the
-store and nothing is added.
+The rules that are there keep the order that they have now.  It need
+not be the one of before the import: somebody else can have removed a
+rule and added it again since, to have it apply.  Only the place of
+the deleted rule among them is chosen: behind the last of the rules
+that it came behind.  What was added since stays behind it.  If one
+of the rules that it came before is not behind that place any more,
+no place is right for both.  The rule is then added as the last one,
+as "semanage fcontext -a" does, and the import names it:
 
-One of them can have been added again by somebody else since.  The
-line is then compared by the record that it names, which is what the
-command parser has for it without the values that are set: a record
-that is there with other values is left as it is, and the import says
-which ones these are.
+    These file context rules came behind some of the others and
+    before some, which are in another order now. They are added as
+    the last rules:
 
-The tests have somebody else change records between the two
-transactions, and raise an interrupt as the first commit returns.
+An import can delete every local rule of a large set, and the places
+are worked out under the transaction lock.  The rules of before and
+the rules that are there are each gone through once for that, and no
+list is searched for every rule.
+
+Not changed: the order of the equivalences.  semanage refuses one for
+a path that is below another one, so two of them only cover the same
+path where one has a '*' component; a deleted one is still added at
+the end.
+
+The tests look up the label that the installed file contexts give to
+a path, and no longer only compare the sorted lines.  They also have
+somebody else change the order of the rules between the deletions of
+the import and its failure, and count how often rules are compared
+when all the rules of a set are put back.
 
 Fixes: 3c64392f1850 ("semanage: import: put back what was deleted when the import fails")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- python/semanage/semanage                 | 76 ++++++++++++++++++++---
- python/semanage/test-import-deletions.py | 78 +++++++++++++++++++++++-
- 2 files changed, 142 insertions(+), 12 deletions(-)
+ python/semanage/semanage                 |  96 ++++++++++++-
+ python/semanage/test-import-deletions.py | 166 ++++++++++++++++++++++-
+ 2 files changed, 256 insertions(+), 6 deletions(-)
 
 diff --git a/python/semanage/semanage b/python/semanage/semanage
-index 2100608bbb26..306fe1f6c504 100644
+index 306fe1f6c504..3b5b8734ff3e 100644
 --- a/python/semanage/semanage
 +++ b/python/semanage/semanage
-@@ -892,11 +892,21 @@ def handleImport(args):
- 
-     # The deletions are committed before the rest is applied. If the
-     # import fails after that, what they removed is put back: take the
--    # customizations of the kinds of records that have a deletion.
-+    # customizations of the kinds of records that have a deletion, and
-+    # take them again when the deletions are made, before anybody else
-+    # can change a record. What is not there the second time is what
-+    # this import removes with the commit. That is known before the
-+    # commit and not after it: an interrupt that arrives while the
-+    # commit is made is raised when it returns, before anything here
-+    # could note that it was made. Whether it was is found in the store,
-+    # where restoreDeleted() looks for the records.
-     kinds = [i for i in manageditems if any(mkargv(l)[0] == i for l in deleteCommands)]
-     before = customizations(args, kinds)
-+    removed = []
-     try:
-         importHelper(deleteCommands)
-+        kept = set(customizations(args, kinds))
-+        removed = [l for l in before if l not in kept]
-         trans.finish()
-         trans.start()
-         # The policy has the default values of the booleans only now
-@@ -908,17 +918,53 @@ def handleImport(args):
+@@ -918,7 +918,7 @@ def handleImport(args):
          importHelper(commands)
          trans.finish()
      except (SystemExit, ValueError, OSError, KeyboardInterrupt):
--        restoreDeleted(trans, args, kinds, before)
-+        restoreDeleted(trans, args, kinds, removed)
+-        restoreDeleted(trans, args, kinds, removed)
++        restoreDeleted(trans, args, kinds, before, removed)
          raise
  
  
--def restoreDeleted(trans, args, kinds, before):
-+# What tells one record of a kind from another, as the command parser names
-+# it. The other options of a line of semanage export are what the record
-+# is set to.
-+recordNames = {
-+    "boolean": ("boolean",),
-+    "login": ("login",),
-+    "interface": ("interface",),
-+    "user": ("selinux_name",),
-+    "port": ("proto", "port"),
-+    "node": ("node", "netmask", "proto"),
-+    "fcontext": ("file_spec", "ftype"),
-+    "module": ("action_disable",),
-+    "ibendport": ("ibdev_name", "ibendport"),
-+    "ibpkey": ("subnet_prefix", "ibpkey"),
-+    "permissive": ("type",),
-+}
+@@ -955,7 +955,69 @@ def recordKey(parser, line):
+     return tuple(key)
+ 
+ 
+-def restoreDeleted(trans, args, kinds, removed):
++def fcontextOrder(parser, before, current, missing):
++    # Of two local file context rules that match a path, the later one
++    # gives it its label, and a rule that is added comes after all the
++    # others. For a rule that the import has removed to get its place
++    # back, the ones behind that place are removed and added again as
++    # well, as they are now and in the order that they have now: that
++    # order may be the work of somebody else since, and is not changed.
++    #
++    # The place of a rule is behind the last of the rules that it came
++    # behind before the import. What is there now and was not there
++    # before was added since and stays behind it. If one of the rules
++    # that it came before is not behind that place any more, there is no
++    # place for it that is right for both: it is added as the last rule,
++    # which is what adding a rule does.
++    #
++    # Returns the lines of the rules to remove, the lines to add in their
++    # order, and the lines of the rules that have no place.
++    #
++    # An import can delete every local rule of a large set, and this is
++    # done under the transaction lock: each list is gone through once.
++    def rules(lines):
++        keys = [(recordKey(parser, l), l) for l in lines]
++        return [(k, l) for k, l in keys if k[0] == "fcontext" and k[-1] is False]
++
++    have = rules(current)
++    old = rules(before)
++    missing = set(missing)
++    # where each rule that is there is now
++    place = {k: i for i, (k, l) in enumerate(have)}
++    # for each rule of before, the first place that a rule which came
++    # behind it has now
++    first = [len(have)] * (len(old) + 1)
++    for i in range(len(old) - 1, -1, -1):
++        first[i] = min(first[i + 1], place.get(old[i][0], len(have)))
++    # The missing rules by the rule that they are added before, in the
++    # order of before: a rule that was missing before it comes before it
++    # there as well. Without a rule that was there before, that is all of
++    # them in their order, before what was added since.
++    ahead = [[] for i in range(len(have) + 1)]
++    last = []
++    seen = set()
++    # one behind the last of the rules that came before
++    behind = 0
++    for i, (k, l) in enumerate(old):
++        if k in place:
++            behind = max(behind, place[k] + 1)
++        elif l in missing and k not in seen:
++            seen.add(k)
++            if first[i + 1] < behind:
++                last.append(l)
++            else:
++                ahead[behind].append(l)
++    kept = 0
++    while kept < len(have) and not ahead[kept]:
++        kept += 1
++    add = []
++    for i in range(kept, len(have)):
++        add += ahead[i]
++        add.append(have[i][1])
++    return [l for k, l in have[kept:]], add + ahead[len(have)] + last, last
 +
 +
-+def recordKey(parser, line):
-+    # The record that a line of semanage export sets
-+    try:
-+        argv = mkargv(line)
-+        cmd = parser.parse_args(argv)
-+        key = [argv[0]] + [str(getattr(cmd, name)) for name in recordNames[argv[0]]]
-+    except (SystemExit, ValueError, KeyError, IndexError):
-+        # not a line to take apart: it is only like itself
-+        return (line,)
-+    if argv[0] == "fcontext":
-+        # a path can have a file context rule and an equivalence
-+        key.append(bool(cmd.equal))
-+    return tuple(key)
-+
-+
-+def restoreDeleted(trans, args, kinds, removed):
++def restoreDeleted(trans, args, kinds, before, removed):
      # Add the customizations again that a failed import has removed
      if seobject.semanageRecords.transaction:
          trans.abort()
-     seobject.booleanRecords.reset_pending = []
--    lines = before
-+    lines = removed
-+    removed = set(removed)
+@@ -964,6 +1026,8 @@ def restoreDeleted(trans, args, kinds, removed):
+     removed = set(removed)
      announced = False
-+    changed = []
-+    parser = createCommandParser(importing=True)
+     changed = []
++    unplaced = []
++    ordered = True
+     parser = createCommandParser(importing=True)
  
      # A line can need what another one adds, so the lines that fail are
-     # tried again, in a transaction of their own, as long as others
-@@ -932,7 +978,13 @@ def restoreDeleted(trans, args, kinds, before):
-         try:
-             trans.start()
-             try:
--                left = set(customizations(args, kinds))
-+                current = customizations(args, kinds)
-+                # Adding a record that is there sets it: one that somebody
-+                # has added again since, with other values, is theirs.
-+                left = set(current)
-+                theirs = {recordKey(parser, l): l for l in current if l not in removed}
-+                changed += [theirs[k] for k in (recordKey(parser, l) for l in lines) if k in theirs]
-+                lines = [l for l in lines if l not in left and recordKey(parser, l) not in theirs]
-             except BaseException:
-                 trans.abort()
-                 raise
-@@ -943,10 +995,9 @@ def restoreDeleted(trans, args, kinds, before):
-                 break
-             sys.stderr.write(_("The import failed: the local customizations that it has deleted could not be restored\n"))
-             return
--        lines = [l for l in lines if l not in left]
-         if not lines:
-             trans.abort()
--            return
-+            break
-         if not announced:
-             sys.stderr.write(_("The import failed: restoring the local customizations that it has deleted\n"))
+@@ -1003,18 +1067,40 @@ def restoreDeleted(trans, args, kinds, removed):
              announced = True
-@@ -968,9 +1019,14 @@ def restoreDeleted(trans, args, kinds, before):
+ 
+         failed = []
++        lost = False
+         # The messages of the commands are those of the restoring
+         with contextlib.redirect_stdout(io.StringIO()):
+-            for l in lines:
++            # First the file context rules, with the ones that have to
++            # move for them. A rule that is there is not given up for the
++            # order: if it cannot be added again, nothing is moved.
++            remove, add, noplace = fcontextOrder(parser, before, current, lines) if ordered else ([], [], [])
++            try:
++                for l in remove:
++                    cmd = parser.parse_args(mkargv(l))
++                    object_dict["fcontext"](args).delete(cmd.file_spec, cmd.ftype)
++            except (ValueError, OSError, SystemExit):
++                lost = True
++            added = set(add)
++            for l in (add + [l for l in lines if l not in added]) if not lost else []:
+                 try:
+                     cmd = createCommandParser(importing=True).parse_args(mkargv(l))
+                     cmd.func(cmd)
+                 except (ValueError, OSError, SystemExit):
++                    if l in left:
++                        lost = True
++                        break
+                     failed.append(l)
++        if lost:
++            trans.abort()
++            sys.stderr.write(_("The file context rules that the import has deleted cannot be put back in their places among the others\n"))
++            ordered = False
++            continue
+         try:
+             trans.finish()
+         except (ValueError, OSError):
+             failed = lines
++        told = set(failed).union(unplaced)
++        unplaced += [l for l in noplace if l not in told]
+         if len(failed) == len(lines):
              break
          lines = failed
- 
--    sys.stderr.write(_("These local customizations could not be restored:\n"))
--    for l in lines:
--        sys.stderr.write(l + "\n")
-+    if changed:
-+        sys.stderr.write(_("These local customizations have been set again since the import began to delete them. They are left as they are now:\n"))
-+        for l in changed:
+@@ -1023,6 +1109,10 @@ def restoreDeleted(trans, args, kinds, removed):
+         sys.stderr.write(_("These local customizations have been set again since the import began to delete them. They are left as they are now:\n"))
+         for l in changed:
+             sys.stderr.write(l + "\n")
++    if unplaced:
++        sys.stderr.write(_("These file context rules came behind some of the others and before some, which are in another order now. They are added as the last rules:\n"))
++        for l in unplaced:
 +            sys.stderr.write(l + "\n")
-+    if lines:
-+        sys.stderr.write(_("These local customizations could not be restored:\n"))
-+        for l in lines:
-+            sys.stderr.write(l + "\n")
- 
- 
- def importHelper(commands):
+     if lines:
+         sys.stderr.write(_("These local customizations could not be restored:\n"))
+         for l in lines:
 diff --git a/python/semanage/test-import-deletions.py b/python/semanage/test-import-deletions.py
-index 09d234a27f61..224284a1dea0 100755
+index 224284a1dea0..22064047370f 100755
 --- a/python/semanage/test-import-deletions.py
 +++ b/python/semanage/test-import-deletions.py
-@@ -235,15 +235,18 @@ class ImportDeletionsTests(unittest.TestCase):
-             command.handleImport(args)
-         return seen
+@@ -290,12 +290,13 @@ class ImportDeletionsTests(unittest.TestCase):
+         self.assertEqual(self.logins(), {"www-data": "test_u"})
+         self.assertEqual(self.disabled(), [MODULE])
  
--    def fail_import(self, lines):
-+    def fail_import(self, lines, between=None):
-         # Returns the commits of an import that fails, its exit status and
--        # what it writes to standard error
-+        # what it writes to standard error. between() is what somebody
-+        # else does after the first commit of the import, the deletions.
-         commits = []
-         finish = seobject.semanageRecords.finish
+-        # Only what was removed is added again, behind what was kept
++        # What was removed gets its place back: the rule that came after
++        # it is behind it again
+         commits, code, stderr = self.fail_import(
+             "fcontext -d -f a '/srv(/.*)?'\nport -D\nport -a -t nosuch_t -r 's0' -p tcp 8090\n")
+         self.assertEqual((commits, code), (2, 1))
+-        self.assertEqual(self.specs(), ["/opt(/.*)?", "/srv(/.*)?"])
+-        self.assertEqual(sorted(command.customizations(args)), sorted(exported))
++        self.assertEqual(self.specs(), ["/srv(/.*)?", "/opt(/.*)?"])
++        self.assertEqual(command.customizations(args), exported)
  
-         def finish_and_count(records):
-             finish(records)
-             commits.append(1)
-+            if between and len(commits) == 1:
-+                between()
- 
-         args = types.SimpleNamespace(noreload=True)
-         stderr = io.StringIO()
-@@ -322,6 +325,77 @@ class ImportDeletionsTests(unittest.TestCase):
+         # A line that lacks an option is only refused when it is run
+         commits, code, stderr = self.fail_import(
+@@ -325,6 +326,165 @@ class ImportDeletionsTests(unittest.TestCase):
          self.assertEqual(seen, [{}, {"www-data": "test_u"}])
          self.assertEqual(sorted(command.customizations(args)), sorted(exported))
  
-+    def fcontexts(self):
-+        # The types of the local file context rules
-+        return {spec[0]: context[2] for spec, context in seobject.fcontextRecords().get_all(True).items()}
++    def label(self, path):
++        # The type that the installed file contexts of the store give to
++        # a path
++        selinux = seobject.selinux
++        system = selinux.selinux_policy_root()
++        if system:
++            self.addCleanup(selinux.selinux_set_policy_root, system)
++        self.assertEqual(selinux.selinux_set_policy_root(
++            os.path.join(self.root, "etc", "selinux", STORE)), 0)
++        handle = selinux.selabel_open(selinux.SELABEL_CTX_FILE, None, 0)
++        self.assertIsNotNone(handle)
++        try:
++            return selinux.selabel_lookup_raw(handle, path, 0)[1].split(":")[2]
++        finally:
++            selinux.selabel_close(handle)
 +
-+    def test_restores_only_what_it_deleted(self):
-+        # Somebody else changes records between the deletions of an import
-+        # and its failure. What the import puts back is what it has
-+        # deleted, and not a record that has been set again since.
-+        self.do_import("fcontext -a -f a -t test_t -r 's0' /prior\n"
-+                       "fcontext -a -f a -t test_t -r 's0' /unrelated\n"
-+                       "fcontext -a -f a -t test_t -r 's0' /again\n"
-+                       "port -a -t test_t -r 's0' -p tcp 8088\n"
-+                       "port -a -t test_t -r 's0' -p tcp 8089\n", self.specs)
++    def test_failed_import_restores_order(self):
++        # Of two rules that match a path the later one gives it its label.
++        # An import that removes the earlier one and then fails must not
++        # leave it as the later one.
++        args = types.SimpleNamespace(noreload=True)
++        lines = ("fcontext -a -f a -t test_t -r 's0' '/svc/.*'\n"
++                 "fcontext -a -f a -t test_data_t -r 's0' '/svc/item.*'\n"
++                 "fcontext -a -f a -t test_t -r 's0' '/svc/item/www(/.*)?'\n"
++                 "fcontext -a -e /svc /mnt\n")
++        self.do_import(lines, self.specs)
++        exported = command.customizations(args)
 +
-+        def others():
++        def check():
++            self.assertEqual(command.customizations(args), exported)
++            self.assertEqual(self.specs(), ["/svc/.*", "/svc/item.*", "/svc/item/www(/.*)?"])
++            self.assertEqual(self.label("/svc/item1"), "test_data_t")
++            self.assertEqual(self.label("/svc/other"), "test_t")
++            self.assertEqual(self.label("/mnt/item/www"), "test_t")
++
++        check()
++        for deletion in ("fcontext -d -f a '/svc/.*'\n", "fcontext -d -f a '/svc/item.*'\n",
++                         "fcontext -d -f a '/svc/.*'\nfcontext -d -e /svc /mnt\n"
++                         "fcontext -d -f a '/svc/item/www(/.*)?'\n"):
++            commits, code, stderr = self.fail_import(deletion + "fcontext -a -t nosuch_t /bad\n")
++            self.assertEqual((commits, code), (2, 1))
++            self.assertIn("nosuch_t", stderr)
++            self.assertNotIn("could not be restored", stderr)
++            self.assertNotIn("cannot be put back", stderr)
++            check()
++
++        # Somebody else has added a rule since: it stays the last one
++        def other():
 +            with mock.patch.object(sys, "stdout", io.StringIO()):
-+                seobject.fcontextRecords().modify("/unrelated", "test_data_t", "a", "", "")
-+                seobject.fcontextRecords().add("/again", "test_data_t", "a", "s0", "system_u")
-+                seobject.portRecords().modify("8088", "tcp", "", "test_data_t")
-+                seobject.portRecords().add("8089", "tcp", "s0", "test_data_t")
++                seobject.fcontextRecords().add("/svc/item1", "test_t", "a", "s0", "system_u")
 +
 +        commits, code, stderr = self.fail_import(
-+            "fcontext -d -f a /prior\nfcontext -d -f a /again\nport -d -p tcp 8089\n"
-+            "fcontext -a -t nosuch_t /bad\n", others)
++            "fcontext -d -f a '/svc/.*'\nfcontext -a -t nosuch_t /bad\n", other)
 +        self.assertEqual(code, 1)
-+        self.assertIn("nosuch_t", stderr)
-+        # /prior is back, the changed records are as they were changed
-+        self.assertEqual(self.fcontexts(), {"/prior": "test_t", "/unrelated": "test_data_t",
-+                                            "/again": "test_data_t"})
-+        ports = {str(port[0]): context[0] for port, context in seobject.portRecords().get_all(True).items()}
-+        self.assertEqual(ports, {"8088": "test_data_t", "8089": "test_data_t"})
-+        # and the import says which of its deletions it has not undone
-+        told = stderr[stderr.index("have been set again since"):]
-+        self.assertIn("'/again'", told)
-+        self.assertIn("-p tcp 8089", told)
-+        self.assertNotIn("/unrelated", told)
-+        self.assertNotIn("8088", told)
++        self.assertEqual(self.specs(), ["/svc/.*", "/svc/item.*", "/svc/item/www(/.*)?", "/svc/item1"])
++        self.assertEqual(self.label("/svc/item1"), "test_t")
++        self.assertEqual(self.label("/svc/item2"), "test_data_t")
++
++    def test_restoring_keeps_the_order_of_others(self):
++        # Somebody else changes the order of the rules that the import
++        # has left, by removing one and adding it again, between the
++        # deletions of the import and its failure. What they have
++        # committed stays: the deleted rule is put back without moving
++        # their rule to where it was before.
++        lines = ("fcontext -a -f a -t test_t -r 's0' '/svc/.*'\n"
++                 "fcontext -a -f a -t test_data_t -r 's0' '/svc/item.*'\n"
++                 "fcontext -a -f a -t test_t -r 's0' '/other(/.*)?'\n")
++        self.do_import(lines, self.specs)
++        self.assertEqual(self.label("/svc/item1"), "test_data_t")
++
++        def again(spec):
++            def other():
++                with mock.patch.object(sys, "stdout", io.StringIO()):
++                    seobject.fcontextRecords().delete(spec, "a")
++                    seobject.fcontextRecords().add(spec, "test_t", "a", "s0", "system_u")
++            return other
++
++        # The deleted rule was the last one and matches nothing that the
++        # others match.
++        commits, code, stderr = self.fail_import(
++            "fcontext -d -f a '/other(/.*)?'\nfcontext -a -t nosuch_t /bad\n", again("/svc/.*"))
++        self.assertEqual(code, 1)
++        self.assertEqual(self.specs(), ["/svc/item.*", "/svc/.*", "/other(/.*)?"])
++        self.assertEqual(self.label("/svc/item1"), "test_t")
++        self.assertNotIn("another order", stderr)
++
++        # The deleted rule was between two that are the other way round
++        # now: it becomes the last rule, and the import says so.
++        self.do_import("fcontext -D\n" + lines, self.specs)
++        commits, code, stderr = self.fail_import(
++            "fcontext -d -f a '/svc/item.*'\nfcontext -a -t nosuch_t /bad\n", again("/svc/.*"))
++        self.assertEqual(code, 1)
++        self.assertEqual(self.specs(), ["/other(/.*)?", "/svc/.*", "/svc/item.*"])
++        self.assertEqual(self.label("/svc/item1"), "test_data_t")
++        told = stderr[stderr.index("another order"):]
++        self.assertIn("'/svc/item.*'", told)
 +        self.assertNotIn("could not be restored", stderr)
 +
-+    def test_interrupt_as_the_deletions_are_committed(self):
-+        # An interrupt that arrives while libsemanage commits the
-+        # deletions is raised when the call returns: the commit is made
-+        # and the import has not gone on to anything after it. What it
-+        # has deleted is put back, in its place.
-+        exported = self.customize()
-+        args = types.SimpleNamespace(noreload=True)
-+        specs = self.specs()
-+        commits = []
-+        finish = seobject.semanageRecords.finish
++    def test_order_of_restored_file_contexts(self):
++        def rule(path, setype="test_t"):
++            return "fcontext -a -f a -t %s -s system_u '%s'" % (setype, path)
 +
-+        def finish_and_interrupt(records):
-+            finish(records)
-+            commits.append(1)
-+            if len(commits) == 1:
-+                raise KeyboardInterrupt
++        parser = command.createCommandParser(importing=True)
++        a, b, c, x = (rule(path) for path in ("/a", "/b", "/c", "/x"))
++        port = "port -a -t test_t -r 's0' -p tcp 8088"
++        e = "fcontext -a -e /srv /mnt/e"
++        # the last one is missing: nothing has to move
++        self.assertEqual(command.fcontextOrder(parser, [a, b, c], [a, b], [c]), ([], [c], []))
++        # the first one is: the others follow it again, and behind them
++        # comes what was added since. Other records are not moved.
++        self.assertEqual(command.fcontextOrder(parser, [a, port, e, b, c], [e, b, x, port], [a, c]),
++                         ([b, x], [a, b, c, x], []))
++        # a rule that somebody else has removed since is not put back
++        self.assertEqual(command.fcontextOrder(parser, [a, b, c], [c], [a]), ([c], [a, c], []))
++        # one that somebody else has changed keeps its place as it is
++        changed = rule("/b", "test_data_t")
++        self.assertEqual(command.fcontextOrder(parser, [a, b], [changed], [a]), ([changed], [a, changed], []))
++        # The rules that are there keep the order that they have now,
++        # whatever it was before: somebody else has made /a the last
++        # rule, and the missing one came behind both.
++        self.assertEqual(command.fcontextOrder(parser, [a, b, c], [b, a], [c]), ([], [c], []))
++        self.assertEqual(command.fcontextOrder(parser, [a, b, c], [b, x, a], [c]), ([], [c], []))
++        # It goes behind the rule that it came behind, and what was added
++        # since stays behind it.
++        self.assertEqual(command.fcontextOrder(parser, [a, b, c], [a, x], [b]), ([x], [b, x], []))
++        # With nothing left that it came behind, it is the first rule
++        self.assertEqual(command.fcontextOrder(parser, [a, b], [x], [a, b]), ([x], [a, b, x], []))
++        # /b came behind /a and before /c, and /c is before /a now: no
++        # place is behind the one and before the other. It is added as
++        # the last rule, and returned as one without a place.
++        self.assertEqual(command.fcontextOrder(parser, [a, b, c], [c, a], [b]), ([], [b], [b]))
++        # A rule that has its place, /x behind the others, comes before it
++        self.assertEqual(command.fcontextOrder(parser, [a, b, c, x], [c, a], [b, x]), ([], [x, b], [b]))
 +
-+        stderr = io.StringIO()
-+        with mock.patch.object(sys, "stdin", io.StringIO("fcontext -D\nlogin -D\n" + SRV_DATA)), \
-+                mock.patch.object(sys, "stderr", stderr), \
-+                mock.patch.object(sys, "stdout", io.StringIO()), \
-+                mock.patch.object(seobject.semanageRecords, "finish", finish_and_interrupt), \
-+                self.assertRaises(KeyboardInterrupt):
-+            command.handleImport(args)
-+        # the deletions, and what puts them back
-+        self.assertEqual(len(commits), 2)
-+        self.assertIn("restoring the local customizations", stderr.getvalue())
-+        self.assertNotIn("could not be restored", stderr.getvalue())
-+        self.assertEqual(command.customizations(args), exported)
-+        self.assertEqual(self.specs(), specs)
-+        self.assertEqual(self.logins(), {"www-data": "test_u"})
++        # An import can delete all the rules of a large set. They are put
++        # back in their order, and the lists are not searched for each
++        # of them: the rules are compared with one another a number of
++        # times that grows with their number, and not with its square.
++        class Key(tuple):
++            compared = 0
++            __hash__ = tuple.__hash__
 +
-     def test_failed_load_restores(self):
-         # The policy with what the import adds is refused when it is
-         # loaded, and libsemanage cannot move its store out of the way:
++            def __eq__(self, other):
++                Key.compared += 1
++                return tuple.__eq__(self, other)
++
++        key = command.recordKey
++        many = [rule("/many/%d" % i) for i in range(300)]
++        with mock.patch.object(command, "recordKey", lambda parser, line: Key(key(parser, line))):
++            self.assertEqual(command.fcontextOrder(parser, many, [], many), ([], many, []))
++            self.assertLessEqual(Key.compared, 4 * len(many))
++            # and with rules that are left, among what was added since
++            Key.compared = 0
++            left = [x, many[100], many[200], a]
++            gone = [line for line in many if line not in left]
++            self.assertEqual(command.fcontextOrder(parser, many, left, gone),
++                             (left, many[:100] + [x] + many[100:] + [a], []))
++            self.assertLessEqual(Key.compared, 4 * len(many))
++
+     def fcontexts(self):
+         # The types of the local file context rules
+         return {spec[0]: context[2] for spec, context in seobject.fcontextRecords().get_all(True).items()}
 -- 
 2.56.1
 
