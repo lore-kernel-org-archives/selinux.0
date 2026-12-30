@@ -1,82 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798645797;
-	b=Qj0c0sxlu6QNoqCDx5ZYnh4LnTw78ImO1Mh57ctPjYA70ED0myda3YksOf5Di+7Cbf7o
-	 +YI0lNnQ2yhGEqkg27Yp0tx+/y583odmVeyi/wI1oP4BKJ3KVwtCYdzNZFjqZJvMN2fIY
-	 FHg6O5SJTYDLm3u4jrpP3+PtmCEjB71EKohXNFF3qF+85AEuaIGbhb/r3DKpnVu0Ni8rk
-	 HIdiDnwsKR2UYlstazHcAq55uXFAlKvPM/Lrt1xj4OngEF3xmQPeeTP/U7bu1nCtLlMI0
-	 bhUDBEXfrL6e4LHWcSZEbYZwjTxb5Hl2Kyeo54fMTwGv5saOSFfWwBjx+VYKEwj7d4Q==
+	t=1798645842;
+	b=z7BNPs0mkQ6XYdMZMLsLXniMJjgeCJLmfVzCzyAUIR2Gk80bFKCZhhY8Mn1sy2m7Ko9y
+	 yatFf/Xv6JeIcFa4efo7BL87Llx4nXWIadjpRRiRprrNmVW5LPB9JKSGpLWYj9YfrP7X3
+	 gpQiVzSpEZ2OMjQ6W3op5lro8XTSpUq1HvTMEN4xcjiiis1JZ2rY5JpX+pX1xE+eZaLy/
+	 3VCGUuaHHNJBGXm9YBkScLxBY3WavTxxHoGtZcL5OusxIpjkauNotbFdkmlQvBLnr6CWD
+	 w8flX4xBYvArJKRZNWB8fBBve7Xm58BrDB92BCQQR97DYw6azLHRztESLb7A62/Ae8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798645797;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798645842;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=MYBV+yyOohRLqX3tc61ljgi0WWsqnT+4EigS+uy/n/E=;
-	b=sxjegwtxUxrhAc/HP1UnAKdhow6BiIrXjjPI3UiINAZPH7Mo6Vtz4YAtrEVx6wq8twyS
-	 Uwiq2BTJMp2Ju9Ucxf8Jij3He6h3xM8DFtpi4ic1mIwhpOatfZTHrHwXsVQVg4Pkx13Ci
-	 ycju2Y986jBhWDpfAbp7WNAas9kYO/3E3K5JDL5Nceks/F8NPGGXm1Z9osH6DkmsgdXAd
-	 LmoYqdb+mEUbG8QNxlGUyUEv2xRK2zNlMAiBqiGgyuWyrA75Kf2h1MpxhdKtlZbi5FM7A
-	 RJJexxvE5LNBJAbDh4g7xPuYVJVn0NsFMRTRUcrSMQBK/01RAqf5+/ljea+MF1gmkvg==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zQC3SKyVCV3AqOuRWAJtp3P0h7FhjszNjlUf0CtgX3c=;
+	b=2GnjmkJGraUjEAqfcUEjG00TuBYZ80nmPHJNTMQrRBLbRe4IiUPU8supLqFMylpxjFn6
+	 F8HBZZOxrWM2cnP0+hWQ09EHJBpFWXg0371qHudo14v5ppAjCmebYQTf2C2f/QQwvYcRz
+	 QosDoywc+x4DvyjV+HqnCu4yvI6cSAap3UoE9RPjvYUO8VGapo7CrHDKMY3SEEUkSMOY9
+	 llc/2mleaI/upms+DgL1gdMj1xEu5iQKFqwCMlyPPYMpvmJZiHqe91SS2PHNiBcbBEv8O
+	 UYcSgFLoJf1Qej8unOyARSXwMsC2DHgz6gHAvUagjyvvlZ+E67Y02YI0a+Dy/ikgJPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aga3uwoc;
-	arc=none smtp.remote-ip=209.85.160.179
-Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wgvrnq2G;
+	arc=none smtp.remote-ip=209.85.160.172
+Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1791606A31F
-	for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 15:49:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1791606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35587606A31F
+	for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 15:50:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35587606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aga3uwoc
-Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-5608e3fb9f5so90531431cf.1
-        for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 07:49:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wgvrnq2G
+Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-56081eabcefso62499911cf.0
+        for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 07:50:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798645796; x=1799250596; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MYBV+yyOohRLqX3tc61ljgi0WWsqnT+4EigS+uy/n/E=;
-        b=aga3uwociCisInJpq0C0ndBE8AEet2N9VY9HQKtj/T+FKyJBK/yaycrQvnNRHt0nmw
-         vtYlZNEgAcJP2qTFn47xy8W+gMYK0StPhDLOArzbeGEj02/+uV04aQ2iyLgeJPb8CuxQ
-         OLORHC2Y3tL6eS1wbfJBHh2W1XUqXIG64Yf8XokV08wSvyWKQ0aA8/2ddQ0zaVymXlFz
-         HxeSoUVCgxkDWC5ed3H7+MKaZ70OhuijeQUyxAfs05P8VA4vmSf48FDBRzS9xunmxO2d
-         GbVPIMFfD8kvYirI6wC3J2c5v88kqzRcAyQ1s6IOTTDFHUlXi1L4H8ALs1mwqkPROrdl
-         tiCw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798645796; x=1799250596;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798645841; x=1799250641; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MYBV+yyOohRLqX3tc61ljgi0WWsqnT+4EigS+uy/n/E=;
-        b=MFWLBIEEI33R8yO/8QEWOw2xEvQh5/fDJzeUNO6Hlu9ie/Ddw2/cup4qaW9k/o3p+D
-         QDKAy7ViFUtqNigG67HymzAsVcx+R+W5gsxLVPAjMuRWp025r6tmF8mQ9dHC1bC4zwdC
-         +NFHhmwGWbrBBJaonwWhhOIOMPoYuNJ00Ew3007p0ZHQayD3SuAcc9LulXlNdrg3pTt8
-         o3165fgdAkTBZ9lUawDxAWOfbiAMTYhDFwFw4uVXunv3PLXRPWn6syVQfFRyevdTf3k9
-         LQbiXeZYTPZuOEK0LmCeYhNW5cKHJgKAQRWkVNK07VDePEn6C5Go3U3eTXj62tqxQtOs
-         L9rg==
-X-Gm-Message-State: AB4q+uHWAuKATti/jKavjYOj6zF9Av/WAvTuLiTM+8Ad9F6KUFsCkYli
-	JGJ43g84c0B6QhIqS8IMdLcQ6D1w6cY1IFCPlEhYs/cqZMmmY8Dz+xUki8mv6FZw
-X-Gm-Gg: AZFdTZc//d6JNQeO79sVKJbYcT3C9ySOqHkr5/x6J0srazKoetKckgA9LEo82Awl0DV
-	LJ+E1Vg4h+/ovK5n/iT+Dbxp8cPr7T4n3fMc0rkagKUNCQ9EUBkGAFF5eu++nhw6ucfm33RJYOF
-	Yo9+xzRt5gL8vDkd2nv9idVOLVxj5o6ByhetEUd+6rkbq2xsN8J8NU+wmQD9HCPCxXe1J1o55Mo
-	vXK+p0pRQz25nOaPrrdXUiiOn3FAD/bNmLtX8npAbAx0NjUdPNDLGUuBemNE423FEiXAyqLgNOM
-	Z71GiUUq5awuj07acg3m83J9DFizV34tg9fMAjlPtbW+VGnrQzhHyL/DUwHNc2YtIXuQUuKaBes
-	Sk/23GbTxXxcBqRF3MC/YxLfFK+nTkM1uLbAMIuaGNryiNbyPEZDbWTCxeTCa++t2tBMNafhpRw
-	uomhb3N/zaZOsRMUSivosltorAqhL+z402EO7Hfq5PoHqNiG2Ax9NcMLuszRCASZNhtIQXAnog9
-	xNHEtcXlkGjhaLaBrT64IaS7HOWHgaQTea/W4PW/zxqEbSaRyRf0mE4ZkG6rle4limBQfZu3nYe
-	O5l3WhgB1TxTpf602leBp4iYV2D0Gnc56yZm2XBj+Kw+x9NR09mL9S6NMKZZ4gGp8zcbQ98lXm8
-	28Xvs7GQPWWhx3YgqBqJdq7J0TKZMr8+GbYgoIN68WR4++CZ43DpOLeqF42IUjdC9YBnUzO2cD/
-	CUyJQU9tfucXm+dNuIRC+qyHcduIBbCaqmcbw62+IRIAr1fEbYZXvSSaMdHx3DRXNfSh+/
-X-Received: by 2002:a05:622a:2b43:b0:560:82dd:5346 with SMTP id d75a77b69052e-5608f45b69amr457950931cf.35.1798645795251;
-        Wed, 30 Dec 2026 07:49:55 -0800 (PST)
+        bh=zQC3SKyVCV3AqOuRWAJtp3P0h7FhjszNjlUf0CtgX3c=;
+        b=wgvrnq2GYL6f52nROBfkzVES0Ydv2vzo74QGojAt+XBHvcmJ57XS94z8QRdwBtmBqB
+         6zMSyY8cvAuWts6q0cMv7cj7Z/EAXcseEV0AJeVV0kAYvLFz5MG0de6cnvRH0Gh0xUDD
+         L8sgI+ibyx20CDjE91ZzYcrRuWzmeCFyleAMplJCGvSb/zgFYZF9vl95jYzezfMiTN1j
+         Gu8NkAejiV1Qa/JHg+F2rqrTqccSuftf+rJMpis4o3iGrg/OwwohPrxbhhmMej0Xs1mr
+         WiYo0wsZPdXOZ4Dse8K589VLRjmxIld/bYNhjKvEsCwS7TcgOW69nclQ1SsjcucI3eXG
+         eB0A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798645841; x=1799250641;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zQC3SKyVCV3AqOuRWAJtp3P0h7FhjszNjlUf0CtgX3c=;
+        b=orb1nPQrXlD0DJi3/0tkCCKxbdT+PlA9rW3JNXdRnEnSQbav3yUiOvCvSNZkPMOq/Y
+         IBPQBiHERZj4IQnNarhoxr2qRNJFx1qbe8RJ/PCI5at5Lj57isb8loQtwjOSNq3z0elK
+         X1OixAkJHSe/7/iHVVzXKr8TLgRx/hT5jZW4BQFSF1jC7QpV82cXWukenKdbkBYTH/ET
+         uXZgw06CiuqAzDlDSeVNF5oJ6gt3SYDIj1D5mBLVbytVM5VCYRMCyAOMB6skEksNJyCK
+         mfwVnY6TFHobMtHPz1lBdQEpJyV2VXtCmseOoIWNf7TPKYAvk7cJdNLZiEY6gaSJmh9S
+         CUXQ==
+X-Gm-Message-State: AB4q+uF8px/1qyzpXgAroDANVJeyNUV3JZCKnd7+vq1GZ56SM6kll8nr
+	vwpJE4t2fpwJNhoFpADHZzozDwl2iGmoqMsix2udQft/yvy74OH23DD0xJ6uv6uT
+X-Gm-Gg: AZFdTZeU+ExrnfA+FeAXPjpdynRoZ8KlvnzYqafQ7RAJS072/yRe+Fb/pN9mXfPUqh/
+	dsqxMNyvUFPqYJn8ZTR9rZrGfLzlD6C/41MQKc5Q1w5Xq2IV0tQ/N2eEyDgOldp23fNgkQNw8sC
+	ltySBTpq+4doHvq9iO5CEaBsalt5gLhSo10WG45pma0b1QMHzjmqex4PErH+ioE4E3DI8Ps7r4l
+	fE8ydYol+cD48wSzjWnaCHuqgm3tQiJuujK6qiX+K3PXgi0fgszMKpF+ybl7rrcHAG1OFULLwhO
+	z6BRRqwCQOclRXDzKZk091mL+6EhIyUpgz8bCEprd1+lA/6vQePreb0HTaXyaTzAXHO7sSkTwoj
+	z3tH97KIkPRUEM4GxWozmguD7lcMhLUykUdDIu/dHJIQorpSRJhRRp6VztX+gYlRPDVltEID3aw
+	aumWtSB20QfhZ08BXmf8IZ8ylNl5aVYBP8jLICA8x6aQLyyIqs2Hw8tLCJ4E4mU39URq/ici6OR
+	GiU8MH3GF5FGygmiZ5s35q/0H7PgGSSBUPJWZICec+29NqK2uNGDvGuGvm1aRL1mQiDN6HPC35K
+	eC2L86TTzTIJInph3FXVj96dkjDI9oG/6Dzt4CsSHaJgvCCHgi5hRyWqfNrM/U1FqR6W/EFOe46
+	4GoW2dCQmuTEb8kSxyJivCC5qBQzx/2aW9rM0sXPndWsrEbVyMT+fqYBJbw0auPB+ZgUft8pJoi
+	B4oPCU59RQxaH3sasJgXI6mgJIhqv40lwx+0bGRcAObnlwyEzxGjVUmYk4Ya/vRsqS1ceEXB9Xp
+	5DhlHTmIjb1cgp7tw==
+X-Received: by 2002:a05:622a:8729:b0:55d:36ca:3d59 with SMTP id d75a77b69052e-5608f45fc31mr429159351cf.12.1798645840829;
+        Wed, 30 Dec 2026 07:50:40 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5607c73cae7sm249360681cf.20.2026.12.30.07.49.54
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5607c73cae7sm249360681cf.20.2026.12.30.07.50.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 07:49:54 -0800 (PST)
+        Wed, 30 Dec 2026 07:50:40 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -84,11 +87,14 @@ Cc: plautrba@redhat.com,
 	jason@perfinion.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
 	Inanna Malick <inanna@recursion.wtf>
-Subject: [PATCH 1/2] mcstrans: cache only canonical translated levels from client requests
-Date: Wed, 30 Dec 2026 10:49:34 -0500
-Message-ID: <20261230154935.3997431-1-stephen.smalley.work@gmail.com>
+Subject: [PATCH 2/2] mcstrans: cache the label that trans_context() reads back
+Date: Wed, 30 Dec 2026 10:49:36 -0500
+Message-ID: <20261230154935.3997431-3-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261230154935.3997431-1-stephen.smalley.work@gmail.com>
+References: <20261230154935.3997431-1-stephen.smalley.work@gmail.com>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -100,316 +106,265 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Inanna Malick <inanna@recursion.wtf>
+trans_context() reads back every label that it makes, and does not
+display one that untrans_context() reads as another level than the one
+that it was made for, since commit b79ddcb3be57 ("mcstrans: do not
+display a label that is read as another level").
 
-Commits 357afe0f82d5 ("mcstrans: cache only canonical raw levels from
-client requests") and 932a0a575e65 ("mcstrans: cache computed
-translations only in the requested direction") restricted
-trans_context() to caching only canonical raw spellings so noncanonical
-variants cannot consume cache entries.
+Since "mcstrans: cache only canonical translated levels from client
+requests" a translated level is cached only if it is the translation
+of the raw level that it is read as.  A label that is read as another
+level is not that, so it is never cached: its level is taken back
+with compute_raw_from_trans() and translated with
+compute_trans_from_raw() every time it is displayed, alone or as an
+end of a range.  Before, it was displayed from the cache from the
+second time on.
 
-In level_in_domain(), the to_raw path still passes client-supplied
-translated strings directly to add_cache(..., TRANS_TO_RAW) for single
-levels and for both halves of a range. Because compute_raw_from_trans()
-matches base classifications and modifier words case-insensitively,
-trims configured whitespace, drops stray separators, and ignores
-remaining non-alphanumeric bytes, an unprivileged local client over the
-world-accessible /var/run/setrans/.setrans-unix socket can supply up to
-CACHE_MAX_ENTRIES (65536) distinct noncanonical spellings of a single
-level (up to MAX_DATA_BUF = 4096 bytes each). This pins roughly 245 MiB
-of un-evicted heap memory per domain in mcstransd and saturates the
-shared domain->cache_entries limit, disabling caching for both
-raw_to_trans and trans_to_raw lookups for all clients in that domain.
+The text that is read back there is not the spelling of a client.
+trans_context() makes it from the raw level, and there is one such
+text for a level however the client spells the raw level, so it
+cannot fill the cache with variants of one level.  Cache it as it
+was cached before.  The text of a client's request to
+untrans_context() is treated as that commit has it.
 
-Mirror add_cache_from_raw() with add_cache_from_trans(), caching a
-computed translated level in trans_to_raw only when it matches the
-canonical translation for the computed raw level.
+The test loads a configuration in which two modifier groups share a
+word, so that the label of one level is read as another level, and
+counts how often a level is formatted: none when that level is
+displayed again, alone and as either end of a range, while a
+client's spelling of the same label is still not cached.
 
-Signed-off-by: Inanna Malick <inanna@recursion.wtf>
+Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+cc: Inanna Malick <inanna@recursion.wtf>
 ---
- mcstrans/src/mcstrans.c                     |  30 +++-
- mcstrans/tests/.gitignore                   |   1 +
- mcstrans/tests/Makefile                     |   7 +
- mcstrans/tests/test_trans_cache_canonical.c | 184 ++++++++++++++++++++
- 4 files changed, 221 insertions(+), 1 deletion(-)
- create mode 100644 mcstrans/tests/test_trans_cache_canonical.c
+ mcstrans/src/mcstrans.c                     | 51 +++++++++++++++------
+ mcstrans/tests/test_trans_cache_canonical.c | 51 +++++++++++++++++++++
+ 2 files changed, 87 insertions(+), 15 deletions(-)
 
 diff --git a/mcstrans/src/mcstrans.c b/mcstrans/src/mcstrans.c
-index 6626504cb2b3..8e39492b5b1a 100644
+index 8e39492b5b1a..45eb977d5e0b 100644
 --- a/mcstrans/src/mcstrans.c
 +++ b/mcstrans/src/mcstrans.c
-@@ -2001,6 +2001,34 @@ static int add_cache_from_raw(domain_t *domain, char *raw, char *trans)
- 	return rc;
+@@ -2004,6 +2004,8 @@ static int add_cache_from_raw(domain_t *domain, char *raw, char *trans)
+ /*
+  * Cache a raw level computed for a translated level taken from a client
+  * request. Keep noncanonical variants from consuming additional cache entries.
++ * Text that trans_context() has made itself is not such a variant, see
++ * level_in_domain().
+  */
+ static int add_cache_from_trans(domain_t *domain, const char *raw,
+ 				const char *trans)
+@@ -2056,6 +2058,8 @@ static int same_level(const char *raw1, const char *raw2)
+ 	return same;
  }
  
-+/*
-+ * Cache a raw level computed for a translated level taken from a client
-+ * request. Keep noncanonical variants from consuming additional cache entries.
-+ */
-+static int add_cache_from_trans(domain_t *domain, const char *raw,
-+				const char *trans)
-+{
-+	int rc = 0;
-+	const char *cached;
-+	char *canonical;
-+
-+	if (domain->cache_entries >= CACHE_MAX_ENTRIES)
-+		return 0;
-+
-+	cached = find_in_table(domain->raw_to_trans, raw);
-+	if (cached) {
-+		if (!strcmp(cached, trans))
-+			rc = add_cache(domain, raw, trans, TRANS_TO_RAW);
-+		return rc;
-+	}
-+
-+	canonical = compute_trans_from_raw(raw, domain);
-+	if (canonical && !strcmp(canonical, trans))
-+		rc = add_cache(domain, raw, trans, TRANS_TO_RAW);
-+	free(canonical);
-+	return rc;
-+}
++static int untrans(const char *incon, char **rcon, bool own);
 +
  /*
-  * Compare two raw levels by value.  Return 1 if they are the same level,
-  * 0 if they are different levels and -1 if either is not a raw level.
-@@ -2084,7 +2112,7 @@ static int level_in_domain(domain_t *domain, char *level, bool to_raw,
+  * A label is chosen by level but read by text, and one text may stand for
+  * more than one level, e.g. when two modifier groups share a word.  Tell
+@@ -2068,7 +2072,9 @@ static bool reads_as_other_range(const char *con, char *range)
+ 	char *rawcon = NULL, *raw = NULL, *dashp, *rawdashp;
+ 	bool other;
+ 
+-	if (untrans_context(con, &rawcon) == 0 && rawcon)
++	/* con is made here, from a raw level: there is one such text for a
++	 * level, however the client spells the raw level */
++	if (untrans(con, &rawcon, true) == 0 && rawcon)
+ 		raw = extract_range(rawcon);
+ 	free(rawcon);
+ 	/* not known: do not display the label */
+@@ -2094,8 +2100,14 @@ static bool reads_as_other_range(const char *con, char *range)
+  * Translate a level with one domain, by its table or else by its rules:
+  * to a raw level if to_raw, else from one.  Returns -1 on an error, and 0
+  * with *out NULL when the domain has no translation.
++ *
++ * own says that the text to take back is one that trans_context() has made
++ * and now reads back, not the text of a client.  It is cached as it is,
++ * also where it is read as another level than the one it was made for and
++ * so is not the translation of the level that it is read as: that label is
++ * read back whenever its level is displayed.
+  */
+-static int level_in_domain(domain_t *domain, char *level, bool to_raw,
++static int level_in_domain(domain_t *domain, char *level, bool to_raw, bool own,
+ 			   char **out)
+ {
+ 	int rc = 0;
+@@ -2112,7 +2124,9 @@ static int level_in_domain(domain_t *domain, char *level, bool to_raw,
  		 * not be cached as a single level.
  		 */
  		if (*out && !strchr(level, '-'))
--			rc = add_cache(domain, *out, level, TRANS_TO_RAW);
-+			rc = add_cache_from_trans(domain, *out, level);
+-			rc = add_cache_from_trans(domain, *out, level);
++			rc = own ? add_cache(domain, *out, level,
++					     TRANS_TO_RAW) :
++				   add_cache_from_trans(domain, *out, level);
  	} else {
  		*out = compute_trans_from_raw(level, domain);
  		if (*out)
-diff --git a/mcstrans/tests/.gitignore b/mcstrans/tests/.gitignore
-index af4f0c2cd5f5..1154b40b9cbe 100644
---- a/mcstrans/tests/.gitignore
-+++ b/mcstrans/tests/.gitignore
-@@ -11,3 +11,4 @@
- /test-whitespace
- /test-domains-range
- /test-stray-separators
-+/test-trans-cache-canonical
-diff --git a/mcstrans/tests/Makefile b/mcstrans/tests/Makefile
-index 4a0ab2252cd3..d4157cba8030 100644
---- a/mcstrans/tests/Makefile
-+++ b/mcstrans/tests/Makefile
-@@ -27,6 +27,7 @@ test: test-color-range-error test-include test-read-back test-client-table test-
- 	LD_LIBRARY_PATH="$(CURDIR)/../../libselinux/src$${LD_LIBRARY_PATH:+:$$LD_LIBRARY_PATH}" ./test-whitespace
- 	LD_LIBRARY_PATH="$(CURDIR)/../../libselinux/src$${LD_LIBRARY_PATH:+:$$LD_LIBRARY_PATH}" ./test-domains-range
- 	LD_LIBRARY_PATH="$(CURDIR)/../../libselinux/src$${LD_LIBRARY_PATH:+:$$LD_LIBRARY_PATH}" ./test-stray-separators
-+	LD_LIBRARY_PATH="$(CURDIR)/../../libselinux/src$${LD_LIBRARY_PATH:+:$$LD_LIBRARY_PATH}" ./test-trans-cache-canonical
+@@ -2126,13 +2140,13 @@ static int level_in_domain(domain_t *domain, char *level, bool to_raw,
+ }
  
- test-color-range-error: test_color_range_error.c ../src/mcscolor.c
- 	$(CC) $(CPPFLAGS) $(CFLAGS) -D_GNU_SOURCE $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(COLOR_WRAPS)) -lselinux
-@@ -63,6 +64,11 @@ test: test-domains-range
- test-domains-range: test_domains_range.c ../src/mcstrans.c ../src/mls_level.c $(LIBSEPOLA)
- 	$(CC) $(CPPFLAGS) $(CFLAGS) -D_GNU_SOURCE $(PCRE_CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(S0_MODIFIERS_WRAPS)) -lselinux $(PCRE_LDLIBS) $(LDLIBS_LIBSEPOLA)
+ /* Translate a level with the first domain that can. */
+-static int level_in_domains(char *level, bool to_raw, char **out)
++static int level_in_domains(char *level, bool to_raw, bool own, char **out)
+ {
+ 	domain_t *domain;
  
-+TRANS_CACHE_WRAPS = is_selinux_mls_enabled selinux_translations_path mls_level_to_string
-+test: test-trans-cache-canonical
-+test-trans-cache-canonical: test_trans_cache_canonical.c ../src/mcstrans.c ../src/mls_level.c $(LIBSEPOLA)
-+	$(CC) $(CPPFLAGS) $(CFLAGS) -D_GNU_SOURCE $(PCRE_CFLAGS) $(LDFLAGS) -o $@ $^ $(addprefix -Wl$(COMMA)--wrap=,$(TRANS_CACHE_WRAPS)) -lselinux $(PCRE_LDLIBS) $(LDLIBS_LIBSEPOLA)
+ 	*out = NULL;
+ 	for (domain = domains; domain && !*out; domain = domain->next)
+-		if (level_in_domain(domain, level, to_raw, out) < 0)
++		if (level_in_domain(domain, level, to_raw, own, out) < 0)
+ 			return -1;
+ 	return 0;
+ }
+@@ -2143,7 +2157,7 @@ static int level_in_domains(char *level, bool to_raw, char **out)
+  * If there is none, each level is translated by the first domain that
+  * can, and a level that no domain can translate is left as it is.
+  */
+-static int range_in_domains(char *range, bool to_raw, char **out)
++static int range_in_domains(char *range, bool to_raw, bool own, char **out)
+ {
+ 	char *dashp = strchr(range, '-');
+ 	char *low = NULL, *high = NULL;
+@@ -2158,9 +2172,10 @@ static int range_in_domains(char *range, bool to_raw, char **out)
+ 			return 0;
+ 
+ 		*dashp = '\0';
+-		rc = level_in_domain(domain, range, to_raw, &low);
++		rc = level_in_domain(domain, range, to_raw, own, &low);
+ 		if (rc == 0 && low)
+-			rc = level_in_domain(domain, dashp + 1, to_raw, &high);
++			rc = level_in_domain(domain, dashp + 1, to_raw, own,
++					     &high);
+ 		*dashp = '-';
+ 		if (rc < 0 || (low && high))
+ 			break;
+@@ -2170,9 +2185,9 @@ static int range_in_domains(char *range, bool to_raw, char **out)
+ 
+ 	if (rc == 0 && !domain) {
+ 		*dashp = '\0';
+-		rc = level_in_domains(range, to_raw, &low);
++		rc = level_in_domains(range, to_raw, own, &low);
+ 		if (rc == 0)
+-			rc = level_in_domains(dashp + 1, to_raw, &high);
++			rc = level_in_domains(dashp + 1, to_raw, own, &high);
+ 		if (rc == 0 && !low)
+ 			low = strdup(range);
+ 		if (rc == 0 && !high)
+@@ -2218,9 +2233,9 @@ int trans_context(const char *incon, char **rcon)
+ 		int rc;
+ 
+ 		if (strchr(range, '-'))
+-			rc = range_in_domains(range, false, &trans);
++			rc = range_in_domains(range, false, false, &trans);
+ 		else
+-			rc = level_in_domains(range, false, &trans);
++			rc = level_in_domains(range, false, false, &trans);
+ 		if (rc < 0) {
+ 			free(range);
+ 			return -1;
+@@ -2257,7 +2272,8 @@ int trans_context(const char *incon, char **rcon)
+ 	return 0;
+ }
+ 
+-int untrans_context(const char *incon, char **rcon)
++/* Take a translated context back to a raw one.  own: see level_in_domain(). */
++static int untrans(const char *incon, char **rcon, bool own)
+ {
+ 	char *raw = NULL;
+ 	*rcon = NULL;
+@@ -2277,9 +2293,9 @@ int untrans_context(const char *incon, char **rcon)
+ 		int rc;
+ 
+ 		if (strchr(range, '-'))
+-			rc = range_in_domains(range, true, &raw);
++			rc = range_in_domains(range, true, own, &raw);
+ 		else
+-			rc = level_in_domains(range, true, &raw);
++			rc = level_in_domains(range, true, own, &raw);
+ 		if (rc < 0) {
+ 			free(range);
+ 			return -1;
+@@ -2312,6 +2328,11 @@ int untrans_context(const char *incon, char **rcon)
+ 	return 0;
+ }
+ 
++int untrans_context(const char *incon, char **rcon)
++{
++	return untrans(incon, rcon, false);
++}
 +
- S0_MODIFIERS_WRAPS = is_selinux_mls_enabled selinux_translations_path
- test: test-s0-modifiers
- test-s0-modifiers: test_s0_modifiers.c ../src/mcstrans.c ../src/mls_level.c $(LIBSEPOLA)
-@@ -90,3 +96,4 @@ clean:
- 	rm -f test-whitespace
- 	rm -f test-domains-range
- 	rm -f test-stray-separators
-+	rm -f test-trans-cache-canonical
+ void finish_context_translations(void)
+ {
+ 	parser_domain = NULL;
 diff --git a/mcstrans/tests/test_trans_cache_canonical.c b/mcstrans/tests/test_trans_cache_canonical.c
-new file mode 100644
-index 000000000000..e88ce0dd61e3
---- /dev/null
+index e88ce0dd61e3..b875a379f0d7 100644
+--- a/mcstrans/tests/test_trans_cache_canonical.c
 +++ b/mcstrans/tests/test_trans_cache_canonical.c
-@@ -0,0 +1,184 @@
-+#include <assert.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <unistd.h>
-+#include <selinux/selinux.h>
-+
-+#include "mcstrans.h"
-+#include "mls_level.h"
-+
-+/* Must exceed CACHE_MAX_ENTRIES (65536) in mcstrans.c */
-+#define EXHAUST_VARIANTS 65600
-+
-+int __wrap_is_selinux_mls_enabled(void);
-+const char *__wrap_selinux_translations_path(void);
-+char *__real_mls_level_to_string(mls_level_t *l);
-+char *__wrap_mls_level_to_string(mls_level_t *l);
-+
-+static char trans_path[] = "/tmp/mcstrans-setrans-XXXXXX";
-+static unsigned int level_formats;
-+
-+int __wrap_is_selinux_mls_enabled(void)
+@@ -63,6 +63,33 @@ static void write_setrans(void)
+ 	assert(fclose(fp) == 0);
+ }
+ 
++/*
++ * Two modifier groups share the word TK, and a blank may stand between the
++ * words of the first one: the label of s5:c21,c202,c203 is read back as
++ * s5:c203, whose own label is another one.
++ */
++static void write_shared_word_setrans(void)
 +{
-+	return 1;
-+}
++	FILE *fp = fopen(trans_path, "w");
 +
-+const char *__wrap_selinux_translations_path(void)
-+{
-+	return trans_path;
-+}
-+
-+char *__wrap_mls_level_to_string(mls_level_t *l)
-+{
-+	level_formats++;
-+	return __real_mls_level_to_string(l);
-+}
-+
-+static void write_setrans(void)
-+{
-+	int fd = mkstemp(trans_path);
-+	FILE *fp;
-+
-+	assert(fd >= 0);
-+	fp = fdopen(fd, "w");
 +	assert(fp);
-+	fprintf(fp, "Domain=DEFAULT\n"
-+		    "s0=SystemLow\n"
-+		    "s1=UNCLASSIFIED\n"
-+		    "s1=UNCLAS\n"
-+		    "s15:c0.c1023=SystemHigh\n"
-+		    "Base=Sensitivity Levels\n"
-+		    "s2:c0,c10.c20=SECRET\n"
-+		    "s3:c0,c10.c20=TOP SECRET\n"
-+		    "s4:c0,c10.c20=TOP-SECRET\n"
-+		    "ModifierGroup=Releasable To\n"
++	fprintf(fp, "s0=LOW\n"
++		    "s9=HIGH\n"
++		    "Base=Levels\n"
++		    "s5:c200.c203=SECRET\n"
++		    "ModifierGroup=Release\n"
 +		    "Whitespace=- ,/\n"
 +		    "Join=/\n"
-+		    "Prefix=REL TO\n"
-+		    "Default=c10.c20\n"
-+		    "~c10=AA\n"
-+		    "~c11=BB\n"
-+		    "~c12=CC\n");
++		    "Prefix=REL\n"
++		    "Default=c200.c203\n"
++		    "~c200,~c201=AUS\n"
++		    "~c200,~c202=TK\n"
++		    "ModifierGroup=Codewords\n"
++		    "c21=TK\n"
++		    "c22=HCS\n");
 +	assert(fclose(fp) == 0);
 +}
 +
-+static void expect_untrans(const char *in, const char *expected,
-+			   int expect_cache_hit)
-+{
-+	char *out = NULL;
-+	unsigned int before = level_formats;
-+
-+	assert(untrans_context(in, &out) == 0);
-+	assert(out != NULL);
-+	if (strcmp(out, expected)) {
-+		fprintf(stderr, "MISMATCH untrans in=[%s] out=[%s] exp=[%s]\n",
-+			in, out, expected);
-+		abort();
-+	}
-+	if (expect_cache_hit)
-+		assert(level_formats == before);
-+	else
-+		assert(level_formats > before);
-+	free(out);
-+}
-+
-+static void expect_trans(const char *in, const char *expected,
-+			 int expect_cache_hit)
-+{
-+	char *out = NULL;
-+	unsigned int before = level_formats;
-+
-+	assert(trans_context(in, &out) == 0);
-+	assert(out != NULL);
-+	if (strcmp(out, expected)) {
-+		fprintf(stderr, "MISMATCH trans in=[%s] out=[%s] exp=[%s]\n",
-+			in, out, expected);
-+		abort();
-+	}
-+	if (expect_cache_hit)
-+		assert(level_formats == before);
-+	else
-+		assert(level_formats > before);
-+	free(out);
-+}
-+
-+int main(void)
-+{
-+	char buf[256];
-+	unsigned int i;
-+
-+	write_setrans();
-+	assert(init_translations() == 0);
-+
-+	/* Configured aliases remain directly cached in trans_to_raw. */
-+	expect_untrans("u:r:t:UNCLAS", "u:r:t:s1", 1);
-+
-+	/* Canonical computed single level is cached on first lookup. */
-+	expect_untrans("u:r:t:SECRET REL TO AA", "u:r:t:s2:c0,c11.c20", 0);
-+	expect_untrans("u:r:t:SECRET REL TO AA", "u:r:t:s2:c0,c11.c20", 1);
-+
-+	/* Noncanonical variants still translate, but must not be cached. */
-+	expect_untrans("u:r:t:secret rel to aa", "u:r:t:s2:c0,c11.c20", 0);
-+	expect_untrans("u:r:t:secret rel to aa", "u:r:t:s2:c0,c11.c20", 0);
-+	expect_untrans("u:r:t:SECRET   REL TO   AA", "u:r:t:s2:c0,c11.c20", 0);
-+	expect_untrans("u:r:t:SECRET   REL TO   AA", "u:r:t:s2:c0,c11.c20", 0);
-+	expect_untrans("u:r:t:SECRET REL TO AA !!!", "u:r:t:s2:c0,c11.c20", 0);
-+	expect_untrans("u:r:t:SECRET REL TO AA !!!", "u:r:t:s2:c0,c11.c20", 0);
-+
-+	/* Noncanonical lower and upper range halves must not be cached. */
-+	expect_untrans("u:r:t:secret rel to bb-SystemHigh",
-+		       "u:r:t:s2:c0,c10,c12.c20-s15:c0.c1023", 0);
-+	expect_untrans("u:r:t:secret rel to bb", "u:r:t:s2:c0,c10,c12.c20", 0);
-+	expect_untrans("u:r:t:SystemLow-secret rel to cc",
-+		       "u:r:t:s0-s2:c0,c10,c11,c13.c20", 0);
-+	expect_untrans("u:r:t:secret rel to cc", "u:r:t:s2:c0,c10,c11,c13.c20",
-+		       0);
-+
+ static void expect_untrans(const char *in, const char *expected,
+ 			   int expect_cache_hit)
+ {
+@@ -177,6 +204,30 @@ int main(void)
+ 	expect_untrans("u:r:t:TOP SECRET REL TO BB", "u:r:t:s3:c0,c10,c12.c20",
+ 		       1);
+ 
 +	/*
-+	 * Upper half containing '-' must remain uncached even when canonical
-+	 * (preserves ANT-2026-SC4ZWN2V / 015cfcb0).
++	 * trans_context() reads back every label that it makes, and does not
++	 * display one that is read as another level.  Such a label is not
++	 * the canonical translation of the level that it is read as, but it
++	 * is no spelling of a client either: there is one for a level.  It
++	 * is cached, so that the level is displayed from the cache from then
++	 * on, alone and as an end of a range.
 +	 */
-+	expect_untrans("u:r:t:SystemLow-TOP-SECRET REL TO AA",
-+		       "u:r:t:s0-s4:c0,c11.c20", 0);
-+	expect_untrans("u:r:t:TOP-SECRET REL TO AA", "u:r:t:TOP-s2:c0,c11.c20",
-+		       1);
-+
-+	/*
-+	 * Flooding untrans_context() with > CACHE_MAX_ENTRIES noncanonical
-+	 * variants of one level must not exhaust domain->cache_entries or
-+	 * disable caching for subsequent canonical trans_context() lookups.
-+	 */
-+	for (i = 0; i < EXHAUST_VARIANTS; i++) {
-+		char suffix[17];
-+		unsigned int x = i;
-+		unsigned int j;
-+		char *out = NULL;
-+
-+		for (j = 0; j < 16; j++) {
-+			suffix[j] = (x & 1U) ? '!' : '@';
-+			x >>= 1;
-+		}
-+		suffix[16] = '\0';
-+		snprintf(buf, sizeof(buf), "u:r:t:SECRET REL TO AA %s", suffix);
-+		assert(untrans_context(buf, &out) == 0);
-+		assert(out != NULL);
-+		assert(!strcmp(out, "u:r:t:s2:c0,c11.c20"));
-+		free(out);
-+	}
-+
-+	/* Subsequent canonical raw level must still enter raw_to_trans cache. */
-+	expect_trans("u:r:t:s3:c0,c11.c20", "u:r:t:TOP SECRET REL TO AA", 0);
-+	expect_trans("u:r:t:s3:c0,c11.c20", "u:r:t:TOP SECRET REL TO AA", 1);
-+
-+	/* Subsequent canonical translated level must still enter trans_to_raw. */
-+	expect_untrans("u:r:t:TOP SECRET REL TO BB", "u:r:t:s3:c0,c10,c12.c20",
-+		       0);
-+	expect_untrans("u:r:t:TOP SECRET REL TO BB", "u:r:t:s3:c0,c10,c12.c20",
-+		       1);
-+
 +	finish_context_translations();
-+	assert(unlink(trans_path) == 0);
-+	printf("PASS canonical trans_to_raw caching cases\n");
-+	return 0;
-+}
++	write_shared_word_setrans();
++	assert(init_translations() == 0);
++	expect_trans("u:r:t:s5:c203", "u:r:t:SECRET REL AUS/TK", 0);
++	expect_trans("u:r:t:s5:c203", "u:r:t:SECRET REL AUS/TK", 1);
++	expect_trans("u:r:t:s5:c21,c202,c203", "u:r:t:s5:c21,c202,c203", 0);
++	expect_trans("u:r:t:s5:c21,c202,c203", "u:r:t:s5:c21,c202,c203", 1);
++	expect_trans("u:r:t:s0-s5:c21,c202,c203", "u:r:t:s0-s5:c21,c202,c203",
++		     1);
++	expect_trans("u:r:t:s5:c21,c202,c203-s9", "u:r:t:s5:c21,c202,c203-s9",
++		     1);
++
++	/* The spelling of a client for the same text is still not cached. */
++	expect_untrans("u:r:t:secret rel aus tk", "u:r:t:s5:c203", 0);
++	expect_untrans("u:r:t:secret rel aus tk", "u:r:t:s5:c203", 0);
++
+ 	finish_context_translations();
+ 	assert(unlink(trans_path) == 0);
+ 	printf("PASS canonical trans_to_raw caching cases\n");
 -- 
 2.56.1
 
