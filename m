@@ -1,80 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798660242;
-	b=X9o+jokP6/uWWm/V97DC+K4923rCqejNzK0ozw4bXoeoWcg8OisTC+ws+sV3zbJgu30n
-	 W0j0d+UCCxhObEVvFAYXSqMbm0CHTtuL6iGxazXbdeWkfZjfRKmUOttQzaiU1V8uTe+O7
-	 5VEmJ9NPrmMbNMkbKRyAReF6h3CGtC3l70JQV9/cNK84W035f3nvvu6OR6T1wOVC93HQ2
-	 BgZo3r8v2u8o2xCnv+CkY/cdrAgQR+D6SnAczwKHNfLSsqwmcs6hP5YVAgdvYD57WzOSJ
-	 Qo+ACrZRPvuGrVMNRx+wy6sMWc/c4sijchtZe2oYgSZoy4RsZUSBBRWeVvLKvYlBzdw==
+	b=SPGbtUroCWk5a3JYmmZH4RgvgrKziLnKb1memtDTwSGBqhSYiq6U/AWq2hVLtL1n7c5t
+	 lEnDjvf503Ul+cwkBOVNfCWiagBwyF15cbtcsOwBrstKih29n9Z1w7ofJ4jnDq1ksgVZ0
+	 V8fGg6yx74hp2wdQAbk7xGRJ8wFXI4mOndb88+xn91Sga3zl7loeHuRFm3KbGntxGaEsw
+	 kMjvUCFzY1JLvzyGclgYX/QwDWiqv+HgpSVhg/6cI1Ts9n5VrNw0aNm76gBR8fzdnPaGG
+	 At48fd9ARwc9W5b85qXgNfMZ+0h10W0vPkdJ6br6o0KGSmn6Oq32NeKvLd8uu1syL0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798660242;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=NIv08hXHuSOnjdLh0NhZh6sfrJZ97fvbPohzPd3VhS0=;
-	b=fligEskGUDiHCv/iGAr+Nmtmd6AAhhac7KRzFASWQhCjv16X1HNWNi6x5kg1dB09eM55
-	 0MSOl/kKEcq2I+6UIADreWN/ObXYYzrLxCt2tVzSpqi7LENgERURY8LwGffnT5qutpM/G
-	 qVR0x5sLcm/Y2I2V/awj/prRcOixAfNvPkaifn3ur1ycIlUUZTZjBXhWBgA7lZ+mDSCrd
-	 rHp17G4mi4WqBvnnVbiIGXrRttUz49cN4gYm1UFLIREuoc6A8/bUhHlSG+yZWcNiHkfS/
-	 dmMGbxAEg0FvCLpcJCp0mq94bhgTAIXRAdhmvI2yMqnaFYKGiIKn/DqSwt85OZ3xjvQ==
+	bh=dPP7RMgO7XqABl/KuzLuNVK5bvbnEedd3AFIXCg/J2M=;
+	b=ihbAt/p1F3k0DU/K+5MUWxEKLvIN5ah5NQiOmJ9y2KOqhk3EjcsJbFPC3myeAwwXHUnY
+	 MrY0r3+TI2MY+17Wp5bky9fLa5RzK7KmVI9PhEXxwRtoHyF+u2kiJU5oQZqOlcLgJT5hj
+	 /5RvU/RhFvQS8ayPElmQfBEYGFNSACXPj10qToBvc8f80Ffhg25Ma+MltbKvH1WeuwrZx
+	 mM7Cao0mdNMgEGlYLOn4/xw0Yv2KztAvoJCL/FkTXgG1ZEpJhfV8t7cCEkjP30PgsYIF2
+	 c1eQPF2H9CohIGPqh3gQYGkkr8ztWpaTkYlzvL5DGQbPsoeHpN6WzjDzR6kIdva1icQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zRO3DLCE;
-	arc=none smtp.remote-ip=209.85.219.47
-Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="lydkgYd/";
+	arc=none smtp.remote-ip=209.85.160.175
+Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9DDF606A686
-	for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 19:50:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9DDF606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18054606A684
+	for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 19:50:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18054606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zRO3DLCE
-Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-926505c05cbso60948456d6.3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lydkgYd/
+Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-56073bddeb9so80174091cf.0
         for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 11:50:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798660241; x=1799265041; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NIv08hXHuSOnjdLh0NhZh6sfrJZ97fvbPohzPd3VhS0=;
-        b=zRO3DLCEDZyz52XwjbauZy8WG+UHQoW5Z5lWgVTakUITbYIAYirFnRNakLW0UsN2/d
-         BUO/eZeP5/SPuCLou306gqy2Uv4bXDnAoetl9JXyoK258Y6N5NcSHpzx9Om316LCEyuL
-         BCUBlvI0EgvwGzpHbgJOYfdkQ7xxeLAF0XyiDgwOxnTOipsAXvEWPjX4TUXOSBDG/qqp
-         MkEoPzfTXfj0xzGNGjZ2GjT/6OFXqaxafrBirzIu6a3tY13GzUTU0mdeCS0woVYkThJo
-         45kRRxDcGQpRMYfJkh9UE+giMlL+3crgk0QlD16hOovXPSGgOOeBzyPM64oUYi88qNAS
-         k8TQ==
+        bh=dPP7RMgO7XqABl/KuzLuNVK5bvbnEedd3AFIXCg/J2M=;
+        b=lydkgYd/PqDROm3AzYJzBuAD67fX8C2ElEFzqJwUbcEgRrlOGRP8vDkras2m9LI2qc
+         29W+vqlk8v+SKnli8YGhBvDJTB7SAKNSGDKwg/9UbSa+u8mZodTF9HrrGsHZn+1jbb51
+         ZoR+2/bXMbPGIzpAw3X895GspDSV7D7oer2vQozJ2zq/7kGXCzhfoa10ai96YoJzsAVB
+         S9gCQoohsHQE3BqUNZKZuiIfd44JdCxSE2bMs5mFcPrsqzuVZN1v5RYOhQJNVxQropUl
+         bA0HKxEKE1D55n72jxqQzm8gVax9467AMY6dZOamu+ULhPgnuANs79zaRbDl2i2XwKu+
+         RV7w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798660241; x=1799265041;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NIv08hXHuSOnjdLh0NhZh6sfrJZ97fvbPohzPd3VhS0=;
-        b=uNxG7mybeegqSNWsNwBevNhr1h1TGhKJ4DZ3ScUhEB625CGLhgk57kKdxz0qVQZ8rp
-         XSd7AHE5KwClZPjF0rogVin7KJq2KqBOEZxL56oztGJLdfs8/j98y8ybrChNvbki2YzG
-         YHN8+fJFlttYAeGUwUI/whaUpKQ87jE1uAc4NXF18Hzi6SmKs4EnYsONNixM/TawOM0V
-         JSiVoPix/INpSj/4ho8t0+cyGRB4/1Wblu3ZvcOI5MTGHdriBG3sTWWdNQQMyUSvXF91
-         cxF7Ib+mvE1dofQ5x7is/L/C36PJpQQ48f7b/kddyewaj+3EiY6IWt/dtQaGhiQ9MT5M
-         D9SA==
-X-Gm-Message-State: AB4q+uEO5QCpxCnYqifWmFm0B2BSC6k5KTpjBqIiUvWyA1WJtzflNv7F
-	JdjOKznwyEybsMs0BN+7xOdqIzHx8ob59+P4ZH9RzL3QkVvQ9nPKWXwQ3WmlQbHK
-X-Gm-Gg: AZFdTZeE5WMK5hXdtCiXI1/tNHAppDayGjP7Na3w0GFDEs66F6AIPVIAIEZKg0eYjsH
-	VvJtft9NVW/QB5o2YZyH4HJu8iqoEPxwAAXjIWVGCHbpHj4Xn9b2cL1yhgjUOmBsBDBjrZxIMTB
-	jvSSN/wI43QG5XQzz1FdtHv/U3wbvstzQ12aPcvz1zZM+ur4YDie6CgrnbOKIprOZ5juGSkSKlX
-	QT/HY1iawN1BkNlI382JGKVyPX7SV9cQD1svZOZyNXbyPc2/hPm4RkLEsPGpaj2lnPTf7OldlE2
-	HWUYwWLLcEZPv64Tp5oUkK2WhbBtwq4j2/2FfXn2HctEL4XwI7mhw2cPRx5xXZe6keM0S/WoPQU
-	j/w/+G6f1zvF1uLh7/SFx6VlqLNi4RLdLvUEHSzQy6+UrHeT6KVk77nUxmQEkQu1r7/B8X5Dbq8
-	K4D/AB7bYO86/lHNabBJUaeyCifbyWPtmTDKLBzjg/KDY6TV9noWHsuHuS7LOC+MuFvU2tjZhrq
-	C9hs0abXr32SE8FXeqp3JQRxqTabhDLCFu5MtgfilkxCPJQrKdS86SC9TT4qK9B0vz7cJpCL6lM
-	OX5UPkJaTfXh/HiTT5p7ng42PIaotvV2Q7J6wtGzpP8s8guzJyIDyYSdoGXocCiwxzhjbFix6SJ
-	xcaecw53BuoZx+CEsv0HThZNoQvunxsEdr33na1WYqHXEyvoHgTdlJrxjycHk8x0ureJYTvm2QF
-	cK/3xoCiAoYAA09CrLqLLuslNO2j7ttKGwGFoIPgbAlgzr5yH9PKiHNZg7vZUoR6mlcYCo
-X-Received: by 2002:a05:6214:401:b0:924:9973:bea8 with SMTP id 6a1803df08f44-9249fe0572bmr477875616d6.54.1798660240570;
-        Wed, 30 Dec 2026 11:50:40 -0800 (PST)
+        bh=dPP7RMgO7XqABl/KuzLuNVK5bvbnEedd3AFIXCg/J2M=;
+        b=iLoiP/4eq2PoNsplQkaKueY4h+Lctmlt6X/P5gYbjBiem8SK+m+3fTxjkclJezbss6
+         ez406YeVLDRgR42SSQVdRpSU/nIGJ+yBB0TPXppd7oGh3E8Qjzu5uwXHceGHitlf42Dl
+         Viwy8T/gwaNLHNmB4LP0HK7Obs/jNIa6lRMC4FowP18O5mrwSnLZX6/ZJJE8J7updS+w
+         BPyo3r4CICKGbjrsIFy/Ul4rNp5KOy4PeApL7XJfZLQEZLTB2G4AA15fp/7obARBUnmW
+         toZeZ/JH58Oe7DMw+tQ7lBu7mDSihIacZqes/oiQn+4CG0wapYIBsPtPk51QyllTGz1R
+         vRKA==
+X-Gm-Message-State: AB4q+uEU2FnKrkAVQIj1ugw4+qyMdC/uF6NSpYgOvq3JTCXL428wYJLE
+	6YXnCpheLaCwOPqoJVtgwg7AAk6vYZilOrzDxsIlWEObElsuLfdKtS9jjbPt430U
+X-Gm-Gg: AZFdTZfuYk2CVVkOmhGMWg/HhgnxfnWMcKz092D0qJUS0CbeUzSj9o5M8QNeNBZe10A
+	vtYmAni/56KraE1Ejurm49zwmQ7GP32taNLXsv7r+wxL4kGSR8BQOsMEgT/nUMelpOCw6QkqsYl
+	WULJkhUAm4nkjxjCLqSdJO+PvljACqwfmgymufZNAdYufRv4FzIzeXeYGyXqtoCGQUqDyfI/XrY
+	JcNppKsoLRikB6yo8IzZoOAxZlYKHic/+v3Mf7ebO0+Iy5TDLQdfiaWki/eqtbqeSWCacYDmI/F
+	4psqF5NAWHj5lO+OeEdws1H/aDkMPwoCZGzDP9lztdeb7ICzml0ltIrKV7AkXOsGpMTqIa2tSOa
+	OdcRTlhqN3V6rk6TWWrkmxYKd9skbLZcv8R8k9u2lCt0lGf58clgH3EAgC/teqEyAzUYW4jlnW7
+	Am1CAp+MRldOHDrGrYinhCdYTr94dlfLyReMb8j4XY0UTeuw34phpiyfPo1ErB2TdD4Cfjg2tsB
+	eRS+1+5K6Ixz8+dqX0ATnXHKCiAwdwslVpj8qiXoH1Fyj6nDqRhB/WUYBGIRT46EBztCSpsVSmZ
+	hhRjOQl6k+RiI4sdxAcxISlBXOD7tDe2kJ3gskL/G6ngvpjOSxLvuszx3P5Yv5uarJA8hvs9qld
+	IBRiAxUr/0D0WyP+i+Gnsq+xNBgH6Ri0vfmDDxPTh3wbZffsWT53bdwPLErjF5DgQwePthpnIFn
+	9dCCdjtH/M3AY9x18EjANic552uTftmhI07Vc5zGlM22pdMKraJpiwaMQ4XgcyfTReYWRR
+X-Received: by 2002:a05:6214:509b:b0:924:96fc:b148 with SMTP id 6a1803df08f44-9249d048c6dmr475478506d6.29.1798660241107;
+        Wed, 30 Dec 2026 11:50:41 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9248314a9basm269284746d6.21.2026.12.30.11.50.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 32/37] semanage: disable the reload before module and permissive begin as well
-Date: Wed, 30 Dec 2026 14:48:02 -0500
-Message-ID: <20261230194807.4107545-33-stephen.smalley.work@gmail.com>
+Subject: [PATCH 33/37] libsemanage: do not point to a record that could not be read
+Date: Wed, 30 Dec 2026 14:48:03 -0500
+Message-ID: <20261230194807.4107545-34-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230194807.4107545-2-stephen.smalley.work@gmail.com>
 References: <20261230194807.4107545-2-stephen.smalley.work@gmail.com>
@@ -104,188 +104,126 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since commit 7f3e2c33933a semanage -N disables the reload of the
-policy before the transaction begins, so that the recovery from an
-earlier failed commit, which is made then, does not reload the
-previous policy either.  That is done in semanageRecords.begin().
+When a transaction begins after a failed commit and the previous store
+or the previously installed files cannot be restored, the messages
+tell the administrator what to do by hand, file by file, from the
+lines of the record of the kept files.
 
-"semanage module" and "semanage permissive" do not call it when they
-are run by themselves.  libsemanage begins the transaction for the
-first change to the modules, with the reload still enabled, and the
-option only takes effect at the commit.  Their -N still has the
-recovery try to load the previous policy.  Within "semanage import"
-the transaction is begun by the import, and the option works.
+They are also printed when the record itself could not be read or is
+not valid: semanage_prev_read() has just rejected it, nothing was
+looked at or restored, and the administrator is told to go by the
+"kept", "higher" and "absent" lines of that same record, and to remove
+the kept files afterwards.
 
-Call begin() before the first change in the methods of moduleRecords
-and permissiveRecords that change the modules.  It does nothing
-within an import.
+Return early in that case, with a message of its own: the record
+could not be read or is not valid, nothing has been restored, and the
+directory of the kept files is to be kept as it is.  The message of
+semanage_prev_read() before it says what is wrong with the record.
+The instructions by hand are for a record that was read, when the
+store or the files that it lists could not be put back.
 
-The test has every load of a policy refused, as the existing one for
-an import does, and has a commit fail before each of: disabling a
-module, adding and deleting a permissive type, and adding and
-removing a module.  None of them may run the policy loader.
+The test looks at the messages for a record without its end, for one
+that cannot be read, and for a record that is valid while the kept
+files cannot be looked at.
 
-Fixes: 7f3e2c33933a ("semodule, setsebool, semanage: disable the reload before the transaction begins")
+Fixes: 14011a4536c0 ("libsemanage: describe how to restore the installed files by hand")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- python/semanage/seobject.py              |  9 ++-
- python/semanage/test-import-deletions.py | 73 +++++++++++++++++++-----
- 2 files changed, 66 insertions(+), 16 deletions(-)
+ libsemanage/src/semanage_store.c              | 13 ++++++++
+ .../tests/regression/test_failed_install.c    | 33 +++++++++++++++++++
+ 2 files changed, 46 insertions(+)
 
-diff --git a/python/semanage/seobject.py b/python/semanage/seobject.py
-index 5c1f02a030ec..7788dc68080f 100644
---- a/python/semanage/seobject.py
-+++ b/python/semanage/seobject.py
-@@ -339,7 +339,9 @@ class semanageRecords:
-             return
-         # Before the transaction begins, not only before the commit:
-         # beginning a transaction recovers from an earlier failed commit,
--        # which reloads the previous policy.
-+        # which reloads the previous policy. libsemanage begins one by
-+        # itself for a change to the modules that is made outside of one,
-+        # so those begin it here first as well.
-         if self.noreload:
-             semanage_set_reload(self.sh, 0)
-         rc = semanage_begin_transaction(self.sh)
-@@ -452,11 +454,13 @@ class moduleRecords(semanageRecords):
-         if rc < 0:
-             raise ValueError(_("Invalid priority %d (needs to be between 1 and 999)") % priority)
+diff --git a/libsemanage/src/semanage_store.c b/libsemanage/src/semanage_store.c
+index 114ea70c53b4..90ceabcd7e37 100644
+--- a/libsemanage/src/semanage_store.c
++++ b/libsemanage/src/semanage_store.c
+@@ -3373,6 +3373,19 @@ int semanage_recover_final(semanage_handle_t *sh)
+ 	status = semanage_prev_read(sh, &prev);
+ 	if (status == 0)
+ 		return 0;
++	if (status < 0) {
++		/* Nothing was put back, and what is to be done by hand goes
++		 * by the lines of the record: that is not said for a record
++		 * that cannot be read or that is none. */
++		errsv = errno;
++		errno = 0;
++		ERR(sh,
++		    "The record of the files that were installed in %s before a failed commit, %s%s%s, could not be read or is not valid.  Nothing has been restored, and a transaction cannot begin.  Keep the directory %s%s and all of its files as they are: they are needed to restore the installed files.  Do not restore files from a record that is not valid.",
++		    top, top, SEMANAGE_FINAL_PREV, SEMANAGE_FINAL_PREV_RECORD,
++		    top, SEMANAGE_FINAL_PREV);
++		errno = errsv;
++		return -1;
++	}
+ 	if (status > 0) {
+ 		status = semanage_get_active_lock(sh);
+ 		if (status == 0) {
+diff --git a/libsemanage/tests/regression/test_failed_install.c b/libsemanage/tests/regression/test_failed_install.c
+index 2e307b038e4a..d8e0657bba44 100644
+--- a/libsemanage/tests/regression/test_failed_install.c
++++ b/libsemanage/tests/regression/test_failed_install.c
+@@ -740,6 +740,22 @@ static void rejected_commit(void)
+ 	assert(commit(sh) < 0);
+ }
  
-+        self.begin()
-         rc = semanage_module_install_file(self.sh, file)
-         if rc >= 0:
-             self.commit()
- 
-     def set_enabled(self, module, enable):
-+        self.begin()
-         for m in module.split():
-             rc, key = semanage_module_key_create(self.sh)
-             if rc < 0:
-@@ -479,6 +483,7 @@ class moduleRecords(semanageRecords):
-         if rc < 0:
-             raise ValueError(_("Invalid priority %d (needs to be between 1 and 999)") % priority)
- 
-+        self.begin()
-         for m in module.split():
-             rc = semanage_module_remove(self.sh, m)
-             if rc < 0 and rc != -2:
-@@ -550,6 +555,7 @@ class permissiveRecords(semanageRecords):
-         name = "permissive_%s" % type
-         modtxt = "(typepermissive %s)" % type
- 
-+        self.begin()
-         rc = semanage_module_install(self.sh, modtxt.encode("utf-8"), name, "cil")
-         if rc >= 0:
-             self.commit()
-@@ -558,6 +564,7 @@ class permissiveRecords(semanageRecords):
-             raise ValueError(_("Could not set permissive domain %s (module installation failed)") % name)
- 
-     def delete(self, name):
-+        self.begin()
-         for n in name.split():
-             rc = semanage_module_remove(self.sh, "permissive_%s" % n)
-             if rc < 0:
-diff --git a/python/semanage/test-import-deletions.py b/python/semanage/test-import-deletions.py
-index 8fbff12539ff..c1fdc8a414b3 100755
---- a/python/semanage/test-import-deletions.py
-+++ b/python/semanage/test-import-deletions.py
-@@ -810,13 +810,13 @@ class ImportDeletionsTests(unittest.TestCase):
-         semanage.semanage_set_reload(self.sh, 0)
-         self.assertEqual(self.do_import(OPT, self.specs), [["/srv(/.*)?", "/opt(/.*)?"]])
- 
--    def test_noreload_while_loads_are_refused(self):
--        # Every load of a policy is refused, as it is once
--        # secure_mode_policyload is set. A commit fails, and the policy of
--        # before cannot be loaded again either: libsemanage leaves that to
--        # the next transaction, which undoes the commit when it begins. A
--        # transaction of semanage -N loads no policy for that either: it
--        # does not try, and it is made.
-+    def refuse_every_load(self):
-+        # Every load of a policy is refused from here on, as it is once
-+        # secure_mode_policyload is set, and the test store is the one
-+        # whose policy is loaded. Returns a function that counts the loads
-+        # that were tried, and one that has a commit fail: the policy of
-+        # before cannot be loaded again either, and libsemanage leaves that
-+        # to the next transaction, which undoes the commit when it begins.
-         loader = os.path.join(self.root, "load.sh")
-         with open(loader) as f:
-             saved = f.read()
-@@ -842,17 +842,27 @@ class ImportDeletionsTests(unittest.TestCase):
-             self.addCleanup(selinux.selinux_set_policy_root, system)
-         installed = os.path.join(self.root, "etc", "selinux", STORE)
-         self.assertEqual(selinux.selinux_set_policy_root(installed), 0)
--        semanage.semanage_set_reload(self.sh, 1)
-         self.addCleanup(semanage.semanage_set_reload, self.sh, 0)
-         record = os.path.join(installed, ".semanage-prev", "record")
- 
--        # without -N
--        with mock.patch.object(sys, "stderr", io.StringIO()), \
--                mock.patch.object(seobject, "semanage_set_reload", lambda sh, load: None), \
--                self.assertRaises((ValueError, OSError)):
--            self.do_import(SRV, self.specs)
--        self.assertFalse(seobject.semanageRecords.transaction)
--        self.assertTrue(os.path.exists(record))
-+        def fail_a_commit():
-+            # without -N
-+            semanage.semanage_set_reload(self.sh, 1)
-+            with mock.patch.object(sys, "stderr", io.StringIO()), \
-+                    mock.patch.object(seobject, "semanage_set_reload", lambda sh, load: None), \
-+                    self.assertRaises((ValueError, OSError)):
-+                self.do_import(SRV, self.specs)
-+            self.assertFalse(seobject.semanageRecords.transaction)
-+            self.assertTrue(os.path.exists(record))
-+            return record
++/* What is told about a record that cannot be read or that is none: to keep
++ * what is there, and nothing that goes by the lines of that record. */
++static void check_no_record_told(const char *name)
++{
++	check(strstr(told, "could not be read or is not valid") &&
++		      strstr(told, "Nothing has been restored") &&
++		      strstr(told, "Keep the directory") &&
++		      strstr(told, SAVED " and all of its files"),
++	      "the messages do not say to keep the files of before: ", name);
++	check(!strstr(told, "by hand") && !strstr(told, "lists them") &&
++		      !strstr(told, "\"kept\"") &&
++		      !strstr(told, "\"absent\"") &&
++		      !strstr(told, "semodule -B"),
++	      "the messages say to go by a record that is none: ", name);
++}
 +
-+        return loads, fail_a_commit
-+
-+    def test_noreload_while_loads_are_refused(self):
-+        # A transaction of semanage -N loads no policy to undo a commit
-+        # that has failed: it does not try, and it is made.
-+        loads, fail_a_commit = self.refuse_every_load()
-+        record = fail_a_commit()
+ /* The files cannot all be put back after the commit has failed. */
+ static void test_incomplete(enum failure how)
+ {
+@@ -831,13 +847,21 @@ static void test_incomplete(enum failure how)
+ 		assert(len > 4 && !strcmp(data + len - 4, "end\n"));
+ 		data[len - 4] = '\0';
+ 		write_file(RECORD, data);
++		told[0] = '\0';
++		listening = true;
+ 		check(!can_begin(),
+ 		      "a transaction begins: ", "the record has no end");
++		listening = false;
++		check_no_record_told("is not valid");
+ 		strcpy(data + len - 4, "end\n");
+ 		assert(unlink(RECORD) == 0);
+ 		assert(mkdir(RECORD, 0700) == 0);
++		told[0] = '\0';
++		listening = true;
+ 		check(!can_begin(),
+ 		      "a transaction begins: ", "the record cannot be read");
++		listening = false;
++		check_no_record_told("cannot be read");
+ 		assert(rmdir(RECORD) == 0);
  
-         # with -N
-         tried = loads()
-@@ -860,6 +870,39 @@ class ImportDeletionsTests(unittest.TestCase):
-         self.assertFalse(os.path.exists(record))
-         self.assertEqual(loads(), tried)
+ 		/* Nor are files that cannot be looked at. */
+@@ -845,8 +869,17 @@ static void test_incomplete(enum failure how)
+ 		free(data);
+ 		assert(rename(SAVED "/contexts", SAVED "/contexts.away") == 0);
+ 		write_file(SAVED "/contexts", "");
++		told[0] = '\0';
++		listening = true;
+ 		check(!can_begin(), "a transaction begins: ",
+ 		      "the files of before cannot be looked at");
++		listening = false;
++		/* this record is one to go by */
++		check(strstr(told, "by hand") &&
++			      strstr(told, RECORD " lists them") &&
++			      !strstr(told, "is not valid"),
++		      "the messages for files that cannot be put back: ",
++		      "do not say what to do by hand");
+ 		assert(unlink(SAVED "/contexts") == 0);
+ 		assert(rename(SAVED "/contexts.away", SAVED "/contexts") == 0);
  
-+    def test_noreload_of_modules_while_loads_are_refused(self):
-+        # The same for semanage module -N and semanage permissive -N that
-+        # are not part of an import. libsemanage begins the transaction by
-+        # itself for a change to the modules, and loads the policy of
-+        # before then, unless the command has begun it without the reload.
-+        loads, fail_a_commit = self.refuse_every_load()
-+        extra = os.path.join(self.root, "test_extra.cil")
-+        with open(extra, "w") as f:
-+            f.write("(type test_extra_t)\n")
-+        self.addCleanup(os.unlink, extra)
-+
-+        def names():
-+            return [module[0] for module in seobject.moduleRecords().get_all()]
-+
-+        for change, look, expected in (
-+                (lambda: seobject.moduleRecords().set_enabled(MODULE, False),
-+                 self.disabled, [MODULE]),
-+                (lambda: seobject.permissiveRecords().add("test_t"),
-+                 seobject.permissiveRecords().get_all, ["test_t"]),
-+                (lambda: seobject.permissiveRecords().delete("test_t"),
-+                 seobject.permissiveRecords().get_all, []),
-+                (lambda: seobject.moduleRecords().add(extra, 400),
-+                 names, ["base", "test_extra", MODULE]),
-+                (lambda: seobject.moduleRecords().delete("test_extra", 400),
-+                 names, ["base", MODULE])):
-+            record = fail_a_commit()
-+            tried = loads()
-+            change()
-+            self.assertFalse(os.path.exists(record))
-+            self.assertEqual(loads(), tried)
-+            self.assertEqual(look(), expected)
-+            self.assertEqual(self.specs(), [])
-+
-     def test_restoring_cannot_start(self):
-         # The transaction that puts back cannot begin: the import still
-         # ends with its own failure, and says what was not done.
 -- 
 2.56.1
 
