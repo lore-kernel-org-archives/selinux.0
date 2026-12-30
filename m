@@ -1,80 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798660237;
-	b=I+m4/WGVhNrKxuVYoUrwQ+w9CLBxvzX748gfRAh3UwJKOh7TfNJRWVsDZGns+Pvxdw00
-	 9XQUfFb5y2YJCKm/gL4cKfdPGZByqETanhtBfv7St+FajW5b7cjhFz9u9lzyirjoxnDVX
-	 Gp1DvLfBj0alc8QnH1hmu+IdPU60IsJ/NkmA4w2dQ5/WGQJKkWqWrusOjgz2MrxoE3FPi
-	 N3GnNpa2ZH5NkG8BWtKnfhPRqvyNU1Zd3k1aGJs80qbw7/iQNG0fL5PBJf4Acqk2WNx5z
-	 YMQNrQr9jXVexARX8UpGgECe+Tg/cqfarQF5cOnlvF2+wgaL2o/gP+d4g7QXjvS4g3A==
+	b=i1QxOPZRtOLh51SfTg/OdN8IWw7JjM7cExoyoyiAtsT9Ho/9eGNuoSmGexFEDdyxRvEk
+	 iaHJCOOlFFvvcQkBdrtAnpdM1wEepHOou5ZUn+DZaFgBLOekegUQl5xEbHQPk0Z930kS/
+	 LHZV+T5fwFDHe2GyK56yhRC4aMHXNmSigh4NaZCNE5/Sw7vo9UkOCZEy4MJvboUhUhJYr
+	 YNkJgDdwMYJz5G2EafJXoqufmaDASjUeE5orF7VXlvrF/11ZE/+B6qUdTKV6A/YUJikv6
+	 yXoMtw/2YQFdomxsMVfwCuuPIryLOtgYP5PhmvoJmR5ynjbC672XU3xzr2COyUnltgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798660237;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=sF9XqrS3Lwx13WozlLtkxEQhgQ+ntuHYgpRjkvdFgco=;
-	b=e34QIAiWPNG6hsTsP2/UZZCmJtxhJx8zwSllL7jWAZhakf+LMIydIHI0IP9Av4lJk9hc
-	 h7dVmEJKxuLIhqwANSWICYD8kEdozOiw31OiaCtWlK2fqCVVVCIzAKtIrMtBUe6lw4HKz
-	 due91IC7OLNhBkdrocSeyCprfWoyyyrIRWpT/nEVtLsTNXt1ghenc2VjNAL2c3ZcBjE7R
-	 Eici8xkGVVDxQG1IIFu+5FlTmvyYOCt5qByp0qO7nTcKcJqim+CZPauyC8pVlhlNPZ/Xb
-	 VIvmtnleiMNhE49FKM8GJ4CZXAbGMNF1AG8OwM3U3SkC8Jp4UMeeD0vKq91n0MQdxkg==
+	bh=h253EtBo4thS9DkHSw4AI2u0xYZhrF209ovTdEu3laM=;
+	b=0o4muXCkn96EzyGtcO0YwyR41qO1hj0onkv9IeIFuLeg3pZhs4bt20VMyeQs6DOxfCab
+	 /gTgxT7nadEUS0K7sOyXmlB5R3KWll5OFupETOUGL6tDRkp17OXLHe8mUtUJbcdIobm7M
+	 XPs+Up163s4ZUVhm84V3pcvQ6J0o7UdrmlxagBYjLktgZKd8jhs5vvd9lUbwbXYXKTR6o
+	 mxz6rT5YNIURL7GFGd7IiU79aAPYNxTYEJYv7Y6wyA9dgXdC//Uksc7D9xnlfKQAh/OjS
+	 dbVa6b1UAHqWSNVmNamCDo6QbPNroNN4m69MvYYTQ3Ub7m2xHSEDDglo3uQ4dLtLx0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="zYm9T3q/";
-	arc=none smtp.remote-ip=209.85.219.50
-Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="nYjupVi/";
+	arc=none smtp.remote-ip=209.85.222.175
+Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38ED4606A683
-	for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 19:50:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38ED4606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D5D3606A68B
+	for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 19:50:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D5D3606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zYm9T3q/
-Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-92110499585so82606516d6.0
-        for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 11:50:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nYjupVi/
+Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-94c9138f7edso943884585a.1
+        for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 11:50:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798660236; x=1799265036; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sF9XqrS3Lwx13WozlLtkxEQhgQ+ntuHYgpRjkvdFgco=;
-        b=zYm9T3q/1XzDj9gPSqv0926N1cxRSUqf/csTkaMV6onAJsE1RjUta2+/1bdzftncKd
-         J3sVlnjQrciGEMuZZd6Rcy/AydGIP6jCT27VdtMH0nOY1omFgn9+pKFiNzji/rOILVs6
-         W7+Zyvo5yo/wCrhE/NLm8lKqgSGIDTBkBqimDL/ZcU6y3k3kwUIdxT3c0Ve7C6F3p1Ev
-         cV+QxJZeFvUIus6T3FwSJL1CRUh9iwHrrryKH6lwqFsmunHcx9Dw+ZGrs5Qi3/Nl/+yU
-         bFg+ue2C5BVcvc4M4uho+nF57mNOJEAzEIuKOcs3SIyGF6wUHDvB66+dt1qndnoQmbRL
-         1rbA==
+        bh=h253EtBo4thS9DkHSw4AI2u0xYZhrF209ovTdEu3laM=;
+        b=nYjupVi/E7fnuI6BEaWgH2jrqUQ/2DvAt4x/D15UbVnUsdn1utwyyiyTbFCKPOSyaj
+         /ZLPBsCxrIyekoKfElYZwqdhR+yb400cFKuE8i1p5aelnh6OfkCXKHn8PLI9K/XeKASG
+         adi6gGzS61Ee2NHfZ/fEv6d1/TXfvGiFRWWcUTJ+IbAqcBpv97ntSswhXkfDdQ0cNHi7
+         Hmr2L4jKYsUBjytjvF0kOeWFUFZBezxvTHxekBpw6ga/iJZMRAhgWLbeZd+JdGlSuAaZ
+         RF2dvWf2KfWroMSaFf7S3mjzonEKmwhuf0CzmDLQHIWQNxE4+wOFwx4vAV9IGDil+1gm
+         WO+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798660236; x=1799265036;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sF9XqrS3Lwx13WozlLtkxEQhgQ+ntuHYgpRjkvdFgco=;
-        b=MpmO/wvkeAkpob7GHpbs1O+pmzL8Y6Yb/hY/gn/GrkYicYL103scwYB5T6tDfcyveo
-         Hvjn/qgFjb/6A89MLjff0+RIIXTKkDVsSDd/1mE4UjGRWNvMpzbT2OVwfjbNH2CB5D1x
-         tBNxXcSY+dWw6w9NaniHyr872DmwmnikbBb42+xUXOWKb9sbYRm8AyekWNt+sgUfeO79
-         yOSNqnu37djtaODoedYe0NOTst4X+rqO7b8u017RQGM2NLFdHEJAmlBqAviFnDSATBIJ
-         IoPODnxhT/ko+deSIE3s6BZShC3S+9zvDU/dsBE7OjrGDNTZxODH1TaPxs0FNHwoGx54
-         Ynnw==
-X-Gm-Message-State: AB4q+uG2gflih2mApLmrf8wznWijXfupLZEjweWpfRJBAKxTbH00/QST
-	DlieBGx/Zb/XZ48ePfsztyobxe3W7uzWr70zqtL9t10F2A5oBVjRMLVTpN6mdaCa
-X-Gm-Gg: AZFdTZcBfoM6nKrCy/h0WodahhNk83brJtpoxC2NWR0qEoCVJfjB4gKOSo59PYkYbN1
-	nWBlMubUkLMTWedd7TzmZw3hXB5qz0NYWQ+Bw5y5KsvBppPaCJBD+gmqfcw0s9kJY6tNeTt2tZL
-	M503lAmXFEk/8V4fLg+NGBEseF19TAyPmU788zzz27LKsW9yO3MPyQHlKs3kedU/CAAtOAol5bm
-	3nmQVRHR/Z4MKdSWjiLGi4m9F7HqgrQnaAC7qX9wSQpWS8Hk4LWR2GnurPaGDdEVpg9pZ4MNlj4
-	1msqd5tcnVeGDm9CGN3ZJR/VB1MpF5PyGcah+hjzOmesJTdAr8X577mhmLaYiZaoPWkWXDMdW71
-	FzRHicF8HE63cW5opcK3dNmhDADvoDiNgZ1BcJDjmA6GeREajAGVmR+/BxnRYeB7siM9Co98R2j
-	hfEkeG51QgCc4AEkgvSfSdShswhT5cNSmKPZ3Vc8SVVHTSFO2AZOpANNcePTG6OXhOBStNLul1p
-	7xF0CmmcU3GoESTg6wWcvuFiccZq2sjn6/pGvARdTU4PHR9eKg5yjHE7gSp5XnDTeZClPuZbTQD
-	M3BhZkQU9ObMpOeXChhT7cyejG1h15h7HMYusxOSSxL2i/UEWAifhHzp/G6PNDpnPWp3BJzHgsy
-	rWQH0IX9xsUeCDM7dQxtbUSx1oyq7aY3Drx0TdBd//lbV2Y4yJcNx08hmaDaeaoPWnehdOwpgaA
-	wYFKF+k3p+sxZSuz93PP5MjCgcsHNxIzo5cK6ATDkWXdlI42p0PHREm9hwKrAU+lhLuMrf
-X-Received: by 2002:a05:6214:4992:b0:924:880c:7ebc with SMTP id 6a1803df08f44-9249fdd827bmr467357876d6.45.1798660235669;
-        Wed, 30 Dec 2026 11:50:35 -0800 (PST)
+        bh=h253EtBo4thS9DkHSw4AI2u0xYZhrF209ovTdEu3laM=;
+        b=kNgJfgdqtt2YEJ0W8IqbflVzXjB9UOgFT62iTUvtMfUiHts0ojPVFQ+x04zv4yPulY
+         K4ngLkl5BZoYptqdq+vKaschPdZrBSjL2FbVPLFqfGWm0FAO/r8ZSLuzZRGNoH1T044a
+         5z2kzUAfNEsqwS1mzb6E1SdQxDqyz2njmGDx3r2k5N1aS2RgvLeKq3rRKU+ppI0ACg1E
+         iBNo4fI2yaV7tAEUqRWdYnG8yKNvHsOmtu+yFJ3EIa+v+4MKWnIute5qaCBZqadj2/mz
+         Zarl6T+MfG/4z5nA7Doo73s6zgpHGF3vXy4L3V0k76aZlun5reIp9eNr3Ah0p5eY+SPf
+         VlfQ==
+X-Gm-Message-State: AB4q+uHFu+hcYCImuLT2Wp8zn/EYh4E94R8+o2h9dUZizcHEzeZSd8pq
+	huTL/bVddqA69Oms0jY5nmieJN8xV36wlOm+zVRu+k/dSJOMdy2T5uZcA5eJ2dV/
+X-Gm-Gg: AZFdTZdGacnw9V9cD79fGuzPbL8CJ+udzo1h0a2EgZ8PFyinfg7hkmOgQXgSZUKH5m4
+	87BoATo8sY4DG54/lxAy34JVjT8rf60vtceCKfJpS9XpnYz1rA4xIA/BlAcS8oEHkpgQ7Zf9XB0
+	+2W4CamXkeO44AExjy2wtl5WZ1aoMSoxdJSUxu8OcPekJtDXWEPDfVcNL72mwgJH2LwY45AZ7dQ
+	1ICH2egWPWFIjtvPoFSJXZy+Sf/G0ZVOuunwHtje8t1HEVElbMlhMYyo0B2sANgdMplQMIpEVjV
+	vUcrH7SEfrwpMHiNeKdb/U1gGOoo6ozZfgdiGoKPa+jFfcSIhGBnlTGbpCYIF3EK/EUPOmCV7tb
+	s3UNdwcU/WeqrvmKvLA93NmMpS1UU5WWT1uwWnW2uwmOeUPMjJq6OC4PUkdRrRquWoULddtCWav
+	0Nv/zBQCK6q47Gudrub/e12RHHGWgEdb7WdKqJw/A3ZnNuSCPvbzln7Au+c9F0ZC8iK5il1WskT
+	xijg2otuqEoBVDK/ksBs5YSgsX2n84DTnzVqJElj55S0QnhakqJo4NId0vMrhBDtFM3aytkfud9
+	Sg9CrhSSxTLictX7D4tCw1589G+mG300c6bSCSmmcG1fG4y1QgiO0UiCPp/z+lYE1YKxNMnGqrW
+	jzDvSczQ1lgm6nEwaIenGL4WdSh/1t9iFQ45dBFoNj1dQOvmRtnrLeeN4T9Y2i/SAQqVYU9ZzwS
+	RdJF1kir9xXSNNDvj7/dXquNiV+cp9ATir2DCHI6AknVn7lYGm54ag7vKI0tHz3iC3bdyWdYCV+
+	XBtKLksGP5ooDOJuQ==
+X-Received: by 2002:a05:620a:408b:b0:94c:e893:69e3 with SMTP id af79cd13be357-9562c4d974bmr4951085085a.66.1798660236236;
+        Wed, 30 Dec 2026 11:50:36 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
         by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9248314a9basm269284746d6.21.2026.12.30.11.50.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
@@ -87,9 +88,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 24/37] libsemanage: describe how to restore the installed files by hand
-Date: Wed, 30 Dec 2026 14:47:54 -0500
-Message-ID: <20261230194807.4107545-25-stephen.smalley.work@gmail.com>
+Subject: [PATCH 25/37] libsemanage: report when only reloading the previous policy failed
+Date: Wed, 30 Dec 2026 14:47:55 -0500
+Message-ID: <20261230194807.4107545-26-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230194807.4107545-2-stephen.smalley.work@gmail.com>
 References: <20261230194807.4107545-2-stephen.smalley.work@gmail.com>
@@ -104,377 +105,237 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a commit fails and the previous store or the previously
-installed files cannot be restored, a message tells the admin what
-to do by hand: move the store to continue with into place, remove
-the kept files, and rebuild the policy.
+When a commit fails after its files have been installed, libsemanage
+restores the previous store and files and reloads the previous
+policy.  If any of that fails, the kept files and their record
+remain, and the next transaction tries again when it begins.  The
+commit and that transaction each have one message for this:
 
-That is sufficient only if the installed files are already the
-previous ones.  They need not be.  If the failed commit's store is
-still the active one, or one of the files could not be restored, the
-installed files are those of the failed commit, and the only copy of
-the previous ones is among the kept files.  Rebuilding the policy
-writes only the files that the store contains.  So after moving the
-previous store into place and removing the kept files:
+    Could not put back the store and load all the files that were
+    installed in /etc/selinux/<store> before.  The next transaction
+    tries again.
 
-  - file_contexts.subs remains that of the failed commit, because
-    path substitutions are not kept in the store, and
+    A commit has failed, and the store or the files that were
+    installed in /etc/selinux/<store> before it could not be put
+    back.  The files are kept in /etc/selinux/<store>/.semanage-prev.
 
-  - a file that the previous store does not have, such as
-    file_contexts.local after the first commit to a writable store,
-    also remains, with the failed commit's rules.
+The second one is followed by the instructions for fixing things by
+hand.
 
-Describe how to restore the files.  The record lists them by their
-paths relative to the directory of the installed files: files on
-"kept" and "higher" lines are moved back from where they are kept,
-and files on "absent" lines are removed.  This applies when
-continuing with the previous store; when continuing with the failed
-commit's store, its files stay.
+When the kernel refuses every policy load, as with
+secure_mode_policyload, every commit ends with the first message and
+every later transaction with the second: the commit's policy is
+refused, and so is the previous one.  In that case the store and the
+files have been restored, nothing needs to be done by hand, and the
+way to get a transaction through is not to reload the policy.
 
-Following the old message could go wrong in two more ways.  If the
-failed commit's store is still the active one, its directory
-occupies the place where the store to continue with has to go: mv
-then moves the previous store inside that directory, and semodule -B
-rebuilds the failed commit's store without any error.  Say to move
-the existing directory away first.  Also, mv refuses to move a kept
-file onto the installed one when both are the same file, which is
-the case when that file has already been restored: say that this is
-expected.
+semanage_restore_final() reloads the policy only once every file has
+been restored.  Make it return 1 when that reload is the only thing
+that failed, and report that instead:
 
-There is also a case in which nothing needs to be done by hand, and
-in which the last step as previously described cannot work.  When
-the kernel refuses every policy load, as with secure_mode_policyload,
-the commit fails, the previous store and files are restored, and
-reloading the previous policy fails as well.  Nothing else is wrong
-then, and it stays that way: a transaction that reloads the policy
-does not begin, and semodule -B is such a transaction.  A transaction
-that does not reload the policy completes the recovery (see commit
-aa12739daa16), and semodule -n now performs one.  Mention it first,
-and for the last step.
+    The store and the installed files in /etc/selinux/<store> have
+    been restored to their state before this commit, but the previous
+    policy could not be reloaded.  The next transaction will try
+    again.
 
-The message is now:
+    An earlier commit failed.  The store and the installed files in
+    /etc/selinux/<store> have been restored to their state before
+    that commit, but the previous policy could not be reloaded.  Run
+    a transaction that does not reload the policy, such as semodule
+    -n -B, to complete the recovery; the installed policy is then
+    loaded by load_policy or at the next boot.
 
-    If the next transaction fails in the same way and the only
-    problem is that the previous policy cannot be reloaded, run a
-    transaction that does not reload the policy, such as semodule -n
-    -B; the installed policy is then loaded by load_policy or at the
-    next boot.  Otherwise this can be fixed by hand.  The store to
-    continue with must be the directory <root>/active: if another
-    directory is there, move it away first, then move the store to
-    continue with there.  If you continue with the store from before
-    the failed commit, restore its installed files as well:
-    /etc/selinux/<store>/.semanage-prev/record lists them by their
-    paths relative to /etc/selinux/<store>.  Move the files on its
-    "kept" and "higher" lines there from
-    /etc/selinux/<store>/.semanage-prev (if mv says that they are the
-    same file, that file is already restored), and remove the files
-    on its "absent" lines.  Then remove
-    /etc/selinux/<store>/.semanage-prev and rebuild the policy with
-    semodule -B, or with semodule -n -B if the policy cannot be
-    loaded.
+Neither message ends with the load program's error in parentheses,
+which is unrelated to what the message says.
 
-The test follows the message, using the record, including when the
-installed files have already been restored.  It also covers the case
-in which the failed commit's store remains active: the installed
-files are the previous ones (the same files, not copies) before the
-policy is rebuilt, and the path substitutions and file_contexts.local
-are as they were once it has been rebuilt.
+The by-hand instructions are no longer printed in this case, so the
+sentence about a transaction that does not reload the policy is
+removed from them.  Their last step still mentions semodule -n -B,
+for a store that is fixed by hand while the policy cannot be loaded.
 
-A new test case has load_policy refuse every load: the commit fails
-with the previous files installed, no transaction that reloads the
-policy begins, the message names the kind that does not, and such a
-transaction begins, commits without a reload and leaves nothing
-behind.
+Nothing else changes: the kept files and the record remain, and a
+transaction that reloads the policy does not begin.
 
-Fixes: cfc4c2f5d2c5 ("libsemanage: take back a store that a failed commit of 3.12.2 has left")
+The test with a load_policy that refuses every load checks for the
+new messages from the commit and from the next transaction, and that
+none of the others appear.
+
+Fixes: aa12739daa16 ("libsemanage: put the installed files back when a commit fails")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsemanage/src/semanage_store.c              |  30 ++--
- .../tests/regression/test_failed_install.c    | 144 ++++++++++++++++--
- 2 files changed, 151 insertions(+), 23 deletions(-)
+ libsemanage/src/semanage_store.c              | 73 ++++++++++++-------
+ .../tests/regression/test_failed_install.c    | 14 +++-
+ 2 files changed, 60 insertions(+), 27 deletions(-)
 
 diff --git a/libsemanage/src/semanage_store.c b/libsemanage/src/semanage_store.c
-index a37c902f5530..ee36c4eaa14a 100644
+index ee36c4eaa14a..63de9393b8ec 100644
 --- a/libsemanage/src/semanage_store.c
 +++ b/libsemanage/src/semanage_store.c
-@@ -3316,6 +3316,8 @@ static int semanage_recover_store(semanage_handle_t *sh,
+@@ -2984,10 +2984,12 @@ static int semanage_put_back_final(semanage_handle_t *sh, const char *suffix)
+  *
+  * Return 0 if the installed files are those of before the commit, the
+  * policy was loaded as before, and the kept files and their record were
+- * removed.  Return -1 otherwise.  The kept files and the record stay then,
+- * and no file is put back at all if one that the record names is missing
+- * or is neither a file nor a symbolic link: whether a file that has its
+- * name is the one of before cannot be told without it.
++ * removed.  Return 1 if the installed files are those of before and only
++ * the policy could not be loaded, and -1 otherwise.  The kept files and
++ * the record stay in both cases, and no file is put back at all if one that
++ * the record names is missing or is neither a file nor a symbolic link:
++ * whether a file that has its name is the one of before cannot be told
++ * without it.
+  */
+ static int semanage_restore_final(semanage_handle_t *sh,
+ 				  const struct semanage_prev *prev)
+@@ -3045,11 +3047,13 @@ static int semanage_restore_final(semanage_handle_t *sh,
+ 			status = -1;
+ 	}
+ 
+-	/* one of the policies with a higher version is the one to load */
++	/* One of the policies with a higher version is the one to load.
++	 * Every file is back when it is loaded: that it cannot be loaded is
++	 * then all that is left, and the caller says so. */
+ 	if (status == 0 && sh->do_reload &&
+ 	    (prev->file[SEMANAGE_KERNEL] == PREV_KEPT || prev->num_higher) &&
+ 	    semanage_load_final(sh) != 0)
+-		status = -1;
++		return 1;
+ 
+ 	if (status == 0 && semanage_forget_final(sh) < 0)
+ 		status = -1;
+@@ -3310,9 +3314,10 @@ static int semanage_recover_store(semanage_handle_t *sh,
+  * could not undo itself.  The record of the kept files says that there was
+  * one, see semanage_save_final(): its store is not the active one any
+  * more, and the files that it has installed go.  Return 0 if the store and
+- * the installed files are those of the last commit that was made, -1 if
+- * they are not or if that cannot be told: the transaction must not begin
+- * then.
++ * the installed files are those of the last commit that was made, and the
++ * policy of that commit is loaded if this handle loads one.  Return -1 if
++ * they are not, if that cannot be told, or if only that policy could not
++ * be loaded: the transaction must not begin then.
   */
  int semanage_recover_final(semanage_handle_t *sh)
  {
-+	const char *top = semanage_final_path(SEMANAGE_FINAL_SELINUX,
-+					      SEMANAGE_FINAL_TOPLEVEL);
- 	struct semanage_prev prev;
- 	int status, errsv;
- 
-@@ -3334,20 +3336,26 @@ int semanage_recover_final(semanage_handle_t *sh)
+@@ -3333,26 +3338,33 @@ int semanage_recover_final(semanage_handle_t *sh)
+ 			semanage_release_active_lock(sh);
+ 		}
+ 	}
++	if (status > 0) {
++		/* The store and the files are back and only the policy of
++		 * before is not loaded, as when the kernel refuses every
++		 * load.  A transaction that does not load the policy
++		 * completes this, and one that loads it never begins. */
++		errsv = errno;
++		errno = 0;
++		ERR(sh,
++		    "An earlier commit failed.  The store and the installed files in %s have been restored to their state before that commit, but the previous policy could not be reloaded.  Run a transaction that does not reload the policy, such as semodule -n -B, to complete the recovery; the installed policy is then loaded by load_policy or at the next boot.",
++		    top);
++		errno = errsv;
++		return -1;
++	}
  	if (status < 0) {
  		ERR(sh,
  		    "A commit has failed, and the store or the files that were installed in %s before it could not be put back.  The files are kept in %s%s.",
--		    semanage_final_path(SEMANAGE_FINAL_SELINUX,
--					SEMANAGE_FINAL_TOPLEVEL),
--		    semanage_final_path(SEMANAGE_FINAL_SELINUX,
--					SEMANAGE_FINAL_TOPLEVEL),
--		    SEMANAGE_FINAL_PREV);
--		/* what is left to do when that stays so */
-+		    top, top, SEMANAGE_FINAL_PREV);
-+		/* What is left to do when that stays so.  Where the store and
-+		 * the files are back and only the policy of before is not
-+		 * loaded, as when the kernel refuses every load, a
-+		 * transaction that does not load the policy completes this,
-+		 * and one that loads it never begins.
-+		 *
-+		 * Otherwise the installed files can still be those of the
-+		 * commit that failed, and building the policy again makes
-+		 * only the ones that the store has: the path substitutions
-+		 * are not in it, and a file that the store of before does not
-+		 * have is left as it is.  To go on with that store, its files
-+		 * are put back as well. */
+ 		    top, top, SEMANAGE_FINAL_PREV);
+-		/* What is left to do when that stays so.  Where the store and
+-		 * the files are back and only the policy of before is not
+-		 * loaded, as when the kernel refuses every load, a
+-		 * transaction that does not load the policy completes this,
+-		 * and one that loads it never begins.
+-		 *
+-		 * Otherwise the installed files can still be those of the
+-		 * commit that failed, and building the policy again makes
+-		 * only the ones that the store has: the path substitutions
+-		 * are not in it, and a file that the store of before does not
+-		 * have is left as it is.  To go on with that store, its files
+-		 * are put back as well. */
++		/* What is left to do when that stays so.  The installed files
++		 * can still be those of the commit that failed, and building
++		 * the policy again makes only the ones that the store has:
++		 * the path substitutions are not in it, and a file that the
++		 * store of before does not have is left as it is.  To go on
++		 * with that store, its files are put back as well. */
  		errsv = errno;
  		errno = 0;
  		ERR(sh,
--		    "If the next transaction fails in the same way, this can be put right by hand: move the directory of the store to go on with to %s if it is not there, remove %s%s, and build the policy again with semodule -B.",
--		    semanage_path(SEMANAGE_ACTIVE, SEMANAGE_TOPLEVEL),
--		    semanage_final_path(SEMANAGE_FINAL_SELINUX,
--					SEMANAGE_FINAL_TOPLEVEL),
--		    SEMANAGE_FINAL_PREV);
-+		    "If the next transaction fails in the same way and the only problem is that the previous policy cannot be reloaded, run a transaction that does not reload the policy, such as semodule -n -B; the installed policy is then loaded by load_policy or at the next boot.  Otherwise this can be fixed by hand.  The store to continue with must be the directory %s: if another directory is there, move it away first, then move the store to continue with there.  If you continue with the store from before the failed commit, restore its installed files as well: %s%s%s lists them by their paths relative to %s.  Move the files on its \"kept\" and \"higher\" lines there from %s%s (if mv says that they are the same file, that file is already restored), and remove the files on its \"absent\" lines.  Then remove %s%s and rebuild the policy with semodule -B, or with semodule -n -B if the policy cannot be loaded.",
-+		    semanage_path(SEMANAGE_ACTIVE, SEMANAGE_TOPLEVEL), top,
-+		    SEMANAGE_FINAL_PREV, SEMANAGE_FINAL_PREV_RECORD, top, top,
-+		    SEMANAGE_FINAL_PREV, top, SEMANAGE_FINAL_PREV);
- 		errno = errsv;
- 		return -1;
- 	}
+-		    "If the next transaction fails in the same way and the only problem is that the previous policy cannot be reloaded, run a transaction that does not reload the policy, such as semodule -n -B; the installed policy is then loaded by load_policy or at the next boot.  Otherwise this can be fixed by hand.  The store to continue with must be the directory %s: if another directory is there, move it away first, then move the store to continue with there.  If you continue with the store from before the failed commit, restore its installed files as well: %s%s%s lists them by their paths relative to %s.  Move the files on its \"kept\" and \"higher\" lines there from %s%s (if mv says that they are the same file, that file is already restored), and remove the files on its \"absent\" lines.  Then remove %s%s and rebuild the policy with semodule -B, or with semodule -n -B if the policy cannot be loaded.",
++		    "If the next transaction fails in the same way, this can be fixed by hand.  The store to continue with must be the directory %s: if another directory is there, move it away first, then move the store to continue with there.  If you continue with the store from before the failed commit, restore its installed files as well: %s%s%s lists them by their paths relative to %s.  Move the files on its \"kept\" and \"higher\" lines there from %s%s (if mv says that they are the same file, that file is already restored), and remove the files on its \"absent\" lines.  Then remove %s%s and rebuild the policy with semodule -B, or with semodule -n -B if the policy cannot be loaded.",
+ 		    semanage_path(SEMANAGE_ACTIVE, SEMANAGE_TOPLEVEL), top,
+ 		    SEMANAGE_FINAL_PREV, SEMANAGE_FINAL_PREV_RECORD, top, top,
+ 		    SEMANAGE_FINAL_PREV, top, SEMANAGE_FINAL_PREV);
+@@ -3503,17 +3515,26 @@ static int semanage_commit_sandbox(semanage_handle_t *sh)
+ 	 * to be put back, here or by the next transaction. */
+ 	installed = semanage_install_final_tmp(sh, final_exists, &prev) == 0;
+ 	if (!installed || semanage_prev_discard(sh) != 0) {
+-		int errsv = errno;
++		int errsv = errno, back = -1;
+ 		if (semanage_rename(sh, active, sandbox) < 0)
+ 			ERR(sh, "Error while renaming %s back to %s.", active,
+ 			    sandbox);
+ 		else if (semanage_rename(sh, backup, active) < 0)
+ 			ERR(sh, "Error while renaming %s back to %s.", backup,
+ 			    active);
+-		else if (semanage_prev_read(sh, &prev) == 1 &&
+-			 semanage_restore_final(sh, &prev) == 0)
++		else if (semanage_prev_read(sh, &prev) == 1)
++			back = semanage_restore_final(sh, &prev);
++		if (back == 0)
+ 			undo = false;
+-		if (undo)
++		else if (back > 0) {
++			/* as when the kernel refuses every load: the error
++			 * of the load is not what this message is about */
++			errno = 0;
++			ERR(sh,
++			    "The store and the installed files in %s have been restored to their state before this commit, but the previous policy could not be reloaded.  The next transaction will try again.",
++			    semanage_final_path(SEMANAGE_FINAL_SELINUX,
++						SEMANAGE_FINAL_TOPLEVEL));
++		} else
+ 			ERR(sh,
+ 			    "Could not put back the store and load all the files that were installed in %s before.  The next transaction tries again.",
+ 			    semanage_final_path(SEMANAGE_FINAL_SELINUX,
 diff --git a/libsemanage/tests/regression/test_failed_install.c b/libsemanage/tests/regression/test_failed_install.c
-index 119b76ed366d..d467dc17dff6 100644
+index d467dc17dff6..7fa3d9c36f80 100644
 --- a/libsemanage/tests/regression/test_failed_install.c
 +++ b/libsemanage/tests/regression/test_failed_install.c
-@@ -5,6 +5,7 @@
- #include <errno.h>
- #include <ftw.h>
- #include <glob.h>
-+#include <limits.h>
- #include <signal.h>
- #include <stdarg.h>
- #include <stdbool.h>
-@@ -143,7 +144,9 @@ enum failure {
- 	VENDOR_OLD, /* as VENDOR, with the record that 3.12.2 has written */
- 	VENDOR_STORE_OLD, /* as VENDOR_STORE, with that record */
- 	VENDOR_CHANGED, /* as VENDOR_OLD, the read-only store has changed */
-+	VENDOR_STORE_CHANGED, /* as VENDOR_STORE_OLD, with that change */
- 	SUBS_ONLY, /* the path substitutions without another change */
-+	REFUSED, /* every load fails, also that of the policy of before */
- };
- 
- static const char *const names[] = {
-@@ -162,7 +165,9 @@ static const char *const names[] = {
- 	"the files are not put back and the record is one of 3.12.2",
- 	"the store stays and the record is one of 3.12.2",
- 	"the record is one of 3.12.2 for another read-only store",
-+	"the store stays and the record is for another read-only store",
- 	"only the path substitutions are set",
-+	"load_policy refuses every load",
- };
- 
- /* A file under etc/selinux before the commit that fails. */
-@@ -341,7 +346,7 @@ static void check_loaded(void)
- }
- 
- /* The messages of the library while the test wants to look at them. */
--static char told[4096];
-+static char told[8192];
- static bool listening;
- 
- __attribute__((format(printf, 3, 4))) static void
-@@ -1153,10 +1158,38 @@ static int remove_entry(const char *name, const struct stat *sb, int flag,
- 	return remove(name);
- }
- 
-+/* What the message says to do for the installed files, to go on with the
-+ * store of before the commit: the record names them. */
-+static void put_back_by_hand(void)
-+{
-+	size_t len;
-+	char *data = read_file(RECORD, &len);
-+	char *line, *next = NULL;
-+	char from[PATH_MAX], to[PATH_MAX];
-+
-+	assert(data);
-+	for (line = strtok_r(data, "\n", &next); line;
-+	     line = strtok_r(NULL, "\n", &next)) {
-+		if (!strncmp(line, "kept ", 5) ||
-+		    !strncmp(line, "higher ", 7)) {
-+			line = strchr(line, ' ') + 1;
-+			snprintf(from, sizeof(from), SAVED "%s", line);
-+			snprintf(to, sizeof(to), INSTALLED "%s", line);
-+			assert(rename(from, to) == 0);
-+		} else if (!strncmp(line, "absent ", 7)) {
-+			snprintf(to, sizeof(to), INSTALLED "%s", line + 7);
-+			assert(unlink(to) == 0 || errno == ENOENT);
-+		}
-+	}
-+	free(data);
-+}
-+
- /* The record names a store that is not found, and the library cannot tell
-  * that it is one of 3.12.2: no transaction begins, the messages say what
-- * is there and what to do, and doing that works. */
--static void test_by_hand(void)
-+ * is there and what to do, and doing that works.  The store of before is
-+ * the one to go on with.  With @stays, the store of the commit is still the
-+ * active one and its files are the installed ones. */
-+static void test_by_hand(bool stays)
+@@ -1248,7 +1248,9 @@ static void test_by_hand(bool stays)
+  * secure_mode_policyload is set.  The commit fails, the store and the files
+  * of before are back, and the policy of before cannot be loaded again: that
+  * is all that is left, and no transaction that loads the policy begins.
+- * The messages name the one that does, and it is made. */
++ * The commit and the next transaction say so, and nothing of what is done
++ * by hand where the files are not back.  They name the transaction that
++ * begins, and it is made. */
+ static void test_refused(void)
  {
  	semanage_handle_t *sh;
- 	bool begins;
-@@ -1168,26 +1201,110 @@ static void test_by_hand(void)
- 	check(!begins,
- 	      "a transaction begins: ", "the store of before is not known");
- 	check(strstr(told, "commit number 1 by the one with number 2") &&
--		      strstr(told, STORES "/active has no commit number") &&
--		      strstr(told, STORES "/previous is not there"),
-+		      strstr(told,
-+			     stays ? STORES "/active has commit number 2" :
-+				     STORES "/active has no commit number") &&
-+		      strstr(told, stays ? STORES
-+					   "/previous has no commit number" :
-+					   STORES "/previous is not there"),
- 	      "the messages: ", "do not say what the stores are");
- 	check(strstr(told, "by hand") && strstr(told, SAVED) &&
--		      strstr(told, STORES "/active if it is not there") &&
--		      strstr(told, "semodule -B"),
-+		      strstr(told, STORES
-+			     "/active: if another directory is there, move it away first") &&
-+		      strstr(told, "semodule -B") &&
-+		      strstr(told, "semodule -n -B"),
- 	      "the messages: ", "do not say what to do");
-+	check(strstr(told, RECORD " lists them") && strstr(told, "\"kept\"") &&
-+		      strstr(told, "\"higher\"") && strstr(told, "\"absent\""),
-+	      "the messages: ", "do not say how to put the files back");
- 	check(access(RECORD, F_OK) == 0,
- 	      "the record of the files of before: ", "removed");
- 	if (failures)
- 		return;
+@@ -1262,7 +1264,13 @@ static void test_refused(void)
+ 	save_installed();
  
--	/* The active store is the one to go on with. */
-+	/* The store of before is the one to go on with: its files are the
-+	 * installed ones again, the files themselves, before anything is
-+	 * built. */
-+	if (stays) {
-+		assert(rename(STORES "/active", STORES "/failed") == 0);
-+		assert(rename(STORES "/previous", STORES "/active") == 0);
-+	}
-+	put_back_by_hand();
- 	assert(nftw(SAVED, remove_entry, 16, FTW_DEPTH | FTW_PHYS) == 0);
-+	check_installed();
- 	sh = begin();
- 	semanage_set_rebuild(sh, 1);
- 	check(commit(sh) >= 0,
- 	      "the commit that builds the policy again: ", "fails");
- 	check(serial() == 6, "that commit: ", "has another number");
- 	check(count_modules() == 1, "the store: ", "its modules changed");
-+	check_subs(OLD_SUBS);
-+	check(access(FC_LOCAL, F_OK) != 0 && errno == ENOENT,
-+	      "left from the commit that failed: ", FC_LOCAL);
-+	check_loaded();
-+}
-+
-+/* load_policy refuses every load, as the kernel does once
-+ * secure_mode_policyload is set.  The commit fails, the store and the files
-+ * of before are back, and the policy of before cannot be loaded again: that
-+ * is all that is left, and no transaction that loads the policy begins.
-+ * The messages name the one that does, and it is made. */
-+static void test_refused(void)
-+{
-+	semanage_handle_t *sh;
-+	unsigned int before;
-+	bool begins;
-+
-+	sh = begin();
-+	install(sh, "base", base);
-+	assert(semanage_fcontext_set_subs(sh, OLD_SUBS) >= 0);
-+	assert(commit(sh) >= 0);
-+	save_installed();
-+
-+	write_file("load.sh.refuse", "\n");
-+	rejected_commit();
-+	check(count_modules() == 1, "the store: ", "its modules changed");
-+	check_installed();
-+
+ 	write_file("load.sh.refuse", "\n");
 +	told[0] = '\0';
 +	listening = true;
-+	begins = can_begin();
+ 	rejected_commit();
 +	listening = false;
-+	check(!begins,
-+	      "a transaction begins: ", "the policy of before is not loaded");
-+	check(strstr(told, "does not reload the policy") &&
-+		      strstr(told, "semodule -n -B"),
-+	      "the messages: ", "do not name a transaction without a load");
-+	check_installed();
-+	if (failures)
-+		return;
-+
-+	/* That transaction: it has nothing to load when it begins, and
-+	 * its commit loads nothing either. */
-+	before = runs();
-+	sh = connect_store();
-+	semanage_set_reload(sh, 0);
-+	begins = semanage_begin_transaction(sh) >= 0;
-+	check(begins, "a transaction without a load: ", "does not begin");
-+	if (!begins) {
-+		assert(semanage_disconnect(sh) >= 0);
-+		semanage_handle_destroy(sh);
-+		return;
-+	}
-+	check(access(SAVED, F_OK) != 0 && errno == ENOENT,
-+	      "that transaction: ", "leaves the files of before");
-+	check_installed();
-+	semanage_set_rebuild(sh, 1);
-+	check(commit(sh) >= 0, "the commit without a load: ", "fails");
-+	check(runs() == before, "the commit without a load: ", "loads");
-+	check(count_modules() == 1, "the store: ", "its modules changed");
-+	check_subs(OLD_SUBS);
-+
-+	/* Loads work again, as after the next boot. */
-+	assert(unlink("load.sh.refuse") == 0);
-+	sh = begin();
-+	semanage_set_rebuild(sh, 1);
-+	check(commit(sh) >= 0, "the next commit: ", "fails");
- 	check_loaded();
- }
++	check(strstr(told, "but the previous policy could not be reloaded") &&
++		      !strstr(told, "Could not put back"),
++	      "the commit: ", "does not say that only the policy is left");
+ 	check(count_modules() == 1, "the store: ", "its modules changed");
+ 	check_installed();
  
-@@ -1199,7 +1316,8 @@ static void test_vendor(enum failure how)
- 	semanage_handle_t *sh;
- 	unsigned int before;
- 	char text[sizeof(conf) + sizeof(vendor_conf)];
--	bool stays = how == VENDOR_STORE || how == VENDOR_STORE_OLD;
-+	bool stays = how == VENDOR_STORE || how == VENDOR_STORE_OLD ||
-+		     how == VENDOR_STORE_CHANGED;
- 
- 	commit_vendor_store();
- 	snprintf(text, sizeof(text), "%s%s", conf, vendor_conf);
-@@ -1235,9 +1353,9 @@ static void test_vendor(enum failure how)
- 	 * store, unless that store has another one by now. */
- 	if (how >= VENDOR_OLD)
- 		write_old_record();
--	if (how == VENDOR_CHANGED) {
-+	if (how == VENDOR_CHANGED || how == VENDOR_STORE_CHANGED) {
- 		write_file("usr/lib/selinux/" STORE "/active/commit_num", "5");
--		test_by_hand();
-+		test_by_hand(stays);
- 		return;
- 	}
- 
-@@ -1293,7 +1411,9 @@ int main(void)
- 			snprintf(path, sizeof(path), "%s/" INSTALLED, root);
- 			assert(selinux_set_policy_root(path) == 0);
- 
--			if (i == SUBS_ONLY)
-+			if (i == REFUSED)
-+				test_refused();
-+			else if (i == SUBS_ONLY)
- 				test_subs();
- 			else if (i >= VENDOR)
- 				test_vendor(i);
+@@ -1272,6 +1280,10 @@ static void test_refused(void)
+ 	listening = false;
+ 	check(!begins,
+ 	      "a transaction begins: ", "the policy of before is not loaded");
++	check(strstr(told, "but the previous policy could not be reloaded") &&
++		      !strstr(told, "could not be put back") &&
++		      !strstr(told, "by hand"),
++	      "the messages: ", "do not say that only the policy is left");
+ 	check(strstr(told, "does not reload the policy") &&
+ 		      strstr(told, "semodule -n -B"),
+ 	      "the messages: ", "do not name a transaction without a load");
 -- 
 2.56.1
 
