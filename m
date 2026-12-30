@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798660244;
-	b=nrAAwr3tKP4T5/k+Wbs0yRAwx0t9/6abnSVSHSSqE0Vc3KAR8hnYESY8dg5tRgZBX8D9
-	 QCIbiOtyPuPjFInRHUddvKGag7NomgrNi1oDNK05r08YWqdIB6uLRHxhKW2ptQTZwe2TC
-	 KWUr5IbX2TJ/lSqcV8oASAr/DW20iAKeX9Q4jCH53V/yFiwUvNHC+/fczbYkCSq4sjA75
-	 Jsf/jvTaDaPDmTcAFTOKs2G4n+IlZbkGZIYhogcfb3TEj7kDWD8KTPYKdgK3PqMt+CM5S
-	 KDrFBvpck2VRnb7GiFKvhjF+sRoGbmc8FCVUWh7KrpKMLQZSUYPEo7/xun9nw7i2bFA==
+	b=mMYcER2J3jvxz0lZLEs3oiW2o5E0ehlBKcOzyv5X0D6SRgZsqwC6rOVB3XKX9CXmsbAg
+	 QobCMgCtKsOE2j0j2D74sGp9QYpYLL0HkuW3Pdzu5uabr9xsEX77PhBam75ZYCwQIW1YD
+	 zM4BAaUfiMKVOMH/Y1AnfC5oF5VfOhyxBoJR1lYRQiZzIJnsZN7mC0JSrBImjvbyHIiwF
+	 HyufPmYsaiO0qtdQ/DrwLq9iWK2LzRcMlvaf4dfxYHGWiVarNZq9YDI8Dv2+9OrLRiDlv
+	 4WBimFAKzAY11pQvcYW7hZLy6Oz9ydq1vRTXhZY3ySCSioF3KniA13zhedWZGxAKvBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798660244;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=UcF533B8tNxEfqKwWmNVWAMNUAqYE2eIUPR/n4MRlMg=;
-	b=ni8seKETKmRrEJyNDglChyTBjylrV5hrUx/9kzOUOPLdPznxYPqxpHlfoFWhXX3Hr2ZN
-	 Yp3GWNSE+CEvfeE9+mpJlyZPcl+/VzVegu55guP1SfaD2iZYQbMEWqZ/Nsd8t0/C4IFI6
-	 1xIUZt+cmnfBBBSz9s5E1sYKNQmEHmOvDxMRfGnozQwH3H4BwvqT0CzfkmABN3mc5VS5y
-	 MWxPCNP3BlLvX4vjQ2v4lNFjmXWvw0TKYVshoFPZdR57kVy/iEID23omkC82ceNM3sPES
-	 6CCtKpyn+YsUulhN1mMN5Cs4eTJ4vTPOylqNqwpioMbgLng0ibUWQmUjkdHwgZhaujQ==
+	bh=PwktppD8uspY2d8M2OB/Kpcfo1G4H5yD8jZxu8ufaFA=;
+	b=hLm9+Ts3+nTN5pWYc5QzEYlK08XUo6Wwwlo6o3YoLXhPEnf1/Wwq/vW1Cf4e49I/muiB
+	 HupRRTPXEbsKQSz6lj8VwuTUc0iSeeIuLhJKKJcLHYOfwmkrubC4699e2qkSHkNOSbugu
+	 UQvFkFd7BLPPJ344A5101/LYOoHruXQG74XuAomHbBjqfncpD8Zx8jg6XjNCfKMof9bh9
+	 6DoIB5GSjq3hnxgxRb5LQVnwkylSQIp7QreLnWCqoZrJGY5Sc3vJtH4cjsP8jciDFmZLE
+	 1gIAvObXPf/Pw+oN4hVoqQJ+zrDItrURURS6MxUQJLN/z04xx3NwivbRn24eg8g3e0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=St4TN653;
-	arc=none smtp.remote-ip=209.85.219.42
-Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LLjZl1Hb;
+	arc=none smtp.remote-ip=209.85.219.41
+Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0A1B606A686
-	for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 19:50:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0A1B606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77AE9606A68A
+	for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 19:50:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77AE9606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=St4TN653
-Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-9265d3719feso60912446d6.3
-        for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 11:50:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LLjZl1Hb
+Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-926505c05cbso60948746d6.3
+        for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 11:50:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798660243; x=1799265043; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UcF533B8tNxEfqKwWmNVWAMNUAqYE2eIUPR/n4MRlMg=;
-        b=St4TN653eqMBIaJab/Lwp0cPrU9mdSUtARbrG455o/FPTX4GVZmfi/4FvLh1eYRP0h
-         ZXDZALIUf852DeUPEpA6FKQhvJ2ntoJ+7KkgE1R4qFqLTPmZrDaIafRovZHrexknPq0T
-         2SAL9RUvd1J3makKDoj8hJr36WNTbFJ+LQJYrDXF79HMXk5AokAky5d2jmR2xgzt/h65
-         LZgA1jiFL97+bQ0gLk6iPfpnWMCmKxryrQBWIoRQ+EpjqR9xENSDgo1Q2AjGs8WB6LNk
-         vHXA3RNaPK76s98cO3TsQ4lU+HNp1njDysnm1ZZrR/tuBQoQFSUAkyGi2vEdv/4ZiUrl
-         /I/g==
+        bh=PwktppD8uspY2d8M2OB/Kpcfo1G4H5yD8jZxu8ufaFA=;
+        b=LLjZl1HbHvYIWyQbsX7KyyGx/gYja3v6/8Y+HTIWtomqSdgzo3u4Jblp73sQ2zIbGm
+         9fFhk0DsESO30zlZAjWVrehrqvDVDVzJse674yVgvqJb4fMGdji9LJmaucj7CFR5W5x2
+         h9W+0qbdneH7G1SyUDFslKJkJ+PL/sk08eiXaoJfhPH7pYFaYywi10GwDTQ5lb7vfwJ4
+         auQqCQuwCfS0Ai/2LqSgPPcHO8TwOISKqoGfnrKVfDRvtYUuOXh3pSJY7HWTIiwqOQ2j
+         LKVnVcLV6bW2gpTaSWaVUraFTA4XMLISEqCzskDowo63mxXv751Vktqj5gBguG0/FgXn
+         tDkw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798660243; x=1799265043;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UcF533B8tNxEfqKwWmNVWAMNUAqYE2eIUPR/n4MRlMg=;
-        b=1AeUQZun/YvqtaS7h6PJ/HLFA+w7Z851UDypwbZoKfciM4igBeMJKY0qDM/zqJYQgY
-         gCh302+uMH4WoAVtVJWq5GAyzujXU4ihfb31oQAQAUUyALzc5HL51YTZAjLaxQNHuHQX
-         dPt7iFR8/o5kgyqM4uUt5W9xZsUYBSZcu3c41g5daqoHNVnVN1b7N+bJR7r2AjVhpaNc
-         E1aNyxC6Q1ybRhcQAt+C8GMfHTjn457ZTf/3uIjCvmgbUiGfRAUf4oWNgoGQRgIxMM9R
-         69aaYEPAL5kbtNNGh3CSW7Ck/GXiNNaw5IAVPjWb1cWkL8NKhd7ED66vjKESXG089M14
-         1plQ==
-X-Gm-Message-State: AB4q+uEOrZBxKk7JlJdB3Bh6C/QTcSkENE5y0RUMy+G8uwPS8teiN3Z4
-	KgIJ+dr3tahTD3HXJmMlmMOxUkITBN1OzRL0BUpqXriKXnCMD6JGaW1+7cEUBeJH
-X-Gm-Gg: AZFdTZf0lsWfPonwAimMS9UC/SwqESAyfgIzUCunOmifkd1dCMYYryXgHT5ZA3xhbAd
-	+L5JG6GyIf7VDgNXAMB8aGaWN+Cd2/a+7LVadr4jcJcWqFnyOvS0HTAI5Vq1uXJJEL8O4+Eyup7
-	RfneuTWPZDo/o3nq0+U3wV5bqGtI0ylm53JyOS45J9vSQ/WF+5F3Z25SL8xwozAh5+U5+cgjxRE
-	CzCvMrqgYttLza78e/S3U/QztPXrqxCuVSEUVcKDbk540X6LVVzlxLci54zz07mExt+x5a2YaqC
-	ogiQB126VDEERrphJyCFMLjdv6lBl413nk/6EdKR4p7IhsW4Y3/gmwqzOeonD/+H5qN3ZKez0MH
-	ztcNizhpO3WsfH5+7MG8nFeUfLNqFrFErob0smh25QcBkU+IA5m5T49MCEcNFkSQGrNDxXLw9o0
-	tyQxaAcwPU2T99bZVMmSYX3vMArVdZjcNKJX0S84XCtZghdM41PaHnix/xMpbzS6t52N8UxzwKv
-	HCYEMV1P05gG0Gk5PAKx7mvEFnqqGcI0KQAcAgrDsiCvApDtxR+NC87rh5iWEkdkyyV32gaeXjQ
-	Ff/zipkVhnhZjTIwuVMgi9KzOc2DC5PZSrZv8/kJJH7K8JK+VPEDt0MgFaYz+iAkZKf56sZuUnt
-	iIXtBK9Llx1C2KhJyaug5D90RTOxLrSBnk2sm/TgmZ9MPoN1ic4Dr8A6eB1Eqy4FPPGBydUGrq/
-	0QplAykliIdILuUa+WwtisXTzzvPoKkx+xvisGmCON1PWo9sJeshFu/Vtfm8+bLE0PNTP9
-X-Received: by 2002:ad4:5763:0:b0:921:d702:f4cc with SMTP id 6a1803df08f44-9249fd1fefamr476593756d6.42.1798660242924;
-        Wed, 30 Dec 2026 11:50:42 -0800 (PST)
+        bh=PwktppD8uspY2d8M2OB/Kpcfo1G4H5yD8jZxu8ufaFA=;
+        b=Sp00CcNyblc9rwyBPsYl7+uq8cPi+WRnN1usYB7prQO/HdSQe0c3SH8WspW3Cxc8ht
+         zhNdYoKi3n+5H7xc+RYfT0IKl54kKkyeHRNvEzCK/z4iPyLQe6eh+Qfwpwgmf+adQcU6
+         Qhv1AdP3OP8DvqkxgNXaUiP89npE1FK9xxraYvkH8EkBRTHBKyukjB1aWMZDcWNWm0R3
+         ndAFlknhIHJZGdLdfLnXrov9zAIjZo7LflQ4HMyyAe8/fFeIHROcaZr6KLFw9kH1JCaA
+         YD8FLXO65nKwAjKLfW6x8UU4o2sHh1a5PNAvPaAjn38tkCCL3N1CZlfSYw4F3R73EwD+
+         fqpg==
+X-Gm-Message-State: AB4q+uEas+OsSzSCpzr9cKINAXbCpuIHIp18vygzBSimMvbSpkon7ran
+	TqY17Dvefn1Q9G85QtmSSfbZt5sF1ZfRyDd5mj7iRBZR7KDrmIj4zbhLXd8JM6f3
+X-Gm-Gg: AZFdTZdXBuRZFO5A6d2ynZvY1VZWHlHSCciOJkBGrCdjJtu+PEvVYYmb1BTJn7ode31
+	aqtuLyE5eqN7Fli2EVLh4CPBF+cgWaeAiU9cbm9JkVzPkA/4V52FYYWVVMDmg48qz89wrwr0lU/
+	eAOoffkVQbF9CnHn02VR22tQwl6f1MvtBt9q1u9NeMhokpQhbUcxs0Yavapf9kzazP3y5LObfrt
+	lyGQnkxnk+kMgL0FmNprYYYRBherHxlXwgTgPaqryq1HFIOcvf2VjnKZ4YuV3CLmm3n228YN2g0
+	losZYUeTCYqW4vPWWHtqiAlPeRXasMneGdbThFn9mes77wETyrHW8X4bSGst+H4SoOom6FZaBP6
+	Q8vjwLpARck1OpwjNYmme0G3H8MKndDSR6cjK2RBr2I+EQlMY8M4bhiHvLDuAGsb8p4Gaqx8QTm
+	b0hqIfaMYtz9SZP2s87PdOubwvyWrrxbhMuH2Q/IC0UzvFYhv/fBb/gGqrKOKLDWHs//9RdcbXK
+	MSjPexFCqbVQKXtvqqT/fvQEiwR4l5do3torASsf+EvSIWDvM3xgmi56AY12qbacZIT5MKKGRev
+	Bbhp2vaP6wUH8c06gCD3Bkt5UDUm1uC4HjnVtFfTGbt2Sn41rzyuZmMRNV0vU8zLStToZ0w9ylA
+	WDbvAQd3rPoqgqZUjahJEDwicUb3H+GPCUuBPMt+xU3ACl4EmO5i9Dja/8PaRj75DBfjkpj+QIC
+	dtv5XqUE5UimgtRORkbTGSrs/2VTqSCEVRe6wcw4Ur6Bcem60yOhKS+MnFYChoy6BarYG3
+X-Received: by 2002:a05:6214:6307:b0:926:a8ad:e578 with SMTP id 6a1803df08f44-926a8adea19mr5202016d6.41.1798660243449;
+        Wed, 30 Dec 2026 11:50:43 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9248314a9basm269284746d6.21.2026.12.30.11.50.42
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9248314a9basm269284746d6.21.2026.12.30.11.50.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 11:50:42 -0800 (PST)
+        Wed, 30 Dec 2026 11:50:43 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 36/37] semanage: import: move no file context rule past one that cannot be read
-Date: Wed, 30 Dec 2026 14:48:06 -0500
-Message-ID: <20261230194807.4107545-37-stephen.smalley.work@gmail.com>
+Subject: [PATCH 37/37] semanage: import: read a word in single quotes as what is between them
+Date: Wed, 30 Dec 2026 14:48:07 -0500
+Message-ID: <20261230194807.4107545-38-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230194807.4107545-2-stephen.smalley.work@gmail.com>
 References: <20261230194807.4107545-2-stephen.smalley.work@gmail.com>
@@ -104,153 +104,132 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a failed import puts a deleted file context rule back, the rules
-behind its place are removed and added again behind it.  The rules
-are told from the lines that semanage export writes for them, and a
-line that cannot be taken apart was left out as if it were no rule.
-That is so for a rule with a double quote in its expression: the
-expression is written in single quotes, and the double quote in it is
-taken for the beginning of a quoted argument.  It is also so for an
-expression that begins with "-", which is taken for an option.
+semanage export writes the expression of a file context rule in single
+quotes.  The import splits a line at white space and looks at each
+word for double quotes first, so the rule
 
-The rules behind such a rule were then moved, and it was not.  With
-the local rules
+    fcontext -a -f a -t shadow_t -r 's0' '/srv/[a"]+'
 
-    /prior          test_t
-    /srv/.*         var_t
-    /srv/[a"]+      shadow_t
+is refused with "Unterminated quote in import data": its one double
+quote is taken for the beginning of an argument in double quotes.
+With two of them, the single quotes stay in the expression.  And the
+quotes are stripped from both ends as often as they are there, so
+'/srv/c'' is read as /srv/c, which is another rule.
 
-an import that deletes /prior and then fails left
+What semanage export writes can thus not be imported again for such
+a rule.  A failed import that has deleted the rule cannot put it back
+either and names it as not restored, and when it puts back another
+rule that came before it, it cannot move it and adds the other rule
+as the last one, see the previous commit.
 
-    /srv/[a"]+      shadow_t
-    /prior          test_t
-    /srv/.*         var_t
+A word that begins and ends with a single quote is now read as what
+is between the two.  Words without quotes, arguments in double
+quotes and arguments in single quotes that are more than one word are
+read as before.  The only words that are read in another way are
+those in single quotes that have a double quote in them, or a single
+quote next to the one at either end: they were refused or read as
+something else.
 
-and /srv/a, which the import has nothing to do with, was labeled
-var_t from then on, with no message.
-
-Keep such a rule among the others with the place that it has.  It
-cannot be removed and added again, so if it is behind the place of a
-rule to put back, nothing is moved: the deleted rules are added as
-the last ones, and the import says that they are not in their places,
-as it does when a rule that is there cannot be added again.  If it is
-before that place, the rules behind are moved as before.
-
-The lines that are taken apart here are those of the store and not
-those of the import, so what the parser writes about one that it
-refuses, its usage and "unrecognized arguments", is no longer shown.
-
-Fixes: 2369eca24332 ("semanage: import: put a deleted file context rule back where it was")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- python/semanage/semanage                 | 21 +++++++++++--
- python/semanage/test-import-deletions.py | 40 ++++++++++++++++++++++++
- 2 files changed, 58 insertions(+), 3 deletions(-)
+ python/semanage/semanage                 | 17 +++++---
+ python/semanage/test-import-deletions.py | 52 ++++++++++++++++++++++++
+ 2 files changed, 64 insertions(+), 5 deletions(-)
 
 diff --git a/python/semanage/semanage b/python/semanage/semanage
-index e6b3f1766595..be95e0585f95 100644
+index be95e0585f95..0ca5b62e916e 100644
 --- a/python/semanage/semanage
 +++ b/python/semanage/semanage
-@@ -995,7 +995,10 @@ def recordKey(parser, line):
-     # The record that a line of semanage export sets
-     try:
-         argv = mkargv(line)
--        cmd = parser.parse_args(argv)
-+        # It is a line of the store, not one of the import: what the
-+        # parser has to say about it is not for the user.
-+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-+            cmd = parser.parse_args(argv)
-         key = [argv[0]] + [str(getattr(cmd, name)) for name in recordNames[argv[0]]]
-     except (SystemExit, ValueError, KeyError, IndexError):
-         # not a line to take apart: it is only like itself
-@@ -1024,11 +1027,18 @@ def fcontextOrder(parser, before, current, missing):
+@@ -817,6 +817,14 @@ def mkargv(line):
+     ret = []
+     i = 0
+     while i < len(l):
++        # A word in single quotes is what is between them, as semanage
++        # export writes a file context expression: a quote in it is one
++        # of its characters, and begins no other argument.
++        if len(l[i]) > 1 and l[i].startswith(squote) and l[i].endswith(squote):
++            ret.append(l[i][1:-1])
++            i = i + 1
++            continue
++
+         cnt = len(re.findall(dquote, l[i]))
+         if cnt > 1:
+             ret.append(l[i].strip(dquote))
+@@ -1027,11 +1035,10 @@ def fcontextOrder(parser, before, current, missing):
      # Returns the lines of the rules to remove, the lines to add in their
      # order, and the lines of the rules that have no place.
      #
-+    # A rule whose line cannot be taken apart, as one with a double quote
-+    # in its expression or with an expression that begins with "-", has
-+    # its place like the others, but it cannot be removed and added
-+    # again. Nothing is moved past it: None is returned if it is behind
-+    # the place of a rule to add.
-+    #
+-    # A rule whose line cannot be taken apart, as one with a double quote
+-    # in its expression or with an expression that begins with "-", has
+-    # its place like the others, but it cannot be removed and added
+-    # again. Nothing is moved past it: None is returned if it is behind
+-    # the place of a rule to add.
++    # A rule whose line cannot be taken apart, as one with an expression
++    # that begins with "-", has its place like the others, but it cannot
++    # be removed and added again. Nothing is moved past it: None is
++    # returned if it is behind the place of a rule to add.
+     #
      # An import can delete every local rule of a large set, and this is
      # done under the transaction lock: each list is gone through once.
-     def rules(lines):
-         keys = [(recordKey(parser, l), l) for l in lines]
--        return [(k, l) for k, l in keys if k[0] == "fcontext" and k[-1] is False]
-+        return [(k, l) for k, l in keys
-+                if (k[0] == "fcontext" and k[-1] is False) or (len(k) == 1 and l.split()[:1] == ["fcontext"])]
- 
-     have = rules(current)
-     old = rules(before)
-@@ -1061,6 +1071,8 @@ def fcontextOrder(parser, before, current, missing):
-     kept = 0
-     while kept < len(have) and not ahead[kept]:
-         kept += 1
-+    if any(len(k) == 1 for k, l in have[kept:]):
-+        return None
-     add = []
-     for i in range(kept, len(have)):
-         add += ahead[i]
-@@ -1124,7 +1136,10 @@ def restoreDeleted(trans, args, kinds, before, removed):
-             # First the file context rules, with the ones that have to
-             # move for them. A rule that is there is not given up for the
-             # order: if it cannot be added again, nothing is moved.
--            remove, add, noplace = fcontextOrder(parser, before, current, lines) if ordered else ([], [], [])
-+            order = fcontextOrder(parser, before, current, lines) if ordered else ([], [], [])
-+            if order is None:
-+                lost = True
-+            remove, add, noplace = order or ([], [], [])
-             try:
-                 for l in remove:
-                     cmd = parser.parse_args(mkargv(l))
 diff --git a/python/semanage/test-import-deletions.py b/python/semanage/test-import-deletions.py
-index c1fdc8a414b3..8acb4e0fb1e9 100755
+index 8acb4e0fb1e9..4026e3d8cfeb 100755
 --- a/python/semanage/test-import-deletions.py
 +++ b/python/semanage/test-import-deletions.py
-@@ -426,6 +426,46 @@ class ImportDeletionsTests(unittest.TestCase):
-         self.assertIn("'/svc/item.*'", told)
-         self.assertNotIn("could not be restored", stderr)
+@@ -466,6 +466,58 @@ class ImportDeletionsTests(unittest.TestCase):
+         self.assertEqual(self.specs(), specs[1:] + ["/prior"])
+         self.assertEqual(self.label("/srv/a"), "test_data_t")
  
-+    def test_restoring_moves_nothing_past_a_rule_that_cannot_be_read(self):
-+        # The line that semanage export writes for a rule whose expression
-+        # begins with "-" cannot be taken apart: the expression is taken
-+        # for an option. So the rule cannot be removed and added again.
-+        # It is not left out when a deleted rule is put back: the rules
-+        # behind it stay behind it, and nothing is said about its line.
++    def test_quotes_in_an_expression(self):
++        # semanage export writes an expression in single quotes. A quote
++        # in the expression is one of its characters: the line is read as
++        # the rule that it was written for, by an import and when a failed
++        # import puts a deleted rule back before it.
++        args = types.SimpleNamespace(noreload=True)
++        specs = ["/prior", "/srv/.*", '/srv/[a"]+', "/srv/[b']+", "/srv/c'", "'/srv/d", '/srv/"e"']
 +        records = seobject.fcontextRecords()
 +        with mock.patch.object(sys, "stdout", io.StringIO()):
-+            records.add("/prior", "test_t", "a", "s0", "system_u")
-+            records.add("/srv/.*", "test_t", "a", "s0", "system_u")
-+            records.add("-?/srv/a+", "test_data_t", "a", "s0", "system_u")
-+            records.add("/later", "test_t", "a", "s0", "system_u")
-+        specs = ["/prior", "/srv/.*", "-?/srv/a+", "/later"]
++            records.add(specs[0], "test_t", "a", "s0", "system_u")
++            records.add(specs[1], "test_t", "a", "s0", "system_u")
++            for spec in specs[2:]:
++                records.add(spec, "test_data_t", "a", "s0", "system_u")
 +        self.assertEqual(self.specs(), specs)
-+        self.assertEqual(self.label("/srv/a"), "test_data_t")
-+        line = [l for l in command.customizations(types.SimpleNamespace(noreload=True)) if "-?" in l]
-+        self.assertEqual(len(line), 1)
-+        self.assertEqual(command.recordKey(command.createCommandParser(importing=True), line[0]), (line[0],))
++        exported = command.customizations(args)
++        parser = command.createCommandParser(importing=True)
++        self.assertEqual([command.recordKey(parser, l)[1] for l in exported], specs)
 +
-+        # The deleted rule came before it: it is added as the last rule,
-+        # and the import says that it is not where it was.
++        def check():
++            self.assertEqual(self.specs(), specs)
++            self.assertEqual(command.customizations(args), exported)
++            self.assertEqual(self.label("/srv/a"), "test_data_t")
++            self.assertEqual(self.label('/srv/"'), "test_data_t")
++            self.assertEqual(self.label("/srv/b'"), "test_data_t")
++            self.assertEqual(self.label("/srv/x"), "test_t")
++
++        check()
 +        commits, code, stderr = self.fail_import(
 +            "fcontext -d -f a /prior\nfcontext -a -t nosuch_t /bad\n")
 +        self.assertEqual((commits, code), (2, 1))
-+        self.assertIn("cannot be put back in their places", stderr)
-+        self.assertNotIn("could not be restored", stderr)
-+        self.assertNotIn("unrecognized arguments", stderr)
-+        self.assertEqual(self.specs(), specs[1:] + ["/prior"])
-+        self.assertEqual(self.label("/srv/a"), "test_data_t")
-+        self.assertEqual(self.label("/prior"), "test_t")
-+
-+        # The deleted rule came behind it: only what is behind that
-+        # place is moved, and nothing is said.
-+        commits, code, stderr = self.fail_import(
-+            "fcontext -d -f a /later\nfcontext -a -t nosuch_t /bad\n")
-+        self.assertEqual((commits, code), (2, 1))
 +        self.assertNotIn("cannot be put back", stderr)
-+        self.assertEqual(self.specs(), specs[1:] + ["/prior"])
-+        self.assertEqual(self.label("/srv/a"), "test_data_t")
++        self.assertNotIn("could not be restored", stderr)
++        check()
++
++        # all of them are deleted, and put back
++        commits, code, stderr = self.fail_import("fcontext -D\nfcontext -a -t nosuch_t /bad\n")
++        self.assertEqual((commits, code), (2, 1))
++        self.assertNotIn("could not be restored", stderr)
++        check()
++
++        # what semanage export writes is imported
++        lines = "fcontext -D\n" + "".join(l + "\n" for l in exported)
++        self.assertEqual(self.do_import(lines, self.specs), [[], specs])
++        check()
++
++        # other arguments are read as before
++        self.assertEqual(command.mkargv("login -a -s 'test_u' -r \"s0 - s0\" -R 'a b' x"),
++                         ["login", "-a", "-s", "test_u", "-r", "s0 - s0", "-R", "a b", "x"])
++        self.assertEqual(command.mkargv("user -a -R '' -r 's0'-'s0' ' x '"),
++                         ["user", "-a", "-R", "", "-r", "s0'-'s0", " x "])
++        self.assertRaises(ValueError, command.mkargv, "fcontext -a -t test_t \"/a b")
 +
      def test_order_of_restored_file_contexts(self):
          def rule(path, setype="test_t"):
