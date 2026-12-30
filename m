@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798660229;
-	b=A17yg5TUwa/YJli1Ap/335NmA5tv/qeesbPKVXTLHE2cwmC40qH5QnT7LdrB8FI6C1mX
-	 a2boFL4JBT9Ko8/yJqwnxgLjYMNhAyYgYUolvfLf9hlsjm5nOrzY3+ppCHm2UyeGVtv7t
-	 Pr8Vl1CJB+Ep5RYx0yHesOBhwkuguc1VqME5yq7uX48pEnvx4Ez8R7DEu65SnLDSLurm+
-	 blHi+wYTP3VF+oGgjjwhW/QKe7WyUjjFvQie8s9wJ+oHcRqcT7z3wzdqiW4vLt3YXJj2f
-	 hqSWFpQ2IW/mIC2WnAEpsZQfD6tw3U9Youx6gtK4kwv+9MwSTZs3YIAl7zUvOmK5KBA==
+	b=CnM2CIehTRJu3uCtiLmNZi9+VE7dStHN0Mi1HmYuPAmwOz2oRBpQxtdc36KqmPu9ZzZ0
+	 wnVMcdLslAcXAN4Sol1qbjhyppQPrRVxex7jksd94A4vDmTsPLgNBBZH6HVA+t7NxQUYV
+	 xbnmwrkbUjew1yAKygPIYVjzYSMQC3++yUk2RVRqBYF1PtFEh3dbt2Gk0HQIZGrIQuB97
+	 wMn00qGJ76K0zKYLl5ecuU/y6Gs5o48Z2eYzwi9Gbxssa/QgbqEPes7r5pCL38bjL4Yd3
+	 AodaVAT5ZzM61y8ZuZxmpYlbvbO+091Uivl3wQ1MYUcaxfoUboHvLPK8wiQsGlaFk6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798660229;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=J1QV1di1O6q3NPhZa3OyCU7AEE+NExjZggXArUL2B3g=;
-	b=1ZLQOh9pUku8ep0rfRblCgreG44F0FW05bpy67O47jcVaLe702KzSWToaffe+0MI4H4C
-	 n9LQgQcG6fybf4OEnPlksReLhJ/p5d/wx/e9Phem6cjgBxuYKeUVCsfddjLBMP08nvMNz
-	 lzqO2uzkKUlWbRvQnaRcsK4WvONoxCG/ft2mDzuYynJEeKYrgpAM6+Ty/RgEmSkTFNh1h
-	 xWsNmGBTX2uaZp91PKPS8a2EVZ9NGC4t+1gNr6LJd6qqq9okKyxFOyqCA6YwMPGouV51T
-	 xRn3XT8M6sD63+stdCp8ZS1PexH3SHhIg2YLvZ72ifeLe/o+WEcYDI27sqP+FaA2VFw==
+	bh=uh+DcsVtA13U8j/QmwE6ckjcDoOcp6IFv5u0A1k9Xno=;
+	b=wkXxoQ48NDePddaqUpUOPUlb5bbeE0IBknKn2IGwpmxeU0w9gtQkfXX7YYGNRUPtThbR
+	 W5UAvZHGTjHi1ADevI+sXI8nMX/A7o631B2jMQ+B+rT3oD14QabTcHHjaiIYjlZjI7QCZ
+	 mi9BV+RVn3+ZFdDj2GhReEcC800vZYGcRQ28/aEZDGNuPG1hr42pQXewoliAs4swBv7np
+	 d0q7JhT9wlZqsYKq5+Lxdv4bVFGp+11/CkZGR+EpcWkwhYhGY3xdB1zkhqLPoCJUf9F1T
+	 6YHCJBDP951vU7FgynCjSXSPgAVc99kIIm0f6SCGfQNhhLpDDT9x8IPJtCvbkC1av3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MdN4YIQP;
-	arc=none smtp.remote-ip=209.85.160.173
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GY1MU+z+;
+	arc=none smtp.remote-ip=209.85.219.49
+Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA264606A68B
-	for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 19:50:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA264606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85707606A31F
+	for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 19:50:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85707606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MdN4YIQP
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-5602618c178so89301451cf.1
-        for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 11:50:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GY1MU+z+
+Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-926613a5cf9so26886426d6.2
+        for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 11:50:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798660228; x=1799265028; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=J1QV1di1O6q3NPhZa3OyCU7AEE+NExjZggXArUL2B3g=;
-        b=MdN4YIQPanIkdHVcZMo99cQnwyc1sku/GueYLx5ppi/hRugLVGaFTZqcjpomC4qIw2
-         oQfMd/DDf1BUP0naIiMMZeTPi7c4jAGStNDCgsptIZmsye8vE/ZQB1ew3L2XPKUzSFqP
-         nNt2rjX3OQSEFXMW1pySxyxpAwcbCnAyvWUy5rt3G0vVVPB7RLTnGfTIJxkAZWdGWihw
-         jPP0pdVT8iz2/JX9nbBZzuCUP5sxs6munj1KfqG1qdITrdlN+M9bvhgTYZ50D0ryTjfZ
-         i37yU/kK4SmMRQ+hiK0N5ovL6VkZCXFUucBwF3JDyxvqtUmt6G0DAenYE9EkJfRp2bkK
-         r8lg==
+        bh=uh+DcsVtA13U8j/QmwE6ckjcDoOcp6IFv5u0A1k9Xno=;
+        b=GY1MU+z+NtI29GtI/CZvsobKj9ZIyXNyQVZ/XtJBp10nYXIJecb8f+Ak3N7mXf7OKV
+         5pk9xsSSk3fVmzynRVX6vUq4ux4htfhGxo0MXp87So4Kd55KqpVlC5/gYHnSDM15OM/I
+         9vFvMlUTfW4tAOdMlORmn6HuYVkUU3L+iZ9NIiFB8ed8dhamVE1x7EFP/n3TzSiW8kOj
+         f96OCe/CEom8NyYQtvyz6dEKisjmFF5ysiqmogGw1Pf8WQjxLbbjLgXRWMvd7xk0WgW+
+         ump4bykBXb51BwrQKCiTld45vulFncEK0lMAxbFr7PYSKap1KhInur9w2LuugrKtjMKV
+         ZYEA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798660228; x=1799265028;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=J1QV1di1O6q3NPhZa3OyCU7AEE+NExjZggXArUL2B3g=;
-        b=BXzh4SA8q2eXH+PfkWEhb5h4Tw/keKZU6vUKuQ5Ru55ZwD7GeKiwCQTOaK7H2B7K9o
-         uFyESm9O0JnDyemR7Dt2gKfr5YuXwmCfdhXKykLF6cM7m+yXWste50Azeuz4o96XLlkd
-         ItmpUVqf02A1Z/v/KO9150VTfIBH0tBdtlpgSUz3AUUy+aZSfLmP85rpUgyeVzTIWG6U
-         O/laNam1wyKW4qcjTMrWm9WJcNEvRitcQGJOrgpqn2oRXDAfNbHYodyu2s5khlCmsCc7
-         N0c/fpC/xUuomDJ3+amg1CWky5EyWuRUTNeqSEC9j2vYVQaS20EfG9BADeF1B441tuuF
-         9GPw==
-X-Gm-Message-State: AB4q+uFKOTkh4jOO/NwgTEUEjuqhNyNzWtOFa1k3oJa38kT4aaAPn3oW
-	qDPTYx/RClbraKAymyBK/TxrbN2bM38VSf5qdd+BOn11UBShrO/fREZAfcyi3xTq
-X-Gm-Gg: AZFdTZdfQiMMKgSE/k8h/JN8A2sfgvt0xy5C+01rDYDol2h7xboMAf9OYkIl6D/BCsg
-	+R9no2JAnqDRi5KqSZkkF9rwOZ77qpb4Qf8vBmcwtiWFQHBxFCJfOpDf+lpRsGEceRFg109ms3K
-	03NZ6tdvXRFr5cx7W5TXJEcgFrWNdw0k92x/Y6ja02isdKz2eeytFRAguKBzogiM7mN2zhOEGbT
-	DUG20fAr8PgJ0VLioqFAuTMjE/jFqzuSuKgoTlkdcj/KjhlQ0FznlOXqznwEHR2LYJCAVA0cz1C
-	piIe+aLHlVBkbPrFPRas7OUZIjA2Oz3nVyxCr5H3bAj9yCb8GJbrkfcXW0RLiZP5RNLUROnOiwo
-	sYZY9U38JBPJNlq9txZmqgR8JD6GSnYHT6bQMj3zzYUB8AvwPRw4GtWsFeHiCM0qSpwSTXgp9qf
-	ONm5zERx1YQoguJQ4lnxqBBojrTXdXSY04OCFlNDi7I7H2TKARmZkyGbXLUa9FAhcTk+US6jvHh
-	ct7CNBXuRpCgijng8MMPxfc/RMq7j5uyE5w+LP0HAgWb7u641y5YIWA6FPuOyMRh+IVRbT73oOa
-	vfBj+g+mo8HSl3a9+J1TQz8mEcNHt8+3yFH1UCwhCUW07Tsli85OV0n+Bw8cn0A+HssHXbLKU6L
-	gktKeuiVTq0mAwDYdvfExXBtFa54ADUabzmYTOE4+zIPXEKUBY0//C4quhpLibg4P6u80hcz3pJ
-	gmHl+mirHb07YyjFLJfDMUzlxsiIUYhk4Y2IKlJMx/k7twe/+wt0etJo1oYhWOUOJwXe4e
-X-Received: by 2002:ac8:5f46:0:b0:560:2b42:6527 with SMTP id d75a77b69052e-5608f4fc6ddmr447047991cf.36.1798660227836;
-        Wed, 30 Dec 2026 11:50:27 -0800 (PST)
+        bh=uh+DcsVtA13U8j/QmwE6ckjcDoOcp6IFv5u0A1k9Xno=;
+        b=k1SW4uatgwv2yZeAVRTZjpCVint/fRi1hUVZIO8Rlmk8Stav90zyzs3sTvLYklSFun
+         vniu5o1gHy7jicBBr/IoeviHygW0ArEv7bqlwRcp4ZXldtOcE4c+TTvWmKGfBuijGsxB
+         SL/Z4oj1dbmpPm8Dta/SOkdHB5K4L1TVkS+IdnpkLQvzv7mVfhkMk4wzo0833MAs65JK
+         SIOzNoWzJD2JTe/T+Xcj3QllnE4VjaMfdyzu/uZSEsL5IQVWnFYLPCdOu5s+x1KiK/mC
+         Uz19f01Vx9JCD1UjJ0zZCWozD7RHWSw3icTwqZuYUoBi9zYVoJxtTvE20Q00QE2KJsqb
+         2+EQ==
+X-Gm-Message-State: AB4q+uFGWq3M+yZo1NpCfWeLB1qJ+/7A3n7T6DLvN/rW2YeJZRlXiJsH
+	QXxIqjOEONFJDcx2l+9OJ5r+y0Kamo1p3IrufymjNWaYYkLfc9x7NVcvPtcSHUWA
+X-Gm-Gg: AZFdTZc8+ZqD15bnpWjvHRzC1T6DRCGZHqFIpxxi7LF6v9+PwIzf82Hrsv1QqpuzNLy
+	XfRq9HpUXSRLZQCFjBanVvYhnmoIRf4ysGHkEYYn3TLYePl8aOXl/DaJirCvy2ByKgjiHKaRozf
+	X3sJKY8M8EtUT3q+DogKtQrjhPM9UlQWG0OGRQb78gU7R5vhyuzuYC5Z7hKeTqJB4I+dNBRIvpr
+	vtIgtONo/utz4IJAe9qBnkVoB9s4WpL/9KSxu70L0s/IgSBQy0ig51BKUDYhAbYX86H8eDF0hk8
+	eI80hmYL9638YETPBGwmeH1aAqtYbLkP9wCl7LlxwnLL084GmK1llbSpuULnI0H6exSRF8K69sW
+	wET51SMA95QVx8ySp8kYYnpyZCIx43SAHmL4p/RBKpgdd/NZc5fTKsE0VFHEKUphtsC3lODgfwr
+	zoBZkTHUzcs58mP7qvkxZCDWfWxh6qDhLWfhK57DE5Tygj92WRqq5g8cXajPBmAa4aMZM4rvQOV
+	rJYIFYkb6Fl1NkVl9TvAwBGS1KdLXgjKDH1oD8AyFwUCzWCdH+wrhJ48aaJjlOeVVCKa3PQn3U3
+	ENCZBuyWjcTWFlWVAvXLbjrGJfjAMvl5CItZ4p2VLrjtEn0DKcuWygw8iCCNrWW1a5bQCwYoGHo
+	6s7g9B9F1x12gKq7daL+AlspmeUHLxZn4c8XyqEcCXM5JjQUZHhf2vmvrkmiAc2QxUo9tDsUW1n
+	Pi1rGfUj8MaXLvCaZxl2LWIVafY152iJZa/FRT57IxtAt16gKhSkBRyoTmMh/QdEHg2+jkSgdMK
+	cOe6Nlhtx9WbNERTw==
+X-Received: by 2002:ad4:5ece:0:b0:924:9032:1b4d with SMTP id 6a1803df08f44-9249fe48284mr494090226d6.28.1798660228466;
+        Wed, 30 Dec 2026 11:50:28 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9248314a9basm269284746d6.21.2026.12.30.11.50.27
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9248314a9basm269284746d6.21.2026.12.30.11.50.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 11:50:27 -0800 (PST)
+        Wed, 30 Dec 2026 11:50:28 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +88,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 11/37] libsemanage: say when the policy of a failed first commit stays loaded
-Date: Wed, 30 Dec 2026 14:47:41 -0500
-Message-ID: <20261230194807.4107545-12-stephen.smalley.work@gmail.com>
+Subject: [PATCH 12/37] libsemanage: do not fail a commit that is made for what it leaves behind
+Date: Wed, 30 Dec 2026 14:47:42 -0500
+Message-ID: <20261230194807.4107545-13-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230194807.4107545-2-stephen.smalley.work@gmail.com>
 References: <20261230194807.4107545-2-stephen.smalley.work@gmail.com>
@@ -104,217 +105,157 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A commit is made when the record of the files that it has replaced is
-removed.  If that fails after the files are installed and the policy
-is loaded, the commit fails: the store and the files of before are put
-back, and the policy of before is loaded again.  The first commit of a
-store has no policy of before, so the files are removed and the policy
-of the commit goes on running, with nothing installed that it could be
-told from.  The commit reported that the record could not be removed,
-and nothing else.
+semanage_commit() returned -1 in two cases in which the commit was
+made, with its store active, its files installed, its policy loaded
+and its commit number: when the store of before could not be deleted
+(without save-previous), and when the sandbox or the directory that
+the files are installed from could not be removed at the end.
 
-Report that the policy of the commit may still be loaded.  Nothing
-else changes: there is no policy to load in its place.
+The caller takes that for a transaction that failed and may run it
+again or undo something of its own.  Since commit 78c43e679964
+("libsemanage: send login mapping audit records at commit") the audit
+records of the login mappings also go by the result: they said
+res=failed for mappings that are in force.
 
-That does not depend on how far the undo gets.  When the record can
-be removed neither by the commit nor after the files are put back, the
-next transaction only removes it and loads nothing, so the commit says
-it then as well.  Whether there is a policy to load again is noted
-when the files of before are kept, before the record is read again
-for the undo.
+Return the commit number in both cases, and report what could not be
+removed as a warning that says that the commit is made.  The next
+commit removes a store of before that is still there before it
+changes anything, and the next transaction removes the other two when
+it begins, or reports that and does not begin.
 
-The test for stale kernel policies makes the removal fail for the
-first commit of its store, once and each time, and now keeps the
-messages of the library to look for this one.
+The return value in these two cases is older than the commit named
+below, which is the one that made more depend on it.
 
-Fixes: aa12739daa16 ("libsemanage: put the installed files back when a commit fails")
+The test for stale kernel policies makes the removal of each of the
+two directories fail for a commit, which succeeds, and makes two more
+commits afterwards.
+
+Fixes: 78c43e679964 ("libsemanage: send login mapping audit records at commit")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsemanage/src/semanage_store.c              | 20 ++++-
- .../regression/test_stale_kernel_policy.c     | 78 ++++++++++++++++++-
- 2 files changed, 93 insertions(+), 5 deletions(-)
+ libsemanage/src/direct_api.c                  |  7 ++--
+ libsemanage/src/semanage_store.c              | 14 ++++----
+ .../regression/test_stale_kernel_policy.c     | 34 +++++++++++++++++++
+ 3 files changed, 47 insertions(+), 8 deletions(-)
 
+diff --git a/libsemanage/src/direct_api.c b/libsemanage/src/direct_api.c
+index f7aba7aa89bf..6436173e4647 100644
+--- a/libsemanage/src/direct_api.c
++++ b/libsemanage/src/direct_api.c
+@@ -2080,8 +2080,11 @@ cleanup:
+ 			sh->dbase[i].dtable->drop_cache(sh->dbase[i].dbase);
+ 	}
+ 
+-	if (semanage_remove_tmps(sh) != 0)
+-		retval = -1;
++	/* A commit that was made is not one that failed because of what it
++	 * has left behind: the next transaction removes that when it
++	 * begins, or does not begin. */
++	if (semanage_remove_tmps(sh) != 0 && retval >= 0)
++		WARN(sh, "The commit is made all the same.");
+ 
+ 	semanage_release_trans_lock(sh);
+ 	umask(mask);
 diff --git a/libsemanage/src/semanage_store.c b/libsemanage/src/semanage_store.c
-index 187c332bf2fc..c4ab4a33c25c 100644
+index c4ab4a33c25c..f0bee39bf88d 100644
 --- a/libsemanage/src/semanage_store.c
 +++ b/libsemanage/src/semanage_store.c
-@@ -3292,7 +3292,7 @@ static int semanage_commit_sandbox(semanage_handle_t *sh)
- 	struct stat buf;
- 	struct selabel_handle *sehandle;
- 	struct semanage_prev prev;
--	bool undo = false;
-+	bool undo = false, installed, no_policy;
- 	bool final_exists[SEMANAGE_FINAL_PATH_NUM] = { false };
+@@ -3448,14 +3448,16 @@ static int semanage_commit_sandbox(semanage_handle_t *sh)
+ 	/* the kept files are of no use any more */
+ 	(void)semanage_forget_final(sh);
  
- 	/* look at the final files before anything is changed: an error
-@@ -3364,6 +3364,10 @@ static int semanage_commit_sandbox(semanage_handle_t *sh)
- 				&prev) < 0) {
- 		return -1;
- 	}
-+	/* Whether there is no policy to load again once the one of this
-+	 * commit is loaded.  It is noted here: the record is read again
-+	 * when the commit fails, and that need not work. */
-+	no_policy = prev.file[SEMANAGE_KERNEL] != PREV_KEPT && !prev.num_higher;
- 	if (semanage_get_active_lock(sh) < 0) {
- 		(void)semanage_forget_final(sh);
- 		return -1;
-@@ -3409,8 +3413,8 @@ static int semanage_commit_sandbox(semanage_handle_t *sh)
- 	/* The commit is made when the record of the kept files is removed,
- 	 * and not before: until then the store of before and its files are
- 	 * to be put back, here or by the next transaction. */
--	if (semanage_install_final_tmp(sh, final_exists, &prev) != 0 ||
--	    semanage_prev_discard(sh) != 0) {
-+	installed = semanage_install_final_tmp(sh, final_exists, &prev) == 0;
-+	if (!installed || semanage_prev_discard(sh) != 0) {
++	/* The commit is made: the store, the installed files and the policy
++	 * that is loaded are those of the transaction.  What is left of the
++	 * store of before does not make it fail, and the next commit
++	 * removes that before it changes anything. */
+ 	if (!sh->conf->save_previous) {
  		int errsv = errno;
- 		if (semanage_rename(sh, active, sandbox) < 0)
- 			ERR(sh, "Error while renaming %s back to %s.", active,
-@@ -3426,6 +3430,16 @@ static int semanage_commit_sandbox(semanage_handle_t *sh)
- 			    "Could not put back the store and load all the files that were installed in %s before.  The next transaction tries again.",
- 			    semanage_final_path(SEMANAGE_FINAL_SELINUX,
- 						SEMANAGE_FINAL_TOPLEVEL));
-+		/* The policy of the commit was loaded and there is none to
-+		 * load in its place, now or in the next transaction: the
-+		 * one that is running is not the one that is installed, if
-+		 * one is.  That is so whether or not the files could be
-+		 * put back. */
-+		if (installed && sh->do_reload && no_policy)
-+			ERR(sh,
-+			    "The policy of the commit that failed may still be loaded: there was no policy in %s before it to load again.",
-+			    semanage_final_path(SEMANAGE_FINAL_SELINUX,
-+						SEMANAGE_FINAL_TOPLEVEL));
+-		if (semanage_remove_directory(backup) != 0) {
+-			ERR(sh, "Could not delete previous directory %s.",
+-			    backup);
+-			retval = -1;
+-			goto cleanup;
+-		}
++		if (semanage_remove_directory(backup) != 0)
++			WARN(sh,
++			     "Could not delete previous directory %s.  The commit is made all the same.",
++			     backup);
  		errno = errsv;
- 		retval = -1;
- 		goto cleanup;
+ 	}
+ 
 diff --git a/libsemanage/tests/regression/test_stale_kernel_policy.c b/libsemanage/tests/regression/test_stale_kernel_policy.c
-index 48a368e0306c..1feb10eb9a3a 100644
+index 1feb10eb9a3a..8f00b5da1a7b 100644
 --- a/libsemanage/tests/regression/test_stale_kernel_policy.c
 +++ b/libsemanage/tests/regression/test_stale_kernel_policy.c
-@@ -26,6 +26,7 @@
- #include <errno.h>
- #include <ftw.h>
- #include <limits.h>
-+#include <stdarg.h>
- #include <stdbool.h>
- #include <stdio.h>
- #include <stdlib.h>
-@@ -111,11 +112,23 @@ static char base[] =
+@@ -43,6 +43,8 @@ static FILE *test_fopen(const char *path, const char *mode);
+ static int test_linkat(int olddirfd, const char *oldpath, int newdirfd,
+ 		       const char *newpath, int flags);
+ static int test_unlink(const char *path);
++static int test_rmdir(const char *path);
++#define rmdir test_rmdir
+ #define readdir test_readdir
+ #define fopen test_fopen
+ #define linkat test_linkat
+@@ -52,6 +54,7 @@ static int test_unlink(const char *path);
+ #undef fopen
+ #undef linkat
+ #undef unlink
++#undef rmdir
  
- static char extra[] = "(allow kernel_t self (file (write)))\n";
- 
--static void mute(void *arg, semanage_handle_t *sh, const char *fmt, ...)
-+#define MESSAGES "messages"
-+
-+/* The messages are not shown, but kept for the test to look at. */
-+__attribute__((format(printf, 3, 4))) static void
-+mute(void *arg, semanage_handle_t *sh, const char *fmt, ...)
- {
-+	FILE *fp = fopen(MESSAGES, "ae");
-+	va_list ap;
-+
- 	(void)arg;
- 	(void)sh;
--	(void)fmt;
-+	assert(fp);
-+	va_start(ap, fmt);
-+	vfprintf(fp, fmt, ap);
-+	va_end(ap);
-+	fputc('\n', fp);
-+	assert(fclose(fp) == 0);
- }
- 
- static int remove_entry(const char *path, const struct stat *sb, int type,
-@@ -230,6 +243,8 @@ static int fail_scan; /* an error at this call of readdir(), once */
- static bool fail_header; /* a policy to install that cannot be read, once */
- static int fail_keep; /* the policy of this version cannot be kept */
- static int fail_unlink; /* nor can this one be removed once it is kept */
-+static int fail_record; /* an error at this removal of the record, once */
-+static bool fail_record_on; /* and at each one after it */
+ #define STORE "test"
+ #define POLICY_DIR "etc/selinux/" STORE "/policy"
+@@ -246,6 +249,7 @@ static int fail_unlink; /* nor can this one be removed once it is kept */
+ static int fail_record; /* an error at this removal of the record, once */
+ static bool fail_record_on; /* and at each one after it */
  static int fail_link; /* nor can this one be put back */
++static const char *fail_rmdir; /* this directory cannot be removed */
  
  static bool is_policy_dir(int fd)
-@@ -292,13 +307,36 @@ static int test_linkat(int olddirfd, const char *oldpath, int newdirfd,
- 
- static int test_unlink(const char *path)
  {
-+	size_t len = strlen(path);
-+
- 	if (names_policy(path, fail_unlink, "")) {
- 		errno = EPERM;
- 		return -1;
- 	}
-+	if (fail_record && len >= sizeof(RECORD) &&
-+	    !strcmp(path + len - (sizeof(RECORD) - 1), RECORD)) {
-+		if (fail_record == 1) {
-+			if (!fail_record_on)
-+				fail_record = 0;
-+			errno = EPERM;
-+			return -1;
-+		}
-+		fail_record--;
-+	}
+@@ -326,6 +330,17 @@ static int test_unlink(const char *path)
  	return unlink(path);
  }
  
-+/* Whether a message with this text was written. */
-+static bool has_message(const char *text)
++static int test_rmdir(const char *path)
 +{
-+	size_t len = 0;
-+	char *data = read_file(MESSAGES, &len);
-+	bool found = data && memmem(data, len, text, strlen(text));
++	size_t len = strlen(path), flen = fail_rmdir ? strlen(fail_rmdir) : 0;
 +
-+	free(data);
-+	return found;
++	if (flen && len >= flen && !strcmp(path + len - flen, fail_rmdir)) {
++		errno = EBUSY;
++		return -1;
++	}
++	return rmdir(path);
 +}
 +
- /* How often load_policy was run. */
- static unsigned int runs(void)
+ /* Whether a message with this text was written. */
+ static bool has_message(const char *text)
  {
-@@ -476,8 +514,44 @@ int main(void)
- 	assert(mkdir("var/lib/selinux", 0700) == 0);
- 	write_file("load.sh", loader);
- 
-+	/*
-+	 * The first policy of a store is loaded, and then the commit cannot
-+	 * be completed: the record of the files of before, which it looks
-+	 * for when it begins, cannot be removed when it is through.  Nothing
-+	 * of it stays installed, and there is no policy of before to load in
-+	 * its place: the commit says that the policy which is running may
-+	 * not be the installed one.
-+	 */
-+	fail_record = 2;
-+	assert(!run(root, 0, -1, BASE));
-+	fail_record = 0;
-+	assert(runs() == 1);
-+	assert(!exists(policy_vers(max)));
-+	assert(!exists(SAVED));
-+	assert(has_message("may still be loaded"));
-+	assert(!has_message("The next transaction tries again."));
-+
-+	/*
-+	 * The same when the record cannot be removed at all.  The commit
-+	 * cannot say then that nothing of it stays installed, which the next
-+	 * transaction looks at, but it still says what it knows of the
-+	 * policy that is running.
-+	 */
-+	assert(unlink(MESSAGES) == 0);
-+	fail_record = 2;
-+	fail_record_on = true;
-+	assert(!run(root, 0, -1, BASE));
-+	fail_record = 0;
-+	fail_record_on = false;
-+	assert(runs() == 2);
-+	assert(!exists(policy_vers(max)));
-+	assert(exists(RECORD));
-+	assert(has_message("The next transaction tries again."));
-+	assert(has_message("may still be loaded"));
-+
- 	/* The default policy-version installs the highest version. */
- 	assert(run(root, 0, -1, BASE));
-+	assert(!exists(SAVED));
- 	assert(image_vers(policy_vers(max)) == (unsigned int)max);
+@@ -745,6 +760,25 @@ int main(void)
+ 	assert(run(root, 0, -1, BOOLEAN_ON));
  	assert(same_file(LOADED, policy_vers(max)));
  
++	/*
++	 * What a commit leaves behind when it is made cannot be removed: the
++	 * store of before, or the directory that the files were installed
++	 * from.  The commit is made all the same, and says so.
++	 */
++	assert(unlink(MESSAGES) == 0);
++	fail_rmdir = "/var/lib/selinux/" STORE "/previous";
++	assert(run(root, 0, -1, BOOLEAN_OFF));
++	assert(has_message("The commit is made all the same."));
++	assert(unlink(MESSAGES) == 0);
++	fail_rmdir = "/var/lib/selinux/final/" STORE;
++	assert(run(root, 0, -1, BOOLEAN_ON));
++	assert(has_message("The commit is made all the same."));
++	fail_rmdir = NULL;
++	assert(!exists(SAVED));
++	assert(same_file(LOADED, policy_vers(max)));
++	assert(run(root, 0, -1, BOOLEAN_OFF));
++	assert(run(root, 0, -1, BOOLEAN_ON));
++
+ 	/*
+ 	 * A process keeps the paths of its first handle, so a second handle
+ 	 * with a lower policy-version installs a policy of that version
 -- 
 2.56.1
 
