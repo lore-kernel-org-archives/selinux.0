@@ -1,56 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798626721;
-	b=qRtmhxTHC5lfFiB+vUaULAVQXM5v8GfaPtMc5DO8CfAO/Eh4UTklhw03qWdMG1hAlV0C
-	 AYwwhqYAATK3t/WWBAqkP/+1AuZOnr1Er/2+ayopQJrMz/w2k1ykL2/dcV+8o/KvgDnwY
-	 sfKJSGyw0Bo+dsagYqN8jVFKcbUVnFxNHaUO+BNCPwC/LTsQeomNNL+1/asCM/LsT+3lc
-	 QniDaxv7EUEdLPZiOZ5QmdkrOM7nYZDDYSvGwvpBXdc1iiwubBlLIghy/MMMYS6PsjWGy
-	 xF9Jt9uZBKGzVr39dEBc1NhdJx/3eVN+3BtrLluYg7LJE+/vi20mobWIgYLAznMwM5Q==
+	t=1798635632;
+	b=k8i/a3FewMRAIIxOUajIGZu9kVK53bFYjw8IsA3dZ/Ejl/MNOzghdnUkRTiMSlrAAmd+
+	 UjD2orHEBETS131tMPMAKK8qzxVfMvaunHu1YRnTQgEM65JZBtJv5HayrKRgZkyox8e1D
+	 JQ6wHeJTAW7yO2dGWmJTjN78HVK8IblpYow7VQHmxcvjn7Uf75RRRhV4f8g4je7qLfAFF
+	 KNe23UhguGlB8d62VxrFoqrRMwqDpUdirr9je9Gjx226ky5+1WQO7zTBJCAjH5lkG8AyZ
+	 2MdxQg1bSZFDxS8cfidDkXyAw7Xt63GUmfJ19q/uNG88fZet9GseVq2ZVSVYaPBjbgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798626721;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ayi/FIh41v9JY15xVxb+RdUviQHTpLqyk2xd2/LtJOg=;
-	b=2tLYMMSyaVLEPffFpioEOkDcsQ3uESZ0cCw6qm8aqWvPYOu/SNbaHdpKtK9b2U+0OraO
-	 a+UD0SUBM0rInfBcbqej4ofJ7SK65qtId5VfKMOP8Buk+c0W2c4i/77e38qApAIGGTYa0
-	 xw85HXDZSP78H4sK2WzzJza4rFOuLY7tb3U4gQumEVQqK6siTsO0HSLDDFfNaiVwqa/PG
-	 pycSGa/D6YlgvH00M90pr7SBoFhciFrs7FX+vsgEvDb85Qpmx5kmHKl4eo8tJL4ZBMGUR
-	 SiOQeYHBq7JzwF5k9cwZwEExBLtPc4qy/+E+V4ChIuToHVbKn4sQLkKnhSS7CQk13Ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798635632;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=JOiXGqPdgn3zZBPVCiKTcGlPCIxdNAoc+01utchcLYY=;
+	b=MO77MT7ip/1qdNI65plKwEAG7tB03F+sbYSL7vY1Rt61Mw0d23uI4TQoHkWaLLvs/ns8
+	 mmEJV1MMgnPTZhdjdmwVA8oyudFfnbxSNE/oA792qy1KoibUFV2hr6j4QJiiulj4vWo1o
+	 ujtRQdfBXdClUqYBymvl9qUBEk06l39RpW6DtGUT1SpoGVel9lO/dohsvfhS5Bd7HSOty
+	 QHsWTJEO7Tv0W7iy6pq7m1bFkJu+51mDNks+tnrPwL48vFx/g4oY3LYjEZQuqJg+OYrFm
+	 568uc/Ee4/ZfvAysFsQVvrLiOUYaN9Nm4wmoiY9Zn+PM/WBulsiK1/Z7d+Ieu7rD7nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BzrIss49;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=baKoNllX;
+	arc=none smtp.remote-ip=209.85.167.181
+Received: from mail-oi1-f181.google.com (mail-oi1-f181.google.com [209.85.167.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DC11606A31F
-	for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 10:32:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC170606A690
+	for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 13:00:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC170606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BzrIss49
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C6741F000D9
-	for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 10:32:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798626721;
-	bh=ayi/FIh41v9JY15xVxb+RdUviQHTpLqyk2xd2/LtJOg=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=BzrIss49ys+QJX9LHcmQLDmuBI1JKcVymjBNHgJyKFJDYXx5CS0EzdFIRMbsZOpM9
-	 Nf8CJElAt3s4j75Nr8ns+kbaQpF3MS/oEWMzOgnvvtqcoAqO5QlIldAKl05WYbVu20
-	 assRula19FmH8gdskp/PHeukUzkfBSQ0xVCYg6D11Ei8TFKQsPZFsiuhluSjs4rLKo
-	 KF+46UyzPCtZt4Ba8S+1JTmYs3ryXda/6N7KbUzQvG+6cvCXygQK3aJz7sOxOAfC0U
-	 qBDafPCNHr7wxZkMekDM2LV+q8KvRwbiK8KoPGgdD8MfheaamWbkJvTdR6oqt8+HGE
-	 P7H3TmLANzGOQ==
-Message-ID: <sashiko-outbox-292696@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6] selinux: revalidate permissive-opened files after
- enabling enforcing mode
-Reply-To: sashiko-reviews@lists.linux.dev
-To: selinux@vger.kernel.org
-In-Reply-To: <20261230101608.2212-1-gofursp@gmail.com>
-References: <20261229053129.1221-1-gofursp@gmail.com>
- <20261230101608.2212-1-gofursp@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=baKoNllX
+Received: by mail-oi1-f181.google.com with SMTP id 5614622812f47-4b28d9537bcso4902685b6e.0
+        for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 05:00:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798635631; x=1799240431; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JOiXGqPdgn3zZBPVCiKTcGlPCIxdNAoc+01utchcLYY=;
+        b=baKoNllX99ZqBBNevTVC3e+PwdXtTlx9xhAicWyXZd48tlCTLPD02bvye5LrrwIMMY
+         RnGsS6H6jLzlQtzjjWtUF1JjIFH1MongmdSF/+ayN9y/HwOTEJA67nj45OAM2URoJoKE
+         W+UTa8OhKzHzdqFYjrZO/7BjAarMIZIiZRh/ssGjjGuOOsF62Q7wqzMyUMx9EljnQYCm
+         Ht4fQHZ4uf9pv3WLzrgzAWb5GLJolkvhcQ8TNcXvSmhnR2mq4wF0wQ7ihmkt/oBWofp+
+         yGO4mxtRvIuuU4XZeNvY1vdZyNY0hOxJTeqrcwKZZ/jR8/0pkDjnG0EKm1vUbHTT2prD
+         I9hw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798635631; x=1799240431;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JOiXGqPdgn3zZBPVCiKTcGlPCIxdNAoc+01utchcLYY=;
+        b=2dMz+3H5u4gWjzc9p6uwOrOU56McA6cCRiuf4UKmpcHVnI85+kYKq8D1D9FKyORG5s
+         hjGMqum7OOGAqNNftZsRTpKHJzmlLkPNc3FXRwqe+aU3YhxnueZqnnndGwBvHIB62v+2
+         4XIsJsXtrac9/LEmKixMvojRRJbMbE+8LH3zEUU7jS9//zbagS50h72UXnAUeSFDza6q
+         KEPeMbC/BartBG6kbJu3s+OqEvLQ0k5cGPzZHVVMN+H7X/WUwEjF+Eg01Gu8mOf8BH1I
+         ivtH9NU3AWRsoi8Ukdleqi+ftOFuMgaImmKrm6mDNAaMB60Mb2sh4tfuFY9FZbdctsae
+         JN9A==
+X-Forwarded-Encrypted: i=1; AL+hErHbVnLJKesEbjuJxnXEPUj7DosvCVHW36jIDZZsAgpUCLHCR9T8N7y6WNfMqL05QTxnj5oM/OL4@vger.kernel.org
+X-Gm-Message-State: AB4q+uFHFII441PUAw8SxkdruaYuO0G/vQzkLcpZIwMPrcmOHXx7wbbJ
+	XzyMEEFgDriWa1Oxks59+GtkPMJ8h3ikI/rHUz1tB/1nBakH3NQSa/mr
+X-Gm-Gg: AZFdTZdTs+CeMGvH10nCU8vcbKmgPeXQSIvhegHD7Y+Cs+db1ytU8fCWgndOaU/13/s
+	YYGyhZvc8KjZZvFgmw1v/Gim5hF6DaKr+lRTR8xkqpJJa148NNww3D9UbdTnTD8d9VZBQoHC3fJ
+	JxshjbLo7iSO8M9deqgpAICn+2i3AZ3mOL3SoxDA/sKZfSeMVMVn7VWYXQqDzRE8+F36IefklSC
+	BCJatMYcjWwiD1z375hGoGEjmzQQWzPTfAP5bJkSCtwKqt5giovjkTBtDaRvOk2jMvA1FaVw1rW
+	eO0hyhfM8Kg+ZUBC7Hk005zqBy2eVKWZ+BdEQPom40TypJKHXCC1BBmhKxp0FISufozm0YYJfEA
+	f2anpeEvVIAazZAku81dMHafx6s3CXEx/3s7pl6QnZMrV8wnQxcOcxKO1hr/nS/n0S3wTzibNPc
+	g9Ul/gnvftBAOrtS5sug8Sgl8DlYyoxp+MBRsNlYEzJPWAdBTYK58tJs126dSinYPmEO2oxe/eL
+	2EkwrHNdtPTf8TaATG7q20Y7i9L6EAWQ7SUNQywM6L6748QWAZKWVXKAfkXQxZooYSlP4/F18Ae
+	0yKESGrmS7vFCwKI981miiAgzVvM7QUwcjQnLteYN/o+qfjRfC1Ye1GQR1jd2em8zcUJ4dmiSuB
+	KnQpcuD2x91Pd0bbgoJBb+s/w5x+OWVb/Bnko8L8=
+X-Received: by 2002:a05:6808:14c5:b0:4f4:e6eb:1283 with SMTP id 5614622812f47-589a396c8demr16026685b6e.28.1798635630375;
+        Wed, 30 Dec 2026 05:00:30 -0800 (PST)
+Received: from archlinux.lan ([136.34.156.120])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-587ffecfdc8sm20389228b6e.16.2026.12.30.05.00.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 05:00:28 -0800 (PST)
+From: Danish Khateeb <danishkhateeb03@gmail.com>
+To: Paul Moore <paul@paul-moore.com>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	John Johansen <john.johansen@canonical.com>,
+	Georgia Garcia <georgia.garcia@canonical.com>
+Cc: =?UTF-8?q?Ondrej=20Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
+	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Christian Brauner <brauner@kernel.org>,
+	Serge Hallyn <serge@hallyn.com>,
+	Bradley Morgan <bradley.morgan@linux.dev>,
+	"Dr. David Alan Gilbert" <linux@treblig.org>,
+	Adam Williamson <adamwill@fedoraproject.org>,
+	selinux@vger.kernel.org,
+	apparmor@lists.ubuntu.com,
+	linux-security-module@vger.kernel.org,
+	regressions@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Danish Khateeb <danishkhateeb03@gmail.com>
+Subject: [PATCH v2 1/2] selinux: don't check setfcap when creating a nested user namespace
+Date: Wed, 30 Dec 2026 07:00:24 -0600
+Message-ID: <20261230130025.11225-1-danishkhateeb03@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -60,196 +109,89 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 10:32:00 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] selinux: selinux_revalidate_file_permission() suppresses
-  auditallow on refresh
-- [Medium] selinux: unnecessary smp_load_acquire() barriers on I/O and
-  path-walk paths
-- [Medium] selinux: AVC_STRICT bypassed by cached AVC_CALLBACK_GRANT in
-  file revalidation
-- [Medium] selinux: IS_PRIVATE early return skips bpf_fd_pass() on file
-  revalidation
-- [Medium] selinux: refresh_av blocks append-only files from regaining
-  fast path
-- [Medium] selinux: redundant AVC lookup on
-  selinux_revalidate_file_permission() fallback
---
+Since commit 2397c70f7645 ("userns: Let LSMs deny the CAP_SETFCAP
+snapshot for mapping uid 0"), creating a user namespace asks the LSMs for
+CAP_SETFCAP, and if they deny it, the namespace can't map uid 0.
 
-commit 8437e218108ef93fd9582f3bc77103dba78fe5b1
-Author: gofur triad <gofursp@gmail.com>
+Existing policies never had to allow that.  In Fedora, xdm_t can create
+user namespaces and has cap_userns { sys_admin }, but not setfcap, so
+bubblewrap fails there:
 
-selinux: revalidate permissive-opened files after enabling enforcing mode
+  bwrap: setting up uid map: Operation not permitted
 
-This commit adds a cache_gen counter bumped on both policy loads and
-permissive-to-enforcing transitions for avc_policy_seqno(), and updates
-selinux_revalidate_file_permission() to refresh fsec->pseqno after a
-strict recheck of the file's open-mode permissions.
+"bwrap --dev" maps the user to uid 0 in one namespace, and then maps that
+uid 0 back to the user in a second one.  It has all capabilities in the
+first one, so this used to work.  GTK loads images in such a sandbox, so
+lightdm-gtk-greeter aborts and there is no login screen.  The check isn't
+audited, so nothing is logged either.
 
-> diff --git a/security/selinux/avc.c b/security/selinux/avc.c
-> index b91f914d292e5..23a9b582f8055 100644
-> --- a/security/selinux/avc.c
-> +++ b/security/selinux/avc.c
+Only skip it if the parent isn't the initial user namespace, so that root
+without setfcap still can't map uid 0.
 
-[ ... ]
+Fixes: 2397c70f7645 ("userns: Let LSMs deny the CAP_SETFCAP snapshot for mapping uid 0")
+Reported-by: "Dr. David Alan Gilbert" <linux@treblig.org>
+Closes: https://lore.kernel.org/all/ayr3aPtaYJyujvp4@gallifrey/
+Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
+---
 
-> @@ -1206,6 +1225,16 @@ int avc_has_perm(u32 ssid, u32 tsid, u16 tclass,
-> =20
->  u32 avc_policy_seqno(void)
->  {
-> -	/* Writers hold notif_lock; readers only sample the sequence number. */
-> -	return READ_ONCE(selinux_avc.avc_cache.latest_notif);
-> +	/*
-> +	 * Opaque cache generation for equality checks only (file
-> +	 * pseqno, task AVD cache).  A single counter, bumped under
-> +	 * notif_lock on policy loads and on permissive->enforcing
-> +	 * transitions, so either event invalidates state recorded
-> +	 * before it and readers always sample one consistent
-> +	 * value.  The acquire load pairs with the release stores
-> +	 * in avc_latest_notif_update().  The AVC itself keeps
-> +	 * using the raw latest_notif, so decision seqnos are
-> +	 * unaffected.
-> +	 */
-> +	return smp_load_acquire(&selinux_avc.avc_cache.cache_gen);
->  }
+Notes:
+    v2:
+    - Only skip the check if the parent isn't init_user_ns. With v1, root in a
+      domain without setfcap could map uid 0 again, like before 2397c70f7645.
+      Found by Sashiko.
+    - I didn't add the Reviewed-by tags for v1, because the check has changed.
+    
+    v1: https://lore.kernel.org/all/20261225024254.88465-1-danishkhateeb03@gmail.com/
+    
+    Serge: I kept CAP_OPT_USERNS_CREATE, because SELinux needs it to tell this
+    check from a normal CAP_SETFCAP one. If you'd rather do it another way, I
+    can change it.
+    
+    Reverting 2397c70f7645 would fix this too, but then a task that Landlock
+    denies CAP_SETFCAP (new in 7.5) could still map uid 0. With this series
+    that is still refused.
+    
+    2397c70f7645 is marked for stable. If it gets backported, it needs this
+    series and 8db7265b44a2, which adds CAP_OPT_USERNS_CREATE.
+    
+    Tested in a VM with Fedora 45 (selinux-policy 45.23-1, enforcing) and
+    a79543c10b20, with KASAN and lockdep:
+    
+                                      before    v1      v2
+      lightdm login screen            missing   shown   shown
+      in xdm_t, as user lightdm:
+        bwrap --unshare-all --dev     EPERM     ok      ok
+        unshare -r unshare -r         EPERM     ok      ok
+      in xdm_t, as root:
+        unshare -r                    EPERM     ok      EPERM
+    
+    The namespaces setfcap_test selftest passes, and the results of Landlock's
+    cap_test are the same before and after.
+    
+    An LLM was used to help with this patch.
 
-[Severity: Medium]
-Does avc_policy_seqno() need smp_load_acquire() on the fast paths?
+ security/selinux/hooks.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-On weakly ordered architectures, this adds a hardware acquire barrier to
-every read() and write() fast path in selinux_file_permission() (which
-also adds a second smp_load_acquire() on fsec->pseqno) and to every
-directory lookup in task_avdcache_search() and task_avdcache_permnoaudit().
+diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+index 54bec0ff7680..1b105d705fbc 100644
+--- a/security/selinux/hooks.c
++++ b/security/selinux/hooks.c
+@@ -2261,6 +2261,10 @@ static int selinux_capset(struct cred *new, const struct cred *old,
+ static int selinux_capable(const struct cred *cred, struct user_namespace *ns,
+ 			   int cap, unsigned int opts)
+ {
++	/* Policies that allow creating user namespaces may lack setfcap. */
++	if ((opts & CAP_OPT_USERNS_CREATE) && ns != &init_user_ns)
++		return 0;
++
+ 	return cred_has_capability(cred, cap, opts, ns == &init_user_ns);
+ }
+ 
 
-On a hit, those fast paths return immediately without reading the global
-AVC or any release-published state.  Acquire ordering against the AVC
-flush is only needed on the slow paths that actually read the AVC
-(selinux_revalidate_file_permission(), task_avdcache_reset(), and
-selinux_file_open()), so a relaxed READ_ONCE() fast-path check with an
-acquire helper on the slow path would avoid the per-syscall barrier cost.
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.56.1
 
-> diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-> index 30776b0107f29..bd85f32c32c43 100644
-> --- a/security/selinux/hooks.c
-> +++ b/security/selinux/hooks.c
-> @@ -3816,13 +3816,98 @@ static int selinux_revalidate_file_permission(str=
-uct file *file, int mask)
-
-[ ... ]
-
-> +	if (unlikely(IS_PRIVATE(inode)))
-> +		return sid =3D=3D fsec->sid ? 0 : file_has_perm(cred, file, av);
-
-[Severity: Medium]
-Does this early return skip bpf_fd_pass() for BPF map and program fds?
-
-BPF map and program fds use the S_PRIVATE anonymous inode and never go
-through selinux_file_open(), so fsec->isid stays 0 and every read() or
-write() enters selinux_revalidate_file_permission().  Previously,
-file_has_perm() -> __file_has_perm() ran bpf_fd_pass() unconditionally
-even when sid =3D=3D fsec->sid, and inode_sid_has_perm() already returned 0
-for IS_PRIVATE inodes without creating AVC entries.
-
-Returning 0 here when sid =3D=3D fsec->sid bypasses the SECCLASS_BPF check
-and its denial audit, letting denied syscalls reach
-fsnotify_file_area_perm() and fail with -EINVAL instead of -EACCES.
-Calling file_has_perm(cred, file, av) unconditionally for IS_PRIVATE
-inodes preserves bpf_fd_pass() without creating inode AVC entries.
-
-[ ... ]
-
-> +	if (file->f_mode & FMODE_WRITE)
-> +		refresh_av |=3D FILE__WRITE | FILE__APPEND;
-
-[Severity: Medium]
-Does requiring both FILE__WRITE and FILE__APPEND here prevent
-append-only files from ever regaining the fast path?
-
-Standard policies commonly grant FILE__APPEND without FILE__WRITE for
-long-lived O_APPEND log descriptors.  Since selinux_file_fcntl() already
-enforces file_has_perm(cred, file, FILE__WRITE) before O_APPEND can be
-cleared via fcntl(F_SETFL), requiring both bits leaves those descriptors
-permanently on the slow path after a policy reload or setenforce 1,
-incurring two AVC lookups and an avc_denied() call on every write().
-
-[ ... ]
-
-> +	pseqno =3D avc_policy_seqno();
-> +	rc =3D avc_has_perm_noaudit(sid, isid, sclass, refresh_av,
-> +				  AVC_STRICT, &avd);
-
-[Severity: Medium]
-Can a cached permissive grant bypass AVC_STRICT and stamp fsec->pseqno?
-
-avc_has_perm_noaudit() only checks AVC_STRICT inside avc_denied(), which
-is skipped when denied is 0.  After any non-strict check (including the
-file_has_perm() fallback below) hits a denial in permissive mode or a
-permissive domain, avc_denied() calls avc_update_node(AVC_CALLBACK_GRANT)
-and sets those bits in node->ae.avd.allowed in place.  On the next
-access, this strict lookup sees denied =3D=3D 0 and stamps fsec->pseqno.
-
-Because avc_latest_notif_update(0, 0) bumps cache_gen without advancing
-latest_notif or avd->seqno, an in-flight permissive avc_denied() can also
-poison a fresh enforcing-mode AVC node across setenforce 1:
-
-CPU0                              CPU1
-avc_denied()
-  enforcing_enabled() =3D=3D 0
-  <preempted>
-                                  sel_write_enforce(1)
-                                    enforcing_set(1)
-                                    avc_ss_reset(0)
-                                  ...
-                                  avc_insert() (same avd.seqno)
-  avc_update_node(
-      AVC_CALLBACK_GRANT, ...)    <-- poisons enforcing node
-                                  selinux_revalidate_file_permission()
-                                    avc_has_perm_noaudit(..., AVC_STRICT)
-                                    fsec->pseqno =3D pseqno  <-- MAC bypass
-
-Once stamped with the post-enforcing cache_gen, the bypass stays on the
-open file's fast path until the next policy reload.
-
-> +	if (rc)
-> +		return file_has_perm(cred, file, av);
-
-[Severity: Medium]
-Does this fallback perform a redundant AVC lookup on every I/O syscall
-when av is allowed but another bit in refresh_av is denied?
-
-For example, on an O_RDWR file whose FILE__WRITE was revoked by a policy
-reload while FILE__READ remains allowed, avc_has_perm_noaudit() already
-populates the full 32-bit avd.allowed and avd.auditallow masks for
-(sid, isid, sclass).  Discarding avd and calling file_has_perm() repeats
-the RCU AVC lookup and incurs a noinline avc_denied() call on every
-subsequent read().  Checking av first (or reusing the populated avd) and
-testing refresh_av against avd.allowed in memory avoids the second
-lookup.
-
-> +	if (avd.auditallow & av) {
-> +		rc =3D file_has_perm(cred, file, av);
-> +		if (rc)
-> +			return rc;
-> +	}
-> +	if (READ_ONCE(isec->sid) =3D=3D isid &&
-> +	    avc_policy_seqno() =3D=3D pseqno)
-> +		smp_store_release(&fsec->pseqno, pseqno);
-
-[Severity: Medium]
-Can checking avd.auditallow against av instead of refresh_av, and still
-stamping fsec->pseqno afterwards, suppress auditallow records?
-
-If a file was opened O_RDWR before a policy reload that adds auditallow
-on FILE__WRITE (without auditing FILE__READ), a subsequent read() has
-av =3D=3D FILE__READ, skips file_has_perm(), and stamps fsec->pseqno to the
-new generation.  Every later write() on that descriptor then takes the
-selinux_file_permission() fast path and never emits an auditallow event
-for FILE__WRITE.  Even when avd.auditallow & av is non-zero, stamping
-fsec->pseqno after file_has_perm() silences audits for the other
-open-mode permissions.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230101608.2212=
--1-gofursp@gmail.com?part=3D1
