@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798660228;
-	b=1X76U8f1csHqj7WRROiaSgtcsfgxpmPeVLU/bzMUABmhtlmU4tDmSbQzkERYqtIX9Vqp
-	 ib4TYIIjRtc2yBX/qdc/6l7FpwELfvtxotuEmNQ/L2AF34FydSI61loC5BiytNeZuPmh3
-	 jiHu9eaINa90gcUVSCi142REGS+llE6ktbbxIRBfv+9hoQDyrI4kihtFITPGnkUd303Fl
-	 y3PoYM5FhZNKq/egD8dWvWaGPEmpOmIF52nVJ8OrhgLgLjPpL13t6oRzs3Oy2PZGy4xlB
-	 qFiCRaqajniDMO6QV0duEJHqXjMZR9OOeX2+v4qc1p50YauuT75/cNYJ+KQZtiSu83Q==
+	t=1798660229;
+	b=A17yg5TUwa/YJli1Ap/335NmA5tv/qeesbPKVXTLHE2cwmC40qH5QnT7LdrB8FI6C1mX
+	 a2boFL4JBT9Ko8/yJqwnxgLjYMNhAyYgYUolvfLf9hlsjm5nOrzY3+ppCHm2UyeGVtv7t
+	 Pr8Vl1CJB+Ep5RYx0yHesOBhwkuguc1VqME5yq7uX48pEnvx4Ez8R7DEu65SnLDSLurm+
+	 blHi+wYTP3VF+oGgjjwhW/QKe7WyUjjFvQie8s9wJ+oHcRqcT7z3wzdqiW4vLt3YXJj2f
+	 hqSWFpQ2IW/mIC2WnAEpsZQfD6tw3U9Youx6gtK4kwv+9MwSTZs3YIAl7zUvOmK5KBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798660228;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798660229;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=3zN2uHwzlwW+UezGph9XpQhUzOfbdC6v3u5GCrBzYgk=;
-	b=jbU/FA89rgYIPNNiUsIJTDPImteAQbPwfCs2A3EGfZ9mAsNMKk7ayGydDRIE25wqC011
-	 im5A6tHvaehB1K1iUqqDPW/vMw9ix9mutJ4ro1qOXg5eZxAY04lDYNjoQqM18InXx4pxA
-	 coksI4lvWLN5nAeoB+MWrizUn6Zui0C59HbyQjpl0emgxXUhkdbHCy+ArDsIE5X/R1yFd
-	 aE9W1cZvaPcJF06L8XqzNZqIs30sdWu+/gSBW4NvUz6Bn2HSPgjqjVLzbHCesLHpMSsNV
-	 5nxPoyW+TmY/WDVBZ33qjHxuSu+uZsi3VwdKwNBqR9L5gG0/AiqwnsC6IDGhnJnY37w==
+	bh=J1QV1di1O6q3NPhZa3OyCU7AEE+NExjZggXArUL2B3g=;
+	b=1ZLQOh9pUku8ep0rfRblCgreG44F0FW05bpy67O47jcVaLe702KzSWToaffe+0MI4H4C
+	 n9LQgQcG6fybf4OEnPlksReLhJ/p5d/wx/e9Phem6cjgBxuYKeUVCsfddjLBMP08nvMNz
+	 lzqO2uzkKUlWbRvQnaRcsK4WvONoxCG/ft2mDzuYynJEeKYrgpAM6+Ty/RgEmSkTFNh1h
+	 xWsNmGBTX2uaZp91PKPS8a2EVZ9NGC4t+1gNr6LJd6qqq9okKyxFOyqCA6YwMPGouV51T
+	 xRn3XT8M6sD63+stdCp8ZS1PexH3SHhIg2YLvZ72ifeLe/o+WEcYDI27sqP+FaA2VFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qtQMgjtN;
-	arc=none smtp.remote-ip=209.85.219.47
-Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MdN4YIQP;
+	arc=none smtp.remote-ip=209.85.160.173
+Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D780606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA264606A68B
 	for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 19:50:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D780606A688
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA264606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qtQMgjtN
-Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-9248fbc20c1so65551686d6.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MdN4YIQP
+Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-5602618c178so89301451cf.1
         for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 11:50:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798660227; x=1799265027; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798660228; x=1799265028; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3zN2uHwzlwW+UezGph9XpQhUzOfbdC6v3u5GCrBzYgk=;
-        b=qtQMgjtNkw7LxDh7/6nEBdWjOYJO1DgOZnWcI8Q6fU5o4PKKOs3r54RiV8sRxko5tm
-         OkeFHodSRouH2aDg8PKuRs9z3jsU+ff7hqv4EPXAnV4zkPiFuiAEbim4n3FTFMl8iuzO
-         zz4qJDbshtx2tXQtQyPlFzx49N1cT8I6C4dYdh8jUUx8pa0/4xBh8JkUxyAxCJpzn+2s
-         jWBTA0b41oE0WxG1IlybF03LvXGOowLqrwASPwuu8LgMXNRWUEa7eAwknoSrIoM0Y2wX
-         upPMJ+6EExgDUbtKap8lDVjIsG8V33IbZbTeyjLuW1GvMb0Al5OLSFBn8qQD2CuJePvN
-         98Zg==
+        bh=J1QV1di1O6q3NPhZa3OyCU7AEE+NExjZggXArUL2B3g=;
+        b=MdN4YIQPanIkdHVcZMo99cQnwyc1sku/GueYLx5ppi/hRugLVGaFTZqcjpomC4qIw2
+         oQfMd/DDf1BUP0naIiMMZeTPi7c4jAGStNDCgsptIZmsye8vE/ZQB1ew3L2XPKUzSFqP
+         nNt2rjX3OQSEFXMW1pySxyxpAwcbCnAyvWUy5rt3G0vVVPB7RLTnGfTIJxkAZWdGWihw
+         jPP0pdVT8iz2/JX9nbBZzuCUP5sxs6munj1KfqG1qdITrdlN+M9bvhgTYZ50D0ryTjfZ
+         i37yU/kK4SmMRQ+hiK0N5ovL6VkZCXFUucBwF3JDyxvqtUmt6G0DAenYE9EkJfRp2bkK
+         r8lg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798660227; x=1799265027;
+        d=1e100.net; s=20260707; t=1798660228; x=1799265028;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3zN2uHwzlwW+UezGph9XpQhUzOfbdC6v3u5GCrBzYgk=;
-        b=ZAxdchOxWrwiYGQZPAxBz01ODqZkoDwPsIIrbejleOKjhTz0pAdbW0NChTQcmJCdZ8
-         6ncHBKDu+HXzD0fTe10kc+QXesDhpgHTUPT3vCetF4Jh/GDaBQ9u7qzk4+HF3JwlKF8o
-         aycjj50bc3JP620aWX0Zl14dRXPHSolNRVU/xPVmjZLHu9T6BqmpE4QvavU91q0zUJy0
-         LVmKJr1iOff7lNlVmkEPxsgXEU5wR2iCo6YO3n8exTrkSCmzq6s4LKYsIMvHeRDL/MaW
-         sVG4dVzg8bIHAwhA9T2hHAJyofl8qsq5ga4MSIM4B8QwSB8qVoizSAkfi4XVj0wezm/w
-         J8iw==
-X-Gm-Message-State: AB4q+uFZ6tV0Xt/b7TaF0b0JJYB4zfrvI0f6jizpUZdjVUduvFc84COt
-	pIe9gAL2usaOA3c1L0x8oRepteTqv7O5srt6VmEA1841yGoUw0ukjHhN4XHayjxG
-X-Gm-Gg: AZFdTZdhcwPl1anud9YrM7cGuO7CQQlQ0wdEqzr9WkdhdAm1p9j/xuAYQy49hnzeWrX
-	ruTCbMefFRF8FcLljPXSpGYpAE1AvQ/Ppgq5AQXeflrcvQyBiDlZE9CsJ4dzoUXarldwKIZXWwm
-	VFSY85z7ujF47g9eQlh2O0lhE6jvdDTYBka+2VxCY7slDIQALkkZAwc+klSbB73DxAlaryVtgqc
-	jTrLBUJKnAzxEb9/4kv2mQKkgj4Er5ASbLQ1OEpUSXcrJZpPXCjyh48mSnWjURIRIPD6BJjfGdW
-	F0RgK03erkoQTob9yuF6vbGb2JXLC/A/4NZDuppf+8DEsZ0iB26mFlNER7t2gEzh35glMs30oLe
-	zjWijfv3hy5Q/Y3RvNMDelrcDiTq3dRe8bjmQ6XX2fq85Tdyk7Ku4kA8kZHPW1qmUKx0hkpO8K+
-	prUABBDw59tzDw1Zp89FLYZpPmKD1IJarVn6MW9c/+xhSWCuCku/uIM2aZhjSliRD/7qBW4lF/1
-	NJ55aD0RHQckmqZN/Td/7l1vWdL86+z8L6J9sevZXPwjoYAR7EQEReloLKPfAE4jDY1BCdh3mZr
-	DSVYVqVfcc7afCs4PYblavCZnf2TtKSYFKHXKOdzK/S6K8qIUkFQDH1RWNqMcsJV9CSz47XHUgo
-	C2k89jQcRTBKF9sK6bKQjNChH0QFC9K8+snNaFmdKkfW8Nhn2N3g9XLviNLNc0ygWSxkDXGYq//
-	taNLtxBjvLdU+9fqE1lyKQ+2knGUJqSJ9mA5pp6FhdZ6r/J2zIneenlyZlUOrGYhq8mBi+
-X-Received: by 2002:a05:6214:2525:b0:926:4ce0:2a27 with SMTP id 6a1803df08f44-9264ce02a89mr521172106d6.8.1798660227296;
+        bh=J1QV1di1O6q3NPhZa3OyCU7AEE+NExjZggXArUL2B3g=;
+        b=BXzh4SA8q2eXH+PfkWEhb5h4Tw/keKZU6vUKuQ5Ru55ZwD7GeKiwCQTOaK7H2B7K9o
+         uFyESm9O0JnDyemR7Dt2gKfr5YuXwmCfdhXKykLF6cM7m+yXWste50Azeuz4o96XLlkd
+         ItmpUVqf02A1Z/v/KO9150VTfIBH0tBdtlpgSUz3AUUy+aZSfLmP85rpUgyeVzTIWG6U
+         O/laNam1wyKW4qcjTMrWm9WJcNEvRitcQGJOrgpqn2oRXDAfNbHYodyu2s5khlCmsCc7
+         N0c/fpC/xUuomDJ3+amg1CWky5EyWuRUTNeqSEC9j2vYVQaS20EfG9BADeF1B441tuuF
+         9GPw==
+X-Gm-Message-State: AB4q+uFKOTkh4jOO/NwgTEUEjuqhNyNzWtOFa1k3oJa38kT4aaAPn3oW
+	qDPTYx/RClbraKAymyBK/TxrbN2bM38VSf5qdd+BOn11UBShrO/fREZAfcyi3xTq
+X-Gm-Gg: AZFdTZdfQiMMKgSE/k8h/JN8A2sfgvt0xy5C+01rDYDol2h7xboMAf9OYkIl6D/BCsg
+	+R9no2JAnqDRi5KqSZkkF9rwOZ77qpb4Qf8vBmcwtiWFQHBxFCJfOpDf+lpRsGEceRFg109ms3K
+	03NZ6tdvXRFr5cx7W5TXJEcgFrWNdw0k92x/Y6ja02isdKz2eeytFRAguKBzogiM7mN2zhOEGbT
+	DUG20fAr8PgJ0VLioqFAuTMjE/jFqzuSuKgoTlkdcj/KjhlQ0FznlOXqznwEHR2LYJCAVA0cz1C
+	piIe+aLHlVBkbPrFPRas7OUZIjA2Oz3nVyxCr5H3bAj9yCb8GJbrkfcXW0RLiZP5RNLUROnOiwo
+	sYZY9U38JBPJNlq9txZmqgR8JD6GSnYHT6bQMj3zzYUB8AvwPRw4GtWsFeHiCM0qSpwSTXgp9qf
+	ONm5zERx1YQoguJQ4lnxqBBojrTXdXSY04OCFlNDi7I7H2TKARmZkyGbXLUa9FAhcTk+US6jvHh
+	ct7CNBXuRpCgijng8MMPxfc/RMq7j5uyE5w+LP0HAgWb7u641y5YIWA6FPuOyMRh+IVRbT73oOa
+	vfBj+g+mo8HSl3a9+J1TQz8mEcNHt8+3yFH1UCwhCUW07Tsli85OV0n+Bw8cn0A+HssHXbLKU6L
+	gktKeuiVTq0mAwDYdvfExXBtFa54ADUabzmYTOE4+zIPXEKUBY0//C4quhpLibg4P6u80hcz3pJ
+	gmHl+mirHb07YyjFLJfDMUzlxsiIUYhk4Y2IKlJMx/k7twe/+wt0etJo1oYhWOUOJwXe4e
+X-Received: by 2002:ac8:5f46:0:b0:560:2b42:6527 with SMTP id d75a77b69052e-5608f4fc6ddmr447047991cf.36.1798660227836;
         Wed, 30 Dec 2026 11:50:27 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9248314a9basm269284746d6.21.2026.12.30.11.50.26
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9248314a9basm269284746d6.21.2026.12.30.11.50.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Wed, 30 Dec 2026 11:50:27 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 10/37] libsemanage: put the files of a failed commit back with any policy-version
-Date: Wed, 30 Dec 2026 14:47:40 -0500
-Message-ID: <20261230194807.4107545-11-stephen.smalley.work@gmail.com>
+Subject: [PATCH 11/37] libsemanage: say when the policy of a failed first commit stays loaded
+Date: Wed, 30 Dec 2026 14:47:41 -0500
+Message-ID: <20261230194807.4107545-12-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230194807.4107545-2-stephen.smalley.work@gmail.com>
 References: <20261230194807.4107545-2-stephen.smalley.work@gmail.com>
@@ -104,228 +104,217 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A commit that fails and cannot put everything back leaves a record of
-the installed files that it has replaced, for the next transaction to
-put them back.  The record was read with the names that the reading
-process has for the installed files, and the name of the kernel policy
-has the policy-version of semanage.conf in it.  After a commit with
-policy-version = 34 had failed where policy.35 was installed, a
-transaction with the setting removed again found
+A commit is made when the record of the files that it has replaced is
+removed.  If that fails after the files are installed and the policy
+is loaded, the commit fails: the store and the files of before are put
+back, and the policy of before is loaded again.  The first commit of a
+store has no policy of before, so the files are removed and the policy
+of the commit goes on running, with nothing installed that it could be
+told from.  The commit reported that the record could not be removed,
+and nothing else.
 
-    kept /policy/policy.34
-    higher /policy/policy.35
+Report that the policy of the commit may still be loaded.  Nothing
+else changes: there is no policy to load in its place.
 
-in the record, knew no file of the first name, took the second for no
-higher version than its own, and did not begin: "... does not say
-which installed files a commit has kept".  Only a transaction with the
-policy-version of the failed commit could put the files back.
+That does not depend on how far the undo gets.  When the record can
+be removed neither by the commit nor after the files are put back, the
+next transaction only removes it and loads nothing, so the commit says
+it then as well.  Whether there is a policy to load again is noted
+when the files of before are kept, before the record is read again
+for the undo.
 
-Take the version of the kernel policy that the commit installed from
-the name in the record, where that is not the name of this process,
-and put that file back or remove it.  The versions of the policies
-that were in the way of it are compared with that version.  A record
-that names policies with a higher version but not the one of the
-commit is not valid.
+The test for stale kernel policies makes the removal fail for the
+first commit of its store, once and each time, and now keeps the
+messages of the library to look for this one.
 
-The test for stale kernel policies now begins the transaction that
-puts the files back with the default policy-version, after a commit
-with a lower one has failed.
-
-Fixes: 678eb49d7cf4 ("libsemanage: do not leave a policy of a higher version to be loaded")
+Fixes: aa12739daa16 ("libsemanage: put the installed files back when a commit fails")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsemanage/src/semanage_store.c              | 87 ++++++++++++++++---
- .../regression/test_stale_kernel_policy.c     |  6 +-
- 2 files changed, 79 insertions(+), 14 deletions(-)
+ libsemanage/src/semanage_store.c              | 20 ++++-
+ .../regression/test_stale_kernel_policy.c     | 78 ++++++++++++++++++-
+ 2 files changed, 93 insertions(+), 5 deletions(-)
 
 diff --git a/libsemanage/src/semanage_store.c b/libsemanage/src/semanage_store.c
-index 37252ffbee0b..187c332bf2fc 100644
+index 187c332bf2fc..c4ab4a33c25c 100644
 --- a/libsemanage/src/semanage_store.c
 +++ b/libsemanage/src/semanage_store.c
-@@ -2338,6 +2338,10 @@ struct semanage_prev {
- 	int old;
- 	int new; /* commit number of the store that replaces it */
- 	enum semanage_prev_file file[SEMANAGE_FINAL_PATH_NUM];
-+	/* The version in the name of the kernel policy that the commit
-+	 * installs.  The record is read by a later process as well, which
-+	 * has another name for its own if policy-version was changed. */
-+	unsigned long kernel;
- 	/* the versions of the kernel policies with a higher version than the
- 	 * one that the commit installs, which are kept as well */
- 	unsigned long higher[SEMANAGE_FINAL_PREV_HIGHER];
-@@ -2366,6 +2370,35 @@ static int semanage_higher_suffix(semanage_handle_t *sh, unsigned long vers,
- 	return 0;
- }
+@@ -3292,7 +3292,7 @@ static int semanage_commit_sandbox(semanage_handle_t *sh)
+ 	struct stat buf;
+ 	struct selabel_handle *sehandle;
+ 	struct semanage_prev prev;
+-	bool undo = false;
++	bool undo = false, installed, no_policy;
+ 	bool final_exists[SEMANAGE_FINAL_PATH_NUM] = { false };
  
-+/* The version in the name of the kernel policy that this process installs. */
-+static unsigned long semanage_kernel_suffix_version(void)
-+{
-+	const char *dot = strrchr(semanage_final_suffix[SEMANAGE_KERNEL], '.');
-+
-+	return dot ? strtoul(dot + 1, NULL, 10) : 0;
-+}
-+
-+/* Compose in @suffix what the installed file @i of the commit that @prev
-+ * is the record of has after the directory of the installed files.  Return
-+ * 0 on success, -1 on error.
-+ */
-+static int semanage_prev_suffix(semanage_handle_t *sh,
-+				const struct semanage_prev *prev, int i,
-+				char *suffix, size_t size)
-+{
-+	int ret;
-+
-+	if (i == SEMANAGE_KERNEL)
-+		return semanage_higher_suffix(sh, prev->kernel, suffix, size);
-+	ret = snprintf(suffix, size, "%s", semanage_final_suffix[i]);
-+	if (ret < 0 || (size_t)ret >= size) {
-+		errno = ENAMETOOLONG;
-+		ERR(sh, "Unable to compose the final paths.");
-+		return -1;
-+	}
-+	return 0;
-+}
-+
- /* Compose the name of @name in the directory of the kept files.  Return 0
-  * on success, -1 if it does not fit.
-  */
-@@ -2407,6 +2440,7 @@ static int semanage_prev_read(semanage_handle_t *sh, struct semanage_prev *prev)
- 
- 	memset(prev, 0, sizeof(*prev));
- 	prev->old = -1;
-+	prev->kernel = semanage_kernel_suffix_version();
- 	if (semanage_prev_path(sh, SEMANAGE_FINAL_PREV_RECORD, path,
- 			       sizeof(path)) < 0)
+ 	/* look at the final files before anything is changed: an error
+@@ -3364,6 +3364,10 @@ static int semanage_commit_sandbox(semanage_handle_t *sh)
+ 				&prev) < 0) {
  		return -1;
-@@ -2437,13 +2471,13 @@ static int semanage_prev_read(semanage_handle_t *sh, struct semanage_prev *prev)
- 			continue;
- 		}
- 		if (!strncmp(line, "higher ", 7)) {
--			/* a kernel policy, with a higher version than the
--			 * installed one and named once */
-+			/* a kernel policy, named once: that its version
-+			 * is higher than the one of the policy that the
-+			 * commit installs is looked at below */
- 			name = line + 7;
- 			if (!dot || strncmp(name, kernel, dot + 1 - kernel) ||
- 			    !semanage_is_kernel_policy(
- 				    name, kernel, dot + 1 - kernel, &vers) ||
--			    vers <= strtoul(dot + 1, NULL, 10) ||
- 			    prev->num_higher == SEMANAGE_FINAL_PREV_HIGHER)
- 				goto invalid;
- 			for (j = 0; j < prev->num_higher; j++)
-@@ -2464,6 +2498,16 @@ static int semanage_prev_read(semanage_handle_t *sh, struct semanage_prev *prev)
- 		for (i = 1; i < SEMANAGE_FINAL_PATH_NUM; i++)
- 			if (!strcmp(name, semanage_final_suffix[i]))
- 				break;
-+		/* The kernel policy of a commit that was made with another
-+		 * policy-version than this process has: the files to put
-+		 * back are those of that commit. */
-+		if (i == SEMANAGE_FINAL_PATH_NUM && dot &&
-+		    semanage_is_kernel_policy(name, kernel, dot + 1 - kernel,
-+					      &vers)) {
-+			i = SEMANAGE_KERNEL;
-+			if (prev->file[i] == PREV_UNTOUCHED)
-+				prev->kernel = vers;
-+		}
- 		if (i == SEMANAGE_FINAL_PATH_NUM ||
- 		    prev->file[i] != PREV_UNTOUCHED)
- 			goto invalid;
-@@ -2475,6 +2519,11 @@ static int semanage_prev_read(semanage_handle_t *sh, struct semanage_prev *prev)
  	}
- 	if (!end)
- 		goto invalid;
-+	/* the policies that were in the way of the one of the commit */
-+	for (j = 0; j < prev->num_higher; j++)
-+		if (prev->file[SEMANAGE_KERNEL] == PREV_UNTOUCHED ||
-+		    prev->higher[j] <= prev->kernel)
-+			goto invalid;
- 	status = 1;
- 	goto out;
- 
-@@ -2811,6 +2860,7 @@ static int semanage_save_final(semanage_handle_t *sh, const bool *exists,
- 	memset(prev, 0, sizeof(*prev));
- 	prev->old = old;
- 	prev->new = new;
-+	prev->kernel = semanage_kernel_suffix_version();
- 	if (semanage_find_higher_policies(sh, exists, prev) < 0)
++	/* Whether there is no policy to load again once the one of this
++	 * commit is loaded.  It is noted here: the record is read again
++	 * when the commit fails, and that need not work. */
++	no_policy = prev.file[SEMANAGE_KERNEL] != PREV_KEPT && !prev.num_higher;
+ 	if (semanage_get_active_lock(sh) < 0) {
+ 		(void)semanage_forget_final(sh);
  		return -1;
- 	for (i = 1; i < SEMANAGE_FINAL_PATH_NUM; i++) {
-@@ -2942,15 +2992,19 @@ static int semanage_put_back_final(semanage_handle_t *sh, const char *suffix)
- static int semanage_restore_final(semanage_handle_t *sh,
- 				  const struct semanage_prev *prev)
- {
--	const char *dst;
-+	const char *toplevel = semanage_final_path(SEMANAGE_FINAL_SELINUX,
-+						   SEMANAGE_FINAL_TOPLEVEL);
-+	char dst[PATH_MAX];
- 	char suffix[PATH_MAX];
- 	unsigned int j;
--	int i, status = 0;
-+	int i, n, status = 0;
- 
- 	/* every file has to be known before any of them is touched */
- 	for (i = 1; i < SEMANAGE_FINAL_PATH_NUM; i++) {
- 		if (prev->file[i] == PREV_KEPT &&
--		    !semanage_kept_final(sh, semanage_final_suffix[i]))
-+		    (semanage_prev_suffix(sh, prev, i, suffix, sizeof(suffix)) <
-+			     0 ||
-+		     !semanage_kept_final(sh, suffix)))
- 			return -1;
- 	}
- 	for (j = 0; j < prev->num_higher; j++) {
-@@ -2961,17 +3015,26 @@ static int semanage_restore_final(semanage_handle_t *sh,
- 	}
- 
- 	for (i = 1; i < SEMANAGE_FINAL_PATH_NUM; i++) {
--		dst = semanage_final_path(SEMANAGE_FINAL_SELINUX, i);
--
--		if (prev->file[i] == PREV_ABSENT) {
-+		if (prev->file[i] == PREV_UNTOUCHED)
-+			continue;
-+		/* the name that the commit has installed the file by */
-+		if (semanage_prev_suffix(sh, prev, i, suffix, sizeof(suffix)) <
-+		    0) {
-+			status = -1;
-+			continue;
-+		}
-+		n = snprintf(dst, sizeof(dst), "%s%s", toplevel, suffix);
-+		if (n < 0 || (size_t)n >= sizeof(dst)) {
-+			errno = ENAMETOOLONG;
-+			ERR(sh, "Unable to compose the final paths.");
-+			status = -1;
-+		} else if (prev->file[i] == PREV_ABSENT) {
- 			/* dst didn't exist before the install */
- 			if (unlink(dst) < 0 && errno != ENOENT) {
- 				ERR(sh, "Could not remove %s.", dst);
- 				status = -1;
- 			}
--		} else if (prev->file[i] == PREV_KEPT &&
--			   semanage_put_back_final(
--				   sh, semanage_final_suffix[i]) < 0) {
-+		} else if (semanage_put_back_final(sh, suffix) < 0) {
- 			status = -1;
- 		}
- 	}
+@@ -3409,8 +3413,8 @@ static int semanage_commit_sandbox(semanage_handle_t *sh)
+ 	/* The commit is made when the record of the kept files is removed,
+ 	 * and not before: until then the store of before and its files are
+ 	 * to be put back, here or by the next transaction. */
+-	if (semanage_install_final_tmp(sh, final_exists, &prev) != 0 ||
+-	    semanage_prev_discard(sh) != 0) {
++	installed = semanage_install_final_tmp(sh, final_exists, &prev) == 0;
++	if (!installed || semanage_prev_discard(sh) != 0) {
+ 		int errsv = errno;
+ 		if (semanage_rename(sh, active, sandbox) < 0)
+ 			ERR(sh, "Error while renaming %s back to %s.", active,
+@@ -3426,6 +3430,16 @@ static int semanage_commit_sandbox(semanage_handle_t *sh)
+ 			    "Could not put back the store and load all the files that were installed in %s before.  The next transaction tries again.",
+ 			    semanage_final_path(SEMANAGE_FINAL_SELINUX,
+ 						SEMANAGE_FINAL_TOPLEVEL));
++		/* The policy of the commit was loaded and there is none to
++		 * load in its place, now or in the next transaction: the
++		 * one that is running is not the one that is installed, if
++		 * one is.  That is so whether or not the files could be
++		 * put back. */
++		if (installed && sh->do_reload && no_policy)
++			ERR(sh,
++			    "The policy of the commit that failed may still be loaded: there was no policy in %s before it to load again.",
++			    semanage_final_path(SEMANAGE_FINAL_SELINUX,
++						SEMANAGE_FINAL_TOPLEVEL));
+ 		errno = errsv;
+ 		retval = -1;
+ 		goto cleanup;
 diff --git a/libsemanage/tests/regression/test_stale_kernel_policy.c b/libsemanage/tests/regression/test_stale_kernel_policy.c
-index 3ad31c177522..48a368e0306c 100644
+index 48a368e0306c..1feb10eb9a3a 100644
 --- a/libsemanage/tests/regression/test_stale_kernel_policy.c
 +++ b/libsemanage/tests/regression/test_stale_kernel_policy.c
-@@ -654,10 +654,12 @@ int main(void)
+@@ -26,6 +26,7 @@
+ #include <errno.h>
+ #include <ftw.h>
+ #include <limits.h>
++#include <stdarg.h>
+ #include <stdbool.h>
+ #include <stdio.h>
+ #include <stdlib.h>
+@@ -111,11 +112,23 @@ static char base[] =
  
- 	/*
- 	 * With the kept policy where it was, the next transaction puts it
--	 * back and loads the policy of before when it begins.
-+	 * back and loads the policy of before when it begins.  It has the
-+	 * policy-version of before the commit that failed again: the record
-+	 * names the files of that commit, not those of this transaction.
- 	 */
- 	assert(rename("away", policy_kept(max)) == 0);
--	assert(run(root, max - 1, -1, NOTHING));
-+	assert(run(root, 0, -1, NOTHING));
- 	assert(runs() == before + 2);
- 	assert(has_text(policy_vers(max), "current"));
- 	assert(has_text(LOADED, "current"));
+ static char extra[] = "(allow kernel_t self (file (write)))\n";
+ 
+-static void mute(void *arg, semanage_handle_t *sh, const char *fmt, ...)
++#define MESSAGES "messages"
++
++/* The messages are not shown, but kept for the test to look at. */
++__attribute__((format(printf, 3, 4))) static void
++mute(void *arg, semanage_handle_t *sh, const char *fmt, ...)
+ {
++	FILE *fp = fopen(MESSAGES, "ae");
++	va_list ap;
++
+ 	(void)arg;
+ 	(void)sh;
+-	(void)fmt;
++	assert(fp);
++	va_start(ap, fmt);
++	vfprintf(fp, fmt, ap);
++	va_end(ap);
++	fputc('\n', fp);
++	assert(fclose(fp) == 0);
+ }
+ 
+ static int remove_entry(const char *path, const struct stat *sb, int type,
+@@ -230,6 +243,8 @@ static int fail_scan; /* an error at this call of readdir(), once */
+ static bool fail_header; /* a policy to install that cannot be read, once */
+ static int fail_keep; /* the policy of this version cannot be kept */
+ static int fail_unlink; /* nor can this one be removed once it is kept */
++static int fail_record; /* an error at this removal of the record, once */
++static bool fail_record_on; /* and at each one after it */
+ static int fail_link; /* nor can this one be put back */
+ 
+ static bool is_policy_dir(int fd)
+@@ -292,13 +307,36 @@ static int test_linkat(int olddirfd, const char *oldpath, int newdirfd,
+ 
+ static int test_unlink(const char *path)
+ {
++	size_t len = strlen(path);
++
+ 	if (names_policy(path, fail_unlink, "")) {
+ 		errno = EPERM;
+ 		return -1;
+ 	}
++	if (fail_record && len >= sizeof(RECORD) &&
++	    !strcmp(path + len - (sizeof(RECORD) - 1), RECORD)) {
++		if (fail_record == 1) {
++			if (!fail_record_on)
++				fail_record = 0;
++			errno = EPERM;
++			return -1;
++		}
++		fail_record--;
++	}
+ 	return unlink(path);
+ }
+ 
++/* Whether a message with this text was written. */
++static bool has_message(const char *text)
++{
++	size_t len = 0;
++	char *data = read_file(MESSAGES, &len);
++	bool found = data && memmem(data, len, text, strlen(text));
++
++	free(data);
++	return found;
++}
++
+ /* How often load_policy was run. */
+ static unsigned int runs(void)
+ {
+@@ -476,8 +514,44 @@ int main(void)
+ 	assert(mkdir("var/lib/selinux", 0700) == 0);
+ 	write_file("load.sh", loader);
+ 
++	/*
++	 * The first policy of a store is loaded, and then the commit cannot
++	 * be completed: the record of the files of before, which it looks
++	 * for when it begins, cannot be removed when it is through.  Nothing
++	 * of it stays installed, and there is no policy of before to load in
++	 * its place: the commit says that the policy which is running may
++	 * not be the installed one.
++	 */
++	fail_record = 2;
++	assert(!run(root, 0, -1, BASE));
++	fail_record = 0;
++	assert(runs() == 1);
++	assert(!exists(policy_vers(max)));
++	assert(!exists(SAVED));
++	assert(has_message("may still be loaded"));
++	assert(!has_message("The next transaction tries again."));
++
++	/*
++	 * The same when the record cannot be removed at all.  The commit
++	 * cannot say then that nothing of it stays installed, which the next
++	 * transaction looks at, but it still says what it knows of the
++	 * policy that is running.
++	 */
++	assert(unlink(MESSAGES) == 0);
++	fail_record = 2;
++	fail_record_on = true;
++	assert(!run(root, 0, -1, BASE));
++	fail_record = 0;
++	fail_record_on = false;
++	assert(runs() == 2);
++	assert(!exists(policy_vers(max)));
++	assert(exists(RECORD));
++	assert(has_message("The next transaction tries again."));
++	assert(has_message("may still be loaded"));
++
+ 	/* The default policy-version installs the highest version. */
+ 	assert(run(root, 0, -1, BASE));
++	assert(!exists(SAVED));
+ 	assert(image_vers(policy_vers(max)) == (unsigned int)max);
+ 	assert(same_file(LOADED, policy_vers(max)));
+ 
 -- 
 2.56.1
 
