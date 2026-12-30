@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798660231;
-	b=eEC0QJGy4Psa1R/7CCqmkDpbiSkNtkaTfdRadKrlbKDrrSb/iJ1x53wP2JxRv51c/lqZ
-	 paICRxyTkgqerBPcgsh8UaKpTXz5DOXOjfqenjRWjoV5Y8zSuCPzewr59t1oXo//e4Kbn
-	 yLitKzV0cWd/AKh0pKtYaban08tsiM5XHbopZrUXGdUBws3z4HPw9W2Rs9KWs6UgQ8/zu
-	 l1EVF4EpyQsELeeNQafrFjdRdTI/9w43xWd+9lYmqZ4Ff8HsDZfWPUgHNY4Ml3AazMwc4
-	 4w0gessQ1jgExdvXAFv5Fa/aUXdN9FfjftuJJD0VT0BYea/1n7fUo6JEVLB6vEwxXzQ==
+	t=1798660232;
+	b=L6k1620eSpDEYfaRboJl0zaoOM4bE+pGRqWKlH33tWhJ6XZr/DE3k3YPy04umoNndd2U
+	 EmJTZ5l6w1ZllWiaowCynH9p40RcKWFa2Y8JrV8nAG4u2NjwOm/2vDSvhsVmvjQEPq5Cl
+	 3Ddh3R+V45akXlLSxDZ6oB/cHHFH5fucFfALao1NMMK3OVhhtfptaOlilGsodvB9D2bAb
+	 k/nTJCkHso1ohYR0VSvs022d6pLGpA4YdKRk1Pdlo2+GTLMpLgxjJTh6K4iHmpFH9mzrz
+	 a2hIAjlrBbvhezcaJCaFYEdw5Eps/rljFhU0OK0SOgoI39TGH4buoy2fi0QZMlGeYUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798660231;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798660232;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=jsoDNggMKpGvDwwUJW7oyGGr5HatnbvnTrJJftKuBO4=;
-	b=2AQAWRVA3GfpcVOPCtBGXXOgLqFkuOtVRP+iavI7fItDsvixQW8LNShM/W+5D/N+NXNg
-	 qD81sx6tTrtcplxo0HGoi35cHVZpTIA4ay8jFPJsWSYUNAuRoqeRUUqZc5WMlJg36fXsu
-	 N5GukNtrlghmKaMxi4pKFHGZaCmF6KiYxhZfzJj5aTThzHtmYrn9LkZ2/t9jo1/r2TQ4z
-	 Efyx+wd5fxV2RCz6lUPq4loJjvaIK958Gl5A7sH/04Mi0mRcG+I24i/VaZmsrCvgg1mLW
-	 QdNp5M9e1eAqpMOfm5ZoD+ENDnPbPW7mCZR3kDRT+iyQtKPOb3nViBM5mFrDF50oS3A==
+	bh=B+BMn3dfE4c/VpR75SNG/gOqNbJuMyODpjZvrI7AUxc=;
+	b=OF8Qg99dSk60FCqgmxvkeHo2HTaVKpLbCnmOhT8ieaDbs8JqbI9akyq4Dh5F6MKCrFde
+	 kj0vWm8SrC1OIfZbaZjimRxV3uqYA1VN05yQLmNyOeqnmfinosK0Tcaw25mqRKk7YVNAX
+	 zspVLl/2Rl3JpLuhBW+eRVXbem9VpQm9dwo+VYfKpY8sIXiJtR+wxDmxNs/zNFTE4nmB2
+	 CX9iuIFN9uXzNECW8G3F6fZHXgcaKtwgtc9EzobeNG07oyQCJDrzoQt2YbpxJdjgQ9UKH
+	 IrA/CE4goKUSj7HaYXBsiw7+Zdzmbti2nG48fv+4zxo7q9+CallvsyphXU70b0cCrQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=urHL1H6W;
-	arc=none smtp.remote-ip=209.85.219.45
-Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com [209.85.219.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tLxtYTFD;
+	arc=none smtp.remote-ip=209.85.219.46
+Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71858606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC91C606A684
 	for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 19:50:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71858606A689
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC91C606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=urHL1H6W
-Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-92446832f5cso62899076d6.3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tLxtYTFD
+Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-92651848f35so48070416d6.0
         for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 11:50:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798660230; x=1799265030; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798660231; x=1799265031; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jsoDNggMKpGvDwwUJW7oyGGr5HatnbvnTrJJftKuBO4=;
-        b=urHL1H6Wa2j177SehzSfZGvjQZUyQcq28nHiq8wDbC+y/uESyfKWtAUXgdttzmIYz3
-         /hxXnA63eyEh0m67dRK/kfmuVWafnpn3IwiGgGN5w263Y8AMCaSlbfoXjg/uUkwK5vnl
-         dwwFijc70RPdmDKd9kz4oPBqUdpU6sMztQyzFRHt29ojAqmw7EcshxUD4b5kzuQwx8uH
-         1nX0L3nSkWlNzGto8oEAVI5VePbfFZJZhlXDFYSSOHzBq7fx5952Wk2h9nLPJ7GPBjIR
-         J1KzwogkDYEsxslJG+sXnh6JDABBj0q190pl/ew+8TSQNh2VomD++OlNfOM2QEhaxBx6
-         rKzg==
+        bh=B+BMn3dfE4c/VpR75SNG/gOqNbJuMyODpjZvrI7AUxc=;
+        b=tLxtYTFDoK3QSEn8BOi1kjEYJ4G+b06c/7qIzfKYhFINhXr1W1FcQr5uNbOGwVveqR
+         r65x1BZVXYbXtpy8Svcsybfop7w/YqFlKB6mxTtm7XBkEsn7UqSHI5+pkESyboKjCsCz
+         7cZxvD6WuZh//SO9yzN95h0VHl94buQ00Fv3uwGMG5e95rq9elIa3ryfSDfAfYoeqTMI
+         s45ZVemeOZcul7s4PCbe/BHGrYd2nfVeNo3oCPo0pyRYknouVNGwZBgE5k87nGVFGXb7
+         l3ufMCYCoD9X7cM/bm0YcY+tUVvTYC9jssEVP2cXeQ/xgrGNRSb4o5Taroeq+20n+dNr
+         4Y9Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798660230; x=1799265030;
+        d=1e100.net; s=20260707; t=1798660231; x=1799265031;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jsoDNggMKpGvDwwUJW7oyGGr5HatnbvnTrJJftKuBO4=;
-        b=PjItofcAn1+L6ol9z+zFLkaY1EpdnD68BV+S0zZS55CYA0WRqA8MVHWv79ikEbndLP
-         sfBmqjmPCqu59GLXPfsNaCk/I39rp1Ff9KMQ98eXxYikz/4QfMgqWClEwR3+YeZ4cxLn
-         jFlYG3UpvNnUdlZG3pHqwp4Mwsm+kz3EYzuckFnJ1566rFPvuRLLWXnxHGR4FuPnZavq
-         l42o1vMxWRtPUPK3YBE1WxZ/hw0LGRPGjpKx+GvxOxatJnqA5cbjSrcd7EZp6xTHn9c5
-         jsf6GkLSil4lMry1oX+pVwOjRY6or5IwQ9MAVm8BBEYtHEt0BIWW3gqW0iarjSP5BfK5
-         80DQ==
-X-Gm-Message-State: AB4q+uHC+QZ5IcE9csmzbzkfOga4eRh1/IddHLTqsMvAp+MVSTDJHHG6
-	CDozK6W2tZz6tHc6q5tamVKiZSrr5lCP99K0WtaqiJaahcBOy6r1xGxIbXs1724z
-X-Gm-Gg: AZFdTZd6TV8r/uNltybCX10E8Ve3eAw8QOGO5kwt9OTERjirzL+F5zJ7CvaAnmTv5lD
-	7gvp/kRRpaSfCGBvvXeaANNiFe1VZfKpkE6CoROOxPHgTT2qZARAKEh4DCOYz8RrXu89T4Mgg+h
-	xbhtaEmvnwBjb6Q8BMxEcqMSbkXVIDLJSaOTTGULFvYXTh6IcLQCrJI5vj2MR8u6O1BxTVanAeq
-	taXn9elkwieAs6cCBOebka/z9DiRJ5Rb0cQS2K01strn9SLJKejkV7d6qGjhpiD7vPf7XsFWpGy
-	+g5QG/bNQYEhvWMWN0gB8eYWgf5y6WBWpaeTtzo1W9D4nVJ9b7pB3G/+GfQfRbCpapyjSDcIv2Q
-	760meOxUqpjKsRjgtbMQa9ne7Po4Tf5hVOWFjqm3QdXLXTbBPP6bm1oU0Lo6Eca+dnwGBi8l6Zf
-	R/utwmA5VZMK1wo1n2UxJIO6zop/69x2miwIC0NA5PiIrC9JXFsjxGs5+PplcgkgWOmYPuFg1lP
-	B5BKGRYYCHadTyhaB6sU7YOfd2ioFFITNoncdzVOF7bOv87FF+8xG8rdT4iGSEaOKyi4by/mVlt
-	KoQovljEayycTYrFh334/jYnRH4agDaU5r7UhFLzJWWIxG5E/jnGMoOOqHDqzDONup3qwN6RNxA
-	TWS2zYL7sg8ACEJt5xwofX961N7aBhDqKTy5dI9kdqf6q6hyw+dj4rOrG3f/9nl+Dw3kbf3RVA8
-	5DaAXTMrjltw2dYGqVttqGaAo41C90m7fgdHjVN4cqp+s7yOcAc45aWq8YPUhI19WOQ2rQ
-X-Received: by 2002:a05:6214:62d:b0:924:9f27:42ed with SMTP id 6a1803df08f44-9249fe40d01mr503494256d6.31.1798660230229;
+        bh=B+BMn3dfE4c/VpR75SNG/gOqNbJuMyODpjZvrI7AUxc=;
+        b=0deI7gqZFgQg/Ew5+QCiW99xk7X8wmoxx8IO1wdN+x/qsHiztaMZHzgf7ZKvFWENvZ
+         LWEGYk1xtQg98Ftjvuvniv08ztVIVf/AG6yXgnZSsoXlmvGjxLmDJYqRB4B2uyx/iXSO
+         orIjHqa8+ePPObjiXFISHwI8mZl4KQPfyL+1JxD4WzD4ZeCiFMzZ7cePP6VkuDMBy/T4
+         39HaMOaWLUEt/EK5/WO2WV4Uq7qfVMEMO0qNW8NOc/nSLkOQIkDoAvOvxnogiezkzi8P
+         xn6k0OXjQkQwff2x0oKUmdQz5tKtge6E5sFoXgpbM7S4kPmgiis/fqIJp5tCOJtcOCwB
+         ZMPQ==
+X-Gm-Message-State: AB4q+uEY3DCtlQj/vOOwulAsEIneT7kY16iVbF0xnYTMW2KYGCCTFovw
+	PddiQo5EenlHw024FlTX9s2CXppSU6RkhEE2nYh1Wfk5XLj/jYf+y20t4nzDb0mI
+X-Gm-Gg: AZFdTZc0oMMWN+8Niat7paVtpYu3g/YSDhPFNPbc3QOsBYO4qjl4bTgcMalPd1Ts7Ga
+	8T7VoMvPBbhgwuB7Qe8tzry/fVLfQkXV2srNvb/PRRGWguMQiM6eSIssFLHrSyN0mONzrufLmDR
+	1gjYNg3tyERJdGovewA6PagqNc3pXY1g8gGf0CVAz09jtGxEh4IahlXUefFLwa2sTIAHsqnnvQD
+	eLfBef7dLRecEE4rTxQuhU3JNLax3Xyg89RDX07fKlIkfvlghVockeg8jD2j/4Lct+a416y1MAU
+	5ucUiKuD6EAn5fiu4oayc0oP6h4Lrr9yIP9keh7rgLG82myWfxpi5SFotzQYgUt3emM+Q2ap8Gr
+	W/8HnWRXoKU0dg3vNx3Op34M2ZOEV3JsoWUxISJ3u7ZSsmZCLUKPtW4fXq7BC8pALpg4n4oROV1
+	g2KkYyZZkUNI6phS7AGh/TN4qHUpsloPQ6+PwFuquJL5vbQtzADN+jiceuNWL6wMoc73h5Dz9Uu
+	fugKk6NrAcoitu9aHtvmMvJXZLP6zy6YvJhDIjYY0iCztfSNO8v+nHBBiS7Jqy0SCSn10eipHW6
+	Osc8k89R+Un9dET8wclfElsHWwGGHrk9nMZ7zshtiGfzYNurgihhY9uvn2ZGQdndHmmpESLnCUo
+	t/99hTY3AtDkWnXlrhBya3o4QMbFPkfzOEpfGk6h52qk3R6d3bHjbVhWpa3kAiNOfaRDKlaqcpy
+	Yh4KUUESPsqX8mMxHjFSSALSyKTrDOuGncrPUyfwZV94duqbC9WtKeq1VcDlHRuba/SuKS
+X-Received: by 2002:ad4:5c82:0:b0:921:d630:9b7f with SMTP id 6a1803df08f44-9249fc311cbmr519223306d6.2.1798660230735;
         Wed, 30 Dec 2026 11:50:30 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9248314a9basm269284746d6.21.2026.12.30.11.50.29
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9248314a9basm269284746d6.21.2026.12.30.11.50.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 11:50:29 -0800 (PST)
+        Wed, 30 Dec 2026 11:50:30 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 15/37] libsepol/cil: refuse bounds that are too deep
-Date: Wed, 30 Dec 2026 14:47:45 -0500
-Message-ID: <20261230194807.4107545-16-stephen.smalley.work@gmail.com>
+Subject: [PATCH 16/37] libsemanage: resolve the path of a store file only where that is needed
+Date: Wed, 30 Dec 2026 14:47:46 -0500
+Message-ID: <20261230194807.4107545-17-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230194807.4107545-2-stephen.smalley.work@gmail.com>
 References: <20261230194807.4107545-2-stephen.smalley.work@gmail.com>
@@ -104,310 +104,266 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-secilc compiles
+Since commit de4b7dd03c40 a rebuild of the policy takes longer.  For
+the targeted policy of Fedora, with the store 16 directories deep,
 
-    (typebounds t0 t1)
-    (typebounds t1 t2)
-    (typebounds t2 t3)
-    (typebounds t3 t4)
+    semodule -n -B    3.12.1  11.8 to 12.0 s    3.12.2  14.3 to 14.5 s
 
-into a policy that nothing takes.  The kernel follows the bounds of
-each type, role and user when it loads a policy and refuses it at step
-POLICYDB_BOUNDS_MAXDEPTH, so that at most three others can be above
-one.  Since commit 6fa66a0f24c1 libsepol does the same for the types
-of a policy that it reads, and checkpolicy -b fails for the file that
-secilc has just written:
+and the difference is system time.  semanage_setfiles() is called for
+every file and directory that is written to the store, about 1750
+times here.  The commit made it pass SELINUX_RESTORECON_REALPATH, so
+that the files of a store that is reached through a symbolic link are
+labeled again, and with the flag libselinux calls realpath() on the
+directory of the path, which is a readlink() for each directory on the
+way: 27776 calls that fail, for a store that has no link.
 
-    libsepol.validate_type_datum: Type t4: too deep or looped bounds
+Call selinux_restorecon() without the flag, as before that commit, and
+with it only when that fails, which it does for a link among the
+directories.  The run above then takes 12.1 to 13.2 s and makes no
+readlink() call.
 
-checkpolicy and checkmodule refuse such bounds in the source since
-commit a69396eec378.  CIL only looks for bounds that loop.
+It does not fail for a path that is spelled in another way than the
+file contexts are.  The root of semodule -p and the store of -S are
+taken as they are given, and libselinux looks up what it gets: with
+rules for <root>/store and <root>/other,
 
-Count the steps where the loop is looked for, for types, roles and
-users, and fail the verification when there are more than the kernel
-allows.  A module with such bounds is then refused when it is compiled
-into the policy of a store, and not when that policy is loaded.
+    <root>/other/../store/active    gets the label of <root>/other
+    <root>/./store/active           gets no label
+    store/active, from <root>       gets no label
 
-Fixes: 6fa66a0f24c1 ("libsepol: refuse type bounds that loop or are too deep")
+and a path without a label is not an error for selinux_restorecon().
+So a path that does not begin at the root directory, or that has "."
+or ".." as a component, is resolved at once.  Any other path without
+a link is the name of the place where the file is; doubled and
+trailing slashes are removed by the lookup itself.
+
+The test of that commit now counts the calls that resolve the path:
+none for a store that is a directory.  It also labels a file of the
+store by each of these spellings and checks the inode and the label,
+and that the path is resolved in the one call that is made.
+
+Fixes: de4b7dd03c40 ("libsemanage: relabel the files of a store that is reached through a link")
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsepol/cil/src/cil_verify.c      | 35 +++++++++++
- secilc/Makefile                    |  1 +
- secilc/docs/cil_role_statements.md |  2 +
- secilc/docs/cil_type_statements.md |  2 +
- secilc/docs/cil_user_statements.md |  2 +
- secilc/test/test_bounds_depth.sh   | 95 ++++++++++++++++++++++++++++++
- 6 files changed, 137 insertions(+)
- create mode 100644 secilc/test/test_bounds_depth.sh
+ libsemanage/src/semanage_store.c              | 41 +++++++++--
+ libsemanage/tests/Makefile                    |  2 +-
+ .../tests/regression/test_setfiles_link.c     | 71 ++++++++++++++++++-
+ 3 files changed, 108 insertions(+), 6 deletions(-)
 
-diff --git a/libsepol/cil/src/cil_verify.c b/libsepol/cil/src/cil_verify.c
-index 662458e4fc93..d60860be10b8 100644
---- a/libsepol/cil/src/cil_verify.c
-+++ b/libsepol/cil/src/cil_verify.c
-@@ -35,6 +35,7 @@
- #include <ctype.h>
+diff --git a/libsemanage/src/semanage_store.c b/libsemanage/src/semanage_store.c
+index f0bee39bf88d..ff227b9cfb17 100644
+--- a/libsemanage/src/semanage_store.c
++++ b/libsemanage/src/semanage_store.c
+@@ -4718,12 +4718,35 @@ log_callback_mute(__attribute__((unused)) int type,
+ 	return 0;
+ }
  
- #include <sepol/policydb/polcaps.h>
-+#include <sepol/policydb/policydb.h>
- #include <sepol/errcodes.h>
++/* Whether a path can be the name that its file has: one from the root
++ * directory with no "." and no ".." on the way.  A path of another kind is
++ * not what the file contexts are written for, wherever it leads. */
++static bool semanage_path_is_plain(const char *path)
++{
++	if (*path != '/')
++		return false;
++	while (*path) {
++		size_t len;
++
++		path += strspn(path, "/");
++		len = strcspn(path, "/");
++		if (path[0] == '.' &&
++		    (len == 1 || (len == 2 && path[1] == '.')))
++			return false;
++		path += len;
++	}
++	return true;
++}
++
+ /* Make sure the file context and ownership of files in the policy
+  * store does not change */
+ void semanage_setfiles(semanage_handle_t *sh, const char *path)
+ {
+ 	struct stat sb;
+ 	int fd;
++	bool resolve = !semanage_path_is_plain(path);
++	const unsigned int flags = SELINUX_RESTORECON_SET_SPECFILE_CTX |
++				   SELINUX_RESTORECON_IGNORE_NOENTRY;
  
- #include "cil_internal.h"
-@@ -958,6 +959,25 @@ exit:
- 	return rc;
+ 	union selinux_callback cb_orig = selinux_get_callback(SELINUX_CB_LOG);
+ 	union selinux_callback cb = { .func_log = log_callback_mute };
+@@ -4735,10 +4758,20 @@ void semanage_setfiles(semanage_handle_t *sh, const char *path)
+ 	 * since this is not a critical operation. A directory on the way to
+ 	 * the store or to the policy can be a symbolic link, which libselinux
+ 	 * follows only if it is asked to. The file is then labeled as
+-	 * restorecon labels it, by the path of the place where it is. */
+-	selinux_restorecon(path, SELINUX_RESTORECON_SET_SPECFILE_CTX |
+-					 SELINUX_RESTORECON_IGNORE_NOENTRY |
+-					 SELINUX_RESTORECON_REALPATH);
++	 * restorecon labels it, by the path of the place where it is.
++	 *
++	 * To follow them libselinux resolves the directory of each path it
++	 * is given, one readlink() per directory on the way, and this is
++	 * called for every file of the store. So ask for that only where
++	 * it is needed. That is so for a path that is not plain, as the
++	 * root or the store given by the caller can make it: libselinux
++	 * looks up the path as it is spelled, finds no label for it or
++	 * the label of another place, and neither is an error. A plain
++	 * path is the place where the file is unless it has such a link,
++	 * and with one libselinux fails. */
++	if (resolve || selinux_restorecon(path, flags) < 0)
++		(void)selinux_restorecon(path,
++					 flags | SELINUX_RESTORECON_REALPATH);
+ 	/* restore log_logging */
+ 	selinux_set_callback(SELINUX_CB_LOG, cb_orig);
+ 	/* Make sure "path" is owned by root */
+diff --git a/libsemanage/tests/Makefile b/libsemanage/tests/Makefile
+index 675563362105..29620acd81c9 100644
+--- a/libsemanage/tests/Makefile
++++ b/libsemanage/tests/Makefile
+@@ -301,7 +301,7 @@ test-port-legacy-range: regression/test_port_legacy_range.c ../src/libsemanage.a
+ 
+ test: test-setfiles-link
+ test-setfiles-link: regression/test_setfiles_link.c ../src/libsemanage.a
+-	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -Wl,--wrap=selinux_restorecon -o $@ $^ $(LDLIBS)
+ 
+ test: test-cache-serial-error
+ test-cache-serial-error: regression/test_cache_serial_error.c ../src/libsemanage.a
+diff --git a/libsemanage/tests/regression/test_setfiles_link.c b/libsemanage/tests/regression/test_setfiles_link.c
+index 0e18e5b6f5b6..e68a1076df42 100644
+--- a/libsemanage/tests/regression/test_setfiles_link.c
++++ b/libsemanage/tests/regression/test_setfiles_link.c
+@@ -18,6 +18,7 @@
+ 
+ #define STORE_CONTEXT "system_u:object_r:semanage_store_t:s0"
+ #define MOVED_CONTEXT "system_u:object_r:moved_store_t:s0"
++#define OTHER_CONTEXT "system_u:object_r:other_tree_t:s0"
+ 
+ /*
+  * The xattr calls of libselinux end up in the functions below. Every
+@@ -25,7 +26,8 @@
+  * most recent one is remembered here along with the inode it was for.
+  */
+ static ino_t labeled;
+-static char label[sizeof(STORE_CONTEXT) + sizeof(MOVED_CONTEXT)];
++static char label[sizeof(STORE_CONTEXT) + sizeof(MOVED_CONTEXT) +
++		  sizeof(OTHER_CONTEXT)];
+ 
+ ssize_t getxattr(const char *path, const char *name, void *value, size_t size)
+ {
+@@ -72,6 +74,23 @@ int lsetxattr(const char *path, const char *name, const void *context,
+ 	return keep_label(&sb, context, size);
  }
  
 +/*
-+ * The kernel follows the bounds of a user, a role or a type when it loads a
-+ * policy, and refuses the policy at step POLICYDB_BOUNDS_MAXDEPTH, as libsepol
-+ * does for a type when it reads one: at most three others can be above it.
-+ * @depth is the number of those that are, counted where the bounds do not
-+ * loop.
++ * libsemanage calls this for every file that it writes to the store. Count
++ * the calls, and those that have libselinux resolve the directory of the
++ * path, which costs a readlink() for each directory on the way.
 + */
-+static int __cil_verify_bounds_depth(const char *kind, const char *name,
-+				     int depth)
++static unsigned int calls, resolved;
++
++int __real_selinux_restorecon(const char *path, unsigned int flags);
++int __wrap_selinux_restorecon(const char *path, unsigned int flags);
++int __wrap_selinux_restorecon(const char *path, unsigned int flags)
 +{
-+	if (depth >= POLICYDB_BOUNDS_MAXDEPTH) {
-+		cil_log(CIL_ERR,
-+			"The bounds of %s %s are too deep: it has %d above it and can have %d\n",
-+			kind, name, depth, POLICYDB_BOUNDS_MAXDEPTH - 1);
-+		return SEPOL_ERR;
-+	}
-+	return SEPOL_OK;
++	calls++;
++	if (flags & SELINUX_RESTORECON_REALPATH)
++		resolved++;
++	return __real_selinux_restorecon(path, flags);
 +}
 +
- static int __cil_verify_user_pre_eval(struct cil_tree_node *node)
+ /* The last label set was @context, and it was set on @path. */
+ static void check_labeled(const char *path, const char *context)
  {
- 	int rc = SEPOL_ERR;
-@@ -974,6 +994,7 @@ static int __cil_verify_user_pre_eval(struct cil_tree_node *node)
- 	} else if (user->bounds != NULL) {
- 		int steps = 0;
- 		int limit = 2;
-+		int depth = 0;
- 		struct cil_user *u1 = user;
- 		struct cil_user *u2 = user->bounds;
+@@ -82,11 +101,26 @@ static void check_labeled(const char *path, const char *context)
+ 	labeled = 0;
+ }
  
-@@ -984,6 +1005,7 @@ static int __cil_verify_user_pre_eval(struct cil_tree_node *node)
- 					u1->datum.name);
- 				goto exit;
- 			}
-+			depth++;
- 
- 			if (steps == limit) {
- 				if (__builtin_smul_overflow(limit, 2, &limit)) {
-@@ -997,6 +1019,9 @@ static int __cil_verify_user_pre_eval(struct cil_tree_node *node)
- 			u2 = u2->bounds;
- 			steps++;
- 		}
-+		if (__cil_verify_bounds_depth("user", user->datum.name,
-+					      depth) != SEPOL_OK)
-+			goto exit;
- 	}
- 
- 	return SEPOL_OK;
-@@ -1078,6 +1103,7 @@ static int __cil_verify_role(struct cil_tree_node *node)
- 	struct cil_role *role = node->data;
- 	int steps = 0;
- 	int limit = 2;
-+	int depth = 0;
- 	struct cil_role *r1 = role;
- 	struct cil_role *r2 = role->bounds;
- 
-@@ -1087,6 +1113,7 @@ static int __cil_verify_role(struct cil_tree_node *node)
- 				r1->datum.name);
- 			goto exit;
- 		}
-+		depth++;
- 
- 		if (steps == limit) {
- 			if (__builtin_smul_overflow(limit, 2, &limit)) {
-@@ -1100,6 +1127,9 @@ static int __cil_verify_role(struct cil_tree_node *node)
- 		r2 = r2->bounds;
- 		steps++;
- 	}
-+	if (__cil_verify_bounds_depth("role", role->datum.name, depth) !=
-+	    SEPOL_OK)
-+		goto exit;
- 
- 	return SEPOL_OK;
- exit:
-@@ -1113,6 +1143,7 @@ static int __cil_verify_type(struct cil_tree_node *node)
- 	struct cil_type *type = node->data;
- 	int steps = 0;
- 	int limit = 2;
-+	int depth = 0;
- 	struct cil_type *t1 = type;
- 	struct cil_type *t2 = type->bounds;
- 
-@@ -1122,6 +1153,7 @@ static int __cil_verify_type(struct cil_tree_node *node)
- 				t1->datum.name);
- 			goto exit;
- 		}
-+		depth++;
- 
- 		if (steps == limit) {
- 			if (__builtin_smul_overflow(limit, 2, &limit)) {
-@@ -1135,6 +1167,9 @@ static int __cil_verify_type(struct cil_tree_node *node)
- 		t2 = t2->bounds;
- 		steps++;
- 	}
-+	if (__cil_verify_bounds_depth("type", type->datum.name, depth) !=
-+	    SEPOL_OK)
-+		goto exit;
- 
- 	return SEPOL_OK;
- exit:
-diff --git a/secilc/Makefile b/secilc/Makefile
-index ca8b2dfe9c34..31226f365131 100644
---- a/secilc/Makefile
-+++ b/secilc/Makefile
-@@ -46,6 +46,7 @@ test: $(SECILC) $(SECIL2CONF) $(SECIL2TREE) $(SECILCHECK)
- 	sh ./test/test_pipe_input.sh
- 	CHECKPOLICY="$(CHECKPOLICY)" sh ./test/test_expanded_attribute.sh
- 	sh ./test/test_read_failure.sh
-+	CHECKPOLICY="$(CHECKPOLICY)" sh ./test/test_bounds_depth.sh
- 
- $(SECIL2CONF): $(SECIL2CONF_OBJS)
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
-diff --git a/secilc/docs/cil_role_statements.md b/secilc/docs/cil_role_statements.md
-index 3e0688db2970..31b7ceb5e387 100644
---- a/secilc/docs/cil_role_statements.md
-+++ b/secilc/docs/cil_role_statements.md
-@@ -301,6 +301,8 @@ Notes:
- 
- -   It is not possible to bind the parent role to more than one child role.
- 
-+-   A role can have at most three roles above it: the kernel does not load a policy with deeper bounds, and it is an error to compile one.
-+
- -   While this is added to the binary policy, it is not enforced by the SELinux kernel services.
- 
- **Statement definition:**
-diff --git a/secilc/docs/cil_type_statements.md b/secilc/docs/cil_type_statements.md
-index 704722c3963d..0b6a5417ff64 100644
---- a/secilc/docs/cil_type_statements.md
-+++ b/secilc/docs/cil_type_statements.md
-@@ -297,6 +297,8 @@ This defines a hierarchical relationship between domains where the bounded domai
- 
- Requires kernel 2.6.28 and above to control the security context associated to threads in multi-threaded applications. Note that an [`allow`](cil_access_vector_rules.md#allow) rule must be used to authorise the bounding.
- 
-+A type can have at most three types above it: the kernel does not load a policy with deeper bounds, and it is an error to compile one.
-+
- **Statement definition:**
- 
- ```secil
-diff --git a/secilc/docs/cil_user_statements.md b/secilc/docs/cil_user_statements.md
-index dad88ef64c88..97388294dede 100644
---- a/secilc/docs/cil_user_statements.md
-+++ b/secilc/docs/cil_user_statements.md
-@@ -311,6 +311,8 @@ Notes:
- 
- -   It is not possible to bind the parent to more than one child.
- 
-+-   A user can have at most three users above it: the kernel does not load a policy with deeper bounds, and it is an error to compile one.
-+
- -   While this is added to the binary policy, it is not enforced by the SELinux kernel services.
- 
- **Statement definition:**
-diff --git a/secilc/test/test_bounds_depth.sh b/secilc/test/test_bounds_depth.sh
-new file mode 100644
-index 000000000000..9eabe1d60eea
---- /dev/null
-+++ b/secilc/test/test_bounds_depth.sh
-@@ -0,0 +1,95 @@
-+#!/bin/sh
-+#
-+# The kernel does not load a policy in which the bounds of a type, a role or
-+# a user are more than three deep, and libsepol does not read one in which
-+# those of a type are. secilc has to refuse it, and to compile the deepest
-+# bounds that are allowed into a policy that checkpolicy reads.
-+#
-+set -eu
-+
-+BASEDIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-+SECILC=${SECILC:-"${BASEDIR}/../secilc"}
-+CHECKPOLICY=${CHECKPOLICY:-checkpolicy}
-+tmp=$(mktemp -d)
-+trap 'rm -rf "$tmp"' EXIT HUP INT TERM
-+
-+fail() {
-+    echo "FAIL: $*" >&2
-+    exit 1
++/*
++ * @path is another spelling of a file of the store.  The file gets the
++ * label of the store, and libselinux is called once for it, to resolve the
++ * path: as it is spelled, the path has no label or the one of another place,
++ * and libselinux does not fail for either.
++ */
++static void check_spelling(semanage_handle_t *sh, const char *path)
++{
++	calls = resolved = 0;
++	semanage_setfiles(sh, path);
++	check_labeled(path, STORE_CONTEXT);
++	assert(calls == 1 && resolved == 1);
 +}
 +
-+# policy KIND DEPTH: a policy in which the last of DEPTH + 1 types, roles or
-+# users has DEPTH of them above it
-+policy() {
-+    cat << 'EOF2'
-+(class CLASS (PERM))
-+(classorder (CLASS))
-+(sid SID)
-+(sidorder (SID))
-+(user USER)
-+(role ROLE)
-+(type TYPE)
-+(category CAT)
-+(categoryorder (CAT))
-+(sensitivity SENS)
-+(sensitivityorder (SENS))
-+(sensitivitycategory SENS (CAT))
-+(allow TYPE self (CLASS (PERM)))
-+(roletype ROLE TYPE)
-+(userrole USER ROLE)
-+(userlevel USER (SENS))
-+(userrange USER ((SENS)(SENS (CAT))))
-+(sidcontext SID (USER ROLE TYPE ((SENS)(SENS))))
-+EOF2
-+    i=0
-+    while [ "$i" -le "$2" ]; do
-+        echo "($1 $1$i)"
-+        if [ "$1" = user ]; then
-+            echo "(userrole user$i ROLE)"
-+            echo "(userlevel user$i (SENS))"
-+            echo "(userrange user$i ((SENS)(SENS (CAT))))"
-+        fi
-+        if [ "$i" -gt 0 ]; then
-+            echo "($1bounds $1$((i - 1)) $1$i)"
-+        fi
-+        i=$((i + 1))
-+    done
-+}
+ int main(void)
+ {
+ 	char tmp[] = "/tmp/semanage-setfiles-link-XXXXXX";
+ 	char root[PATH_MAX];
+ 	char fc[PATH_MAX], store[PATH_MAX], moved[PATH_MAX], path[PATH_MAX];
++	char other[PATH_MAX], spelled[PATH_MAX];
+ 	struct selinux_opt option = { SELABEL_OPT_PATH, fc };
+ 	struct selabel_handle *handle;
+ 	unsigned int setup = SELINUX_RESTORECON_IGNORE_MOUNTS |
+@@ -98,12 +132,15 @@ int main(void)
+ 	assert(snprintf(fc, sizeof(fc), "%s/file_contexts", root) > 0);
+ 	assert(snprintf(store, sizeof(store), "%s/store", root) > 0);
+ 	assert(snprintf(moved, sizeof(moved), "%s/moved", root) > 0);
++	assert(snprintf(other, sizeof(other), "%s/other", root) > 0);
+ 
+ 	/* The configured name of the store, and where it is moved to. */
+ 	fp = fopen(fc, "w");
+ 	assert(fp);
+ 	assert(fprintf(fp, "%s(/.*)?\t%s\n", store, STORE_CONTEXT) > 0);
+ 	assert(fprintf(fp, "%s(/.*)?\t%s\n", moved, MOVED_CONTEXT) > 0);
++	/* a directory beside the store, with a label of its own */
++	assert(fprintf(fp, "%s(/.*)?\t%s\n", other, OTHER_CONTEXT) > 0);
+ 	assert(fclose(fp) == 0);
+ 	handle = selabel_open(SELABEL_CTX_FILE, &option, 1);
+ 	assert(handle);
+@@ -117,7 +154,38 @@ int main(void)
+ 	assert(snprintf(path, sizeof(path), "%s/active", store) > 0);
+ 	assert(semanage_mkdir(&sh, path) == 0);
+ 	check_labeled(path, STORE_CONTEXT);
++	/* No path had to be resolved for that. */
++	assert(resolved == 0);
 +
-+for kind in type role user; do
-+    policy "$kind" 3 > "$tmp/policy.cil"
-+    rm -f "$tmp/policy.bin"
-+    "$SECILC" -o "$tmp/policy.bin" -f /dev/null "$tmp/policy.cil" ||
-+        fail "$kind bounds that are three deep are refused"
-+    "$CHECKPOLICY" -b -o "$tmp/policy.out" "$tmp/policy.bin" > /dev/null ||
-+        fail "the policy with $kind bounds that are three deep is not read"
-+
-+    policy "$kind" 4 > "$tmp/policy.cil"
-+    rm -f "$tmp/policy.bin"
-+    if "$SECILC" -o "$tmp/policy.bin" -f /dev/null "$tmp/policy.cil" \
-+        2> "$tmp/error"; then
-+        fail "$kind bounds that are four deep are compiled"
-+    fi
-+    grep -q "The bounds of $kind ${kind}4 are too deep" "$tmp/error" || {
-+        cat "$tmp/error" >&2
-+        fail "no message for $kind bounds that are four deep"
-+    }
-+    [ ! -e "$tmp/policy.bin" ] ||
-+        fail "a policy with $kind bounds that are four deep is written"
-+
-+    # a loop is still reported as one
-+    {
-+        policy "$kind" 5
-+        echo "(${kind}bounds ${kind}5 ${kind}0)"
-+    } > "$tmp/policy.cil"
-+    if "$SECILC" -o "$tmp/policy.bin" -f /dev/null "$tmp/policy.cil" \
-+        2> "$tmp/error"; then
-+        fail "$kind bounds that loop are compiled"
-+    fi
-+    grep -q "Circular bounds found for $kind" "$tmp/error" || {
-+        cat "$tmp/error" >&2
-+        fail "no message for $kind bounds that loop"
-+    }
-+done
-+
-+echo 'PASS bounds depth'
++	/*
++	 * The root or the store that the caller gives need not be spelled
++	 * like that.  Through the other directory the path has that one's
++	 * label, and with "." in it or from the working directory it has
++	 * none: the file gets the label of the place where it is.
++	 */
++	assert(mkdir(other, 0700) == 0);
++	assert(snprintf(spelled, sizeof(spelled), "%s/../store/active", other) >
++	       0);
++	check_spelling(&sh, spelled);
++	assert(snprintf(spelled, sizeof(spelled), "%s/./store/active", root) >
++	       0);
++	check_spelling(&sh, spelled);
++	assert(snprintf(spelled, sizeof(spelled), "%s/active/.", store) > 0);
++	check_spelling(&sh, spelled);
++	assert(chdir(root) == 0);
++	check_spelling(&sh, "store/active");
++	check_spelling(&sh, "./store/active");
++	assert(chdir("/") == 0);
++	/* Names that only begin with a dot are plain. */
++	assert(snprintf(spelled, sizeof(spelled), "%s/..active", store) > 0);
++	calls = resolved = 0;
++	assert(semanage_mkdir(&sh, spelled) == 0);
++	check_labeled(spelled, STORE_CONTEXT);
++	assert(calls == 1 && resolved == 0);
++	assert(rmdir(spelled) == 0);
++	assert(rmdir(other) == 0);
+ 	assert(rmdir(path) == 0);
++	resolved = 0;
+ 
+ 	/*
+ 	 * Now the store is a symbolic link to where the directory went. Its
+@@ -131,6 +199,7 @@ int main(void)
+ 	assert(snprintf(path, sizeof(path), "%s/active/commit_num", store) > 0);
+ 	assert(semanage_copy_file(&sh, fc, path, 0600, false) == 0);
+ 	check_labeled(path, MOVED_CONTEXT);
++	assert(resolved > 0);
+ 
+ 	selinux_restorecon_set_sehandle(NULL);
+ 	assert(unlink(path) == 0 && unlink(fc) == 0 && unlink(store) == 0);
 -- 
 2.56.1
 
