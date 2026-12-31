@@ -1,98 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798742562;
-	b=rN43F3n+FsPj5WRddV8fbTVD05ZOWQIPAIWHaMs4orK/WiElKMCrUCvqras7An9m4F4y
-	 aJEJgkoIO5Bth8OCW7oO0zpbxUh+4yrgbEZN8282izWrQ62+R5QJ6dy3hASd+CiTGM01U
-	 mP88zLBMbNKdeAcFJW/glr4VbLJSr8QX2JAAGpf5aAAACczvIkbVoR/q/aBIqsw8Y7YP+
-	 kh3Tkr9We8rpd6gQBH+hVPnVCqtHqix93AXVVQSov3XuNvHxi+lvTfA9pLlw7IpCv+yO1
-	 mMjI5iuqSQtIGvIHQu8kSScK1c33hYUvH3v5H7QK/bEVS161aShzxJbrueuad/3v2kw==
+	t=1798743629;
+	b=4GFi1eT590nCYpKvwGuRubzDSTtPVcPs8KD6GUt1ZNdGjG1JllIQihGbfj0efWC2O1Wq
+	 sdxw+Fz5GkUIKo/FcdKs4xJhqG7UcoIbApk5wXvGUtgKP0ttMtsCTT/soPNO20VS37xEj
+	 swCyvweyCmG9OmRfcX0J6j04x2QSGFk5+TlGeWUJttA2VC6R+edNcw0NDd9fZMp/RmOu5
+	 JnWazOur21CgxPkvobHso4hQvnsLWsiK00G5VGFiG1RCA9o5caJmCsb/JjcFtyhwbSFRZ
+	 8u8hUBGtBmqkAVxxRXPu5k4VOC2+KWliqxiTpCCOiDQVvgZHhMPdUaoBlATm6ox/nSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798742562;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798743629;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=KL2uQChKc74DCGfSLHSTU6AvRVK6VcGS3ww1qjXZenM=;
-	b=Cts4M6Gcfs3tkBnF6Nw24TDLWjP6VRquQXbd+rd2OMiGJ7xiAUdkaczj/n6xoni9F2OU
-	 2wP62vI7s97TVLGtef9EHvUD0TYzG56JuJPH8L7B5zyLJ6pjm691eg8Uk8A58cFfZh913
-	 tR5K907cMlkGGmNwnPsEwkaaXXif3/m5UVxhYo7JVExkCe8MIPpU0R4AHzuw8AhGmtLsn
-	 detUVC7aPY1maUbwyBzQ754LZuMFz10gC5hT7fqVoyzy5nYofjOpNmmnzTZi5ms975hf/
-	 vwBQFV/WfqQ3IpEr7phIJ9c6yIxRS8D8wi4O5OzrXGM2ZL24XUT4f+ivsFf0o98uKzg==
+	bh=lnkjEO1b6dm8AmGYsEejh+hYroMFCNrB9DmCSTtwfP4=;
+	b=tZyRnslIxCrn/SPa1iw+re27UJH87kH8rw/d2Wg+nLhEKwdB8qxKHZMucckfWl7A4zPm
+	 q3SrN/chtkVfBbkyp05ab/5SNZ87Tw77Brtadt3jnnXS8EuxeJTJLCxpxykEcuMa92vo2
+	 WEm9tUstjsTCf7Fi4t/xA0Eg7Fexho3abOgXgzQRrg4s3ZkCM0dhljqW40fDJOT2s2NYD
+	 9334iesIKkiib15ZgecU3Voo+kQ9JFjCMnL/gAcAWImcmYKE/epGjWa1JksOdvKgN7CbV
+	 kuBBE1lB09VP9kZ2T6UyMgk+SAdWlk+QEWhWrPYkz+KnbBjj6JQPKBs3z/DimY3Sqtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W3rheC2V;
-	arc=none smtp.remote-ip=209.85.222.175
-Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ewsS2NgD;
+	arc=none smtp.remote-ip=209.85.161.43
+Received: from mail-oo1-f43.google.com (mail-oo1-f43.google.com [209.85.161.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CAE4606A31F
-	for <selinux@vger.kernel.org>; Thu, 31 Dec 2026 18:42:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CAE4606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CA6E606A685
+	for <selinux@vger.kernel.org>; Thu, 31 Dec 2026 19:00:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CA6E606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W3rheC2V
-Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-94c91e29ebaso1115102085a.0
-        for <selinux@vger.kernel.org>; Thu, 31 Dec 2026 10:42:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ewsS2NgD
+Received: by mail-oo1-f43.google.com with SMTP id 006d021491bc7-71dfdc6c0a2so5019259eaf.2
+        for <selinux@vger.kernel.org>; Thu, 31 Dec 2026 11:00:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798742561; x=1799347361; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KL2uQChKc74DCGfSLHSTU6AvRVK6VcGS3ww1qjXZenM=;
-        b=W3rheC2VUAiRKvwPpg6eluj8BWMzoSoRmy6Ld5cwyidvFU1hzWR6o18topCQrZyGfp
-         IFbdP3gdm4rZSNfqrUJxSNx22VnNSHQl1ZoqLWSyRaQ+hJuqNEGEQxBb19Jj5fmooV4R
-         ZvGuDPT4KDAxS9ezPI4Nvk15K79vC0qMQ3Ay8GuQ2WpeDIYfXrTtC6YG5PbWQUbMZ/6n
-         b+LCkHS6jzPByy/KLiaIxh4LWXA0D/jsJ5x6jH8QgL0+SvqDXtYp04YTd9JHTy5p3WcE
-         fLuarA2xuLREcgxiYBDNJivg72e8Zu6L+a85mjktwoBCpKSF+aFW3uuJhD4KQUg/sV/w
-         MFbw==
+        d=gmail.com; s=20260707; t=1798743628; x=1799348428; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lnkjEO1b6dm8AmGYsEejh+hYroMFCNrB9DmCSTtwfP4=;
+        b=ewsS2NgDm9Abvcq+0UDzzgHvwiMrrAYQRcaLZeKQH7gQzFDfEX+VHznMVPA77L4d2y
+         PIXa0zzqoBFICL6TCM+cv/2d2JaJOmFDYEvt1UrboeM7GHHe+zd2tGJYk+JU3Y/Wij+y
+         D5nUSCELBQF0kBy7wp6GLAA7jhqny3/8BcUd20DcR+GZnZjZpb1bGnJ1RBja+3on4bqN
+         S3neXLZorlu/pDEMHvKhmaUkkvSFjyBQw90kE+QzMZSMh++AfIdC8ZfK5au8G2kw8bOV
+         oqQkA4GzOdcy0S1sJh9yDe/L6nCWuH4WK32WZigZNtc51w5YFPRJcxhe9nvxWS/YNZTa
+         pa6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798742561; x=1799347361;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KL2uQChKc74DCGfSLHSTU6AvRVK6VcGS3ww1qjXZenM=;
-        b=M1ij60FIs0w7hpgYZCTPusdMstUpHsQIoXq84/vmbrywFb4maplK8xu/lLBrZFMpCS
-         v+odor5lYGNK4MkIjej9VfO32wHd+elDJO4TA4achq/8JiuUpapqRbMGJja4nyskEnbP
-         BBYVnzg/yH+0q8WmAuljhnB6RUdqT3KjbJq7VpOf7e6IRfRcC54zJJmVmAqOb1OIE+mE
-         RcaoJdlwPmpEXcEAOjFPHCnoB/YmIGg4wAFKR+70a44oJAQTPj3itviGFR4AfopxoA4r
-         ve0fmKRf7JA1Y8adnnykYljFnunHRIy7+QFChvYQuPuBRHchmrvxC1YQiu5R4KawdUNG
-         XgUA==
-X-Gm-Message-State: AB4q+uEhjPIxtaZUEtvrppb24ScB5ExhCFXFYb4+bOfh4Wawvfiv0Ms9
-	s2OdMPLAXRBzNGjk5PF8myKQHGbIV9sss18W9EkDqaEjgh2qbYqNC8J5P654+AnD
-X-Gm-Gg: AZFdTZfZ6dOClDjGBDIjZIJFXfIB6++rmdBytPfEOx+GVhO3Iw8BiF/CVkdeEe9HTpG
-	LrtXdUV17qsyx2mpUsVl+9C+9RQK2Zh74PkstokSmV5YLxqbywGIps1tlff5VBMzcTE+ur/Ygvh
-	LWrSFr3bxaf7AzTLPDvMgG02Jm23cKcfKcW3wbsug1Rscq3W2Lvd3iAem8VdSHN5h/cHOPcYMKD
-	qQADhsL78XyP6owzpLbDjVVLPzVtUVKvrB/7oeAEGMLXAUOqIw+fcuqGA+rWmBVPZdIFN+I1TnA
-	JU7og4zguaWDRiAkcNISB/evdA/xmcO8BbCn76Z1ot8dylV1BydCPUjSCfO5i0KGa4EpP3qRJJe
-	2RtirC0z5hdvuKeOBKCkvXw+MJ+O/50NsZ8hCDmaeLvfNIQBn3w5VMmvpEVhQldz955xc7qzsfo
-	N0Fe9OmICFrjeo0MqC8ZL7NHI0XG5vg8OzM87eiReLTpOmrYCeZBxjlwrVCxveaNQZ+cE5s+CI6
-	rwdEhhfoKn3F+C/ByTLnXwqjoy0CxLzlfCfXRxIC+i8hskET7vddeQbSM+oq6N462VVLZoQGQFr
-	HW5nuqr7GNPF+MYmLutWFHTiUhkKEuhvXF1bnIlJ5cW3kUPXj2WfS/IkjzvKkI3j75sw9q3GEFM
-	eKIC9AzafJ5v6Ys6tipqGeTdHZ3cKJESM8COEVEqoWi+buuBihHAAz7EhdUbgm15Y7ww06BfrJh
-	8iA5IYrbK5fNRqUQm60FwH67tQBg3Td5dKF19COAbu+fjAplANyjjt9rnr6VhaE60ZpfWW
-X-Received: by 2002:a05:620a:f04:b0:952:1549:b722 with SMTP id af79cd13be357-9562c1f054dmr5448622185a.57.1798742561628;
-        Thu, 31 Dec 2026 10:42:41 -0800 (PST)
-Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df522d83sm2836238385a.18.2026.12.31.10.42.41
+        d=1e100.net; s=20260707; t=1798743628; x=1799348428;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=lnkjEO1b6dm8AmGYsEejh+hYroMFCNrB9DmCSTtwfP4=;
+        b=yS5VAVSBbIApqK4h3O1hrwi37vEJgrvjwo6SqNvKfaRzDWSlGxPd33hTnMJn911pFc
+         4Pyk5OUYBAf4c8dNor01ZuPF4hSLc4k361/G4EgJ277g4MPrcRwMuCkcKsHTFHH43s+q
+         LDdiZmplPj35P5eLxZgHYUBQGFhxstl4UTrKVeEd3gNRnWOhtSYizAomrpIGLs18iat5
+         YpnasZCS6CEIQa1pzetQ9Rs1umKMnIf8CNxyWsVKb6WCSfJdkBo7ACb9v7ggsxR/4749
+         /YqSdeuy034ZVS9B2XhR3p/FcYORy9Pf/VBrWfNZUINJdQIldmwMcVK2iYOaqil0IqWk
+         LlsQ==
+X-Forwarded-Encrypted: i=1; AL+hErFnsO4HIJbIC8GpiPL1X4haYC0f00GFavg8jtV6Gg2csWbJ5PVM19425BjpOElgOR0hh2Uf7abs@vger.kernel.org
+X-Gm-Message-State: AB4q+uGhlc2Uw83zDnRFiiWr4d8e9b6gZGAHos9U1cXk0QgGzk/Gw6Y0
+	hzSNNQHwCTemLGlX8t19B9psE77mQ4a2WCdVHoBW4FC3rwrRrIRxROHs
+X-Gm-Gg: AZFdTZf0w68i4pt1l6LOiommzq4WHgHpfgD9XVaSDGMU0vWOK1n81gUgCE3pmcFOC6C
+	/ZWkHZlSY4IlOfkzZSBe4iB6YNPMrrDqY/lIVKFyZdr8OXTGw1/3t0gjsIcU7ikcbFp3qNrSAaC
+	LzITSzdfo9JHRsWy/UAz6tkWwVHgzF+qSAsCpbBSdJkqLuGg52wsc9pf7y9V9wOpQMykFw6AwiO
+	8fXhJPFOtn5JNQYUvGKGeYvRurjV4FamepZH0MR2riDaVIHObd0BiuHQSS1L6m69ThWFO9/073F
+	QD83Acns+avpVICKolLx4V7KWTcEURW1I6/AMvl1GtJDxkvyqalJpXhjUnEi1Hy8oEw40dAPyvP
+	WLK3WJkGUn0aUbz8SJUk8nlUxxTba42UYZz0uges2fkB3BGIBnuosUWNBpwfuDqLlkem8KgPumi
+	G+5eEwA8nA8nKzeXesrSnT1I/KzjYgfvWjt3KNk8fC3CYaVrWs9GDxYkwk309RR6d6ttgbjbH8y
+	JwACFvpHY2Gt/g+vOIvuAtVzzDA3oaRYAHm3KX2FVbqxF3vMUjINyMRa1PDsfaVss6I3BjGPAH6
+	k/AlwVDcGj5jm50LOjyvQ5NgIJ9GW6JgVLjPTHObRbKheTLCOu1UpN/ULowhJR6XDBliYrx4v4f
+	+yPvEkT3V1kY9Ko72Alx0A5tNgNQ3nFfze8pyFgY=
+X-Received: by 2002:a05:6820:c746:b0:71a:eb63:f39e with SMTP id 006d021491bc7-73ac69620dfmr19248806eaf.62.1798743627901;
+        Thu, 31 Dec 2026 11:00:27 -0800 (PST)
+Received: from archlinux.lan ([136.34.156.120])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e6735cd73sm29624629eaf.5.2026.12.31.11.00.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 10:42:41 -0800 (PST)
-From: Stephen Smalley <stephen.smalley.work@gmail.com>
-To: selinux@vger.kernel.org
-Cc: plautrba@redhat.com,
-	omosnacek@gmail.com,
-	jason@perfinion.com,
-	jwcart2@gmail.com,
-	cathy.hu@suse.com,
-	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 9/9] ci: run CIFuzz for pull requests against any branch
-Date: Thu, 31 Dec 2026 13:42:22 -0500
-Message-ID: <20261231184223.539356-9-stephen.smalley.work@gmail.com>
+        Thu, 31 Dec 2026 11:00:26 -0800 (PST)
+From: Danish Khateeb <danishkhateeb03@gmail.com>
+To: Christian Brauner <brauner@kernel.org>,
+	Paul Moore <paul@paul-moore.com>,
+	Serge Hallyn <serge@hallyn.com>,
+	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>
+Cc: Bradley Morgan <bradley.morgan@linux.dev>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	=?UTF-8?q?Ondrej=20Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
+	John Johansen <john.johansen@canonical.com>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	James Morris <jmorris@namei.org>,
+	"Dr. David Alan Gilbert" <linux@treblig.org>,
+	Adam Williamson <adamwill@fedoraproject.org>,
+	linux-security-module@vger.kernel.org,
+	selinux@vger.kernel.org,
+	apparmor@lists.ubuntu.com,
+	linux-fsdevel@vger.kernel.org,
+	regressions@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Danish Khateeb <danishkhateeb03@gmail.com>
+Subject: [PATCH v3 0/2] userns: don't ask LSMs for CAP_SETFCAP on creation
+Date: Thu, 31 Dec 2026 13:00:21 -0600
+Message-ID: <20261231190023.147890-1-danishkhateeb03@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261231184223.539356-1-stephen.smalley.work@gmail.com>
-References: <20261231184223.539356-1-stephen.smalley.work@gmail.com>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -102,41 +112,37 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The CIFuzz workflow runs for pushes to main and for pull requests
-against main.  A change that is staged on another branch of this
-repository before it goes to main is not fuzzed until it is on main.
+Since commit 2397c70f7645, which is new in 7.5, SELinux and AppArmor
+policies that allow creating user namespaces can still stop them from
+mapping uid 0. In Fedora, the lightdm login screen is gone because of it.
 
-Drop the branch filter of pull_request.  For a pull request the action
-fetches the merge of that pull request from this repository and builds
-the fuzzers from it, whatever the branch it is against.
+v3:
+- Revert the two commits, as suggested by Paul, instead of skipping the
+  check in SELinux and AppArmor.
+v2: https://lore.kernel.org/all/20261230130025.11225-1-danishkhateeb03@gmail.com/
+v1: https://lore.kernel.org/all/20261225024254.88465-1-danishkhateeb03@gmail.com/
 
-The filter of push stays: for a push the action looks for the pushed
-commit in a clone of the main branch of this repository, and when it
-is not there it goes on with what it has, so a push to another branch
-would fuzz main and report that.  So does the restriction to this
-repository: in a fork the action would still take its sources from
-here.
+Mickaël: this means that denying CAP_SETFCAP with Landlock no longer stops
+a task from mapping uid 0 in a namespace it creates.
 
-Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
----
- .github/workflows/cifuzz.yml | 2 --
- 1 file changed, 2 deletions(-)
+2397c70f7645 is marked for stable, but no stable tree has it yet.
 
-diff --git a/.github/workflows/cifuzz.yml b/.github/workflows/cifuzz.yml
-index c3b57e27d1b4..90f32098e1cd 100644
---- a/.github/workflows/cifuzz.yml
-+++ b/.github/workflows/cifuzz.yml
-@@ -5,8 +5,6 @@ on:
-     branches:
-       - main
-   pull_request:
--    branches:
--      - main
- jobs:
-   Fuzzing:
-     runs-on: ubuntu-latest
+Danish Khateeb (2):
+  Revert "userns: security: Inform LSMs of capability check during
+    userns creation"
+  Revert "userns: Let LSMs deny the CAP_SETFCAP snapshot for mapping uid
+    0"
+
+ include/linux/security.h       | 2 --
+ include/linux/user_namespace.h | 5 ++---
+ kernel/user_namespace.c        | 9 +--------
+ 3 files changed, 3 insertions(+), 13 deletions(-)
+
+
+base-commit: 98540d5e5c12be07ea1ea735db8e9f76a9eb5b51
 -- 
 2.56.1
 
