@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798742562;
-	b=AfjXI8FK/8F4GVcR6pIYW/unHAH4bvy3SzLVRFx9xPoleI15a/Tr2nVGITc50jrq608q
-	 tmGKaBCT02lIu03w6f7o7xgX+mbGj/GvlmZfY/+iQlRQJwSKId3p2qvXnTWNyhFEEkBJb
-	 2FVC+eoyng6iCea9++JMrOa1WdhtLb8gA8KOYDvvnQGcsfHZGv5eRp7wOXa8qcB3F4PlG
-	 SNnfZ2qitYlGmRFcuI0rLlAT2OnIQd7KwdIwx2/IxTJ/Ig5ZY9gSj4JsBhpGyOXoBU0XV
-	 GUJfeNJs5G4mfPTuO+HG1tCwQSYHD+oTjrhGOEU5rU7qCi3mCY7uDJgpCQb6iXUbtvA==
+	b=rN43F3n+FsPj5WRddV8fbTVD05ZOWQIPAIWHaMs4orK/WiElKMCrUCvqras7An9m4F4y
+	 aJEJgkoIO5Bth8OCW7oO0zpbxUh+4yrgbEZN8282izWrQ62+R5QJ6dy3hASd+CiTGM01U
+	 mP88zLBMbNKdeAcFJW/glr4VbLJSr8QX2JAAGpf5aAAACczvIkbVoR/q/aBIqsw8Y7YP+
+	 kh3Tkr9We8rpd6gQBH+hVPnVCqtHqix93AXVVQSov3XuNvHxi+lvTfA9pLlw7IpCv+yO1
+	 mMjI5iuqSQtIGvIHQu8kSScK1c33hYUvH3v5H7QK/bEVS161aShzxJbrueuad/3v2kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798742562;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=NndrBd7tNDFSbYQ/aYxtOyW61INfC9Uz0FU9BfzkL0c=;
-	b=3ykJvLEx8Fxgbi0mS1nBuLYvQR3xLXwpswt4j6BXGyD54UypFssx72mcumnnm+1/T4qi
-	 TrZoqYeqQtCz7PJZY2CywPglO/Vd54/f4wunYRNj1/wjAs5ybGBtx/UXQ+Lhr9djqDzFK
-	 UpR7Pdv4PW2QIxEmSMMcInojal/3EPbV4TcrorMcEe7Fw/+FWgG/UXTnY/by5btZ8b0oW
-	 5R4QxN9k1Qr68wZJryf9F+/8xN7/ZemCAVZPUjqNTxMymzBY0huzJXiVaLw5br3liBoHX
-	 swTgiZHwdhF6qbp38RePOi4IFoafdIYgrc7yYW0+AB+DT7ukMST2MFC6lv+LLhizZ0A==
+	bh=KL2uQChKc74DCGfSLHSTU6AvRVK6VcGS3ww1qjXZenM=;
+	b=Cts4M6Gcfs3tkBnF6Nw24TDLWjP6VRquQXbd+rd2OMiGJ7xiAUdkaczj/n6xoni9F2OU
+	 2wP62vI7s97TVLGtef9EHvUD0TYzG56JuJPH8L7B5zyLJ6pjm691eg8Uk8A58cFfZh913
+	 tR5K907cMlkGGmNwnPsEwkaaXXif3/m5UVxhYo7JVExkCe8MIPpU0R4AHzuw8AhGmtLsn
+	 detUVC7aPY1maUbwyBzQ754LZuMFz10gC5hT7fqVoyzy5nYofjOpNmmnzTZi5ms975hf/
+	 vwBQFV/WfqQ3IpEr7phIJ9c6yIxRS8D8wi4O5OzrXGM2ZL24XUT4f+ivsFf0o98uKzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CyIXv0qY;
-	arc=none smtp.remote-ip=209.85.222.180
-Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W3rheC2V;
+	arc=none smtp.remote-ip=209.85.222.175
+Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 395D1606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CAE4606A31F
 	for <selinux@vger.kernel.org>; Thu, 31 Dec 2026 18:42:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 395D1606A685
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CAE4606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CyIXv0qY
-Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-94f7bb4890dso1334924785a.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W3rheC2V
+Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-94c91e29ebaso1115102085a.0
         for <selinux@vger.kernel.org>; Thu, 31 Dec 2026 10:42:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798742561; x=1799347361; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NndrBd7tNDFSbYQ/aYxtOyW61INfC9Uz0FU9BfzkL0c=;
-        b=CyIXv0qYVZ56J9q07D91oM+CLY3ndc3HDvVddPdAr2lpfiLIzH7YcdXPXvsP5Bah5l
-         QiNcYJwu2RkZSXzXUBQKy++qMBopewe/0eo732mzJ4322TE6QkRqMIykjG3u3TbDMYvO
-         xqNenm4Rhhc2q2YIPDCJGOnn68/3ni2NCgkWcwe22XDREowz3DkCnygz1kfg7+DidCoH
-         nidrSVQBvowFfzFwQyD9STrCyeN9y5025/s6PQmfUt7dmjcfrd4Rdn00wGa90ROG7Wgi
-         lpaO302EGoJ8eL8QHXC/WuH1YbJuPtvFEKUad2fgzuAvbQBCen6VzW+2O0Z9JC4FsiMu
-         YqQQ==
+        bh=KL2uQChKc74DCGfSLHSTU6AvRVK6VcGS3ww1qjXZenM=;
+        b=W3rheC2VUAiRKvwPpg6eluj8BWMzoSoRmy6Ld5cwyidvFU1hzWR6o18topCQrZyGfp
+         IFbdP3gdm4rZSNfqrUJxSNx22VnNSHQl1ZoqLWSyRaQ+hJuqNEGEQxBb19Jj5fmooV4R
+         ZvGuDPT4KDAxS9ezPI4Nvk15K79vC0qMQ3Ay8GuQ2WpeDIYfXrTtC6YG5PbWQUbMZ/6n
+         b+LCkHS6jzPByy/KLiaIxh4LWXA0D/jsJ5x6jH8QgL0+SvqDXtYp04YTd9JHTy5p3WcE
+         fLuarA2xuLREcgxiYBDNJivg72e8Zu6L+a85mjktwoBCpKSF+aFW3uuJhD4KQUg/sV/w
+         MFbw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798742561; x=1799347361;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NndrBd7tNDFSbYQ/aYxtOyW61INfC9Uz0FU9BfzkL0c=;
-        b=ppnl1W+3oZTQRfgyOQHtI17UkcDVUAMlPzB28DyYurOmwEAKV0kujybjI63Y0vJAXb
-         fS3OemxlGaaBVYvMF5nMIwoaFcenR/foGZYvKbgwFhOVo7YDBuXrlYNnLLJY4Z+lqzFb
-         6z/rpvZ4i4YN5fAwH+o72nN8yzOnq5mqr+BrEEXtb37pAbvcbnbiYNuWPWk6AZQIskjj
-         7r2ydKxsoe4dEIrKRp6MfSOgx3FvfiMswGkLmBWTMojSzlyQU/9VqL7ZPgYxM+JNgddI
-         LjDB7QU2VjBlgP1WBLqIoTJW+M900sQHCVO6dJ7+PvCziM+tQiKi2dj/qMlxwYXcDu7a
-         1bFA==
-X-Gm-Message-State: AB4q+uGBUMXn+e6dw5Kc5LSL1AHKDdP+R4Q53OedeiTiKH/XSJEU6Wem
-	X5uxUgdkB0w0I4rrBAfD4M7cs3RfroJs+Pe0dqZWk2/mNbGdzN1g3RZbl8a5N5cP
-X-Gm-Gg: AZFdTZfvFRTsTleAiQdtLrtVw7CAdiEmbQGaYttKBlASDSkNhxWYFNtlFcWjsJDWglO
-	1YgMG2pGIg5DZTLvtGdkDbUtF8gWIEmL1lvABrMfOLkUlPMWYu9F+9nItZbB0Kgav9jhcnsdtym
-	N7oRcOgh8AWFXJNHiJCA4oifIrmUorN1Lfu7rjX0g96TCKM3Li9DvfobxM1M6s4L5a3qqCg0BcT
-	7c0AIUBfQ6gvD1KAU1kcMAcIut+JXMm7VPa9cA8aLJUoDrxIIksgq78k9gaiQpz+WKZenYP9mWE
-	8zg23k4SZbW903+1KnCa0SO/ulo8DcwOUvzX5vkU3SDPFN7cvraSEIACgBDhUmxmqXkoHgjsU/U
-	WymcfPQ25zAru1D2FpkFBBCjBY/tg56Q/hbSjoI/CJF0bvFNJUvAwBD7rMJ3RY6hBSc/Cc64DJP
-	d076TisMlVw5x4u7jzy8aSeoSJIw2HKKDMn8ZrLGyv9fzggW36TPzXejqxPgMWHeA3f4+spPllS
-	SvcJR8cICDCJYuyLN5ScszjFgtaqvwjb++V1qqZvI0r3/ZOpqB6Z0mYB49DIqRhKlVFFACMVBOf
-	7WveqfAqD+Vsq7seXJF3NsGOtrWp0UjgJxlRvHC4HP66B70xXnObXyt3LLeLkSdXNq8N/Zyl8V3
-	8/UY+Njn3oX01HwVgsYRfJjbqTHx5UaM7Wiw6SBJ7aaBuDy9ogn5T63sb89YWxPs4S9qRtjpPiA
-	GxF8Yp/pKZ8UyGgjrdXuUcbBaCdMxJ159bJghjae1/yQpNtBH8dRUcfwq3Tl2ILRLrH4mo
-X-Received: by 2002:a05:620a:45a3:b0:949:5e26:e92c with SMTP id af79cd13be357-9562ba389c9mr5545709285a.72.1798742561166;
+        bh=KL2uQChKc74DCGfSLHSTU6AvRVK6VcGS3ww1qjXZenM=;
+        b=M1ij60FIs0w7hpgYZCTPusdMstUpHsQIoXq84/vmbrywFb4maplK8xu/lLBrZFMpCS
+         v+odor5lYGNK4MkIjej9VfO32wHd+elDJO4TA4achq/8JiuUpapqRbMGJja4nyskEnbP
+         BBYVnzg/yH+0q8WmAuljhnB6RUdqT3KjbJq7VpOf7e6IRfRcC54zJJmVmAqOb1OIE+mE
+         RcaoJdlwPmpEXcEAOjFPHCnoB/YmIGg4wAFKR+70a44oJAQTPj3itviGFR4AfopxoA4r
+         ve0fmKRf7JA1Y8adnnykYljFnunHRIy7+QFChvYQuPuBRHchmrvxC1YQiu5R4KawdUNG
+         XgUA==
+X-Gm-Message-State: AB4q+uEhjPIxtaZUEtvrppb24ScB5ExhCFXFYb4+bOfh4Wawvfiv0Ms9
+	s2OdMPLAXRBzNGjk5PF8myKQHGbIV9sss18W9EkDqaEjgh2qbYqNC8J5P654+AnD
+X-Gm-Gg: AZFdTZfZ6dOClDjGBDIjZIJFXfIB6++rmdBytPfEOx+GVhO3Iw8BiF/CVkdeEe9HTpG
+	LrtXdUV17qsyx2mpUsVl+9C+9RQK2Zh74PkstokSmV5YLxqbywGIps1tlff5VBMzcTE+ur/Ygvh
+	LWrSFr3bxaf7AzTLPDvMgG02Jm23cKcfKcW3wbsug1Rscq3W2Lvd3iAem8VdSHN5h/cHOPcYMKD
+	qQADhsL78XyP6owzpLbDjVVLPzVtUVKvrB/7oeAEGMLXAUOqIw+fcuqGA+rWmBVPZdIFN+I1TnA
+	JU7og4zguaWDRiAkcNISB/evdA/xmcO8BbCn76Z1ot8dylV1BydCPUjSCfO5i0KGa4EpP3qRJJe
+	2RtirC0z5hdvuKeOBKCkvXw+MJ+O/50NsZ8hCDmaeLvfNIQBn3w5VMmvpEVhQldz955xc7qzsfo
+	N0Fe9OmICFrjeo0MqC8ZL7NHI0XG5vg8OzM87eiReLTpOmrYCeZBxjlwrVCxveaNQZ+cE5s+CI6
+	rwdEhhfoKn3F+C/ByTLnXwqjoy0CxLzlfCfXRxIC+i8hskET7vddeQbSM+oq6N462VVLZoQGQFr
+	HW5nuqr7GNPF+MYmLutWFHTiUhkKEuhvXF1bnIlJ5cW3kUPXj2WfS/IkjzvKkI3j75sw9q3GEFM
+	eKIC9AzafJ5v6Ys6tipqGeTdHZ3cKJESM8COEVEqoWi+buuBihHAAz7EhdUbgm15Y7ww06BfrJh
+	8iA5IYrbK5fNRqUQm60FwH67tQBg3Td5dKF19COAbu+fjAplANyjjt9rnr6VhaE60ZpfWW
+X-Received: by 2002:a05:620a:f04:b0:952:1549:b722 with SMTP id af79cd13be357-9562c1f054dmr5448622185a.57.1798742561628;
         Thu, 31 Dec 2026 10:42:41 -0800 (PST)
 Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df522d83sm2836238385a.18.2026.12.31.10.42.40
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df522d83sm2836238385a.18.2026.12.31.10.42.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 10:42:40 -0800 (PST)
+        Thu, 31 Dec 2026 10:42:41 -0800 (PST)
 From: Stephen Smalley <stephen.smalley.work@gmail.com>
 To: selinux@vger.kernel.org
 Cc: plautrba@redhat.com,
@@ -87,9 +87,9 @@ Cc: plautrba@redhat.com,
 	jwcart2@gmail.com,
 	cathy.hu@suse.com,
 	Stephen Smalley <stephen.smalley.work@gmail.com>
-Subject: [PATCH 8/9] libsemanage/tests: pass CPPFLAGS when a test is built from C sources
-Date: Thu, 31 Dec 2026 13:42:21 -0500
-Message-ID: <20261231184223.539356-8-stephen.smalley.work@gmail.com>
+Subject: [PATCH 9/9] ci: run CIFuzz for pull requests against any branch
+Date: Thu, 31 Dec 2026 13:42:22 -0500
+Message-ID: <20261231184223.539356-9-stephen.smalley.work@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261231184223.539356-1-stephen.smalley.work@gmail.com>
 References: <20261231184223.539356-1-stephen.smalley.work@gmail.com>
@@ -104,121 +104,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Sixteen of the regression tests are compiled and linked by a recipe
-that passes $(CFLAGS) and $(LDFLAGS) but not $(CPPFLAGS), while the
-other forty recipes of this Makefile that compile C sources pass all
-three.  In a build that names the headers of libselinux and libsepol
-in CPPFLAGS, as a build of this component by itself against a DESTDIR
-does, those sixteen tests are compiled with the headers of the host.
+The CIFuzz workflow runs for pushes to main and for pull requests
+against main.  A change that is staged on another branch of this
+repository before it goes to main is not fuzzed until it is on main.
 
-Pass $(CPPFLAGS) in these recipes too.  The recipe that links
-libsemanage-tests from its objects is left as it is.
+Drop the branch filter of pull_request.  For a pull request the action
+fetches the merge of that pull request from this repository and builds
+the fuzzers from it, whatever the branch it is against.
+
+The filter of push stays: for a push the action looks for the pushed
+commit in a clone of the main branch of this repository, and when it
+is not there it goes on with what it has, so a push to another branch
+would fuzz main and report that.  So does the restriction to this
+repository: in a fork the action would still take its sources from
+here.
 
 Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 ---
- libsemanage/tests/Makefile | 32 ++++++++++++++++----------------
- 1 file changed, 16 insertions(+), 16 deletions(-)
+ .github/workflows/cifuzz.yml | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/libsemanage/tests/Makefile b/libsemanage/tests/Makefile
-index 9bcc8bb803dd..7932be5676ef 100644
---- a/libsemanage/tests/Makefile
-+++ b/libsemanage/tests/Makefile
-@@ -159,20 +159,20 @@ test: all test-ro-store-policydb test-read-lock-release test-install-stale-disab
- 	$(NOT_WITH_LTO) ./test-genhomedircon-shell
- 
- test-config-empty: regression/test_config_empty.c ../src/libsemanage.a
--	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=strdup $(LDLIBS)
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ -Wl,--wrap=strdup $(LDLIBS)
- 
- test-ro-store-self: regression/test_ro_store_self.c ../src/libsemanage.a
--	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
- 
- test-read-lock-release: regression/test_read_lock_release.c ../src/libsemanage.a
--	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
- 
- test-pending-user: regression/test_pending_user.c ../src/libsemanage.a
--	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
- 
- test: test-failed-commit
- test-failed-commit: regression/test_failed_commit.c ../src/libsemanage.a
--	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
- 
- $(TEST_THAT_WRAPS): test-failed-install
- 
-@@ -185,7 +185,7 @@ SLASHES_WRAPS = semanage_findval semanage_findval_last sepol_context_check getpw
- test-genhomedircon-slashes: regression/test_genhomedircon_slashes.c ../src/genhomedircon.c ../src/path_subs.c ../src/libsemanage.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) -D_GNU_SOURCE -ffunction-sections -fdata-sections $(LDFLAGS) -Wl,--gc-sections -o $@ $< ../src/path_subs.c ../src/libsemanage.a $(addprefix -Wl$(COMMA)--wrap=,$(SLASHES_WRAPS)) $(LDLIBS)
- test-failed-install: regression/test_failed_install.c ../src/libsemanage.a
--	$(CC) $(CFLAGS) $(LDFLAGS) -Wl,--wrap=rename -Wl,--wrap=is_selinux_enabled -o $@ $^ $(LDLIBS)
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -Wl,--wrap=rename -Wl,--wrap=is_selinux_enabled -o $@ $^ $(LDLIBS)
- 
- PARENT_WRAPS = semanage_findval semanage_findval_last sepol_context_check getpwent setpwent endpwent fopen stat semanage_fcontext_iterate asprintf
- COMMA := ,
-@@ -194,7 +194,7 @@ test-genhomedircon-parent: regression/test_genhomedircon_parent.c ../src/genhome
- 
- test: test-stale-kernel-policy
- test-stale-kernel-policy: regression/test_stale_kernel_policy.c ../src/libsemanage.a
--	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
- 
- $(TEST_THAT_WRAPS): test-genhomedircon-nested
- test-genhomedircon-nested: regression/test_genhomedircon_nested.c ../src/genhomedircon.c ../src/libsemanage.a
-@@ -209,11 +209,11 @@ test: test-check-ext-changes
- 
- test: test-verify-kernel
- test-verify-kernel: regression/test_verify_kernel.c ../src/libsemanage.a
--	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
- 
- test: test-verify-linked
- test-verify-linked: regression/test_verify_linked.c ../src/libsemanage.a
--	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
- test-check-ext-changes: regression/test_check_ext_changes.c ../src/libsemanage.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
- 
-@@ -234,30 +234,30 @@ test-ro-store-policydb: regression/test_ro_store_policydb.c ../src/libsemanage.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
- 
- test-install-stale-disabled: regression/test_install_stale_disabled.c ../src/libsemanage.a
--	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
- 
- test-ro-store-clear: regression/test_ro_store_clear.c ../src/libsemanage.a
--	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
- 
- test: test-ro-store-cil-cache
- test-ro-store-cil-cache: regression/test_ro_store_cil_cache.c ../src/libsemanage.a
--	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
- 
- test: test-ro-store-commit-num
- test-ro-store-commit-num: regression/test_ro_store_commit_num.c ../src/libsemanage.a
--	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
- 
- test: test-ro-store-records
- test-ro-store-records: regression/test_ro_store_records.c ../src/libsemanage.a
--	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
- 
- test: test-ro-store-unreadable
- test-ro-store-unreadable: regression/test_ro_store_unreadable.c ../src/libsemanage.a
--	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
- 
- test: test-stale-linked
- test-stale-linked: regression/test_stale_linked.c ../src/libsemanage.a
--	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
- 
- test-genhomedircon-user-home: regression/test_genhomedircon_user_home.c ../src/genhomedircon.c ../src/libsemanage.a
- 	$(CC) $(CPPFLAGS) $(CFLAGS) -D_GNU_SOURCE -ffunction-sections -fdata-sections $(LDFLAGS) -Wl,--gc-sections -o $@ $< ../src/libsemanage.a -Wl,--wrap=getpwnam_r,--wrap=semanage_fcontext_iterate $(LDLIBS)
+diff --git a/.github/workflows/cifuzz.yml b/.github/workflows/cifuzz.yml
+index c3b57e27d1b4..90f32098e1cd 100644
+--- a/.github/workflows/cifuzz.yml
++++ b/.github/workflows/cifuzz.yml
+@@ -5,8 +5,6 @@ on:
+     branches:
+       - main
+   pull_request:
+-    branches:
+-      - main
+ jobs:
+   Fuzzing:
+     runs-on: ubuntu-latest
 -- 
 2.56.1
 
