@@ -1,72 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798753336;
-	b=ocPjSIULpZ/1+9PR1UeEoaMsE7S8Hp7pEC0HZUTZfUr+lRLIANUIReqLGWnaBlZ+Rw78
-	 VTinogut0/IgqINBDK2v+iIi0+rkhvCpPyXeh8IVXtzAfMu4w9mnGGlNR36XW6q9gB0kV
-	 mY2jNvLCIGH5MwP8h9y5lkpjbtqr9Q9Pll2r0blu5DCWEJGafHxwH6NDCpYplrYTnefAL
-	 qvB8yoCE3b8Lm062weMNsHgn7kxUDfnPBitXURDJWy5e+VPeyWPK+giRVZcCvgpRHjm3U
-	 E8vfjHrorP86f7e5FrCv9wknnCe9F7zO4go4zExB5nb19CttmQpj14mUUIeIFsGAKvw==
+	t=1798755650;
+	b=tzlK+rwbFISq1fFBQ8/UHrjEBGss6Z7Vax75/3LfFhymnV1UZ15kyBYEyKGVYqlX/9wJ
+	 2nZSGS2q7VispN6b29n4YGZXPLVBD0WS2ZNJkQQXgLPQ8UP1IOIGyo1+FHF6LlBllHJHX
+	 UNENIysHqZ0pfD2UOJm0JuTmA0RkJjjKiIEQLFMfSZxys6d8nIeSHA1w9l07wXkHWYJ+E
+	 OjeHxhWWhqMMAiEjFzgWFmd/PLk8la19dKMOA0hLT9R+IosaJ4SHwNUcmEsQQIw+UTcDu
+	 lbxrNWmBWeC9isUJmuyUoTBeruCwn1wHzh5u81SPpB/aycF5aVHCjkEkTCWDUjz7LJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798753336;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=wzFEylZPLs01bdfdliIBqj8MVw/mH07b8+uUnp/ZTIM=;
-	b=ozcOTtnmjvrNBNXWCqR27dvPu1yUmZVNZEIUUqZ80hL1KxXewc4XYdh+QdOS5XUXiZpO
-	 9h7fCGv0EfHlOuJjZDv1kpcpHKJ5DPZ4+9Ao+yrqQ3NQ6/1R9hRnhWUKsHKWKUOu+YBR9
-	 oCbpZgqpXe1xlklyAdZRROrYL0ACq3LfyzPZ/R9UyP0RweYyJF1RIm+lX8dtfc8AAg5l/
-	 ldMOCDR7CuiCK8A5jLCWqgB520twuyRuhiB3xGprKLMK0rOY+wXdpvm8oj9KiVpoqZ6p0
-	 Pmstu0KC28N3UbQTiq3nPAE/JfacEIf0WTZPifBKia8sN0UivMQ0xyxF1RVn0U+ObTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798755650;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=BxOMqfQPoh6dhAwlwLP9/HHnJB6B1F18GAXe4n0nCew=;
+	b=IvNf4P+HQ4XXBP/uQ6yJCZ2Lm2fuGD1GQ3FqesqDsbzoxHyZt9Cw57nfFn4iRWbCIBDg
+	 DYvtIkR0zgUfLdnSX6PbkZhwzeonm/E8+p87jvWnB9fwMuojhxFBlhz1yj5Ap00BvGe9c
+	 iOjwMGEdvpwr00LoWjzOdoZCmyfEbG/8vmEv5mZv0H5HkXbcAW9gKjNoD72aAvy3mvHfa
+	 Llk5zfjDwdQOS67aRzXgvpwVMYRpKYjWx0l4i1DJ2/CAd7SHfktLaSKgRPC06PlHyRv7a
+	 Ho7mlenFvGWGm/EGtmnEKuPDmsnsN45Rtp6Fy18PuaJPl9yDz2jBAQgvsoAsMlO26cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hallyn.com;
-	spf=(null) smtp.mailfrom=hallyn.com;
-	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=fMcXEcPV;
-	arc=none smtp.remote-ip=178.63.66.53
-Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ozl5Wchl;
+	arc=none smtp.remote-ip=209.85.161.44
+Received: from mail-oo1-f44.google.com (mail-oo1-f44.google.com [209.85.161.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA5BD606A683;
-	Thu, 31 Dec 2026 21:42:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA5BD606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
-Authentication-Results: smtp.subspace.kernel.org; spf=tempfail smtp.mailfrom=hallyn.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 030AB606A684
+	for <selinux@vger.kernel.org>; Thu, 31 Dec 2026 22:20:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 030AB606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=fMcXEcPV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
-	t=1798753332; bh=V4EfZKM1lnI0o7TvQmMDLP4/LmRJ3assk5hRK4drU9A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=fMcXEcPVXnHduZ24qD4l3Gtm7wSMwvti5BM9iAwoupDejjO+xUVEUEtU1awC0IWjh
-	 WLKrX0e9rNdUWID1GUhvRv7E00ufuzW3x47oTPocX9Myz2csd8eHWcbw5B7c7AaL+i
-	 6cpI+O/rza9EUJ3bgXH9yUZ7dpLpdQgxJqdRWDbu7Ql7NRGZn+eR6uSB+K4yT+Buxb
-	 4VbaSeoWkjgi4JA0+3lMt7KNtIKS9VEU5FGonrU2pWqQ0UqPCDChTXrl2SdKed22yR
-	 85bXSWkVY3NVoqWmYgbqFP//mK7HlOVgpfEF7gv5WsAw4A1BWdVqtRmsAVMY9V3x6G
-	 vyVqYHmqpH0IQ==
-Received: by mail.hallyn.com (Postfix, from userid 1001)
-	id B39B8402; Thu, 31 Dec 2026 15:42:12 -0600 (CST)
-Date: Thu, 31 Dec 2026 15:42:12 -0600
-From: "Serge E. Hallyn" <serge@hallyn.com>
-To: Bradley Morgan <bradley.morgan@linux.dev>
-Cc: Danish Khateeb <danishkhateeb03@gmail.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Paul Moore <paul@paul-moore.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ozl5Wchl
+Received: by mail-oo1-f44.google.com with SMTP id 006d021491bc7-6e560e00a86so5092715eaf.1
+        for <selinux@vger.kernel.org>; Thu, 31 Dec 2026 14:20:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798755649; x=1799360449; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BxOMqfQPoh6dhAwlwLP9/HHnJB6B1F18GAXe4n0nCew=;
+        b=Ozl5WchldCR3F50Q65qzMQA+jc9EBlKOymM1ovlmFEJTLc3+ilHP26VDZsoXT+EFem
+         xAYs1365SoZSaAj0RHXtZpgnPLSE0O9yKlVPuDZr9ugz/IEsNoE+ASGuyrG3x0jHH5In
+         PCX2RAMak22Y2UYR/HmYTgkTq93ZOWCxo4VGW1k4hbQYe3vtk4r9V9gRaUhvGyYBOTGu
+         g87X/bqNQ1vI6FjwwYNxGd7/oR9grNZ6G9Lb27GxLBY2elzYlQ+MVs7kHQmMiYxSS1Qm
+         j8EhOkTBHVLz1saC7J3fRVEUQYfDWwA8qHlYRJHX7z3XHL9C8GIDAIpJtUkc+RsI4KeE
+         DIqg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798755649; x=1799360449;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BxOMqfQPoh6dhAwlwLP9/HHnJB6B1F18GAXe4n0nCew=;
+        b=k8qb6Uwc6f2R5wqpYfI41RopAUwWbGrT/JXDxWr5cwPSHQds+CoYWR0Zh1Xk9PEuLS
+         eHss1A6wKTiVDbkdllBC1QzxtZEefwNrT9hPQk6rn5W+FQcxNqKJXMoDZGH3KHkj0XNW
+         d0qNzXDG6raLCn1ivq+z8Akp+qsZKMsVfC0eD6XCan4dygLmSd1OLk3r08KnanE0tWXj
+         1RpeH1fnjWHa5TnForLFFTxPsCAA8Q4fyjBzE8JN2vLxva2mx+YX+zU/2MgXEZmZSQIw
+         A8AlTlFSJIb3YZtxw7sGFlmIDP6yYwfApBd5P1qYTrTICm6LrlGrV+2x5JZpemK5uHZR
+         weqg==
+X-Forwarded-Encrypted: i=1; AL+hErHboGhwxv3o9u8xN++UzaARico6gzxps9bUThaT9PbywYvAi6s+f2/pmmXy7ypSwtNSaEy7nhWz@vger.kernel.org
+X-Gm-Message-State: AB4q+uHqTROl0eex4gG2i3nPjnA0tvKEDc/hv+VUQ9zqgxP9oJALw4VI
+	xn3A40bHnMlZ7frSBhJiIJj3tuXTYZ4AiXgUjVZ7wyZlq5gny3qIRVFb
+X-Gm-Gg: AZFdTZcyK0n9eiG96Nvmc1yF6m5g86lxpeKiXJlo6QvY6r621qIh6lkl1bRR2559r1w
+	8IHF62FTCg3NsJWY72gLQdw8VlQ/5h/JV4T8xKll6au94/fo0WjQn7E7R2mJ+ZMJjEate8scs9B
+	7S5yyIswzJd1vVyyhXZ1153RpomReKFEo7phv5oKSvCPhWe5FF+CcN3OdS7vUuEuT2nSXtPE4Ro
+	fAZLmWsz2tdvZPaS7O1MyKJG6RECofaKNeovglBcldR/botQqx1a1W/GoUqeBBwd/QmXMd8HdmK
+	uKauueWfZSVb0c3RrPA921mp9a16s+O6+QRUQsCmD7Rn5R/pGgOEUXCUnvtKfsMoQOoY1vJsOvD
+	EzD1NQrCn/a+NsoPo5ld7ruyQ9yqC8cU6Ajymsyo7O3LFO6uhzsOlgSo/t0kE42TvanGGDSavmc
+	6CPWAhIlrhzZ7SCywzzLyw3VS9vospE3NoxQ3sn4nTsbcr6ZdKh60aLZy0I5FGlmmo6QQBvpUfK
+	2/6FfqAC5H1cuDG8yejY2+K7rlBUmqpvWkBOBIBSCMOD6yd6geEihUFmgC3RXiQ66GTM5V1KoBO
+	fRYnXJEX/FaQjLXj5WOczH1DUSwOWnMBf9HEvtMhvNu0IpwOPCfnIbFc7Oc0KKCWRu1h6gTOc48
+	3YN85oMfxo554QuVMsQ==
+X-Received: by 2002:a05:6820:61d:b0:726:f21d:d2fd with SMTP id 006d021491bc7-73ac49a2620mr23786890eaf.19.1798755648935;
+        Thu, 31 Dec 2026 14:20:48 -0800 (PST)
+Received: from archlinux.lan ([136.34.156.120])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1dbed4sm37097685a34.17.2026.12.31.14.20.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 14:20:48 -0800 (PST)
+From: Danish Khateeb <danishkhateeb03@gmail.com>
+To: "Serge E . Hallyn" <serge@hallyn.com>
+Cc: Paul Moore <paul@paul-moore.com>,
 	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>,
 	John Johansen <john.johansen@canonical.com>,
 	Georgia Garcia <georgia.garcia@canonical.com>,
-	James Morris <jmorris@namei.org>,
-	"Dr. David Alan Gilbert" <linux@treblig.org>,
+	=?UTF-8?q?Ondrej=20Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
+	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Christian Brauner <brauner@kernel.org>,
+	Bradley Morgan <bradley.morgan@linux.dev>,
+	"Dr . David Alan Gilbert" <linux@treblig.org>,
 	Adam Williamson <adamwill@fedoraproject.org>,
-	linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
-	apparmor@lists.ubuntu.com, linux-fsdevel@vger.kernel.org,
-	regressions@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] Revert "userns: security: Inform LSMs of
- capability check during userns creation"
-Message-ID: <azbMNO6vczfN6FR0@hallyn.com>
-References: <20261231190023.147890-1-danishkhateeb03@gmail.com>
- <20261231190023.147890-2-danishkhateeb03@gmail.com>
- <EE1D338B-6727-40C1-AD95-4ADDC4967C20@linux.dev>
+	selinux@vger.kernel.org,
+	apparmor@lists.ubuntu.com,
+	linux-security-module@vger.kernel.org,
+	regressions@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] selinux: don't check setfcap when creating a user namespace
+Date: Thu, 31 Dec 2026 16:20:45 -0600
+Message-ID: <20261231222045.157917-1-danishkhateeb03@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <azbI4ydIgHV3WwhX@hallyn.com>
+References: <azbI4ydIgHV3WwhX@hallyn.com>
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -76,66 +111,17 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <EE1D338B-6727-40C1-AD95-4ADDC4967C20@linux.dev>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 31, 2026 at 07:11:17PM +0000, Bradley Morgan wrote:
-> On 31 December 2026 19:00:22 GMT, Danish Khateeb
-> <danishkhateeb03@gmail.com> wrote:
-> >This reverts commit 8db7265b44a2fcf613aaf0666573b256bb94520b.
-> >
-> >The next patch removes the only check that passes CAP_OPT_USERNS_CREATE,
-> >and no LSM looks at it.
-> 
-> Huh?? What does this have to do with the bug?????? 
+On Thu, Dec 31, 2026 at 03:28:03PM -0600, Serge E. Hallyn wrote:
+> I'm curious, what is the goal of this mapping?  Is there a reason why it
+> can't use a different uid than 0 for the nested mapping out uid?
 
-This, nothing.  Except that the fn it adds a flag to isn't
-used after the next revert, and that is 100% the cause of the
-regression.
+It's only there to mount devpts, which needed uid 0 mapped before v4.9.
+bwrap --dev still works here without it, so no new API is needed. That uid 0
+is just the user's own uid on the host, not host root.
 
-> Unless I'm dumb and this is a hidden cause
-> 
-> NAK. This will have a user later
-> 
-> >
-> >Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
-> >---
-> >
-> >Notes:
-> >    An LLM was used to help with this patch.
-> >
-> > include/linux/security.h | 2 --
-> > kernel/user_namespace.c  | 3 +--
-> > 2 files changed, 1 insertion(+), 4 deletions(-)
-> >
-> >diff --git a/include/linux/security.h b/include/linux/security.h
-> >index 16483d552be6..1b58f53cce16 100644
-> >--- a/include/linux/security.h
-> >+++ b/include/linux/security.h
-> >@@ -75,8 +75,6 @@ struct nsset;
-> > #define CAP_OPT_NOAUDIT BIT(1)
-> > /* If capable is being called by a setid function */
-> > #define CAP_OPT_INSETID BIT(2)
-> >-/* Is capable being called from the user namespace creation path? */
-> >-#define CAP_OPT_USERNS_CREATE BIT(3)
-> > 
-> > /* LSM Agnostic defines for security_sb_set_mnt_opts() flags */
-> > #define SECURITY_LSM_NATIVE_LABELS	1
-> >diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
-> >index 2a5ae7f338f9..46e0ea2bcad0 100644
-> >--- a/kernel/user_namespace.c
-> >+++ b/kernel/user_namespace.c
-> >@@ -134,8 +134,7 @@ int create_user_ns(struct cred *new)
-> > 	 * audit: the creator may never map uid 0.
-> > 	 */
-> > 	ns->parent_could_setfcap =
-> >-		!security_capable(new, parent_ns, CAP_SETFCAP,
-> >-				  CAP_OPT_NOAUDIT | CAP_OPT_USERNS_CREATE);
-> >+		!security_capable(new, parent_ns, CAP_SETFCAP, CAP_OPT_NOAUDIT);
-> > 
-> > 	ret = ns_common_init(ns);
-> > 	if (ret)
-> >
-> 
-> --- Thanks!
+Existing bwrap versions still do this, so the revert is needed either way.
+
+Thanks,
+Danish
