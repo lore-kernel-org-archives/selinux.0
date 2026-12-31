@@ -1,101 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798661120;
-	b=yqIi03upUAPQk8v881Q0Ou/i5S2IrnNI4R99YICvS4RUKApdeDffJsomo8XzfYCtjnSr
-	 K8JMoLY7tNDZoKsVQTGvf7CB2woR0eMBlXlB+PbzFVqaZOTw8lUmz9pRlpVFWkNspwcL0
-	 YKj7YHR3lE1EJdEfKTa0dYro7JAaE2k6G/J6XnMMVebbpa03uJ2+ddkyXwOGyC7bVq2Gq
-	 rSJUFGrpQcQoj2QswBEnibIpYwfD/v0twNkTgA/HiOBUO/QDGMGjZt1iuBMAEADpgzttO
-	 CKwhd5cD9qLva54ElT1hzIMCDVv0dGnJMuZNdlrRMeKxW54NXNiolY5Lxz+mlaPjgXg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798661120;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798742536;
+	b=y8FbShH0NZUlf/+vygO1vLqR4M81Uu/U03/iqiDWuNrP5hpz313fGEGSTo0cCw6SjeGR
+	 daLRrQS62vGgbXSLCpZssHpdB415xVGqrf02wnGXFcpJNnn1ui3qM+T6uUtVfJAjaoSHx
+	 n218UIIYOutps7bTGnOdPoDIDMWyVH18mCDcTLSTFjdX/6C5UTuJwQLpR2M+Lfh3Lw3ug
+	 PM4E5ZHicCWnt9BzX/cwWJrvzokBd4EIFkcc1jUgxF1sqibKoOv5XdPBoGZDaxbGzY3l2
+	 xF91woylxjvtQb1nHCDG7NXuDGB0dd0/4C1fLMR+7d+0BhypZ/SaaJGpv/ueoKyN6yg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798742536;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=/HGoh6DQndMkbtuky5flxYVDE2JOO2rErG9Q70s0MoI=;
-	b=KdbnTCISPFB9FoBgjjeRMpnvU5Mynfs4MGkjk2ANPSEgCsb0C0cmW3luzhPF07RJdq40
-	 3Rw2Ku5jvzkPiQ2T3k0Ft6GU6DY8Dy54yjpyoKM30HrZs8+2n/eixz8fSG9h8W0AHOUhX
-	 tIs3HJCLcye5YdKzQtvgcBOq9iuu9icC2PMSAHfq7y1iju54JF3bL+jWhhsTKnYgNHNdh
-	 kHSLZOYscjMUTVpYvpaaKlyLKDjbvPwuIzfvzeJQcprTxybCOYGUDkZxzZeSB9KYWvK0C
-	 r4f8DSa5mY46lLTohw/iiGO7tlD2/8/6SwSSvhJN/Jp+e0z1UOi0Eg4uMnkg45Ver1g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=RKO2GUl6cEEYE/bL+6dRP2KST+IpPeS10HQjOnEgZ8k=;
+	b=eNsSm0oAgOk8rM5M7I/+55PWloCVVTcwDHMptExtPDMAbO2c4WLmfDGv0rdsDIohEXE1
+	 Hrhi8oEGwdEHxehfgu0chWg1vZogTComqyOECzxiCfR3NCmUcVc+OWfKhIKL/eEQnq4mh
+	 nqLj5G+YlO+nP8XXUtvepldzhcYMHnY9ByZOI22nhv6J9d9zBN+C163MfnJOaWUufAgMm
+	 iMnd/w1GGN2QaPFnR0MGqmxsEoVuMCY+6kE4uMzPP/kLCzPy0z/3vnL3A/uvB4kJUqjqX
+	 E0a2wYZMWEv7qbPQJUDZN+j25rT65ukX5Wekn9JAkYLDVm4tv68VC7dVn60wTL0SIDg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XDekhI6s;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
-Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VCUVRXX0;
+	arc=none smtp.remote-ip=209.85.160.179
+Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A3DA606A696
-	for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 20:05:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A3DA606A696
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44A38606A31F
+	for <selinux@vger.kernel.org>; Thu, 31 Dec 2026 18:42:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44A38606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XDekhI6s
-Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b903d98bf6so73510997b3.0
-        for <selinux@vger.kernel.org>; Wed, 30 Dec 2026 12:05:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798661118; cv=none;
-        d=google.com; s=arc-20260327;
-        b=jOwyVGWVH7ET0i+OXpemWxt6FMAkw83v32vpCAh8M3U6MpDmztejvPLGNg5EKS4Frj
-         SERlazqlYWT3GltjRzRql3iHCN6MrcEqHGWUZ8PCwaXo2bHVa0RWlAtkJ9AnPyxCS7ZB
-         qZwU0pCKpRYkYzCs+8WIZFtnJdTuLxUH0i7s0eOBufG8DhvHYmRceQ2uEJPB3cxrVWaO
-         3FxeL7T9x9OVAsNsgfqMVkNIV7BTvvUMusSfcx3EnthoXFs6Kczr13BKng8GyS+TYml1
-         h67yCHDc26fBRIMI+dyfdPN26euo3OXEQNZxo4LrOt9W/PLNwOkbFcEHyoJQR3qgjMlS
-         wCzA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=/HGoh6DQndMkbtuky5flxYVDE2JOO2rErG9Q70s0MoI=;
-        fh=WA73V2RDXC1WyFD5+Yjs5WXoju83oIXLkDKipsNV1e0=;
-        b=HNJqvj9VUlSWxG4ARHyDrEMGD8t9/7h3X2Z6+rSeHMegJO6OHreQsRfzlZv4+epBZv
-         1dQuiPVdnWIt3OuOLVL2d5IeCm5YNj5xiOVnmd3fQDg2+1H1xlOXgNKMaRFIcPByyz2Y
-         fFzfkR5hmUaqrzcYawR8hXWUEzUpIbwyVhlkK5ITXV3dWU29LkhldZw8JvBxzXE/weXT
-         29jNJ7k0uDzG3tLUpg5mmIi+S+t7pcxmjabYTSGjWdZ3L1qi1pHti8XLk+lo2/EKoI/I
-         /MUVyi03sRBYDH8fT6Eo0LyFWE5aKXn/yBDI7QDDdyvvqsc8aogGLhKWzflk5JXmi78y
-         tyvg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VCUVRXX0
+Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-56076c6532dso91902281cf.0
+        for <selinux@vger.kernel.org>; Thu, 31 Dec 2026 10:42:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798661118; x=1799265918; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/HGoh6DQndMkbtuky5flxYVDE2JOO2rErG9Q70s0MoI=;
-        b=XDekhI6sEzQcsIzsizAk/+6E5PtVHPlGCkPHiLriSyfKVqVYmEXxznHz1VDRj+HJlr
-         /nOImnJrykIArw55snTV4zYEVjh8cVMRaGKloZNjdX76MqaP/jxbdz22vsN+YGGJkoEH
-         /s6/2hrSPimDWKn3Xx6JE76eG0uFQ/SZAlkMgCJA2duGQjgLah6Yi/vBbVvzpD7mE70E
-         5V7EO5Pn26qCLoqsBAB2Cr6n/uBojam3/ejoTgjgHFkNXrpn1Y4WyfidCIdAqDIiU7U1
-         bKJiQWxRFf3y9+IBwTp0FHdT0IFz/vBj20jdIn+FdABSIChH/2/cKyVHA18JwWR47mX+
-         5cmw==
+        d=gmail.com; s=20260707; t=1798742535; x=1799347335; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RKO2GUl6cEEYE/bL+6dRP2KST+IpPeS10HQjOnEgZ8k=;
+        b=VCUVRXX0brhTFPW5HwtDT3bprKhr03RVkSl24FtKibsnhHWDQiUgCMV0VEH7nCrITz
+         +tT3zVFSKUlPdy+ho6LOJKmkuWk+02nPa8aCZSrZ9C52AmEwbhoRRlstxuQIBcdF9bSF
+         Zq7TaVZBbT7W5mEQfi1p18+cVo4mm9T1JSv/3sCXlNuxBFTJ6Y4MR4jhNiX1Je0RX+Ma
+         6eIEvULOdx6sV+GH76+oplssN0U9mfM4u6vDCsHBw/lpgnwObf78CEgTPzGFq0iTWYp+
+         NBe5BJajenVnDw3TNJ/s8XCLuSDPcxy1w/FUsJmuXxW4i8ugItlZ0EsLTb0Ofr7eRuoV
+         UzIw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798661118; x=1799265918;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/HGoh6DQndMkbtuky5flxYVDE2JOO2rErG9Q70s0MoI=;
-        b=cWf3pzhrolrgjw9/VUcwJ7q2vrzsn6E55s1ZfzXL/Ma5+EafXFFEVn0uuelrurhHpu
-         k0J1U0lncfkNpU+mnyEXknOYlxOTdSubiLAfO2Cf3IfFmASyOAinGAMIQylStPbQGv3D
-         bleooq9vRDGzHi7/UNA8oa375SGNaqf6PL8ZgBX9BApfRJxf68NvcnuobNQ2W6QHkqIV
-         03xB3bRg67Mhcjqx0Pc1POVyIvYt3TozUzLLgUcOZtpDxHIcqdQ1CG/vw0esWF2GdqJU
-         oKLr/5p68gWGLHeh7dTjUWqrKs32XVEgmQmu5txGVd7Ydn3h29AQ0JT4Cb1aLGeQzP7l
-         mbOA==
-X-Gm-Message-State: AB4q+uGRPNsbcm95q5CKI9mkxPZV0gqB2dhjnmrf8WreJnuOuP/BhFSF
-	14P8C6aznvnZZSXELymoK0IHmLk3piOWDzFSIku92W5JnvrGqn91ewvrof5X+zBOu3D11mecKxS
-	q0dDU7zOTfue4B2EtWh26WOLEJyrWP7hC4cpv
-X-Gm-Gg: AZFdTZeKB29hhTgLIEzdi0NRPpBFUfXt3N03LwRX74f2w/VyFk9uW0I5FXpylI+K+X+
-	WFGQAuBW/KptSU5/SMjDH8XIRklkiCtTv1yoOwDHxQmS8wXrZOWmfmoahoCl1MIag2kT8NW0zDz
-	a+EBZFBGI8p1CESBrvdR7F1MXVABqFIItjzoSdGZ97mXJwaMzskGYRlryHMFPUEr3/XrrUhf7aa
-	jbqoLmgDLyifkjwm0GJzF2ANmWLD9X1e0qShf28cYMg3YLIaTeASHZ82jC4IEn3EMbsiHrXQQSy
-	QZdiymxwzNnq5dI+hLrJd0RGOXwmWAG2GWg1WFEKCG3NBjeNsNnB7fKg+Rn8zfHu1SxSBcyWXJI
-	2LfXQJRdRBG6OhQnxi3IdzwwSEU99zrGalns+hbN1XmeDO5ldv3bkDuQ3gw+ar6/ltQPGpSTN9+
-	3r+aYaL8FPkXXL5zyRWaSPR9bYDFQdZIDpeYjTKVNmHrzjSk9Wp52T4KqOtGP4xbOjBXs0tv2Bp
-	cwnYVvvLZfiwzIRMSARb1uWfQhGow==
-X-Received: by 2002:a05:690c:1b:b0:8b4:cd96:e2cf with SMTP id
- 00721157ae682-8b919248de4mr92737817b3.42.1798661118197; Wed, 30 Dec 2026
- 12:05:18 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798742535; x=1799347335;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RKO2GUl6cEEYE/bL+6dRP2KST+IpPeS10HQjOnEgZ8k=;
+        b=cSwuBQSjnPSm9nVFxiWbavBk8TrB+u+yZifKcSI7xyOD+gyEIdM/MGN92YM+VAfY8A
+         f66hU9KoebQ2nk+6qSmbfyjhCsBDLC/RYB6ecMNVzP2pORuEHDixAFgnoRzWIovOW6DW
+         jhoC8KAdfAlzGHr4IudOP9i1kf8PqNottTaMPAHPUTDMdvm5S8Z3YcpjmkWnKdFvHN0r
+         9j2sWNiZJE8565RSOvCbPiJPgYYxTWoNx/+Mzc+9mpHpM09HrEz3TOMQbqKkuDWX+fNK
+         Yhz++YIi/ZgaIyqZ8k5Ai2doH6cXF/DlBjaL8UncHaB9dS53hnSr9OpTRW2DEPRYji1+
+         CaFg==
+X-Gm-Message-State: AB4q+uH95XW3s0BKvW9+8tT6DakYGenNpnPZ4J4QU4bpEm84oZyLpscC
+	GXFMUYtOPksEX6InvZ+ceowKWF7TdjLn3cP2TsRikcKFiDd0vshplAB3MNRppArI
+X-Gm-Gg: AZFdTZfaiutVHEvR/vmJWaiEfCH0afDn8eIyBNIXaO9/UewWz6SiF+9JcGfk/4WVst+
+	+pTCybznPpFyL2KYo47EekQjJbqxZYOFAHkLCIemZ8VPKCWJ5gYkANXTT6f9xb72DJTDL8nbTOI
+	mac+b2puJuS8374mPGXeZLn4+CHdMHMYrwlKBrnJeJJbVIINBu4eDguKBujRB8nzElQXRPQJCaG
+	jdlhITrg3Z6U685jPSJbX9Qs0TRkBEj1m8bqexJWoFh7aRG/3h5gPmMarc7I76KGnTVatIGcTA1
+	3cl3zyN9oLf2zbrmWjebzifIXShR9rwrwZ5KSAbj/UklihlyUK7B7jOrozQm7N8IQwJyZesM2fZ
+	DGf5E3DH5vYKF+CnFqjrm4DIUuhpRy9pnDcKgA86EEEsoQrpB1l5jxOLKZ5tJ5uve6bCZSlckT2
+	aZ5xMs/5aDVnXt+f3UbaOwXZNzH3V+M6trr17hkjodDNN7Y7nLg4FcM9wUQxwWixA15BG2ApPc6
+	s2mnBP4w10BVBN1lLQu18HezKC8XCt6gk3vu0nsKXaF4duopUYNXND1kk+OU5D8B4fIeO3EZmOF
+	kzznMq7UIeAVPx+KpRQa3HIokKJaTQ5IiGoJJtSB43H5c/vLYhwQ6uUWc1uSTp1Ln/ez4qXhAB7
+	1omTHefwpkSRx8Zjby5P6UsOPdkfkKXrUXXRGdT9/sflqmP5nicQxSYxadYbEiEqacASRG+o5ho
+	zuShE7HzFg46qkYj5nARvugjQAUcNDktP3ENqkSQFsqdEXY4hEAeU/Z+s4mfproFLTCtk1
+X-Received: by 2002:ac8:598d:0:b0:562:52fb:60d6 with SMTP id d75a77b69052e-56252fb6356mr101100441cf.71.1798742534980;
+        Thu, 31 Dec 2026 10:42:14 -0800 (PST)
+Received: from fedora (ec2-52-70-167-183.compute-1.amazonaws.com. [52.70.167.183])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a63b11dsm300041981cf.7.2026.12.31.10.42.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 10:42:14 -0800 (PST)
+From: Stephen Smalley <stephen.smalley.work@gmail.com>
+To: selinux@vger.kernel.org
+Cc: plautrba@redhat.com,
+	omosnacek@gmail.com,
+	jason@perfinion.com,
+	jwcart2@gmail.com,
+	cathy.hu@suse.com,
+	Stephen Smalley <stephen.smalley.work@gmail.com>
+Subject: [PATCH 1/5] libsepol: fail when a class or a conditional cannot be written as text
+Date: Thu, 31 Dec 2026 13:41:10 -0500
+Message-ID: <20261231184115.536711-1-stephen.smalley.work@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -105,76 +98,191 @@ List-Unsubscribe: <mailto:selinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261230194807.4107545-2-stephen.smalley.work@gmail.com>
-In-Reply-To: <20261230194807.4107545-2-stephen.smalley.work@gmail.com>
-From: Stephen Smalley <stephen.smalley.work@gmail.com>
-Date: Wed, 30 Dec 2026 15:05:07 -0500
-X-Gm-Features: Aa3M54qKU8q2dtuPagSzFMl9TzZlahhhoCMPddb4Y84XiiZpKt0_wkHBe52pey8
-Message-ID: <CAEjxPJ7kpPkqioKDuhg8Rm1QV5V4FBzduBdcj_xDy0n9XGCXkg@mail.gmail.com>
-Subject: Re: [PATCH 01/37] libselinux: do not abort at exit with two copies of
- the library loaded
-To: selinux@vger.kernel.org
-Cc: plautrba@redhat.com, omosnacek@gmail.com, jason@perfinion.com, 
-	jwcart2@gmail.com, cathy.hu@suse.com, Russell Coker <russell@coker.com.au>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 30, 2026 at 2:50=E2=80=AFPM Stephen Smalley
-<stephen.smalley.work@gmail.com> wrote:
->
-> Since commit 4f00cb83682b ("libselinux: do not read a failed strdup()
-> at start as SELinux disabled"), released in 3.12.2, set_selinuxmnt()
-> stores a static buffer in selinux_mnt when the mount point is
-> /sys/fs/selinux, and fini_selinuxmnt() frees selinux_mnt unless it
-> points to that buffer.
->
-> selinux_mnt is an exported variable.  A program that is linked with
-> libselinux.a and also loads libselinux.so, as sefcontext_compile is,
-> has two copies of the library and one selinux_mnt for both, but each
-> copy has a static buffer of its own.  The constructor of the shared
-> library stores its buffer, and the destructor of the copy in the
-> program does not know it and passes it to free():
->
->   $ make -C libselinux
->   $ LD_LIBRARY_PATH=3Dlibselinux/src \
->         libselinux/utils/sefcontext_compile -o out file_contexts
->   free(): invalid size
->   Aborted
->
-> The output file is complete by then, but the exit status is not 0, and
-> libsemanage takes that as a failure to compile the file contexts.
->
-> This happens when the calls inside libselinux.so are bound to its own
-> functions, so that its constructor calls its own set_selinuxmnt(): with
-> the default CFLAGS of libselinux/src/Makefile, which have
-> -fno-semantic-interposition, or with -Wl,-Bsymbolic-functions in
-> LDFLAGS.  A build from the top-level Makefile has neither; there the
-> call goes to the copy in the program, which stores a buffer that it
-> knows, and nothing shows.  A sefcontext_compile from an earlier release
-> aborts in the same way with such a 3.12.2 libselinux.so, because its
-> fini_selinuxmnt() frees whatever selinux_mnt holds.
->
-> So selinux_mnt may only hold memory from malloc().  Copy every mount
-> point with strdup() again and free it without a condition.
->
-> This brings back what that commit was written for: if the strdup() in
-> the constructor fails, selinux_mnt stays NULL and SELinux is taken to
-> be disabled.  That needs another fix, one that does not change what
-> selinux_mnt may point to.
->
-> Replace the test of the static buffer by one that checks that what the
-> constructor and set_selinuxmnt() store comes from strdup() and is
-> freed once, by fini_selinuxmnt() and by a plain free() as the
-> destructor of another copy calls it.
->
-> Fixes: 4f00cb83682b ("libselinux: do not read a failed strdup() at start =
-as SELinux disabled")
-> Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
-> ---
-> patch 1 is unchanged but the original send was incomplete due to
-> gmail restrictions. These patches are the fixes on top of 3.12.2
-> which either fix regressions in 3.12.2, 3.12.1, or 3.12.
+sepol_kernel_policydb_to_cil() and sepol_kernel_policydb_to_conf()
+return 0 after two kinds of allocation failure, with output that is
+not the policy:
 
-This series is merged and should be included by anyone packaging
-3.12.2, or we could cut a 3.12.3 soon with any further fixups needed
-by the distros.
+- When the string for a conditional expression cannot be built, all
+  conditional blocks are left out.  The code jumps to its exit with rc
+  still 0.
+
+- When the list of the permissions of a class cannot be built, the
+  class is written without permissions, "(class file ())" in CIL.  The
+  function that builds the list returns NULL for a failure as for a
+  class that has none.
+
+checkpolicy -b -C and -F then exit with 0, and the file is one that
+does not compile or compiles to another policy.
+
+Set rc for the conditional, and have the function for the permissions
+return an error apart from the string, in both files.
+
+Checked with a preloaded malloc() and realloc() that fail at the Nth
+call after the output file is opened, for N up to 200, on a policy
+with three conditionals: 17 values of N gave exit status 0 with other
+output for each of the two formats before this change, none after it.
+No test is added: the tests of libsepol have no way to make an
+allocation fail.
+
+Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+---
+ libsepol/src/kernel_to_cil.c  | 27 ++++++++++++++++++---------
+ libsepol/src/kernel_to_conf.c | 28 +++++++++++++++++++---------
+ 2 files changed, 37 insertions(+), 18 deletions(-)
+
+diff --git a/libsepol/src/kernel_to_cil.c b/libsepol/src/kernel_to_cil.c
+index 6bd4220d7ad5..06d40def3017 100644
+--- a/libsepol/src/kernel_to_cil.c
++++ b/libsepol/src/kernel_to_cil.c
+@@ -551,12 +551,15 @@ static int write_handle_unknown_to_cil(FILE *out, struct policydb *pdb)
+ 	return 0;
+ }
+ 
+-static char *class_or_common_perms_to_str(symtab_t *permtab)
++/* Set @perms to the permissions of @permtab, for the caller to free, or to
++ * NULL if it has none.  Return 0 on success, -1 on error.
++ */
++static int class_or_common_perms_to_str(symtab_t *permtab, char **perms)
+ {
+ 	struct strs *strs;
+-	char *perms = NULL;
+ 	int rc;
+ 
++	*perms = NULL;
+ 	rc = strs_init(&strs, permtab->nprim);
+ 	if (rc != 0) {
+ 		goto exit;
+@@ -568,13 +571,16 @@ static char *class_or_common_perms_to_str(symtab_t *permtab)
+ 	}
+ 
+ 	if (strs_num_items(strs) > 0) {
+-		perms = strs_to_str(strs);
++		*perms = strs_to_str(strs);
++		if (!*perms) {
++			rc = -1;
++		}
+ 	}
+ 
+ exit:
+ 	strs_destroy(&strs);
+ 
+-	return perms;
++	return rc;
+ }
+ 
+ static int write_class_decl_rules_to_cil(FILE *out, struct policydb *pdb)
+@@ -592,7 +598,10 @@ static int write_class_decl_rules_to_cil(FILE *out, struct policydb *pdb)
+ 		if (!class)
+ 			continue;
+ 		name = pdb->p_class_val_to_name[i];
+-		perms = class_or_common_perms_to_str(&class->permissions);
++		rc = class_or_common_perms_to_str(&class->permissions, &perms);
++		if (rc != 0) {
++			goto exit;
++		}
+ 		if (perms) {
+ 			sepol_printf(out, "(class %s (%s))\n", name, perms);
+ 			free(perms);
+@@ -648,11 +657,10 @@ static int write_class_decl_rules_to_cil(FILE *out, struct policydb *pdb)
+ 			}
+ 			/* Only write common rule once */
+ 			if (!used[common->s.value - 1]) {
+-				perms = class_or_common_perms_to_str(
+-					&common->permissions);
+-				if (!perms) {
++				rc = class_or_common_perms_to_str(
++					&common->permissions, &perms);
++				if (rc != 0 || !perms) {
+ 					rc = -1;
+-					free(perms);
+ 					free(used);
+ 					goto exit;
+ 				}
+@@ -2357,6 +2365,7 @@ static int write_cond_nodes_to_cil(FILE *out, struct policydb *pdb)
+ 		expr = cond_expr_to_str(pdb, cond->expr);
+ 		if (!expr) {
+ 			num = i;
++			rc = -1;
+ 			goto exit;
+ 		}
+ 		cond_data[i].expr = expr;
+diff --git a/libsepol/src/kernel_to_conf.c b/libsepol/src/kernel_to_conf.c
+index fa3b19dda031..86827dc40b82 100644
+--- a/libsepol/src/kernel_to_conf.c
++++ b/libsepol/src/kernel_to_conf.c
+@@ -610,12 +610,15 @@ static int write_sid_decl_rules_to_conf(FILE *out, struct policydb *pdb)
+ 
+ 	return rc;
+ }
+-static char *class_or_common_perms_to_str(symtab_t *permtab)
++/* Set @perms to the permissions of @permtab, for the caller to free, or to
++ * NULL if it has none.  Return 0 on success, -1 on error.
++ */
++static int class_or_common_perms_to_str(symtab_t *permtab, char **perms)
+ {
+ 	struct strs *strs;
+-	char *perms = NULL;
+-	int rc = 0;
++	int rc;
+ 
++	*perms = NULL;
+ 	rc = strs_init(&strs, permtab->nprim);
+ 	if (rc != 0) {
+ 		goto exit;
+@@ -627,13 +630,16 @@ static char *class_or_common_perms_to_str(symtab_t *permtab)
+ 	}
+ 
+ 	if (strs_num_items(strs) > 0) {
+-		perms = strs_to_str(strs);
++		*perms = strs_to_str(strs);
++		if (!*perms) {
++			rc = -1;
++		}
+ 	}
+ 
+ exit:
+ 	strs_destroy(&strs);
+ 
+-	return perms;
++	return rc;
+ }
+ 
+ static int write_class_and_common_rules_to_conf(FILE *out, struct policydb *pdb)
+@@ -667,9 +673,9 @@ static int write_class_and_common_rules_to_conf(FILE *out, struct policydb *pdb)
+ 		}
+ 		/* Only write common rule once */
+ 		if (!used[common->s.value - 1]) {
+-			perms = class_or_common_perms_to_str(
+-				&common->permissions);
+-			if (!perms) {
++			rc = class_or_common_perms_to_str(&common->permissions,
++							  &perms);
++			if (rc != 0 || !perms) {
+ 				rc = -1;
+ 				free(used);
+ 				goto exit;
+@@ -687,7 +693,10 @@ static int write_class_and_common_rules_to_conf(FILE *out, struct policydb *pdb)
+ 		if (!class)
+ 			continue;
+ 		name = pdb->p_class_val_to_name[i];
+-		perms = class_or_common_perms_to_str(&class->permissions);
++		rc = class_or_common_perms_to_str(&class->permissions, &perms);
++		if (rc != 0) {
++			goto exit;
++		}
+ 		/* Do not write empty classes, their declaration was alreedy
+ 		 * printed in write_class_decl_rules_to_conf() */
+ 		if (perms || class->comkey) {
+@@ -2323,6 +2332,7 @@ static int write_cond_nodes_to_conf(FILE *out, struct policydb *pdb)
+ 		expr = cond_expr_to_str(pdb, cond->expr);
+ 		if (!expr) {
+ 			num = i;
++			rc = -1;
+ 			goto exit;
+ 		}
+ 		cond_data[i].expr = expr;
+-- 
+2.56.1
+
