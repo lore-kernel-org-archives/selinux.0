@@ -1,96 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.52
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798818723;
-	b=n8G8SCmJnBWLnpQv4Xjs3eUO1a+6jn4hWjDS+QbAclxSXCilI2dVPOWqS3i4hJ50oMlX
-	 iBiKlKmjIMirrxmMAmFIRhdzOApIj5rGwo84NfW0LHqu0DCoSBwSjlKqD3FZ7bY4NIq+N
-	 CFj4VxcXNAoQsey1LLbxejjpE3bWXDuCiSrYTOGiSRonnPUVRskehc4SXUeOaW9RmTQI2
-	 gJRjw8oAOQnFiP8EsFaYjl6zDi0Gc2xPQXhAJxAaBB8KIO3rfgVH1ooukvSd4xbgveHpd
-	 no21HkQ/6EWlRuBNMzB5/x3HJeA9b5IPdzkSOGHq5/GtEPoV8Dgbl9JMqcG2O1RkjeA==
+	t=1798818848;
+	b=Hjxvt3QHE4HGHfeHcZk8xAw6YqzJOwVz8dp1UJnGbXOg54PsGOZa3UBJ8R81q8KFAJtQ
+	 CAm4lyHYXxf80EdU+arlf7AXcJKmzig+eg+mO7W5DmkusV/1sIIj7+3pxX09kv3hu3vAk
+	 DblkIrBDe8as7qUgHoJ/1XpgMb4JgMwbmKF+II7n343ipm+lyO7bi3M3ePb3DZKNmH3Ir
+	 WfHNPciDyauBlWoKGtbSV5r6UPHmJZPY8HcH9iRy6FRJyi5GocfxJxv+FDVqpLpY8MN7R
+	 L9Ba0tWjlAi0WVA0l+ue7LEPvijXKtNO9+4i/5h+9xlmdqlVvLNc+0/rAj04qfUeLNA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798818723;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798818848;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
 	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
-	bh=+1+qqDOS08gVCHpBLmlfJZ1tyRiCp4mtAAghUgz1xHQ=;
-	b=268wk7TmSrv9IeRz2DVtZRCfDoKiG0hBHo97pf+MZGDXPXCmSMaFp4ty+ju5UG08/9Vf
-	 g2OBhsNUl5VSF7BU9aNCPUgbsTlZi4cfqN8mAXVsxcJl1MkYCt1is6DvWzdWN/z7ddQ2Q
-	 Bm+bpUD5Mg5rUAC71nrUW67cV0syDYdxk333s/55hRtuKTLIF+ZP4NKmQZTeGuzZc6QV5
-	 bSbu0ZKJC5ge4+yc+1YeXDSuU9KK5ZyvpEwbte5EAtC+Ode85IF+eK+zKiTlNVjviUPMG
-	 VsgamugCUeWeZC/B01d7OxIGY2aoXhXQKirngodjIw+fT40IQDAMUk0vXxW/RHsqQ4w==
+	bh=ese1kgVETF+0Y7hWCsuDMEI+DvI0/6G9DdNnM0Kh44c=;
+	b=3XC/oi75jC/RnzrtvwBV2+cxxT34LV4OSCl8VYHXBhSVYsXrfdEKH8ABd80/95wop2oh
+	 wv6OhltzQM7HDRmUGr2znJeoayOCnvCp2Jll4m3os0QQCG3hbQfb/GTRZtb2xWJOTg6ze
+	 PDJjl4cLY2OJ0CcOn4N7b/0ebv2WLg9QRLFXGBYQH8eTAQIQgJ/fyQQaZDhZzrte2XNKr
+	 5SPGLEmNGP+CVbjkeQcqLvxpiNjPMdJsuZ6sTB0/m1tGXFb1wvaOf9d8cWRaq8uT1aSs/
+	 ziiICzZXy/S2fljATwuQyG1aH7/R98xABFQB1UmRqiku4pkNXURFYvWdxKwhgKz18wQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="AW/iE8B3";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NnIe8cmC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03A0E606A31F
-	for <selinux@vger.kernel.org>; Fri,  1 Jan 2027 15:52:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03A0E606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A115606A31F
+	for <selinux@vger.kernel.org>; Fri,  1 Jan 2027 15:54:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A115606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AW/iE8B3
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso14257244c88.0
-        for <selinux@vger.kernel.org>; Fri, 01 Jan 2027 07:52:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798818722; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NnIe8cmC
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso14259300c88.0
+        for <selinux@vger.kernel.org>; Fri, 01 Jan 2027 07:54:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798818847; cv=none;
         d=google.com; s=arc-20260327;
-        b=iEY9FWRcjoF6HZ8YS4wELzy2wxBZ0ncQpZvlZO9pcF4+pospQRJyJUCdc4ouX4ZrSv
-         SVxTh+96+pnuVZIT+vMGgBBKHL1mNbxY2t1R1LwXcufbgiwh8k5uTYfZiJ59Rhuh8sG2
-         Fpf8npmwFAxVXprHwJermTUpD55v2RS73p3kOQDG8UWUb3A4WE1V8SEi5UEXWsCe1kyN
-         xAT/i54xPGb0jP1JMZ0Q0KbVjD8NJSa4zgnBG3sJadChmpLdM0UWYy/jrDHCqexdInGT
-         A/eLpIK2GOkjO7OgLx+LnKYbGdIszmHoKEZBejGAKlX5prnObGui0CnaAuOZDEWouMCO
-         h5Lw==
+        b=TqxjyWbQq75LzqrDq5qOT+DnIMGJThEl2QnjzhFCVOrUzQfadlmFhstO2XW3HIj20E
+         +7Tgw95CqY4/KwzicK/Z82zueJhlJ59sde9aom7hqXefxoQ77KwgaNNwDEyvD72TcqQw
+         HbKLNDSG0oI72r9vaTONHlrKqr0d5Rty9eg8d7TC7BzHMKDMUGG76LedHg7vM3qay6vp
+         EtTp8stJK68lLRIjRuRMi7PoQUGdF9f9OQt9vJZgra3V2mUMWHXK2ImiPQzoNvbBxXKp
+         3A8HY5Vupakj1N5stklasYyImAZ3Oq1JcKIXmc3KzoNsZJ5UPQqQ2eG3G5jv9sT/Kg4Y
+         wN3Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=+1+qqDOS08gVCHpBLmlfJZ1tyRiCp4mtAAghUgz1xHQ=;
+        bh=ese1kgVETF+0Y7hWCsuDMEI+DvI0/6G9DdNnM0Kh44c=;
         fh=l2l+BKIhep14i9a5yxIzwDvgNRHYkyJlbYDDp8LiW6o=;
-        b=a1KDJkzvUWrcqcncMFqwWDUMXldtSsoQrd23a3VgukrUE6x+njVWsp/bOLG6mSxwYv
-         ItPaqjhkwO8Hv0JSNUpSPnx2VbcMxbhV+PuHFGNXnj/KDIZ1uzKPQkSOfK2t6ILESjnc
-         OQOmWqjl06YpGEZJAQb70XVLrOZ5puPy2hJ8wXqyDddVhpLRfNDCjXtJ6ETtqcuiSTi7
-         mdZfizc2bHk0ICflGT04nFXySY0mvV3IEyPtJkYOHHYXoZG9Wrk4MtigSKQA8h17J81l
-         1Eyqzhdh+3ODjRC6Kw15MnY8w/kjvEc4z6iMyn0RVXR6uirPB9pTr0ZGl+lSCMYQsnvr
-         XQUA==;
+        b=jcNg3Fju5w69vNAUnRuKJb/qm8bzXq8wfpMNEDAEweuVHUccda/C4X4oS+6mTd2yuf
+         mkVcca/vYZHdlc/E/kPT5yYJTTjcodACvN1U4rSm9xGrVL0OSBjjBQMW0gGveajYAzHt
+         2qfRz0/RuGZsbReswaDGoGwLLv12gJ4oFA3pJYtZrGFt4xVKr8zMxEhL0VuNeUwuE/gs
+         EP+IxNkS8sfACQpSrRLAvt1zy5gDDw5SWoTS5x01HKX0+fOARzZdOoN4ClTOKt+Fa5Yn
+         X4D3uQdhCdGuQY6HOF5lzUd+fWyhtLI5be8j4ilO6dCxeUZUQ07R7GSLWnrVvsFdEF/4
+         yNYg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798818722; x=1799423522; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798818847; x=1799423647; darn=vger.kernel.org;
         h=content-type:to:subject:message-id:date:from:mime-version:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=+1+qqDOS08gVCHpBLmlfJZ1tyRiCp4mtAAghUgz1xHQ=;
-        b=AW/iE8B3ae6vtX2obHLgOwdlfL37FA2y0mpzDOk/ZP7h8XaUPer/hDBhVliHKNVnWp
-         IrKCELFJjVvm81NMAxdD0uENrHv9BWtGjtMbVkCbwPkrxP1rgqVpuB/UaacnxSH9h+om
-         TNbLImyrk8AdwDcNkzDkkSl6xO1Jrx6/WvoqR/dcYK7BWRFSNHETu/KKw2mEIqU25k4F
-         v+rdWO4olcEvAuKZaDgcKw9RnEljzFhiFfdB86SV0FI2he27HUoY0UGdjRxjPRhyffcT
-         HX5Hy1tVl7Ed0NKx46jYv8UxmWEIRGgw64C5PPQL1sW9snjoBshbwiFYg7FM43NdahzT
-         hMLw==
+        bh=ese1kgVETF+0Y7hWCsuDMEI+DvI0/6G9DdNnM0Kh44c=;
+        b=NnIe8cmC5o5nJKtr5z8c1mibfYndyvs0uMtSjw9VAlxk81mW6dD5GtQwRtGAS6ADIo
+         nzE02eyZbs8sd9LZmOSkHDLfMfVW2G1CT8AYqYBWFp/+M0N69dXjb/GguXtqxGDCHfu/
+         Da9+GrYcz+xPRZuUqToL7e+k6enX92NqgqvVPIDrjE5XvjOYQ6ZIgM4VkCnMyELNjkFO
+         a0y6o77RZCZNeyAtZcCJLQbY3SAvD32BvThPCfv6vIzPq8R1RQ0pJ3RFILgFwNR8cL7R
+         FUZfQ3QK9mQpEMiUjTMc/MUId1LKmVtuL1AFuWKTRTMxgVO7E4pRkqDmEYZHxImJHHG8
+         8ruQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798818722; x=1799423522;
+        d=1e100.net; s=20260707; t=1798818847; x=1799423647;
         h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+1+qqDOS08gVCHpBLmlfJZ1tyRiCp4mtAAghUgz1xHQ=;
-        b=LuYMSMRt/HpA6j1e8WBrf/Coikv6qN45RCCGKD0hdQe9Yz34qR+ZoO7cKfpZ2gOFPJ
-         sCQFqCuR+AN9eTQnKxsDtZWTweOcBxeWK7o38L9oyk8Tg4dy9Ty6qiFdaqg+wT6vrOAY
-         j7LjCAuo5Q1NmyFI+jSfahYML6y4G0+9hE6E+2vDJOVreGISdiqHOOa/3sWhecP5kAnD
-         63ULqQrEdBl0rRlRoRoyaCBmXbdA/BJqyT11R3bb0R3Iikhz9vXL7ZYG22pGG2XlRSJy
-         HmsAJ5ZZrDUzIvZx+c60bdAmgzXTEvF4VVx8KA2Tz+i63WVKtSaCB6x/BxDYzBgkVw2b
-         55bA==
-X-Gm-Message-State: AB4q+uEfPAT5+PYwq+Fe/cm++FDHxw1ENtwWgm2dnav3JH6Ut/SQ4oIZ
-	RnJuP3L/1SJjnSbwy3vvJHKOHyLlu2StFYFzJSA8UXfT+wWyKzDcRvXlGEH8EdiYO1Pjs2P3uyO
-	ATeLqDGUO19TAzkVP3y65kMLVWcrlmZaiWpesdss=
-X-Gm-Gg: AZFdTZe5Cfqrv20/eSpWxs1GeEo3b3o8zL2ucbZmyT+ecof1re1fXVRvv6eTi1XpRts
-	oeYlhsUXRFB7KWysq2UYZfCr0wo+v1sbeuNYrLMNfxqEAZNyB5nQCmS+1cahBnQbRPubnaqz86l
-	ilH149xjxnJfUN5An8+2D+GxHUC7KbIC/wJWIEyJc2lHfowkAe083xZ9jMyjaZvhsuXJ7XGCR52
-	cGMsvHc45a7m4LP+zevqSctWvwzq507j39j8TLqbpUpbCQLb4D8kUDs6q9Z9XQ0GVcuYi4JNJg2
-	4WTBmp5KV9T7h3XOWSka9boBQydaWEfERBTKekmMISBAG0eP15lBzNMsId4sEx3WxSFQPEZkWIp
-	S/511zRDzxlFuTyg2hh8rO8iRSKaa3bt5yru+SzG8Okn6sLdKTp9KPmWSCfWzzvrWeBGliGpWfP
-	+W+h2RZ6ybuvWLioCfhmTq8HfM7TAQHz177yELGSHhm9w=
-X-Received: by 2002:a05:701a:cb8c:20b0:1b7:78c9:68b6 with SMTP id
- a92af1059eb24-1c9b8187e34mr31966833c88.12.1798818721934; Fri, 01 Jan 2027
- 07:52:01 -0800 (PST)
+        bh=ese1kgVETF+0Y7hWCsuDMEI+DvI0/6G9DdNnM0Kh44c=;
+        b=HQYO9mw5MgYOOC4+HcU7j8Z7trifbLwZhndwbqIqjKrFMhxZTP6RozV4QP+Seewh4Y
+         Xy9oemgchZiriSfuLFKdnnzgXxXhqkuhojLOKy4vTx+0JO6iiWn3/nNh0T1N/SUyReYH
+         gFW3m4j8X0KR0c3qSrOciWXdL0yVc6ihT6najZ735IQuWDzPB4n8F+gz3P+s/h+9nC3g
+         cb4odYpPKv/qNLzond4ln+54KIgvrH7JBXVr3jfSYiP+gxg3cn6NRWwQzOaNKd1LAwDM
+         0iX94vuXVsyWxt32rGfYCO/0JLnoFUBBkqmBHqZ8rAs9/jz7rCTa6txGVuhAGpmN0fG6
+         suBQ==
+X-Gm-Message-State: AB4q+uE80oueXSjvYMWLtux7H0jecFE4T4CYxctUkdu+gsCzQ9DUgOIy
+	EykOPULPPPGnW8d74tcHvW3CVvtoJdRqGNIbftGRhBOPG3SKk4QfynUyZCIMXfj/E2/Tr4snqgc
+	CssEoTS7QHBKFtllqmSoGEXtwIi0fsSvZvyoa2iE=
+X-Gm-Gg: AZFdTZeLK7r39fATaP6gyX4R+jbAKKEBOX/GnR3nt+rdwSw7HmDXNO+k7iUziG/wSZW
+	XE5GTTyjChtnzzEKF4Q+A96YujmtA5V2zxot3J3u34myHx/oiBtAQzNRwKGC4aEI2v0DwmTylYC
+	ZDmouNkzsunkBvgN0GJHgl3UECN7XNl4vU1crew2z1MLO3lnoLiheI2LbanRT7Ek5diAOx+ln/l
+	utNEL/j7jP9NWiVOn7jMu6KXGGV+4C6EE3c6VoHRl4sdgrP4fHvIlp+m5wWA3t/TUmx9QHOdUFT
+	wAl5jyy03cNzG/IdPEop04qtzfynuUeCPqv75lefkwZW9STgArxGocALyJlZ2xs2XY/tp/1aVBI
+	Km1OPe4/bFRoKQN0Joa37uXHgOI6tU4LAAY+mf4haERRzxIY6fVVNZzxpXsNt/egXxmQ3UMBOfT
+	GBP/VbD4YIChPlq6wncMKSOlZGPDRYt56qaXP1pDvlpHw=
+X-Received: by 2002:a05:701a:8152:10b0:1b7:7bb5:2d6 with SMTP id
+ a92af1059eb24-1c9b373473emr36132005c88.3.1798818847388; Fri, 01 Jan 2027
+ 07:54:07 -0800 (PST)
 X-Mailing-List: selinux@vger.kernel.org
 List-Id: <selinux.vger.kernel.org>
 List-Post: <mailto:selinux@vger.kernel.org>
@@ -101,88 +101,85 @@ List-Owner: <mailto:selinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 From: Bhavesh Sharma <bhaveshyt.infinity@gmail.com>
-Date: Fri, 1 Jan 2027 21:21:49 +0530
-X-Gm-Features: Aa3M54pxHtezilafEkkIJux-Y4zietNBeMqLDFe66iQKAT8OiKKagWsWyhQscRY
-Message-ID: <CAOxXYB1aNJ_48Btri-BV3AcnPegtkvL1Vo_NSPi+x__0bfu4=A@mail.gmail.com>
-Subject: [PATCH] checkpolicy, semodule_expand: reject trailing junk in -c policyvers
+Date: Fri, 1 Jan 2027 21:23:54 +0530
+X-Gm-Features: Aa3M54oGwSp1kxTLmmdl5tH3I8dXLNdTdQ6oAFAxGUm_Crxg1WJdoUZPAyv6eKE
+Message-ID: <CAOxXYB1EHM3HRQhSVjOP+6mgEOwBaU+NTDeJ6Q7D3_Xs=PM9Jw@mail.gmail.com>
+Subject: [PATCH] secon: validate --pid arguments instead of unchecked atoi
 To: selinux@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
 Hi Stephen,
 
 As requested on the GitHub PR, sending the patch inline for review.
-GitHub PR: https://github.com/SELinuxProject/selinux/pull/558
+GitHub PR: https://github.com/SELinuxProject/selinux/pull/556
 
-checkmodule, checkpolicy and semodule_expand parsed the -c policy
-version with strtol(optarg, NULL, 10) and only checked errno and
-the numeric range, so a value such as 20junk or 30.9 was silently
-accepted as 20 or 30.
 
-Pass an end pointer and reject the value when no digits were
-consumed or when anything follows the number, using the existing
-"Invalid policyvers specified" error.
+The --pid/--pid-exec/--pid-fs/--pid-key options parsed their argument
+with atoi() and no validation, so junk became pid 0, trailing
+characters were ignored, and negative pids were accepted and used in
+/proc/<pid>/attr/... paths. Parse with strtol(), require the whole
+argument to be consumed, and require a positive pid.
 
 Signed-off-by: Bhavesh Sharma <bhaveshyt.infinity@gmail.com>
 ---
- checkpolicy/checkmodule.c                        | 5 +++--
- checkpolicy/checkpolicy.c                        | 6 ++++--
- semodule-utils/semodule_expand/semodule_expand.c | 5 +++--
- 3 files changed, 10 insertions(+), 6 deletions(-)
+ policycoreutils/secon/secon.c | 21 +++++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
 
-diff --git a/checkpolicy/checkmodule.c b/checkpolicy/checkmodule.c
-index b04c8be..fee7313 100644
---- a/checkpolicy/checkmodule.c
-+++ b/checkpolicy/checkmodule.c
-@@ -221,9 +221,10 @@ int main(int argc, char **argv)
-                        break;
-                case 'c': {
-                        long int n;
-+                       char *endptr;
-                        errno = 0;
--                       n = strtol(optarg, NULL, 10);
--                       if (errno) {
-+                       n = strtol(optarg, &endptr, 10);
-+                       if (errno || endptr == optarg || *endptr != '\0') {
-                                fprintf(stderr,
-                                        "Invalid policyvers specified: %s\n",
-                                        optarg);
-diff --git a/checkpolicy/checkpolicy.c b/checkpolicy/checkpolicy.c
-index 3f50984..48eab96 100644
---- a/checkpolicy/checkpolicy.c
-+++ b/checkpolicy/checkpolicy.c
-@@ -495,9 +495,11 @@ int main(int argc, char **argv)
-                        break;
-                case 'c': {
-                        long int n;
-+                       char *endptr;
-                        errno = 0;
--                       n = strtol(optarg, NULL, 10);
--                       if (errno || n < 1 || n > INT_MAX) {
-+                       n = strtol(optarg, &endptr, 10);
-+                       if (errno || endptr == optarg || *endptr != '\0' ||
-+                           n < 1 || n > INT_MAX) {
-                                fprintf(stderr,
-                                        "Invalid policyvers specified: %s\n",
-                                        optarg);
-diff --git a/semodule-utils/semodule_expand/semodule_expand.c
-b/semodule-utils/semodule_expand/semodule_expand.c
-index 4ce2c8b..90b3e0a 100644
---- a/semodule-utils/semodule_expand/semodule_expand.c
-+++ b/semodule-utils/semodule_expand/semodule_expand.c
-@@ -53,10 +53,11 @@ int main(int argc, char **argv)
-                        return EXIT_SUCCESS;
-                case 'c': {
-                        long int n;
-+                       char *endptr;
+diff --git a/policycoreutils/secon/secon.c b/policycoreutils/secon/secon.c
+index 5cc3d94..0ebc93d 100644
+--- a/policycoreutils/secon/secon.c
++++ b/policycoreutils/secon/secon.c
+@@ -3,6 +3,7 @@
+ #include <stdio.h>
+ #include <assert.h>
+ #include <errno.h>
++#include <limits.h>
+ #include <string.h>
 
-                        errno = 0;
--                       n = strtol(optarg, NULL, 10);
--                       if (errno) {
-+                       n = strtol(optarg, &endptr, 10);
-+                       if (errno || endptr == optarg || *endptr != '\0') {
-                                fprintf(stderr,
-                                        "%s:  Invalid policyvers
-specified: %s\n",
-                                        argv[0], optarg);
+ #define xstreq(x, y) !strcmp(x, y)
+@@ -116,6 +117,18 @@ static __attribute__((__noreturn__)) void
+usage(const char *name, int exit_code)
+        exit(exit_code);
+ }
+
++static pid_t parse_pid(const char *arg)
++{
++       char *end = NULL;
++       long pid;
++
++       errno = 0;
++       pid = strtol(arg, &end, 10);
++       if (errno || end == arg || *end != '\0' || pid <= 0 || pid > INT_MAX)
++               errx(EXIT_FAILURE, "Invalid pid: %s", arg);
++       return (pid_t)pid;
++}
++
+ static const char *opt_program_name(const char *argv0, const char *def)
+ {
+        if (argv0) {
+@@ -297,19 +310,19 @@ static void cmd_line(int argc, char *argv[])
+                        break;
+                case 'p':
+                        opts->from_type = OPTS_FROM_PROC;
+-                       opts->f.pid = atoi(optarg);
++                       opts->f.pid = parse_pid(optarg);
+                        break;
+                case 9:
+                        opts->from_type = OPTS_FROM_PROCEXE;
+-                       opts->f.pid = atoi(optarg);
++                       opts->f.pid = parse_pid(optarg);
+                        break;
+                case 10:
+                        opts->from_type = OPTS_FROM_PROCFS;
+-                       opts->f.pid = atoi(optarg);
++                       opts->f.pid = parse_pid(optarg);
+                        break;
+                case 11:
+                        opts->from_type = OPTS_FROM_PROCKEY;
+-                       opts->f.pid = atoi(optarg);
++                       opts->f.pid = parse_pid(optarg);
+                        break;
+
+                default:
 --
 2.43.0
